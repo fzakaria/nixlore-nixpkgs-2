@@ -1,27 +1,29 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arrow-cpp: 0.17.1 -> 1.0.0
-Date: Sun, 09 Aug 2020 09:22:16 +0000
-Message-ID: <94849.rc467559313@nixpkgs.nixlore.dev>
-In-Reply-To: <94849.rc467134178@nixpkgs.nixlore.dev>
-References: <94849@nixpkgs.nixlore.dev> <94849.rc467134178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] nixos/openldap: switch to slapd.d configuration with structured settings
+Date: Sun, 09 Aug 2020 09:23:19 +0000
+Message-ID: <94610.rc467559386@nixpkgs.nixlore.dev>
+In-Reply-To: <94610.patch.db5bb4e26bb1@nixpkgs.nixlore.dev>
+References: <94610@nixpkgs.nixlore.dev> <94610.patch.db5bb4e26bb1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94849#discussion_r467559313
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94610#discussion_r467559386
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
-> @@ -32,28 +48,28 @@ in stdenv.mkDerivation rec {
+> diff --git a/nixos/modules/services/databases/openldap.nix b/nixos/modules/services/databases/openldap.nix
+> @@ -244,57 +351,156 @@ in
 > [...]
-> -    ./jemalloc-disable-shared.patch
->    ];
-> 
-> +  # Properly exported static targets. Remove at the next version bump.
-> +  postPatch = ''
-> +    pushd ..
-> +    patch -p1 < ${static-utf8proc-patch}
-> +    patch -p1 < ${static-targets-patch}
+> +        { old = "suffix"; new = "children.\"cn={1}${cfg.database}\".attrs.suffix"; }
+> +        { old = "dataDir"; new = "children.\"cn={1}${cfg.database}\".attrs.olcDbDirectory"; }
+> +        { old = "rootdn"; new = "children.\"cn={1}${cfg.database}\".attrs.olcRootDN"; }
+> +        { old = "rootpw"; new = "children.\"cn={1}${cfg.database}\".attrs.olcRootPW"; }
+> +        { old = "rootpwFile";
+> +          new = "children.\"cn={1}${cfg.database}\".attrs.olcRootPW";
+> +          newValue = "{ path = \"${cfg.rootpwFile}\"; }";
+> +          note = "The file should contain only the password (without \"roootpw \" as before)"; }
 
-Had to make one more adjustment, both `pkgsStatic.arrow-cpp` and `python38Packages.pyarrow` worked for my testcases.
+```suggestion
+          note = "The file should contain only the password (without \"rootpw \" as before)"; }
+```
