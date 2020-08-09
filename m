@@ -1,101 +1,49 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] undervolt: expose power limits as Nixopts
-Date: Sun, 09 Aug 2020 15:42:48 +0000
-Message-ID: <95011.patch.eb4e67505fdf@nixpkgs.nixlore.dev>
-In-Reply-To: <95011@nixpkgs.nixlore.dev>
-References: <95011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cherrypy: 18.3.0 -> 18.6.0
+Date: Sun, 09 Aug 2020 15:45:20 +0000
+Message-ID: <94981.c671067521@nixpkgs.nixlore.dev>
+In-Reply-To: <94981@nixpkgs.nixlore.dev>
+References: <94981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95011/commits/eb4e67505fdf9c521106b3ba9c6f300c77adee6c
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94981#issuecomment-671067521
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We no longer escape the flags because the power limit flags want two arguments
-If we escaped them, we'd only get one argument with an escaped space in it.
+Result of `nixpkgs-review pr 94981` [1](https://github.com/Mic92/nixpkgs-review)
 
-Undervolt's flags don't have anything in them that would need to be escaped, so
-that shouldn't break anything
----
- nixos/modules/services/hardware/undervolt.nix | 46 ++++++++++++++++++-
- 1 file changed, 44 insertions(+), 2 deletions(-)
+  1 package failed to build:
+- bareos
 
-diff --git a/nixos/modules/services/hardware/undervolt.nix b/nixos/modules/services/hardware/undervolt.nix
-index 054ffa35050a..9c2f78a755dd 100644
---- a/nixos/modules/services/hardware/undervolt.nix
-+++ b/nixos/modules/services/hardware/undervolt.nix
-@@ -3,7 +3,12 @@
- with lib;
- let
-   cfg = config.services.undervolt;
--  cliArgs = lib.cli.toGNUCommandLineShell {} {
-+
-+  mkPLimit = limit: window:
-+    if (isNull limit && isNull window) then null
-+    else assert asserts.assertMsg (!isNull limit && !isNull window) "Both power limit and window must be set";
-+      "${toString limit} ${toString window}";
-+  cliArgs = lib.cli.toGNUCommandLine {} {
-     inherit (cfg)
-       verbose
-       temp
-@@ -21,6 +26,9 @@ let
- 
-     temp-bat = cfg.tempBat;
-     temp-ac = cfg.tempAc;
-+
-+    power-limit-long = mkPLimit cfg.p1.limit cfg.p1.window;
-+    power-limit-short = mkPLimit cfg.p2.limit cfg.p2.window;
-   };
- in
- {
-@@ -104,6 +112,40 @@ in
-       '';
-     };
- 
-+    p1.limit = mkOption {
-+      type = with types; nullOr int;
-+      default = null;
-+      description = ''
-+        The P1 Power Limit in Watts.
-+        Both limit and window must be set.
-+      '';
-+    };
-+    p1.window = mkOption {
-+      type = with types; nullOr (oneOf [ float int ]);
-+      default = null;
-+      description = ''
-+        The P1 Time Window in seconds.
-+        Both limit and window must be set.
-+      '';
-+    };
-+
-+    p2.limit = mkOption {
-+      type = with types; nullOr int;
-+      default = null;
-+      description = ''
-+        The P2 Power Limit in Watts.
-+        Both limit and window must be set.
-+      '';
-+    };
-+    p2.window = mkOption {
-+      type = with types; nullOr (oneOf [ float int ]);
-+      default = null;
-+      description = ''
-+        The P2 Time Window in seconds.
-+        Both limit and window must be set.
-+      '';
-+    };
-+
-     useTimer = mkOption {
-       type = types.bool;
-       default = false;
-@@ -133,7 +175,7 @@ in
-       serviceConfig = {
-         Type = "oneshot";
-         Restart = "no";
--        ExecStart = "${pkgs.undervolt}/bin/undervolt ${cliArgs}";
-+        ExecStart = "${pkgs.undervolt}/bin/undervolt ${toString cliArgs}";
-       };
-     };
- 
+  15 packages built:
+- ceph (ceph-dev)
+
+- ceph-client
+
+- flexget
+
+- libceph
+
+- mnemosyne
+
+- python37Packages.cherrypy
+
+- python37Packages.pyalgotrade
+
+- python37Packages.ws4py
+
+- python37Packages.zerobin
+
+- python38Packages.cherrypy
+
+- python38Packages.pyalgotrade
+
+- python38Packages.ws4py
+
+- python38Packages.zerobin
+
+- sambaFull (samba4Full)
+
+- tribler
