@@ -1,15 +1,21 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [julia] "nix-shell -p julia" produces an error
-Date: Sun, 09 Aug 2020 07:09:52 +0000
-Message-ID: <94975.c671016629@nixpkgs.nixlore.dev>
-In-Reply-To: <94975@nixpkgs.nixlore.dev>
-References: <94975@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gettext: drop darwin patch
+Date: Sun, 09 Aug 2020 07:20:04 +0000
+Message-ID: <94990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94975#issuecomment-671016629
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94990
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From what I can tell not much effort has been made lately regarding Julia, so I'd say no.
+https://github.com/NixOS/nixpkgs/commit/c0d1f26d42b4cb3f19d30ef48937b00117446e7f#diff-167b61e60b11b6ab6e54b44d1bd35491L17
+
+Looks like the comment about dropping the patch with the next release was inadvertently removed.
+
+cc @FRidh  https://github.com/NixOS/nixpkgs/pull/94679#issuecomment-670711503
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94990
+base-commit: 6a201763b472b53355234477b202dcc6aeedaebc
