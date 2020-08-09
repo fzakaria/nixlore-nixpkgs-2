@@ -1,15 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "lucperkins" <lucperkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python2Packages.cryptography*: pin at 2.9.2
-Date: Sun, 09 Aug 2020 23:19:53 +0000
-Message-ID: <94852.c671113051@nixpkgs.nixlore.dev>
-In-Reply-To: <94852@nixpkgs.nixlore.dev>
-References: <94852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doppler: init at 3.9.1
+Date: Sun, 09 Aug 2020 23:30:20 +0000
+Message-ID: <94828.rc467642239@nixpkgs.nixlore.dev>
+In-Reply-To: <94828.rc467619677@nixpkgs.nixlore.dev>
+References: <94828@nixpkgs.nixlore.dev> <94828.rc467619677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94852#issuecomment-671113051
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94828#discussion_r467642239
+X-GitHub-Login: lucperkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-evaluation for fixed packages https://hydra.nixos.org/eval/1605494
+> diff --git a/pkgs/tools/security/doppler/default.nix b/pkgs/tools/security/doppler/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +
+> +  src = fetchFromGitHub {
+> +    inherit sha256;
+> +
+> +    owner = "dopplerhq";
+> +    repo = "cli";
+> +    rev = version;
+> +  };
+
+I'll make that change to get this through but I would hope that you (and the community) would reconsider this in the longer term.
