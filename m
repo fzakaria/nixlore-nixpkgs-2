@@ -1,38 +1,91 @@
 From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] shattered-pixel-dungeon: 0.8.1a -> 0.8.2
-Date: Sun, 09 Aug 2020 13:22:30 +0000
-Message-ID: <95007.patch.bca1b8ddfb30@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] shattered-pixel-dungeon: add nixos test
+Date: Sun, 09 Aug 2020 13:22:31 +0000
+Message-ID: <95007.patch.82963efdf530@nixpkgs.nixlore.dev>
 In-Reply-To: <95007@nixpkgs.nixlore.dev>
 References: <95007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95007/commits/bca1b8ddfb308f694c9d92f9aee3f21cdb18496e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95007/commits/82963efdf530a5610613237a586a429df925a609
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/shattered-pixel-dungeon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/all-tests.nix                     |  1 +
+ nixos/tests/shattered-pixel-dungeon.nix       | 29 +++++++++++++++++++
+ .../games/shattered-pixel-dungeon/default.nix |  5 ++++
+ 3 files changed, 35 insertions(+)
+ create mode 100644 nixos/tests/shattered-pixel-dungeon.nix
 
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 31dad3be8145..d7e5d70328ce 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -306,6 +306,7 @@ in
+   sanoid = handleTest ./sanoid.nix {};
+   sddm = handleTest ./sddm.nix {};
+   service-runner = handleTest ./service-runner.nix {};
++  shattered-pixel-dungeon = handleTest ./shattered-pixel-dungeon.nix {};
+   shiori = handleTest ./shiori.nix {};
+   signal-desktop = handleTest ./signal-desktop.nix {};
+   simple = handleTest ./simple.nix {};
+diff --git a/nixos/tests/shattered-pixel-dungeon.nix b/nixos/tests/shattered-pixel-dungeon.nix
+new file mode 100644
+index 000000000000..cf6ee8db80b2
+--- /dev/null
++++ b/nixos/tests/shattered-pixel-dungeon.nix
+@@ -0,0 +1,29 @@
++import ./make-test-python.nix ({ pkgs, ... }: {
++  name = "shattered-pixel-dungeon";
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [ fgaz ];
++  };
++
++  machine = { config, pkgs, ... }: {
++    imports = [
++      ./common/x11.nix
++    ];
++
++    services.xserver.enable = true;
++    environment.systemPackages = [ pkgs.shattered-pixel-dungeon ];
++  };
++
++  enableOCR = true;
++
++  testScript =
++    ''
++      machine.wait_for_x()
++      machine.execute("shattered-pixel-dungeon &")
++      machine.wait_for_window(r"Shattered Pixel Dungeon")
++      machine.sleep(5)
++      if "Enter" not in machine.get_screen_text():
++          raise Exception("Program did not start successfully")
++      machine.screenshot("screen")
++    '';
++})
++
 diff --git a/pkgs/games/shattered-pixel-dungeon/default.nix b/pkgs/games/shattered-pixel-dungeon/default.nix
-index 2861c9effd9a..3a87ec38562c 100644
+index 3a87ec38562c..76f6ecfb81ae 100644
 --- a/pkgs/games/shattered-pixel-dungeon/default.nix
 +++ b/pkgs/games/shattered-pixel-dungeon/default.nix
-@@ -9,13 +9,13 @@
+@@ -1,6 +1,7 @@
+ { stdenv
+ , makeWrapper
+ , fetchFromGitHub
++, nixosTests
+ , gradle_5
+ , perl
+ , jre
+@@ -66,6 +67,10 @@ in stdenv.mkDerivation rec {
+       --add-flags "-jar $out/share/shattered-pixel-dungeon.jar"
+   '';
  
- let
-   pname = "shattered-pixel-dungeon";
--  version = "0.8.1a";
-+  version = "0.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "00-Evan";
-     repo = "shattered-pixel-dungeon";
-     rev = "v${version}";
--    sha256 = "0cfrcjvnn2j4p7zbz252qbn2jacgwhzaja8lqvif0x1vszyl41v7";
-+    sha256 = "1ra697237vnpx8nsy7dzk958vlyf6jpx1k5dpbr8ybg6vgc3kqx3";
-   };
- 
-   postPatch = ''
++  passthru.tests = {
++    shattered-pixel-dungeon-starts = nixosTests.shattered-pixel-dungeon;
++  };
++
+   meta = with stdenv.lib; {
+     homepage = "https://shatteredpixel.com/";
+     downloadPage = "https://github.com/00-Evan/shattered-pixel-dungeon/releases";
