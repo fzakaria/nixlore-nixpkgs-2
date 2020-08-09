@@ -1,32 +1,44 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openrgb: 0.2 -> 0.3
-Date: Sun, 09 Aug 2020 01:11:33 +0000
-Message-ID: <94979@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openrgb: 0.2 -> 0.3
+Date: Sun, 09 Aug 2020 01:11:34 +0000
+Message-ID: <94979.patch.23c9c95ad5ed@nixpkgs.nixlore.dev>
+In-Reply-To: <94979@nixpkgs.nixlore.dev>
+References: <94979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94979/commits/23c9c95ad5edf066eede7a59fabd5f31565e8aa0
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-noticed it was out of date
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94979
-base-commit: bba261c785a0aa49dedf6143b4b2e43b5690103f
+ pkgs/applications/misc/openrgb/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/openrgb/default.nix b/pkgs/applications/misc/openrgb/default.nix
+index 77f6513b0ca2..89a16568281a 100644
+--- a/pkgs/applications/misc/openrgb/default.nix
++++ b/pkgs/applications/misc/openrgb/default.nix
+@@ -1,17 +1,17 @@
+-{ mkDerivation, lib, fetchFromGitHub, qmake, libusb1, hidapi }:
++{ mkDerivation, lib, fetchFromGitHub, qmake, libusb1, hidapi, pkg-config }:
+ 
+ mkDerivation rec {
+   pname = "openrgb";
+-  version = "0.2";
++  version = "0.3";
+ 
+   src = fetchFromGitHub {
+     owner = "CalcProgrammer1";
+     repo = "OpenRGB";
+     rev = "release_${version}";
+-    sha256 = "0b1mkp4ca4gdzk020kp6dkd3i9a13h4ikrn3417zscsvv5y9kv0s";
++    sha256 = "1931aisdahjr99d4qqk824ib4x19mvhqgqmkm3j6fc5zd2hnw87m";
+   };
+ 
+-  nativeBuildInputs = [ qmake ];
++  nativeBuildInputs = [ qmake pkg-config ];
+   buildInputs = [ libusb1 hidapi ];
+ 
+   installPhase = ''
