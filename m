@@ -1,16 +1,27 @@
-From: "afreakk" <afreakk@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grobi: 0.5.1 -> 0.6.0
-Date: Sun, 09 Aug 2020 19:57:27 +0000
-Message-ID: <94940.c671094278@nixpkgs.nixlore.dev>
-In-Reply-To: <94940@nixpkgs.nixlore.dev>
-References: <94940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amd-libflame: init at 2.2
+Date: Sun, 09 Aug 2020 20:17:50 +0000
+Message-ID: <94991.rc467624413@nixpkgs.nixlore.dev>
+In-Reply-To: <94991.rc467596625@nixpkgs.nixlore.dev>
+References: <94991@nixpkgs.nixlore.dev> <94991.rc467596625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94940#issuecomment-671094278
-X-GitHub-Login: afreakk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94991#discussion_r467624413
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice :+1: didnt know about that one.
-Converted it now.
+> diff --git a/pkgs/development/libraries/science/math/amd-libflame/default.nix b/pkgs/development/libraries/science/math/amd-libflame/default.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +    # Avoid overloading maximum number of arguments.
+> +    "--enable-max-arg-list-hack"
+> +
+> +    # libflame by default leaves BLAS symbols unresolved and leaves it
+> +    # up to the application to explicitly link to a BLAS. This is
+> +    # problematic for us, since then the BLAS library becomes an
+> +    # implicit dependency. Moreover, since the point of the AMD forks
+> +    # is to optimized for recent AMD CPUs, link against AMD BLIS.
+
+Will try to do that tomorrow!
