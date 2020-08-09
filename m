@@ -1,62 +1,15 @@
-From: "Elliott Villars" <elliottvillars@gmail.com>
+From: "elliottvillars" <elliottvillars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] pythonPackages.hdlparse: init at 1.0.4
-Date: Sun, 09 Aug 2020 21:41:02 +0000
-Message-ID: <95020.patch.41f932576862@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] Merge remote-tracking branch 'upstream/master'
+Date: Sun, 09 Aug 2020 21:41:03 +0000
+Message-ID: <95020.patch.25fd8bb375a4@nixpkgs.nixlore.dev>
 In-Reply-To: <95020@nixpkgs.nixlore.dev>
 References: <95020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95020/commits/41f932576862fc3c4dcfb6c0b80cc15dbd34d010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95020/commits/25fd8bb375a404c083bd1e631ed1a066096a5ec6
 X-GitHub-Login: elliottvillars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Elliott Villars <elliottvillars@gmail.com>
----
- .../python-modules/hdlparse/default.nix       | 22 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/python-modules/hdlparse/default.nix
-
-diff --git a/pkgs/development/python-modules/hdlparse/default.nix b/pkgs/development/python-modules/hdlparse/default.nix
-new file mode 100644
-index 000000000000..4257f9b2e9a2
---- /dev/null
-+++ b/pkgs/development/python-modules/hdlparse/default.nix
-@@ -0,0 +1,22 @@
-+{ lib, buildPythonPackage, fetchPypi }:
-+
-+buildPythonPackage rec {
-+  pname = "hdlparse";
-+  version = "1.0.4";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "fb6230ed1e7a04a8f82f8d3fb59791d0751ae35e5b8e58dbbf2cbcf100d0d0f2";
-+  };
-+
-+  #This module does not contain any tests.
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    homepage = "https://kevinpt.github.io/hdlparse/";
-+    description = "Rudimentary parser for VHDL and Verilog";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ elliottvillars ];
-+  };
-+}
-+
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ab337750184f..aec29224981c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -858,6 +858,8 @@ in {
- 
-   hdmedians = callPackage ../development/python-modules/hdmedians { };
- 
-+  hdlparse = callPackage ../development/python-modules/hdlparse { };
-+
-   hiyapyco = callPackage ../development/python-modules/hiyapyco { };
- 
-   hocr-tools = callPackage ../development/python-modules/hocr-tools { };
+[nixlore: commit 25fd8bb375a404c083bd1e631ed1a066096a5ec6 is a merge and has no patch of its own.]
