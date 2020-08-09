@@ -1,34 +1,39 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib: add mkEnabledOption
-Date: Sun, 09 Aug 2020 02:04:00 +0000
-Message-ID: <94983@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib: add mkEnabledOption
+Date: Sun, 09 Aug 2020 02:04:01 +0000
+Message-ID: <94983.patch.18b83c97cf06@nixpkgs.nixlore.dev>
+In-Reply-To: <94983@nixpkgs.nixlore.dev>
+References: <94983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94983/commits/18b83c97cf06cffa18cc531c196c9229f6ac0c94
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Some `enable*` options are better with a `true` default, but there is only a `mkEnableOption` in the lib.
-Eg. `openFirewall` in https://github.com/NixOS/nixpkgs/pull/94917
-
-###### Things done
-- [X] Add a `mkEnabledOption` in `lib/options.nix`.
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/94983
-base-commit: 940195c0e7bebb0d0a08f979af8b82c5c4ba96aa
+ lib/options.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/lib/options.nix b/lib/options.nix
+index 38f4f1329f21..ba3ead655c61 100644
+--- a/lib/options.nix
++++ b/lib/options.nix
+@@ -69,6 +69,16 @@ rec {
+     type = lib.types.bool;
+   };
+ 
++  /* Like mkEnableOption but defaulting to true. */
++  mkEnabledOption =
++    # Name for the created option
++    name: mkOption {
++    default = true;
++    example = false;
++    description = "Whether to enable ${name}.";
++    type = lib.types.bool;
++  };
++
+   /* This option accepts anything, but it does not produce any result.
+ 
+      This is useful for sharing a module across different module sets
