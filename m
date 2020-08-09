@@ -1,25 +1,33 @@
-From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] nixos/openldap: switch to slapd.d configuration with structured settings
-Date: Sun, 09 Aug 2020 10:33:10 +0000
-Message-ID: <94610.r463862305@nixpkgs.nixlore.dev>
-In-Reply-To: <94610@nixpkgs.nixlore.dev>
-References: <94610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Libguestfs dependencies
+Date: Sun, 09 Aug 2020 10:36:55 +0000
+Message-ID: <94997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94610#pullrequestreview-463862305
-X-GitHub-Login: kwohlfahrt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94997
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review, I've committed the suggestions.
+###### Motivation for this change
 
-I'm a bit confused about the `grahamcofborg-eval` failure (`This PR does not cleanly list package outputs after merging.`), with the error message:
+Remove unused dependencies, add dependencies which can be useful (./configure script looks for them to enable additional functionalities and other distros already have them).
 
-```
-nix-env failed:
-warning: ignoring the user-specified setting 'restrict-eval', because it is a restricted setting and you are not a trusted user
-error: stack overflow (possible infinite recursion)
-```
+###### Things done
 
-I'm not sure what in this change triggers this, or what I can do to resolve it so advice is appreciated.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94997
+base-commit: fcf1df1ceba9700a3dcad6501ec84678f61bf824
