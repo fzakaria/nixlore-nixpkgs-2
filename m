@@ -1,15 +1,33 @@
-From: "bennofs" <bennofs@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librespot: 0.1.1 -> 0.1.3
-Date: Sun, 09 Aug 2020 14:41:26 +0000
-Message-ID: <94159.c671060215@nixpkgs.nixlore.dev>
-In-Reply-To: <94159@nixpkgs.nixlore.dev>
-References: <94159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sshd: change authorizedKeysFiles
+Date: Sun, 09 Aug 2020 14:49:13 +0000
+Message-ID: <94434.c671061054@nixpkgs.nixlore.dev>
+In-Reply-To: <94434@nixpkgs.nixlore.dev>
+References: <94434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94159#issuecomment-671060215
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94434#issuecomment-671061054
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks ok, let's wait for ofborg to complete.
+Worked with this variant:
+`default/services/sshd.nix`
+```
+{ lib, ... }:
+{
+  services.openssh = with lib; {
+...
+    authorizedKeysFiles = mkForce [
+      "/etc/ssh/authorized_keys.d/%u"
+    ];
+...
+```
+
+`servers/vm-test/services/sshd.nix`
+```
+    services.openssh = with lib; mkForce {
+      authorizedKeysFiles = [ /var/lib/gitea/.ssh/authorized_keys" ];
+    };
+```
