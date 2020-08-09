@@ -1,15 +1,37 @@
-From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] xfce.xfce4-vala-panel-appmenu-plugin: 0.7.3.0 -> 0.7.3.2
-Date: Sun, 09 Aug 2020 08:34:40 +0000
-Message-ID: <94903.c671024329@nixpkgs.nixlore.dev>
-In-Reply-To: <94903@nixpkgs.nixlore.dev>
-References: <94903@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] blackmagic: unstable-2020-02-20 -> unstable-2020-08-05
+Date: Sun, 09 Aug 2020 08:48:53 +0000
+Message-ID: <94994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94903#issuecomment-671024329
-X-GitHub-Login: jD91mZM2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94994
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm sorry, I don't know. But it seems like they're talking about cmake-vala when searching around, maybe that needs to be included in the build somehow? [their gitlab-ci.yml](https://github.com/rilian-la-te/vala-panel-appmenu/blob/ca3dfe4d46d2e58cbc5b0be35875c5e337f2e6c3/.gitlab-ci.yml#L18-L25)
+###### Motivation for this change
+
+Noticed that the build fails.
+
+- Fixes build.
+- `libftdi`, `pc-hosted`, and `pc-stlinkv2` platforms are replaced by
+  `hosted`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/94994
+base-commit: debf9a3f0bda5477b8765b7c78e0e8393d7fb416
