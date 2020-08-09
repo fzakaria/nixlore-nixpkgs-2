@@ -1,19 +1,48 @@
-From: "LouisDK1" <LouisDK1@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] xfce.xfce4-vala-panel-appmenu-plugin: 0.7.3.0 -> 0.7.3.2
-Date: Sun, 09 Aug 2020 11:51:46 +0000
-Message-ID: <94903.c671042459@nixpkgs.nixlore.dev>
-In-Reply-To: <94903@nixpkgs.nixlore.dev>
-References: <94903@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] evolution-data-server: 3.36.4 -> 3.36.5
+Date: Sun, 09 Aug 2020 11:57:24 +0000
+Message-ID: <95001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94903#issuecomment-671042459
-X-GitHub-Login: LouisDK1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95001
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm sorry, I don't know. But it seems like they're talking about cmake-vala when searching around, maybe that needs to be 
-@jD91mZM2 
-included in the build somehow? [their gitlab-ci.yml](https://github.com/rilian-la-te/vala-panel-appmenu/blob/ca3dfe4d46d2e58cbc5b0be35875c5e337f2e6c3/.gitlab-ci.yml#L18-L25)
+###### Motivation for this change
 
-It sounds like I should make a separate package called cmake-vala. Will look into that.
+Version bump for evolution-data-server.
+Changelog:
+```
+Evolution-Data-Server 3.36.5 2020-08-07
+---------------------------------------
+
+Bug Fixes:
+	I#236 - Uses LC_ADDRESS unconditionally in libphonenumber code (Milan Crha)
+	I#240 - IMAPx: Disable move to real junk/trash in server-side virtual folders (Milan Crha)
+
+Miscellaneous:
+	Fix a memory leak in ebmb_gather_photos_local_filenames() (Milan Crha)
+	ESoupSession: Provided SoupAuth might not be always used by libsoup (Milan Crha)
+
+```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+CC: @jtojnar @worldofpeace
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95001
+base-commit: e0e107b8184ebe97a2c69ecf1198e50f2a337eee
