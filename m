@@ -1,15 +1,15 @@
-From: "TethysSvensson" <TethysSvensson@users.noreply.github.com>
+From: "McDutchie" <McDutchie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] busybox: Pull in upstream patch for CVE-2018-1000500
-Date: Sun, 09 Aug 2020 13:13:06 +0000
-Message-ID: <95006.c671050673@nixpkgs.nixlore.dev>
-In-Reply-To: <95006@nixpkgs.nixlore.dev>
-References: <95006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: Fix _CS_PATH to include default profile
+Date: Sun, 09 Aug 2020 13:13:44 +0000
+Message-ID: <94937.c671050729@nixpkgs.nixlore.dev>
+In-Reply-To: <94937@nixpkgs.nixlore.dev>
+References: <94937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95006#issuecomment-671050673
-X-GitHub-Login: TethysSvensson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94937#issuecomment-671050729
+X-GitHub-Login: McDutchie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 I am not sure which branch to target, since I am assuming that we want to backport this to 20.03
+Could someone rerun the `ofborg` check? Not sure what it does, but the results indicate it timed out before running anything, so that's not a problem with the PR.
