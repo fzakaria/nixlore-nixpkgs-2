@@ -1,26 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "fusion809" <fusion809@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ledger-live-desktop: 2.8.0 -> 2.9.0
-Date: Sun, 09 Aug 2020 18:33:38 +0000
-Message-ID: <94944.r463894324@nixpkgs.nixlore.dev>
-In-Reply-To: <94944@nixpkgs.nixlore.dev>
-References: <94944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marvin: 20.15.0 -> 20.16.0
+Date: Sun, 09 Aug 2020 18:35:09 +0000
+Message-ID: <94779.r463894407@nixpkgs.nixlore.dev>
+In-Reply-To: <94779@nixpkgs.nixlore.dev>
+References: <94779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94944#pullrequestreview-463894324
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94779#pullrequestreview-463894407
+X-GitHub-Login: fusion809
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-diff LGTM
-gui launches fine
+Works for me at least.
 
-```
-https://github.com/NixOS/nixpkgs/pull/94944
-1 package built:
-ledger-live-desktop
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Reviewed-by: fusion809 <fusion809@users.noreply.github.com>
