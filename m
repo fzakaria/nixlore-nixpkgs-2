@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] itk4: 4.13.2 -> 4.13.3
-Date: Sun, 09 Aug 2020 17:40:12 +0000
-Message-ID: <94631.c671080515@nixpkgs.nixlore.dev>
-In-Reply-To: <94631@nixpkgs.nixlore.dev>
-References: <94631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python2Packages.cryptography*: pin at 2.9.2
+Date: Sun, 09 Aug 2020 18:07:39 +0000
+Message-ID: <94852.c671083417@nixpkgs.nixlore.dev>
+In-Reply-To: <94852@nixpkgs.nixlore.dev>
+References: <94852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94631#issuecomment-671080515
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94852#issuecomment-671083417
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Although the "proper" thing would be to go to each individual package that's failing, and filter the warnings as upstream prescribes, but this is more time and effort that I would rather not spend on python2.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/253
+Since python2 is in a "deprecated" state, I think having a deprecated package is alright for now, until python2 is removed completely (when it eventually becomes a severe security threat, or unreasonable  maintenance burden)
