@@ -1,15 +1,21 @@
-From: "gvolpe" <gvolpe@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dconf2nix: init at 0.5.0
-Date: Sun, 09 Aug 2020 13:41:40 +0000
-Message-ID: <94891.c671053550@nixpkgs.nixlore.dev>
-In-Reply-To: <94891@nixpkgs.nixlore.dev>
-References: <94891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rclone: 1.52.2 -> 1.52.3
+Date: Sun, 09 Aug 2020 13:44:32 +0000
+Message-ID: <94972.r463875500@nixpkgs.nixlore.dev>
+In-Reply-To: <94972@nixpkgs.nixlore.dev>
+References: <94972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94891#issuecomment-671053550
-X-GitHub-Login: gvolpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94972#pullrequestreview-463875500
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cdepillabout what command do you run to build `dconf2nix`? I made the changes you suggested but I'm still not able to build it by running `nix-build -A dconf2nix` or `sudo nix-build -A dconf2nix.passthru.tests --option sandbox relaxed`.
+Approved.
+
+Built & tested.
+
+All good for me.
+
+Reviewed-by: lsix <lsix@users.noreply.github.com>
