@@ -1,44 +1,41 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: =?utf-8?q?Daniel_=C8=98erb=C4=83nescu?= <daniel@serbanescu.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] accerciser: 3.36.2 -> 3.36.3
-Date: Sun, 09 Aug 2020 12:19:40 +0000
-Message-ID: <95003@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] accerciser: 3.36.2 -> 3.36.3
+Date: Sun, 09 Aug 2020 12:19:41 +0000
+Message-ID: <95003.patch.3b0c495fc91e@nixpkgs.nixlore.dev>
+In-Reply-To: <95003@nixpkgs.nixlore.dev>
+References: <95003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95003/commits/3b0c495fc91efd040d04aa8448f1e99d7d7cf8d4
 X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version bump.
-
-Changelog:
-```
-==============
-version 3.36.3
-==============
-
-Updated Translations
-====================
-- Ukrainian
-```
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-CC @jtojnar @worldofpeace
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95003
-base-commit: e0e107b8184ebe97a2c69ecf1198e50f2a337eee
+ pkgs/desktops/gnome-3/apps/accerciser/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/desktops/gnome-3/apps/accerciser/default.nix b/pkgs/desktops/gnome-3/apps/accerciser/default.nix
+index c3bb4c3629b5..c0ca54d6fec8 100644
+--- a/pkgs/desktops/gnome-3/apps/accerciser/default.nix
++++ b/pkgs/desktops/gnome-3/apps/accerciser/default.nix
+@@ -16,14 +16,14 @@
+ }:
+ 
+  python3.pkgs.buildPythonApplication rec {
+-  name = "accerciser-${version}";
+-  version = "3.36.2";
++  pname = "accerciser";
++  version = "3.36.3";
+ 
+   format = "other";
+ 
+   src = fetchurl {
+-    url = "mirror://gnome/sources/accerciser/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "1n6glngvybg5im9diq6v5wv1in699nmm34v9yvlbjnsb1k2hb4hg";
++    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
++    sha256 = "0zfhmpaqqwm89k8p4apq4la191icjvqh0097p5aig3yhy87fahp9";
+   };
+ 
+   nativeBuildInputs = [
