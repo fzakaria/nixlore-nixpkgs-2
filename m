@@ -1,22 +1,15 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] corerad: 0.2.7 -> 0.2.8
-Date: Sun, 09 Aug 2020 23:15:48 +0000
-Message-ID: <94953.r463911395@nixpkgs.nixlore.dev>
-In-Reply-To: <94953@nixpkgs.nixlore.dev>
-References: <94953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python2Packages.cryptography*: pin at 2.9.2
+Date: Sun, 09 Aug 2020 23:19:53 +0000
+Message-ID: <94852.c671113051@nixpkgs.nixlore.dev>
+In-Reply-To: <94852@nixpkgs.nixlore.dev>
+References: <94852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94953#pullrequestreview-463911395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94852#issuecomment-671113051
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 94953 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-- corerad
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+evaluation for fixed packages https://hydra.nixos.org/eval/1605494
