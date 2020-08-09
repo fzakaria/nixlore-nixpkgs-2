@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: add mkEnabledOption
-Date: Sun, 09 Aug 2020 09:14:21 +0000
-Message-ID: <94983.c671028031@nixpkgs.nixlore.dev>
-In-Reply-To: <94983@nixpkgs.nixlore.dev>
-References: <94983@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 91: busybox-1.31.1: 1 advisory [8.1]
+Date: Sun, 09 Aug 2020 09:14:28 +0000
+Message-ID: <94722.c671028039@nixpkgs.nixlore.dev>
+In-Reply-To: <94722@nixpkgs.nixlore.dev>
+References: <94722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94983#issuecomment-671028031
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94722#issuecomment-671028039
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think that the description "whether to enable `x`" is fairly unintuitive for a "disable-option". If we actually want to add a "disable"-option, the options should be named accordingly (`disable = mkDisableOption ...`) btw.
+Is this the complete fix? https://git.busybox.net/busybox/commit/?id=45fa3f18adf57ef9d743038743d9c90573aeeb91 I don't see how they enable TLS validation there.
