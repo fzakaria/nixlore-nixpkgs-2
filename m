@@ -1,15 +1,33 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 91: evolution-data-server-3.36.4: 1 advisory [7.5]
-Date: Sun, 09 Aug 2020 11:37:32 +0000
-Message-ID: <94741.c671041111@nixpkgs.nixlore.dev>
-In-Reply-To: <94741@nixpkgs.nixlore.dev>
-References: <94741@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.tls:_0.12.3_=E2=86=92_0.12.4?=
+Date: Sun, 09 Aug 2020 11:49:52 +0000
+Message-ID: <95000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94741#issuecomment-671041111
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95000
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The description mentions e.d.s versions up to 3.35.91 and indeed was fixed at that point release: https://download.gnome.org/sources/evolution-data-server/3.35/evolution-data-server-3.35.91.news
+###### Motivation for this change
+
+Minor release
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95000
+base-commit: e0e107b8184ebe97a2c69ecf1198e50f2a337eee
