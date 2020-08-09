@@ -1,39 +1,27 @@
-From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib: add mkEnabledOption
-Date: Sun, 09 Aug 2020 02:04:01 +0000
-Message-ID: <94983.patch.18b83c97cf06@nixpkgs.nixlore.dev>
-In-Reply-To: <94983@nixpkgs.nixlore.dev>
-References: <94983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/biboumi: init
+Date: Sun, 09 Aug 2020 02:06:54 +0000
+Message-ID: <94917.rc467525167@nixpkgs.nixlore.dev>
+In-Reply-To: <94917.rc467459327@nixpkgs.nixlore.dev>
+References: <94917@nixpkgs.nixlore.dev> <94917.rc467459327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94983/commits/18b83c97cf06cffa18cc531c196c9229f6ac0c94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94917#discussion_r467525167
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/options.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+> diff --git a/nixos/modules/services/networking/biboumi.nix b/nixos/modules/services/networking/biboumi.nix
+> @@ -0,0 +1,169 @@
+> [...]
+> +  settingsFile = pkgs.writeText "biboumi.cfg" (
+> +    generators.toKeyValue {
+> +      mkKeyValue = k: v:
+> +        if v == null then ""
+> +        else generators.mkKeyValueDefault {} "=" k v;
+> +    } cfg.settings);
+> +  need_CAP_NET_BIND_SERVICE = cfg.settings.identd_port != 0 && cfg.settings.identd_port < 1024;
+> +  mkDisableOption = name: mkEnableOption name // { default = true; example = false; };
 
-diff --git a/lib/options.nix b/lib/options.nix
-index 38f4f1329f21..ba3ead655c61 100644
---- a/lib/options.nix
-+++ b/lib/options.nix
-@@ -69,6 +69,16 @@ rec {
-     type = lib.types.bool;
-   };
- 
-+  /* Like mkEnableOption but defaulting to true. */
-+  mkEnabledOption =
-+    # Name for the created option
-+    name: mkOption {
-+    default = true;
-+    example = false;
-+    description = "Whether to enable ${name}.";
-+    type = lib.types.bool;
-+  };
-+
-   /* This option accepts anything, but it does not produce any result.
- 
-      This is useful for sharing a module across different module sets
+Done here: https://github.com/NixOS/nixpkgs/pull/94983
