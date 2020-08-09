@@ -1,70 +1,34 @@
-From: "Elliott Villars" <elliottvillars@gmail.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] symbolator: init at 1.0.2
-Date: Sun, 09 Aug 2020 21:41:04 +0000
-Message-ID: <95020.patch.147b293c3e90@nixpkgs.nixlore.dev>
-In-Reply-To: <95020@nixpkgs.nixlore.dev>
-References: <95020@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] salt: 3001 -> 3001.1
+Date: Sun, 09 Aug 2020 21:42:00 +0000
+Message-ID: <95021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95020/commits/147b293c3e909288c92af1a2d9d9ef37c8e71dd2
-X-GitHub-Login: elliottvillars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95021
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Elliott Villars <elliottvillars@gmail.com>
----
- pkgs/tools/misc/symbolator/default.nix | 30 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/tools/misc/symbolator/default.nix
+###### Motivation for this change
+Salt 3001.1 was released, finally compatible with a newer msgpack version: https://docs.saltstack.com/en/latest/topics/releases/3001.1.html
 
-diff --git a/pkgs/tools/misc/symbolator/default.nix b/pkgs/tools/misc/symbolator/default.nix
-new file mode 100644
-index 000000000000..bb350a665e89
---- /dev/null
-+++ b/pkgs/tools/misc/symbolator/default.nix
-@@ -0,0 +1,30 @@
-+{ lib, python27Packages }:
-+
-+python27Packages.buildPythonApplication rec {
-+  pname = "symbolator";
-+  version = "1.0.2";
-+
-+  src = python27Packages.fetchPypi {
-+    inherit pname version;
-+    sha256 = "cb25c11443536bdd9a998ed2245e143c406591b96ed236d2f2c43941f566752a";
-+  };
-+
-+  #This module does not contain any tests.
-+  doCheck = false;
-+
-+  buildInputs = with python27Packages; [ setuptools ];
-+
-+  propagatedBuildInputs = with python27Packages; [
-+    pygtk
-+    sphinx
-+    pycairo
-+    hdlparse
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://kevinpt.github.io/symbolator/";
-+    description = "A component diagramming tool for VHDL and Verilog";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ elliottvillars ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bdffee7a7564..c9d287ff5ade 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25428,6 +25428,8 @@ in
- 
-   symmetrica = callPackage ../applications/science/math/symmetrica {};
- 
-+  symbolator = callPackage ../tools/misc/symbolator { };
-+
-   sympow = callPackage ../development/libraries/science/math/sympow { };
- 
-   ipopt = callPackage ../development/libraries/science/math/ipopt { };
+###### Things done
+
+Checked that `salt hostname test.ping` works.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95021
+base-commit: 593ec809b9f616f2f0dddc2765a96993c0cb8f0f
