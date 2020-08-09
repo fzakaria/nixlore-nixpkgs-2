@@ -1,15 +1,17 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "guillaumecherel" <guillaumecherel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ROOT from nixos-unstable fails to build on aarch64-linux (Nix-on-Droid)
-Date: Sun, 09 Aug 2020 12:00:29 +0000
-Message-ID: <94993.c671043378@nixpkgs.nixlore.dev>
-In-Reply-To: <94993@nixpkgs.nixlore.dev>
-References: <94993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mblaze: fix mcom to use file utility.
+Date: Sun, 09 Aug 2020 12:01:08 +0000
+Message-ID: <94881.c671043431@nixpkgs.nixlore.dev>
+In-Reply-To: <94881@nixpkgs.nixlore.dev>
+References: <94881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94993#issuecomment-671043378
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94881#issuecomment-671043431
+X-GitHub-Login: guillaumecherel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you sure it's not https://github.com/t184256/nix-on-droid you should be sending this to?
+Alright, I think my email is fixed now. I also did the formatting, and wrapped all the executables.
+
+I also squashed my commits into a single one locally, but now my local branch has diverged from my github branch and I can't push anymore. Should I create a new branch an redo the pull request?
