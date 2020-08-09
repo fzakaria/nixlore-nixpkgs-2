@@ -1,23 +1,23 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cherrypy: 18.3.0 -> 18.6.0
-Date: Sun, 09 Aug 2020 16:47:00 +0000
-Message-ID: <94981.c671074665@nixpkgs.nixlore.dev>
-In-Reply-To: <94981@nixpkgs.nixlore.dev>
-References: <94981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/jupyterhub: init service
+Date: Sun, 09 Aug 2020 16:54:08 +0000
+Message-ID: <94783.r463888403@nixpkgs.nixlore.dev>
+In-Reply-To: <94783@nixpkgs.nixlore.dev>
+References: <94783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94981#issuecomment-671074665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94783#pullrequestreview-463888403
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`bareos` is failing on master
-```
-https://github.com/NixOS/nixpkgs/pull/94981
-1 package failed to build:
-bareos
+Approved.
 
-15 packages built:
-ceph ceph-client flexget libceph mnemosyne python37Packages.cherrypy python37Packages.pyalgotrade python37Packages.ws4py python37Packages.zerobin python38Packages.cherrypy python38Packages.pyalgotrade python38Packages.ws4py python38Packages.zerobin sambaFull tribler
-```
+diff LGTM
+
+I didn't do any testing though.
+
+cc @Infinisil for module best practices
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
