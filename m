@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 91: busybox-1.31.1: 1 advisory [8.1]
-Date: Sun, 09 Aug 2020 09:14:28 +0000
-Message-ID: <94722.c671028039@nixpkgs.nixlore.dev>
-In-Reply-To: <94722@nixpkgs.nixlore.dev>
-References: <94722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arrow-cpp: 0.17.1 -> 1.0.0
+Date: Sun, 09 Aug 2020 09:22:16 +0000
+Message-ID: <94849.rc467559313@nixpkgs.nixlore.dev>
+In-Reply-To: <94849.rc467134178@nixpkgs.nixlore.dev>
+References: <94849@nixpkgs.nixlore.dev> <94849.rc467134178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94722#issuecomment-671028039
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94849#discussion_r467559313
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this the complete fix? https://git.busybox.net/busybox/commit/?id=45fa3f18adf57ef9d743038743d9c90573aeeb91 I don't see how they enable TLS validation there.
+> diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
+> @@ -32,28 +48,28 @@ in stdenv.mkDerivation rec {
+> [...]
+> -    ./jemalloc-disable-shared.patch
+>    ];
+> 
+> +  # Properly exported static targets. Remove at the next version bump.
+> +  postPatch = ''
+> +    pushd ..
+> +    patch -p1 < ${static-utf8proc-patch}
+> +    patch -p1 < ${static-targets-patch}
+
+Had to make one more adjustment, both `pkgsStatic.arrow-cpp` and `python38Packages.pyarrow` worked for my testcases.
