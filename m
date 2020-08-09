@@ -1,135 +1,105 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildRustCrate: editorconfig fixes
-Date: Sun, 09 Aug 2020 07:53:20 +0000
-Message-ID: <94992.patch.1439eaf07b6b@nixpkgs.nixlore.dev>
-In-Reply-To: <94992@nixpkgs.nixlore.dev>
-References: <94992@nixpkgs.nixlore.dev>
+Subject: ROOT from nixos-unstable fails to build on aarch64-linux (Nix-on-Droid)
+Date: Sun, 09 Aug 2020 08:02:14 +0000
+Message-ID: <94993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94992/commits/1439eaf07b6b8b146a5a323240db6875d71ab829
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94993
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../rust/build-rust-crate/build-crate.nix          |  2 +-
- .../rust/build-rust-crate/configure-crate.nix      |  4 ++--
- pkgs/build-support/rust/build-rust-crate/lib.sh    |  6 +++---
- pkgs/build-support/rust/build-rust-crate/log.nix   | 14 +++++++-------
- 4 files changed, 13 insertions(+), 13 deletions(-)
+**Issue description**
+ROOT (CERN ROOT) installation on nix-on-droid failed after Android update and reinstallanion of nix-on-droid-app. Not sure if ROOT is also updated recently.
 
-diff --git a/pkgs/build-support/rust/build-rust-crate/build-crate.nix b/pkgs/build-support/rust/build-rust-crate/build-crate.nix
-index f82effdbca7c..142109cef49f 100644
---- a/pkgs/build-support/rust/build-rust-crate/build-crate.nix
-+++ b/pkgs/build-support/rust/build-rust-crate/build-crate.nix
-@@ -38,7 +38,7 @@
-     build_bin = if buildTests then "build_bin_test" else "build_bin";
-   in ''
-     runHook preBuild
-- 
-+
-     # configure & source common build functions
-     LIB_RUSTC_OPTS="${libRustcOpts}"
-     BIN_RUSTC_OPTS="${binRustcOpts}"
-diff --git a/pkgs/build-support/rust/build-rust-crate/configure-crate.nix b/pkgs/build-support/rust/build-rust-crate/configure-crate.nix
-index 8e2f5f7f35e0..a95b356646e1 100644
---- a/pkgs/build-support/rust/build-rust-crate/configure-crate.nix
-+++ b/pkgs/build-support/rust/build-rust-crate/configure-crate.nix
-@@ -43,7 +43,7 @@ in ''
-   noisily cd "${workspace_member}"
- ''}
-   ${lib.optionalString (workspace_member == null) ''
--  echo_colored "Searching for matching Cargo.toml (${crateName})" 
-+  echo_colored "Searching for matching Cargo.toml (${crateName})"
-   local cargo_toml_dir=$(matching_cargo_toml_dir "${crateName}")
-   if [ -z "$cargo_toml_dir" ]; then
-     echo_error "ERROR configuring ${crateName}: No matching Cargo.toml in $(pwd) found." >&2
-@@ -53,7 +53,7 @@ in ''
- ''}
- 
-   runHook preConfigure
-- 
-+
-   symlink_dependency() {
-     # $1 is the nix-store path of a dependency
-     # $2 is the target path
-diff --git a/pkgs/build-support/rust/build-rust-crate/lib.sh b/pkgs/build-support/rust/build-rust-crate/lib.sh
-index 3bf1992cecd8..d4927b025aa8 100644
---- a/pkgs/build-support/rust/build-rust-crate/lib.sh
-+++ b/pkgs/build-support/rust/build-rust-crate/lib.sh
-@@ -153,8 +153,8 @@ matching_cargo_toml_path() {
-   # is referenced there.
-   cargo metadata --no-deps --format-version 1 \
-     --manifest-path "$manifest_path" \
--    | jq -r '.packages[] 
--            | select( .name == "'$expected_crate_name'") 
-+    | jq -r '.packages[]
-+            | select( .name == "'$expected_crate_name'")
-             | .manifest_path'
- }
- 
-@@ -171,4 +171,4 @@ matching_cargo_toml_dir() {
-       break
-     fi
-   done
--}
-\ No newline at end of file
-+}
-diff --git a/pkgs/build-support/rust/build-rust-crate/log.nix b/pkgs/build-support/rust/build-rust-crate/log.nix
-index a7e2cb4f4639..9054815f4a1b 100644
---- a/pkgs/build-support/rust/build-rust-crate/log.nix
-+++ b/pkgs/build-support/rust/build-rust-crate/log.nix
-@@ -1,23 +1,23 @@
- { lib }:
- 
- let echo_colored_body = start_escape:
--      # Body of a function that behaves like "echo" but 
-+      # Body of a function that behaves like "echo" but
-       # has the output colored by the given start_escape
-       # sequence. E.g.
-       #
-       # * echo_x "Building ..."
-       # * echo_x -n "Running "
-       #
--      # This is more complicated than apparent at first sight 
-+      # This is more complicated than apparent at first sight
-       # because:
-       #   * The color markers and the text must be print
-       #     in the same echo statement. Otherise, other
--      #     intermingled text from concurrent builds will 
-+      #     intermingled text from concurrent builds will
-       #     be colored as well.
-       #   * We need to preserve the trailing newline of the
-       #     echo if and only if it is present. Bash likes
-       #     to strip those if we capture the output of echo
--      #     in a variable.  
-+      #     in a variable.
-       #   * Leading "-" will be interpreted by test as an
-       #     option for itself. Therefore, we prefix it with
-       #     an x in `[[ "x$1" =~ ^x- ]]`.
-@@ -27,13 +27,13 @@ let echo_colored_body = start_escape:
-         echo_args+=" $1"
-         shift
-       done
--      
-+
-       local start_escape="$(printf '${start_escape}')"
-       local reset="$(printf '\033[0m')"
-       echo $echo_args $start_escape"$@"$reset
-       '';
-   echo_conditional_colored_body = colors: start_escape:
--      if colors == "always" 
-+      if colors == "always"
-       then (echo_colored_body start_escape)
-       else ''echo "$@"'';
- in {
-@@ -50,7 +50,7 @@ in {
-   noisily = colors: verbose: ''
-     noisily() {
-   	  ${lib.optionalString verbose ''
--        echo_colored -n "Running " 
-+        echo_colored -n "Running "
-         echo $@
-   	  ''}
-   	  $@
+After adding `root` to `home-packages` inside `~/.config/nixpkgs/nix-on-droid.nix` and do `nix-on-droid switch`,
+```console
+ilding activation package...                  note: keeping build directory '/data/data/com.termux.nix/files/usr/tmp/nix-build-root-6.18.04.drv-0'                                            builder for '/nix/store/lqwl135xdj8bd62cw8wanmxxch4qj8i7-root-6.18.04.drv' failed with exit code 1; last 10 log lines:
+
+                                                    CMake will not be able to correctly generate this project.
+  Call Stack (most recent call first):
+    CMakeLists.txt:12 (project)
+                                                                                                  -- Configuring incomplete, errors occurred!     See also "/tmp/nix-build-root-6.18.04.drv-0/root-6.18.04/build/CMakeFiles/CMakeOutput.log".     See also "/tmp/nix-build-root-6.18.04.drv-0/root-6.18.04/build/CMakeFiles/CMakeError.log".    cannot build derivation '/nix/store/b0scwpdl9zi9vnsg933iji88mk7zy3zz-home-manager-path.drv': 1 dependencies couldn't be built                   cannot build derivation '/nix/store/c53k5vz7zrn89mlrgxwq5dy5jjn03zzq-nix-on-droid-path.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/pfrmgffbrmw8abwf6pr55p6r918v39dr-nix-on-droid-generation.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/pfrmgffbrmw8abwf6pr55p6r918v39dr-nix-on-droid-generation.drv' failed
+```
+I'm not sure if it is the issue of ROOT or that of Nix-on-Droid. It was convenient to have ROOT installed on the cellphone.
+
+**teps to reproduce**
+1.  Download and install Nix-on-Droid from f-Droid.
+2.  Install with the default bootstrapping tarball.
+3.  Run
+    ```
+    nix-channel --add https://nixos.org/channels/nixos-unstable nixpkgs
+    nix-channel --add https://github.com/rycee/home-manager/archive/master.tar.gz
+    ```
+4.  Uncommend the recommended element of `environment.packages` and the settings of  `home-manager` in `~/.config/`.
+5. Add `home.useUserPackages = true;` to enable `home-manager` to cesolve the same-priorty conflicts automatically.
+6.  Run
+    ```
+    nix-channel --update
+    nix-env --upgrade
+    nix-on-droid switch
+    ```
+7.  Add
+    ```nix
+    home.packages = with pkgs; [
+      gcc
+      root
+    ];
+    ```
+    in the home-manager settings in `nix-on-droid.nix`.
+8. Run `nix-on-droid switch`.
+
+**Additional context**
+`CMakeOutput.log`:
+```
+The system is: Linux - 4.9.186-perf+ - aarch64  Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.             Compiler: /nix/store/b7n1cgzx8vqd28fqkz2nf77844xyg47n-gcc-wrapper-9.3.0/bin/gcc                 Build flags:                                    Id flags:
+
+The output was:                                 0
+
+                                                Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "a.out"       
+The C compiler identification is GNU, found in "/tmp/nix-build-root-6.18.04.drv-0/root-6.18.04/build/CMakeFiles/3.18.0/CompilerIdC/a.out"       
+Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" succeeded.       Compiler: /nix/store/b7n1cgzx8vqd28fqkz2nf77844xyg47n-gcc-wrapper-9.3.0/bin/g++                 Build flags:
+Id flags:
+
+The output was:
+0
+
+
+Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "a.out"
+
+The CXX compiler identification is GNU, found in "/tmp/nix-build-root-6.18.04.drv-0/root-6.18.04/build/CMakeFiles/3.18.0/CompilerIdCXX/a.out"
+```
+`CMakeError.log`
+```
+Detecting C compiler ABI info failed to compile with the following output:                      Change Dir: /tmp/nix-build-root-6.18.04.drv-0/root-6.18.04/build/CMakeFiles/CMakeTmp                                                            Run Build Command(s):/nix/store/mrgylqc5qgcig49whzdjixdxb3z54vnk-gnumake-4.3/bin/make cmTC_7815a/fast && /nix/store/mrgylqc5qgcig49whzdjixdxb3z54vnk-gnumake-4.3/bin/make  -f CMakeFiles/cmTC_7815a.dir/build.make CMakeFiles/cmTC_7815a.dir/build                                              make: /nix/store/mrgylqc5qgcig49whzdjixdxb3z54vnk-gnumake-4.3/bin/make: Function not implemented
+make: *** [Makefile:140: cmTC_7815a/fast] Error 127                                                                                                                                             
+                                                Determining if the C compiler works failed with the following output:                           Change Dir: /tmp/nix-build-root-6.18.04.drv-0/root-6.18.04/build/CMakeFiles/CMakeTmp                                                            Run Build Command(s):/nix/store/mrgylqc5qgcig49whzdjixdxb3z54vnk-gnumake-4.3/bin/make cmTC_0cc3f/fast && /nix/store/mrgylqc5qgcig49whzdjixdxb3z54vnk-gnumake-4.3/bin/make  -f CMakeFiles/cmTC_0cc3f.dir/build.make CMakeFiles/cmTC_0cc3f.dir/build
+make: /nix/store/mrgylqc5qgcig49whzdjixdxb3z54vnk-gnumake-4.3/bin/make: Function not implemented
+make: *** [Makefile:140: cmTC_0cc3f/fast] Error 127
+```
+**Notify maintainers**
+
+@veprbl @t184256
+
+**Metadata**
+ - system: `"aarch64-linux"`
+ - host os: `Linux 4.9.186-perf+`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(nix-on-droid): `"home-manager, nix-on-droid-20.03, nixpkgs-20.09pre237606.b50ef9afa11"`
+ - nixpkgs: `/data/data/com.termux.nix/files/home/.nix-defexpr/channels/nixpkgs`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: root
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/94993
