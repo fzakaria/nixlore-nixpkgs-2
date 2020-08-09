@@ -1,17 +1,21 @@
-From: "guillaumecherel" <guillaumecherel@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mblaze: fix mcom to use file utility.
-Date: Sun, 09 Aug 2020 12:01:08 +0000
-Message-ID: <94881.c671043431@nixpkgs.nixlore.dev>
-In-Reply-To: <94881@nixpkgs.nixlore.dev>
-References: <94881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] luajit_2_0, luajit_2_1: 2.1.0-2020-03-20 -> 2.1.0-2020-08-05
+Date: Sun, 09 Aug 2020 12:01:33 +0000
+Message-ID: <94790.r463868385@nixpkgs.nixlore.dev>
+In-Reply-To: <94790@nixpkgs.nixlore.dev>
+References: <94790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94881#issuecomment-671043431
-X-GitHub-Login: guillaumecherel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94790#pullrequestreview-463868385
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, I think my email is fixed now. I also did the formatting, and wrapped all the executables.
+Approved.
 
-I also squashed my commits into a single one locally, but now my local branch has diverged from my github branch and I can't push anymore. Should I create a new branch an redo the pull request?
+Seems OK.
+
+I now switched my dev-env to this `2.1.0-2020-08-05`.  I'd probably still wait with merging a couple more days, so other people have a chance to react.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
