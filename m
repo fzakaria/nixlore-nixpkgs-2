@@ -1,17 +1,31 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "HaoZeke" <HaoZeke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.topkg: 1.0.0 -> 1.0.2
-Date: Sun, 09 Aug 2020 13:59:42 +0000
-Message-ID: <94822.r463876500@nixpkgs.nixlore.dev>
-In-Reply-To: <94822@nixpkgs.nixlore.dev>
-References: <94822@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libuv: Skip tests which time out
+Date: Sun, 09 Aug 2020 14:00:12 +0000
+Message-ID: <95009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94822#pullrequestreview-463876500
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95009
+X-GitHub-Login: HaoZeke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
 
-This breaks about 56 packages in `ocaml-ng.ocamlPackages_4_01_0` and `ocaml-ng.ocamlPackages_4_02`.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95009
+base-commit: 760a0ef7ba12e7ad147f7d92cbe4a3402f3a0dc2
