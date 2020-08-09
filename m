@@ -1,47 +1,40 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/x11: Source .xprofile earlier in xsession-wrapper
-Date: Sun, 09 Aug 2020 21:29:45 +0000
-Message-ID: <95019.patch.37460768e229@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/x11: Respect XCOMPOSECACHE/XDG_DATA_HOME if set
+Date: Sun, 09 Aug 2020 21:29:46 +0000
+Message-ID: <95019.patch.ee713d36bccc@nixpkgs.nixlore.dev>
 In-Reply-To: <95019@nixpkgs.nixlore.dev>
 References: <95019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95019/commits/37460768e229cbaf388b1523b17379b7d397a2f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95019/commits/ee713d36bccc0a98b7c46fc4830ab48bc808c421
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows users to set e.g. XCOMPOSECACHE before it's used.
 ---
- .../modules/services/x11/display-managers/default.nix  | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ nixos/modules/services/x11/display-managers/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/nixos/modules/services/x11/display-managers/default.nix b/nixos/modules/services/x11/display-managers/default.nix
-index 9fdbe753dad5..c75dc64d61c4 100644
+index c75dc64d61c4..a70a7b6e9b52 100644
 --- a/nixos/modules/services/x11/display-managers/default.nix
 +++ b/nixos/modules/services/x11/display-managers/default.nix
-@@ -37,6 +37,11 @@ let
-       . /etc/profile
-       cd "$HOME"
+@@ -69,12 +69,14 @@ let
  
-+      # Allow the user to execute commands at the beginning of the X session.
-+      if test -f ~/.xprofile; then
-+          source ~/.xprofile
-+      fi
-+
-       ${optionalString cfg.displayManager.job.logToJournal ''
-         if [ -z "$_DID_SYSTEMD_CAT" ]; then
-           export _DID_SYSTEMD_CAT=1
-@@ -75,11 +80,6 @@ let
+       # Speed up application start by 50-150ms according to
+       # http://kdemonkey.blogspot.nl/2008/04/magic-trick.html
+-      rm -rf "$HOME/.compose-cache"
+-      mkdir "$HOME/.compose-cache"
++      compose_cache="''${XCOMPOSECACHE:-$HOME/.compose-cache}"
++      rm -rf "$compose_cache"
++      mkdir -p "$compose_cache"
++      unset compose_cache
  
-       ${cfg.displayManager.sessionCommands}
+       # Work around KDE errors when a user first logs in and
+       # .local/share doesn't exist yet.
+-      mkdir -p "$HOME/.local/share"
++      mkdir -p "''${XDG_DATA_HOME:-$HOME/.local/share}"
  
--      # Allow the user to execute commands at the beginning of the X session.
--      if test -f ~/.xprofile; then
--          source ~/.xprofile
--      fi
--
-       # Start systemd user services for graphical sessions
-       /run/current-system/systemd/bin/systemctl --user start graphical-session.target
+       unset _DID_SYSTEMD_CAT
  
