@@ -1,22 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iruby: init at 0.3.0
-Date: Sun, 09 Aug 2020 18:32:39 +0000
-Message-ID: <94947.r463894252@nixpkgs.nixlore.dev>
-In-Reply-To: <94947@nixpkgs.nixlore.dev>
-References: <94947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] Font joypixels emoji
+Date: Sun, 09 Aug 2020 18:32:53 +0000
+Message-ID: <94892.rc467614429@nixpkgs.nixlore.dev>
+In-Reply-To: <94892.rc467510789@nixpkgs.nixlore.dev>
+References: <94892@nixpkgs.nixlore.dev> <94892.rc467510789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94947#pullrequestreview-463894252
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94892#discussion_r467614429
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/data/fonts/joypixels/default.nix b/pkgs/data/fonts/joypixels/default.nix
+> @@ -1,24 +1,90 @@
+> [...]
+> +      x86_64-darwin = rec {
+> +        systemTag =  "nix-darwin";
+> +        capitalized = systemTag;
+> +        ext = "ttc";
+> +        fontFile = "Apple%20Color%20Emoji.ttc";
+> +        name = "joypixels-apple-color-emoji.ttc";
+> +      };
+> +      x86_64-linux = rec {
 
-LGTM
-
-Result of nixpkgs-review pr 94947 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-- iruby
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Should I just use isDarwin?
