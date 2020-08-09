@@ -1,18 +1,33 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Stekke" <Stekke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: add mkEnabledOption
-Date: Sun, 09 Aug 2020 15:09:04 +0000
-Message-ID: <94983.c671063434@nixpkgs.nixlore.dev>
-In-Reply-To: <94983@nixpkgs.nixlore.dev>
-References: <94983@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dokuwiki: 2018-04-22b -> 2020-07-29
+Date: Sun, 09 Aug 2020 15:16:12 +0000
+Message-ID: <95010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94983#issuecomment-671063434
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95010
+X-GitHub-Login: Stekke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Some `enable*` options are better with a `true` default, but there is only a `mkEnableOption` in the lib.
-> Eg. `openFirewall` in #94917
+###### Motivation for this change
+Update dokuwiki to latest stable.
 
-`openFirewall` should really be `false` by default, because we want the user to know that they potentially open themselves to the network.
+###### Things done
+Updated version to 2020-07-29 "Hogfather" (the current recommend stable).
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95010
+base-commit: b87c7ec3b47941f26cfca9047a8f68f848b6b413
