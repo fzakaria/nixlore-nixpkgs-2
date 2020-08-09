@@ -1,29 +1,24 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtcreator: 4.11.0 -> 4.12.4
-Date: Sun, 09 Aug 2020 17:02:36 +0000
-Message-ID: <95002.c671076364@nixpkgs.nixlore.dev>
-In-Reply-To: <95002@nixpkgs.nixlore.dev>
-References: <95002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shattered-pixel-dungeon: 0.8.1a -> 0.8.2, add test
+Date: Sun, 09 Aug 2020 17:06:36 +0000
+Message-ID: <95007.rc467606467@nixpkgs.nixlore.dev>
+In-Reply-To: <95007.patch.82963efdf530@nixpkgs.nixlore.dev>
+References: <95007@nixpkgs.nixlore.dev> <95007.patch.82963efdf530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95002#issuecomment-671076364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95007#discussion_r467606467
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not related to our pr, but I'm unable to build this due to clang failing to build:
+> diff --git a/nixos/tests/shattered-pixel-dungeon.nix b/nixos/tests/shattered-pixel-dungeon.nix
+> @@ -0,0 +1,29 @@
+> +import ./make-test-python.nix ({ pkgs, ... }: {
+> +  name = "shattered-pixel-dungeon";
+> +  meta = with pkgs.stdenv.lib.maintainers; {
 
-```
-builder for '/nix/store/mbgyhgjzwkmmcp8aia4ikdpc5skvjcrc-clang-10.0.1.drv' failed with exit code 1; last 10 log lines:
-
-  CMake Error at /nix/store/szq3jbixhpclajqmhkn8bnm6ni23096j-llvm-10.0.1/lib/cmake/llvm/AddLLVM.cmake:447 (add_library):
-    No SOURCES given to target: obj.clangCodeGen
-  Call Stack (most recent call first):
-    cmake/modules/AddClang.cmake:100 (llvm_add_library)
-    lib/CodeGen/CMakeLists.txt:41 (add_clang_library)
-
-
-  CMake Generate step failed.  Build files cannot be regenerated correctly.
-  builder for '/nix/store/mbgyhgjzwkmmcp8aia4ikdpc5skvjcrc-clang-10.0.1.drv' failed with exit code 1
+lib is added to stdenv for convenience, but i would avoid it if possible
+```suggestion
+  meta = with pkgs.lib.maintainers; {
 ```
