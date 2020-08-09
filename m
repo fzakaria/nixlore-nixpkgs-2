@@ -1,31 +1,15 @@
-From: "Rohit Goswami" <rgoswami@ieee.org>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libuv: Skip tests which time out
-Date: Sun, 09 Aug 2020 14:00:13 +0000
-Message-ID: <95009.patch.c09f35b02ba6@nixpkgs.nixlore.dev>
-In-Reply-To: <95009@nixpkgs.nixlore.dev>
-References: <95009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.delta: 0.4.0 -> 0.4.1
+Date: Sun, 09 Aug 2020 14:07:04 +0000
+Message-ID: <94971.merged.1596982024@nixpkgs.nixlore.dev>
+In-Reply-To: <94971@nixpkgs.nixlore.dev>
+References: <94971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95009/commits/c09f35b02ba61ff29736b5f6dd0e48ec66fcc44d
-X-GitHub-Login: HaoZeke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94971
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libuv/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
-index aca345e6bbff..cf73a64f6752 100644
---- a/pkgs/development/libraries/libuv/default.nix
-+++ b/pkgs/development/libraries/libuv/default.nix
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-       "getaddrinfo_fail" "getaddrinfo_fail_sync"
-       "threadpool_multiple_event_loops" # times out on slow machines
-       "get_passwd" # passed on NixOS but failed on other Linuxes
--      "tcp_writealot" # times out sometimes
-+      "tcp_writealot" "udp_multicast_join" "udp_multicast_join6" # times out sometimes
-     ] ++ stdenv.lib.optionals stdenv.isDarwin [
-         # Sometimes: timeout (no output), failed uv_listen. Someone
-         # should report these failures to libuv team. There tests should
+Merged into master as 8b645dad6f95f0fa3a37f9c3910b8a4a85833fe1.
