@@ -1,27 +1,40 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agdaPackages.generic: init at v0.1
-Date: Mon, 10 Aug 2020 09:46:01 +0000
-Message-ID: <95059.rc467794764@nixpkgs.nixlore.dev>
-In-Reply-To: <95059.rc467793661@nixpkgs.nixlore.dev>
-References: <95059@nixpkgs.nixlore.dev> <95059.rc467793661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome-panel: 3.36.1 -> 3.36.2
+Date: Mon, 10 Aug 2020 09:50:24 +0000
+Message-ID: <95065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95059#discussion_r467794764
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95065
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/agda/generic/default.nix b/pkgs/development/libraries/agda/generic/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +    sha256 = "04a878g0af0pkaxasz4x6cqqh5y0js5d9pv7vf6dd0dq3w0qn1ks";
-> +  };
-> +
-> +  buildInputs = [
-> +    standard-library
-> +  ];
-> +
-> +  # # everythingFile = "src/Generic/Main.agda";
+###### Motivation for this change
+Version bump.
+Release changes:
+```
+Version 3.36.2
+==============
+- Mount volumes if needed in gp_menu_utils_launch_uri. (!27)
+- Updated translations.
+```
+###### Things done
 
-yes, just wanted to show the things I tried
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+CC: @jtojnar @worldofpeace @hedning
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95065
+base-commit: c6975c45c3d65bd70c6566d1dcd0604eeba1cdc4
