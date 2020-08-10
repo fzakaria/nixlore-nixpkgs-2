@@ -1,17 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ptrhlm" <ptrhlm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `services.xserver` naming is confusing
-Date: Mon, 10 Aug 2020 20:56:22 +0000
-Message-ID: <94799.c671585397@nixpkgs.nixlore.dev>
-In-Reply-To: <94799@nixpkgs.nixlore.dev>
-References: <94799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanji-stroke-order-font: 4.002 -> 4.003
+Date: Mon, 10 Aug 2020 20:59:23 +0000
+Message-ID: <94747.rc468182554@nixpkgs.nixlore.dev>
+In-Reply-To: <94747.rc465906041@nixpkgs.nixlore.dev>
+References: <94747@nixpkgs.nixlore.dev> <94747.rc465906041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94799#issuecomment-671585397
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94747#discussion_r468182554
+X-GitHub-Login: ptrhlm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Another confusion point is that enabling xserver is required for any of the desktop environments to work. From a Nix/module perspective, this is fine and makes perfectly sense. But from an intuition stand point, I'd think enabling Gnome should enable all used components.
+> diff --git a/pkgs/data/fonts/kanji-stroke-order-font/default.nix b/pkgs/data/fonts/kanji-stroke-order-font/default.nix
+> @@ -1,19 +1,19 @@
+> [...]
+>  let
+> -  version = "4.002";
+> +  version = "4.003";
+>  in fetchzip {
+>    name = "kanji-stroke-order-font-${version}";
+>  
+> -  url = "https://sites.google.com/site/nihilistorguk/KanjiStrokeOrders_v${version}.zip?attredirects=0";
+> +  url = "https://drive.google.com/uc?export=download&id=1gd5vUzwgfUSggn8ZbEG2m03x3bbwYPfL";
 
-I agree with this as well. It's actually pretty easy to forget to enable xserver when you'd think that would be enabled implicitly.
+Thank you for your suggestions. I've changed source URL to the Debian mirror.
