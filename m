@@ -1,15 +1,21 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cgal: add patch so include files can be found by dependent packages
-Date: Mon, 10 Aug 2020 04:25:18 +0000
-Message-ID: <94875.merged.1597033518@nixpkgs.nixlore.dev>
-In-Reply-To: <94875@nixpkgs.nixlore.dev>
-References: <94875@nixpkgs.nixlore.dev>
+Subject: Re: audacity: segmentation fault during startup
+Date: Mon, 10 Aug 2020 04:27:11 +0000
+Message-ID: <94865.c671156429@nixpkgs.nixlore.dev>
+In-Reply-To: <94865@nixpkgs.nixlore.dev>
+References: <94865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94875
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94865#issuecomment-671156429
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f70c1866aa735c7263274476c6e2a6c2f53a517c.
+@FRidh @vcunat It sounds like a problem upgrading from wxGTK30 -> wxGTK31. I build audacity with the gtk3 variant and it launches fine for me:
+```
+(audacity.override {
+    # Build with GTK3 for HiDPI scaling
+    wxGTK31 = wxGTK31-gtk3;
+})
+```
