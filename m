@@ -1,26 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doppler: init at 3.9.1
-Date: Mon, 10 Aug 2020 17:37:11 +0000
-Message-ID: <94828.r464436820@nixpkgs.nixlore.dev>
-In-Reply-To: <94828@nixpkgs.nixlore.dev>
-References: <94828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghc-8.10.x: add v8.10.2
+Date: Mon, 10 Aug 2020 17:37:28 +0000
+Message-ID: <94964.merged.1597081048@nixpkgs.nixlore.dev>
+In-Reply-To: <94964@nixpkgs.nixlore.dev>
+References: <94964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94828#pullrequestreview-464436820
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94964
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-shows usage
-
-```
-https://github.com/NixOS/nixpkgs/pull/94828
-1 package built:
-doppler
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into haskell-updates as 1493a31aa6c2bf4da9bdeb90c8595394c26aaad3.
