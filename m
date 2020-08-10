@@ -2,14 +2,14 @@ From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: fetchFromGithub fails with `fatal: reference is not a tree`
 Date: Mon, 10 Aug 2020 11:59:46 +0000
-Message-ID: <94951.c671313198@nixpkgs.nixlore.dev>
+Message-ID: <94951.closed.1597060786@nixpkgs.nixlore.dev>
 In-Reply-To: <94951@nixpkgs.nixlore.dev>
 References: <94951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94951#issuecomment-671313198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94951
 X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed in Helio repository.
+Closed.
