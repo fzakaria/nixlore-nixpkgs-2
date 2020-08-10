@@ -1,31 +1,33 @@
-From: "dependabot" <dependabot@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] build(deps): bump technote-space/get-diff-action from v2.0.3 to v3.0.0
-Date: Mon, 10 Aug 2020 06:22:04 +0000
-Message-ID: <95044.patch.c9cfdcc107e5@nixpkgs.nixlore.dev>
-In-Reply-To: <95044@nixpkgs.nixlore.dev>
-References: <95044@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_coqPackages.interval:_3.4.2_=E2=86=92_4.0.0?=
+Date: Mon, 10 Aug 2020 06:30:15 +0000
+Message-ID: <95045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95044/commits/c9cfdcc107e5455581724606a646b89e26ba2806
-X-GitHub-Login: dependabot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95045
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/workflows/editorconfig.yml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/.github/workflows/editorconfig.yml b/.github/workflows/editorconfig.yml
-index acdd566695c8..d79ea9a98f21 100644
---- a/.github/workflows/editorconfig.yml
-+++ b/.github/workflows/editorconfig.yml
-@@ -10,7 +10,7 @@ jobs:
-     - uses: actions/checkout@v2
-       with:
-         fetch-depth: 0
--    - uses: technote-space/get-diff-action@v2.0.3
-+    - uses: technote-space/get-diff-action@v3.0.0
-     - name: Fetch editorconfig-checker
-       if: env.GIT_DIFF
-       env:
+Support for Coq 8.12
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95045
+base-commit: 9ad213f08afa464575c644ad3c792c18c513c7ee
