@@ -1,15 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ounit(2):_2.2.2_=E2=86=92_2.2.3?=
-Date: Mon, 10 Aug 2020 12:09:51 +0000
-Message-ID: <93016.merged.1597061391@nixpkgs.nixlore.dev>
-In-Reply-To: <93016@nixpkgs.nixlore.dev>
-References: <93016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fslint: init at 2.46
+Date: Mon, 10 Aug 2020 13:42:13 +0000
+Message-ID: <92833.c671361524@nixpkgs.nixlore.dev>
+In-Reply-To: <92833@nixpkgs.nixlore.dev>
+References: <92833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93016
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92833#issuecomment-671361524
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68c9ed2a7b5b56aa7f331b98f24ceb5e87be1ef0.
+made small adjustments to the `installPhase` and changed `patchPhase` into `prePatch`.
+The software still runs as expected.
+
+Ran `nix path-info -Sh $(which fslint)` which results in
+`/nix/store/24j64ddbq21gs8ziayw7h44a0ssj93xp-fslint-2.46	 844.8M`
