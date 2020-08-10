@@ -1,17 +1,27 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcoin: 0.20.0 -> 0.20.1
-Date: Mon, 10 Aug 2020 21:52:02 +0000
-Message-ID: <94480.c671608187@nixpkgs.nixlore.dev>
-In-Reply-To: <94480@nixpkgs.nixlore.dev>
-References: <94480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openexr, ilmbase: Fix compilation on non-glibc.
+Date: Mon, 10 Aug 2020 22:38:08 +0000
+Message-ID: <94205.rc468224199@nixpkgs.nixlore.dev>
+In-Reply-To: <94205.rc468084655@nixpkgs.nixlore.dev>
+References: <94205@nixpkgs.nixlore.dev> <94205.rc468084655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94480#issuecomment-671608187
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94205#discussion_r468224199
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I would strongly encourage you to add BITCOIN_GENBUILD_NO_GIT=1 to the build environment at least for this version of bitcoin.
+> diff --git a/pkgs/development/libraries/openexr/default.nix b/pkgs/development/libraries/openexr/default.nix
+> @@ -4,10 +4,24 @@
+> [...]
+>  , libtool
+>  }:
+> +
+> +let
+> +  non_glibc_fpstate_patch =
+> +    # Fix ilmbase/openexr using glibc-only fpstate.
+> +    # Found via https://git.alpinelinux.org/aports/tree/community/openexr/10-musl-_fpstate.patch?id=80d9611b7b8e406a554c6f511137e03ff26acbae,
+> +    # TODO Remove when https://github.com/AcademySoftwareFoundation/openexr/pull/798 is merged and available.
 
-Addressed in b5a5bf2f7949ce128eb5522af10efb79fe860bd8
+It's not `available` though (no release made).
