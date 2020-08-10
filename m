@@ -1,15 +1,47 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildGoModule: change doCheck default to true
-Date: Mon, 10 Aug 2020 06:52:35 +0000
-Message-ID: <94632.c671192708@nixpkgs.nixlore.dev>
-In-Reply-To: <94632@nixpkgs.nixlore.dev>
-References: <94632@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gfbgraph: 0.2.3 -> 0.2.4
+Date: Mon, 10 Aug 2020 07:11:39 +0000
+Message-ID: <95048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94632#issuecomment-671192708
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95048
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There were seven additional packages using `buildGoModule` since I opened this PR, we will probably have a couple that passed ofborg prior to this but get merged after this change and end up broken. I'll keep checking for the next couple of weeks.
+###### Motivation for this change
+Version bump.
+```
+=================
+LibGFBGraph 0.2.4
+=================
+
+The changes include:
+
+- Change Facebook Graph API version to v2.10 by Álvaro Peña.
+- Fix memory leaks of GFBGraphNode class by Krzesimir Nowak.
+- Support g_autoptr for GFBGraphAlbum, GFBGraphNode, GFBGraphPhoto,
+  GFBGraphUser by Leesoo Ahn.
+- Fix memory leaks of GFBGraphUser, GFBGraphSimpleAuthorizer,
+  GFBGraphAlbum by Leesoo Ahn.
+
+```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+CC: @jtojnar @worldofpeace @hedning
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95048
+base-commit: 65539ae904183e1a939f149673f6f734c4ff8386
