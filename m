@@ -1,40 +1,35 @@
-From: =?utf-8?q?Daniel_=C8=98erb=C4=83nescu?= <daniel@serbanescu.dk>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome-panel: 3.36.1 -> 3.36.2
-Date: Mon, 10 Aug 2020 09:50:25 +0000
-Message-ID: <95065.patch.906d0d5e2538@nixpkgs.nixlore.dev>
-In-Reply-To: <95065@nixpkgs.nixlore.dev>
-References: <95065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] profanity: 0.8.1 -> 0.9.5
+Date: Mon, 10 Aug 2020 09:55:02 +0000
+Message-ID: <95066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95065/commits/906d0d5e253808499a83243e1a844ee5fb2a0645
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95066
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/misc/gnome-panel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changelog can be found here:
+https://github.com/profanity-im/profanity/blob/master/CHANGELOG
 
-diff --git a/pkgs/desktops/gnome-3/misc/gnome-panel/default.nix b/pkgs/desktops/gnome-3/misc/gnome-panel/default.nix
-index d390a5b27a28..037c7812105c 100644
---- a/pkgs/desktops/gnome-3/misc/gnome-panel/default.nix
-+++ b/pkgs/desktops/gnome-3/misc/gnome-panel/default.nix
-@@ -22,7 +22,7 @@
- 
- let
-   pname = "gnome-panel";
--  version = "3.36.1";
-+  version = "3.36.2";
- in stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
- 
-@@ -30,7 +30,7 @@ in stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "1lxba8syy9gb50zxdk13gr1f62dfphwbb7njg6p26x9rvlkbf88y";
-+    sha256 = "0z0f64rgcwkv48kfd1ifzjvnmg3c386hwi9cj11mr5198rah0p4p";
-   };
- 
-   # make .desktop Exec absolute
+###### Motivation for this change
+Update.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95066
+base-commit: 6fffd50623b6d6e707bbe3dd83be498a0963946a
