@@ -1,28 +1,17 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "rowanG077" <rowanG077@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osqp: init at 0.6.0
-Date: Mon, 10 Aug 2020 13:22:31 +0000
-Message-ID: <93703.r464222052@nixpkgs.nixlore.dev>
-In-Reply-To: <93703@nixpkgs.nixlore.dev>
-References: <93703@nixpkgs.nixlore.dev>
+Subject: Re: cq-editor aborts when started
+Date: Mon, 10 Aug 2020 14:00:24 +0000
+Message-ID: <93956.c671372004@nixpkgs.nixlore.dev>
+In-Reply-To: <93956@nixpkgs.nixlore.dev>
+References: <93956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93703#pullrequestreview-464222052
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93956#issuecomment-671372004
+X-GitHub-Login: rowanG077
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I have done a full system rebuild. The issue is gone now... No clue what it was.
 
-* [x] Diff LGTM
-* [x] Commits LGTM
-* [x] Builds via ``nix-review``
-* [x] Review comments from @sikmir addressed
-
-```
-https://github.com/NixOS/nixpkgs/pull/93703
-1 package built:
-osqp
-```
-
-Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
+@marcus7070 Thank you very much for your patience and investigation!!
