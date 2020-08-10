@@ -1,24 +1,18 @@
-From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add KLU support to sundials
-Date: Mon, 10 Aug 2020 10:13:15 +0000
-Message-ID: <94930.rc467807848@nixpkgs.nixlore.dev>
-In-Reply-To: <94930.rc467792392@nixpkgs.nixlore.dev>
-References: <94930@nixpkgs.nixlore.dev> <94930.rc467792392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-beta-bin: 79.0b7 -> 80.0b5
+Date: Mon, 10 Aug 2020 10:33:50 +0000
+Message-ID: <95023.c671280175@nixpkgs.nixlore.dev>
+In-Reply-To: <95023@nixpkgs.nixlore.dev>
+References: <95023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94930#discussion_r467807848
-X-GitHub-Login: GuillaumeDesforges
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95023#issuecomment-671280175
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/scikits-odes/default.nix b/pkgs/development/python-modules/scikits-odes/default.nix
-> @@ -18,6 +19,8 @@ buildPythonPackage rec {
->    pname = "scikits.odes";
->    version = "2.6.1";
->  
-> +  disabledIf = isPy2;
+`libva` and `mesa` are in the path already thanks to the changes for VAAPI on wayland and it works with `ffmpeg_3` on my machine. Does it work if you `s/ffmpeg_3/ffmpeg/g`?
 
-> It should be: `disabled = isPy27`.
-
-I find it strange since isPy2 is defined as well https://github.com/NixOS/nixpkgs/blob/c6975c45c3d65bd70c6566d1dcd0604eeba1cdc4/pkgs/development/interpreters/python/default.nix#L31
+Firefox quite a bit of setup to actually use VAAPI, have you verified that your profile works on wayland?  
+What's the output of `MOZ_LOG="PlatformDecoderModule:3" MOZ_X11_EGL=1 firefox` when you open a video?
