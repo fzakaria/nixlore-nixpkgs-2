@@ -1,21 +1,15 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: audacity: segmentation fault during startup
-Date: Mon, 10 Aug 2020 04:27:11 +0000
-Message-ID: <94865.c671156429@nixpkgs.nixlore.dev>
-In-Reply-To: <94865@nixpkgs.nixlore.dev>
-References: <94865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firejail: add patches to fix CVE-2020-17367 and CVE-2020-17368
+Date: Mon, 10 Aug 2020 04:28:47 +0000
+Message-ID: <95015.merged.1597033727@nixpkgs.nixlore.dev>
+In-Reply-To: <95015@nixpkgs.nixlore.dev>
+References: <95015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94865#issuecomment-671156429
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95015
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh @vcunat It sounds like a problem upgrading from wxGTK30 -> wxGTK31. I build audacity with the gtk3 variant and it launches fine for me:
-```
-(audacity.override {
-    # Build with GTK3 for HiDPI scaling
-    wxGTK31 = wxGTK31-gtk3;
-})
-```
+Merged into master as 3a9145523a578f5b912d592aba815140ef5a0ae9.
