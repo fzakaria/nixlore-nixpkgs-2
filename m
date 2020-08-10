@@ -1,27 +1,16 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ncurses-5's symlink approach to providing libtinfo.so is broken
-Date: Mon, 10 Aug 2020 08:20:35 +0000
-Message-ID: <89769.c671223924@nixpkgs.nixlore.dev>
-In-Reply-To: <89769@nixpkgs.nixlore.dev>
-References: <89769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] Bump gcc to gcc10 and binutils to 2.34
+Date: Mon, 10 Aug 2020 16:40:22 +0000
+Message-ID: <89793.c671462900@nixpkgs.nixlore.dev>
+In-Reply-To: <89793@nixpkgs.nixlore.dev>
+References: <89793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89769#issuecomment-671223924
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89793#issuecomment-671462900
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ncurses does have a `--with-termlib` flag that will split libncurses and libtinfo, but I don't think we want this because some things might expect libtinfo symbols in ncursesw.
-
-Debian, Ubuntu, Fedora, CentOS, and RHEL all build ncurses `--with-termlib=tinfo`, and also provide `libncursesw.so` as a file whose contents is
-
-```
-INPUT(libncursesw.so.6 -ltinfo)
-```
-
-rather than a symlink.
-
-https://sources.debian.org/src/ncurses/6.2-1/debian/rules/#L447
-https://src.fedoraproject.org/rpms/ncurses/blob/f32/f/ncurses.spec#_213
-https://git.centos.org/rpms/ncurses/blob/c8/f/SPECS/ncurses.spec#_224
+@luc65r you probably want to rebase onto latest staging.
+cc @vcunat @FRidh re/merge.
