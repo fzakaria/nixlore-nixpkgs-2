@@ -1,33 +1,30 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "Olli Helenius" <liff@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.finitary: unbreak
-Date: Mon, 10 Aug 2020 10:43:33 +0000
-Message-ID: <95070@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.finitary: unbreak
+Date: Mon, 10 Aug 2020 10:43:34 +0000
+Message-ID: <95070.patch.db65fb527ea9@nixpkgs.nixlore.dev>
+In-Reply-To: <95070@nixpkgs.nixlore.dev>
+References: <95070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95070/commits/db65fb527ea934cfeaadf4b3ebbc27519d1560f1
 X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`haskellPackages.finitary` builds without errors on master and haskell-updates with `allowBroken = true`, hence remove from broken-packages.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95070
-base-commit: 47fd4df1dfcbdc72dc380d0785b3b0259e016005
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 586415a1db83..bf37a47f2d03 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -4956,7 +4956,6 @@ broken-packages:
+   - findhttp
+   - fingertree-psqueue
+   - fingertree-tf
+-  - finitary
+   - finitary-derive
+   - finitary-optics
+   - FiniteMap
