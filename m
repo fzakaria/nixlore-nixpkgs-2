@@ -1,52 +1,61 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] inkscape: allow loading external extensions
-Date: Mon, 10 Aug 2020 21:36:29 +0000
-Message-ID: <95114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] inkscape: introduce a way to add external extensions
+Date: Mon, 10 Aug 2020 21:36:30 +0000
+Message-ID: <95114.patch.67b4880faa39@nixpkgs.nixlore.dev>
+In-Reply-To: <95114@nixpkgs.nixlore.dev>
+References: <95114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95114/commits/67b4880faa39b71356c6a085d4addce61a4f454d
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-My longer-term motivation is that I want to be able to load inkcut as an
-extension, but let's start with getting the infrastructure ready and adding
-a simple one.
-
-I added the 'hexmap' extension to show the process. You could use this for
-example like:
-```
-{ pkgs ? import <nixpkgs> {} }:
-
-pkgs.mkShell {
-  buildInputs = [
-    (pkgs.inkscape-with-extensions.override {
-      inkscapeExtensions = [
-        pkgs.inkscape-extensions.hexmap
-      ];
-    })
-  ];
-}
-```
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-/cc @jtojnar
-
+Co-Authored-By: Stefan Siegl <stesie@brokenpipe.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95114
-base-commit: 23e06e611ae4185ce4d35611e51b7a2a8ca7cd06
+ .../graphics/inkscape/with-extensions.nix     | 21 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/applications/graphics/inkscape/with-extensions.nix
+
+diff --git a/pkgs/applications/graphics/inkscape/with-extensions.nix b/pkgs/applications/graphics/inkscape/with-extensions.nix
+new file mode 100644
+index 000000000000..cca7b1fc3a54
+--- /dev/null
++++ b/pkgs/applications/graphics/inkscape/with-extensions.nix
+@@ -0,0 +1,21 @@
++{ lib
++, inkscape
++, symlinkJoin
++, makeWrapper
++, inkscapeExtensions ? []
++}:
++
++symlinkJoin {
++  name = "inkscape-with-extensions-${lib.getVersion inkscape}";
++
++  paths = [ inkscape ] ++ inkscapeExtensions;
++
++  buildInputs = [ makeWrapper ];
++
++  postBuild = ''
++    rm -f $out/bin/inkscape
++    makeWrapper "${inkscape}/bin/inkscape" "$out/bin/inkscape" --set INKSCAPE_DATADIR "$out/share"
++  '';
++
++  inherit (inkscape) meta;
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5b0985e78393..658e7f38e9ab 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20927,6 +20927,8 @@ in
+     lcms = lcms2;
+   };
+ 
++  inkscape-with-extensions = callPackage ../applications/graphics/inkscape/with-extensions.nix { };
++
+   inkscape_0 = callPackage ../applications/graphics/inkscape/0.x.nix {
+     lcms = lcms2;
+   };
