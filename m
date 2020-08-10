@@ -1,42 +1,40 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/41] nvidia-texture-tools: fix build w/glibc-2.32
-Date: Mon, 10 Aug 2020 15:10:12 +0000
-Message-ID: <95089.patch.23e870d828f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/41] dbench: fix build w/glibc-2.32
+Date: Mon, 10 Aug 2020 15:10:13 +0000
+Message-ID: <95089.patch.73277d313e62@nixpkgs.nixlore.dev>
 In-Reply-To: <95089@nixpkgs.nixlore.dev>
 References: <95089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95089/commits/23e870d828f1e4337c119d9448335bfe94148031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95089/commits/73277d313e626fc07e80fd4806efdc88655b6c89
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/nvidia-texture-tools/default.nix           | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/development/tools/misc/dbench/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/nvidia-texture-tools/default.nix b/pkgs/development/libraries/nvidia-texture-tools/default.nix
-index f9b745e882f3..a2bdbc798eb0 100644
---- a/pkgs/development/libraries/nvidia-texture-tools/default.nix
-+++ b/pkgs/development/libraries/nvidia-texture-tools/default.nix
+diff --git a/pkgs/development/tools/misc/dbench/default.nix b/pkgs/development/tools/misc/dbench/default.nix
+index ad46534fcfaa..49fb1efbd4a9 100644
+--- a/pkgs/development/tools/misc/dbench/default.nix
++++ b/pkgs/development/tools/misc/dbench/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, cmake }:
-+{ stdenv, fetchFromGitHub, cmake, fetchpatch }:
+-{ stdenv, fetchgit, autoconf, popt, zlib }:
++{ stdenv, fetchgit, autoconf, popt, zlib, rpcsvc-proto, libtirpc }:
  
- stdenv.mkDerivation rec {
-   pname = "nvidia-texture-tools";
-@@ -11,6 +11,13 @@ stdenv.mkDerivation rec {
-     sha256 = "1qzyr3ib5dpxyq1y33lq02qv4cww075sm9bm4f651d34q5x38sk3";
+ stdenv.mkDerivation {
+   name = "dbench-2013-01-01";
+@@ -9,7 +9,10 @@ stdenv.mkDerivation {
+     sha256 = "16lcbwmmx8z5i73k3dnf54yffrpx7ql3y9k3cpkss9dcyxb1p83i";
    };
  
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/castano/nvidia-texture-tools/commit/6474f2593428d89ec152da2502aa136ababe66ca.patch";
-+      sha256 = "0akbkvm55hiv58jx71h9hj173rbnqlb5a430y9azjiix7zga42vd";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ cmake ];
+-  buildInputs = [ autoconf popt zlib ];
++  nativeBuildInputs = [ autoconf rpcsvc-proto ];
++  buildInputs = [ popt zlib libtirpc ];
++  NIX_CFLAGS_COMPILE = [ "-I${libtirpc.dev}/include/tirpc" ];
++  NIX_LDFLAGS = [ "-ltirpc" ];
  
-   outputs = [ "out" "dev" "lib" ];
+   patches = [
+     # patch has been also sent upstream and might be included in future versions
