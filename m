@@ -1,12 +1,12 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add KLU support to sundials
-Date: Mon, 10 Aug 2020 09:44:42 +0000
-Message-ID: <94930.rc467794137@nixpkgs.nixlore.dev>
+Date: Mon, 10 Aug 2020 09:45:27 +0000
+Message-ID: <94930.rc467794523@nixpkgs.nixlore.dev>
 In-Reply-To: <94930.rc467792392@nixpkgs.nixlore.dev>
 References: <94930@nixpkgs.nixlore.dev> <94930.rc467792392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94930#discussion_r467794137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94930#discussion_r467794523
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  disabledIf = isPy2;
 
-It should be: `disabled = isPy27`.
+Test the build with `nix-build -A python27Packages.scikits-odes`.
