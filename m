@@ -1,38 +1,34 @@
-From: "shadowrylander" <shadowrylander@users.noreply.github.com>
+From: "mikefaille" <mikefaille@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: stage 2 init script (...) not found
-Date: Mon, 10 Aug 2020 19:12:47 +0000
-Message-ID: <95105@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tanka: add bash completion
+Date: Mon, 10 Aug 2020 19:28:57 +0000
+Message-ID: <95106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95105
-X-GitHub-Login: shadowrylander
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95106
+X-GitHub-Login: mikefaille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Unable to boot encrypted ZFS root using [`jakeday`](https://github.com/jakeday/linux-surface) / [`linux-surface`](https://github.com/linux-surface/linux-surface) kernel, via module by [`anthe`](https://github.com/anthe/nixos-surface).
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Import `surface.nix`
-2. Add kernel patch `export_kernel_fpu_functions_4_14` or `export_kernel_fpu_functions_5_3`
-3. Add `config.boot.extraModulePackages = with config.boot.kernelPackages; [ zfs ];`
+###### Motivation for this change
 
-**Expected behavior**
-Expected encrypted ZFS root to boot as normal.
+As suggested [here](https://github.com/NixOS/nixpkgs/pull/94659), adding bash completion should be great for Tanka
 
-**Additional context**
+###### Things done
 
-Last Command: `mounting [hostname]/root on /...`
-
-Fails With: `stage 2 init script (...) not found`
-
-Last Error: `An error occurred in stage 1 of the boot process, which must mount the root filesystem on '/mnt-root' and then start stage 2`
-
-Note that the `stage 2` script does in fact exist in the nix store.
-
-In addition, encrypted ZFS roots work on all non-Surface systems.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/95105
+GitHub: https://github.com/NixOS/nixpkgs/pull/95106
+base-commit: 57dbe336375bd09e4037a85d4bf28d5f03d1d894
