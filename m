@@ -1,65 +1,33 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] doc/using/overlays.xml: fix some small glitches
-Date: Mon, 10 Aug 2020 13:49:56 +0000
-Message-ID: <95083.patch.14ac67cbb315@nixpkgs.nixlore.dev>
-In-Reply-To: <95083@nixpkgs.nixlore.dev>
-References: <95083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xfce.tumbler: 0.2.8 -> 0.2.9
+Date: Mon, 10 Aug 2020 13:56:45 +0000
+Message-ID: <95084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95083/commits/14ac67cbb3156659c26ad69be743802701e9341b
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95084
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/using/overlays.xml | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+###### Motivation for this change
 
-diff --git a/doc/using/overlays.xml b/doc/using/overlays.xml
-index 7f7c8bc42b55..7f6ee040c7c7 100644
---- a/doc/using/overlays.xml
-+++ b/doc/using/overlays.xml
-@@ -178,7 +178,7 @@ self: super:
-          <para>
-            <link
-            xlink:href="https://software.intel.com/en-us/mkl">Intel
--           MKL</link> (only works on x86 architecture, unfree)
-+           MKL</link> (only works on the x86_64 architecture, unfree)
-          </para>
-          <para>
-            The Nixpkgs attribute is <literal>mkl</literal>.
-@@ -201,16 +201,17 @@ self: super:
-      <para>
-        Introduced in <link
-        xlink:href="https://github.com/NixOS/nixpkgs/pull/83888">PR
--       #83888</link>, we are able to override the ‘blas’ and ‘lapack’
--       packages to use different implementations, through the
--       ‘blasProvider’ and ‘lapackProvider’ argument. This can be used
-+       #83888</link>, we are able to override the <literal>blas</literal>
-+       and <literal>lapack</literal> packages to use different implementations,
-+       through the <literal>blasProvider</literal> and
-+       <literal>lapackProvider</literal> argument. This can be used
-        to select a different provider. BLAS providers will have
-        symlinks in <literal>$out/lib/libblas.so.3</literal> and
-        <literal>$out/lib/libcblas.so.3</literal> to their respective
-        BLAS libraries. Likewise, LAPACK providers will have symlinks
-        in <literal>$out/lib/liblapack.so.3</literal> and
-        <literal>$out/lib/liblapacke.so.3</literal> to their respective
--       LAPCK libraries. For example, Intel MKL is both a BLAS and
-+       LAPACK libraries. For example, Intel MKL is both a BLAS and
-        LAPACK provider. An overlay can be created to use Intel MKL
-        that looks like:
-      </para>
-@@ -229,8 +230,9 @@ self: super:
-      <para>
-        This overlay uses Intel’s MKL library for both BLAS and LAPACK
-        interfaces. Note that the same can be accomplished at runtime
--       using <literal>LD_LIBRARY_PATH</literal> of libblas.so.3 and
--       liblapack.so.3. For instance:
-+       using <literal>LD_LIBRARY_PATH</literal> of
-+       <literal>libblas.so.3</literal> and
-+       <literal>liblapack.so.3</literal>. For instance:
-      </para>
-      <programlisting>
- $ LD_LIBRARY_PATH=$(nix-build -A mkl)/lib:$LD_LIBRARY_PATH nix-shell -p octave --run octave
+Update to version [0.2.9](https://gitlab.xfce.org/xfce/tumbler/-/blob/74b5b237b7b18a9eaf578b21dca9339fc2e61678/NEWS)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95084
+base-commit: d3a7373a7a1a37aa107dfe7cf986cae1efa44560
