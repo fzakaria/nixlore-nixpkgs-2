@@ -1,68 +1,32 @@
-From: "David McFarland" <corngood@gmail.com>
+From: "kcalvinalvin" <kcalvinalvin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] p4: init at 2020.1.1991450
-Date: Mon, 10 Aug 2020 19:02:23 +0000
-Message-ID: <95103.patch.4e9bc8fd24d9@nixpkgs.nixlore.dev>
-In-Reply-To: <95103@nixpkgs.nixlore.dev>
-References: <95103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add btcpayserver
+Date: Mon, 10 Aug 2020 19:02:57 +0000
+Message-ID: <95104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95103/commits/4e9bc8fd24d966940ef4836eceb88c5d06097831
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95104
+X-GitHub-Login: kcalvinalvin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/p4/default.nix         | 30 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/applications/version-management/p4/default.nix
+###### Motivation for this change
+Adds package btcpayserver and its dependency, nbxplorer
 
-diff --git a/pkgs/applications/version-management/p4/default.nix b/pkgs/applications/version-management/p4/default.nix
-new file mode 100644
-index 000000000000..3a397b5bf87c
---- /dev/null
-+++ b/pkgs/applications/version-management/p4/default.nix
-@@ -0,0 +1,30 @@
-+{ stdenv, fetchurl, lib, autoPatchelfHook }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "p4";
-+  version = "2020.1.1991450";
-+
-+  src = fetchurl {
-+    url = "https://cdist2.perforce.com/perforce/r20.1/bin.linux26x86_64/helix-core-server.tgz";
-+    sha256 = "0nhcxhwx3scx6vf7i2bc8j0b1l57lmq9bfy1cfbfbqasd3an721k";
-+  };
-+
-+  sourceRoot = ".";
-+
-+  dontBuild = true;
-+
-+  nativeBuildInputs = [ autoPatchelfHook ];
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp p4 p4broker p4d p4p $out/bin
-+  '';
-+
-+  meta = {
-+    description = "Perforce Command-Line Client";
-+    homepage = "https://www.perforce.com";
-+    license = lib.licenses.unfree;
-+    platforms = [ "x86_64-linux" ];
-+    maintainers = with lib.maintainers; [ corngood ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3a15825b5a66..bf3c6ba4e1fc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21707,6 +21707,7 @@ in
- 
-   ostinato = callPackage ../applications/networking/ostinato { };
- 
-+  p4 = callPackage ../applications/version-management/p4 { };
-   p4v = libsForQt5.callPackage ../applications/version-management/p4v { };
- 
-   partio = callPackage ../development/libraries/partio {};
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95104
+base-commit: 66f0303a29a20801c1ccf7235155b6968a431f97
