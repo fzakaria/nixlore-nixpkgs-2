@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gfbgraph: 0.2.3 -> 0.2.4
-Date: Mon, 10 Aug 2020 12:42:24 +0000
-Message-ID: <95048.rc467875900@nixpkgs.nixlore.dev>
+Date: Mon, 10 Aug 2020 12:59:51 +0000
+Message-ID: <95048.rc467885314@nixpkgs.nixlore.dev>
 In-Reply-To: <95048.rc467832499@nixpkgs.nixlore.dev>
 References: <95048@nixpkgs.nixlore.dev> <95048.rc467832499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95048#discussion_r467875900
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95048#discussion_r467885314
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  autoreconfPhase = ''
 
-This does not seem resolved.
+Sorry totally overseen that. Now it should be covered.
