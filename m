@@ -1,15 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] medfile: 4.0.0 -> 4.1.0
-Date: Mon, 10 Aug 2020 15:44:05 +0000
-Message-ID: <94801.merged.1597074245@nixpkgs.nixlore.dev>
-In-Reply-To: <94801@nixpkgs.nixlore.dev>
-References: <94801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] busybox: Pull in upstream patch for CVE-2018-1000500
+Date: Mon, 10 Aug 2020 15:50:01 +0000
+Message-ID: <95006.c671436474@nixpkgs.nixlore.dev>
+In-Reply-To: <95006@nixpkgs.nixlore.dev>
+References: <95006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94801
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95006#issuecomment-671436474
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ae914680364df1132ddc79f92349f518704ae53.
+backport: https://github.com/NixOS/nixpkgs/pull/95093
