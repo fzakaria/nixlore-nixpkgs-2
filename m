@@ -1,39 +1,35 @@
 From: "Calvin Kim" <calvin@kcalvinalvin.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nbxplorer: init at 2.1.42
-Date: Mon, 10 Aug 2020 19:02:58 +0000
-Message-ID: <95104.patch.2724f7be543e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] btcpayserver: init at 1.0.5.4
+Date: Mon, 10 Aug 2020 19:02:59 +0000
+Message-ID: <95104.patch.2f55d6f69739@nixpkgs.nixlore.dev>
 In-Reply-To: <95104@nixpkgs.nixlore.dev>
 References: <95104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95104/commits/2724f7be543ebc57a01f7fc4fa42efb0a13e24cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95104/commits/2f55d6f697396e18f6ae644754013e47d9c647d2
 X-GitHub-Login: kcalvinalvin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../blockchains/nbxplorer/default.nix         |   54 +
- .../blockchains/nbxplorer/deps.nix            | 1072 +++++++++++++++++
- .../blockchains/nbxplorer/update.sh           |    6 +
- .../blockchains/nbxplorer/util/create-deps.sh |   45 +
- .../nbxplorer/util/update-common.sh           |   51 +
- pkgs/top-level/all-packages.nix               |    4 +-
- 6 files changed, 1231 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/applications/blockchains/nbxplorer/default.nix
- create mode 100644 pkgs/applications/blockchains/nbxplorer/deps.nix
- create mode 100755 pkgs/applications/blockchains/nbxplorer/update.sh
- create mode 100755 pkgs/applications/blockchains/nbxplorer/util/create-deps.sh
- create mode 100755 pkgs/applications/blockchains/nbxplorer/util/update-common.sh
+ .../blockchains/btcpayserver/default.nix      |   66 +
+ .../blockchains/btcpayserver/deps.nix         | 1937 +++++++++++++++++
+ .../blockchains/btcpayserver/update.sh        |    6 +
+ pkgs/top-level/all-packages.nix               |    2 +
+ 4 files changed, 2011 insertions(+)
+ create mode 100644 pkgs/applications/blockchains/btcpayserver/default.nix
+ create mode 100644 pkgs/applications/blockchains/btcpayserver/deps.nix
+ create mode 100755 pkgs/applications/blockchains/btcpayserver/update.sh
 
-diff --git a/pkgs/applications/blockchains/nbxplorer/default.nix b/pkgs/applications/blockchains/nbxplorer/default.nix
+diff --git a/pkgs/applications/blockchains/btcpayserver/default.nix b/pkgs/applications/blockchains/btcpayserver/default.nix
 new file mode 100644
-index 000000000000..76ca21ef9aaf
+index 000000000000..eec39e691a88
 --- /dev/null
-+++ b/pkgs/applications/blockchains/nbxplorer/default.nix
-@@ -0,0 +1,54 @@
++++ b/pkgs/applications/blockchains/btcpayserver/default.nix
+@@ -0,0 +1,66 @@
 +{ lib, stdenv, fetchFromGitHub, fetchurl, linkFarmFromDrvs, makeWrapper,
-+  dotnetPackages, dotnetCorePackages
++  dotnetPackages, dotnetCorePackages, writeScript, bash
 +}:
 +
 +let
@@ -48,18 +44,20 @@ index 000000000000..76ca21ef9aaf
 +in
 +
 +stdenv.mkDerivation rec {
-+  pname = "nbxplorer";
-+  version = "2.1.42";
++  pname = "btcpayserver";
++  version = "1.0.5.5";
 +
 +  src = fetchFromGitHub {
-+    owner = "dgarage";
-+    repo = "NBXplorer";
++    owner = pname;
++    repo = pname;
 +    rev = "v${version}";
-+    sha256 = "01q6n7095rrha00xs3l7igzfb9rd743z8crxa2dcz4q5srapfzpi";
++    sha256 = "11h1nrmb7f44msbhhiz9ddqh5ss2kz6d8ysnvd070x3xj5krgnxz";
 +  };
 +
-+  nativeBuildInputs = [ dotnetSdk dotnetPackages.Nuget makeWrapper ];
++  nativeBuildInputs = [ dotnetSdk dotnetPackages.Nuget ];
 +
++  # Due to a bug in btcpayserver, we can't just `dotnet publish` to create a binary.
++  # Build with `dotnet build` instead and add a custom `dotnet run` script.
 +  buildPhase = ''
 +    export HOME=$TMP/home
 +    export DOTNET_CLI_TELEMETRY_OPTOUT=1
@@ -68,60 +66,300 @@ index 000000000000..76ca21ef9aaf
 +    nuget sources Add -Name tmpsrc -Source $TMP/nuget
 +    nuget init ${linkFarmFromDrvs "deps" deps} $TMP/nuget
 +
-+    dotnet restore --source $TMP/nuget NBXplorer/NBXplorer.csproj
-+    dotnet publish --no-restore --output $out/share/$pname -c Release NBXplorer/NBXplorer.csproj
++    dotnet restore --source $TMP/nuget BTCPayServer/BTCPayServer.csproj
++    dotnet build -c Release BTCPayServer/BTCPayServer.csproj
++  '';
++
++  runScript =  ''
++    #!${bash}/bin/bash
++    DOTNET_CLI_TELEMETRY_OPTOUT=1 exec ${dotnetSdk}/bin/dotnet run --no-launch-profile --no-build \
++      -c Release -p @@SHARE@@/BTCPayServer/BTCPayServer.csproj -- "$@"
 +  '';
 +
 +  installPhase = ''
-+    makeWrapper $out/share/$pname/NBXplorer $out/bin/$pname \
-+      --set DOTNET_ROOT "${dotnetSdk}"
++    cd ..
++    share=$out/share/$pname
++    mkdir -p $share
++    mv -T source $share
++    install -D -m500 <(echo "$runScript" | sed "s|@@SHARE@@|$share|") $out/bin/$pname
 +  '';
 +
 +  dontStrip = true;
 +
 +  meta = with lib; {
-+    description = "Minimalist UTXO tracker for HD Cryptocurrency Wallets";
++    description = "Self-hosted, open-source cryptocurrency payment processor";
++    homepage = "https://btcpayserver.org";
 +    maintainers = with maintainers; [ kcalvinalvin earvstedt ];
 +    license = lib.licenses.mit;
 +    platforms = lib.platforms.linux;
 +  };
 +}
-diff --git a/pkgs/applications/blockchains/nbxplorer/deps.nix b/pkgs/applications/blockchains/nbxplorer/deps.nix
+diff --git a/pkgs/applications/blockchains/btcpayserver/deps.nix b/pkgs/applications/blockchains/btcpayserver/deps.nix
 new file mode 100644
-index 000000000000..65afa6b72c48
+index 000000000000..cb0641b8c852
 --- /dev/null
-+++ b/pkgs/applications/blockchains/nbxplorer/deps.nix
-@@ -0,0 +1,1072 @@
++++ b/pkgs/applications/blockchains/btcpayserver/deps.nix
+@@ -0,0 +1,1937 @@
 +{ fetchNuGet }: [
 +  (fetchNuGet {
-+    name = "DBTrie";
-+    version = "1.0.38";
-+    sha256 = "09n9f2j0pha2np9cpbgjfs19jwvfmrglws89izarq71gl8jia6d9";
++    name = "AngleSharp";
++    version = "0.9.11";
++    sha256 = "17vf1bizskkxr8pf547lk2b48m12wv3si83gxk145i73bf9gi64a";
++  })
++  (fetchNuGet {
++    name = "AWSSDK.Core";
++    version = "3.3.104.14";
++    sha256 = "157694kb63z1szbsv861515fvjv7amrjrfmgbm3idpyw31afk650";
++  })
++  (fetchNuGet {
++    name = "AWSSDK.S3";
++    version = "3.3.110.10";
++    sha256 = "1lf1hfbx792dpa1hxgn0a0jrrvldd16hgbxx229dk2qcz5qlnc38";
++  })
++  (fetchNuGet {
++    name = "BTCPayServer.Hwi";
++    version = "1.1.3";
++    sha256 = "1c8hfnrjh2ad8qh75d63gsl170q8czf3j1hk8sv8fnbgnxdnkm7a";
++  })
++  (fetchNuGet {
++    name = "BTCPayServer.Lightning.All";
++    version = "1.2.3";
++    sha256 = "1vx47rb505904pz30n5jzc9x42pcfln695l31q4dv5p4fbf10g4q";
++  })
++  (fetchNuGet {
++    name = "BTCPayServer.Lightning.Charge";
++    version = "1.2.1";
++    sha256 = "0iv9frbr6xfxif3pnfd7c87y8mv31nqkdrnhvnaswrx43nv6s272";
++  })
++  (fetchNuGet {
++    name = "BTCPayServer.Lightning.CLightning";
++    version = "1.2.0";
++    sha256 = "0a47fz20ngcz90h2y01isi2h940jljcmnfy6wyknj029sii7i1zs";
++  })
++  (fetchNuGet {
++    name = "BTCPayServer.Lightning.Common";
++    version = "1.2.0";
++    sha256 = "17di8ndkw8z0ci0zk15mcrqpmganwkz9ys2snr2rqpw5mrlhpwa0";
++  })
++  (fetchNuGet {
++    name = "BTCPayServer.Lightning.Eclair";
++    version = "1.2.0";
++    sha256 = "0w7nwsr0n2hrqak023xa294palsk3r96wlgw2ks8d3p5kxm8kskp";
++  })
++  (fetchNuGet {
++    name = "BTCPayServer.Lightning.LND";
++    version = "1.2.1";
++    sha256 = "0ql4qyvz0rms6ls46pi3bgak3r6hj2c5ivnzahiq6cb84pbl61cr";
++  })
++  (fetchNuGet {
++    name = "BTCPayServer.Lightning.Ptarmigan";
++    version = "1.2.0";
++    sha256 = "1yd6nhlssb9k08p5491knlwwjij9324ildir99sa9cp24rlq5nis";
++  })
++  (fetchNuGet {
++    name = "BuildBundlerMinifier";
++    version = "3.2.435";
++    sha256 = "0y1p226dbvs7q2ngm9w4mpkhfrhw2y122plv1yff7lx5m84ia02l";
++  })
++  (fetchNuGet {
++    name = "BundlerMinifier.Core";
++    version = "3.2.435";
++    sha256 = "17338x8ycr7hjzq16kr0ri30k19802hsn1sy259k3v694mxk59vd";
++  })
++  (fetchNuGet {
++    name = "BundlerMinifier.TagHelpers";
++    version = "3.2.435";
++    sha256 = "0ksmby0lzgsxkv0xfzr840262kcqra9vds91mcx0rf20blksfvsk";
++  })
++  (fetchNuGet {
++    name = "CsvHelper";
++    version = "15.0.5";
++    sha256 = "01y8bhsnxghn3flz0pr11vj6wjrpmia8rpdrsp7kjfc1zmhqlgma";
++  })
++  (fetchNuGet {
++    name = "DBriize";
++    version = "1.0.1.3";
++    sha256 = "0rsm68hwq2ky8i6mv3ckdjkj4vjygnkgk3disva0skl3apk833dc";
++  })
++  (fetchNuGet {
++    name = "DigitalRuby.ExchangeSharp";
++    version = "0.6.3";
++    sha256 = "1vb7ahafcd3lcbiiz552aisilwm1yq3j600gkf1wik8vhvsk02fs";
++  })
++  (fetchNuGet {
++    name = "Google.Api.Gax.Rest";
++    version = "2.5.0";
++    sha256 = "1zkjl5zh6qwdz4qmnxnk5877pas638i2qi25znilhqqf3mrkp0rp";
++  })
++  (fetchNuGet {
++    name = "Google.Api.Gax";
++    version = "2.5.0";
++    sha256 = "0q6pi53px998i3gdndla8v0zqdpyi9gnsy9mdcfpkrg09vfbdsl9";
++  })
++  (fetchNuGet {
++    name = "Google.Apis.Auth";
++    version = "1.35.1";
++    sha256 = "1qdnd1nq9bfgyljmiww91pfi0iz1n29rz2dlizhxcijqya2ldha3";
++  })
++  (fetchNuGet {
++    name = "Google.Apis.Auth";
++    version = "1.38.0";
++    sha256 = "0x3bdwiyqjxw5df99bfasmsv09kb47wzisag938631cijl0g277y";
++  })
++  (fetchNuGet {
++    name = "Google.Apis.Core";
++    version = "1.35.1";
++    sha256 = "01dfw2kxknlc5pm7x1q88lv9j979509lkkgvlffjry5bawsxsja4";
++  })
++  (fetchNuGet {
++    name = "Google.Apis.Core";
++    version = "1.38.0";
++    sha256 = "012gslhnx65vqfyzjnqx4bqk9kb8bwbx966q2f9fdgrfcn26gj9j";
++  })
++  (fetchNuGet {
++    name = "Google.Apis.Storage.v1";
++    version = "1.38.0.1470";
++    sha256 = "0mfrz7fmpfbjvp4zfpjasmnfbgxgxrrjkf8xgp9p6h9g8qh2f2h2";
++  })
++  (fetchNuGet {
++    name = "Google.Apis";
++    version = "1.35.1";
++    sha256 = "1022l8m7v9f3rkjc9l11mkzwsbmqx9sk5f4aym035vn9hdr16d49";
++  })
++  (fetchNuGet {
++    name = "Google.Apis";
++    version = "1.38.0";
++    sha256 = "01j3d1lv106cqw9n0lwgclrxghy852fsibv6av4xr03ivrkm8g40";
++  })
++  (fetchNuGet {
++    name = "Google.Cloud.Storage.V1";
++    version = "2.3.0";
++    sha256 = "01jhrd6m6md8m28chzg2dkdfd4yris79j1xi7r1ydm1cfjhmlj64";
++  })
++  (fetchNuGet {
++    name = "HtmlSanitizer";
++    version = "4.0.217";
++    sha256 = "0szay9mf5mmrp1hx0yc175aaalv76qg0j515lfs133j1d95lj26d";
++  })
++  (fetchNuGet {
++    name = "Microsoft.AspNet.SignalR.Client";
++    version = "2.3.0";
++    sha256 = "1xyj8b88bc6sc7fxgqyalzfmlfgbagfk7adyk29if9hr8ki9bic4";
++  })
++  (fetchNuGet {
++    name = "Microsoft.AspNet.WebApi.Client";
++    version = "5.2.7";
++    sha256 = "1j0wbdmycj5xbk06p32f7xrddc40sbj3yca4d7ywg611yk26mvi1";
++  })
++  (fetchNuGet {
++    name = "Microsoft.AspNetCore.Cryptography.Internal";
++    version = "3.1.4";
++    sha256 = "0d4djj073bl9kps5jkcpydh92lcp6kpa7njhypjw3myaa987dcsh";
++  })
++  (fetchNuGet {
++    name = "Microsoft.AspNetCore.Cryptography.KeyDerivation";
++    version = "3.1.4";
++    sha256 = "1rya2775prm8ss0rz6izsqqcz96gcf1rh0bpcvnfy1mwi04rx8bl";
++  })
++  (fetchNuGet {
++    name = "Microsoft.AspNetCore.Hosting.Abstractions";
++    version = "2.0.0";
++    sha256 = "0x6vw7kiy9z7cdmgbqav0d9wq66032wg39l2c9cv6xvxxvdpbkz7";
++  })
++  (fetchNuGet {
++    name = "Microsoft.AspNetCore.Hosting.Server.Abstractions";
++    version = "2.0.0";
++    sha256 = "1k4dr6l32swi8zasfvzxixnjvgbrra7v6lgpri0929vb3r5lagjb";
++  })
++  (fetchNuGet {
++    name = "Microsoft.AspNetCore.Http.Abstractions";
++    version = "2.0.0";
++    sha256 = "1hgmnd5mj35g8cqq3mdhjf9cmi3wm5lqiyrj5mgfscnig6i686xr";
++  })
++  (fetchNuGet {
++    name = "Microsoft.AspNetCore.Http.Features";
++    version = "2.0.0";
++    sha256 = "1zk5ad3laa7ma83md8r80kijqzps6dcrvv0k1015nddfk1qd74s6";
++  })
++  (fetchNuGet {
++    name = "Microsoft.AspNetCore.Identity.EntityFrameworkCore";
++    version = "3.1.4";
++    sha256 = "0smcpaqm7d95flr0k7i2psrsfvs48lv28kzqgnllv5229hhb670d";
 +  })
 +  (fetchNuGet {
 +    name = "Microsoft.AspNetCore.JsonPatch";
-+    version = "3.1.5";
-+    sha256 = "0agcp9c8zf59bliybjfg5whby7k1i1xc4sccyyyj3qcx1snf6lfx";
++    version = "3.1.1";
++    sha256 = "0c0aaz9rlh9chc53dnv5jryp0x0415hipaizrmih3kzwd3fmqpml";
 +  })
 +  (fetchNuGet {
 +    name = "Microsoft.AspNetCore.Mvc.NewtonsoftJson";
-+    version = "3.1.5";
-+    sha256 = "1n76xr3jn4bcxm9f3lk8k76zn39mhyqcj5b0dqhi2xykyvvrqjgc";
++    version = "3.1.1";
++    sha256 = "1c2lrlp64kkacnjgdyygr6fqdawk10l8j4qgppii6rq61yjwhcig";
 +  })
 +  (fetchNuGet {
-+    name = "Microsoft.Azure.Amqp";
-+    version = "2.4.2";
-+    sha256 = "0pfgl6fnw3apwasfg1dp5pvi5h0z0vmznhn2bfsgwndn1xlfw1g9";
++    name = "Microsoft.AspNetCore.Mvc.Razor.Extensions";
++    version = "3.1.1";
++    sha256 = "1iydcr7rfzg3kqky0x70853g6lbzsl9ja9cv8ph6iwpqxnswgdkh";
 +  })
 +  (fetchNuGet {
-+    name = "Microsoft.Azure.ServiceBus";
-+    version = "4.1.3";
-+    sha256 = "1mj21nal3hv8b5678rah808521c5rkb0yh6hrlqirsdgxwnl6z6g";
++    name = "Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation";
++    version = "3.1.1";
++    sha256 = "1q1bblcj9l2dnz46frygsfq7w4v08l96clgryh78wyws83xjm43y";
 +  })
 +  (fetchNuGet {
-+    name = "Microsoft.Azure.Services.AppAuthentication";
-+    version = "1.0.3";
-+    sha256 = "0as64agcsilwgbvwx7iw3abdxyp9cbfpczbagjz49mqmmgnqp899";
++    name = "Microsoft.AspNetCore.Razor.Language";
++    version = "3.1.1";
++    sha256 = "0arqmy04dd0r4wm2fin66gxxwj2kirbgxyf3w7kq6f73lrnazhq0";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Bcl.AsyncInterfaces";
++    version = "1.1.0";
++    sha256 = "1dq5yw7cy6s42193yl4iqscfw5vzkjkgv0zyy32scr4jza6ni1a1";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Bcl.AsyncInterfaces";
++    version = "1.1.1";
++    sha256 = "0a1ahssqds2ympr7s4xcxv5y8jgxs7ahd6ah6fbgglj4rki1f1vw";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Bcl.HashCode";
++    version = "1.1.0";
++    sha256 = "1ggsadahlp76zcn1plapszd5v5ja8rh479fwrahqd3knql4dfnr0";
++  })
++  (fetchNuGet {
++    name = "Microsoft.CodeAnalysis.Analyzers";
++    version = "2.9.3";
++    sha256 = "1kskwc9gyd2sx3zwx52qwfsl7s0xhaclmlnxvjsb4jgvpydv3xii";
++  })
++  (fetchNuGet {
++    name = "Microsoft.CodeAnalysis.Analyzers";
++    version = "3.0.0";
++    sha256 = "0bbl0jpqywqmzz2gagld1p2gvdfldjfjmm25hil9wj2nq1zc4di8";
++  })
++  (fetchNuGet {
++    name = "Microsoft.CodeAnalysis.Common";
++    version = "3.3.0";
++    sha256 = "1vwhsp3pjgcfnpapkps9a3z9n2ryiv5bbhzycfljngj5grj63rg2";
++  })
++  (fetchNuGet {
++    name = "Microsoft.CodeAnalysis.Common";
++    version = "3.6.0";
++    sha256 = "0i8x90700jr30j580mpawj6d90fngrb2zpkjjbn7f8r2p1mz75y7";
++  })
++  (fetchNuGet {
++    name = "Microsoft.CodeAnalysis.CSharp";
++    version = "3.3.0";
++    sha256 = "09nmd5h1r2q0dwp1dfpn4anvs8sfi3rwcgpcv28lrhky8vc51424";
++  })
++  (fetchNuGet {
++    name = "Microsoft.CodeAnalysis.CSharp";
++    version = "3.6.0";
++    sha256 = "0c44qp7lfpja6cq5nk7851qrswm2z1k2pnvsw43j9ybf10a27jrn";
++  })
++  (fetchNuGet {
++    name = "Microsoft.CodeAnalysis.Razor";
++    version = "3.1.1";
++    sha256 = "03n5rli6v1kvghha82zar3dvvkbc2vb9g8zp5fjrzhvp4l74ingn";
 +  })
 +  (fetchNuGet {
 +    name = "Microsoft.CodeCoverage";
@@ -140,13 +378,143 @@ index 000000000000..65afa6b72c48
 +  })
 +  (fetchNuGet {
 +    name = "Microsoft.CSharp";
++    version = "4.5.0";
++    sha256 = "01i28nvzccxbqmiz217fxs6hnjwmd5fafs37rd49a6qp53y6623l";
++  })
++  (fetchNuGet {
++    name = "Microsoft.CSharp";
 +    version = "4.7.0";
 +    sha256 = "0gd67zlw554j098kabg887b5a6pq9kzavpa3jjy5w53ccjzjfy8j";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Data.Sqlite.Core";
++    version = "3.1.4";
++    sha256 = "1pahyqjs4l9g1wg9hvxf68kgzzf72ny2i7n7ai97a389p2c86xvh";
++  })
++  (fetchNuGet {
++    name = "Microsoft.DotNet.PlatformAbstractions";
++    version = "2.0.4";
++    sha256 = "1fdzln4im9hb55agzwchbfgm3vmngigmbpci5j89b0gqcxixmv8j";
++  })
++  (fetchNuGet {
++    name = "Microsoft.DotNet.PlatformAbstractions";
++    version = "3.1.4";
++    sha256 = "1s5h96zdc3vh1v03gizmqfw5hmksajw10bdrj79pm8brbyzipxia";
++  })
++  (fetchNuGet {
++    name = "Microsoft.EntityFrameworkCore.Abstractions";
++    version = "3.1.0";
++    sha256 = "1bd6hilnwp47z3l14qspdxi5f5nhv6rivarc6w8wil425bq0h3pd";
++  })
++  (fetchNuGet {
++    name = "Microsoft.EntityFrameworkCore.Abstractions";
++    version = "3.1.4";
++    sha256 = "07l7137pzwh0k4m53ji5j6a2zmbbzrl164p18wxcri77ds5is4g7";
++  })
++  (fetchNuGet {
++    name = "Microsoft.EntityFrameworkCore.Analyzers";
++    version = "3.1.0";
++    sha256 = "1pjn4wwhxgsiap7byld114kx6m0nm6696r8drspqic7lskm4y305";
++  })
++  (fetchNuGet {
++    name = "Microsoft.EntityFrameworkCore.Analyzers";
++    version = "3.1.4";
++    sha256 = "1zaqn9z7ns6p6jgnffzkgpziqr2wqs68g2sa0c11kaclhlhgvvbv";
++  })
++  (fetchNuGet {
++    name = "Microsoft.EntityFrameworkCore.Design";
++    version = "3.1.4";
++    sha256 = "10mxnbiw23ia4sln86sd3gn84yhmrb6r2kipzid4h1g15paal9gi";
++  })
++  (fetchNuGet {
++    name = "Microsoft.EntityFrameworkCore.Relational";
++    version = "3.1.0";
++    sha256 = "0javqw6c27ppcysigjvcjcw3mk0gg1pv2pmwfpvvryr1pb4a9n55";
++  })
++  (fetchNuGet {
++    name = "Microsoft.EntityFrameworkCore.Relational";
++    version = "3.1.4";
++    sha256 = "1344rsavawwg69dx8xsl08hcs43lc6h7z4mn461dcx85rirlwd0v";
++  })
++  (fetchNuGet {
++    name = "Microsoft.EntityFrameworkCore.Sqlite.Core";
++    version = "3.1.4";
++    sha256 = "080qz0b52i7v5c1sgnqlh9px9881cfr1x06np66hdgmh0ni5c1lw";
++  })
++  (fetchNuGet {
++    name = "Microsoft.EntityFrameworkCore.Sqlite";
++    version = "3.1.4";
++    sha256 = "009mcmakw0p7k8xrz920a8qc0rjv361awiz8jia5i5a8p5ihgkbx";
++  })
++  (fetchNuGet {
++    name = "Microsoft.EntityFrameworkCore";
++    version = "3.1.0";
++    sha256 = "1l12lsk1xfrv5pjnm0b9w9kncgdh0pcjcbxl4zrsg82s7bs7dhda";
++  })
++  (fetchNuGet {
++    name = "Microsoft.EntityFrameworkCore";
++    version = "3.1.4";
++    sha256 = "11w63yp7fk9qwmnq3lmpf1h30mlbzfx4zpm89vrs0lprj86g0742";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Extensions.Caching.Abstractions";
++    version = "3.1.0";
++    sha256 = "0j5m2a48rwyzzvbz0hpr2md35iv78b86zyqjnrjq0y4vb7sairc0";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Extensions.Caching.Abstractions";
++    version = "3.1.4";
++    sha256 = "09f96pvpyzylpdaiw3lsvr7p6rs4i21mmhsxl6pkivg5lpfb79sk";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Extensions.Caching.Memory";
++    version = "3.1.0";
++    sha256 = "1hi61647apn25kqjcb37nqafp8fikymdrk43j3kxjbwwwx507jy1";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Extensions.Caching.Memory";
++    version = "3.1.4";
++    sha256 = "0b8ijxjd8lgq8mgnvh3wl4y4wbjj3v5b763y6gslm75fn43iyad8";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Extensions.Configuration.Abstractions";
++    version = "1.1.2";
++    sha256 = "0z83kxfzsgqlshg4x1mhdnhlrprrwsgnnibvwk257drzy9079994";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Extensions.Configuration.Abstractions";
++    version = "2.0.0";
++    sha256 = "1ilz2yrgg9rbjyhn6a5zh9pr51nmh11z7sixb4p7vivgydj9gxwf";
 +  })
 +  (fetchNuGet {
 +    name = "Microsoft.Extensions.Configuration.Abstractions";
 +    version = "2.1.0";
 +    sha256 = "03gzlr3z9j1xnr1k6y91zgxpz3pj27i3zsvjwj7i8jqnlqmk7pxd";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Extensions.Configuration.Abstractions";
++    version = "3.1.0";
++    sha256 = "1f7h52kamljglx5k08ccryilvk6d6cvr9c26lcb6b2c091znzk0q";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Extensions.Configuration.Abstractions";
++    version = "3.1.4";
++    sha256 = "0r33m68y1vgpmqams4sgciizl0w6y97qkp93m0hyn0nlkxqf72l6";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Extensions.Configuration.Binder";
++    version = "2.0.0";
++    sha256 = "1prvdbma6r18n5agbhhabv6g357p1j70gq4m9g0vs859kf44nrgc";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Extensions.Configuration.Binder";
++    version = "3.1.0";
++    sha256 = "13jj7jxihiswmhmql7r5jydbca4x5qj6h7zq10z17gagys6dc7pw";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Extensions.Configuration.Binder";
++    version = "3.1.4";
++    sha256 = "1bnf213zlrh0m3sbhsv601yx21l5xp254jiy2g4hm7zpm8vsz1hz";
 +  })
 +  (fetchNuGet {
 +    name = "Microsoft.Extensions.Configuration.EnvironmentVariables";
@@ -165,8 +533,78 @@ index 000000000000..65afa6b72c48
 +  })
 +  (fetchNuGet {
 +    name = "Microsoft.Extensions.Configuration";
++    version = "2.0.0";
++    sha256 = "0yssxq9di5h6xw2cayp5hj3l9b2p0jw9wcjz73rwk4586spac9s9";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Extensions.Configuration";
 +    version = "2.1.0";
 +    sha256 = "04rjl38wlr1jjjpbzgf64jp0ql6sbzbil0brwq9mgr3hdgwd7vx2";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Extensions.Configuration";
++    version = "3.1.0";
++    sha256 = "1rszgz0rd5kvib5fscz6ss3pkxyjwqy0xpd4f2ypgzf5z5g5d398";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Extensions.Configuration";
++    version = "3.1.4";
++    sha256 = "0npc18pjl86d06czb0fy6ln3prfpwfb16p6709xx2jrsl96dp9bp";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Extensions.DependencyInjection.Abstractions";
++    version = "2.0.0";
++    sha256 = "1pwrfh9b72k9rq6mb2jab5qhhi225d5rjalzkapiayggmygc8nhz";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Extensions.DependencyInjection.Abstractions";
++    version = "2.1.0";
++    sha256 = "0c0cx8r5xkjpxmcfp51959jnp55qjvq28d9vaslk08avvi1by12s";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Extensions.DependencyInjection.Abstractions";
++    version = "3.1.0";
++    sha256 = "1pvms778xkyv1a3gfwrxnh8ja769cxi416n7pcidn9wvg15ifvbh";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Extensions.DependencyInjection.Abstractions";
++    version = "3.1.4";
++    sha256 = "03ys96pqca93zwxvh0vprzms09i9y0lmq32w98m6klbizq01fc06";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Extensions.DependencyInjection";
++    version = "2.0.0";
++    sha256 = "018izzgykaqcliwarijapgki9kp2c560qv8qsxdjywr7byws5apq";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Extensions.DependencyInjection";
++    version = "3.1.0";
++    sha256 = "1xc61dy07bn2q73mx1z3ylrw80xpa682qjby13gklnqq636a3gab";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Extensions.DependencyInjection";
++    version = "3.1.4";
++    sha256 = "0rhyjgdpjm56drvrvqd9v1xq1qhyrpwwn2pjsz17g2s462rwliqx";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Extensions.DependencyModel";
++    version = "2.0.4";
++    sha256 = "041i1vlcibpzgalxxzdk81g5pgmqvmz2g61k0rqa2sky0wpvijx9";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Extensions.DependencyModel";
++    version = "3.1.1";
++    sha256 = "0qa04dspjl4qk7l8d66wqyrvhp5dxcfn2j4r8mmj362xyrp3r8sh";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Extensions.DependencyModel";
++    version = "3.1.4";
++    sha256 = "0r0wv4k0ig6mrl6fr184zqbf5f010d6i2an2ws23g2bjvk8jh1bk";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Extensions.FileProviders.Abstractions";
++    version = "2.0.0";
++    sha256 = "0d6y5isjy6jpf4w3f3w89cwh9p40glzhwvm7cwhx05wkqd8bk9w4";
 +  })
 +  (fetchNuGet {
 +    name = "Microsoft.Extensions.FileProviders.Abstractions";
@@ -184,9 +622,39 @@ index 000000000000..65afa6b72c48
 +    sha256 = "1d2622qp22x1cnlwycnzjbc3sgi9jria26fk78zwzsa08npa3avv";
 +  })
 +  (fetchNuGet {
++    name = "Microsoft.Extensions.Hosting.Abstractions";
++    version = "2.0.0";
++    sha256 = "056wgjcdzvz1qwb26xv6hgxq4xya56qiimhk30v8an8cgsrjk3mc";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Extensions.Hosting.Abstractions";
++    version = "2.1.0";
++    sha256 = "04vm9mdjjzg3lpp2rzpgkpn8h5bzdl3bwcr22lshd3kp602ws4k9";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Extensions.Identity.Core";
++    version = "3.1.4";
++    sha256 = "0kyi03l9d7pnsvrcylc86fcxwnj59mhvmbz4c1d142f8djdrqfid";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Extensions.Identity.Stores";
++    version = "3.1.4";
++    sha256 = "0jb3syy0glyn4nnd7lb7aj412xnqyrwhfavh98rbc5adq9v09nbw";
++  })
++  (fetchNuGet {
 +    name = "Microsoft.Extensions.Logging.Abstractions";
 +    version = "1.0.0";
 +    sha256 = "1sh9bidmhy32gkz6fkli79mxv06546ybrzppfw5v2aq0bda1ghka";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Extensions.Logging.Abstractions";
++    version = "1.1.2";
++    sha256 = "0j9b4z3pf8a5xphx3ksn6jm01rf4z001vfll5kcbxw995xcidjw1";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Extensions.Logging.Abstractions";
++    version = "2.0.0";
++    sha256 = "1x5isi71z02khikzvm7vaschb006pqqrsv86ky1x08a4hir4s43h";
 +  })
 +  (fetchNuGet {
 +    name = "Microsoft.Extensions.Logging.Abstractions";
@@ -194,34 +662,94 @@ index 000000000000..65afa6b72c48
 +    sha256 = "1gvgif1wcx4k6pv7gc00qv1hid945jdywy1s50s33q0hfd91hbnj";
 +  })
 +  (fetchNuGet {
++    name = "Microsoft.Extensions.Logging.Abstractions";
++    version = "3.1.0";
++    sha256 = "1zyalrcksszmn9r5xjnirfh7847axncgzxkk3k5srbvlcch8fw8g";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Extensions.Logging.Abstractions";
++    version = "3.1.4";
++    sha256 = "1rkl0yqmi5vfivn641866v2mdsgdy8amym546y6lzbab39g24b5n";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Extensions.Logging.Filter";
++    version = "1.1.2";
++    sha256 = "1pip87q89376xxpi3r5pf9vxhqxx21qrp179fbldbkr2m1577k9m";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Extensions.Logging";
++    version = "2.0.0";
++    sha256 = "1jkwjcq1ld9znz1haazk8ili2g4pzfdp6i7r7rki4hg3jcadn386";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Extensions.Logging";
++    version = "3.1.0";
++    sha256 = "1d3yhqj1rav7vswm747j7w8fh8paybji4rz941hhlq4b12mfqfh4";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Extensions.Logging";
++    version = "3.1.4";
++    sha256 = "04asfrhfrcl3ijilry2pr28ql5m6pgrwapadikgcg66jjxbx75zq";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Extensions.Options.ConfigurationExtensions";
++    version = "2.0.0";
++    sha256 = "1isc3rjbzz60f7wbmgcwslx5d10hm5hisnk7v54vfi2bz7132gll";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Extensions.Options";
++    version = "2.0.0";
++    sha256 = "0g4zadlg73f507krilhaaa7h0jdga216syrzjlyf5fdk25gxmjqh";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Extensions.Options";
++    version = "3.1.0";
++    sha256 = "0akccwhpn93a4qrssyb3rszdsp3j4p9hlxbsb7yhqb78xydaqhyh";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Extensions.Options";
++    version = "3.1.4";
++    sha256 = "0jphncx82l7jm5xi49dfxhbh24wv86sy44022chd7bkizllsypp4";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Extensions.PlatformAbstractions";
++    version = "1.1.0";
++    sha256 = "0r4j8v2vvp3kalvb11ny9cvpls3nrvqj0c81rxbkh99ynd2dbscp";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Extensions.Primitives";
++    version = "1.1.1";
++    sha256 = "0rcwxz1r89y96s8k3bmg0v6zdqanqfp09khy5l99wnl777y15g7x";
++  })
++  (fetchNuGet {
++    name = "Microsoft.Extensions.Primitives";
++    version = "2.0.0";
++    sha256 = "1xppr5jbny04slyjgngxjdm0maxdh47vq481ps944d7jrfs0p3mb";
++  })
++  (fetchNuGet {
 +    name = "Microsoft.Extensions.Primitives";
 +    version = "2.1.0";
 +    sha256 = "1r9gzwdfmb8ysnc4nzmyz5cyar1lw0qmizsvrsh252nhlyg06nmb";
 +  })
 +  (fetchNuGet {
-+    name = "Microsoft.IdentityModel.Clients.ActiveDirectory";
-+    version = "3.14.2";
-+    sha256 = "0g9a2z1qjxd71lqqghp0a542xk9jkvz951bbnnnw43is4hlnqncq";
++    name = "Microsoft.Extensions.Primitives";
++    version = "3.1.0";
++    sha256 = "1w1y22njywwysi8qjnj4m83qhbq0jr4mmjib0hfawz6cwamh7xrb";
 +  })
 +  (fetchNuGet {
-+    name = "Microsoft.IdentityModel.JsonWebTokens";
-+    version = "5.4.0";
-+    sha256 = "0a5fn0p10dmkwa7vvbq28xw78aq33xm7c82l7vhla95n0lr178n8";
-+  })
-+  (fetchNuGet {
-+    name = "Microsoft.IdentityModel.Logging";
-+    version = "5.4.0";
-+    sha256 = "1idlpyg3q3syam6aflfbnsa7iql685mjralr1cnfpryf00lm59v0";
-+  })
-+  (fetchNuGet {
-+    name = "Microsoft.IdentityModel.Tokens";
-+    version = "5.4.0";
-+    sha256 = "0gpdh5rs0p97zm41pphha8n3ccd50b1iszikj3917f111khpw8l0";
++    name = "Microsoft.Extensions.Primitives";
++    version = "3.1.4";
++    sha256 = "12xvysk024aghrcwzv4525vznnk8lqmknl2vqqxhq4k5hjxpsysp";
 +  })
 +  (fetchNuGet {
 +    name = "Microsoft.NET.Test.Sdk";
 +    version = "16.6.1";
 +    sha256 = "0jjdg468jc6pv2z764f3xc19lcr772nzjm9cjfqq3bqw8vkpzmhv";
++  })
++  (fetchNuGet {
++    name = "Microsoft.NetCore.Analyzers";
++    version = "2.9.8";
++    sha256 = "1klybsdy9yw49zlpmix4vjdhmfaibg5h9yx03vszdnijzap7vpsx";
 +  })
 +  (fetchNuGet {
 +    name = "Microsoft.NETCore.Platforms";
@@ -230,13 +758,18 @@ index 000000000000..65afa6b72c48
 +  })
 +  (fetchNuGet {
 +    name = "Microsoft.NETCore.Platforms";
-+    version = "1.0.2";
-+    sha256 = "17rrj0awknxx6rpdxr7yijdxqdmbbpdlcf2nsadjbd4d2gw7dck0";
++    version = "1.1.0";
++    sha256 = "08vh1r12g6ykjygq5d3vq09zylgb84l63k49jc4v8faw9g93iqqm";
 +  })
 +  (fetchNuGet {
 +    name = "Microsoft.NETCore.Platforms";
-+    version = "1.1.0";
-+    sha256 = "08vh1r12g6ykjygq5d3vq09zylgb84l63k49jc4v8faw9g93iqqm";
++    version = "2.0.0";
++    sha256 = "1fk2fk2639i7nzy58m9dvpdnzql4vb8yl8vr19r2fp8lmj9w2jr0";
++  })
++  (fetchNuGet {
++    name = "Microsoft.NETCore.Platforms";
++    version = "2.1.2";
++    sha256 = "1507hnpr9my3z4w1r6xk5n0s1j3y6a2c2cnynj76za7cphxi1141";
 +  })
 +  (fetchNuGet {
 +    name = "Microsoft.NETCore.Targets";
@@ -269,24 +802,49 @@ index 000000000000..65afa6b72c48
 +    sha256 = "0j0c1wj4ndj21zsgivsc24whiya605603kxrbiw6wkfdync464wq";
 +  })
 +  (fetchNuGet {
-+    name = "Microsoft.Win32.Registry";
-+    version = "4.3.0";
-+    sha256 = "1gxyzxam8163vk1kb6xzxjj4iwspjsz9zhgn1w9rjzciphaz0ig7";
++    name = "MySqlConnector";
++    version = "0.61.0";
++    sha256 = "0b0mc41dsih4p1ky3kcmibsz4bw14w439nraq5732wjfkq2sqdxg";
 +  })
 +  (fetchNuGet {
 +    name = "NBitcoin.Altcoins";
-+    version = "2.0.19";
-+    sha256 = "12a3bf1pi6sq78z6h3clyczvycx7cjry8fby4fyi748wjwljjizz";
-+  })
-+  (fetchNuGet {
-+    name = "NBitcoin.TestFramework";
-+    version = "2.0.11";
-+    sha256 = "09jrbq9p5k67kdic2038s7q299y2nc8ij6m55m3m8hys7jdrrv05";
++    version = "2.0.16";
++    sha256 = "0fsdb96k5lwyq4d7h7yg91qghima08yk0bsw5cvr4h2jsfphk423";
 +  })
 +  (fetchNuGet {
 +    name = "NBitcoin";
-+    version = "5.0.54";
-+    sha256 = "0mx2gr8j8bc4mf1vi1fvqj3672qalxvzvincc61if79p46cik24b";
++    version = "5.0.33";
++    sha256 = "030q609b9lhapq4wfl1w3impjw5m40kz2rg1s9jn3bn8yjfmsi4a";
++  })
++  (fetchNuGet {
++    name = "NBitcoin";
++    version = "5.0.4";
++    sha256 = "04iafda61izzxb691brk72qs01m5dadqb4970nw5ayck6275s71i";
++  })
++  (fetchNuGet {
++    name = "NBitcoin";
++    version = "5.0.40";
++    sha256 = "1rqzn84yaww4afagwg8jg1l5qdkvqyjdfcyd5widddqwxabbsjvh";
++  })
++  (fetchNuGet {
++    name = "NBitcoin";
++    version = "5.0.45";
++    sha256 = "102vwxwkg367yxv26hycnc7hjxlv2zvsgr8g6adw8dmzsxck5fwk";
++  })
++  (fetchNuGet {
++    name = "NBitcoin";
++    version = "5.0.51";
++    sha256 = "0rg014sl7rqscnranwyfk41xfr5ccjqyx7aidfl5mh0znz44db2g";
++  })
++  (fetchNuGet {
++    name = "NBitpayClient";
++    version = "1.0.0.39";
++    sha256 = "1sgwradg7jnb4n3chwqfkximj1qhgl3r23p0sifmaa0kql2hlira";
++  })
++  (fetchNuGet {
++    name = "NBXplorer.Client";
++    version = "3.0.17";
++    sha256 = "0xx2xshgpci9l9883zpqnmgchpizygy0hcq2wp2ch6yf3hbrj9qq";
 +  })
 +  (fetchNuGet {
 +    name = "NETStandard.Library";
@@ -294,14 +852,19 @@ index 000000000000..65afa6b72c48
 +    sha256 = "1z70wvsx2d847a2cjfii7b83pjfs34q05gb037fdjikv5kbagml8";
 +  })
 +  (fetchNuGet {
-+    name = "NETStandard.Library";
-+    version = "2.0.3";
-+    sha256 = "1fn9fxppfcg4jgypp2pmrpr6awl3qz1xmnri0cygpkwvyx27df1y";
++    name = "Newtonsoft.Json.Bson";
++    version = "1.0.1";
++    sha256 = "1r1hvj5gjl466bya2bfl5aaj8rbwyf5x1msg710wf3k2llbci1xa";
 +  })
 +  (fetchNuGet {
 +    name = "Newtonsoft.Json.Bson";
 +    version = "1.0.2";
 +    sha256 = "0c27bhy9x3c2n26inq32kmp6drpm71n6mqnmcr19wrlcaihglj35";
++  })
++  (fetchNuGet {
++    name = "Newtonsoft.Json.Schema";
++    version = "3.0.13";
++    sha256 = "04vzjz5fb588rh6ji5a0svfzjsdcfpr1qrz9hxpc64z5zhnh6sf4";
 +  })
 +  (fetchNuGet {
 +    name = "Newtonsoft.Json";
@@ -315,8 +878,18 @@ index 000000000000..65afa6b72c48
 +  })
 +  (fetchNuGet {
 +    name = "Newtonsoft.Json";
++    version = "11.0.2";
++    sha256 = "1784xi44f4k8v1fr696hsccmwpy94bz7kixxqlri98zhcxn406b2";
++  })
++  (fetchNuGet {
++    name = "Newtonsoft.Json";
 +    version = "12.0.2";
 +    sha256 = "0w2fbji1smd2y7x25qqibf1qrznmv4s6s0jvrbvr6alb7mfyqvh5";
++  })
++  (fetchNuGet {
++    name = "Newtonsoft.Json";
++    version = "12.0.3";
++    sha256 = "17dzl305d835mzign8r15vkmav2hq8l6g7942dfjpnzr17wwl89x";
 +  })
 +  (fetchNuGet {
 +    name = "Newtonsoft.Json";
@@ -334,9 +907,29 @@ index 000000000000..65afa6b72c48
 +    sha256 = "08a9l18zkhcfa6f56xqylzvmqjzgxsmgkpm2r3ckvxfyml6w0qyy";
 +  })
 +  (fetchNuGet {
++    name = "NicolasDorier.RateLimits";
++    version = "1.1.0";
++    sha256 = "06cajxi8wnrxfwqfnk98avphwiyvg1fw428bd42lqjgq9k414rk9";
++  })
++  (fetchNuGet {
 +    name = "NicolasDorier.StandardConfiguration";
 +    version = "1.0.0.18";
 +    sha256 = "0lgssxafv6cqlw21fb79fm0fcln0clgsk6zadcwrnjv9vampfw7b";
++  })
++  (fetchNuGet {
++    name = "NLog";
++    version = "4.5.10";
++    sha256 = "0d4yqxrhqn2k36h3v1f5pn6qqlagbzg67v6gvxqhz3s4zyc3b8rg";
++  })
++  (fetchNuGet {
++    name = "Npgsql.EntityFrameworkCore.PostgreSQL";
++    version = "3.1.4";
++    sha256 = "1ng9pbamh93g0fbnjq8ygaf40d6rs0fy4s08bjmxpa69k3s8c7a4";
++  })
++  (fetchNuGet {
++    name = "Npgsql";
++    version = "4.1.3.1";
++    sha256 = "0qk3hb8s521c2gy4k3m1i6fhpr133mnw9w85cwsy9j7ghxyca1nv";
 +  })
 +  (fetchNuGet {
 +    name = "NuGet.Frameworks";
@@ -344,9 +937,24 @@ index 000000000000..65afa6b72c48
 +    sha256 = "18ijvmj13cwjdrrm52c8fpq021531zaz4mj4b4zapxaqzzxf2qjr";
 +  })
 +  (fetchNuGet {
-+    name = "RabbitMQ.Client";
-+    version = "5.1.2";
-+    sha256 = "195nxmnva1z2p0ahvn0kswv4d39f5bdy2sl3cxcvfziamc21xrmd";
++    name = "NUglify";
++    version = "1.5.12";
++    sha256 = "0f4gs31z8dwfvd246nrv3m0qkxzav37hxynx2maykza017khynyf";
++  })
++  (fetchNuGet {
++    name = "Pomelo.EntityFrameworkCore.MySql";
++    version = "3.1.1";
++    sha256 = "1jvv2q7pmh5wzsfjim7iby4r1scb30kgj9w6sbm2dp60i6vm32dx";
++  })
++  (fetchNuGet {
++    name = "Pomelo.JsonObject";
++    version = "2.2.1";
++    sha256 = "1w6s9wjbsyvq8cnqknkdzm9chnv0g5gcsrq5i94zp6br9vg7c627";
++  })
++  (fetchNuGet {
++    name = "Portable.BouncyCastle";
++    version = "1.8.1.3";
++    sha256 = "1lv1ljaz8df835jgmp3ny1xgqqjf1s9f25baw7bf8d24qlf25i2g";
 +  })
 +  (fetchNuGet {
 +    name = "runtime.debian.8-x64.runtime.native.System.Security.Cryptography.OpenSsl";
@@ -449,6 +1057,96 @@ index 000000000000..65afa6b72c48
 +    sha256 = "1p4dgxax6p7rlgj4q73k73rslcnz4wdcv8q2flg1s8ygwcm58ld5";
 +  })
 +  (fetchNuGet {
++    name = "Selenium.WebDriver.ChromeDriver";
++    version = "83.0.4103.3900";
++    sha256 = "17j9b637209nm5cs5sgr3vflphkhaxpm8bcjizhgj65r52gn17as";
++  })
++  (fetchNuGet {
++    name = "Selenium.WebDriver";
++    version = "3.141.0";
++    sha256 = "09g0zhz6n7yhxmxlrpzjdykfavr3m4z1gb4cmq304dw0gr8s89mq";
++  })
++  (fetchNuGet {
++    name = "Serilog.AspNetCore";
++    version = "3.2.0";
++    sha256 = "14d1lsw1djsshlkxbn5lkmdvj4372hnddb6788m6ix0mv4mhj3bj";
++  })
++  (fetchNuGet {
++    name = "Serilog.Extensions.Hosting";
++    version = "3.0.0";
++    sha256 = "1r01lsy4rp0wj7ffbjcf9dcg3aipdhy7066yjicja45m0z2y42w6";
++  })
++  (fetchNuGet {
++    name = "Serilog.Extensions.Logging";
++    version = "3.0.1";
++    sha256 = "069qy7dm5nxb372ij112ppa6m99b4iaimj3sji74m659fwrcrl9a";
++  })
++  (fetchNuGet {
++    name = "Serilog.Formatting.Compact";
++    version = "1.0.0";
++    sha256 = "0mi1yzzj33v4nkyspyshhc6nn2mx3y07z5dvv26hl7hw6kb6yazw";
++  })
++  (fetchNuGet {
++    name = "Serilog.Settings.Configuration";
++    version = "3.1.0";
++    sha256 = "1cj5am4n073331gbfm2ylqb9cadl4q3ppzgwmm5c8m1drxpiwkb5";
++  })
++  (fetchNuGet {
++    name = "Serilog.Sinks.Console";
++    version = "3.1.1";
++    sha256 = "0j99as641y1k6havwwkhyr0n08vibiblmfjj6nz051mz8g3864fn";
++  })
++  (fetchNuGet {
++    name = "Serilog.Sinks.Debug";
++    version = "1.0.1";
++    sha256 = "0969mb254kr59bgkq01ybyzca89z3f4n9ng5mdj8m53d5653zf22";
++  })
++  (fetchNuGet {
++    name = "Serilog.Sinks.File";
++    version = "4.1.0";
++    sha256 = "1ry7p9hf1zlnai1j5zjhjp4dqm2agsbpq6cvxgpf5l8m26x6mgca";
++  })
++  (fetchNuGet {
++    name = "Serilog";
++    version = "2.9.0";
++    sha256 = "0z0ib82w9b229a728bbyhzc2hnlbl0ki7nnvmgnv3l741f2vr4i6";
++  })
++  (fetchNuGet {
++    name = "SQLitePCLRaw.bundle_e_sqlite3";
++    version = "2.0.2";
++    sha256 = "00p7n7ndmmh45fhhd3clb11igpzklm1n7r50sdrgnbi5yifv1lxl";
++  })
++  (fetchNuGet {
++    name = "SQLitePCLRaw.core";
++    version = "2.0.2";
++    sha256 = "11mnbnsiirpgmilskqh1issvgzgg08ndq3p3nkrw73hyqr7kl958";
++  })
++  (fetchNuGet {
++    name = "SQLitePCLRaw.lib.e_sqlite3";
++    version = "2.0.2";
++    sha256 = "0967w6r6n94hj0fma3kidb9fx1m2p3fgrw6gpsy6q6jbb33qw6vj";
++  })
++  (fetchNuGet {
++    name = "SQLitePCLRaw.provider.dynamic_cdecl";
++    version = "2.0.2";
++    sha256 = "1lzs8yfjygrwfm3hjmkhnbnpsjzq53ijwx9whmii2r9kjg2a46if";
++  })
++  (fetchNuGet {
++    name = "SSH.NET";
++    version = "2016.1.0";
++    sha256 = "0q08bf9sdf1rf9763z4bk2mr6z381iybm73823scmq9qcpr2jk4d";
++  })
++  (fetchNuGet {
++    name = "SshNet.Security.Cryptography";
++    version = "1.2.0";
++    sha256 = "1xlj8bjavpjk6lrkypk66cxpf2xa31wv73ymrk34d72f05z0xrg0";
++  })
++  (fetchNuGet {
++    name = "System.AppContext";
++    version = "4.1.0";
++    sha256 = "0fv3cma1jp4vgj7a8hqc9n7hr1f1kjp541s6z0q1r6nazb4iz9mz";
++  })
++  (fetchNuGet {
 +    name = "System.AppContext";
 +    version = "4.3.0";
 +    sha256 = "1649qvy3dar900z3g817h17nl8jp4ka5vcfmsr05kh0fshn7j3ya";
@@ -459,16 +1157,6 @@ index 000000000000..65afa6b72c48
 +    sha256 = "0fgns20ispwrfqll4q1zc1waqcmylb3zc50ys9x8zlwxh9pmd9jy";
 +  })
 +  (fetchNuGet {
-+    name = "System.Buffers";
-+    version = "4.4.0";
-+    sha256 = "183f8063w8zqn99pv0ni0nnwh7fgx46qzxamwnans55hhs2l0g19";
-+  })
-+  (fetchNuGet {
-+    name = "System.Buffers";
-+    version = "4.5.0";
-+    sha256 = "1ywfqn4md6g3iilpxjn5dsr0f5lx6z0yvhqp4pgjcamygg73cz2c";
-+  })
-+  (fetchNuGet {
 +    name = "System.Collections.Concurrent";
 +    version = "4.0.12";
 +    sha256 = "07y08kvrzpak873pmyxs129g1ch8l27zmg51pcyj2jvq03n0r0fc";
@@ -477,6 +1165,21 @@ index 000000000000..65afa6b72c48
 +    name = "System.Collections.Concurrent";
 +    version = "4.3.0";
 +    sha256 = "0wi10md9aq33jrkh2c24wr2n9hrpyamsdhsxdcnf43b7y86kkii8";
++  })
++  (fetchNuGet {
++    name = "System.Collections.Immutable";
++    version = "1.5.0";
++    sha256 = "1d5gjn5afnrf461jlxzawcvihz195gayqpcfbv6dd7pxa9ialn06";
++  })
++  (fetchNuGet {
++    name = "System.Collections.Immutable";
++    version = "1.7.0";
++    sha256 = "1gik4sn9jsi1wcy1pyyp0r4sn2g17cwrsh24b2d52vif8p2h24zx";
++  })
++  (fetchNuGet {
++    name = "System.Collections.Immutable";
++    version = "1.7.1";
++    sha256 = "1nh4nlxfc7lbnbl86wwk1a3jwl6myz5j6hvgh5sp4krim9901hsq";
 +  })
 +  (fetchNuGet {
 +    name = "System.Collections.NonGeneric";
@@ -499,6 +1202,11 @@ index 000000000000..65afa6b72c48
 +    sha256 = "19r4y64dqyrq6k4706dnyhhw7fs24kpp3awak7whzss39dakpxk9";
 +  })
 +  (fetchNuGet {
++    name = "System.ComponentModel.Annotations";
++    version = "4.7.0";
++    sha256 = "06x1m46ddxj0ng28d7gry9gjkqdg2kp89jyf480g5gznyybbs49z";
++  })
++  (fetchNuGet {
 +    name = "System.ComponentModel.Primitives";
 +    version = "4.3.0";
 +    sha256 = "1svfmcmgs0w0z9xdw2f2ps05rdxmkxxhf0l17xk9l1l8xfahkqr0";
@@ -512,6 +1220,11 @@ index 000000000000..65afa6b72c48
 +    name = "System.ComponentModel";
 +    version = "4.3.0";
 +    sha256 = "0986b10ww3nshy30x9sjyzm0jx339dkjxjj3401r3q0f6fx2wkcb";
++  })
++  (fetchNuGet {
++    name = "System.Configuration.ConfigurationManager";
++    version = "4.5.0";
++    sha256 = "1frpy24mn6q7hgwayj98kkx89z861f5dmia4j6zc0a2ydgx8x02c";
 +  })
 +  (fetchNuGet {
 +    name = "System.Console";
@@ -530,18 +1243,23 @@ index 000000000000..65afa6b72c48
 +  })
 +  (fetchNuGet {
 +    name = "System.Diagnostics.DiagnosticSource";
++    version = "4.0.0";
++    sha256 = "1n6c3fbz7v8d3pn77h4v5wvsfrfg7v1c57lg3nff3cjyh597v23m";
++  })
++  (fetchNuGet {
++    name = "System.Diagnostics.DiagnosticSource";
 +    version = "4.3.0";
 +    sha256 = "0z6m3pbiy0qw6rn3n209rrzf9x1k4002zh90vwcrsym09ipm2liq";
 +  })
 +  (fetchNuGet {
 +    name = "System.Diagnostics.DiagnosticSource";
-+    version = "4.5.1";
-+    sha256 = "1j8dgilsgd0n7y87wq1cdlnwck96wijhbyhdp4d01l1gzm3074c1";
++    version = "4.7.0";
++    sha256 = "0cr0v5dz8l5ackxv6b772fjcyj2nimqmrmzanjs4cw2668v568n1";
 +  })
 +  (fetchNuGet {
-+    name = "System.Diagnostics.Process";
-+    version = "4.3.0";
-+    sha256 = "0g4prsbkygq8m21naqmcp70f24a1ksyix3dihb1r1f71lpi3cfj7";
++    name = "System.Diagnostics.DiagnosticSource";
++    version = "4.7.1";
++    sha256 = "1mivaifniyrqwlnvzsfaxzrh2sd981bwzs3cbvs5wi7jjzbcqr4p";
 +  })
 +  (fetchNuGet {
 +    name = "System.Diagnostics.Tools";
@@ -552,6 +1270,11 @@ index 000000000000..65afa6b72c48
 +    name = "System.Diagnostics.Tools";
 +    version = "4.3.0";
 +    sha256 = "0in3pic3s2ddyibi8cvgl102zmvp9r9mchh82ns9f0ms4basylw1";
++  })
++  (fetchNuGet {
++    name = "System.Diagnostics.TraceSource";
++    version = "4.0.0";
++    sha256 = "1mc7r72xznczzf6mz62dm8xhdi14if1h8qgx353xvhz89qyxsa3h";
 +  })
 +  (fetchNuGet {
 +    name = "System.Diagnostics.Tracing";
@@ -585,6 +1308,11 @@ index 000000000000..65afa6b72c48
 +  })
 +  (fetchNuGet {
 +    name = "System.Globalization.Extensions";
++    version = "4.0.1";
++    sha256 = "0hjhdb5ri8z9l93bw04s7ynwrjrhx2n0p34sf33a9hl9phz69fyc";
++  })
++  (fetchNuGet {
++    name = "System.Globalization.Extensions";
 +    version = "4.3.0";
 +    sha256 = "02a5zfxavhv3jd437bsncbhd2fp1zv4gxzakp1an9l6kdq1mcqls";
 +  })
@@ -599,9 +1327,9 @@ index 000000000000..65afa6b72c48
 +    sha256 = "1cp68vv683n6ic2zqh2s1fn4c2sd87g5hpp6l4d4nj4536jz98ki";
 +  })
 +  (fetchNuGet {
-+    name = "System.IdentityModel.Tokens.Jwt";
-+    version = "5.4.0";
-+    sha256 = "05f91fjn054bwphmbbg7c38ipl4i81v73j232jgcq6y16dx6ifyc";
++    name = "System.Interactive.Async";
++    version = "3.1.1";
++    sha256 = "03iq20gq0n2b2sdzs5jhxf46nzkfgvzip6q5248vka2rcvn1yanh";
 +  })
 +  (fetchNuGet {
 +    name = "System.IO.Compression.ZipFile";
@@ -632,6 +1360,11 @@ index 000000000000..65afa6b72c48
 +    name = "System.IO.FileSystem";
 +    version = "4.3.0";
 +    sha256 = "0z2dfrbra9i6y16mm9v1v6k47f0fm617vlb7s5iybjjsz6g1ilmw";
++  })
++  (fetchNuGet {
++    name = "System.IO.Pipelines";
++    version = "4.7.2";
++    sha256 = "16v4qaypm72cfsfqr8z3k6yrpzn0m3apgkh6aljfwpycdk150sf9";
 +  })
 +  (fetchNuGet {
 +    name = "System.IO";
@@ -669,9 +1402,24 @@ index 000000000000..65afa6b72c48
 +    sha256 = "1layqpcx1q4l805fdnj2dfqp6ncx2z42ca06rgsr6ikq4jjgbv30";
 +  })
 +  (fetchNuGet {
++    name = "System.Memory";
++    version = "4.5.3";
++    sha256 = "0naqahm3wljxb5a911d37mwjqjdxv9l0b49p5dmfyijvni2ppy8a";
++  })
++  (fetchNuGet {
++    name = "System.Net.Http";
++    version = "4.1.0";
++    sha256 = "1i5rqij1icg05j8rrkw4gd4pgia1978mqhjzhsjg69lvwcdfg8yb";
++  })
++  (fetchNuGet {
 +    name = "System.Net.Http";
 +    version = "4.3.0";
 +    sha256 = "1i4gc757xqrzflbk7kc5ksn20kwwfjhw9w7pgdkn19y3cgnl302j";
++  })
++  (fetchNuGet {
++    name = "System.Net.NameResolution";
++    version = "4.0.0";
++    sha256 = "0dj3pvpv069nyia28gkl4a0fb7q33hbxz2dg25qvpah3l7pbl0qh";
 +  })
 +  (fetchNuGet {
 +    name = "System.Net.NameResolution";
@@ -689,9 +1437,19 @@ index 000000000000..65afa6b72c48
 +    sha256 = "0c87k50rmdgmxx7df2khd9qj7q35j9rzdmm2572cc55dygmdk3ii";
 +  })
 +  (fetchNuGet {
++    name = "System.Net.Requests";
++    version = "4.0.11";
++    sha256 = "13mka55sa6dg6nw4zdrih44gnp8hnj5azynz47ljsh2791lz3d9h";
++  })
++  (fetchNuGet {
 +    name = "System.Net.Security";
 +    version = "4.3.0";
 +    sha256 = "1aa5igz31ivk6kpgsrwck3jccab7wd88wr52lddmgypmbh9mmf87";
++  })
++  (fetchNuGet {
++    name = "System.Net.Sockets";
++    version = "4.1.0";
++    sha256 = "1385fvh8h29da5hh58jm1v78fzi9fi5vj93vhlm2kvqpfahvpqls";
 +  })
 +  (fetchNuGet {
 +    name = "System.Net.Sockets";
@@ -710,28 +1468,13 @@ index 000000000000..65afa6b72c48
 +  })
 +  (fetchNuGet {
 +    name = "System.Net.WebSockets.Client";
-+    version = "4.0.2";
-+    sha256 = "0p8m9h94h9za8281hngpi6awka6v26s1gkk0npmxzqq4ilas6b4s";
-+  })
-+  (fetchNuGet {
-+    name = "System.Net.WebSockets.Client";
 +    version = "4.3.2";
 +    sha256 = "103y8lfsfa5xd1sqmq9sml4qyp4rij2i3fnnw119h119hb04l0rk";
 +  })
 +  (fetchNuGet {
 +    name = "System.Net.WebSockets";
-+    version = "4.0.0";
-+    sha256 = "04jdhq9dp43x1m6hddn06sq74skc50i1yk6hip0224pj6fwxa4k2";
-+  })
-+  (fetchNuGet {
-+    name = "System.Net.WebSockets";
 +    version = "4.3.0";
 +    sha256 = "1gfj800078kggcgl0xyl00a6y5k4wwh2k2qm69rjy22wbmq7fy4p";
-+  })
-+  (fetchNuGet {
-+    name = "System.Numerics.Vectors";
-+    version = "4.4.0";
-+    sha256 = "0rdvma399070b0i46c4qq1h2yvjj3k013sqzkilz4bz5cwmx1rba";
 +  })
 +  (fetchNuGet {
 +    name = "System.ObjectModel";
@@ -742,16 +1485,6 @@ index 000000000000..65afa6b72c48
 +    name = "System.ObjectModel";
 +    version = "4.3.0";
 +    sha256 = "191p63zy5rpqx7dnrb3h7prvgixmk168fhvvkkvhlazncf8r3nc2";
-+  })
-+  (fetchNuGet {
-+    name = "System.Private.DataContractSerialization";
-+    version = "4.1.1";
-+    sha256 = "1xk9wvgzipssp1393nsg4n16zbr5481k03nkdlj954hzq5jkx89r";
-+  })
-+  (fetchNuGet {
-+    name = "System.Private.DataContractSerialization";
-+    version = "4.3.0";
-+    sha256 = "06fjipqvjp559rrm825x6pll8gimdj9x1n3larigh5hsm584gndw";
 +  })
 +  (fetchNuGet {
 +    name = "System.Reflection.Emit.ILGeneration";
@@ -792,6 +1525,11 @@ index 000000000000..65afa6b72c48
 +    name = "System.Reflection.Extensions";
 +    version = "4.3.0";
 +    sha256 = "02bly8bdc98gs22lqsfx9xicblszr2yan7v2mmw3g7hy6miq5hwq";
++  })
++  (fetchNuGet {
++    name = "System.Reflection.Metadata";
++    version = "1.6.0";
++    sha256 = "1wdbavrrkajy7qbdblpbpbalbdl48q3h34cchz24gvdgyrlf15r4";
 +  })
 +  (fetchNuGet {
 +    name = "System.Reflection.Primitives";
@@ -835,8 +1573,33 @@ index 000000000000..65afa6b72c48
 +  })
 +  (fetchNuGet {
 +    name = "System.Runtime.CompilerServices.Unsafe";
++    version = "4.3.0";
++    sha256 = "149xcsa1pphlrc2zfmca9n822g4mxk7s2a44phvf34r0fajm3hk8";
++  })
++  (fetchNuGet {
++    name = "System.Runtime.CompilerServices.Unsafe";
++    version = "4.4.0";
++    sha256 = "0a6ahgi5b148sl5qyfpyw383p3cb4yrkm802k29fsi4mxkiwir29";
++  })
++  (fetchNuGet {
++    name = "System.Runtime.CompilerServices.Unsafe";
 +    version = "4.5.0";
 +    sha256 = "17labczwqk3jng3kkky73m0jhi8wc21vbl7cz5c0hj2p1dswin43";
++  })
++  (fetchNuGet {
++    name = "System.Runtime.CompilerServices.Unsafe";
++    version = "4.5.2";
++    sha256 = "1vz4275fjij8inf31np78hw50al8nqkngk04p3xv5n4fcmf1grgi";
++  })
++  (fetchNuGet {
++    name = "System.Runtime.CompilerServices.Unsafe";
++    version = "4.6.0";
++    sha256 = "0xmzi2gpbmgyfr75p24rqqsba3cmrqgmcv45lsqp5amgrdwd0f0m";
++  })
++  (fetchNuGet {
++    name = "System.Runtime.CompilerServices.Unsafe";
++    version = "4.7.0";
++    sha256 = "16r6sn4czfjk8qhnz7bnqlyiaaszr0ihinb7mq9zzr1wba257r54";
 +  })
 +  (fetchNuGet {
 +    name = "System.Runtime.Extensions";
@@ -857,6 +1620,11 @@ index 000000000000..65afa6b72c48
 +    name = "System.Runtime.Handles";
 +    version = "4.3.0";
 +    sha256 = "0sw2gfj2xr7sw9qjn0j3l9yw07x73lcs97p8xfc9w1x9h5g5m7i8";
++  })
++  (fetchNuGet {
++    name = "System.Runtime.InteropServices.RuntimeInformation";
++    version = "4.0.0";
++    sha256 = "0glmvarf3jz5xh22iy3w9v3wyragcm4hfdr17v90vs7vcrm7fgp6";
 +  })
 +  (fetchNuGet {
 +    name = "System.Runtime.InteropServices.RuntimeInformation";
@@ -889,11 +1657,6 @@ index 000000000000..65afa6b72c48
 +    sha256 = "114j35n8gcvn3sqv9ar36r1jjq0y1yws9r0yk8i6wm4aq7n9rs0m";
 +  })
 +  (fetchNuGet {
-+    name = "System.Runtime.Serialization.Json";
-+    version = "4.0.2";
-+    sha256 = "08ypbzs0sb302ga04ds5b2wxa2gg0q50zpa0nvc87ipjhs0v66dn";
-+  })
-+  (fetchNuGet {
 +    name = "System.Runtime.Serialization.Primitives";
 +    version = "4.1.1";
 +    sha256 = "042rfjixknlr6r10vx2pgf56yming8lkjikamg3g4v29ikk78h7k";
@@ -904,11 +1667,6 @@ index 000000000000..65afa6b72c48
 +    sha256 = "01vv2p8h4hsz217xxs0rixvb7f2xzbh6wv1gzbfykcbfrza6dvnf";
 +  })
 +  (fetchNuGet {
-+    name = "System.Runtime.Serialization.Xml";
-+    version = "4.3.0";
-+    sha256 = "1b2cxl2h7s8cydbhbmxhvvq071n9ck61g08npg4gyw7nvg37rfni";
-+  })
-+  (fetchNuGet {
 +    name = "System.Runtime";
 +    version = "4.1.0";
 +    sha256 = "02hdkgk13rvsd6r9yafbwzss8kr55wnj8d5c7xjnp8gqrwc8sn0m";
@@ -917,6 +1675,16 @@ index 000000000000..65afa6b72c48
 +    name = "System.Runtime";
 +    version = "4.3.0";
 +    sha256 = "066ixvgbf2c929kgknshcxqj6539ax7b9m570cp8n179cpfkapz7";
++  })
++  (fetchNuGet {
++    name = "System.Security.AccessControl";
++    version = "4.5.0";
++    sha256 = "1wvwanz33fzzbnd2jalar0p0z3x0ba53vzx1kazlskp7pwyhlnq0";
++  })
++  (fetchNuGet {
++    name = "System.Security.Claims";
++    version = "4.0.1";
++    sha256 = "03dw0ls49bvsrffgwycyifjgz0qzr9r85skqhdyhfd51fqf398n6";
 +  })
 +  (fetchNuGet {
 +    name = "System.Security.Claims";
@@ -984,6 +1752,11 @@ index 000000000000..65afa6b72c48
 +    sha256 = "0pyzncsv48zwly3lw4f2dayqswcfvdwq2nz0dgwmi7fj3pn64wby";
 +  })
 +  (fetchNuGet {
++    name = "System.Security.Cryptography.ProtectedData";
++    version = "4.5.0";
++    sha256 = "11qlc8q6b7xlspayv07718ibzvlj6ddqqxkvcbxv5b24d5kzbrb7";
++  })
++  (fetchNuGet {
 +    name = "System.Security.Cryptography.X509Certificates";
 +    version = "4.1.0";
 +    sha256 = "0clg1bv55mfv5dq00m19cp634zx6inm31kf8ppbq1jgyjf2185dh";
@@ -994,14 +1767,39 @@ index 000000000000..65afa6b72c48
 +    sha256 = "0valjcz5wksbvijylxijjxb1mp38mdhv03r533vnx1q3ikzdav9h";
 +  })
 +  (fetchNuGet {
++    name = "System.Security.Permissions";
++    version = "4.5.0";
++    sha256 = "192ww5rm3c9mirxgl1nzyrwd18am3izqls0hzm0fvcdjl5grvbhm";
++  })
++  (fetchNuGet {
++    name = "System.Security.Principal.Windows";
++    version = "4.0.0";
++    sha256 = "1d3vc8i0zss9z8p4qprls4gbh7q4218l9845kclx7wvw41809k6z";
++  })
++  (fetchNuGet {
 +    name = "System.Security.Principal.Windows";
 +    version = "4.3.0";
 +    sha256 = "00a0a7c40i3v4cb20s2cmh9csb5jv2l0frvnlzyfxh848xalpdwr";
 +  })
 +  (fetchNuGet {
++    name = "System.Security.Principal.Windows";
++    version = "4.5.0";
++    sha256 = "0rmj89wsl5yzwh0kqjgx45vzf694v9p92r4x4q6yxldk1cv1hi86";
++  })
++  (fetchNuGet {
++    name = "System.Security.Principal";
++    version = "4.0.1";
++    sha256 = "1nbzdfqvzzbgsfdd5qsh94d7dbg2v4sw0yx6himyn52zf8z6007p";
++  })
++  (fetchNuGet {
 +    name = "System.Security.Principal";
 +    version = "4.3.0";
 +    sha256 = "12cm2zws06z4lfc4dn31iqv7072zyi4m910d4r6wm8yx85arsfxf";
++  })
++  (fetchNuGet {
++    name = "System.Text.Encoding.CodePages";
++    version = "4.5.1";
++    sha256 = "1z21qyfs6sg76rp68qdx0c9iy57naan89pg7p6i3qpj8kyzn921w";
 +  })
 +  (fetchNuGet {
 +    name = "System.Text.Encoding.Extensions";
@@ -1024,6 +1822,21 @@ index 000000000000..65afa6b72c48
 +    sha256 = "1f04lkir4iladpp51sdgmis9dj4y8v08cka0mbmsy0frc9a4gjqr";
 +  })
 +  (fetchNuGet {
++    name = "System.Text.Encodings.Web";
++    version = "4.4.0";
++    sha256 = "05qp3yivh6gz0vva0v3wjlj3g1b45d5jmz362f2y8ah6yb3rx088";
++  })
++  (fetchNuGet {
++    name = "System.Text.Json";
++    version = "4.7.0";
++    sha256 = "0fp3xrysccm5dkaac4yb51d793vywxks978kkl5x4db9gw29rfdr";
++  })
++  (fetchNuGet {
++    name = "System.Text.Json";
++    version = "4.7.2";
++    sha256 = "10xj1pw2dgd42anikvj9qm23ccssrcp7dpznpj4j7xjp1ikhy3y4";
++  })
++  (fetchNuGet {
 +    name = "System.Text.RegularExpressions";
 +    version = "4.1.0";
 +    sha256 = "1mw7vfkkyd04yn2fbhm38msk7dz2xwvib14ygjsb8dq2lcvr18y7";
@@ -1035,8 +1848,8 @@ index 000000000000..65afa6b72c48
 +  })
 +  (fetchNuGet {
 +    name = "System.Threading.Channels";
-+    version = "4.7.1";
-+    sha256 = "038fyrriypwzsj5fwgnkw79hm5ya0x63r724yizgahbxf512chr2";
++    version = "4.5.0";
++    sha256 = "0n6z3wjia7h2a5vl727p97riydnb6jhhkb1pdcnizza02dwkz0nz";
 +  })
 +  (fetchNuGet {
 +    name = "System.Threading.Tasks.Extensions";
@@ -1047,6 +1860,11 @@ index 000000000000..65afa6b72c48
 +    name = "System.Threading.Tasks.Extensions";
 +    version = "4.3.0";
 +    sha256 = "1xxcx2xh8jin360yjwm4x4cf5y3a2bwpn2ygkfkwkicz7zk50s2z";
++  })
++  (fetchNuGet {
++    name = "System.Threading.Tasks.Extensions";
++    version = "4.5.3";
++    sha256 = "0g7r6hm572ax8v28axrdxz1gnsblg6kszq17g51pj14a5rn2af7i";
 +  })
 +  (fetchNuGet {
 +    name = "System.Threading.Tasks";
@@ -1060,13 +1878,23 @@ index 000000000000..65afa6b72c48
 +  })
 +  (fetchNuGet {
 +    name = "System.Threading.Thread";
-+    version = "4.3.0";
-+    sha256 = "0y2xiwdfcph7znm2ysxanrhbqqss6a3shi1z3c779pj2s523mjx4";
++    version = "4.0.0";
++    sha256 = "1gxxm5fl36pjjpnx1k688dcw8m9l7nmf802nxis6swdaw8k54jzc";
++  })
++  (fetchNuGet {
++    name = "System.Threading.ThreadPool";
++    version = "4.0.10";
++    sha256 = "0fdr61yjcxh5imvyf93n2m3n5g9pp54bnw2l1d2rdl9z6dd31ypx";
 +  })
 +  (fetchNuGet {
 +    name = "System.Threading.ThreadPool";
 +    version = "4.3.0";
 +    sha256 = "027s1f4sbx0y1xqw2irqn6x161lzj8qwvnh2gn78ciiczdv10vf1";
++  })
++  (fetchNuGet {
++    name = "System.Threading.Timer";
++    version = "4.0.1";
++    sha256 = "15n54f1f8nn3mjcjrlzdg6q3520571y012mx7v991x2fvp73lmg6";
 +  })
 +  (fetchNuGet {
 +    name = "System.Threading.Timer";
@@ -1114,14 +1942,54 @@ index 000000000000..65afa6b72c48
 +    sha256 = "0bmz1l06dihx52jxjr22dyv5mxv6pj4852lx68grjm7bivhrbfwi";
 +  })
 +  (fetchNuGet {
-+    name = "System.Xml.XmlSerializer";
-+    version = "4.0.11";
-+    sha256 = "01nzc3gdslw90qfykq4qzr2mdnqxjl4sj0wp3fixiwdmlmvpib5z";
++    name = "System.Xml.XPath.XmlDocument";
++    version = "4.0.1";
++    sha256 = "0l7yljgif41iv5g56l3nxy97hzzgck2a7rhnfnljhx9b0ry41bvc";
 +  })
 +  (fetchNuGet {
-+    name = "System.Xml.XmlSerializer";
-+    version = "4.3.0";
-+    sha256 = "07pa4sx196vxkgl3csvdmw94nydlsm9ir38xxcs84qjn8cycd912";
++    name = "System.Xml.XPath";
++    version = "4.0.1";
++    sha256 = "0fjqgb6y66d72d5n8qq1h213d9nv2vi8mpv8p28j3m9rccmsh04m";
++  })
++  (fetchNuGet {
++    name = "Text.Analyzers";
++    version = "2.6.4";
++    sha256 = "1fm3gjnbfnjap3wphx5x48awriy14a2g3s9c1nc4m8w85k8mqdsl";
++  })
++  (fetchNuGet {
++    name = "TwentyTwenty.Storage.Amazon";
++    version = "2.12.1";
++    sha256 = "03nrkvhki35w1rqx94s97rwxl0qwqlczyiimhrkc72vjppn5p6ph";
++  })
++  (fetchNuGet {
++    name = "TwentyTwenty.Storage.Azure";
++    version = "2.12.1";
++    sha256 = "10q7gpr8kmgzmxrzj3paqlnw4d8li8scwpxkzs11ildscfp6hvlv";
++  })
++  (fetchNuGet {
++    name = "TwentyTwenty.Storage.Google";
++    version = "2.12.1";
++    sha256 = "0d8s7p9brp03h9dpv3wxnqg0xsm7d9p4k6dpxpb9jak535khxzhp";
++  })
++  (fetchNuGet {
++    name = "TwentyTwenty.Storage.Local";
++    version = "2.12.1";
++    sha256 = "1zmjqwd1v3z78ab4vdmaadh94465k1qgpv7ylv8x3sdx4z78yjm8";
++  })
++  (fetchNuGet {
++    name = "TwentyTwenty.Storage";
++    version = "2.12.1";
++    sha256 = "0m41dxzc3hh0f4j1k4q915pvcq6zr0hv1pj6b3sayrn8vjhk64qb";
++  })
++  (fetchNuGet {
++    name = "U2F.Core";
++    version = "1.0.4";
++    sha256 = "0mk32yyihigp9njs54z411fswgzr6x3kw134c7ylwy2d2wmq2n9b";
++  })
++  (fetchNuGet {
++    name = "WindowsAzure.Storage";
++    version = "9.3.3";
++    sha256 = "14b0b0nj85yvyn0h8ghr3kj6di2nkbzjxc2q98f1wcr0151xvdfx";
 +  })
 +  (fetchNuGet {
 +    name = "xunit.abstractions";
@@ -1163,139 +2031,34 @@ index 000000000000..65afa6b72c48
 +    version = "2.4.1";
 +    sha256 = "0xf3kaywpg15flqaqfgywqyychzk15kz0kz34j21rcv78q9ywq20";
 +  })
++  (fetchNuGet {
++    name = "YamlDotNet";
++    version = "8.0.0";
++    sha256 = "09hr1jimmfhcpk97p963y94h2k5p7wzcj4mpwqpdnwzbyrp2flpm";
++  })
 +]
-diff --git a/pkgs/applications/blockchains/nbxplorer/update.sh b/pkgs/applications/blockchains/nbxplorer/update.sh
+diff --git a/pkgs/applications/blockchains/btcpayserver/update.sh b/pkgs/applications/blockchains/btcpayserver/update.sh
 new file mode 100755
-index 000000000000..5db2723ef8e9
+index 000000000000..1f7dbedd0204
 --- /dev/null
-+++ b/pkgs/applications/blockchains/nbxplorer/update.sh
++++ b/pkgs/applications/blockchains/btcpayserver/update.sh
 @@ -0,0 +1,6 @@
 +#!/usr/bin/env bash
 +set -euo pipefail
 +
 +scriptDir=$(cd "${BASH_SOURCE[0]%/*}" && pwd)
 +
-+getVersionFromTags=1 "$scriptDir"/util/update-common.sh nbxplorer "$scriptDir"/deps.nix
-diff --git a/pkgs/applications/blockchains/nbxplorer/util/create-deps.sh b/pkgs/applications/blockchains/nbxplorer/util/create-deps.sh
-new file mode 100755
-index 000000000000..1402d1cd1eb8
---- /dev/null
-+++ b/pkgs/applications/blockchains/nbxplorer/util/create-deps.sh
-@@ -0,0 +1,45 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p dotnet-sdk_3
-+set -euo pipefail
-+
-+# Writes deps for dotnet package in $pkgSrc to $depsFile.
-+# Expects $pkgSrc to contain a single .sln file.
-+
-+pkgSrc=$1
-+depsFile=$2
-+
-+sln=$(cd "$pkgSrc"; find * -maxdepth 0 -name '*.sln' | head -1)
-+[[ $sln ]] || { echo "No .sln file in $pkgSrc" ; exit 1; }
-+
-+tmpdir=$(mktemp -d /tmp/$pkgName-src.XXX)
-+echo "Using tmp dir: $tmpdir"
-+cp -rT "$pkgSrc" "$tmpdir"
-+chmod -R +w "$tmpdir"
-+
-+pushd "$tmpdir" > /dev/null
-+mkdir home
-+echo "Running dotnet restore for $sln"
-+HOME=home DOTNET_CLI_TELEMETRY_OPTOUT=1 \
-+  dotnet restore -v normal --no-cache "$sln" > restore_log
-+
-+echo "{ fetchNuGet }: [" > "$depsFile"
-+while read pkgSpec; do
-+  { read name; read version; } < <(
-+    # Ignore build version part: 1.0.0-beta2+77df2220 -> 1.0.0-beta2
-+    sed -nE 's/.*<id>([^<]*).*/\1/p; s/.*<version>([^<+]*).*/\1/p' "$pkgSpec"
-+  )
-+  sha256=$(nix-hash --type sha256 --flat --base32 "$(dirname "$pkgSpec")"/*.nupkg)
-+  cat >> "$depsFile" <<EOF
-+  (fetchNuGet {
-+    name = "$name";
-+    version = "$version";
-+    sha256 = "$sha256";
-+  })
-+EOF
-+done < <(find home/.nuget/packages -name '*.nuspec' | LC_ALL=C sort)
-+echo "]" >> "$depsFile"
-+
-+echo "Created $depsFile"
-+
-+popd > /dev/null
-+rm -r $tmpdir
-diff --git a/pkgs/applications/blockchains/nbxplorer/util/update-common.sh b/pkgs/applications/blockchains/nbxplorer/util/update-common.sh
-new file mode 100755
-index 000000000000..c69168ccbbb1
---- /dev/null
-+++ b/pkgs/applications/blockchains/nbxplorer/util/update-common.sh
-@@ -0,0 +1,51 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p coreutils curl jq common-updater-scripts dotnet-sdk_3
-+set -euo pipefail
-+
-+# This script uses the following env vars:
-+# getVersionFromTags
-+# onlyCreateDeps
-+
-+pkgName=$1
-+depsFile=$2
-+
-+: ${getVersionFromTags:=}
-+: ${onlyCreateDeps:=}
-+
-+scriptDir=$(cd "${BASH_SOURCE[0]%/*}" && pwd)
-+nixpkgs=$(realpath "$scriptDir"/../../../../..)
-+
-+evalNixpkgs() {
-+  nix eval --raw "(with import \"$nixpkgs\" {}; $1)"
-+}
-+
-+getRepo() {
-+  url=$(evalNixpkgs $pkgName.src.meta.homepage)
-+  echo $(basename $(dirname $url))/$(basename $url)
-+}
-+
-+getLatestVersionTag() {
-+  "$nixpkgs"/pkgs/common-updater/scripts/list-git-tags https://github.com/$(getRepo) 2>/dev/null \
-+    | sort -V | tail -1 | sed 's|^v||'
-+}
-+
-+if [[ ! $onlyCreateDeps ]]; then
-+  oldVersion=$(evalNixpkgs "$pkgName.version")
-+  if [[ $getVersionFromTags ]]; then
-+    newVersion=$(getLatestVersionTag)
-+  else
-+    newVersion=$(curl -s "https://api.github.com/repos/$(getRepo)/releases" | jq -r '.[0].name')
-+  fi
-+
-+  if [[ $newVersion == $oldVersion ]]; then
-+    echo "nixpkgs already has the latest version $newVersion"
-+    echo "Run this script with env var onlyCreateDeps=1 to recreate "$(basename "$depsFile")
-+    exit 0
-+  else
-+    echo "Updating $pkgName: $oldVersion -> $newVersion"
-+    (cd "$nixpkgs" && update-source-version "$pkgName" "$newVersion")
-+  fi
-+fi
-+
-+storeSrc="$(nix-build "$nixpkgs" -A $pkgName.src --no-out-link)"
-+. "$scriptDir"/create-deps.sh "$storeSrc" "$depsFile"
++"$scriptDir"/../nbxplorer/util/update-common.sh btcpayserver "$scriptDir"/deps.nix
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 77c8fa569928..2d1b7065ed81 100644
+index 2d1b7065ed81..b1a97067fc97 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -24429,7 +24429,9 @@ in
-   namecoin  = callPackage ../applications/blockchains/namecoin.nix  { withGui = true; };
-   namecoind = callPackage ../applications/blockchains/namecoin.nix { withGui = false; };
+@@ -24377,6 +24377,8 @@ in
+   };
+   btc1d = btc1.override { withGui = false; };
  
--  pivx = libsForQt514.callPackage ../applications/blockchains/pivx.nix { withGui = true; };
-+  nbxplorer = callPackage ../applications/blockchains/nbxplorer { };
++  btcpayserver = callPackage ../applications/blockchains/btcpayserver { };
 +
-+  pivx = libsForQt5.callPackage ../applications/blockchains/pivx.nix { withGui = true; };
-   pivxd = callPackage ../applications/blockchains/pivx.nix { withGui = false; };
+   cryptop = python3.pkgs.callPackage ../applications/blockchains/cryptop { };
  
-   ethabi = callPackage ../applications/blockchains/ethabi.nix { };
+   dashpay = callPackage ../applications/blockchains/dashpay.nix { };
