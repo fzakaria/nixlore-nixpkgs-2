@@ -1,37 +1,37 @@
-From: "cryptix" <cryptix@users.noreply.github.com>
+From: "Henry" <cryptix@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aliza: 1.48.10 -> 1.98.32
-Date: Mon, 10 Aug 2020 09:18:53 +0000
-Message-ID: <95062@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aliza: 1.48.10 -> 1.98.32
+Date: Mon, 10 Aug 2020 09:18:54 +0000
+Message-ID: <95062.patch.eeea325e64ad@nixpkgs.nixlore.dev>
+In-Reply-To: <95062@nixpkgs.nixlore.dev>
+References: <95062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95062/commits/eeea325e64ad61cf7d1f00051c622298fef93237
 X-GitHub-Login: cryptix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Package didn't build anymore, RPM link turned 404.
-
-Just fetched the latest and update the hash.
-
-Not a physician but works as expected AFAICT (opened a MRI scan of mine with it and browsed the scans).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95062
-base-commit: c6975c45c3d65bd70c6566d1dcd0604eeba1cdc4
+ pkgs/applications/science/medicine/aliza/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/science/medicine/aliza/default.nix b/pkgs/applications/science/medicine/aliza/default.nix
+index 279f602e3fd5..b4e56591f9c8 100644
+--- a/pkgs/applications/science/medicine/aliza/default.nix
++++ b/pkgs/applications/science/medicine/aliza/default.nix
+@@ -3,11 +3,11 @@
+ with stdenv.lib;
+ stdenv.mkDerivation {
+   pname = "aliza";
+-  version = "1.48.10";
++  version = "1.98.32";
+   src = fetchurl {
+     # See https://www.aliza-dicom-viewer.com/download
+-    url = "https://drive.google.com/uc?export=download&id=16WEScARaSrzJpJkyGuOUxDF95eUwGyET";
+-    sha256 = "1ls16cwd0fmb5axxmy9lgf8cqrf7g7swm26f0gr2vqp4z9bw6qn3";
++    url = "https://drive.google.com/uc?export=download&id=1nggavPhY_633T-AW9PdkcAgbWtzv3QKG";
++    sha256 = "00vbgv8ca9ckgkicyyngrb01yhhcqc8hygg2bls7b44c47hcc8zz";
+     name = "aliza.rpm";
+   };
+ 
