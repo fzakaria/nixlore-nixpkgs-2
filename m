@@ -1,30 +1,38 @@
-From: "Munksgaard" <Munksgaard@users.noreply.github.com>
+From: "Philip Munksgaard" <philip@munksgaard.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell-sexp: Unmark sexp-grammar as broken
-Date: Mon, 10 Aug 2020 10:11:47 +0000
-Message-ID: <95067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.sexp-grammar: Unmark sexp-grammar as broken
+Date: Mon, 10 Aug 2020 10:11:48 +0000
+Message-ID: <95067.patch.4e049dbe5044@nixpkgs.nixlore.dev>
+In-Reply-To: <95067@nixpkgs.nixlore.dev>
+References: <95067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95067/commits/4e049dbe504449e0517b7f6217891566901afcc1
 X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Mark sexp-grammar as not broken
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95067
-base-commit: 951c0d9c57605cec5f64cb8eff88f9b16040f5d7
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 586415a1db83..cc58e7bb3c63 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -6819,7 +6819,6 @@ broken-packages:
+   - introduction
+   - introduction-test
+   - intset
+-  - invertible-grammar
+   - invertible-hlist
+   - invertible-syntax
+   - io-capture
+@@ -9523,7 +9522,6 @@ broken-packages:
+   - setoid
+   - setters
+   - sexp
+-  - sexp-grammar
+   - sexpr-parser
+   - sext
+   - SFML
