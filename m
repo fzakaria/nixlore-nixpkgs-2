@@ -1,33 +1,40 @@
-From: "samuelgrf" <samuelgrf@users.noreply.github.com>
+From: =?utf-8?q?Samuel_Gr=C3=A4fenstein?= <git@samuelgrf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firefox-bin: ffmpeg_3 -> ffmpeg
-Date: Mon, 10 Aug 2020 21:10:42 +0000
-Message-ID: <95113@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefox-bin: ffmpeg_3 -> ffmpeg
+Date: Mon, 10 Aug 2020 21:10:43 +0000
+Message-ID: <95113.patch.8bf91014a717@nixpkgs.nixlore.dev>
+In-Reply-To: <95113@nixpkgs.nixlore.dev>
+References: <95113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95113/commits/8bf91014a7170efd512fd73759333a41b25587a4
 X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This makes the ffmpeg version in firefox-bin consistent with the firefox wrapper.
-
-###### Things done
-Tested video playback in all firefox*-bin packages.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95113
-base-commit: 372735e88eb2ac511faae934e02e45c1afe58404
+ pkgs/applications/networking/browsers/firefox-bin/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox-bin/default.nix b/pkgs/applications/networking/browsers/firefox-bin/default.nix
+index 6f5b18bd56cb..d86b9d6f9870 100644
+--- a/pkgs/applications/networking/browsers/firefox-bin/default.nix
++++ b/pkgs/applications/networking/browsers/firefox-bin/default.nix
+@@ -45,7 +45,7 @@
+ , gnused
+ , gnugrep
+ , gnupg
+-, ffmpeg_3
++, ffmpeg
+ , runtimeShell
+ , mesa # firefox wants gbm for drm+dmabuf
+ , systemLocale ? config.i18n.defaultLocale or "en-US"
+@@ -130,7 +130,7 @@ stdenv.mkDerivation {
+       libpulseaudio
+       (lib.getDev libpulseaudio)
+       systemd
+-      ffmpeg_3
++      ffmpeg
+     ] + ":" + stdenv.lib.makeSearchPathOutput "lib" "lib64" [
+       stdenv.cc.cc
+     ];
