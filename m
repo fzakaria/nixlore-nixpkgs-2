@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "wmww" <wmww@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liquidprompt: unstable-2018-05-21 -> 1.12.0
-Date: Mon, 10 Aug 2020 13:50:16 +0000
-Message-ID: <94495.merged.1597067416@nixpkgs.nixlore.dev>
-In-Reply-To: <94495@nixpkgs.nixlore.dev>
-References: <94495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gtk-layer-shell: 0.1.0 -> 0.2.0
+Date: Mon, 10 Aug 2020 14:05:37 +0000
+Message-ID: <94272.c671375488@nixpkgs.nixlore.dev>
+In-Reply-To: <94272@nixpkgs.nixlore.dev>
+References: <94272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94495
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94272#issuecomment-671375488
+X-GitHub-Login: wmww
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3a7373a7a1a37aa107dfe7cf986cae1efa44560.
+I don't know if meta.changelog needs to be something more specific, but I noticed it's empty and I do now have a changelog here: https://github.com/wmww/gtk-layer-shell/blob/master/CHANGELOG.md
