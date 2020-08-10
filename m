@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roundcube: 1.4.7 -> 1.4.8
-Date: Mon, 10 Aug 2020 21:20:45 +0000
-Message-ID: <95108.c671595933@nixpkgs.nixlore.dev>
-In-Reply-To: <95108@nixpkgs.nixlore.dev>
-References: <95108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/manual: add a section about enabling OpenCL for Intel GPUs
+Date: Mon, 10 Aug 2020 21:27:08 +0000
+Message-ID: <95086.r464600100@nixpkgs.nixlore.dev>
+In-Reply-To: <95086@nixpkgs.nixlore.dev>
+References: <95086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95108#issuecomment-671595933
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95086#pullrequestreview-464600100
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ported to stable as 3a78bb222c585baf3a48740e1887e4fd71e7a35e.
+I have 2 Intel iGPUs on my NixOS machines and I came to the same conclusions as you. I can vouch for the technical accuracy of the information given in the chapter.
