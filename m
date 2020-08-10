@@ -1,69 +1,33 @@
-From: "Alex Rice" <alexrice999@hotmail.co.uk>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] agdaPackages.generic: init at v0.1
-Date: Mon, 10 Aug 2020 09:05:35 +0000
-Message-ID: <95059.patch.c63ece099885@nixpkgs.nixlore.dev>
-In-Reply-To: <95059@nixpkgs.nixlore.dev>
-References: <95059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nheko: dirty fix to #94942
+Date: Mon, 10 Aug 2020 09:09:01 +0000
+Message-ID: <95060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95059/commits/c63ece099885aa68d56db5faddb8e6d67b3275b1
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95060
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/agda/generic/default.nix        | 31 +++++++++++++++++++
- pkgs/top-level/agda-packages.nix              |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/libraries/agda/generic/default.nix
+The real issue is #94952 or #94905. cc @primeos . This fixes #94942 .
 
-diff --git a/pkgs/development/libraries/agda/generic/default.nix b/pkgs/development/libraries/agda/generic/default.nix
-new file mode 100644
-index 000000000000..1287e08bda1d
---- /dev/null
-+++ b/pkgs/development/libraries/agda/generic/default.nix
-@@ -0,0 +1,31 @@
-+{ lib, mkDerivation, fetchFromGitHub, standard-library }:
-+
-+mkDerivation rec {
-+  pname = "generic";
-+  version = "0.1";
-+
-+  src = fetchFromGitHub {
-+    repo = "Generic";
-+    owner = "effectfully";
-+    rev = "v${version}";
-+    sha256 = "121121rg3daaqp91845fbyws6g28hyj1ywmh12n54r3nicb35g5q";
-+  };
-+
-+  buildInputs = [
-+    standard-library
-+  ];
-+
-+  preBuild = ''
-+    echo "module Everything where" > Everything.agda
-+	  find src -name '*.agda' | sed -e 's/src\///;s/\//./g;s/\.agda$//;s/^/import /' >> Everything.agda
-+  '';
-+
-+  meta = with lib; {
-+    description =
-+      "A library for doing generic programming in Agda";
-+    homepage = src.meta.homepage;
-+    license = licenses.mit;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ alexarice turion ];
-+  };
-+}
-diff --git a/pkgs/top-level/agda-packages.nix b/pkgs/top-level/agda-packages.nix
-index 5b5b2d19181c..3209aff94968 100644
---- a/pkgs/top-level/agda-packages.nix
-+++ b/pkgs/top-level/agda-packages.nix
-@@ -24,5 +24,7 @@ let
-     agda-categories = callPackage ../development/libraries/agda/agda-categories { };
- 
-     cubical = callPackage ../development/libraries/agda/cubical { };
-+
-+    generic = callPackage ../development/libraries/agda/generic { };
-   };
- in mkAgdaPackages Agda
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95060
+base-commit: c6975c45c3d65bd70c6566d1dcd0604eeba1cdc4
