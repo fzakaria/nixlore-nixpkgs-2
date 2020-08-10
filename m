@@ -1,15 +1,27 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "lucperkins" <lucperkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csvs-to-sqlite: 1.0 -> 1.1
-Date: Mon, 10 Aug 2020 13:41:58 +0000
-Message-ID: <95036.merged.1597066918@nixpkgs.nixlore.dev>
-In-Reply-To: <95036@nixpkgs.nixlore.dev>
-References: <95036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doppler: init at 3.9.1
+Date: Mon, 10 Aug 2020 13:51:38 +0000
+Message-ID: <94828.rc467918143@nixpkgs.nixlore.dev>
+In-Reply-To: <94828.rc467619677@nixpkgs.nixlore.dev>
+References: <94828@nixpkgs.nixlore.dev> <94828.rc467619677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95036
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94828#discussion_r467918143
+X-GitHub-Login: lucperkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0471d58658531bc82c7c2472549ef57ca8c3cacb.
+> diff --git a/pkgs/tools/security/doppler/default.nix b/pkgs/tools/security/doppler/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +
+> +  src = fetchFromGitHub {
+> +    inherit sha256;
+> +
+> +    owner = "dopplerhq";
+> +    repo = "cli";
+> +    rev = version;
+> +  };
+
+Updated
