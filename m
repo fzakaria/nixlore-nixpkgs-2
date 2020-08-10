@@ -1,33 +1,58 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/manual: add a section about enabling OpenCL for Intel GPUs
-Date: Mon, 10 Aug 2020 14:27:56 +0000
-Message-ID: <95086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/manual: add a section about enabling OpenCL for Intel GPUs
+Date: Mon, 10 Aug 2020 14:27:57 +0000
+Message-ID: <95086.patch.1c26e70bbc9d@nixpkgs.nixlore.dev>
+In-Reply-To: <95086@nixpkgs.nixlore.dev>
+References: <95086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95086/commits/1c26e70bbc9d18044094322e6b8c19db7eee6958
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I don't currently use an Intel GPU, but just trying to fill the blanks in the new GPU accel chapter.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95086
-base-commit: 02d8704c037655518e7ccfced55efac62eeceba6
+ nixos/doc/manual/configuration/gpu-accel.xml | 29 ++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+
+diff --git a/nixos/doc/manual/configuration/gpu-accel.xml b/nixos/doc/manual/configuration/gpu-accel.xml
+index 0aa629cce98f..995581c8735b 100644
+--- a/nixos/doc/manual/configuration/gpu-accel.xml
++++ b/nixos/doc/manual/configuration/gpu-accel.xml
+@@ -100,6 +100,35 @@ ROCR_EXT_DIR=`nix-build '&lt;nixpkgs&gt;' --no-out-link -A rocm-runtime-ext`/lib
+   Image support      Yes</screen>
+       </para>
+     </section>
++
++    <section xml:id="sec-gpu-accel-opencl-intel">
++      <title>Intel</title>
++
++      <para>
++       <link
++         xlink:href="https://en.wikipedia.org/wiki/List_of_Intel_graphics_processing_units#Gen8">Intel
++       Gen8 and later GPUs</link> are supported by the Intel NEO OpenCL
++       runtime that is provided by the
++       <package>intel-compute-runtime</package> package. For Gen7 GPUs,
++       the deprecated Beignet runtime can be used, which is provided
++       by the <package>beignet</package> package. The proprietary Intel
++       OpenCL runtime, in the <package>intel-ocl</package> package, is
++       an alternative for Gen7 GPUs.
++      </para>
++
++      <para>
++       The <package>intel-compute-runtime</package>, <package>beignet</package>,
++       or <package>intel-ocl</package> package can be added to
++       <xref linkend="opt-hardware.opengl.extraPackages"/> to enable OpenCL
++       support. For example, for Gen8 and later GPUs, the following
++       configuration can be used:
++
++	      <programlisting><xref linkend="opt-hardware.opengl.extraPackages"/> = [
++  intel-compute-runtime
++];</programlisting>
++
++      </para>
++    </section>
+   </section>
+ 
+   <section xml:id="sec-gpu-accel-vulkan">
