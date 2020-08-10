@@ -1,15 +1,27 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-quick-stats: 2.1.3 -> 2.1.4
-Date: Mon, 10 Aug 2020 14:44:00 +0000
-Message-ID: <95058.merged.1597070640@nixpkgs.nixlore.dev>
-In-Reply-To: <95058@nixpkgs.nixlore.dev>
-References: <95058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agdaPackages.generic: init at v0.1
+Date: Mon, 10 Aug 2020 15:07:10 +0000
+Message-ID: <95059.rc467970508@nixpkgs.nixlore.dev>
+In-Reply-To: <95059.rc467935202@nixpkgs.nixlore.dev>
+References: <95059@nixpkgs.nixlore.dev> <95059.rc467935202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95058
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95059#discussion_r467970508
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e828343d7c2244e3366dfc1f7eab578ce791ec0d.
+> diff --git a/pkgs/development/libraries/agda/generic/default.nix b/pkgs/development/libraries/agda/generic/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    sha256 = "121121rg3daaqp91845fbyws6g28hyj1ywmh12n54r3nicb35g5q";
+> +  };
+> +
+> +  buildInputs = [
+> +    standard-library
+> +  ];
+> +
+> +  preBuild = ''
+
+Ok, so let's touch this again when there is another library where this trick comes in handy.
