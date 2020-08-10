@@ -1,32 +1,45 @@
-From: "oyren" <oyren@users.noreply.github.com>
+From: "Moritz Scheuren" <m.scheuren@oyra.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gtg: refactor (licenses)
-Date: Mon, 10 Aug 2020 17:17:29 +0000
-Message-ID: <95097@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] license changed to gpl3Plus (for gtg and liblarch)
+Date: Mon, 10 Aug 2020 17:17:30 +0000
+Message-ID: <95097.patch.b555ab89318e@nixpkgs.nixlore.dev>
+In-Reply-To: <95097@nixpkgs.nixlore.dev>
+References: <95097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95097/commits/b555ab89318e3ee1bb1aec92d1c3fb0817c72d18
 X-GitHub-Login: oyren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The given license is wrong as it turned out [here](https://github.com/getting-things-gnome/gtg/issues/445) and through @jtojnar comment (https://github.com/NixOS/nixpkgs/pull/94686#discussion_r465532946).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95097
-base-commit: e6001db0f72b5be755b759298d111538c5b90365
+ pkgs/applications/office/gtg/default.nix             | 2 +-
+ pkgs/development/python-modules/liblarch/default.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/office/gtg/default.nix b/pkgs/applications/office/gtg/default.nix
+index 30d1e3dbac5d..d990bc07ad23 100644
+--- a/pkgs/applications/office/gtg/default.nix
++++ b/pkgs/applications/office/gtg/default.nix
+@@ -61,7 +61,7 @@ python3Packages.buildPythonApplication rec {
+     '';
+     homepage = "https://wiki.gnome.org/Apps/GTG";
+     downloadPage = "https://github.com/getting-things-gnome/gtg/releases";
+-    license = licenses.gpl3Only;
++    license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ oyren ];
+     platforms = platforms.linux;
+   };
+diff --git a/pkgs/development/python-modules/liblarch/default.nix b/pkgs/development/python-modules/liblarch/default.nix
+index d3574af9d314..30b52be0b850 100644
+--- a/pkgs/development/python-modules/liblarch/default.nix
++++ b/pkgs/development/python-modules/liblarch/default.nix
+@@ -41,7 +41,7 @@ buildPythonPackage rec {
+     description = "A python library built to easily handle data structure such are lists, trees and acyclic graphs";
+     homepage = "https://github.com/getting-things-gnome/liblarch";
+     downloadPage = "https://github.com/getting-things-gnome/liblarch/releases";
+-    license = licenses.lgpl3Only;
++    license = licenses.lgpl3Plus;
+     maintainers = with maintainers; [ oyren ];
+     platforms = platforms.linux;
+   };
