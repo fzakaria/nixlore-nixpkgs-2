@@ -1,15 +1,33 @@
-From: "svalaskevicius" <svalaskevicius@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openjdk11: add src.zip for IDEs
-Date: Mon, 10 Aug 2020 13:44:47 +0000
-Message-ID: <95081.c671362971@nixpkgs.nixlore.dev>
-In-Reply-To: <95081@nixpkgs.nixlore.dev>
-References: <95081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xfce.xfwm4: 4.14.4 -> 4.14.5
+Date: Mon, 10 Aug 2020 13:47:37 +0000
+Message-ID: <95082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95081#issuecomment-671362971
-X-GitHub-Login: svalaskevicius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95082
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the resulting jdk is bigger... by 64M but more usable now for development... it was part of jdk8 but not for 11
+###### Motivation for this change
+
+Update to version  [4.14.5](https://gitlab.xfce.org/xfce/xfwm4/-/blob/4404740e79cc56cddfd4f57bc3dcf333e88fc6cd/NEWS)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95082
+base-commit: 0471d58658531bc82c7c2472549ef57ca8c3cacb
