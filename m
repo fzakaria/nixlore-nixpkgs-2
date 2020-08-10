@@ -1,21 +1,25 @@
-From: "samuelgrf" <samuelgrf@users.noreply.github.com>
+From: "paumr" <paumr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-beta-bin: 79.0b7 -> 80.0b5
-Date: Mon, 10 Aug 2020 10:02:18 +0000
-Message-ID: <95023.r464099860@nixpkgs.nixlore.dev>
-In-Reply-To: <95023@nixpkgs.nixlore.dev>
-References: <95023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bind: formatted with nixpkgs-fmt
+Date: Mon, 10 Aug 2020 10:03:56 +0000
+Message-ID: <95050.rc467803604@nixpkgs.nixlore.dev>
+In-Reply-To: <95050.rc467760068@nixpkgs.nixlore.dev>
+References: <95050@nixpkgs.nixlore.dev> <95050.rc467760068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95023#pullrequestreview-464099860
-X-GitHub-Login: samuelgrf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95050#discussion_r467803604
+X-GitHub-Login: paumr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/networking/bind.nix b/nixos/modules/services/networking/bind.nix
+> @@ -33,29 +33,31 @@ let
+>        ${cfg.extraConfig}
+>  
+>        ${ concatMapStrings
+> -          ({ name, file, master ? true, slaves ? [], masters ? [], extraConfig ? "" }:
+> +      (
+> +        { name, file, master ? true, slaves ? [], masters ? [], extraConfig ? "" }:
 
-I've just tested this and VAAPI decoding doesn't work for me.
-
-For VAAPI to work correctly `libva` needs to be added to `libPath` and `ffmpeg_3` needs to be changed to `ffmpeg_4`.
-
-These changes are also mentioned in https://github.com/NixOS/nixpkgs/pull/81917
+might be related to this?
+https://github.com/nix-community/nixpkgs-fmt/issues/126
