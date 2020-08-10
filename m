@@ -1,16 +1,15 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mod_cspnonce: init at 1.3
-Date: Mon, 10 Aug 2020 14:02:05 +0000
-Message-ID: <93527.c671373109@nixpkgs.nixlore.dev>
-In-Reply-To: <93527@nixpkgs.nixlore.dev>
-References: <93527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zoneminder: 1.34.9 -> 1.34.16
+Date: Mon, 10 Aug 2020 14:18:24 +0000
+Message-ID: <93192.c671383334@nixpkgs.nixlore.dev>
+In-Reply-To: <93192@nixpkgs.nixlore.dev>
+References: <93192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93527#issuecomment-671373109
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93192#issuecomment-671383334
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC'ing other httpd module maintainers, for review: @jglukasik @dirkx @womfoo 
-Thanks,
+One external password was *not* blanked out but it's been changed now and shouldn't have been in there in the first place.
