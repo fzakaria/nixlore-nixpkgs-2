@@ -1,36 +1,21 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "kini" <kini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] asls: 0.4.0 -> 0.4.2
-Date: Mon, 10 Aug 2020 01:22:04 +0000
-Message-ID: <95024.patch.447c94f40c98@nixpkgs.nixlore.dev>
-In-Reply-To: <95024@nixpkgs.nixlore.dev>
-References: <95024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccl: 1.11.5 -> 1.12
+Date: Mon, 10 Aug 2020 01:41:06 +0000
+Message-ID: <94586.c671131390@nixpkgs.nixlore.dev>
+In-Reply-To: <94586@nixpkgs.nixlore.dev>
+References: <94586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95024/commits/447c94f40c9820ca2eff28fd3cc415660732dfd2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94586#issuecomment-671131390
+X-GitHub-Login: kini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/asls/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+As best I can tell from looking through the code, it seems to be that ccl wants to add custom dtrace-able points in its own codebase (particularly surrounding the entry/exit points of the garbage collector). Those are defined in [`probes.d`](https://github.com/Clozure/ccl/blob/v1.12/lisp-kernel/probes.d), which has `dtrace -h -s` called on it to generate a `probes.h` file at compile time so that the appropriate probes will be available in the resulting binary.
 
-diff --git a/pkgs/development/tools/misc/asls/default.nix b/pkgs/development/tools/misc/asls/default.nix
-index 8a457593d52f..6999eb3e47a4 100644
---- a/pkgs/development/tools/misc/asls/default.nix
-+++ b/pkgs/development/tools/misc/asls/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "asls";
--  version = "0.4.0";
-+  version = "0.4.2";
- 
-   src = fetchurl {
-     url = "https://github.com/saulecabrera/asls/releases/download/v${version}/bin.tar.gz";
--    sha256 = "0zy89fvdhk2bj41fzx349gi8237ww96s21hlg6blqmfhvfxsnszg";
-+    sha256 = "14dcms0xl6dncwf16vixvf7rq7g15iwq8h4vja0dsiisyfm08aks";
-   };
- 
-   buildInputs = [ erlangR22 ];
+That `dtrace -h -s` call is what is failing with a permissions error. I found a few posts from people trying to compile other software that does this, where the solution they ended up with was to `chmod -s /usr/sbin/dtrace`, but that's not viable here of course. What I'm confused about is, how has the Darwin build not been failing for ccl 1.11.5? It has the same command in its Makefile, and I see it a few lines from the top of [the latest Hydra build log](https://nix-cache.s3.amazonaws.com/log/p5bgn0wlg5gjpqbmv3agbv0a9529s9ak-ccl-1.11.5.drv) without any errors. Maybe the hydra build servers have `/usr/sbin/dtrace` set to be executable by non-root users and @sikmir's environment doesn't? @sikmir, could you try building the existing ccl 1.11.5 from nixpkgs master to see if you get the same error?
+
+If all else fails I suppose we can just patch out the dtrace-related stuff in the ccl source code, since it doesn't seem to be essential to the functionality of the program.
+
+EDIT: May also be related to antivirus running on the system? (see https://github.com/rvm/rvm/issues/4313)
