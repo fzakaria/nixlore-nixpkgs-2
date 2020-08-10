@@ -1,17 +1,38 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php: Drop PHP 7.2 support
-Date: Mon, 10 Aug 2020 20:13:03 +0000
-Message-ID: <95101.r464554548@nixpkgs.nixlore.dev>
-In-Reply-To: <95101@nixpkgs.nixlore.dev>
-References: <95101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nextcloud: add documentation for alternative reverse-proxies
+Date: Mon, 10 Aug 2020 20:13:36 +0000
+Message-ID: <95109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95101#pullrequestreview-464554548
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95109
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
+Follow-up for #93584[1]. This change adds a simple example how to use
+`Nextcloud` with `httpd`.
+
+[1] https://github.com/NixOS/nixpkgs/pull/93584#discussion_r465233063
+
+cc @DavHau 
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95109
+base-commit: 44d841f758d943636b185f76f6a3f54e5e05a910
