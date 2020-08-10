@@ -1,15 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "ndarwincorn" <ndarwincorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] portfolio: 0.46.6 -> 0.47.0
-Date: Sun, 09 Aug 2020 12:36:43 +0000
-Message-ID: <93822.merged.1596976603@nixpkgs.nixlore.dev>
-In-Reply-To: <93822@nixpkgs.nixlore.dev>
-References: <93822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_zen: init at 5.7.10
+Date: Mon, 10 Aug 2020 05:30:07 +0000
+Message-ID: <94027.c671168302@nixpkgs.nixlore.dev>
+In-Reply-To: <94027@nixpkgs.nixlore.dev>
+References: <94027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93822
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94027#issuecomment-671168302
+X-GitHub-Login: ndarwincorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5d6a46776a2edebc558f2dd92845b592f18f155.
+@samuelgrf - cool to see this working w/ that wifi driver--when I first switched to NixOS I gave up on trying to use the zen kernel when I couldn't get the two to play nice.
