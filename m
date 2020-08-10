@@ -1,15 +1,15 @@
-From: "paumr" <paumr@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bind: formatted with nixpkgs-fmt
-Date: Mon, 10 Aug 2020 08:50:27 +0000
-Message-ID: <95050.c671236207@nixpkgs.nixlore.dev>
-In-Reply-To: <95050@nixpkgs.nixlore.dev>
-References: <95050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jitsi: bump jicofo, jitsi-videobridge, jitsi-meet
+Date: Mon, 10 Aug 2020 08:54:32 +0000
+Message-ID: <94962.merged.1597049672@nixpkgs.nixlore.dev>
+In-Reply-To: <94962@nixpkgs.nixlore.dev>
+References: <94962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95050#issuecomment-671236207
-X-GitHub-Login: paumr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94962
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-updated initial PR to use `nixpkgs-fmt version 0.9.0`
+Merged into master as ab65e8112e8aec62499611e9953e190736b6b4ad.
