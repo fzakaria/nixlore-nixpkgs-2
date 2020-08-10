@@ -1,37 +1,149 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Bernardo Meurer" <meurerbernardo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [20.03] openexr,imlbase: 2.3.0 -> 2.4.2 to fix numerous security issues
-Date: Mon, 10 Aug 2020 17:53:07 +0000
-Message-ID: <95102@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] openexr,imlbase: 2.3.0 -> 2.4.1
+Date: Mon, 10 Aug 2020 17:53:08 +0000
+Message-ID: <95102.patch.a5449e7540b8@nixpkgs.nixlore.dev>
+In-Reply-To: <95102@nixpkgs.nixlore.dev>
+References: <95102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95102/commits/a5449e7540b8559586bdc61c2589c7eb976db716
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The `openexr` 2.3.x series hasn't had backports for at least 9 CVEs (see #88358) - I looked at doing them myself and the patches were just too dependent on other intervening changes for me to be able to have any confidence in them, especially what with `openexr` not having any tests enabled. They're also quite serious CVEs.
-
-So I think we've got to bite the bullet and bump 20.03 to ~2.4.1~ 2.4.2. Big rebuild, can't check it all myself, but I've checked `blender`, `gscan2pdf`, `gimp`, `opencv4`, `ufraw`, `openimageio`, `vips`, `imagemagick7`.
-
-Included fix from #86241 too to fix darwin. Tested macos 10.14.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit e5e31593cebf0322fff2badcb8f85eb2cd40da74)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95102
-base-commit: 2d0df467703879324eed5e89fa09f19a45a6b42c
+ .../libraries/ilmbase/bootstrap.patch         | 15 ------------
+ .../development/libraries/ilmbase/default.nix | 23 +++++++------------
+ .../libraries/openexr/bootstrap.patch         | 15 ------------
+ .../development/libraries/openexr/default.nix | 22 +++++++-----------
+ 4 files changed, 16 insertions(+), 59 deletions(-)
+ delete mode 100644 pkgs/development/libraries/ilmbase/bootstrap.patch
+ delete mode 100644 pkgs/development/libraries/openexr/bootstrap.patch
+
+diff --git a/pkgs/development/libraries/ilmbase/bootstrap.patch b/pkgs/development/libraries/ilmbase/bootstrap.patch
+deleted file mode 100644
+index db6af6daebd0..000000000000
+--- a/pkgs/development/libraries/ilmbase/bootstrap.patch
++++ /dev/null
+@@ -1,15 +0,0 @@
+-diff -ur openexr-v2.2.0-src-orig/IlmBase/bootstrap openexr-v2.2.0-src/IlmBase/bootstrap
+---- IlmBase/bootstrap	2015-03-31 01:02:41.000000000 -0400
+-+++ IlmBase/bootstrap	2015-03-31 01:03:35.000000000 -0400
+-@@ -47,11 +47,6 @@
+-     fi
+- }
+- 
+--# Check if /usr/local/share/aclocal exists
+--if [ -d /usr/local/share/aclocal ]; then
+--	ACLOCAL_INCLUDE="$ACLOCAL_INCLUDE -I /usr/local/share/aclocal"
+--fi	
+--
+- run_cmd aclocal -I m4 $ACLOCAL_INCLUDE
+- run_cmd $LIBTOOLIZE --automake --copy
+- run_cmd automake --add-missing --copy
+diff --git a/pkgs/development/libraries/ilmbase/default.nix b/pkgs/development/libraries/ilmbase/default.nix
+index 00cdda1e5708..fbab5b96563a 100644
+--- a/pkgs/development/libraries/ilmbase/default.nix
++++ b/pkgs/development/libraries/ilmbase/default.nix
+@@ -1,14 +1,15 @@
+-{ stdenv, fetchurl, buildPackages, automake, autoconf, libtool, which,
+-  fetchpatch }:
++{ stdenv, lib, buildPackages, automake, autoconf, libtool, which,
++  fetchpatch, openexr }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "ilmbase";
+-  version = "2.3.0";
++  version = lib.getVersion openexr;
+ 
+-  src = fetchurl {
+-    url = "https://github.com/openexr/openexr/releases/download/v${version}/${pname}-${version}.tar.gz";
+-    sha256 = "0qiq5bqq9rxhqjiym2k36sx4vq8adgrz6xf6qwizi9bqm78phsa5";
+-  };
++  # the project no longer provides separate tarballs. We may even want to merge
++  # the ilmbase package into openexr in the future.
++  src = openexr.src;
++
++  sourceRoot = "source/IlmBase";
+ 
+   outputs = [ "out" "dev" ];
+ 
+@@ -23,15 +24,7 @@ stdenv.mkDerivation rec {
+   NIX_CFLAGS_LINK = "-pthread";
+ 
+   patches = [
+-    ./bootstrap.patch
+     ./cross.patch
+-    (fetchpatch {
+-      name = "CVE-2018-18443.patch";
+-      url = "https://github.com/kdt3rd/openexr/commit/5fa930b82cff2db386c64ca512af19e60c14d32a.patch";
+-      sha256 = "1j6xd0qkx99acc1szycxaj0wwp01yac67jz48hwc4fwwpz8blx4s";
+-      stripLen = 1;
+-      excludes = [ "CHANGES.md" ];
+-    })
+   ];
+ 
+   # fails 1 out of 1 tests with
+diff --git a/pkgs/development/libraries/openexr/bootstrap.patch b/pkgs/development/libraries/openexr/bootstrap.patch
+deleted file mode 100644
+index af6669c16a45..000000000000
+--- a/pkgs/development/libraries/openexr/bootstrap.patch
++++ /dev/null
+@@ -1,15 +0,0 @@
+-diff -ur openexr-v2.2.0-src-orig/OpenEXR/bootstrap openexr-v2.2.0-src/OpenEXR/bootstrap
+---- OpenEXR/bootstrap	2015-03-31 01:02:41.000000000 -0400
+-+++ OpenEXR/bootstrap	2015-03-31 01:03:35.000000000 -0400
+-@@ -47,11 +47,6 @@
+-     fi
+- }
+- 
+--# Check if /usr/local/share/aclocal exists
+--if [ -d /usr/local/share/aclocal ]; then
+--	ACLOCAL_INCLUDE="$ACLOCAL_INCLUDE -I /usr/local/share/aclocal"
+--fi	
+--
+- run_cmd aclocal -I m4 $ACLOCAL_INCLUDE
+- run_cmd $LIBTOOLIZE --automake --copy
+- run_cmd automake --add-missing --copy
+diff --git a/pkgs/development/libraries/openexr/default.nix b/pkgs/development/libraries/openexr/default.nix
+index 328bce35357f..da8fb4294650 100644
+--- a/pkgs/development/libraries/openexr/default.nix
++++ b/pkgs/development/libraries/openexr/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, buildPackages, fetchurl, autoconf, automake, libtool, pkgconfig,
++{ lib, stdenv, buildPackages, fetchFromGitHub, autoconf, automake, libtool, pkgconfig,
+   zlib, ilmbase, fetchpatch }:
+ 
+ let
+@@ -8,22 +8,16 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "openexr";
+-  version = lib.getVersion ilmbase;
++  version = "2.4.1";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/openexr/openexr/releases/download/v${version}/${pname}-${version}.tar.gz";
+-    sha256 = "19jywbs9qjvsbkvlvzayzi81s976k53wg53vw4xj66lcgylb6v7x";
++  src = fetchFromGitHub {
++    owner = "AcademySoftwareFoundation";
++    repo = "openexr";
++    rev = "v${version}";
++    sha256 = "020gyl8zv83ag6gbcchmqiyx9rh2jca7j8n52zx1gk4rck7kwc01";
+   };
+ 
+-  patches = [
+-    ./bootstrap.patch
+-    (fetchpatch {
+-      name = "CVE-2018-18444.patch";
+-      url = "https://github.com/openexr/openexr/commit/1b0f1e5d7dcf2e9d6cbb4e005e803808b010b1e0.patch";
+-      sha256 = "0f5m4wdwqqg8wfg7azzsz5yfpdrvws314rd4sqfc74j1g6wrcnqj";
+-      stripLen = 1;
+-    })
+-  ];
++  sourceRoot = "source/OpenEXR";
+ 
+   outputs = [ "bin" "dev" "out" "doc" ];
+ 
