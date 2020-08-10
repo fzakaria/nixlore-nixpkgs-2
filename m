@@ -1,15 +1,15 @@
 From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firejail: add patches to fix CVE-2020-17367 and CVE-2020-17368
-Date: Mon, 10 Aug 2020 04:28:47 +0000
-Message-ID: <95015.merged.1597033727@nixpkgs.nixlore.dev>
-In-Reply-To: <95015@nixpkgs.nixlore.dev>
-References: <95015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networking: Set networking.search to [domain] by default
+Date: Mon, 10 Aug 2020 04:32:44 +0000
+Message-ID: <94986.c671157407@nixpkgs.nixlore.dev>
+In-Reply-To: <94986@nixpkgs.nixlore.dev>
+References: <94986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94986#issuecomment-671157407
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a9145523a578f5b912d592aba815140ef5a0ae9.
+I think empty `networking.search` was also possible before? You mean enabling putting an empty search line into `resolv.conf`?
