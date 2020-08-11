@@ -1,102 +1,54 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.poetry-core: init at 1.0.0a9
-Date: Tue, 11 Aug 2020 19:02:35 +0000
-Message-ID: <95208.patch.1ac468299bc2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.pendulum: fix build
+Date: Tue, 11 Aug 2020 19:02:36 +0000
+Message-ID: <95208.patch.3443a855223d@nixpkgs.nixlore.dev>
 In-Reply-To: <95208@nixpkgs.nixlore.dev>
 References: <95208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95208/commits/1ac468299bc2c4a3e2390ffb493aa17e7a13e0a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95208/commits/3443a855223d2590ed0ff134716df9d504463e09
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/poetry-core/default.nix    | 63 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 65 insertions(+)
- create mode 100644 pkgs/development/python-modules/poetry-core/default.nix
+ .../python-modules/pendulum/default.nix         | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/poetry-core/default.nix b/pkgs/development/python-modules/poetry-core/default.nix
-new file mode 100644
-index 000000000000..fb4ff8b2d8a2
---- /dev/null
-+++ b/pkgs/development/python-modules/poetry-core/default.nix
-@@ -0,0 +1,63 @@
-+{ lib, buildPythonPackage, fetchFromGitHub, pythonOlder, isPy27
+diff --git a/pkgs/development/python-modules/pendulum/default.nix b/pkgs/development/python-modules/pendulum/default.nix
+index c658928b4311..7ad80636a5d6 100644
+--- a/pkgs/development/python-modules/pendulum/default.nix
++++ b/pkgs/development/python-modules/pendulum/default.nix
+@@ -1,16 +1,29 @@
+ { lib, fetchPypi, buildPythonPackage, pythonOlder
+-, dateutil, pytzdata, typing }:
++, dateutil
 +, importlib-metadata
-+, intreehooks
-+, isort
-+, pathlib2
-+, pep517
-+, pytest-mock
-+, pytestCheckHook
-+, tomlkit
++, poetry
++, poetry-core
++, pytzdata
 +, typing
-+, virtualenv
 +}:
-+
-+buildPythonPackage rec {
-+  pname = "poetry-core";
-+  version = "1.0.0a9";
+ 
+ buildPythonPackage rec {
+   pname = "pendulum";
+   version = "2.1.2";
 +  format = "pyproject";
-+
-+  src = fetchFromGitHub {
-+    owner = "python-poetry";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "1ln47x1bc1yvhdfwfnkqx4d2j7988a59v8vmcriw14whfgzfki75";
-+  };
-+
-+  # avoid mass-rebuild of python packages
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace "^1.7.0" "^1.6.0"
+ 
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "b06a0ca1bfe41c990bbf0c029f0b6501a7f2ec4e38bfec730712015e8860f207";
+   };
+ 
+-  propagatedBuildInputs = [ dateutil pytzdata ] ++ lib.optional (pythonOlder "3.5") typing;
++  preBuild = ''
++    export HOME=$TMPDIR
 +  '';
-+
-+  nativeBuildInputs = [
-+    intreehooks
-+  ];
-+
-+  propagatedBuildInputs = lib.optionals (pythonOlder "3.8") [
-+    importlib-metadata
-+  ] ++ lib.optionals isPy27 [
-+    pathlib2
-+    typing
-+  ];
-+
-+  checkInputs = [
-+    isort
-+    pep517
-+    pytest-mock
-+    pytestCheckHook
-+    tomlkit
-+    virtualenv
-+  ];
-+
-+  # requires git history to work correctly
-+  disabledTests = [ "default_with_excluded_data" ];
-+
-+  pythonImportsCheck = [ "poetry.core" ];
-+
-+  meta = with lib; {
-+    description = "Core utilities for Poetry";
-+    homepage = "https://github.com/python-poetry/poetry-core/";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ jonringer ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dc4f1b96882b..08ef76a0246a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1142,6 +1142,8 @@ in {
++  nativeBuildInputs = [ poetry-core ];
++  propagatedBuildInputs = [ dateutil pytzdata ]
++  ++ lib.optional (pythonOlder "3.5") typing
++  ++ lib.optionals (pythonOlder "3.8") [ importlib-metadata ];
  
-   poetry = callPackage ../development/python-modules/poetry { };
- 
-+  poetry-core = callPackage ../development/python-modules/poetry-core { };
-+
-   polyline = callPackage ../development/python-modules/polyline { };
- 
-   postorius = disabledIf (!isPy3k) (callPackage ../servers/mail/mailman/postorius.nix { });
+   # No tests
+   doCheck = false;
