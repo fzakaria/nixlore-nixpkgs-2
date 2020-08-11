@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "8573" <8573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: add documentation for alternative reverse-proxies
-Date: Tue, 11 Aug 2020 20:02:14 +0000
-Message-ID: <95109.c672249122@nixpkgs.nixlore.dev>
-In-Reply-To: <95109@nixpkgs.nixlore.dev>
-References: <95109@nixpkgs.nixlore.dev>
+Subject: Re: Is the users module's belief that wheel users are privileged enough to change passwords based on an unchecked assumption that sudo is enabled?
+Date: Tue, 11 Aug 2020 20:05:16 +0000
+Message-ID: <95130.c672250930@nixpkgs.nixlore.dev>
+In-Reply-To: <95130@nixpkgs.nixlore.dev>
+References: <95130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95109#issuecomment-672249122
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95130#issuecomment-672250930
+X-GitHub-Login: 8573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 yes, I would merge this now but it's worth waiting a day or two to see if any other interested parties have any comments :+1:
+I see this code was added to fix issue #7308.  Perhaps this ticket should be closed in favor of that one (if that one is reopened).
