@@ -1,38 +1,17 @@
-From: "Raghav Sood" <r@raghavsood.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-ethereum: 1.9.18 -> 1.9.19
-Date: Tue, 11 Aug 2020 11:49:02 +0000
-Message-ID: <95170.patch.0a3e8eb6fec7@nixpkgs.nixlore.dev>
-In-Reply-To: <95170@nixpkgs.nixlore.dev>
-References: <95170@nixpkgs.nixlore.dev>
+Subject: Re: meson bug: initrd currently doesn't build, blocking channels
+Date: Tue, 11 Aug 2020 11:54:48 +0000
+Message-ID: <95163.c671900522@nixpkgs.nixlore.dev>
+In-Reply-To: <95163@nixpkgs.nixlore.dev>
+References: <95163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95170/commits/0a3e8eb6fec731fdb34f1d91bebb043c5cf7770a
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95163#issuecomment-671900522
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/go-ethereum.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+With meson’s new support for rpath preservation, we patch it to keep everything that is passed in `NIX_LDFLAGS`:
 
-diff --git a/pkgs/applications/blockchains/go-ethereum.nix b/pkgs/applications/blockchains/go-ethereum.nix
-index 421acfef6ba1..85bbf3a0de3d 100644
---- a/pkgs/applications/blockchains/go-ethereum.nix
-+++ b/pkgs/applications/blockchains/go-ethereum.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "go-ethereum";
--  version = "1.9.18";
-+  version = "1.9.19";
- 
-   src = fetchFromGitHub {
-     owner = "ethereum";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0nkzwmrzk0m9662cr18h5i54v07mw8v3fh0csvqx8n50z5fcvb7b";
-+    sha256 = "08wf7qklk31dky2z0l2j9vbyr8721gkvy4dsc60afwrwihwd8lrp";
-   };
- 
-   usb = fetchFromGitHub {
+https://github.com/NixOS/nixpkgs/blob/084d5c0b8c1ca63330538e26a5a7870b5e2f8862/pkgs/development/tools/build-managers/meson/fix-rpath.patch
