@@ -1,39 +1,57 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] broot: disable (impure) br shell function nag, install bash/zsh/fish files for the br function
-Date: Tue, 11 Aug 2020 19:05:25 +0000
-Message-ID: <95209@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] broot: disable nag about installing shell functions
+Date: Tue, 11 Aug 2020 19:05:26 +0000
+Message-ID: <95209.patch.b2b779f68047@nixpkgs.nixlore.dev>
+In-Reply-To: <95209@nixpkgs.nixlore.dev>
+References: <95209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95209/commits/b2b779f680479d634691c4c8ce2baaaf48444515
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I think it makes a lot of sense to disable the nag screen. I am not so sure whether we should also provide shell functions or let home-manager et al. do the work. At any rate:
-
-- In bash, the user needs to source `br.sh` somewhere.
-- In zsh, the user needs to `autoload -Uz br` somewhere.
-- In fish, `br` should just work.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @rycee since home-manager has a broot module.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95209
-base-commit: 8e63d1268c711721b20da2763b189dc9e290fa48
+ pkgs/tools/misc/broot/default.nix | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/broot/default.nix b/pkgs/tools/misc/broot/default.nix
+index bafe507a37c2..ffbc0ff12dfc 100644
+--- a/pkgs/tools/misc/broot/default.nix
++++ b/pkgs/tools/misc/broot/default.nix
+@@ -1,4 +1,12 @@
+-{ stdenv, rustPlatform, fetchFromGitHub, coreutils, libiconv, Security, installShellFiles }:
++{ stdenv
++, rustPlatform
++, fetchFromGitHub
++, installShellFiles
++, makeWrapper
++, coreutils
++, libiconv
++, Security
++}:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "broot";
+@@ -13,7 +21,7 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoSha256 = "18b4lh5x25mbhpffva8ygzm5ad00svm1c3r83vfw0l2f61m7vyjh";
+ 
+-  nativeBuildInputs = [ installShellFiles ];
++  nativeBuildInputs = [ makeWrapper installShellFiles ];
+ 
+   buildInputs = stdenv.lib.optionals stdenv.isDarwin [ libiconv Security ];
+ 
+@@ -27,6 +35,11 @@ rustPlatform.buildRustPackage rec {
+   '';
+ 
+   postInstall = ''
++    # Do not nag users about installing shell integration, since
++    # it is impure.
++    wrapProgram $out/bin/broot \
++      --set BR_INSTALL no
++
+     # install shell completion files
+     OUT_DIR=$releaseDir/build/broot-*/out
+ 
