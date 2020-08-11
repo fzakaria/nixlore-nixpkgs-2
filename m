@@ -1,32 +1,32 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] kresd: runtime fixes
-Date: Tue, 11 Aug 2020 22:38:52 +0000
-Message-ID: <95222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/kresd: remove derivation from systemd.tmpfiles
+Date: Tue, 11 Aug 2020 22:38:53 +0000
+Message-ID: <95222.patch.ed89d043dc86@nixpkgs.nixlore.dev>
+In-Reply-To: <95222@nixpkgs.nixlore.dev>
+References: <95222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95222/commits/ed89d043dc86dc76b6f6df02f8db1153f8719b54
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Not sure about the directory permissions.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Using per-unit directives as per https://github.com/NixOS/nixpkgs/pull/95222#issuecomment-674512571
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95222
-base-commit: 3a78af7101f1c1b6fc9d83e5e0c1efae284d049f
+ nixos/modules/services/networking/kresd.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/nixos/modules/services/networking/kresd.nix b/nixos/modules/services/networking/kresd.nix
+index 26ddd4e811ed..17c229581fba 100644
+--- a/nixos/modules/services/networking/kresd.nix
++++ b/nixos/modules/services/networking/kresd.nix
+@@ -134,8 +134,6 @@ in {
+       CacheDirectoryMode = "0750";
+     };
+ 
+-    systemd.tmpfiles.packages = [ package ];
+-
+     # Try cleaning up the previously default location of cache file.
+     # Note that /var/cache/* should always be safe to remove.
+     # TODO: remove later, probably between 20.09 and 21.03
