@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] [20.03] Fix ibus
-Date: Tue, 11 Aug 2020 18:35:47 +0000
-Message-ID: <95206.c672176479@nixpkgs.nixlore.dev>
-In-Reply-To: <95206@nixpkgs.nixlore.dev>
-References: <95206@nixpkgs.nixlore.dev>
+Subject: Re: pythonPackages.pendulum fails with missing setup.py
+Date: Tue, 11 Aug 2020 18:42:17 +0000
+Message-ID: <95204.c672182937@nixpkgs.nixlore.dev>
+In-Reply-To: <95204@nixpkgs.nixlore.dev>
+References: <95204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95206#issuecomment-672176479
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95204#issuecomment-672182937
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ahh, I need to backport https://github.com/NixOS/nixpkgs/pull/85992 too
+fixed in d58b4c9a14b97312defa629187cc8791c8d73c46
