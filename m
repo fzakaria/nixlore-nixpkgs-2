@@ -1,19 +1,21 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove obsolete attribute goPackagePath in buildGoModule derivations
-Date: Tue, 11 Aug 2020 12:23:41 +0000
-Message-ID: <95092.r465012198@nixpkgs.nixlore.dev>
-In-Reply-To: <95092@nixpkgs.nixlore.dev>
-References: <95092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pypy: 7.1.1 -> 7.3.1
+Date: Tue, 11 Aug 2020 12:26:47 +0000
+Message-ID: <95127.r465014312@nixpkgs.nixlore.dev>
+In-Reply-To: <95127@nixpkgs.nixlore.dev>
+References: <95127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95092#pullrequestreview-465012198
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95127#pullrequestreview-465014312
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-looking good!
+Everything build fine and I have (shortly) tested pypy3 and everything seems fine.
 
-Reviewed-by: zimbatm <zimbatm@users.noreply.github.com>
+Since pypy/pypy3 both rely on a common changes having both updates in a single commit (as opposed as one commit for pypy, one for pypy3) makes perfect sense to me and I am perfectly OK with it.
+
+Reviewed-by: lsix <lsix@users.noreply.github.com>
