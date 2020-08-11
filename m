@@ -1,31 +1,50 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pipewire: 0.3.7 -> 0.3.9
-Date: Tue, 11 Aug 2020 22:39:01 +0000
-Message-ID: <95223@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pipewire: 0.3.7 -> 0.3.9
+Date: Tue, 11 Aug 2020 22:39:02 +0000
+Message-ID: <95223.patch.6aa91cfbbd64@nixpkgs.nixlore.dev>
+In-Reply-To: <95223@nixpkgs.nixlore.dev>
+References: <95223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95223/commits/6aa91cfbbd645301626e58c4ef2bda21817c382c
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95223
-base-commit: 390d38400aa7a425abef6e20c6773e2717b2fda1
+ pkgs/development/libraries/pipewire/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
+index cb5073f50c15..3c61a20ddb01 100644
+--- a/pkgs/development/libraries/pipewire/default.nix
++++ b/pkgs/development/libraries/pipewire/default.nix
+@@ -33,16 +33,16 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "pipewire";
+-  version = "0.3.7";
++  version = "0.3.9";
+ 
+-  outputs = [ "out" "lib" "dev" "doc" ];
++  outputs = [ "out" "dev" "doc" ];
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.freedesktop.org";
+     owner = "pipewire";
+     repo = "pipewire";
+     rev = version;
+-    sha256 = "04l66p0wj553gp2zf3vwwh6jbr1vkf6wrq4za9zlm9dn144am4j2";
++    sha256 = "0q781r32mnm3qy6xcdd2rnb8g50gdi7mi50zmdiq24s24sr8f8r9";
+   };
+ 
+   nativeBuildInputs = [
+@@ -78,6 +78,7 @@ stdenv.mkDerivation rec {
+     "-Ddocs=true"
+     "-Dman=false" # we don't have xmltoman
+     "-Dgstreamer=true"
++    "-Dudevrulesdir=${placeholder "out"}/lib/udev/rules.d"
+   ];
+ 
+   FONTCONFIG_FILE = fontsConf; # Fontconfig error: Cannot load default config file
