@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zulu8: 8.28.0.1 -> 8.48.0.53; zulu: 10.1+11 -> 11.41.23
-Date: Tue, 11 Aug 2020 15:49:15 +0000
-Message-ID: <95151.merged.1597160955@nixpkgs.nixlore.dev>
-In-Reply-To: <95151@nixpkgs.nixlore.dev>
-References: <95151@nixpkgs.nixlore.dev>
+Subject: Re: mkShell should output a file with all buildInputs listed.
+Date: Tue, 11 Aug 2020 15:50:34 +0000
+Message-ID: <95191.c672030687@nixpkgs.nixlore.dev>
+In-Reply-To: <95191@nixpkgs.nixlore.dev>
+References: <95191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95151
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95191#issuecomment-672030687
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2807aa9672e7182a3a60f6dd41c77b6e6c775368.
+(Tagging @domenkozar from our discussion on https://github.com/cachix/cachix/issues/52)
