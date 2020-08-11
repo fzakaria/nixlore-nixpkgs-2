@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 91: evolution-data-server-3.36.4: 1 advisory [7.5]
-Date: Tue, 11 Aug 2020 14:01:34 +0000
-Message-ID: <94741.closed.1597154494@nixpkgs.nixlore.dev>
-In-Reply-To: <94741@nixpkgs.nixlore.dev>
-References: <94741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: Apply patch for CVE-2019-20907
+Date: Tue, 11 Aug 2020 14:05:44 +0000
+Message-ID: <94703.merged.1597154744@nixpkgs.nixlore.dev>
+In-Reply-To: <94703@nixpkgs.nixlore.dev>
+References: <94703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94741
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94703
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into staging as a14859c686da4a9c433aaa287a122519b4e97ca1.
