@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openttd: 1.10.2 -> 1.10.3
-Date: Tue, 11 Aug 2020 19:19:43 +0000
-Message-ID: <95197.merged.1597173583@nixpkgs.nixlore.dev>
-In-Reply-To: <95197@nixpkgs.nixlore.dev>
-References: <95197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python37Packages.pendulum: fix build and add tests
+Date: Tue, 11 Aug 2020 19:24:16 +0000
+Message-ID: <95211.c672215038@nixpkgs.nixlore.dev>
+In-Reply-To: <95211@nixpkgs.nixlore.dev>
+References: <95211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95197
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95211#issuecomment-672215038
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 072501ebfab10c6560cd89e25dc7987fc66cafff.
+mainly this fixes the packages for `python3.7`
