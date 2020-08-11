@@ -1,36 +1,38 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "vale981" <vale981@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openttd: 1.10.2 -> 1.10.3
-Date: Tue, 11 Aug 2020 16:26:31 +0000
-Message-ID: <95197.patch.adb03222bf3c@nixpkgs.nixlore.dev>
-In-Reply-To: <95197@nixpkgs.nixlore.dev>
-References: <95197@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spectrwm 3.3.0 -> 3.4.1
+Date: Tue, 11 Aug 2020 16:28:13 +0000
+Message-ID: <95198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95197/commits/adb03222bf3c9eebc061f8918f7c3245cd7806ae
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95198
+X-GitHub-Login: vale981
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/openttd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Update to the latest version.
 
-diff --git a/pkgs/games/openttd/default.nix b/pkgs/games/openttd/default.nix
-index 223f0a6ae8c5..bab4e510e7da 100644
---- a/pkgs/games/openttd/default.nix
-+++ b/pkgs/games/openttd/default.nix
-@@ -29,11 +29,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "openttd";
--  version = "1.10.2";
-+  version = "1.10.3";
- 
-   src = fetchurl {
-     url = "https://cdn.openttd.org/openttd-releases/${version}/${pname}-${version}-source.tar.xz";
--    sha256 = "1xdn9rr858nq22a13cpbhcw74bwygf7lw95kvx3wn4zvb795b74k";
-+    sha256 = "0fxmfz1mm95a2x0rnzfff9wb8q57w0cvsdd0z7agdcbyakph25n1";
-   };
- 
-   nativeBuildInputs = [ pkgconfig which makeWrapper ];
+###### Motivation for this change
+Spectrwm cut a new release quite a while ago and it seems stable to me.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc. @christianharke (Maintainer)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95198
+base-commit: b8e06b40d24b69673002e795187f527cc2bdfe4f
