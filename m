@@ -1,90 +1,63 @@
-From: "timstott" <timstott@users.noreply.github.com>
+From: "codygman" <codygman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove obsolete attribute goPackagePath in buildGoModule derivations
-Date: Tue, 11 Aug 2020 17:51:47 +0000
-Message-ID: <95092.c672135358@nixpkgs.nixlore.dev>
-In-Reply-To: <95092@nixpkgs.nixlore.dev>
-References: <95092@nixpkgs.nixlore.dev>
+Subject: microsoft teams shows black window with red border
+Date: Tue, 11 Aug 2020 17:56:05 +0000
+Message-ID: <95202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95092#issuecomment-672135358
-X-GitHub-Login: timstott
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95202
+X-GitHub-Login: codygman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 95092` [1](https://github.com/Mic92/nixpkgs-review)
+**Describe the bug**
+When trying to screenshare in exwm with teams 1.3.00.16851 you'll just get a red border and black screen under kde/exwm.
 
-  37 packages built:
-- age
+Workaround: screenshare in kde before starting exwm
 
-- caddy
+possibly related #87069
 
-- clash
+I guess that means within exwm the screenshare window isn't composited? not sure.
 
-- coredns
+The recommended workaround on teams is to rename `rect-overlay` so it won't be used, but I'm not sure it would have helped here. If it does fix the issue, maybe the nix package should do that renaming workaround. See the accepted answer [in this microsoft teams bug](https://docs.microsoft.com/en-us/answers/questions/42095/sharing-screen-not-working-anymore-bug.html).
 
-- drone
+**To Reproduce**
+Steps to reproduce the behavior:
+1. be in kde and start emacs, replace window manager with exwm
+2. call someone and screenshare on teams
+3. see black screen with red border
 
-- drone-cli
+**Expected behavior**
 
-- gitAndTools.git-bug
+What was a black screen is now transparent and screen sharing works as expected.
 
-- godef
+**Screenshots**
+If applicable, add screenshots to help explain your problem.
 
-- gomodifytags
+**Additional context**
+Add any other context about the problem here.
 
-- gomuks
+**Notify maintainers**
 
-- gopkgs
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
 
-- gosec
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.7.2, NixOS, 20.09pre229574.0a146054bdf (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.6`
+ - channels(root): `"nixos-20.09pre229574.0a146054bdf"`
+ - channels(cody): `"home-manager"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 
-- hcloud
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
 
-- iamy
-
-- kapow
-
-- kind
-
-- kube3d
-
-- kubeprompt
-
-- matterbridge
-
-- mkcert
-
-- nix-build-uncached
-
-- oneshot
-
-- reftools
-
-- sensu-go-agent
-
-- sensu-go-backend
-
-- sensu-go-cli
-
-- shadowfox
-
-- sourcehut.buildsrht
-
-- sourcehut.gitsrht
-
-- sourcehut.hgsrht
-
-- styx
-
-- tailscale
-
-- telegraf
-
-- vimPlugins.YouCompleteMe
-
-- vimPlugins.vim-go
-
-- ycmd
-
-- zsh-history
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/95202
