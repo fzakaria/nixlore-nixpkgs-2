@@ -1,37 +1,37 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "Phillip Cloud" <cloud@standard.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bug: fix cni plugin version setting
-Date: Tue, 11 Aug 2020 13:02:20 +0000
-Message-ID: <95174@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bug: fix cni plugin version setting
+Date: Tue, 11 Aug 2020 13:02:21 +0000
+Message-ID: <95174.patch.5e0b6a99bb01@nixpkgs.nixlore.dev>
+In-Reply-To: <95174@nixpkgs.nixlore.dev>
+References: <95174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95174/commits/5e0b6a99bb01d1d6d22d91678e97bb8d52fb154b
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-After trying to load these plugins with nomad, I noticed that their version was showing up as `version unknown`.
-Additionally, the version reported by these plugins when pulled from `containernetworking/plugins` releases shows
-a `v` prefixing the version.
-
-This PR does not address nomad failing to load CNI plugins ~I'm working on a bug report for that.~
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95174
-base-commit: 7bd78373adda3bfbaeb2dd2538e02022380c8edb
+ pkgs/applications/networking/cluster/cni/plugins.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/cni/plugins.nix b/pkgs/applications/networking/cluster/cni/plugins.nix
+index d3b2addee109..9b164a88f8b7 100644
+--- a/pkgs/applications/networking/cluster/cni/plugins.nix
++++ b/pkgs/applications/networking/cluster/cni/plugins.nix
+@@ -15,9 +15,11 @@ buildGoModule rec {
+ 
+   doCheck = false;
+ 
+-  buildFlagsArray = [
+-    "-ldflags=-X github.com/containernetworking/plugins/pkg/utils/buildversion.BuildVersion=${version}"
+-  ];
++  preBuild = ''
++    export buildFlagsArray=(
++      "-ldflags=-X github.com/containernetworking/plugins/pkg/utils/buildversion.BuildVersion=v${version}"
++    )
++  '';
+ 
+   subPackages = [
+     "plugins/ipam/dhcp"
