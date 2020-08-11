@@ -1,17 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.uunf: 12.0.0 -> 13.0.0
-Date: Tue, 11 Aug 2020 07:38:48 +0000
-Message-ID: <94929.r464820245@nixpkgs.nixlore.dev>
-In-Reply-To: <94929@nixpkgs.nixlore.dev>
-References: <94929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-policy-agent: 0.15.0 -> 0.22.0
+Date: Tue, 11 Aug 2020 07:48:56 +0000
+Message-ID: <94890.r464827029@nixpkgs.nixlore.dev>
+In-Reply-To: <94890@nixpkgs.nixlore.dev>
+References: <94890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94929#pullrequestreview-464820245
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94890#pullrequestreview-464827029
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Please raise the required version of OCaml to 4.03
+Reviewed-by: nlewo <nlewo@users.noreply.github.com>
