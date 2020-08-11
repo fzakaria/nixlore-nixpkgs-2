@@ -1,10 +1,12 @@
-From: "rudolph9" <rudolph9@users.noreply.github.com>
+From: "Kurt Robert Rudolph" <krudolph9@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/xmonad: Fix behavior of config opt
-Date: Tue, 11 Aug 2020 01:51:08 +0000
-Message-ID: <95122@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/xmonad: Fix behavior of config opt
+Date: Tue, 11 Aug 2020 01:51:09 +0000
+Message-ID: <95122.patch.c54beb953d00@nixpkgs.nixlore.dev>
+In-Reply-To: <95122@nixpkgs.nixlore.dev>
+References: <95122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95122/commits/c54beb953d00f576ba73565d0476af241af26013
 X-GitHub-Login: rudolph9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,6 +17,7 @@ haskell configuration for xmonad in your configuration.nix instead of
 needing something in the home directory) prevents desktop manager
 resources from starting. This can be demonstrated by configuring the
 following:
+
 ```
   services.xserver = {
     displayManager.defaultSession = "xfce+xmonad";
@@ -43,29 +46,36 @@ following:
     };
   };
 ```
+
 and after user log in, search for xfce processes `ps aux | grep xfce`.
 You will not find xfce processes running until after the xmonad process is killed.
 
-The prevents utilities included with the desktopManager,
+The bug prevents utilities included with the desktopManager,
 (e.g. powerManagement, session logout, etc.)
 from working as expected.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95122
-base-commit: d4bbe9a3ed8343192812577cb41f7f1fbe305c44
+ nixos/modules/services/x11/window-managers/xmonad.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/modules/services/x11/window-managers/xmonad.nix b/nixos/modules/services/x11/window-managers/xmonad.nix
+index 30c59b88f82f..070758720fe3 100644
+--- a/nixos/modules/services/x11/window-managers/xmonad.nix
++++ b/nixos/modules/services/x11/window-managers/xmonad.nix
+@@ -82,12 +82,11 @@ in
+     services.xserver.windowManager = {
+       session = [{
+         name = "xmonad";
+-        start = if (cfg.config != null) then ''
+-          ${xmonadBin}
+-          waitPID=$!
+-        '' else ''
+-          systemd-cat -t xmonad ${xmonad}/bin/xmonad &
+-          waitPID=$!
++        start = let
++          xmonadCommand = if (cfg.config != null) then xmonadBin else "${xmonad}/bin/xmonad";
++        in ''
++           systemd-cat -t xmonad ${xmonadCommand} &
++           waitPID=$!
+         '';
+       }];
+     };
