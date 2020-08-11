@@ -1,36 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "yaroot" <yaroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] navidrome: 0.27.0 -> 0.29.0
-Date: Tue, 11 Aug 2020 08:18:45 +0000
-Message-ID: <95150.patch.423561ddbd51@nixpkgs.nixlore.dev>
-In-Reply-To: <95150@nixpkgs.nixlore.dev>
-References: <95150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zulu8: 8.28.0.1 -> 8.48.0.53; zulu: 10.1+11 -> 11.41.23
+Date: Tue, 11 Aug 2020 08:22:12 +0000
+Message-ID: <95151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95150/commits/423561ddbd518cac69d225af5a90aafae8f06216
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95151
+X-GitHub-Login: yaroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/misc/navidrome/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/misc/navidrome/default.nix b/pkgs/servers/misc/navidrome/default.nix
-index 852c0e929fee..a14a5039721d 100644
---- a/pkgs/servers/misc/navidrome/default.nix
-+++ b/pkgs/servers/misc/navidrome/default.nix
-@@ -4,11 +4,11 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   pname = "navidrome";
--  version = "0.27.0";
-+  version = "0.29.0";
- 
-   src = fetchurl {
-     url = "https://github.com/deluan/navidrome/releases/download/v${version}/navidrome_${version}_Linux_x86_64.tar.gz";
--    sha256 = "0givv23dx6hwzg0axwifrha17qafs19ag34vjz29xrj3smsl8zh3";
-+    sha256 = "0dpv68wvrslgfgh18mb8ficji6k1i9jiid9bfw786andf4rwghyc";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+update zulu jdk to the latest version (same as openjdk in tree)
+
+I plan to rewrite zulu to be more like adoptopenjdk build, add more versions, support arm
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95151
+base-commit: eac5ef8aa9c0ddd948b20e83d9d7b37cd0132a81
