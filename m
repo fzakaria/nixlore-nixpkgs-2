@@ -1,33 +1,38 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "Raghav Sood" <r@raghavsood.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go-ethereum: 1.9.18 -> 1.9.19
-Date: Tue, 11 Aug 2020 11:49:01 +0000
-Message-ID: <95170@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go-ethereum: 1.9.18 -> 1.9.19
+Date: Tue, 11 Aug 2020 11:49:02 +0000
+Message-ID: <95170.patch.0a3e8eb6fec7@nixpkgs.nixlore.dev>
+In-Reply-To: <95170@nixpkgs.nixlore.dev>
+References: <95170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95170/commits/0a3e8eb6fec731fdb34f1d91bebb043c5cf7770a
 X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New upstream version
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95170
-base-commit: ca9cd4e7b8b5faba27da476e4d79ffb258794212
+ pkgs/applications/blockchains/go-ethereum.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/go-ethereum.nix b/pkgs/applications/blockchains/go-ethereum.nix
+index 421acfef6ba1..85bbf3a0de3d 100644
+--- a/pkgs/applications/blockchains/go-ethereum.nix
++++ b/pkgs/applications/blockchains/go-ethereum.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "go-ethereum";
+-  version = "1.9.18";
++  version = "1.9.19";
+ 
+   src = fetchFromGitHub {
+     owner = "ethereum";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0nkzwmrzk0m9662cr18h5i54v07mw8v3fh0csvqx8n50z5fcvb7b";
++    sha256 = "08wf7qklk31dky2z0l2j9vbyr8721gkvy4dsc60afwrwihwd8lrp";
+   };
+ 
+   usb = fetchFromGitHub {
