@@ -1,8 +1,8 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] neofetch: 7.0.0 -> 7.1.0
-Date: Tue, 11 Aug 2020 09:53:29 +0000
-Message-ID: <95152.reopened.1597139609@nixpkgs.nixlore.dev>
+Date: Tue, 11 Aug 2020 09:54:24 +0000
+Message-ID: <95152.merged.1597139664@nixpkgs.nixlore.dev>
 In-Reply-To: <95152@nixpkgs.nixlore.dev>
 References: <95152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 0e4554ca6bbb2221197667399d65fd06cd92302c.
