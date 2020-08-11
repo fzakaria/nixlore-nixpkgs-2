@@ -1,39 +1,34 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.bids-validator: fix tests
-Date: Tue, 11 Aug 2020 20:08:59 +0000
-Message-ID: <95215@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.bids-validator: fix tests
+Date: Tue, 11 Aug 2020 20:09:00 +0000
+Message-ID: <95215.patch.9842c0281623@nixpkgs.nixlore.dev>
+In-Reply-To: <95215@nixpkgs.nixlore.dev>
+References: <95215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95215/commits/9842c0281623b3f82cd402b6efc3015d4d8eec71
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-noticed it was broken by the last staging merge
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-all of these were previously failing:
-```
-https://github.com/NixOS/nixpkgs/pull/95215
-8 packages built:
-python27Packages.bids-validator python37Packages.bids-validator python37Packages.heudiconv python37Packages.nipype python37Packages.pybids python38Packages.bids-validator python38Packages.nipype python38Packages.pybids
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95215
-base-commit: e707f1f72c5444ec457c509791a7303f5a9863f7
+ pkgs/development/python-modules/bids-validator/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/bids-validator/default.nix b/pkgs/development/python-modules/bids-validator/default.nix
+index 913ebeee326e..bcf45aff832d 100644
+--- a/pkgs/development/python-modules/bids-validator/default.nix
++++ b/pkgs/development/python-modules/bids-validator/default.nix
+@@ -12,7 +12,10 @@ buildPythonPackage rec {
+     sha256 = "b8292f4efb3617532f93c60acfec242150406bfd9e298d7f01187d67c311aa91";
+   };
+ 
+-  propagatedBuildInputs = [ ];
++  # needs packages which are not available in nixpkgs
++  doCheck = false;
++
++  pythonImportsCheck = [ "bids_validator" ];
+ 
+   meta = with lib; {
+     description = "Validator for the Brain Imaging Data Structure";
