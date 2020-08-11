@@ -1,15 +1,25 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "idontgetoutmuch" <idontgetoutmuch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coq-elpi: 1.4.1 -> 1.5.1
-Date: Tue, 11 Aug 2020 10:25:38 +0000
-Message-ID: <94904.c671864448@nixpkgs.nixlore.dev>
-In-Reply-To: <94904@nixpkgs.nixlore.dev>
-References: <94904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add KLU support to sundials
+Date: Tue, 11 Aug 2020 10:39:19 +0000
+Message-ID: <94930.rc468486511@nixpkgs.nixlore.dev>
+In-Reply-To: <94930.rc467461707@nixpkgs.nixlore.dev>
+References: <94930@nixpkgs.nixlore.dev> <94930.rc467461707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94904#issuecomment-671864448
-X-GitHub-Login: CohenCyril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94930#discussion_r468486511
+X-GitHub-Login: idontgetoutmuch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl it works locally for me, let's wait until @GrahamcOfBorg finishes the task I gave him and then we could merge.
+> diff --git a/pkgs/development/libraries/sundials/default.nix b/pkgs/development/libraries/sundials/default.nix
+> @@ -5,7 +5,9 @@
+>  , blas
+>  , lapack
+>  , gfortran
+> -, lapackSupport ? true }:
+> +, suitesparse
+> +, lapackSupport ? true
+> +, kluSupport ? true }:
+
+Maybe better is make `kluSupport` false when building `scikits-odes`
