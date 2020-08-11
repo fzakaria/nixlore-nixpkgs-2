@@ -1,39 +1,41 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wlroots 0.11.0 fails to build
-Date: Tue, 11 Aug 2020 18:17:26 +0000
-Message-ID: <95205@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] [20.03] Fix ibus
+Date: Tue, 11 Aug 2020 18:29:04 +0000
+Message-ID: <95206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95205
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95206
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-```
-Installing /build/source/build/meson-private/wlroots.pc to /nix/store/b8agl7hzn30y05b9fibhalg1mqz1vc30-wlroots-0.11.0/lib/pkgconfig
-cp: -r not specified; omitting directory 'libwlroots.so.6.p'
-builder for '/nix/store/7ldr6kdb6kd39qskqy37mhayqbz56wav-wlroots-0.11.0.drv' failed with exit code 1
-```
-**To Reproduce**
-Steps to reproduce the behavior:
-1. git checkout master
-2. nix-build -A wlroots
+###### Motivation for this change
+Backports the following PRs to stable:
+https://github.com/NixOS/nixpkgs/pull/86416 https://github.com/NixOS/nixpkgs/issues/85515
+https://github.com/NixOS/nixpkgs/pull/85976 (so we can test that we didn't break wrapGAppsHook on stable with the backports)
+https://github.com/NixOS/nixpkgs/pull/85892 https://github.com/NixOS/nixpkgs/pull/85970  https://github.com/NixOS/nixpkgs/pull/85992
 
-**Notify maintainers**
-@primeos
+The following commits don't belong to a PR:
+https://github.com/NixOS/nixpkgs/commit/76f7fc1476cb046404b97a63cb861353d6097f16
+https://github.com/NixOS/nixpkgs/commit/c9d988b0e19a2c7203af3b74388c0b754ac17e39
 
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+This is another minor bugfix that I thought I might as well backport.
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: wlroots
-# a list of nixos modules affected by the problem
-module:
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/95205
+GitHub: https://github.com/NixOS/nixpkgs/pull/95206
+base-commit: f2825d2ccad78335de700fed751053125b487425
