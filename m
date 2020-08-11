@@ -1,16 +1,38 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Doc -> Languages & Frameworks -> Rust: Update
-Date: Tue, 11 Aug 2020 10:22:48 +0000
-Message-ID: <95165.c671863279@nixpkgs.nixlore.dev>
-In-Reply-To: <95165@nixpkgs.nixlore.dev>
-References: <95165@nixpkgs.nixlore.dev>
+Subject: Re: meson bug: initrd currently doesn't build, blocking channels
+Date: Tue, 11 Aug 2020 10:23:19 +0000
+Message-ID: <95163.c671863464@nixpkgs.nixlore.dev>
+In-Reply-To: <95163@nixpkgs.nixlore.dev>
+References: <95163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95165#issuecomment-671863279
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95163#issuecomment-671863464
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The reference is in the `.dynstr` section of the binary:
 
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+```console
+$ readelf -x .dynstr /nix/store/7rcay3qk7fhidrkxc1l9wbhrdrdhl8i6-systemd-245.6-lib/lib/libudev.so | tail -n 20
+  0x00003520 58585858 58585858 58585858 58585858 XXXXXXXXXXXXXXXX
+  0x00003530 58585858 58585858 58585858 58585858 XXXXXXXXXXXXXXXX
+  0x00003540 58585858 58585858 58585858 58585858 XXXXXXXXXXXXXXXX
+  0x00003550 58585858 58585858 58585858 58585858 XXXXXXXXXXXXXXXX
+  0x00003560 58585858 58585858 58585858 58585858 XXXXXXXXXXXXXXXX
+  0x00003570 58585858 58585858 58585858 58585858 XXXXXXXXXXXXXXXX
+  0x00003580 58585858 58585858 58585858 58585858 XXXXXXXXXXXXXXXX
+  0x00003590 58585858 58585858 58585858 58585858 XXXXXXXXXXXXXXXX
+  0x000035a0 58585858 58585858 58585858 58585858 XXXXXXXXXXXXXXXX
+  0x000035b0 58585858 58585858 58585858 58585858 XXXXXXXXXXXXXXXX
+  0x000035c0 58585858 58585858 58585858 58585858 XXXXXXXXXXXXXXXX
+  0x000035d0 58585858 58585858 58585858 58585858 XXXXXXXXXXXXXXXX
+  0x000035e0 58585858 58585858 58585858 58585858 XXXXXXXXXXXXXXXX
+  0x000035f0 58585858 58585858 58585858 58585858 XXXXXXXXXXXXXXXX
+  0x00003600 58585858 58585858 58585858 58585800 XXXXXXXXXXXXXXX.
+  0x00003610 73746f72 652f7635 38397071 6a687678 store/v589pqjhvx
+  0x00003620 726a3733 67337230 78623431 79723834 rj73g3r0xb41yr84
+  0x00003630 7a357077 62372d67 63632d39 2e332e30 z5pwb7-gcc-9.3.0
+  0x00003640 2d6c6962 2f6c6962 00                -lib/lib.
+```
