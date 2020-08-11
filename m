@@ -1,30 +1,32 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "matthuszagh" <matthuszagh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-doc: init at 0.3.3
-Date: Tue, 11 Aug 2020 16:20:37 +0000
-Message-ID: <95161.rc468704776@nixpkgs.nixlore.dev>
-In-Reply-To: <95161.patch.5b494c6355c1@nixpkgs.nixlore.dev>
-References: <95161@nixpkgs.nixlore.dev> <95161.patch.5b494c6355c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openems: init at unstable-2020-02-15
+Date: Tue, 11 Aug 2020 16:21:11 +0000
+Message-ID: <95196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95161#discussion_r468704776
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95196
+X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix-doc/default.nix b/pkgs/tools/package-management/nix-doc/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  buildInputs = with pkgs; [ boost nix ];
-> +
-> +  nativeBuildInputs = with pkgs; [ pkg-config ];
-> +
-> +  cargoSha256 = "1xz3qngs8p0s62dq4d46c01z3k1vvgg856767g56b13c38pzfh28";
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "An interactive Nix documentation tool providing a CLI for function search and a Nix plugin for docs in the REPL";
+###### Motivation for this change
+Next in [this pr](https://github.com/NixOS/nixpkgs/pull/69262). @jonringer thanks!
 
-```suggestion
-    description = "An interactive Nix documentation tool";
-    longDescription = "An interactive Nix documentation tool providing a CLI for function search and a Nix plugin for docs in the REPL";
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95196
+base-commit: ec01cdc0bd5e8a3ab6ab2b7ac50ff0f5352bf8c4
