@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 87: alpine-2.21: 1 advisory [7.5]
-Date: Tue, 11 Aug 2020 13:46:27 +0000
-Message-ID: <92027.c671956792@nixpkgs.nixlore.dev>
-In-Reply-To: <92027@nixpkgs.nixlore.dev>
-References: <92027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openafs: 1.6.23 -> 1.6.24, mark broken due to EOL
+Date: Tue, 11 Aug 2020 15:39:00 +0000
+Message-ID: <91938.c672023336@nixpkgs.nixlore.dev>
+In-Reply-To: <91938@nixpkgs.nixlore.dev>
+References: <91938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92027#issuecomment-671956792
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91938#issuecomment-672023336
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jerith666 Yes, a PR would be good. Just target the PR against release-20.03 (and sorry for the late reply)
+This should probably also be covered in the release notes, could you add a blurb about this?
