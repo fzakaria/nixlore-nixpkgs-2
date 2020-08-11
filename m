@@ -1,12 +1,12 @@
 From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonInterpreters.pypy{27,36}_prebuilt: 7.1.1 -> 7.3.1
-Date: Tue, 11 Aug 2020 02:36:26 +0000
-Message-ID: <95127.patch.6f2ec6d96793@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pypy, pypy3: 7.1.1 -> 7.3.1
+Date: Tue, 11 Aug 2020 02:36:27 +0000
+Message-ID: <95127.patch.b31e4a20a43c@nixpkgs.nixlore.dev>
 In-Reply-To: <95127@nixpkgs.nixlore.dev>
 References: <95127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95127/commits/6f2ec6d9679353f358fc49283faa8fdd2be32555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95127/commits/b31e4a20a43ce8489255b5705bdea3355c995560
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,94 +14,73 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
- .../interpreters/python/default.nix           | 10 ++++------
- .../interpreters/python/pypy/prebuilt.nix     | 19 +++++++++----------
- 2 files changed, 13 insertions(+), 16 deletions(-)
+ pkgs/development/interpreters/python/default.nix      |  8 ++++----
+ pkgs/development/interpreters/python/pypy/default.nix | 11 ++---------
+ 2 files changed, 6 insertions(+), 13 deletions(-)
 
 diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index 1a04f9d0e485..149c436c5c03 100644
+index 149c436c5c03..c9c313b437ae 100644
 --- a/pkgs/development/interpreters/python/default.nix
 +++ b/pkgs/development/interpreters/python/default.nix
-@@ -191,13 +191,12 @@ in {
-     self = pythonInterpreters.pypy27_prebuilt;
+@@ -158,10 +158,10 @@ in {
+     self = pypy27;
      sourceVersion = {
        major = "7";
 -      minor = "1";
 +      minor = "3";
        patch = "1";
      };
--    sha256 = "0rlx4x9xy9h989w6sy4h7lknm00956r30c5gjxwsvf8fhvq9xc3k"; # linux64
-+    sha256 = "18xc5kwidj5hjwbr0w8v1nfpg5l4lk01z8cn804zfyyz8xjqhx5y"; # linux64
+-    sha256 = "0yq6ln1ic476sasp8zs4mg5i9524l1p96qwanp486rr1yza1grlg";
++    sha256 = "08ckkhd0ix6j9873a7gr507c72d4cmnv5lwvprlljdca9i8p2dzs";
      pythonVersion = "2.7";
-     inherit passthruFun;
--    ncurses = ncurses5;
-   };
- 
-   pypy36_prebuilt = callPackage ./pypy/prebuilt.nix {
-@@ -205,13 +204,12 @@ in {
-     self = pythonInterpreters.pypy36_prebuilt;
+     db = db.override { dbmSupport = !stdenv.isDarwin; };
+     python = python27;
+@@ -174,10 +174,10 @@ in {
+     self = pypy36;
      sourceVersion = {
        major = "7";
 -      minor = "1";
 +      minor = "3";
        patch = "1";
      };
--    sha256 = "1c1xx6dm1n4xvh1vd3rcvyyixm5jm9rvzisji1a5bc9l38xzc540"; # linux64
-+    sha256 = "04nv0mkalaliphbjw7y0pmb372bxwjzwmcsqkf9kwsik99kg2z7n"; # linux64
+-    sha256 = "1hqvnran7d2dzj5555n7q680dyzhmbklz04pvkxgb5j604v7kkx1";
++    sha256 = "10zsk8jby8j6visk5mzikpb1cidvz27qq4pfpa26jv53klic6b0c";
      pythonVersion = "3.6";
-     inherit passthruFun;
--    ncurses = ncurses5;
+     db = db.override { dbmSupport = !stdenv.isDarwin; };
+     python = python27;
+diff --git a/pkgs/development/interpreters/python/pypy/default.nix b/pkgs/development/interpreters/python/pypy/default.nix
+index e5828fdd3740..10073602071a 100644
+--- a/pkgs/development/interpreters/python/pypy/default.nix
++++ b/pkgs/development/interpreters/python/pypy/default.nix
+@@ -34,7 +34,7 @@ in with passthru; stdenv.mkDerivation rec {
+   inherit pname version;
+ 
+   src = fetchurl {
+-    url = "https://bitbucket.org/pypy/pypy/get/release-pypy${pythonVersion}-v${version}.tar.bz2";
++    url = "https://bitbucket.org/pypy/pypy/downloads/pypy${pythonVersion}-v${version}-src.tar.bz2";
+     inherit sha256;
    };
  
-   graalpython37 = callPackage ./graalpython/default.nix {
-diff --git a/pkgs/development/interpreters/python/pypy/prebuilt.nix b/pkgs/development/interpreters/python/pypy/prebuilt.nix
-index 0ebd33648343..1522047a3806 100644
---- a/pkgs/development/interpreters/python/pypy/prebuilt.nix
-+++ b/pkgs/development/interpreters/python/pypy/prebuilt.nix
-@@ -8,10 +8,9 @@
- , zlib
- , openssl_1_0_2
- , expat
--, libffi
--, ncurses
--, tcl
--, tk
-+, ncurses6
-+, tcl-8_5
-+, tk-8_5
- # For the Python package set
- , packageOverrides ? (self: super: {})
- , sourceVersion
-@@ -46,10 +45,9 @@ let
-     zlib
-     openssl_1_0_2
-     expat
--    libffi
--    ncurses
--    tcl
--    tk
-+    ncurses6
-+    tcl-8_5
-+    tk-8_5
-   ];
+@@ -75,13 +75,6 @@ in with passthru; stdenv.mkDerivation rec {
+   postPatch = ''
+     substituteInPlace "lib-python/${if isPy3k then "3/tkinter/tix.py" else "2.7/lib-tk/Tix.py"}" --replace "os.environ.get('TIX_LIBRARY')" "os.environ.get('TIX_LIBRARY') or '${tix}/lib'"
  
- in with passthru; stdenv.mkDerivation {
-@@ -66,6 +64,7 @@ in with passthru; stdenv.mkDerivation {
-     mkdir -p $out/lib
-     echo "Moving files to $out"
-     mv -t $out bin include lib-python lib_pypy site-packages
-+    mv lib/libffi.so.6* $out/lib/
+-    # hint pypy to find nix ncurses
+-    substituteInPlace pypy/module/_minimal_curses/fficurses.py \
+-      --replace "/usr/include/ncurses/curses.h" "${ncurses.dev}/include/curses.h" \
+-      --replace "ncurses/curses.h" "${ncurses.dev}/include/curses.h" \
+-      --replace "ncurses/term.h" "${ncurses.dev}/include/term.h" \
+-      --replace "libraries=['curses']" "libraries=['ncurses']"
+-
+     sed -i "s@libraries=\['sqlite3'\]\$@libraries=['sqlite3'], include_dirs=['${sqlite.dev}/include'], library_dirs=['${sqlite.out}/lib']@" lib_pypy/_sqlite3_build.py
+   '';
  
-     mv $out/bin/libpypy*-c.so $out/lib/
+@@ -137,7 +130,7 @@ in with passthru; stdenv.mkDerivation rec {
+     ln -s $out/${executable}-c/${executable}-c $out/bin/${executable}
  
-@@ -78,8 +77,8 @@ in with passthru; stdenv.mkDerivation {
-              $out/bin/pypy*
+     # other packages expect to find stuff according to libPrefix
+-    ln -s $out/${executable}/include $out/include/${libPrefix}
++    ln -s $out/${executable}-c/include $out/include/${libPrefix}
+     ln -s $out/${executable}-c/lib-python/${if isPy3k then "3" else pythonVersion} $out/lib/${libPrefix}
  
-     pushd $out
--    find {lib,lib_pypy*} -name "*.so" -exec patchelf --replace-needed "libbz2.so.1.0" "libbz2.so.1" {} \;
--    find {lib,lib_pypy*} -name "*.so" -exec patchelf --set-rpath ${stdenv.lib.makeLibraryPath deps} {} \;
-+    find {lib,lib_pypy*} -name "*.so" -exec patchelf --remove-needed libncursesw.so.6 --replace-needed libtinfow.so.6 libncursesw.so.6 {} \;
-+    find {lib,lib_pypy*} -name "*.so" -exec patchelf --set-rpath ${stdenv.lib.makeLibraryPath deps}:$out/lib {} \;
- 
-     echo "Removing bytecode"
-     find . -name "__pycache__" -type d -depth -exec rm -rf {} \;
+     ${stdenv.lib.optionalString stdenv.isDarwin ''
