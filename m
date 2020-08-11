@@ -1,15 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] humioctl: 0.26.0 -> 0.26.1
-Date: Tue, 11 Aug 2020 15:26:24 +0000
-Message-ID: <95079.merged.1597159584@nixpkgs.nixlore.dev>
-In-Reply-To: <95079@nixpkgs.nixlore.dev>
-References: <95079@nixpkgs.nixlore.dev>
+Subject: Re: vim_configurable: feature request: Install plugins only for (or not for) certain users
+Date: Tue, 11 Aug 2020 15:28:07 +0000
+Message-ID: <95128.c672016737@nixpkgs.nixlore.dev>
+In-Reply-To: <95128@nixpkgs.nixlore.dev>
+References: <95128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95079
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95128#issuecomment-672016737
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e030e2caf36a78e1598b5ebc903ebe5185fe133.
+I think this is the kind of features home-manager is used for.
