@@ -1,34 +1,36 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.pendulum: fix build
-Date: Tue, 11 Aug 2020 19:02:33 +0000
-Message-ID: <95208@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.pytzdata: 2019.3 -> 2020.1
+Date: Tue, 11 Aug 2020 19:02:34 +0000
+Message-ID: <95208.patch.f0f77bde2b20@nixpkgs.nixlore.dev>
+In-Reply-To: <95208@nixpkgs.nixlore.dev>
+References: <95208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95208/commits/f0f77bde2b2019f23b9a43571c1b1c7f7a2feea0
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-pendulum switched over to a poetry build
-
-also needed `poetry-core` to work correctly
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95208
-base-commit: d58b4c9a14b97312defa629187cc8791c8d73c46
+ pkgs/development/python-modules/pytzdata/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytzdata/default.nix b/pkgs/development/python-modules/pytzdata/default.nix
+index a4df0bd71e6a..98bdf111ae33 100644
+--- a/pkgs/development/python-modules/pytzdata/default.nix
++++ b/pkgs/development/python-modules/pytzdata/default.nix
+@@ -2,11 +2,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "pytzdata";
+-  version = "2019.3";
++  version = "2020.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "fac06f7cdfa903188dc4848c655e4adaee67ee0f2fe08e7daf815cf2a761ee5e";
++    sha256 = "0h0md0ldhb8ghlwjslkzh3wcj4fxg3n43bj5sghqs2m06nri7yiy";
+   };
+ 
+   # No tests
