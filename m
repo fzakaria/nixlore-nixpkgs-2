@@ -1,22 +1,18 @@
-From: "rudolph9" <rudolph9@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xmonad: Fix behavior of config opt
-Date: Tue, 11 Aug 2020 02:19:01 +0000
-Message-ID: <95122.rc468287631@nixpkgs.nixlore.dev>
-In-Reply-To: <95122.rc468282031@nixpkgs.nixlore.dev>
-References: <95122@nixpkgs.nixlore.dev> <95122.rc468282031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reno: 2.3.2 -> 3.1.0
+Date: Tue, 11 Aug 2020 02:19:05 +0000
+Message-ID: <95118.c671684807@nixpkgs.nixlore.dev>
+In-Reply-To: <95118@nixpkgs.nixlore.dev>
+References: <95118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95122#discussion_r468287631
-X-GitHub-Login: rudolph9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95118#issuecomment-671684807
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/window-managers/xmonad.nix b/nixos/modules/services/x11/window-managers/xmonad.nix
-> @@ -83,7 +83,7 @@ in
->        session = [{
->          name = "xmonad";
->          start = if (cfg.config != null) then ''
-> -          ${xmonadBin}
+Result of `nixpkgs-review pr 95118` [1](https://github.com/Mic92/nixpkgs-review)
 
-Ok pull updated.
+  1 package built:
+- reno
