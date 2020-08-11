@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] exoscale-cli: 1.15.0 -> 1.16.0
-Date: Tue, 11 Aug 2020 00:51:33 +0000
-Message-ID: <95051.merged.1597107093@nixpkgs.nixlore.dev>
-In-Reply-To: <95051@nixpkgs.nixlore.dev>
-References: <95051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modules-closure: don't ignore all deps if the first is builtin
+Date: Tue, 11 Aug 2020 01:04:23 +0000
+Message-ID: <95008.c671664881@nixpkgs.nixlore.dev>
+In-Reply-To: <95008@nixpkgs.nixlore.dev>
+References: <95008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95051
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95008#issuecomment-671664881
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae76d7cd25497db332ec8f7df2842a2fce52e26b.
+That's much better!
