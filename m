@@ -1,32 +1,18 @@
-From: "Aaron Janse" <aaron@ajanse.me>
+From: "8573" <8573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mkDerivation: handle Redox in cmakeFlags
-Date: Tue, 11 Aug 2020 03:14:05 +0000
-Message-ID: <95129.patch.eb970b6241d2@nixpkgs.nixlore.dev>
-In-Reply-To: <95129@nixpkgs.nixlore.dev>
-References: <95129@nixpkgs.nixlore.dev>
+Subject: Is the users module's belief that wheel users are privileged enough to change passwords based on an unchecked assumption that sudo is enabled?
+Date: Tue, 11 Aug 2020 03:20:11 +0000
+Message-ID: <95130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95129/commits/eb970b6241d230213d5e30c92916443a2a0f410f
-X-GitHub-Login: aaronjanse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95130
+X-GitHub-Login: 8573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/stdenv/generic/make-derivation.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+https://github.com/NixOS/nixpkgs/blob/3a78bb222c585baf3a48740e1887e4fd71e7a35e/nixos/modules/config/users-groups.nix#L580-L584
 
-diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index 993ae68e9e81..5b1c380548f4 100644
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -247,7 +247,8 @@ in rec {
-             (/**/ if lib.isString cmakeFlags then [cmakeFlags]
-              else if cmakeFlags == null      then []
-              else                                     cmakeFlags)
--          ++ [ "-DCMAKE_SYSTEM_NAME=${lib.findFirst lib.isString "Generic" [ stdenv.hostPlatform.uname.system ]}" ]
-+          ++ [ "-DCMAKE_SYSTEM_NAME=${lib.findFirst lib.isString "Generic" (
-+               lib.optional (!stdenv.hostPlatform.isRedox) stdenv.hostPlatform.uname.system)}"]
-           ++ lib.optional (stdenv.hostPlatform.uname.processor != null) "-DCMAKE_SYSTEM_PROCESSOR=${stdenv.hostPlatform.uname.processor}"
-           ++ lib.optional (stdenv.hostPlatform.uname.release != null) "-DCMAKE_SYSTEM_VERSION=${stdenv.hostPlatform.release}"
-           ++ lib.optional (stdenv.buildPlatform.uname.system != null) "-DCMAKE_HOST_SYSTEM_NAME=${stdenv.buildPlatform.uname.system}"
+Why are members of the `wheel` group necessarily considered privileged enough to change user account passwords (in this case, presumably by changing the NixOS configuration) or otherwise save users from being locked out of their accounts?  Is this assuming `security.sudo.enable = true` (which the code does not check), or am I just missing something?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/95130
