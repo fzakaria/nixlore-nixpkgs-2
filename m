@@ -1,26 +1,24 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "callahad" <callahad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipewire: 0.3.7 -> 0.3.9
-Date: Tue, 11 Aug 2020 22:39:44 +0000
-Message-ID: <95223.rc468904085@nixpkgs.nixlore.dev>
-In-Reply-To: <95223.patch.6aa91cfbbd64@nixpkgs.nixlore.dev>
-References: <95223@nixpkgs.nixlore.dev> <95223.patch.6aa91cfbbd64@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exiv2: Patch cmake files to correctly locate libs
+Date: Tue, 11 Aug 2020 23:08:43 +0000
+Message-ID: <95112.rc468913809@nixpkgs.nixlore.dev>
+In-Reply-To: <95112.rc468231040@nixpkgs.nixlore.dev>
+References: <95112@nixpkgs.nixlore.dev> <95112.rc468231040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95223#discussion_r468904085
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95112#discussion_r468913809
+X-GitHub-Login: callahad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
-> @@ -33,16 +33,16 @@ let
->  in
->  stdenv.mkDerivation rec {
->    pname = "pipewire";
-> -  version = "0.3.7";
-> +  version = "0.3.9";
->  
-> -  outputs = [ "out" "lib" "dev" "doc" ];
-> +  outputs = [ "out" "dev" "doc" ];
+> diff --git a/pkgs/development/libraries/exiv2/default.nix b/pkgs/development/libraries/exiv2/default.nix
+> @@ -106,6 +106,10 @@ stdenv.mkDerivation rec {
+>        rm *
+>        mv .exiv2 exiv2
+>      )
+> +
+> +    # Tell cmake to look in the default output to find exiv2's .so and .a files
+> +    substituteInPlace $out/lib/cmake/exiv2/exiv2Config-release.cmake \
 
-There seems to some sort of cycle forming if `lib` is an output.
+Should it? Just the `libexiv2-xmp.a`, right? I could change the derivation to move that to the `dev` output instead, if you think that'd be a better solution. Was trying to be minimally invasive here.
