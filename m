@@ -1,32 +1,39 @@
-From: "samuelgrf" <samuelgrf@users.noreply.github.com>
+From: =?utf-8?q?Samuel_Gr=C3=A4fenstein?= <git@samuelgrf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rtl8821ce: add samuelgrf to maintainers
-Date: Tue, 11 Aug 2020 14:22:02 +0000
-Message-ID: <95181@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add samuelgrf
+Date: Tue, 11 Aug 2020 14:22:03 +0000
+Message-ID: <95181.patch.4e89f3fd56e9@nixpkgs.nixlore.dev>
+In-Reply-To: <95181@nixpkgs.nixlore.dev>
+References: <95181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95181/commits/4e89f3fd56e91eb21c7e5b14baba30da32092145
 X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I have a laptop with this WiFi chip that I use regularly, so I want to become a maintainer.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95181
-base-commit: 52419cc32e5480c3de812de2018d3e69268080b6
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index da4065bd95c2..acc9f6e054a0 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7218,6 +7218,16 @@
+     githubId = 132835;
+     name = "Samuel Dionne-Riel";
+   };
++  samuelgrf = {
++    email = "git@samuelgrf.com";
++    github = "samuelgrf";
++    githubId = 67663538;
++    name = "Samuel Gräfenstein";
++    keys = [{
++      longkeyid = "rsa4096/0xEF76A063F15C63C8";
++      fingerprint = "FF24 5832 8FAF 4660 18C6  186E EF76 A063 F15C 63C8";
++    }];
++  };
+   samuelrivas = {
+     email = "samuelrivas@gmail.com";
+     github = "samuelrivas";
