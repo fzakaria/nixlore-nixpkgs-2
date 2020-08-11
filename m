@@ -1,15 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rtl8821ce: add samuelgrf to maintainers
-Date: Tue, 11 Aug 2020 15:03:21 +0000
-Message-ID: <95181.merged.1597158201@nixpkgs.nixlore.dev>
-In-Reply-To: <95181@nixpkgs.nixlore.dev>
-References: <95181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meson: Fix rpath clearing
+Date: Tue, 11 Aug 2020 15:10:19 +0000
+Message-ID: <95179.c672004801@nixpkgs.nixlore.dev>
+In-Reply-To: <95179@nixpkgs.nixlore.dev>
+References: <95179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95181
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95179#issuecomment-672004801
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82ed8439eeae766a442b2639ea4b2d1dc64a9923.
+Good question, its a channel blocker after all. So I would vote for master; @FRidh
