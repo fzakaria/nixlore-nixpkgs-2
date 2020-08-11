@@ -1,27 +1,23 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Doc -> Languages & Frameworks -> Rust: Update
-Date: Tue, 11 Aug 2020 11:16:31 +0000
-Message-ID: <95165.rc468504465@nixpkgs.nixlore.dev>
-In-Reply-To: <95165.rc468480462@nixpkgs.nixlore.dev>
-References: <95165@nixpkgs.nixlore.dev> <95165.rc468480462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/manual: add a section about enabling OpenCL for Intel GPUs
+Date: Tue, 11 Aug 2020 11:25:10 +0000
+Message-ID: <95086.c671888693@nixpkgs.nixlore.dev>
+In-Reply-To: <95086@nixpkgs.nixlore.dev>
+References: <95086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95165#discussion_r468504465
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95086#issuecomment-671888693
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
-> @@ -477,7 +485,29 @@ in the `~/.config/nixpkgs/overlays` directory.
-> [...]
-> +```
-> +
-> +Note that this will fetch the latest overlay version when rebuilding your system.
-> +
-> +### Rust overlay usage
-> +
-> +The overlay contains different versions of the rust toolchain,
-> +such as attribute sets `latest.rustChannels.stable`, `latest.rustChannels.nightly`, and a function `(rustChannelOf { date = "2018-04-11"; channel = "nightly"; })`.
+Also poking a bit in the dark now. I have an 8th generation Intel NUC, but currently without storage, so I cannot easily test. But I noticed that
 
-Yes, I didn't talk about `shell.nix` since I'm not using it. I can add some information if you can check it.
+```
+❯ ldd $(nix-build -A intel-compute-runtime --no-out-link)/lib/intel-opencl/libigdrcl.so | grep "not found"
+ldd: warning: you do not have execution permission for `/nix/store/fm1qf9y3hazwpgjpc9s0cs9nwq7m4389-intel-compute-runtime-20.02.15268/lib/intel-opencl/libigdrcl.so'
+	libstdc++.so.6 => not found
+```
+
+I wonder if that could be the culprit (I don't know exactly how the OpenCL ICD mechanism loads runtimes).
