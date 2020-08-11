@@ -1,39 +1,18 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ansible_2_8: 2.8.13 -> 2.8.14
-Date: Tue, 11 Aug 2020 16:06:05 +0000
-Message-ID: <95195.patch.3cf1c9ae2649@nixpkgs.nixlore.dev>
-In-Reply-To: <95195@nixpkgs.nixlore.dev>
-References: <95195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegraf: 1.15.1 -> 1.15.2
+Date: Tue, 11 Aug 2020 16:13:08 +0000
+Message-ID: <95187.c672059658@nixpkgs.nixlore.dev>
+In-Reply-To: <95187@nixpkgs.nixlore.dev>
+References: <95187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95195/commits/3cf1c9ae264983b03cbc0b0542b6f7cdd099d473
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95187#issuecomment-672059658
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9e6ee275975d1a8169f7bf6c2e3a46608c033d78)
----
- pkgs/development/python-modules/ansible/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 95187` [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/ansible/default.nix b/pkgs/development/python-modules/ansible/default.nix
-index 1e370541db10..0eecc82364b1 100644
---- a/pkgs/development/python-modules/ansible/default.nix
-+++ b/pkgs/development/python-modules/ansible/default.nix
-@@ -18,13 +18,13 @@
- 
- buildPythonPackage rec {
-   pname = "ansible";
--  version = "2.9.11";
-+  version = "2.9.12";
- 
-   src = fetchFromGitHub {
-     owner = "ansible";
-     repo = "ansible";
-     rev = "v${version}";
--    sha256 = "0a9wgd1ri1av6rcwld36sa48v42003pdf1fx9hhkmhz4icyij0kx";
-+    sha256 = "0c794k0cyl54807sh9in0l942ah6g6wlz5kf3qvy5lhd581zlgyb";
-   };
- 
-   prePatch = ''
+  1 package built:
+- telegraf
