@@ -1,28 +1,35 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "zeratax" <zeratax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/41] glibc: 2.31 -> 2.32
-Date: Tue, 11 Aug 2020 19:46:32 +0000
-Message-ID: <95089.c672236087@nixpkgs.nixlore.dev>
-In-Reply-To: <95089@nixpkgs.nixlore.dev>
-References: <95089@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Vscode extensions/xaver.clang format
+Date: Tue, 11 Aug 2020 19:46:52 +0000
+Message-ID: <95213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95089#issuecomment-672236087
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95213
+X-GitHub-Login: zeratax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> From a previous glance at the announcement, we're still passing two --enable-obsolete-* flags that should be gone now. That also means those parts will be gone, but hopefully noone has been using them anymore.
+I had to close #83541 since I deleted my fork without thinking about this pull request.
 
-Well, unfortunately there are some packages using those. Some packages can be fixed by simply adding `libtirpc` (and for `rpcgen` we can use `rpcsvc-proto` which I packaged on this branch), however there are some packages that don't work with this and need fixed like this:
+###### Motivation for this change
 
-``` nix
-mkDerivation {
-  /* ... */
-  
-  NIX_CFLAGS_COMPILE = [ "-I${libtirpc.dev}/include/tirpc" ];
-  NIX_LDFLAGS = [ "-ltirpc" ];
-}
-```
+More complete vscode-extensions
 
-I added a note to the OP to remind myself to mention this in the release-notes.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95213
+base-commit: 072501ebfab10c6560cd89e25dc7987fc66cafff
