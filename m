@@ -1,178 +1,19 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python35Packages.pandas: pin to 0.25.3
-Date: Tue, 11 Aug 2020 21:28:27 +0000
-Message-ID: <95217.patch.6c6271935bf2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python35Packages.pandas: fix build
+Date: Tue, 11 Aug 2020 21:32:13 +0000
+Message-ID: <95217.c672290320@nixpkgs.nixlore.dev>
 In-Reply-To: <95217@nixpkgs.nixlore.dev>
 References: <95217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95217/commits/6c6271935bf26de91506bd3aa555b5a15b3ddbe8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95217#issuecomment-672290320
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pandas/0.25.nix            | 137 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   4 +-
- 2 files changed, 140 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/python-modules/pandas/0.25.nix
-
-diff --git a/pkgs/development/python-modules/pandas/0.25.nix b/pkgs/development/python-modules/pandas/0.25.nix
-new file mode 100644
-index 000000000000..a0fa621e9cec
---- /dev/null
-+++ b/pkgs/development/python-modules/pandas/0.25.nix
-@@ -0,0 +1,137 @@
-+{ buildPythonPackage
-+, fetchPypi
-+, python
-+, stdenv
-+, pytest
-+, glibcLocales
-+, cython
-+, dateutil
-+, scipy
-+, moto
-+, numexpr
-+, pytz
-+, xlrd
-+, bottleneck
-+, sqlalchemy
-+, lxml
-+, html5lib
-+, beautifulsoup4
-+, hypothesis
-+, openpyxl
-+, tables
-+, xlwt
-+, runtimeShell
-+, isPy38
-+, libcxx ? null
-+}:
-+
-+let
-+  inherit (stdenv.lib) optional optionals optionalString;
-+  inherit (stdenv) isDarwin;
-+
-+in buildPythonPackage rec {
-+  pname = "pandas";
-+  version = "0.25.3";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "191048m6kdc6yfvqs9w412lq60cfvigrsb57y0x116lwibgp9njj";
-+  };
-+
-+  checkInputs = [ pytest glibcLocales moto hypothesis ];
-+
-+  nativeBuildInputs = [ cython ];
-+  buildInputs = optional isDarwin libcxx;
-+  propagatedBuildInputs = [
-+    dateutil
-+    scipy
-+    numexpr
-+    pytz
-+    xlrd
-+    bottleneck
-+    sqlalchemy
-+    lxml
-+    html5lib
-+    beautifulsoup4
-+    openpyxl
-+    tables
-+    xlwt
-+  ];
-+
-+  # For OSX, we need to add a dependency on libcxx, which provides
-+  # `complex.h` and other libraries that pandas depends on to build.
-+  postPatch = optionalString isDarwin ''
-+    cpp_sdk="${libcxx}/include/c++/v1";
-+    echo "Adding $cpp_sdk to the setup.py common_include variable"
-+    substituteInPlace setup.py \
-+      --replace "['pandas/src/klib', 'pandas/src']" \
-+                "['pandas/src/klib', 'pandas/src', '$cpp_sdk']"
-+  '';
-+
-+  # Parallel Cythonization is broken in Python 3.8 on Darwin. Fixed in the next
-+  # release. https://github.com/pandas-dev/pandas/pull/30862
-+  setupPyBuildFlags = optionals (!(isPy38 && isDarwin)) [
-+    # As suggested by
-+    # https://pandas.pydata.org/pandas-docs/stable/development/contributing.html#creating-a-python-environment
-+    "--parallel=$NIX_BUILD_CORES"
-+  ];
-+
-+
-+  disabledTests = stdenv.lib.concatMapStringsSep " and " (s: "not " + s) ([
-+    # since dateutil 0.6.0 the following fails: test_fallback_plural, test_ambiguous_flags, test_ambiguous_compat
-+    # was supposed to be solved by https://github.com/dateutil/dateutil/issues/321, but is not the case
-+    "test_fallback_plural"
-+    "test_ambiguous_flags"
-+    "test_ambiguous_compat"
-+    # Locale-related
-+    "test_names"
-+    "test_dt_accessor_datetime_name_accessors"
-+    "test_datetime_name_accessors"
-+    # Can't import from test folder
-+    "test_oo_optimizable"
-+    # Disable IO related tests because IO data is no longer distributed
-+    "io"
-+    # KeyError Timestamp
-+    "test_to_excel"
-+    # ordering logic has changed
-+    "numpy_ufuncs_other"
-+    "order_without_freq"
-+    # tries to import from pandas.tests post install
-+    "util_in_top_level"
-+    # Fails with 1.0.5
-+    "test_constructor_list_frames"
-+    "test_constructor_with_embedded_frames"
-+  ] ++ optionals isDarwin [
-+    "test_locale"
-+    "test_clipboard"
-+  ]);
-+
-+  doCheck = !stdenv.isAarch64; # upstream doesn't test this architecture
-+
-+  checkPhase = ''
-+    runHook preCheck
-+  ''
-+  # TODO: Get locale and clipboard support working on darwin.
-+  #       Until then we disable the tests.
-+  + optionalString isDarwin ''
-+    # Fake the impure dependencies pbpaste and pbcopy
-+    echo "#!${runtimeShell}" > pbcopy
-+    echo "#!${runtimeShell}" > pbpaste
-+    chmod a+x pbcopy pbpaste
-+    export PATH=$(pwd):$PATH
-+  '' + ''
-+    LC_ALL="en_US.UTF-8" py.test $out/${python.sitePackages}/pandas --skip-slow --skip-network -k "$disabledTests"
-+    runHook postCheck
-+  '';
-+
-+  meta = {
-+    # https://github.com/pandas-dev/pandas/issues/14866
-+    # pandas devs are no longer testing i686 so safer to assume it's broken
-+    broken = stdenv.isi686;
-+    homepage = "https://pandas.pydata.org/";
-+    description = "Python Data Analysis Library";
-+    license = stdenv.lib.licenses.bsd3;
-+    maintainers = with stdenv.lib.maintainers; [ raskin fridh knedlsepp ];
-+    platforms = stdenv.lib.platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c55ee87ec40e..2c48d25b4111 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5198,7 +5198,9 @@ in {
- 
-   pagerduty = callPackage ../development/python-modules/pagerduty { };
- 
--  pandas = if isPy3k then
-+  pandas = if isPy35 then
-+    callPackage ../development/python-modules/pandas/0.25.nix { }
-+  else if isPy3k then
-     callPackage ../development/python-modules/pandas { }
-   else
-     callPackage ../development/python-modules/pandas/2.nix { };
+```
+[14:31:58] jon@jon-desktop /home/jon/projects/nixpkgs (fix-pandas-py3.5)
+$ NIX_BUILD_CORES=16 nix-build -A python35Packages.pandas
+/nix/store/5w5178ax15hqjd3gxr1rh7karm1z1zsf-python3.5-pandas-0.25.3
+```
