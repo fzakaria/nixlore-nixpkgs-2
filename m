@@ -1,29 +1,15 @@
-From: "timstott" <timstott@users.noreply.github.com>
+From: "afontaine" <afontaine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tilt: 0.11.3 -> 0.17.0, move to buildGoModule
-Date: Tue, 11 Aug 2020 18:11:42 +0000
-Message-ID: <94827.rc468770859@nixpkgs.nixlore.dev>
-In-Reply-To: <94827.patch.1af89e4ab256@nixpkgs.nixlore.dev>
-References: <94827@nixpkgs.nixlore.dev> <94827.patch.1af89e4ab256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minio: support building on darwin
+Date: Tue, 11 Aug 2020 18:12:19 +0000
+Message-ID: <94873.c672152265@nixpkgs.nixlore.dev>
+In-Reply-To: <94873@nixpkgs.nixlore.dev>
+References: <94873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94827#discussion_r468770859
-X-GitHub-Login: timstott
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94873#issuecomment-672152265
+X-GitHub-Login: afontaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/tilt/default.nix b/pkgs/applications/networking/cluster/tilt/default.nix
-> @@ -1,24 +1,23 @@
-> [...]
->      repo   = pname;
->      rev    = "v${version}";
-> -    sha256 = "035czgr0rn6gcv24vnlr35n9yvy0fwq4spdzsc76gfxckcbcmzz0";
-> +    sha256 = "0bd01fmrf17njzf8ri4bw4qi7bxcvd3dx7yyf42qfvnp7hrfzipk";
->    };
-> -
-> -  goPackagePath = "github.com/windmilleng/tilt";
-> +  vendorSha256 = "18iiy5fv2jk07k8lfj6h60ldkm8i2zkhz61pf1ynw30jvh1yk93r";
-
-Perhaps add `deleteVendor=true` as per [comment](https://github.com/NixOS/nixpkgs/pull/94827#issuecomment-672144311) :thinking:
-
-This will make `buildGoModule` fetch dependencies inside `go.mod`
+it looks like `CGO` is disabled on linux builds as well, so I might as well just keep it consistent.
