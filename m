@@ -1,15 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Tue, 11 Aug 2020 08:30:10 +0000
-Message-ID: <94679.merged.1597134610@nixpkgs.nixlore.dev>
-In-Reply-To: <94679@nixpkgs.nixlore.dev>
-References: <94679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] amdvlk: 2020.Q3.2 -> 2020.Q3.3
+Date: Tue, 11 Aug 2020 08:44:04 +0000
+Message-ID: <94933.r464866410@nixpkgs.nixlore.dev>
+In-Reply-To: <94933@nixpkgs.nixlore.dev>
+References: <94933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94679
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94933#pullrequestreview-464866410
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de1c8a039fb0f2564526633ddfe9498354a5154b.
+Approved.
+
+Thanks, looks good. vkcube and Dota 2 are running fine.
+
+Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
