@@ -1,21 +1,21 @@
-From: "garrison" <garrison@users.noreply.github.com>
+From: "tbenst" <tbenst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Too many old Julia versions, 1.5 is not packaged, and all versions fail in tests
-Date: Mon, 10 Aug 2020 23:10:18 +0000
-Message-ID: <91930.c671634134@nixpkgs.nixlore.dev>
+Date: Tue, 11 Aug 2020 01:41:35 +0000
+Message-ID: <91930.c671674969@nixpkgs.nixlore.dev>
 In-Reply-To: <91930@nixpkgs.nixlore.dev>
 References: <91930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91930#issuecomment-671634134
-X-GitHub-Login: garrison
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91930#issuecomment-671674969
+X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> no response at all
+I think Julia team initially evaluated Nix as their binary distributor (https://github.com/JuliaPackaging/Nix.jl) but decided against it—there was a discussion somewhere but can’t find it. IIRC lack of Windows / desire to tie into native pkg management systems were factors.
 
-Nix [was cited as one of the inspirations](https://youtu.be/-yUiLCGegJs?t=431) behind Pkg.jl.  It is a shame to see julia's support in NixOS languish.
+> We need to have a `julia.withPackages` interface
 
-> I'm also dis-motivated to explore this aspect, since their build system is of plain makefiles, and they keep patches of dependencies from so long ago, without documenting whether they are needed / used or not...
+Julia’s Pkg.jl does a pretty great job, and uses a solver to properly resolve dependency versions based on constraints. I’ve been incredibly frustrated by the withPackages pattern, at least in python. I constantly run into problems due to nixpkgs ignoring version constraints. There are some other nice advantages to nix of course: binary dependencies are shared across language ecosystems for example, and there are lots of supremely annoying packages (I’m looking at you CUDA...) that Nix makes delightfully easy to install, use, and maintain parallel versions. But until Nixpkgs supports multiple versions across the board, and has a solver baked in, I’m honestly not sure Nix brings enough advantages to bail on Pkg.jl. 
 
-It seems pretty clear to me that upstream is only interested in supporting the configuration obtained by cloning their repository and typing `make` on a stock Linux distribution.  I understand their perspective in many ways, as having julia and all of its packages "just work" requires a lot of care, and building with unsupported configurations is very likely to result in brokenness somewhere in the package ecosystem if not in julia itself.  Julia is a bit special in this regard because of its emphasis on performance and also its need to support interfaces to other languages/frameworks that often have weird requirements.  I have found that typically, there is very good reason for these patches, even though at times they may not be documented except in git and github history.  (Admittedly, I am less involved in upstream than I used to be.)
+Edit: I think the approach done by poetry2nix and Mach-nix are the way to go for Julia packages + nix. yarn2nix is another shining example. I would love to see a solution in this vein—didn’t mean to douse any enthusiasm for people interested in helping improve the Julia situation on NixOS :)
