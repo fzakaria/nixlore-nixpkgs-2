@@ -1,42 +1,40 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] topgrade: 5.3.0 -> 5.4.0
-Date: Tue, 11 Aug 2020 15:52:15 +0000
-Message-ID: <95192.patch.4c3810f705db@nixpkgs.nixlore.dev>
-In-Reply-To: <95192@nixpkgs.nixlore.dev>
-References: <95192@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ansible: 2.9.11 -> 2.9.12; 2.8.13 -> 2.8.14
+Date: Tue, 11 Aug 2020 15:59:55 +0000
+Message-ID: <95193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95192/commits/4c3810f705dbe151faf8864bfd5334682b6c8c0e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95193
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/topgrade/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/topgrade/default.nix b/pkgs/tools/misc/topgrade/default.nix
-index e527194148e8..04cfd4ebb1f5 100644
---- a/pkgs/tools/misc/topgrade/default.nix
-+++ b/pkgs/tools/misc/topgrade/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "topgrade";
--  version = "5.3.0";
-+  version = "5.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "r-darwish";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1rksd6bbnxaq8rfr5kabcl6xr6paqs0zg57xvn3vzpnnf41g1m3v";
-+    sha256 = "1v57dqkrh67cmj1ish650z8yk737hm1qynqr5yv0vlna86gwhrhs";
-   };
- 
--  cargoSha256 = "190sbp8j265iyxvl3rqs5q4wp6wk5c82f2yb46yhdmlm410zck47";
-+  cargoSha256 = "00vxrv8lbdwwbdbaqb4rq0w3bc8n9qwk9zgb1j656lyswib7g1d3";
- 
-   buildInputs = lib.optional stdenv.isDarwin Foundation;
- 
+Ansible updates.
+
+- https://github.com/ansible/ansible/blob/v2.9.12/changelogs/CHANGELOG-v2.9.rst#v2-9-12
+- https://github.com/ansible/ansible/blob/v2.8.14/changelogs/CHANGELOG-v2.8.rst#v2-8-14
+
+Fixes CVE-2020-14332, CVE-2020-1736, CVE-2020-14330 and CVE-2019-14846
+
+CVE Descriptions are not out yet, so I'm not sure where ansible 2.7 stands. It has not had a release so far, but it should have security support until 2.10 gets released.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95193
+base-commit: 2807aa9672e7182a3a60f6dd41c77b6e6c775368
