@@ -1,17 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: add documentation for alternative reverse-proxies
-Date: Tue, 11 Aug 2020 19:59:09 +0000
-Message-ID: <95109.c672247441@nixpkgs.nixlore.dev>
-In-Reply-To: <95109@nixpkgs.nixlore.dev>
-References: <95109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs-macport: 26.3-7.7 -> 27.1-8.0
+Date: Tue, 11 Aug 2020 20:00:01 +0000
+Message-ID: <95200.merged.1597176001@nixpkgs.nixlore.dev>
+In-Reply-To: <95200@nixpkgs.nixlore.dev>
+References: <95200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95109#issuecomment-672247441
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95200
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse so from your PoV this is mergeable, we should just wait for a few more folks who were interested in this?
-
-ping @DavHau as original author you also want to take a look at this I guess :)
+Merged into master as e707f1f72c5444ec457c509791a7303f5a9863f7.
