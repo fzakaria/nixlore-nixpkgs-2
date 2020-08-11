@@ -1,35 +1,87 @@
-From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
+From: "Sirio Balmelli" <sirio@b-ad.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] replacement: init at 0.4.4
-Date: Tue, 11 Aug 2020 19:12:35 +0000
-Message-ID: <95210@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] replacement: init at 0.4.4
+Date: Tue, 11 Aug 2020 19:12:36 +0000
+Message-ID: <95210.patch.32c27ddf5c62@nixpkgs.nixlore.dev>
+In-Reply-To: <95210@nixpkgs.nixlore.dev>
+References: <95210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95210/commits/32c27ddf5c621193edaa7873221cb1d62e21d8cb
 X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Sirio Balmelli <sirio@b-ad.ch>
-
-###### Motivation for this change
-
-Add new python package for use in a Nix CI/CD
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Co-Authored-By: Doron Behar <doron.behar@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95210
-base-commit: 7c4c199cb09d134b33b460c215e879009145229a
+ .../tools/misc/replacement/default.nix        | 46 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/replacement/default.nix
+
+diff --git a/pkgs/development/tools/misc/replacement/default.nix b/pkgs/development/tools/misc/replacement/default.nix
+new file mode 100644
+index 000000000000..3d0218ffab23
+--- /dev/null
++++ b/pkgs/development/tools/misc/replacement/default.nix
+@@ -0,0 +1,46 @@
++{ lib
++, fetchFromGitHub
++, python3Packages
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "replacement";
++  version = "0.4.4";
++
++  disabled = python3Packages.isPy27;
++
++  src = fetchFromGitHub {
++    owner = "siriobalmelli";
++    repo = "replacement";
++    rev = "v${version}";
++    sha256 = "0j4lvn3rx1kqvxcsd8nhc2lgk48jyyl7qffhlkvakhy60f9lymj3";
++  };
++
++  propagatedBuildInputs = with python3Packages; [
++    ruamel_yaml
++  ];
++
++  checkInputs = with python3Packages; [
++    pytestCheckHook
++    sh
++  ];
++
++  meta = with lib; {
++    homepage = "https://github.com/siriobalmelli/replacement";
++    description = "A tool to execute yaml templates and output text";
++    longDescription = ''
++        Replacement is a python utility
++        that parses a yaml template and outputs text.
++
++        A 'template' is a YAML file containing a 'replacement' object.
++
++        A 'replacement' object contains a list of blocks,
++        each of which is executed in sequence.
++
++        This tool is useful in generating configuration files,
++        static websites and the like.
++    '';
++    license = licenses.asl20;
++    maintainers = with maintainers; [ siriobalmelli ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 05361c78e9a5..e89c9e50b9bf 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11256,6 +11256,8 @@ in
+ 
+   remake = callPackage ../development/tools/build-managers/remake { };
+ 
++  replacement = callPackage ../development/tools/misc/replacement { };
++
+   retdec = callPackage ../development/tools/analysis/retdec {
+     stdenv = gcc8Stdenv;
+   };
