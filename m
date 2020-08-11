@@ -1,19 +1,29 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Login and sudo failures possibly due to pam_ccreds issue
-Date: Tue, 11 Aug 2020 04:08:53 +0000
-Message-ID: <95017.c671712605@nixpkgs.nixlore.dev>
-In-Reply-To: <95017@nixpkgs.nixlore.dev>
-References: <95017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] nixos/openldap: switch to slapd.d configuration with structured settings
+Date: Tue, 11 Aug 2020 04:11:07 +0000
+Message-ID: <94610.c671713178@nixpkgs.nixlore.dev>
+In-Reply-To: <94610@nixpkgs.nixlore.dev>
+References: <94610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95017#issuecomment-671712605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94610#issuecomment-671713178
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I never used `pam_ccreds` but it wants `/var/cache/.security.db` to be created, whatever this file do:
+> Ah, the reason seems to be here:
+> 
+> ```
+> ldapAttrsType = types.submodule {
+>   children = mkOption {
+>     # If I replace this with just types.attrs, the error does not occur
+>     type = types.attrsOf ldapAttrsType;
+>   };
+> };
+> ```
+> 
+> Is there a way to override the documentation type for this case, so it doesn't go into the infinite recursion here?
 
-```
-Aug 09 11:17:14 austin-laptop sudo[6409]: pam_ccreds: failed to open cached credentials "/var/cache/.security.db": No such file or directory
-```
+Maybe `lazyAttrsOf`? https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/misc/home-assistant.nix#L106
+Don't ask me what it does but it seems to support recursion. @Infinisil might have better insights on this.
