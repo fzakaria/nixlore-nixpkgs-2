@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "callahad" <callahad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] exiv2: Patch cmake files to correctly locate libs
-Date: Tue, 11 Aug 2020 23:30:25 +0000
-Message-ID: <95112.rc468920826@nixpkgs.nixlore.dev>
+Date: Tue, 11 Aug 2020 23:43:56 +0000
+Message-ID: <95112.rc468924985@nixpkgs.nixlore.dev>
 In-Reply-To: <95112.rc468231040@nixpkgs.nixlore.dev>
 References: <95112@nixpkgs.nixlore.dev> <95112.rc468231040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95112#discussion_r468920826
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95112#discussion_r468924985
+X-GitHub-Login: callahad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,8 +21,8 @@ Content-Transfer-Encoding: 8bit
 > +    # Tell cmake to look in the default output to find exiv2's .so and .a files
 > +    substituteInPlace $out/lib/cmake/exiv2/exiv2Config-release.cmake \
 
-Oh, right it is moved during `preFixup` by the setup hook:
+Looks like `lib/cmake` gets moved to the `dev` output during `preFixup` phase, which comes _after_ this `postInstall` script.
 
-https://github.com/NixOS/nixpkgs/blob/bf47b821f9b9d923942dbb2c60fa11b956d28dd9/pkgs/build-support/setup-hooks/multiple-outputs.sh#L4
+So is this OK, or does a change need to be made?
 
-https://github.com/NixOS/nixpkgs/blob/bf47b821f9b9d923942dbb2c60fa11b956d28dd9/pkgs/build-support/setup-hooks/multiple-outputs.sh#L151-L157
+(Cite: https://github.com/NixOS/nixpkgs/blob/20.03/pkgs/build-support/setup-hooks/multiple-outputs.sh#L4)
