@@ -1,38 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jshholland" <jshholland@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: meson bug: initrd currently doesn't build, blocking channels
-Date: Tue, 11 Aug 2020 10:23:19 +0000
-Message-ID: <95163.c671863464@nixpkgs.nixlore.dev>
-In-Reply-To: <95163@nixpkgs.nixlore.dev>
-References: <95163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Doc -> Languages & Frameworks -> Rust: Update
+Date: Tue, 11 Aug 2020 10:27:30 +0000
+Message-ID: <95165.rc468480462@nixpkgs.nixlore.dev>
+In-Reply-To: <95165.patch.cd2dab91d69a@nixpkgs.nixlore.dev>
+References: <95165@nixpkgs.nixlore.dev> <95165.patch.cd2dab91d69a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95163#issuecomment-671863464
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95165#discussion_r468480462
+X-GitHub-Login: jshholland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The reference is in the `.dynstr` section of the binary:
+> diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
+> @@ -477,7 +485,29 @@ in the `~/.config/nixpkgs/overlays` directory.
+> [...]
+> +```
+> +
+> +Note that this will fetch the latest overlay version when rebuilding your system.
+> +
+> +### Rust overlay usage
+> +
+> +The overlay contains different versions of the rust toolchain,
+> +such as attribute sets `latest.rustChannels.stable`, `latest.rustChannels.nightly`, and a function `(rustChannelOf { date = "2018-04-11"; channel = "nightly"; })`.
 
-```console
-$ readelf -x .dynstr /nix/store/7rcay3qk7fhidrkxc1l9wbhrdrdhl8i6-systemd-245.6-lib/lib/libudev.so | tail -n 20
-  0x00003520 58585858 58585858 58585858 58585858 XXXXXXXXXXXXXXXX
-  0x00003530 58585858 58585858 58585858 58585858 XXXXXXXXXXXXXXXX
-  0x00003540 58585858 58585858 58585858 58585858 XXXXXXXXXXXXXXXX
-  0x00003550 58585858 58585858 58585858 58585858 XXXXXXXXXXXXXXXX
-  0x00003560 58585858 58585858 58585858 58585858 XXXXXXXXXXXXXXXX
-  0x00003570 58585858 58585858 58585858 58585858 XXXXXXXXXXXXXXXX
-  0x00003580 58585858 58585858 58585858 58585858 XXXXXXXXXXXXXXXX
-  0x00003590 58585858 58585858 58585858 58585858 XXXXXXXXXXXXXXXX
-  0x000035a0 58585858 58585858 58585858 58585858 XXXXXXXXXXXXXXXX
-  0x000035b0 58585858 58585858 58585858 58585858 XXXXXXXXXXXXXXXX
-  0x000035c0 58585858 58585858 58585858 58585858 XXXXXXXXXXXXXXXX
-  0x000035d0 58585858 58585858 58585858 58585858 XXXXXXXXXXXXXXXX
-  0x000035e0 58585858 58585858 58585858 58585858 XXXXXXXXXXXXXXXX
-  0x000035f0 58585858 58585858 58585858 58585858 XXXXXXXXXXXXXXXX
-  0x00003600 58585858 58585858 58585858 58585800 XXXXXXXXXXXXXXX.
-  0x00003610 73746f72 652f7635 38397071 6a687678 store/v589pqjhvx
-  0x00003620 726a3733 67337230 78623431 79723834 rj73g3r0xb41yr84
-  0x00003630 7a357077 62372d67 63632d39 2e332e30 z5pwb7-gcc-9.3.0
-  0x00003640 2d6c6962 2f6c6962 00                -lib/lib.
-```
+I might also mention that `rustChannelOf` can point to a `rust-toolchain` file, which is especially useful in `shell.nix`
