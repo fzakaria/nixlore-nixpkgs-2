@@ -1,39 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pdf2djvu: 0.9.17 -> 0.9.17.1
-Date: Tue, 11 Aug 2020 10:19:34 +0000
-Message-ID: <95164.patch.66c94fc335c8@nixpkgs.nixlore.dev>
-In-Reply-To: <95164@nixpkgs.nixlore.dev>
-References: <95164@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Doc -> Languages & Frameworks -> Rust: Update
+Date: Tue, 11 Aug 2020 10:21:38 +0000
+Message-ID: <95165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95164/commits/66c94fc335c8fce2a1ce917b8ecfa607ff47c835
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95165
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/typesetting/pdf2djvu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Add information on declarative overlay usage
 
-diff --git a/pkgs/tools/typesetting/pdf2djvu/default.nix b/pkgs/tools/typesetting/pdf2djvu/default.nix
-index cbd4fa569d19..c3ddb219ab8c 100644
---- a/pkgs/tools/typesetting/pdf2djvu/default.nix
-+++ b/pkgs/tools/typesetting/pdf2djvu/default.nix
-@@ -15,14 +15,14 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "0.9.17";
-+  version = "0.9.17.1";
-   pname = "pdf2djvu";
- 
-   src = fetchFromGitHub {
-     owner = "jwilk";
-     repo = "pdf2djvu";
-     rev = version;
--    sha256 = "1iff5ha5ls9hni9ivj05r1vzbnjrb326ivjb8d05q2sfng3gfp3z";
-+    sha256 = "1igabfy3fd7qndihmkfk9incc15pjxpxh2cn5pfw5fxfwrpjrarn";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95165
+base-commit: f557e2f2a1a9ee530fdb77726d54129e31a8f655
