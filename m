@@ -1,17 +1,17 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flashplayer: 32.0.0.403 -> 32.0.0.414
-Date: Wed, 12 Aug 2020 09:50:01 +0000
-Message-ID: <95212.r465761122@nixpkgs.nixlore.dev>
-In-Reply-To: <95212@nixpkgs.nixlore.dev>
-References: <95212@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gobetween, kustomize: remove deleteVendor, enable checks
+Date: Wed, 12 Aug 2020 10:19:06 +0000
+Message-ID: <95247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95212#pullrequestreview-465761122
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95247
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Neither of these have a vendor directory to delete so `deleteVendor` is a no op.
 
-Reviewed-by: taku0 <taku0@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95247
+base-commit: 66dd4f3829d81d7a82c7d8b62cf69887614e997c
