@@ -1,82 +1,36 @@
-From: "Sebastian Neubauer" <sebastian.neubauer@amd.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] rgp: 1.8 -> 1.9
-Date: Wed, 12 Aug 2020 01:21:06 +0000
-Message-ID: <95227.patch.ad901bac308a@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] python37Packages.Wand: 0.6.3 -> 0.6.4
+Date: Wed, 12 Aug 2020 01:21:07 +0000
+Message-ID: <95227.patch.d6da7fdf64f4@nixpkgs.nixlore.dev>
 In-Reply-To: <95227@nixpkgs.nixlore.dev>
 References: <95227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/ad901bac308a93ba93022079967f465a515bb879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/d6da7fdf64f44ad0df4021b2ed29b6ed4a00571d
 X-GitHub-Login: zeratax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/rgp/default.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ pkgs/development/python-modules/Wand/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/rgp/default.nix b/pkgs/development/tools/rgp/default.nix
-index 8c3da159d64e..8beeccfa2fd1 100644
---- a/pkgs/development/tools/rgp/default.nix
-+++ b/pkgs/development/tools/rgp/default.nix
-@@ -7,6 +7,7 @@
- , fontconfig
- , freetype
- , glib
-+, libGLU
- , libglvnd
- , libX11
- , libxcb
-@@ -18,15 +19,15 @@
- }:
+diff --git a/pkgs/development/python-modules/Wand/default.nix b/pkgs/development/python-modules/Wand/default.nix
+index 4f4dbbc2fd19..e82fd1d1391c 100644
+--- a/pkgs/development/python-modules/Wand/default.nix
++++ b/pkgs/development/python-modules/Wand/default.nix
+@@ -6,11 +6,11 @@
  
- let
--  buildNum = "2020-09-11-26";
-+  buildNum = "2020-11-19-376";
- in
- stdenv.mkDerivation rec {
-   pname = "rgp";
--  version = "1.8";
-+  version = "1.9";
+ buildPythonPackage rec {
+   pname = "Wand";
+-  version = "0.6.3";
++  version = "0.6.4";
  
-   src = fetchurl {
--    url = "https://github.com/GPUOpen-Tools/radeon_gpu_profiler/releases/download/v${lib.versions.majorMinor version}/RadeonDeveloperTools-${buildNum}.tgz";
--    sha256 = "1lpkh7sfpq697lm4xnkpjfchh8zpy49f4mb3c5qcn7brav5iqwfh";
-+    url = "https://gpuopen.com/download/radeon-developer-tool-suite/RadeonDeveloperToolSuite-${buildNum}.tgz";
-+    sha256 = "f71ibuMerd0SmXKSDjaTj7xtyy1dWzkZ5s0PlGtQ1+k=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "d21429288fe0de63d829dbbfb26736ebaed9fd0792c2a0dc5943c5cab803a708";
++    sha256 = "6aeb0183d94762b37a8cdee97174f38ae21e626d44f62f1e2f0ab48a35026e98";
    };
  
-   nativeBuildInputs = [ makeWrapper autoPatchelfHook ];
-@@ -36,6 +37,7 @@ stdenv.mkDerivation rec {
-     fontconfig
-     freetype
-     glib
-+    libGLU
-     libglvnd
-     libX11
-     libxcb
-@@ -54,12 +56,10 @@ stdenv.mkDerivation rec {
-   installPhase = ''
-     mkdir -p $out/opt/rgp $out/bin
-     cp -r . $out/opt/rgp/
--    # Breaks autoPatchelfHook and has no known usage
--    rm $out/opt/rgp/AMDToolsDownloader
- 
--    for prog in RadeonGPUProfiler RadeonDeveloperPanel RadeonDeveloperService RadeonDeveloperServiceCLI; do
-+    for prog in RadeonDeveloperPanel RadeonDeveloperService RadeonDeveloperServiceCLI RadeonGPUAnalyzer RadeonGPUProfiler rga rtda; do
-       # makeWrapper is needed so that executables are started from the opt
--      # directory, where qt.conf is
-+      # directory, where qt.conf and other tools are
-       makeWrapper \
-         $out/opt/rgp/$prog \
-         $out/bin/$prog
-@@ -68,7 +68,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "A tool from AMD that allows for deep inspection of GPU workloads";
--    homepage = "https://gpuopen.com/gaming-product/radeon-gpu-profiler-rgp/";
-+    homepage = "https://gpuopen.com/rgp/";
-     license = licenses.unfree;
-     platforms = [ "x86_64-linux" ];
-     maintainers = with maintainers; [ Flakebi ];
+   postPatch = ''
