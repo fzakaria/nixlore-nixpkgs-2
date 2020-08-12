@@ -1,15 +1,17 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darktable: 3.0.2 -> 3.2.1
-Date: Wed, 12 Aug 2020 08:27:25 +0000
-Message-ID: <95240.merged.1597220845@nixpkgs.nixlore.dev>
-In-Reply-To: <95240@nixpkgs.nixlore.dev>
-References: <95240@nixpkgs.nixlore.dev>
+Subject: Re: qt514.qtbase build broken on darwin
+Date: Wed, 12 Aug 2020 08:28:36 +0000
+Message-ID: <95199.c672730614@nixpkgs.nixlore.dev>
+In-Reply-To: <95199@nixpkgs.nixlore.dev>
+References: <95199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95240
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95199#issuecomment-672730614
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66dd4f3829d81d7a82c7d8b62cf69887614e997c.
+> The `requires at least version 10.14 of the platform SDK, you're building against version` part is concerning because our `darwin.apple_sdk.sdk.version` is 10.12.
+
+https://github.com/NixOS/nixpkgs/issues/86299#issuecomment-621368897
