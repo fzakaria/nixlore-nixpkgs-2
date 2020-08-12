@@ -1,44 +1,37 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] mpc-qt: Fix compilation failure due to mpv changes
-Date: Wed, 12 Aug 2020 01:20:12 +0000
-Message-ID: <95227.patch.4fa046add772@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] vimwiki-markdown: 0.3.2 -> 0.3.3
+Date: Wed, 12 Aug 2020 01:20:13 +0000
+Message-ID: <95227.patch.4fa839ad3ae0@nixpkgs.nixlore.dev>
 In-Reply-To: <95227@nixpkgs.nixlore.dev>
 References: <95227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/4fa046add772d218bab173ff992b89e587f7640e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/4fa839ad3ae02e815d68b6c53fc25613617ece76
 X-GitHub-Login: zeratax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/mpc-qt/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/vimwiki-markdown/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/video/mpc-qt/default.nix b/pkgs/applications/video/mpc-qt/default.nix
-index 07b4c79a5b3d..13c27879b190 100644
---- a/pkgs/applications/video/mpc-qt/default.nix
-+++ b/pkgs/applications/video/mpc-qt/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, mkDerivation, fetchFromGitLab, pkgconfig, qmake, qtx11extras, qttools, mpv }:
-+{ stdenv, mkDerivation, fetchFromGitLab, fetchurl, pkg-config, qmake, qtx11extras, qttools, mpv }:
+diff --git a/pkgs/tools/misc/vimwiki-markdown/default.nix b/pkgs/tools/misc/vimwiki-markdown/default.nix
+index 6e6a985d44f4..7c8a723f41f0 100644
+--- a/pkgs/tools/misc/vimwiki-markdown/default.nix
++++ b/pkgs/tools/misc/vimwiki-markdown/default.nix
+@@ -6,12 +6,12 @@
+ }:
  
- mkDerivation rec {
-   pname = "mpc-qt";
-@@ -11,7 +11,14 @@ mkDerivation rec {
-     sha256 = "1cis8dl9pm91mpnp696zvwsfp96gkwr8jgs45anbwd7ldw78w4x5";
+ buildPythonApplication rec {
+-  version = "0.3.2";
++  version = "0.3.3";
+   pname = "vimwiki-markdown";
+ 
+   src = fetchPypi {
+     inherit version pname;
+-    sha256 = "e8dc7de7fc7f88480acb940aa51088464b9911c85cc3d5cca962a45e75ff9b81";
++    sha256 = "ee4ef08f7e4df27f67ffebb5fa413a7cf4fad967a248c1c75d48b00122a5b945";
    };
  
--  nativeBuildInputs = [ pkgconfig qmake qttools ];
-+  patches = [
-+    (fetchurl {
-+      url = "https://gitlab.com/mpc-qt/mpc-qt/-/commit/02f2bc7a22e863a89ba322b9acb61cf1aef23ba0.diff";
-+      sha256 = "15gcpcs54k09pndlpcfwb3fa0cg9fszyyb6vbp0hpgspy43183lx";
-+    })
-+  ];
-+
-+  nativeBuildInputs = [ pkg-config qmake qttools ];
- 
-   buildInputs = [ mpv qtx11extras ];
- 
+   propagatedBuildInputs= [
