@@ -1,33 +1,39 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] marwaita: 2020-07-01 -> 7.4.2
-Date: Wed, 12 Aug 2020 18:20:20 +0000
-Message-ID: <95271@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] marwaita: 2020-07-01 -> 7.4.2
+Date: Wed, 12 Aug 2020 18:20:21 +0000
+Message-ID: <95271.patch.72da65769c15@nixpkgs.nixlore.dev>
+In-Reply-To: <95271@nixpkgs.nixlore.dev>
+References: <95271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95271/commits/72da65769c1570c748e46159d78c4b2ea68d478a
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-update
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95271
-base-commit: 12d265b081c701f554625a29cb6dd53e119aac18
+ pkgs/data/themes/marwaita/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/data/themes/marwaita/default.nix b/pkgs/data/themes/marwaita/default.nix
+index 8a2300785b5b..6426f2a222f1 100644
+--- a/pkgs/data/themes/marwaita/default.nix
++++ b/pkgs/data/themes/marwaita/default.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "marwaita";
+-  version = "2020-07-01";
++  version = "7.4.2";
+ 
+   src = fetchFromGitHub {
+     owner = "darkomarko42";
+     repo = pname;
+-    rev = "310a3e596e95005752e14e2b96f55966cbb59d67";
+-    sha256 = "1r0jqv3hh74965dgc7qwvvhwzf548gb27z69lbpwz060k9di6zwj";
++    rev = version;
++    sha256 = "0kq7d8nqp8m0kbh2k9s0yybfdkyfkhbkjsv22lplnzh1p84pnlx7";
+   };
+ 
+   buildInputs = [
