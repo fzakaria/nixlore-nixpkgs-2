@@ -1,15 +1,15 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging Request: Veloren
-Date: Wed, 12 Aug 2020 21:52:02 +0000
-Message-ID: <95226.c673128936@nixpkgs.nixlore.dev>
-In-Reply-To: <95226@nixpkgs.nixlore.dev>
-References: <95226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-new: Amend `upload-image.sh` and `boot-vm.sh`
+Date: Wed, 12 Aug 2020 21:57:03 +0000
+Message-ID: <95279.c673130715@nixpkgs.nixlore.dev>
+In-Reply-To: <95279@nixpkgs.nixlore.dev>
+References: <95279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95226#issuecomment-673128936
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95279#issuecomment-673130715
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like it might be better to just use `fetchgit` and run the git lfs commands as part of `postFetch`. See https://discourse.nixos.org/t/how-to-fetch-lfs-enabled-repo-with-fetchfromgithub/5890/3.
+Are you on IRC? I've been working on something you might be interested in.
