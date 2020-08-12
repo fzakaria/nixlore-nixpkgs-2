@@ -1,17 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nglen" <nglen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nextcloud: restrict web server support to nginx; stop sharing nginx user/group; improve setup service
-Date: Wed, 12 Aug 2020 17:04:57 +0000
-Message-ID: <93584.c672997628@nixpkgs.nixlore.dev>
-In-Reply-To: <93584@nixpkgs.nixlore.dev>
-References: <93584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] nixos/pipewire: add transparent ALSA/PulseAudio/JACK support
+Date: Wed, 12 Aug 2020 17:30:05 +0000
+Message-ID: <93725.rc469424525@nixpkgs.nixlore.dev>
+In-Reply-To: <93725.rc467508336@nixpkgs.nixlore.dev>
+References: <93725@nixpkgs.nixlore.dev> <93725.rc467508336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93584#issuecomment-672997628
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93725#discussion_r469424525
+X-GitHub-Login: nglen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just for the record, this PR caused another regression in #95259 which got fixed in fddeb7cb73096786de8e59a8502cf3ae523bd694.
+> diff --git a/nixos/modules/services/desktops/pipewire.nix b/nixos/modules/services/desktops/pipewire.nix
+> @@ -25,17 +35,76 @@ in {
+> [...]
+> +        playback_mode "-1"
+> +        capture_mode "-1"
+> +      }
+> +    '';
+> +    environment.etc."alsa/conf.d/50-pipewire.conf" = mkIf cfg.alsa.enable {
+> +      source = "${pkgs.pipewire}/share/alsa/alsa.conf.d/50-pipewire.conf";
+> +    };
+> +    environment.sessionVariables.LD_LIBRARY_PATH = "/run/current-system/sw/lib/pipewire";
 
-I'm fully aware that I merged this too early which is why I want to openly apologize to everyone who went into trouble because of the (now fixed) regressions I caused with the merge!
+Not currently. How exactly would you use such a package? With OpenGL the programs depend on it directly while the programs we're dealing with depend on PulseAudio or JACK instead. We could create some kind of audio `runpath` and use it for PulseAudio and JACK as well but I'm not sure whether such a large change would be worth it, at least for now.
