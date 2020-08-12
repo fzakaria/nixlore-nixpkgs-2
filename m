@@ -1,36 +1,31 @@
-From: "Florian Engel" <florianengel39@gmail.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] monetdb: 11.39.5 -> 11.39.7
-Date: Wed, 12 Aug 2020 01:21:09 +0000
-Message-ID: <95227.patch.c943a3ba0789@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] scripts/mark-broken: fix path
+Date: Wed, 12 Aug 2020 01:21:10 +0000
+Message-ID: <95227.patch.b4e0d77058af@nixpkgs.nixlore.dev>
 In-Reply-To: <95227@nixpkgs.nixlore.dev>
 References: <95227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/c943a3ba07899b2a8ad54f1cb20dbb04ffc9400e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/b4e0d77058af05785e0825d61cd7522394248934
 X-GitHub-Login: zeratax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/monetdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/common-updater/scripts/mark-broken | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/sql/monetdb/default.nix b/pkgs/servers/sql/monetdb/default.nix
-index 699fcf8569fe..04617943e269 100644
---- a/pkgs/servers/sql/monetdb/default.nix
-+++ b/pkgs/servers/sql/monetdb/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "monetdb";
--  version = "11.39.5";
-+  version = "11.39.7";
- 
-   src = fetchurl {
-     url = "https://dev.monetdb.org/downloads/sources/archive/MonetDB-${version}.tar.bz2";
--    sha256 = "1hdlab2gcj71yw6sb3yvl8s027blcsyvch3n5sgi0a2yz84wj765";
-+    sha256 = "0qb2hlz42400diahmsbflfjmfnzd5slm6761xhgvh8s4rjfqm21w";
-   };
- 
-   postPatch = ''
+diff --git a/pkgs/common-updater/scripts/mark-broken b/pkgs/common-updater/scripts/mark-broken
+index ee80616d0cbe..f132c86c5e8b 100755
+--- a/pkgs/common-updater/scripts/mark-broken
++++ b/pkgs/common-updater/scripts/mark-broken
+@@ -3,7 +3,7 @@
+ # This script is meant to be used to mark failing hydra builds as broken in the meta attrs
+ # To use the script, you should pass the list of failing attrs as arguments to the script.
+ #
+-# Example: `cat failing-attrs | xargs ./pkgs/common-update/scripts/mark-broken`
++# Example: `cat failing-attrs | xargs ./pkgs/common-updater/scripts/mark-broken`
+ #
+ # Generating a list of failing attrs: (this should be improved at a later date)
+ #   - Go to the most recent hydra evaluation with all builds completed
