@@ -1,35 +1,49 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pure-ftpd: add patches for CVE-2020-9274, CVE-2020-9365
-Date: Wed, 12 Aug 2020 20:37:37 +0000
-Message-ID: <95280@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pure-ftpd: add patches for CVE-2020-9274, CVE-2020-9365
+Date: Wed, 12 Aug 2020 20:37:38 +0000
+Message-ID: <95280.patch.5b072a4fc078@nixpkgs.nixlore.dev>
+In-Reply-To: <95280@nixpkgs.nixlore.dev>
+References: <95280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95280/commits/5b072a4fc078d567988da3442778f054a76607a9
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nvd.nist.gov/vuln/detail/CVE-2020-9274
-https://nvd.nist.gov/vuln/detail/CVE-2020-9365
-
 Fixes merged to upstream's master but no release yet.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95280
-base-commit: f9a5d8539d6210d273783686dca6314ddab57d12
+ pkgs/servers/ftp/pure-ftpd/default.nix | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/ftp/pure-ftpd/default.nix b/pkgs/servers/ftp/pure-ftpd/default.nix
+index 020d2967f3e5..32e039f546b5 100644
+--- a/pkgs/servers/ftp/pure-ftpd/default.nix
++++ b/pkgs/servers/ftp/pure-ftpd/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, openssl }:
++{ stdenv, fetchurl, openssl, fetchpatch }:
+ 
+ stdenv.mkDerivation rec {
+   name = "pure-ftpd-1.0.49";
+@@ -8,6 +8,19 @@ stdenv.mkDerivation rec {
+     sha256 = "19cjr262n6h560fi9nm7l1srwf93k34bp8dp1c6gh90bqxcg8yvn";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2020-9274.patch";
++      url = "https://github.com/jedisct1/pure-ftpd/commit/8d0d42542e2cb7a56d645fbe4d0ef436e38bcefa.patch";
++      sha256 = "1yd84p6bd4rf21hg3kqpi2a02cac6dz5ag4xx3c2dl5vbzhr5a8k";
++    })
++    (fetchpatch {
++      name = "CVE-2020-9365.patch";
++      url = "https://github.com/jedisct1/pure-ftpd/commit/bf6fcd4935e95128cf22af5924cdc8fe5c0579da.patch";
++      sha256 = "003klx7j82qf92qr1dxg32v5r2bhhywplynd3xil1lbcd3s3mqhi";
++    })
++  ];
++
+   buildInputs = [ openssl ];
+ 
+   configureFlags = [ "--with-tls" ];
