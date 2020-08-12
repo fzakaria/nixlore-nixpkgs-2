@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.torch:_0.9b_=E2=86=92_0.10?=
-Date: Wed, 12 Aug 2020 14:48:33 +0000
-Message-ID: <94922.c672917848@nixpkgs.nixlore.dev>
-In-Reply-To: <94922@nixpkgs.nixlore.dev>
-References: <94922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apacheHttpd: 2.4.43 -> 2.4.46
+Date: Wed, 12 Aug 2020 15:45:32 +0000
+Message-ID: <94910.c672953977@nixpkgs.nixlore.dev>
+In-Reply-To: <94910@nixpkgs.nixlore.dev>
+References: <94910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94922#issuecomment-672917848
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94910#issuecomment-672953977
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Or just disable tests on that platform?
+@GrahamcOfBorg test php.httpd
