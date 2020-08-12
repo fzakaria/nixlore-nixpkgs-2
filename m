@@ -1,38 +1,15 @@
-From: "Philip Munksgaard" <philip@munksgaard.me>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/43] haskellPackages.sexp-grammar: Unmark sexp-grammar as broken
-Date: Wed, 12 Aug 2020 15:53:42 +0000
-Message-ID: <95262.patch.4e049dbe5044@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/43] Merge pull request #95067 from Munksgaard/haskell-updates
+Date: Wed, 12 Aug 2020 15:53:43 +0000
+Message-ID: <95262.patch.09e83e0cc2f5@nixpkgs.nixlore.dev>
 In-Reply-To: <95262@nixpkgs.nixlore.dev>
 References: <95262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95262/commits/4e049dbe504449e0517b7f6217891566901afcc1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95262/commits/09e83e0cc2f5c66f40a158e27b5c14ffff7cb00d
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 586415a1db83..cc58e7bb3c63 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -6819,7 +6819,6 @@ broken-packages:
-   - introduction
-   - introduction-test
-   - intset
--  - invertible-grammar
-   - invertible-hlist
-   - invertible-syntax
-   - io-capture
-@@ -9523,7 +9522,6 @@ broken-packages:
-   - setoid
-   - setters
-   - sexp
--  - sexp-grammar
-   - sexpr-parser
-   - sext
-   - SFML
+[nixlore: commit 09e83e0cc2f5c66f40a158e27b5c14ffff7cb00d is a merge and has no patch of its own.]
