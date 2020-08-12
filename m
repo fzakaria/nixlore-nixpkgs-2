@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flashplayer: 32.0.0.403 -> 32.0.0.414
-Date: Wed, 12 Aug 2020 13:05:34 +0000
-Message-ID: <95212.c672858276@nixpkgs.nixlore.dev>
-In-Reply-To: <95212@nixpkgs.nixlore.dev>
-References: <95212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alpine: 2.21 -> 2.23
+Date: Wed, 12 Aug 2020 13:29:19 +0000
+Message-ID: <95233.c672871089@nixpkgs.nixlore.dev>
+In-Reply-To: <95233@nixpkgs.nixlore.dev>
+References: <95233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95212#issuecomment-672858276
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95233#issuecomment-672871089
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported to 20.03 in https://github.com/NixOS/nixpkgs/commit/7a4047da63a7c54291d6b3f7843364e3c6c7c9c5
+Sorry -- fixed!
