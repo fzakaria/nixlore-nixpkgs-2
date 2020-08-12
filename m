@@ -1,27 +1,15 @@
-From: "w4" <w4@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tilt: 0.11.3 -> 0.17.0, move to buildGoModule
-Date: Wed, 12 Aug 2020 10:20:54 +0000
-Message-ID: <94827.rc469158124@nixpkgs.nixlore.dev>
-In-Reply-To: <94827.rc468770859@nixpkgs.nixlore.dev>
-References: <94827@nixpkgs.nixlore.dev> <94827.rc468770859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [20.03] gitlab: 13.0.12
+Date: Wed, 12 Aug 2020 10:32:23 +0000
+Message-ID: <94970.c672792447@nixpkgs.nixlore.dev>
+In-Reply-To: <94970@nixpkgs.nixlore.dev>
+References: <94970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94827#discussion_r469158124
-X-GitHub-Login: w4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94970#issuecomment-672792447
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/tilt/default.nix b/pkgs/applications/networking/cluster/tilt/default.nix
-> @@ -1,24 +1,23 @@
-> [...]
->      repo   = pname;
->      rev    = "v${version}";
-> -    sha256 = "035czgr0rn6gcv24vnlr35n9yvy0fwq4spdzsc76gfxckcbcmzz0";
-> +    sha256 = "0bd01fmrf17njzf8ri4bw4qi7bxcvd3dx7yyf42qfvnp7hrfzipk";
->    };
-> -
-> -  goPackagePath = "github.com/windmilleng/tilt";
-> +  vendorSha256 = "18iiy5fv2jk07k8lfj6h60ldkm8i2zkhz61pf1ynw30jvh1yk93r";
-
-Makes sense, thanks for clearing that up @zowoq, just pushed the change.
+As these are just cherry-picks from master, which we already merged, and fix some security issues, I'm fine with merging it.
