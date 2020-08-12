@@ -1,19 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autogen: try fixing on darwin
-Date: Mon, 10 Aug 2020 13:14:02 +0000
-Message-ID: <90284.c671346282@nixpkgs.nixlore.dev>
-In-Reply-To: <90284@nixpkgs.nixlore.dev>
-References: <90284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agda-categories: 0.1 -> 0.1.3.1
+Date: Wed, 12 Aug 2020 20:46:48 +0000
+Message-ID: <90161.merged.1597265208@nixpkgs.nixlore.dev>
+In-Reply-To: <90161@nixpkgs.nixlore.dev>
+References: <90161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90284#issuecomment-671346282
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90161
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps be explicit?
-```
-${stdenv.lib.makeLIbraryPath [ guile boehm glibc]}:$lib/lib
-```
-Edit: this can get ugly too and break easy
+Merged into master as 0277b9dcf59c32b063fd223d6626e1d7b20f1dda.
