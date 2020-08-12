@@ -1,43 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "toraritte" <toraritte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncthing-discovery: 1.7.1 -> 1.8.0
-Date: Wed, 12 Aug 2020 20:32:22 +0000
-Message-ID: <95278.patch.0d0e98f9eb25@nixpkgs.nixlore.dev>
-In-Reply-To: <95278@nixpkgs.nixlore.dev>
-References: <95278@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] azure-new: Amend `upload-image.sh` and `boot-vm.sh`
+Date: Wed, 12 Aug 2020 20:32:30 +0000
+Message-ID: <95279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95278/commits/0d0e98f9eb25ead74d4d745dc7c5e869eafb51cc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95279
+X-GitHub-Login: toraritte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/syncthing/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
-index 72a799a8f6c5..b072f175af7d 100644
---- a/pkgs/applications/networking/syncthing/default.nix
-+++ b/pkgs/applications/networking/syncthing/default.nix
-@@ -3,17 +3,17 @@
- let
-   common = { stname, target, postInstall ? "" }:
-     buildGoModule rec {
--      version = "1.7.1";
-+      version = "1.8.0";
-       name = "${stname}-${version}";
- 
-       src = fetchFromGitHub {
-         owner  = "syncthing";
-         repo   = "syncthing";
-         rev    = "v${version}";
--        sha256 = "1kb324diaq48z1vf36zlcsy9zckr0c3mrd3bmcdn28z2ivqnsc4a";
-+        sha256 = "047y2sy9zif19dlh098ihaski9f3b971q3mmqg97qgfzpa8z8fpr";
-       };
- 
--      vendorSha256 = "1gmdv0g0gymq6khrwvplw6yfp146kg5ar8vqdp5dlp0myxfzi22b";
-+      vendorSha256 = "0l08d96226l135cqbv1qqw0136f5nzw7likc0nmhcm6ynzv83kj2";
- 
-       doCheck = false;
- 
+This is mainly a request for review (@colemickens , @jonringer ?) as most of the changes are opinionated but hope that there are parts that could be of use.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95279
+base-commit: 38c6c4679659a02ef31cda495eeb3f91cecf8a9e
