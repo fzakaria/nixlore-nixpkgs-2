@@ -1,31 +1,32 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] doc/stdenv/stdenv.xml: test
-Date: Wed, 12 Aug 2020 11:57:55 +0000
-Message-ID: <95251.patch.4064cb02a692@nixpkgs.nixlore.dev>
-In-Reply-To: <95251@nixpkgs.nixlore.dev>
-References: <95251@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qemu: 5.0.0 -> 5.1.0
+Date: Wed, 12 Aug 2020 12:02:26 +0000
+Message-ID: <95252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95251/commits/4064cb02a6923c566d624431cb3c107a65a2eea1
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95252
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/stdenv/stdenv.xml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+https://wiki.qemu.org/ChangeLog/5.1
 
-diff --git a/doc/stdenv/stdenv.xml b/doc/stdenv/stdenv.xml
-index fc586b06fde2..706a010715d0 100644
---- a/doc/stdenv/stdenv.xml
-+++ b/doc/stdenv/stdenv.xml
-@@ -475,7 +475,7 @@ passthru.updateScript = writeScript "update-zoom-us" ''
- <programlisting>
- passthru.updateScript = [ ../../update.sh pname "--requested-release=unstable" ];
- </programlisting>
--      The script will be run with <varname>UPDATE_NIX_ATTR_PATH</varname> environment variable set to the attribute path it is supposed to update.
-+      The script will be run with <variable>UPDATE_NIX_ATTR_PATH</variable> environment variable set to the attribute path it is supposed to update.
-       <note>
-        <para>
-         The script will be usually run from the root of the Nixpkgs repository but you should not rely on that. Also note that the update scripts will be run in parallel by default; you should avoid running <command>git commit</command> or any other commands that cannot handle that.
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95252
+base-commit: 5810d6681fa4327db6b37252f72eb6ae175575ee
