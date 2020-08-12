@@ -1,17 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_15: 1.15beta1 -> 1.15
-Date: Wed, 12 Aug 2020 11:36:17 +0000
-Message-ID: <95235.c672818744@nixpkgs.nixlore.dev>
-In-Reply-To: <95235@nixpkgs.nixlore.dev>
-References: <95235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gobetween, kustomize: remove deleteVendor, enable checks
+Date: Wed, 12 Aug 2020 11:44:07 +0000
+Message-ID: <95247.r465832044@nixpkgs.nixlore.dev>
+In-Reply-To: <95247@nixpkgs.nixlore.dev>
+References: <95247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95235#issuecomment-672818744
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95247#pullrequestreview-465832044
+X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ... build direnv
+Approved.
 
-`buildGo{Module,Package}` is still on `go_1_14`.
+Reviewed-by: zaninime <zaninime@users.noreply.github.com>
