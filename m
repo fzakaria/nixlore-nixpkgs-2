@@ -1,51 +1,33 @@
-From: "WilliButz" <wbutz@cyberfnord.de>
+From: "Sarah Brofeldt" <sarah@qtr.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] grafana: 7.3.3 -> 7.3.4
-Date: Wed, 12 Aug 2020 01:21:04 +0000
-Message-ID: <95227.patch.241e0b488871@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] nixos/tests/networking: Alleviate race in scripted test
+Date: Wed, 12 Aug 2020 01:21:05 +0000
+Message-ID: <95227.patch.8c962a5023db@nixpkgs.nixlore.dev>
 In-Reply-To: <95227@nixpkgs.nixlore.dev>
 References: <95227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/241e0b4888710815a5a59541c96dca6721a91b15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/8c962a5023db84c790250ada86f55822e939d08a
 X-GitHub-Login: zeratax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/grafana/grafana/releases/tag/v7.3.4
 ---
- pkgs/servers/monitoring/grafana/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ nixos/tests/networking.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
-index f13759dcc0db..ccd7428eefcd 100644
---- a/pkgs/servers/monitoring/grafana/default.nix
-+++ b/pkgs/servers/monitoring/grafana/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "grafana";
--  version = "7.3.3";
-+  version = "7.3.4";
- 
-   excludedPackages = [ "release_publisher" ];
- 
-@@ -10,15 +10,15 @@ buildGoModule rec {
-     rev = "v${version}";
-     owner = "grafana";
-     repo = "grafana";
--    sha256 = "1891whg244s1lj8lm3sxsxaimjb1yr1n4v7kgjjz7hi9fkscswbw";
-+    sha256 = "0vav3zhn4yw87z8xlcljs62xx4v3mxxvy0kgjh7w4njyqq1j3ayi";
-   };
- 
-   srcStatic = fetchurl {
-     url = "https://dl.grafana.com/oss/release/grafana-${version}.linux-amd64.tar.gz";
--    sha256 = "0ybzlnaq7j1v6valyb997wiydpbsgb2ycb8r92wyb901hd4frj7h";
-+    sha256 = "1fmfscfbdg2wdzf5fbad83pln4azy2y3fcghcanafkvqr2vv4hwk";
-   };
- 
--  vendorSha256 = "09rb96fm7ij16r843lbwcxb26vmjyahs1bi5pnnqz0mnm0vvmsjb";
-+  vendorSha256 = "0rn1zqczqa44k6g8rm9xdrd6hw5rbbvihcbzcdx758gv2lpbikxq";
- 
-   postPatch = ''
-     substituteInPlace pkg/cmd/grafana-server/main.go \
+diff --git a/nixos/tests/networking.nix b/nixos/tests/networking.nix
+index 83d4f6465b68..4fc5d48e0e17 100644
+--- a/nixos/tests/networking.nix
++++ b/nixos/tests/networking.nix
+@@ -499,8 +499,8 @@ let
+                 list, targetList
+             )
+         with subtest("Test MTU and MAC Address are configured"):
+-            assert "mtu 1342" in machine.succeed("ip link show dev tap0")
+-            assert "mtu 1343" in machine.succeed("ip link show dev tun0")
++            machine.wait_until_succeeds("ip link show dev tap0 | grep 'mtu 1342'")
++            machine.wait_until_succeeds("ip link show dev tun0 | grep 'mtu 1343'")
+             assert "02:de:ad:be:ef:01" in machine.succeed("ip link show dev tap0")
+       '' # network-addresses-* only exist in scripted networking
+       + optionalString (!networkd) ''
