@@ -1,29 +1,33 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "zeratax" <zeratax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pandoc-plantuml-filter: init at 0.1.2
-Date: Wed, 12 Aug 2020 01:06:51 +0000
-Message-ID: <95143.rc468947735@nixpkgs.nixlore.dev>
-In-Reply-To: <95143.rc468739012@nixpkgs.nixlore.dev>
-References: <95143@nixpkgs.nixlore.dev> <95143.rc468739012@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] vscode-extensions.b4dm4n.nixpkgs-fmt init at 0.0.1
+Date: Wed, 12 Aug 2020 01:19:38 +0000
+Message-ID: <95227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95143#discussion_r468947735
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227
+X-GitHub-Login: zeratax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pandoc-plantuml-filter/default.nix b/pkgs/development/python-modules/pandoc-plantuml-filter/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +    inherit pname version;
-> +    sha256 = "08673mfwxsw6s52mgglbdz7ybb68svqyr3s9w97d7rifbwvvc9ia";
-> +  };
-> +
-> +  propagatedBuildInputs = [
-> +    pandocfilters
-> +  ];
-> +
+###### Motivation for this change
 
-There are no tests.
+add vscode extensions
 
-How do I use pythonImportsCheck?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95227
+base-commit: 9ed66d049c10c87fd6b73189fa811a65e47a3042
