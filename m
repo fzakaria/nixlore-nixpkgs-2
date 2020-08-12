@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "AntonLydike" <AntonLydike@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elmPackages.elm-json: init at 0.2.7
-Date: Wed, 12 Aug 2020 13:35:04 +0000
-Message-ID: <95156.c672874341@nixpkgs.nixlore.dev>
-In-Reply-To: <95156@nixpkgs.nixlore.dev>
-References: <95156@nixpkgs.nixlore.dev>
+Subject: Re: 20.3 initrd.network.ssh Dropbear does not find SSH host key
+Date: Wed, 12 Aug 2020 13:42:31 +0000
+Message-ID: <95166.c672878425@nixpkgs.nixlore.dev>
+In-Reply-To: <95166@nixpkgs.nixlore.dev>
+References: <95166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95156#issuecomment-672874341
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95166#issuecomment-672878425
+X-GitHub-Login: AntonLydike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> builder for '/nix/store/1h4p1wcv64ydxws9n8w4dfq5d338kq4i-elm-json-0.2.7.drv' failed with exit code 101
+Oh okay, that was indeed the issue, should have probably caught that myself. Thanks for the help!
