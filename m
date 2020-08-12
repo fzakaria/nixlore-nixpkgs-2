@@ -1,44 +1,49 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "Kyle Lacy" <kylelacy+git@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] bottom: 0.4.7 -> 0.5.1
-Date: Wed, 12 Aug 2020 01:19:43 +0000
-Message-ID: <95227.patch.c09f2f80b1ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] plex-media-player: remove myself as a maintainer
+Date: Wed, 12 Aug 2020 01:19:44 +0000
+Message-ID: <95227.patch.e7504dc20a94@nixpkgs.nixlore.dev>
 In-Reply-To: <95227@nixpkgs.nixlore.dev>
 References: <95227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/c09f2f80b1ab987dbc00e25d8c59fee0ad7fd067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/e7504dc20a948187a57ec9fcda7f4694b9837c3b
 X-GitHub-Login: zeratax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/bottom/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ maintainers/maintainer-list.nix                       | 6 ------
+ pkgs/applications/video/plex-media-player/default.nix | 2 +-
+ 2 files changed, 1 insertion(+), 7 deletions(-)
 
-diff --git a/pkgs/tools/system/bottom/default.nix b/pkgs/tools/system/bottom/default.nix
-index 498ab1136fa4..ac03bd4119fd 100644
---- a/pkgs/tools/system/bottom/default.nix
-+++ b/pkgs/tools/system/bottom/default.nix
-@@ -2,18 +2,18 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "bottom";
--  version = "0.4.7";
-+  version = "0.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "ClementTsang";
-     repo = pname;
-     rev = version;
--    sha256 = "rDcJ5XF7L13MKZ8/J4sYD+UqC+HkZvxRtDkY9IVLH50=";
-+    sha256 = "0bw83l3s7yraxiwbwcm0nfqqhv2dkd208qz7nm89whzdjzf340gj";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a26605ad8f00..9bcb1c54957f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4801,12 +4801,6 @@
+       fingerprint = "5A9A 1C9B 2369 8049 3B48  CF5B 81A1 5409 4816 2372";
+     }];
    };
- 
-   buildInputs = stdenv.lib.optional stdenv.hostPlatform.isDarwin darwin.apple_sdk.frameworks.IOKit;
- 
--  cargoSha256 = "XeX6QM0a628mcaptNZkKAvDnGfW5tx+aWNBpMyjz44M=";
-+  cargoSha256 = "11ywms0vgrm4ildsgl99agjimk5f3l56hlr5aa70kagxam4k6vmn";
- 
-   doCheck = false;
- 
+-  kylewlacy = {
+-    email = "kylelacy+nix@pm.me";
+-    github = "kylewlacy";
+-    githubId = 1362179;
+-    name = "Kyle Lacy";
+-  };
+   laikq = {
+     email = "gwen@quasebarth.de";
+     github = "laikq";
+diff --git a/pkgs/applications/video/plex-media-player/default.nix b/pkgs/applications/video/plex-media-player/default.nix
+index 0530af6f222c..107fd5f599ab 100644
+--- a/pkgs/applications/video/plex-media-player/default.nix
++++ b/pkgs/applications/video/plex-media-player/default.nix
+@@ -41,7 +41,7 @@ in mkDerivation rec {
+   meta = with stdenv.lib; {
+     description = "Streaming media player for Plex";
+     license = licenses.gpl2;
+-    maintainers = with maintainers; [ kylewlacy ];
++    maintainers = with maintainers; [ ];
+     homepage = "https://plex.tv";
+   };
+ }
