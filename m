@@ -1,44 +1,48 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Henri Menke" <henri@henrimenke.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] pythonPackages.pyscard: Remove patch that is included in 1.9.9 and 2.0.0
-Date: Wed, 12 Aug 2020 01:20:53 +0000
-Message-ID: <95227.patch.99bb0c6be170@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] gitAndTools.pass-git-helper: 0.4 -> 1.1.0
+Date: Wed, 12 Aug 2020 01:20:54 +0000
+Message-ID: <95227.patch.7a2dfb6de9b2@nixpkgs.nixlore.dev>
 In-Reply-To: <95227@nixpkgs.nixlore.dev>
 References: <95227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/99bb0c6be170526080d915f31eed9cfbe54f76b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/7a2dfb6de9b21d8039a7133c75f2778c0bcaaa57
 X-GitHub-Login: zeratax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyscard/default.nix            | 15 ---------------
- 1 file changed, 15 deletions(-)
+ .../git-and-tools/pass-git-helper/default.nix        | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyscard/default.nix b/pkgs/development/python-modules/pyscard/default.nix
-index fefeaf7ebb55..6007628d00de 100644
---- a/pkgs/development/python-modules/pyscard/default.nix
-+++ b/pkgs/development/python-modules/pyscard/default.nix
-@@ -30,21 +30,6 @@ buildPythonPackage rec {
-   NIX_CFLAGS_COMPILE = optionalString (! withApplePCSC)
-     "-I ${getDev pcsclite}/include/PCSC";
+diff --git a/pkgs/applications/version-management/git-and-tools/pass-git-helper/default.nix b/pkgs/applications/version-management/git-and-tools/pass-git-helper/default.nix
+index 5c4ece7c9e51..5914378f5b35 100644
+--- a/pkgs/applications/version-management/git-and-tools/pass-git-helper/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/pass-git-helper/default.nix
+@@ -1,17 +1,21 @@
+-{ stdenv, buildPythonApplication, fetchFromGitHub, pyxdg }:
++{ stdenv, buildPythonApplication, fetchFromGitHub, pyxdg, pytest }:
  
--  # The error message differs depending on the macOS host version.
--  # Since Nix reports a constant host version, but proxies to the
--  # underlying library, it's not possible to determine the correct
--  # expected error message.  This patch allows both errors to be
--  # accepted.
--  # See: https://github.com/LudovicRousseau/pyscard/issues/77
--  # Building with python from nix on macOS version 10.13 or
--  # greater still causes this issue to occur.
--  patches = optionals withApplePCSC [
--    (fetchpatch {
--      url = "https://github.com/LudovicRousseau/pyscard/commit/945e9c4cd4036155691f6ce9706a84283206f2ef.patch";
--      sha256 = "19n8w1wzn85zywr6xf04d8nfg7sgzjyvxp1ccp3rgfr4mcc36plc";
--    })
--  ];
--
-   propagatedBuildInputs = if withApplePCSC then [ PCSC ] else [ pcsclite ];
-   nativeBuildInputs = [ swig ];
+ buildPythonApplication rec {
+   pname   = "pass-git-helper";
+-  version = "0.4";
++  version = "1.1.0";
  
+   src = fetchFromGitHub {
+     owner  = "languitar";
+     repo   = "pass-git-helper";
+-    rev    = version;
+-    sha256 = "1zccbmq5l6asl9qm1f90vg9467y3spmv3ayrw07qizrj43yfd9ap";
++    rev    = "v${version}";
++    sha256 = "18nvwlp0w4aqj268wly60rnjzqw2d8jl0hbs6bkwp3hpzzz5g6yd";
+   };
+ 
+   propagatedBuildInputs = [ pyxdg ];
++  checkInputs = [ pytest ];
++  preCheck = ''
++    export HOME=$(mktemp -d)
++  '';
+ 
+   meta = with stdenv.lib; {
+     homepage = "https://github.com/languitar/pass-git-helper";
