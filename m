@@ -1,15 +1,23 @@
-From: "cryptix" <cryptix@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_15: 1.15beta1 -> 1.15
-Date: Wed, 12 Aug 2020 11:19:12 +0000
-Message-ID: <95235.c672811676@nixpkgs.nixlore.dev>
-In-Reply-To: <95235@nixpkgs.nixlore.dev>
-References: <95235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildGoModule: update deleteVendor docs
+Date: Wed, 12 Aug 2020 11:19:29 +0000
+Message-ID: <95246.rc469185879@nixpkgs.nixlore.dev>
+In-Reply-To: <95246.rc469178531@nixpkgs.nixlore.dev>
+References: <95246@nixpkgs.nixlore.dev> <95246.rc469178531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95235#issuecomment-672811676
-X-GitHub-Login: cryptix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95246#discussion_r469185879
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested and works for me!
+> diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+> @@ -85,11 +85,16 @@ let
+>        runHook preBuild
+>  
+>        if [ ${deleteFlag} == "true" ]; then
+> -        rm -rf vendor
+> +        if [ ! -e vendor ]; then
+
+Updated.
