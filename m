@@ -1,44 +1,40 @@
-From: "Mrinal" <github@mrinalpurohit.in>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] google-cloud-sdk: 315.0.0 -> 319.0.0 (#104886)
-Date: Wed, 12 Aug 2020 01:20:47 +0000
-Message-ID: <95227.patch.7867a843a0af@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] mpc-qt: use fetchpatch instead of fetchurl
+Date: Wed, 12 Aug 2020 01:20:48 +0000
+Message-ID: <95227.patch.acb47110e86c@nixpkgs.nixlore.dev>
 In-Reply-To: <95227@nixpkgs.nixlore.dev>
 References: <95227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/7867a843a0afdb76d457a7d6672323fed0e17cc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/acb47110e86cdca17a31f542d57cef3fe716adf6
 X-GitHub-Login: zeratax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/google-cloud-sdk/default.nix | 6 +++---
+ pkgs/applications/video/mpc-qt/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/admin/google-cloud-sdk/default.nix b/pkgs/tools/admin/google-cloud-sdk/default.nix
-index 904cab312286..29592451734f 100644
---- a/pkgs/tools/admin/google-cloud-sdk/default.nix
-+++ b/pkgs/tools/admin/google-cloud-sdk/default.nix
-@@ -21,18 +21,18 @@ let
-   sources = name: system: {
-     x86_64-darwin = {
-       url = "${baseUrl}/${name}-darwin-x86_64.tar.gz";
--      sha256 = "1lkmilj873ia8kigyfmqfjnlpi7jzq3q4m0ip3lr0a111nr3wi4m";
-+      sha256 = "0kldvy63gba5k6ymybnggw3q3rlav1gcbpxiwnv6670lk5qzqdsw";
-     };
+diff --git a/pkgs/applications/video/mpc-qt/default.nix b/pkgs/applications/video/mpc-qt/default.nix
+index 13c27879b190..d9de3eb699d4 100644
+--- a/pkgs/applications/video/mpc-qt/default.nix
++++ b/pkgs/applications/video/mpc-qt/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, mkDerivation, fetchFromGitLab, fetchurl, pkg-config, qmake, qtx11extras, qttools, mpv }:
++{ stdenv, mkDerivation, fetchFromGitLab, fetchpatch, pkg-config, qmake, qtx11extras, qttools, mpv }:
  
-     x86_64-linux = {
-       url = "${baseUrl}/${name}-linux-x86_64.tar.gz";
--      sha256 = "0q20vaqr9rrzcp57jrskcmbdvqrfpr4lscki85824fdlpklc00ga";
-+      sha256 = "1ifl4skwqhkapfwhymyz7v4jpwpd01n4x3956w5ci8c3zvw8l118";
-     };
-   }.${system};
+ mkDerivation rec {
+   pname = "mpc-qt";
+@@ -12,9 +12,9 @@ mkDerivation rec {
+   };
  
- in stdenv.mkDerivation rec {
-   pname = "google-cloud-sdk";
--  version = "315.0.0";
-+  version = "319.0.0";
- 
-   src = fetchurl (sources "${pname}-${version}" stdenv.hostPlatform.system);
+   patches = [
+-    (fetchurl {
++    (fetchpatch {
+       url = "https://gitlab.com/mpc-qt/mpc-qt/-/commit/02f2bc7a22e863a89ba322b9acb61cf1aef23ba0.diff";
+-      sha256 = "15gcpcs54k09pndlpcfwb3fa0cg9fszyyb6vbp0hpgspy43183lx";
++      sha256 = "0khld55i194zgi18d0wch5459lfzzkbfdbl1im8akvq8ks5xijis";
+     })
+   ];
  
