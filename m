@@ -1,40 +1,36 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] mpc-qt: use fetchpatch instead of fetchurl
-Date: Wed, 12 Aug 2020 01:20:48 +0000
-Message-ID: <95227.patch.acb47110e86c@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] python3Packages.botocore: 1.18.18 -> 1.19.25
+Date: Wed, 12 Aug 2020 01:20:49 +0000
+Message-ID: <95227.patch.403063a93f55@nixpkgs.nixlore.dev>
 In-Reply-To: <95227@nixpkgs.nixlore.dev>
 References: <95227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/acb47110e86cdca17a31f542d57cef3fe716adf6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/403063a93f55cabe37cd9b492f52efbd0eeb09ea
 X-GitHub-Login: zeratax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/mpc-qt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/botocore/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/video/mpc-qt/default.nix b/pkgs/applications/video/mpc-qt/default.nix
-index 13c27879b190..d9de3eb699d4 100644
---- a/pkgs/applications/video/mpc-qt/default.nix
-+++ b/pkgs/applications/video/mpc-qt/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, mkDerivation, fetchFromGitLab, fetchurl, pkg-config, qmake, qtx11extras, qttools, mpv }:
-+{ stdenv, mkDerivation, fetchFromGitLab, fetchpatch, pkg-config, qmake, qtx11extras, qttools, mpv }:
+diff --git a/pkgs/development/python-modules/botocore/default.nix b/pkgs/development/python-modules/botocore/default.nix
+index d896367c7c6b..35d8113e831c 100644
+--- a/pkgs/development/python-modules/botocore/default.nix
++++ b/pkgs/development/python-modules/botocore/default.nix
+@@ -12,11 +12,11 @@
  
- mkDerivation rec {
-   pname = "mpc-qt";
-@@ -12,9 +12,9 @@ mkDerivation rec {
+ buildPythonPackage rec {
+   pname = "botocore";
+-  version = "1.18.18"; # N.B: if you change this, change boto3 and awscli to a matching version
++  version = "1.19.25"; # N.B: if you change this, change boto3 and awscli to a matching version
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "e224754230e7e015836ba20037cac6321e8e2ce9b8627c14d579fcb37249decd";
++    sha256 = "15hd5f2ars1hd3y2gh846fd0ydcgyjmkvncr6rdn4whbb5wkkbyc";
    };
  
-   patches = [
--    (fetchurl {
-+    (fetchpatch {
-       url = "https://gitlab.com/mpc-qt/mpc-qt/-/commit/02f2bc7a22e863a89ba322b9acb61cf1aef23ba0.diff";
--      sha256 = "15gcpcs54k09pndlpcfwb3fa0cg9fszyyb6vbp0hpgspy43183lx";
-+      sha256 = "0khld55i194zgi18d0wch5459lfzzkbfdbl1im8akvq8ks5xijis";
-     })
-   ];
- 
+   propagatedBuildInputs = [
