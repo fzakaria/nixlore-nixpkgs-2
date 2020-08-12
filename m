@@ -1,31 +1,51 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] xterm: Add test reference
-Date: Wed, 12 Aug 2020 01:21:03 +0000
-Message-ID: <95227.patch.683c350b8b7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] grafana: 7.3.3 -> 7.3.4
+Date: Wed, 12 Aug 2020 01:21:04 +0000
+Message-ID: <95227.patch.241e0b488871@nixpkgs.nixlore.dev>
 In-Reply-To: <95227@nixpkgs.nixlore.dev>
 References: <95227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/683c350b8b7b3837e23ea711f47c6b545fd9dca2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/241e0b4888710815a5a59541c96dca6721a91b15
 X-GitHub-Login: zeratax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/grafana/grafana/releases/tag/v7.3.4
 ---
- pkgs/applications/terminal-emulators/xterm/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/servers/monitoring/grafana/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/terminal-emulators/xterm/default.nix b/pkgs/applications/terminal-emulators/xterm/default.nix
-index d5113ebf8fa8..1ec704f5d438 100644
---- a/pkgs/applications/terminal-emulators/xterm/default.nix
-+++ b/pkgs/applications/terminal-emulators/xterm/default.nix
-@@ -75,6 +75,8 @@ stdenv.mkDerivation rec {
-   '';
+diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
+index f13759dcc0db..ccd7428eefcd 100644
+--- a/pkgs/servers/monitoring/grafana/default.nix
++++ b/pkgs/servers/monitoring/grafana/default.nix
+@@ -2,7 +2,7 @@
  
-   passthru = {
-+    tests = { inherit (nixosTests) xterm; };
-+
-     updateScript = let
-       # Tags that end in letters are unstable
-       suffixes = stdenv.lib.concatStringsSep " "
+ buildGoModule rec {
+   pname = "grafana";
+-  version = "7.3.3";
++  version = "7.3.4";
+ 
+   excludedPackages = [ "release_publisher" ];
+ 
+@@ -10,15 +10,15 @@ buildGoModule rec {
+     rev = "v${version}";
+     owner = "grafana";
+     repo = "grafana";
+-    sha256 = "1891whg244s1lj8lm3sxsxaimjb1yr1n4v7kgjjz7hi9fkscswbw";
++    sha256 = "0vav3zhn4yw87z8xlcljs62xx4v3mxxvy0kgjh7w4njyqq1j3ayi";
+   };
+ 
+   srcStatic = fetchurl {
+     url = "https://dl.grafana.com/oss/release/grafana-${version}.linux-amd64.tar.gz";
+-    sha256 = "0ybzlnaq7j1v6valyb997wiydpbsgb2ycb8r92wyb901hd4frj7h";
++    sha256 = "1fmfscfbdg2wdzf5fbad83pln4azy2y3fcghcanafkvqr2vv4hwk";
+   };
+ 
+-  vendorSha256 = "09rb96fm7ij16r843lbwcxb26vmjyahs1bi5pnnqz0mnm0vvmsjb";
++  vendorSha256 = "0rn1zqczqa44k6g8rm9xdrd6hw5rbbvihcbzcdx758gv2lpbikxq";
+ 
+   postPatch = ''
+     substituteInPlace pkg/cmd/grafana-server/main.go \
