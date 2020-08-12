@@ -1,15 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: meson bug: initrd currently doesn't build, blocking channels
-Date: Wed, 12 Aug 2020 09:39:52 +0000
-Message-ID: <95163.c672768692@nixpkgs.nixlore.dev>
-In-Reply-To: <95163@nixpkgs.nixlore.dev>
-References: <95163@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] buildGoModule: update deleteVendor docs
+Date: Wed, 12 Aug 2020 09:49:33 +0000
+Message-ID: <95246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95163#issuecomment-672768692
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95246
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There has been [a hydra eval](https://hydra.nixos.org/eval/1605890) scheduled already, so I assume the fix from `staging-next` will end up in `master` quite quickly.
+I've seen some confusion about when `deleteVendor` should be used, we don't explain that is is for when the vendor folder is broken or incomplete and that `vendorSha256 = null` is preferred.
+
+Simplifying the message and listing the less common options in the docs should be fine.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95246
+base-commit: 74ea2b2123672e43a41d3142070ac50eab46b60f
