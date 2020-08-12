@@ -1,22 +1,33 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: run config test as nginx user
-Date: Wed, 12 Aug 2020 11:45:17 +0000
-Message-ID: <95249.c672822163@nixpkgs.nixlore.dev>
-In-Reply-To: <95249@nixpkgs.nixlore.dev>
-References: <95249@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] homeassistant: 0.113.3 -> 0.114.0
+Date: Wed, 12 Aug 2020 11:47:58 +0000
+Message-ID: <95250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95249#issuecomment-672822163
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95250
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > No because than I cannot add it nginx to the keys group and still have the needed privileges. This solution is simpler.
-> > 
-> > 
-> > I don't understand. The configuration check would need to run with the same permissions, groups etc. as the main unit, so having reload logic inside the main unit should be exactly what we need, shouldn't it?
-> 
-> There is already `nginx -t` in the main unit. However the purpose of having it in here is to have better error messages when the reload failed.
+###### Motivation for this change
 
-Not for the reload command, only the start command. I'd assume if we add it to the reload commands, we'd get the same (better) error messages.
+https://www.home-assistant.io/blog/2020/08/12/release-114/
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95250
+base-commit: 5aca42698e15545071bed5dbb4388e8d986b06bf
