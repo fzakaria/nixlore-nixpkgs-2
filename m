@@ -1,24 +1,22 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildGoModule: update deleteVendor docs
-Date: Wed, 12 Aug 2020 10:26:18 +0000
-Message-ID: <95246.rc469160848@nixpkgs.nixlore.dev>
-In-Reply-To: <95246.patch.87d007c4984c@nixpkgs.nixlore.dev>
-References: <95246@nixpkgs.nixlore.dev> <95246.patch.87d007c4984c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-doc: init at 0.3.3
+Date: Wed, 12 Aug 2020 10:33:24 +0000
+Message-ID: <95161.rc469164372@nixpkgs.nixlore.dev>
+In-Reply-To: <95161.patch.5b494c6355c1@nixpkgs.nixlore.dev>
+References: <95161@nixpkgs.nixlore.dev> <95161.patch.5b494c6355c1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95246#discussion_r469160848
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95161#discussion_r469164372
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
-> @@ -85,7 +85,12 @@ let
->        runHook preBuild
->  
->        if [ ${deleteFlag} == "true" ]; then
-> -        rm -rf vendor
-> +        if [ ! -e vendor ]; then
-> +          echo "vendor folder does not exist, 'deleteVendor' is not needed"
+> diff --git a/pkgs/tools/package-management/nix-doc/default.nix b/pkgs/tools/package-management/nix-doc/default.nix
+> @@ -0,0 +1,29 @@
+> +{ stdenv, rustPlatform, fetchFromGitHub, boost, nix, pkg-config, ... }:
 
-2/4 packages using `deleteVendor` don't have a vendor folder to delete. https://github.com/NixOS/nixpkgs/pull/95247
+The `...` here isnt required.
+```suggestion
+{ stdenv, rustPlatform, fetchFromGitHub, boost, nix, pkg-config }:
+```
