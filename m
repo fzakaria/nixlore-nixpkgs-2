@@ -1,36 +1,66 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "David Wood" <david@davidtw.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] mdds: 1.6.0 -> 1.7.0
-Date: Wed, 12 Aug 2020 01:20:01 +0000
-Message-ID: <95227.patch.9bdae3fe0d55@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] franz: 5.5.0 -> 5.6.1
+Date: Wed, 12 Aug 2020 01:20:02 +0000
+Message-ID: <95227.patch.21eb26e85a1e@nixpkgs.nixlore.dev>
 In-Reply-To: <95227@nixpkgs.nixlore.dev>
 References: <95227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/9bdae3fe0d5525b3ccf0f3715cf92e03b3cce5b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/21eb26e85a1e0feb789506a058096a421bf06c29
 X-GitHub-Login: zeratax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/mdds/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/instant-messengers/franz/default.nix          | 4 ++--
+ .../networking/instant-messengers/franz/generic.nix          | 5 +++--
+ 2 files changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/mdds/default.nix b/pkgs/development/libraries/mdds/default.nix
-index a65e6b2153d7..c01e3fe6bc0f 100644
---- a/pkgs/development/libraries/mdds/default.nix
-+++ b/pkgs/development/libraries/mdds/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mdds";
--  version = "1.6.0";
-+  version = "1.7.0";
- 
+diff --git a/pkgs/applications/networking/instant-messengers/franz/default.nix b/pkgs/applications/networking/instant-messengers/franz/default.nix
+index 52bc60b5affd..646a790fed25 100644
+--- a/pkgs/applications/networking/instant-messengers/franz/default.nix
++++ b/pkgs/applications/networking/instant-messengers/franz/default.nix
+@@ -3,10 +3,10 @@
+ mkFranzDerivation rec {
+   pname = "franz";
+   name = "Franz";
+-  version = "5.5.0";
++  version = "5.6.1";
    src = fetchurl {
-     url = "https://kohei.us/files/${pname}/src/${pname}-${version}.tar.bz2";
--    sha256 = "0zg0v9rfs92ff1gpnb06gzbxbnd9nqdar5fk8dnkmy0jpnf5qn7i";
-+    sha256 = "1kzy70b18f2dsqarmdmzbj9nc9kf2lvc5xxgkg6wdax3jf12lsm6";
+     url = "https://github.com/meetfranz/franz/releases/download/v${version}/franz_${version}_amd64.deb";
+-    sha256 = "0kgfjai0pz0gpbxsmn3hbha7zr2kax0s1j3ygcsy4kzghla990wm";
++    sha256 = "1gn0n1hr6z2gsdnpxysyq6sm8y7cjr9jafhsam8ffw0bq74kph7p";
    };
+   meta = with stdenv.lib; {
+     description = "A free messaging app that combines chat & messaging services into one application";
+diff --git a/pkgs/applications/networking/instant-messengers/franz/generic.nix b/pkgs/applications/networking/instant-messengers/franz/generic.nix
+index 3f05e3d7a5d3..96865374bed1 100644
+--- a/pkgs/applications/networking/instant-messengers/franz/generic.nix
++++ b/pkgs/applications/networking/instant-messengers/franz/generic.nix
+@@ -28,7 +28,7 @@
+ # Helper function for building a derivation for Franz and forks.
  
-   postInstall = ''
+ { pname, name, version, src, meta }:
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   inherit pname version src meta;
+ 
+   # Don't remove runtime deps.
+@@ -65,7 +65,7 @@ stdenv.mkDerivation {
+     expat
+     stdenv.cc.cc
+   ];
+-  runtimeDependencies = [ (lib.getLib udev) libnotify ];
++  runtimeDependencies = [ stdenv.cc.cc.lib (lib.getLib udev) libnotify ];
+ 
+   unpackPhase = "dpkg-deb -x $src .";
+ 
+@@ -84,6 +84,7 @@ stdenv.mkDerivation {
+ 
+   postFixup = ''
+     wrapProgram $out/opt/${name}/${pname} \
++      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeDependencies}" \
+       --prefix PATH : ${xdg_utils}/bin \
+       "''${gappsWrapperArgs[@]}"
+   '';
