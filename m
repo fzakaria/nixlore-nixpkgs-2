@@ -1,33 +1,82 @@
-From: "Sarah Brofeldt" <sarah@qtr.dk>
+From: "Sebastian Neubauer" <sebastian.neubauer@amd.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] nixos/tests/networking: Alleviate race in scripted test
-Date: Wed, 12 Aug 2020 01:21:05 +0000
-Message-ID: <95227.patch.8c962a5023db@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] rgp: 1.8 -> 1.9
+Date: Wed, 12 Aug 2020 01:21:06 +0000
+Message-ID: <95227.patch.ad901bac308a@nixpkgs.nixlore.dev>
 In-Reply-To: <95227@nixpkgs.nixlore.dev>
 References: <95227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/8c962a5023db84c790250ada86f55822e939d08a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/ad901bac308a93ba93022079967f465a515bb879
 X-GitHub-Login: zeratax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/networking.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/rgp/default.nix | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/nixos/tests/networking.nix b/nixos/tests/networking.nix
-index 83d4f6465b68..4fc5d48e0e17 100644
---- a/nixos/tests/networking.nix
-+++ b/nixos/tests/networking.nix
-@@ -499,8 +499,8 @@ let
-                 list, targetList
-             )
-         with subtest("Test MTU and MAC Address are configured"):
--            assert "mtu 1342" in machine.succeed("ip link show dev tap0")
--            assert "mtu 1343" in machine.succeed("ip link show dev tun0")
-+            machine.wait_until_succeeds("ip link show dev tap0 | grep 'mtu 1342'")
-+            machine.wait_until_succeeds("ip link show dev tun0 | grep 'mtu 1343'")
-             assert "02:de:ad:be:ef:01" in machine.succeed("ip link show dev tap0")
-       '' # network-addresses-* only exist in scripted networking
-       + optionalString (!networkd) ''
+diff --git a/pkgs/development/tools/rgp/default.nix b/pkgs/development/tools/rgp/default.nix
+index 8c3da159d64e..8beeccfa2fd1 100644
+--- a/pkgs/development/tools/rgp/default.nix
++++ b/pkgs/development/tools/rgp/default.nix
+@@ -7,6 +7,7 @@
+ , fontconfig
+ , freetype
+ , glib
++, libGLU
+ , libglvnd
+ , libX11
+ , libxcb
+@@ -18,15 +19,15 @@
+ }:
+ 
+ let
+-  buildNum = "2020-09-11-26";
++  buildNum = "2020-11-19-376";
+ in
+ stdenv.mkDerivation rec {
+   pname = "rgp";
+-  version = "1.8";
++  version = "1.9";
+ 
+   src = fetchurl {
+-    url = "https://github.com/GPUOpen-Tools/radeon_gpu_profiler/releases/download/v${lib.versions.majorMinor version}/RadeonDeveloperTools-${buildNum}.tgz";
+-    sha256 = "1lpkh7sfpq697lm4xnkpjfchh8zpy49f4mb3c5qcn7brav5iqwfh";
++    url = "https://gpuopen.com/download/radeon-developer-tool-suite/RadeonDeveloperToolSuite-${buildNum}.tgz";
++    sha256 = "f71ibuMerd0SmXKSDjaTj7xtyy1dWzkZ5s0PlGtQ1+k=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper autoPatchelfHook ];
+@@ -36,6 +37,7 @@ stdenv.mkDerivation rec {
+     fontconfig
+     freetype
+     glib
++    libGLU
+     libglvnd
+     libX11
+     libxcb
+@@ -54,12 +56,10 @@ stdenv.mkDerivation rec {
+   installPhase = ''
+     mkdir -p $out/opt/rgp $out/bin
+     cp -r . $out/opt/rgp/
+-    # Breaks autoPatchelfHook and has no known usage
+-    rm $out/opt/rgp/AMDToolsDownloader
+ 
+-    for prog in RadeonGPUProfiler RadeonDeveloperPanel RadeonDeveloperService RadeonDeveloperServiceCLI; do
++    for prog in RadeonDeveloperPanel RadeonDeveloperService RadeonDeveloperServiceCLI RadeonGPUAnalyzer RadeonGPUProfiler rga rtda; do
+       # makeWrapper is needed so that executables are started from the opt
+-      # directory, where qt.conf is
++      # directory, where qt.conf and other tools are
+       makeWrapper \
+         $out/opt/rgp/$prog \
+         $out/bin/$prog
+@@ -68,7 +68,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "A tool from AMD that allows for deep inspection of GPU workloads";
+-    homepage = "https://gpuopen.com/gaming-product/radeon-gpu-profiler-rgp/";
++    homepage = "https://gpuopen.com/rgp/";
+     license = licenses.unfree;
+     platforms = [ "x86_64-linux" ];
+     maintainers = with maintainers; [ Flakebi ];
