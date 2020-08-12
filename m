@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pure-ftpd: add patches for CVE-2020-9274, CVE-2020-9365
-Date: Wed, 12 Aug 2020 20:47:02 +0000
-Message-ID: <95280.c673102588@nixpkgs.nixlore.dev>
-In-Reply-To: <95280@nixpkgs.nixlore.dev>
-References: <95280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agdaPackages.generic: init at v0.1
+Date: Wed, 12 Aug 2020 20:49:12 +0000
+Message-ID: <95059.merged.1597265352@nixpkgs.nixlore.dev>
+In-Reply-To: <95059@nixpkgs.nixlore.dev>
+References: <95059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95280#issuecomment-673102588
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95059
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build pure-ftpd
+Merged into master as 97538a9a5512722c38b6391253ffca432e477aab.
