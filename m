@@ -1,19 +1,15 @@
-From: "rileyinman" <rileyinman@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] iosevka: unify output directory with other fonts
-Date: Wed, 12 Aug 2020 23:08:51 +0000
-Message-ID: <95184.r466335964@nixpkgs.nixlore.dev>
-In-Reply-To: <95184@nixpkgs.nixlore.dev>
-References: <95184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tfsec: 0.24.1 -> 0.25.0
+Date: Wed, 12 Aug 2020 23:24:02 +0000
+Message-ID: <95284.merged.1597274642@nixpkgs.nixlore.dev>
+In-Reply-To: <95284@nixpkgs.nixlore.dev>
+References: <95284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95184#pullrequestreview-466335964
-X-GitHub-Login: rileyinman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95284
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good, thanks for catching this!
-
-Reviewed-by: rileyinman <rileyinman@users.noreply.github.com>
+Merged into master as 647e67998b38efa6c781721a81bf785e418d9ac5.
