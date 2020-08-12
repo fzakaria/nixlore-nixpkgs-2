@@ -1,38 +1,54 @@
-From: "Benjamin Hipple" <bhipple@protonmail.com>
+From: "Vonfry" <mail@vonfry.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] pythonPackages.plaid-python: 6.0.0 -> 7.1.0
-Date: Wed, 12 Aug 2020 01:21:15 +0000
-Message-ID: <95227.patch.8fbbd0b83555@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] vimPlugins.MatchTagAlways: init at 2017-05-20
+Date: Wed, 12 Aug 2020 01:21:16 +0000
+Message-ID: <95227.patch.c996ddf93ec1@nixpkgs.nixlore.dev>
 In-Reply-To: <95227@nixpkgs.nixlore.dev>
 References: <95227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/8fbbd0b8355553d17269d84fff74dbbe55725431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/c996ddf93ec18e12d888f8daea0d9e0133274439
 X-GitHub-Login: zeratax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's been a new major version update of the server API, so the 6.X line no longer works.
 ---
- pkgs/development/python-modules/plaid-python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 2 files changed, 13 insertions(+)
 
-diff --git a/pkgs/development/python-modules/plaid-python/default.nix b/pkgs/development/python-modules/plaid-python/default.nix
-index 96e733560472..6d9756d11fba 100644
---- a/pkgs/development/python-modules/plaid-python/default.nix
-+++ b/pkgs/development/python-modules/plaid-python/default.nix
-@@ -1,12 +1,12 @@
- { lib, buildPythonPackage, fetchPypi, requests, pytest }:
- 
- buildPythonPackage rec {
--  version = "6.0.0";
-+  version = "7.1.0";
-   pname = "plaid-python";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0a0ay39k50hbxxaxz09m2azz5c08yqki2gincziv6g381yrlj68s";
-+    sha256 = "04mm1iqpmd6qwxmkm85k263avd42xvsmjsa24r8ggfjcw0w4lq6j";
+diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+index 51bf6876aaf1..5856667ae04f 100644
+--- a/pkgs/misc/vim-plugins/generated.nix
++++ b/pkgs/misc/vim-plugins/generated.nix
+@@ -2074,6 +2074,18 @@ let
+     meta.homepage = "https://github.com/vim-scripts/matchit.zip/";
    };
  
-   checkInputs = [ pytest ];
++  MatchTagAlways = buildVimPluginFrom2Nix {
++    pname = "MatchTagAlways";
++    version = "2017-05-20";
++    src = fetchFromGitHub {
++      owner = "Valloric";
++      repo = "MatchTagAlways";
++      rev = "352eb479a4ad1608e0880b79ab2357aac2cf4bed";
++      sha256 = "0y8gq4cs0wm2ijagc2frpmm664z355iridxyl5893576v5aqp8z1";
++    };
++    meta.homepage = "https://github.com/Valloric/MatchTagAlways/";
++  };
++
+   mattn-calendar-vim = buildVimPluginFrom2Nix {
+     pname = "mattn-calendar-vim";
+     version = "2019-11-24";
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index 06f50910643b..7d9dc912420f 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -576,6 +576,7 @@ udalov/kotlin-vim
+ ujihisa/neco-look
+ unblevable/quick-scope
+ urbit/hoon.vim
++Valloric/MatchTagAlways
+ Valodim/deoplete-notmuch
+ vhda/verilog_systemverilog.vim
+ vigoux/LanguageTool.nvim
