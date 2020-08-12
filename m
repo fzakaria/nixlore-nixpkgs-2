@@ -1,36 +1,46 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Nick Braga" <nbr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] python37Packages.thinc: 7.4.2 -> 7.4.3
-Date: Wed, 12 Aug 2020 01:20:06 +0000
-Message-ID: <95227.patch.5ab7b8aa177a@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] chromedriver: 85.0.4183.87 -> 86.0.4240.22 (#101974)
+Date: Wed, 12 Aug 2020 01:20:07 +0000
+Message-ID: <95227.patch.c3ac560a5854@nixpkgs.nixlore.dev>
 In-Reply-To: <95227@nixpkgs.nixlore.dev>
 References: <95227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/5ab7b8aa177a36cd89367d2acaf64330f88c6cf4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/c3ac560a58544a4f7a014d1ae1ec58fa006831e3
 X-GitHub-Login: zeratax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/thinc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/selenium/chromedriver/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/thinc/default.nix b/pkgs/development/python-modules/thinc/default.nix
-index 5ac55f5f57dd..6e0fbcce37a6 100644
---- a/pkgs/development/python-modules/thinc/default.nix
-+++ b/pkgs/development/python-modules/thinc/default.nix
-@@ -23,11 +23,11 @@
+diff --git a/pkgs/development/tools/selenium/chromedriver/default.nix b/pkgs/development/tools/selenium/chromedriver/default.nix
+index fc743d560168..8bed549015c1 100644
+--- a/pkgs/development/tools/selenium/chromedriver/default.nix
++++ b/pkgs/development/tools/selenium/chromedriver/default.nix
+@@ -6,12 +6,12 @@ let
+   allSpecs = {
+     x86_64-linux = {
+       system = "linux64";
+-      sha256 = "0absr1fp2h87gpyw6jxj2f08sbhkkh3pf13145hfyzdvajj5rfjy";
++      sha256 = "0ndig3gq00nr3zs5f7wl1xw5vsnz1hwmjfrk73vbmb8lqjnfm66l";
+     };
  
- buildPythonPackage rec {
-   pname = "thinc";
--  version = "7.4.2";
-+  version = "7.4.3";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "772f1a27b9b31e51003d1d2a7476cc49cc81044dd87088112237f93bd2091f0b";
-+    sha256 = "c98491b083165f48bda95f5533f7d9dbd3980d32ad621bfe579ff08ef625a4d3";
+     x86_64-darwin = {
+       system = "mac64";
+-      sha256 = "1p9k92fgyx0xis6r50vhcpx3iws2gaspq3dnpigglv3bj9yg8zvi";
++      sha256 = "1ipxla0d8wa2rn3872xpc5akbmk2rnplk9clrdncmdzakw7f66im";
+     };
    };
  
-   buildInputs = lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
+@@ -28,7 +28,7 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "chromedriver";
+-  version = "85.0.4183.87";
++  version = "86.0.4240.22";
+ 
+   src = fetchurl {
+     url = "https://chromedriver.storage.googleapis.com/${version}/chromedriver_${spec.system}.zip";
