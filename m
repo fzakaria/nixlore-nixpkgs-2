@@ -1,33 +1,41 @@
 From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] meli: alpha-0.5.1 -> alpha-0.6.1
-Date: Wed, 12 Aug 2020 15:05:05 +0000
-Message-ID: <95260@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] meli: alpha-0.5.1 -> alpha-0.6.1
+Date: Wed, 12 Aug 2020 15:05:06 +0000
+Message-ID: <95260.patch.4fe180ac3b39@nixpkgs.nixlore.dev>
+In-Reply-To: <95260@nixpkgs.nixlore.dev>
+References: <95260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95260/commits/4fe180ac3b39fed629d8ba35434b17e86dd21de4
 X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upgrade to [alpha-0.6.1](https://git.meli.delivery/meli/meli/releases/tag/alpha-0.6.1)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95260
-base-commit: 4be77bec94eeae6b77d1e1775f364a38d5887109
+ pkgs/applications/networking/mailreaders/meli/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/meli/default.nix b/pkgs/applications/networking/mailreaders/meli/default.nix
+index 719965455f9c..2205c155575b 100644
+--- a/pkgs/applications/networking/mailreaders/meli/default.nix
++++ b/pkgs/applications/networking/mailreaders/meli/default.nix
+@@ -15,15 +15,15 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "meli";
+-  version = "alpha-0.5.1";
++  version = "alpha-0.6.1";
+ 
+   src = fetchgit {
+     url = "https://git.meli.delivery/meli/meli.git";
+     rev = version;
+-    sha256 = "1y5567hdm1s2s272drxvmp6x4y1jpyl7423iz58hgqcsjm9085zv";
++    sha256 = "0fs3wccbdfxf4nmx9l5wy7qpjk4r11qg0fc59y0pdvjrrslcjsds";
+   };
+ 
+-  cargoSha256 = "040dfr09bg5z5pn68dy323hcppd599d3f6k7zxqw5f8n4whnlc9y";
++  cargoSha256 = "sha256:19j7jrizp7yifmqwrmnv66pka7131jl7ks4zgs3nr5gbb28zvdrz";
+ 
+   cargoBuildFlags = lib.optional withNotmuch "--features=notmuch";
+ 
