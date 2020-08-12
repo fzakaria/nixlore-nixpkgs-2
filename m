@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] replacement: init at 0.4.4
-Date: Wed, 12 Aug 2020 19:59:38 +0000
-Message-ID: <95210.r466228518@nixpkgs.nixlore.dev>
-In-Reply-To: <95210@nixpkgs.nixlore.dev>
-References: <95210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gobetween, kustomize: remove deleteVendor, enable checks
+Date: Wed, 12 Aug 2020 20:09:16 +0000
+Message-ID: <95247.merged.1597262956@nixpkgs.nixlore.dev>
+In-Reply-To: <95247@nixpkgs.nixlore.dev>
+References: <95247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95210#pullrequestreview-466228518
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95247
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Untested suggestions.
+Merged into master as 38c6c4679659a02ef31cda495eeb3f91cecf8a9e.
