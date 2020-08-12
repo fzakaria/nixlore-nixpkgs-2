@@ -1,53 +1,35 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncthing: 1.7.1 -> 1.8.0
-Date: Wed, 12 Aug 2020 01:26:15 +0000
-Message-ID: <95228.patch.33f07600fdfc@nixpkgs.nixlore.dev>
-In-Reply-To: <95228@nixpkgs.nixlore.dev>
-References: <95228@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flashplayer: 32.0.0.403 -> 32.0.0.414
+Date: Wed, 12 Aug 2020 01:30:35 +0000
+Message-ID: <95229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95228/commits/33f07600fdfc5f35bfea34a2987ad384eef57cde
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95229
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/syncthing/syncthing/releases/tag/v1.8.0
----
- pkgs/applications/networking/syncthing/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
-index 72a799a8f6c5..aec44c1bfd8f 100644
---- a/pkgs/applications/networking/syncthing/default.nix
-+++ b/pkgs/applications/networking/syncthing/default.nix
-@@ -3,17 +3,17 @@
- let
-   common = { stname, target, postInstall ? "" }:
-     buildGoModule rec {
--      version = "1.7.1";
-+      version = "1.8.0";
-       name = "${stname}-${version}";
- 
-       src = fetchFromGitHub {
-         owner  = "syncthing";
-         repo   = "syncthing";
-         rev    = "v${version}";
--        sha256 = "1kb324diaq48z1vf36zlcsy9zckr0c3mrd3bmcdn28z2ivqnsc4a";
-+        sha256 = "047y2sy9zif19dlh098ihaski9f3b971q3mmqg97qgfzpa8z8fpr";
-       };
- 
--      vendorSha256 = "1gmdv0g0gymq6khrwvplw6yfp146kg5ar8vqdp5dlp0myxfzi22b";
-+      vendorSha256 = "0l08d96226l135cqbv1qqw0136f5nzw7likc0nmhcm6ynzv83kj2";
- 
-       doCheck = false;
- 
-@@ -43,7 +43,7 @@ let
-       };
- 
-       meta = with lib; {
--        homepage = "https://www.syncthing.net/";
-+        homepage = "https://syncthing.net/";
-         description = "Open Source Continuous File Synchronization";
-         license = licenses.mpl20;
-         maintainers = with maintainers; [ pshendry joko peterhoeg andrew-d ];
+- Bug fixes
+
+https://helpx.adobe.com/flash-player/release-note/fp_32_air_32_release_notes.html
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95229
+base-commit: 8e63d1268c711721b20da2763b189dc9e290fa48
