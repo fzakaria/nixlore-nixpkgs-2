@@ -1,40 +1,15 @@
-From: "Malte Brandy" <malte.brandy@maralorn.de>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/43] haskellPackages.haskell-language-server: Fix evalution errors
-Date: Wed, 12 Aug 2020 15:54:03 +0000
-Message-ID: <95262.patch.ff5c9664b6a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/43] Merge pull request #95439 from maralorn/fix-evaluation
+Date: Wed, 12 Aug 2020 15:54:04 +0000
+Message-ID: <95262.patch.5020cf865411@nixpkgs.nixlore.dev>
 In-Reply-To: <95262@nixpkgs.nixlore.dev>
 References: <95262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95262/commits/ff5c9664b6a07f2a8cff8101fc96cdaf1015d128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95262/commits/5020cf86541140d6c40fd17918561f184cd19a90
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index b2982d0d6822..64354dd108f6 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1335,7 +1335,7 @@ self: super: {
-           '';
-         })).override {
-           # we are faster than stack here
--          hie-bios = dontCheck self.hie-bios_0_6_1;
-+          hie-bios = dontCheck self.hie-bios_0_6_2;
-           lsp-test = dontCheck self.lsp-test_0_11_0_4;
-         });
- 
-@@ -1355,7 +1355,7 @@ self: super: {
-       # use a fork of ghcide
-       ghcide = self.hls-ghcide;
-       # we are faster than stack here
--      hie-bios = dontCheck self.hie-bios_0_6_1;
-+      hie-bios = dontCheck self.hie-bios_0_6_2;
-       lsp-test = dontCheck self.lsp-test_0_11_0_4;
-     };
- 
+[nixlore: commit 5020cf86541140d6c40fd17918561f184cd19a90 is a merge and has no patch of its own.]
