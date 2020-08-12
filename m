@@ -1,17 +1,22 @@
-From: "zaninime" <zaninime@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gobetween, kustomize: remove deleteVendor, enable checks
-Date: Wed, 12 Aug 2020 11:44:07 +0000
-Message-ID: <95247.r465832044@nixpkgs.nixlore.dev>
-In-Reply-To: <95247@nixpkgs.nixlore.dev>
-References: <95247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: run config test as nginx user
+Date: Wed, 12 Aug 2020 11:45:17 +0000
+Message-ID: <95249.c672822163@nixpkgs.nixlore.dev>
+In-Reply-To: <95249@nixpkgs.nixlore.dev>
+References: <95249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95247#pullrequestreview-465832044
-X-GitHub-Login: zaninime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95249#issuecomment-672822163
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > > No because than I cannot add it nginx to the keys group and still have the needed privileges. This solution is simpler.
+> > 
+> > 
+> > I don't understand. The configuration check would need to run with the same permissions, groups etc. as the main unit, so having reload logic inside the main unit should be exactly what we need, shouldn't it?
+> 
+> There is already `nginx -t` in the main unit. However the purpose of having it in here is to have better error messages when the reload failed.
 
-Reviewed-by: zaninime <zaninime@users.noreply.github.com>
+Not for the reload command, only the start command. I'd assume if we add it to the reload commands, we'd get the same (better) error messages.
