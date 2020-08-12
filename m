@@ -1,40 +1,45 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] consul: 1.8.5 -> 1.8.6
-Date: Wed, 12 Aug 2020 01:20:45 +0000
-Message-ID: <95227.patch.a80469192271@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] omnisharp-roslyn: 1.37.3 -> 1.37.4
+Date: Wed, 12 Aug 2020 01:20:46 +0000
+Message-ID: <95227.patch.00fa864f180d@nixpkgs.nixlore.dev>
 In-Reply-To: <95227@nixpkgs.nixlore.dev>
 References: <95227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/a804691922718bd812936ec12abe34082ff09b2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/00fa864f180d6de73626d3dd26ba6cec0a6a8f0b
 X-GitHub-Login: zeratax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/consul/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/omnisharp-roslyn/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/consul/default.nix b/pkgs/servers/consul/default.nix
-index 8912ce847883..eef9054ae701 100644
---- a/pkgs/servers/consul/default.nix
-+++ b/pkgs/servers/consul/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/development/tools/omnisharp-roslyn/default.nix b/pkgs/development/tools/omnisharp-roslyn/default.nix
+index 24631481fde2..9dd085b421fe 100644
+--- a/pkgs/development/tools/omnisharp-roslyn/default.nix
++++ b/pkgs/development/tools/omnisharp-roslyn/default.nix
+@@ -7,11 +7,11 @@
+ stdenv.mkDerivation rec {
  
- buildGoModule rec {
-   pname = "consul";
--  version = "1.8.5";
-+  version = "1.8.6";
-   rev = "v${version}";
+   pname = "omnisharp-roslyn";
+-  version = "1.37.3";
++  version = "1.37.4";
  
-   # Note: Currently only release tags are supported, because they have the Consul UI
-@@ -17,7 +17,7 @@ buildGoModule rec {
-     owner = "hashicorp";
-     repo = pname;
-     inherit rev;
--    sha256 = "1cf3zvb3xh97hz5hav9f1q3b22lwryw6a7gcmm7cphk6bdrdiva5";
-+    sha256 = "1jrvh4khxr12dzmsyfn8ch26rlk4cd65fqafsr7prjjbbjnpmgck";
+   src = fetchurl {
+     url = "https://github.com/OmniSharp/omnisharp-roslyn/releases/download/v${version}/omnisharp-mono.tar.gz";
+-    sha256 = "09h4yxswrpxw9w4wscarbv2gypk9bwwsmpqyjfp6b5bh1frx2i67";
++    sha256 = "0pknphydf194n7rjyax4mh8n7j8679j0jflw63gfgh37daxry0r2";
    };
  
-   passthru.tests.consul = nixosTests.consul;
+   nativeBuildInputs = [ makeWrapper ];
+@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
+   installPhase = ''
+     mkdir -p $out/bin
+     cd ..
+-		cp -r src $out/
++    cp -r src $out/
+     ls -al $out/src
+     makeWrapper ${mono5}/bin/mono $out/bin/omnisharp \
+     --add-flags "$out/src/OmniSharp.exe"
