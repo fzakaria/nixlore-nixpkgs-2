@@ -1,16 +1,16 @@
-From: "elliottvillars" <elliottvillars@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] symbolator: init at 1.0.2
-Date: Wed, 12 Aug 2020 04:36:21 +0000
-Message-ID: <95022.c672567551@nixpkgs.nixlore.dev>
+Date: Wed, 12 Aug 2020 04:36:23 +0000
+Message-ID: <95022.c672567557@nixpkgs.nixlore.dev>
 In-Reply-To: <95022@nixpkgs.nixlore.dev>
 References: <95022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95022#issuecomment-672567551
-X-GitHub-Login: elliottvillars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95022#issuecomment-672567557
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/marvin opt-in
-/status needs_reviewer
+
+Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
