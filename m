@@ -1,36 +1,63 @@
 From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] factorio-experimental, factorio-headless-experimental: 1.1.0 -> 1.1.1
-Date: Wed, 12 Aug 2020 01:20:15 +0000
-Message-ID: <95227.patch.e8c4159778b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] nixos/zram: add zramSwap.memoryMax option
+Date: Wed, 12 Aug 2020 01:20:16 +0000
+Message-ID: <95227.patch.093f76cf3660@nixpkgs.nixlore.dev>
 In-Reply-To: <95227@nixpkgs.nixlore.dev>
 References: <95227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/e8c4159778b81452af32b2242d9e115d8ddf0645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/093f76cf366037edfc46cec39cb1e0151da497ee
 X-GitHub-Login: zeratax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/factorio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This allows capping the total amount of memory that will be used for
+zram-swap, in addition to the percentage-based calculation, which is
+useful when blanket-applying a configuration to many machines.
 
-diff --git a/pkgs/games/factorio/default.nix b/pkgs/games/factorio/default.nix
-index 6feac05309ca..07361f1c7428 100644
---- a/pkgs/games/factorio/default.nix
-+++ b/pkgs/games/factorio/default.nix
-@@ -63,11 +63,11 @@ let
-     x86_64-linux = let bdist = bdistForArch { inUrl = "linux64"; inTar = "x64"; }; in {
-       alpha = {
-         stable        = bdist { sha256 = "0zixscff0svpb0yg8nzczp2z4filqqxi1k0z0nrpzn2hhzhf1464"; version = "1.0.0"; withAuth = true; };
--        experimental  = bdist { sha256 = "0n00nbh44nyf485jys6pkga3pb9j4zywk0liq6jq99pil6z7na3y"; version = "1.1.0"; withAuth = true; };
-+        experimental  = bdist { sha256 = "0z7krilzk91sblik2i9lvsifwq9j5j6jv7jhmndkz4qmp845w1ax"; version = "1.1.1"; withAuth = true; };
+This is based off the strategy used by Fedora for their rollout of
+zram-swap-by-default in Fedora 33
+(https://fedoraproject.org/wiki/Changes/SwapOnZRAM), which caps the
+maximum amount of memory used for zram at 4GiB.
+
+In future it might be good to port this to the systemd zram-generator,
+instead of using this separate infrastructure.
+---
+ nixos/modules/config/zram.nix | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/config/zram.nix b/nixos/modules/config/zram.nix
+index 341101bc184c..1f513b7e4dae 100644
+--- a/nixos/modules/config/zram.nix
++++ b/nixos/modules/config/zram.nix
+@@ -80,6 +80,15 @@ in
+         '';
        };
-       headless = {
-         stable        = bdist { sha256 = "0r0lplns8nxna2viv8qyx9mp4cckdvx6k20w2g2fwnj3jjmf3nc1"; version = "1.0.0"; };
--        experimental  = bdist { sha256 = "15qiwz3wvyaidndrrm1wfznbidnpf12wpzb8vlm9g0gaq3b0f6h6"; version = "1.1.0"; };
-+        experimental  = bdist { sha256 = "1nb9w876dij3ar14s5y96k04nbh9i4a7rggbbck5xmr7pa6snqx4"; version = "1.1.1"; };
-       };
-       demo = {
-         stable        = bdist { sha256 = "0h9cqbp143w47zcl4qg4skns4cngq0k40s5jwbk0wi5asjz8whqn"; version = "1.0.0"; };
+ 
++      memoryMax = mkOption {
++        default = null;
++        type = with types; nullOr int;
++        description = ''
++          Maximum total amount of memory (in bytes) that can be used by the zram
++          swap devices.
++        '';
++      };
++
+       priority = mkOption {
+         default = 5;
+         type = types.int;
+@@ -146,7 +155,12 @@ in
+ 
+               # Calculate memory to use for zram
+               mem=$(${pkgs.gawk}/bin/awk '/MemTotal: / {
+-                  print int($2*${toString cfg.memoryPercent}/100.0/${toString devicesCount}*1024)
++                  value=int($2*${toString cfg.memoryPercent}/100.0/${toString devicesCount}*1024);
++                    ${lib.optionalString (cfg.memoryMax != null) ''
++                      memory_max=int(${toString cfg.memoryMax}/${toString devicesCount});
++                      if (value > memory_max) { value = memory_max }
++                    ''}
++                  print value
+               }' /proc/meminfo)
+ 
+               ${pkgs.util-linux}/sbin/zramctl --size $mem --algorithm ${cfg.algorithm} /dev/${dev}
