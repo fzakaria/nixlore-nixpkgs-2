@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "timstott" <timstott@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [20.03] gitlab: 13.0.12
-Date: Wed, 12 Aug 2020 10:32:29 +0000
-Message-ID: <94970.merged.1597228349@nixpkgs.nixlore.dev>
-In-Reply-To: <94970@nixpkgs.nixlore.dev>
-References: <94970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tilt: 0.11.3 -> 0.17.0, move to buildGoModule
+Date: Wed, 12 Aug 2020 10:41:40 +0000
+Message-ID: <94827.r465795069@nixpkgs.nixlore.dev>
+In-Reply-To: <94827@nixpkgs.nixlore.dev>
+References: <94827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94970
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94827#pullrequestreview-465795069
+X-GitHub-Login: timstott
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.03 as 4e4906da4e1ef37b3de3f76598dfc59ad05c1c64.
+Approved.
+
+Reviewed-by: timstott <timstott@users.noreply.github.com>
