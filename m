@@ -1,66 +1,37 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <Mic92@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] yubioath-desktop: fix python git dependency (#104884)
-Date: Wed, 12 Aug 2020 01:20:20 +0000
-Message-ID: <95227.patch.5aba22294886@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] pwntools: 4.2.2 -> 4.3.0
+Date: Wed, 12 Aug 2020 01:20:21 +0000
+Message-ID: <95227.patch.10eb2a956749@nixpkgs.nixlore.dev>
 In-Reply-To: <95227@nixpkgs.nixlore.dev>
 References: <95227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/5aba2229488611b269ad0c58dfa16ecacfd85a20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/10eb2a9567495b1e286bd87f315dacb27fa4be74
 X-GitHub-Login: zeratax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes https://github.com/NixOS/nixpkgs/issues/104826
 ---
- ...place-git-with-normal-python-package.patch | 24 +++++++++++++++++++
- .../misc/yubioath-desktop/default.nix         |  4 ++++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/applications/misc/yubioath-desktop/0001-replace-git-with-normal-python-package.patch
+ pkgs/development/python-modules/pwntools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/yubioath-desktop/0001-replace-git-with-normal-python-package.patch b/pkgs/applications/misc/yubioath-desktop/0001-replace-git-with-normal-python-package.patch
-new file mode 100644
-index 000000000000..d56a6cfab073
---- /dev/null
-+++ b/pkgs/applications/misc/yubioath-desktop/0001-replace-git-with-normal-python-package.patch
-@@ -0,0 +1,24 @@
-+From 5eb4d6a384753896d495b09d8651c48672ef234d Mon Sep 17 00:00:00 2001
-+From: =?UTF-8?q?J=C3=B6rg=20Thalheim?= <joerg@thalheim.io>
-+Date: Wed, 25 Nov 2020 11:26:49 +0100
-+Subject: [PATCH] replace git with normal python package
-+MIME-Version: 1.0
-+Content-Type: text/plain; charset=UTF-8
-+Content-Transfer-Encoding: 8bit
-+
-+Signed-off-by: Jörg Thalheim <joerg@thalheim.io>
-+---
-+ requirements.txt | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/requirements.txt b/requirements.txt
-+index ef25aad..b4246a4 100644
-+--- a/requirements.txt
-++++ b/requirements.txt
-+@@ -1,2 +1,2 @@
-+-git+https://github.com/Yubico/yubikey-manager.git
-++yubikey-manager
-+ ./py/qr
-+-- 
-+2.29.2
-+
-diff --git a/pkgs/applications/misc/yubioath-desktop/default.nix b/pkgs/applications/misc/yubioath-desktop/default.nix
-index c6a1022288f7..460b34416ff5 100644
---- a/pkgs/applications/misc/yubioath-desktop/default.nix
-+++ b/pkgs/applications/misc/yubioath-desktop/default.nix
-@@ -19,6 +19,10 @@ mkDerivation rec {
+diff --git a/pkgs/development/python-modules/pwntools/default.nix b/pkgs/development/python-modules/pwntools/default.nix
+index fa4e4cc94191..11c3f1dd8eb0 100644
+--- a/pkgs/development/python-modules/pwntools/default.nix
++++ b/pkgs/development/python-modules/pwntools/default.nix
+@@ -24,12 +24,12 @@
+ }:
  
-   nativeBuildInputs = [ qmake makeWrapper python3.pkgs.wrapPython ];
+ buildPythonPackage rec {
+-  version = "4.2.2";
++  version = "4.3.0";
+   pname = "pwntools";
  
-+  patches = [
-+    ./0001-replace-git-with-normal-python-package.patch
-+  ];
-+
-   postPatch = ''
-     substituteInPlace deployment.pri \
-       --replace '/usr/bin' "$out/bin"
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0iv802v67x2fy35q7m27j6xnz94l3w509z8c1286schgav1dw7f4";
++    sha256 = "007xbm4pg28bhv7j7m8gmzsmr9x7pdb7rkm5y80mca8kb7gw59xv";
+   };
+ 
+   # Upstream has set an upper bound on unicorn because of https://github.com/Gallopsled/pwntools/issues/1538,
