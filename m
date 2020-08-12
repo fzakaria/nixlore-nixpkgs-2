@@ -1,79 +1,44 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] awscli: Add test
-Date: Wed, 12 Aug 2020 01:20:52 +0000
-Message-ID: <95227.patch.d88bdc2e39d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] pythonPackages.pyscard: Remove patch that is included in 1.9.9 and 2.0.0
+Date: Wed, 12 Aug 2020 01:20:53 +0000
+Message-ID: <95227.patch.99bb0c6be170@nixpkgs.nixlore.dev>
 In-Reply-To: <95227@nixpkgs.nixlore.dev>
 References: <95227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/d88bdc2e39d8606a53922e5f796fe475661b2e30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/99bb0c6be170526080d915f31eed9cfbe54f76b5
 X-GitHub-Login: zeratax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix           |  1 +
- nixos/tests/awscli.nix              | 17 +++++++++++++++++
- pkgs/tools/admin/awscli/default.nix |  7 ++++++-
- 3 files changed, 24 insertions(+), 1 deletion(-)
- create mode 100644 nixos/tests/awscli.nix
+ .../python-modules/pyscard/default.nix            | 15 ---------------
+ 1 file changed, 15 deletions(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 899509696e3c..771ee9bdbd33 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -28,6 +28,7 @@ in
-   atd = handleTest ./atd.nix {};
-   avahi = handleTest ./avahi.nix {};
-   avahi-with-resolved = handleTest ./avahi.nix { networkd = true; };
-+  awscli = handleTest ./awscli.nix { };
-   babeld = handleTest ./babeld.nix {};
-   bazarr = handleTest ./bazarr.nix {};
-   bcachefs = handleTestOn ["x86_64-linux"] ./bcachefs.nix {}; # linux-4.18.2018.10.12 is unsupported on aarch64
-diff --git a/nixos/tests/awscli.nix b/nixos/tests/awscli.nix
-new file mode 100644
-index 000000000000..35bdd6d99b1a
---- /dev/null
-+++ b/nixos/tests/awscli.nix
-@@ -0,0 +1,17 @@
-+import ./make-test-python.nix ({ pkgs, ...} : {
-+  name = "awscli";
-+  meta = with pkgs.stdenv.lib.maintainers; {
-+    maintainers = [ nequissimus ];
-+  };
-+
-+  machine = { pkgs, ... }:
-+    {
-+      environment.systemPackages = [ pkgs.awscli ];
-+    };
-+
-+  testScript =
-+    ''
-+      assert "${pkgs.python3Packages.botocore.version}" in machine.succeed("aws --version")
-+      assert "${pkgs.awscli.version}" in machine.succeed("aws --version")
-+    '';
-+})
-diff --git a/pkgs/tools/admin/awscli/default.nix b/pkgs/tools/admin/awscli/default.nix
-index bb7575118da6..8bf242561b1c 100644
---- a/pkgs/tools/admin/awscli/default.nix
-+++ b/pkgs/tools/admin/awscli/default.nix
-@@ -1,4 +1,5 @@
- { lib
-+, nixosTests
- , python3
- , groff
- , less
-@@ -64,7 +65,11 @@ in with py.pkgs; buildPythonApplication rec {
-     rm $out/bin/aws.cmd
-   '';
+diff --git a/pkgs/development/python-modules/pyscard/default.nix b/pkgs/development/python-modules/pyscard/default.nix
+index fefeaf7ebb55..6007628d00de 100644
+--- a/pkgs/development/python-modules/pyscard/default.nix
++++ b/pkgs/development/python-modules/pyscard/default.nix
+@@ -30,21 +30,6 @@ buildPythonPackage rec {
+   NIX_CFLAGS_COMPILE = optionalString (! withApplePCSC)
+     "-I ${getDev pcsclite}/include/PCSC";
  
--  passthru.python = py; # for aws_shell
-+  passthru = {
-+    python = py; # for aws_shell
-+
-+    tests = { inherit (nixosTests) awscli; };
-+  };
+-  # The error message differs depending on the macOS host version.
+-  # Since Nix reports a constant host version, but proxies to the
+-  # underlying library, it's not possible to determine the correct
+-  # expected error message.  This patch allows both errors to be
+-  # accepted.
+-  # See: https://github.com/LudovicRousseau/pyscard/issues/77
+-  # Building with python from nix on macOS version 10.13 or
+-  # greater still causes this issue to occur.
+-  patches = optionals withApplePCSC [
+-    (fetchpatch {
+-      url = "https://github.com/LudovicRousseau/pyscard/commit/945e9c4cd4036155691f6ce9706a84283206f2ef.patch";
+-      sha256 = "19n8w1wzn85zywr6xf04d8nfg7sgzjyvxp1ccp3rgfr4mcc36plc";
+-    })
+-  ];
+-
+   propagatedBuildInputs = if withApplePCSC then [ PCSC ] else [ pcsclite ];
+   nativeBuildInputs = [ swig ];
  
-   meta = with lib; {
-     homepage = "https://aws.amazon.com/cli/";
