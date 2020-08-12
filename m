@@ -1,33 +1,40 @@
-From: "zeratax" <zeratax@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] vscode-extensions.b4dm4n.nixpkgs-fmt init at 0.0.1
-Date: Wed, 12 Aug 2020 01:19:38 +0000
-Message-ID: <95227@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] linux_zen: 5.9.6 -> 5.9.10
+Date: Wed, 12 Aug 2020 01:19:39 +0000
+Message-ID: <95227.patch.e2a723160869@nixpkgs.nixlore.dev>
+In-Reply-To: <95227@nixpkgs.nixlore.dev>
+References: <95227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/e2a723160869534540f75c0c262354a7ef38980a
 X-GitHub-Login: zeratax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-add vscode extensions
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95227
-base-commit: 9ed66d049c10c87fd6b73189fa811a65e47a3042
+ pkgs/os-specific/linux/kernel/linux-zen.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-zen.nix b/pkgs/os-specific/linux/kernel/linux-zen.nix
+index cfeaa6d1ec73..40d19d7237c1 100644
+--- a/pkgs/os-specific/linux/kernel/linux-zen.nix
++++ b/pkgs/os-specific/linux/kernel/linux-zen.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchFromGitHub, buildLinux, ... } @ args:
+ 
+ let
+-  version = "5.9.6";
++  version = "5.9.10";
+ in
+ 
+ buildLinux (args // {
+@@ -13,7 +13,7 @@ buildLinux (args // {
+     owner = "zen-kernel";
+     repo = "zen-kernel";
+     rev = "v${version}-zen1";
+-    sha256 = "0v8nc2zy75ij4hn8js23998spadbiid8qc9cib5d0apmzkhilqwq";
++    sha256 = "0836mclwr3r4hm4pn8hp21sk14avrfwiv2s8lqx3cjasgdbyi826";
+   };
+ 
+   extraMeta = {
