@@ -1,32 +1,44 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] nodejs-15_x: 15.2.1 -> 15.3.0
-Date: Wed, 12 Aug 2020 01:19:42 +0000
-Message-ID: <95227.patch.fb3969f33a7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] bottom: 0.4.7 -> 0.5.1
+Date: Wed, 12 Aug 2020 01:19:43 +0000
+Message-ID: <95227.patch.c09f2f80b1ab@nixpkgs.nixlore.dev>
 In-Reply-To: <95227@nixpkgs.nixlore.dev>
 References: <95227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/fb3969f33a7d03744b2dabd41690077f5c00ee3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/c09f2f80b1ab987dbc00e25d8c59fee0ad7fd067
 X-GitHub-Login: zeratax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nodejs/node/releases/tag/v15.3.0
 ---
- pkgs/development/web/nodejs/v15.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/system/bottom/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/v15.nix b/pkgs/development/web/nodejs/v15.nix
-index 45e7b372e666..f5cd88c3d39b 100644
---- a/pkgs/development/web/nodejs/v15.nix
-+++ b/pkgs/development/web/nodejs/v15.nix
-@@ -8,6 +8,6 @@ let
- in
-   buildNodejs {
-     inherit enableNpm;
--    version = "15.2.1";
--    sha256 = "0gp8z68h888x2ql64aiicgs7k065lg755cbjlnkbzdih5bh32qjn";
-+    version = "15.3.0";
-+    sha256 = "0h625hhswwv5rpijacxiak28fy5br8kpxrihfcjdqwm3dvyvkc1v";
-   }
+diff --git a/pkgs/tools/system/bottom/default.nix b/pkgs/tools/system/bottom/default.nix
+index 498ab1136fa4..ac03bd4119fd 100644
+--- a/pkgs/tools/system/bottom/default.nix
++++ b/pkgs/tools/system/bottom/default.nix
+@@ -2,18 +2,18 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "bottom";
+-  version = "0.4.7";
++  version = "0.5.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ClementTsang";
+     repo = pname;
+     rev = version;
+-    sha256 = "rDcJ5XF7L13MKZ8/J4sYD+UqC+HkZvxRtDkY9IVLH50=";
++    sha256 = "0bw83l3s7yraxiwbwcm0nfqqhv2dkd208qz7nm89whzdjzf340gj";
+   };
+ 
+   buildInputs = stdenv.lib.optional stdenv.hostPlatform.isDarwin darwin.apple_sdk.frameworks.IOKit;
+ 
+-  cargoSha256 = "XeX6QM0a628mcaptNZkKAvDnGfW5tx+aWNBpMyjz44M=";
++  cargoSha256 = "11ywms0vgrm4ildsgl99agjimk5f3l56hlr5aa70kagxam4k6vmn";
+ 
+   doCheck = false;
+ 
