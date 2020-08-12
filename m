@@ -1,47 +1,38 @@
-From: "Andrey Kuznetsov" <fear@loathing.in>
+From: "Benjamin Hipple" <bhipple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] telepresence: 1.105 -> 1.108
-Date: Wed, 12 Aug 2020 01:21:14 +0000
-Message-ID: <95227.patch.38e0758f734f@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] pythonPackages.plaid-python: 6.0.0 -> 7.1.0
+Date: Wed, 12 Aug 2020 01:21:15 +0000
+Message-ID: <95227.patch.8fbbd0b83555@nixpkgs.nixlore.dev>
 In-Reply-To: <95227@nixpkgs.nixlore.dev>
 References: <95227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/38e0758f734f8677245082bd9cd9871a1ad0f429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/8fbbd0b8355553d17269d84fff74dbbe55725431
 X-GitHub-Login: zeratax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+There's been a new major version update of the server API, so the 6.X line no longer works.
 ---
- pkgs/tools/networking/telepresence/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/plaid-python/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/telepresence/default.nix b/pkgs/tools/networking/telepresence/default.nix
-index 285a3764e038..a077ddb3de46 100644
---- a/pkgs/tools/networking/telepresence/default.nix
-+++ b/pkgs/tools/networking/telepresence/default.nix
-@@ -3,7 +3,7 @@
- , iptables, bash }:
+diff --git a/pkgs/development/python-modules/plaid-python/default.nix b/pkgs/development/python-modules/plaid-python/default.nix
+index 96e733560472..6d9756d11fba 100644
+--- a/pkgs/development/python-modules/plaid-python/default.nix
++++ b/pkgs/development/python-modules/plaid-python/default.nix
+@@ -1,12 +1,12 @@
+ { lib, buildPythonPackage, fetchPypi, requests, pytest }:
  
- let
--  sshuttle-telepresence = 
-+  sshuttle-telepresence =
-     let
-       sshuttleTelepresenceRev = "32226ff14d98d58ccad2a699e10cdfa5d86d6269";
-     in
-@@ -22,13 +22,13 @@ let
-       });
- in pythonPackages.buildPythonPackage rec {
-   pname = "telepresence";
--  version = "0.105";
-+  version = "0.108";
+ buildPythonPackage rec {
+-  version = "6.0.0";
++  version = "7.1.0";
+   pname = "plaid-python";
  
-   src = fetchFromGitHub {
-     owner = "telepresenceio";
-     repo = "telepresence";
-     rev = version;
--    sha256 = "0fccbd54ryd9rcbhfh5lx8qcc3kx3k9jads918rwnzwllqzjf7sg";
-+    sha256 = "6V0sM0Z+2xNDgL0wIzJOdaUp2Ol4ejNTk9K/pllVa7g=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0a0ay39k50hbxxaxz09m2azz5c08yqki2gincziv6g381yrlj68s";
++    sha256 = "04mm1iqpmd6qwxmkm85k263avd42xvsmjsa24r8ggfjcw0w4lq6j";
    };
  
-   buildInputs = [ makeWrapper ];
+   checkInputs = [ pytest ];
