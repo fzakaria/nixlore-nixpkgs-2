@@ -1,60 +1,32 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] musl: 1.1.24 -> 1.2.0
-Date: Wed, 12 Aug 2020 02:54:47 +0000
-Message-ID: <95234.patch.9788c5e7efbb@nixpkgs.nixlore.dev>
-In-Reply-To: <95234@nixpkgs.nixlore.dev>
-References: <95234@nixpkgs.nixlore.dev>
+Subject: Re: cmake find_package cannot find files with multi-output derivations
+Date: Wed, 12 Aug 2020 02:57:31 +0000
+Message-ID: <95232.c672528716@nixpkgs.nixlore.dev>
+In-Reply-To: <95232@nixpkgs.nixlore.dev>
+References: <95232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95234/commits/9788c5e7efbbc582328fc8063207d2a38d80899a
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95232#issuecomment-672528716
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The libdrm `musl-ioctl.patch` is no longer necessary, see:
-https://github.com/openembedded/openembedded-core/commit/015e631cd18d982df03d4c829c0f8229a2face38
----
- pkgs/development/libraries/libdrm/default.nix | 10 +---------
- pkgs/os-specific/linux/musl/default.nix       |  4 ++--
- 2 files changed, 3 insertions(+), 11 deletions(-)
+Looks like in my test case (on eac5ef8aa9c0ddd948b20e83d9d7b37cd0132a81), the `_IMPORT_PREFIX` is actually set to:
 
-diff --git a/pkgs/development/libraries/libdrm/default.nix b/pkgs/development/libraries/libdrm/default.nix
-index 4296e56c7432..328c85830fbf 100644
---- a/pkgs/development/libraries/libdrm/default.nix
-+++ b/pkgs/development/libraries/libdrm/default.nix
-@@ -17,15 +17,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [ libpthreadstubs libpciaccess ]
-     ++ lib.optional withValgrind valgrind-light;
- 
--  patches = [ ./cross-build-nm-path.patch ] ++
--    lib.optionals stdenv.hostPlatform.isMusl [
--      # Fix tests not building on musl because they use the glibc-specific
--      # (non-POSIX) `ioctl()` type signature. See #66441.
--      (fetchpatch {
--        url = "https://raw.githubusercontent.com/openembedded/openembedded-core/30a2af80f5f8c8ddf0f619e4f50451b02baa22dd/meta/recipes-graphics/drm/libdrm/musl-ioctl.patch";
--        sha256 = "0rdmh4k5kb80hhk1sdhlil30yf0s8d8w0fnq0hzyvw3ir1mki3by";
--      })
--    ];
-+  patches = [ ./cross-build-nm-path.patch ];
- 
-   postPatch = ''
-     for a in */*-symbol-check ; do
-diff --git a/pkgs/os-specific/linux/musl/default.nix b/pkgs/os-specific/linux/musl/default.nix
-index 422ad5c1cb50..67d08454a844 100644
---- a/pkgs/os-specific/linux/musl/default.nix
-+++ b/pkgs/os-specific/linux/musl/default.nix
-@@ -35,11 +35,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "musl";
--  version = "1.1.24";
-+  version = "1.2.0";
- 
-   src = fetchurl {
-     url    = "https://www.musl-libc.org/releases/${pname}-${version}.tar.gz";
--    sha256 = "18r2a00k82hz0mqdvgm7crzc7305l36109c0j9yjmkxj2alcjw0k";
-+    sha256 = "1s6lix02k1ijm4nmhzpmwzk5w6xfkhn70nvvk8zjs51r24cpppn6";
-   };
- 
-   enableParallelBuilding = true;
+```cmake
+# Compute the installation prefix relative to this file.
+get_filename_component(_IMPORT_PREFIX "${CMAKE_CURRENT_LIST_FILE}" PATH)
+get_filename_component(_IMPORT_PREFIX "${_IMPORT_PREFIX}" PATH)
+get_filename_component(_IMPORT_PREFIX "${_IMPORT_PREFIX}" PATH)
+get_filename_component(_IMPORT_PREFIX "${_IMPORT_PREFIX}" PATH)
+if(_IMPORT_PREFIX STREQUAL "/")
+  set(_IMPORT_PREFIX "")
+endif()
+```
+
+whereas I got the configs from OP containing absolute paths from master (390d38400aa7a425abef6e20c6773e2717b2fda1).
+
+~~I do not see why it would differ between the two as they are almost the same (no change to CMake as far as I can see).~~
+
+Edit: `exiv2` itself was modified in f1a58aba151e59c4a5c438c501663944d608011f.
