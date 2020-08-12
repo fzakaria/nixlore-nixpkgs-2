@@ -1,31 +1,31 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] enable checks in some buildGoModule packages
-Date: Wed, 12 Aug 2020 11:57:48 +0000
-Message-ID: <95251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] archiver: enable checks
+Date: Wed, 12 Aug 2020 11:57:49 +0000
+Message-ID: <95251.patch.f7aa4d362722@nixpkgs.nixlore.dev>
+In-Reply-To: <95251@nixpkgs.nixlore.dev>
+References: <95251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95251/commits/f7aa4d362722c2ae0c2dd5e4ff9efbfb08a8c785
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95251
-base-commit: 6e9a525a1543b81ca7291013300decca1c9b3e7e
+ pkgs/applications/misc/archiver/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/archiver/default.nix b/pkgs/applications/misc/archiver/default.nix
+index fed1dc48470e..177df234d823 100644
+--- a/pkgs/applications/misc/archiver/default.nix
++++ b/pkgs/applications/misc/archiver/default.nix
+@@ -18,8 +18,6 @@ buildGoModule rec {
+ 
+   buildFlagsArray = [ "-ldflags=-s -w -X main.version=${version} -X main.commit=${src.rev} -X main.date=unknown" ];
+ 
+-  doCheck = false;
+-
+   meta = with lib; {
+     description = "Easily create & extract archives, and compress & decompress files of various formats";
+     homepage = "https://github.com/mholt/archiver";
