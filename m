@@ -1,66 +1,39 @@
-From: "David Wood" <david@davidtw.co>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] franz: 5.5.0 -> 5.6.1
-Date: Wed, 12 Aug 2020 01:20:02 +0000
-Message-ID: <95227.patch.21eb26e85a1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] python3Packages.pyHS100: 0.3.5.1 -> 0.3.5.2
+Date: Wed, 12 Aug 2020 01:20:03 +0000
+Message-ID: <95227.patch.ea080d827845@nixpkgs.nixlore.dev>
 In-Reply-To: <95227@nixpkgs.nixlore.dev>
 References: <95227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/21eb26e85a1e0feb789506a058096a421bf06c29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/ea080d8278459d4660521c3c161b258d894ecab8
 X-GitHub-Login: zeratax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/instant-messengers/franz/default.nix          | 4 ++--
- .../networking/instant-messengers/franz/generic.nix          | 5 +++--
- 2 files changed, 5 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/pyhs100/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/franz/default.nix b/pkgs/applications/networking/instant-messengers/franz/default.nix
-index 52bc60b5affd..646a790fed25 100644
---- a/pkgs/applications/networking/instant-messengers/franz/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/franz/default.nix
-@@ -3,10 +3,10 @@
- mkFranzDerivation rec {
-   pname = "franz";
-   name = "Franz";
--  version = "5.5.0";
-+  version = "5.6.1";
-   src = fetchurl {
-     url = "https://github.com/meetfranz/franz/releases/download/v${version}/franz_${version}_amd64.deb";
--    sha256 = "0kgfjai0pz0gpbxsmn3hbha7zr2kax0s1j3ygcsy4kzghla990wm";
-+    sha256 = "1gn0n1hr6z2gsdnpxysyq6sm8y7cjr9jafhsam8ffw0bq74kph7p";
+diff --git a/pkgs/development/python-modules/pyhs100/default.nix b/pkgs/development/python-modules/pyhs100/default.nix
+index 2e6d7164b8bf..429f3a8ebb9f 100644
+--- a/pkgs/development/python-modules/pyhs100/default.nix
++++ b/pkgs/development/python-modules/pyhs100/default.nix
+@@ -4,14 +4,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyHS100";
+-  version = "0.3.5.1";
++  version = "0.3.5.2";
+   disabled = pythonOlder "3.5";
+ 
+   src = fetchFromGitHub {
+     owner = "GadgetReactor";
+     repo = pname;
+     rev = version;
+-    sha256 = "1vddr9sjn6337i1vx0mm7pb3qibvl2gx6nx18vm4fajgv9vcjxny";
++    sha256 = "0z98hzvkp6jmllyd4x4y0f5n6nnxrizw6g5l2clxdn93mifjavp0";
    };
-   meta = with stdenv.lib; {
-     description = "A free messaging app that combines chat & messaging services into one application";
-diff --git a/pkgs/applications/networking/instant-messengers/franz/generic.nix b/pkgs/applications/networking/instant-messengers/franz/generic.nix
-index 3f05e3d7a5d3..96865374bed1 100644
---- a/pkgs/applications/networking/instant-messengers/franz/generic.nix
-+++ b/pkgs/applications/networking/instant-messengers/franz/generic.nix
-@@ -28,7 +28,7 @@
- # Helper function for building a derivation for Franz and forks.
  
- { pname, name, version, src, meta }:
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   inherit pname version src meta;
- 
-   # Don't remove runtime deps.
-@@ -65,7 +65,7 @@ stdenv.mkDerivation {
-     expat
-     stdenv.cc.cc
-   ];
--  runtimeDependencies = [ (lib.getLib udev) libnotify ];
-+  runtimeDependencies = [ stdenv.cc.cc.lib (lib.getLib udev) libnotify ];
- 
-   unpackPhase = "dpkg-deb -x $src .";
- 
-@@ -84,6 +84,7 @@ stdenv.mkDerivation {
- 
-   postFixup = ''
-     wrapProgram $out/opt/${name}/${pname} \
-+      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeDependencies}" \
-       --prefix PATH : ${xdg_utils}/bin \
-       "''${gappsWrapperArgs[@]}"
-   '';
+   propagatedBuildInputs = [
