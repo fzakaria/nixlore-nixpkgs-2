@@ -1,38 +1,93 @@
-From: "MetaDark" <kira.bruneau@gmail.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] debugpy: 1.0.0b12 -> 1.0.0rc2
-Date: Wed, 12 Aug 2020 04:37:39 +0000
-Message-ID: <95237.patch.f38a8bf446b3@nixpkgs.nixlore.dev>
-In-Reply-To: <95237@nixpkgs.nixlore.dev>
-References: <95237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: 26.3 -> 27.1
+Date: Wed, 12 Aug 2020 04:48:42 +0000
+Message-ID: <95169.c672570744@nixpkgs.nixlore.dev>
+In-Reply-To: <95169@nixpkgs.nixlore.dev>
+References: <95169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95237/commits/f38a8bf446b364273e595741ed2a5ad93facf991
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95169#issuecomment-672570744
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/debugpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 95169` [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/debugpy/default.nix b/pkgs/development/python-modules/debugpy/default.nix
-index 2d11dee64a8b..0735845845a5 100644
---- a/pkgs/development/python-modules/debugpy/default.nix
-+++ b/pkgs/development/python-modules/debugpy/default.nix
-@@ -7,13 +7,13 @@
- 
- buildPythonPackage rec {
-   pname = "debugpy";
--  version = "1.0.0b12";
-+  version = "1.0.0rc2";
- 
-   src = fetchFromGitHub {
-     owner = "Microsoft";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0sz33aq5qldl7kh4qjf5w3d08l9s77ipcj4i9wfklj8f6vf9w1wh";
-+    sha256 = "17bmgji0dh3yrg0cw5zqnkkdw7mpxhqkiwx2zx78j362ki14n3xg";
-   };
- 
-   patches = [
+  18 packages failed to build:
+- aerc
+
+- afew
+
+- agdaPackages.iowa-stdlib
+
+- alot (python38Packages.alot)
+
+- astroid
+
+- cedille
+
+- haskellPackages.notmuch
+
+- idutils
+
+- lieer
+
+- meli
+
+- muchsync
+
+- neomutt
+
+- notmuch
+
+- notmuch-addrlookup
+
+- python27Packages.notmuch
+
+- python37Packages.alot
+
+- python37Packages.notmuch
+
+- python38Packages.notmuch
+
+  20 packages built:
+- agda (agdaPackages.agda)
+
+- agdaPackages.agda-prelude
+
+- agdaPackages.cubical
+
+- agdaPackages.standard-library
+
+- auctex
+
+- cask
+
+- cflow
+
+- cscope
+
+- emacs (emacs26)
+
+- emacs-nox (emacs26-nox)
+
+- framac
+
+- gcl
+
+- gcl_2_6_13_pre
+
+- mozart2
+
+- mu
+
+- pydb
+
+- recutils
+
+- rtags
+
+- supercollider_scel
+
+- why3
