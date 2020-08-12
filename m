@@ -1,48 +1,145 @@
-From: "Henri Menke" <henri@henrimenke.de>
+From: "Raghav Sood" <r@raghavsood.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] gitAndTools.pass-git-helper: 0.4 -> 1.1.0
-Date: Wed, 12 Aug 2020 01:20:54 +0000
-Message-ID: <95227.patch.7a2dfb6de9b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] photoflow: 2018-08-28 -> 2020-08-28
+Date: Wed, 12 Aug 2020 01:20:55 +0000
+Message-ID: <95227.patch.f14148675d48@nixpkgs.nixlore.dev>
 In-Reply-To: <95227@nixpkgs.nixlore.dev>
 References: <95227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/7a2dfb6de9b21d8039a7133c75f2778c0bcaaa57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/f14148675d4816981ffad46cba3a265f9802ddd3
 X-GitHub-Login: zeratax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../git-and-tools/pass-git-helper/default.nix        | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ .../graphics/photoflow/CMakeLists.patch       | 13 ++++
+ .../graphics/photoflow/default.nix            | 70 ++++++++++++++-----
+ 2 files changed, 65 insertions(+), 18 deletions(-)
+ create mode 100644 pkgs/applications/graphics/photoflow/CMakeLists.patch
 
-diff --git a/pkgs/applications/version-management/git-and-tools/pass-git-helper/default.nix b/pkgs/applications/version-management/git-and-tools/pass-git-helper/default.nix
-index 5c4ece7c9e51..5914378f5b35 100644
---- a/pkgs/applications/version-management/git-and-tools/pass-git-helper/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/pass-git-helper/default.nix
-@@ -1,17 +1,21 @@
--{ stdenv, buildPythonApplication, fetchFromGitHub, pyxdg }:
-+{ stdenv, buildPythonApplication, fetchFromGitHub, pyxdg, pytest }:
+diff --git a/pkgs/applications/graphics/photoflow/CMakeLists.patch b/pkgs/applications/graphics/photoflow/CMakeLists.patch
+new file mode 100644
+index 000000000000..7d3d62b41b42
+--- /dev/null
++++ b/pkgs/applications/graphics/photoflow/CMakeLists.patch
+@@ -0,0 +1,13 @@
++diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
++index 9b48beea..078ba20d 100644
++--- a/src/CMakeLists.txt
+++++ b/src/CMakeLists.txt
++@@ -603,7 +603,7 @@ ENDIF(APPLE)
++ #
++ # photoflow executable
++ #
++-add_executable(photoflow main.cc ${RESOURCE_OBJECT})
+++add_executable(photoflow main.cc version.cc ${RESOURCE_OBJECT})
++ IF(APPLE)
++   set_target_properties(photoflow PROPERTIES LINK_FLAGS " -framework ApplicationServices ")
++ ENDIF(APPLE)
+diff --git a/pkgs/applications/graphics/photoflow/default.nix b/pkgs/applications/graphics/photoflow/default.nix
+index 9fec8b99c1bd..cb8ef65b2e9e 100644
+--- a/pkgs/applications/graphics/photoflow/default.nix
++++ b/pkgs/applications/graphics/photoflow/default.nix
+@@ -1,42 +1,75 @@
+-{ stdenv, fetchFromGitHub, gettext, glib, libxml2, pkgconfig, swig, automake, gobject-introspection, cmake, ninja, libtiff, libjpeg, fftw, exiv2, lensfun, gtkmm2, libraw, lcms2, libexif, vips, expat, pcre, pugixml }:
++{ automake
++, cmake
++, exiv2
++, expat
++, fetchFromGitHub
++, fftw
++, fftwFloat
++, gettext
++, glib
++, gobject-introspection
++, gtkmm2
++, lcms2
++, lensfun
++, libexif
++, libiptcdata
++, libjpeg
++, libraw
++, libtiff
++, libxml2
++, ninja
++, openexr
++, pcre
++, pkgconfig
++, pugixml
++, stdenv
++, swig
++, vips
++}:
  
- buildPythonApplication rec {
-   pname   = "pass-git-helper";
--  version = "0.4";
-+  version = "1.1.0";
+-stdenv.mkDerivation {
+-  name = "photoflow-unstable-2018-08-28";
++stdenv.mkDerivation rec {
++  pname = "photoflow";
++  version = "2020-08-28";
  
    src = fetchFromGitHub {
-     owner  = "languitar";
-     repo   = "pass-git-helper";
--    rev    = version;
--    sha256 = "1zccbmq5l6asl9qm1f90vg9467y3spmv3ayrw07qizrj43yfd9ap";
-+    rev    = "v${version}";
-+    sha256 = "18nvwlp0w4aqj268wly60rnjzqw2d8jl0hbs6bkwp3hpzzz5g6yd";
+     owner = "aferrero2707";
+-    repo = "PhotoFlow";
+-    rev = "df03f2538ddd232e693c307db4ab63eb5bdfea38";
+-    sha256 = "08ybhv08h24y4li8wb4m89xgrz1szlwpksf6vjharp8cznn4y4x9";
++    repo = pname;
++    rev = "8472024fb91175791e0eb23c434c5b58ecd250eb";
++    sha256 = "1bq4733hbh15nwpixpyhqfn3bwkg38amdj2xc0my0pii8l9ln793";
    };
  
-   propagatedBuildInputs = [ pyxdg ];
-+  checkInputs = [ pytest ];
-+  preCheck = ''
-+    export HOME=$(mktemp -d)
-+  '';
++  patches = [ ./CMakeLists.patch ];
++
+   nativeBuildInputs = [
++    automake
++    cmake
+     gettext
+     glib
++    gobject-introspection
+     libxml2
++    ninja
+     pkgconfig
+     swig
+-    automake
+-    gobject-introspection
+-    cmake
+-    ninja
+   ];
  
-   meta = with stdenv.lib; {
-     homepage = "https://github.com/languitar/pass-git-helper";
+   buildInputs = [
+-    libtiff
+-    libjpeg
+-    fftw
+     exiv2
+-    lensfun
++    expat
++    fftw
++    fftwFloat
+     gtkmm2  # Could be build with gtk3 but proper UI theme is missing and therefore not very usable with gtk3
+             # See: https://discuss.pixls.us/t/help-needed-for-gtk3-theme/5803
+-    libraw
+     lcms2
++    lensfun
+     libexif
+-    vips
+-    expat
++    libiptcdata
++    libjpeg
++    libraw
++    libtiff
++    openexr
+     pcre
+     pugixml
++    vips
+   ];
+ 
+   cmakeFlags = [
+@@ -51,6 +84,7 @@ stdenv.mkDerivation {
+     license = licenses.gpl3Plus;
+     maintainers = [ maintainers.MtP ];
+     platforms = platforms.linux;
+-    broken = true;
++    # sse3 is not supported on aarch64
++    badPlatforms = [ "aarch64-linux" ];
+   };
+ }
