@@ -1,36 +1,49 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] python3Packages.boto3: 1.15.18 -> 1.16.25
-Date: Wed, 12 Aug 2020 01:20:50 +0000
-Message-ID: <95227.patch.81c3208bddc7@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] awscli: 1.18.150 -> 1.18.185
+Date: Wed, 12 Aug 2020 01:20:51 +0000
+Message-ID: <95227.patch.75a267a74173@nixpkgs.nixlore.dev>
 In-Reply-To: <95227@nixpkgs.nixlore.dev>
 References: <95227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/81c3208bddc7526167ba5cb212206e6004953484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/75a267a7417330455da48c8327499ef8c194d442
 X-GitHub-Login: zeratax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/boto3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/admin/awscli/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/boto3/default.nix b/pkgs/development/python-modules/boto3/default.nix
-index 713b50c68291..889d829bee99 100644
---- a/pkgs/development/python-modules/boto3/default.nix
-+++ b/pkgs/development/python-modules/boto3/default.nix
-@@ -13,11 +13,11 @@
+diff --git a/pkgs/tools/admin/awscli/default.nix b/pkgs/tools/admin/awscli/default.nix
+index 7c78587a05e5..bb7575118da6 100644
+--- a/pkgs/tools/admin/awscli/default.nix
++++ b/pkgs/tools/admin/awscli/default.nix
+@@ -14,16 +14,24 @@ let
+           sha256 = "25df4e10c263fb88b5ace923dd84bf9aa7f5019687b5e55382ffcdb8bede9db5";
+         };
+       });
++      # TODO: https://github.com/aws/aws-cli/pull/5712
++      colorama = super.colorama.overridePythonAttrs (oldAttrs: rec {
++        version = "0.4.3";
++        src = oldAttrs.src.override {
++          inherit version;
++          sha256 = "189n8hpijy14jfan4ha9f5n06mnl33cxz7ay92wjqgkr639s0vg9";
++        };
++      });
+     };
+   };
  
- buildPythonPackage rec {
-   pname =  "boto3";
--  version = "1.15.18"; # N.B: if you change this, change botocore too
-+  version = "1.16.25"; # N.B: if you change this, change botocore too
+ in with py.pkgs; buildPythonApplication rec {
+   pname = "awscli";
+-  version = "1.18.150"; # N.B: if you change this, change botocore to a matching version too
++  version = "1.18.185"; # N.B: if you change this, change botocore to a matching version too
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "f56148e2c6b9a2d704218da42f07d72f00270bfddb13bc1bdea20d3327daa51e";
-+    sha256 = "05qxcfis4rnkjxh8wyks3gcpg14cshpd2rrhb1adxd0hpq5aprhk";
+-    sha256 = "0jrxzr4dx2s6ychmrz19yz8i4kqcwj7f8ly82ydwvrr0ff62374g";
++    sha256 = "0yf8dmjgiib5s4dimc1896zxrrj0sl5kzrp7x8spm6xkcvwb02l1";
    };
  
-   propagatedBuildInputs = [ botocore jmespath s3transfer ] ++ lib.optionals (!isPy3k) [ futures ];
+   postPatch = ''
