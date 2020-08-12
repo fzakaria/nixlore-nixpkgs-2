@@ -1,40 +1,36 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/3]_coqPackages.QuickChick:_1.3.1_=E2=86=92_1.3.2,_1.4.?= =?utf-8?q?0?=
-Date: Wed, 12 Aug 2020 05:05:50 +0000
-Message-ID: <95238.patch.ecb0058bff47@nixpkgs.nixlore.dev>
-In-Reply-To: <95238@nixpkgs.nixlore.dev>
-References: <95238@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] notmuch: 0.30 -> 0.30.1c80020
+Date: Wed, 12 Aug 2020 05:16:18 +0000
+Message-ID: <95239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95238/commits/ecb0058bff470622c22e2a514460103b494230d9
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95239
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/coq-modules/QuickChick/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/coq-modules/QuickChick/default.nix b/pkgs/development/coq-modules/QuickChick/default.nix
-index 96ab512db619..a167b7988dcd 100644
---- a/pkgs/development/coq-modules/QuickChick/default.nix
-+++ b/pkgs/development/coq-modules/QuickChick/default.nix
-@@ -33,9 +33,15 @@ let params =
-     };
- 
-     "8.11" = rec {
--      version = "1.3.1";
-+      version = "1.3.2";
-       rev = "v${version}";
--      sha256 = "0cajan9w52faqrg42r9rxai4wzsggs86qar88w7lcb928jvcakml";
-+      sha256 = "0lciwaqv288dh2f13xk2x0lrn6zyrkqy6g4yy927wwzag2gklfrs";
-+    };
-+
-+    "8.12" = rec {
-+      version = "1.4.0";
-+      rev = "v${version}";
-+      sha256 = "068p48pm5yxjc3yv8qwzp25bp9kddvxj81l31mjkyx3sdrsw3kyc";
-     };
-   };
-   param = params.${coq.coq-version};
+This update is required because [recent update of Emacs (to 27.1)](https://github.com/NixOS/nixpkgs/pull/95169) broke
+notmuch build.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+/cc @adisbladis
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95239
+base-commit: 800d9e77fe80c98b93e60a33e803f10d477f0664
