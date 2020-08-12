@@ -1,27 +1,27 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: Implement a packages option for tmpfiles
-Date: Wed, 12 Aug 2020 15:10:41 +0000
-Message-ID: <93073.rc469332892@nixpkgs.nixlore.dev>
-In-Reply-To: <93073.rc468475818@nixpkgs.nixlore.dev>
-References: <93073@nixpkgs.nixlore.dev> <93073.rc468475818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Ocaml spacetime support
+Date: Wed, 12 Aug 2020 19:02:19 +0000
+Message-ID: <93347.rc469476620@nixpkgs.nixlore.dev>
+In-Reply-To: <93347.rc469283802@nixpkgs.nixlore.dev>
+References: <93347@nixpkgs.nixlore.dev> <93347.rc469283802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93073#discussion_r469332892
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93347#discussion_r469476620
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-> @@ -992,24 +1011,18 @@ in
+> diff --git a/pkgs/development/compilers/ocaml/generic.nix b/pkgs/development/compilers/ocaml/generic.nix
+> @@ -10,15 +10,17 @@ let
 > [...]
-> -      "tmpfiles.d/static-nodes-permissions.conf".source = "${systemd}/example/tmpfiles.d/static-nodes-permissions.conf";
-> -      "tmpfiles.d/systemd.conf".source = "${systemd}/example/tmpfiles.d/systemd.conf";
-> -      "tmpfiles.d/systemd-nologin.conf".source = "${systemd}/example/tmpfiles.d/systemd-nologin.conf";
-> -      "tmpfiles.d/systemd-nspawn.conf".source = "${systemd}/example/tmpfiles.d/systemd-nspawn.conf";
-> -      "tmpfiles.d/systemd-tmp.conf".source = "${systemd}/example/tmpfiles.d/systemd-tmp.conf";
-> -      "tmpfiles.d/tmp.conf".source = "${systemd}/example/tmpfiles.d/tmp.conf";
-> -      "tmpfiles.d/var.conf".source = "${systemd}/example/tmpfiles.d/var.conf";
-> -      "tmpfiles.d/x11.conf".source = "${systemd}/example/tmpfiles.d/x11.conf";
+>  , flambdaSupport ? false
+> +, spaceTimeSupport ? false
+>  }:
+>  
+>  assert useX11 -> !stdenv.isAarch32 && !stdenv.isMips;
+>  assert aflSupport -> stdenv.lib.versionAtLeast version "4.05";
+>  assert flambdaSupport -> stdenv.lib.versionAtLeast version "4.03";
+> +assert spaceTimeSupport -> stdenv.lib.versionAtLeast version "4.04";
 
-I suppose that using solely `systemd.tmpfiles.packages` for managing `/etc/tmpfiles.d` is good for uniformity, but it looses the well thought out infrastructure for customizing `/etc` via `environment.etc` settings. I think that `systemd.tmpfiles.packages` should be empty by default to allow the user an easy choice between using unmodified upstream tmpfiles.d and custom alternatives.
+fixed
