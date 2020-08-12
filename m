@@ -1,62 +1,48 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] ocaml: minor refactoring
-Date: Wed, 12 Aug 2020 01:19:45 +0000
-Message-ID: <95227.patch.29cc93c41c0a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_008/100]_ocaml-ng.ocamlPackages=5F4=5F12.ocaml:_init_at_?= =?utf-8?q?4.12.0-=CE=B11?=
+Date: Wed, 12 Aug 2020 01:19:46 +0000
+Message-ID: <95227.patch.574ce67749e8@nixpkgs.nixlore.dev>
 In-Reply-To: <95227@nixpkgs.nixlore.dev>
 References: <95227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/29cc93c41c0aaa1e2142449f3bea73f791672fd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/574ce67749e835fb18b88b0a3118f40ef71bd10b
 X-GitHub-Login: zeratax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/ocaml/generic.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ pkgs/development/compilers/ocaml/4.12.nix | 9 +++++++++
+ pkgs/top-level/ocaml-packages.nix         | 2 ++
+ 2 files changed, 11 insertions(+)
+ create mode 100644 pkgs/development/compilers/ocaml/4.12.nix
 
-diff --git a/pkgs/development/compilers/ocaml/generic.nix b/pkgs/development/compilers/ocaml/generic.nix
-index 1558756e16b1..79aab1ffe831 100644
---- a/pkgs/development/compilers/ocaml/generic.nix
-+++ b/pkgs/development/compilers/ocaml/generic.nix
-@@ -1,12 +1,8 @@
- { minor_version, major_version, patch_version
--, url ? null
--, sha256, ...}@args:
-+, ...}@args:
- let
-   versionNoPatch = "${toString major_version}.${toString minor_version}";
-   version = "${versionNoPatch}.${toString patch_version}";
--  real_url = if url == null then
--    "http://caml.inria.fr/pub/distrib/ocaml-${versionNoPatch}/ocaml-${version}.tar.xz"
--  else url;
-   safeX11 = stdenv: !(stdenv.isAarch32 || stdenv.isMips);
- in
+diff --git a/pkgs/development/compilers/ocaml/4.12.nix b/pkgs/development/compilers/ocaml/4.12.nix
+new file mode 100644
+index 000000000000..9fa5d62423cc
+--- /dev/null
++++ b/pkgs/development/compilers/ocaml/4.12.nix
+@@ -0,0 +1,9 @@
++import ./generic.nix {
++  major_version = "4";
++  minor_version = "12";
++  patch_version = "0-alpha1";
++  src = fetchTarball {
++    url = "http://caml.inria.fr/pub/distrib/ocaml-4.12/ocaml-4.12.0~alpha1.tar.xz";
++    sha256 = "1p9nnj7l43b697b6bm767znbf1h0s2lyc1qb8izr1vfpsmnm11ws";
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 235ffb67c9b0..64a23c21fc30 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1257,6 +1257,8 @@ in let inherit (pkgs) callPackage; in rec
  
-@@ -22,6 +18,13 @@ assert aflSupport -> stdenv.lib.versionAtLeast version "4.05";
- assert flambdaSupport -> stdenv.lib.versionAtLeast version "4.03";
- assert spaceTimeSupport -> stdenv.lib.versionAtLeast version "4.04";
+   ocamlPackages_4_11 = mkOcamlPackages (callPackage ../development/compilers/ocaml/4.11.nix { });
  
-+let
-+  src = args.src or (fetchurl {
-+    url = args.url or "http://caml.inria.fr/pub/distrib/ocaml-${versionNoPatch}/ocaml-${version}.tar.xz";
-+    inherit (args) sha256;
-+  });
-+in
++  ocamlPackages_4_12 = mkOcamlPackages (callPackage ../development/compilers/ocaml/4.12.nix { });
 +
- let
-    useNativeCompilers = !stdenv.isMips;
-    inherit (stdenv.lib) optional optionals optionalString;
-@@ -39,10 +42,7 @@ stdenv.mkDerivation (args // {
-   inherit name;
-   inherit version;
+   ocamlPackages_latest = ocamlPackages_4_11;
  
--  src = fetchurl {
--    url = real_url;
--    inherit sha256;
--  };
-+  inherit src;
- 
-   prefixKey = "-prefix ";
-   configureFlags =
+   ocamlPackages = ocamlPackages_4_10;
