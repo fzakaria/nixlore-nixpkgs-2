@@ -1,13 +1,13 @@
-From: "timstott" <timstott@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tilt: 0.11.3 -> 0.17.0, move to buildGoModule
-Date: Wed, 12 Aug 2020 08:18:08 +0000
-Message-ID: <94827.rc469086530@nixpkgs.nixlore.dev>
+Date: Wed, 12 Aug 2020 08:21:43 +0000
+Message-ID: <94827.rc469088606@nixpkgs.nixlore.dev>
 In-Reply-To: <94827.rc468770859@nixpkgs.nixlore.dev>
 References: <94827@nixpkgs.nixlore.dev> <94827.rc468770859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94827#discussion_r469086530
-X-GitHub-Login: timstott
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94827#discussion_r469088606
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  goPackagePath = "github.com/windmilleng/tilt";
 > +  vendorSha256 = "18iiy5fv2jk07k8lfj6h60ldkm8i2zkhz61pf1ynw30jvh1yk93r";
 
-@zowoq, either will work, the difference is where dependencies are sourced from. When `vendorSha256 = null` the vendor folder supplied with the source is used, as opposed to `deletedVendor = true`  where dependencies will be fetched via `go.mod`.
+`deleteVendor` should only be used if the deps are incomplete/broken.
