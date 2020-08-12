@@ -1,21 +1,24 @@
-From: "elliottvillars" <elliottvillars@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] symbolator: init at 1.0.2
-Date: Wed, 12 Aug 2020 16:32:42 +0000
-Message-ID: <95022.rc469390274@nixpkgs.nixlore.dev>
-In-Reply-To: <95022.rc469056085@nixpkgs.nixlore.dev>
-References: <95022@nixpkgs.nixlore.dev> <95022.rc469056085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvirt: add hyperv driver
+Date: Wed, 12 Aug 2020 16:32:48 +0000
+Message-ID: <94599.rc469390341@nixpkgs.nixlore.dev>
+In-Reply-To: <94599.patch.f8b88de23be3@nixpkgs.nixlore.dev>
+References: <94599@nixpkgs.nixlore.dev> <94599.patch.f8b88de23be3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95022#discussion_r469390274
-X-GitHub-Login: elliottvillars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94599#discussion_r469390341
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/symbolator/default.nix b/pkgs/tools/misc/symbolator/default.nix
-> @@ -0,0 +1,30 @@
-> +{ lib, python27Packages }:
-> +
-> +python27Packages.buildPythonApplication rec {
+> diff --git a/pkgs/development/libraries/libvirt/default.nix b/pkgs/development/libraries/libvirt/default.nix
+> @@ -8,6 +8,7 @@
+>  , enableXen ? false, xen ? null
+>  , enableIscsi ? false, openiscsi
+>  , enableCeph ? false, ceph
+> +, enableHyperv ? true, openwsman
 
-Yes, but symbolator requires pango which is available in either PyGTK, which appears to only have Python 2 bindings, or PyGObject which has Python 3 bindings but created runtime exceptions.
+It seems wrong that HyperV is enabled by default when the rest of the drivers are not. Personally, I'd rather have the default be they are all enabled and then if someone needs a smaller size, they would disable them. However, I don't know much about this package.
+
+cc @volth @fpletz
