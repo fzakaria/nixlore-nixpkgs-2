@@ -1,39 +1,61 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] python3Packages.pyHS100: 0.3.5.1 -> 0.3.5.2
-Date: Wed, 12 Aug 2020 01:20:03 +0000
-Message-ID: <95227.patch.ea080d827845@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] wordgrinder: 0.7.2 -> 0.8
+Date: Wed, 12 Aug 2020 01:20:04 +0000
+Message-ID: <95227.patch.a3aa83fcd6fe@nixpkgs.nixlore.dev>
 In-Reply-To: <95227@nixpkgs.nixlore.dev>
 References: <95227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/ea080d8278459d4660521c3c161b258d894ecab8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/a3aa83fcd6fe9bdca1521a8885c010887145dd4a
 X-GitHub-Login: zeratax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/davidgiven/wordgrinder/releases/tag/0.8
 ---
- pkgs/development/python-modules/pyhs100/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/office/wordgrinder/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyhs100/default.nix b/pkgs/development/python-modules/pyhs100/default.nix
-index 2e6d7164b8bf..429f3a8ebb9f 100644
---- a/pkgs/development/python-modules/pyhs100/default.nix
-+++ b/pkgs/development/python-modules/pyhs100/default.nix
-@@ -4,14 +4,14 @@
+diff --git a/pkgs/applications/office/wordgrinder/default.nix b/pkgs/applications/office/wordgrinder/default.nix
+index 6438bed48285..e50e319f319c 100644
+--- a/pkgs/applications/office/wordgrinder/default.nix
++++ b/pkgs/applications/office/wordgrinder/default.nix
+@@ -3,13 +3,13 @@
  
- buildPythonPackage rec {
-   pname = "pyHS100";
--  version = "0.3.5.1";
-+  version = "0.3.5.2";
-   disabled = pythonOlder "3.5";
+ stdenv.mkDerivation rec {
+   pname = "wordgrinder";
+-  version = "0.7.2";
++  version = "0.8";
  
    src = fetchFromGitHub {
-     owner = "GadgetReactor";
-     repo = pname;
+     repo = "wordgrinder";
+     owner = "davidgiven";
      rev = version;
--    sha256 = "1vddr9sjn6337i1vx0mm7pb3qibvl2gx6nx18vm4fajgv9vcjxny";
-+    sha256 = "0z98hzvkp6jmllyd4x4y0f5n6nnxrizw6g5l2clxdn93mifjavp0";
+-    sha256 = "08lnq5wmspfqdjmqm15gizcq0xr7mg4h62qhvwj63v0sd6ks1cal";
++    sha256 = "124d1bnn2aqs6ik8pdazzni6a0583prz9lfdjrbwyb97ipqga9pm";
    };
  
-   propagatedBuildInputs = [
+   makeFlags = [
+@@ -25,6 +25,7 @@ stdenv.mkDerivation rec {
+ 
+   dontUseNinjaBuild = true;
+   dontUseNinjaInstall = true;
++  dontConfigure = true;
+ 
+   nativeBuildInputs = [
+     pkgconfig
+@@ -33,11 +34,12 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs = [
+-    libXft
+     lua52Packages.lua
+     ncurses
+     readline
+     zlib
++  ] ++ stdenv.lib.optionals stdenv.isLinux [
++    libXft
+   ];
+ 
+   # To be able to find <Xft.h>
