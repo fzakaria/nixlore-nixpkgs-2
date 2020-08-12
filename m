@@ -1,36 +1,37 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] python37Packages.genanki: 0.9.0 -> 0.9.1
-Date: Wed, 12 Aug 2020 01:20:38 +0000
-Message-ID: <95227.patch.882892791aa3@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] python37Packages.smart_open: 3.0.0 -> 4.0.0
+Date: Wed, 12 Aug 2020 01:20:39 +0000
+Message-ID: <95227.patch.29f762783fbb@nixpkgs.nixlore.dev>
 In-Reply-To: <95227@nixpkgs.nixlore.dev>
 References: <95227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/882892791aa3847912e7dcc4cfacf7cd93b7e126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/29f762783fbbc0b4e1c0f98fb83fff4b31b0556d
 X-GitHub-Login: zeratax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/genanki/default.nix | 4 ++--
+ pkgs/development/python-modules/smart_open/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/genanki/default.nix b/pkgs/development/python-modules/genanki/default.nix
-index 201f7646e010..43fc1a0f7a87 100644
---- a/pkgs/development/python-modules/genanki/default.nix
-+++ b/pkgs/development/python-modules/genanki/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/development/python-modules/smart_open/default.nix b/pkgs/development/python-modules/smart_open/default.nix
+index d5177dfd2e97..5486fb419525 100644
+--- a/pkgs/development/python-modules/smart_open/default.nix
++++ b/pkgs/development/python-modules/smart_open/default.nix
+@@ -13,12 +13,12 @@
  
  buildPythonPackage rec {
-   pname = "genanki";
--  version = "0.9.0";
-+  version = "0.9.1";
+   pname = "smart_open";
+-  version = "3.0.0";
++  version = "4.0.0";
+   disabled = pythonOlder "3.5";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "e8bd0d117b2ddfc6bfebe86344979134c7acbd9e4c6cd04578df2cd6077785c1";
-+    sha256 = "c944b74a5735e30ce098149788b89192fb3ba162fefb30f62105451a4a5b4c62";
+-    sha256 = "7f4e85b71df5a3618f5447d0b417b7a3576308c839690a24a70338b8993684c3";
++    sha256 = "2ce157700821e285bbacd8d01ec7a4f2582765460e541f55b216cb135db8be24";
    };
  
-   propagatedBuildInputs = [
+   # nixpkgs version of moto is >=1.2.0, remove version pin to fix build
