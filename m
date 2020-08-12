@@ -1,73 +1,80 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Nicolas Berbiche" <nicolas@normie.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] scala: Fix test references
-Date: Wed, 12 Aug 2020 01:20:58 +0000
-Message-ID: <95227.patch.093f46327a15@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] mpv: enable sixel support
+Date: Wed, 12 Aug 2020 01:20:59 +0000
+Message-ID: <95227.patch.055ba8206a09@nixpkgs.nixlore.dev>
 In-Reply-To: <95227@nixpkgs.nixlore.dev>
 References: <95227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/093f46327a15af51a2cda0ec4f7391d5900e90bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95227/commits/055ba8206a099f961cab560cb74c9aea7c7b948c
 X-GitHub-Login: zeratax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/scala/2.x.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/applications/video/mpv/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/scala/2.x.nix b/pkgs/development/compilers/scala/2.x.nix
-index 91fe0b07d2e9..6b9ab7d483fe 100644
---- a/pkgs/development/compilers/scala/2.x.nix
-+++ b/pkgs/development/compilers/scala/2.x.nix
-@@ -6,7 +6,7 @@ with lib;
- let
-   repo = "git@github.com:scala/scala.git";
+diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
+index 73276f9a4616..d7dc865c1694 100644
+--- a/pkgs/applications/video/mpv/default.nix
++++ b/pkgs/applications/video/mpv/default.nix
+@@ -31,28 +31,29 @@
+   , mesa   ? null
  
--  common = { version, sha256, test, pname }:
-+  common = { version, sha256, tests, pname }:
-     stdenv.mkDerivation rec {
-       inherit version;
+ , alsaSupport        ? stdenv.isLinux, alsaLib       ? null
++, archiveSupport     ? true,           libarchive    ? null
+ , bluraySupport      ? true,           libbluray     ? null
+ , bs2bSupport        ? true,           libbs2b       ? null
+ , cacaSupport        ? true,           libcaca       ? null
+ , cmsSupport         ? true,           lcms2         ? null
+ , dvdnavSupport      ? stdenv.isLinux, libdvdnav     ? null
++, jackaudioSupport   ? false,          libjack2      ? null
+ , libpngSupport      ? true,           libpng        ? null
++, openalSupport      ? true,           openalSoft    ? null
+ , pulseSupport       ? config.pulseaudio or stdenv.isLinux, libpulseaudio ? null
+ , rubberbandSupport  ? stdenv.isLinux, rubberband    ? null
+ , screenSaverSupport ? true,           libXScrnSaver ? null
+ , sdl2Support        ? true,           SDL2          ? null
++, sixelSupport       ? false,          libsixel      ? null
+ , speexSupport       ? true,           speex         ? null
+ , swiftSupport       ? false,          swift         ? null
+ , theoraSupport      ? true,           libtheora     ? null
+ , vaapiSupport       ? stdenv.isLinux, libva         ? null
++, vapoursynthSupport ? false,          vapoursynth   ? null
+ , vdpauSupport       ? true,           libvdpau      ? null
+ , xineramaSupport    ? stdenv.isLinux, libXinerama   ? null
+ , xvSupport          ? stdenv.isLinux, libXv         ? null
+ , zimgSupport        ? true,           zimg          ? null
+-, archiveSupport     ? true,           libarchive    ? null
+-, jackaudioSupport   ? false,          libjack2      ? null
+-, openalSupport      ? true,           openalSoft    ? null
+-, vapoursynthSupport ? false,          vapoursynth   ? null
+ }:
  
-@@ -40,7 +40,7 @@ let
-       '';
- 
-       passthru = {
--        tests = [ test ];
-+        inherit tests;
- 
-         updateScript = writeScript "update.sh" ''
-           #!${stdenv.shell}
-@@ -90,28 +90,28 @@ in {
-   scala_2_10 = common {
-     version = "2.10.7";
-     sha256 = "koMRmRb2u3cU4HaihAzPItWIGbNVIo7RWRrm92kp8RE=";
--    test = { inherit (nixosTests) scala_2_10; };
-+    tests = [ nixosTests.scala.scala_2_10 ];
-     pname = "scala_2_10";
-   };
- 
-   scala_2_11 = common {
-     version = "2.11.12";
-     sha256 = "sR19M2mcpPYLw7K2hY/ZU+PeK4UiyUP0zaS2dDFhlqg=";
--    test = { inherit (nixosTests) scala_2_11; };
-+    tests = [ nixosTests.scala.scala_2_11 ];
-     pname = "scala_2_11";
-   };
- 
-   scala_2_12 = common {
-     version = "2.12.12";
-     sha256 = "NSDNHzye//YrrudfMuUtHl3BIL4szzQGSeRw5I9Sfis=";
--    test = { inherit (nixosTests) scala_2_12; };
-+    tests = [ nixosTests.scala.scala_2_12 ];
-     pname = "scala_2_12";
-   };
- 
-   scala_2_13 = common {
-     version = "2.13.4";
-     sha256 = "1alcnzmxga00nsvgy8yky91zw5b4q0xg2697vrrdgjlglpxiqwdw";
--    test = { inherit (nixosTests) scala_2_13; };
-+    tests = [ nixosTests.scala.scala_2_13 ];
-     pname = "scala_2_13";
-   };
- }
+ with stdenv.lib;
+@@ -76,6 +77,7 @@ assert pulseSupport       -> available libpulseaudio;
+ assert rubberbandSupport  -> available rubberband;
+ assert screenSaverSupport -> available libXScrnSaver;
+ assert sdl2Support        -> available SDL2;
++assert sixelSupport       -> available libsixel;
+ assert speexSupport       -> available speex;
+ assert theoraSupport      -> available libtheora;
+ assert vaapiSupport       -> available libva;
+@@ -134,6 +136,7 @@ in stdenv.mkDerivation rec {
+     (enableFeature dvdnavSupport   "dvdnav")
+     (enableFeature openalSupport   "openal")
+     (enableFeature sdl2Support     "sdl2")
++    (enableFeature sixelSupport    "sixel")
+     (enableFeature vaapiSupport    "vaapi")
+     (enableFeature waylandSupport  "wayland")
+     (enableFeature stdenv.isLinux  "dvbin")
+@@ -161,6 +164,7 @@ in stdenv.mkDerivation rec {
+     ++ optional rubberbandSupport  rubberband
+     ++ optional screenSaverSupport libXScrnSaver
+     ++ optional sdl2Support        SDL2
++    ++ optional sixelSupport       libsixel
+     ++ optional speexSupport       speex
+     ++ optional theoraSupport      libtheora
+     ++ optional vaapiSupport       libva
