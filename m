@@ -1,25 +1,35 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.caldavclientlibrary-asynk: remove due to prolonged breakage
-Date: Thu, 13 Aug 2020 18:51:21 +0000
-Message-ID: <95356.c673650210@nixpkgs.nixlore.dev>
-In-Reply-To: <95356@nixpkgs.nixlore.dev>
-References: <95356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] crda: fix cross compilation
+Date: Thu, 13 Aug 2020 19:12:37 +0000
+Message-ID: <95363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95356#issuecomment-673650210
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95363
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-asynk hasn't been touched (besides treewide PRs) since 2017. I think it's safe to assume that it's likely to remain broken.
+###### Motivation for this change
 
-```
-$ nix-env -f /home/jon/.cache/nixpkgs-review/pr-95356/nixpkgs -qaP --xml --out-path --show-trace --meta
-2 packages removed:
-ASynK (†2.0.0) python2.7-caldavclientlibrary-asynk-asynkdev (†)
+Fixes cross-compilation of crda. Due to some splicing magic, `python.pkgs.pycrypto` in `nativeBuildInputs` causes the host arch version of the package to be added instead of the build arch, while `python3Packages.pycrypto` works correctly.
 
-Nothing changed
-https://github.com/NixOS/nixpkgs/pull/95356
-$ nix-shell /home/jon/.cache/nixpkgs-review/pr-95356/shell.nix
-```
+cc @matthewbauer @jtojnar
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95363
+base-commit: 6e4042d067dfe9309f50d22ffa307691c58e208f
