@@ -1,31 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geekbench5: add compute benchmark support
-Date: Sun, 09 Aug 2020 02:01:37 +0000
-Message-ID: <89124.rc467524815@nixpkgs.nixlore.dev>
-In-Reply-To: <89124.rc467422737@nixpkgs.nixlore.dev>
-References: <89124@nixpkgs.nixlore.dev> <89124.rc467422737@nixpkgs.nixlore.dev>
+Subject: Re: Mattermost service does not work or is not well-explained
+Date: Thu, 13 Aug 2020 10:14:36 +0000
+Message-ID: <89194.c673392112@nixpkgs.nixlore.dev>
+In-Reply-To: <89194@nixpkgs.nixlore.dev>
+References: <89194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89124#discussion_r467524815
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89194#issuecomment-673392112
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/geekbench/default.nix b/pkgs/tools/misc/geekbench/default.nix
-> @@ -15,12 +15,19 @@ stdenv.mkDerivation rec {
-> [...]
->      cp -r geekbench.plar geekbench5 geekbench_x86_64 $out/bin
->  
-> +    # needed for compute benchmark
-> +    ln -s ${linuxPackages.nvidia_x11}/lib/libcuda.so $out/lib/
-> +    ln -s ${ocl-icd}/lib/libOpenCL.so $out/lib/
-> +    ln -s ${ocl-icd}/lib/libOpenCL.so.1 $out/lib/
-> +    ln -s ${vulkan-loader}/lib/libvulkan.so $out/lib/
-> +    ln -s ${vulkan-loader}/lib/libvulkan.so.1 $out/lib/
-
-That's what geekbench5 tried to open: https://github.com/NixOS/nixpkgs/issues/87990#issuecomment-635540959
-
-the opencl issue don't look related to a library missing https://github.com/NixOS/nixpkgs/issues/94982
-
-do you think it could be an improvement?
+Instead of having the link, there is also another possibility: Exchange `s/select/create/` in the URL should bring you to the dialog where you can create the first team.
