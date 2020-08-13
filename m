@@ -1,27 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/mysql: run postStart as an unprivileged user
-Date: Thu, 13 Aug 2020 21:03:54 +0000
-Message-ID: <95231.rc470247147@nixpkgs.nixlore.dev>
-In-Reply-To: <95231.rc470093035@nixpkgs.nixlore.dev>
-References: <95231@nixpkgs.nixlore.dev> <95231.rc470093035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] operator-sdk: 0.19.2 -> 1.0.0
+Date: Thu, 13 Aug 2020 21:11:13 +0000
+Message-ID: <95261.merged.1597353073@nixpkgs.nixlore.dev>
+In-Reply-To: <95261@nixpkgs.nixlore.dev>
+References: <95261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95231#discussion_r470247147
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95261
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
-> @@ -357,125 +365,127 @@ in
-> [...]
-> +                count=$((count++))
-> +                sleep 1
-> +            done
-> +          ''}
-> +
-> +          if [ -f ${cfg.dataDir}/mysql_init ]
-> +          then
-> +              # While MariaDB comes with a 'mysql' super user account since 10.4.x MySQL does not
-
-Thanks for the review and suggestion.
+Merged into master as 6127d1e117dfb7c85f216435f3a4378368b2966a.
