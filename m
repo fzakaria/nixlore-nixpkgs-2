@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] switcheroo-control: init at 2.3
-Date: Thu, 13 Aug 2020 14:16:04 +0000
-Message-ID: <95337.rc469984774@nixpkgs.nixlore.dev>
-In-Reply-To: <95337.patch.2d0ccc0ec085@nixpkgs.nixlore.dev>
-References: <95337@nixpkgs.nixlore.dev> <95337.patch.2d0ccc0ec085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zimg: 2.9.3 -> 3.0
+Date: Thu, 13 Aug 2020 14:19:02 +0000
+Message-ID: <95289.c673506769@nixpkgs.nixlore.dev>
+In-Reply-To: <95289@nixpkgs.nixlore.dev>
+References: <95289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95337#discussion_r469984774
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95289#issuecomment-673506769
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/switcheroo-control/default.nix b/pkgs/os-specific/linux/switcheroo-control/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  meta = with lib; {
-> +    description = "D-Bus service to check the availability of dual-GPU";
-> +    homepage = "https://gitlab.freedesktop.org/hadess/switcheroo-control/";
-> +    changelog = "https://gitlab.freedesktop.org/hadess/switcheroo-control/-/blob/${version}/NEWS";
-> +    license = licenses.gpl3;
-> +    platforms = platforms.linux;
-> +  };
-> +}
-
-Missing final `\n`.
+@GrahamcOfBorg build vapoursynth
