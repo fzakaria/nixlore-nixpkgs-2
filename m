@@ -1,75 +1,66 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.libarchive: remove due to prolonged breakage
-Date: Thu, 13 Aug 2020 16:15:05 +0000
-Message-ID: <95349.patch.f823eb97cb03@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.maildir-deduplicate: remove due to prolonged breakage
+Date: Thu, 13 Aug 2020 16:15:06 +0000
+Message-ID: <95349.patch.1cff045ab6e6@nixpkgs.nixlore.dev>
 In-Reply-To: <95349@nixpkgs.nixlore.dev>
 References: <95349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95349/commits/f823eb97cb03f1a00cee6ffc14ee0a9765e9549d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95349/commits/1cff045ab6e6a6f1af3f634170fd3ae5ca1dc38e
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-libarchive/default.nix             | 27 -------------------
- pkgs/top-level/python-packages.nix            |  4 ---
- 2 files changed, 31 deletions(-)
- delete mode 100644 pkgs/development/python-modules/python-libarchive/default.nix
+ .../maildir-deduplicate/default.nix           | 27 -------------------
+ pkgs/top-level/python-packages.nix            |  2 --
+ 2 files changed, 29 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/maildir-deduplicate/default.nix
 
-diff --git a/pkgs/development/python-modules/python-libarchive/default.nix b/pkgs/development/python-modules/python-libarchive/default.nix
+diff --git a/pkgs/development/python-modules/maildir-deduplicate/default.nix b/pkgs/development/python-modules/maildir-deduplicate/default.nix
 deleted file mode 100644
-index 02fe23479244..000000000000
---- a/pkgs/development/python-modules/python-libarchive/default.nix
+index 33728ef4113c..000000000000
+--- a/pkgs/development/python-modules/maildir-deduplicate/default.nix
 +++ /dev/null
 @@ -1,27 +0,0 @@
 -{ stdenv
 -, buildPythonPackage
--, fetchurl
--, isPy3k
--, pkgs
+-, fetchPypi
+-, isPy27
+-, click
 -}:
 -
 -buildPythonPackage rec {
--  version = "3.1.2-1";
--  pname = "libarchive";
--  disabled = isPy3k;
+-  pname = "maildir-deduplicate";
+-  version = "2.1.0";
+-  disabled = !isPy27;
 -
--  src = fetchurl {
--    url = "http://python-libarchive.googlecode.com/files/python-libarchive-${version}.tar.gz";
--    sha256 = "0j4ibc4mvq64ljya9max8832jafi04jciff9ia9qy0xhhlwkcx8x";
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "263c7f2c85dafe06eaa15e8d7ab83817204f70a5f08cc25a607f3f01ed130b42";
 -  };
 -
--  propagatedBuildInputs = [ pkgs.libarchive.lib ];
+-  propagatedBuildInputs = [ click ];
 -
 -  meta = with stdenv.lib; {
--    description = "Multi-format archive and compression library";
--    homepage = "https://libarchive.org/";
--    license = licenses.bsd0;
+-    description = "Command-line tool to deduplicate mails from a set of maildir folders";
+-    homepage = "https://github.com/kdeldycke/maildir-deduplicate";
+-    license = licenses.gpl2;
 -    broken = true;
 -  };
 -
 -}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0a84f53fa3ab..9553589b3413 100644
+index 9553589b3413..3aea31b31a87 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3242,8 +3242,6 @@ in {
+@@ -3490,8 +3490,6 @@ in {
  
-   libarchive-c = callPackage ../development/python-modules/libarchive-c { inherit (pkgs) libarchive; };
+   mailchimp = callPackage ../development/python-modules/mailchimp { };
  
--  libarchive = self.python-libarchive; # The latter is the name upstream uses
+-  maildir-deduplicate = callPackage ../development/python-modules/maildir-deduplicate { };
 -
-   libarcus = callPackage ../development/python-modules/libarcus { inherit (pkgs) protobuf; };
+   mailman = callPackage ../servers/mail/mailman { };
  
-   libasyncns = callPackage ../development/python-modules/libasyncns { inherit (pkgs) libasyncns pkgconfig; };
-@@ -5650,8 +5648,6 @@ in {
- 
-   python-Levenshtein = callPackage ../development/python-modules/python-levenshtein { };
- 
--  python-libarchive = callPackage ../development/python-modules/python-libarchive { };
--
-   python-logstash = callPackage ../development/python-modules/python-logstash { };
- 
-   python-ly = callPackage ../development/python-modules/python-ly { };
+   mailmanclient = callPackage ../development/python-modules/mailmanclient { };
