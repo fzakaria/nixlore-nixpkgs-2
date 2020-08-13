@@ -1,37 +1,91 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luna-icons: init at 2020-08-09
-Date: Thu, 13 Aug 2020 13:02:25 +0000
-Message-ID: <95334@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luna-icons: init at 2020-08-09
+Date: Thu, 13 Aug 2020 13:02:26 +0000
+Message-ID: <95334.patch.211edbc5d10a@nixpkgs.nixlore.dev>
+In-Reply-To: <95334@nixpkgs.nixlore.dev>
+References: <95334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95334/commits/211edbc5d10a200efd0ba8dc3ad4bca50a118d6a
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add [luna-icons](https://github.com/darkomarko42/Luna-Icons), an icon pack based on marwaita and papirus icons.
-
-See also https://www.pling.com/p/1405455/.
-
-It is the default theme for the [Marwaita](https://www.pling.com/p/1239855/) meta theme.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95334
-base-commit: 7e2d70f449ef94ea4b94620de06a5edfade82073
+ pkgs/data/icons/luna-icons/default.nix | 52 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/data/icons/luna-icons/default.nix
+
+diff --git a/pkgs/data/icons/luna-icons/default.nix b/pkgs/data/icons/luna-icons/default.nix
+new file mode 100644
+index 000000000000..3125df5fe1cf
+--- /dev/null
++++ b/pkgs/data/icons/luna-icons/default.nix
+@@ -0,0 +1,52 @@
++{ stdenv
++, fetchFromGitHub
++, gtk3
++, breeze-icons
++, hicolor-icon-theme
++, pantheon
++}:
++
++stdenv.mkDerivation rec {
++  pname = "luna-icons";
++  version = "2020-08-09";
++
++  src = fetchFromGitHub {
++    owner = "darkomarko42";
++    repo = pname;
++    rev = "d32aacabcc018212c460833327e1b54a716a5a23";
++    sha256 = "1f1ypxcvmd97afn7612i8gxmbrj80vx45vqrrh3n0p65jw5lg7zc";
++  };
++
++  nativeBuildInputs = [
++    gtk3
++  ];
++
++  propagatedBuildInputs = [
++    breeze-icons
++    hicolor-icon-theme
++    pantheon.elementary-icon-theme
++  ];
++
++  dontDropIconThemeCache = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share/icons
++    cp -a Luna* $out/share/icons
++
++    for theme in $out/share/icons/*; do
++      gtk-update-icon-cache $theme
++    done
++
++    runHook postInstall
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Icon pack based on marwaita and papirus icons";
++    homepage = "https://github.com/darkomarko42/Luna-Icons";
++    license = [ licenses.gpl3Only ];
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ romildo ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 79a8951e8ab8..b412b5057704 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18607,6 +18607,8 @@ in
+ 
+   luculent = callPackage ../data/fonts/luculent { };
+ 
++  luna-icons = callPackage ../data/icons/luna-icons { };
++
+   maia-icon-theme = callPackage ../data/icons/maia-icon-theme { };
+ 
+   mailcap = callPackage ../data/misc/mailcap { };
