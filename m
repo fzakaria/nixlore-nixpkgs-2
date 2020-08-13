@@ -1,164 +1,60 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] androidenv: remove duplicate addons.nix entries
-Date: Thu, 13 Aug 2020 05:29:46 +0000
-Message-ID: <95309.patch.4cbca0893af3@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] android: readd 18b ndk
+Date: Thu, 13 Aug 2020 05:29:47 +0000
+Message-ID: <95309.patch.ff33855bf0a7@nixpkgs.nixlore.dev>
 In-Reply-To: <95309@nixpkgs.nixlore.dev>
 References: <95309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95309/commits/4cbca0893af3b4bdac508894fb6d9b10040a5179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95309/commits/ff33855bf0a724ea8c2502b176fd90c9d856b378
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is referenced in all-packages.nix, so might as well leave it
+heref or now.
 ---
- .../mobile/androidenv/generated/addons.nix    | 128 ------------------
- 1 file changed, 128 deletions(-)
+ pkgs/development/androidndk-pkgs/default.nix | 29 ++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
-diff --git a/pkgs/development/mobile/androidenv/generated/addons.nix b/pkgs/development/mobile/androidenv/generated/addons.nix
-index 23a55595cce0..231e5b8ea22f 100644
---- a/pkgs/development/mobile/androidenv/generated/addons.nix
-+++ b/pkgs/development/mobile/androidenv/generated/addons.nix
-@@ -672,70 +672,6 @@
-     };
-     
+diff --git a/pkgs/development/androidndk-pkgs/default.nix b/pkgs/development/androidndk-pkgs/default.nix
+index ce5a868f4ecd..10819d49ed30 100644
+--- a/pkgs/development/androidndk-pkgs/default.nix
++++ b/pkgs/development/androidndk-pkgs/default.nix
+@@ -2,6 +2,35 @@
+ }:
  
--    "extras;m2repository;com;android;support;constraint;constraint-layout-solver;1.0.0-alpha4" = {
--      name = "extras-m2repository-com-android-support-constraint-constraint-layout-solver-1.0.0-alpha4";
--      path = "extras/m2repository/com/android/support/constraint/constraint-layout-solver/1.0.0-alpha4";
--      revision = "1";
--      displayName = "com.android.support.constraint:constraint-layout-solver:1.0.0-alpha4";
--      archives = {
--      
--        all = fetchurl {
--          url = "https://dl.google.com/android/repository/com.android.support.constraint-constraint-layout-solver-1.0.0-alpha4.zip";
--          sha1 = "2aa2aceecc6ba172742d0af0b43f11d03924eeb8";
--        };
--      
--      };
--    };
--    
--
--    "extras;m2repository;com;android;support;constraint;constraint-layout-solver;1.0.0-alpha4" = {
--      name = "extras-m2repository-com-android-support-constraint-constraint-layout-solver-1.0.0-alpha4";
--      path = "extras/m2repository/com/android/support/constraint/constraint-layout-solver/1.0.0-alpha4";
--      revision = "1";
--      displayName = "com.android.support.constraint:constraint-layout-solver:1.0.0-alpha4";
--      archives = {
--      
--        all = fetchurl {
--          url = "https://dl.google.com/android/repository/com.android.support.constraint-constraint-layout-solver-1.0.0-alpha4.zip";
--          sha1 = "2aa2aceecc6ba172742d0af0b43f11d03924eeb8";
--        };
--      
--      };
--    };
--    
--
--    "extras;m2repository;com;android;support;constraint;constraint-layout-solver;1.0.0-alpha4" = {
--      name = "extras-m2repository-com-android-support-constraint-constraint-layout-solver-1.0.0-alpha4";
--      path = "extras/m2repository/com/android/support/constraint/constraint-layout-solver/1.0.0-alpha4";
--      revision = "1";
--      displayName = "com.android.support.constraint:constraint-layout-solver:1.0.0-alpha4";
--      archives = {
--      
--        all = fetchurl {
--          url = "https://dl.google.com/android/repository/com.android.support.constraint-constraint-layout-solver-1.0.0-alpha4.zip";
--          sha1 = "2aa2aceecc6ba172742d0af0b43f11d03924eeb8";
--        };
--      
--      };
--    };
--    
--
--    "extras;m2repository;com;android;support;constraint;constraint-layout-solver;1.0.0-alpha8" = {
--      name = "extras-m2repository-com-android-support-constraint-constraint-layout-solver-1.0.0-alpha8";
--      path = "extras/m2repository/com/android/support/constraint/constraint-layout-solver/1.0.0-alpha8";
--      revision = "1";
--      displayName = "Solver for ConstraintLayout 1.0.0-alpha8";
--      archives = {
--      
--        all = fetchurl {
--          url = "https://dl.google.com/android/repository/com.android.support.constraint-constraint-layout-solver-1.0.0-alpha8.zip";
--          sha1 = "cd13d16a8f0198c1d6040ec8b1d0d4e5bb7feb6a";
--        };
--      
--      };
--    };
--    
--
-     "extras;m2repository;com;android;support;constraint;constraint-layout-solver;1.0.0-alpha8" = {
-       name = "extras-m2repository-com-android-support-constraint-constraint-layout-solver-1.0.0-alpha8";
-       path = "extras/m2repository/com/android/support/constraint/constraint-layout-solver/1.0.0-alpha8";
-@@ -896,70 +832,6 @@
-     };
-     
- 
--    "extras;m2repository;com;android;support;constraint;constraint-layout;1.0.0-alpha4" = {
--      name = "extras-m2repository-com-android-support-constraint-constraint-layout-1.0.0-alpha4";
--      path = "extras/m2repository/com/android/support/constraint/constraint-layout/1.0.0-alpha4";
--      revision = "1";
--      displayName = "com.android.support.constraint:constraint-layout:1.0.0-alpha4";
--      archives = {
--      
--        all = fetchurl {
--          url = "https://dl.google.com/android/repository/com.android.support.constraint-constraint-layout-1.0.0-alpha4.zip";
--          sha1 = "645a9be1f0c1177301e71cd0ddccf1dd67c554fe";
--        };
--      
--      };
--    };
--    
--
--    "extras;m2repository;com;android;support;constraint;constraint-layout;1.0.0-alpha4" = {
--      name = "extras-m2repository-com-android-support-constraint-constraint-layout-1.0.0-alpha4";
--      path = "extras/m2repository/com/android/support/constraint/constraint-layout/1.0.0-alpha4";
--      revision = "1";
--      displayName = "com.android.support.constraint:constraint-layout:1.0.0-alpha4";
--      archives = {
--      
--        all = fetchurl {
--          url = "https://dl.google.com/android/repository/com.android.support.constraint-constraint-layout-1.0.0-alpha4.zip";
--          sha1 = "645a9be1f0c1177301e71cd0ddccf1dd67c554fe";
--        };
--      
--      };
--    };
--    
--
--    "extras;m2repository;com;android;support;constraint;constraint-layout;1.0.0-alpha4" = {
--      name = "extras-m2repository-com-android-support-constraint-constraint-layout-1.0.0-alpha4";
--      path = "extras/m2repository/com/android/support/constraint/constraint-layout/1.0.0-alpha4";
--      revision = "1";
--      displayName = "com.android.support.constraint:constraint-layout:1.0.0-alpha4";
--      archives = {
--      
--        all = fetchurl {
--          url = "https://dl.google.com/android/repository/com.android.support.constraint-constraint-layout-1.0.0-alpha4.zip";
--          sha1 = "645a9be1f0c1177301e71cd0ddccf1dd67c554fe";
--        };
--      
--      };
--    };
--    
--
--    "extras;m2repository;com;android;support;constraint;constraint-layout;1.0.0-alpha8" = {
--      name = "extras-m2repository-com-android-support-constraint-constraint-layout-1.0.0-alpha8";
--      path = "extras/m2repository/com/android/support/constraint/constraint-layout/1.0.0-alpha8";
--      revision = "1";
--      displayName = "ConstraintLayout for Android 1.0.0-alpha8";
--      archives = {
--      
--        all = fetchurl {
--          url = "https://dl.google.com/android/repository/com.android.support.constraint-constraint-layout-1.0.0-alpha8.zip";
--          sha1 = "7912ba03b04831f918f523648f118c4ee4da7604";
--        };
--      
--      };
--    };
--    
--
-     "extras;m2repository;com;android;support;constraint;constraint-layout;1.0.0-alpha8" = {
-       name = "extras-m2repository-com-android-support-constraint-constraint-layout-1.0.0-alpha8";
-       path = "extras/m2repository/com/android/support/constraint/constraint-layout/1.0.0-alpha8";
+ {
++  "18b" =
++    let
++      ndkVersion = "18.1.5063045";
++
++      buildAndroidComposition = buildPackages.buildPackages.androidenv.composeAndroidPackages {
++        includeNDK = true;
++        inherit ndkVersion;
++      };
++
++      androidComposition = androidenv.composeAndroidPackages {
++        includeNDK = true;
++        inherit ndkVersion;
++      };
++    in
++    import ./androidndk-pkgs.nix {
++      inherit (buildPackages)
++        makeWrapper;
++      inherit (pkgs)
++        stdenv
++        runCommand wrapBintoolsWith wrapCCWith;
++      # buildPackages.foo rather than buildPackages.buildPackages.foo would work,
++      # but for splicing messing up on infinite recursion for the variants we
++      # *dont't* use. Using this workaround, but also making a test to ensure
++      # these two really are the same.
++      buildAndroidndk = buildAndroidComposition.ndk-bundle;
++      androidndk = androidComposition.ndk-bundle;
++      targetAndroidndkPkgs = targetPackages.androidndkPkgs_18b;
++    };
++
+   "21" =
+     let
+       ndkVersion = "21.0.6113669";
