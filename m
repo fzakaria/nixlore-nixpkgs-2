@@ -1,19 +1,36 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rustPlatform.buildRustPackage: Allow fetching `Cargo.lock` from a different URL
-Date: Thu, 13 Aug 2020 17:12:59 +0000
-Message-ID: <95331.c673600144@nixpkgs.nixlore.dev>
-In-Reply-To: <95331@nixpkgs.nixlore.dev>
-References: <95331@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.caldavclientlibrary-asynk: remove due to prolonged breakage
+Date: Thu, 13 Aug 2020 17:13:05 +0000
+Message-ID: <95356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95331#issuecomment-673600144
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95356
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Another approach that may be more suitable for you is the one in e.g. `cargo-make`:
+###### Motivation for this change
+Marked broken in 2018
 
-That's more or less just another (better) variant of my first sample (replacing `mkDerivation` with `runCommand`). It e.g. still produces tree store paths (the 3rd one combining the files from the other two - though with `nix.autoOptimiseStore` this will at least get deduplicated).
+#95265
 
-I also just realized that my title for this issue might be a bit misleading. It's mainly about adding an abstraction to make this easier as well as more efficient. See e.g. https://github.com/NixOS/nixpkgs/pull/91050#discussion_r442371134. And IMO we should certainly try to avoid adding entire `Cargo.lock` files to Nixpkgs as that creates huge diffs (and limits scalability of our monorepo - IIRC this is(/was?) also the biggest blocker for building npm/yarn packages from source in Nixpkgs).
+cc @pjones
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95356
+base-commit: 48dfc9fa97d762bce28cc8372a2dd3805d14c633
