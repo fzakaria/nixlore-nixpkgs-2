@@ -1,20 +1,17 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/manual: add a section about common GPU acceleration issues
-Date: Thu, 13 Aug 2020 13:55:16 +0000
-Message-ID: <95336.r466783340@nixpkgs.nixlore.dev>
-In-Reply-To: <95336@nixpkgs.nixlore.dev>
-References: <95336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] switcheroo-control: init at 2.3
+Date: Thu, 13 Aug 2020 13:56:20 +0000
+Message-ID: <95337.c673494191@nixpkgs.nixlore.dev>
+In-Reply-To: <95337@nixpkgs.nixlore.dev>
+References: <95337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95336#pullrequestreview-466783340
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95337#issuecomment-673494191
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Interesting, I didn’t know about the systemd-logind mechanism.
-Looks good!
-
-Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/257
