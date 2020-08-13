@@ -1,84 +1,75 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.qutip: remove due to prolonged breakage
-Date: Thu, 13 Aug 2020 16:15:04 +0000
-Message-ID: <95349.patch.663dca74c3d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.libarchive: remove due to prolonged breakage
+Date: Thu, 13 Aug 2020 16:15:05 +0000
+Message-ID: <95349.patch.f823eb97cb03@nixpkgs.nixlore.dev>
 In-Reply-To: <95349@nixpkgs.nixlore.dev>
 References: <95349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95349/commits/663dca74c3d5bfdc7bef4bb8b5057ae31777d201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95349/commits/f823eb97cb03f1a00cee6ffc14ee0a9765e9549d
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/qutip/default.nix          | 45 -------------------
- pkgs/top-level/python-packages.nix            |  2 -
- 2 files changed, 47 deletions(-)
- delete mode 100644 pkgs/development/python-modules/qutip/default.nix
+ .../python-libarchive/default.nix             | 27 -------------------
+ pkgs/top-level/python-packages.nix            |  4 ---
+ 2 files changed, 31 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/python-libarchive/default.nix
 
-diff --git a/pkgs/development/python-modules/qutip/default.nix b/pkgs/development/python-modules/qutip/default.nix
+diff --git a/pkgs/development/python-modules/python-libarchive/default.nix b/pkgs/development/python-modules/python-libarchive/default.nix
 deleted file mode 100644
-index 6066e1e3b844..000000000000
---- a/pkgs/development/python-modules/qutip/default.nix
+index 02fe23479244..000000000000
+--- a/pkgs/development/python-modules/python-libarchive/default.nix
 +++ /dev/null
-@@ -1,45 +0,0 @@
+@@ -1,27 +0,0 @@
 -{ stdenv
 -, buildPythonPackage
 -, fetchurl
--, numpy
--, scipy
--, matplotlib
--, pyqt4
--, cython
+-, isPy3k
 -, pkgs
--, nose
 -}:
 -
 -buildPythonPackage rec {
--  pname = "qutip";
--  version = "2.2.0";
+-  version = "3.1.2-1";
+-  pname = "libarchive";
+-  disabled = isPy3k;
 -
 -  src = fetchurl {
--    url = "https://qutip.googlecode.com/files/QuTiP-${version}.tar.gz";
--    sha256 = "a26a639d74b2754b3a1e329d91300e587e8c399d8a81d8f18a4a74c6d6f02ba3";
+-    url = "http://python-libarchive.googlecode.com/files/python-libarchive-${version}.tar.gz";
+-    sha256 = "0j4ibc4mvq64ljya9max8832jafi04jciff9ia9qy0xhhlwkcx8x";
 -  };
 -
--  propagatedBuildInputs = [ numpy scipy matplotlib pyqt4 cython ];
--
--  buildInputs = [ pkgs.gcc pkgs.qt4 pkgs.blas nose ];
+-  propagatedBuildInputs = [ pkgs.libarchive.lib ];
 -
 -  meta = with stdenv.lib; {
--    description = "QuTiP - Quantum Toolbox in Python";
--    longDescription = ''
--      QuTiP is open-source software for simulating the dynamics of
--      open quantum systems. The QuTiP library depends on the
--      excellent Numpy and Scipy numerical packages. In addition,
--      graphical output is provided by Matplotlib. QuTiP aims to
--      provide user-friendly and efficient numerical simulations of a
--      wide variety of Hamiltonians, including those with arbitrary
--      time-dependence, commonly found in a wide range of physics
--      applications such as quantum optics, trapped ions,
--      superconducting circuits, and quantum nanomechanical
--      resonators.
--    '';
--    homepage = "http://qutip.org/";
+-    description = "Multi-format archive and compression library";
+-    homepage = "https://libarchive.org/";
 -    license = licenses.bsd0;
 -    broken = true;
 -  };
 -
 -}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6c31aea39157..0a84f53fa3ab 100644
+index 0a84f53fa3ab..9553589b3413 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5930,8 +5930,6 @@ in {
+@@ -3242,8 +3242,6 @@ in {
  
-   queuelib = callPackage ../development/python-modules/queuelib { };
+   libarchive-c = callPackage ../development/python-modules/libarchive-c { inherit (pkgs) libarchive; };
  
--  qutip = callPackage ../development/python-modules/qutip { };
+-  libarchive = self.python-libarchive; # The latter is the name upstream uses
 -
-   r2pipe = callPackage ../development/python-modules/r2pipe { };
+   libarcus = callPackage ../development/python-modules/libarcus { inherit (pkgs) protobuf; };
  
-   rabbitpy = callPackage ../development/python-modules/rabbitpy { };
+   libasyncns = callPackage ../development/python-modules/libasyncns { inherit (pkgs) libasyncns pkgconfig; };
+@@ -5650,8 +5648,6 @@ in {
+ 
+   python-Levenshtein = callPackage ../development/python-modules/python-levenshtein { };
+ 
+-  python-libarchive = callPackage ../development/python-modules/python-libarchive { };
+-
+   python-logstash = callPackage ../development/python-modules/python-logstash { };
+ 
+   python-ly = callPackage ../development/python-modules/python-ly { };
