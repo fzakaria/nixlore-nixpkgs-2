@@ -1,27 +1,27 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "rtldg" <rtldg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add btcpayserver
-Date: Thu, 13 Aug 2020 09:23:54 +0000
-Message-ID: <95104.rc469818275@nixpkgs.nixlore.dev>
-In-Reply-To: <95104.patch.2f55d6f69739@nixpkgs.nixlore.dev>
-References: <95104@nixpkgs.nixlore.dev> <95104.patch.2f55d6f69739@nixpkgs.nixlore.dev>
+Subject: Re: Chromium stable 84.0.4147.125 crashes on startup
+Date: Thu, 13 Aug 2020 09:31:50 +0000
+Message-ID: <95319.c673372108@nixpkgs.nixlore.dev>
+In-Reply-To: <95319@nixpkgs.nixlore.dev>
+References: <95319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95104#discussion_r469818275
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95319#issuecomment-673372108
+X-GitHub-Login: rtldg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/btcpayserver/default.nix b/pkgs/applications/blockchains/btcpayserver/default.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +      cp -r ./* $out
-> +      ln -s $out/bin/run.sh $out/bin/btcpayserver
-> +  '';
-> +
-> +  dontStrip = true;
-> +
-> +  meta = with lib; {
-> +    description = "BTCPay Server is a self-hosted, open-source cryptocurrency payment processor. It's secure, private, censorship-resistant and free";
+I'm getting the same thing where it can't load `/etc/fonts/fonts.conf` for Bitwarden and Discord.
+It seems to have started in https://github.com/NixOS/nixpkgs/pull/93562 
+Editing [this file](https://github.com/NixOS/nixpkgs/blob/261b6cb102e15b45652c1337adc87cc9e6b93823/nixos/modules/config/fonts/fontconfig.nix#L182) add in another link to fonts.conf file seems to work.
+```
+    # fonts.conf
+    ln -s ${pkg.out}/etc/fonts/fonts.conf \
+           $dst/../fonts.conf
+    ln -s ${pkg.out}/etc/fonts/fonts.conf \
+          $dst/../../fonts.conf
+```
+The top command puts it in as `/etc/fonts/2.11/fonts.conf` and I'm not sure if it's needed.
 
-Description should not [start with a package name](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes).
+@flokli might know if it matters in that folder.
