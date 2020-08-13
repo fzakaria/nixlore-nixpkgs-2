@@ -1,32 +1,57 @@
-From: "mstrangfeld" <mstrangfeld@users.noreply.github.com>
+From: "Marvin Strangfeld" <marvin@strangfeld.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gradle: 6.5 -> 6.6
-Date: Thu, 13 Aug 2020 09:08:54 +0000
-Message-ID: <95322@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gradle: 6.5 -> 6.6
+Date: Thu, 13 Aug 2020 09:08:55 +0000
+Message-ID: <95322.patch.8e7eea116964@nixpkgs.nixlore.dev>
+In-Reply-To: <95322@nixpkgs.nixlore.dev>
+References: <95322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95322/commits/8e7eea116964c0c1e13fc48716ebd53dc34b3f28
 X-GitHub-Login: mstrangfeld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The new version of Gradle has some great improvements: https://docs.gradle.org/6.6/release-notes.html
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95322
-base-commit: 261b6cb102e15b45652c1337adc87cc9e6b93823
+ .../tools/build-managers/gradle/default.nix            | 10 +++++-----
+ pkgs/top-level/all-packages.nix                        |  2 +-
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
+index 1d5ef75fb228..73e9bc7b5601 100644
+--- a/pkgs/development/tools/build-managers/gradle/default.nix
++++ b/pkgs/development/tools/build-managers/gradle/default.nix
+@@ -51,15 +51,15 @@ rec {
+     };
+   };
+ 
+-  gradle_latest = gradle_6_5;
++  gradle_latest = gradle_6_6;
+ 
+-  gradle_6_5 = gradleGen rec {
+-    name = "gradle-6.5.1";
+-    nativeVersion = "0.22-milestone-3";
++  gradle_6_6 = gradleGen rec {
++    name = "gradle-6.6";
++    nativeVersion = "0.22-milestone-4";
+ 
+     src = fetchurl {
+       url = "https://services.gradle.org/distributions/${name}-bin.zip";
+-      sha256 = "0jmmipjh4fbsn92zpifa5cqg5ws2a4ha0s4jzqhrg4zs542x79sh";
++      sha256 = "09a0fnz6fn8yaxm3q3iwyjm3nnaz7k8i1xlpc7sm414py043by76";
+     };
+   };
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 79a8951e8ab8..9c64aef4db87 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10781,7 +10781,7 @@ in
+   gradle_4_10 = res.gradleGen.gradle_4_10;
+   gradle_4 = gradle_4_10;
+   gradle_5 = res.gradleGen.gradle_5_6;
+-  gradle_6 = res.gradleGen.gradle_6_5;
++  gradle_6 = res.gradleGen.gradle_6_6;
+ 
+   gperf = callPackage ../development/tools/misc/gperf { };
+   # 3.1 changed some parameters from int to size_t, leading to mismatches.
