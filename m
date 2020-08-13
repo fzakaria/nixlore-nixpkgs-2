@@ -1,27 +1,32 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "wesleysliao" <wesleysliao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/mysql: run postStart as an unprivileged user
-Date: Thu, 13 Aug 2020 16:56:43 +0000
-Message-ID: <95231.rc470093035@nixpkgs.nixlore.dev>
-In-Reply-To: <95231.patch.f08049e712e6@nixpkgs.nixlore.dev>
-References: <95231@nixpkgs.nixlore.dev> <95231.patch.f08049e712e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libnifalcon: init at 1.1
+Date: Thu, 13 Aug 2020 17:08:50 +0000
+Message-ID: <95355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95231#discussion_r470093035
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95355
+X-GitHub-Login: wesleysliao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
-> @@ -357,125 +365,127 @@ in
-> [...]
-> +                count=$((count++))
-> +                sleep 1
-> +            done
-> +          ''}
-> +
-> +          if [ -f ${cfg.dataDir}/mysql_init ]
-> +          then
-> +              # While MariaDB comes with a 'mysql' super user account since 10.4.x MySQL does not
+###### Motivation for this change
+A library for development using the Novint Falcon haptic device.
 
-While …, MySQL does not. (missing comma)
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95355
+base-commit: 48dfc9fa97d762bce28cc8372a2dd3805d14c633
