@@ -1,37 +1,37 @@
-From: "DIzFer" <DIzFer@users.noreply.github.com>
+From: "David Izquierdo" <david@izquierdofernandez.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.urwid: disable tests for pythons < 3
-Date: Thu, 13 Aug 2020 14:23:36 +0000
-Message-ID: <95339@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.urwid: disable tests for pythons < 3, fails to build under py2 otherwise
+Date: Thu, 13 Aug 2020 14:23:37 +0000
+Message-ID: <95339.patch.0f5332c2338a@nixpkgs.nixlore.dev>
+In-Reply-To: <95339@nixpkgs.nixlore.dev>
+References: <95339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95339/commits/0f5332c2338a236297a2c38c19790573b0e6a661
 X-GitHub-Login: DIzFer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-python2Packages.urwid fails to build, as per https://github.com/NixOS/nixpkgs/issues/94684
-
-Disabling tests lets it build without apparent breakage on the only package in my system that depends on it (targetcli).
-
-I'm also opening another PR to make targetcli build with python3, which I think is preferable in any case where that's an option
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95339
-base-commit: e2eb3289b0a6ed37d3dd9f4c418b0a46ea15f6e4
+ pkgs/development/python-modules/urwid/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/urwid/default.nix b/pkgs/development/python-modules/urwid/default.nix
+index 6a6cc44d66dc..03f0de0777cf 100644
+--- a/pkgs/development/python-modules/urwid/default.nix
++++ b/pkgs/development/python-modules/urwid/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, buildPythonPackage, fetchPypi, glibcLocales }:
++{ stdenv, buildPythonPackage, fetchPypi, glibcLocales, pythonAtLeast }:
+ 
+ buildPythonPackage rec {
+   pname = "urwid";
+@@ -9,6 +9,8 @@ buildPythonPackage rec {
+     sha256 = "09nmi2nmvpcmbh3w3fb0dn0c7yp7r20i5pfcr6q722xh6mp8cw3q";
+   };
+ 
++  # tests fail in python2
++  doCheck = pythonAtLeast "3.0";
+   # tests need to be able to set locale
+   LC_ALL = "en_US.UTF-8";
+   checkInputs = [ glibcLocales ];
