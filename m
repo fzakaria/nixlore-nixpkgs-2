@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asls: 0.4.0 -> 0.4.2
-Date: Thu, 13 Aug 2020 12:15:01 +0000
-Message-ID: <95024.c673442073@nixpkgs.nixlore.dev>
-In-Reply-To: <95024@nixpkgs.nixlore.dev>
-References: <95024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] theme-jade1: 1.7 -> 1.8
+Date: Thu, 13 Aug 2020 12:28:16 +0000
+Message-ID: <94823.merged.1597321696@nixpkgs.nixlore.dev>
+In-Reply-To: <94823@nixpkgs.nixlore.dev>
+References: <94823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95024#issuecomment-673442073
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94823
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/201
+Merged into master as d228d3f2053e77ea4073b43c434bf02787ab60a1.
