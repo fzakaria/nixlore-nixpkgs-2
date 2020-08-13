@@ -1,12 +1,12 @@
 From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libgaminggear: apply workaround for missing hb.h
-Date: Thu, 13 Aug 2020 19:42:34 +0000
-Message-ID: <95365.patch.e1ed321a0869@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] roccat-tools: apply workaround for missing hb.h
+Date: Thu, 13 Aug 2020 19:42:35 +0000
+Message-ID: <95365.patch.5094f81f1872@nixpkgs.nixlore.dev>
 In-Reply-To: <95365@nixpkgs.nixlore.dev>
 References: <95365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95365/commits/e1ed321a0869911fa02458876dce102694601b05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95365/commits/5094f81f1872c5e7745d67905d9bd3589ec1463d
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,27 +14,26 @@ Content-Transfer-Encoding: 8bit
 
 Same issue as https://github.com/NixOS/nixpkgs/pull/75789
 ---
- pkgs/development/libraries/libgaminggear/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/os-specific/linux/roccat-tools/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/libraries/libgaminggear/default.nix b/pkgs/development/libraries/libgaminggear/default.nix
-index 1b528b98e858..c0aa67238bff 100644
---- a/pkgs/development/libraries/libgaminggear/default.nix
-+++ b/pkgs/development/libraries/libgaminggear/default.nix
+diff --git a/pkgs/os-specific/linux/roccat-tools/default.nix b/pkgs/os-specific/linux/roccat-tools/default.nix
+index 5c4848980a94..f8a1b836a6c6 100644
+--- a/pkgs/os-specific/linux/roccat-tools/default.nix
++++ b/pkgs/os-specific/linux/roccat-tools/default.nix
 @@ -1,5 +1,6 @@
  { stdenv, fetchurl, cmake, pkgconfig, gettext
- , gtk2, libcanberra, libnotify, pcre, sqlite, xorg
+ , dbus, dbus-glib, libgaminggear, libgudev, lua
 +, harfbuzz
  }:
  
  stdenv.mkDerivation rec {
-@@ -27,6 +28,9 @@ stdenv.mkDerivation rec {
-     "-DINSTALL_LIBDIR=lib"
+@@ -32,6 +33,8 @@ stdenv.mkDerivation rec {
+     "-DLIBDIR=lib"
    ];
  
-+  # https://sourceforge.net/p/libgaminggear/discussion/general/thread/b43a776b3a/
 +  NIX_CFLAGS_COMPILE = [ "-I${harfbuzz.dev}/include/harfbuzz" ];
 +
-   postFixup = ''
-     moveToOutput bin "$bin"
-   '';
+   meta = {
+     description = "Tools to configure ROCCAT devices";
+     homepage = "http://roccat.sourceforge.net/";
