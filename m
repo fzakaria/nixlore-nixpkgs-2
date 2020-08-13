@@ -1,15 +1,27 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel-kazel: 0.0.10 -> 0.0.11
-Date: Thu, 13 Aug 2020 16:24:12 +0000
-Message-ID: <95026.merged.1597335852@nixpkgs.nixlore.dev>
-In-Reply-To: <95026@nixpkgs.nixlore.dev>
-References: <95026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird: Enable official branding by default
+Date: Thu, 13 Aug 2020 17:44:32 +0000
+Message-ID: <94880.rc470134409@nixpkgs.nixlore.dev>
+In-Reply-To: <94880.patch.1407bada0284@nixpkgs.nixlore.dev>
+References: <94880@nixpkgs.nixlore.dev> <94880.patch.1407bada0284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95026
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94880#discussion_r470134409
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c6d35a07e6b5bc1a8bd235d2e643f639f61da5d.
+> diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
+> @@ -60,25 +60,29 @@
+> [...]
+>  }:
+>  
+>  assert waylandSupport -> gtk3Support == true;
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "thunderbird";
+> -  version = "78.1.0";
+> +  version = "78.1.1";
+
+can this be two separate commits, one for the bump, one for the branding? Can be in the same PR, otherwise LGTM.
