@@ -1,23 +1,32 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "mstrangfeld" <mstrangfeld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-subtitles: init at 1.7.2
-Date: Thu, 13 Aug 2020 09:00:54 +0000
-Message-ID: <95098.c673356467@nixpkgs.nixlore.dev>
-In-Reply-To: <95098@nixpkgs.nixlore.dev>
-References: <95098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gradle: 6.5 -> 6.6
+Date: Thu, 13 Aug 2020 09:08:54 +0000
+Message-ID: <95322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95098#issuecomment-673356467
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95322
+X-GitHub-Login: mstrangfeld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You are still doing far too much work that should be done by `autoreconfHook` and `wrapGAppsHook`. I made a short example in the direction I meant:
+###### Motivation for this change
+The new version of Gradle has some great improvements: https://docs.gradle.org/6.6/release-notes.html
 
-Thanks a lot for giving the example. I didn't quite get what happens in preFixup phase ... if you have some referrences it would be
-of great help. Thank you.
-> 
+###### Things done
 
-> It compiles and runs, but I didn't test it (it may require more dependencies for all functionality to work). Just meant as an example to show how these hooks work.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I added gstreamer and gst-plugins-bad in order for video playback to work.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95322
+base-commit: 261b6cb102e15b45652c1337adc87cc9e6b93823
