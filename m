@@ -1,19 +1,22 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rustPlatform.buildRustPackage: Allow fetching `Cargo.lock` from a different URL
-Date: Thu, 13 Aug 2020 13:07:33 +0000
-Message-ID: <95331.c673467508@nixpkgs.nixlore.dev>
-In-Reply-To: <95331@nixpkgs.nixlore.dev>
-References: <95331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dovecot: 2.3.10.1 -> 2.3.11.3
+Date: Thu, 13 Aug 2020 13:16:23 +0000
+Message-ID: <95318.c673472028@nixpkgs.nixlore.dev>
+In-Reply-To: <95318@nixpkgs.nixlore.dev>
+References: <95318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95331#issuecomment-673467508
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95318#issuecomment-673472028
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fair enough, this is obviously only suitable if you have a patch somewhere (which is the case when a project doesn't have a Cargo.lock and you create a local commit with a locally generated lockfile).
+Result of `nixpkgs-review pr 95318` [1](https://github.com/Mic92/nixpkgs-review)
 
-Another approach that may be more suitable for you is the one in e.g. `cargo-make`:
+  3 packages built:
+- dovecot
 
-https://github.com/NixOS/nixpkgs/blob/db0540d1787fd8470f8b491b9474a3d10bcce700/pkgs/development/tools/rust/cargo-make/default.nix#L9-L22
+- dovecot_fts_xapian
+
+- dovecot_pigeonhole
