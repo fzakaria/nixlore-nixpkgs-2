@@ -1,23 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/50] systemd: 245.6 -> 246
-Date: Thu, 13 Aug 2020 18:58:42 +0000
-Message-ID: <94354.rc470179635@nixpkgs.nixlore.dev>
-In-Reply-To: <94354.patch.618e273861f7@nixpkgs.nixlore.dev>
-References: <94354@nixpkgs.nixlore.dev> <94354.patch.618e273861f7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjump: 1.3.1 -> 1.15
+Date: Thu, 13 Aug 2020 19:18:10 +0000
+Message-ID: <94405.merged.1597346290@nixpkgs.nixlore.dev>
+In-Reply-To: <94405@nixpkgs.nixlore.dev>
+References: <94405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94354#discussion_r470179635
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94405
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/systemd.nix b/nixos/tests/systemd.nix
-> @@ -145,8 +145,8 @@ import ./make-test-python.nix ({ pkgs, ... }: {
->  
->          output = machine.succeed("systemctl show | grep Watchdog")
->          assert "RuntimeWatchdogUSec=30s" in output
-
-For some reason this value isn't actually set, but stays at `0` (the others do get set).
-
-I'm not sure if this is an upstream bug or something only happening inside the VM - maybe someone can take a closer look.
+Merged into master as 541565180585457b5b51116f6e7f7cfab1a45d46.
