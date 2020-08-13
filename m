@@ -1,15 +1,23 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/41] glibc: 2.31 -> 2.32
-Date: Thu, 13 Aug 2020 01:24:32 +0000
-Message-ID: <95089.c673193239@nixpkgs.nixlore.dev>
-In-Reply-To: <95089@nixpkgs.nixlore.dev>
-References: <95089@nixpkgs.nixlore.dev>
+Subject: Update pidgin to 2.14
+Date: Thu, 13 Aug 2020 01:47:43 +0000
+Message-ID: <95296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95089#issuecomment-673193239
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95296
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat in case you have time to, could you please restart the `git`-build (https://hydra.nixos.org/build/125051048)? I repeatedly managed to build it locally without any issues.
+Looks like there has been a new release this year:
+
+* https://pidgin.im/posts/2020-06-2.14.0-released/
+* https://pidgin.im/posts/2020-06-2.14.1-released/
+
+maintainer: @vcunat 
+
+cc @masipcat it adds XDG portal support, which might be necessary for screen sharing on phosh and other Wayland clients.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/95296
