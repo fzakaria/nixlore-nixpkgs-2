@@ -1,15 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] intel-compute-runtime: add libstdc++ to RPATH
-Date: Thu, 13 Aug 2020 12:44:03 +0000
-Message-ID: <95168.c673455495@nixpkgs.nixlore.dev>
+Date: Thu, 13 Aug 2020 12:45:23 +0000
+Message-ID: <95168.c673456167@nixpkgs.nixlore.dev>
 In-Reply-To: <95168@nixpkgs.nixlore.dev>
 References: <95168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95168#issuecomment-673455495
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95168#issuecomment-673456167
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @mweinelt
+It's on my todo for today after work, thanks for poking.
