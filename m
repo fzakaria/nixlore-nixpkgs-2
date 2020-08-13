@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cbc: 2.10.3 -> 2.10.5
-Date: Thu, 13 Aug 2020 05:35:47 +0000
-Message-ID: <95310.patch.e2a906d1bfc0@nixpkgs.nixlore.dev>
-In-Reply-To: <95310@nixpkgs.nixlore.dev>
-References: <95310@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_coqPackages.coqhammer:_1.2_=E2=86=92_1.3?=
+Date: Thu, 13 Aug 2020 05:38:50 +0000
+Message-ID: <95311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95310/commits/e2a906d1bfc0fece465814937d5be79c8c6ad853
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95311
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/cbc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/math/cbc/default.nix b/pkgs/applications/science/math/cbc/default.nix
-index b75f3d3f7868..f3614f4972f8 100644
---- a/pkgs/applications/science/math/cbc/default.nix
-+++ b/pkgs/applications/science/math/cbc/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cbc";
--  version = "2.10.3";
-+  version = "2.10.5";
- 
-   src = fetchurl {
-     url = "https://www.coin-or.org/download/source/Cbc/Cbc-${version}.tgz";
--    sha256 = "1zzcg40ky5v96s7br2hqlkqdspwrn43kf3757g6c35wl29bq6f5d";
-+    sha256 = "0wk9vr6zc62gw71v7gnra5wxqlcljcgbhm5lasx236v791b986ns";
-   };
- 
-   configureFlags = [ "-C" ];
+Support for Coq 8.12
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95311
+base-commit: 9dac262767885b16294df9f35496b343b3ef9b9e
