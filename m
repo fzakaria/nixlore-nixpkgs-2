@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellyfin-mpv-shim: 1.5.11 -> 1.7.1
-Date: Thu, 13 Aug 2020 19:09:30 +0000
-Message-ID: <94654.merged.1597345770@nixpkgs.nixlore.dev>
-In-Reply-To: <94654@nixpkgs.nixlore.dev>
-References: <94654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ergo: 3.2.7 -> 3.3.0
+Date: Thu, 13 Aug 2020 19:31:06 +0000
+Message-ID: <95047.merged.1597347066@nixpkgs.nixlore.dev>
+In-Reply-To: <95047@nixpkgs.nixlore.dev>
+References: <95047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94654
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95047
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 421b2a04b094257276c99f2094ebe8a26f9c2c88.
+Merged into master as 52f1ffdb93ab7a77926270b5f7958d7d6b52d724.
