@@ -1,15 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "saulecabrera" <saulecabrera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sshd: AuthorizedKeysCommand permissions problem
-Date: Thu, 13 Aug 2020 11:13:25 +0000
-Message-ID: <94653.c673416171@nixpkgs.nixlore.dev>
-In-Reply-To: <94653@nixpkgs.nixlore.dev>
-References: <94653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asls: 0.4.0 -> 0.4.2
+Date: Thu, 13 Aug 2020 11:51:32 +0000
+Message-ID: <95024.r466688109@nixpkgs.nixlore.dev>
+In-Reply-To: <95024@nixpkgs.nixlore.dev>
+References: <95024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94653#issuecomment-673416171
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95024#pullrequestreview-466688109
+X-GitHub-Login: saulecabrera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm glad that helped. Great idea. Are you able to draft up a simple PR to help out? I'm stretched a bit thin at the moment and would really appreciate the assist.
+Approved.
+
+I've tested the build and it works correctly.
+
+Reviewed-by: saulecabrera <saulecabrera@users.noreply.github.com>
