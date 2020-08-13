@@ -1,44 +1,33 @@
-From: =?utf-8?q?Daniel_=C8=98erb=C4=83nescu?= <daniel@serbanescu.dk>
+From: "nasadorian" <nasadorian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] reportlab: 3.5.46 -> 3.5.47
-Date: Thu, 13 Aug 2020 20:54:30 +0000
-Message-ID: <95370.patch.e156c66677c8@nixpkgs.nixlore.dev>
-In-Reply-To: <95370@nixpkgs.nixlore.dev>
-References: <95370@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Rename incorrectly named vim Dracula plugin
+Date: Thu, 13 Aug 2020 20:58:09 +0000
+Message-ID: <95371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95370/commits/e156c66677c80b950559bf00b1e9c7006c844d2f
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95371
+X-GitHub-Login: nasadorian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/reportlab/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+The Dracula plugin for vim seems to be named `vim` due to the automation script and the structure of the repo `dracula/vim`. Updating the name of the package to not have a name collision with `vim` itself, and use the appropriate name for the plugin. https://github.com/dracula/vim/
 
-diff --git a/pkgs/development/python-modules/reportlab/default.nix b/pkgs/development/python-modules/reportlab/default.nix
-index 8463feca219a..a7c96ef2e6ed 100644
---- a/pkgs/development/python-modules/reportlab/default.nix
-+++ b/pkgs/development/python-modules/reportlab/default.nix
-@@ -11,11 +11,11 @@ let
-   ft = freetype.overrideAttrs (oldArgs: { dontDisableStatic = true; });
- in buildPythonPackage rec {
-   pname = "reportlab";
--  version = "3.5.46";
-+  version = "3.5.47";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "56d71b78e7e4bb31a93e1dff13c22d19b7fb3890b021a39b6c3661b095bd7de8";
-+    sha256 = "0gw0902yjszwxk0air69in7nk4h2q36r96ga3r4bz0p0cnmagcj5";
-   };
- 
-   checkInputs = [ glibcLocales ];
-@@ -30,6 +30,7 @@ in buildPythonPackage rec {
- 
-     # Remove the tests that require Vera fonts installed
-     rm tests/test_graphics_render.py
-+    rm tests/test_graphics_charts.py
-   '';
- 
-   checkPhase = ''
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95371
+base-commit: e155a010012556c7fb3ee89e9cdb52f08778c2b2
