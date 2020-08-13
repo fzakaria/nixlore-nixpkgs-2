@@ -1,10 +1,12 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cmake: Add a patch to fix a regression since CMake 3.18
-Date: Thu, 13 Aug 2020 10:52:42 +0000
-Message-ID: <95327@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cmake: Add a patch to fix a regression since CMake 3.18
+Date: Thu, 13 Aug 2020 10:52:43 +0000
+Message-ID: <95327.patch.57f057459516@nixpkgs.nixlore.dev>
+In-Reply-To: <95327@nixpkgs.nixlore.dev>
+References: <95327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95327/commits/57f0574595160eeffae999e0fbed2cabfafbfda1
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,28 +21,30 @@ Fix #94905.
 CMake references:
 - https://gitlab.kitware.com/cmake/cmake/-/issues/21072
 - https://gitlab.kitware.com/cmake/cmake/-/merge_requests/5118
-
 ---
+ pkgs/development/tools/build-managers/cmake/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-cc @ttuegel @lnl7 (maintainers)
-cc @orivej (found the regression)
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/95327
-base-commit: 7e189c56a16382e1987a847b24bc34d8b957fd98
+diff --git a/pkgs/development/tools/build-managers/cmake/default.nix b/pkgs/development/tools/build-managers/cmake/default.nix
+index 0b296f023adc..3ae9fe6f42c9 100644
+--- a/pkgs/development/tools/build-managers/cmake/default.nix
++++ b/pkgs/development/tools/build-managers/cmake/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, pkgconfig
++{ stdenv, lib, fetchurl, pkgconfig, fetchpatch
+ , bzip2, curl, expat, libarchive, xz, zlib, libuv, rhash
+ , buildPackages
+ # darwin attributes
+@@ -37,6 +37,12 @@ stdenv.mkDerivation rec {
+     # Derived from https://github.com/libuv/libuv/commit/1a5d4f08238dd532c3718e210078de1186a5920d
+     ./libuv-application-services.patch
+ 
++    # TODO: Remove this patch for a regression once CMake 3.18.2 is out:
++    (fetchpatch { # PCH: Avoid Apple-specific architecture flags on other platforms
++      url = "https://gitlab.kitware.com/cmake/cmake/-/commit/70ce1ad64a04a244bb1c03753da0752c61fc3a37.patch";
++      sha256 = "0jcdgv48j0dd4nlhyy3j0s3h6bcbrq2yg1mdhpgfqrb2y3p91fky";
++    })
++
+   ] ++ lib.optional stdenv.isCygwin ./3.2.2-cygwin.patch;
+ 
+   outputs = [ "out" ];
