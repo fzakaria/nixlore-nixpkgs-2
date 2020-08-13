@@ -1,31 +1,33 @@
-From: "turion" <turion@users.noreply.github.com>
+From: =?utf-8?q?Manuel_B=C3=A4renz?= <programming@manuelbaerenz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell-update: Mark essence-of-live-coding* as unbroken
-Date: Thu, 13 Aug 2020 13:58:35 +0000
-Message-ID: <95338@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell-update: Mark essence-of-live-coding* as unbroken
+Date: Thu, 13 Aug 2020 13:58:36 +0000
+Message-ID: <95338.patch.8cf19841e601@nixpkgs.nixlore.dev>
+In-Reply-To: <95338@nixpkgs.nixlore.dev>
+References: <95338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95338/commits/8cf19841e6014077b65706733c9f782c1cff8cf3
 X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95338
-base-commit: 144b1ddb1c3aa8c0f238bb6a89ddcc0d217e0ebd
+ .../haskell-modules/configuration-hackage2nix.yaml            | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 06cf7d55fdd0..4fdedca2738e 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -4744,10 +4744,6 @@ broken-packages:
+   - EsounD
+   - espial
+   - ess
+-  - essence-of-live-coding
+-  - essence-of-live-coding-gloss
+-  - essence-of-live-coding-pulse
+-  - essence-of-live-coding-quickcheck
+   - estimators
+   - EstProgress
+   - estreps
