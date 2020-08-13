@@ -1,19 +1,36 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Chromium stable 84.0.4147.125 crashes on startup
-Date: Thu, 13 Aug 2020 14:44:11 +0000
-Message-ID: <95319.c673520865@nixpkgs.nixlore.dev>
-In-Reply-To: <95319@nixpkgs.nixlore.dev>
-References: <95319@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/systemd: don't try to install systemd-initctl.{service,socket}
+Date: Thu, 13 Aug 2020 14:49:37 +0000
+Message-ID: <95342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95319#issuecomment-673520865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95342
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From https://github.com/NixOS/nixpkgs/commit/f527651a675deb387fcdaac8f1cdfba216869fe0:
+Spun out of https://github.com/NixOS/nixpkgs/pull/94354
 
-@aszlig You mean, chromium bundles its own version of fontconfig 2.10, which  is still used inside chromium, and it stumbles over our fontconfig config? Wow.
+Since systemd 246, these are only installed by systemd if
+HAVE_SYSV_COMPAT is true, which only is the case if you set
+sysvinit-path and sysvrcnd-path (which we explicitly unset in the
+systemd derivation for quite some time)
 
-In that case, could we provide a fontconfig 2.10-compatible config (and not build the optional fc caches), so we can keep `fontconfig_210` removed?
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95342
+base-commit: 4451f9b68f317de33f3e2f2e0dec7d8cd9ed2990
