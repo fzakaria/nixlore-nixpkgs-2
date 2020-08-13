@@ -1,15 +1,24 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zstd: fix shebangs when cross-compiling
-Date: Thu, 13 Aug 2020 20:28:55 +0000
-Message-ID: <95368.c673694508@nixpkgs.nixlore.dev>
-In-Reply-To: <95368@nixpkgs.nixlore.dev>
-References: <95368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.vim-clang-format: init at 2019-05-15
+Date: Thu, 13 Aug 2020 20:36:30 +0000
+Message-ID: <95366.rc470232708@nixpkgs.nixlore.dev>
+In-Reply-To: <95366.r467111479@nixpkgs.nixlore.dev>
+References: <95366@nixpkgs.nixlore.dev> <95366.r467111479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95368#issuecomment-673694508
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95366#discussion_r470232708
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build pkgsCross.aarch64-multiplatform.zstd
+> diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+> @@ -576,6 +579,10 @@ self: super: {
+>      passthru.python3Dependencies = ps: with ps; [ beancount ];
+>    });
+>  
+> +  vim-clang-format = super.vim-clang-format.overrideAttrs(old: {
+> +    propagatedBuildInputs = [ clang-tools ];
+> +  });
+
+I would prefer patching, and avoid adding stuff to a user's path
