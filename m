@@ -1,27 +1,15 @@
-From: "nglen" <nglen@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] nixos/pipewire: add transparent ALSA/PulseAudio/JACK support
-Date: Wed, 12 Aug 2020 20:38:46 +0000
-Message-ID: <93725.rc469531281@nixpkgs.nixlore.dev>
-In-Reply-To: <93725.rc469390658@nixpkgs.nixlore.dev>
-References: <93725@nixpkgs.nixlore.dev> <93725.rc469390658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomad: 0.11.3 -> 0.12.1
+Date: Thu, 13 Aug 2020 06:01:33 +0000
+Message-ID: <93820.c673279743@nixpkgs.nixlore.dev>
+In-Reply-To: <93820@nixpkgs.nixlore.dev>
+References: <93820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93725#discussion_r469531281
-X-GitHub-Login: nglen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93820#issuecomment-673279743
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/pipewire.nix b/nixos/modules/services/desktops/pipewire.nix
-> @@ -25,17 +35,76 @@ in {
-> [...]
->  
->  
->    ###### implementation
->    config = mkIf cfg.enable {
-> -    environment.systemPackages = packages;
-> +    environment.systemPackages = [ pkgs.pipewire ]
-> +                                 ++ lib.optional cfg.jack.enable jack-libs
-> +                                 ++ lib.optional cfg.pulse.enable pulse-libs;
-
-The problem is that then the programs use the hard-coded rpath values before `systemPackages`. This means they find the original libraries instead of the replacements.
+Closing, because this is fixed by #93197.
