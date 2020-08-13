@@ -1,66 +1,32 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.maildir-deduplicate: remove due to prolonged breakage
-Date: Thu, 13 Aug 2020 16:15:06 +0000
-Message-ID: <95349.patch.1cff045ab6e6@nixpkgs.nixlore.dev>
-In-Reply-To: <95349@nixpkgs.nixlore.dev>
-References: <95349@nixpkgs.nixlore.dev>
+Subject: Re: Chromium stable 84.0.4147.125 crashes on startup
+Date: Thu, 13 Aug 2020 16:16:27 +0000
+Message-ID: <95319.c673571543@nixpkgs.nixlore.dev>
+In-Reply-To: <95319@nixpkgs.nixlore.dev>
+References: <95319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95349/commits/1cff045ab6e6a6f1af3f634170fd3ae5ca1dc38e
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95319#issuecomment-673571543
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../maildir-deduplicate/default.nix           | 27 -------------------
- pkgs/top-level/python-packages.nix            |  2 --
- 2 files changed, 29 deletions(-)
- delete mode 100644 pkgs/development/python-modules/maildir-deduplicate/default.nix
+@jtojnar I recently switched to using flakes, and if I understand it correctly I'm using my own fork of nixpkgs, and everything else on default. At the moment my fork is just master + #95019 . I started getting this chromium problem because of updating from 593ec809b9f616f2f0dddc2765a96993c0cb8f0f + that PR to 6fffd50623b6d6e707bbe3dd83be498a0963946a + that PR.
 
-diff --git a/pkgs/development/python-modules/maildir-deduplicate/default.nix b/pkgs/development/python-modules/maildir-deduplicate/default.nix
-deleted file mode 100644
-index 33728ef4113c..000000000000
---- a/pkgs/development/python-modules/maildir-deduplicate/default.nix
-+++ /dev/null
-@@ -1,27 +0,0 @@
--{ stdenv
--, buildPythonPackage
--, fetchPypi
--, isPy27
--, click
--}:
--
--buildPythonPackage rec {
--  pname = "maildir-deduplicate";
--  version = "2.1.0";
--  disabled = !isPy27;
--
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "263c7f2c85dafe06eaa15e8d7ab83817204f70a5f08cc25a607f3f01ed130b42";
--  };
--
--  propagatedBuildInputs = [ click ];
--
--  meta = with stdenv.lib; {
--    description = "Command-line tool to deduplicate mails from a set of maildir folders";
--    homepage = "https://github.com/kdeldycke/maildir-deduplicate";
--    license = licenses.gpl2;
--    broken = true;
--  };
--
--}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9553589b3413..3aea31b31a87 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3490,8 +3490,6 @@ in {
- 
-   mailchimp = callPackage ../development/python-modules/mailchimp { };
- 
--  maildir-deduplicate = callPackage ../development/python-modules/maildir-deduplicate { };
--
-   mailman = callPackage ../servers/mail/mailman { };
- 
-   mailmanclient = callPackage ../development/python-modules/mailmanclient { };
+```
+{
+  inputs = {
+    nixpkgs.url = github:SFrijters/nixpkgs/falazure;
+  };
+
+  outputs = { nixpkgs, nix, self, ... }@inputs: {
+    nixosConfigurations.falazure = nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      modules =
+        [ (import ./configuration.nix) ];
+      specialArgs = { inherit inputs; };
+    };
+  };
+}
+```
