@@ -1,103 +1,164 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] ghc: set Stage1Only = YES on iOS
-Date: Thu, 13 Aug 2020 05:29:45 +0000
-Message-ID: <95309.patch.0be29459d689@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] androidenv: remove duplicate addons.nix entries
+Date: Thu, 13 Aug 2020 05:29:46 +0000
+Message-ID: <95309.patch.4cbca0893af3@nixpkgs.nixlore.dev>
 In-Reply-To: <95309@nixpkgs.nixlore.dev>
 References: <95309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95309/commits/0be29459d689b1b8adf79a3d74085ba9006c9cf4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95309/commits/4cbca0893af3b4bdac508894fb6d9b10040a5179
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We want stage1Only here even if system == system, since we can’t run
-the native arch simulator binaries locally.
 ---
- pkgs/development/compilers/ghc/8.10.1.nix | 2 +-
- pkgs/development/compilers/ghc/8.6.5.nix  | 2 +-
- pkgs/development/compilers/ghc/8.8.2.nix  | 2 +-
- pkgs/development/compilers/ghc/8.8.3.nix  | 2 +-
- pkgs/development/compilers/ghc/8.8.4.nix  | 2 +-
- pkgs/development/compilers/ghc/head.nix   | 2 +-
- 6 files changed, 6 insertions(+), 6 deletions(-)
+ .../mobile/androidenv/generated/addons.nix    | 128 ------------------
+ 1 file changed, 128 deletions(-)
 
-diff --git a/pkgs/development/compilers/ghc/8.10.1.nix b/pkgs/development/compilers/ghc/8.10.1.nix
-index 727fc91451e2..c0bcdaa6bee3 100644
---- a/pkgs/development/compilers/ghc/8.10.1.nix
-+++ b/pkgs/development/compilers/ghc/8.10.1.nix
-@@ -63,7 +63,7 @@ let
-     DYNAMIC_GHC_PROGRAMS = ${if enableShared then "YES" else "NO"}
-     INTEGER_LIBRARY = ${if enableIntegerSimple then "integer-simple" else "integer-gmp"}
-   '' + stdenv.lib.optionalString (targetPlatform != hostPlatform) ''
--    Stage1Only = ${if targetPlatform.system == hostPlatform.system then "NO" else "YES"}
-+    Stage1Only = ${if (targetPlatform.system == hostPlatform.system && !targetPlatform.isiOS) then "NO" else "YES"}
-     CrossCompilePrefix = ${targetPrefix}
-     HADDOCK_DOCS = NO
-     BUILD_SPHINX_HTML = NO
-diff --git a/pkgs/development/compilers/ghc/8.6.5.nix b/pkgs/development/compilers/ghc/8.6.5.nix
-index 06266556cf33..863fc74c037b 100644
---- a/pkgs/development/compilers/ghc/8.6.5.nix
-+++ b/pkgs/development/compilers/ghc/8.6.5.nix
-@@ -60,7 +60,7 @@ let
-     DYNAMIC_GHC_PROGRAMS = ${if enableShared then "YES" else "NO"}
-     INTEGER_LIBRARY = ${if enableIntegerSimple then "integer-simple" else "integer-gmp"}
-   '' + stdenv.lib.optionalString (targetPlatform != hostPlatform) ''
--    Stage1Only = ${if targetPlatform.system == hostPlatform.system then "NO" else "YES"}
-+    Stage1Only = ${if (targetPlatform.system == hostPlatform.system && !targetPlatform.isiOS) then "NO" else "YES"}
-     CrossCompilePrefix = ${targetPrefix}
-     HADDOCK_DOCS = NO
-     BUILD_SPHINX_HTML = NO
-diff --git a/pkgs/development/compilers/ghc/8.8.2.nix b/pkgs/development/compilers/ghc/8.8.2.nix
-index 305226b34079..af5c5433f1bc 100644
---- a/pkgs/development/compilers/ghc/8.8.2.nix
-+++ b/pkgs/development/compilers/ghc/8.8.2.nix
-@@ -60,7 +60,7 @@ let
-     DYNAMIC_GHC_PROGRAMS = ${if enableShared then "YES" else "NO"}
-     INTEGER_LIBRARY = ${if enableIntegerSimple then "integer-simple" else "integer-gmp"}
-   '' + stdenv.lib.optionalString (targetPlatform != hostPlatform) ''
--    Stage1Only = ${if targetPlatform.system == hostPlatform.system then "NO" else "YES"}
-+    Stage1Only = ${if (targetPlatform.system == hostPlatform.system && !targetPlatform.isiOS) then "NO" else "YES"}
-     CrossCompilePrefix = ${targetPrefix}
-     HADDOCK_DOCS = NO
-     BUILD_SPHINX_HTML = NO
-diff --git a/pkgs/development/compilers/ghc/8.8.3.nix b/pkgs/development/compilers/ghc/8.8.3.nix
-index aa4c378f200b..f6b0a8efdf22 100644
---- a/pkgs/development/compilers/ghc/8.8.3.nix
-+++ b/pkgs/development/compilers/ghc/8.8.3.nix
-@@ -63,7 +63,7 @@ let
-     DYNAMIC_GHC_PROGRAMS = ${if enableShared then "YES" else "NO"}
-     INTEGER_LIBRARY = ${if enableIntegerSimple then "integer-simple" else "integer-gmp"}
-   '' + stdenv.lib.optionalString (targetPlatform != hostPlatform) ''
--    Stage1Only = ${if targetPlatform.system == hostPlatform.system then "NO" else "YES"}
-+    Stage1Only = ${if (targetPlatform.system == hostPlatform.system && !targetPlatform.isiOS) then "NO" else "YES"}
-     CrossCompilePrefix = ${targetPrefix}
-     HADDOCK_DOCS = NO
-     BUILD_SPHINX_HTML = NO
-diff --git a/pkgs/development/compilers/ghc/8.8.4.nix b/pkgs/development/compilers/ghc/8.8.4.nix
-index 60c0f2cdd9d1..6efbef45bac2 100644
---- a/pkgs/development/compilers/ghc/8.8.4.nix
-+++ b/pkgs/development/compilers/ghc/8.8.4.nix
-@@ -63,7 +63,7 @@ let
-     DYNAMIC_GHC_PROGRAMS = ${if enableShared then "YES" else "NO"}
-     INTEGER_LIBRARY = ${if enableIntegerSimple then "integer-simple" else "integer-gmp"}
-   '' + stdenv.lib.optionalString (targetPlatform != hostPlatform) ''
--    Stage1Only = ${if targetPlatform.system == hostPlatform.system then "NO" else "YES"}
-+    Stage1Only = ${if (targetPlatform.system == hostPlatform.system && !targetPlatform.isiOS) then "NO" else "YES"}
-     CrossCompilePrefix = ${targetPrefix}
-     HADDOCK_DOCS = NO
-     BUILD_SPHINX_HTML = NO
-diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
-index 4b9ff94963dc..5d8b250d41df 100644
---- a/pkgs/development/compilers/ghc/head.nix
-+++ b/pkgs/development/compilers/ghc/head.nix
-@@ -66,7 +66,7 @@ let
-     DYNAMIC_GHC_PROGRAMS = ${if enableShared then "YES" else "NO"}
-     BIGNUM_BACKEND = ${if enableNativeBignum then "native" else "gmp"}
-   '' + stdenv.lib.optionalString (targetPlatform != hostPlatform) ''
--    Stage1Only = ${if targetPlatform.system == hostPlatform.system then "NO" else "YES"}
-+    Stage1Only = ${if (targetPlatform.system == hostPlatform.system && !targetPlatform.isiOS) then "NO" else "YES"}
-     CrossCompilePrefix = ${targetPrefix}
-     HADDOCK_DOCS = NO
-     BUILD_SPHINX_HTML = NO
+diff --git a/pkgs/development/mobile/androidenv/generated/addons.nix b/pkgs/development/mobile/androidenv/generated/addons.nix
+index 23a55595cce0..231e5b8ea22f 100644
+--- a/pkgs/development/mobile/androidenv/generated/addons.nix
++++ b/pkgs/development/mobile/androidenv/generated/addons.nix
+@@ -672,70 +672,6 @@
+     };
+     
+ 
+-    "extras;m2repository;com;android;support;constraint;constraint-layout-solver;1.0.0-alpha4" = {
+-      name = "extras-m2repository-com-android-support-constraint-constraint-layout-solver-1.0.0-alpha4";
+-      path = "extras/m2repository/com/android/support/constraint/constraint-layout-solver/1.0.0-alpha4";
+-      revision = "1";
+-      displayName = "com.android.support.constraint:constraint-layout-solver:1.0.0-alpha4";
+-      archives = {
+-      
+-        all = fetchurl {
+-          url = "https://dl.google.com/android/repository/com.android.support.constraint-constraint-layout-solver-1.0.0-alpha4.zip";
+-          sha1 = "2aa2aceecc6ba172742d0af0b43f11d03924eeb8";
+-        };
+-      
+-      };
+-    };
+-    
+-
+-    "extras;m2repository;com;android;support;constraint;constraint-layout-solver;1.0.0-alpha4" = {
+-      name = "extras-m2repository-com-android-support-constraint-constraint-layout-solver-1.0.0-alpha4";
+-      path = "extras/m2repository/com/android/support/constraint/constraint-layout-solver/1.0.0-alpha4";
+-      revision = "1";
+-      displayName = "com.android.support.constraint:constraint-layout-solver:1.0.0-alpha4";
+-      archives = {
+-      
+-        all = fetchurl {
+-          url = "https://dl.google.com/android/repository/com.android.support.constraint-constraint-layout-solver-1.0.0-alpha4.zip";
+-          sha1 = "2aa2aceecc6ba172742d0af0b43f11d03924eeb8";
+-        };
+-      
+-      };
+-    };
+-    
+-
+-    "extras;m2repository;com;android;support;constraint;constraint-layout-solver;1.0.0-alpha4" = {
+-      name = "extras-m2repository-com-android-support-constraint-constraint-layout-solver-1.0.0-alpha4";
+-      path = "extras/m2repository/com/android/support/constraint/constraint-layout-solver/1.0.0-alpha4";
+-      revision = "1";
+-      displayName = "com.android.support.constraint:constraint-layout-solver:1.0.0-alpha4";
+-      archives = {
+-      
+-        all = fetchurl {
+-          url = "https://dl.google.com/android/repository/com.android.support.constraint-constraint-layout-solver-1.0.0-alpha4.zip";
+-          sha1 = "2aa2aceecc6ba172742d0af0b43f11d03924eeb8";
+-        };
+-      
+-      };
+-    };
+-    
+-
+-    "extras;m2repository;com;android;support;constraint;constraint-layout-solver;1.0.0-alpha8" = {
+-      name = "extras-m2repository-com-android-support-constraint-constraint-layout-solver-1.0.0-alpha8";
+-      path = "extras/m2repository/com/android/support/constraint/constraint-layout-solver/1.0.0-alpha8";
+-      revision = "1";
+-      displayName = "Solver for ConstraintLayout 1.0.0-alpha8";
+-      archives = {
+-      
+-        all = fetchurl {
+-          url = "https://dl.google.com/android/repository/com.android.support.constraint-constraint-layout-solver-1.0.0-alpha8.zip";
+-          sha1 = "cd13d16a8f0198c1d6040ec8b1d0d4e5bb7feb6a";
+-        };
+-      
+-      };
+-    };
+-    
+-
+     "extras;m2repository;com;android;support;constraint;constraint-layout-solver;1.0.0-alpha8" = {
+       name = "extras-m2repository-com-android-support-constraint-constraint-layout-solver-1.0.0-alpha8";
+       path = "extras/m2repository/com/android/support/constraint/constraint-layout-solver/1.0.0-alpha8";
+@@ -896,70 +832,6 @@
+     };
+     
+ 
+-    "extras;m2repository;com;android;support;constraint;constraint-layout;1.0.0-alpha4" = {
+-      name = "extras-m2repository-com-android-support-constraint-constraint-layout-1.0.0-alpha4";
+-      path = "extras/m2repository/com/android/support/constraint/constraint-layout/1.0.0-alpha4";
+-      revision = "1";
+-      displayName = "com.android.support.constraint:constraint-layout:1.0.0-alpha4";
+-      archives = {
+-      
+-        all = fetchurl {
+-          url = "https://dl.google.com/android/repository/com.android.support.constraint-constraint-layout-1.0.0-alpha4.zip";
+-          sha1 = "645a9be1f0c1177301e71cd0ddccf1dd67c554fe";
+-        };
+-      
+-      };
+-    };
+-    
+-
+-    "extras;m2repository;com;android;support;constraint;constraint-layout;1.0.0-alpha4" = {
+-      name = "extras-m2repository-com-android-support-constraint-constraint-layout-1.0.0-alpha4";
+-      path = "extras/m2repository/com/android/support/constraint/constraint-layout/1.0.0-alpha4";
+-      revision = "1";
+-      displayName = "com.android.support.constraint:constraint-layout:1.0.0-alpha4";
+-      archives = {
+-      
+-        all = fetchurl {
+-          url = "https://dl.google.com/android/repository/com.android.support.constraint-constraint-layout-1.0.0-alpha4.zip";
+-          sha1 = "645a9be1f0c1177301e71cd0ddccf1dd67c554fe";
+-        };
+-      
+-      };
+-    };
+-    
+-
+-    "extras;m2repository;com;android;support;constraint;constraint-layout;1.0.0-alpha4" = {
+-      name = "extras-m2repository-com-android-support-constraint-constraint-layout-1.0.0-alpha4";
+-      path = "extras/m2repository/com/android/support/constraint/constraint-layout/1.0.0-alpha4";
+-      revision = "1";
+-      displayName = "com.android.support.constraint:constraint-layout:1.0.0-alpha4";
+-      archives = {
+-      
+-        all = fetchurl {
+-          url = "https://dl.google.com/android/repository/com.android.support.constraint-constraint-layout-1.0.0-alpha4.zip";
+-          sha1 = "645a9be1f0c1177301e71cd0ddccf1dd67c554fe";
+-        };
+-      
+-      };
+-    };
+-    
+-
+-    "extras;m2repository;com;android;support;constraint;constraint-layout;1.0.0-alpha8" = {
+-      name = "extras-m2repository-com-android-support-constraint-constraint-layout-1.0.0-alpha8";
+-      path = "extras/m2repository/com/android/support/constraint/constraint-layout/1.0.0-alpha8";
+-      revision = "1";
+-      displayName = "ConstraintLayout for Android 1.0.0-alpha8";
+-      archives = {
+-      
+-        all = fetchurl {
+-          url = "https://dl.google.com/android/repository/com.android.support.constraint-constraint-layout-1.0.0-alpha8.zip";
+-          sha1 = "7912ba03b04831f918f523648f118c4ee4da7604";
+-        };
+-      
+-      };
+-    };
+-    
+-
+     "extras;m2repository;com;android;support;constraint;constraint-layout;1.0.0-alpha8" = {
+       name = "extras-m2repository-com-android-support-constraint-constraint-layout-1.0.0-alpha8";
+       path = "extras/m2repository/com/android/support/constraint/constraint-layout/1.0.0-alpha8";
