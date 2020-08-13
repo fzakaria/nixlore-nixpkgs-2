@@ -1,13 +1,13 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] switcheroo-control: init at 2.3
-Date: Thu, 13 Aug 2020 21:12:08 +0000
-Message-ID: <95337.rc470251223@nixpkgs.nixlore.dev>
+Date: Thu, 13 Aug 2020 21:13:07 +0000
+Message-ID: <95337.rc470251737@nixpkgs.nixlore.dev>
 In-Reply-To: <95337.rc469983980@nixpkgs.nixlore.dev>
 References: <95337@nixpkgs.nixlore.dev> <95337.rc469983980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95337#discussion_r470251223
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95337#discussion_r470251737
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  mesonFlags = [ "-Dsystemdsystemunitdir=${placeholder "out"}/etc/systemd/system" "-Dhwdbdir=${placeholder "out"}/etc/udev/hwdb.d"];
 > +  format = "other";
 
-The `format` line?
+Yup-
