@@ -1,15 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] replacement: init at 0.4.4
-Date: Thu, 13 Aug 2020 21:28:53 +0000
-Message-ID: <95210.c673719747@nixpkgs.nixlore.dev>
-In-Reply-To: <95210@nixpkgs.nixlore.dev>
-References: <95210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fontconfig: Stop using versioned config dirs
+Date: Thu, 13 Aug 2020 21:37:26 +0000
+Message-ID: <95358.rc470263421@nixpkgs.nixlore.dev>
+In-Reply-To: <95358.patch.b49a76997012@nixpkgs.nixlore.dev>
+References: <95358@nixpkgs.nixlore.dev> <95358.patch.b49a76997012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95210#issuecomment-673719747
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95358#discussion_r470263421
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@siriobalmelli You did not follow my requests. Please read the link I gave you to nix.dev, and please don't use `with python.pkgs` for such a broad scope.
+> diff --git a/pkgs/development/libraries/fontconfig/default.nix b/pkgs/development/libraries/fontconfig/default.nix
+> @@ -106,32 +94,22 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+> -  # Don't try to write to /var/cache/fontconfig at install time.
+> -  installFlags = [ "fc_cachedir=$(TMPDIR)/dummy" "RUN_FC_CACHE_TEST=false" ];
+> +  installFlags = [
+> +    # Don't try to write to /var/cache/fontconfig at install time.
+> +    "fc_cachedir=$(TMPDIR)/dummy"
+> +    "RUN_FC_CACHE_TEST=false"
+> +    "sysconfdir=${placeholder "out"}/etc"
+
+Do we need to set `sysconfdir` for both install and configure?
