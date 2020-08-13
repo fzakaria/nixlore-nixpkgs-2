@@ -1,13 +1,13 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] z3: Add Java Bindings
-Date: Thu, 13 Aug 2020 11:41:57 +0000
-Message-ID: <92096.rc469889637@nixpkgs.nixlore.dev>
+Date: Thu, 13 Aug 2020 15:21:28 +0000
+Message-ID: <92096.rc470032891@nixpkgs.nixlore.dev>
 In-Reply-To: <92096.rc469870911@nixpkgs.nixlore.dev>
 References: <92096@nixpkgs.nixlore.dev> <92096.rc469870911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92096#discussion_r469889637
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92096#discussion_r470032891
+X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mkdir -p $python/lib
 > +    mv $out/lib/python* $python/lib/
 
-Because four lines above, the `$out/lib` directory has been moved to `$lib/lib`. This is not specific to Nix derivations.
+Makes sense.
