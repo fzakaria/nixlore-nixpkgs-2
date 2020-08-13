@@ -1,40 +1,37 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timescale-prometheus: init at 0.1.0-beta.1
-Date: Thu, 13 Aug 2020 20:17:27 +0000
-Message-ID: <95359.rc470222947@nixpkgs.nixlore.dev>
-In-Reply-To: <95359.rc470145241@nixpkgs.nixlore.dev>
-References: <95359@nixpkgs.nixlore.dev> <95359.rc470145241@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zstd: fix shebangs when cross-compiling
+Date: Thu, 13 Aug 2020 20:27:37 +0000
+Message-ID: <95368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95359#discussion_r470222947
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95368
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/timescale-prometheus/default.nix b/pkgs/servers/monitoring/timescale-prometheus/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +    owner = "timescale";
-> +    repo = pname;
-> +    rev = "${version}";
-> +    sha256 = "1q6xky4h9x4j2f0f6ajxwlnqq1pgd2n0z1ldrcifyamd90qkwcm5";
-> +  };
-> +
-> +  vendorSha256 = "sha256:1vp30y59w8mksqxy9ic37vj1jw4lbq24ahhb08a72rysylw94r57";
-> +
+###### Motivation for this change
 
-I'm finally able to get vendorSha256 into CommitHash.
-```
-"caller":"main.go:158","level":"info","msg":"Version:0.1.0-beta.1; Commit Hash: sha256:1vp30y59w8mksqxy9ic37vj1jw4lbq24ahhb08a72rysylw94r57","ts":"2020-08-13T20:14:46.641Z"
-```
+When cross-compiling, `zstdless` has `/bin/sh` as a shebang, while `zstdgrep` has build-time bash. `zstdgrep` is manually patched for running the tests, and the automatic `patchShebangs` after installation doesn't convert build-time bash to runtime bash.
 
-with
-```
-+  buildFlagsArray = ''
-+    -ldflags=
-+      -w
-+      -X main.CommitHash=${vendorSha256}
-+  '';
+Since we can't run tests while cross-compiling anyway, I moved the manual `patchShebangs` to `checkPhase`. This prevents it from interfering with the automatic `patchShebangs` fixup when cross-compiling. For native builds, build and runtime bash are the same, so this still works fine.
 
-```
+cc @orivej
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95368
+base-commit: afe22f645aa613f4e2c14172daba037875af39b6
