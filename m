@@ -1,15 +1,18 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-doc: init at 0.3.3
-Date: Fri, 14 Aug 2020 22:29:08 +0000
-Message-ID: <95161.merged.1597444148@nixpkgs.nixlore.dev>
-In-Reply-To: <95161@nixpkgs.nixlore.dev>
-References: <95161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [r20.03] pure-ftpd: add patches for CVE-2020-9274, CVE-2020-9365
+Date: Fri, 14 Aug 2020 22:30:05 +0000
+Message-ID: <95456.c674297550@nixpkgs.nixlore.dev>
+In-Reply-To: <95456@nixpkgs.nixlore.dev>
+References: <95456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95161
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95456#issuecomment-674297550
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d22cd376e501df3012f208488b9ff12384efffc6.
+Result of `nixpkgs-review pr 95456` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+- pure-ftpd
