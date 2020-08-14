@@ -1,18 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffoscope: 154 -> 156
-Date: Fri, 14 Aug 2020 20:21:38 +0000
-Message-ID: <95451.c674257137@nixpkgs.nixlore.dev>
-In-Reply-To: <95451@nixpkgs.nixlore.dev>
-References: <95451@nixpkgs.nixlore.dev>
+Subject: Re: 20.03: Kernelmodule `rtl8192eu` causes kernel panics during boot when using 5.x kernel
+Date: Fri, 14 Aug 2020 20:22:36 +0000
+Message-ID: <95448.c674257497@nixpkgs.nixlore.dev>
+In-Reply-To: <95448@nixpkgs.nixlore.dev>
+References: <95448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95451#issuecomment-674257137
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95448#issuecomment-674257497
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 95451` [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-- diffoscope
+looks like the version in `nixpkgs` is too old..
+cc @troydm
