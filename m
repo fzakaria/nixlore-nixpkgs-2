@@ -1,17 +1,27 @@
-From: "TomSmeets" <TomSmeets@users.noreply.github.com>
+From: "bratorange" <bratorange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] geogebra 6 : init at 6-0-598-0
-Date: Fri, 14 Aug 2020 12:44:23 +0000
-Message-ID: <95422.r467540492@nixpkgs.nixlore.dev>
-In-Reply-To: <95422@nixpkgs.nixlore.dev>
-References: <95422@nixpkgs.nixlore.dev>
+Date: Fri, 14 Aug 2020 12:46:04 +0000
+Message-ID: <95422.rc470601654@nixpkgs.nixlore.dev>
+In-Reply-To: <95422.rc470597891@nixpkgs.nixlore.dev>
+References: <95422@nixpkgs.nixlore.dev> <95422.rc470597891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95422#pullrequestreview-467540492
-X-GitHub-Login: TomSmeets
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95422#discussion_r470601654
+X-GitHub-Login: bratorange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/science/math/geogebra/geogebra_6.nix b/pkgs/applications/science/math/geogebra/geogebra_6.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +        install -Dm644 "${srcIcon}" \
+> +          "$out/share/icons/hicolor/scalable/apps/geogebra.svg"
+> +  '';
+> +
+> +  srcIcon = geogebra.srcIcon;
+> +
+> +  desktopItem = geogebra.desktopItem;
+> +  meta = with stdenv.lib; overrideExisting geogebra.meta { license = licenses.geogebra; maintainers = with maintainers;[ voidless ]; platforms = platforms.linux; };
 
-After a quick test it compiles and runs fine on NixOS. I added a few code style suggestions.
+ahh thanks for the tipp :)
