@@ -1,29 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] screenkey: 0.9 -> 1.2
-Date: Fri, 14 Aug 2020 20:03:44 +0000
-Message-ID: <95437.rc470840918@nixpkgs.nixlore.dev>
-In-Reply-To: <95437.rc470808617@nixpkgs.nixlore.dev>
-References: <95437@nixpkgs.nixlore.dev> <95437.rc470808617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.aiojobs: init at 0.2.2
+Date: Fri, 14 Aug 2020 20:04:42 +0000
+Message-ID: <95419.rc470841294@nixpkgs.nixlore.dev>
+In-Reply-To: <95419.rc470828278@nixpkgs.nixlore.dev>
+References: <95419@nixpkgs.nixlore.dev> <95419.rc470828278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95437#discussion_r470840918
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95419#discussion_r470841294
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/screenkey/default.nix b/pkgs/applications/video/screenkey/default.nix
-> @@ -1,55 +1,65 @@
+> diff --git a/pkgs/development/python-modules/aiojobs/default.nix b/pkgs/development/python-modules/aiojobs/default.nix
+> @@ -0,0 +1,43 @@
 > [...]
-> -      inherit libX11 libXtst;
-> -    })
-> -  ];
-> -
->    nativeBuildInputs = [
-> -    distutils_extra
-> -    setuptools-git
->      intltool
+> +, pygments
+> +, lib
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "aiojobs";
+> +  version = "0.2.2";
+> +  format = "flit";
 
-Hmm, looks like they use this old thing: https://bazaar.launchpad.net/~registry/python-distutils-extra/debian/files
-
-They should probably switch to something more modern but in the meanwhile we will have to keep this here :crying_cat_face:
+I'm of the opinion that we shouldn't bend over backwards for an EOL interpreter. marking it disabled is fine
