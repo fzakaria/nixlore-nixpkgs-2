@@ -1,32 +1,40 @@
-From: "samuelgrf" <samuelgrf@users.noreply.github.com>
+From: =?utf-8?q?Samuel_Gr=C3=A4fenstein?= <git@samuelgrf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] google-chrome-{beta,dev}: fix icons
-Date: Fri, 14 Aug 2020 02:15:02 +0000
-Message-ID: <95389@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] google-chrome-{beta,dev}: fix icons
+Date: Fri, 14 Aug 2020 02:15:03 +0000
+Message-ID: <95389.patch.b751c5ffdc84@nixpkgs.nixlore.dev>
+In-Reply-To: <95389@nixpkgs.nixlore.dev>
+References: <95389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95389/commits/b751c5ffdc84c4d98537cc36cf2925de7f8609a1
 X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The icon naming scheme for Chrome Beta/Dev has changed from `product_logo_{res}.png` to `product_logo_{res}_{branch}.png`.
-
-###### Things done
-Checked icon paths of all google-chrome* packages.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The icon naming scheme for Chrome Beta/Dev has changed from
+`product_logo_{res}.png` to `product_logo_{res}_{branch}.png`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95389
-base-commit: 117c05954b133af3f741bf6844332cb5eebc31f5
+ .../networking/browsers/google-chrome/default.nix         | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/google-chrome/default.nix b/pkgs/applications/networking/browsers/google-chrome/default.nix
+index 8d711b6de2fa..fa19c4efa9d8 100644
+--- a/pkgs/applications/networking/browsers/google-chrome/default.nix
++++ b/pkgs/applications/networking/browsers/google-chrome/default.nix
+@@ -119,9 +119,13 @@ in stdenv.mkDerivation {
+       --replace /opt $out/share \
+       --replace $out/share/google/$appname/google-$appname $exe
+ 
+-    for icon_file in $out/share/google/chrome*/product_logo_*[0-9].png; do
++    for icon_file in $out/share/google/chrome*/product_logo_[0-9]*.png; do
+       num_and_suffix="''${icon_file##*logo_}"
+-      icon_size="''${num_and_suffix%.*}"
++      if [ $dist = "stable" ]; then
++        icon_size="''${num_and_suffix%.*}"
++      else
++        icon_size="''${num_and_suffix%_*}"
++      fi
+       logo_output_prefix="$out/share/icons/hicolor"
+       logo_output_path="$logo_output_prefix/''${icon_size}x''${icon_size}/apps"
+       mkdir -p "$logo_output_path"
