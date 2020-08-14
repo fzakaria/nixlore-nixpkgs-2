@@ -1,30 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vtk_9: init at 9.0.1
-Date: Fri, 14 Aug 2020 23:57:22 +0000
-Message-ID: <95450.rc470909279@nixpkgs.nixlore.dev>
-In-Reply-To: <95450.patch.5ef9d22ef19c@nixpkgs.nixlore.dev>
-References: <95450@nixpkgs.nixlore.dev> <95450.patch.5ef9d22ef19c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-usage: 3.33.2 -> 3.32.0
+Date: Fri, 14 Aug 2020 23:58:02 +0000
+Message-ID: <95396.c674315384@nixpkgs.nixlore.dev>
+In-Reply-To: <95396@nixpkgs.nixlore.dev>
+References: <95396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95450#discussion_r470909279
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95396#issuecomment-674315384
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/vtk/9.x.nix b/pkgs/development/libraries/vtk/9.x.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +
-> +  enableParallelBuilding = true;
-> +
-> +  meta = {
-> +    description = "Open source libraries for 3D computer graphics, image processing and visualization";
-> +    homepage = "https://www.vtk.org/";
-> +    license = stdenv.lib.licenses.bsd3;
-> +    maintainers = with stdenv.lib.maintainers; [ knedlsepp ];
-
-this should be you, odd to make someone else maintainer
-```suggestion
-    maintainers = with stdenv.lib.maintainers; [ tfmoraes ];
-```
+Looking at the r-ryantm logs, it looks like the issue is actually in the update script.
