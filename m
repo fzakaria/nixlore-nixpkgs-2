@@ -1,27 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nar-serve: init at 0.3.0
-Date: Fri, 14 Aug 2020 12:21:59 +0000
-Message-ID: <95420.rc470590706@nixpkgs.nixlore.dev>
-In-Reply-To: <95420.patch.d15ece8a7098@nixpkgs.nixlore.dev>
-References: <95420@nixpkgs.nixlore.dev> <95420.patch.d15ece8a7098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chrootenv: ignore SIGINT while waiting for child
+Date: Fri, 14 Aug 2020 12:25:26 +0000
+Message-ID: <95360.c674049241@nixpkgs.nixlore.dev>
+In-Reply-To: <95360@nixpkgs.nixlore.dev>
+References: <95360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95420#discussion_r470590706
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95360#issuecomment-674049241
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/nar-serve.nix b/nixos/modules/services/networking/nar-serve.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +        '';
-> +      };
-> +
-> +      nixCacheURL = mkOption {
-> +        type = types.str;
-> +        default = "https://cache.nixos.org/";
-> +        description = ''
-> +          Binary cache URL to connect to.
+Moved to master.  I thought it would have more dependencies than it did...
 
-Let's add one more paragraph to explain that the syntax is compatible with the nix remote store URLs.
+I just did a quick test with bwrap, and it seems to have the same problem with ctrl-c.  I'll set up a test and investigate a bit.
