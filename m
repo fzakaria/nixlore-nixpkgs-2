@@ -1,24 +1,50 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glom: unstable -> 1.32.0
-Date: Fri, 14 Aug 2020 13:07:51 +0000
-Message-ID: <95423.rc470612321@nixpkgs.nixlore.dev>
-In-Reply-To: <95423.patch.06b94940290c@nixpkgs.nixlore.dev>
-References: <95423@nixpkgs.nixlore.dev> <95423.patch.06b94940290c@nixpkgs.nixlore.dev>
+Subject: glibc: undefined symbol __clock_nanosleep in librt.so
+Date: Fri, 14 Aug 2020 13:08:15 +0000
+Message-ID: <95425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95423#discussion_r470612321
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95425
+X-GitHub-Login: GuillaumeDesforges
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/glom/default.nix b/pkgs/applications/misc/glom/default.nix
-> @@ -93,7 +91,8 @@ in stdenv.mkDerivation rec {
->      evince
->      isocodes
->      python3.pkgs.pygobject3
-> -    gtksourceviewmm4
+**Describe the bug**
 
-Hmm, weird that they did not include the gtksourceview bump in the release.
+Upon trying to run haskell-language-server on current nixpkgs, hitting a `Undefined symbol __clock_nanosleep in librt.so`
 
-But it indeed looks like it is newer than fa5ff04f, compare commits in [current master](https://gitlab.gnome.org/GNOME/glom/-/commits/08299548799c31b219833b335f816f93620bd16a) with the [release](https://gitlab.gnome.org/GNOME/glom/-/commits/1.32.0).
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `nix-build "<nixpkgs>" -A haskell.packages.ghc883.haskell-language-server`
+2. Run the binary `result/bin/haskell-language-server` on any valid haskell file, it gives some error on parsing
+3. `nm -gD /nix/store/xg6ilb9g9zhi2zg1dpi4zcp288rhnvns-glibc-2.30/lib/librt.so | grep nano` gives a U for the symbol `__clock_nanosleep`
+
+Current `glibc` is 2.31 while the dependency here is 2.30. Worst: there is not even a `__clock_nanosleep` symbol in the `glibc` 2.31 derivation (`nix-build "<nixpkgs> -A glibc` then `nm result/lib/librt.so | grep nano` is empty)
+
+**Notify maintainers**
+
+**Metadata**
+```
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.57, NixOS, 20.09pre237781.32b46dd897a (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(theo): `"home-manager"`
+ - channels(root): `"nixos-20.09pre237781.32b46dd897a"`
+ - channels(arsleust): `"home-manager"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+  - haskell.packages.ghc883.haskell-language-server
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/95425
