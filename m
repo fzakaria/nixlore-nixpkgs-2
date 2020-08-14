@@ -1,24 +1,32 @@
-From: "dthorpe" <dthorpe@users.noreply.github.com>
+From: "MarcFontaine" <MarcFontaine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: package install command given by nixos.org doesn't work.
-Date: Fri, 14 Aug 2020 16:52:24 +0000
-Message-ID: <95435@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wsjtx: 2.1.2 -> 2.2.2
+Date: Fri, 14 Aug 2020 16:53:42 +0000
+Message-ID: <95436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95435
-X-GitHub-Login: dthorpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95436
+X-GitHub-Login: MarcFontaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-search for a package on https://nixos.org.  say, "webstorm"
-The search result page indicates:
+###### Motivation for this change
+Update wsjtx to the the latest version.
 
-> Install command | nix-env -iA nixos.jetbrains.webstorm
+###### Things done
 
-Copying that install command to my nix-enabled shell fails with error 
-> error: attribute 'nixos' in selection path 'nixos.jetbrains.webstorm' not found
-
-I understand from other bug/error discussion threads that this can be resolved by changing the package name to `nixpkgs.jetbrains.webstorm` but why is package search handing out broken names/commands?  Terrible experience for new users trying to get started with nix
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/95435
+GitHub: https://github.com/NixOS/nixpkgs/pull/95436
+base-commit: 96745f0228359a71051a1d0bda4080e7ec134ade
