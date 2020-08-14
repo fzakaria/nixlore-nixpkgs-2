@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] Introduce BuildFHSUserEnv with Bubblewrap as an alternative to chrootenv
-Date: Fri, 14 Aug 2020 13:12:46 +0000
-Message-ID: <94442.rc470614995@nixpkgs.nixlore.dev>
+Date: Fri, 14 Aug 2020 13:15:04 +0000
+Message-ID: <94442.rc470616267@nixpkgs.nixlore.dev>
 In-Reply-To: <94442.rc470502840@nixpkgs.nixlore.dev>
 References: <94442@nixpkgs.nixlore.dev> <94442.rc470502840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94442#discussion_r470614995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94442#discussion_r470616267
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # Compose /etc for the chroot environment
 > +  etcPkg = stdenv.mkDerivation {
 
-Ok. I was asking because @raboof was trying to remove it https://github.com/NixOS/nixpkgs/pull/80457 and I thought because we are now testing individual applications we might want to get rid of old stuff if it is not needed.
+The solution was to move it here: https://github.com/NixOS/nixpkgs/pull/80457/files#diff-0e0af17bff7614ce6822d64c6863bb1fR22
