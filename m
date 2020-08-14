@@ -1,15 +1,30 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_tllist:_1.0.1_=E2=86=92_1.0.2?=
-Date: Fri, 14 Aug 2020 23:56:58 +0000
-Message-ID: <95464.c674315196@nixpkgs.nixlore.dev>
-In-Reply-To: <95464@nixpkgs.nixlore.dev>
-References: <95464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vtk_9: init at 9.0.1
+Date: Fri, 14 Aug 2020 23:57:22 +0000
+Message-ID: <95450.rc470909279@nixpkgs.nixlore.dev>
+In-Reply-To: <95450.patch.5ef9d22ef19c@nixpkgs.nixlore.dev>
+References: <95450@nixpkgs.nixlore.dev> <95450.patch.5ef9d22ef19c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95464#issuecomment-674315196
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95450#discussion_r470909279
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build fuzzel
+> diff --git a/pkgs/development/libraries/vtk/9.x.nix b/pkgs/development/libraries/vtk/9.x.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +
+> +  enableParallelBuilding = true;
+> +
+> +  meta = {
+> +    description = "Open source libraries for 3D computer graphics, image processing and visualization";
+> +    homepage = "https://www.vtk.org/";
+> +    license = stdenv.lib.licenses.bsd3;
+> +    maintainers = with stdenv.lib.maintainers; [ knedlsepp ];
+
+this should be you, odd to make someone else maintainer
+```suggestion
+    maintainers = with stdenv.lib.maintainers; [ tfmoraes ];
+```
