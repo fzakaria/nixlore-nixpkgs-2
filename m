@@ -1,33 +1,36 @@
 From: "ymarkus" <ymarkus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libnifalcon: init at 1.1
-Date: Fri, 14 Aug 2020 09:09:17 +0000
-Message-ID: <95355.rc470505950@nixpkgs.nixlore.dev>
-In-Reply-To: <95355.patch.885b4d95edbf@nixpkgs.nixlore.dev>
-References: <95355@nixpkgs.nixlore.dev> <95355.patch.885b4d95edbf@nixpkgs.nixlore.dev>
+Date: Fri, 14 Aug 2020 09:10:23 +0000
+Message-ID: <95355.r467421837@nixpkgs.nixlore.dev>
+In-Reply-To: <95355@nixpkgs.nixlore.dev>
+References: <95355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95355#discussion_r470505950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95355#pullrequestreview-467421837
 X-GitHub-Login: ymarkus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libnifalcon/default.nix b/pkgs/development/libraries/libnifalcon/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = "http://qdot.github.com/libnifalcon/";
-> +    description = "Open source drivers for the Novint Falcon haptic controller";
-> +    license = licenses.bsd3;
-> +
-> +    longDescription =
-> +      ''libnifalcon is a development library for the NovInt Falcon,
+Changes requested.
 
-Please move the `''` up behind longDescription, so it looks like this:
-```
-longDescription = ''
-  libnifalcon is a development library for the NovInt Falcon,
-  [...]
-'';
-```
+##### Reviewed points
+
+- [x] package path fits guidelines
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package build on x86_64-linux
+- [x] executables tested on x86_64-linux
+- [x] `meta.description` is set and fits guidelines
+- [x] `meta.license` fits upstream license
+- [x] `meta.platforms` is set
+- [x] `meta.maintainers` is set
+- [x] build time only dependencies are declared in `nativeBuildInputs`
+- [x] source is fetched using the appropriate function
+- [x] phases are respected
+
+##### Possible improvements
+Please see my comments
+
+##### Comments
+Builds fine & all binaries can be run, although I can't test them more, as I don't have this device.
