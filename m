@@ -1,34 +1,15 @@
-From: "ymarkus" <ymarkus@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] odafileconverter: init at 21.7.0.0
-Date: Fri, 14 Aug 2020 16:43:24 +0000
-Message-ID: <95392.r467719985@nixpkgs.nixlore.dev>
-In-Reply-To: <95392@nixpkgs.nixlore.dev>
-References: <95392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: Add a patch to fix a regression since CMake 3.18
+Date: Fri, 14 Aug 2020 16:46:31 +0000
+Message-ID: <95327.merged.1597423591@nixpkgs.nixlore.dev>
+In-Reply-To: <95327@nixpkgs.nixlore.dev>
+References: <95327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95392#pullrequestreview-467719985
-X-GitHub-Login: ymarkus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95327
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-All good now from my side. Built & tested on `x86_64-linux`.
-
-##### Reviewed points
-
-- [x] package path fits guidelines
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] package build on x86_64-linux
-- [x] executables tested on x86_64-linux
-- [x] `meta.description` is set and fits guidelines
-- [x] `meta.license` fits upstream license
-- [x] `meta.platforms` is set
-- [x] `meta.maintainers` is set
-- [x] build time only dependencies are declared in `nativeBuildInputs`
-- [x] source is fetched using the appropriate function
-- [x] phases are respected
-
-Reviewed-by: ymarkus <ymarkus@users.noreply.github.com>
+Merged into staging as e3e1aa0536e1b8d86ffd574095efa4651ffc30de.
