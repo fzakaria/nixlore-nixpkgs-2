@@ -1,17 +1,52 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "indocomsoft" <indocomsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libinput: 1.15.6 -> 1.16.1
-Date: Fri, 14 Aug 2020 15:27:29 +0000
-Message-ID: <95427.c674129369@nixpkgs.nixlore.dev>
-In-Reply-To: <95427@nixpkgs.nixlore.dev>
-References: <95427@nixpkgs.nixlore.dev>
+Subject: gjs failed to build
+Date: Fri, 14 Aug 2020 15:31:12 +0000
+Message-ID: <95433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95427#issuecomment-674129369
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95433
+X-GitHub-Login: indocomsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Announcement: https://lists.freedesktop.org/archives/wayland-devel/2020-August/041578.html
+Specifically, I'm getting exactly as this failed hydra job: https://hydra.nixos.org/build/125198506
 
-Looks like there was a regression: https://lists.freedesktop.org/archives/wayland-devel/2020-August/041590.html
+**Describe the bug**
+gjs failed to build with seemingly spurious test failure
+
+**To Reproduce**
+installing (+ building) gjs nix package should succeed
+
+**Expected behavior**
+The job should pass
+
+**Screenshots**
+nil
+
+**Additional context**
+https://hydra.nixos.org/build/125198506
+
+**Notify maintainers**
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.7.14, NixOS, 20.09.git.d4bbe9a3ed8 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(root): `"nixos-20.03.1950.48723f48ab9"`
+ - nixpkgs: `/home/julius/nixpkgs`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module: 
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/95433
