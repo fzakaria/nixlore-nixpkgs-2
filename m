@@ -1,34 +1,37 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_tllist:_1.0.1_=E2=86=92_1.0.2?=
-Date: Fri, 14 Aug 2020 23:45:17 +0000
-Message-ID: <95464@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_tllist:_1.0.1_=E2=86=92_1.0.2?=
+Date: Fri, 14 Aug 2020 23:45:18 +0000
+Message-ID: <95464.patch.8c84a3b4334b@nixpkgs.nixlore.dev>
+In-Reply-To: <95464@nixpkgs.nixlore.dev>
+References: <95464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95464/commits/8c84a3b4334b550a718f0d1c5a6f1efdcc60e429
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Minor update.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @fionera
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95464
-base-commit: ff8e1825ab87f010e37ecca4ce18b8f5c1bf0275
+ pkgs/development/libraries/tllist/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/tllist/default.nix b/pkgs/development/libraries/tllist/default.nix
+index 1b5ea1ff39b7..a17b3e415d51 100644
+--- a/pkgs/development/libraries/tllist/default.nix
++++ b/pkgs/development/libraries/tllist/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "tllist";
+-  version = "1.0.1";
++  version = "1.0.2";
+ 
+   src = fetchgit {
+     url = "https://codeberg.org/dnkl/tllist.git";
+     rev = "${version}";
+-    sha256 = "0xifbbfg1kn281jybdc6ns5kzz0daha4hf47bd0yc0wcmvcfbgmp";
++    sha256 = "095wly66z9n2r6h318rackgl4g1w9l1vj96367ngcw7rpva9yppl";
+   };
+ 
+   nativeBuildInputs = [
