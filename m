@@ -1,35 +1,15 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] postgresql_12: 12.3 -> 12.4
-Date: Fri, 14 Aug 2020 05:07:23 +0000
-Message-ID: <95403.patch.fd741310af0b@nixpkgs.nixlore.dev>
-In-Reply-To: <95403@nixpkgs.nixlore.dev>
-References: <95403@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.uucd:_10.0.0_=E2=86=92_13.0.0?=
+Date: Fri, 14 Aug 2020 05:35:27 +0000
+Message-ID: <95157.merged.1597383327@nixpkgs.nixlore.dev>
+In-Reply-To: <95157@nixpkgs.nixlore.dev>
+References: <95157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95403/commits/fd741310af0b405b9d3575bb91589905541f1338
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95157
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://www.postgresql.org/docs/12/release-12-4.html
----
- pkgs/servers/sql/postgresql/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-index cbee859eb759..e759a62c2eb9 100644
---- a/pkgs/servers/sql/postgresql/default.nix
-+++ b/pkgs/servers/sql/postgresql/default.nix
-@@ -214,9 +214,9 @@ in self: {
-   };
- 
-   postgresql_12 = self.callPackage generic {
--    version = "12.3";
-+    version = "12.4";
-     psqlSchema = "12";
--    sha256 = "0hfg3n7rlz96579cj3z1dh2idl15rh3wfvn8jl31jj4h2yk69vcl";
-+    sha256 = "1k06wryy8p4s1fim9qafcjlak3f58l0wqaqnrccr9x9j5jz3zsdy";
-     this = self.postgresql_12;
-     inherit self;
-   };
+Merged into master as 49a99103c83bc5dc46576834f575a400b1940a4f.
