@@ -1,34 +1,36 @@
-From: "danielfullmer" <danielfullmer@users.noreply.github.com>
+From: "Daniel Fullmer" <danielrf12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] diffoscope: 154 -> 156
-Date: Fri, 14 Aug 2020 20:00:45 +0000
-Message-ID: <95451@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] diffoscope: 154 -> 156
+Date: Fri, 14 Aug 2020 20:00:46 +0000
+Message-ID: <95451.patch.374cab065ef5@nixpkgs.nixlore.dev>
+In-Reply-To: <95451@nixpkgs.nixlore.dev>
+References: <95451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95451/commits/374cab065ef5f858329799a775fa2829452b878d
 X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest diffoscope: https://diffoscope.org/news/diffoscope-156-released/
-
-Built and tested both with and without `enableBloat=true`
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95451
-base-commit: cee1971dfd89c432eaa8afcb89a12963cdf7be22
+ pkgs/tools/misc/diffoscope/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
+index 5e5bad8b54a3..324b31a186b9 100644
+--- a/pkgs/tools/misc/diffoscope/default.nix
++++ b/pkgs/tools/misc/diffoscope/default.nix
+@@ -16,11 +16,11 @@ let
+ in
+ python3Packages.buildPythonApplication rec {
+   pname = "diffoscope";
+-  version = "154";
++  version = "156";
+ 
+   src = fetchurl {
+     url    = "https://diffoscope.org/archive/diffoscope-${version}.tar.bz2";
+-    sha256 = "1l39ayshl29fl54skcrwc6a412np4ki25h1zj2n9lhir3g1v4rxs";
++    sha256 = "1irmsa0g0hggxijqyy7mghc8zy82cr6zn8qil253pm426j7gf7vm";
+   };
+ 
+   outputs = [ "out" "man" ];
