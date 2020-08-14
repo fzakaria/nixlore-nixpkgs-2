@@ -1,38 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "samuelgrf" <samuelgrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] s3fs: 1.86 -> 1.87
-Date: Fri, 14 Aug 2020 01:55:13 +0000
-Message-ID: <95388.patch.1aba5fcb4afd@nixpkgs.nixlore.dev>
-In-Reply-To: <95388@nixpkgs.nixlore.dev>
-References: <95388@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] google-chrome-{beta,dev}: fix icons
+Date: Fri, 14 Aug 2020 02:15:02 +0000
+Message-ID: <95389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95388/commits/1aba5fcb4afd55fd26161608aa1f517b2f7351f0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95389
+X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/s3fs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The icon naming scheme for Chrome Beta/Dev has changed from `product_logo_{res}.png` to `product_logo_{res}_{branch}.png`.
 
-diff --git a/pkgs/tools/filesystems/s3fs/default.nix b/pkgs/tools/filesystems/s3fs/default.nix
-index 282252b4b13a..3e91a1b0c475 100644
---- a/pkgs/tools/filesystems/s3fs/default.nix
-+++ b/pkgs/tools/filesystems/s3fs/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "s3fs-fuse";
--  version = "1.86";
-+  version = "1.87";
- 
-   src = fetchFromGitHub {
-     owner  = "s3fs-fuse";
-     repo   = "s3fs-fuse";
-     rev    = "v${version}";
--    sha256 = "115zqbspr17xmidhizjmsqv9c7ql2jhmxws8wh59bpz2335kn0q7";
-+    sha256 = "09ib3sh6vg3z7cpccj3ysgpdyf84a98lf6nz15a61r4l27h111f2";
-   };
- 
-   buildInputs = [ curl openssl libxml2 ]
+###### Things done
+Checked icon paths of all google-chrome* packages.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95389
+base-commit: 117c05954b133af3f741bf6844332cb5eebc31f5
