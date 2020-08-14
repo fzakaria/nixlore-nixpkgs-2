@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssh-ident: switch to python3 interpreter
-Date: Fri, 14 Aug 2020 07:12:44 +0000
-Message-ID: <92912.c673926467@nixpkgs.nixlore.dev>
-In-Reply-To: <92912@nixpkgs.nixlore.dev>
-References: <92912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librealsense: refactor to allow use of cuda, and prepare for python integration
+Date: Fri, 14 Aug 2020 07:12:45 +0000
+Message-ID: <92997.c673926476@nixpkgs.nixlore.dev>
+In-Reply-To: <92997@nixpkgs.nixlore.dev>
+References: <92997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92912#issuecomment-673926467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92997#issuecomment-673926476
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
