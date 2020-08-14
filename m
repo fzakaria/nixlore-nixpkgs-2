@@ -1,15 +1,33 @@
 From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.uucd:_10.0.0_=E2=86=92_13.0.0?=
-Date: Fri, 14 Aug 2020 05:35:27 +0000
-Message-ID: <95157.merged.1597383327@nixpkgs.nixlore.dev>
-In-Reply-To: <95157@nixpkgs.nixlore.dev>
-References: <95157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.uunf: re-generate source from the Unicode Character Database
+Date: Fri, 14 Aug 2020 05:52:39 +0000
+Message-ID: <95404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95404
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49a99103c83bc5dc46576834f575a400b1940a4f.
+###### Motivation for this change
+
+Let’s hope this fixes the build on Aarch
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95404
+base-commit: 49a99103c83bc5dc46576834f575a400b1940a4f
