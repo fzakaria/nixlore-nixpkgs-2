@@ -1,23 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/50] systemd: 245.6 -> 246
-Date: Fri, 14 Aug 2020 16:34:34 +0000
-Message-ID: <94354.rc470731595@nixpkgs.nixlore.dev>
-In-Reply-To: <94354.rc470179635@nixpkgs.nixlore.dev>
-References: <94354@nixpkgs.nixlore.dev> <94354.rc470179635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyspread: Correct dependencies and make wrapper
+Date: Fri, 14 Aug 2020 17:28:28 +0000
+Message-ID: <94537.c674181385@nixpkgs.nixlore.dev>
+In-Reply-To: <94537@nixpkgs.nixlore.dev>
+References: <94537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94354#discussion_r470731595
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94537#issuecomment-674181385
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/systemd.nix b/nixos/tests/systemd.nix
-> @@ -145,8 +145,8 @@ import ./make-test-python.nix ({ pkgs, ... }: {
->  
->          output = machine.succeed("systemctl show | grep Watchdog")
->          assert "RuntimeWatchdogUSec=30s" in output
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-@Emantor this is only for per-service watchdog properties, which can be changed via the `sd_notify` protocol, isn't it?
-
-Here, it's specifically the system-wide `RuntimeWatchdogUSec` property which doesn't seem to be honored, `RebootWatchdogUSec` and `KExecWatchdogUSec` are changed, which is really confusing.
+https://discourse.nixos.org/t/need-help-wrapping-pyspread/8573/1
