@@ -1,15 +1,17 @@
 From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fping: 4.4 -> 5.0
-Date: Fri, 14 Aug 2020 06:46:15 +0000
-Message-ID: <95380.merged.1597387575@nixpkgs.nixlore.dev>
-In-Reply-To: <95380@nixpkgs.nixlore.dev>
-References: <95380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fatsort: 1.6.2.605 -> 1.6.3.622
+Date: Fri, 14 Aug 2020 06:49:34 +0000
+Message-ID: <95377.r467343779@nixpkgs.nixlore.dev>
+In-Reply-To: <95377@nixpkgs.nixlore.dev>
+References: <95377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95377#pullrequestreview-467343779
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76c90a87114b93f9e3b812001264ea1e3b677186.
+Approved.
+
+Reviewed-by: danieldk <danieldk@users.noreply.github.com>
