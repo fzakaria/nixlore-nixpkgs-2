@@ -1,38 +1,21 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libipt: 2.0.1 -> 2.0.2
-Date: Fri, 14 Aug 2020 17:35:31 +0000
-Message-ID: <95443.patch.8896e109039f@nixpkgs.nixlore.dev>
-In-Reply-To: <95443@nixpkgs.nixlore.dev>
-References: <95443@nixpkgs.nixlore.dev>
+Subject: Re: xdg user directories not working by default
+Date: Fri, 14 Aug 2020 17:36:43 +0000
+Message-ID: <95276.c674184811@nixpkgs.nixlore.dev>
+In-Reply-To: <95276@nixpkgs.nixlore.dev>
+References: <95276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95443/commits/8896e109039f3bdf943a9073c7fef267049a571b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95276#issuecomment-674184811
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libipt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hmm, I would expect GLib to return some default value when xdg-user-dirs are not set but there does not seem to be a spec and GLib only does so for Desktop:
 
-diff --git a/pkgs/development/libraries/libipt/default.nix b/pkgs/development/libraries/libipt/default.nix
-index cb4db488dc42..79ae927fc24b 100644
---- a/pkgs/development/libraries/libipt/default.nix
-+++ b/pkgs/development/libraries/libipt/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libipt";
--  version = "2.0.1";
-+  version = "2.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "intel";
-     repo = "libipt";
-     rev = "v${version}";
--    sha256 = "19y1lk5z1rf8xmr08m8zrpjkgr5as83b96xyaxwn67m2wz58mpmh";
-+    sha256 = "095agnk7r2sq5yas6c1ri8fmsl55n4l5hkl6j5l397p9nxvxvrkc";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+https://gitlab.gnome.org/GNOME/glib/-/blob/83a59e99ff816c1f3d7f92e7580d80b392883e49/glib/gutils.c#L2265-2278
+
+Unlike xdg-user-dir, which falls back to home directory:
+
+https://gitlab.freedesktop.org/xdg/xdg-user-dirs/-/blob/97ff189affdbf0d33c0f8e91d3fd5608f425ef96/xdg-user-dir-lookup.c#L181-185
