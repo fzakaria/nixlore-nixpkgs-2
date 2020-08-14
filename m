@@ -1,25 +1,15 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-update: Mark essence-of-live-coding* as unbroken
-Date: Fri, 14 Aug 2020 07:50:52 +0000
-Message-ID: <95338.rc470466624@nixpkgs.nixlore.dev>
-In-Reply-To: <95338.rc470382294@nixpkgs.nixlore.dev>
-References: <95338@nixpkgs.nixlore.dev> <95338.rc470382294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hasura: 1.2.1 -> 1.3.1-beta.1
+Date: Fri, 14 Aug 2020 07:55:08 +0000
+Message-ID: <95369.c673943103@nixpkgs.nixlore.dev>
+In-Reply-To: <95369@nixpkgs.nixlore.dev>
+References: <95369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95338#discussion_r470466624
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95369#issuecomment-673943103
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-> @@ -734,10 +734,6 @@ default-package-overrides:
->    - errors-ext ==0.4.2
->    - ersatz ==0.4.8
->    - esqueleto ==3.3.3.2
-> -  - essence-of-live-coding ==0.1.0.3
-> -  - essence-of-live-coding-gloss ==0.1.0.3
-> -  - essence-of-live-coding-pulse ==0.1.0.3
-> -  - essence-of-live-coding-quickcheck ==0.1.0.3
-
-I reverted this.
+@peti can you then suggest what would be the way to package hasura (it's not on hackage and uses very specific version constraints for some packages)?
