@@ -1,15 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] Introduce BuildFHSUserEnv with Bubblewrap as an alternative to chrootenv
-Date: Fri, 14 Aug 2020 08:36:40 +0000
-Message-ID: <94442.c673960824@nixpkgs.nixlore.dev>
+Date: Fri, 14 Aug 2020 09:02:53 +0000
+Message-ID: <94442.rc470502840@nixpkgs.nixlore.dev>
 In-Reply-To: <94442@nixpkgs.nixlore.dev>
 References: <94442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94442#issuecomment-673960824
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94442#discussion_r470502840
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've come up with a cleaner solution to selectively use bubblewrap, will rebase to fix merge conflicts now
+> diff --git a/pkgs/build-support/build-fhs-userenv-bw/env.nix b/pkgs/build-support/build-fhs-userenv-bw/env.nix
+> @@ -0,0 +1,167 @@
+> [...]
+> +    export PKG_CONFIG_PATH=/usr/lib/pkgconfig
+> +    export ACLOCAL_PATH=/usr/share/aclocal
+> +
+> +    ${profile}
+> +  '';
+> +
+> +  # Compose /etc for the chroot environment
+> +  etcPkg = stdenv.mkDerivation {
+
+Question: what is actually the purpose of shadowing etc?
