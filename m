@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] joker: 0.15.5 -> 0.15.6
-Date: Fri, 14 Aug 2020 07:43:41 +0000
-Message-ID: <95407.patch.4024adfa3a34@nixpkgs.nixlore.dev>
-In-Reply-To: <95407@nixpkgs.nixlore.dev>
-References: <95407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-update: Mark essence-of-live-coding* as unbroken
+Date: Fri, 14 Aug 2020 07:49:05 +0000
+Message-ID: <95338.rc470465814@nixpkgs.nixlore.dev>
+In-Reply-To: <95338.rc470382294@nixpkgs.nixlore.dev>
+References: <95338@nixpkgs.nixlore.dev> <95338.rc470382294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95407/commits/4024adfa3a34152dd71a2a45ba0c265fd2257a10
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95338#discussion_r470465814
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/joker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+> @@ -734,10 +734,6 @@ default-package-overrides:
+>    - errors-ext ==0.4.2
+>    - ersatz ==0.4.8
+>    - esqueleto ==3.3.3.2
+> -  - essence-of-live-coding ==0.1.0.3
+> -  - essence-of-live-coding-gloss ==0.1.0.3
+> -  - essence-of-live-coding-pulse ==0.1.0.3
+> -  - essence-of-live-coding-quickcheck ==0.1.0.3
 
-diff --git a/pkgs/development/interpreters/joker/default.nix b/pkgs/development/interpreters/joker/default.nix
-index 48f2ee056bae..2bf64be17ea4 100644
---- a/pkgs/development/interpreters/joker/default.nix
-+++ b/pkgs/development/interpreters/joker/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "joker";
--  version = "0.15.5";
-+  version = "0.15.6";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "candid82";
-     repo = "joker";
--    sha256 = "0v4mamd5zkw7r9gfl4rzy4mr1d7ni9klryd93izqssgps954bikz";
-+    sha256 = "1yi9q8ibia6gz6s30i3bjrbmlhj6knrb3d73113dxrs8abi1mkbh";
-   };
- 
-   vendorSha256 = "031ban30kx84r54fj9aq96pwkz9nqh4p9yzs4l8i1wqmy52rldvl";
+Oh, I misunderstood that then. Thanks for pointing out! I always have trouble finding my way around in this very long file.
+
+I guess one could refactor it and put the list of broken packages in a separate file, so one always finds them.
