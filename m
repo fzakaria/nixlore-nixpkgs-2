@@ -1,19 +1,15 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui: init at 0.8.0
-Date: Fri, 14 Aug 2020 16:56:30 +0000
-Message-ID: <94923.c674167904@nixpkgs.nixlore.dev>
-In-Reply-To: <94923@nixpkgs.nixlore.dev>
-References: <94923@nixpkgs.nixlore.dev>
+Subject: Re: Nheko fails to build on master / latest channells
+Date: Fri, 14 Aug 2020 17:17:50 +0000
+Message-ID: <94942.c674177075@nixpkgs.nixlore.dev>
+In-Reply-To: <94942@nixpkgs.nixlore.dev>
+References: <94942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94923#issuecomment-674167904
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94942#issuecomment-674177075
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to work great so far.
-
-I knew somebody would add this promptly after reading the [original post](https://discussions.agilebits.com/discussion/114964/1password-for-linux-development-preview#latest).
-
-Thank you!
+Closing as https://github.com/NixOS/nixpkgs/pull/95327 should fix this.
