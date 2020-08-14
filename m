@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snap7: init at 1.4.2
-Date: Fri, 14 Aug 2020 07:18:14 +0000
-Message-ID: <92880.c673928561@nixpkgs.nixlore.dev>
-In-Reply-To: <92880@nixpkgs.nixlore.dev>
-References: <92880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librealsense: refactor to allow use of cuda, and prepare for python integration
+Date: Fri, 14 Aug 2020 13:15:47 +0000
+Message-ID: <92997.c674069329@nixpkgs.nixlore.dev>
+In-Reply-To: <92997@nixpkgs.nixlore.dev>
+References: <92997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92880#issuecomment-673928561
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92997#issuecomment-674069329
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/258
+well ping @jonringer
