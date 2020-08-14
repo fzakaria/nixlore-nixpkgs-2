@@ -1,34 +1,50 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "Philipp" <philipp+dev@xndr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnunet: 0.13.1 -> 0.13.2
-Date: Fri, 14 Aug 2020 10:34:45 +0000
-Message-ID: <95411@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnunet: 0.13.1 -> 0.13.2
+Date: Fri, 14 Aug 2020 10:34:46 +0000
+Message-ID: <95411.patch.b2c28fb3b558@nixpkgs.nixlore.dev>
+In-Reply-To: <95411@nixpkgs.nixlore.dev>
+References: <95411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95411/commits/b2c28fb3b558ef0dae3617a71d12d5da0b718991
 X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bump gnunet version by me (a maintainer)
-
-###### Things done
-
-Updated gnunet proper and removed the version pin from gnunet-gtk since that wasn't updated and irc told me that they are not planning on keeping the versions fully in sync.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95411
-base-commit: 7fda64b4d734d04d9beedf0e9d11a0625b789ee7
+ pkgs/applications/networking/p2p/gnunet/default.nix | 4 ++--
+ pkgs/applications/networking/p2p/gnunet/gtk.nix     | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/p2p/gnunet/default.nix b/pkgs/applications/networking/p2p/gnunet/default.nix
+index 23a0c76026cb..618ca0749125 100644
+--- a/pkgs/applications/networking/p2p/gnunet/default.nix
++++ b/pkgs/applications/networking/p2p/gnunet/default.nix
+@@ -5,11 +5,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnunet";
+-  version = "0.13.1";
++  version = "0.13.2";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/gnunet/${pname}-${version}.tar.gz";
+-    sha256 = "15jnca5zxng7r6m3qzq9lr73xxq0v6mvcp0lny3zrlkz5s2nmmq3";
++    sha256 = "0b4a6bxwhpmj274d281vhny7i5rwydrdmab76xk6ji8vf0p705dn";
+   };
+ 
+   enableParallelBuilding = true;
+diff --git a/pkgs/applications/networking/p2p/gnunet/gtk.nix b/pkgs/applications/networking/p2p/gnunet/gtk.nix
+index d7c15889fec7..4090814b3da8 100644
+--- a/pkgs/applications/networking/p2p/gnunet/gtk.nix
++++ b/pkgs/applications/networking/p2p/gnunet/gtk.nix
+@@ -12,7 +12,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnunet-gtk";
+-  inherit (gnunet) version;
++  version = "0.13.1";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/gnunet/${pname}-${version}.tar.gz";
