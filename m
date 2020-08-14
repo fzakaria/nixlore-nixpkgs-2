@@ -1,37 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "TheUserCreated" <TheUserCreated@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] frostwire-bin: 6.8.4 -> 6.8.5
-Date: Fri, 14 Aug 2020 01:11:18 +0000
-Message-ID: <95385.patch.2910787789fe@nixpkgs.nixlore.dev>
-In-Reply-To: <95385@nixpkgs.nixlore.dev>
-References: <95385@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] papermc: 1.15.2r161 -> 1.16.2r141
+Date: Fri, 14 Aug 2020 01:20:30 +0000
+Message-ID: <95386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95385/commits/2910787789fe9a27877c226c81504cd8398db804
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95386
+X-GitHub-Login: TheUserCreated
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/p2p/frostwire/frostwire-bin.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Just updated the version, build number, and sha256 sum
 
-diff --git a/pkgs/applications/networking/p2p/frostwire/frostwire-bin.nix b/pkgs/applications/networking/p2p/frostwire/frostwire-bin.nix
-index 39ab0ee0efa9..d38e9dc73365 100644
---- a/pkgs/applications/networking/p2p/frostwire/frostwire-bin.nix
-+++ b/pkgs/applications/networking/p2p/frostwire/frostwire-bin.nix
-@@ -3,12 +3,12 @@
- with stdenv.lib;
- 
- stdenv.mkDerivation rec {
--  version = "6.8.4";
-+  version = "6.8.5";
-   pname = "frostwire";
- 
-   src = fetchurl {
-     url = "https://dl.frostwire.com/frostwire/${version}/frostwire-${version}.amd64.tar.gz";
--    sha256 = "1qs0r5621ihb9sj4sqpmxj9smwf8a8k3n1qx2i0sz65qhjfc90zz";
-+    sha256 = "1zdas93w1yqg9yx8wlk7pxpdmwvg4ykg54ai7iyq9ir1zha8fyif";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95386
+base-commit: 1b1bc7e6d7ab51350139dc9bfdd0f3f22b4ca5b9
