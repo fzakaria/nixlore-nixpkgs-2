@@ -1,27 +1,32 @@
-From: "bratorange" <bratorange@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] geogebra 6 : init at 6-0-598-0
-Date: Fri, 14 Aug 2020 12:46:04 +0000
-Message-ID: <95422.rc470601654@nixpkgs.nixlore.dev>
-In-Reply-To: <95422.rc470597891@nixpkgs.nixlore.dev>
-References: <95422@nixpkgs.nixlore.dev> <95422.rc470597891@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gdk-pixbuf-xlib: 2019-10-19-unstable -> 2020-06-11-unstable
+Date: Fri, 14 Aug 2020 12:50:14 +0000
+Message-ID: <95424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95422#discussion_r470601654
-X-GitHub-Login: bratorange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95424
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/geogebra/geogebra_6.nix b/pkgs/applications/science/math/geogebra/geogebra_6.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +        install -Dm644 "${srcIcon}" \
-> +          "$out/share/icons/hicolor/scalable/apps/geogebra.svg"
-> +  '';
-> +
-> +  srcIcon = geogebra.srcIcon;
-> +
-> +  desktopItem = geogebra.desktopItem;
-> +  meta = with stdenv.lib; overrideExisting geogebra.meta { license = licenses.geogebra; maintainers = with maintainers;[ voidless ]; platforms = platforms.linux; };
+###### Motivation for this change
+Version bump
 
-ahh thanks for the tipp :)
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95424
+base-commit: cb2d328479f154e1ac2d23b8b212df32af948ba5
