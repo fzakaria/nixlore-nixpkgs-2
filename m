@@ -1,21 +1,15 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos.tests.plasma5 fails on hydra blocking channels?
-Date: Fri, 14 Aug 2020 17:08:16 +0000
-Message-ID: <95440@nixpkgs.nixlore.dev>
+Subject: Re: gjs failed to build
+Date: Fri, 14 Aug 2020 17:10:48 +0000
+Message-ID: <95433.c674174183@nixpkgs.nixlore.dev>
+In-Reply-To: <95433@nixpkgs.nixlore.dev>
+References: <95433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95433#issuecomment-674174183
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-- https://hydra.nixos.org/build/125316698/nixlog/1/tail 
-- https://hydra.nixos.org/build/125346269/nixlog/1/tail
-
-Not sure if these are channel blockers. cc @ttuegel.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/95440
+This also blocks the channel to progress as this failure causes hydra tests to fail, ref #95440 . cc @NixOS/gnome .
