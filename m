@@ -1,35 +1,35 @@
-From: "JohnTitor" <JohnTitor@users.noreply.github.com>
+From: "Yuki Okushi" <huyuumi.dev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nushell: 0.17.0 -> 0.18.1
-Date: Fri, 14 Aug 2020 22:26:23 +0000
-Message-ID: <95458@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add johntitor
+Date: Fri, 14 Aug 2020 22:26:24 +0000
+Message-ID: <95458.patch.d6fa00fe5f78@nixpkgs.nixlore.dev>
+In-Reply-To: <95458@nixpkgs.nixlore.dev>
+References: <95458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95458/commits/d6fa00fe5f7878fb29e77e0c771944f80f401252
 X-GitHub-Login: JohnTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://www.nushell.sh/blog/2020/08/11/nushell_0_18.html
-
-Also, I added me as a maintainer since I usually use the nushell and could help some work.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95458
-base-commit: e5e749869fea79a77eb393742e66b60eebec83c2
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 4660b7a1cada..89b3180eda95 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3954,6 +3954,12 @@
+     githubId = 8735102;
+     name = "John Ramsden";
+   };
++  johntitor = {
++    email = "huyuumi.dev@gmail.com";
++    github = "JohnTitor";
++    githubId = 25030997;
++    name = "Yuki Okushi";
++  };
+   jojosch = {
+     name = "Johannes Schleifenbaum";
+     email = "johannes@js-webcoding.de";
