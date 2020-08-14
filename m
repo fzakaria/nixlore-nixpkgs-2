@@ -1,12 +1,12 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] Introduce BuildFHSUserEnv with Bubblewrap as an alternative to chrootenv
-Date: Fri, 14 Aug 2020 09:20:26 +0000
-Message-ID: <94442.rc470511468@nixpkgs.nixlore.dev>
+Date: Fri, 14 Aug 2020 10:35:03 +0000
+Message-ID: <94442.rc470547140@nixpkgs.nixlore.dev>
 In-Reply-To: <94442.rc470502840@nixpkgs.nixlore.dev>
 References: <94442@nixpkgs.nixlore.dev> <94442.rc470502840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94442#discussion_r470511468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94442#discussion_r470547140
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # Compose /etc for the chroot environment
 > +  etcPkg = stdenv.mkDerivation {
 
-Not sure (didn't write it) but that seems like a pretty straightforward way of bringing in a separate profile file and the mtab backcompat.  
-
-I think that'd be a discussion for a separate issue/PR though.
+Resolv.conf (or any other file in /etc) stays accessible btw, I believe this works like an overlay.
