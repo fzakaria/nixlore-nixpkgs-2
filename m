@@ -1,26 +1,21 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hasura: 1.2.1 -> 1.3.1-beta.1
-Date: Fri, 14 Aug 2020 22:58:03 +0000
-Message-ID: <95369.rc470897566@nixpkgs.nixlore.dev>
-In-Reply-To: <95369.rc470896137@nixpkgs.nixlore.dev>
-References: <95369@nixpkgs.nixlore.dev> <95369.rc470896137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] postgresql: 9.5.22 -> 9.5.23, 9.6.18 -> 9.6.19, 10.13 -> 10.14, 11.8 -> 11.9, 12.3 -> 12.4
+Date: Fri, 14 Aug 2020 23:01:10 +0000
+Message-ID: <95403.r467914393@nixpkgs.nixlore.dev>
+In-Reply-To: <95403@nixpkgs.nixlore.dev>
+References: <95403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95369#discussion_r470897566
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95403#pullrequestreview-467914393
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/hasura/default.nix b/pkgs/servers/hasura/default.nix
-> @@ -4,13 +4,12 @@ with haskell.lib;
->  
->  let
->    # version in cabal file is invalid
-> -  version = "1.2.1";
-> +  version = "1.3.1-beta";
->  
-> -  pkgs = haskell.packages.ghc865.override {
-> +  pkgs = haskell.packages.ghc8101.override {
+Approved.
 
-GHC 8.8 will stay the default compiler for the 20.09 release, btw.
+* [x] Diff LGTM
+* [x] Commits LGTM
+* [ ] Build: Didn't try building b/c of massive rebuild.
+
+Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
