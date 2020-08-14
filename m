@@ -1,15 +1,21 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [haskell-updates]: haskellPackages.haskell-language-server: Fix evalution errors
-Date: Fri, 14 Aug 2020 17:07:15 +0000
-Message-ID: <95439.c674172687@nixpkgs.nixlore.dev>
-In-Reply-To: <95439@nixpkgs.nixlore.dev>
-References: <95439@nixpkgs.nixlore.dev>
+Subject: nixos.tests.plasma5 fails on hydra blocking channels?
+Date: Fri, 14 Aug 2020 17:08:16 +0000
+Message-ID: <95440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95439#issuecomment-674172687
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95440
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build haskellPackages.haskell-language-server
+## Issue description
+
+- https://hydra.nixos.org/build/125316698/nixlog/1/tail 
+- https://hydra.nixos.org/build/125346269/nixlog/1/tail
+
+Not sure if these are channel blockers. cc @ttuegel.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/95440
