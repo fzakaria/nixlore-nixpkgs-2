@@ -1,15 +1,34 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "TomSmeets" <TomSmeets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] geogebra 6 : init at 6-0-598-0
-Date: Fri, 14 Aug 2020 12:35:54 +0000
-Message-ID: <95422.c674053065@nixpkgs.nixlore.dev>
-In-Reply-To: <95422@nixpkgs.nixlore.dev>
-References: <95422@nixpkgs.nixlore.dev>
+Date: Fri, 14 Aug 2020 12:38:02 +0000
+Message-ID: <95422.rc470597891@nixpkgs.nixlore.dev>
+In-Reply-To: <95422.r467540492@nixpkgs.nixlore.dev>
+References: <95422@nixpkgs.nixlore.dev> <95422.r467540492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95422#issuecomment-674053065
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95422#discussion_r470597891
+X-GitHub-Login: TomSmeets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `nixpkgs-fmt` change seems broken btw.
+> diff --git a/pkgs/applications/science/math/geogebra/geogebra_6.nix b/pkgs/applications/science/math/geogebra/geogebra_6.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +        install -Dm644 "${srcIcon}" \
+> +          "$out/share/icons/hicolor/scalable/apps/geogebra.svg"
+> +  '';
+> +
+> +  srcIcon = geogebra.srcIcon;
+> +
+> +  desktopItem = geogebra.desktopItem;
+> +  meta = with stdenv.lib; overrideExisting geogebra.meta { license = licenses.geogebra; maintainers = with maintainers;[ voidless ]; platforms = platforms.linux; };
+
+I don't think you need the `overrideExisting` here. It can be replaced by a `//`.
+```suggestion
+  meta = with stdenv.lib; geogebra.meta // {
+    license = licenses.geogebra;
+    maintainers = with maintainers; [ voidless ];
+    platforms = platforms.linux;
+  };
+```
