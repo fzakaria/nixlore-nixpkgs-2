@@ -1,42 +1,42 @@
-From: "MetaDark" <kira.bruneau@gmail.com>
+From: "tfmoraes" <tfmoraes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] newsflash: 1.0.4 -> 1.0.5
-Date: Fri, 14 Aug 2020 23:33:26 +0000
-Message-ID: <95461.patch.53d5c9a11911@nixpkgs.nixlore.dev>
-In-Reply-To: <95461@nixpkgs.nixlore.dev>
-References: <95461@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.wxpython_4_1: init at 4.1.0
+Date: Fri, 14 Aug 2020 23:36:41 +0000
+Message-ID: <95462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95461/commits/53d5c9a11911de80a11f73229bf23a0150510018
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95462
+X-GitHub-Login: tfmoraes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/feedreaders/newsflash/default.nix            | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/feedreaders/newsflash/default.nix b/pkgs/applications/networking/feedreaders/newsflash/default.nix
-index 54c8862e56de..bb32505188b6 100644
---- a/pkgs/applications/networking/feedreaders/newsflash/default.nix
-+++ b/pkgs/applications/networking/feedreaders/newsflash/default.nix
-@@ -19,16 +19,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "newsflash";
--  version = "1.0.4";
-+  version = "1.0.5";
- 
-   src = fetchFromGitLab {
-     owner = "news-flash";
-     repo = "news_flash_gtk";
-     rev = version;
--    sha256 = "0x0ws3mhkvf1a8986c8mh2navvvmkkiwymn0smrybffsgqdd2jh1";
-+    sha256 = "0kh1xqvxfz58gnrl8av0zkig9vcgmx9iaxw5p6gdm8a7gv18nvp3";
-   };
- 
--  cargoSha256 = "0rv2zrbarkkg56yg1w75lpdazgbik36yb70bzc6zqz1rmxinhqb0";
-+  cargoSha256 = "059sppidbxzjk8lmjq41d5qbymp9j9v2qr0jxd7xg9avr0klwc2s";
- 
-   patches = [
-     ./no-post-install.patch
+Add WXPython-4.1.0 to NixOS. The package is compiling its own wxgtk because wxpython is not compiling with it.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+```
+$ nix build --no-link --keep-going --option build-use-sandbox relaxed -f /home/thiago/.cache/nixpkgs-review/rev-7133bbdbd31696c8a646ea44e85e78f38be3ca2d/build.nix
+[2 built, 0.0 MiB DL]
+2 packages built:
+python37Packages.wxPython_4_1 python38Packages.wxPython_4_1
+
+$ nix-shell /home/thiago/.cache/nixpkgs-review/rev-7133bbdbd31696c8a646ea44e85e78f38be3ca2d/shell.nix
+
+```
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95462
+base-commit: c06610e8de948291fba846ff06945e30d35cb455
