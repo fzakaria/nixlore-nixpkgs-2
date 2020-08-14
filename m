@@ -1,17 +1,27 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_sile:_0.10.9_=E2=86=92_0.10.10?=
-Date: Fri, 14 Aug 2020 19:41:25 +0000
-Message-ID: <95445.r467833050@nixpkgs.nixlore.dev>
-In-Reply-To: <95445@nixpkgs.nixlore.dev>
-References: <95445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] screenkey: 0.9 -> 1.2
+Date: Fri, 14 Aug 2020 19:44:49 +0000
+Message-ID: <95437.rc470833130@nixpkgs.nixlore.dev>
+In-Reply-To: <95437.rc470808853@nixpkgs.nixlore.dev>
+References: <95437@nixpkgs.nixlore.dev> <95437.rc470808853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95445#pullrequestreview-467833050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95437#discussion_r470833130
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/video/screenkey/default.nix b/pkgs/applications/video/screenkey/default.nix
+> @@ -1,55 +1,65 @@
+> [...]
+>  , wrapGAppsHook
+> +, file
+> +# not native
+> +, xorg
+> +, gobject-introspection
+> +, gtk3
+> +, python3
+>  , gnome3
 
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+:+1:.
