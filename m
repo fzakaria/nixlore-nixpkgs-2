@@ -1,33 +1,46 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] factorio: fix headless build
-Date: Fri, 14 Aug 2020 14:29:09 +0000
-Message-ID: <95429@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] factorio: fix headless build
+Date: Fri, 14 Aug 2020 14:29:10 +0000
+Message-ID: <95429.patch.b25a4d8dcb84@nixpkgs.nixlore.dev>
+In-Reply-To: <95429@nixpkgs.nixlore.dev>
+References: <95429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95429/commits/b25a4d8dcb84cf0a7e65e2711fff419912111464
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/NixOS/nixpkgs/pull/94821#issuecomment-674086406
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95429
-base-commit: f43fa60f0214f8cd3c6ca8e341346965586ed109
+ pkgs/games/factorio/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/games/factorio/default.nix b/pkgs/games/factorio/default.nix
+index fb69b9d3819e..7aeddb82a530 100644
+--- a/pkgs/games/factorio/default.nix
++++ b/pkgs/games/factorio/default.nix
+@@ -158,11 +158,6 @@ let
+       patchelf \
+         --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
+         $out/bin/factorio
+-
+-      mkdir -p $out/share/icons/hicolor/{64x64,128x128}/apps
+-      cp -a data/core/graphics/factorio-icon.png $out/share/icons/hicolor/64x64/apps/factorio.png
+-      cp -a data/core/graphics/factorio-icon@2x.png $out/share/icons/hicolor/128x128/apps/factorio.png
+-      ln -s ${desktopItem}/share/applications $out/share/
+     '';
+ 
+     meta = {
+@@ -239,6 +234,11 @@ let
+         ${updateConfigSh}
+         EOF
+         ) $out/share/factorio/update-config.sh
++
++        mkdir -p $out/share/icons/hicolor/{64x64,128x128}/apps
++        cp -a data/core/graphics/factorio-icon.png $out/share/icons/hicolor/64x64/apps/factorio.png
++        cp -a data/core/graphics/factorio-icon@2x.png $out/share/icons/hicolor/128x128/apps/factorio.png
++        ln -s ${desktopItem}/share/applications $out/share/
+       '';
+     };
+     alpha = demo // {
