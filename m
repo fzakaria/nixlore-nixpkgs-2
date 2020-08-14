@@ -1,33 +1,44 @@
-From: "alerque" <alerque@users.noreply.github.com>
+From: "Caleb Maclennan" <caleb@alerque.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/3]_sile:_0.10.9_=E2=86=92_0.10.10?=
-Date: Fri, 14 Aug 2020 17:55:48 +0000
-Message-ID: <95445@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/3]_sile:_0.10.9_=E2=86=92_0.10.10?=
+Date: Fri, 14 Aug 2020 17:55:49 +0000
+Message-ID: <95445.patch.e9455b9cf1fa@nixpkgs.nixlore.dev>
+In-Reply-To: <95445@nixpkgs.nixlore.dev>
+References: <95445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95445/commits/e9455b9cf1fab812d3811476d31d95a43cac0d18
 X-GitHub-Login: alerque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upstream release.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95445
-base-commit: bea55603543a8bc6569524be0e8126be406157fb
+ pkgs/tools/typesetting/sile/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/typesetting/sile/default.nix b/pkgs/tools/typesetting/sile/default.nix
+index 209385c378ea..d61e97857c56 100644
+--- a/pkgs/tools/typesetting/sile/default.nix
++++ b/pkgs/tools/typesetting/sile/default.nix
+@@ -30,6 +30,7 @@ let
+     luarepl
+     luasec
+     luasocket
++    penlight
+     stdlib
+     vstruct
+   ]);
+@@ -37,11 +38,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "sile";
+-  version = "0.10.9";
++  version = "0.10.10";
+ 
+   src = fetchurl {
+     url = "https://github.com/sile-typesetter/sile/releases/download/v${version}/${pname}-${version}.tar.xz";
+-    sha256 = "0r55c1nz5bkgzfviw72lyh38nls9s49zi3pja7mld6q5dclazsj4";
++    sha256 = "0m7yyvw8ypz89rfx8nm70mf87l357w5qac73pmfgl84f24cbxh7g";
+   };
+ 
+   configureFlags = [
