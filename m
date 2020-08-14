@@ -1,31 +1,32 @@
-From: "voidIess" <45292658+voidIess@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] renamed to geogebra6
-Date: Fri, 14 Aug 2020 12:11:20 +0000
-Message-ID: <95422.patch.c5c62a2bb0a1@nixpkgs.nixlore.dev>
-In-Reply-To: <95422@nixpkgs.nixlore.dev>
-References: <95422@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glom: unstable -> 1.32.0
+Date: Fri, 14 Aug 2020 12:12:09 +0000
+Message-ID: <95423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95422/commits/c5c62a2bb0a1434926f5d6deaca33c8bf8755060
-X-GitHub-Login: bratorange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95423
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Version bump.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c5ded6045f75..2fad7c50b271 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25839,7 +25839,7 @@ in
-   gap-full = lowPrio (gap.override { packageSet = "full"; });
- 
-   geogebra = callPackage ../applications/science/math/geogebra { };
--  geogebra-6 = callPackage ../applications/science/math/geogebra/geogebra6.nix { };
-+  geogebra6 = callPackage ../applications/science/math/geogebra/geogebra6.nix { };
- 
-   maxima = callPackage ../applications/science/math/maxima {
-     ecl = null;
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95423
+base-commit: 177389f7533dbaf33de7be78d49942a038710bc2
