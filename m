@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tridactyl-native: 1.19.1 -> 1.20.0
-Date: Fri, 14 Aug 2020 02:47:39 +0000
-Message-ID: <95390.patch.d7132e41f93d@nixpkgs.nixlore.dev>
-In-Reply-To: <95390@nixpkgs.nixlore.dev>
-References: <95390@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] dune_2: 2.6.2 -> 2.7.0
+Date: Fri, 14 Aug 2020 02:52:48 +0000
+Message-ID: <95391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95390/commits/d7132e41f93d147f77e76fdbfebf484b0646b778
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95391
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/tridactyl-native/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/tridactyl-native/default.nix b/pkgs/tools/networking/tridactyl-native/default.nix
-index 7072fb96edab..5dd5f3c153fd 100644
---- a/pkgs/tools/networking/tridactyl-native/default.nix
-+++ b/pkgs/tools/networking/tridactyl-native/default.nix
-@@ -7,13 +7,13 @@ stdenv.mkDerivation rec {
-   pname = "tridactyl-native";
-   # this is actually the version of tridactyl itself; the native messenger will
-   # probably not change with every tridactyl version
--  version = "1.19.1";
-+  version = "1.20.0";
- 
-   src = fetchFromGitHub {
-     owner = "tridactyl";
-     repo = "tridactyl";
-     rev = version;
--    sha256 = "19hldr6ii1z7gghc80h7qsnlz9na586gldm5y33i6lrs93193l82";
-+    sha256 = "14p6jadw4yij45rrwjbyf1lq3zpsni4sph88c6mlwlf8w830s3q8";
-   };
-   sourceRoot = "source/native";
- 
+###### Motivation for this change
+https://github.com/ocaml/dune/releases/tag/2.7.0
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95391
+base-commit: 8d45118da70dc11ab71cda76402b0b5c6d3271c9
