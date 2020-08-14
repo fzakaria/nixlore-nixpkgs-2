@@ -1,27 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Introduce BuildFHSUserEnv with Bubblewrap as an alternative to chrootenv
-Date: Fri, 14 Aug 2020 10:35:03 +0000
-Message-ID: <94442.rc470547140@nixpkgs.nixlore.dev>
-In-Reply-To: <94442.rc470502840@nixpkgs.nixlore.dev>
-References: <94442@nixpkgs.nixlore.dev> <94442.rc470502840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parity: 3.0.0 -> 3.0.1 and rename it to openethereum
+Date: Fri, 14 Aug 2020 11:21:08 +0000
+Message-ID: <94413.c674026805@nixpkgs.nixlore.dev>
+In-Reply-To: <94413@nixpkgs.nixlore.dev>
+References: <94413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94442#discussion_r470547140
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94413#issuecomment-674026805
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-fhs-userenv-bw/env.nix b/pkgs/build-support/build-fhs-userenv-bw/env.nix
-> @@ -0,0 +1,167 @@
-> [...]
-> +    export PKG_CONFIG_PATH=/usr/lib/pkgconfig
-> +    export ACLOCAL_PATH=/usr/share/aclocal
-> +
-> +    ${profile}
-> +  '';
-> +
-> +  # Compose /etc for the chroot environment
-> +  etcPkg = stdenv.mkDerivation {
-
-Resolv.conf (or any other file in /etc) stays accessible btw, I believe this works like an overlay.
+I think this has waited enough, let's merge it.
