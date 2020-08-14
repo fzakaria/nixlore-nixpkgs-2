@@ -1,15 +1,17 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-usage: 3.33.2 -> 3.32.0
-Date: Fri, 14 Aug 2020 07:12:11 +0000
-Message-ID: <95396.c673926294@nixpkgs.nixlore.dev>
-In-Reply-To: <95396@nixpkgs.nixlore.dev>
-References: <95396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s3fs: 1.86 -> 1.87
+Date: Fri, 14 Aug 2020 07:16:43 +0000
+Message-ID: <95388.r467356336@nixpkgs.nixlore.dev>
+In-Reply-To: <95388@nixpkgs.nixlore.dev>
+References: <95388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95396#issuecomment-673926294
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95388#pullrequestreview-467356336
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-May I ask why we need to downgrade?
+Approved.
+
+Reviewed-by: danieldk <danieldk@users.noreply.github.com>
