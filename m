@@ -1,37 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] links2: 2.20.2 -> 2.21
-Date: Fri, 14 Aug 2020 19:23:10 +0000
-Message-ID: <95447.patch.14309ad8aa76@nixpkgs.nixlore.dev>
-In-Reply-To: <95447@nixpkgs.nixlore.dev>
-References: <95447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.aiojobs: init at 0.2.2
+Date: Fri, 14 Aug 2020 19:27:19 +0000
+Message-ID: <95419.rc470825863@nixpkgs.nixlore.dev>
+In-Reply-To: <95419.patch.f0f6c6eb3c8b@nixpkgs.nixlore.dev>
+References: <95419@nixpkgs.nixlore.dev> <95419.patch.f0f6c6eb3c8b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95447/commits/14309ad8aa76f3c0d1cfed7a0db38f116f88f4aa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95419#discussion_r470825863
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/links2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/aiojobs/default.nix b/pkgs/development/python-modules/aiojobs/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  checkPhase = ''
+> +    pytest tests
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/aio-libs/aiojobs";
+> +    description = "Jobs scheduler for managing background task (asyncio)";
+> +    license = licenses.apsl20;
 
-diff --git a/pkgs/applications/networking/browsers/links2/default.nix b/pkgs/applications/networking/browsers/links2/default.nix
-index 0312c3b6895e..0db521f8ef59 100644
---- a/pkgs/applications/networking/browsers/links2/default.nix
-+++ b/pkgs/applications/networking/browsers/links2/default.nix
-@@ -8,12 +8,12 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "2.20.2";
-+  version = "2.21";
-   pname = "links2";
- 
-   src = fetchurl {
-     url = "${meta.homepage}/download/links-${version}.tar.bz2";
--    sha256 = "097ll98ympzfx7qfdyhc52yzvsp167x5nnjs6v8ih496wv80fksb";
-+    sha256 = "0qqdcghsdqm7l6kyi0k752ws3ak5crw85pqkcb11wy67j62yspi8";
-   };
- 
-   buildInputs = with stdenv.lib;
+You probably meant the Apache Software License 2.0.
+
+```suggestion
+    license = licenses.asl20;
+```
