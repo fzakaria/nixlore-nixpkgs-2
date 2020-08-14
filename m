@@ -1,15 +1,19 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] draftsight: remove
-Date: Fri, 14 Aug 2020 16:20:21 +0000
-Message-ID: <95384.merged.1597422021@nixpkgs.nixlore.dev>
-In-Reply-To: <95384@nixpkgs.nixlore.dev>
-References: <95384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode, vscodium: 1.47.3 -> 1.48.0
+Date: Fri, 14 Aug 2020 16:26:49 +0000
+Message-ID: <95400.r467709687@nixpkgs.nixlore.dev>
+In-Reply-To: <95400@nixpkgs.nixlore.dev>
+References: <95400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95384
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95400#pullrequestreview-467709687
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1a351fb73e3152d0d20c0f6808a7882d3587b4d.
+Approved.
+
+Verified hashes.
+
+Reviewed-by: eadwu <eadwu@users.noreply.github.com>
