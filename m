@@ -1,38 +1,76 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/wrappers: make (u)mount have the +s bit.
-Date: Fri, 14 Aug 2020 17:43:18 +0000
-Message-ID: <95444.patch.a854b77b08f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tests/misc: Test mount +s permission
+Date: Fri, 14 Aug 2020 17:43:19 +0000
+Message-ID: <95444.patch.2519e54befed@nixpkgs.nixlore.dev>
 In-Reply-To: <95444@nixpkgs.nixlore.dev>
 References: <95444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95444/commits/a854b77b08f5fe82efeaca9f819b92308968ca96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95444/commits/2519e54befed7bb3fdec8c8be69acbb9f0a2dd7d
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See
-https://discourse.nixos.org/t/how-to-make-a-derivations-executables-have-the-s-permission/8555
-and:
-https://www.linuxquestions.org/questions/slackware-14/must-be-superuser-to-use-mount-fstab-is-correct-however-144932/
+For #95444
+Co-authored-by: Florian Klink <flokli@flokli.de>
 ---
- nixos/modules/security/wrappers/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ nixos/tests/misc.nix | 32 ++++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
 
-diff --git a/nixos/modules/security/wrappers/default.nix b/nixos/modules/security/wrappers/default.nix
-index a0fadb018eca..2def74f85353 100644
---- a/nixos/modules/security/wrappers/default.nix
-+++ b/nixos/modules/security/wrappers/default.nix
-@@ -160,8 +160,11 @@ in
-   config = {
+diff --git a/nixos/tests/misc.nix b/nixos/tests/misc.nix
+index 17260ce64067..ae1505532734 100644
+--- a/nixos/tests/misc.nix
++++ b/nixos/tests/misc.nix
+@@ -20,12 +20,24 @@ import ./make-test-python.nix ({ pkgs, ...} : rec {
+         { fsType = "tmpfs";
+           options = [ "mode=1777" "noauto" ];
+         };
++        # Tests https://discourse.nixos.org/t/how-to-make-a-derivations-executables-have-the-s-permission/8555
++        "/user-mount/point" = {
++          device = "/user-mount/source";
++          fsType = "none";
++          options = [ "bind" "rw" "user" "noauto" ];
++        };
++        "/user-mount/denied-point" = {
++          device = "/user-mount/denied-source";
++          fsType = "none";
++          options = [ "bind" "rw" "noauto" ];
++        };
+       };
+       systemd.automounts = singleton
+         { wantedBy = [ "multi-user.target" ];
+           where = "/tmp2";
+         };
+       users.users.sybil = { isNormalUser = true; group = "wheel"; };
++      users.users.alice = { isNormalUser = true; };
+       security.sudo = { enable = true; wheelNeedsPassword = false; };
+       boot.kernel.sysctl."vm.swappiness" = 1;
+       boot.kernelParams = [ "vsyscall=emulate" ];
+@@ -112,6 +124,26 @@ import ./make-test-python.nix ({ pkgs, ...} : rec {
+           machine.succeed("touch /tmp2/x")
+           machine.succeed("grep '/tmp2 tmpfs' /proc/mounts")
  
-     security.wrappers = {
-+      # These are mount related wrappers that require the +s permission.
-       fusermount.source = "${pkgs.fuse}/bin/fusermount";
-       fusermount3.source = "${pkgs.fuse3}/bin/fusermount3";
-+      mount.source = "${lib.getBin pkgs.utillinux}/bin/mount";
-+      umount.source = "${lib.getBin pkgs.utillinux}/bin/umount";
-     };
++      with subtest(
++          "Whether mounting by a user is possible with the `user` option in fstab (#95444)"
++      ):
++          machine.succeed("mkdir -p /user-mount/source")
++          machine.succeed("touch /user-mount/source/file")
++          machine.succeed("chmod -R a+Xr /user-mount/source")
++          machine.succeed("mkdir /user-mount/point")
++          machine.succeed("chown alice:users /user-mount/point")
++          machine.succeed("su - alice -c 'mount /user-mount/point'")
++          machine.succeed("su - alice -c 'ls /user-mount/point/file'")
++      with subtest(
++          "Whether mounting by a user is denied without the `user` option in  fstab"
++      ):
++          machine.succeed("mkdir -p /user-mount/denied-source")
++          machine.succeed("touch /user-mount/denied-source/file")
++          machine.succeed("chmod -R a+Xr /user-mount/denied-source")
++          machine.succeed("mkdir /user-mount/denied-point")
++          machine.succeed("chown alice:users /user-mount/denied-point")
++          machine.fail("su - alice -c 'mount /user-mount/denied-point'")
++
+       with subtest("shell-vars"):
+           machine.succeed('[ -n "$NIX_PATH" ]')
  
-     boot.specialFileSystems.${parentWrapperDir} = {
