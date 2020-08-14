@@ -1,15 +1,33 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "LouisDK1" <LouisDK1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iosevka-bin: 3.3.1 -> 3.4.1
-Date: Fri, 14 Aug 2020 10:40:08 +0000
-Message-ID: <95381.merged.1597401608@nixpkgs.nixlore.dev>
-In-Reply-To: <95381@nixpkgs.nixlore.dev>
-References: <95381@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] appmenu-gtk-module: init at 0.7.6
+Date: Fri, 14 Aug 2020 10:40:29 +0000
+Message-ID: <95412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95381
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95412
+X-GitHub-Login: LouisDK1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21dc4447b58df78df81b493b7cd73c3e0f66cba5.
+###### Motivation for this change
+
+appmenu-gtk-module is currently not in nix as a separate package despite being compatible with a wide range of DEs.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95412
+base-commit: 351823b3bde605e5c6ddd12d11c086931d7ab024
