@@ -1,34 +1,29 @@
-From: "TomSmeets" <TomSmeets@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] geogebra 6 : init at 6-0-598-0
-Date: Fri, 14 Aug 2020 12:38:02 +0000
-Message-ID: <95422.rc470597891@nixpkgs.nixlore.dev>
-In-Reply-To: <95422.r467540492@nixpkgs.nixlore.dev>
-References: <95422@nixpkgs.nixlore.dev> <95422.r467540492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chrootenv: ignore SIGINT while waiting for child
+Date: Fri, 14 Aug 2020 12:38:35 +0000
+Message-ID: <95360.c674054061@nixpkgs.nixlore.dev>
+In-Reply-To: <95360@nixpkgs.nixlore.dev>
+References: <95360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95422#discussion_r470597891
-X-GitHub-Login: TomSmeets
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95360#issuecomment-674054061
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/geogebra/geogebra_6.nix b/pkgs/applications/science/math/geogebra/geogebra_6.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +        install -Dm644 "${srcIcon}" \
-> +          "$out/share/icons/hicolor/scalable/apps/geogebra.svg"
-> +  '';
-> +
-> +  srcIcon = geogebra.srcIcon;
-> +
-> +  desktopItem = geogebra.desktopItem;
-> +  meta = with stdenv.lib; overrideExisting geogebra.meta { license = licenses.geogebra; maintainers = with maintainers;[ voidless ]; platforms = platforms.linux; };
+Here's how I tested it:
 
-I don't think you need the `overrideExisting` here. It can be replaced by a `//`.
-```suggestion
-  meta = with stdenv.lib; geogebra.meta // {
-    license = licenses.geogebra;
-    maintainers = with maintainers; [ voidless ];
-    platforms = platforms.linux;
-  };
-```
+`$(nix-build -QE '(import <nixpkgs> {}).buildFHSUserEnv { name = "test"; targetPkgs = pkgs: [ pkgs.gdb ]; }')/bin/test -c gdb`
+
+Without this change, ctrl-c terminates chrootenv, and leaves gdb running (at least briefly).
+
+With this change, ctrl-c gets sent only to gdb, and works as expected.
+
+For bubblewrap:
+
+`$(nix-build -QE '(import <nixpkgs> {}).buildFHSUserEnvBubblewrap { name = "test"; targetPkgs = pkgs: [ pkgs.gdb ]; }')/bin/test -c gdb`
+
+ctrl-c appears to terminate both gdb and bwrap instantly.  Looks like there's actually an issue about it:
+
+https://github.com/containers/bubblewrap/issues/369
