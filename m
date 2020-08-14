@@ -1,16 +1,15 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitoxide: init at 0.3.0
-Date: Fri, 14 Aug 2020 12:35:07 +0000
-Message-ID: <95418.c674052757@nixpkgs.nixlore.dev>
-In-Reply-To: <95418@nixpkgs.nixlore.dev>
-References: <95418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] geogebra 6 : init at 6-0-598-0
+Date: Fri, 14 Aug 2020 12:35:54 +0000
+Message-ID: <95422.c674053065@nixpkgs.nixlore.dev>
+In-Reply-To: <95422@nixpkgs.nixlore.dev>
+References: <95422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95418#issuecomment-674052757
-X-GitHub-Login: pstn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95422#issuecomment-674053065
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you want to, you can add a `Fixes:` line to your commit. That will to github closing that issue when the commit is merged.
-It should look like [this recent example](https://github.com/NixOS/nixpkgs/commit/4a966b35c11be14332655452991904c5c9a4aa42).
+The `nixpkgs-fmt` change seems broken btw.
