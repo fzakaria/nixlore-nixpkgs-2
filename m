@@ -1,15 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "evanjs" <evanjs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.tls:_0.12.3_=E2=86=92_0.12.4?=
-Date: Fri, 14 Aug 2020 14:31:36 +0000
-Message-ID: <95000.merged.1597415496@nixpkgs.nixlore.dev>
-In-Reply-To: <95000@nixpkgs.nixlore.dev>
-References: <95000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui: init at 0.8.0
+Date: Fri, 14 Aug 2020 16:56:30 +0000
+Message-ID: <94923.c674167904@nixpkgs.nixlore.dev>
+In-Reply-To: <94923@nixpkgs.nixlore.dev>
+References: <94923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95000
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94923#issuecomment-674167904
+X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71fbe1ddaadef46cc59371926644d2fced712909.
+Seems to work great so far.
+
+I knew somebody would add this promptly after reading the [original post](https://discussions.agilebits.com/discussion/114964/1password-for-linux-development-preview#latest).
+
+Thank you!
