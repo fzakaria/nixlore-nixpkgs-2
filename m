@@ -1,35 +1,70 @@
-From: "rizary" <rizary@users.noreply.github.com>
+From: "Andika Demas Riyandi" <andika.riyan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nar-serve: init at 0.3.0
-Date: Fri, 14 Aug 2020 11:35:49 +0000
-Message-ID: <95420@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nar-serve: init at 0.3.0
+Date: Fri, 14 Aug 2020 11:35:50 +0000
+Message-ID: <95420.patch.093a6242fb1e@nixpkgs.nixlore.dev>
+In-Reply-To: <95420@nixpkgs.nixlore.dev>
+References: <95420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95420/commits/093a6242fb1e32675fc79b46c87761688274da1e
 X-GitHub-Login: rizary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm I need your input regarding the test module.
-
-###### Motivation for this change
-
-initialize nar-serve and add the test for nar-serve
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95420
-base-commit: cf5397d5f9819bddd441874df46c7b65b1475f94
+ pkgs/tools/nix/nar-serve/default.nix | 31 ++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/tools/nix/nar-serve/default.nix
+
+diff --git a/pkgs/tools/nix/nar-serve/default.nix b/pkgs/tools/nix/nar-serve/default.nix
+new file mode 100644
+index 000000000000..89a38b40a199
+--- /dev/null
++++ b/pkgs/tools/nix/nar-serve/default.nix
+@@ -0,0 +1,31 @@
++{ buildGoModule
++, fetchFromGitHub
++, lib
++, stdenv
++}:
++let
++  pname = "nar-serve";
++  version = "0.3.0";
++
++in
++buildGoModule rec {
++  inherit pname version;
++
++  src = fetchFromGitHub {
++    owner = "numtide";
++    repo = "nar-serve";
++    rev = "v${version}";
++    sha256 = "000xxrar5ngrqqfi7ynx84i6wi27mirgm26brhyg0y4pygc9ykhz";
++  };
++
++  vendorSha256 = "0qkzbr85wkx3r7qgnzg9pdl7vsli10bzcdbj2gqd1kdzwb8khszs";
++
++  doCheck = false;
++
++  meta = with stdenv.lib; {
++    description = "Serve NAR file contents via HTTP";
++    homepage = "https://github.com/numtide/nar-serve";
++    license = licenses.mit;
++    maintainers = with maintainers; [ rizary ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6269c16b5cf7..d59986e5383a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27276,6 +27276,8 @@ in
+ 
+   mynewt-newt = callPackage ../tools/package-management/mynewt-newt { };
+ 
++  nar-serve = callPackage ../tools/nix/nar-serve { };
++
+   inherit (callPackage ../tools/package-management/nix {
+       storeDir = config.nix.storeDir or "/nix/store";
+       stateDir = config.nix.stateDir or "/nix/var";
