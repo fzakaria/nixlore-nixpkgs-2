@@ -1,24 +1,26 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vtk_9: init at 9.0.1
-Date: Fri, 14 Aug 2020 20:29:35 +0000
-Message-ID: <95450.c674259880@nixpkgs.nixlore.dev>
-In-Reply-To: <95450@nixpkgs.nixlore.dev>
-References: <95450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] geogebra 6 : init at 6-0-598-0
+Date: Fri, 14 Aug 2020 20:29:37 +0000
+Message-ID: <95422.rc470851118@nixpkgs.nixlore.dev>
+In-Reply-To: <95422@nixpkgs.nixlore.dev>
+References: <95422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95450#issuecomment-674259880
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95422#discussion_r470851118
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What do you think about keeping the python3Packages.vtk using VTK7? Or you think it's better to add a python3Packages.vtk_7?
+> diff --git a/pkgs/applications/science/math/geogebra/geogebra_6.nix b/pkgs/applications/science/math/geogebra/geogebra_6.nix
+> @@ -0,0 +1,45 @@
+> +{ stdenv, unzip, fetchurl, electron_6, makeWrapper, geogebra }:
+> +stdenv.mkDerivation rec{
+> +
+> +  name = "geogebra-${version}";
+> +  version = "6-0-598-0";
+> +
+> +  src = fetchurl {
+> +    url = "https://download.geogebra.org/installers/6.0/GeoGebra-Linux64-Portable-${version}.zip";
 
-We try to only have 1 version of a package for a given interpreter. This avoid situations where a number of packages bring in many version of a given package. But at runtime, python will import only one. So some packages will be implicitly broken by the introduction of many versions.
-
-I would select which ever one is most commonly used. Then bump when relevant
-
-
-> Other problem is that some packages depending on VTK only work with the version 8, not with the version 9. I need to update those packages. See:
-
-I probably would not bump the `vtk` attribute, but rather just introduce a `vtk_9` which people can use.
+Those URLs usually disappear after a while. You may want to add a second source that points to `web.archive.org` (see `pkgs.geogebra` for this).
