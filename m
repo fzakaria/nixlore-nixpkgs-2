@@ -1,27 +1,33 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vtk_9: init at 9.0.1
-Date: Fri, 14 Aug 2020 23:06:58 +0000
-Message-ID: <95450.rc470899494@nixpkgs.nixlore.dev>
-In-Reply-To: <95450.rc470875535@nixpkgs.nixlore.dev>
-References: <95450@nixpkgs.nixlore.dev> <95450.rc470875535@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] newsflash: 1.0.4 -> 1.0.5
+Date: Fri, 14 Aug 2020 23:33:25 +0000
+Message-ID: <95461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95450#discussion_r470899494
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95461
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -7482,10 +7482,10 @@ in {
-> [...]
->    visitor = callPackage ../development/python-modules/visitor { };
->  
-> -  vtk = toPythonModule (pkgs.vtk_7.override {
-> +  vtk = disabledIf isPy27 (toPythonModule (pkgs.vtk_9.override {
->      inherit (self) python;
->      enablePython = true;
-> -  });
-> +  }));
+###### Motivation for this change
+Update to the latest version: https://gitlab.com/news-flash/news_flash_gtk/-/tags/1.0.5
 
-once the majority of package consumers switch over, then we can bump the default
+Specifically in my case to fix parsing atom feeds without a content type: https://github.com/feed-rs/feed-rs/pull/61
+
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95461
+base-commit: ff8e1825ab87f010e37ecca4ce18b8f5c1bf0275
