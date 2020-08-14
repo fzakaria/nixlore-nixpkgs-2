@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "garrison" <garrison@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mullvad-vpn: enable iproute2 config
-Date: Thu, 13 Aug 2020 22:13:08 +0000
-Message-ID: <91929.c673736185@nixpkgs.nixlore.dev>
-In-Reply-To: <91929@nixpkgs.nixlore.dev>
-References: <91929@nixpkgs.nixlore.dev>
+Subject: Re: Too many old Julia versions, 1.5 is not packaged, and all versions fail in tests
+Date: Fri, 14 Aug 2020 18:14:56 +0000
+Message-ID: <91930.c674200571@nixpkgs.nixlore.dev>
+In-Reply-To: <91930@nixpkgs.nixlore.dev>
+References: <91930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91929#issuecomment-673736185
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91930#issuecomment-674200571
+X-GitHub-Login: garrison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mullvad remains broken unless iproute2 is enabled manually
+Short summary of the Discourse thread: for LLVM and libuv it is essential to use the patches/forks.  For other packages it is probably unnecessary to use the exact version specified by upstream.
