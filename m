@@ -1,34 +1,19 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.recommonmark: disable tests
-Date: Fri, 14 Aug 2020 21:29:44 +0000
-Message-ID: <95457.patch.81a3d7863dda@nixpkgs.nixlore.dev>
-In-Reply-To: <95457@nixpkgs.nixlore.dev>
-References: <95457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim: fix build on Darwin
+Date: Fri, 14 Aug 2020 21:34:39 +0000
+Message-ID: <95364.c674281798@nixpkgs.nixlore.dev>
+In-Reply-To: <95364@nixpkgs.nixlore.dev>
+References: <95364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95457/commits/81a3d7863dda0680fffe94dc5b4716036103b89d
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95364#issuecomment-674281798
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fails against latest sphinx, but errors suggest
-session needs to be cleaned
----
- pkgs/development/python-modules/recommonmark/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ok, looks like Linux needs to reference `lua.pkgs.luv` while Darwin needs `lua.pkgs.luv.libluv` ... neither system will work with the other path.
 
-diff --git a/pkgs/development/python-modules/recommonmark/default.nix b/pkgs/development/python-modules/recommonmark/default.nix
-index 472f873e30a0..8ad1e6f7dfa8 100644
---- a/pkgs/development/python-modules/recommonmark/default.nix
-+++ b/pkgs/development/python-modules/recommonmark/default.nix
-@@ -31,7 +31,8 @@ buildPythonPackage rec {
-     "test_integration"
-   ];
- 
--  disabled = isPy3k; # Not yet compatible with latest Sphinx.
-+  doCheck = !isPy3k; # Not yet compatible with latest Sphinx.
-+  pythonImportsCheck = [ "recommonmark" ];
- 
-   meta = {
-     description = "A docutils-compatibility bridge to CommonMark";
+My efforts to standardize on `lua.pkgs.luv.libluv` were what broke Linux ... even though it is a valid derivation (?)
+
+Scratching my head head here a bit, but it works and that's good enough for the interim, while Lua upstream straightens out.
