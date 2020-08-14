@@ -1,22 +1,31 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dockerTools.streamLayeredImage: Store the customisation layer as a tarball
-Date: Fri, 14 Aug 2020 11:08:29 +0000
-Message-ID: <95409.c674022354@nixpkgs.nixlore.dev>
-In-Reply-To: <95409@nixpkgs.nixlore.dev>
-References: <95409@nixpkgs.nixlore.dev>
+Date: Fri, 14 Aug 2020 11:09:54 +0000
+Message-ID: <95409.rc470561054@nixpkgs.nixlore.dev>
+In-Reply-To: <95409.patch.ae82f81bfaf8@nixpkgs.nixlore.dev>
+References: <95409@nixpkgs.nixlore.dev> <95409.patch.ae82f81bfaf8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95409#issuecomment-674022354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95409#discussion_r470561054
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've added the test for arion to make sure its base image is built correctly, which seems to be still the case with this PR.
-Whether the existing behavior is counter-intuitive, I don't know. `contents` in `buildImage` (not `buildLayeredImage`, I know) has the following doc:
+> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+> @@ -718,28 +718,41 @@ rec {
+> [...]
+>  
+> -      # NOTE: the `closures` parameter is a list of closures to include.
+> -      # The TOP LEVEL store paths themselves will never be present in the
+> -      # resulting image. At this time (2020-06-18) none of these layers
+> -      # are appropriate to include, as they are all created as
+> -      # implementation details of dockerTools.
+> -      closures = [ baseJson contentsEnv ];
+> +      closures = [ baseJson ] ++ contentsList;
 
-> contents is a derivation that will be copied in the new layer of the resulting image. This can be similarly seen as `ADD contents/ /` in a Dockerfile. By default it's `null`.
+These aren't closures, but will be used to build closures. That's a significant distinction.
 
-It would be nice to be able to combine non-symlink files by listing derivations in `contents`. Those paths would have to be in the store in case of self-referencing outputs, but otherwise it's a waste of space.
-
-For completeness I'll note here that you only need to use `contents` for adding to the _root_ filesystem. To add to the store, you can just reference them `config.Cmd`.
+```suggestion
+      closureRoots = [ baseJson ] ++ contentsList;
+```
