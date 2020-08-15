@@ -1,41 +1,36 @@
-From: "Thomas Tuegel" <ttuegel@mailbox.org>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 55/75] qtdeclarative: Patch for scrollbar regression
-Date: Sat, 15 Aug 2020 07:18:43 +0000
-Message-ID: <95492.patch.5530043208f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 56/75] check: 0.15.0 -> 0.15.2
+Date: Sat, 15 Aug 2020 07:18:44 +0000
+Message-ID: <95492.patch.760a0ef7ba12@nixpkgs.nixlore.dev>
 In-Reply-To: <95492@nixpkgs.nixlore.dev>
 References: <95492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95492/commits/5530043208f0bef7aa4963f14cf599b74e9fd7e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95492/commits/760a0ef7ba12e7ad147f7d92cbe4a3402f3a0dc2
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/qt-5/modules/qtdeclarative.nix           | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/check/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-5/modules/qtdeclarative.nix b/pkgs/development/libraries/qt-5/modules/qtdeclarative.nix
-index b611282294c6..c22857a6dc6e 100644
---- a/pkgs/development/libraries/qt-5/modules/qtdeclarative.nix
-+++ b/pkgs/development/libraries/qt-5/modules/qtdeclarative.nix
-@@ -1,4 +1,4 @@
--{ qtModule, lib, python3, qtbase, qtsvg }:
-+{ qtModule, lib, fetchpatch, python3, qtbase, qtsvg }:
+diff --git a/pkgs/development/libraries/check/default.nix b/pkgs/development/libraries/check/default.nix
+index e98fa465e0b4..be000e457c40 100644
+--- a/pkgs/development/libraries/check/default.nix
++++ b/pkgs/development/libraries/check/default.nix
+@@ -4,11 +4,11 @@
  
- with lib;
+ stdenv.mkDerivation rec {
+   pname = "check";
+-  version = "0.15.0";
++  version = "0.15.2";
  
-@@ -23,4 +23,12 @@ qtModule {
-     "bin/qmlscene"
-     "bin/qmltestrunner"
-   ];
-+  patches =
-+    # https://mail.kde.org/pipermail/kde-distro-packagers/2020-June/000419.html
-+    lib.optional (lib.versionAtLeast qtbase.version "5.14.2")
-+      (fetchpatch {
-+        url = "https://codereview.qt-project.org/gitweb?p=qt/qtdeclarative.git;a=patch;h=3e47ac319b0f53c43cc02a8356c2dec4f0daeef4";
-+        sha256 = "0wvncg7047q73nm0svc6kb14sigwk7sc53r4778kn033aj0qqszj";
-+        name = "qtdeclarative-QQuickItemView-fix-max-extent.patch";
-+      });
- }
+   src = fetchurl {
+     url = "https://github.com/libcheck/check/releases/download/${version}/check-${version}.tar.gz";
+-    sha256 = "0q5cs6rqbq8a1m9ij3dxnsjcs31mvg0b2i77g0iykqd6iz3f78mf";
++    sha256 = "02m25y9m46pb6n46s51av62kpd936lkfv3b13kfpckgvmh5lxpm8";
+   };
+ 
+   # Test can randomly fail: https://hydra.nixos.org/build/7243912
