@@ -1,27 +1,35 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telegraf: patch go.mod, remove runVend
-Date: Sat, 15 Aug 2020 06:06:22 +0000
-Message-ID: <95485.rc470943371@nixpkgs.nixlore.dev>
-In-Reply-To: <95485@nixpkgs.nixlore.dev>
-References: <95485@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.sphinxcontrib-jsmath: disable python2
+Date: Sat, 15 Aug 2020 06:06:39 +0000
+Message-ID: <95488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95485#discussion_r470943371
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95488
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/telegraf/gomod.patch b/pkgs/servers/monitoring/telegraf/gomod.patch
-> @@ -0,0 +1,13 @@
-> [...]
-> +--- a/go.mod
-> ++++ b/go.mod
-> +@@ -110,7 +110,7 @@ require (
-> + 	github.com/safchain/ethtool v0.0.0-20200218184317-f459e2d13664
-> + 	github.com/samuel/go-zookeeper v0.0.0-20180130194729-c4fab1ac1bec // indirect
-> + 	github.com/satori/go.uuid v1.2.1-0.20181028125025-b2ce2384e17b // indirect
-> +-	github.com/shirou/gopsutil v2.20.5+incompatible
-> ++	github.com/shirou/gopsutil v2.20.6+incompatible
 
-Did they solve the vendoring problem in this release? I can make a telegraf PR for this as well.
+###### Motivation for this change
+```
+  Processing ./sphinxcontrib_jsmath-1.0.1-py2.py3-none-any.whl
+  ERROR: Package 'sphinxcontrib-jsmath' requires a different Python: 2.7.18 not in '>=3.5'
+```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95488
+base-commit: f09bc01ba9ce0bc9f6a76b215fd521a8897117f5
