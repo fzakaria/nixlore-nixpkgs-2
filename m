@@ -1,36 +1,60 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mathics: remove package, module and test
-Date: Sat, 15 Aug 2020 14:21:50 +0000
-Message-ID: <95505@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixosTests.mathics: remove
+Date: Sat, 15 Aug 2020 14:21:51 +0000
+Message-ID: <95505.patch.d71cae427553@nixpkgs.nixlore.dev>
+In-Reply-To: <95505@nixpkgs.nixlore.dev>
+References: <95505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95505/commits/d71cae427553f11922fbc7e11eecc2006566d3cc
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The mathics package has been broken for quite some time, uses python 2, and the required django version is long gone as well. Remove the package, module and the test (which still uses the perl test driver)
-
-Fixes https://github.com/NixOS/nixpkgs/issues/80055
-
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/issues/72828
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The mathics package is unmaintained and doesn't build. Remove the test
+using it.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95505
-base-commit: b7be00ad5ed0cdbba73fa7fd7fadcb842831f137
+ nixos/tests/all-tests.nix |  1 -
+ nixos/tests/mathics.nix   | 20 --------------------
+ 2 files changed, 21 deletions(-)
+ delete mode 100644 nixos/tests/mathics.nix
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 10432e1cb529..bfdbfde786bc 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -195,7 +195,6 @@ in
+   mailcatcher = handleTest ./mailcatcher.nix {};
+   mariadb-galera-mariabackup = handleTest ./mysql/mariadb-galera-mariabackup.nix {};
+   mariadb-galera-rsync = handleTest ./mysql/mariadb-galera-rsync.nix {};
+-  mathics = handleTest ./mathics.nix {};
+   matomo = handleTest ./matomo.nix {};
+   matrix-synapse = handleTest ./matrix-synapse.nix {};
+   mediawiki = handleTest ./mediawiki.nix {};
+diff --git a/nixos/tests/mathics.nix b/nixos/tests/mathics.nix
+deleted file mode 100644
+index fcbeeb18a727..000000000000
+--- a/nixos/tests/mathics.nix
++++ /dev/null
+@@ -1,20 +0,0 @@
+-import ./make-test.nix ({ pkgs, ... }: {
+-  name = "mathics";
+-  meta = with pkgs.stdenv.lib.maintainers; {
+-    maintainers = [ benley ];
+-  };
+-
+-  nodes = {
+-    machine = { ... }: {
+-      services.mathics.enable = true;
+-      services.mathics.port = 8888;
+-    };
+-  };
+-
+-  testScript = ''
+-    startAll;
+-    $machine->waitForUnit("mathics.service");
+-    $machine->waitForOpenPort(8888);
+-    $machine->succeed("curl http://localhost:8888/");
+-  '';
+-})
