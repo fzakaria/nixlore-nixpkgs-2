@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Getting GhcLibWays: command not found when crossbuilding a haskell package
-Date: Fri, 14 Aug 2020 23:33:03 +0000
-Message-ID: <94649.c674310800@nixpkgs.nixlore.dev>
+Date: Sat, 15 Aug 2020 00:17:29 +0000
+Message-ID: <94649.c674319060@nixpkgs.nixlore.dev>
 In-Reply-To: <94649@nixpkgs.nixlore.dev>
 References: <94649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94649#issuecomment-674310800
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94649#issuecomment-674319060
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this should be fixed in master.
+@573 it was my intention anyways to bump the nixpkgs pin in neuron. That hopefully should fix this in neuron.
