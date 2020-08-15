@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.strictyaml: 1.0.6 -> 1.1.0
-Date: Sat, 15 Aug 2020 21:41:32 +0000
-Message-ID: <95519.c674449968@nixpkgs.nixlore.dev>
-In-Reply-To: <95519@nixpkgs.nixlore.dev>
-References: <95519@nixpkgs.nixlore.dev>
+Subject: Re: zabbix.server-mysql and zabbix.server-pgsql broken on master
+Date: Sat, 15 Aug 2020 21:49:13 +0000
+Message-ID: <95532.c674450499@nixpkgs.nixlore.dev>
+In-Reply-To: <95532@nixpkgs.nixlore.dev>
+References: <95532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95519#issuecomment-674449968
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95532#issuecomment-674450499
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks like I adopted this before my big push on unit tests, I'll add `pythonImportsCheck`
+I have double checked - both the `zabbix.server-pgsql` and `zabbix.server-mysql` packages from `master` compile on the `release-20.03` branch, so this isn't a change from `upstream` that directly caused it (maybe indirectly)... something happened in `nixpkgs` to cause this regression.
+
+ping @mmahut and @PsyanticY as maintainers to take a look.
