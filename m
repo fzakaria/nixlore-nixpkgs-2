@@ -1,15 +1,28 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/41] glibc: 2.31 -> 2.32
-Date: Sat, 15 Aug 2020 06:29:39 +0000
-Message-ID: <95089.c674357179@nixpkgs.nixlore.dev>
-In-Reply-To: <95089@nixpkgs.nixlore.dev>
-References: <95089@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_tllist:_1.0.1_=E2=86=92_1.0.2?=
+Date: Sat, 15 Aug 2020 06:29:44 +0000
+Message-ID: <95464.r467952044@nixpkgs.nixlore.dev>
+In-Reply-To: <95464@nixpkgs.nixlore.dev>
+References: <95464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95089#issuecomment-674357179
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95464#pullrequestreview-467952044
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have you thought about which NixOS release this would be in?  (I haven't looked into how "risky" this PR is.)  #95475
+Approved.
+
+LGTM
+
+Result of `nixpkgs-review pr 95464` [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+- fcft
+
+- fuzzel
+
+- tllist
+
+Reviewed-by: danieldk <danieldk@users.noreply.github.com>
