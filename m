@@ -1,36 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "lasandell" <lasandell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openldap: 2.4.50 -> 2.4.51
-Date: Sat, 15 Aug 2020 12:37:25 +0000
-Message-ID: <95500.patch.d9c66575af3b@nixpkgs.nixlore.dev>
-In-Reply-To: <95500@nixpkgs.nixlore.dev>
-References: <95500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wsjtx: 2.1.2 -> 2.2.2
+Date: Sat, 15 Aug 2020 12:41:09 +0000
+Message-ID: <95436.r467969506@nixpkgs.nixlore.dev>
+In-Reply-To: <95436@nixpkgs.nixlore.dev>
+References: <95436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95500/commits/d9c66575af3b12f853fbb3ac1636594b41873b06
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95436#pullrequestreview-467969506
+X-GitHub-Login: lasandell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/openldap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/openldap/default.nix b/pkgs/development/libraries/openldap/default.nix
-index b60eb4fbaabd..7f9c2dbf3ee9 100644
---- a/pkgs/development/libraries/openldap/default.nix
-+++ b/pkgs/development/libraries/openldap/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, openssl, cyrus_sasl, db, groff, libtool }:
- 
- stdenv.mkDerivation rec {
--  name = "openldap-2.4.50";
-+  name = "openldap-2.4.51";
- 
-   src = fetchurl {
-     url = "https://www.openldap.org/software/download/OpenLDAP/openldap-release/${name}.tgz";
--    sha256 = "1f46nlfwmys110j36sifm7ah8m8f3s10c3vaiikmmigmifapvdaw";
-+    sha256 = "0qmy2jkk6v9iqwrsdsn8s7lwzaplr01a2mgf21r6nl66lig7g47l";
-   };
- 
-   # TODO: separate "out" and "bin"
+Reviewed-by: lasandell <lasandell@users.noreply.github.com>
