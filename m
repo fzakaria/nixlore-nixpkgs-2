@@ -1,15 +1,17 @@
-From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] nixos/openldap: switch to slapd.d configuration with structured settings
-Date: Sat, 15 Aug 2020 19:45:49 +0000
-Message-ID: <94610.c674440152@nixpkgs.nixlore.dev>
-In-Reply-To: <94610@nixpkgs.nixlore.dev>
-References: <94610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dapr-cli: init at 0.9.0
+Date: Sat, 15 Aug 2020 22:39:21 +0000
+Message-ID: <94761.r468021345@nixpkgs.nixlore.dev>
+In-Reply-To: <94761@nixpkgs.nixlore.dev>
+References: <94761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94610#issuecomment-674440152
-X-GitHub-Login: kwohlfahrt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94761#pullrequestreview-468021345
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~I'm not sure why CI hasn't triggered yet...~ Nevermind, there it goes.
+Approved.
+
+Reviewed-by: ryantm <ryantm@users.noreply.github.com>
