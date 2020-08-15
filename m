@@ -1,36 +1,96 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "oxalica" <oxalicc@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mycrypto: init at 1.7.11
-Date: Sat, 15 Aug 2020 20:57:01 +0000
-Message-ID: <95534@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mycrypto: init at 1.7.11
+Date: Sat, 15 Aug 2020 20:57:02 +0000
+Message-ID: <95534.patch.ab7d6f2f6bf5@nixpkgs.nixlore.dev>
+In-Reply-To: <95534@nixpkgs.nixlore.dev>
+References: <95534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95534/commits/ab7d6f2f6bf5a444901fc28539cbea426a0d5457
 X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Package https://github.com/mycryptohq/mycrypto using AppImage.
-Currently only for `x86_64-linux`, since I have no device to test other platforms.
-
-I tried to build it from source, but stuck on incorrect generated nix from `yarn2nix` (https://github.com/nix-community/yarn2nix/issues/121 , note that MyCrypto also has dependency to `BitGo_blake2b`).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-  - 1.8G
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95534
-base-commit: 2a925d8b5ae207bd86e4d0ff2768abfacfd4729d
+ .../blockchains/mycrypto/default.nix          | 57 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/applications/blockchains/mycrypto/default.nix
+
+diff --git a/pkgs/applications/blockchains/mycrypto/default.nix b/pkgs/applications/blockchains/mycrypto/default.nix
+new file mode 100644
+index 000000000000..717683f91bc7
+--- /dev/null
++++ b/pkgs/applications/blockchains/mycrypto/default.nix
+@@ -0,0 +1,57 @@
++{ lib, appimageTools, fetchurl, makeDesktopItem
++, gsettings-desktop-schemas, gtk2
++}:
++
++let
++  pname = "MyCrypto";
++  version = "1.7.11";
++  sha256 = "0k9vpmy6q5vkypicfsw87qg8s4xrs5gmzvdabhxpn0i5yikl8qy0";
++  name = "${pname}-${version}";
++
++  src = fetchurl {
++    url = "https://github.com/mycryptohq/mycrypto/releases/download/${version}/linux-x86-64_${version}_MyCrypto.AppImage";
++    inherit sha256;
++  };
++
++  appimageContents = appimageTools.extractType2 {
++    inherit name src;
++  };
++
++  desktopItem = makeDesktopItem {
++    name = pname;
++    desktopName = pname;
++    comment = "MyCrypto is a free, open-source interface for interacting with the blockchain";
++    exec = pname;
++    icon = "mycrypto";
++    categories = "Finance;";
++  };
++
++in appimageTools.wrapType2 rec {
++  inherit name src;
++
++  profile = ''
++    export XDG_DATA_DIRS=${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}:${gtk2}/share/gsettings-schemas/${gtk2.name}:$XDG_DATA_DIRS
++  '';
++
++  multiPkgs = null; # no p32bit needed
++  extraPkgs = appimageTools.defaultFhsEnvArgs.multiPkgs;
++
++  extraInstallCommands = ''
++    mv $out/bin/{${name},${pname}}
++
++    mkdir -p $out/share
++    cp -rt $out/share ${desktopItem}/share/applications ${appimageContents}/usr/share/icons
++  '';
++
++  meta = with lib; {
++    description = "A free, open-source interface for interacting with the blockchain";
++    longDescription = ''
++      MyCrypto is an open-source, client-side tool for generating ether wallets,
++      handling ERC-20 tokens, and interacting with the blockchain more easily.
++    '';
++    homepage = "https://mycrypto.com";
++    license = licenses.mit;
++    platforms = [ "x86_64-linux" ];
++    maintainers = with maintainers; [ oxalica ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e18ffb2b72ec..1a204b46bc48 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5467,6 +5467,8 @@ in
+ 
+   mycli = callPackage ../tools/admin/mycli { };
+ 
++  mycrypto = callPackage ../applications/blockchains/mycrypto { };
++
+   mydumper = callPackage ../tools/backup/mydumper { };
+ 
+   mysql2pgsql = callPackage ../tools/misc/mysql2pgsql { };
