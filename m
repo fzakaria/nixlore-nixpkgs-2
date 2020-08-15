@@ -1,33 +1,39 @@
-From: "tfmoraes" <tfmoraes@users.noreply.github.com>
+From: "hannesweisbach" <hannesweisbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wxpython_4_1: init at 4.1.0
-Date: Sat, 15 Aug 2020 15:37:07 +0000
-Message-ID: <95462.c674413313@nixpkgs.nixlore.dev>
-In-Reply-To: <95462@nixpkgs.nixlore.dev>
-References: <95462@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tk: fix installation on macOS
+Date: Sat, 15 Aug 2020 15:48:46 +0000
+Message-ID: <95510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95462#issuecomment-674413313
-X-GitHub-Login: tfmoraes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95510
+X-GitHub-Login: hannesweisbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-❯ nix-shell -p nixpkgs-review --run "nixpkgs-review rev cc8fd8e62606b751555615985b9af5dc58a79dec"                                                                    
-$ git -c fetch.prune=false fetch --force https://github.com/NixOS/nixpkgs master:refs/nixpkgs-review/0
-$ git worktree add /home/thiago/.cache/nixpkgs-review/rev-cc8fd8e62606b751555615985b9af5dc58a79dec/nixpkgs 99d379c45c793c078af4bb5d6c85459f72b1f30b
-Preparing worktree (detached HEAD 99d379c45c7)
-HEAD is now at 99d379c45c7 Merge pull request #79874 from oxzi/tinycbor-v0.5.3
-$ nix-env -f /home/thiago/.cache/nixpkgs-review/rev-cc8fd8e62606b751555615985b9af5dc58a79dec/nixpkgs -qaP --xml --out-path --show-trace
-$ git merge --no-commit cc8fd8e62606b751555615985b9af5dc58a79dec
-Auto-merging pkgs/top-level/python-packages.nix
-Automatic merge went well; stopped before committing as requested
-$ nix-env -f /home/thiago/.cache/nixpkgs-review/rev-cc8fd8e62606b751555615985b9af5dc58a79dec/nixpkgs -qaP --xml --out-path --show-trace --meta
-2 packages added:
-python37Packages.wxPython_4_1 (init at 4.1.0) python38Packages.wxPython_4_1 (init at 4.1.0)
+###### Motivation for this change
 
-$ nix build --no-link --keep-going --option build-use-sandbox relaxed -f /home/thiago/.cache/nixpkgs-review/rev-cc8fd8e62606b751555615985b9af5dc58a79dec/build.nix
-[3 built, 0.0 MiB DL]
-2 packages built:
-python37Packages.wxPython_4_1 python38Packages.wxPython_4_1
-```
+Installing libtk on macOS 10.15.5 resulted in a following warning:
+```warning: skipping dangling symlink '/nix/store/3whl4256v6qf15dsm1d5mf0lzhfh6w06-user-environment/lib/libtk.so'```
+which was caused by the following code in generic.nix of the tk derviation:
+```      ln -s $out/lib/libtk${super.tcl.release}.so $out/lib/libtk.so```
+Shared libraries on macOS are suffixed `.dylib' not 'so' so libtk${version}.so does not actually exist. Consequently a symlink from libtk.dylib is never created and linking against tk fails.
+
+I fixed it with an overlay first, but I guess it is time to upstream this fix.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95510
+base-commit: 09b6b045693372a5b89d0434344ad4dd632e742a
