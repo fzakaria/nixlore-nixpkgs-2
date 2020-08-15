@@ -1,34 +1,48 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] unit: 1.18.0 -> 1.19.0
-Date: Sat, 15 Aug 2020 08:17:52 +0000
-Message-ID: <95493@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] unit: 1.18.0 -> 1.19.0
+Date: Sat, 15 Aug 2020 08:17:53 +0000
+Message-ID: <95493.patch.d56514c76a3a@nixpkgs.nixlore.dev>
+In-Reply-To: <95493@nixpkgs.nixlore.dev>
+References: <95493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95493/commits/d56514c76a3a2f3c1523936ea00b620b4d7b2cad
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update unit to 1.19.0
-Update sandboxing options.
-
-cc @Mic92 @flokli @aanderse
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95493
-base-commit: 7acb961c670c49ccc5cd15774f7a205947f5efbc
+ pkgs/servers/http/unit/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/http/unit/default.nix b/pkgs/servers/http/unit/default.nix
+index 913ed201f48e..2f73a5d92439 100644
+--- a/pkgs/servers/http/unit/default.nix
++++ b/pkgs/servers/http/unit/default.nix
+@@ -8,7 +8,7 @@
+ , withPerldevel ? false, perldevel
+ , withRuby_2_5 ? false, ruby_2_5
+ , withRuby_2_6 ? true, ruby_2_6
+-, withRuby_2_7 ? true, ruby_2_7
++, withRuby_2_7 ? false, ruby_2_7
+ , withSSL ? true, openssl ? null
+ , withIPv6 ? true
+ , withDebug ? false
+@@ -30,14 +30,14 @@ let
+   php74-unit = php74.override phpConfig;
+ 
+ in stdenv.mkDerivation rec {
+-  version = "1.18.0";
++  version = "1.19.0";
+   pname = "unit";
+ 
+   src = fetchFromGitHub {
+     owner = "nginx";
+     repo = "unit";
+     rev = version;
+-    sha256 = "0r2l3ra63qjjbpjzrmx75jp9fvz83yis4j3qxqdnmxm77psykwy8";
++    sha256 = "0k3q42q198sb0w6hyyymw92dbhz67axn6w6vnzr0d883xw3sva7k";
+   };
+ 
+   nativeBuildInputs = [ which ];
