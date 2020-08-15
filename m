@@ -1,35 +1,35 @@
-From: "ldesgoui" <ldesgoui@users.noreply.github.com>
+From: "ldesgoui" <ldesgoui@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] discord-canary: 0.0.106 -> 0.0.111
-Date: Sat, 15 Aug 2020 14:31:23 +0000
-Message-ID: <95506@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] discord-canary: 0.0.106 -> 0.0.111
+Date: Sat, 15 Aug 2020 14:31:24 +0000
+Message-ID: <95506.patch.0b56ef9f2a7d@nixpkgs.nixlore.dev>
+In-Reply-To: <95506@nixpkgs.nixlore.dev>
+References: <95506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95506/commits/0b56ef9f2a7d4d622097b70ec8be7539ca2bc430
 X-GitHub-Login: ldesgoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #95375 which picked the wrong commit message
-Closes #95376 which is already outdated
-
-###### Motivation for this change
-App is broken if not up to date
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95506
-base-commit: f98f625b8497a14bf1ea2176ad1c6de965c6ab73
+ .../networking/instant-messengers/discord/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
+index b10e2ed1a1db..eadf90a0bae4 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
+@@ -27,10 +27,10 @@ in {
+     pname = "discord-canary";
+     binaryName = "DiscordCanary";
+     desktopName = "Discord Canary";
+-    version = "0.0.106";
++    version = "0.0.111";
+     src = fetchurl {
+       url = "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
+-      sha256 = "1bqlf7iixdy6c7lhbva4lizvhd6w0xqn69izxcy26wk35xcqgfh8";
++      sha256 = "0ngmb40pwfwydvxyfby89yp17lsvmv642jci9b12cyc3hlkf85n4";
+     };
+   };
+ }.${branch}
