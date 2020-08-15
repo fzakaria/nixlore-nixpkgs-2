@@ -1,38 +1,34 @@
-From: "Philipp" <philipp+dev@xndr.de>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/security.acme: Report KEY_CHANGED on chmod/chown changes.
-Date: Sat, 15 Aug 2020 12:22:31 +0000
-Message-ID: <95498.patch.6df4aab49892@nixpkgs.nixlore.dev>
-In-Reply-To: <95498@nixpkgs.nixlore.dev>
-References: <95498@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.asyncpg: 0.20.1 -> 0.21.0 (fixing CVE-2020-17446)
+Date: Sat, 15 Aug 2020 12:34:00 +0000
+Message-ID: <95499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95498/commits/6df4aab498927604ed53a6cebb2fc953977562ce
-X-GitHub-Login: pstn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95499
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/security/acme.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Fixes https://nvd.nist.gov/vuln/detail/CVE-2020-17446
 
-diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
-index 1f63e7b88bd5..c4ef5198d66c 100644
---- a/nixos/modules/security/acme.nix
-+++ b/nixos/modules/security/acme.nix
-@@ -366,8 +366,13 @@ in
-                             cat key.pem fullchain.pem > full.pem
-                           fi
- 
--                          chmod ${fileMode} *.pem
--                          chown '${data.user}:${data.group}' *.pem
-+                          if [[ $(chmod -c ${fileMode} *.pem) ]]; then
-+                            KEY_CHANGED=yes
-+                          fi
-+                          if [[ $(chown -c '${data.user}:${data.group}' *.pem) ]]; then
-+                            KEY_CHANGED=yes
-+                          fi
-+
- 
-                           if [ "$KEY_CHANGED" = "yes" ]; then
-                             : # noop in case postRun is empty
+Some reverse dependencies on darwin are already broken due to other issues.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95499
+base-commit: 753a2371d3bcdaba342d50c551d1606b1d12266f
