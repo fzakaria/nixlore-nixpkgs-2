@@ -1,32 +1,47 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.web: 0.51 -> 0.61, fix build
-Date: Sat, 15 Aug 2020 22:53:14 +0000
-Message-ID: <95538@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.web: 0.51 -> 0.61, fix build
+Date: Sat, 15 Aug 2020 22:53:15 +0000
+Message-ID: <95538.patch.ed9d1286edd7@nixpkgs.nixlore.dev>
+In-Reply-To: <95538@nixpkgs.nixlore.dev>
+References: <95538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95538/commits/ed9d1286edd7df7d9fc543e7b4154c0ef126c8a3
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This would fix the build, if `cheroot` was about to build
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95538
-base-commit: 6cab8c26179c84feeb429271e87429454d914c58
+ pkgs/development/python-modules/web/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/web/default.nix b/pkgs/development/python-modules/web/default.nix
+index 6749ed2b8386..26bdd6ab32ea 100644
+--- a/pkgs/development/python-modules/web/default.nix
++++ b/pkgs/development/python-modules/web/default.nix
+@@ -1,19 +1,20 @@
+ { stdenv
+ , buildPythonPackage
+ , fetchPypi
+-, isPy3k
++, cheroot
+ }:
+ 
+ buildPythonPackage rec {
+-  version = "0.51";
++  version = "0.61";
+   pname = "web.py";
+-  disabled = isPy3k;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "b50343941360984d37270186453bb897d13630028a739394fedf38f9cde2fd07";
++    sha256 = "1fycbq5v16sdcp3yw9az68fqs63mxr3klmf70gkx6v08xcd0iaf7";
+   };
+ 
++  propagatedBuildInputs = [ cheroot ];
++
+   meta = with stdenv.lib; {
+     description = "Makes web apps";
+     longDescription = ''
