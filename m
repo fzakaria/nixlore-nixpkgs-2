@@ -1,37 +1,36 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/17] python2Packages.venusian: disable python2
-Date: Sat, 15 Aug 2020 23:02:21 +0000
-Message-ID: <95540.patch.70e2f0805f9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/17] python2Packages.sorl_thumbnail: disable python2
+Date: Sat, 15 Aug 2020 23:02:22 +0000
+Message-ID: <95540.patch.613d8f115074@nixpkgs.nixlore.dev>
 In-Reply-To: <95540@nixpkgs.nixlore.dev>
 References: <95540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95540/commits/70e2f0805f9b3042fdd52450e85d12deeb846ea2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95540/commits/613d8f115074deaef0cc7080b57300ab0abba16f
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/venusian/default.nix | 2 ++
+ pkgs/development/python-modules/sorl_thumbnail/default.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/venusian/default.nix b/pkgs/development/python-modules/venusian/default.nix
-index 8817b057cc94..06f0d55acf00 100644
---- a/pkgs/development/python-modules/venusian/default.nix
-+++ b/pkgs/development/python-modules/venusian/default.nix
-@@ -1,6 +1,7 @@
+diff --git a/pkgs/development/python-modules/sorl_thumbnail/default.nix b/pkgs/development/python-modules/sorl_thumbnail/default.nix
+index 6aaabaf19d95..f62af59c4edc 100644
+--- a/pkgs/development/python-modules/sorl_thumbnail/default.nix
++++ b/pkgs/development/python-modules/sorl_thumbnail/default.nix
+@@ -1,12 +1,14 @@
  { stdenv
  , buildPythonPackage
  , fetchPypi
 +, isPy27
- , pytest
- , pytestcov
+ , setuptools_scm
  }:
-@@ -8,6 +9,7 @@
+ 
  buildPythonPackage rec {
-   pname = "venusian";
-   version = "3.0.0";
+   pname = "sorl-thumbnail";
+   version = "12.6.3";
 +  disabled = isPy27;
  
    src = fetchPypi {
