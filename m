@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unit: 1.18.0 -> 1.19.0
-Date: Sat, 15 Aug 2020 10:29:41 +0000
-Message-ID: <95493.c674380239@nixpkgs.nixlore.dev>
-In-Reply-To: <95493@nixpkgs.nixlore.dev>
-References: <95493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [haskell-updates] haskellPackages.pango: Bump version (including deps) to fix build
+Date: Sat, 15 Aug 2020 10:42:19 +0000
+Message-ID: <95434.c674381305@nixpkgs.nixlore.dev>
+In-Reply-To: <95434@nixpkgs.nixlore.dev>
+References: <95434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95493#issuecomment-674380239
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95434#issuecomment-674381305
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test unit-php
+Yeah, I thought about that. But than there were two mentions of that packages in that list, right? How would that behave? And I can‘t add asserts in the yaml. Or is there some way to mitigate that?
