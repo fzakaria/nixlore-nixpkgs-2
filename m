@@ -1,42 +1,50 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/75] cpython: expose gdb libpython.py
-Date: Sat, 15 Aug 2020 07:17:53 +0000
-Message-ID: <95492.patch.ede2e00c9fff@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/75] gnupg22: 2.2.20 -> 2.2.21
+Date: Sat, 15 Aug 2020 07:17:54 +0000
+Message-ID: <95492.patch.e296e89d75ab@nixpkgs.nixlore.dev>
 In-Reply-To: <95492@nixpkgs.nixlore.dev>
 References: <95492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95492/commits/ede2e00c9fffb0fcdb3929f045039485b5b2f99a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95492/commits/e296e89d75ab8aa1d0eed1c3688883a4f7937515
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-used together with cpython's debugging symbols, this allows inspection of
-the python stack of cpython programs in gdb. this file is a little
-different from the rest of the python output by this package, in that it's
-not intended to be run by the current python being built, instead by the
-python being used by the gdb in question, which could be very different.
-therefore placed in its own, but hopefully logical & predictable location.
+Fix reproducibility by fixing SOURCE_DATE_EPOCH usage
 ---
- pkgs/development/interpreters/python/cpython/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/tools/security/gnupg/22.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-index f45aae9953a0..7b42f2c75651 100644
---- a/pkgs/development/interpreters/python/cpython/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/default.nix
-@@ -279,6 +279,13 @@ in with passthru; stdenv.mkDerivation {
-     find $out -name "*.py" | ${pythonForBuildInterpreter} -OO -m compileall -q -f -x "lib2to3" -i -
-     '' + optionalString stripBytecode ''
-     find $out -type d -name __pycache__ -print0 | xargs -0 -I {} rm -rf "{}"
-+    '' + ''
-+    # *strip* shebang from libpython gdb script - it should be dual-syntax and
-+    # interpretable by whatever python the gdb in question is using, which may
-+    # not even match the major version of this python. doing this after the
-+    # bytecode compilations for the same reason.
-+    mkdir -p $out/share/gdb
-+    sed '/^#!/d' Tools/gdb/libpython.py > $out/share/gdb/libpython.py
-   '';
+diff --git a/pkgs/tools/security/gnupg/22.nix b/pkgs/tools/security/gnupg/22.nix
+index 7c095cffa311..3a99c8eb3f29 100644
+--- a/pkgs/tools/security/gnupg/22.nix
++++ b/pkgs/tools/security/gnupg/22.nix
+@@ -16,11 +16,11 @@ assert guiSupport -> pinentry != null && enableMinimal == false;
+ stdenv.mkDerivation rec {
+   pname = "gnupg";
  
-   preFixup = stdenv.lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
+-  version = "2.2.20";
++  version = "2.2.21";
+ 
+   src = fetchurl {
+     url = "mirror://gnupg/gnupg/${pname}-${version}.tar.bz2";
+-    sha256 = "0c6a4v9p6qzhsw1pfcwc459bxpc8hma0w9z8iqb9khvligack9q4";
++    sha256 = "1v3nirp9m7yxjkkcdixibckl379pdyr3mdx8b1k379szzdw35s31";
+   };
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+@@ -38,8 +38,10 @@ stdenv.mkDerivation rec {
+     ./accept-subkeys-with-a-good-revocation-but-no-self-sig.patch
+   ];
+   postPatch = ''
+-    sed -i 's,hkps://hkps.pool.sks-keyservers.net,hkps://keys.openpgp.org,g' \
+-        configure doc/dirmngr.texi doc/gnupg.info-1
++    sed -i 's,hkps://hkps.pool.sks-keyservers.net,hkps://keys.openpgp.org,g' configure doc/dirmngr.texi doc/gnupg.info-1
++    # Fix broken SOURCE_DATE_EPOCH usage - remove on the next upstream update
++    sed -i 's/$SOURCE_DATE_EPOCH/''${SOURCE_DATE_EPOCH}/' doc/Makefile.am
++    sed -i 's/$SOURCE_DATE_EPOCH/''${SOURCE_DATE_EPOCH}/' doc/Makefile.in
+   '' + stdenv.lib.optionalString ( stdenv.isLinux && pcsclite != null) ''
+     sed -i 's,"libpcsclite\.so[^"]*","${stdenv.lib.getLib pcsclite}/lib/libpcsclite.so",g' scd/scdaemon.c
+   ''; #" fix Emacs syntax highlighting :-(
