@@ -1,31 +1,65 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/75] Staging next
-Date: Sat, 15 Aug 2020 07:17:48 +0000
-Message-ID: <95492@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/75] cc-wrapper: set FC when langFortran is on
+Date: Sat, 15 Aug 2020 07:17:49 +0000
+Message-ID: <95492.patch.f42aa7e1d7ac@nixpkgs.nixlore.dev>
+In-Reply-To: <95492@nixpkgs.nixlore.dev>
+References: <95492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95492/commits/f42aa7e1d7ac4fb1050b73b296912fa7c7b927c2
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+We need to set FC so that CMake and other tools can find the fortran
+compiler. Also we need to limit the hardening flags since fortify and
+format don’t work with fortran.
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixes #88449
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95492
-base-commit: bc00ecedfa709f4fa91d445dd76ecd792cb2c728
+ pkgs/build-support/cc-wrapper/default.nix     |  5 +++--
+ pkgs/build-support/cc-wrapper/fortran-hook.sh | 11 +++++++++++
+ 2 files changed, 14 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/build-support/cc-wrapper/fortran-hook.sh
+
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index da16a23f9dff..b79aac37a331 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -214,6 +214,7 @@ stdenv.mkDerivation {
+       wrap ${targetPrefix}gfortran $wrapper $ccPath/${targetPrefix}gfortran
+       ln -sv ${targetPrefix}gfortran $out/bin/${targetPrefix}g77
+       ln -sv ${targetPrefix}gfortran $out/bin/${targetPrefix}f77
++      export named_fc=${targetPrefix}gfortran
+     ''
+ 
+     + optionalString cc.langJava or false ''
+@@ -232,8 +233,8 @@ stdenv.mkDerivation {
+ 
+   setupHooks = [
+     ../setup-hooks/role.bash
+-    ./setup-hook.sh
+-  ];
++  ] ++ stdenv.lib.optional (cc.langC or true) ./setup-hook.sh
++    ++ stdenv.lib.optional (cc.langFortran or false) ./fortran-hook.sh;
+ 
+   postFixup =
+     ''
+diff --git a/pkgs/build-support/cc-wrapper/fortran-hook.sh b/pkgs/build-support/cc-wrapper/fortran-hook.sh
+new file mode 100644
+index 000000000000..d72f314c01ce
+--- /dev/null
++++ b/pkgs/build-support/cc-wrapper/fortran-hook.sh
+@@ -0,0 +1,11 @@
++getTargetRole
++getTargetRoleWrapper
++
++export FC${role_post}=@named_fc@
++
++# If unset, assume the default hardening flags.
++# These are different for fortran.
++: ${NIX_HARDENING_ENABLE="stackprotector pic strictoverflow relro bindnow"}
++export NIX_HARDENING_ENABLE
++
++unset -v role_post
