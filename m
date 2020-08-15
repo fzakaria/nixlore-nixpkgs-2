@@ -1,31 +1,48 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] telegraf: patch go.mod, remove runVend
-Date: Sat, 15 Aug 2020 05:49:00 +0000
-Message-ID: <95485@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] telegraf: patch go.mod, remove runVend
+Date: Sat, 15 Aug 2020 05:49:01 +0000
+Message-ID: <95485.patch.a5cb0d9a48b3@nixpkgs.nixlore.dev>
+In-Reply-To: <95485@nixpkgs.nixlore.dev>
+References: <95485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95485/commits/a5cb0d9a48b3a5bfe118fe7f504f698d777d1407
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95485
-base-commit: 13f7c48ad089143c6ad6943d5c0842fdf651553b
+ pkgs/servers/monitoring/telegraf/default.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/telegraf/default.nix b/pkgs/servers/monitoring/telegraf/default.nix
+index 722e06ab072c..b0e9ef356a6e 100644
+--- a/pkgs/servers/monitoring/telegraf/default.nix
++++ b/pkgs/servers/monitoring/telegraf/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildGoModule, fetchFromGitHub, nixosTests }:
++{ lib, buildGoModule, fetchFromGitHub, nixosTests, fetchpatch }:
+ 
+ buildGoModule rec {
+   pname = "telegraf";
+@@ -15,10 +15,16 @@ buildGoModule rec {
+     sha256 = "045wjpq29dr0s48ns3a4p8pw1j0ssfcw6m91iim4pkrppj7bm2di";
+   };
+ 
+-  runVend = true;
+-  vendorSha256 = "0c2sayg49b2rq3fnrbf741b6zy8byhwxlnxkhf5160gzqn6jy2rw";
++  patches = [
++    # https://github.com/influxdata/telegraf/pull/7988
++    # fix broken cgo vendoring
++    (fetchpatch {
++      url = "https://github.com/influxdata/telegraf/commit/63e1f41d8ff246d191d008ff7f69d69cc34b4fae.patch";
++      sha256 = "0ikifc4414bid3g6hhxz18cw71z63s5g805klx98vrndjlpbqkzw";
++    })
++  ];
+ 
+-  doCheck = false;
++  vendorSha256 = "0f95xigpkindd7dmci8kqpqq5dlirimbqh8ai73142asbrd5h4yr";
+ 
+   buildFlagsArray = [ ''-ldflags=
+     -w -s -X main.version=${version}
