@@ -1,52 +1,33 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/75] iproute: 5.7.0 -> 5.8.0 (#94965)
-Date: Sat, 15 Aug 2020 07:18:09 +0000
-Message-ID: <95492.patch.83c541088e21@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/75] rust: 1.45.0 -> 1.45.2
+Date: Sat, 15 Aug 2020 07:18:10 +0000
+Message-ID: <95492.patch.5d65255d5784@nixpkgs.nixlore.dev>
 In-Reply-To: <95492@nixpkgs.nixlore.dev>
 References: <95492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95492/commits/83c541088e213af79735d99cfa0bc8776fa4b07e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95492/commits/5d65255d5784568e917c80b185ad685a088252bc
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-"The former date based internal versioning (snapshot) is replaced by the
-regular version numbering which corresponds to the kernel version." [0]
-
-File changes (additions/removals):
-+share/man/man8/ip-mptcp.8.gz
-+share/man/man8/tc-gate.8.gz
-
-[0]: https://marc.info/?l=linux-netdev&m=159681449423365
 ---
- pkgs/os-specific/linux/iproute/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/rust/1_45.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/iproute/default.nix b/pkgs/os-specific/linux/iproute/default.nix
-index 3ac79464ac4b..a9fcf455ee43 100644
---- a/pkgs/os-specific/linux/iproute/default.nix
-+++ b/pkgs/os-specific/linux/iproute/default.nix
-@@ -5,16 +5,19 @@
+diff --git a/pkgs/development/compilers/rust/1_45.nix b/pkgs/development/compilers/rust/1_45.nix
+index c72292679e56..1a634d3f51ed 100644
+--- a/pkgs/development/compilers/rust/1_45.nix
++++ b/pkgs/development/compilers/rust/1_45.nix
+@@ -16,8 +16,8 @@
+ } @ args:
  
- stdenv.mkDerivation rec {
-   pname = "iproute2";
--  version = "5.7.0";
-+  version = "5.8.0";
+ import ./default.nix {
+-  rustcVersion = "1.45.0";
+-  rustcSha256 = "0z6dh0yd3fcm3qh960wi4s6fa6pxz9mh77psycsqfkkx5kqra15s";
++  rustcVersion = "1.45.2";
++  rustcSha256 = "0273a1g3f59plyi1n0azf21qjzwml1yqdnj5z472crz37qggr8xp";
  
-   src = fetchurl {
-     url = "mirror://kernel/linux/utils/net/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "088gs56iqhdlpw1iqjwrss4zxd4zbl2wl8s2implrrdajjxcfpbj";
-+    sha256 = "0vk4vickrpahdhl3zazr2qn2bf99v5549ncirjpwiy4h0a4izkfg";
-   };
- 
-   preConfigure = ''
-     # Don't try to create /var/lib/arpd:
-     sed -e '/ARPDDIR/d' -i Makefile
-+    # TODO: Drop temporary version fix for 5.8 (53159d81) once 5.9 is out:
-+    substituteInPlace include/version.h \
-+      --replace "v5.7.0-77-gb687d1067169" "5.8.0"
-   '';
- 
-   outputs = [ "out" "dev" ];
+   # Note: the version MUST be one version prior to the version we're
+   # building
