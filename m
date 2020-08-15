@@ -1,37 +1,27 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.stevedore: disable python 2
-Date: Sat, 15 Aug 2020 06:09:03 +0000
-Message-ID: <95490.patch.0445dc79f451@nixpkgs.nixlore.dev>
-In-Reply-To: <95490@nixpkgs.nixlore.dev>
-References: <95490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoModule/vend: use upstream instead of fork
+Date: Sat, 15 Aug 2020 06:09:24 +0000
+Message-ID: <95487.rc470943553@nixpkgs.nixlore.dev>
+In-Reply-To: <95487.patch.7624e09d2646@nixpkgs.nixlore.dev>
+References: <95487@nixpkgs.nixlore.dev> <95487.patch.7624e09d2646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95490/commits/0445dc79f451cb8988c8fd07f436ec26d2e402ac
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95487#discussion_r470943553
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-  Processing ./stevedore-2.0.1-py2-none-any.whl
-  ERROR: Package 'stevedore' requires a different Python: 2.7.18 not in '>=3.6'
-```
----
- pkgs/development/python-modules/stevedore/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/tools/vend/default.nix b/pkgs/development/tools/vend/default.nix
+> @@ -1,28 +1,31 @@
+> [...]
+> -buildGoModule {
+> +buildGoModule rec {
+>    pname = "vend";
+> -  version = "unstable-2020-06-04";
+>  
+> -  patches = [./remove_tidy.patch];
+> +  ###
+> +  # SCARY WARNING ...
 
-diff --git a/pkgs/development/python-modules/stevedore/default.nix b/pkgs/development/python-modules/stevedore/default.nix
-index 7517be4dd542..51edec4dc89c 100644
---- a/pkgs/development/python-modules/stevedore/default.nix
-+++ b/pkgs/development/python-modules/stevedore/default.nix
-@@ -1,8 +1,9 @@
--{ stdenv, buildPythonPackage, fetchPypi, pbr, setuptools, six }:
-+{ stdenv, buildPythonPackage, fetchPypi, pythonOlder, pbr, setuptools, six }:
- 
- buildPythonPackage rec {
-   pname = "stevedore";
-   version = "2.0.1";
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
+I suppose you want to add something here?
