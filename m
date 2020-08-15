@@ -1,15 +1,35 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "pstn" <pstn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 20.03: Kernelmodule `rtl8192eu` causes kernel panics during boot when using 5.x kernel
-Date: Sat, 15 Aug 2020 12:20:16 +0000
-Message-ID: <95448.c674390022@nixpkgs.nixlore.dev>
-In-Reply-To: <95448@nixpkgs.nixlore.dev>
-References: <95448@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/security.acme: Only chmod/chown certificate files when changed.
+Date: Sat, 15 Aug 2020 12:22:30 +0000
+Message-ID: <95498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95448#issuecomment-674390022
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95498
+X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did a quick bump of the package to something more recent, can you give that a try?
+###### Motivation for this change
+
+chmod and chowns currently don't set KEY_CHANGED, this breaks setups like mine that rely on chowns in postRun. I made it so that chmod/chown now properly report Changes and therefore trigger a postRun hook call.
+
+Ping @mweinelt since you made the last major logic change here.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95498
+base-commit: 753a2371d3bcdaba342d50c551d1606b1d12266f
