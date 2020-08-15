@@ -1,47 +1,39 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 59/75] libevdev: 1.9.0 -> 1.9.1
-Date: Sat, 15 Aug 2020 07:18:47 +0000
-Message-ID: <95492.patch.7c2918230f70@nixpkgs.nixlore.dev>
+Subject: [PATCH 60/75] rhash: 1.3.9 -> 1.4.0
+Date: Sat, 15 Aug 2020 07:18:48 +0000
+Message-ID: <95492.patch.47e499f7a43b@nixpkgs.nixlore.dev>
 In-Reply-To: <95492@nixpkgs.nixlore.dev>
 References: <95492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95492/commits/7c2918230f709e0bcc93972cd50167fef22001f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95492/commits/47e499f7a43bc5bc98d2b5f66204a5760642fb63
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libevdev/default.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+ pkgs/tools/security/rhash/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libevdev/default.nix b/pkgs/development/libraries/libevdev/default.nix
-index c769006e0bff..fdd5e20640ad 100644
---- a/pkgs/development/libraries/libevdev/default.nix
-+++ b/pkgs/development/libraries/libevdev/default.nix
-@@ -2,22 +2,13 @@
+diff --git a/pkgs/tools/security/rhash/default.nix b/pkgs/tools/security/rhash/default.nix
+index 863b03a117c5..394dd89484fe 100644
+--- a/pkgs/tools/security/rhash/default.nix
++++ b/pkgs/tools/security/rhash/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchFromGitHub, which }:
  
  stdenv.mkDerivation rec {
-   pname = "libevdev";
--  version = "1.9.0";
-+  version = "1.9.1";
+-  version = "1.3.9";
++  version = "1.4.0";
+   pname = "rhash";
  
-   src = fetchurl {
-     url = "https://www.freedesktop.org/software/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "17pb5375njb1r05xmk0r57a2j986ihglh2n5nqcylbag4rj8mqg7";
-+    sha256 = "1jvsphdrs1i54ccjcn6ll26jy42am7h28lbsvwa6pmxgqm43qq7m";
+   src = fetchFromGitHub {
+     owner = "rhash";
+     repo = "RHash";
+     rev = "v${version}";
+-    sha256 = "06i49x1l21h2q7pfnf4crbmjyg8b9ad0qs10ywyyn5sjpi0c21wq";
++    sha256 = "18zgr1bjzz8v6rckz2q2hx9f2ssbv8qfwclzpbyjaz0c1c9lqqar";
    };
  
--  patches = [
--    # Fix libevdev-python tests on aarch64
--    # https://gitlab.freedesktop.org/libevdev/libevdev/merge_requests/63
--    (fetchpatch {
--      url = "https://gitlab.freedesktop.org/libevdev/libevdev/commit/66113fe84f62bab3a672a336eb10b255d2aa5ce7.patch";
--      sha256 = "gZKr/P+/OqU69IGslP8CQlcGuyzA/ulcm+nGwHdis58=";
--    })
--  ];
--
-   nativeBuildInputs = [ python3 ];
- 
-   meta = with stdenv.lib; {
+   nativeBuildInputs = [ which ];
