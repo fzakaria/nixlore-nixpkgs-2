@@ -1,24 +1,33 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/wrappers: make mount have the +s bit.
-Date: Sat, 15 Aug 2020 18:47:45 +0000
-Message-ID: <95444.rc471023143@nixpkgs.nixlore.dev>
-In-Reply-To: <95444.patch.2519e54befed@nixpkgs.nixlore.dev>
-References: <95444@nixpkgs.nixlore.dev> <95444.patch.2519e54befed@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/transmission: handle watch-dir
+Date: Sat, 15 Aug 2020 18:47:52 +0000
+Message-ID: <95522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95444#discussion_r471023143
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95522
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/misc.nix b/nixos/tests/misc.nix
-> @@ -112,6 +124,22 @@ import ./make-test-python.nix ({ pkgs, ...} : rec {
->            machine.succeed("touch /tmp2/x")
->            machine.succeed("grep '/tmp2 tmpfs' /proc/mounts")
->  
-> +      with subtest("Whether mounting by a user is possible (PR 95444)"):
+###### Motivation for this change
 
-```suggestion
-      with subtest("Whether mounting by a user is possible with the `user` option in fstab (#95444)"):
-```
+Noticed I got errors with watch-dir ever since hardening. cc @ju1m / @Lassulus .
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95522
+base-commit: a653b54dba2ea35015606abd24a43c2d1733f4f2
