@@ -1,61 +1,35 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "cript0nauta" <cript0nauta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] smimesign: 0.0.13 -> 0.1.0
-Date: Sat, 15 Aug 2020 00:48:59 +0000
-Message-ID: <95468.patch.e4af5da847fb@nixpkgs.nixlore.dev>
-In-Reply-To: <95468@nixpkgs.nixlore.dev>
-References: <95468@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Use src instead of srcs in Python packages
+Date: Sat, 15 Aug 2020 00:55:18 +0000
+Message-ID: <95469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95468/commits/e4af5da847fbd4185986933ced7aca277f5f2258
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95469
+X-GitHub-Login: cript0nauta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/darwin/smimesign/default.nix | 25 ++++++++-----------
- 1 file changed, 11 insertions(+), 14 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/darwin/smimesign/default.nix b/pkgs/os-specific/darwin/smimesign/default.nix
-index d1b7863eaa41..6b7e38891619 100644
---- a/pkgs/os-specific/darwin/smimesign/default.nix
-+++ b/pkgs/os-specific/darwin/smimesign/default.nix
-@@ -2,27 +2,24 @@
- 
- buildGoModule rec {
-   pname = "smimesign";
--  version = "v0.0.13";
-+  version = "0.1.0";
- 
-   src = fetchFromGitHub {
--    owner  = "github";
--    repo   = "smimesign";
--    rev    = version;
--    sha256 = "0higcg2rdz02c0n50vigg7w7bxc7wlmg1x2ygrbh3iwms5lc74vi";
-+    owner = "github";
-+    repo = "smimesign";
-+    rev = "v${version}";
-+    sha256 = "12f8vprp4v78l9ifrlql0mvpyw5qa8nlrh5ajq5js8wljzpx7wsv";
-   };
- 
--  vendorSha256 = "00000000000000000hlvwysx045nbw0xr5nngh7zj1wcqxhhm206";
-+  vendorSha256 = "1cldxykm9qj5rvyfafam45y5xj4f19700s2f9w7ndhxgfp9vahvz";
- 
--  doCheck = false;
--
--  buildFlagsArray = "-ldflags=-X main.versionString=${version}";
-+  buildFlagsArray = "-ldflags=-X main.versionString=v${version}";
- 
-   meta = with lib; {
--    description = "An S/MIME signing utility for macOS and Windows that is compatible with Git.";
--
--    homepage    = "https://github.com/github/smimesign";
--    license     = licenses.mit;
--    platforms   = platforms.darwin;
-+    description = "An S/MIME signing utility for macOS and Windows that is compatible with Git";
-+    homepage = "https://github.com/github/smimesign";
-+    license = licenses.mit;
-+    platforms = platforms.darwin ++ platforms.windows;
-     maintainers = [ maintainers.enorris ];
-   };
- }
+This change addresses an issue mapping nixpkgs Python packages to PyPI names in pynixify: https://github.com/cript0nauta/pynixify/issues/40.
+
+From what I understand, using `srcs` in derivations should only be done when you need two or more different sources. In the case of jq and openwrt-luci-rpc, they only have one source so I see no reason for not using `src`.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95469
+base-commit: 9838b484f9a81f15e307d4ac612973de836235a1
