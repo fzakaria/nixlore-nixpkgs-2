@@ -1,42 +1,39 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/17] pythonPackages.mox3: disable python2
-Date: Sat, 15 Aug 2020 23:02:33 +0000
-Message-ID: <95540.patch.25abd3a68007@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/17] pythonPackages.gspread: mark broken, missing many deps
+Date: Sat, 15 Aug 2020 23:02:34 +0000
+Message-ID: <95540.patch.0cde253727fc@nixpkgs.nixlore.dev>
 In-Reply-To: <95540@nixpkgs.nixlore.dev>
 References: <95540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95540/commits/25abd3a680071b12411e7e48f4026a61f2dcc138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95540/commits/0cde253727fc0f886418e43ef85937d9e7313db4
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-  Processing ./mox3-1.1.0-py2-none-any.whl
-  ERROR: Package 'mox3' requires a different Python: 2.7.18 not in '>=3.6'
-```
 ---
- pkgs/development/python-modules/mox3/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/gspread/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/mox3/default.nix b/pkgs/development/python-modules/mox3/default.nix
-index b3e1f9e6011d..70b982ef4b86 100644
---- a/pkgs/development/python-modules/mox3/default.nix
-+++ b/pkgs/development/python-modules/mox3/default.nix
-@@ -1,6 +1,7 @@
- { stdenv
+diff --git a/pkgs/development/python-modules/gspread/default.nix b/pkgs/development/python-modules/gspread/default.nix
+index 4cb2d1f9b675..5c9c644abd3c 100644
+--- a/pkgs/development/python-modules/gspread/default.nix
++++ b/pkgs/development/python-modules/gspread/default.nix
+@@ -2,6 +2,7 @@
  , buildPythonPackage
  , fetchPypi
-+, pythonOlder
- , python
- , subunit
- , testrepository
-@@ -14,6 +15,7 @@
- buildPythonPackage rec {
-   pname = "mox3";
-   version = "1.1.0";
-+  disabled = pythonOlder "3.6";
+ , requests
++, google_auth
+ }:
  
-   src = fetchPypi {
-     inherit pname version;
+ buildPythonPackage rec {
+@@ -19,6 +20,8 @@ buildPythonPackage rec {
+     description = "Google Spreadsheets client library";
+     homepage = "https://github.com/burnash/gspread";
+     license = licenses.mit;
++    # missing multiple google libraries
++    broken = true; # 2020-08-15
+   };
+ 
+   # No tests included
