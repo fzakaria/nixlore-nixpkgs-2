@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: update nginx config
-Date: Sat, 15 Aug 2020 16:10:28 +0000
-Message-ID: <95508.c674417686@nixpkgs.nixlore.dev>
-In-Reply-To: <95508@nixpkgs.nixlore.dev>
-References: <95508@nixpkgs.nixlore.dev>
+Subject: Re: 20.03: Kernelmodule `rtl8192eu` causes kernel panics during boot when using 5.x kernel
+Date: Sat, 15 Aug 2020 16:26:41 +0000
+Message-ID: <95448.c674419613@nixpkgs.nixlore.dev>
+In-Reply-To: <95448@nixpkgs.nixlore.dev>
+References: <95448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95508#issuecomment-674417686
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95448#issuecomment-674419613
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Noted, will give it a try after dinner.
+Not before monday, but I'll give it a try then.
