@@ -1,29 +1,31 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] screenkey: 0.9 -> 1.2
-Date: Sat, 15 Aug 2020 07:15:40 +0000
-Message-ID: <95437.rc470948517@nixpkgs.nixlore.dev>
-In-Reply-To: <95437.rc470892126@nixpkgs.nixlore.dev>
-References: <95437@nixpkgs.nixlore.dev> <95437.rc470892126@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/75] Staging next
+Date: Sat, 15 Aug 2020 07:17:48 +0000
+Message-ID: <95492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95437#discussion_r470948517
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95492
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/screenkey/default.nix b/pkgs/applications/video/screenkey/default.nix
-> @@ -1,50 +1,60 @@
-> [...]
-> +      --replace libX11.so.6 ${lib.getLib xorg.libX11}/lib/libX11.so.6 \
-> +      --replace libXtst.so.6 ${lib.getLib xorg.libXtst}/lib/libXtst.so.6
-> +  '';
->  
->    buildInputs = [
-> -    gnome3.adwaita-icon-theme
-> +    xorg.libX11
-> +    xorg.libXtst
+###### Motivation for this change
 
-No, I mean, the only usage of this libraries is the `CDLL` calls in `xlib.py`. I understand that the references will be there anyway, but now it hits me that I don't know the answer to this question:
+###### Things done
 
-Say someone is using a `postPatch` hook such as this, does cross compilation attempts use the native or the not native `libX11` for that hook? I feel like it would make sense for stdenv to use the non native for sure, if these deps are also in `buildInputs`, but perhaps this is the default behavior and hence these xorg libs are not needed in `buildInputs` as well.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95492
+base-commit: bc00ecedfa709f4fa91d445dd76ecd792cb2c728
