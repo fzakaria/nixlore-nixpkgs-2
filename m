@@ -1,31 +1,53 @@
-From: "Rohit Goswami" <rgoswami@ieee.org>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 57/75] libuv: Skip tests which time out
-Date: Sat, 15 Aug 2020 07:18:45 +0000
-Message-ID: <95492.patch.1a3c5b2203c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 58/75] python3Packages.numpy: add hypothesis to checkInputs
+Date: Sat, 15 Aug 2020 07:18:46 +0000
+Message-ID: <95492.patch.22089bf50a59@nixpkgs.nixlore.dev>
 In-Reply-To: <95492@nixpkgs.nixlore.dev>
 References: <95492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95492/commits/1a3c5b2203c7f3018646396fb64a99a75e399118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95492/commits/22089bf50a5923001fb104c97091d60b2606c768
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libuv/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+numpy has added hypothesis as a dependency for running property-based
+tests:
 
-diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
-index aca345e6bbff..cf73a64f6752 100644
---- a/pkgs/development/libraries/libuv/default.nix
-+++ b/pkgs/development/libraries/libuv/default.nix
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-       "getaddrinfo_fail" "getaddrinfo_fail_sync"
-       "threadpool_multiple_event_loops" # times out on slow machines
-       "get_passwd" # passed on NixOS but failed on other Linuxes
--      "tcp_writealot" # times out sometimes
-+      "tcp_writealot" "udp_multicast_join" "udp_multicast_join6" # times out sometimes
-     ] ++ stdenv.lib.optionals stdenv.isDarwin [
-         # Sometimes: timeout (no output), failed uv_listen. Someone
-         # should report these failures to libuv team. There tests should
+https://github.com/numpy/numpy/pull/15189
+
+However, hypothesis is not an input of the derivations. And thus tests
+have been failing with:
+
+ERROR .. - ModuleNotFoundError: No module named 'hypothesis'
+
+https://hydra.nixos.org/build/124613306/nixlog/1
+
+This change adds hypothesis to checkInputs, so that tests are run
+again.
+---
+ pkgs/development/python-modules/numpy/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
+index 4501eafe7bd5..98ba0b5c6883 100644
+--- a/pkgs/development/python-modules/numpy/default.nix
++++ b/pkgs/development/python-modules/numpy/default.nix
+@@ -3,6 +3,7 @@
+ , python
+ , buildPythonPackage
+ , gfortran
++, hypothesis
+ , pytest
+ , blas
+ , lapack
+@@ -67,6 +68,8 @@ in buildPythonPackage rec {
+ 
+   doCheck = !isPyPy; # numpy 1.16+ hits a bug in pypy's ctypes, using either numpy or pypy HEAD fixes this (https://github.com/numpy/numpy/issues/13807)
+ 
++  checkInputs = [ hypothesis ];
++
+   checkPhase = ''
+     runHook preCheck
+     pushd dist
