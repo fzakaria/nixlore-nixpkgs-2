@@ -1,37 +1,72 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gotop: fix darwin build, enable checks
-Date: Sat, 15 Aug 2020 01:02:40 +0000
-Message-ID: <95471.patch.d5ebc45ba097@nixpkgs.nixlore.dev>
-In-Reply-To: <95471@nixpkgs.nixlore.dev>
-References: <95471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.javaobj-py3: disable
+Date: Sat, 15 Aug 2020 01:03:32 +0000
+Message-ID: <95466.c674325951@nixpkgs.nixlore.dev>
+In-Reply-To: <95466@nixpkgs.nixlore.dev>
+References: <95466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95471/commits/d5ebc45ba09752f64b8fbaadf206541ebb7ad9ae
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95466#issuecomment-674325951
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/gotop/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 95466` [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/system/gotop/default.nix b/pkgs/tools/system/gotop/default.nix
-index b5272534ffed..f5d7ff4759e7 100644
---- a/pkgs/tools/system/gotop/default.nix
-+++ b/pkgs/tools/system/gotop/default.nix
-@@ -11,9 +11,12 @@ buildGoModule rec {
-     sha256 = "10qfzmq1wdgpvv319khzicalix1x4fqava0wry3bzz84k5c9dabs";
-   };
- 
--  vendorSha256 = "1crphp41bfivfmfp3cl7pjca3ypds6mr3847msd4wvfq4g6imk55";
-+  runVend = true;
-+  vendorSha256 = "09vdhdgj74ifdhl6rmxddkvk7ls26jn8gswzcxf9389zkjzi7822";
- 
--  doCheck = false;
-+  preCheck = ''
-+    export HOME=$(mktemp -d)
-+  '';
- 
-   meta = with stdenv.lib; {
-     description = "A terminal based graphical activity monitor inspired by gtop and vtop";
+  28 packages marked as broken and skipped:
+- digitalbitbox
+
+- gdata-sharp
+
+- glibcCross
+
+- iterm2
+
+- kwm
+
+- libsForQt5.libqtav
+
+- linuxPackages_4_4.evdi
+
+- linuxPackages_hardkernel_4_14.bcc
+
+- linuxPackages_hardkernel_4_14.can-isotp
+
+- linuxPackages_hardkernel_4_14.chipsec
+
+- linuxPackages_hardkernel_4_14.digimend
+
+- linuxPackages_hardkernel_4_14.evdi
+
+- linuxPackages_hardkernel_4_14.mba6x_bl
+
+- linuxPackages_hardkernel_4_14.nvidia_x11
+
+- linuxPackages_hardkernel_4_14.nvidia_x11_legacy390
+
+- linuxPackages_hardkernel_4_14.nvidiabl
+
+- linuxPackages_hardkernel_4_14.prl-tools
+
+- octave-jit
+
+- php74Extensions.pthreads
+
+- python27Packages.caffe
+
+- python27Packages.flitBuildHook
+
+- python27Packages.habanero
+
+- python27Packages.handout
+
+- python27Packages.hass-nabucasa
+
+- python27Packages.pyjks
+
+- python27Packages.twofish
+
+- python38Packages.libselinux
+
+- python38Packages.notify
