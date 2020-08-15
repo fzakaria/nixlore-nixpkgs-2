@@ -1,59 +1,37 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/19] python3Packages.azure-keyvault-secrets: 4.1.0 -> 4.2.0
-Date: Sat, 15 Aug 2020 19:26:04 +0000
-Message-ID: <95528.patch.164454a547fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/19] python3Packages.azure-mgmt-authorization: 0.60.0 -> 0.61.0
+Date: Sat, 15 Aug 2020 19:26:05 +0000
+Message-ID: <95528.patch.79e5119f2091@nixpkgs.nixlore.dev>
 In-Reply-To: <95528@nixpkgs.nixlore.dev>
 References: <95528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95528/commits/164454a547faf8aeba0bfc89ba8c6b43c92760d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95528/commits/79e5119f20916a1616aede9e36f04a5be3f24f2d
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/azure-keyvault-certificates/default.nix    | 2 ++
- .../python-modules/azure-keyvault-secrets/default.nix         | 4 ++--
- 2 files changed, 4 insertions(+), 2 deletions(-)
+ .../python-modules/azure-mgmt-authorization/default.nix       | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-keyvault-certificates/default.nix b/pkgs/development/python-modules/azure-keyvault-certificates/default.nix
-index 35e15ffc76b6..06752a4f8fcd 100644
---- a/pkgs/development/python-modules/azure-keyvault-certificates/default.nix
-+++ b/pkgs/development/python-modules/azure-keyvault-certificates/default.nix
-@@ -3,6 +3,7 @@
- , fetchPypi
- , python
- , isPy3k
-+, azure-common
- , azure-core
- , msrest
- , msrestazure
-@@ -19,6 +20,7 @@ buildPythonPackage rec {
-   };
- 
-   propagatedBuildInputs = [
-+    azure-common
-     azure-core
-     msrest
-     msrestazure
-diff --git a/pkgs/development/python-modules/azure-keyvault-secrets/default.nix b/pkgs/development/python-modules/azure-keyvault-secrets/default.nix
-index 25d58513d311..704d2951cc97 100644
---- a/pkgs/development/python-modules/azure-keyvault-secrets/default.nix
-+++ b/pkgs/development/python-modules/azure-keyvault-secrets/default.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/development/python-modules/azure-mgmt-authorization/default.nix b/pkgs/development/python-modules/azure-mgmt-authorization/default.nix
+index 994886afc707..3a9d2e5de2e8 100644
+--- a/pkgs/development/python-modules/azure-mgmt-authorization/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-authorization/default.nix
+@@ -10,12 +10,12 @@
  
  buildPythonPackage rec {
-   pname = "azure-keyvault-secrets";
--  version = "4.1.0";
-+  version = "4.2.0";
-   disabled = isPy27;
+   pname = "azure-mgmt-authorization";
+-  version = "0.60.0";
++  version = "0.61.0";
  
    src = fetchPypi {
      inherit pname version;
      extension = "zip";
--    sha256 = "4f3bfac60e025e01dd1c1998b73649d45d706975356c0cf147174cf5a6ddf8be";
-+    sha256 = "1083ab900da5ec63c518ffef49d9fdca02c81ddffdf80c52c03cd9da479e021f";
+-    sha256 = "19yn2ar2y8j4idzf8mxrxplxnawbk83sid3pzvzddif29aipbs1i";
++    sha256 = "f5cceea3add04e9445ea88492f15eecf6c126f0406d967c95f6e48b79be8db75";
    };
  
    propagatedBuildInputs = [
