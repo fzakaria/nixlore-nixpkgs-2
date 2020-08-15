@@ -1,31 +1,42 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wal-g: 0.2.15 -> 0.2.17
-Date: Sat, 15 Aug 2020 00:57:56 +0000
-Message-ID: <95470@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wal-g: 0.2.15 -> 0.2.17
+Date: Sat, 15 Aug 2020 00:57:57 +0000
+Message-ID: <95470.patch.556020c51ad2@nixpkgs.nixlore.dev>
+In-Reply-To: <95470@nixpkgs.nixlore.dev>
+References: <95470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95470/commits/556020c51ad216b4aa44413549c757136b4de05d
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95470
-base-commit: f190891cbcad8b266d02dfde1c6b4c59dc26e45f
+ pkgs/tools/backup/wal-g/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/backup/wal-g/default.nix b/pkgs/tools/backup/wal-g/default.nix
+index 0ebf67ccf49d..e7a1669244d5 100644
+--- a/pkgs/tools/backup/wal-g/default.nix
++++ b/pkgs/tools/backup/wal-g/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "wal-g";
+-  version = "0.2.15";
++  version = "0.2.17";
+ 
+   src = fetchFromGitHub {
+     owner = "wal-g";
+     repo = "wal-g";
+     rev = "v${version}";
+-    sha256 = "1hslhs9i4wib6c74gdq9yail958ff1y11pymjww2xr84wkwd9v7i";
++    sha256 = "0r6vy2b3xqwa22286srwngk63sq4aza6aj7brwc130vypcps7svp";
+   };
+ 
+-  vendorSha256 = "0jjr33k27k6h27sa01ipz0aydch3i9klknqb3yq8f048zkb54gv8";
++  vendorSha256 = "0r73l4kxzldca1vg5mshq6iqsxcrndcbmbp3d7i9pxyb2kig8gv5";
+ 
+   buildInputs = [ brotli ];
+ 
