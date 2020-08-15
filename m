@@ -1,27 +1,27 @@
-From: "syberant" <syberant@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitoxide: init at 0.3.0
-Date: Sat, 15 Aug 2020 06:06:17 +0000
-Message-ID: <95418.rc470943364@nixpkgs.nixlore.dev>
-In-Reply-To: <95418.rc470915492@nixpkgs.nixlore.dev>
-References: <95418@nixpkgs.nixlore.dev> <95418.rc470915492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegraf: patch go.mod, remove runVend
+Date: Sat, 15 Aug 2020 06:06:22 +0000
+Message-ID: <95485.rc470943371@nixpkgs.nixlore.dev>
+In-Reply-To: <95485@nixpkgs.nixlore.dev>
+References: <95485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95418#discussion_r470943364
-X-GitHub-Login: syberant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95485#discussion_r470943371
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/gitoxide/default.nix b/pkgs/applications/version-management/gitoxide/default.nix
-> @@ -0,0 +1,26 @@
+> diff --git a/pkgs/servers/monitoring/telegraf/gomod.patch b/pkgs/servers/monitoring/telegraf/gomod.patch
+> @@ -0,0 +1,13 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner = "Byron";
-> +    repo = "gitoxide";
-> +    rev = "v${version}";
-> +    sha256 = "0xpic9jx7nrxi5d8lqch2vxpvipx994d717c4n0kgr3ipyij1347";
-> +  };
-> +
-> +  verifyCargoDeps = true;
+> +--- a/go.mod
+> ++++ b/go.mod
+> +@@ -110,7 +110,7 @@ require (
+> + 	github.com/safchain/ethtool v0.0.0-20200218184317-f459e2d13664
+> + 	github.com/samuel/go-zookeeper v0.0.0-20180130194729-c4fab1ac1bec // indirect
+> + 	github.com/satori/go.uuid v1.2.1-0.20181028125025-b2ce2384e17b // indirect
+> +-	github.com/shirou/gopsutil v2.20.5+incompatible
+> ++	github.com/shirou/gopsutil v2.20.6+incompatible
 
-Thanks, I completely missed that development.
+Did they solve the vendoring problem in this release? I can make a telegraf PR for this as well.
