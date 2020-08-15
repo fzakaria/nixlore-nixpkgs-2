@@ -1,82 +1,58 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "tfmoraes" <tfmoraes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] marathon: remove package
-Date: Sat, 15 Aug 2020 14:54:25 +0000
-Message-ID: <95507.patch.550abe973262@nixpkgs.nixlore.dev>
-In-Reply-To: <95507@nixpkgs.nixlore.dev>
-References: <95507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wxGTK31: 3.1.3 -> 3.1.4
+Date: Sat, 15 Aug 2020 15:12:05 +0000
+Message-ID: <95460.c674409787@nixpkgs.nixlore.dev>
+In-Reply-To: <95460@nixpkgs.nixlore.dev>
+References: <95460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95507/commits/550abe973262f6bdddb18c9ae4a95c796958a145
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95460#issuecomment-674409787
+X-GitHub-Login: tfmoraes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This failed to build for >9 months.
----
- .../networking/cluster/marathon/default.nix   | 30 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  1 -
- 3 files changed, 1 insertion(+), 31 deletions(-)
- delete mode 100644 pkgs/applications/networking/cluster/marathon/default.nix
+Now that it's really building wx3.1.4 a package (pwsafe) is failing to build:
 
-diff --git a/pkgs/applications/networking/cluster/marathon/default.nix b/pkgs/applications/networking/cluster/marathon/default.nix
-deleted file mode 100644
-index df571f4cf869..000000000000
---- a/pkgs/applications/networking/cluster/marathon/default.nix
-+++ /dev/null
-@@ -1,30 +0,0 @@
--{ stdenv, makeWrapper, jdk, mesos, fetchurl }:
--
--stdenv.mkDerivation rec {
--  pname = "marathon";
--  version = "1.4.2";
--
--  src = fetchurl {
--    url = "https://downloads.mesosphere.com/marathon/v${version}/marathon-${version}.tgz";
--    sha256 = "6eab65a95c87a989e922aca2b49ba872b50a94e46a8fd4831d1ab41f319d6932";
--  };
--
--  buildInputs = [ makeWrapper jdk mesos ];
--
--  installPhase = ''
--    mkdir -p $out/{bin,libexec/marathon}
--    cp target/scala-*/marathon*.jar $out/libexec/marathon/${pname}-${version}.jar
--
--    makeWrapper ${jdk.jre}/bin/java $out/bin/marathon \
--      --add-flags "-Xmx512m -jar $out/libexec/marathon/${pname}-${version}.jar" \
--      --set "MESOS_NATIVE_JAVA_LIBRARY" "$MESOS_NATIVE_JAVA_LIBRARY"
--    '';
--
--  meta = with stdenv.lib; {
--    homepage = "https://mesosphere.github.io/marathon";
--    description = "Cluster-wide init and control system for services in cgroups or Docker containers";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ kamilchm pradeepchhetri ];
--    platforms = platforms.linux;
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 19bfea208ac0..3f63427a69aa 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -282,6 +282,7 @@ mapAliases ({
-   m3d-linux = m33-linux; # added 2016-08-13
-   man_db = man-db; # added 2016-05
-   manpages = man-pages; # added 2015-12-06
-+  marathon = throw "marathon has been removed from nixpkgs, as it's unmaintained"; # added 2020-08-15
-   mariadb-client = hiPrio mariadb.client; #added 2019.07.28
-   matcha = throw "matcha was renamed to matcha-gtk-theme"; # added 2020-05-09
-   matrique = spectral; # added 2020-01-27
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a16100d1ee60..42a0081ca457 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21283,7 +21283,6 @@ in
- 
-   mapmap = libsForQt5.callPackage ../applications/video/mapmap { };
- 
--  marathon = callPackage ../applications/networking/cluster/marathon { };
-   marathonctl = callPackage ../tools/virtualization/marathonctl { } ;
- 
-   markdown-pp = callPackage ../tools/text/markdown-pp { };
+```
+nix-shell -p nixpkgs-review --run "nixpkgs-review rev 21986a9b3424182406f1e96966fdf3785f0a8538"                                                                    
+$ git -c fetch.prune=false fetch --force https://github.com/NixOS/nixpkgs master:refs/nixpkgs-review/0
+remote: Enumerating objects: 494, done.
+remote: Counting objects: 100% (494/494), done.
+remote: Compressing objects: 100% (9/9), done.
+remote: Total 767 (delta 484), reused 487 (delta 484), pack-reused 273
+Receiving objects: 100% (767/767), 459.28 KiB | 1.00 MiB/s, done.
+Resolving deltas: 100% (531/531), completed with 225 local objects.
+From https://github.com/NixOS/nixpkgs
+   ff8e1825ab8..99d379c45c7  master     -> refs/nixpkgs-review/0
+$ git worktree add /home/thiago/.cache/nixpkgs-review/rev-21986a9b3424182406f1e96966fdf3785f0a8538/nixpkgs 99d379c45c793c078af4bb5d6c85459f72b1f30b
+Preparing worktree (detached HEAD 99d379c45c7)
+HEAD is now at 99d379c45c7 Merge pull request #79874 from oxzi/tinycbor-v0.5.3
+$ nix-env -f /home/thiago/.cache/nixpkgs-review/rev-21986a9b3424182406f1e96966fdf3785f0a8538/nixpkgs -qaP --xml --out-path --show-trace
+$ git merge --no-commit 21986a9b3424182406f1e96966fdf3785f0a8538
+Automatic merge went well; stopped before committing as requested
+$ nix-env -f /home/thiago/.cache/nixpkgs-review/rev-21986a9b3424182406f1e96966fdf3785f0a8538/nixpkgs -qaP --xml --out-path --show-trace --meta
+12 packages updated:
+cubicsdr diff-pdf grandorgue kicad-unstable kicad-unstable-small prusa-slicer prusa-slicer pwsafe treesheets wxHexEditor wxGTK31 (3.1.3 → 3.1.4) wxGTK31-gtk3 (3.1.3 → 3.1.4)
+
+$ nix build --no-link --keep-going --option build-use-sandbox relaxed -f /home/thiago/.cache/nixpkgs-review/rev-21986a9b3424182406f1e96966fdf3785f0a8538/build.nix
+builder for '/nix/store/3fsqjnj1d94h9795djhbjv7jsbpv22ms-pwsafe-3.52.0.drv' failed with exit code 2; last 10 log lines:
+        |                                        GetLabelText
+  /build/source/src/ui/wxWidgets/PasswordSafeSearch.cpp:129:41: error: 'class wxSearchCtrl' has no member named 'IsModified'
+    129 |   if (m_criteria->IsDirty() || txtCtrl->IsModified() || m_searchPointer.IsEmpty()) {
+        |                                         ^~~~~~~~~~
+  /build/source/src/ui/wxWidgets/PasswordSafeSearch.cpp:152:14: error: 'class wxSearchCtrl' has no member named 'SetModified'
+    152 |     txtCtrl->SetModified(false);
+        |              ^~~~~~~~~~~
+  make[2]: *** [CMakeFiles/pwsafe.dir/build.make:134: CMakeFiles/pwsafe.dir/src/ui/wxWidgets/PasswordSafeSearch.cpp.o] Error 1
+  make[1]: *** [CMakeFiles/Makefile2:253: CMakeFiles/pwsafe.dir/all] Error 2
+  make: *** [Makefile:182: all] Error 2
+cannot build derivation '/nix/store/744dxk025c2i2nsywab8q333fm2ijsvi-env.drv': 1 dependencies couldn't be built
+[10 built (1 failed), 0.0 MiB DL]
+error: build of '/nix/store/744dxk025c2i2nsywab8q333fm2ijsvi-env.drv' failed
+1 package failed to build:
+pwsafe
+
+10 packages built:
+cubicsdr diff-pdf grandorgue kicad-unstable kicad-unstable-small prusa-slicer treesheets wxGTK31 wxGTK31-gtk3 wxhexeditor
+```
