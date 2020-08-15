@@ -1,36 +1,40 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Michael Weiss" <michael@primeos.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/75] go: 1.14.6 -> 1.14.7
-Date: Sat, 15 Aug 2020 07:18:04 +0000
-Message-ID: <95492.patch.792f562ad546@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/75] mesa: 20.1.4 -> 20.1.5
+Date: Sat, 15 Aug 2020 07:18:05 +0000
+Message-ID: <95492.patch.278f9b2a4c28@nixpkgs.nixlore.dev>
 In-Reply-To: <95492@nixpkgs.nixlore.dev>
 References: <95492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95492/commits/792f562ad546735c0b4ccea6b06813da03eb9c8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95492/commits/278f9b2a4c2860f205a29f654d08dbe1f76719ae
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/go/1.14.nix | 4 ++--
+ pkgs/development/libraries/mesa/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/go/1.14.nix b/pkgs/development/compilers/go/1.14.nix
-index d9fc67cf46ee..0bf972ff80f2 100644
---- a/pkgs/development/compilers/go/1.14.nix
-+++ b/pkgs/development/compilers/go/1.14.nix
-@@ -31,11 +31,11 @@ in
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index 9a2eda5e7104..95a348409e68 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -32,7 +32,7 @@ with stdenv.lib;
+ let
+   # Release calendar: https://www.mesa3d.org/release-calendar.html
+   # Release frequency: https://www.mesa3d.org/releasing.html#schedule
+-  version = "20.1.4";
++  version = "20.1.5";
+   branch  = versions.major version;
+ in
  
- stdenv.mkDerivation rec {
-   pname = "go";
--  version = "1.14.6";
-+  version = "1.14.7";
- 
-   src = fetchurl {
-     url = "https://dl.google.com/go/go${version}.src.tar.gz";
--    sha256 = "02acr52bxfjlr3m11576gdwn8hjv1pr2pffcis913m0m31w9vz3k";
-+    sha256 = "1qrhdjdzi1knchk1wmlaqgkqhxkq2niw14b931rhqrk36m1r4hq6";
+@@ -47,7 +47,7 @@ stdenv.mkDerivation {
+       "ftp://ftp.freedesktop.org/pub/mesa/${version}/mesa-${version}.tar.xz"
+       "ftp://ftp.freedesktop.org/pub/mesa/older-versions/${branch}.x/${version}/mesa-${version}.tar.xz"
+     ];
+-    sha256 = "1zlrczmmkcy42w332rfmlicihlnrxmkrnkpb21sl98725cf2f038";
++    sha256 = "16y609zavqqhvxb55c06zwkg986qp6znvn7qjg4axw8bdqg8dhgs";
    };
  
-   # perl is used for testing go vet
+   prePatch = "patchShebangs .";
