@@ -1,17 +1,24 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Rename incorrectly named vim Dracula plugin
-Date: Sat, 15 Aug 2020 18:10:18 +0000
-Message-ID: <95371.c674431078@nixpkgs.nixlore.dev>
-In-Reply-To: <95371@nixpkgs.nixlore.dev>
-References: <95371@nixpkgs.nixlore.dev>
+Subject: Package Progress Quest CLI
+Date: Sat, 15 Aug 2020 18:10:57 +0000
+Message-ID: <95515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95371#issuecomment-674431078
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95515
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this could lead to some odd behavior, I would like to hear from some others that use vim
+**Project description**
+Progress Quest: the CLI edition
 
-cc @timokau  @colemickens @Mic92 @teto
+**Metadata**
+
+* homepage URL: https://github.com/rr-/pq-cli
+* source URL: https://github.com/rr-/pq-cli
+* license: mit
+* platforms: unix, linux, darwin, windows (python)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/95515
