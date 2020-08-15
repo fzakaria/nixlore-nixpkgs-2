@@ -1,17 +1,20 @@
-From: "tfmoraes" <tfmoraes@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wxpython_4_1: init at 4.1.0
-Date: Sat, 15 Aug 2020 02:18:46 +0000
-Message-ID: <95462.c674334765@nixpkgs.nixlore.dev>
-In-Reply-To: <95462@nixpkgs.nixlore.dev>
-References: <95462@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_fractal:_4.2.2_=E2=86=92_4.4.0?=
+Date: Sat, 15 Aug 2020 02:21:46 +0000
+Message-ID: <95465.c674335063@nixpkgs.nixlore.dev>
+In-Reply-To: <95465@nixpkgs.nixlore.dev>
+References: <95465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95462#issuecomment-674334765
-X-GitHub-Login: tfmoraes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95465#issuecomment-674335063
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> looks like we already have a `wxPYTHON_4_0`, it would probably be best to only keep one of each major version (unless the package causes breakages between minor versions as well)
+> Result of `nixpkgs-review pr 95465` [1](https://github.com/Mic92/nixpkgs-review)
+> 1 package failed to build:
+> 
+> - fractal
 
-There are a lot of change between wxpython4.0.x and wxpython4.1.x.  For instance https://github.com/wxWidgets/Phoenix/issues/1612
+it passed on the CI though...
