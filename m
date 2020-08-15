@@ -1,17 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nextcloud: update nginx config
-Date: Sat, 15 Aug 2020 15:28:03 +0000
-Message-ID: <95508@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nextcloud: update nginx config
+Date: Sat, 15 Aug 2020 15:28:04 +0000
+Message-ID: <95508.patch.42f6244899d1@nixpkgs.nixlore.dev>
+In-Reply-To: <95508@nixpkgs.nixlore.dev>
+References: <95508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95508/commits/42f6244899d1ef8839c6e0c0a9340e1334d40264
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-
-###### Motivation for this change
 
 This patch ensures that latest Nextcloud works flawlessly again on our
 `nginx`. The new config is mostly based on upstream recommendations
@@ -26,21 +25,119 @@ This patch ensures that latest Nextcloud works flawlessly again on our
 Closes #95293
 
 [1] https://docs.nextcloud.com/server/latest/admin_manual/installation/nginx.html
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95508
-base-commit: 99d379c45c793c078af4bb5d6c85459f72b1f30b
+ nixos/modules/services/web-apps/nextcloud.nix | 68 +++++++++----------
+ 1 file changed, 33 insertions(+), 35 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index d9660852528a..b4c9bf37479d 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -544,36 +544,40 @@ in {
+             '';
+           };
+           "/" = {
+-            priority = 200;
+-            extraConfig = "rewrite ^ /index.php;";
++            priority = 900;
++            extraConfig = "try_files $uri $uri/ /index.php$request_uri;";
+           };
+           "~ ^/store-apps" = {
+             priority = 201;
+             extraConfig = "root ${cfg.home};";
+           };
+-          "= /.well-known/carddav" = {
++          "^~ /.well-known" = {
+             priority = 210;
+-            extraConfig = "return 301 $scheme://$host/remote.php/dav;";
+-          };
+-          "= /.well-known/caldav" = {
+-            priority = 210;
+-            extraConfig = "return 301 $scheme://$host/remote.php/dav;";
+-          };
+-          "~ ^\\/(?:build|tests|config|lib|3rdparty|templates|data)\\/" = {
+-            priority = 300;
+-            extraConfig = "deny all;";
+-          };
+-          "~ ^\\/(?:\\.|autotest|occ|issue|indie|db_|console)" = {
+-            priority = 300;
+-            extraConfig = "deny all;";
++            extraConfig = ''
++              location = /.well-known/carddav {
++                return 301 $scheme://$host/remote.php/dav;
++              }
++              location = /.well-known/caldav {
++                return 301 $scheme://$host/remote.php/dav;
++              }
++              try_files $uri $uri/ =404;
++            '';
+           };
+-          "~ ^\\/(?:index|remote|public|cron|core/ajax\\/update|status|ocs\\/v[12]|updater\\/.+|ocs-provider\\/.+|ocm-provider\\/.+)\\.php(?:$|\\/)" = {
++          "~ ^/(?:build|tests|config|lib|3rdparty|templates|data)(?:$|/)".extraConfig = ''
++            return 404;
++          '';
++          "~ ^/(?:\\.|autotest|occ|issue|indie|db_|console)".extraConfig = ''
++            return 404;
++          '';
++          "~ \\.php(?:$|/)" = {
+             priority = 500;
+             extraConfig = ''
+               include ${config.services.nginx.package}/conf/fastcgi.conf;
+-              fastcgi_split_path_info ^(.+\.php)(\\/.*)$;
++              fastcgi_split_path_info ^(.+?\.php)(\\/.*)$;
++              set $path_info $fastcgi_path_info;
+               try_files $fastcgi_script_name =404;
+-              fastcgi_param PATH_INFO $fastcgi_path_info;
++              fastcgi_param PATH_INFO $path_info;
++              fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+               fastcgi_param HTTPS ${if cfg.https then "on" else "off"};
+               fastcgi_param modHeadersAvailable true;
+               fastcgi_param front_controller_active true;
+@@ -583,28 +587,24 @@ in {
+               fastcgi_read_timeout 120s;
+             '';
+           };
+-          "~ ^\\/(?:updater|ocs-provider|ocm-provider)(?:$|\\/)".extraConfig = ''
+-            try_files $uri/ =404;
+-            index index.php;
+-          '';
+-          "~ \\.(?:css|js|woff2?|svg|gif)$".extraConfig = ''
++          "~ \\.(?:css|js|svg|gif|map)$".extraConfig = ''
+             try_files $uri /index.php$request_uri;
+-            add_header Cache-Control "public, max-age=15778463";
+-            add_header X-Content-Type-Options nosniff;
+-            add_header X-XSS-Protection "1; mode=block";
+-            add_header X-Robots-Tag none;
+-            add_header X-Download-Options noopen;
+-            add_header X-Permitted-Cross-Domain-Policies none;
+-            add_header X-Frame-Options sameorigin;
+-            add_header Referrer-Policy no-referrer;
++            expires 6M;
+             access_log off;
+           '';
+-          "~ \\.(?:png|html|ttf|ico|jpg|jpeg|bcmap|mp4|webm)$".extraConfig = ''
++          "~ \\.woff2?$".extraConfig = ''
+             try_files $uri /index.php$request_uri;
++            expires 7d;
+             access_log off;
+           '';
++          "~ ^\\/(?:updater|ocs-provider|ocm-provider)(?:$|\\/)".extraConfig = ''
++            try_files $uri/ =404;
++            index index.php;
++          '';
+         };
+         extraConfig = ''
++          index index.php index.html /index.php$request_uri;
++          expires 1m;
+           add_header X-Content-Type-Options nosniff;
+           add_header X-XSS-Protection "1; mode=block";
+           add_header X-Robots-Tag none;
+@@ -613,8 +613,6 @@ in {
+           add_header X-Frame-Options sameorigin;
+           add_header Referrer-Policy no-referrer;
+           add_header Strict-Transport-Security "max-age=15552000; includeSubDomains" always;
+-          error_page 403 /core/templates/403.php;
+-          error_page 404 /core/templates/404.php;
+           client_max_body_size ${cfg.maxUploadSize};
+           fastcgi_buffers 64 4K;
+           fastcgi_hide_header X-Powered-By;
