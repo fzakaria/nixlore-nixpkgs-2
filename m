@@ -1,15 +1,15 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/postgresql: run ExecStartPost as an unprivileged user
-Date: Sat, 15 Aug 2020 21:04:22 +0000
-Message-ID: <95294.c674447049@nixpkgs.nixlore.dev>
-In-Reply-To: <95294@nixpkgs.nixlore.dev>
-References: <95294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: update nginx config
+Date: Sat, 15 Aug 2020 21:07:03 +0000
+Message-ID: <95508.c674447270@nixpkgs.nixlore.dev>
+In-Reply-To: <95508@nixpkgs.nixlore.dev>
+References: <95508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95294#issuecomment-674447049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95508#issuecomment-674447270
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test postgresql postgresql-wal-receiver
+@Ma27 unfortunately I'm a `httpd` guy, not an `nginx` person... so these changes seem a bit too specific for me to provide value in reviewing. Sorry :disappointed:
