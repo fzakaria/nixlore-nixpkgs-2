@@ -1,17 +1,20 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sd-image: Add option to control sd image expansion on boot.
-Date: Sat, 15 Aug 2020 08:49:04 +0000
-Message-ID: <91955.r467958511@nixpkgs.nixlore.dev>
-In-Reply-To: <91955@nixpkgs.nixlore.dev>
-References: <91955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] d-SEAMS,rang: Init at 1.0.1, 3.0.1
+Date: Sat, 15 Aug 2020 09:34:48 +0000
+Message-ID: <91611.rc470959223@nixpkgs.nixlore.dev>
+In-Reply-To: <91611.patch.620f9049aed5@nixpkgs.nixlore.dev>
+References: <91611@nixpkgs.nixlore.dev> <91611.patch.620f9049aed5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91955#pullrequestreview-467958511
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91611#discussion_r470959223
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/science/chemistry/d-seams/default.nix b/pkgs/applications/science/chemistry/d-seams/default.nix
+> @@ -0,0 +1,32 @@
+> +{ clangStdenv, stdenv, fetchurl, catch2, rang, fmt, libyamlcpp, cmake, eigen
+> +, lua, luaPackages, liblapack, blas, lib, boost, gsl ? null }:
 
-Reviewed-by: misuzu <misuzu@users.noreply.github.com>
+gsl is not a big library. Would it make sense to just always build with gsl support?
