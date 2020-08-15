@@ -1,150 +1,82 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] nixos/marathon: remove module
-Date: Sat, 15 Aug 2020 14:54:24 +0000
-Message-ID: <95507.patch.645ea787c966@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] marathon: remove package
+Date: Sat, 15 Aug 2020 14:54:25 +0000
+Message-ID: <95507.patch.550abe973262@nixpkgs.nixlore.dev>
 In-Reply-To: <95507@nixpkgs.nixlore.dev>
 References: <95507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95507/commits/645ea787c9665d6c207ac7dc5971f57685ab266c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95507/commits/550abe973262f6bdddb18c9ae4a95c796958a145
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The corresponding package failed to build for >9 months.
+This failed to build for >9 months.
 ---
- nixos/modules/module-list.nix                 |  1 -
- nixos/modules/rename.nix                      |  1 +
- .../modules/services/scheduling/marathon.nix  | 98 -------------------
- 3 files changed, 1 insertion(+), 99 deletions(-)
- delete mode 100644 nixos/modules/services/scheduling/marathon.nix
+ .../networking/cluster/marathon/default.nix   | 30 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  1 -
+ 3 files changed, 1 insertion(+), 31 deletions(-)
+ delete mode 100644 pkgs/applications/networking/cluster/marathon/default.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index fe92449220c4..66a892f13da5 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -786,7 +786,6 @@
-   ./services/scheduling/atd.nix
-   ./services/scheduling/cron.nix
-   ./services/scheduling/fcron.nix
--  ./services/scheduling/marathon.nix
-   ./services/search/elasticsearch.nix
-   ./services/search/elasticsearch-curator.nix
-   ./services/search/hound.nix
-diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
-index 98a1393fef98..4733e3f758b7 100644
---- a/nixos/modules/rename.nix
-+++ b/nixos/modules/rename.nix
-@@ -20,6 +20,7 @@ with lib;
-     (mkRemovedOptionModule [ "services" "chronos" ] "The corresponding package was removed from nixpkgs.")
-     (mkRemovedOptionModule [ "services" "firefox" "syncserver" "user" ] "")
-     (mkRemovedOptionModule [ "services" "firefox" "syncserver" "group" ] "")
-+    (mkRemovedOptionModule [ "services" "marathon" ] "The corresponding package was removed from nixpkgs.")
-     (mkRemovedOptionModule [ "services" "mesos" ] "The corresponding package was removed from nixpkgs.")
-     (mkRemovedOptionModule [ "services" "winstone" ] "The corresponding package was removed from nixpkgs.")
-     (mkRemovedOptionModule [ "networking" "vpnc" ] "Use environment.etc.\"vpnc/service.conf\" instead.")
-diff --git a/nixos/modules/services/scheduling/marathon.nix b/nixos/modules/services/scheduling/marathon.nix
+diff --git a/pkgs/applications/networking/cluster/marathon/default.nix b/pkgs/applications/networking/cluster/marathon/default.nix
 deleted file mode 100644
-index 2e0d20c64b23..000000000000
---- a/nixos/modules/services/scheduling/marathon.nix
+index df571f4cf869..000000000000
+--- a/pkgs/applications/networking/cluster/marathon/default.nix
 +++ /dev/null
-@@ -1,98 +0,0 @@
--{ config, lib, pkgs, ... }:
+@@ -1,30 +0,0 @@
+-{ stdenv, makeWrapper, jdk, mesos, fetchurl }:
 -
--with lib;
+-stdenv.mkDerivation rec {
+-  pname = "marathon";
+-  version = "1.4.2";
 -
--let
--
--  cfg = config.services.marathon;
--
--in {
--
--  ###### interface
--
--  options.services.marathon = {
--    enable = mkOption {
--      type = types.bool;
--      default = false;
--      description = ''
--	Whether to enable the marathon mesos framework.
--      '';
--    };
--
--    master = mkOption {
--      type = types.str;
--      default = "zk://${concatStringsSep "," cfg.zookeeperHosts}/mesos";
--      example = "zk://1.2.3.4:2181,2.3.4.5:2181,3.4.5.6:2181/mesos";
--      description = ''
--	Mesos master address. See <link xlink:href="https://mesosphere.github.io/marathon/docs/"/> for details.
--      '';
--    };
--
--    zookeeperHosts = mkOption {
--      type = types.listOf types.str;
--      default = [ "localhost:2181" ];
--      example = [ "1.2.3.4:2181" "2.3.4.5:2181" "3.4.5.6:2181" ];
--      description = ''
--	ZooKeeper hosts' addresses.
--      '';
--    };
--
--    user = mkOption {
--      type = types.str;
--      default = "marathon";
--      example = "root";
--      description = ''
--	The user that the Marathon framework will be launched as. If the user doesn't exist it will be created.
--	If you want to run apps that require root access or you want to launch apps using arbitrary users, that
--	is using the `--mesos_user` flag then you need to change this to `root`.
--      '';
--    };
--
--    httpPort = mkOption {
--      type = types.int;
--      default = 8080;
--      description = ''
--	Marathon listening port for HTTP connections.
--      '';
--    };
--
--    extraCmdLineOptions = mkOption {
--      type = types.listOf types.str;
--      default = [ ];
--      example = [ "--https_port=8443" "--zk_timeout=10000" "--marathon_store_timeout=2000" ];
--      description = ''
--	Extra command line options to pass to Marathon.
--	See <link xlink:href="https://mesosphere.github.io/marathon/docs/command-line-flags.html"/> for all possible flags.
--      '';
--    };
--
--    environment = mkOption {
--      default = { };
--      type = types.attrs;
--      example = { JAVA_OPTS = "-Xmx512m"; MESOSPHERE_HTTP_CREDENTIALS = "username:password"; };
--      description = ''
--	Environment variables passed to Marathon.
--      '';
--    };
+-  src = fetchurl {
+-    url = "https://downloads.mesosphere.com/marathon/v${version}/marathon-${version}.tgz";
+-    sha256 = "6eab65a95c87a989e922aca2b49ba872b50a94e46a8fd4831d1ab41f319d6932";
 -  };
 -
--  ###### implementation
+-  buildInputs = [ makeWrapper jdk mesos ];
 -
--  config = mkIf cfg.enable {
--    systemd.services.marathon = {
--      description = "Marathon Service";
--      environment = cfg.environment;
--      wantedBy = [ "multi-user.target" ];
--      after = [ "network.target" "zookeeper.service" "mesos-master.service" "mesos-slave.service" ];
+-  installPhase = ''
+-    mkdir -p $out/{bin,libexec/marathon}
+-    cp target/scala-*/marathon*.jar $out/libexec/marathon/${pname}-${version}.jar
 -
--      serviceConfig = {
--        ExecStart = "${pkgs.marathon}/bin/marathon --master ${cfg.master} --zk zk://${concatStringsSep "," cfg.zookeeperHosts}/marathon --http_port ${toString cfg.httpPort} ${concatStringsSep " " cfg.extraCmdLineOptions}";
--        User = cfg.user;
--        Restart = "always";
--        RestartSec = "2";
--      };
--    };
+-    makeWrapper ${jdk.jre}/bin/java $out/bin/marathon \
+-      --add-flags "-Xmx512m -jar $out/libexec/marathon/${pname}-${version}.jar" \
+-      --set "MESOS_NATIVE_JAVA_LIBRARY" "$MESOS_NATIVE_JAVA_LIBRARY"
+-    '';
 -
--    users.users.${cfg.user}.isSystemUser = true;
+-  meta = with stdenv.lib; {
+-    homepage = "https://mesosphere.github.io/marathon";
+-    description = "Cluster-wide init and control system for services in cgroups or Docker containers";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ kamilchm pradeepchhetri ];
+-    platforms = platforms.linux;
 -  };
 -}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 19bfea208ac0..3f63427a69aa 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -282,6 +282,7 @@ mapAliases ({
+   m3d-linux = m33-linux; # added 2016-08-13
+   man_db = man-db; # added 2016-05
+   manpages = man-pages; # added 2015-12-06
++  marathon = throw "marathon has been removed from nixpkgs, as it's unmaintained"; # added 2020-08-15
+   mariadb-client = hiPrio mariadb.client; #added 2019.07.28
+   matcha = throw "matcha was renamed to matcha-gtk-theme"; # added 2020-05-09
+   matrique = spectral; # added 2020-01-27
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a16100d1ee60..42a0081ca457 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21283,7 +21283,6 @@ in
+ 
+   mapmap = libsForQt5.callPackage ../applications/video/mapmap { };
+ 
+-  marathon = callPackage ../applications/networking/cluster/marathon { };
+   marathonctl = callPackage ../tools/virtualization/marathonctl { } ;
+ 
+   markdown-pp = callPackage ../tools/text/markdown-pp { };
