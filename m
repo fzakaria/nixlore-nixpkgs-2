@@ -1,17 +1,18 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mangohud: init at 0.4.1
-Date: Sat, 15 Aug 2020 20:30:38 +0000
-Message-ID: <95225.c674444272@nixpkgs.nixlore.dev>
-In-Reply-To: <95225@nixpkgs.nixlore.dev>
-References: <95225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Rename incorrectly named vim Dracula plugin
+Date: Sat, 15 Aug 2020 20:31:53 +0000
+Message-ID: <95371.c674444390@nixpkgs.nixlore.dev>
+In-Reply-To: <95371@nixpkgs.nixlore.dev>
+References: <95371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95225#issuecomment-674444272
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95371#issuecomment-674444390
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There may be a better approach that I don't know about for combining the two builds, but this seems to work. I've also seen other projects use a later rev to get the build working, so I think it should be fine here.
+we could change vim-plugin-names format to be able to specify the nix attribute name. This is how I addressed it for the lua ecosystem (see https://github.com/NixOS/nixpkgs/blob/master/maintainers/scripts/luarocks-packages.csv , haskell has a similar .yaml configuration).
+It may sound overkill but I believe we will eventually get there to specify a maintainer or pin a version when the need arises (some plugins are more complex than others, aka coc.nvim/unicode.vim etc).
 
-I noticed that you had `Tested using sandboxing` and `Tested execution of all binary files` unchecked. Is this correct? It sounds like you may have already completed those.
+At some point, we might want to standardize such a configuration file across the different "language packages to nix derivation" ecosystems.
