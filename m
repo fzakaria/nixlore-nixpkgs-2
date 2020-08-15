@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/pinnwand: init; steck: init at 0.5.0; nixos/tests/pinnwand: init
-Date: Fri, 14 Aug 2020 20:09:34 +0000
-Message-ID: <89444.merged.1597435774@nixpkgs.nixlore.dev>
-In-Reply-To: <89444@nixpkgs.nixlore.dev>
-References: <89444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeself: add which to nativeBuildInputs
+Date: Sat, 15 Aug 2020 12:07:48 +0000
+Message-ID: <89343.closed.1597493268@nixpkgs.nixlore.dev>
+In-Reply-To: <89343@nixpkgs.nixlore.dev>
+References: <89343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89444
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89343
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1efdd2c0b2efb3af9e2822bd490ede184a2bf6f.
+Closed without merging.
