@@ -1,29 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: Implement a packages option for tmpfiles
-Date: Sat, 15 Aug 2020 06:51:57 +0000
-Message-ID: <93073.rc470946763@nixpkgs.nixlore.dev>
-In-Reply-To: <93073.rc468475818@nixpkgs.nixlore.dev>
-References: <93073@nixpkgs.nixlore.dev> <93073.rc468475818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rhash: 1.3.9 -> 1.4.0
+Date: Sat, 15 Aug 2020 06:52:16 +0000
+Message-ID: <93244.merged.1597474336@nixpkgs.nixlore.dev>
+In-Reply-To: <93244@nixpkgs.nixlore.dev>
+References: <93244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93073#discussion_r470946763
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93244
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-> @@ -992,24 +1011,18 @@ in
-> [...]
-> -      "tmpfiles.d/static-nodes-permissions.conf".source = "${systemd}/example/tmpfiles.d/static-nodes-permissions.conf";
-> -      "tmpfiles.d/systemd.conf".source = "${systemd}/example/tmpfiles.d/systemd.conf";
-> -      "tmpfiles.d/systemd-nologin.conf".source = "${systemd}/example/tmpfiles.d/systemd-nologin.conf";
-> -      "tmpfiles.d/systemd-nspawn.conf".source = "${systemd}/example/tmpfiles.d/systemd-nspawn.conf";
-> -      "tmpfiles.d/systemd-tmp.conf".source = "${systemd}/example/tmpfiles.d/systemd-tmp.conf";
-> -      "tmpfiles.d/tmp.conf".source = "${systemd}/example/tmpfiles.d/tmp.conf";
-> -      "tmpfiles.d/var.conf".source = "${systemd}/example/tmpfiles.d/var.conf";
-> -      "tmpfiles.d/x11.conf".source = "${systemd}/example/tmpfiles.d/x11.conf";
-
-> A simple solution would be maintaining a exclude list of .conf files, which shouldn't be added to /etc in the end.
-
-This sounds good if we would exclude all files in `environment.etc`.
+Merged into staging as 47e499f7a43bc5bc98d2b5f66204a5760642fb63.
