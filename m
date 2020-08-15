@@ -1,478 +1,829 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] buildGoModule: remove platform.all from packages
-Date: Sat, 15 Aug 2020 23:02:00 +0000
-Message-ID: <95539.patch.90af20c2441e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] buildGoPackage: remove platform.all from packages
+Date: Sat, 15 Aug 2020 23:02:01 +0000
+Message-ID: <95539.patch.d437170aceae@nixpkgs.nixlore.dev>
 In-Reply-To: <95539@nixpkgs.nixlore.dev>
 References: <95539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95539/commits/90af20c2441e4838c2a398b6078e151064bd6214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95539/commits/d437170aceae92d42fafafefd683bd6c70af2b41
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/pdfcpu/default.nix                    | 1 -
- pkgs/applications/misc/archiver/default.nix                      | 1 -
- pkgs/applications/misc/geoipupdate/default.nix                   | 1 -
- pkgs/applications/misc/remarkable/rmapi/default.nix              | 1 -
- pkgs/applications/misc/terminal-parrot/default.nix               | 1 -
- pkgs/applications/networking/cluster/atlantis/default.nix        | 1 -
- pkgs/applications/networking/cluster/kubeval/default.nix         | 1 -
- pkgs/applications/networking/mailreaders/hasmail/default.nix     | 1 -
- .../version-management/git-and-tools/git-bug/default.nix         | 1 -
- .../version-management/git-and-tools/lab/default.nix             | 1 -
- pkgs/development/compilers/tinygo/default.nix                    | 1 -
- pkgs/development/interpreters/joker/default.nix                  | 1 -
- pkgs/development/tools/build-managers/mage/default.nix           | 1 -
- pkgs/development/tools/conftest/default.nix                      | 1 -
- pkgs/development/tools/doctl/default.nix                         | 1 -
- pkgs/development/tools/go-task/default.nix                       | 1 -
- pkgs/development/tools/hcloud/default.nix                        | 1 -
- pkgs/development/tools/kubeprompt/default.nix                    | 1 -
- pkgs/development/tools/packet-cli/default.nix                    | 1 -
- pkgs/development/tools/vend/default.nix                          | 1 -
- pkgs/servers/gortr/default.nix                                   | 1 -
- pkgs/servers/gotify/default.nix                                  | 1 -
- pkgs/servers/monitoring/prometheus/apcupsd-exporter.nix          | 1 -
- pkgs/tools/admin/eksctl/default.nix                              | 1 -
- pkgs/tools/backup/kopia/default.nix                              | 1 -
- pkgs/tools/misc/chezmoi/default.nix                              | 1 -
- pkgs/tools/misc/libgen-cli/default.nix                           | 1 -
- pkgs/tools/networking/clash/default.nix                          | 1 -
- pkgs/tools/networking/dnsproxy/default.nix                       | 1 -
- pkgs/tools/networking/frp/default.nix                            | 1 -
- pkgs/tools/networking/nebula/default.nix                         | 1 -
- pkgs/tools/networking/oneshot/default.nix                        | 1 -
- pkgs/tools/networking/shadowfox/default.nix                      | 1 -
- pkgs/tools/networking/yggdrasil/default.nix                      | 1 -
- pkgs/tools/security/bettercap/default.nix                        | 1 -
- pkgs/tools/security/browserpass/default.nix                      | 1 -
- pkgs/tools/system/jump/default.nix                               | 1 -
- 37 files changed, 37 deletions(-)
+ pkgs/applications/graphics/yeetgif/default.nix                   | 1 -
+ pkgs/applications/misc/mop/default.nix                           | 1 -
+ pkgs/applications/misc/syncthing-tray/default.nix                | 1 -
+ .../applications/networking/browsers/captive-browser/default.nix | 1 -
+ .../networking/cluster/terraform-inventory/default.nix           | 1 -
+ .../networking/instant-messengers/ssh-chat/default.nix           | 1 -
+ pkgs/applications/networking/sync/rclone/default.nix             | 1 -
+ .../version-management/git-and-tools/git-appraise/default.nix    | 1 -
+ .../version-management/git-and-tools/gitin/default.nix           | 1 -
+ pkgs/applications/version-management/git-sizer/default.nix       | 1 -
+ .../tools/build-managers/bazel/buildtools/default.nix            | 1 -
+ pkgs/development/tools/corgi/default.nix                         | 1 -
+ pkgs/development/tools/dep/default.nix                           | 1 -
+ pkgs/development/tools/devd/default.nix                          | 1 -
+ pkgs/development/tools/easyjson/default.nix                      | 1 -
+ pkgs/development/tools/gdm/default.nix                           | 1 -
+ pkgs/development/tools/gllvm/default.nix                         | 1 -
+ pkgs/development/tools/go-bindata-assetfs/default.nix            | 1 -
+ pkgs/development/tools/go-bindata/default.nix                    | 1 -
+ pkgs/development/tools/go-junit-report/default.nix               | 1 -
+ pkgs/development/tools/gocode-gomod/default.nix                  | 1 -
+ pkgs/development/tools/gocode/default.nix                        | 1 -
+ pkgs/development/tools/golint/default.nix                        | 1 -
+ pkgs/development/tools/gox/default.nix                           | 1 -
+ pkgs/development/tools/jid/default.nix                           | 1 -
+ pkgs/development/tools/modd/default.nix                          | 1 -
+ pkgs/development/tools/open-policy-agent/default.nix             | 1 -
+ pkgs/development/tools/quicktemplate/default.nix                 | 1 -
+ pkgs/development/tools/statik/default.nix                        | 1 -
+ pkgs/development/tools/tychus/default.nix                        | 1 -
+ pkgs/development/tools/vultr/default.nix                         | 1 -
+ pkgs/development/tools/yj/default.nix                            | 1 -
+ pkgs/development/web/shopify-themekit/default.nix                | 1 -
+ pkgs/servers/dns/ncdns/default.nix                               | 1 -
+ pkgs/servers/hydron/default.nix                                  | 1 -
+ pkgs/servers/meguca/default.nix                                  | 1 -
+ pkgs/servers/monitoring/alertmanager-bot/default.nix             | 1 -
+ pkgs/servers/monitoring/prometheus/aws-s3-exporter.nix           | 1 -
+ .../monitoring/prometheus/gitlab-ci-pipelines-exporter.nix       | 1 -
+ pkgs/servers/monitoring/prometheus/nginxlog-exporter.nix         | 1 -
+ pkgs/servers/nats-server/default.nix                             | 1 -
+ pkgs/servers/nats-streaming-server/default.nix                   | 1 -
+ pkgs/servers/trickster/trickster.nix                             | 1 -
+ pkgs/tools/admin/scaleway-cli/default.nix                        | 1 -
+ pkgs/tools/backup/diskrsync/default.nix                          | 1 -
+ pkgs/tools/misc/cloud-sql-proxy/default.nix                      | 1 -
+ pkgs/tools/misc/dashing/default.nix                              | 1 -
+ pkgs/tools/misc/envsubst/default.nix                             | 1 -
+ pkgs/tools/misc/lnch/default.nix                                 | 1 -
+ pkgs/tools/misc/mmake/default.nix                                | 1 -
+ pkgs/tools/misc/noti/default.nix                                 | 1 -
+ pkgs/tools/misc/phraseapp-client/default.nix                     | 1 -
+ pkgs/tools/misc/systrayhelper/default.nix                        | 1 -
+ pkgs/tools/misc/teleconsole/default.nix                          | 1 -
+ pkgs/tools/misc/tewisay/default.nix                              | 1 -
+ pkgs/tools/misc/zabbixctl/default.nix                            | 1 -
+ pkgs/tools/networking/dd-agent/datadog-agent.nix                 | 1 -
+ pkgs/tools/networking/dd-agent/datadog-process-agent.nix         | 1 -
+ pkgs/tools/security/2fa/default.nix                              | 1 -
+ pkgs/tools/security/aws-okta/default.nix                         | 1 -
+ pkgs/tools/security/certstrap/default.nix                        | 1 -
+ pkgs/tools/security/hologram/default.nix                         | 1 -
+ pkgs/tools/text/platinum-searcher/default.nix                    | 1 -
+ pkgs/tools/text/sift/default.nix                                 | 1 -
+ pkgs/tools/virtualization/marathonctl/default.nix                | 1 -
+ 65 files changed, 65 deletions(-)
 
-diff --git a/pkgs/applications/graphics/pdfcpu/default.nix b/pkgs/applications/graphics/pdfcpu/default.nix
-index 8969298a9d77..a1c354b2ac5b 100644
---- a/pkgs/applications/graphics/pdfcpu/default.nix
-+++ b/pkgs/applications/graphics/pdfcpu/default.nix
-@@ -22,6 +22,5 @@ buildGoModule rec {
-     homepage = "https://pdfcpu.io";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ doronbehar ];
+diff --git a/pkgs/applications/graphics/yeetgif/default.nix b/pkgs/applications/graphics/yeetgif/default.nix
+index 3ae1b98661a6..84bcdee5b76e 100644
+--- a/pkgs/applications/graphics/yeetgif/default.nix
++++ b/pkgs/applications/graphics/yeetgif/default.nix
+@@ -18,6 +18,5 @@ buildGoPackage rec {
+     homepage = "https://github.com/sgreben/yeetgif";
+     license = with licenses; [ mit asl20 cc-by-nc-sa-40 ];
+     maintainers = with maintainers; [ ajs124 ];
 -    platforms = platforms.all;
    };
  }
-diff --git a/pkgs/applications/misc/archiver/default.nix b/pkgs/applications/misc/archiver/default.nix
-index 034dd4f7e0a0..114021eb78f3 100644
---- a/pkgs/applications/misc/archiver/default.nix
-+++ b/pkgs/applications/misc/archiver/default.nix
-@@ -23,6 +23,5 @@ buildGoModule rec {
-     homepage = "https://github.com/mholt/archiver";
-     license = licenses.mit;
-     maintainers = with maintainers; [ kalbasit ];
--    platforms = platforms.all;
-   };
- }
-diff --git a/pkgs/applications/misc/geoipupdate/default.nix b/pkgs/applications/misc/geoipupdate/default.nix
-index 45abc25ebb2a..ee6ed27ddda8 100644
---- a/pkgs/applications/misc/geoipupdate/default.nix
-+++ b/pkgs/applications/misc/geoipupdate/default.nix
-@@ -19,7 +19,6 @@ buildGoModule rec {
-     description = "Automatic GeoIP database updater";
-     homepage = "https://github.com/maxmind/geoipupdate";
-     license = with licenses; [ asl20 ];
--    platforms = platforms.all;
-     maintainers = with maintainers; [ das_j ];
-   };
- }
-diff --git a/pkgs/applications/misc/remarkable/rmapi/default.nix b/pkgs/applications/misc/remarkable/rmapi/default.nix
-index 9470e7aaab76..f159cd852e88 100644
---- a/pkgs/applications/misc/remarkable/rmapi/default.nix
-+++ b/pkgs/applications/misc/remarkable/rmapi/default.nix
-@@ -21,6 +21,5 @@ buildGoModule rec {
-     changelog = "https://github.com/juruen/rmapi/blob/v${version}/CHANGELOG.md";
-     license = licenses.agpl3;
-     maintainers = [ maintainers.nickhu ];
--    platforms = platforms.all;
-   };
- }
-diff --git a/pkgs/applications/misc/terminal-parrot/default.nix b/pkgs/applications/misc/terminal-parrot/default.nix
-index f51437677919..52116a52fbb7 100644
---- a/pkgs/applications/misc/terminal-parrot/default.nix
-+++ b/pkgs/applications/misc/terminal-parrot/default.nix
-@@ -19,7 +19,6 @@ buildGoModule rec {
-     description = "Shows colorful, animated party parrot in your terminial";
-     homepage = "https://github.com/jmhobbs/terminal-parrot";
+diff --git a/pkgs/applications/misc/mop/default.nix b/pkgs/applications/misc/mop/default.nix
+index 81c236589654..be8176089240 100644
+--- a/pkgs/applications/misc/mop/default.nix
++++ b/pkgs/applications/misc/mop/default.nix
+@@ -26,6 +26,5 @@ buildGoPackage rec {
+     description = "Simple stock tracker implemented in go";
+     homepage =  "https://github.com/mop-tracker/mop";
      license = licenses.mit;
 -    platforms = platforms.all;
-     maintainers = [ maintainers.heel ];
    };
  }
-diff --git a/pkgs/applications/networking/cluster/atlantis/default.nix b/pkgs/applications/networking/cluster/atlantis/default.nix
-index 2ed8adb85b19..86d1b80d0612 100644
---- a/pkgs/applications/networking/cluster/atlantis/default.nix
-+++ b/pkgs/applications/networking/cluster/atlantis/default.nix
-@@ -20,7 +20,6 @@ buildGoModule rec {
+diff --git a/pkgs/applications/misc/syncthing-tray/default.nix b/pkgs/applications/misc/syncthing-tray/default.nix
+index 38826b7735fb..1cb5bb441ed8 100644
+--- a/pkgs/applications/misc/syncthing-tray/default.nix
++++ b/pkgs/applications/misc/syncthing-tray/default.nix
+@@ -23,6 +23,5 @@ buildGoPackage rec {
+     homepage = "https://github.com/alex2108/syncthing-tray";
+     license = licenses.mit;
+     maintainers = with maintainers; [ nickhu ];
+-    platforms = platforms.all;
+   };
+ }
+diff --git a/pkgs/applications/networking/browsers/captive-browser/default.nix b/pkgs/applications/networking/browsers/captive-browser/default.nix
+index 3ce04842c6e4..b302be4e013c 100644
+--- a/pkgs/applications/networking/browsers/captive-browser/default.nix
++++ b/pkgs/applications/networking/browsers/captive-browser/default.nix
+@@ -16,7 +16,6 @@ buildGoPackage rec {
+     description = "Dedicated Chrome instance to log into captive portals without messing with DNS settings";
+     homepage = "https://blog.filippo.io/captive-browser";
+     license = licenses.mit;
+-    platforms = platforms.all;
+     maintainers = with maintainers; [ volth ];
+   };
+ }
+diff --git a/pkgs/applications/networking/cluster/terraform-inventory/default.nix b/pkgs/applications/networking/cluster/terraform-inventory/default.nix
+index 38fbd1b42865..72e717d91662 100644
+--- a/pkgs/applications/networking/cluster/terraform-inventory/default.nix
++++ b/pkgs/applications/networking/cluster/terraform-inventory/default.nix
+@@ -21,7 +21,6 @@ buildGoPackage rec {
    meta = with stdenv.lib; {
-     homepage = "https://github.com/runatlantis/atlantis";
-     description = "Terraform Pull Request Automation";
+     homepage = "https://github.com/adammck/terraform-inventory";
+     description = "Terraform state to ansible inventory adapter";
 -    platforms = platforms.all;
-     license = licenses.asl20;
-     maintainers = with maintainers; [ jpotier ];
+     license = licenses.mit;
+     maintainers = with maintainers; [ htr ];
    };
-diff --git a/pkgs/applications/networking/cluster/kubeval/default.nix b/pkgs/applications/networking/cluster/kubeval/default.nix
-index 724448c9b1ae..72dfe3ecc33f 100644
---- a/pkgs/applications/networking/cluster/kubeval/default.nix
-+++ b/pkgs/applications/networking/cluster/kubeval/default.nix
-@@ -20,6 +20,5 @@ buildGoModule rec {
-     homepage = "https://github.com/instrumenta/kubeval";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ johanot nicknovitski ];
--    platforms = platforms.all;
-   };
- }
-diff --git a/pkgs/applications/networking/mailreaders/hasmail/default.nix b/pkgs/applications/networking/mailreaders/hasmail/default.nix
-index 3bc4ad84f99a..a097fd0dd8a9 100644
---- a/pkgs/applications/networking/mailreaders/hasmail/default.nix
-+++ b/pkgs/applications/networking/mailreaders/hasmail/default.nix
-@@ -38,6 +38,5 @@ buildGoModule rec {
-     homepage = "https://github.com/jonhoo/hasmail";
-     license = licenses.unlicense;
-     maintainers = with maintainers; [ doronbehar ];
+diff --git a/pkgs/applications/networking/instant-messengers/ssh-chat/default.nix b/pkgs/applications/networking/instant-messengers/ssh-chat/default.nix
+index fda83066a843..5806a269104b 100644
+--- a/pkgs/applications/networking/instant-messengers/ssh-chat/default.nix
++++ b/pkgs/applications/networking/instant-messengers/ssh-chat/default.nix
+@@ -20,6 +20,5 @@ buildGoPackage rec {
+     homepage = "https://github.com/shazow/ssh-chat";
+     license = licenses.mit;
+     maintainers = with maintainers; [ luc65r ];
 -    platforms = platforms.all;
    };
  }
-diff --git a/pkgs/applications/version-management/git-and-tools/git-bug/default.nix b/pkgs/applications/version-management/git-and-tools/git-bug/default.nix
-index 74acf0139d5e..44eba8c4b39c 100644
---- a/pkgs/applications/version-management/git-and-tools/git-bug/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git-bug/default.nix
-@@ -33,7 +33,6 @@ buildGoModule rec {
-     description = "Distributed bug tracker embedded in Git";
-     homepage = "https://github.com/MichaelMure/git-bug";
-     license = licenses.gpl3;
--    platforms = platforms.all;
-     maintainers = with maintainers; [ royneary ];
-   };
- }
-diff --git a/pkgs/applications/version-management/git-and-tools/lab/default.nix b/pkgs/applications/version-management/git-and-tools/lab/default.nix
-index be0a48d03bff..2413019ebc7b 100644
---- a/pkgs/applications/version-management/git-and-tools/lab/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/lab/default.nix
-@@ -31,6 +31,5 @@ buildGoModule rec {
-     homepage = "https://zaquestion.github.io/lab";
-     license = licenses.cc0;
-     maintainers = with maintainers; [ marsam dtzWill ];
+diff --git a/pkgs/applications/networking/sync/rclone/default.nix b/pkgs/applications/networking/sync/rclone/default.nix
+index 1715a7616bfe..db05056e7e1c 100644
+--- a/pkgs/applications/networking/sync/rclone/default.nix
++++ b/pkgs/applications/networking/sync/rclone/default.nix
+@@ -39,6 +39,5 @@ buildGoPackage rec {
+     homepage = "https://rclone.org";
+     license = licenses.mit;
+     maintainers = with maintainers; [ danielfullmer marsam ];
 -    platforms = platforms.all;
    };
  }
-diff --git a/pkgs/development/compilers/tinygo/default.nix b/pkgs/development/compilers/tinygo/default.nix
-index b6ac9a579209..ab41e8bd8db9 100644
---- a/pkgs/development/compilers/tinygo/default.nix
-+++ b/pkgs/development/compilers/tinygo/default.nix
-@@ -47,6 +47,5 @@ buildGoModule rec {
-     description = "Go compiler for small places";
+diff --git a/pkgs/applications/version-management/git-and-tools/git-appraise/default.nix b/pkgs/applications/version-management/git-and-tools/git-appraise/default.nix
+index 7796f08c8a46..4895a2e399bf 100644
+--- a/pkgs/applications/version-management/git-and-tools/git-appraise/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git-appraise/default.nix
+@@ -18,7 +18,6 @@ buildGoPackage rec {
+     description = "Distributed code review system for Git repos";
+     homepage = "https://github.com/google/git-appraise";
+     license = stdenv.lib.licenses.asl20;
+-    platforms = stdenv.lib.platforms.all;
+     maintainers = [ stdenv.lib.maintainers.vdemeester ];
+   };
+ }
+diff --git a/pkgs/applications/version-management/git-and-tools/gitin/default.nix b/pkgs/applications/version-management/git-and-tools/gitin/default.nix
+index 5964af6c0f0c..af9aef6d39c6 100644
+--- a/pkgs/applications/version-management/git-and-tools/gitin/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/gitin/default.nix
+@@ -26,7 +26,6 @@ buildGoPackage rec {
+   meta = with stdenv.lib; {
+     homepage = "https://github.com/isacikgoz/gitin";
+     description = "Text-based user interface for git";
+-    platforms = platforms.all;
      license = licenses.bsd3;
+     maintainers = with maintainers; [ kimat ];
+   };
+diff --git a/pkgs/applications/version-management/git-sizer/default.nix b/pkgs/applications/version-management/git-sizer/default.nix
+index 6d41098ee1aa..049a2aa2c1d0 100644
+--- a/pkgs/applications/version-management/git-sizer/default.nix
++++ b/pkgs/applications/version-management/git-sizer/default.nix
+@@ -17,6 +17,5 @@ buildGoPackage rec {
+     description = "Compute various size metrics for a Git repository";
+     license = licenses.mit;
+     maintainers = with maintainers; [ matthewbauer ];
+-    platforms = platforms.all;
+   };
+ }
+diff --git a/pkgs/development/tools/build-managers/bazel/buildtools/default.nix b/pkgs/development/tools/build-managers/bazel/buildtools/default.nix
+index 83182983455d..dd9bc4016f54 100644
+--- a/pkgs/development/tools/build-managers/bazel/buildtools/default.nix
++++ b/pkgs/development/tools/build-managers/bazel/buildtools/default.nix
+@@ -24,6 +24,5 @@ buildGoPackage rec {
+     homepage = "https://github.com/bazelbuild/buildtools";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ elasticdog uri-canva marsam ];
+-    platforms = platforms.all;
+   };
+ }
+diff --git a/pkgs/development/tools/corgi/default.nix b/pkgs/development/tools/corgi/default.nix
+index 2dcc68a09f2e..a1549de18436 100644
+--- a/pkgs/development/tools/corgi/default.nix
++++ b/pkgs/development/tools/corgi/default.nix
+@@ -23,7 +23,6 @@ buildGoPackage rec {
+     '';
+     homepage = "https://github.com/DrakeW/corgi";
+     license = licenses.mit;
+-    platforms = platforms.all;
+     maintainers = with maintainers; [ kalbasit ];
+   };
+ }
+diff --git a/pkgs/development/tools/dep/default.nix b/pkgs/development/tools/dep/default.nix
+index 8d7f3b213caf..8b7c54832e28 100644
+--- a/pkgs/development/tools/dep/default.nix
++++ b/pkgs/development/tools/dep/default.nix
+@@ -21,7 +21,6 @@ buildGoPackage rec {
+     homepage = "https://github.com/golang/dep";
+     description = "Go dependency management tool";
+     license = licenses.bsd3;
+-    platforms = platforms.all;
+     maintainers = with maintainers; [ carlsverre rvolosatovs ];
+   };
+ }
+diff --git a/pkgs/development/tools/devd/default.nix b/pkgs/development/tools/devd/default.nix
+index 1e48ecde7638..cd2f401ed25e 100644
+--- a/pkgs/development/tools/devd/default.nix
++++ b/pkgs/development/tools/devd/default.nix
+@@ -17,6 +17,5 @@ buildGoPackage rec {
+     homepage = "https://github.com/cortesi/devd";
+     license = licenses.mit;
+     maintainers = with maintainers; [ brianhicks ];
+-    platforms = platforms.all;
+   };
+ }
+diff --git a/pkgs/development/tools/easyjson/default.nix b/pkgs/development/tools/easyjson/default.nix
+index 4f3d89c07881..72d04d074913 100644
+--- a/pkgs/development/tools/easyjson/default.nix
++++ b/pkgs/development/tools/easyjson/default.nix
+@@ -20,6 +20,5 @@ buildGoPackage {
+     description = "Fast JSON serializer for golang";
+     license = licenses.mit;
      maintainers = with maintainers; [ chiiruno ];
 -    platforms = platforms.all;
    };
  }
-diff --git a/pkgs/development/interpreters/joker/default.nix b/pkgs/development/interpreters/joker/default.nix
-index 2bf64be17ea4..7f773882d8f9 100644
---- a/pkgs/development/interpreters/joker/default.nix
-+++ b/pkgs/development/interpreters/joker/default.nix
-@@ -25,7 +25,6 @@ buildGoModule rec {
-     homepage = "https://github.com/candid82/joker";
-     description = "A small Clojure interpreter and linter written in Go";
-     license = licenses.epl10;
+diff --git a/pkgs/development/tools/gdm/default.nix b/pkgs/development/tools/gdm/default.nix
+index 284579fd362a..2217ea591ffa 100644
+--- a/pkgs/development/tools/gdm/default.nix
++++ b/pkgs/development/tools/gdm/default.nix
+@@ -19,7 +19,6 @@ buildGoPackage rec {
+     description = "Minimalist dependency manager for Go written in Go.";
+     homepage = "https://github.com/sparrc/gdm";
+     license = licenses.unlicense;
 -    platforms = platforms.all;
-     maintainers = with maintainers; [ andrestylianos ];
+     maintainers = [ maintainers.mic92 ];
    };
  }
-diff --git a/pkgs/development/tools/build-managers/mage/default.nix b/pkgs/development/tools/build-managers/mage/default.nix
-index 733daf0d72d0..6c9d8bfc8385 100644
---- a/pkgs/development/tools/build-managers/mage/default.nix
-+++ b/pkgs/development/tools/build-managers/mage/default.nix
-@@ -27,6 +27,5 @@ buildGoModule rec {
-     homepage = "https://magefile.org/";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ swdunlop ];
--    platforms = platforms.all;
-   };
- }
-diff --git a/pkgs/development/tools/conftest/default.nix b/pkgs/development/tools/conftest/default.nix
-index 13cf6a60d237..2f661dd44aec 100644
---- a/pkgs/development/tools/conftest/default.nix
-+++ b/pkgs/development/tools/conftest/default.nix
-@@ -25,6 +25,5 @@ buildGoModule rec {
-     inherit (src.meta) homepage;
-     license = licenses.asl20;
-     maintainers = with maintainers; [ yurrriq ];
+diff --git a/pkgs/development/tools/gllvm/default.nix b/pkgs/development/tools/gllvm/default.nix
+index 3138c4e2ce6d..7c4213b4cc0b 100644
+--- a/pkgs/development/tools/gllvm/default.nix
++++ b/pkgs/development/tools/gllvm/default.nix
+@@ -18,6 +18,5 @@ buildGoPackage rec {
+     description = "Whole Program LLVM: wllvm ported to go";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ dtzWill ];
 -    platforms = platforms.all;
    };
  }
-diff --git a/pkgs/development/tools/doctl/default.nix b/pkgs/development/tools/doctl/default.nix
-index 2baec1ec16a5..45795b67ea4a 100644
---- a/pkgs/development/tools/doctl/default.nix
-+++ b/pkgs/development/tools/doctl/default.nix
-@@ -39,7 +39,6 @@ buildGoModule rec {
-     description = "A command line tool for DigitalOcean services";
-     homepage = "https://github.com/digitalocean/doctl";
-     license = licenses.asl20;
+diff --git a/pkgs/development/tools/go-bindata-assetfs/default.nix b/pkgs/development/tools/go-bindata-assetfs/default.nix
+index ffdb2a092a05..30344a52e065 100644
+--- a/pkgs/development/tools/go-bindata-assetfs/default.nix
++++ b/pkgs/development/tools/go-bindata-assetfs/default.nix
+@@ -16,7 +16,6 @@ buildGoPackage rec {
+   meta = with stdenv.lib; {
+     description = "Serve embedded files from jteeuwen/go-bindata";
+     license = licenses.bsd2;
 -    platforms = platforms.all;
-     maintainers = [ maintainers.siddharthist ];
+     maintainers = with maintainers; [ avnik ];
    };
  }
-diff --git a/pkgs/development/tools/go-task/default.nix b/pkgs/development/tools/go-task/default.nix
-index 57eca473b60e..c196f167ce0b 100644
---- a/pkgs/development/tools/go-task/default.nix
-+++ b/pkgs/development/tools/go-task/default.nix
-@@ -29,7 +29,6 @@ buildGoModule rec {
-     homepage = "https://taskfile.dev/";
-     description = "A task runner / simpler Make alternative written in Go";
+diff --git a/pkgs/development/tools/go-bindata/default.nix b/pkgs/development/tools/go-bindata/default.nix
+index 9db1501f9405..9256fab43bf8 100644
+--- a/pkgs/development/tools/go-bindata/default.nix
++++ b/pkgs/development/tools/go-bindata/default.nix
+@@ -20,6 +20,5 @@ buildGoPackage {
+     description = "A small utility which generates Go code from any file, useful for embedding binary data in a Go program";
+     maintainers = with maintainers; [ cstrahan ];
+     license = licenses.cc0;
+-    platforms = platforms.all;
+   };
+ }
+diff --git a/pkgs/development/tools/go-junit-report/default.nix b/pkgs/development/tools/go-junit-report/default.nix
+index 3c6cf7e3d83b..96ebce0eaca6 100644
+--- a/pkgs/development/tools/go-junit-report/default.nix
++++ b/pkgs/development/tools/go-junit-report/default.nix
+@@ -19,6 +19,5 @@ buildGoPackage rec {
+     homepage    = "https://${goPackagePath}";
+     maintainers = with maintainers; [ cryptix ];
+     license     = licenses.mit;
+-    platforms   = platforms.all;
+   };
+ }
+diff --git a/pkgs/development/tools/gocode-gomod/default.nix b/pkgs/development/tools/gocode-gomod/default.nix
+index 603568236e66..32b6e8296a74 100644
+--- a/pkgs/development/tools/gocode-gomod/default.nix
++++ b/pkgs/development/tools/gocode-gomod/default.nix
+@@ -44,7 +44,6 @@ buildGoPackage rec {
+     '';
+     homepage = "https://github.com/stamblerre/gocode";
      license = licenses.mit;
 -    platforms = platforms.all;
-     maintainers = with maintainers; [ parasrah ];
+     maintainers = with maintainers; [ kalbasit rvolosatovs ];
    };
  }
-diff --git a/pkgs/development/tools/hcloud/default.nix b/pkgs/development/tools/hcloud/default.nix
-index 52a407b3878a..0044426b4d41 100644
---- a/pkgs/development/tools/hcloud/default.nix
-+++ b/pkgs/development/tools/hcloud/default.nix
-@@ -30,7 +30,6 @@ buildGoModule rec {
-     description = "A command-line interface for Hetzner Cloud, a provider for cloud virtual private servers";
-     homepage = "https://github.com/hetznercloud/cli";
+diff --git a/pkgs/development/tools/gocode/default.nix b/pkgs/development/tools/gocode/default.nix
+index b4e9a8d43cb7..f38d06b34c61 100644
+--- a/pkgs/development/tools/gocode/default.nix
++++ b/pkgs/development/tools/gocode/default.nix
+@@ -39,7 +39,6 @@ buildGoPackage rec {
+     '';
+     homepage = "https://github.com/mdempsky/gocode";
+     license = licenses.mit;
+-    platforms = platforms.all;
+     maintainers = with maintainers; [ kalbasit ];
+   };
+ }
+diff --git a/pkgs/development/tools/golint/default.nix b/pkgs/development/tools/golint/default.nix
+index da8d5fb286bf..284bb32f89e8 100644
+--- a/pkgs/development/tools/golint/default.nix
++++ b/pkgs/development/tools/golint/default.nix
+@@ -25,6 +25,5 @@ buildGoPackage rec {
+     description = "Linter for Go source code";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ jhillyerd ];
+-    platforms = platforms.all;
+   };
+ }
+diff --git a/pkgs/development/tools/gox/default.nix b/pkgs/development/tools/gox/default.nix
+index 7c800df0a6ba..34e7d338318c 100644
+--- a/pkgs/development/tools/gox/default.nix
++++ b/pkgs/development/tools/gox/default.nix
+@@ -16,7 +16,6 @@ buildGoPackage rec {
+   meta = with stdenv.lib; {
+     homepage = "https://github.com/mitchellh/gox";
+     description = "A dead simple, no frills Go cross compile tool";
+-    platforms = platforms.all;
+     license = licenses.mpl20;
+   };
+ }
+diff --git a/pkgs/development/tools/jid/default.nix b/pkgs/development/tools/jid/default.nix
+index e031159d37c5..e6eef68ec6cf 100644
+--- a/pkgs/development/tools/jid/default.nix
++++ b/pkgs/development/tools/jid/default.nix
+@@ -19,7 +19,6 @@ buildGoPackage rec {
+     description = "A command-line tool to incrementally drill down JSON";
+     homepage = "https://github.com/simeji/jid";
+     license = stdenv.lib.licenses.mit;
+-    platforms = stdenv.lib.platforms.all;
+     maintainers = with stdenv.lib.maintainers; [ stesie ];
+   };
+ }
+diff --git a/pkgs/development/tools/modd/default.nix b/pkgs/development/tools/modd/default.nix
+index 106f23ac3f11..a9172d792776 100644
+--- a/pkgs/development/tools/modd/default.nix
++++ b/pkgs/development/tools/modd/default.nix
+@@ -17,6 +17,5 @@ buildGoPackage rec {
+     homepage = "https://github.com/cortesi/modd";
+     license = licenses.mit;
+     maintainers = with maintainers; [ kierdavis ];
+-    platforms = platforms.all;
+   };
+ }
+diff --git a/pkgs/development/tools/open-policy-agent/default.nix b/pkgs/development/tools/open-policy-agent/default.nix
+index 44a3d145f063..c91727d6f117 100644
+--- a/pkgs/development/tools/open-policy-agent/default.nix
++++ b/pkgs/development/tools/open-policy-agent/default.nix
+@@ -23,6 +23,5 @@ buildGoPackage rec {
+     homepage = "https://www.openpolicyagent.org";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ lewo ];
+-    platforms = platforms.all;
+   };
+ }
+diff --git a/pkgs/development/tools/quicktemplate/default.nix b/pkgs/development/tools/quicktemplate/default.nix
+index d9433f535dad..e4ac3a3f3f28 100644
+--- a/pkgs/development/tools/quicktemplate/default.nix
++++ b/pkgs/development/tools/quicktemplate/default.nix
+@@ -20,6 +20,5 @@ buildGoPackage {
+     description = "Fast, powerful, yet easy to use template engine for Go";
+     license = licenses.mit;
+     maintainers = with maintainers; [ chiiruno ];
+-    platforms = platforms.all;
+   };
+ }
+diff --git a/pkgs/development/tools/statik/default.nix b/pkgs/development/tools/statik/default.nix
+index e26431b26875..d0a105301579 100644
+--- a/pkgs/development/tools/statik/default.nix
++++ b/pkgs/development/tools/statik/default.nix
+@@ -20,6 +20,5 @@ buildGoPackage {
+     description = "Embed files into a Go executable ";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ chiiruno ];
+-    platforms = platforms.all;
+   };
+ }
+diff --git a/pkgs/development/tools/tychus/default.nix b/pkgs/development/tools/tychus/default.nix
+index 82dce7f81e78..5eb6dd097897 100644
+--- a/pkgs/development/tools/tychus/default.nix
++++ b/pkgs/development/tools/tychus/default.nix
+@@ -23,6 +23,5 @@ buildGoPackage rec {
+     description = "Command line utility to live-reload your application.";
+     homepage = "https://github.com/devlocker/tychus";
+     license = stdenv.lib.licenses.mit;
+-    platforms = stdenv.lib.platforms.all;
+   };
+ }
+diff --git a/pkgs/development/tools/vultr/default.nix b/pkgs/development/tools/vultr/default.nix
+index 8bd8a55bce8d..9b53c28c60ed 100644
+--- a/pkgs/development/tools/vultr/default.nix
++++ b/pkgs/development/tools/vultr/default.nix
+@@ -16,7 +16,6 @@ buildGoPackage rec {
+     description = "A command line tool for Vultr services, a provider for cloud virtual private servers";
+     homepage = "https://github.com/JamesClonk/vultr";
      license = stdenv.lib.licenses.mit;
 -    platforms = stdenv.lib.platforms.all;
      maintainers = [ stdenv.lib.maintainers.zauberpony ];
    };
  }
-diff --git a/pkgs/development/tools/kubeprompt/default.nix b/pkgs/development/tools/kubeprompt/default.nix
-index f91d95ce508f..51369bc1f91e 100644
---- a/pkgs/development/tools/kubeprompt/default.nix
-+++ b/pkgs/development/tools/kubeprompt/default.nix
-@@ -27,6 +27,5 @@ buildGoModule rec {
-     homepage = "https://github.com/jlesquembre/kubeprompt";
-     license = licenses.epl20;
-     maintainers = with maintainers; [ jlesquembre ];
+diff --git a/pkgs/development/tools/yj/default.nix b/pkgs/development/tools/yj/default.nix
+index a2076668f604..94237abf89b7 100644
+--- a/pkgs/development/tools/yj/default.nix
++++ b/pkgs/development/tools/yj/default.nix
+@@ -20,7 +20,6 @@ buildGoPackage rec {
+     description = ''Convert YAML <=> TOML <=> JSON <=> HCL'';
+     license = licenses.asl20;
+     maintainers = with maintainers; [ Profpatsch ];
 -    platforms = platforms.all;
-   };
- }
-diff --git a/pkgs/development/tools/packet-cli/default.nix b/pkgs/development/tools/packet-cli/default.nix
-index a00d33e2a322..f7bcc8bf8f49 100644
---- a/pkgs/development/tools/packet-cli/default.nix
-+++ b/pkgs/development/tools/packet-cli/default.nix
-@@ -24,6 +24,5 @@ buildGoModule rec {
-     homepage = "https://github.com/packethost/packet-cli";
+     downloadPage = "https://github.com/sclevine/yj";
+     updateWalker = true;
+     inherit version;
+diff --git a/pkgs/development/web/shopify-themekit/default.nix b/pkgs/development/web/shopify-themekit/default.nix
+index 7f55232edb7c..32f688895b8f 100644
+--- a/pkgs/development/web/shopify-themekit/default.nix
++++ b/pkgs/development/web/shopify-themekit/default.nix
+@@ -20,6 +20,5 @@ buildGoPackage rec {
+     homepage = "https://shopify.github.io/themekit/";
      license = licenses.mit;
-     maintainers = with maintainers; [ filalex77 ];
+     maintainers = with maintainers; [ maintainers."1000101" ];
 -    platforms = platforms.all;
    };
  }
-diff --git a/pkgs/development/tools/vend/default.nix b/pkgs/development/tools/vend/default.nix
-index 8de898db8284..7a2571103275 100644
---- a/pkgs/development/tools/vend/default.nix
-+++ b/pkgs/development/tools/vend/default.nix
-@@ -23,6 +23,5 @@ buildGoModule {
-     description = "A utility which vendors go code including c dependencies";
-     maintainers = with maintainers; [ c00w ];
-     license = licenses.mit;
+diff --git a/pkgs/servers/dns/ncdns/default.nix b/pkgs/servers/dns/ncdns/default.nix
+index de28c01474cb..f1d124176bb4 100644
+--- a/pkgs/servers/dns/ncdns/default.nix
++++ b/pkgs/servers/dns/ncdns/default.nix
+@@ -32,7 +32,6 @@ buildGoPackage rec {
+     description = "Namecoin to DNS bridge daemon";
+     homepage = "https://github.com/namecoin/ncdns";
+     license = licenses.gpl3Plus;
 -    platforms = platforms.all;
-   };
- }
-diff --git a/pkgs/servers/gortr/default.nix b/pkgs/servers/gortr/default.nix
-index 02e86443e564..2af795b2ca91 100644
---- a/pkgs/servers/gortr/default.nix
-+++ b/pkgs/servers/gortr/default.nix
-@@ -19,6 +19,5 @@ buildGoModule rec {
-     homepage = "https://github.com/cloudflare/gortr/";
-     license = licenses.gpl3;
-     maintainers = with maintainers; [ petabyteboy ];
--    platforms = platforms.all;
-   };
- }
-diff --git a/pkgs/servers/gotify/default.nix b/pkgs/servers/gotify/default.nix
-index fa984aef376c..88617d0cd8be 100644
---- a/pkgs/servers/gotify/default.nix
-+++ b/pkgs/servers/gotify/default.nix
-@@ -57,7 +57,6 @@ buildGoModule rec {
-     homepage = "https://gotify.net";
-     license = licenses.mit;
-     maintainers = with maintainers; [ doronbehar ];
--    platforms = platforms.all;
+     maintainers = with maintainers; [ rnhmjoj ];
    };
  
+diff --git a/pkgs/servers/hydron/default.nix b/pkgs/servers/hydron/default.nix
+index 145d341bb516..a2d757bea90e 100644
+--- a/pkgs/servers/hydron/default.nix
++++ b/pkgs/servers/hydron/default.nix
+@@ -25,6 +25,5 @@ buildGoPackage {
+     description = "High performance media tagger and organizer";
+     license = licenses.lgpl3Plus;
+     maintainers = with maintainers; [ chiiruno ];
+-    platforms = platforms.all;
+   };
  }
-diff --git a/pkgs/servers/monitoring/prometheus/apcupsd-exporter.nix b/pkgs/servers/monitoring/prometheus/apcupsd-exporter.nix
-index ca2a5bbee581..d18b5e2e3737 100644
---- a/pkgs/servers/monitoring/prometheus/apcupsd-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/apcupsd-exporter.nix
-@@ -22,6 +22,5 @@ buildGoModule rec {
-     homepage = "https://github.com/mdlayher/apcupsd_exporter";
+diff --git a/pkgs/servers/meguca/default.nix b/pkgs/servers/meguca/default.nix
+index 4c5521e97bb5..226fecf8a96b 100644
+--- a/pkgs/servers/meguca/default.nix
++++ b/pkgs/servers/meguca/default.nix
+@@ -45,7 +45,6 @@ buildGoPackage {
+     description = "High performance anonymous realtime imageboard";
+     license = licenses.agpl3Plus;
+     maintainers = with maintainers; [ chiiruno ];
+-    platforms = platforms.all;
+     broken = true; # Broken on Hydra since 2019-04-18:
+     # https://hydra.nixos.org/build/98885902
+   };
+diff --git a/pkgs/servers/monitoring/alertmanager-bot/default.nix b/pkgs/servers/monitoring/alertmanager-bot/default.nix
+index 8677a8d03f26..f28ef6617c7a 100644
+--- a/pkgs/servers/monitoring/alertmanager-bot/default.nix
++++ b/pkgs/servers/monitoring/alertmanager-bot/default.nix
+@@ -19,7 +19,6 @@ buildGoPackage rec {
+     description = "Bot for Prometheus' Alertmanager";
+     homepage = "https://github.com/metalmatze/alertmanager-bot";
      license = licenses.mit;
-     maintainers = with maintainers; [ maintainers."1000101" mdlayher ];
+-    platforms = platforms.all;
+     maintainers = with maintainers; [ mmahut ];
+   };
+ }
+diff --git a/pkgs/servers/monitoring/prometheus/aws-s3-exporter.nix b/pkgs/servers/monitoring/prometheus/aws-s3-exporter.nix
+index 21c469694c83..03f09992b811 100644
+--- a/pkgs/servers/monitoring/prometheus/aws-s3-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/aws-s3-exporter.nix
+@@ -22,6 +22,5 @@ buildGoPackage rec {
+     homepage = "https://github.com/ribbybibby/s3_exporter";
+     license = licenses.asl20;
+     maintainers = [ maintainers.mmahut ];
 -    platforms = platforms.all;
    };
  }
-diff --git a/pkgs/tools/admin/eksctl/default.nix b/pkgs/tools/admin/eksctl/default.nix
-index 667e8eb61d46..27ea33b60358 100644
---- a/pkgs/tools/admin/eksctl/default.nix
-+++ b/pkgs/tools/admin/eksctl/default.nix
-@@ -36,7 +36,6 @@ buildGoModule rec {
-     description = "A CLI for Amazon EKS";
-     homepage = "https://github.com/weaveworks/eksctl";
+diff --git a/pkgs/servers/monitoring/prometheus/gitlab-ci-pipelines-exporter.nix b/pkgs/servers/monitoring/prometheus/gitlab-ci-pipelines-exporter.nix
+index 06eba474c996..e6dcfb4a346b 100644
+--- a/pkgs/servers/monitoring/prometheus/gitlab-ci-pipelines-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/gitlab-ci-pipelines-exporter.nix
+@@ -22,6 +22,5 @@ buildGoPackage rec {
+     homepage = "https://github.com/mvisonneau/gitlab-ci-pipelines-exporter";
      license = licenses.asl20;
+     maintainers = [ maintainers.mmahut ];
 -    platforms = platforms.all;
-     maintainers = with maintainers; [ xrelkd ];
    };
  }
-diff --git a/pkgs/tools/backup/kopia/default.nix b/pkgs/tools/backup/kopia/default.nix
-index 1973c1194862..83429dcf3c7d 100644
---- a/pkgs/tools/backup/kopia/default.nix
-+++ b/pkgs/tools/backup/kopia/default.nix
-@@ -31,7 +31,6 @@ buildGoModule rec {
-   meta = with lib; {
-     homepage = "https://kopia.io";
-     description = "Cross-platform backup tool with fast, incremental backups, client-side end-to-end encryption, compression and data deduplication";
--    platforms = platforms.all;
+diff --git a/pkgs/servers/monitoring/prometheus/nginxlog-exporter.nix b/pkgs/servers/monitoring/prometheus/nginxlog-exporter.nix
+index 68bac5c560e3..2c2fabf2357d 100644
+--- a/pkgs/servers/monitoring/prometheus/nginxlog-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/nginxlog-exporter.nix
+@@ -22,6 +22,5 @@ buildGoPackage rec {
+     homepage = "https://github.com/martin-helmich/prometheus-nginxlog-exporter";
      license = licenses.asl20;
-     maintainers = [ maintainers.bbigras ];
+     maintainers = with maintainers; [ mmahut ];
+-    platforms = platforms.all;
    };
-diff --git a/pkgs/tools/misc/chezmoi/default.nix b/pkgs/tools/misc/chezmoi/default.nix
-index ad27d146742a..a87aa33ab116 100644
---- a/pkgs/tools/misc/chezmoi/default.nix
-+++ b/pkgs/tools/misc/chezmoi/default.nix
-@@ -34,6 +34,5 @@ buildGoModule rec {
-     description = "Manage your dotfiles across multiple machines, securely";
+ }
+diff --git a/pkgs/servers/nats-server/default.nix b/pkgs/servers/nats-server/default.nix
+index 743fc0fa1e56..b0ae2ebc2dc9 100644
+--- a/pkgs/servers/nats-server/default.nix
++++ b/pkgs/servers/nats-server/default.nix
+@@ -20,6 +20,5 @@ buildGoPackage rec {
+     license = licenses.asl20;
+     maintainers = [ maintainers.swdunlop ];
+     homepage = "https://nats.io/";
+-    platforms = platforms.all;
+   };
+ }
+diff --git a/pkgs/servers/nats-streaming-server/default.nix b/pkgs/servers/nats-streaming-server/default.nix
+index efaec689a1ab..e5bce49d0578 100644
+--- a/pkgs/servers/nats-streaming-server/default.nix
++++ b/pkgs/servers/nats-streaming-server/default.nix
+@@ -19,6 +19,5 @@ buildGoPackage rec {
+     license = licenses.asl20;
+     maintainers = [ maintainers.swdunlop ];
+     homepage = "https://nats.io/";
+-    platforms = platforms.all;
+   };
+ }
+diff --git a/pkgs/servers/trickster/trickster.nix b/pkgs/servers/trickster/trickster.nix
+index 15c163d16f1e..15adcb069e79 100644
+--- a/pkgs/servers/trickster/trickster.nix
++++ b/pkgs/servers/trickster/trickster.nix
+@@ -22,6 +22,5 @@ buildGoPackage rec {
+     homepage = "https://github.com/Comcast/trickster";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ maintainers."1000101" ];
+-    platforms = platforms.all;
+   };
+ }
+diff --git a/pkgs/tools/admin/scaleway-cli/default.nix b/pkgs/tools/admin/scaleway-cli/default.nix
+index eeae7fbe1bf0..a174937e5a12 100644
+--- a/pkgs/tools/admin/scaleway-cli/default.nix
++++ b/pkgs/tools/admin/scaleway-cli/default.nix
+@@ -18,6 +18,5 @@ buildGoPackage rec {
+     homepage = "https://github.com/scaleway/scaleway-cli";
      license = licenses.mit;
-     maintainers = with maintainers; [ jhillyerd ];
+     maintainers = with maintainers; [ nickhu ];
 -    platforms = platforms.all;
    };
  }
-diff --git a/pkgs/tools/misc/libgen-cli/default.nix b/pkgs/tools/misc/libgen-cli/default.nix
-index dd04f24179bb..26627500e8b0 100644
---- a/pkgs/tools/misc/libgen-cli/default.nix
-+++ b/pkgs/tools/misc/libgen-cli/default.nix
-@@ -35,7 +35,6 @@ buildGoModule rec {
-       contents.
-     '';
-     license = licenses.asl20;
--    platforms = platforms.all;
-     maintainers = with maintainers; [ zaninime ];
-   };
- }
-diff --git a/pkgs/tools/networking/clash/default.nix b/pkgs/tools/networking/clash/default.nix
-index a0b10df6e560..c26af7743c42 100644
---- a/pkgs/tools/networking/clash/default.nix
-+++ b/pkgs/tools/networking/clash/default.nix
-@@ -25,6 +25,5 @@ buildGoModule rec {
-     homepage = "https://github.com/Dreamacro/clash";
-     license = licenses.gpl3;
-     maintainers = with maintainers; [ contrun filalex77 ];
--    platforms = platforms.all;
-   };
- }
-diff --git a/pkgs/tools/networking/dnsproxy/default.nix b/pkgs/tools/networking/dnsproxy/default.nix
-index 1382cbf86e34..52c7161f8e0b 100644
---- a/pkgs/tools/networking/dnsproxy/default.nix
-+++ b/pkgs/tools/networking/dnsproxy/default.nix
-@@ -20,6 +20,5 @@ buildGoModule rec {
-     homepage = "https://github.com/AdguardTeam/dnsproxy";
-     license = licenses.gpl3;
-     maintainers = with maintainers; [ contrun ];
--    platforms = platforms.all;
-   };
- }
-diff --git a/pkgs/tools/networking/frp/default.nix b/pkgs/tools/networking/frp/default.nix
-index d0d788b16090..a998b25e3e75 100644
---- a/pkgs/tools/networking/frp/default.nix
-+++ b/pkgs/tools/networking/frp/default.nix
-@@ -28,6 +28,5 @@ buildGoModule rec {
-     homepage = "https://github.com/fatedier/frp";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ filalex77 ];
--    platforms = platforms.all;
-   };
- }
-diff --git a/pkgs/tools/networking/nebula/default.nix b/pkgs/tools/networking/nebula/default.nix
-index 2e4646300561..178979b2cafd 100644
---- a/pkgs/tools/networking/nebula/default.nix
-+++ b/pkgs/tools/networking/nebula/default.nix
-@@ -39,7 +39,6 @@ buildGoModule rec {
-     homepage = "https://github.com/slackhq/nebula";
+diff --git a/pkgs/tools/backup/diskrsync/default.nix b/pkgs/tools/backup/diskrsync/default.nix
+index b96d6d75725a..1057eb71dd60 100644
+--- a/pkgs/tools/backup/diskrsync/default.nix
++++ b/pkgs/tools/backup/diskrsync/default.nix
+@@ -24,7 +24,6 @@ buildGoPackage rec {
+     description = "Rsync for block devices and disk images";
+     homepage = "https://github.com/dop251/diskrsync";
      license = licenses.mit;
-     maintainers = with maintainers; [ filalex77 ];
 -    platforms = platforms.all;
+     maintainers = with maintainers; [ jluttine ];
    };
  
- }
-diff --git a/pkgs/tools/networking/oneshot/default.nix b/pkgs/tools/networking/oneshot/default.nix
-index 4ce866e9040d..e9772b193d32 100644
---- a/pkgs/tools/networking/oneshot/default.nix
-+++ b/pkgs/tools/networking/oneshot/default.nix
-@@ -22,6 +22,5 @@ buildGoModule rec {
-     homepage = "https://github.com/raphaelreyna/oneshot";
-     license = licenses.mit;
-     maintainers = with maintainers; [ edibopp ];
+diff --git a/pkgs/tools/misc/cloud-sql-proxy/default.nix b/pkgs/tools/misc/cloud-sql-proxy/default.nix
+index bc23958b5815..16263e2b6c35 100644
+--- a/pkgs/tools/misc/cloud-sql-proxy/default.nix
++++ b/pkgs/tools/misc/cloud-sql-proxy/default.nix
+@@ -23,6 +23,5 @@ buildGoPackage rec {
+     homepage = "https://${goPackagePath}";
+     license = licenses.asl20;
+     maintainers = [ maintainers.nicknovitski ];
 -    platforms = platforms.all;
    };
  }
-diff --git a/pkgs/tools/networking/shadowfox/default.nix b/pkgs/tools/networking/shadowfox/default.nix
-index 0e1e6b9b42e5..5f7247248e73 100644
---- a/pkgs/tools/networking/shadowfox/default.nix
-+++ b/pkgs/tools/networking/shadowfox/default.nix
-@@ -24,7 +24,6 @@ buildGoModule rec {
+diff --git a/pkgs/tools/misc/dashing/default.nix b/pkgs/tools/misc/dashing/default.nix
+index 2f4c117c615f..11523ae3758d 100644
+--- a/pkgs/tools/misc/dashing/default.nix
++++ b/pkgs/tools/misc/dashing/default.nix
+@@ -22,6 +22,5 @@ buildGoPackage rec {
+     homepage    = "https://github.com/technosophos/dashing";
+     license     = licenses.mit;
+     maintainers = [ ];
+-    platforms   = platforms.all;
+   };
+ }
+diff --git a/pkgs/tools/misc/envsubst/default.nix b/pkgs/tools/misc/envsubst/default.nix
+index 5bfbb53c1068..be563345b2c2 100644
+--- a/pkgs/tools/misc/envsubst/default.nix
++++ b/pkgs/tools/misc/envsubst/default.nix
+@@ -16,7 +16,6 @@ buildGoPackage rec {
+     description = "Environment variables substitution for Go";
+     homepage = "https://github.com/a8m/envsubst";
+     license = licenses.mit;
+-    platforms = platforms.all;
+     maintainers = with maintainers; [ nicknovitski ];
+   };
+ }
+diff --git a/pkgs/tools/misc/lnch/default.nix b/pkgs/tools/misc/lnch/default.nix
+index 4d9324af1807..51b9b94ef70d 100644
+--- a/pkgs/tools/misc/lnch/default.nix
++++ b/pkgs/tools/misc/lnch/default.nix
+@@ -16,7 +16,6 @@ buildGoPackage rec {
+   meta = with stdenv.lib; {
+     homepage = "https://github.com/oem/lnch";
+     description = "A small go app that launches a process and moves it out of the process group";
+-    platforms = platforms.all;
+     license = licenses.publicDomain; # really I don't know
+   };
+ }
+diff --git a/pkgs/tools/misc/mmake/default.nix b/pkgs/tools/misc/mmake/default.nix
+index e272c56e0acd..a761530a0a00 100644
+--- a/pkgs/tools/misc/mmake/default.nix
++++ b/pkgs/tools/misc/mmake/default.nix
+@@ -25,7 +25,6 @@ buildGoPackage rec {
+       pass-through to standard make.
+       '';
+     license = licenses.mit;
+-    platforms = platforms.all;
+     maintainers = [ maintainers.gabesoft ];
+   };
+ }
+diff --git a/pkgs/tools/misc/noti/default.nix b/pkgs/tools/misc/noti/default.nix
+index ac06b44055c1..3a3a1a77037d 100644
+--- a/pkgs/tools/misc/noti/default.nix
++++ b/pkgs/tools/misc/noti/default.nix
+@@ -35,6 +35,5 @@ buildGoPackage rec {
+     homepage = "https://github.com/variadico/noti";
+     license = licenses.mit;
+     maintainers = with maintainers; [ stites marsam ];
+-    platforms = platforms.all;
+   };
+ }
+diff --git a/pkgs/tools/misc/phraseapp-client/default.nix b/pkgs/tools/misc/phraseapp-client/default.nix
+index 35bd84005b5f..8e1787f29a89 100644
+--- a/pkgs/tools/misc/phraseapp-client/default.nix
++++ b/pkgs/tools/misc/phraseapp-client/default.nix
+@@ -21,7 +21,6 @@ buildGoPackage rec {
+   meta = with stdenv.lib; {
+     homepage = "http://docs.phraseapp.com";
+     description = "PhraseApp API v2 Command Line Client";
+-    platforms = platforms.all;
+     license = licenses.mit;
+     maintainers = with maintainers; [ manveru ];
+   };
+diff --git a/pkgs/tools/misc/systrayhelper/default.nix b/pkgs/tools/misc/systrayhelper/default.nix
+index dd48156d4564..a8376356e86d 100644
+--- a/pkgs/tools/misc/systrayhelper/default.nix
++++ b/pkgs/tools/misc/systrayhelper/default.nix
+@@ -36,6 +36,5 @@ buildGoPackage rec {
+     license     = licenses.mit;
+     # It depends on the inputs, i guess? not sure about solaris, for instance. go supports it though
+     # I hope nix can figure this out?! ¯\\_(ツ)_/¯
+-    platforms   = platforms.all;
+   };
+ }
+diff --git a/pkgs/tools/misc/teleconsole/default.nix b/pkgs/tools/misc/teleconsole/default.nix
+index b8e984e90c43..374bf9b54b29 100644
+--- a/pkgs/tools/misc/teleconsole/default.nix
++++ b/pkgs/tools/misc/teleconsole/default.nix
+@@ -22,7 +22,6 @@ buildGoPackage rec {
+     homepage = "https://www.teleconsole.com/";
+     description = "Share your terminal session with people you trust";
+     license = licenses.asl20;
+-    platforms = platforms.all;
+     # Builds for Aarch64 not possible in the current release due to
+     # incompatibilities further up the dependency chain.
+     # See:
+diff --git a/pkgs/tools/misc/tewisay/default.nix b/pkgs/tools/misc/tewisay/default.nix
+index b4f834bdd1af..b63ffb1cd107 100644
+--- a/pkgs/tools/misc/tewisay/default.nix
++++ b/pkgs/tools/misc/tewisay/default.nix
+@@ -31,6 +31,5 @@ buildGoPackage rec {
+     description = "Cowsay replacement with unicode and partial ansi escape support";
+     license = stdenv.lib.licenses.cc0;
+     maintainers = [ stdenv.lib.maintainers.chiiruno ];
+-    platforms = stdenv.lib.platforms.all;
+   };
+ }
+diff --git a/pkgs/tools/misc/zabbixctl/default.nix b/pkgs/tools/misc/zabbixctl/default.nix
+index b74ab51680d1..c54456ede3d4 100644
+--- a/pkgs/tools/misc/zabbixctl/default.nix
++++ b/pkgs/tools/misc/zabbixctl/default.nix
+@@ -19,7 +19,6 @@ buildGoPackage rec {
+     description = "Most effective way for operating in Zabbix Server";
+     homepage = "https://github.com/kovetskiy/zabbixctl";
+     license = licenses.mit;
+-    platforms = platforms.all;
+     maintainers = with maintainers; [ mmahut ];
+   };
+ }
+diff --git a/pkgs/tools/networking/dd-agent/datadog-agent.nix b/pkgs/tools/networking/dd-agent/datadog-agent.nix
+index dc29a95d92b0..c3d07ddca954 100644
+--- a/pkgs/tools/networking/dd-agent/datadog-agent.nix
++++ b/pkgs/tools/networking/dd-agent/datadog-agent.nix
+@@ -75,7 +75,6 @@ in buildGoPackage rec {
      '';
-     homepage = "https://overdodactyl.github.io/ShadowFox/";
+     homepage    = "https://www.datadoghq.com";
+     license     = licenses.bsd3;
+-    platforms   = platforms.all;
+     maintainers = with maintainers; [ thoughtpolice domenkozar rvl ];
+   };
+ }
+diff --git a/pkgs/tools/networking/dd-agent/datadog-process-agent.nix b/pkgs/tools/networking/dd-agent/datadog-process-agent.nix
+index 8f1294eb751a..a59f70f633b1 100644
+--- a/pkgs/tools/networking/dd-agent/datadog-process-agent.nix
++++ b/pkgs/tools/networking/dd-agent/datadog-process-agent.nix
+@@ -19,7 +19,6 @@ buildGoPackage rec {
+     description = "Live process collector for the DataDog Agent v6";
+     homepage    = "https://www.datadoghq.com";
+     license     = licenses.bsd3;
+-    platforms   = platforms.all;
+     maintainers = with maintainers; [ domenkozar rvl ];
+   };
+ }
+diff --git a/pkgs/tools/security/2fa/default.nix b/pkgs/tools/security/2fa/default.nix
+index cf14ec124024..7b6048660c45 100644
+--- a/pkgs/tools/security/2fa/default.nix
++++ b/pkgs/tools/security/2fa/default.nix
+@@ -16,7 +16,6 @@ buildGoPackage rec {
+   meta = with stdenv.lib; {
+     homepage = "https://rsc.io/2fa";
+     description = "Two-factor authentication on the command line";
+-    platforms = platforms.all;
+     maintainers = with maintainers; [ rvolosatovs ];
+     license = licenses.bsd3;
+   };
+diff --git a/pkgs/tools/security/aws-okta/default.nix b/pkgs/tools/security/aws-okta/default.nix
+index d5c1f7ec6fde..b540be3928a8 100644
+--- a/pkgs/tools/security/aws-okta/default.nix
++++ b/pkgs/tools/security/aws-okta/default.nix
+@@ -25,7 +25,6 @@ buildGoPackage rec {
+     description = "aws-vault like tool for Okta authentication";
      license = licenses.mit;
+     maintainers = [maintainers.imalsogreg];
 -    platforms = platforms.all;
-     maintainers = with maintainers; [ infinisil ];
+     homepage = "https://github.com/segmentio/aws-okta";
+     downloadPage = "https://github.com/segmentio/aws-okta";
+   };
+diff --git a/pkgs/tools/security/certstrap/default.nix b/pkgs/tools/security/certstrap/default.nix
+index 4d2e2fe7e950..99ba5c9e29b7 100644
+--- a/pkgs/tools/security/certstrap/default.nix
++++ b/pkgs/tools/security/certstrap/default.nix
+@@ -16,7 +16,6 @@ buildGoPackage rec {
+   meta = with stdenv.lib; {
+     inherit (src.meta) homepage;
+     description = "Tools to bootstrap CAs, certificate requests, and signed certificates";
+-    platforms = platforms.all;
+     license = licenses.asl20;
+     maintainers = with maintainers; [ volth ];
+   };
+diff --git a/pkgs/tools/security/hologram/default.nix b/pkgs/tools/security/hologram/default.nix
+index 910bcc522e7f..f829d56d6fda 100644
+--- a/pkgs/tools/security/hologram/default.nix
++++ b/pkgs/tools/security/hologram/default.nix
+@@ -23,7 +23,6 @@ buildGoPackage rec {
+     homepage = "https://github.com/AdRoll/hologram/";
+     description = "Easy, painless AWS credentials on developer laptops.";
+     maintainers = with maintainers; [ nand0p ];
+-    platforms = platforms.all;
+     license = licenses.asl20;
    };
  }
-diff --git a/pkgs/tools/networking/yggdrasil/default.nix b/pkgs/tools/networking/yggdrasil/default.nix
-index 940d63963dca..90cd64b83adb 100644
---- a/pkgs/tools/networking/yggdrasil/default.nix
-+++ b/pkgs/tools/networking/yggdrasil/default.nix
-@@ -36,7 +36,6 @@ buildGoModule rec {
-       "An experiment in scalable routing as an encrypted IPv6 overlay network";
-     homepage = "https://yggdrasil-network.github.io/";
-     license = licenses.lgpl3;
+diff --git a/pkgs/tools/text/platinum-searcher/default.nix b/pkgs/tools/text/platinum-searcher/default.nix
+index 53aa9ac7b76d..b53c5646e70f 100644
+--- a/pkgs/tools/text/platinum-searcher/default.nix
++++ b/pkgs/tools/text/platinum-searcher/default.nix
+@@ -19,7 +19,6 @@ buildGoPackage rec {
+   meta = with stdenv.lib; {
+     homepage = "https://github.com/monochromegane/the_platinum_searcher";
+     description = "A code search tool similar to ack and the_silver_searcher(ag).";
 -    platforms = platforms.all;
-     maintainers = with maintainers; [ ehmry gazally lassulus ];
-   };
- }
-diff --git a/pkgs/tools/security/bettercap/default.nix b/pkgs/tools/security/bettercap/default.nix
-index 6494002a4733..a8ca38e1f1dc 100644
---- a/pkgs/tools/security/bettercap/default.nix
-+++ b/pkgs/tools/security/bettercap/default.nix
-@@ -34,6 +34,5 @@ buildGoModule rec {
-     homepage = "https://www.bettercap.org/";
-     license = with licenses; gpl3;
-     maintainers = with maintainers; [ y0no ];
--    platforms = platforms.all;
-   };
- }
-diff --git a/pkgs/tools/security/browserpass/default.nix b/pkgs/tools/security/browserpass/default.nix
-index 2e3291bd014f..9aec14e0a418 100644
---- a/pkgs/tools/security/browserpass/default.nix
-+++ b/pkgs/tools/security/browserpass/default.nix
-@@ -50,7 +50,6 @@ buildGoModule rec {
-     description = "Browserpass native client app";
-     homepage = "https://github.com/browserpass/browserpass-native";
-     license = licenses.isc;
--    platforms = platforms.all;
-     maintainers = with maintainers; [ rvolosatovs infinisil ];
-   };
- }
-diff --git a/pkgs/tools/system/jump/default.nix b/pkgs/tools/system/jump/default.nix
-index 30fbac1387fa..9966ace14f4f 100644
---- a/pkgs/tools/system/jump/default.nix
-+++ b/pkgs/tools/system/jump/default.nix
-@@ -36,7 +36,6 @@ buildGoModule rec {
-     '';
-     homepage = "https://github.com/gsamokovarov/jump";
      license = licenses.mit;
--    platforms = platforms.all;
-     maintainers = with maintainers; [ sondr3 ];
    };
  }
+diff --git a/pkgs/tools/text/sift/default.nix b/pkgs/tools/text/sift/default.nix
+index 830810a84c43..5a36de5f7202 100644
+--- a/pkgs/tools/text/sift/default.nix
++++ b/pkgs/tools/text/sift/default.nix
+@@ -21,6 +21,5 @@ buildGoPackage rec {
+     homepage = "https://sift-tool.org";
+     maintainers = [ maintainers.carlsverre ];
+     license = licenses.gpl3;
+-    platforms = platforms.all;
+   };
+ }
+diff --git a/pkgs/tools/virtualization/marathonctl/default.nix b/pkgs/tools/virtualization/marathonctl/default.nix
+index c557361f122f..20b461fa3465 100644
+--- a/pkgs/tools/virtualization/marathonctl/default.nix
++++ b/pkgs/tools/virtualization/marathonctl/default.nix
+@@ -18,7 +18,6 @@ buildGoPackage {
+   meta = with stdenv.lib; {
+     homepage = "https://github.com/shoenig/marathonctl";
+     description = "CLI tool for Marathon";
+-    platforms = platforms.all;
+     license = licenses.mit;
+     maintainers = with maintainers; [ manveru ];
+   };
