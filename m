@@ -1,15 +1,29 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-generic-builder: Use args ? attr for passthru (closes #94246)
-Date: Sat, 15 Aug 2020 19:05:15 +0000
-Message-ID: <94251.c674436420@nixpkgs.nixlore.dev>
-In-Reply-To: <94251@nixpkgs.nixlore.dev>
-References: <94251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyspread: Correct dependencies and make wrapper
+Date: Sat, 15 Aug 2020 21:26:41 +0000
+Message-ID: <94537.rc471035536@nixpkgs.nixlore.dev>
+In-Reply-To: <94537.patch.f64d98c7d63d@nixpkgs.nixlore.dev>
+References: <94537@nixpkgs.nixlore.dev> <94537.patch.f64d98c7d63d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94251#issuecomment-674436420
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94537#discussion_r471035536
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the feeling that nearly all this packages are opengl related. So this might well come down to one single weird package that uses some in-band coding …
+> diff --git a/pkgs/development/python-modules/pyspread/default.nix b/pkgs/development/python-modules/pyspread/default.nix
+> @@ -1,56 +1,67 @@
+> [...]
+> -, xlrd
+> -, xlwt
+> -, jedi
+> -, pyenchant
+> -, basemap
+> -, pygtk
+> +{ lib
+> +, pythonFull
+
+python should not be imported from `python-modules`
+```suggestion
+```
