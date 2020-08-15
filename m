@@ -1,40 +1,48 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.elementpath: 1.4.6 -> 2.0.0
-Date: Sat, 15 Aug 2020 20:05:03 +0000
-Message-ID: <95529.patch.fc2652312b94@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.xmlschema: 1.2.2 -> 1.2.3
+Date: Sat, 15 Aug 2020 20:05:04 +0000
+Message-ID: <95529.patch.9a3796121866@nixpkgs.nixlore.dev>
 In-Reply-To: <95529@nixpkgs.nixlore.dev>
 References: <95529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95529/commits/fc2652312b94d229552d93785ab8af4f8d0ffff9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95529/commits/9a3796121866df8e5f67cac2d7d64776ac2a1c59
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/elementpath/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/xmlschema/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/elementpath/default.nix b/pkgs/development/python-modules/elementpath/default.nix
-index fd4b99fd5f43..5a3a9b0110d4 100644
---- a/pkgs/development/python-modules/elementpath/default.nix
-+++ b/pkgs/development/python-modules/elementpath/default.nix
-@@ -1,7 +1,7 @@
- { lib, buildPythonPackage, fetchFromGitHub, isPy27 }:
+diff --git a/pkgs/development/python-modules/xmlschema/default.nix b/pkgs/development/python-modules/xmlschema/default.nix
+index 72b524d999e5..ac2a323aed52 100644
+--- a/pkgs/development/python-modules/xmlschema/default.nix
++++ b/pkgs/development/python-modules/xmlschema/default.nix
+@@ -5,14 +5,14 @@
+ }:
  
  buildPythonPackage rec {
--  version = "1.4.6";
-+  version = "2.0.0";
-   pname = "elementpath";
-   disabled = isPy27; # uses incompatible class syntax
+-  version = "1.2.2";
++  version = "1.2.3";
+   pname = "xmlschema";
  
-@@ -9,7 +9,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "sissaschool";
-     repo = "elementpath";
+     repo = "xmlschema";
      rev = "v${version}";
--    sha256 = "0prrqyiw9s9wf91s4f0vhqb9babs43aq24naa66qlirskdm87pav";
-+    sha256 = "16kfbiy87qjl07y3iin8jdjhz8j28wlwnkwxq9a0752ipjjg869p";
+-    sha256 = "04rlcm5777cv7aw9mf0z1xrj8cn2rljfzs9i2za6sdk6h1ngpj3q";
++    sha256 = "1lasi84d5v66xpd40fbj3lqwc5hfh3izxrr2wbfdbj4a3m996zc9";
    };
  
-   # avoid circular dependency with xmlschema which directly depends on this
+   propagatedBuildInputs = [ elementpath ];
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+ 
+   postPatch = ''
+     substituteInPlace setup.py \
+-      --replace "elementpath~=1.4.0" "elementpath~=1.4"
++      --replace "elementpath~=2.0.0" "elementpath~=2.0"
+   '';
+ 
+   # Ignore broken fixtures, and tests for files which don't exist.
