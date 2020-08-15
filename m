@@ -1,37 +1,99 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 52/75] cmake: 3.18.0 -> 3.18.1
-Date: Sat, 15 Aug 2020 07:18:40 +0000
-Message-ID: <95492.patch.4005fe7f5530@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_53/75]_openexr:_2.5.2_=E2=86=92_2.5.3?=
+Date: Sat, 15 Aug 2020 07:18:41 +0000
+Message-ID: <95492.patch.a1baa4f0bfa1@nixpkgs.nixlore.dev>
 In-Reply-To: <95492@nixpkgs.nixlore.dev>
 References: <95492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95492/commits/4005fe7f5530ebaadad2fe349a383fc6f5134592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95492/commits/a1baa4f0bfa10cfcb43265772ad2845d31af5134
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/cmake/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/AcademySoftwareFoundation/openexr/releases/tag/v2.5.3
 
-diff --git a/pkgs/development/tools/build-managers/cmake/default.nix b/pkgs/development/tools/build-managers/cmake/default.nix
-index 3ae9fe6f42c9..be9645453e35 100644
---- a/pkgs/development/tools/build-managers/cmake/default.nix
-+++ b/pkgs/development/tools/build-managers/cmake/default.nix
-@@ -19,12 +19,12 @@ stdenv.mkDerivation rec {
-           + lib.optionalString useNcurses "-cursesUI"
-           + lib.optionalString withQt5 "-qt5UI"
-           + lib.optionalString useQt4 "-qt4UI";
--  version = "3.18.0";
-+  version = "3.18.1";
+* Includes the musl patch.
+* Also clean up a bit while at it:
+    * libtool not necessary since CMake port
+    * enableParallelBuilding is on by default with cmake
+---
+ .../development/libraries/ilmbase/default.nix |  3 +--
+ .../development/libraries/openexr/default.nix | 22 ++++---------------
+ 2 files changed, 5 insertions(+), 20 deletions(-)
+
+diff --git a/pkgs/development/libraries/ilmbase/default.nix b/pkgs/development/libraries/ilmbase/default.nix
+index 4053a865dac5..68bd677cf777 100644
+--- a/pkgs/development/libraries/ilmbase/default.nix
++++ b/pkgs/development/libraries/ilmbase/default.nix
+@@ -2,7 +2,6 @@
+ , lib
+ , buildPackages
+ , cmake
+-, libtool
+ , openexr
+ }:
  
-   src = fetchurl {
-     url = "${meta.homepage}files/v${lib.versions.majorMinor version}/cmake-${version}.tar.gz";
-     # compare with https://cmake.org/files/v${lib.versions.majorMinor version}/cmake-${version}-SHA-256.txt
--    sha256 = "0aby67jn3i0rqhj6cvpm0f7idw3dl7jayaqxa9hkk9w2jk5zzd43";
-+    sha256 = "0215srmc9l7ygwdpfms8yx0wbd96qgz2d58ykmdiarvysf5k7qy0";
+@@ -16,7 +15,7 @@ stdenv.mkDerivation rec {
+ 
+   outputs = [ "out" "dev" ];
+ 
+-  nativeBuildInputs = [ cmake libtool ];
++  nativeBuildInputs = [ cmake ];
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+ 
+   # fails 1 out of 1 tests with
+diff --git a/pkgs/development/libraries/openexr/default.nix b/pkgs/development/libraries/openexr/default.nix
+index 7b6779a80de9..b33b284f45cb 100644
+--- a/pkgs/development/libraries/openexr/default.nix
++++ b/pkgs/development/libraries/openexr/default.nix
+@@ -6,12 +6,11 @@
+ , ilmbase
+ , fetchpatch
+ , cmake
+-, libtool
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "openexr";
+-  version = "2.5.2";
++  version = "2.5.3";
+ 
+   outputs = [ "bin" "dev" "out" "doc" ];
+ 
+@@ -19,7 +18,7 @@ stdenv.mkDerivation rec {
+     owner = "AcademySoftwareFoundation";
+     repo = "openexr";
+     rev = "v${version}";
+-    sha256 = "dtVoXA3JdmNs1iqu7cZlAdxt/CAgL5lSbOwu0SheyO0=";
++    sha256 = "xyYdRrwAYdnRZmErIK0tZspguqtrXvixO5+6nMDoOh8=";
    };
  
    patches = [
+@@ -28,23 +27,10 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/AcademySoftwareFoundation/openexr/commit/6442fb71a86c09fb0a8118b6dbd93bcec4883a3c.patch";
+       sha256 = "bwD5WTKPT4DjOJDnPXIvT5hJJkH0b71Vo7qupWO9nPA=";
+     })
+-  ] ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.libc != "glibc") [
+-    # Fix ilmbase/openexr using glibc-only fpstate.
+-    # Found via https://git.alpinelinux.org/aports/tree/community/openexr/10-musl-_fpstate.patch?id=80d9611b7b8e406a554c6f511137e03ff26acbae,
+-    # TODO Remove when https://github.com/AcademySoftwareFoundation/openexr/pull/798 is merged and available.
+-    (fetchpatch {
+-      name = "ilmbase-musl-_fpstate.patch.patch";
+-      url = "https://raw.githubusercontent.com/void-linux/void-packages/80bbc168faa25448bd3399f4df331b836e74b85c/srcpkgs/ilmbase/patches/musl-_fpstate.patch";
+-      sha256 = "1bmyg4qfbz2p5iflrakbj8jzs85s1cf4cpfyclycnnqqi45j8m8d";
+-      # The patch's files are written as `IlmBase/...`, this turns it into
+-      # `a/IlmBase/...`, so that the `patch -p1` that `patches` does works.
+-      extraPrefix = ""; # Changing this requires changing the `sha256` (fixed-output)!
+-    })
+   ];
+-  nativeBuildInputs = [ cmake libtool ];
+-  propagatedBuildInputs = [ ilmbase zlib ];
+ 
+-  enableParallelBuilding = true;
++  nativeBuildInputs = [ cmake ];
++  propagatedBuildInputs = [ ilmbase zlib ];
+ 
+   meta = with stdenv.lib; {
+     description = "A high dynamic-range (HDR) image file format";
