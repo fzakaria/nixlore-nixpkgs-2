@@ -1,53 +1,47 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 58/75] python3Packages.numpy: add hypothesis to checkInputs
-Date: Sat, 15 Aug 2020 07:18:46 +0000
-Message-ID: <95492.patch.22089bf50a59@nixpkgs.nixlore.dev>
+Subject: [PATCH 59/75] libevdev: 1.9.0 -> 1.9.1
+Date: Sat, 15 Aug 2020 07:18:47 +0000
+Message-ID: <95492.patch.7c2918230f70@nixpkgs.nixlore.dev>
 In-Reply-To: <95492@nixpkgs.nixlore.dev>
 References: <95492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95492/commits/22089bf50a5923001fb104c97091d60b2606c768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95492/commits/7c2918230f709e0bcc93972cd50167fef22001f7
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-numpy has added hypothesis as a dependency for running property-based
-tests:
-
-https://github.com/numpy/numpy/pull/15189
-
-However, hypothesis is not an input of the derivations. And thus tests
-have been failing with:
-
-ERROR .. - ModuleNotFoundError: No module named 'hypothesis'
-
-https://hydra.nixos.org/build/124613306/nixlog/1
-
-This change adds hypothesis to checkInputs, so that tests are run
-again.
 ---
- pkgs/development/python-modules/numpy/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/libraries/libevdev/default.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
-index 4501eafe7bd5..98ba0b5c6883 100644
---- a/pkgs/development/python-modules/numpy/default.nix
-+++ b/pkgs/development/python-modules/numpy/default.nix
-@@ -3,6 +3,7 @@
- , python
- , buildPythonPackage
- , gfortran
-+, hypothesis
- , pytest
- , blas
- , lapack
-@@ -67,6 +68,8 @@ in buildPythonPackage rec {
+diff --git a/pkgs/development/libraries/libevdev/default.nix b/pkgs/development/libraries/libevdev/default.nix
+index c769006e0bff..fdd5e20640ad 100644
+--- a/pkgs/development/libraries/libevdev/default.nix
++++ b/pkgs/development/libraries/libevdev/default.nix
+@@ -2,22 +2,13 @@
  
-   doCheck = !isPyPy; # numpy 1.16+ hits a bug in pypy's ctypes, using either numpy or pypy HEAD fixes this (https://github.com/numpy/numpy/issues/13807)
+ stdenv.mkDerivation rec {
+   pname = "libevdev";
+-  version = "1.9.0";
++  version = "1.9.1";
  
-+  checkInputs = [ hypothesis ];
-+
-   checkPhase = ''
-     runHook preCheck
-     pushd dist
+   src = fetchurl {
+     url = "https://www.freedesktop.org/software/${pname}/${pname}-${version}.tar.xz";
+-    sha256 = "17pb5375njb1r05xmk0r57a2j986ihglh2n5nqcylbag4rj8mqg7";
++    sha256 = "1jvsphdrs1i54ccjcn6ll26jy42am7h28lbsvwa6pmxgqm43qq7m";
+   };
+ 
+-  patches = [
+-    # Fix libevdev-python tests on aarch64
+-    # https://gitlab.freedesktop.org/libevdev/libevdev/merge_requests/63
+-    (fetchpatch {
+-      url = "https://gitlab.freedesktop.org/libevdev/libevdev/commit/66113fe84f62bab3a672a336eb10b255d2aa5ce7.patch";
+-      sha256 = "gZKr/P+/OqU69IGslP8CQlcGuyzA/ulcm+nGwHdis58=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ python3 ];
+ 
+   meta = with stdenv.lib; {
