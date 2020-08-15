@@ -1,25 +1,17 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "fionera" <fionera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package Progress Quest
-Date: Sat, 15 Aug 2020 12:43:59 +0000
-Message-ID: <95501@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_fuzzel:_1.3.0_=E2=86=92_1.4.1;_fcft:_0.4.3_?= =?utf-8?q?=E2=86=92_2.2.6?=
+Date: Sat, 15 Aug 2020 12:44:54 +0000
+Message-ID: <95495.r467969769@nixpkgs.nixlore.dev>
+In-Reply-To: <95495@nixpkgs.nixlore.dev>
+References: <95495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95501
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95495#pullrequestreview-467969769
+X-GitHub-Login: fionera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Progress Quest is an antic and fantastical computer role-playing game
+Approved.
 
-**Metadata**
-
-* homepage URL: http://www.progressquest.com/
-* source URL: https://bitbucket.org/grumdrig/pq/src/pq6/
-* Binary Download: http://www.progressquest.com/dl.php#latest (EXE that can be run by Wine. that is what debian and Arch do)
-* license: mit
-* platforms: windows
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/95501
+Reviewed-by: fionera <fionera@users.noreply.github.com>
