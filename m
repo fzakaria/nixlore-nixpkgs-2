@@ -1,49 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: 20.09 Feature freeze items
-Date: Sat, 15 Aug 2020 02:46:52 +0000
-Message-ID: <95475@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] _3mux: 0.2.0 -> 0.3.0
+Date: Sat, 15 Aug 2020 02:47:17 +0000
+Message-ID: <95476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95475
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95476
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pinging all language, framework, and ecosystem owners to consolidate feature freeze items for the 20.09 release.
+###### Motivation for this change
 
-Please mention any items you see blocking the 20.09 release in your given domains
+###### Things done
 
-Items brought up will be discussed in a Feature freeze meeting at a later date.
-
-Nix/nix-cli ecosystem: @edolstra  @grahamc  @nbp @Profpatsch 
-Mobile: @samueldr 
-Nixos Modules / internals : @Infinisil @matthewbauer @Ericson2314 @orivej 
-Nixos tests: @tfc
-
-Emacs: @adisbladis
-Erlang: @gleber 
-Go: @kalbasit @Mic92 @zowoq
-Haskell: @peti @cdepillabout 
-Python: @FRidh 
-Perl: @volth 
-php: @NixOS/php
-Ruby: @alyssais 
-rust: @bhipple @Mic92 @andir @LnL7 
-
-Darwin: @NixOS/darwin-maintainers 
-
-bazel: @mboes
-blockchains @mmahut
-podman: @NixOS/podman
-Qt / KDE: @ttuegel
-Postgres: @thoughtpolice 
-
-Co-release-manager: @worldofpeace 
-
-in case I forgot anyone: @NixOS/nixpkgs-committers 
-
-If I did forget someone, please cc them. I would like to make sure that everyone was able to voice their concerns and issues.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/95475
+GitHub: https://github.com/NixOS/nixpkgs/pull/95476
+base-commit: d8e0ade97ad89cd7ea4452e41b4abcaf7e04a8b7
