@@ -1,40 +1,85 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/75] libbytesize: 2.3 -> 2.4
-Date: Sat, 15 Aug 2020 07:17:55 +0000
-Message-ID: <95492.patch.ff564f38cbdb@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/75] systemd: build with cryptsetup and cryptsetup-generators
+Date: Sat, 15 Aug 2020 07:17:56 +0000
+Message-ID: <95492.patch.72c8ed038946@nixpkgs.nixlore.dev>
 In-Reply-To: <95492@nixpkgs.nixlore.dev>
 References: <95492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95492/commits/ff564f38cbdbe82812f4ed9c957e0940987f8cdb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95492/commits/72c8ed038946850d345db13f30e259a368d7c3c5
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libbytesize/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+There's a circular dependency to systemd via cryptsetup and lvm2
+(systemd -> cryptsetup -> lvm2 -> udev=systemd).
 
-diff --git a/pkgs/development/libraries/libbytesize/default.nix b/pkgs/development/libraries/libbytesize/default.nix
-index ec14b2a6091e..c93a59d462fe 100644
---- a/pkgs/development/libraries/libbytesize/default.nix
-+++ b/pkgs/development/libraries/libbytesize/default.nix
-@@ -4,7 +4,7 @@
- }:
+However, cryptsetup only really needs the devmapper component shipped
+with lvm2. So build `pkgs.cryptsetup` with a lvm2 that doesn't come with
+udev.
+---
+ nixos/modules/system/boot/systemd.nix      | 2 +-
+ pkgs/os-specific/linux/systemd/default.nix | 4 +++-
+ pkgs/top-level/all-packages.nix            | 6 +++++-
+ 3 files changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index 86bd81d781a8..b0828a923de6 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -25,7 +25,7 @@ let
+       "nss-lookup.target"
+       "nss-user-lookup.target"
+       "time-sync.target"
+-      #"cryptsetup.target"
++      "cryptsetup.target"
+       "sigpwr.target"
+       "timers.target"
+       "paths.target"
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index a76156a985ce..440c7de204ee 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -9,6 +9,7 @@
+ , patchelf
+ , substituteAll
+ , getent
++, cryptsetup, lvm2
+ , buildPackages
+ , perl
+ , withSelinux ? false, libselinux
+@@ -30,6 +31,7 @@ let gnupg-minimal = gnupg.override {
+   zlib = null;
+   bzip2 = null;
+ };
++
+ in stdenv.mkDerivation {
+   version = "245.6";
+   pname = "systemd";
+@@ -89,7 +91,7 @@ in stdenv.mkDerivation {
+     ];
+   buildInputs =
+     [ linuxHeaders libcap curl.dev kmod xz pam acl
+-      /* cryptsetup */ libuuid glib libgcrypt libgpgerror libidn2
++      cryptsetup libuuid glib libgcrypt libgpgerror libidn2
+       pcre2 ] ++
+       stdenv.lib.optional withKexectools kexectools ++
+       stdenv.lib.optional withLibseccomp libseccomp ++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d835916f0edc..3ec347782129 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16931,7 +16931,11 @@ in
  
- let
--  version = "2.3";
-+  version = "2.4";
- in stdenv.mkDerivation rec {
-   pname = "libbytesize";
-   inherit version;
-@@ -13,7 +13,7 @@ in stdenv.mkDerivation rec {
-     owner = "storaged-project";
-     repo = "libbytesize";
-     rev = version;
--    sha256 = "1nrlmn63k0ix1yzn8v4lni5n5b4c0b6w9f33p1ig113ymmdvcc0h";
-+    sha256 = "1kq0hnw2yxjdmcrwvgp0x4j1arkka23k8vp2l6nqcw9lc15x18fp";
-   };
+   criu = callPackage ../os-specific/linux/criu { };
  
-   outputs = [ "out" "dev" "devdoc" ];
+-  cryptsetup = callPackage ../os-specific/linux/cryptsetup { };
++  cryptsetup = callPackage ../os-specific/linux/cryptsetup {
++    # cryptsetup only really needs the devmapper component of cryptsetup
++    # but itself is used as a library in systemd (=udev)
++    lvm2 = lvm2.override { udev = null; };
++  };
+ 
+   cramfsswap = callPackage ../os-specific/linux/cramfsswap { };
+ 
