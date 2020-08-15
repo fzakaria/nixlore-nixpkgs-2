@@ -1,36 +1,35 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.docker: 4.2.0 -> 4.3.0
-Date: Sat, 15 Aug 2020 18:28:19 +0000
-Message-ID: <95516.patch.6099fcffab82@nixpkgs.nixlore.dev>
-In-Reply-To: <95516@nixpkgs.nixlore.dev>
-References: <95516@nixpkgs.nixlore.dev>
+Subject: haskellPackages.hocker marked as broken
+Date: Sat, 15 Aug 2020 18:30:29 +0000
+Message-ID: <95517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95516/commits/6099fcffab822fd10d93f6b65bff5006b8f8d14c
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95517
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/docker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+```
+error: Package ‘hocker-1.0.5’ in /path/to/nixpkgs/pkgs/development/haskell-modules/hackage-packages.nix:127808 is marked as broken, refusing to evaluate.
 
-diff --git a/pkgs/development/python-modules/docker/default.nix b/pkgs/development/python-modules/docker/default.nix
-index fd43e8cf77c4..ca1f4c8e2d66 100644
---- a/pkgs/development/python-modules/docker/default.nix
-+++ b/pkgs/development/python-modules/docker/default.nix
-@@ -11,11 +11,11 @@
- 
- buildPythonPackage rec {
-   pname = "docker";
--  version = "4.2.2";
-+  version = "4.3.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0m4vgk2831yfdjy8vqyvvfnmwv270a44z358frdzb672wzfbmvi6";
-+    sha256 = "14xgsvvjj5g0d3cp0zdfigpgcqjc4zd455izc4qam1dg5j7jc6j3";
-   };
- 
-   nativeBuildInputs = lib.optional isPy27 mock;
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+(use '--show-trace' to show detailed location information)
+```
+
+This currently breaks the `fetchdocker` tooling, which breaks the `nixosTests.hocker-fetchdocker`, which is a problem for https://github.com/NixOS/nixpkgs/issues/72828
+
+We should either try to fix hocker, or migrate fetchdocker to something like skopeo if possible.
+
+cc @maralorn
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/95517
