@@ -1,27 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] screenkey: 0.9 -> 1.2
+Subject: [PATCH 29/75] Merge pull request #95172 from r-ryantm/auto-update/radsecproxy
 Date: Sat, 15 Aug 2020 07:18:17 +0000
-Message-ID: <95437.rc470948704@nixpkgs.nixlore.dev>
-In-Reply-To: <95437.rc470892283@nixpkgs.nixlore.dev>
-References: <95437@nixpkgs.nixlore.dev> <95437.rc470892283@nixpkgs.nixlore.dev>
+Message-ID: <95492.patch.04ee34c52e33@nixpkgs.nixlore.dev>
+In-Reply-To: <95492@nixpkgs.nixlore.dev>
+References: <95492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95437#discussion_r470948704
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95492/commits/04ee34c52e338a87fb66e339d64cb6a15111194f
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/screenkey/default.nix b/pkgs/applications/video/screenkey/default.nix
-> @@ -1,50 +1,60 @@
-> [...]
-> +    gobject-introspection
-> +    gtk3
->    ];
->  
-> -  propagatedBuildInputs = [
-> -    pygtk
-> +  propagatedBuildInputs = with python3.pkgs; [
-> +    distutils_extra
-
-I guess no. It should be in `nativeBuildInputs`, as it used to be in the past, although it's a Python dep.
+[nixlore: commit 04ee34c52e338a87fb66e339d64cb6a15111194f is a merge and has no patch of its own.]
