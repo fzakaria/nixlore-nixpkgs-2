@@ -1,32 +1,44 @@
 From: "Aaron Janse" <aaron@ajanse.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/22] add documentation
-Date: Sat, 15 Aug 2020 23:28:02 +0000
-Message-ID: <95542.patch.2bccf2e554d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/22] NEEDS REVIEW: enable sysroot differently
+Date: Sat, 15 Aug 2020 23:28:03 +0000
+Message-ID: <95542.patch.d884b2d877cf@nixpkgs.nixlore.dev>
 In-Reply-To: <95542@nixpkgs.nixlore.dev>
 References: <95542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95542/commits/2bccf2e554d8fdb630f44181cf1ef787df6fb6b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95542/commits/d884b2d877cfda8247a6ee49f5c26ba3133c3889
 X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/languages-frameworks/rust.section.md | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/build-support/rust/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
-index 0f3cc5d8efbf..784a46030981 100644
---- a/doc/languages-frameworks/rust.section.md
-+++ b/doc/languages-frameworks/rust.section.md
-@@ -123,6 +123,9 @@ build the Rust tools and standard library crates separately so there is no
- reason not to take the `stdenv.hostPlatform.rustc`-modifying approach, and the
- ad-hoc escape hatch to `buildRustPackage` can be removed.
+diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
+index ae390816d0aa..8e47a2b0bf25 100644
+--- a/pkgs/build-support/rust/default.nix
++++ b/pkgs/build-support/rust/default.nix
+@@ -109,7 +109,9 @@ in
+ # See https://os.phil-opp.com/testing/ for more information.
+ assert useSysroot -> !(args.doCheck or true);
  
-+Note that currently custom targets aren't compiled with `std`, so `cargo test`
-+will fail. This can be ignored by adding `doCheck = false;` to your derivation.
-+
- ### Running package tests
+-stdenv.mkDerivation ((removeAttrs args ["depsExtraArgs"]) // {
++stdenv.mkDerivation ((removeAttrs args ["depsExtraArgs"]) // stdenv.lib.optionalAttrs useSysroot {
++  RUSTFLAGS = "--sysroot ${sysroot} " + (args.RUSTFLAGS or "");
++} // {
+   inherit cargoDeps;
  
- When using `buildRustPackage`, the `checkPhase` is enabled by default and runs
+   patchRegistryDeps = ./patch-registry-deps;
+@@ -207,9 +209,7 @@ stdenv.mkDerivation ((removeAttrs args ["depsExtraArgs"]) // {
+       "CXX_${rust.toRustTarget stdenv.buildPlatform}"="${cxxForBuild}" \
+       "CC_${rust.toRustTarget stdenv.hostPlatform}"="${ccForHost}" \
+       "CXX_${rust.toRustTarget stdenv.hostPlatform}"="${cxxForHost}" \
+-      ${stdenv.lib.optionalString useSysroot
+-         "RUSTFLAGS=\"--sysroot ${sysroot} $RUSTFLAGS\" "
+-      }cargo build -j $NIX_BUILD_CORES \
++      cargo build -j $NIX_BUILD_CORES \
+         ${stdenv.lib.optionalString (buildType == "release") "--release"} \
+         --target ${target} \
+         --frozen ${concatStringsSep " " cargoBuildFlags}
