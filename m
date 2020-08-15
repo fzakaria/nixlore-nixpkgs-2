@@ -1,26 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "kcalvinalvin" <kcalvinalvin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monero-gui: 0.16.0.2 -> 0.16.0.3
-Date: Sat, 15 Aug 2020 07:55:20 +0000
-Message-ID: <95483.r467955921@nixpkgs.nixlore.dev>
-In-Reply-To: <95483@nixpkgs.nixlore.dev>
-References: <95483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add btcpayserver
+Date: Sat, 15 Aug 2020 07:55:23 +0000
+Message-ID: <95104.rc470951583@nixpkgs.nixlore.dev>
+In-Reply-To: <95104.rc469818275@nixpkgs.nixlore.dev>
+References: <95104@nixpkgs.nixlore.dev> <95104.rc469818275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95483#pullrequestreview-467955921
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95104#discussion_r470951583
+X-GitHub-Login: kcalvinalvin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/blockchains/btcpayserver/default.nix b/pkgs/applications/blockchains/btcpayserver/default.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +      cp -r ./* $out
+> +      ln -s $out/bin/run.sh $out/bin/btcpayserver
+> +  '';
+> +
+> +  dontStrip = true;
+> +
+> +  meta = with lib; {
+> +    description = "BTCPay Server is a self-hosted, open-source cryptocurrency payment processor. It's secure, private, censorship-resistant and free";
 
-diff LGTM
-gui launches fine
-
-```
-https://github.com/NixOS/nixpkgs/pull/95483
-1 package built:
-monero-gui
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Pushed a fix
