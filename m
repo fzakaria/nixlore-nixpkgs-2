@@ -1,39 +1,42 @@
 From: "hannesweisbach" <hannesweisbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tk: fix installation on macOS
-Date: Sat, 15 Aug 2020 15:48:46 +0000
-Message-ID: <95510@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tk: fix build on darwin
+Date: Sat, 15 Aug 2020 15:48:47 +0000
+Message-ID: <95510.patch.371e2622c055@nixpkgs.nixlore.dev>
+In-Reply-To: <95510@nixpkgs.nixlore.dev>
+References: <95510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95510/commits/371e2622c055878c24c40379c95f0f3c10f14086
 X-GitHub-Login: hannesweisbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Installing libtk on macOS 10.15.5 resulted in a following warning:
-```warning: skipping dangling symlink '/nix/store/3whl4256v6qf15dsm1d5mf0lzhfh6w06-user-environment/lib/libtk.so'```
-which was caused by the following code in generic.nix of the tk derviation:
-```      ln -s $out/lib/libtk${super.tcl.release}.so $out/lib/libtk.so```
-Shared libraries on macOS are suffixed `.dylib' not 'so' so libtk${version}.so does not actually exist. Consequently a symlink from libtk.dylib is never created and linking against tk fails.
 
-I fixed it with an overlay first, but I guess it is time to upstream this fix.
+    warning: skipping dangling symlink '/nix/store/3whl4256v6qf15dsm1d5mf0lzhfh6w06-user-environment/lib/libtk.so'
 
-###### Things done
+which was caused by the following code in generic.nix of the tk derivation:
 
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+    ln -s $out/lib/libtk${super.tcl.release}.so $out/lib/libtk.so
 
+Shared libraries on macOS are suffixed `.dylib' not 'so' so
+libtk${version}.so does not actually exist. Consequently a symlink from
+libtk.dylib is never created and linking against tk fails.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95510
-base-commit: 09b6b045693372a5b89d0434344ad4dd632e742a
+ pkgs/development/libraries/tk/generic.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/tk/generic.nix b/pkgs/development/libraries/tk/generic.nix
+index 745be0be922f..1cbf4026cb88 100644
+--- a/pkgs/development/libraries/tk/generic.nix
++++ b/pkgs/development/libraries/tk/generic.nix
+@@ -19,7 +19,7 @@ stdenv.mkDerivation {
+   postInstall = ''
+     ln -s $out/bin/wish* $out/bin/wish
+     cp ../{unix,generic}/*.h $out/include
+-    ln -s $out/lib/libtk${tcl.release}.so $out/lib/libtk.so
++    ln -s $out/lib/libtk${tcl.release}${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/libtk${stdenv.hostPlatform.extensions.sharedLibrary}
+   ''
+   + stdenv.lib.optionalString (stdenv.isDarwin) ''
+     cp ../macosx/*.h $out/include
