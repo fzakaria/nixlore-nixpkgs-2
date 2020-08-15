@@ -1,47 +1,38 @@
-From: "Anders Kaseorg" <andersk@mit.edu>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/75] meson: Add upstream patch to stop failing on skipped tests
-Date: Sat, 15 Aug 2020 07:18:31 +0000
-Message-ID: <95492.patch.dbac38cf0ed1@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/75] gnome3.gnome-desktop: 3.36.4 -> 3.36.5
+Date: Sat, 15 Aug 2020 07:18:32 +0000
+Message-ID: <95492.patch.913ec2f78bc0@nixpkgs.nixlore.dev>
 In-Reply-To: <95492@nixpkgs.nixlore.dev>
 References: <95492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95492/commits/dbac38cf0ed1666d433e13a77f7933a439c22bed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95492/commits/913ec2f78bc08a0272a34af3e9d93ccf93551e2d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mesonbuild/meson/pull/7525
-
-Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
- pkgs/development/tools/build-managers/meson/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/desktops/gnome-3/core/gnome-desktop/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
-index c32635d80e1e..a1c94fa1fce4 100644
---- a/pkgs/development/tools/build-managers/meson/default.nix
-+++ b/pkgs/development/tools/build-managers/meson/default.nix
-@@ -4,6 +4,7 @@
- , writeTextDir
- , substituteAll
- , pkgsHostHost
-+, fetchpatch
- }:
+diff --git a/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix b/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix
+index 2e89e6b9c27a..e558eb66d40f 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix
+@@ -4,13 +4,13 @@
  
- python3.pkgs.buildPythonApplication rec {
-@@ -16,6 +17,13 @@ python3.pkgs.buildPythonApplication rec {
+ stdenv.mkDerivation rec {
+   pname = "gnome-desktop";
+-  version = "3.36.4";
++  version = "3.36.5";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gnome-desktop/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1ilv49qkppbbag5728iswg1jhhqx9hbj7j8k8wccnbyaq54bsyq0";
++    sha256 = "0lxpgb199hn37vq822qg9g43pwixbki3x5lkazqa77qhjhlj98gf";
    };
  
-   patches = [
-+    # Meson 0.55.0 incorrectly considers skipped tests as failures,
-+    # which makes some packages like gjs fail to build.
-+    (fetchpatch {
-+      url = "https://github.com/mesonbuild/meson/commit/7db49db67d4aa7582cf46feb7157235e66aa95b1.diff";
-+      sha256 = "1chq52sgk24afdlswssr8n8p6fa2wz8rjlxvkjhpqg1kg3qnqc9p";
-+    })
-+
-     # Upstream insists on not allowing bindir and other dir options
-     # outside of prefix for some reason:
-     # https://github.com/mesonbuild/meson/issues/2561
+   nativeBuildInputs = [
