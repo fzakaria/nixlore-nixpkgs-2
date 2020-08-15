@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.jpylyzer: 1.18.0 -> 2.0.0
-Date: Sat, 15 Aug 2020 06:43:49 +0000
-Message-ID: <94098.c674358308@nixpkgs.nixlore.dev>
-In-Reply-To: <94098@nixpkgs.nixlore.dev>
-References: <94098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mailnag: enable to configure plugins
+Date: Sat, 15 Aug 2020 08:23:30 +0000
+Message-ID: <94202.c674367859@nixpkgs.nixlore.dev>
+In-Reply-To: <94202@nixpkgs.nixlore.dev>
+References: <94202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94098#issuecomment-674358308
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94202#issuecomment-674367859
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build openjpeg
+@jonringer I haven't to implement exactly the `mailnag.withPlugins(ps: with ps; [ goa ] )`, but now it's closer, and there's even an example in `all-packages.nix`.
