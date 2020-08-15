@@ -1,65 +1,67 @@
 From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] rocclr: 3.5.0 -> 3.7.0
-Date: Sat, 15 Aug 2020 06:08:17 +0000
-Message-ID: <95489.patch.e0ef874e676d@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] rocm-opencl-runtime: 3.5.0 -> 3.7.0
+Date: Sat, 15 Aug 2020 06:08:18 +0000
+Message-ID: <95489.patch.29775a417520@nixpkgs.nixlore.dev>
 In-Reply-To: <95489@nixpkgs.nixlore.dev>
 References: <95489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95489/commits/e0ef874e676da1dfb2107a450ed46248baa4dfad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95489/commits/29775a4175205f055f5f4a003d7489f4bf764758
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/rocclr/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ .../libraries/rocm-opencl-runtime/default.nix | 19 ++++++++-----------
+ 1 file changed, 8 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/libraries/rocclr/default.nix b/pkgs/development/libraries/rocclr/default.nix
-index 6b561b3c9dd5..4e0836946c16 100644
---- a/pkgs/development/libraries/rocclr/default.nix
-+++ b/pkgs/development/libraries/rocclr/default.nix
-@@ -10,24 +10,25 @@
- , libelf
- , libglvnd
+diff --git a/pkgs/development/libraries/rocm-opencl-runtime/default.nix b/pkgs/development/libraries/rocm-opencl-runtime/default.nix
+index 0c7ce260217b..dba1533d81ea 100644
+--- a/pkgs/development/libraries/rocm-opencl-runtime/default.nix
++++ b/pkgs/development/libraries/rocm-opencl-runtime/default.nix
+@@ -5,7 +5,8 @@
+ , rocm-cmake
+ , clang
+ , clang-unwrapped
+-, libGLU
++, glew
++, libglvnd
  , libX11
-+, numactl
+ , lld
+ , llvm
+@@ -18,20 +19,15 @@
+ , rocm-thunk
  }:
  
- stdenv.mkDerivation rec {
-   pname = "rocclr";
+-let
 -  version = "3.5.0";
+-  tag = "roc-${version}";
+-in stdenv.mkDerivation rec {
+-  inherit version;
+-
++stdenv.mkDerivation rec {
+   pname = "rocm-opencl-runtime";
 +  version = "3.7.0";
  
    src = fetchFromGitHub {
-     owner = "ROCm-Developer-Tools";
-     repo = "ROCclr";
--    rev = "roc-${version}";
--    sha256 = "0j70lxpwrdrb1v4lbcyzk7kilw62ip4py9fj149d8k3x5x6wkji1";
+     owner = "RadeonOpenCompute";
+     repo = "ROCm-OpenCL-Runtime";
+-    rev = tag;
+-    sha256 = "1wrr6mmn4gf6i0vxp4yqk0ny2wglvj1jfj50il8czjwy0cwmhykk";
+-    name = "ROCm-OpenCL-Runtime-${tag}-src";
 +    rev = "rocm-${version}";
-+    sha256 = "0sx4irbmjgs5bm8dc8jc9fl1jmfdnrp3ar14hdhrsmbani7gqah3";
++    sha256 = "15rz11a8qwvxmd0kkaikj04q1glfg9sgqqblcqp3iahr3by8z0wd";
    };
  
    nativeBuildInputs = [ cmake rocm-cmake ];
- 
-   buildInputs = [ clang rocm-comgr rocm-runtime rocm-thunk ];
- 
--  propagatedBuildInputs = [ libelf libglvnd libX11 ];
-+  propagatedBuildInputs = [ libelf libglvnd libX11 numactl ];
- 
-   prePatch = ''
-     substituteInPlace CMakeLists.txt \
-@@ -45,10 +46,9 @@ stdenv.mkDerivation rec {
-   ];
- 
-   preFixup = ''
--    mv $out/include/include/* $out/include
--    ln -s $out/include/compiler/lib/include/* $out/include/include
-     ln -s $out/include/compiler/lib/include/* $out/include
--    sed "s|^\([[:space:]]*IMPORTED_LOCATION_RELEASE \).*|\1 \"$out/lib/libamdrocclr_static.a\"|" -i $out/lib/cmake/amdrocclr_staticTargets.cmake
-+    substituteInPlace $out/lib/cmake/rocclr/ROCclrConfig.cmake \
-+      --replace "/build/source/build" "$out"
-   '';
- 
-   meta = with stdenv.lib; {
+@@ -39,7 +35,8 @@ in stdenv.mkDerivation rec {
+   buildInputs = [
+     clang
+     clang-unwrapped
+-    libGLU
++    glew
++    libglvnd
+     libX11
+     lld
+     llvm
