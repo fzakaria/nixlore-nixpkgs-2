@@ -1,15 +1,21 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "tfmoraes" <tfmoraes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-usage: 3.33.2 -> 3.32.0
-Date: Sat, 15 Aug 2020 02:30:02 +0000
-Message-ID: <95396.c674335887@nixpkgs.nixlore.dev>
-In-Reply-To: <95396@nixpkgs.nixlore.dev>
-References: <95396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vtk_9: init at 9.0.1
+Date: Sat, 15 Aug 2020 02:37:06 +0000
+Message-ID: <95450.rc470927409@nixpkgs.nixlore.dev>
+In-Reply-To: <95450.rc470911336@nixpkgs.nixlore.dev>
+References: <95450@nixpkgs.nixlore.dev> <95450.rc470911336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95396#issuecomment-674335887
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95450#discussion_r470927409
+X-GitHub-Login: tfmoraes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, but we might not want to update to 3.37 though.
+> diff --git a/pkgs/development/libraries/vtk/9.x.nix b/pkgs/development/libraries/vtk/9.x.nix
+> @@ -0,0 +1,75 @@
+> +{ stdenv, fetchurl, cmake, libGLU, libGL, libX11, xorgproto, libXt, libtiff
+> +, fetchpatch
+> +, qtLib ? null
+
+I think it's fixed now
