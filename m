@@ -1,91 +1,103 @@
 From: "Marc Weber" <marco-oweber@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Add old mysql-5.6 version so that slicer binary distribution can be started
-Date: Sat, 15 Aug 2020 17:29:46 +0000
-Message-ID: <95514.patch.b39659fa5802@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] 3dslicer binary
+Date: Sat, 15 Aug 2020 17:29:47 +0000
+Message-ID: <95514.patch.283235014fa6@nixpkgs.nixlore.dev>
 In-Reply-To: <95514@nixpkgs.nixlore.dev>
 References: <95514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95514/commits/b39659fa5802b173e48e3937bbd364215d6d4f53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95514/commits/283235014fa6075016f3e2ef12dd1a72f3598321
 X-GitHub-Login: MarcWeber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+using binary version because compiling from source is much more
+effort to maintain because the build scripts  use git and download files
+themselves etc.
 ---
- pkgs/servers/sql/mysql/5.6.x.nix | 50 ++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix  |  4 +++
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/servers/sql/mysql/5.6.x.nix
+ .../misc/3dslicer-binary/default.nix          | 61 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 63 insertions(+)
+ create mode 100644 pkgs/applications/misc/3dslicer-binary/default.nix
 
-diff --git a/pkgs/servers/sql/mysql/5.6.x.nix b/pkgs/servers/sql/mysql/5.6.x.nix
+diff --git a/pkgs/applications/misc/3dslicer-binary/default.nix b/pkgs/applications/misc/3dslicer-binary/default.nix
 new file mode 100644
-index 000000000000..22679a50cc4f
+index 000000000000..3cd8412e24ac
 --- /dev/null
-+++ b/pkgs/servers/sql/mysql/5.6.x.nix
-@@ -0,0 +1,50 @@
-+{ stdenv, fetchurl, cmake, bison, ncurses, openssl, readline, zlib, perl }:
++++ b/pkgs/applications/misc/3dslicer-binary/default.nix
+@@ -0,0 +1,61 @@
++{stdenv, pkgs}:
++/*
++The source distribution uses cmake and seems to depend on some downloads and
++git repositories thus might be quite some work to package and update.
++Thus using binaries for now.
++*/
 +
-+# mysql 5.6 is pretty old 3d slicer binary depends on it.
-+# Maybe renaming .so libraries would do it as well.
-+# I haven't checked binary compatibility
-+# Note: zlib is not required; MySQL can use an internal zlib.
++stdenv.mkDerivation rec {
 +
-+let x = stdenv.mkDerivation rec {
-+  name = "mysql-${version}";
-+  version = "5.6.48";
++  name = "slicer-binary-4.10.2";
 +
-+  src = fetchurl {
-+    url = https://cdn.mysql.com//Downloads/MySQL-5.6/mysql-5.6.48.tar.gz;
-+    sha256 = "1hima34vnq92pdrhrm9acranplq0vjvahf3wg3siyk7ps6n27942";
++  src = pkgs.fetchurl {
++    name = "Slicer-4.10.2-linux-amd64.tar.gz";
++    url = http://slicer.kitware.com/midas3/download?bitstream=1023242;
++    sha256 = "1x92120v055qjs6yapjjpcp9wp4ajd9qpgdzgqbnk1j2c8nl5c31";
 +  };
 +
-+  preConfigure = stdenv.lib.optional stdenv.isDarwin ''
-+    ln -s /bin/ps $TMPDIR/ps
-+    export PATH=$PATH:$TMPDIR
++  libPath = stdenv.lib.makeLibraryPath (
++    [
++      pkgs.stdenv.cc.cc
++      pkgs.pkgs.xorg.libX11
++      pkgs.zlib pkgs.libxml2 pkgs.cups pkgs.pango pkgs.atk pkgs.gtk2 pkgs.glib pkgs.gdk-pixbuf
++      pkgs.zlib pkgs.bzip2 pkgs.sqlite
++    ] 
++    ++ ( with pkgs.qt5; [qtbase qtsvg qtwebengine qtscript qtxmlpatterns])
++  );
++
++
++  buildInputs = 
++    [
++      pkgs.gcc-unwrapped
++      pkgs.autoPatchelfHook
++
++      pkgs.stdenv.cc.cc
++      pkgs.xorg.libX11
++      pkgs.zlib pkgs.libxml2 pkgs.cups pkgs.pango pkgs.atk pkgs.gtk2 pkgs.glib pkgs.gdk-pixbuf
++      pkgs.zlib pkgs.bzip2 pkgs.sqlite
++      pkgs.xorg.libXt
++      pkgs.libGLU
++
++      pkgs.mysql56
++      pkgs.postgresql.lib
++    ] 
++    ++ ( with pkgs.qt5; [qtbase qtsvg qtwebengine qtscript qtxmlpatterns]);
++
++  meta = with stdenv.lib; {
++    description = "";
++    license = licenses.bsd3; # like.
++    # https://github.com/Slicer/Slicer/blob/master/License.txt
++    # The 3D Slicer license below is a BSD style license, with extensions
++    # to cover contributions and other issues specific to 3D Slicer.
++    maintainers = [ ];
++    platforms = [ "x86_64-linux" ];
++  };
++
++  installPhase = ''
++    mkdir -p $out
++    mv * $out
++    echo interpreter is $(cat $NIX_CC/nix-support/dynamic-linker)
 +  '';
-+
-+  buildInputs = [ cmake bison ncurses openssl readline zlib perl ];
-+
-+  enableParallelBuilding = true;
-+
-+  cmakeFlags = "-DWITH_SSL=yes -DWITH_READLINE=yes -DWITH_EMBEDDED_SERVER=yes -DWITH_ZLIB=yes -DINSTALL_SCRIPTDIR=bin -DHAVE_IPV6=yes";
-+
-+  NIX_LDFLAGS = stdenv.lib.optionalString stdenv.isLinux "-lgcc_s";
-+
-+  prePatch = ''
-+    sed -i -e "s|/usr/bin/libtool|libtool|" cmake/libutils.cmake
-+  '';
-+  postInstall = ''
-+    sed -i -e "s|basedir=\"\"|basedir=\"$out\"|" $out/bin/mysql_install_db
-+    rm -rf $out/mysql-test $out/sql-bench
-+  '';
-+
-+  passthru.mysqlVersion = "5.6";
-+  passthru.mysqld_path = "bin";
-+
-+  passthru.mysql_initialize_datadir_cmd = {mysql, user, dataDir, ...}: ''
-+    ${mysql}/bin/mysql_install_db "--user=${user} --datadir=${dataDir} --basedir=${mysql} ";
-+  '';
-+
-+  meta = {
-+    homepage = http://www.mysql.com/;
-+    description = "The world's most popular open source database"; };
-+};
-+
-+in x // { lib = x; }
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index be744c37843c..2610816fb631 100644
+index 2610816fb631..a24b0f59b557 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -16468,6 +16468,10 @@ in
+@@ -19082,6 +19082,8 @@ in
+     patches = config."2bwm".patches or [];
+   };
  
-   influxdb = callPackage ../servers/nosql/influxdb { };
- 
-+  mysql56 = callPackage ../servers/sql/mysql/5.6.x.nix {
-+    stdenv = overrideCC stdenv gcc6;
-+  };
++  _3dslicerBinary = callPackage ../applications/misc/3dslicer-binary { };
 +
-   mysql57 = callPackage ../servers/sql/mysql/5.7.x.nix {
-     inherit (darwin) cctools developer_cmds;
-     inherit (darwin.apple_sdk.frameworks) CoreServices;
+   a2jmidid = callPackage ../applications/audio/a2jmidid { };
+ 
+   aacgain = callPackage ../applications/audio/aacgain { };
