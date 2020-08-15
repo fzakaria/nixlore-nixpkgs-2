@@ -1,58 +1,37 @@
-From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 51/75] zstd: fix shebangs when cross-compiling
-Date: Sat, 15 Aug 2020 07:18:39 +0000
-Message-ID: <95492.patch.6093f9eb6e2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 52/75] cmake: 3.18.0 -> 3.18.1
+Date: Sat, 15 Aug 2020 07:18:40 +0000
+Message-ID: <95492.patch.4005fe7f5530@nixpkgs.nixlore.dev>
 In-Reply-To: <95492@nixpkgs.nixlore.dev>
 References: <95492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95492/commits/6093f9eb6e2b81d1c50fd7d2597599a5fb568310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95492/commits/4005fe7f5530ebaadad2fe349a383fc6f5134592
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/compression/zstd/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ pkgs/development/tools/build-managers/cmake/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/compression/zstd/default.nix b/pkgs/tools/compression/zstd/default.nix
-index 9c9f91f9c19f..8ce434741a55 100644
---- a/pkgs/tools/compression/zstd/default.nix
-+++ b/pkgs/tools/compression/zstd/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, fetchpatch, cmake, gnugrep
-+{ stdenv, fetchFromGitHub, fetchpatch, cmake, bash, gnugrep
- , fixDarwinDylibNames
- , file
- , legacySupport ? false
-@@ -18,6 +18,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/tools/build-managers/cmake/default.nix b/pkgs/development/tools/build-managers/cmake/default.nix
+index 3ae9fe6f42c9..be9645453e35 100644
+--- a/pkgs/development/tools/build-managers/cmake/default.nix
++++ b/pkgs/development/tools/build-managers/cmake/default.nix
+@@ -19,12 +19,12 @@ stdenv.mkDerivation rec {
+           + lib.optionalString useNcurses "-cursesUI"
+           + lib.optionalString withQt5 "-qt5UI"
+           + lib.optionalString useQt4 "-qt4UI";
+-  version = "3.18.0";
++  version = "3.18.1";
  
-   nativeBuildInputs = [ cmake ]
-    ++ stdenv.lib.optional stdenv.isDarwin fixDarwinDylibNames;
-+  buildInputs = [ bash ];
+   src = fetchurl {
+     url = "${meta.homepage}files/v${lib.versions.majorMinor version}/cmake-${version}.tar.gz";
+     # compare with https://cmake.org/files/v${lib.versions.majorMinor version}/cmake-${version}-SHA-256.txt
+-    sha256 = "0aby67jn3i0rqhj6cvpm0f7idw3dl7jayaqxa9hkk9w2jk5zzd43";
++    sha256 = "0215srmc9l7ygwdpfms8yx0wbd96qgz2d58ykmdiarvysf5k7qy0";
+   };
  
    patches = [
-     ./playtests-darwin.patch
-@@ -29,11 +30,7 @@ stdenv.mkDerivation rec {
-     # work fine, and I'm not sure how to write the condition.
-     ++ stdenv.lib.optional stdenv.hostPlatform.isWindows ./mcfgthreads-no-pthread.patch;
- 
--  postPatch =
--  # Patch shebangs for playTests
--  ''
--    patchShebangs programs/zstdgrep
--  '' + stdenv.lib.optionalString (!static) ''
-+  postPatch = stdenv.lib.optionalString (!static) ''
-     substituteInPlace build/cmake/CMakeLists.txt \
-       --replace 'message(SEND_ERROR "You need to build static library to build tests")' ""
-     substituteInPlace build/cmake/tests/CMakeLists.txt \
-@@ -60,6 +57,8 @@ stdenv.mkDerivation rec {
-   doCheck = true;
-   checkPhase = ''
-     runHook preCheck
-+    # Patch shebangs for playTests
-+    patchShebangs ../programs/zstdgrep
-     ctest -R playTests # The only relatively fast test.
-     runHook postCheck
-   '';
