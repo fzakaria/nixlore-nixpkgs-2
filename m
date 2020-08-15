@@ -1,22 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "twhitehead" <twhitehead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyspread: Correct dependencies and make wrapper
-Date: Sat, 15 Aug 2020 21:35:40 +0000
-Message-ID: <94537.r468018581@nixpkgs.nixlore.dev>
-In-Reply-To: <94537@nixpkgs.nixlore.dev>
-References: <94537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-generic-builder: Use args ? attr for passthru (closes #94246)
+Date: Sat, 15 Aug 2020 21:49:02 +0000
+Message-ID: <94251.c674450487@nixpkgs.nixlore.dev>
+In-Reply-To: <94251@nixpkgs.nixlore.dev>
+References: <94251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94537#pullrequestreview-468018581
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94251#issuecomment-674450487
+X-GitHub-Login: twhitehead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If this is just meant to be just the application, and you don't need to export the package as a python package, then it should probably be moved out of `python-modules` and packaged as an application. Please see https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#building-packages-and-applications and https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#buildpythonapplication-function
-
-then you would just do something like:
-```
-mkDerivationWith buildPythonApplication rec {
- ... 
-}
-```
+It will now pass on empty strings where the prior one would eat them (i.e., if you passed `postBuild = ""`, the prior version would eat it, now it will honor it and pass on `postBuild = ""`). It may be that a base OpenGL package, for example, does this.
