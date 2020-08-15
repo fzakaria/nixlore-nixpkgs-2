@@ -1,23 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildGoModule: remove modSha256
-Date: Sat, 15 Aug 2020 07:57:30 +0000
-Message-ID: <93513.rc470951725@nixpkgs.nixlore.dev>
-In-Reply-To: <93513.patch.e567b21bfee3@nixpkgs.nixlore.dev>
-References: <93513@nixpkgs.nixlore.dev> <93513.patch.e567b21bfee3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ZFS: Request credentials only for selected pools
+Date: Sat, 15 Aug 2020 08:03:08 +0000
+Message-ID: <93395.rc470952142@nixpkgs.nixlore.dev>
+In-Reply-To: <93395.rc457898108@nixpkgs.nixlore.dev>
+References: <93395@nixpkgs.nixlore.dev> <93395.rc457898108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93513#discussion_r470951725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93395#discussion_r470952142
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
-> @@ -257,8 +255,5 @@ let
->    });
->  in if disabled then
->    throw "${package.name} not supported for go ${go.meta.branch}"
-> -else if modSha256 != null then
-> -  lib.warn "modSha256 is deprecated and will be removed in the next release (20.09), use vendorSha256 instead" (
+> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
+> @@ -517,9 +522,16 @@ in
+> [...]
+> -                ${optionalString cfgZfs.requestEncryptionCredentials ''
+> +                ${optionalString (if isBool cfgZfs.requestEncryptionCredentials
+> +                                  then cfgZfs.requestEncryptionCredentials
+> +                                  else cfgZfs.requestEncryptionCredentials != []) ''
+>                    ${packages.zfsUser}/sbin/zfs list -rHo name,keylocation ${pool} | while IFS=$'\t' read ds kl; do
+> -                    (case "$kl" in
+> +                    (${optionalString (!isBool cfgZfs.requestEncryptionCredentials) ''
+> +                         if ! echo '${concatStringsSep "\n" cfgZfs.requestEncryptionCredentials}' | grep -qFx "$ds"; then
 
-Can you convert this in a throw statement that provides instruction to use `vendorSha256` instead?
+@ElvishJerricco I don't think that would work. you still need to figure out at runtime if `systemd-ask-password` can be used.
