@@ -1,31 +1,31 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] flexget: 3.1.59 -> 3.1.67
-Date: Sat, 15 Aug 2020 02:59:03 +0000
-Message-ID: <95477@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python38Packages.construct: fix build on darwin
+Date: Sat, 15 Aug 2020 02:59:04 +0000
+Message-ID: <95477.patch.461bc85c31e9@nixpkgs.nixlore.dev>
+In-Reply-To: <95477@nixpkgs.nixlore.dev>
+References: <95477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95477/commits/461bc85c31e9c7a6ae2555fd93fb9d1b62c42a8c
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95477
-base-commit: f09bc01ba9ce0bc9f6a76b215fd521a8897117f5
+ pkgs/development/python-modules/construct/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/construct/default.nix b/pkgs/development/python-modules/construct/default.nix
+index 1f6853605661..cf9ab42f3259 100644
+--- a/pkgs/development/python-modules/construct/default.nix
++++ b/pkgs/development/python-modules/construct/default.nix
+@@ -18,6 +18,8 @@ buildPythonPackage rec {
+ 
+   checkInputs = [ pytestCheckHook pytest-benchmark numpy arrow ruamel_yaml ];
+ 
++  disabledTests = stdenv.lib.optionals stdenv.isDarwin [ "test_multiprocessing" ];
++
+   pytestFlagsArray = [ "--benchmark-disable" ];
+ 
+   meta = with stdenv.lib; {
