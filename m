@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "kcalvinalvin" <kcalvinalvin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telegraf: patch go.mod, remove runVend
-Date: Sat, 15 Aug 2020 07:53:39 +0000
-Message-ID: <95485.merged.1597478019@nixpkgs.nixlore.dev>
-In-Reply-To: <95485@nixpkgs.nixlore.dev>
-References: <95485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add btcpayserver
+Date: Sat, 15 Aug 2020 07:55:15 +0000
+Message-ID: <95104.rc470951568@nixpkgs.nixlore.dev>
+In-Reply-To: <95104.rc469796092@nixpkgs.nixlore.dev>
+References: <95104@nixpkgs.nixlore.dev> <95104.rc469796092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95485
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95104#discussion_r470951568
+X-GitHub-Login: kcalvinalvin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as edb8db8af22bc558bd7c7f2b20a70b06b20f8d4a.
+> diff --git a/pkgs/applications/blockchains/btcpayserver/default.nix b/pkgs/applications/blockchains/btcpayserver/default.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +
+> +    dotnet restore --source nixos BTCPayServer/BTCPayServer.csproj
+> +    dotnet build --no-restore -c Release BTCPayServer/BTCPayServer.csproj
+> +  '';
+> +
+> +  installPhase = ''
+> +      mkdir -p $out/bin/
+> +      echo -e '#!/usr/bin/env bash \n#launch BTCpayserver \nscriptdir=`dirname $(readlink $(which btcpayserver))` \ndotnet run --no-launch-profile --no-build -c Release -p "$scriptdir/../BTCPayServer/BTCPayServer.csproj" -- $@
+
+Pushed a fix
