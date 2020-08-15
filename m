@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add Chatty and feedbackd
-Date: Sat, 15 Aug 2020 17:35:22 +0000
-Message-ID: <94820.c674427413@nixpkgs.nixlore.dev>
-In-Reply-To: <94820@nixpkgs.nixlore.dev>
-References: <94820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] nixos/openldap: switch to slapd.d configuration with structured settings
+Date: Sat, 15 Aug 2020 19:40:04 +0000
+Message-ID: <94610.c674439650@nixpkgs.nixlore.dev>
+In-Reply-To: <94610@nixpkgs.nixlore.dev>
+References: <94610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94820#issuecomment-674427413
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94610#issuecomment-674439650
+X-GitHub-Login: kwohlfahrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since it is a daemon, it probably requires installing by setting `systemd.packages`, `services.dbus.packages` NixOS options or something like that. NixOS module could handle that.
+I think this is fixed now, by simply marking all options below the top-level of `openldap.settings` as `visible = false`. It's not super clean, but could be worse.
