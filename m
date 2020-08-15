@@ -1,15 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rethinkdb: fix build
-Date: Sat, 15 Aug 2020 07:21:53 +0000
-Message-ID: <95486.merged.1597476113@nixpkgs.nixlore.dev>
-In-Reply-To: <95486@nixpkgs.nixlore.dev>
-References: <95486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim: fix build on Darwin
+Date: Sat, 15 Aug 2020 07:24:02 +0000
+Message-ID: <95364.r467954429@nixpkgs.nixlore.dev>
+In-Reply-To: <95364@nixpkgs.nixlore.dev>
+References: <95364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95486
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95364#pullrequestreview-467954429
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88e47033fac97071f1b8156bf49d9a2b072bda2c.
+Approved.
+
+The PR label `rebuild-linux:0` is set and the build of it for Linux **and** darwin succeed, so I conclude it's good to go. But yes, we do need to fix this properly at some point. Thanks for adding the link to #80528 in a comment.
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
