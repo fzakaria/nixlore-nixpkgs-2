@@ -1,19 +1,25 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: fix build on Darwin
-Date: Sat, 15 Aug 2020 07:24:02 +0000
-Message-ID: <95364.r467954429@nixpkgs.nixlore.dev>
-In-Reply-To: <95364@nixpkgs.nixlore.dev>
-References: <95364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegraf: patch go.mod, remove runVend
+Date: Sat, 15 Aug 2020 07:28:54 +0000
+Message-ID: <95485.rc470949511@nixpkgs.nixlore.dev>
+In-Reply-To: <95485.rc470944707@nixpkgs.nixlore.dev>
+References: <95485@nixpkgs.nixlore.dev> <95485.rc470944707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95364#pullrequestreview-467954429
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95485#discussion_r470949511
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/monitoring/telegraf/default.nix b/pkgs/servers/monitoring/telegraf/default.nix
+> @@ -15,10 +15,11 @@ buildGoModule rec {
+>      sha256 = "045wjpq29dr0s48ns3a4p8pw1j0ssfcw6m91iim4pkrppj7bm2di";
+>    };
+>  
+> -  runVend = true;
+> -  vendorSha256 = "0c2sayg49b2rq3fnrbf741b6zy8byhwxlnxkhf5160gzqn6jy2rw";
+> +  patches = [
+> +    ./gomod.patch
 
-The PR label `rebuild-linux:0` is set and the build of it for Linux **and** darwin succeed, so I conclude it's good to go. But yes, we do need to fix this properly at some point. Thanks for adding the link to #80528 in a comment.
-
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+Ok. I will have a look.
