@@ -1,19 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] git-remote-hg: fix; refactor
-Date: Sat, 15 Aug 2020 08:11:16 +0000
-Message-ID: <93298.r467956749@nixpkgs.nixlore.dev>
-In-Reply-To: <93298@nixpkgs.nixlore.dev>
-References: <93298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildGoModule: remove modSha256
+Date: Sat, 15 Aug 2020 08:16:16 +0000
+Message-ID: <93513.rc470953236@nixpkgs.nixlore.dev>
+In-Reply-To: <93513.rc470951725@nixpkgs.nixlore.dev>
+References: <93513@nixpkgs.nixlore.dev> <93513.rc470951725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93298#pullrequestreview-467956749
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93513#discussion_r470953236
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+> @@ -257,8 +255,5 @@ let
+>    });
+>  in if disabled then
+>    throw "${package.name} not supported for go ${go.meta.branch}"
+> -else if modSha256 != null then
+> -  lib.warn "modSha256 is deprecated and will be removed in the next release (20.09), use vendorSha256 instead" (
 
-diff LGTM
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Changed to throw.
