@@ -1,60 +1,46 @@
 From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/13] nixos/manual: remove references to rocm-runtime-ext
-Date: Sat, 15 Aug 2020 06:08:21 +0000
-Message-ID: <95489.patch.95e50896078c@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/13] rocm-opencl-runtime: remove clinfo from the output
+Date: Sat, 15 Aug 2020 06:08:22 +0000
+Message-ID: <95489.patch.b88ac0415c16@nixpkgs.nixlore.dev>
 In-Reply-To: <95489@nixpkgs.nixlore.dev>
 References: <95489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95489/commits/95e50896078c249ecb57c2cbf36a553d2880f47d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95489/commits/b88ac0415c16a4064eaf6387620474bcc00b945c
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rocm-runtime-ext is not needed anymore for OpenCL image support.
 ---
- nixos/doc/manual/configuration/gpu-accel.xml | 25 +-------------------
- 1 file changed, 1 insertion(+), 24 deletions(-)
+ .../libraries/rocm-opencl-runtime/default.nix          | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/doc/manual/configuration/gpu-accel.xml b/nixos/doc/manual/configuration/gpu-accel.xml
-index 9928121a56e6..251e5c26ba44 100644
---- a/nixos/doc/manual/configuration/gpu-accel.xml
-+++ b/nixos/doc/manual/configuration/gpu-accel.xml
-@@ -70,35 +70,12 @@ Platform Vendor      Advanced Micro Devices, Inc.</screen>
- 	Core Next</link> (GCN) GPUs are supported through the
- 	<package>rocm-opencl-icd</package> package. Adding this package to
- 	<xref linkend="opt-hardware.opengl.extraPackages"/> enables OpenCL
--	support. However, OpenCL Image support is provided through the
--	non-free <package>rocm-runtime-ext</package> package. This package can
--	be added to the same configuration option, but requires that
--	<varname>allowUnfree</varname> option is is enabled for nixpkgs.  Full
--	OpenCL support on supported AMD GPUs is thus enabled as follows:
-+	support:
+diff --git a/pkgs/development/libraries/rocm-opencl-runtime/default.nix b/pkgs/development/libraries/rocm-opencl-runtime/default.nix
+index dba1533d81ea..90bc206a7bcf 100644
+--- a/pkgs/development/libraries/rocm-opencl-runtime/default.nix
++++ b/pkgs/development/libraries/rocm-opencl-runtime/default.nix
+@@ -60,6 +60,12 @@ stdenv.mkDerivation rec {
  
- 	<programlisting><xref linkend="opt-hardware.opengl.extraPackages"/> = [
-   rocm-opencl-icd
--  rocm-runtime-ext
- ];</programlisting>
-       </para>
--
--      <para>
--	It is also possible to use the OpenCL Image extension without a
--	system-wide installation of the <package>rocm-runtime-ext</package>
--	package by setting the <varname>ROCR_EXT_DIR</varname> environment
--	variable to the directory that contains the extension:
--
--	<screen><prompt>$</prompt> export \
--ROCR_EXT_DIR=`nix-build '&lt;nixpkgs&gt;' --no-out-link -A rocm-runtime-ext`/lib/rocm-runtime-ext</screen>
--      </para>
--
--      <para>
--	With either approach, you can verify that OpenCL Image support
--	is indeed working with the <command>clinfo</command> command:
--
--	<screen><prompt>$</prompt> clinfo | grep Image
--  Image support      Yes</screen>
--      </para>
-     </section>
+   dontStrip = true;
  
-     <section xml:id="sec-gpu-accel-opencl-intel">
++  # Remove clinfo, which is already provided through the
++  # `clinfo` package.
++  postInstall = ''
++    rm -rf $out/bin
++  '';
++
+   # Fix the ICD installation path for NixOS
+   postPatch = ''
+     substituteInPlace khronos/icd/loader/linux/icd_linux.c \
+@@ -67,10 +73,6 @@ stdenv.mkDerivation rec {
+     echo 'add_dependencies(amdocl64 OpenCL)' >> amdocl/CMakeLists.txt
+   '';
+ 
+-  preFixup = ''
+-    patchelf --set-rpath "$out/lib" $out/bin/clinfo
+-  '';
+-
+   meta = with stdenv.lib; {
+     description = "OpenCL runtime for AMD GPUs, part of the ROCm stack";
+     homepage = "https://github.com/RadeonOpenCompute/ROCm-OpenCL-Runtime";
