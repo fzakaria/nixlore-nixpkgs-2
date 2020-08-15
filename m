@@ -1,15 +1,36 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.asyncpg: 0.20.1 -> 0.21.0 (fixing CVE-2020-17446)
-Date: Sat, 15 Aug 2020 14:17:35 +0000
-Message-ID: <95499.c674403890@nixpkgs.nixlore.dev>
-In-Reply-To: <95499@nixpkgs.nixlore.dev>
-References: <95499@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] mathics: remove package, module and test
+Date: Sat, 15 Aug 2020 14:21:50 +0000
+Message-ID: <95505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95499#issuecomment-674403890
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95505
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1: I should be able to identify the patches for stable.
+The mathics package has been broken for quite some time, uses python 2, and the required django version is long gone as well. Remove the package, module and the test (which still uses the perl test driver)
+
+Fixes https://github.com/NixOS/nixpkgs/issues/80055
+
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/issues/72828
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95505
+base-commit: b7be00ad5ed0cdbba73fa7fd7fadcb842831f137
