@@ -1,33 +1,49 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.portalocker: 1.7.0 -> 2.0.0
-Date: Sat, 15 Aug 2020 20:16:39 +0000
-Message-ID: <95531@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.portalocker: 1.7.0 -> 2.0.0
+Date: Sat, 15 Aug 2020 20:16:40 +0000
+Message-ID: <95531.patch.cd3454155a77@nixpkgs.nixlore.dev>
+In-Reply-To: <95531@nixpkgs.nixlore.dev>
+References: <95531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95531/commits/cd3454155a7783b75c5a3c3aeba1e03bbd70e562
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-noticed it was out of date
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95531
-base-commit: b7be00ad5ed0cdbba73fa7fd7fadcb842831f137
+ .../python-modules/portalocker/default.nix         | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/portalocker/default.nix b/pkgs/development/python-modules/portalocker/default.nix
+index d79f6201b6fd..a4271ecfe5b5 100644
+--- a/pkgs/development/python-modules/portalocker/default.nix
++++ b/pkgs/development/python-modules/portalocker/default.nix
+@@ -6,24 +6,14 @@
+ }:
+ 
+ buildPythonPackage rec {
+-  version = "1.7.0";
++  version = "2.0.0";
+   pname = "portalocker";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1p32v16va780mjjdbyp3v702aqg5s618khlila7bdyynis1n84q9";
++    sha256 = "1r165ll4gnsbgvf9cgdkbg04526aqwllwa7hxlkl34dah7npwj0l";
+   };
+ 
+-  patches = [
+-    # remove pytest-flakes from test dependencies
+-    # merged into master, remove > 1.7.0 release
+-    (fetchpatch {
+-      url = "https://github.com/WoLpH/portalocker/commit/42e4c0a16bbc987c7e33b5cbc7676a63a164ceb5.patch";
+-      sha256 = "01mlr41nhh7mh3qhqy5fhp3br4nps745iy4ns9fjcnm5xhabg5rr";
+-      excludes = [ "pytest.ini" ];
+-    })
+-  ];
+-
+   checkInputs = [
+     sphinx
+     pytest
