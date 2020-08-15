@@ -1,32 +1,34 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkDerivation: Introduce .inputDerivation for shell.nix build convenience
-Date: Sat, 15 Aug 2020 21:53:39 +0000
-Message-ID: <95536.rc471037410@nixpkgs.nixlore.dev>
-In-Reply-To: <95536.patch.3e1a40df7598@nixpkgs.nixlore.dev>
-References: <95536@nixpkgs.nixlore.dev> <95536.patch.3e1a40df7598@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sigil: 0.9.14 -> 1.3.0, addressing CVE-2019-14452
+Date: Sat, 15 Aug 2020 21:54:09 +0000
+Message-ID: <95537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95536#discussion_r471037410
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95537
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -337,6 +337,17 @@ in rec {
-> [...]
-> +           # This allows easy building and distributing of all derivations
-> +           # needed to enter a nix-shell with
-> +           #   nix-build shell.nix -A inputDerivation
-> +           inputDerivation = derivation (derivationArg // {
-> +             _derivation_original_builder = derivationArg.builder;
-> +             _derivation_original_args = derivationArg.args;
-> +             builder = stdenv.shell;
-> +             args = [ "-c" " export > $out" ];
+###### Motivation for this change
+https://nvd.nist.gov/vuln/detail/CVE-2019-14452
 
-might be nice for those reading the code-base/pr to explain this line.
+Bumped this to latest version. Package still needs some proper maintenance love e.g. elimination of vendored libs using `USE_SYSTEM_LIBS` (currently this causes an error involving `minizip` and `crypto.h`. This will have to do for now. Seems to work for me, non-nixos linux x86_64.
 
-**export** or **env** (my preferred) when called with 0 arguments dumps out all current environment variables.
-The end result of this derivation is a file whose contents are the environment variables.
-_nix-shell_ works mainly by placing all _buildInputs_ into the subshell's _$PATH_ variable.
-They are therefore present in plaintext in the file and can then be found by nix when grepping for runtime dependencies.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95537
+base-commit: 8c21fc892ec96b05d64a649955563b9cd6ad90da
