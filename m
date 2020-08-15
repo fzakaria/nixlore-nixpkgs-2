@@ -1,39 +1,36 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/19] python3Packages.azure-core: 1.7.0 -> 1.8.0
-Date: Sat, 15 Aug 2020 19:25:59 +0000
-Message-ID: <95528.patch.c618ff327194@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/19] python3Packages.azure-datalake-store: 0.0.48 -> 0.0.49
+Date: Sat, 15 Aug 2020 19:26:00 +0000
+Message-ID: <95528.patch.99d26138519d@nixpkgs.nixlore.dev>
 In-Reply-To: <95528@nixpkgs.nixlore.dev>
 References: <95528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95528/commits/c618ff327194decd9fe28f792ba090618a0c66e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95528/commits/99d26138519dea63c3d7bab3b81cb7458e3ffdf2
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/azure-core/default.nix | 4 ++--
+ .../python-modules/azure-datalake-store/default.nix           | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-core/default.nix b/pkgs/development/python-modules/azure-core/default.nix
-index aaa8afabd60f..35640989b2f1 100644
---- a/pkgs/development/python-modules/azure-core/default.nix
-+++ b/pkgs/development/python-modules/azure-core/default.nix
-@@ -14,14 +14,14 @@
- }:
+diff --git a/pkgs/development/python-modules/azure-datalake-store/default.nix b/pkgs/development/python-modules/azure-datalake-store/default.nix
+index 5c45b843c765..e5a38cdaa44c 100644
+--- a/pkgs/development/python-modules/azure-datalake-store/default.nix
++++ b/pkgs/development/python-modules/azure-datalake-store/default.nix
+@@ -11,11 +11,11 @@
  
  buildPythonPackage rec {
--  version = "1.7.0";
-+  version = "1.8.0";
-   pname = "azure-core";
-   disabled = isPy27;
+   pname = "azure-datalake-store";
+-  version = "0.0.48";
++  version = "0.0.49";
  
    src = fetchPypi {
      inherit pname version;
-     extension = "zip";
--    sha256 = "0p6pzpgfxr0c95gqr8ryq779an13x84vlm3zhvwlgx47l90a4vd6";
-+    sha256 = "c89bbdcdc13ad45fe57d775ed87b15baf6d0b039a1ecd0a1bc91d2f713cb1f08";
+-    sha256 = "d27c335783d4add00b3a5f709341e4a8009857440209e15a739a9a96b52386f7";
++    sha256 = "3fcede6255cc9cd083d498c3a399b422f35f804c561bb369a7150ff1f2f07da9";
    };
  
    propagatedBuildInputs = [
