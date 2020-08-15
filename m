@@ -1,27 +1,42 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGoModule/vend: use upstream instead of fork
-Date: Sat, 15 Aug 2020 22:54:58 +0000
-Message-ID: <95487.rc471041611@nixpkgs.nixlore.dev>
-In-Reply-To: <95487.rc471020799@nixpkgs.nixlore.dev>
-References: <95487@nixpkgs.nixlore.dev> <95487.rc471020799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkDerivation: Introduce .inputDerivation for shell.nix build convenience
+Date: Sat, 15 Aug 2020 22:58:19 +0000
+Message-ID: <95536.c674455413@nixpkgs.nixlore.dev>
+In-Reply-To: <95536@nixpkgs.nixlore.dev>
+References: <95536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95487#discussion_r471041611
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95536#issuecomment-674455413
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/vend/default.nix b/pkgs/development/tools/vend/default.nix
-> @@ -1,28 +1,36 @@
-> [...]
-> +  hashes of packages using the `runVend` option are unchanged
-> +  or updating their vendorSha256 hashes if necessary.
-> +  */
-> +  version = "1.0.2";
-> +  # Disable the bot
-> +  # nixpkgs-update: no auto update
-> +
-> +  # Disable `mod tidy`, patch was refused upstream
+I checked what it would produce from the example given in my blog post
+```nix
+let nixpkgs = import <nixpkgs> {};
+in
+with nixpkgs;
+with stdenv;
+with stdenv.lib;
+mkShell {
+  name = "example-shell";
+  buildInputs = [chromium];
+}
+```
+```bash
+$ nix-store -qR $(nix-build --no-out-link -I nixpkgs=/home/fmzakari/code/github.com/NixOS/nixpkgs shell.nix -A inputDerivation)  | wc -l
 
-done
+> 218
+```
+**218** is even smaller than **221** than from my blog post; (unsure if it's due to changes to the closure from HEAD on nixpkgs)
+
+:+1:  So this looks good to me for a solution; although I really dislike the interface / discoverability.
+I like that it's more thorough of a solution; especially given _multiple-outputs_.
+
+Can we include a friendlier CLI param for `nix-shell` that performs `-A inputDerivation` ?
+`nix-shell <FILE> --list-transitive-dependencies|--list-immediate-dependencies`
+
+Also :+1: would be a matching PR in https://github.com/NixOS/nix to augment the documentation with this new option.
+AFAIK only documentation resides at  https://docs.cachix.org/faq.html#is-there-a-way-to-cache-nix-shell
+(ping @domenkozar )
