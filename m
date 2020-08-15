@@ -1,31 +1,31 @@
 From: =?utf-8?q?Mat=C3=ADas_Lang?= <shareman1204@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.jq: use src instead of srcs
-Date: Sat, 15 Aug 2020 00:55:19 +0000
-Message-ID: <95469.patch.20a80c17865d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.openwrt-luci-rpc: use src instead of srcs
+Date: Sat, 15 Aug 2020 00:55:20 +0000
+Message-ID: <95469.patch.0de3cdf1978c@nixpkgs.nixlore.dev>
 In-Reply-To: <95469@nixpkgs.nixlore.dev>
 References: <95469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95469/commits/20a80c17865dedf9565b4b8b748d56dbefea2976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95469/commits/0de3cdf1978cc92fab5c71c5163895e55ab0edb0
 X-GitHub-Login: cript0nauta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/jq/default.nix | 2 +-
+ pkgs/development/python-modules/openwrt-luci-rpc/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/jq/default.nix b/pkgs/development/python-modules/jq/default.nix
-index adcdd2b9d823..3f1941b2a2bd 100644
---- a/pkgs/development/python-modules/jq/default.nix
-+++ b/pkgs/development/python-modules/jq/default.nix
-@@ -4,7 +4,7 @@ buildPythonPackage rec {
-   pname = "jq";
-   version = "0.1.6";
+diff --git a/pkgs/development/python-modules/openwrt-luci-rpc/default.nix b/pkgs/development/python-modules/openwrt-luci-rpc/default.nix
+index 4dc4ffa68fc0..cba755020de5 100644
+--- a/pkgs/development/python-modules/openwrt-luci-rpc/default.nix
++++ b/pkgs/development/python-modules/openwrt-luci-rpc/default.nix
+@@ -12,7 +12,7 @@ buildPythonPackage rec {
+   pname = "openwrt-luci-rpc";
+   version = "1.1.2";
  
 -  srcs = fetchPypi {
 +  src = fetchPypi {
      inherit pname version;
-     sha256 = "34bdf9f9e49e522e1790afc03f3584c6b57329215ea0567fb2157867d6d6f602";
+     sha256 = "144bw7w1xvpdkad5phflpkl15ih5pvi19799wmvfv8mj1dn1yjhp";
    };
