@@ -1,15 +1,17 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGoModule/vend: use upstream instead of fork
-Date: Sat, 15 Aug 2020 14:24:07 +0000
-Message-ID: <95487.c674404587@nixpkgs.nixlore.dev>
-In-Reply-To: <95487@nixpkgs.nixlore.dev>
-References: <95487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mist: remove
+Date: Sat, 15 Aug 2020 14:25:19 +0000
+Message-ID: <95421.c674404729@nixpkgs.nixlore.dev>
+In-Reply-To: <95421@nixpkgs.nixlore.dev>
+References: <95421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95487#issuecomment-674404587
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95421#issuecomment-674404729
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm confused, didn't we fork to avoid maintaining a patch? Why are switching back?
+Simplified. Now I just put the link to README of the repository, which contains these links.
+
+r? @jonringer
