@@ -1,17 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildGoModule: remove modSha256
-Date: Sat, 15 Aug 2020 23:39:21 +0000
-Message-ID: <93513.c674458133@nixpkgs.nixlore.dev>
-In-Reply-To: <93513@nixpkgs.nixlore.dev>
-References: <93513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.taskserver: Port to python
+Date: Sat, 15 Aug 2020 23:59:40 +0000
+Message-ID: <93413.rc471045861@nixpkgs.nixlore.dev>
+In-Reply-To: <93413.patch.6b1c347a85ac@nixpkgs.nixlore.dev>
+References: <93413@nixpkgs.nixlore.dev> <93413.patch.6b1c347a85ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93513#issuecomment-674458133
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93413#discussion_r471045861
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd rather we go back to the original which just outright removed `modSha256` without throws or warnings.
+> diff --git a/nixos/tests/taskserver.nix b/nixos/tests/taskserver.nix
+> @@ -105,187 +105,178 @@ in {
+> [...]
+> +        return f"su - {user} -c {quote(cmd)}"
+> +
+> +
+> +    def no_extra_init(client, org, user):
+> +        pass
+> +
+> +
+> +    def setup_clients_for(org, user, extra_init=no_extra_init):
 
-IMHO the error that `vendorSha256` is required is clear and it still allowed people to set `modSha256` if needed.
+Why not use `None` instead and call the function IFF `extra_init` is not `None`?
