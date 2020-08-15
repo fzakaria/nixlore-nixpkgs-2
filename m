@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.phik: fix deps
-Date: Sat, 15 Aug 2020 20:25:18 +0000
-Message-ID: <95521.merged.1597523118@nixpkgs.nixlore.dev>
-In-Reply-To: <95521@nixpkgs.nixlore.dev>
-References: <95521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: update nginx config
+Date: Sat, 15 Aug 2020 20:26:39 +0000
+Message-ID: <95508.c674443935@nixpkgs.nixlore.dev>
+In-Reply-To: <95508@nixpkgs.nixlore.dev>
+References: <95508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95521
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95508#issuecomment-674443935
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e79a372e158a84da202ac36758fadca761edd6b3.
+Will take a look tomorrow :)
