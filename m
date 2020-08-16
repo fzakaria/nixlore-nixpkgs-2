@@ -1,33 +1,74 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs: use autoreconfHook instead of manually invoking it
-Date: Sun, 16 Aug 2020 15:29:06 +0000
-Message-ID: <95601@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs: use autoreconfHook instead of manually invoking it
+Date: Sun, 16 Aug 2020 15:29:07 +0000
+Message-ID: <95601.patch.5230f07301d4@nixpkgs.nixlore.dev>
+In-Reply-To: <95601@nixpkgs.nixlore.dev>
+References: <95601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95601/commits/5230f07301d417d7f99a9ab478e4b3036500a3ad
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-We have an auto hook - let's just use it.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95601
-base-commit: 52b424a2482116f5317dc9d64b0040e619010b46
+ pkgs/applications/editors/emacs/default.nix | 24 ++++++++++-----------
+ 1 file changed, 11 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/applications/editors/emacs/default.nix b/pkgs/applications/editors/emacs/default.nix
+index 1bfe9be6175b..efdaaaf055f6 100644
+--- a/pkgs/applications/editors/emacs/default.nix
++++ b/pkgs/applications/editors/emacs/default.nix
+@@ -11,7 +11,7 @@
+ , withGTK3 ? true, gtk3-x11 ? null, gsettings-desktop-schemas ? null
+ , withXwidgets ? false, webkitgtk ? null, wrapGAppsHook ? null, glib-networking ? null
+ , withCsrc ? true
+-, srcRepo ? false, autoconf ? null, automake ? null, texinfo ? null
++, srcRepo ? false, autoreconfHook ? null, texinfo ? null
+ , siteStart ? ./site-start.el
+ , nativeComp ? false
+ , toolkit ? (
+@@ -56,6 +56,15 @@ in stdenv.mkDerivation {
+       rm -fr .git
+     '')
+ 
++    ''
++    substituteInPlace lisp/international/mule-cmds.el \
++      --replace /usr/share/locale ${gettext}/share/locale
++
++    for makefile_in in $(find . -name Makefile.in -print); do
++      substituteInPlace $makefile_in --replace /bin/pwd pwd
++    done
++    ''
++
+     # Make native compilation work both inside and outside of nix build
+     (lib.optionalString nativeComp (let
+       libPath = lib.concatStringsSep ":" [
+@@ -78,7 +87,7 @@ in stdenv.mkDerivation {
+   LIBRARY_PATH = if nativeComp then "${lib.getLib stdenv.cc.libc}/lib" else "";
+ 
+   nativeBuildInputs = [ pkgconfig makeWrapper ]
+-    ++ lib.optionals srcRepo [ autoconf automake texinfo ]
++    ++ lib.optionals srcRepo [ autoreconfHook texinfo ]
+     ++ lib.optional (withX && (withGTK3 || withXwidgets)) wrapGAppsHook;
+ 
+   buildInputs =
+@@ -114,17 +123,6 @@ in stdenv.mkDerivation {
+     ++ lib.optional nativeComp "--with-nativecomp"
+     ;
+ 
+-  preConfigure = lib.optionalString srcRepo ''
+-    ./autogen.sh
+-  '' + ''
+-    substituteInPlace lisp/international/mule-cmds.el \
+-      --replace /usr/share/locale ${gettext}/share/locale
+-
+-    for makefile_in in $(find . -name Makefile.in -print); do
+-        substituteInPlace $makefile_in --replace /bin/pwd pwd
+-    done
+-  '';
+-
+   installTargets = [ "tags" "install" ];
+ 
+   postInstall = ''
