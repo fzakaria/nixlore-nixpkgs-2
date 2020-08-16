@@ -1,27 +1,44 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Font joypixels emoji
-Date: Sun, 16 Aug 2020 20:34:54 +0000
-Message-ID: <94892.rc471155164@nixpkgs.nixlore.dev>
-In-Reply-To: <94892.rc467304673@nixpkgs.nixlore.dev>
-References: <94892@nixpkgs.nixlore.dev> <94892.rc467304673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] nixos/openldap: switch to slapd.d configuration with structured settings
+Date: Sun, 16 Aug 2020 21:18:36 +0000
+Message-ID: <94610.c674579281@nixpkgs.nixlore.dev>
+In-Reply-To: <94610@nixpkgs.nixlore.dev>
+References: <94610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94892#discussion_r471155164
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94610#issuecomment-674579281
+X-GitHub-Login: kwohlfahrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/joypixels/default.nix b/pkgs/data/fonts/joypixels/default.nix
-> @@ -1,24 +1,95 @@
-> [...]
-> +    sha256 = {
-> +      x86_64-darwin = "043980g0dlp8vd4qkbx6298fwz8ns0iwbxm0f8czd9s7n2xm4npq";
-> +      x86_64-linux = "1vxqsqs93g4jyp01r47lrpcm0fmib2n1vysx32ksmfxmprimb75s";
-> +    }.${system} or throwSystem;
-> +
-> +in
-> +
-> +assert !acceptLicense -> throw ''
+Yup, I think that might be a bug with the `slaptest -f foo -F bar` conversion, which is the recommended upstream way of migrating between config formats.
 
-IMO, overflowing lines is still less pain than joining paths. Most editors can visually mark soft-wrapped lines just fine.
+This works:
+```
+services.openldap.extraConfig = ''
+  include ${pkgs.writeText "home-assistant.schema" ''
+    objectClass ( 1.3.6.1.4.1.28297.1.2.4 NAME 'homeAssistant'
+            SUP uidObject AUXILIARY
+            DESC 'Added to an account to allow home-assistant access'
+            MUST (mail) )
+    ''}
+'';
+
+```
+
+This does not:
+```
+services.openldap.extraConfig = ''
+  objectClass ( 1.3.6.1.4.1.28297.1.2.4 NAME 'homeAssistant'       
+          SUP uidObject AUXILIARY                                  
+          DESC 'Added to an account to allow home-assistant access'
+          MUST (mail) )
+'';
+```
+
+In their defense, I think this is the first use I've seen of schemas directly in `slapd.conf` :P
+
+Also the command given to print out your config excludes schemas, because the default schemas produce a massive wall of config text that can be done much more easily with `.includes`. I was guessing that most people will only use the default schemas, but it appears not.
+
+I will try and refine it so custom schemas are preserved, or I could just add a note that you'll need to take care of your schemas manually.
