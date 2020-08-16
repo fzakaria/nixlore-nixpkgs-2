@@ -1,19 +1,20 @@
-From: "twhitehead" <twhitehead@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-generic-builder: Use args ? attr for passthru (closes #94246)
-Date: Sun, 16 Aug 2020 01:52:18 +0000
-Message-ID: <94251.c674467145@nixpkgs.nixlore.dev>
-In-Reply-To: <94251@nixpkgs.nixlore.dev>
-References: <94251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyspread: Correct dependencies and make wrapper
+Date: Sun, 16 Aug 2020 07:36:48 +0000
+Message-ID: <94537.c674492527@nixpkgs.nixlore.dev>
+In-Reply-To: <94537@nixpkgs.nixlore.dev>
+References: <94537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94251#issuecomment-674467145
-X-GitHub-Login: twhitehead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94537#issuecomment-674492527
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That would make sense. `preConfigure` would be `""` on linux, which the previous would have eaten. Now it passes it along.
+@jonringer Thank you for reviewing.
+PySpread runs Python expressions users have written inside the cells, and people may want to write those expressions with different versions of Python interpreter.
 
-If I recall the shell scripts that do the actually building, they don't distinguish between not set and set to empty, so it won't change the result, but it will change the hash.
+Users may also want extra packages when writing those expressions. Since `pip install` (the usual way for PySpread to install packages for users) won't work in NixOS, I set an argument for users to specify their custom package set.
 
-Technically you do a quoted attribute name expression on the LHS that returns null if you don't want the attribute to avoid passing in `""`, but it isn't very standard.
+There is also an API to be imported in python scripts, and that's the reason I preserve pyspread-unwrapped.
