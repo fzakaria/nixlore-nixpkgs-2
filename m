@@ -1,33 +1,31 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] compcert: use Coq 8.10
-Date: Sun, 16 Aug 2020 07:29:08 +0000
-Message-ID: <95562.patch.addf4a9a4621@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] coq: default to version 8.11
+Date: Sun, 16 Aug 2020 07:29:09 +0000
+Message-ID: <95562.patch.bc04c06b4170@nixpkgs.nixlore.dev>
 In-Reply-To: <95562@nixpkgs.nixlore.dev>
 References: <95562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95562/commits/addf4a9a462173a39b9446c173a473036b04a2be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95562/commits/bc04c06b4170e206e18e0c635e42c7df920d13ec
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/top-level/coq-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 56342cad1210..242c094668f9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8372,7 +8372,9 @@ in
+diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
+index 38f23ed8cd48..c6c75cd7ffd1 100644
+--- a/pkgs/top-level/coq-packages.nix
++++ b/pkgs/top-level/coq-packages.nix
+@@ -130,7 +130,7 @@ in rec {
+   coqPackages_8_11 = mkCoqPackages coq_8_11;
+   coqPackages_8_12 = mkCoqPackages coq_8_12;
+   coqPackages = recurseIntoAttrs (lib.mapDerivationAttrset lib.dontDistribute
+-    coqPackages_8_9
++    coqPackages_8_11
+   );
+   coq = coqPackages.coq;
  
-   cmucl_binary = pkgsi686Linux.callPackage ../development/compilers/cmucl/binary.nix { };
- 
--  compcert = callPackage ../development/compilers/compcert { };
-+  compcert = callPackage ../development/compilers/compcert {
-+    inherit (coqPackages_8_10) coq;
-+  };
- 
-   computecpp-unwrapped = callPackage ../development/compilers/computecpp {};
-   computecpp = wrapCCWith rec {
