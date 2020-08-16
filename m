@@ -1,15 +1,25 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python packages set updates
-Date: Sun, 16 Aug 2020 19:52:17 +0000
-Message-ID: <95609.c674569942@nixpkgs.nixlore.dev>
-In-Reply-To: <95609@nixpkgs.nixlore.dev>
-References: <95609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: 1.18.6 -> 1.18.8
+Date: Sun, 16 Aug 2020 19:52:31 +0000
+Message-ID: <95613.c674569965@nixpkgs.nixlore.dev>
+In-Reply-To: <95613@nixpkgs.nixlore.dev>
+References: <95613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95609#issuecomment-674569942
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95613#issuecomment-674569965
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pytestCheckHook + disabledTests seems to be unaffected because I believe it just constructs the expression in a single line
+> I'll wait for ofborg to finish checks
+> 
+> but, the `v` for version is usually left off for commits:
+> 
+> ```
+> kubernetes: 1.18.6 -> 1.18.8
+> ```
+> 
+> some repo's will prefix the version tags with `v` just to help separate those tags from others
+
+Thanks for the hint, I removed the prefix.
