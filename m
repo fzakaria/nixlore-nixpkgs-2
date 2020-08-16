@@ -1,12 +1,12 @@
 From: "kcalvinalvin" <kcalvinalvin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add btcpayserver
-Date: Sun, 16 Aug 2020 18:24:10 +0000
-Message-ID: <95104.rc471143162@nixpkgs.nixlore.dev>
-In-Reply-To: <95104.rc469796092@nixpkgs.nixlore.dev>
-References: <95104@nixpkgs.nixlore.dev> <95104.rc469796092@nixpkgs.nixlore.dev>
+Date: Sun, 16 Aug 2020 18:24:35 +0000
+Message-ID: <95104.rc471143191@nixpkgs.nixlore.dev>
+In-Reply-To: <95104.rc471140571@nixpkgs.nixlore.dev>
+References: <95104@nixpkgs.nixlore.dev> <95104.rc471140571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95104#discussion_r471143162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95104#discussion_r471143191
 X-GitHub-Login: kcalvinalvin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,75 @@
 > [...]
 > +
-> +    dotnet restore --source nixos BTCPayServer/BTCPayServer.csproj
-> +    dotnet build --no-restore -c Release BTCPayServer/BTCPayServer.csproj
-> +  '';
-> +
 > +  installPhase = ''
 > +      mkdir -p $out/bin/
-> +      echo -e '#!/usr/bin/env bash \n#launch BTCpayserver \nscriptdir=`dirname $(readlink $(which btcpayserver))` \ndotnet run --no-launch-profile --no-build -c Release -p "$scriptdir/../BTCPayServer/BTCPayServer.csproj" -- $@
+> +      cp -r ./* $out
+> +      script='#!/usr/bin/env bash\n#launch BTCpayserver\ndotnet run --no-launch-profile --no-build -c Release -p "REPLACE/BTCPayServer/BTCPayServer.csproj" -- $@'
+> +      echo -e $script | sed "s@REPLACE@$out@g" > $out/bin/run.sh
+> +      chmod +x $out/bin/run.sh
+> +      ln -s $out/bin/run.sh $out/bin/btcpayserver
 
-:/ my bad, the script was calling the dotnet binary in my environment. Fix is pushed now (with writeScript as well)
+It is not needed. Removed in the latest commit
