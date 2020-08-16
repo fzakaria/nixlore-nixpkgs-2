@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] python: howdoi: 1.2.1 -> 2.0.3
-Date: Sun, 16 Aug 2020 17:33:26 +0000
-Message-ID: <95609.patch.8e44f90e9bcf@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] python: html5lib: 1.0.1 -> 1.1
+Date: Sun, 16 Aug 2020 17:33:27 +0000
+Message-ID: <95609.patch.6597e886673f@nixpkgs.nixlore.dev>
 In-Reply-To: <95609@nixpkgs.nixlore.dev>
 References: <95609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95609/commits/8e44f90e9bcf075dc4a81787ef5be671bef77013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95609/commits/6597e886673f6277c39ed7b0c7e69392a5f60348
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/howdoi/default.nix | 4 ++--
+ pkgs/development/python-modules/html5lib/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/howdoi/default.nix b/pkgs/development/python-modules/howdoi/default.nix
-index c98192e9b0ab..93db5f48e40b 100644
---- a/pkgs/development/python-modules/howdoi/default.nix
-+++ b/pkgs/development/python-modules/howdoi/default.nix
+diff --git a/pkgs/development/python-modules/html5lib/default.nix b/pkgs/development/python-modules/html5lib/default.nix
+index 81042ac34098..f0abbcfbecce 100644
+--- a/pkgs/development/python-modules/html5lib/default.nix
++++ b/pkgs/development/python-modules/html5lib/default.nix
 @@ -11,11 +11,11 @@
  
  buildPythonPackage rec {
-   pname = "howdoi";
--  version = "1.2.1";
-+  version = "2.0.3";
+   pname = "html5lib";
+-  version = "1.0.1";
++  version = "1.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "3b322668606d29d8a841c3b28c0574851f512b55c33a7ceb982b6a98d82fa3e3";
-+    sha256 = "ed8acb75779f598a831224f33fa991c51764872574a128e9b2f11b83fcace010";
+-    sha256 = "66cb0dcfdbbc4f9c3ba1a63fdb511ffdbd4f513b2b6d81b80cd26ce6b3fb3736";
++    sha256 = "b2e5b40261e20f354d198eae92afc10d750afb487ed5e50f9c4eaf07c184146f";
    };
  
-   propagatedBuildInputs = [ six requests-cache pygments pyquery cachelib appdirs ];
+   checkInputs = [ flake8 pytest_4 pytest-expect mock ];
