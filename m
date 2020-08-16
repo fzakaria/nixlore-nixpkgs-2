@@ -1,40 +1,37 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildRustPackage: add support for parallel build
-Date: Sun, 16 Aug 2020 21:29:10 +0000
-Message-ID: <95622.patch.b52808f1ad48@nixpkgs.nixlore.dev>
-In-Reply-To: <95622@nixpkgs.nixlore.dev>
-References: <95622@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] buildPerlPackage: fix patchShebangs when cross-compiling
+Date: Sun, 16 Aug 2020 21:29:55 +0000
+Message-ID: <95623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95622/commits/b52808f1ad485da9e6202ed840140e434ede3c00
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95623
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/rust/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
-index c292b8ea4d43..f270fe97326c 100644
---- a/pkgs/build-support/rust/default.nix
-+++ b/pkgs/build-support/rust/default.nix
-@@ -181,7 +181,7 @@ stdenv.mkDerivation (args // {
-       "CXX_${rust.toRustTarget stdenv.buildPlatform}"="${cxxForBuild}" \
-       "CC_${rust.toRustTarget stdenv.hostPlatform}"="${ccForHost}" \
-       "CXX_${rust.toRustTarget stdenv.hostPlatform}"="${cxxForHost}" \
--      cargo build \
-+      cargo build -j $NIX_BUILD_CORES \
-         ${stdenv.lib.optionalString (buildType == "release") "--release"} \
-         --target ${rustTarget} \
-         --frozen ${concatStringsSep " " cargoBuildFlags}
-@@ -208,7 +208,7 @@ stdenv.mkDerivation (args // {
-     ${stdenv.lib.optionalString (buildAndTestSubdir != null) "pushd ${buildAndTestSubdir}"}
-     runHook preCheck
-     echo "Running cargo test ${argstr} -- ''${checkFlags} ''${checkFlagsArray+''${checkFlagsArray[@]}}"
--    cargo test ${argstr} -- ''${checkFlags} ''${checkFlagsArray+"''${checkFlagsArray[@]}"}
-+    cargo test -j $NIX_BUILD_CORES ${argstr} -- --test-threads=$NIX_BUILD_CORES ''${checkFlags} ''${checkFlagsArray+"''${checkFlagsArray[@]}"}
-     runHook postCheck
-     ${stdenv.lib.optionalString (buildAndTestSubdir != null) "popd"}
-   '');
+Cross-compiled `perl.dev` contains miniperl compiled for the build arch. When perl is added to `buildInputs`, `perl.dev` ends up in `$HOST_PATH`, causing `patchShebangs` to use `${perl.dev}/bin/perl` as the shebang. A fix is to explicitly only include `perl.out` in `buildInputs`. This bug only occurs with Perl packages with executable scripts, for example `XMLTwig`.
+
+This PR does not affect native builds, because native Perl does not have a `dev` output. I have only tested this PR with cross-compiled `XMLTwig`. I attempted to test git and hydra, but they both depend on ModuleBuild, which [currently cannot be cross-compiled](https://github.com/NixOS/nixpkgs/issues/66741).
+
+cc @alyssais @volth @worldofpeace
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95623
+base-commit: 1e3f09feaa5667be4ed6eca96a984b4642420b83
