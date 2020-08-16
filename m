@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glom: unstable -> 1.32.0
-Date: Sun, 16 Aug 2020 01:32:29 +0000
-Message-ID: <95423.merged.1597541549@nixpkgs.nixlore.dev>
-In-Reply-To: <95423@nixpkgs.nixlore.dev>
-References: <95423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dune_2: 2.6.2 -> 2.7.0
+Date: Sun, 16 Aug 2020 01:35:03 +0000
+Message-ID: <95391.c674466123@nixpkgs.nixlore.dev>
+In-Reply-To: <95391@nixpkgs.nixlore.dev>
+References: <95391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95423
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95391#issuecomment-674466123
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78922caea3d378ed075dc34a0022f60a1232df3c.
+@GrahamcOfBorg build flow fstar ocamlformat beluga satysfi
