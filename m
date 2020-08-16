@@ -1,33 +1,41 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] foot: init at 1.4.4
-Date: Sun, 16 Aug 2020 14:39:56 +0000
-Message-ID: <95596@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fcft: enable tests, use release build type
+Date: Sun, 16 Aug 2020 14:39:57 +0000
+Message-ID: <95596.patch.5bb0129062e0@nixpkgs.nixlore.dev>
+In-Reply-To: <95596@nixpkgs.nixlore.dev>
+References: <95596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95596/commits/5bb0129062e05655d3408ebdc5e3a27141cefd83
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-add `foot` a simple and fast terminal emulator for wayland based of `fcft` font rendering.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95596
-base-commit: 147c1d58cf64dc0655d599ad6fb3ca1ae1cdd9c1
+ pkgs/development/libraries/fcft/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/fcft/default.nix b/pkgs/development/libraries/fcft/default.nix
+index 2cb056437cbd..0c5d2b334ac2 100644
+--- a/pkgs/development/libraries/fcft/default.nix
++++ b/pkgs/development/libraries/fcft/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, lib, fetchgit, pkg-config, meson, ninja, scdoc
+-,freetype, fontconfig, pixman, tllist }:
++,freetype, fontconfig, pixman, tllist, check }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "fcft";
+@@ -13,6 +13,11 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ pkg-config meson ninja scdoc ];
+   buildInputs = [ freetype fontconfig pixman tllist ];
++  checkInputs = [ check ];
++
++  mesonFlags = [ "--buildtype=release" ];
++
++  doCheck = true;
+ 
+   meta = with lib; {
+     homepage = "https://codeberg.org/dnkl/fcft";
