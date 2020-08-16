@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fslint: init at 2.46
-Date: Sun, 16 Aug 2020 22:00:35 +0000
-Message-ID: <92833.merged.1597615235@nixpkgs.nixlore.dev>
-In-Reply-To: <92833@nixpkgs.nixlore.dev>
-References: <92833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] freeimage: Unbundle dependencies, fix aarch64 support, and other fixes
+Date: Sun, 16 Aug 2020 23:19:49 +0000
+Message-ID: <92708.c674591005@nixpkgs.nixlore.dev>
+In-Reply-To: <92708@nixpkgs.nixlore.dev>
+References: <92708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92833
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92708#issuecomment-674591005
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ca1f49410aafc0f21afa79b111f65cc39773fcb.
+Hmm looks like that was only the first darwin problem. The main problem is that the unbundling patch fixes `Makefile.gnu` but doesn't make equivalent changes to `Makefile.osx`.
