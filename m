@@ -1,54 +1,33 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qosmic: init at 1.6.0
-Date: Sun, 16 Aug 2020 19:34:01 +0000
-Message-ID: <95574.rc471149533@nixpkgs.nixlore.dev>
-In-Reply-To: <95574.patch.0e725da522e0@nixpkgs.nixlore.dev>
-References: <95574@nixpkgs.nixlore.dev> <95574.patch.0e725da522e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qgroundcontrol: 4.0.9 -> 4.0.10
+Date: Sun, 16 Aug 2020 19:40:09 +0000
+Message-ID: <95616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95574#discussion_r471149533
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95616
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/qosmic/default.nix b/pkgs/applications/graphics/qosmic/default.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +    rev = "v${version}";
-> +    sha256 = "13nw1mkdib14430r21mj352v62vi546vf184vyhxm7yjjygyra1w";
-> +  };
-> +
-> +  patches = [
-> +    # Use pkg-config to correctly locate library paths
-> +    # (written while creating this derivation)
-> +    ./0000-use-pkg-config.patch
+###### Motivation for this change
 
-This seems to work too:
+Updates qgroundcontrol to the latest version.
 
-```diff
---- a/pkgs/applications/graphics/qosmic/default.nix
-+++ b/pkgs/applications/graphics/qosmic/default.nix
-@@ -25,9 +25,6 @@ mkDerivation rec {
-   };
- 
-   patches = [
--    # Use pkg-config to correctly locate library paths
--    # (written while creating this derivation)
--    ./0000-use-pkg-config.patch
-     # Allow overriding PREFIX (to install to $out,
-     # written while creating this derivation)
-     # https://github.com/bitsed/qosmic/pull/39
-@@ -56,6 +53,11 @@ mkDerivation rec {
-     libjpeg
-   ];
- 
-+  qmakeFlags = [
-+    # Use pkg-config to correctly locate library paths
-+    "-config" "link_pkgconfig"
-+  ];
-+
-   meta = with lib; {
-     description = "A cosmic recursive flame fractal editor";
-     homepage = "https://github.com/bitsed/qosmic";
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95616
+base-commit: bf48f0f535cbd55a60d0496a08c2d28069f1bb9a
