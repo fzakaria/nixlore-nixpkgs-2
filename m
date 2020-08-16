@@ -1,37 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] python: ipyvuetify: 1.4.1 -> 1.5.0
-Date: Sun, 16 Aug 2020 17:33:43 +0000
-Message-ID: <95609.patch.5ada29ece82e@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] python: irc: 18.0.0 -> 19.0.0
+Date: Sun, 16 Aug 2020 17:33:44 +0000
+Message-ID: <95609.patch.c71be26f5355@nixpkgs.nixlore.dev>
 In-Reply-To: <95609@nixpkgs.nixlore.dev>
 References: <95609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95609/commits/5ada29ece82e6df38e5c43e80b25a1e1e5c71472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95609/commits/c71be26f535590f9a2a2ac68163170a8d57b2ad1
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ipyvuetify/default.nix | 4 ++--
+ pkgs/development/python-modules/irc/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ipyvuetify/default.nix b/pkgs/development/python-modules/ipyvuetify/default.nix
-index 45d18085cc47..b3874c506177 100644
---- a/pkgs/development/python-modules/ipyvuetify/default.nix
-+++ b/pkgs/development/python-modules/ipyvuetify/default.nix
-@@ -7,12 +7,12 @@
+diff --git a/pkgs/development/python-modules/irc/default.nix b/pkgs/development/python-modules/irc/default.nix
+index b04ab3febdb1..9bd2b4ab2882 100644
+--- a/pkgs/development/python-modules/irc/default.nix
++++ b/pkgs/development/python-modules/irc/default.nix
+@@ -5,13 +5,13 @@
  
  buildPythonPackage rec {
-   pname = "ipyvuetify";
--  version = "1.4.1";
-+  version = "1.5.0";
+   pname = "irc";
+-  version = "18.0.0";
++  version = "19.0.0";
  
-   # GitHub version tries to run npm (Node JS)
+   disabled = !isPy3k;
+ 
    src = fetchPypi {
      inherit pname version;
--    sha256 = "eb940d89fb7c877a3d42e08e7ae1d5cf8a501e059db165007687fdf648598b06";
-+    sha256 = "5c311308d3ec9c92e48ab6ca021b5b51295e9e39de640f69827e30d5f03a244b";
+-    sha256 = "1qg5996mzvhnkm74ksaa4d47fz5vrpw6hvxyaq9kf6y4cf1l76wq";
++    sha256 = "29026b1e977dacb621c710ae9531fcab6fa21825b743c616c220da0e58a32233";
    };
  
-   propagatedBuildInputs = [ ipyvue ];
+   doCheck = false;
