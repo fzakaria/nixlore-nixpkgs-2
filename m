@@ -1,33 +1,39 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildRustPackage: add darwin Security to buildInputs
-Date: Sun, 16 Aug 2020 13:29:21 +0000
-Message-ID: <95556.rc471113270@nixpkgs.nixlore.dev>
-In-Reply-To: <95556.rc471066522@nixpkgs.nixlore.dev>
-References: <95556@nixpkgs.nixlore.dev> <95556.rc471066522@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.uvloop: disable test_write_to_closed_transport test on 3.8+
+Date: Sun, 16 Aug 2020 13:30:14 +0000
+Message-ID: <95591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95556#discussion_r471113270
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95591
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
-> @@ -89,7 +90,9 @@ stdenv.mkDerivation (args // {
->    patchRegistryDeps = ./patch-registry-deps;
->  
->    nativeBuildInputs = nativeBuildInputs ++ [ cacert git cargo rustc ];
-> -  buildInputs = buildInputs ++ stdenv.lib.optional stdenv.hostPlatform.isMinGW windows.pthreads;
-> +  buildInputs = buildInputs
-> +  ++ stdenv.lib.optional stdenv.hostPlatform.isMinGW windows.pthreads
-> +  ++ stdenv.lib.optional stdenv.hostPlatform.isDarwin darwin.apple_sdk.frameworks.Security;
+###### Motivation for this change
 
-Not to import the discussion of #89563 here. But the underlying problem here is that `buildRustPackage` et al. do not properly define the crate dependency graph in Nix, so it is all or nothing. If dependent crates were also defined as Nix derivations (as e.g. `buildRustCrate` does), then we could just add the `Security` dependency to the small number of crates (`rand` etc.) that require it. In fact, we already have a bunch of these in `defaultCrateOverrides`:
+Reenables the TCP testsuite and only disables the single failing test.
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/rust/default-crate-overrides.nix
+https://github.com/MagicStack/uvloop/issues/355
 
-This issue also resurfaces with other Rust crates that depend on a native library., it's just that they are not as widely used. E.g., from a quick grep we have ~90 `buildRustPackage` derivations (out of ~280) that use `openssl`.
+Noticed the breakage in https://github.com/NixOS/nixpkgs/pull/95518#issuecomment-674522171 and wondered why master was not affected.
 
-**Edit:** removed the last paragraph, too opinionated ;).
+The port to stable blocks #95518.
 
-**Edit 2:** sorry for repeating your point @LnL7, I didn't see your comment yet.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95591
+base-commit: 7a7cab9e62554fa71d88ed03f0776b8ad68197ae
