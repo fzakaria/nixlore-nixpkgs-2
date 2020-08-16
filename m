@@ -1,39 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] python: matplotlib: 3.3.0 -> 3.3.1
-Date: Sun, 16 Aug 2020 17:34:10 +0000
-Message-ID: <95609.patch.1bcc07f8f515@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] python: mautrix: 0.5.8 -> 0.6.1
+Date: Sun, 16 Aug 2020 17:34:11 +0000
+Message-ID: <95609.patch.ad83814375cc@nixpkgs.nixlore.dev>
 In-Reply-To: <95609@nixpkgs.nixlore.dev>
 References: <95609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95609/commits/1bcc07f8f5155564599b9da61871e37af277fd94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95609/commits/ad83814375cce31f282e04abb1862b6f5b463860
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/matplotlib/default.nix | 4 ++--
+ pkgs/development/python-modules/mautrix/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
-index 774fbc287937..1922c6a75a8b 100644
---- a/pkgs/development/python-modules/matplotlib/default.nix
-+++ b/pkgs/development/python-modules/matplotlib/default.nix
-@@ -20,14 +20,14 @@ assert enableTk -> (tcl != null)
- assert enableQt -> pyqt5 != null;
+diff --git a/pkgs/development/python-modules/mautrix/default.nix b/pkgs/development/python-modules/mautrix/default.nix
+index 50b81cef945d..f40a24afeaeb 100644
+--- a/pkgs/development/python-modules/mautrix/default.nix
++++ b/pkgs/development/python-modules/mautrix/default.nix
+@@ -4,11 +4,11 @@
  
  buildPythonPackage rec {
--  version = "3.3.0";
-+  version = "3.3.1";
-   pname = "matplotlib";
- 
-   disabled = !isPy3k;
+   pname = "mautrix";
+-  version = "0.5.8";
++  version = "0.6.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "24e8db94948019d531ce0bcd637ac24b1c8f6744ac86d2aa0eb6dbaeb1386f82";
-+    sha256 = "87f53bcce90772f942c2db56736788b39332d552461a5cb13f05ff45c1680f0e";
+-    sha256 = "1hqg32n7pmjhap0ybfcf05zgfcyyirb4fm1m7gf44dwh40da6qz0";
++    sha256 = "a86c6448fb3c0f5e149f3347fbf0cd776431aec16a137a9b45298b6fe5991e42";
    };
  
-   XDG_RUNTIME_DIR = "/tmp";
+   propagatedBuildInputs = [
