@@ -1,19 +1,31 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: add toApp
-Date: Sun, 16 Aug 2020 21:15:41 +0000
-Message-ID: <95615.c674578941@nixpkgs.nixlore.dev>
-In-Reply-To: <95615@nixpkgs.nixlore.dev>
-References: <95615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux_zen: 5.7.10 -> 5.8.1
+Date: Sun, 16 Aug 2020 21:18:03 +0000
+Message-ID: <95621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95615#issuecomment-674578941
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95621
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's an entirely reasonable question and also one that @domenkozar was making in his comment in the previous PR: https://github.com/NixOS/nixpkgs/pull/67392#issuecomment-524887708 (which also stalled the previous PR).
+###### Motivation for this change
 
-Assuming that `lib.toApp` gets merged today, it doesn't prevent to extend the heuristic (and port it back to `nix run`).
+###### Things done
 
-Previously I thought that build-time checking would necessarily require double the number of derivations. But your question actually gave me the idea that it could be possible to just make it an extra stdenv.mkDerivation attribute that can be verified in the checkPhase.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95621
+base-commit: e087c629a4f8f7c2f4ece449a0e6e9a99577088b
