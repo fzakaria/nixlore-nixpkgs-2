@@ -1,37 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] python: pq: 1.8.1 -> 1.8.2
-Date: Sun, 16 Aug 2020 17:34:44 +0000
-Message-ID: <95609.patch.28e73d9956d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] python: prawcore: 1.4.0 -> 1.5.0
+Date: Sun, 16 Aug 2020 17:34:45 +0000
+Message-ID: <95609.patch.c45eab5a5408@nixpkgs.nixlore.dev>
 In-Reply-To: <95609@nixpkgs.nixlore.dev>
 References: <95609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95609/commits/28e73d9956d866105824b99d3ec090fc10885861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95609/commits/c45eab5a540880355350e5a130e082ff8535fdf8
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pq/default.nix | 4 ++--
+ pkgs/development/python-modules/prawcore/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pq/default.nix b/pkgs/development/python-modules/pq/default.nix
-index 1227a6749883..75a722d831ee 100644
---- a/pkgs/development/python-modules/pq/default.nix
-+++ b/pkgs/development/python-modules/pq/default.nix
-@@ -7,12 +7,12 @@
+diff --git a/pkgs/development/python-modules/prawcore/default.nix b/pkgs/development/python-modules/prawcore/default.nix
+index 39e3bb239c6a..7be75eae90a5 100644
+--- a/pkgs/development/python-modules/prawcore/default.nix
++++ b/pkgs/development/python-modules/prawcore/default.nix
+@@ -6,12 +6,12 @@
  
  buildPythonPackage rec {
-   pname = "pq";
--  version = "1.8.1";
-+  version = "1.8.2";
-   disabled = isPy27;
+   pname = "prawcore";
+-  version = "1.4.0";
++  version = "1.5.0";
+   disabled = isPy27; # see https://github.com/praw-dev/prawcore/pull/101
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "9e2c0195488263902ebc9da8df6c82bebe4ee32c79d9ecd0cdc2945afbf7ad32";
-+    sha256 = "f54143844e73f4182532e68548dee447dd78dd00310a087e8cdee756d476a173";
+-    sha256 = "cf71388d869becbcbdfd90258b19d2173c197a457f2dd0bef0566b6cfb9b95a1";
++    sha256 = "1f1eafc8a65d671f9892354f73142014fbb5d3a9ee621568c662d0a354e0578b";
    };
  
-   # psycopg2cffi is compatible with psycopg2 and author states that
+   propagatedBuildInputs = [
