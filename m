@@ -1,17 +1,22 @@
-From: "jonasnick" <jonasnick@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add btcpayserver
-Date: Sun, 16 Aug 2020 18:01:33 +0000
-Message-ID: <95104.r468083003@nixpkgs.nixlore.dev>
-In-Reply-To: <95104@nixpkgs.nixlore.dev>
-References: <95104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appmenu-gtk-module: init at 0.7.6
+Date: Sun, 16 Aug 2020 18:02:33 +0000
+Message-ID: <95412.c674557729@nixpkgs.nixlore.dev>
+In-Reply-To: <95412@nixpkgs.nixlore.dev>
+References: <95412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95104#pullrequestreview-468083003
-X-GitHub-Login: jonasnick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95412#issuecomment-674557729
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the package! I am not qualified to review dotnet packaging but is there an existing similar package already? Fwiw, I can build it on archlinux with sandbox and I can successfully play around with `btcpayserver` after installing `dotnet-sdk_3`. Is that dotnet-sdk_3 runtime dependency necessary? The wasabibackend package doesn't seem to require this.
+Because it gets the installation path from pkg-config.
 
-Is it true that the nbxplorer package is independent and is not a dependency of btcpayserver?
+Looking at
+
+https://github.com/rilian-la-te/vala-panel-appmenu/commit/88670087e2d6df24c0aec521680a6e28d2e4773a#diff-cc995e395ef61a60d3fed19e66fe9ca8R42
+https://github.com/rilian-la-te/vala-panel-appmenu/commit/88670087e2d6df24c0aec521680a6e28d2e4773a#diff-2e797d7dc74fd47eb280e1b101cf2105R5
+
+You should be able to override it by setting `PKG_CONFIG_GTK__3_0_LIBDIR = "${placeholder "out"}/lib";`. That is if you use `meson` and `ninja`. (not sure if `cmake` uses the same but Meson is nicer anyway.)
