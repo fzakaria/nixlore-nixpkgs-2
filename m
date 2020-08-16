@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] GHC / Haskell packages, wasm cross compilation support
-Date: Sat, 15 Aug 2020 06:57:24 +0000
-Message-ID: <92168.c674359454@nixpkgs.nixlore.dev>
-In-Reply-To: <92168@nixpkgs.nixlore.dev>
-References: <92168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lego: 3.7.0 -> 3.8.0
+Date: Sun, 16 Aug 2020 01:45:56 +0000
+Message-ID: <92233.closed.1597542356@nixpkgs.nixlore.dev>
+In-Reply-To: <92233@nixpkgs.nixlore.dev>
+References: <92233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92168#issuecomment-674359454
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92233
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rebase. I leave it to the Haskell maintainers to merge it into *staging* or the haskell-updates branch.
+Closed without merging.
