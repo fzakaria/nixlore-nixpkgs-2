@@ -1,36 +1,27 @@
-From: "Michiel Leenaars" <ml.software@leenaa.rs>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.dkimpy: 1.0.4 -> 1.0.5
-Date: Sun, 16 Aug 2020 13:01:01 +0000
-Message-ID: <95589.patch.2256a06e74ec@nixpkgs.nixlore.dev>
-In-Reply-To: <95589@nixpkgs.nixlore.dev>
-References: <95589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildRustPackage: add darwin Security to buildInputs
+Date: Sun, 16 Aug 2020 13:03:45 +0000
+Message-ID: <95556.rc471110642@nixpkgs.nixlore.dev>
+In-Reply-To: <95556.rc471066522@nixpkgs.nixlore.dev>
+References: <95556@nixpkgs.nixlore.dev> <95556.rc471066522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95589/commits/2256a06e74ecd7df042d130316048d69d9129b21
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95556#discussion_r471110642
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dkimpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
+> @@ -89,7 +90,9 @@ stdenv.mkDerivation (args // {
+>    patchRegistryDeps = ./patch-registry-deps;
+>  
+>    nativeBuildInputs = nativeBuildInputs ++ [ cacert git cargo rustc ];
+> -  buildInputs = buildInputs ++ stdenv.lib.optional stdenv.hostPlatform.isMinGW windows.pthreads;
+> +  buildInputs = buildInputs
+> +  ++ stdenv.lib.optional stdenv.hostPlatform.isMinGW windows.pthreads
+> +  ++ stdenv.lib.optional stdenv.hostPlatform.isDarwin darwin.apple_sdk.frameworks.Security;
 
-diff --git a/pkgs/development/python-modules/dkimpy/default.nix b/pkgs/development/python-modules/dkimpy/default.nix
-index 5d045e5108a8..9147435076dc 100644
---- a/pkgs/development/python-modules/dkimpy/default.nix
-+++ b/pkgs/development/python-modules/dkimpy/default.nix
-@@ -3,11 +3,11 @@
- 
- buildPythonPackage rec {
-   pname = "dkimpy";
--  version = "1.0.4";
-+  version = "1.0.5";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "14idcs0wiyc0iyi5bz3xqimxf3x6dizcjfn92s2ka5zxp95xdyvd";
-+    hash = "sha256:088iz5cqjqh4c7141d94pvn13bh25aizqlrifwv6fs5g16zj094s";
- };
- 
-   checkInputs = [ pytest ];
+I think we're kinda past the point of including it for convience, by not including it we're just adding cruft to packages and making more work for ourselves.
+
+I'm pretty sure if I keep looking I'll be able to get `Security` past 50% for `buildRustPackage`s.
