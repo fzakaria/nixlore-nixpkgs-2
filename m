@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libnifalcon: init at 1.1
-Date: Sun, 16 Aug 2020 03:11:36 +0000
-Message-ID: <95355.rc471058641@nixpkgs.nixlore.dev>
+Date: Sun, 16 Aug 2020 03:11:48 +0000
+Message-ID: <95355.rc471058659@nixpkgs.nixlore.dev>
 In-Reply-To: <95355.patch.885b4d95edbf@nixpkgs.nixlore.dev>
 References: <95355@nixpkgs.nixlore.dev> <95355.patch.885b4d95edbf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95355#discussion_r471058641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95355#discussion_r471058659
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,12 +14,16 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/libraries/libnifalcon/default.nix b/pkgs/development/libraries/libnifalcon/default.nix
 > @@ -0,0 +1,37 @@
-> +{ stdenv, fetchFromGitHub, cmake, doxygen, libusb1, pkgconfig, expat }:
+> [...]
 > +
 > +stdenv.mkDerivation rec {
 > +  name = "libnifalcon-1.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "libnifalcon";
+> +    repo = "libnifalcon";
+> +    rev = "c1546ec8d9a94b3be7d74f8ba9f1a121a0ebb0c2";
 
 ```suggestion
-  pname = "libnifalcon";
-  version = "1.1";
+    rev = version;
 ```
