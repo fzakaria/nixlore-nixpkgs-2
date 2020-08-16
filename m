@@ -1,15 +1,15 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmenu: init at 4.3.1
-Date: Sun, 16 Aug 2020 10:21:56 +0000
-Message-ID: <94095.r468051607@nixpkgs.nixlore.dev>
-In-Reply-To: <94095@nixpkgs.nixlore.dev>
-References: <94095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] environment.noXlibs: disable X11 support in cairo
+Date: Sun, 16 Aug 2020 10:33:45 +0000
+Message-ID: <94486.merged.1597574025@nixpkgs.nixlore.dev>
+In-Reply-To: <94486@nixpkgs.nixlore.dev>
+References: <94486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94095#pullrequestreview-468051607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94486
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 8f1de2e7c091acaf636e23ad02b335bdd4305bfc.
