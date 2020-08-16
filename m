@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] python: msal: 1.3.0 -> 1.4.3
-Date: Sun, 16 Aug 2020 17:34:16 +0000
-Message-ID: <95609.patch.0f8c950ecb16@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] python: mt-940: 4.21.0 -> 4.23.0
+Date: Sun, 16 Aug 2020 17:34:17 +0000
+Message-ID: <95609.patch.00fc03dba71f@nixpkgs.nixlore.dev>
 In-Reply-To: <95609@nixpkgs.nixlore.dev>
 References: <95609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95609/commits/0f8c950ecb16733461ba864e32dbc3f133196948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95609/commits/00fc03dba71ffb6a2e4145e1dbb3fc8d45d3918a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/msal/default.nix | 4 ++--
+ pkgs/development/python-modules/mt-940/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/msal/default.nix b/pkgs/development/python-modules/msal/default.nix
-index e07be20b2642..a75560e3b556 100644
---- a/pkgs/development/python-modules/msal/default.nix
-+++ b/pkgs/development/python-modules/msal/default.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/development/python-modules/mt-940/default.nix b/pkgs/development/python-modules/mt-940/default.nix
+index 01abd718c758..e16992929442 100644
+--- a/pkgs/development/python-modules/mt-940/default.nix
++++ b/pkgs/development/python-modules/mt-940/default.nix
+@@ -3,12 +3,12 @@
+ }:
  
  buildPythonPackage rec {
-   pname = "msal";
--  version = "1.3.0";
-+  version = "1.4.3";
+-  version = "4.21.0";
++  version = "4.23.0";
+   pname = "mt-940";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "5442a3a9d006506e653d3c4daff40538bdf067bf07b6b73b32d1b231d5e77a92";
-+    sha256 = "51b8e8e0d918d9b4813f006324e7c4e21eb76268dd4c1a06d811a3475ad4ac57";
+-    sha256 = "7cbd88fd7252d5a2694593633b31f819eb302423058fecb9f9959e74c01c2b86";
++    sha256 = "9274bc8298b2d4b69cb3936bdcda315b50e45975789f519a237bdec58346b8d7";
    };
  
-   propagatedBuildInputs = [
+   propagatedBuildInputs = lib.optional (!isPy3k) enum34;
