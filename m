@@ -1,26 +1,25 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rargs: init at 0.3.0
-Date: Sun, 16 Aug 2020 03:10:05 +0000
-Message-ID: <95509.rc471058540@nixpkgs.nixlore.dev>
-In-Reply-To: <95509.patch.03c83e830fb7@nixpkgs.nixlore.dev>
-References: <95509@nixpkgs.nixlore.dev> <95509.patch.03c83e830fb7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnifalcon: init at 1.1
+Date: Sun, 16 Aug 2020 03:11:36 +0000
+Message-ID: <95355.rc471058641@nixpkgs.nixlore.dev>
+In-Reply-To: <95355.patch.885b4d95edbf@nixpkgs.nixlore.dev>
+References: <95355@nixpkgs.nixlore.dev> <95355.patch.885b4d95edbf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95509#discussion_r471058540
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95355#discussion_r471058641
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -26675,6 +26675,9 @@ in
->  
->    py-wmi-client = callPackage ../tools/networking/py-wmi-client { };
->  
-> +  rargs = callPackage ../tools/misc/rargs { };
+> diff --git a/pkgs/development/libraries/libnifalcon/default.nix b/pkgs/development/libraries/libnifalcon/default.nix
+> @@ -0,0 +1,37 @@
+> +{ stdenv, fetchFromGitHub, cmake, doxygen, libusb1, pkgconfig, expat }:
 > +
-> +
+> +stdenv.mkDerivation rec {
+> +  name = "libnifalcon-1.1";
 
-NIT: extra newline
 ```suggestion
+  pname = "libnifalcon";
+  version = "1.1";
 ```
