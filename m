@@ -1,44 +1,100 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] arrow-cpp: 0.17.1 -> 1.0.0
-Date: Sun, 16 Aug 2020 17:09:31 +0000
-Message-ID: <95607@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] arrow-cpp: 0.17.1 -> 1.0.0
+Date: Sun, 16 Aug 2020 17:09:32 +0000
+Message-ID: <95607.patch.41558b71c107@nixpkgs.nixlore.dev>
+In-Reply-To: <95607@nixpkgs.nixlore.dev>
+References: <95607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95607/commits/41558b71c107c8073ad8fa368f77fa9662ad5fb0
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fixes pyarrow packages
-
-cc @FRidh
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-failures broken on master
-```
-https://github.com/NixOS/nixpkgs/pull/95607
-3 packages failed to build:
-python37Packages.google_cloud_bigquery python37Packages.ibis-framework python38Packages.google_cloud_bigquery
-
-5 packages built:
-arrow-cpp python37Packages.intake python37Packages.pyarrow python38Packages.intake python38Packages.pyarrow
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95607
-base-commit: bda86eee87658f25cc918adb4c821e482ff24249
+ .../libraries/arrow-cpp/default.nix           | 36 +++++++++++--------
+ 1 file changed, 22 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
+index a989833249cc..917c97a8279b 100644
+--- a/pkgs/development/libraries/arrow-cpp/default.nix
++++ b/pkgs/development/libraries/arrow-cpp/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, lib, fetchurl, fetchFromGitHub, fetchpatch, fixDarwinDylibNames, autoconf, boost
+ , brotli, cmake, flatbuffers, gflags, glog, gtest, lz4, perl
+-, python3, rapidjson, snappy, thrift, which, zlib, zstd
++, python3, rapidjson, snappy, thrift, which, zlib, zstd, utf8proc
+ , enableShared ? true }:
+ 
+ let
+@@ -10,15 +10,21 @@ let
+     rev = "bcd9ebcf9204a346df47204fe21b85c8d0498816";
+     sha256 = "0m16pqzbvxiaradq088q5ai6fwnz9srbap996397znwppvva479b";
+   };
++  arrow-testing = fetchFromGitHub {
++    owner = "apache";
++    repo = "arrow-testing";
++    rev = "ef4ece6f1dddf6abb71ed429724adde330a4b78f";
++    sha256 = "0dbxzsy0dm76q7hlkrillra4zd26y3nyiqsn7q3wi6r1x048yclq";
++  };
+ 
+ in stdenv.mkDerivation rec {
+   pname = "arrow-cpp";
+-  version = "0.17.1";
++  version = "1.0.0";
+ 
+   src = fetchurl {
+     url =
+       "mirror://apache/arrow/arrow-${version}/apache-arrow-${version}.tar.gz";
+-    sha256 = "18lyvbibfdw3w77cy5whbq7c6mshn5fg2bhvgw7v226a7cs1rifb";
++    sha256 = "0hzjrhr4brqpmy9f8fbj9p5a482ya8kjhkycz6maa0w2nkzbkpc6";
+   };
+ 
+   sourceRoot = "apache-arrow-${version}/cpp";
+@@ -37,18 +43,18 @@ in stdenv.mkDerivation rec {
+     ./darwin.patch
+ 
+     # fix musl build
+-    (fetchpatch {
+-      url = "https://github.com/apache/arrow/commit/de4168786dfd8ab932f48801e0a7a6b8a370c19d.diff";
+-      sha256 = "1nl4y1rwdl0gn67v7l05ibc4lwkn6x7fhwbmslmm08cqmwfjsx3y";
+-      stripLen = 1;
+-    })
++    #(fetchpatch {
++    #  url = "https://github.com/apache/arrow/commit/de4168786dfd8ab932f48801e0a7a6b8a370c19d.diff";
++    #  sha256 = "1nl4y1rwdl0gn67v7l05ibc4lwkn6x7fhwbmslmm08cqmwfjsx3y";
++    #  stripLen = 1;
++    #})
+ 
+-    # fix build for "ZSTD_SOURCE=SYSTEM"
+-    (fetchpatch {
+-      url = "https://github.com/apache/arrow/commit/13cb3dbded1928d2e96574895bebaf9098a4796d.diff";
+-      sha256 = "12z3ys47qp2x8f63lggiyj4xs2kmg804ri4xqysw5krbjz2hr6rb";
+-      stripLen = 1;
+-    })
++    ## fix build for "ZSTD_SOURCE=SYSTEM"
++    #(fetchpatch {
++    #  url = "https://github.com/apache/arrow/commit/13cb3dbded1928d2e96574895bebaf9098a4796d.diff";
++    #  sha256 = "12z3ys47qp2x8f63lggiyj4xs2kmg804ri4xqysw5krbjz2hr6rb";
++    #  stripLen = 1;
++    #})
+   ] ++ lib.optionals (!enableShared) [
+     # The shared jemalloc lib is unused and breaks in static mode due to missing -fpic.
+     ./jemalloc-disable-shared.patch
+@@ -70,6 +76,7 @@ in stdenv.mkDerivation rec {
+     rapidjson
+     snappy
+     thrift
++    utf8proc
+     zlib
+     zstd
+   ] ++ lib.optionals enableShared [
+@@ -113,6 +120,7 @@ in stdenv.mkDerivation rec {
+   ] ++ lib.optional (!stdenv.isx86_64) "-DARROW_USE_SIMD=OFF";
+ 
+   doInstallCheck = true;
++  ARROW_TEST_DATA = if doInstallCheck then "${arrow-testing}/data" else null;
+   PARQUET_TEST_DATA =
+     if doInstallCheck then "${parquet-testing}/data" else null;
+   installCheckInputs = [ perl which ];
