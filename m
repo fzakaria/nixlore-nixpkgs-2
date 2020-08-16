@@ -1,38 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] python: Pillow: 7.1.2 -> 7.2.0
-Date: Sun, 16 Aug 2020 17:34:40 +0000
-Message-ID: <95609.patch.18700f8c60a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] python: PIMS: 0.4.1 -> 0.5
+Date: Sun, 16 Aug 2020 17:34:41 +0000
+Message-ID: <95609.patch.39573ffb6b9b@nixpkgs.nixlore.dev>
 In-Reply-To: <95609@nixpkgs.nixlore.dev>
 References: <95609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95609/commits/18700f8c60a3ce3fc0ae2b47a74cdbad83329a24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95609/commits/39573ffb6b9b5a9f80922258968f9ed9cd7fdd4c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pillow/default.nix | 4 ++--
+ pkgs/development/python-modules/pims/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pillow/default.nix b/pkgs/development/python-modules/pillow/default.nix
-index cc9a77be7827..ab971e4201b5 100644
---- a/pkgs/development/python-modules/pillow/default.nix
-+++ b/pkgs/development/python-modules/pillow/default.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/development/python-modules/pims/default.nix b/pkgs/development/python-modules/pims/default.nix
+index c7037cf5385f..76eaa4fac698 100644
+--- a/pkgs/development/python-modules/pims/default.nix
++++ b/pkgs/development/python-modules/pims/default.nix
+@@ -10,12 +10,12 @@
+ }:
  
  buildPythonPackage rec {
-   pname = "Pillow";
--  version = "7.1.2";
-+  version = "7.2.0";
- 
-   disabled = !isPy3k;
+-  version = "0.4.1";
++  version = "0.5";
+   pname = "PIMS";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1pdh1zzdwxilvsjg6rnl4q810pc2p2y16q6lx9gzzihb25h9kd50";
-+    sha256 = "97f9e7953a77d5a70f49b9a48da7776dc51e9b738151b22dacf101641594a626";
+-    sha256 = "6a53a155e900b44e71127a1e1fccbfbaed7eec3c2b52497c40c23a05f334c9dd";
++    sha256 = "a02cdcbb153e2792042fb0bae7df4f30878bbba1f2d176114a87ee0dc18715a0";
    };
  
-   # Disable imagefont tests, because they don't work well with infinality:
+   checkInputs = [ nose ];
