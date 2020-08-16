@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildGo{Module,Package}: remove platform.all from packages
-Date: Sun, 16 Aug 2020 02:34:46 +0000
-Message-ID: <95539.r468029089@nixpkgs.nixlore.dev>
-In-Reply-To: <95539@nixpkgs.nixlore.dev>
-References: <95539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mycrypto: init at 1.7.11
+Date: Sun, 16 Aug 2020 02:39:18 +0000
+Message-ID: <95534.r468029232@nixpkgs.nixlore.dev>
+In-Reply-To: <95534@nixpkgs.nixlore.dev>
+References: <95534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95539#pullrequestreview-468029089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95534#pullrequestreview-468029232
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,8 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+diff LGTM
+gui launches fine
 
-Result of nixpkgs-review pr 95539 [1](https://github.com/Mic92/nixpkgs-review)
+```
+[11 built, 63 copied (327.1 MiB), 14.3 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/95534
+1 package built:
+mycrypto
+```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
