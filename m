@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netcdf: prevent bogus runtime dependency on gcc
-Date: Sun, 16 Aug 2020 05:38:04 +0000
-Message-ID: <90116.c674482225@nixpkgs.nixlore.dev>
-In-Reply-To: <90116@nixpkgs.nixlore.dev>
-References: <90116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: make nls support optional
+Date: Sun, 16 Aug 2020 10:38:29 +0000
+Message-ID: <90279.merged.1597574309@nixpkgs.nixlore.dev>
+In-Reply-To: <90279@nixpkgs.nixlore.dev>
+References: <90279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90116#issuecomment-674482225
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90279
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, thanks. Please ping me if any PR gets stuck
+Merged into master as a5985162e31587ae04ddc65c4e06146c2aff104c.
