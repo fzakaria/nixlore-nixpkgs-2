@@ -1,40 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] python: lightparam: 0.3.7 -> 0.4.6
-Date: Sun, 16 Aug 2020 17:34:05 +0000
-Message-ID: <95609.patch.3658ffdb5454@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] python: llvmlite: 0.33.0 -> 0.34.0
+Date: Sun, 16 Aug 2020 17:34:06 +0000
+Message-ID: <95609.patch.450c9af7c772@nixpkgs.nixlore.dev>
 In-Reply-To: <95609@nixpkgs.nixlore.dev>
 References: <95609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95609/commits/3658ffdb5454ecc4e65ec9d5b8edf98094ead97b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95609/commits/450c9af7c772a991d49be6a225ddc2a69aa73e06
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/lightparam/default.nix | 4 ++--
+ pkgs/development/python-modules/llvmlite/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/lightparam/default.nix b/pkgs/development/python-modules/lightparam/default.nix
-index 6681b528b8c1..b3ddb7655c0c 100644
---- a/pkgs/development/python-modules/lightparam/default.nix
-+++ b/pkgs/development/python-modules/lightparam/default.nix
-@@ -4,7 +4,7 @@
+diff --git a/pkgs/development/python-modules/llvmlite/default.nix b/pkgs/development/python-modules/llvmlite/default.nix
+index c96975412b96..7a7106a5eaa6 100644
+--- a/pkgs/development/python-modules/llvmlite/default.nix
++++ b/pkgs/development/python-modules/llvmlite/default.nix
+@@ -11,13 +11,13 @@
  
  buildPythonPackage rec {
-   pname = "lightparam";
--  version = "0.3.7";
-+  version = "0.4.6";
-   disabled = !isPy3k;
-   format = "wheel";
+   pname = "llvmlite";
+-  version = "0.33.0";
++  version = "0.34.0";
  
-@@ -12,7 +12,7 @@ buildPythonPackage rec {
+   disabled = isPyPy || !isPy3k;
+ 
+   src = fetchPypi {
      inherit pname version;
-     format = "wheel";
-     python = "py3";
--    sha256 = "53d5d5b225bac27bc14929c9ad4e51ece4f692813dd367f317fb1586145d93f1";
-+    sha256 = "eca63016524208afb6a06db19baf659e698cce3ae2e57be15b37bc988549c631";
+-    sha256 = "9c8aae96f7fba10d9ac864b443d1e8c7ee4765c31569a2b201b3d0b67d8fc596";
++    sha256 = "f03ee0d19bca8f2fe922bb424a909d05c28411983b0c2bc58b020032a0d11f63";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [ llvm ];
