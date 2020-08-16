@@ -1,44 +1,33 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "paholg" <paholg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jxrlib: fix/enable for darwin
-Date: Sun, 16 Aug 2020 22:40:32 +0000
-Message-ID: <95625.patch.1bee13eff3a1@nixpkgs.nixlore.dev>
-In-Reply-To: <95625@nixpkgs.nixlore.dev>
-References: <95625@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python: tvnamer: 2.5.1 -> 3.0
+Date: Sun, 16 Aug 2020 22:49:35 +0000
+Message-ID: <95626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95625/commits/1bee13eff3a1dd93e2ec51d7efc2259086b839d3
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95626
+X-GitHub-Login: paholg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/jxrlib/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/jxrlib/default.nix b/pkgs/development/libraries/jxrlib/default.nix
-index e119c75ff8dd..f0f5b9d77934 100644
---- a/pkgs/development/libraries/jxrlib/default.nix
-+++ b/pkgs/development/libraries/jxrlib/default.nix
-@@ -13,6 +13,12 @@ stdenv.mkDerivation rec {
-     sha256 = "0rk3hbh00nw0wgbfbqk1szrlfg3yq7w6ar16napww3nrlm9cj65w";
-   };
- 
-+  postPatch = stdenv.lib.optionalString stdenv.isDarwin ''
-+    substituteInPlace Makefile \
-+      --replace '-shared' '-dynamiclib -undefined dynamic_lookup' \
-+      --replace '.so' '.dylib'
-+  '';
-+
-   nativeBuildInputs = [ python ];
- 
-   makeFlags = [ "DIR_INSTALL=$(out)" "SHARED=1" ];
-@@ -21,7 +27,7 @@ stdenv.mkDerivation rec {
-     description = "Implementation of the JPEG XR image codec standard";
-     homepage = "https://jxrlib.codeplex.com";
-     license = licenses.bsd2;
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-     maintainers = with maintainers; [ romildo ];
-   };
- }
+New upstream version
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95626
+base-commit: d93c4e2f85cefff85d2bc09b696539cfa5189f50
