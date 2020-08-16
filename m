@@ -1,51 +1,23 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sigil: 0.9.14 -> 0.9.16
-Date: Sun, 16 Aug 2020 11:55:17 +0000
-Message-ID: <95583.patch.fecd3c6d7f01@nixpkgs.nixlore.dev>
-In-Reply-To: <95583@nixpkgs.nixlore.dev>
-References: <95583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flam3: fix license (gpl3Only, not cc-by-nc-sa-20)
+Date: Sun, 16 Aug 2020 11:55:18 +0000
+Message-ID: <95572.rc471103875@nixpkgs.nixlore.dev>
+In-Reply-To: <95572.patch.0fb618a733af@nixpkgs.nixlore.dev>
+References: <95572@nixpkgs.nixlore.dev> <95572.patch.0fb618a733af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95583/commits/fecd3c6d7f01aac87f4c5d31da513c0d8b903344
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95572#discussion_r471103875
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-addressing CVE-2019-14452
----
- pkgs/applications/editors/sigil/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/tools/graphics/flam3/default.nix b/pkgs/tools/graphics/flam3/default.nix
+> @@ -19,6 +19,6 @@ stdenv.mkDerivation rec {
+>      homepage = "https://flam3.com/";
+>      maintainers = [ maintainers.nand0p ];
+>      platforms = platforms.linux;
+> -    license = licenses.cc-by-nc-sa-20;
+> +    license = licenses.gpl3Only;
 
-diff --git a/pkgs/applications/editors/sigil/default.nix b/pkgs/applications/editors/sigil/default.nix
-index ac171f60ead7..7aa36e34319f 100644
---- a/pkgs/applications/editors/sigil/default.nix
-+++ b/pkgs/applications/editors/sigil/default.nix
-@@ -1,15 +1,15 @@
- { stdenv, mkDerivation, fetchFromGitHub, cmake, pkgconfig, makeWrapper
- , boost, xercesc
--, qtbase, qttools, qtwebkit, qtxmlpatterns
-+, qtbase, qttools, qtwebengine, qtxmlpatterns
- , python3, python3Packages
- }:
- 
- mkDerivation rec {
-   pname = "sigil";
--  version = "0.9.14";
-+  version = "0.9.16";
- 
-   src = fetchFromGitHub {
--    sha256 = "0fmfbfpnmhclbbv9cbr1xnv97si6ls7331kk3ix114iqkngqwgl1";
-+    sha256 = "1xxd59j21g31lp9phrf64y9zvg15g8mk6snsp3n4f6bsf44dn4ha";
-     rev = version;
-     repo = "Sigil";
-     owner = "Sigil-Ebook";
-@@ -20,7 +20,7 @@ mkDerivation rec {
-   nativeBuildInputs = [ cmake pkgconfig makeWrapper ];
- 
-   buildInputs = [
--    boost xercesc qtbase qttools qtwebkit qtxmlpatterns
-+    boost xercesc qtbase qttools qtwebengine qtxmlpatterns
-     python3Packages.lxml ];
- 
-   dontWrapQtApps = true;
+Looks like `gpl3Plus`: https://github.com/scottdraves/flam3/search?q=license&unscoped_q=license
