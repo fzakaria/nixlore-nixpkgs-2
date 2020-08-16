@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] python: jupytext: 1.4.2 -> 1.5.2
-Date: Sun, 16 Aug 2020 17:33:57 +0000
-Message-ID: <95609.patch.eaae8b879c14@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] python: Keras: 2.3.1 -> 2.4.3
+Date: Sun, 16 Aug 2020 17:33:58 +0000
+Message-ID: <95609.patch.9363f34613c0@nixpkgs.nixlore.dev>
 In-Reply-To: <95609@nixpkgs.nixlore.dev>
 References: <95609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95609/commits/eaae8b879c14b73463095020ebff07a7953241f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95609/commits/9363f34613c074704f9c7ca0b8cb0764d0828ab8
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/jupytext/default.nix | 4 ++--
+ pkgs/development/python-modules/keras/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupytext/default.nix b/pkgs/development/python-modules/jupytext/default.nix
-index cee21edd2438..e4b285d4ea73 100644
---- a/pkgs/development/python-modules/jupytext/default.nix
-+++ b/pkgs/development/python-modules/jupytext/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/python-modules/keras/default.nix b/pkgs/development/python-modules/keras/default.nix
+index e255789aaf7d..8b6301ab59b7 100644
+--- a/pkgs/development/python-modules/keras/default.nix
++++ b/pkgs/development/python-modules/keras/default.nix
+@@ -6,11 +6,11 @@
  
  buildPythonPackage rec {
-   pname = "jupytext";
--  version = "1.4.2";
-+  version = "1.5.2";
+   pname = "Keras";
+-  version = "2.3.1";
++  version = "2.4.3";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "58b4c6bf48ba2e18bfc2d8358e852b6e3538ff664843398be09157c184ee1a27";
-+    sha256 = "1cebc9f5975b4c08db3de6d7d61b35f8c33a24cf2c8c04eee7b8a7aab8ddc39b";
+-    sha256 = "321d43772006a25a1d58eea17401ef2a34d388b588c9f7646c34796151ebc8cc";
++    sha256 = "fedd729b52572fb108a98e3d97e1bac10a81d3917d2103cc20ab2a5f03beb973";
    };
  
-   propagatedBuildInputs = [
+   checkInputs = [
