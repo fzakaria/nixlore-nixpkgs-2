@@ -1,38 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] python: pg8000: 1.15.3 -> 1.16.5
-Date: Sun, 16 Aug 2020 17:34:36 +0000
-Message-ID: <95609.patch.8b166fa9647a@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] python: pglast: 1.11 -> 1.12
+Date: Sun, 16 Aug 2020 17:34:37 +0000
+Message-ID: <95609.patch.c5c9e556b878@nixpkgs.nixlore.dev>
 In-Reply-To: <95609@nixpkgs.nixlore.dev>
 References: <95609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95609/commits/8b166fa9647a8fe4b827addd5540240959420c75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95609/commits/c5c9e556b8782602d50ee6030270a62d6c340d5c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pg8000/default.nix | 4 ++--
+ pkgs/development/python-modules/pglast/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pg8000/default.nix b/pkgs/development/python-modules/pg8000/default.nix
-index 0212e7ea425e..e4a158a7183b 100644
---- a/pkgs/development/python-modules/pg8000/default.nix
-+++ b/pkgs/development/python-modules/pg8000/default.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/development/python-modules/pglast/default.nix b/pkgs/development/python-modules/pglast/default.nix
+index 1668cd94ade9..032524fc5df3 100644
+--- a/pkgs/development/python-modules/pglast/default.nix
++++ b/pkgs/development/python-modules/pglast/default.nix
+@@ -11,11 +11,11 @@
  
  buildPythonPackage rec {
-   pname = "pg8000";
--  version = "1.15.3";
-+  version = "1.16.5";
- 
-   disabled = !isPy3k;
+   pname = "pglast";
+-  version = "1.11";
++  version = "1.12";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "af97353076b8e5d271d91c64c8ca806e2157d11b7862c90ff6f0e23be0fc217d";
-+    sha256 = "8af70cdfcc1fadafa32468a6af563e1c0b5271c4dcc99a4490030a128cb295a3";
+-    sha256 = "8463d60b9065daf26e3c0fa6e7515d2a4594847ab417be018858832a475105f1";
++    sha256 = "b5d6a105928d2285e43afb87d638ada844ed8933cc306c23a3c095684f3d3af4";
    };
  
-   propagatedBuildInputs = [ passlib ];
+   disabled = !isPy3k;
