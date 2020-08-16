@@ -1,27 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.Nikola: fix tests
-Date: Sun, 16 Aug 2020 04:33:14 +0000
-Message-ID: <95549.rc471063971@nixpkgs.nixlore.dev>
-In-Reply-To: <95549.rc471062288@nixpkgs.nixlore.dev>
-References: <95549@nixpkgs.nixlore.dev> <95549.rc471062288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustPackage: remove platform.all from packages
+Date: Sun, 16 Aug 2020 04:43:01 +0000
+Message-ID: <95551.merged.1597552981@nixpkgs.nixlore.dev>
+In-Reply-To: <95551@nixpkgs.nixlore.dev>
+References: <95551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95549#discussion_r471063971
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95551
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/Nikola/fix_markdown_test.patch b/pkgs/development/python-modules/Nikola/fix_markdown_test.patch
-> @@ -0,0 +1,25 @@
-> [...]
-> +@@ -31,8 +31,8 @@
-> + <table class="codehilitetable"><tr><td class="linenos">\
-> + <pre>1</pre>\
-> + </td><td class="code"><pre class="code literal-block">\
-> +-from this
-> +-</pre>
-> ++`from this
-> ++`</pre>
-
-another option is to use fetchpatch, here an example: https://github.com/NixOS/nixpkgs/pull/95524/files
+Merged into master as 3bb54189b0c8132752fff320a3bf441118119a5e.
