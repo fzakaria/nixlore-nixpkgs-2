@@ -1,35 +1,38 @@
-From: "bdesham" <bdesham@users.noreply.github.com>
+From: "Benjamin Esham" <benjamin@esham.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] swiftformat: 0.44.9 -> 0.45.6
-Date: Sun, 16 Aug 2020 14:43:16 +0000
-Message-ID: <95598@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] swiftformat: 0.44.9 -> 0.47.10
+Date: Sun, 16 Aug 2020 14:43:17 +0000
+Message-ID: <95598.patch.2bb75a03c28d@nixpkgs.nixlore.dev>
+In-Reply-To: <95598@nixpkgs.nixlore.dev>
+References: <95598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95598/commits/2bb75a03c28d33126572585e5a07c3e4e3a1b65d
 X-GitHub-Login: bdesham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version bump. The changelog is [here](https://github.com/nicklockwood/SwiftFormat/blob/0.45.6/CHANGELOG.md).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @alyssais – thank you for merging my earlier PR, #83113! Unfortunately I had let it get stale and now there’s an even newer version to upgrade to.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95598
-base-commit: bf5af5a5ded175259f23c0ac527ce9ef242f7c64
+ pkgs/development/tools/swiftformat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/swiftformat/default.nix b/pkgs/development/tools/swiftformat/default.nix
+index cb3ed5217f08..823496693f25 100644
+--- a/pkgs/development/tools/swiftformat/default.nix
++++ b/pkgs/development/tools/swiftformat/default.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "swiftformat";
+-  version = "0.44.9";
++  version = "0.47.10";
+ 
+   src = fetchFromGitHub {
+     owner = "nicklockwood";
+     repo = "SwiftFormat";
+     rev = version;
+-    sha256 = "0zajvbaf3r02k53lv5zdxf13apc6chnjmj69zkyac48lpnpbcxq6";
++    sha256 = "1gqxpymbhpmap0i2blg9akarlql4mkzv45l4i212gsxcs991b939";
+   };
+ 
+   preConfigure = "LD=$CC";
