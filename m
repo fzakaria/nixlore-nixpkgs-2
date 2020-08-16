@@ -1,22 +1,21 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cri-o: add pinns path and witch to crio.conf.d config style
-Date: Sun, 16 Aug 2020 11:32:57 +0000
-Message-ID: <95576.rc471101564@nixpkgs.nixlore.dev>
-In-Reply-To: <95576.rc471096606@nixpkgs.nixlore.dev>
-References: <95576@nixpkgs.nixlore.dev> <95576.rc471096606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] nginx: update nginxMainline and nginxModules
+Date: Sun, 16 Aug 2020 11:44:42 +0000
+Message-ID: <95573.c674516466@nixpkgs.nixlore.dev>
+In-Reply-To: <95573@nixpkgs.nixlore.dev>
+References: <95573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95576#discussion_r471101564
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95573#issuecomment-674516466
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/cri-o.nix b/nixos/modules/virtualisation/cri-o.nix
-> @@ -100,6 +100,7 @@ in
->        cgroup_manager = "systemd"
->        log_level = "${cfg.logLevel}"
->        manage_ns_lifecycle = true
-> +      pinns_path = "${pkgs.cri-o}/bin/pinns"
+> Original name `ngx_cache_purge`
 
-Fixed :+1:
+Fair enough. This still breaks backwards compatibility without any warnings though. Idk how `nginxModules` interacts with something like `aliases.nix`, but this change should definitely be documented somewhere and/or throw some warning/error like "fastcgi-cache-purge was renamed to cache-purge", because configs which use this will just break otherwise.
+
+> Easy to view what modules nginx is built with.
+
+You mean because of the `--add-module` lines? Alright.
