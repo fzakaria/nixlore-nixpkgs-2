@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] python: hickle: 3.4.8 -> 4.0.1
-Date: Sun, 16 Aug 2020 17:33:23 +0000
-Message-ID: <95609.patch.5ef3bca128de@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] python: hieroglyph: 1.0.0 -> 2.1.0
+Date: Sun, 16 Aug 2020 17:33:24 +0000
+Message-ID: <95609.patch.97e595f7fde4@nixpkgs.nixlore.dev>
 In-Reply-To: <95609@nixpkgs.nixlore.dev>
 References: <95609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95609/commits/5ef3bca128de2fd461d31b27ed3f6925e0ad3c62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95609/commits/97e595f7fde4a697bf1738a568fe2c192dc101b5
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/hickle/default.nix | 4 ++--
+ pkgs/development/python-modules/hieroglyph/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hickle/default.nix b/pkgs/development/python-modules/hickle/default.nix
-index 179830f8b5fc..f481509e6a37 100644
---- a/pkgs/development/python-modules/hickle/default.nix
-+++ b/pkgs/development/python-modules/hickle/default.nix
-@@ -18,11 +18,11 @@
+diff --git a/pkgs/development/python-modules/hieroglyph/default.nix b/pkgs/development/python-modules/hieroglyph/default.nix
+index ab6203581cd9..3303a84ccd81 100644
+--- a/pkgs/development/python-modules/hieroglyph/default.nix
++++ b/pkgs/development/python-modules/hieroglyph/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname   = "hickle";
--  version = "3.4.8";
-+  version = "4.0.1";
+   pname = "hieroglyph";
+-  version = "1.0.0";
++  version = "2.1.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "09e73029dc6c122f483fca4313a27cc483534145961e4786e65d60895054d940";
-+    sha256 = "fcf2c4f9e4b7f0d9dae7aa6c59a58473884017875d3b17898d56eaf8a9c1da96";
+-    sha256 = "8e137f0b1cd60c47b870011089790d3c8ddb74fcf409a75ddf2c7f2516ff337c";
++    sha256 = "b4b5db13a9d387438e610c2ca1d81386ccd206944d9a9dd273f21874486cddaf";
    };
  
-   postPatch = ''
+   propagatedBuildInputs = [ sphinx ];
