@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] python: importlib_resources: 1.5.0 -> 3.0.0
-Date: Sun, 16 Aug 2020 17:33:37 +0000
-Message-ID: <95609.patch.837987e1024d@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] python: inflection: 0.4.0 -> 0.5.0
+Date: Sun, 16 Aug 2020 17:33:38 +0000
+Message-ID: <95609.patch.58ce78ac21a8@nixpkgs.nixlore.dev>
 In-Reply-To: <95609@nixpkgs.nixlore.dev>
 References: <95609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95609/commits/837987e1024daef6f10e2e86cf2051719b311324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95609/commits/58ce78ac21a825844aae75b4f2608efc02e787c0
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/importlib-resources/default.nix            | 4 ++--
+ pkgs/development/python-modules/inflection/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/importlib-resources/default.nix b/pkgs/development/python-modules/importlib-resources/default.nix
-index 7faefd4c0e1e..0e1d4654c590 100644
---- a/pkgs/development/python-modules/importlib-resources/default.nix
-+++ b/pkgs/development/python-modules/importlib-resources/default.nix
-@@ -12,11 +12,11 @@
+diff --git a/pkgs/development/python-modules/inflection/default.nix b/pkgs/development/python-modules/inflection/default.nix
+index bf370d7ebf34..5721615c0c55 100644
+--- a/pkgs/development/python-modules/inflection/default.nix
++++ b/pkgs/development/python-modules/inflection/default.nix
+@@ -2,12 +2,12 @@
  
  buildPythonPackage rec {
-   pname = "importlib_resources";
--  version = "1.5.0";
-+  version = "3.0.0";
+   pname = "inflection";
+-  version = "0.4.0";
++  version = "0.5.0";
+   disabled = isPy27;
  
    src = fetchPypi {
-     inherit pname version;
--    sha256 = "1jilyxyb2z7hzcjhx1ddni52mq00i728wqh8f5k4469yhdkdz1vg";
-+    sha256 = "19f745a6eca188b490b1428c8d1d4a0d2368759f32370ea8fb89cad2ab1106c3";
+    inherit pname version;
+-   sha256 = "32a5c3341d9583ec319548b9015b7fbdf8c429cbcb575d326c33ae3a0e90d52c";
++   sha256 = "f576e85132d34f5bf7df5183c2c6f94cfb32e528f53065345cf71329ba0b8924";
    };
  
-   nativeBuildInputs = [ setuptools_scm toml ];
+   checkInputs = [ pytest ];
