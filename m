@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] python: green: 3.1.4 -> 3.2.1
-Date: Sun, 16 Aug 2020 17:33:21 +0000
-Message-ID: <95609.patch.137c41d8e8a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] python: hcloud: 1.9.0 -> 1.9.1
+Date: Sun, 16 Aug 2020 17:33:22 +0000
+Message-ID: <95609.patch.aad1c33a7868@nixpkgs.nixlore.dev>
 In-Reply-To: <95609@nixpkgs.nixlore.dev>
 References: <95609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95609/commits/137c41d8e8a3fdb9c98dc27f834b33a109bac5e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95609/commits/aad1c33a7868e5a700aef21e6a768f523ed7169d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/green/default.nix | 4 ++--
+ pkgs/development/python-modules/hcloud/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/green/default.nix b/pkgs/development/python-modules/green/default.nix
-index de1831e3317a..1d35978824ff 100644
---- a/pkgs/development/python-modules/green/default.nix
-+++ b/pkgs/development/python-modules/green/default.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/development/python-modules/hcloud/default.nix b/pkgs/development/python-modules/hcloud/default.nix
+index 7886746e31e3..9a99fb0953a2 100644
+--- a/pkgs/development/python-modules/hcloud/default.nix
++++ b/pkgs/development/python-modules/hcloud/default.nix
+@@ -12,11 +12,11 @@
  
  buildPythonPackage rec {
-   pname = "green";
--  version = "3.1.4";
-+  version = "3.2.1";
+   pname = "hcloud";
+-  version = "1.9.0";
++  version = "1.9.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "65f87e4c0d2aca63eb32b01c78233e6f920a58ebabc4f85dd9d8f1c6a92a5184";
-+    sha256 = "c5a90e247237ac7e320120961608cf65191134fa400d327cbd4d09864c880935";
+-    sha256 = "0dk30ga59lhqba1facram6ls52z45sld6b81gy5cl63q67smy08f";
++    sha256 = "069bf78a3c6cd642aae0b1a562b443d2670e6d73d507ce77cbf8a2c16974ca29";
    };
  
-   propagatedBuildInputs = [
+   propagatedBuildInputs = [ future requests python-dateutil ];
