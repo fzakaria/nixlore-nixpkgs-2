@@ -1,21 +1,16 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "troydm" <troydm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] pythonPackages.*: disable failing python2 builds
-Date: Sun, 16 Aug 2020 00:45:41 +0000
-Message-ID: <95540.c674463042@nixpkgs.nixlore.dev>
-In-Reply-To: <95540@nixpkgs.nixlore.dev>
-References: <95540@nixpkgs.nixlore.dev>
+Subject: Re: 20.03: Kernelmodule `rtl8192eu` causes kernel panics during boot when using 5.x kernel
+Date: Sun, 16 Aug 2020 01:08:17 +0000
+Message-ID: <95448.c674464505@nixpkgs.nixlore.dev>
+In-Reply-To: <95448@nixpkgs.nixlore.dev>
+References: <95448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95540#issuecomment-674463042
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95448#issuecomment-674464505
+X-GitHub-Login: troydm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-https://github.com/NixOS/nixpkgs/pull/95540
-2 packages built:
-python27Packages.pymystem3 python27Packages.wsproto
-
-$ nix-shell /home/jon/.cache/nixpkgs-review/pr-95540-1/shell.nix
-```
+I did PR not long ago which I've checked personally and it's working fine, but it's still open: https://github.com/NixOS/nixpkgs/pull/82451
+Haven't tried your PR @mweinelt but will try it out when I'll have some time
