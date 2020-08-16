@@ -1,36 +1,51 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [r20.03] sigil: 0.9.14 -> 0.9.16, addressing CVE-2019-14452
-Date: Sun, 16 Aug 2020 11:55:16 +0000
-Message-ID: <95583@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sigil: 0.9.14 -> 0.9.16
+Date: Sun, 16 Aug 2020 11:55:17 +0000
+Message-ID: <95583.patch.fecd3c6d7f01@nixpkgs.nixlore.dev>
+In-Reply-To: <95583@nixpkgs.nixlore.dev>
+References: <95583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95583/commits/fecd3c6d7f01aac87f4c5d31da513c0d8b903344
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nvd.nist.gov/vuln/detail/CVE-2019-14452
-
-Seems to work fine, tested non-nixos linux x86_64.
-
-`master` bumped in #95537
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+addressing CVE-2019-14452
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95583
-base-commit: f59b2717b1e74ba4b39d835b159deae65d91122a
+ pkgs/applications/editors/sigil/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/editors/sigil/default.nix b/pkgs/applications/editors/sigil/default.nix
+index ac171f60ead7..7aa36e34319f 100644
+--- a/pkgs/applications/editors/sigil/default.nix
++++ b/pkgs/applications/editors/sigil/default.nix
+@@ -1,15 +1,15 @@
+ { stdenv, mkDerivation, fetchFromGitHub, cmake, pkgconfig, makeWrapper
+ , boost, xercesc
+-, qtbase, qttools, qtwebkit, qtxmlpatterns
++, qtbase, qttools, qtwebengine, qtxmlpatterns
+ , python3, python3Packages
+ }:
+ 
+ mkDerivation rec {
+   pname = "sigil";
+-  version = "0.9.14";
++  version = "0.9.16";
+ 
+   src = fetchFromGitHub {
+-    sha256 = "0fmfbfpnmhclbbv9cbr1xnv97si6ls7331kk3ix114iqkngqwgl1";
++    sha256 = "1xxd59j21g31lp9phrf64y9zvg15g8mk6snsp3n4f6bsf44dn4ha";
+     rev = version;
+     repo = "Sigil";
+     owner = "Sigil-Ebook";
+@@ -20,7 +20,7 @@ mkDerivation rec {
+   nativeBuildInputs = [ cmake pkgconfig makeWrapper ];
+ 
+   buildInputs = [
+-    boost xercesc qtbase qttools qtwebkit qtxmlpatterns
++    boost xercesc qtbase qttools qtwebengine qtxmlpatterns
+     python3Packages.lxml ];
+ 
+   dontWrapQtApps = true;
