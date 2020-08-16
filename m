@@ -1,27 +1,38 @@
-From: "kcalvinalvin" <kcalvinalvin@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add btcpayserver
-Date: Sun, 16 Aug 2020 18:24:35 +0000
-Message-ID: <95104.rc471143191@nixpkgs.nixlore.dev>
-In-Reply-To: <95104.rc471140571@nixpkgs.nixlore.dev>
-References: <95104@nixpkgs.nixlore.dev> <95104.rc471140571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [r20.03] pythonPackages.asyncpg: add patch for CVE-2020-17446
+Date: Sun, 16 Aug 2020 18:25:49 +0000
+Message-ID: <95518.c674560347@nixpkgs.nixlore.dev>
+In-Reply-To: <95518@nixpkgs.nixlore.dev>
+References: <95518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95104#discussion_r471143191
-X-GitHub-Login: kcalvinalvin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95518#issuecomment-674560347
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/btcpayserver/default.nix b/pkgs/applications/blockchains/btcpayserver/default.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +
-> +  installPhase = ''
-> +      mkdir -p $out/bin/
-> +      cp -r ./* $out
-> +      script='#!/usr/bin/env bash\n#launch BTCpayserver\ndotnet run --no-launch-profile --no-build -c Release -p "REPLACE/BTCPayServer/BTCPayServer.csproj" -- $@'
-> +      echo -e $script | sed "s@REPLACE@$out@g" > $out/bin/run.sh
-> +      chmod +x $out/bin/run.sh
-> +      ln -s $out/bin/run.sh $out/bin/btcpayserver
+Result of `nixpkgs-review pr 95518` [1](https://github.com/Mic92/nixpkgs-review)
 
-It is not needed. Removed in the latest commit
+  11 packages built:
+- python37Packages.asyncpg
+
+- python37Packages.databases
+
+- python37Packages.fastapi
+
+- python37Packages.orm
+
+- python37Packages.starlette
+
+- python38Packages.asyncpg
+
+- python38Packages.databases
+
+- python38Packages.fastapi
+
+- python38Packages.orm
+
+- python38Packages.starlette
+
+- sourcehut.listssrht
