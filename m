@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lego: 3.7.0 -> 3.8.0
-Date: Sun, 16 Aug 2020 01:45:56 +0000
-Message-ID: <92233.closed.1597542356@nixpkgs.nixlore.dev>
-In-Reply-To: <92233@nixpkgs.nixlore.dev>
-References: <92233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] GHC / Haskell packages, wasm cross compilation support
+Date: Sun, 16 Aug 2020 19:58:57 +0000
+Message-ID: <92168.merged.1597607937@nixpkgs.nixlore.dev>
+In-Reply-To: <92168@nixpkgs.nixlore.dev>
+References: <92168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92233
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92168
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into staging as d4d9ad66a082f46c6e46010101aad7fcd64e110a.
