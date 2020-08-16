@@ -1,17 +1,21 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "neonfuz" <neonfuz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyspread: Correct dependencies and make wrapper
-Date: Sun, 16 Aug 2020 17:21:00 +0000
-Message-ID: <94537.c674553252@nixpkgs.nixlore.dev>
-In-Reply-To: <94537@nixpkgs.nixlore.dev>
-References: <94537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmenu: init at 4.3.1
+Date: Sun, 16 Aug 2020 18:06:10 +0000
+Message-ID: <94095.rc471141443@nixpkgs.nixlore.dev>
+In-Reply-To: <94095.rc471094478@nixpkgs.nixlore.dev>
+References: <94095@nixpkgs.nixlore.dev> <94095.rc471094478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94537#issuecomment-674553252
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94095#discussion_r471141443
+X-GitHub-Login: neonfuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have changed the way it is wrapped and adopted the above suggestions.
-@ofborg eval
-@ofborg build python36Packages.pyspread python37Packages.pyspread python38Packages.pyspread python39Packages.pyspread pyspread-app
+> diff --git a/pkgs/applications/misc/xmenu/default.nix b/pkgs/applications/misc/xmenu/default.nix
+> @@ -0,0 +1,24 @@
+> +{ stdenv, fetchgit, libX11, libXft, imlib2 }:
+> +
+> +{
+
+Surprisingly it does work for me, but I will change it.
