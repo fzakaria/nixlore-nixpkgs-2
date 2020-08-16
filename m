@@ -1,19 +1,33 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [haskell-updates] haskellPackages.haskell-language-server: 0.2.0 -> 0.3.0
-Date: Sun, 16 Aug 2020 12:04:40 +0000
-Message-ID: <95585.c674518372@nixpkgs.nixlore.dev>
-In-Reply-To: <95585@nixpkgs.nixlore.dev>
-References: <95585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.DBDMariaDB: init at 1.21
+Date: Sun, 16 Aug 2020 12:17:45 +0000
+Message-ID: <95587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95585#issuecomment-674518372
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95587
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thx for the quick review. I'll merge when the tests pass.
+###### Motivation for this change
 
-@GrahamcOfBorg build haskellPackages.retrie
-@GrahamcOfBorg build haskellPackages.fourmolu
-@GrahamcOfBorg build haskellPackages.haskell-language-server
+This PR adds the `DBD::MariaDB` driver for `DBI`
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95587
+base-commit: cf568e31f88769b1af42648608774d1998bbd8d2
