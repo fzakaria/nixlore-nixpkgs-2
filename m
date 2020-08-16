@@ -1,100 +1,23 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arrow-cpp: 0.17.1 -> 1.0.0
-Date: Sun, 16 Aug 2020 17:09:32 +0000
-Message-ID: <95607.patch.41558b71c107@nixpkgs.nixlore.dev>
-In-Reply-To: <95607@nixpkgs.nixlore.dev>
-References: <95607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rsa: 4.1.1 -> 4.6
+Date: Sun, 16 Aug 2020 17:10:27 +0000
+Message-ID: <95560.c674552096@nixpkgs.nixlore.dev>
+In-Reply-To: <95560@nixpkgs.nixlore.dev>
+References: <95560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95607/commits/41558b71c107c8073ad8fa368f77fa9662ad5fb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95560#issuecomment-674552096
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/arrow-cpp/default.nix           | 36 +++++++++++--------
- 1 file changed, 22 insertions(+), 14 deletions(-)
+many of these failures I have other PRS for
+```
+https://github.com/NixOS/nixpkgs/pull/95560
+96 packages failed to build:
+apache-airflow buildbot buildbot-full buildbot-ui mlflow-server patroni python37Packages.aplpy python37Packages.arviz python37Packages.batchgenerators python37Packages.buildbot python37Packages.buildbot-full python37Packages.buildbot-ui python37Packages.caffe python37Packages.dask python37Packages.dask-gateway python37Packages.dask-glm python37Packages.dask-image python37Packages.dask-jobqueue python37Packages.dask-ml python37Packages.dask-mpi python37Packages.dask-xgboost python37Packages.datashader python37Packages.distributed python37Packages.fastparquet python37Packages.geopandas python37Packages.glymur python37Packages.google_cloud_asset python37Packages.google_cloud_bigquery python37Packages.google_cloud_pubsub python37Packages.google_cloud_texttospeech python37Packages.ibis-framework python37Packages.image-match python37Packages.imagecorruptions python37Packages.imbalanced-learn python37Packages.imgaug python37Packages.intake python37Packages.ipydatawidgets python37Packages.kubernetes python37Packages.mask-rcnn python37Packages.mlflow python37Packages.optuna python37Packages.osmnx python37Packages.pims python37Packages.pvlib python37Packages.pyarrow python37Packages.pyfftw python37Packages.pymc3 python37Packages.qasm2image python37Packages.qiskit python37Packages.qiskit-aer python37Packages.qiskit-aqua python37Packages.qiskit-ignis python37Packages.rl-coach python37Packages.rpy2 python37Packages.runway-python python37Packages.scikitimage python37Packages.sparse python37Packages.spectral-cube python37Packages.streamz python37Packages.stumpy python37Packages.stytra python37Packages.sumo python37Packages.sunpy python37Packages.tensorboardx python37Packages.tensorflow-bin_2 python37Packages.tensorly python37Packages.trackpy python37Packages.xgboost python38Packages.dask-xgboost python38Packages.datashader python38Packages.fastparquet python38Packages.geopandas python38Packages.google_cloud_asset python38Packages.google_cloud_bigquery python38Packages.google_cloud_pubsub python38Packages.google_cloud_texttospeech python38Packages.imbalanced-learn python38Packages.intake python38Packages.ipydatawidgets python38Packages.kubernetes python38Packages.mlflow python38Packages.osmnx python38Packages.pvlib python38Packages.pyarrow python38Packages.qasm2image python38Packages.qiskit python38Packages.qiskit-aer python38Packages.qiskit-aqua python38Packages.qiskit-ignis python38Packages.rpy2 python38Packages.runway-python python38Packages.sumo python38Packages.tensorboardx python38Packages.trackpy python38Packages.xgboost streamlit
 
-diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
-index a989833249cc..917c97a8279b 100644
---- a/pkgs/development/libraries/arrow-cpp/default.nix
-+++ b/pkgs/development/libraries/arrow-cpp/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, lib, fetchurl, fetchFromGitHub, fetchpatch, fixDarwinDylibNames, autoconf, boost
- , brotli, cmake, flatbuffers, gflags, glog, gtest, lz4, perl
--, python3, rapidjson, snappy, thrift, which, zlib, zstd
-+, python3, rapidjson, snappy, thrift, which, zlib, zstd, utf8proc
- , enableShared ? true }:
- 
- let
-@@ -10,15 +10,21 @@ let
-     rev = "bcd9ebcf9204a346df47204fe21b85c8d0498816";
-     sha256 = "0m16pqzbvxiaradq088q5ai6fwnz9srbap996397znwppvva479b";
-   };
-+  arrow-testing = fetchFromGitHub {
-+    owner = "apache";
-+    repo = "arrow-testing";
-+    rev = "ef4ece6f1dddf6abb71ed429724adde330a4b78f";
-+    sha256 = "0dbxzsy0dm76q7hlkrillra4zd26y3nyiqsn7q3wi6r1x048yclq";
-+  };
- 
- in stdenv.mkDerivation rec {
-   pname = "arrow-cpp";
--  version = "0.17.1";
-+  version = "1.0.0";
- 
-   src = fetchurl {
-     url =
-       "mirror://apache/arrow/arrow-${version}/apache-arrow-${version}.tar.gz";
--    sha256 = "18lyvbibfdw3w77cy5whbq7c6mshn5fg2bhvgw7v226a7cs1rifb";
-+    sha256 = "0hzjrhr4brqpmy9f8fbj9p5a482ya8kjhkycz6maa0w2nkzbkpc6";
-   };
- 
-   sourceRoot = "apache-arrow-${version}/cpp";
-@@ -37,18 +43,18 @@ in stdenv.mkDerivation rec {
-     ./darwin.patch
- 
-     # fix musl build
--    (fetchpatch {
--      url = "https://github.com/apache/arrow/commit/de4168786dfd8ab932f48801e0a7a6b8a370c19d.diff";
--      sha256 = "1nl4y1rwdl0gn67v7l05ibc4lwkn6x7fhwbmslmm08cqmwfjsx3y";
--      stripLen = 1;
--    })
-+    #(fetchpatch {
-+    #  url = "https://github.com/apache/arrow/commit/de4168786dfd8ab932f48801e0a7a6b8a370c19d.diff";
-+    #  sha256 = "1nl4y1rwdl0gn67v7l05ibc4lwkn6x7fhwbmslmm08cqmwfjsx3y";
-+    #  stripLen = 1;
-+    #})
- 
--    # fix build for "ZSTD_SOURCE=SYSTEM"
--    (fetchpatch {
--      url = "https://github.com/apache/arrow/commit/13cb3dbded1928d2e96574895bebaf9098a4796d.diff";
--      sha256 = "12z3ys47qp2x8f63lggiyj4xs2kmg804ri4xqysw5krbjz2hr6rb";
--      stripLen = 1;
--    })
-+    ## fix build for "ZSTD_SOURCE=SYSTEM"
-+    #(fetchpatch {
-+    #  url = "https://github.com/apache/arrow/commit/13cb3dbded1928d2e96574895bebaf9098a4796d.diff";
-+    #  sha256 = "12z3ys47qp2x8f63lggiyj4xs2kmg804ri4xqysw5krbjz2hr6rb";
-+    #  stripLen = 1;
-+    #})
-   ] ++ lib.optionals (!enableShared) [
-     # The shared jemalloc lib is unused and breaks in static mode due to missing -fpic.
-     ./jemalloc-disable-shared.patch
-@@ -70,6 +76,7 @@ in stdenv.mkDerivation rec {
-     rapidjson
-     snappy
-     thrift
-+    utf8proc
-     zlib
-     zstd
-   ] ++ lib.optionals enableShared [
-@@ -113,6 +120,7 @@ in stdenv.mkDerivation rec {
-   ] ++ lib.optional (!stdenv.isx86_64) "-DARROW_USE_SIMD=OFF";
- 
-   doInstallCheck = true;
-+  ARROW_TEST_DATA = if doInstallCheck then "${arrow-testing}/data" else null;
-   PARQUET_TEST_DATA =
-     if doInstallCheck then "${parquet-testing}/data" else null;
-   installCheckInputs = [ perl which ];
+281 packages built:
+awscli2 beancount beets cq-editor csvs-to-sqlite cura deja-dup duplicity duply dvc-with-remotes fava gcalcli gns3-gui gns3-server home-assistant kmymoney lieer mautrix-telegram octoprint python37Packages.Quandl python37Packages.acoustics python37Packages.adb-homeassistant python37Packages.altair python37Packages.apptools python37Packages.atomman python37Packages.awkward python37Packages.beancount python37Packages.beancount_docverif python37Packages.bkcharts python37Packages.celery python37Packages.cirq python37Packages.cnvkit python37Packages.colorcet python37Packages.csvs-to-sqlite python37Packages.cufflinks python37Packages.dftfit python37Packages.django-raster python37Packages.djmail python37Packages.drms python37Packages.duckdb python37Packages.envisage python37Packages.firetv python37Packages.flammkuchen python37Packages.flower python37Packages.gmusicapi python37Packages.goobook python37Packages.google-auth-httplib2 python37Packages.google-auth-oauthlib python37Packages.google_api_core python37Packages.google_api_python_client python37Packages.google_auth python37Packages.google_cloud_automl python37Packages.google_cloud_bigquery_datatransfer python37Packages.google_cloud_bigtable python37Packages.google_cloud_container python37Packages.google_cloud_core python37Packages.google_cloud_dataproc python37Packages.google_cloud_datastore python37Packages.google_cloud_dlp python37Packages.google_cloud_dns python37Packages.google_cloud_error_reporting python37Packages.google_cloud_firestore python37Packages.google_cloud_iot python37Packages.google_cloud_kms python37Packages.google_cloud_language python37Packages.google_cloud_logging python37Packages.google_cloud_monitoring python37Packages.google_cloud_redis python37Packages.google_cloud_resource_manager python37Packages.google_cloud_runtimeconfig python37Packages.google_cloud_secret_manager python37Packages.google_cloud_securitycenter python37Packages.google_cloud_spanner python37Packages.google_cloud_speech python37Packages.google_cloud_storage python37Packages.google_cloud_tasks python37Packages.google_cloud_testutils python37Packages.google_cloud_trace python37Packages.google_cloud_translate python37Packages.google_cloud_videointelligence python37Packages.google_cloud_vision python37Packages.google_cloud_websecurityscanner python37Packages.graspy python37Packages.hass-nabucasa python37Packages.heudiconv python37Packages.hickle python37Packages.holoviews python37Packages.hvplot python37Packages.lammps-cython python37Packages.mayavi python37Packages.mesa python37Packages.moto python37Packages.nbsmoke python37Packages.nilearn python37Packages.nipype python37Packages.oauth2client python37Packages.osmpythontools python37Packages.pandas python37Packages.partd python37Packages.phik python37Packages.privacyidea python37Packages.pybids python37Packages.pycognito python37Packages.pydrive python37Packages.pymatgen python37Packages.pymatgen-lammps python37Packages.python-jose python37Packages.pytrends python37Packages.pywick python37Packages.qiskit-ibmq-provider python37Packages.qiskit-terra python37Packages.rsa python37Packages.scikit-bio python37Packages.seaborn python37Packages.sentry-sdk python37Packages.skorch python37Packages.spyder-kernels_0_5 python37Packages.spyder_3 python37Packages.statsmodels python37Packages.tablib python37Packages.telethon python37Packages.tensorflow-tensorboard_2 python37Packages.traittypes python37Packages.uproot python37Packages.uproot-methods python37Packages.vega python37Packages.vega_datasets python37Packages.vidstab python37Packages.warrant python37Packages.weboob python37Packages.wrf-python python37Packages.xarray python38Packages.Quandl python38Packages.acoustics python38Packages.adb-homeassistant python38Packages.altair python38Packages.aplpy python38Packages.apptools python38Packages.atomman python38Packages.awkward python38Packages.batchgenerators python38Packages.beancount_docverif python38Packages.bkcharts python38Packages.caffe python38Packages.celery python38Packages.cirq python38Packages.cnvkit python38Packages.colorcet python38Packages.cufflinks python38Packages.dask python38Packages.dask-gateway python38Packages.dask-glm python38Packages.dask-image python38Packages.dask-jobqueue python38Packages.dask-ml python38Packages.dask-mpi python38Packages.dftfit python38Packages.distributed python38Packages.django-raster python38Packages.djmail python38Packages.drms python38Packages.duckdb python38Packages.envisage python38Packages.firetv python38Packages.flammkuchen python38Packages.flower python38Packages.glymur python38Packages.gmusicapi python38Packages.goobook python38Packages.google-auth-httplib2 python38Packages.google-auth-oauthlib python38Packages.google_api_core python38Packages.google_api_python_client python38Packages.google_auth python38Packages.google_cloud_automl python38Packages.google_cloud_bigquery_datatransfer python38Packages.google_cloud_bigtable python38Packages.google_cloud_container python38Packages.google_cloud_core python38Packages.google_cloud_dataproc python38Packages.google_cloud_datastore python38Packages.google_cloud_dlp python38Packages.google_cloud_dns python38Packages.google_cloud_error_reporting python38Packages.google_cloud_firestore python38Packages.google_cloud_iot python38Packages.google_cloud_kms python38Packages.google_cloud_language python38Packages.google_cloud_logging python38Packages.google_cloud_monitoring python38Packages.google_cloud_redis python38Packages.google_cloud_resource_manager python38Packages.google_cloud_runtimeconfig python38Packages.google_cloud_secret_manager python38Packages.google_cloud_securitycenter python38Packages.google_cloud_spanner python38Packages.google_cloud_speech python38Packages.google_cloud_storage python38Packages.google_cloud_tasks python38Packages.google_cloud_testutils python38Packages.google_cloud_trace python38Packages.google_cloud_translate python38Packages.google_cloud_videointelligence python38Packages.google_cloud_vision python38Packages.google_cloud_websecurityscanner python38Packages.graspy python38Packages.hass-nabucasa python38Packages.hickle python38Packages.holoviews python38Packages.hvplot python38Packages.image-match python38Packages.imagecorruptions python38Packages.imgaug python38Packages.lammps-cython python38Packages.mayavi python38Packages.mesa python38Packages.moto python38Packages.nbsmoke python38Packages.nilearn python38Packages.nipype python38Packages.oauth2client python38Packages.osmpythontools python38Packages.pandas python38Packages.partd python38Packages.phik python38Packages.pims python38Packages.privacyidea python38Packages.pybids python38Packages.pycognito python38Packages.pydrive python38Packages.pyfftw python38Packages.pymatgen python38Packages.pymatgen-lammps python38Packages.python-jose python38Packages.pytrends python38Packages.pywick python38Packages.qiskit-ibmq-provider python38Packages.qiskit-terra python38Packages.rsa python38Packages.scikit-bio python38Packages.scikitimage python38Packages.seaborn python38Packages.sentry-sdk python38Packages.skorch python38Packages.sparse python38Packages.spectral-cube python38Packages.spyder-kernels_0_5 python38Packages.spyder_3 python38Packages.statsmodels python38Packages.streamz python38Packages.stumpy python38Packages.stytra python38Packages.sunpy python38Packages.tablib python38Packages.telethon python38Packages.tensorflow-tensorboard_2 python38Packages.tensorly python38Packages.traittypes python38Packages.uproot python38Packages.uproot-methods python38Packages.vega python38Packages.vega_datasets python38Packages.vidstab python38Packages.warrant python38Packages.weboob python38Packages.wrf-python python38Packages.xarray s3ql sourcehut.buildsrht sourcehut.dispatchsrht sourcehut.gitsrht sourcehut.hgsrht sourcehut.listssrht sourcehut.mansrht sourcehut.metasrht sourcehut.pastesrht sourcehut.todosrht tebreak tuijam visidata zeronet
+```
