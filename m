@@ -1,12 +1,12 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/18] nginxModules.pam: v1.5.1 -> v1.5.2
-Date: Sun, 16 Aug 2020 10:24:23 +0000
-Message-ID: <95573.patch.a27273294f39@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/18] nginxModules.push-stream: 0.5.4 -> 2020.05.03
+Date: Sun, 16 Aug 2020 10:24:24 +0000
+Message-ID: <95573.patch.fdc7f541cf15@nixpkgs.nixlore.dev>
 In-Reply-To: <95573@nixpkgs.nixlore.dev>
 References: <95573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95573/commits/a27273294f3998d2349d69fefb66413da10c24aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95573/commits/fdc7f541cf15c9a628d003958baccd2f2217b647
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
-index 17cfaff71db7..af744d8c5729 100644
+index af744d8c5729..c296434a6f71 100644
 --- a/pkgs/servers/http/nginx/modules.nix
 +++ b/pkgs/servers/http/nginx/modules.nix
-@@ -261,8 +261,8 @@ in
+@@ -280,8 +280,8 @@ in
      src = fetchFromGitHub {
-       owner = "stogh";
-       repo = "ngx_http_auth_pam_module";
--      rev = "v1.5.1";
--      sha256 = "031q006bcv10dzxi3mzamqiyg14p48v0bzd5mrwz073pbf0ba2fl";
-+      rev = "v1.5.2";
-+      sha256 = "06nydxk82rc9yrw4408nakb197flxh4z1yv935crg65fn9706rl7";
+       owner = "wandenberg";
+       repo = "nginx-push-stream-module";
+-      rev = "0.5.4";
+-      sha256 = "0izn7lqrp2zfl738aqa9i8c5lba97wkhcnqg8qbw3ipp5cysb2hr";
++      rev = "1cdc01521ed44dc614ebb5c0d19141cf047e1f90";
++      sha256 = "0ijka32b37dl07k2jl48db5a32ix43jaczrpjih84cvq8yph0jjr";
      };
-     inputs = [ pkgs.pam ];
    };
+ 
