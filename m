@@ -1,13 +1,13 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "L-as" <L-as@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] freeimage: Unbundle dependencies, fix aarch64 support, and other fixes
-Date: Sun, 16 Aug 2020 15:50:18 +0000
-Message-ID: <92708.rc471128070@nixpkgs.nixlore.dev>
-In-Reply-To: <92708.patch.be94ded77feb@nixpkgs.nixlore.dev>
-References: <92708@nixpkgs.nixlore.dev> <92708.patch.be94ded77feb@nixpkgs.nixlore.dev>
+Date: Sun, 16 Aug 2020 16:20:28 +0000
+Message-ID: <92708.rc471131058@nixpkgs.nixlore.dev>
+In-Reply-To: <92708.rc471128070@nixpkgs.nixlore.dev>
+References: <92708@nixpkgs.nixlore.dev> <92708.rc471128070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92708#discussion_r471128070
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92708#discussion_r471131058
+X-GitHub-Login: L-as
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    (fetchpatch {
 > +      name = "CVE-2019-12212.CVE-2019-12214.patch";
 
-I'd call this `unbundle-libs.CVE-2019-12212.CVE-2019-12214.patch`
+I resolved this
