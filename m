@@ -1,17 +1,23 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [haskell-updates] haskellPackages.haskell-language-server: 0.2.0 -> 0.3.0
-Date: Sun, 16 Aug 2020 12:00:57 +0000
-Message-ID: <95585.r468058537@nixpkgs.nixlore.dev>
-In-Reply-To: <95585@nixpkgs.nixlore.dev>
-References: <95585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flam3: fix license (gpl3Only, not cc-by-nc-sa-20)
+Date: Sun, 16 Aug 2020 12:01:27 +0000
+Message-ID: <95572.rc471104478@nixpkgs.nixlore.dev>
+In-Reply-To: <95572.rc471103875@nixpkgs.nixlore.dev>
+References: <95572@nixpkgs.nixlore.dev> <95572.rc471103875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95585#pullrequestreview-468058537
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95572#discussion_r471104478
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/graphics/flam3/default.nix b/pkgs/tools/graphics/flam3/default.nix
+> @@ -19,6 +19,6 @@ stdenv.mkDerivation rec {
+>      homepage = "https://flam3.com/";
+>      maintainers = [ maintainers.nand0p ];
+>      platforms = platforms.linux;
+> -    license = licenses.cc-by-nc-sa-20;
+> +    license = licenses.gpl3Only;
 
-Reviewed-by: cdepillabout <cdepillabout@users.noreply.github.com>
+Huh, you're quite right - the README doesn't specify 'any later version' but indeed each individual source file does.
