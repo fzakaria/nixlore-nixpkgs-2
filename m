@@ -1,15 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nixos-*: use runtimeShell
-Date: Sun, 16 Aug 2020 13:08:35 +0000
-Message-ID: <95367.merged.1597583315@nixpkgs.nixlore.dev>
-In-Reply-To: <95367@nixpkgs.nixlore.dev>
-References: <95367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mariadb: 10.4.13 -> 10.4.14
+Date: Sun, 16 Aug 2020 13:08:49 +0000
+Message-ID: <95158.rc471111119@nixpkgs.nixlore.dev>
+In-Reply-To: <95158.rc471110468@nixpkgs.nixlore.dev>
+References: <95158@nixpkgs.nixlore.dev> <95158.rc471110468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95367
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95158#discussion_r471111119
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23b4356a5fd9918dcd014b8a54b5f19475295adc.
+> diff --git a/nixos/tests/mysql/mysql.nix b/nixos/tests/mysql/mysql.nix
+> @@ -172,32 +172,32 @@ import ./../make-test-python.nix ({ pkgs, ...} : {
+> [...]
+>      )
+>      mariadb.succeed(
+> -        "echo 'use testdb; drop table tokudb;' | sudo -u testuser mysql -u testuser"
+> +        "echo 'use testdb; drop table rocksdb;' | sudo -u testuser mysql -u testuser"
+>      )
+> -
+> -    # Check if RocksDB plugin works
+> +  '' + pkgs.stdenv.lib.optionalString (!pkgs.stdenv.hostPlatform.isAarch32 && !pkgs.stdenv.hostPlatform.isAarch64) ''
+
+Fixed.
