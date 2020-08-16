@@ -1,27 +1,26 @@
-From: "hannesweisbach" <hannesweisbach@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tk: fix installation on macOS
-Date: Sun, 16 Aug 2020 08:31:30 +0000
-Message-ID: <95510.rc471083727@nixpkgs.nixlore.dev>
-In-Reply-To: <95510.rc471058995@nixpkgs.nixlore.dev>
-References: <95510@nixpkgs.nixlore.dev> <95510.rc471058995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/transmission: handle watch-dir
+Date: Sun, 16 Aug 2020 08:58:49 +0000
+Message-ID: <95522.c674500685@nixpkgs.nixlore.dev>
+In-Reply-To: <95522@nixpkgs.nixlore.dev>
+References: <95522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95510#discussion_r471083727
-X-GitHub-Login: hannesweisbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95522#issuecomment-674500685
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/tk/generic.nix b/pkgs/development/libraries/tk/generic.nix
-> @@ -19,8 +19,13 @@ stdenv.mkDerivation {
-> [...]
->      cp ../{unix,generic}/*.h $out/include
-> +  ''
-> +  + stdenv.lib.optionalString (stdenv.isLinux) ''
->      ln -s $out/lib/libtk${tcl.release}.so $out/lib/libtk.so
->    ''
-> +  + stdenv.lib.optionalString (stdenv.isDarwin) ''
-> +    ln -s $out/lib/libtk${tcl.release}.dylib $out/lib/libtk.dylib
-> +  ''
+> Because the user's settings may not define it, a default value must be added for watch-dir-enabled
+> Also, a sensible default like `"${cfg.home}/Torrents"` or else, may be set for `watch-dir`.
 
-Thanks for pointing that out. I wasn't aware of extensions.sharedLibrary, but I felt kinda dirty implementing it the way I did ;)
+There's an upstream default for `watch-dir` which is `"${cfg.home}/watchdir"` and it's `false` by default. I copied most of what you did with `incomplete-dir` for `watch-dir`, according to upstream's defaults, so I hope it should be OK now.
+
+> Maybe using BindReadOnlyPaths= (instead of BindPaths=) would be enough for watch-dir to work correctly.
+
+No, because after Transmission is adding a torrent, it renames the file with the `.added` suffix, so it should need write permissions as well.
+
+> A rule r ${cfg.settings.watch-dir}, guarded by cfg.settings.watch-dir-enabled must also be added in transmission-daemon's AppArmor profile.
+
+Agreed. I added this plus other checks based on `incomplete-dir`.
