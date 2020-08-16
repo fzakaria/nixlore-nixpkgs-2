@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "orivej-nixos" <orivej-nixos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mamba: init at 1.3
-Date: Sun, 16 Aug 2020 18:30:53 +0000
-Message-ID: <94615.c674560879@nixpkgs.nixlore.dev>
+Date: Sun, 16 Aug 2020 18:33:12 +0000
+Message-ID: <94615.merged.1597602792@nixpkgs.nixlore.dev>
 In-Reply-To: <94615@nixpkgs.nixlore.dev>
 References: <94615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94615#issuecomment-674560879
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94615
+X-GitHub-Login: orivej-nixos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, let's drop the patch during the next update. (It will be obvious that it is no longer needed since `patch` will ask to reverse an already applied patch.)
+Merged into master as c8003b550a28e320b1b484ae98b2b4bbeb614978.
