@@ -1,36 +1,42 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postman: 7.26.0 -> 7.30.1
-Date: Sun, 16 Aug 2020 05:58:06 +0000
-Message-ID: <95558.patch.5de9260b2818@nixpkgs.nixlore.dev>
-In-Reply-To: <95558@nixpkgs.nixlore.dev>
-References: <95558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] eolie: 0.9.63 -> 0.9.99, fix build
+Date: Sun, 16 Aug 2020 06:27:56 +0000
+Message-ID: <95559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95558/commits/5de9260b281879696d90371e9ae05e336f5c5a34
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95559
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/postman/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+noticed it was broken reviewing another package
 
-diff --git a/pkgs/development/web/postman/default.nix b/pkgs/development/web/postman/default.nix
-index 854ca5e04e51..5200cb933ca8 100644
---- a/pkgs/development/web/postman/default.nix
-+++ b/pkgs/development/web/postman/default.nix
-@@ -7,11 +7,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "postman";
--  version = "7.26.0";
-+  version = "7.30.1";
- 
-   src = fetchurl {
-     url = "https://dl.pstmn.io/download/version/${version}/linux64";
--    sha256 = "05xs389bf0127n8rdivbfxvgjvlrk9pyr74klswwlksxciv74i3j";
-+    sha256 = "18bphn5m42z9x0igafd259q7i88qn7wcxvvhdjv9ldnvmhf1k935";
-     name = "${pname}.tar.gz";
-   };
- 
+one issue is that it needs to be ran like `WEBKIT_DISABLE_COMPOSITING_MODE=1 ./result/bin/eolie` currently because webkitgtk is built with `-DENABLE_GLES2=ON`. Further information can be found https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=229491
+
+example GLES error:
+```
+Cannot create EGL window surface: EGL_BAD_MATCH
+```
+The program would launch, but fail to render a web page
+
+I added some additional switches to webkitgtk to disable this option.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95559
+base-commit: a379617057e41d6f07de81aa1d944c5ee17e644d
