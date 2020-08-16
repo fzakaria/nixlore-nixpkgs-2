@@ -1,21 +1,33 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] nginx: update nginxMainline and nginxModules
-Date: Sun, 16 Aug 2020 11:44:42 +0000
-Message-ID: <95573.c674516466@nixpkgs.nixlore.dev>
-In-Reply-To: <95573@nixpkgs.nixlore.dev>
-References: <95573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spago: 0.15.3 -> 0.16.0
+Date: Sun, 16 Aug 2020 11:51:48 +0000
+Message-ID: <95582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95573#issuecomment-674516466
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95582
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Original name `ngx_cache_purge`
+###### Motivation for this change
 
-Fair enough. This still breaks backwards compatibility without any warnings though. Idk how `nginxModules` interacts with something like `aliases.nix`, but this change should definitely be documented somewhere and/or throw some warning/error like "fastcgi-cache-purge was renamed to cache-purge", because configs which use this will just break otherwise.
+Bump spago to 0.16.0: https://github.com/purescript/spago/releases/tag/0.16.0
 
-> Easy to view what modules nginx is built with.
+###### Things done
 
-You mean because of the `--add-module` lines? Alright.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95582
+base-commit: 00a9d3f261d7da2891801abe35728ab93794644a
