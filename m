@@ -1,36 +1,27 @@
-From: "Paho Lurie-Gregg" <paho@paholg.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python: tvnamer: 2.5.1 -> 3.0
-Date: Sun, 16 Aug 2020 22:49:36 +0000
-Message-ID: <95626.patch.3c5db3589781@nixpkgs.nixlore.dev>
-In-Reply-To: <95626@nixpkgs.nixlore.dev>
-References: <95626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.librosa: fix required package pooch
+Date: Sun, 16 Aug 2020 22:52:49 +0000
+Message-ID: <95605.rc471169015@nixpkgs.nixlore.dev>
+In-Reply-To: <95605.rc471131920@nixpkgs.nixlore.dev>
+References: <95605@nixpkgs.nixlore.dev> <95605.rc471131920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95626/commits/3c5db3589781023e6be5c5d8d65e2c275aed0ba3
-X-GitHub-Login: paholg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95605#discussion_r471169015
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tvnamer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/librosa/default.nix b/pkgs/development/python-modules/librosa/default.nix
+> @@ -9,20 +9,23 @@
+> [...]
+>  
+> -  propagatedBuildInputs = [ joblib matplotlib six scikitlearn decorator audioread resampy soundfile ];
+> +  propagatedBuildInputs = [ joblib matplotlib six scikitlearn decorator audioread resampy soundfile pooch ];
+>  
+>    # No tests
+> +  # 1. Internet connection is required
+> +  # 2. Got error "module 'librosa' has no attribute 'version'"
+>    doCheck = false;
 
-diff --git a/pkgs/development/python-modules/tvnamer/default.nix b/pkgs/development/python-modules/tvnamer/default.nix
-index 29db9a702b03..dc5259017753 100644
---- a/pkgs/development/python-modules/tvnamer/default.nix
-+++ b/pkgs/development/python-modules/tvnamer/default.nix
-@@ -7,11 +7,11 @@
- 
- buildPythonPackage rec {
-   pname = "tvnamer";
--  version = "2.5.1";
-+  version = "3.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "ba181a947dcfe20c860825b3580d2a6f1a896cf9b5fef093b8c3f00640581a1f";
-+    sha256 = "0szg3k9zcnba7a8fw1fz3hr72lwlysfbm7hkabkaik69vra77bh0";
-   };
- 
-   checkInputs = [ pytest ];
+it could if all packages exported a modules of the same name, however, many do not.
