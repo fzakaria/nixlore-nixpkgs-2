@@ -1,15 +1,18 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: add documentation for alternative reverse-proxies
-Date: Sun, 16 Aug 2020 16:09:45 +0000
-Message-ID: <95109.merged.1597594185@nixpkgs.nixlore.dev>
-In-Reply-To: <95109@nixpkgs.nixlore.dev>
-References: <95109@nixpkgs.nixlore.dev>
+Subject: Re: zabbix.server-mysql and zabbix.server-pgsql broken on master
+Date: Sun, 16 Aug 2020 16:10:22 +0000
+Message-ID: <95532.c674545442@nixpkgs.nixlore.dev>
+In-Reply-To: <95532@nixpkgs.nixlore.dev>
+References: <95532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95109
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95532#issuecomment-674545442
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8bdadb864a1b9371a5df61edbf6699d6dcc1d40.
+Thanks for your time and effort @pbogdan! :tada: 
+
+@Ericson2314 how does this look to you?
+@jonringer any thoughts?
