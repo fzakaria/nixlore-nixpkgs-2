@@ -1,37 +1,21 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.bidict: 0.19.0 -> 0.20.0
-Date: Sun, 16 Aug 2020 11:15:57 +0000
-Message-ID: <95579.patch.5eec2c7df542@nixpkgs.nixlore.dev>
-In-Reply-To: <95579@nixpkgs.nixlore.dev>
-References: <95579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] nginx: update nginxMainline and nginxModules
+Date: Sun, 16 Aug 2020 11:17:16 +0000
+Message-ID: <95573.c674513825@nixpkgs.nixlore.dev>
+In-Reply-To: <95573@nixpkgs.nixlore.dev>
+References: <95573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95579/commits/5eec2c7df5422cecd32abdb0f26dc691b6a39ddf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95573#issuecomment-674513825
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bidict/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Why rename fastcgi-cache-purge to cache-purge?
 
-diff --git a/pkgs/development/python-modules/bidict/default.nix b/pkgs/development/python-modules/bidict/default.nix
-index ec0440b9e449..8c7acc0a8ad7 100644
---- a/pkgs/development/python-modules/bidict/default.nix
-+++ b/pkgs/development/python-modules/bidict/default.nix
-@@ -12,12 +12,12 @@
- 
- buildPythonPackage rec {
-   pname = "bidict";
--  version = "0.19.0";
-+  version = "0.20.0";
-   disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "11wiis62kcw6g3n4gdj39fx1yrlq5vz3zx3kmb6g79mliyhn2x7g";
-+    sha256 = "c1b1ce1c0f1e3457489672bc3a4db375a06f61ae7797a9eedf71ea788cea3870";
-   };
- 
-   nativeBuildInputs = [ setuptools_scm ];
+Original name `ngx_cache_purge` - `https://github.com/nginx-modules/ngx_cache_purge#about`. This module also caches proxy, scgi, uwsgi
+
+> And what do we gain by introducing the name attribute?
+
+Easy to view what modules nginx is built with.
