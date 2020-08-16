@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SSSD Login Failed
-Date: Sun, 16 Aug 2020 13:05:28 +0000
-Message-ID: <94744.c674524375@nixpkgs.nixlore.dev>
-In-Reply-To: <94744@nixpkgs.nixlore.dev>
-References: <94744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bind: formatted with nixpkgs-fmt
+Date: Sun, 16 Aug 2020 13:20:59 +0000
+Message-ID: <95050.rc471112351@nixpkgs.nixlore.dev>
+In-Reply-To: <95050.patch.5390d4b9468f@nixpkgs.nixlore.dev>
+References: <95050@nixpkgs.nixlore.dev> <95050.patch.5390d4b9468f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94744#issuecomment-674524375
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95050#discussion_r471112351
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry not an `SSSD` user.
+> diff --git a/nixos/modules/services/networking/bind.nix b/nixos/modules/services/networking/bind.nix
+> @@ -103,36 +103,40 @@ in
+> [...]
+> -          name = "example.com";
+> -          master = false;
+> -          file = "/var/dns/example.com";
+> -          masters = ["192.168.0.1"];
+> -          slaves = [];
+> -          extraConfig = "";
+> -        }];
+> +        example = literalExample ''
+
+Why this change?
