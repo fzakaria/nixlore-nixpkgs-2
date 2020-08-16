@@ -1,27 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/modules: improve error-message for undeclared options if prefix contains no options
-Date: Sun, 16 Aug 2020 16:13:42 +0000
-Message-ID: <95446.rc471130440@nixpkgs.nixlore.dev>
-In-Reply-To: <95446.rc471123043@nixpkgs.nixlore.dev>
-References: <95446@nixpkgs.nixlore.dev> <95446.rc471123043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kresd: runtime fixes
+Date: Sun, 16 Aug 2020 16:21:03 +0000
+Message-ID: <95222.rc471131132@nixpkgs.nixlore.dev>
+In-Reply-To: <95222.rc471100712@nixpkgs.nixlore.dev>
+References: <95222@nixpkgs.nixlore.dev> <95222.rc471100712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95446#discussion_r471130440
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95222#discussion_r471131132
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/modules.nix b/lib/modules.nix
-> @@ -115,8 +115,21 @@ rec {
+> diff --git a/nixos/modules/services/networking/kresd.nix b/nixos/modules/services/networking/kresd.nix
+> @@ -129,12 +129,18 @@ in {
 > [...]
->        checkUnmatched =
->          if config._module.check && config._module.freeformType == null && merged.unmatchedDefns != [] then
-> -          let inherit (head merged.unmatchedDefns) file prefix;
-> -          in throw "The option `${showOption prefix}' defined in `${file}' does not exist."
-> +          let
-> +            inherit (head merged.unmatchedDefns) file prefix;
-> +            filteredSet = builtins.removeAttrs (attrByPath (sublist 0 (length prefix - 1) prefix) {} options)
-> +              [ "_definedNames" "_module" ];
+> +      RuntimeDirectory = "knot-resolver";
+> +      RuntimeDirectoryMode = "0750";
+> +      # Ensure /var/lib/knot-resolver exists
+> +      StateDirectory = "knot-resolver";
+> +      StateDirectoryMode = "0750";
+>        # Ensure correct ownership in case UID or GID changes.
+>        CacheDirectory = "knot-resolver";
+>        CacheDirectoryMode = "0750";
 
-@Infinisil updated the `removeAttrs` expression.
+Done.
