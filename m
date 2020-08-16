@@ -1,25 +1,35 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildRustPackage: add darwin Security to buildInputs
-Date: Sun, 16 Aug 2020 13:22:35 +0000
-Message-ID: <95556.rc471112522@nixpkgs.nixlore.dev>
-In-Reply-To: <95556.rc471066522@nixpkgs.nixlore.dev>
-References: <95556@nixpkgs.nixlore.dev> <95556.rc471066522@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] genpass: fix darwin build
+Date: Sun, 16 Aug 2020 13:25:37 +0000
+Message-ID: <95590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95556#discussion_r471112522
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95590
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
-> @@ -89,7 +90,9 @@ stdenv.mkDerivation (args // {
->    patchRegistryDeps = ./patch-registry-deps;
->  
->    nativeBuildInputs = nativeBuildInputs ++ [ cacert git cargo rustc ];
-> -  buildInputs = buildInputs ++ stdenv.lib.optional stdenv.hostPlatform.isMinGW windows.pthreads;
-> +  buildInputs = buildInputs
-> +  ++ stdenv.lib.optional stdenv.hostPlatform.isMinGW windows.pthreads
-> +  ++ stdenv.lib.optional stdenv.hostPlatform.isDarwin darwin.apple_sdk.frameworks.Security;
+###### Motivation for this change
 
-Well the real problem here is that we don't build crates separately, this is an issue for all native libraries. With something like crate2nix only a few special crates would have to be annotated at which point all other crates can inherit that automatically.
+Noticed that it wasn't building on darwin.
+
+https://hydra.nixos.org/build/125135145/nixlog/1/tail
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95590
+base-commit: c3035001a5db2cb8c63c1159e1a4b00f1f74d933
