@@ -1,32 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] nginx: update nginxMainline and nginxModules
-Date: Sun, 16 Aug 2020 12:50:09 +0000
-Message-ID: <95573.c674522783@nixpkgs.nixlore.dev>
-In-Reply-To: <95573@nixpkgs.nixlore.dev>
-References: <95573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildRustPackage: add darwin Security to buildInputs
+Date: Sun, 16 Aug 2020 12:53:07 +0000
+Message-ID: <95556.rc471109640@nixpkgs.nixlore.dev>
+In-Reply-To: <95556.rc471066522@nixpkgs.nixlore.dev>
+References: <95556@nixpkgs.nixlore.dev> <95556.rc471066522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95573#issuecomment-674522783
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95556#discussion_r471109640
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Original name `ngx_cache_purge`
-> 
-> Fair enough. This still breaks backwards compatibility without any warnings though. Idk how `nginxModules` interacts with something like `aliases.nix`, but this change should definitely be documented somewhere and/or throw some warning/error like "fastcgi-cache-purge was renamed to cache-purge", because configs which use this will just break otherwise.
-> 
-> > Easy to view what modules nginx is built with.
-> 
-> You mean because of the `--add-module` lines? Alright.
+> diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
+> @@ -89,7 +90,9 @@ stdenv.mkDerivation (args // {
+>    patchRegistryDeps = ./patch-registry-deps;
+>  
+>    nativeBuildInputs = nativeBuildInputs ++ [ cacert git cargo rustc ];
+> -  buildInputs = buildInputs ++ stdenv.lib.optional stdenv.hostPlatform.isMinGW windows.pthreads;
+> +  buildInputs = buildInputs
+> +  ++ stdenv.lib.optional stdenv.hostPlatform.isMinGW windows.pthreads
+> +  ++ stdenv.lib.optional stdenv.hostPlatform.isDarwin darwin.apple_sdk.frameworks.Security;
 
-Added to release-notes. Variant with `aliases.nix` not working. Error: 
-```
-error: Alias nginxModules is still in all-packages.nix
-```
+I don't really like this, Security framework is very similar to openssl/curl. It's not because many projects depend on these libraries that we should include them in the standard environment for convenience.
 
-
-
-> You mean because of the `--add-module` lines? Alright.
-
-Yes.
+I'm not all that familiar with go but if I recall correctly the big difference there is that the http library is part of the stdlib there which means ssl and this Security are a builtin dependency of the runtime.
