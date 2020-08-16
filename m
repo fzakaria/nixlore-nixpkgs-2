@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Submit/3dslicer binary
-Date: Sun, 16 Aug 2020 02:24:53 +0000
-Message-ID: <95514.rc471055374@nixpkgs.nixlore.dev>
+Date: Sun, 16 Aug 2020 02:26:39 +0000
+Message-ID: <95514.rc471055502@nixpkgs.nixlore.dev>
 In-Reply-To: <95514.patch.283235014fa6@nixpkgs.nixlore.dev>
 References: <95514@nixpkgs.nixlore.dev> <95514.patch.283235014fa6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95514#discussion_r471055374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95514#discussion_r471055502
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,30 +15,17 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/misc/3dslicer-binary/default.nix b/pkgs/applications/misc/3dslicer-binary/default.nix
 > @@ -0,0 +1,61 @@
 > [...]
-> +    platforms = [ "x86_64-linux" ];
-> +  };
+> +The source distribution uses cmake and seems to depend on some downloads and
+> +git repositories thus might be quite some work to package and update.
+> +Thus using binaries for now.
+> +*/
 > +
-> +  installPhase = ''
-> +    mkdir -p $out
-> +    mv * $out
-> +    echo interpreter is $(cat $NIX_CC/nix-support/dynamic-linker)
-> +  '';
+> +stdenv.mkDerivation rec {
+> +
+> +  name = "slicer-binary-4.10.2";
 
-meta is usually last
+use pname
 ```suggestion
-  installPhase = ''
-    mkdir -p $out
-    mv * $out
-    echo interpreter is $(cat $NIX_CC/nix-support/dynamic-linker)
-  '';
-  
-  meta = with stdenv.lib; {
-    description = "";
-    license = licenses.bsd3; # like.
-    # https://github.com/Slicer/Slicer/blob/master/License.txt
-    # The 3D Slicer license below is a BSD style license, with extensions
-    # to cover contributions and other issues specific to 3D Slicer.
-    maintainers = [ ];
-    platforms = [ "x86_64-linux" ];
-  };
+  pname = "slicer-binary";
+  version = "4.10.2";
 ```
