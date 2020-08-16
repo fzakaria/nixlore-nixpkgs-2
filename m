@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.stdpp:_1.2.1_=E2=86=92_1.4.0;_coqPa?= =?utf-8?q?ckages.iris:_3.2.0_=E2=86=92_3.3.0?=
-Date: Sun, 16 Aug 2020 06:22:56 +0000
-Message-ID: <94987.merged.1597558976@nixpkgs.nixlore.dev>
-In-Reply-To: <94987@nixpkgs.nixlore.dev>
-References: <94987@nixpkgs.nixlore.dev>
+Subject: Re: zoom-us fails to start
+Date: Sun, 16 Aug 2020 07:00:29 +0000
+Message-ID: <94958.c674488833@nixpkgs.nixlore.dev>
+In-Reply-To: <94958@nixpkgs.nixlore.dev>
+References: <94958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94987
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94958#issuecomment-674488833
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a379617057e41d6f07de81aa1d944c5ee17e644d.
+@samuela there are logs found at: `~/.zoom/logs`. Could you paste the content of the files there so I could try to help you?
