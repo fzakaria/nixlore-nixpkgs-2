@@ -1,13 +1,13 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] buildRustPackage: add darwin Security to buildInputs
-Date: Sun, 16 Aug 2020 06:58:38 +0000
-Message-ID: <95556.rc471075043@nixpkgs.nixlore.dev>
+Date: Sun, 16 Aug 2020 07:04:19 +0000
+Message-ID: <95556.rc471075565@nixpkgs.nixlore.dev>
 In-Reply-To: <95556.rc471066522@nixpkgs.nixlore.dev>
 References: <95556@nixpkgs.nixlore.dev> <95556.rc471066522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95556#discussion_r471075043
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95556#discussion_r471075565
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,10 +22,8 @@ Content-Transfer-Encoding: 8bit
 > +  ++ stdenv.lib.optional stdenv.hostPlatform.isMinGW windows.pthreads
 > +  ++ stdenv.lib.optional stdenv.hostPlatform.isDarwin darwin.apple_sdk.frameworks.Security;
 
-Rust uses external crates, including `rand`:
+I guess my point is that the end result isn't really any different to `go`.
 
-https://github.com/rust-lang/rust/blob/9d38dc22e5d543b9c350dd48ac014135547e7953/Cargo.lock#L2478
+`rustc` / `cargo` need it and ~40% of `buildRustPackage`s also need it.
 
-So, it's not surprising that rustc and cargo require `Security`.
-
-I don't think the standard library depends on `Security`. E.g. the `skim` derivation does not have `Security` in `buildInputs` and builds fine on Darwin.
+Some packages are broken/disabled on darwin just because they are missing `Security`.
