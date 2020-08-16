@@ -1,17 +1,19 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/postgresql: run ExecStartPost as an unprivileged user
-Date: Sun, 16 Aug 2020 10:43:26 +0000
-Message-ID: <95294.c674510474@nixpkgs.nixlore.dev>
-In-Reply-To: <95294@nixpkgs.nixlore.dev>
-References: <95294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kresd: runtime fixes
+Date: Sun, 16 Aug 2020 11:04:45 +0000
+Message-ID: <95222.c674512571@nixpkgs.nixlore.dev>
+In-Reply-To: <95222@nixpkgs.nixlore.dev>
+References: <95222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95294#issuecomment-674510474
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95222#issuecomment-674512571
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM. I don't currently have any postgres deployments outside of my gitlab server and for that the gitlab test should suffice.
+https://github.com/NixOS/nixpkgs/pull/95565 was merged, which should fix the `knot-resolver` tmpfiles not being applied.
 
-@GrahamcOfBorg test gitlab
+Even on master, the permissions in the `kresd@` template unit differ with what's in the `tmpfiles` file. `tmpfiles` will be applied once on boot, and on each system activation, whereas systemd will apply `*DirectoryMode` when starting the service, too (thus shadowing the tmpfiles).
+
+@vcunat I think we can use only the per-unit directives here. I sent a patch to upstream at knot-resolver@labs.nic.cz - not sure how to exacty send contributions there. Also opened https://gitlab.nic.cz/knot/knot-resolver/-/issues/596.
