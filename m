@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] python: py: 1.8.2 -> 1.9.0
-Date: Sun, 16 Aug 2020 17:34:49 +0000
-Message-ID: <95609.patch.a06c6f1cfa72@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] python: pyatmo: 3.3.1 -> 4.0.0
+Date: Sun, 16 Aug 2020 17:34:50 +0000
+Message-ID: <95609.patch.1e716af2b54a@nixpkgs.nixlore.dev>
 In-Reply-To: <95609@nixpkgs.nixlore.dev>
 References: <95609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95609/commits/a06c6f1cfa72604aff609d2b9d2a11c3a35bb389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95609/commits/1e716af2b54a07323d51390480bc02748d240d43
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/py/default.nix | 4 ++--
+ pkgs/development/python-modules/pyatmo/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/py/default.nix b/pkgs/development/python-modules/py/default.nix
-index edc35bb134e5..19366ea7146c 100644
---- a/pkgs/development/python-modules/py/default.nix
-+++ b/pkgs/development/python-modules/py/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/pyatmo/default.nix b/pkgs/development/python-modules/pyatmo/default.nix
+index cb628561fda6..ec959740f9ec 100644
+--- a/pkgs/development/python-modules/pyatmo/default.nix
++++ b/pkgs/development/python-modules/pyatmo/default.nix
+@@ -8,11 +8,11 @@
  
  buildPythonPackage rec {
-   pname = "py";
--  version = "1.8.2";
-+  version = "1.9.0";
+   pname = "pyatmo";
+-  version = "3.3.1";
++  version = "4.0.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "f3b3a4c36512a4c4f024041ab51866f11761cc169670204b235f6b20523d4e6b";
-+    sha256 = "9ca6883ce56b4e8da7e79ac18787889fa5206c79dcc67fb065376cd2fe03f342";
+-    sha256 = "9949338833a27b6c3251b52bf70b73aa99c43c56153541338cb63001afafdd1e";
++    sha256 = "148713395d51a57f1f3102eacbb9286a859fc5c18c066238a961a1acf189b930";
    };
  
-   # Circular dependency on pytest
+   propagatedBuildInputs = [ oauthlib requests requests_oauthlib ];
