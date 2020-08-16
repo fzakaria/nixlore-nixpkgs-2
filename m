@@ -1,32 +1,36 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.rsa: 4.1.1 -> 4.6
-Date: Sun, 16 Aug 2020 06:40:24 +0000
-Message-ID: <95560@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.rsa: 4.1.1 -> 4.6
+Date: Sun, 16 Aug 2020 06:40:25 +0000
+Message-ID: <95560.patch.f21758f30425@nixpkgs.nixlore.dev>
+In-Reply-To: <95560@nixpkgs.nixlore.dev>
+References: <95560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95560/commits/f21758f30425631ef0369212d0194875192b0e4f
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-noticed it was out of date
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95560
-base-commit: a379617057e41d6f07de81aa1d944c5ee17e644d
+ pkgs/development/python-modules/rsa/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/rsa/default.nix b/pkgs/development/python-modules/rsa/default.nix
+index 41bb4f17a1d3..228dfa587f1c 100644
+--- a/pkgs/development/python-modules/rsa/default.nix
++++ b/pkgs/development/python-modules/rsa/default.nix
+@@ -11,11 +11,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "rsa";
+-  version = "4.1.1";
++  version = "4.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1a7245638fa914ed6196b5e88fa5064cd95c7e65df800ec5d4f288e2b19fb4af";
++    sha256 = "1yl1svkr4skn3qb571s0p6pss9xnv2w09sbgy6dqbpa4cykab7hh";
+   };
+ 
+   checkInputs = [ unittest2 mock ];
