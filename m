@@ -1,18 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] nixos/openldap: switch to slapd.d configuration with structured settings
-Date: Sun, 16 Aug 2020 17:27:29 +0000
-Message-ID: <94610.c674553995@nixpkgs.nixlore.dev>
-In-Reply-To: <94610@nixpkgs.nixlore.dev>
-References: <94610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] itk4: 4.13.2 -> 4.13.3
+Date: Sun, 16 Aug 2020 17:55:19 +0000
+Message-ID: <94631.rc471140272@nixpkgs.nixlore.dev>
+In-Reply-To: <94631.rc471112977@nixpkgs.nixlore.dev>
+References: <94631@nixpkgs.nixlore.dev> <94631.rc471112977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94610#issuecomment-674553995
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94631#discussion_r471140272
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the schemas are correctly included by openldap.
-It is just my own schemas that need to be move first into the schema domain or they cannot pick up the included schemas.
+> diff --git a/pkgs/development/libraries/itk/4.x.nix b/pkgs/development/libraries/itk/4.x.nix
+> @@ -1,11 +1,12 @@
+> [...]
+> -  name = "itk-4.13.2";
+> +  pname = "itk";
+> +  version = "4.13.3";
+>  
+> -  src = fetchurl {
+> -    url = "mirror://sourceforge/itk/InsightToolkit-4.13.2.tar.xz";
+> -    sha256 = "19cgfpd63gqrvc3m27m394gy2d7w79g5y6lvznb5qqr49lihbgns";
+> +  src = fetchzip {
 
-[config.ldif.txt](https://github.com/NixOS/nixpkgs/files/5081145/config.ldif.txt)
+Sure, switched to `fetchFromGitHub` like default ITK.
