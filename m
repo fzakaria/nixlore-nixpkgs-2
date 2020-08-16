@@ -1,37 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] python: mt-940: 4.21.0 -> 4.23.0
-Date: Sun, 16 Aug 2020 17:34:17 +0000
-Message-ID: <95609.patch.00fc03dba71f@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] python: mutagen: 1.44.0 -> 1.45.1
+Date: Sun, 16 Aug 2020 17:34:18 +0000
+Message-ID: <95609.patch.5f118e1628ae@nixpkgs.nixlore.dev>
 In-Reply-To: <95609@nixpkgs.nixlore.dev>
 References: <95609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95609/commits/00fc03dba71ffb6a2e4145e1dbb3fc8d45d3918a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95609/commits/5f118e1628aef1745ab48831dadbe35ce99447e6
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mt-940/default.nix | 4 ++--
+ pkgs/development/python-modules/mutagen/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mt-940/default.nix b/pkgs/development/python-modules/mt-940/default.nix
-index 01abd718c758..e16992929442 100644
---- a/pkgs/development/python-modules/mt-940/default.nix
-+++ b/pkgs/development/python-modules/mt-940/default.nix
-@@ -3,12 +3,12 @@
- }:
+diff --git a/pkgs/development/python-modules/mutagen/default.nix b/pkgs/development/python-modules/mutagen/default.nix
+index 9494d2c84a66..d50bba4aebc2 100644
+--- a/pkgs/development/python-modules/mutagen/default.nix
++++ b/pkgs/development/python-modules/mutagen/default.nix
+@@ -13,12 +13,12 @@
  
  buildPythonPackage rec {
--  version = "4.21.0";
-+  version = "4.23.0";
-   pname = "mt-940";
+   pname = "mutagen";
+-  version = "1.44.0";
++  version = "1.45.1";
+   disabled = isPy27; # abandoned
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "7cbd88fd7252d5a2694593633b31f819eb302423058fecb9f9959e74c01c2b86";
-+    sha256 = "9274bc8298b2d4b69cb3936bdcda315b50e45975789f519a237bdec58346b8d7";
+-    sha256 = "56065d8a9ca0bc64610a4d0f37e2bd4453381dde3226b8835ee656faa3287be4";
++    sha256 = "6397602efb3c2d7baebd2166ed85731ae1c1d475abca22090b7141ff5034b3e1";
    };
  
-   propagatedBuildInputs = lib.optional (!isPy3k) enum34;
+   propagatedBuildInputs = [ setuptools ];
