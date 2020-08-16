@@ -1,12 +1,12 @@
 From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.librosa: fix required package pooch
-Date: Sun, 16 Aug 2020 19:46:30 +0000
-Message-ID: <95605.rc471150688@nixpkgs.nixlore.dev>
+Date: Sun, 16 Aug 2020 19:47:04 +0000
+Message-ID: <95605.rc471150731@nixpkgs.nixlore.dev>
 In-Reply-To: <95605.rc471131920@nixpkgs.nixlore.dev>
 References: <95605@nixpkgs.nixlore.dev> <95605.rc471131920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95605#discussion_r471150688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95605#discussion_r471150731
 X-GitHub-Login: GuillaumeDesforges
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # 2. Got error "module 'librosa' has no attribute 'version'"
 >    doCheck = false;
 
-Didn't know about that, thanks a lot!
+This could be enabled by default for itself, wouldn't it ?
