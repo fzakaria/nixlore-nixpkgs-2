@@ -1,13 +1,13 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] Font joypixels emoji
-Date: Sun, 16 Aug 2020 18:54:11 +0000
-Message-ID: <94892.rc471145949@nixpkgs.nixlore.dev>
+Date: Sun, 16 Aug 2020 19:12:38 +0000
+Message-ID: <94892.rc471147630@nixpkgs.nixlore.dev>
 In-Reply-To: <94892.rc467304673@nixpkgs.nixlore.dev>
 References: <94892@nixpkgs.nixlore.dev> <94892.rc467304673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94892#discussion_r471145949
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94892#discussion_r471147630
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +
 > +assert !acceptLicense -> throw ''
 
-I'm fine with this change. Could you explain how passing `joypixels.override { acceptLicense = true; }` differs from specifying it in the overlay like this `super.callPackage joypixels/default.nix { acceptLicense = true; };`.
+`makeOverridable` checks the type of the package expression after passing the original arguments:
 
-I expected the overlay to work the same way an override would so I didn't stumble on this.
+https://github.com/NixOS/nixpkgs/blob/11af562a96f22dde27d20dc23604bde43964dd2b/lib/customisation.nix#L67-L81
+
+so if the assertion fails you are out of luck.
+
+If you pass the `acceptLicense = true` to the original arguments, then it cannot complain.
