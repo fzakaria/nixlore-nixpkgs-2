@@ -1,29 +1,33 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildRustPackage: add darwin Security to buildInputs
-Date: Sun, 16 Aug 2020 07:04:19 +0000
-Message-ID: <95556.rc471075565@nixpkgs.nixlore.dev>
-In-Reply-To: <95556.rc471066522@nixpkgs.nixlore.dev>
-References: <95556@nixpkgs.nixlore.dev> <95556.rc471066522@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] coq: default to version 8.11
+Date: Sun, 16 Aug 2020 07:29:06 +0000
+Message-ID: <95562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95556#discussion_r471075565
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95562
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
-> @@ -89,7 +90,9 @@ stdenv.mkDerivation (args // {
->    patchRegistryDeps = ./patch-registry-deps;
->  
->    nativeBuildInputs = nativeBuildInputs ++ [ cacert git cargo rustc ];
-> -  buildInputs = buildInputs ++ stdenv.lib.optional stdenv.hostPlatform.isMinGW windows.pthreads;
-> +  buildInputs = buildInputs
-> +  ++ stdenv.lib.optional stdenv.hostPlatform.isMinGW windows.pthreads
-> +  ++ stdenv.lib.optional stdenv.hostPlatform.isDarwin darwin.apple_sdk.frameworks.Security;
+###### Motivation for this change
 
-I guess my point is that the end result isn't really any different to `go`.
+Coq 8.9 (current default) is quite old
 
-`rustc` / `cargo` need it and ~40% of `buildRustPackage`s also need it.
+###### Things done
 
-Some packages are broken/disabled on darwin just because they are missing `Security`.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95562
+base-commit: a379617057e41d6f07de81aa1d944c5ee17e644d
