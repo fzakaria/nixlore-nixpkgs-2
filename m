@@ -1,23 +1,15 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Sylk: 2.8.0 -> 2.8.2
-Date: Sun, 16 Aug 2020 14:07:26 +0000
-Message-ID: <95588.r468067308@nixpkgs.nixlore.dev>
-In-Reply-To: <95588@nixpkgs.nixlore.dev>
-References: <95588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.DBDMariaDB: init at 1.21
+Date: Sun, 16 Aug 2020 14:09:16 +0000
+Message-ID: <95587.merged.1597586956@nixpkgs.nixlore.dev>
+In-Reply-To: <95587@nixpkgs.nixlore.dev>
+References: <95587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95588#pullrequestreview-468067308
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95587
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 95588`:
-```
-1 package built:
-Sylk
-```
-
-Reviewed-by: IvarWithoutBones <IvarWithoutBones@users.noreply.github.com>
+Merged into master as 1154acabdf2339d8e7355e7f74d5b8317eb8ea8e.
