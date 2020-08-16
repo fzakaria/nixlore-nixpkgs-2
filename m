@@ -1,43 +1,31 @@
-From: "sonowz" <dnsdhrj123@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.ihaskell-*: unbreak
-Date: Sun, 16 Aug 2020 16:25:35 +0000
-Message-ID: <95606.patch.8e95e3f60749@nixpkgs.nixlore.dev>
-In-Reply-To: <95606@nixpkgs.nixlore.dev>
-References: <95606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.librosa: fix required package pooch
+Date: Sun, 16 Aug 2020 16:29:53 +0000
+Message-ID: <95605.rc471131920@nixpkgs.nixlore.dev>
+In-Reply-To: <95605.patch.72483bb21607@nixpkgs.nixlore.dev>
+References: <95605@nixpkgs.nixlore.dev> <95605.patch.72483bb21607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95606/commits/8e95e3f60749e853e68dd6f83b8672df6a21d4c9
-X-GitHub-Login: sonowz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95605#discussion_r471131920
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-hackage2nix.yaml   | 12 ------------
- 1 file changed, 12 deletions(-)
+> diff --git a/pkgs/development/python-modules/librosa/default.nix b/pkgs/development/python-modules/librosa/default.nix
+> @@ -9,20 +9,23 @@
+> [...]
+>  
+> -  propagatedBuildInputs = [ joblib matplotlib six scikitlearn decorator audioread resampy soundfile ];
+> +  propagatedBuildInputs = [ joblib matplotlib six scikitlearn decorator audioread resampy soundfile pooch ];
+>  
+>    # No tests
+> +  # 1. Internet connection is required
+> +  # 2. Got error "module 'librosa' has no attribute 'version'"
+>    doCheck = false;
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index c76574ccceea..53b8f453efbb 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -6702,20 +6702,8 @@ broken-packages:
-   - ignore
-   - igraph
-   - igrf
--  - ihaskell
--  - ihaskell-aeson
-   - ihaskell-basic
--  - ihaskell-blaze
--  - ihaskell-charts
--  - ihaskell-diagrams
-   - ihaskell-display
--  - ihaskell-gnuplot
--  - ihaskell-graphviz
--  - ihaskell-hatex
--  - ihaskell-hvega
--  - ihaskell-inline-r
--  - ihaskell-juicypixels
--  - ihaskell-magic
-   - ihaskell-parsec
-   - ihaskell-plot
-   - ihaskell-rlangqq
+This will catch the previous error
+```suggestion
+  doCheck = false;
+  pythonImportsCheck = [ "librosa" ];
+```
