@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] python: pyatmo: 3.3.1 -> 4.0.0
-Date: Sun, 16 Aug 2020 17:34:50 +0000
-Message-ID: <95609.patch.1e716af2b54a@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] python: pyatv: 0.6.1 -> 0.7.1
+Date: Sun, 16 Aug 2020 17:34:51 +0000
+Message-ID: <95609.patch.d6487a34e3e1@nixpkgs.nixlore.dev>
 In-Reply-To: <95609@nixpkgs.nixlore.dev>
 References: <95609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95609/commits/1e716af2b54a07323d51390480bc02748d240d43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95609/commits/d6487a34e3e1917997d689fb7002c155f5e9e1fb
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyatmo/default.nix | 4 ++--
+ pkgs/development/python-modules/pyatv/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyatmo/default.nix b/pkgs/development/python-modules/pyatmo/default.nix
-index cb628561fda6..ec959740f9ec 100644
---- a/pkgs/development/python-modules/pyatmo/default.nix
-+++ b/pkgs/development/python-modules/pyatmo/default.nix
-@@ -8,11 +8,11 @@
+diff --git a/pkgs/development/python-modules/pyatv/default.nix b/pkgs/development/python-modules/pyatv/default.nix
+index b8a607f4d455..2356cc1a88dc 100644
+--- a/pkgs/development/python-modules/pyatv/default.nix
++++ b/pkgs/development/python-modules/pyatv/default.nix
+@@ -15,11 +15,11 @@
  
  buildPythonPackage rec {
-   pname = "pyatmo";
--  version = "3.3.1";
-+  version = "4.0.0";
+   pname = "pyatv";
+-  version = "0.6.1";
++  version = "0.7.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "9949338833a27b6c3251b52bf70b73aa99c43c56153541338cb63001afafdd1e";
-+    sha256 = "148713395d51a57f1f3102eacbb9286a859fc5c18c066238a961a1acf189b930";
+-    sha256 = "0f9wj1ggllwpjd9nh6nsrck7m4gbz29q6vqbrhbkc2kz6waqkgwc";
++    sha256 = "17d4fb4fbdfe1c762e421ce2caa6beddab8ef9a6e0e5c7ab7eb54c8d8654c61c";
    };
  
-   propagatedBuildInputs = [ oauthlib requests requests_oauthlib ];
+   nativeBuildInputs = [ pytestrunner];
