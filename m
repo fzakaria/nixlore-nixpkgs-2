@@ -1,37 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] python: imbalanced-learn: 0.6.2 -> 0.7.0
-Date: Sun, 16 Aug 2020 17:33:35 +0000
-Message-ID: <95609.patch.6d1efb160c95@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] python: img2pdf: 0.3.6 -> 0.4.0
+Date: Sun, 16 Aug 2020 17:33:36 +0000
+Message-ID: <95609.patch.a725e071b91d@nixpkgs.nixlore.dev>
 In-Reply-To: <95609@nixpkgs.nixlore.dev>
 References: <95609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95609/commits/6d1efb160c9571474f8e693e193c79e6cad3f5b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95609/commits/a725e071b91d35b7699a280726461a0d77efee3f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/imbalanced-learn/default.nix | 4 ++--
+ pkgs/development/python-modules/img2pdf/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/imbalanced-learn/default.nix b/pkgs/development/python-modules/imbalanced-learn/default.nix
-index 49a98d675e5f..1cb3dc2a7b9e 100644
---- a/pkgs/development/python-modules/imbalanced-learn/default.nix
-+++ b/pkgs/development/python-modules/imbalanced-learn/default.nix
-@@ -8,12 +8,12 @@
+diff --git a/pkgs/development/python-modules/img2pdf/default.nix b/pkgs/development/python-modules/img2pdf/default.nix
+index 2fa46c2ed9d4..caecfc011790 100644
+--- a/pkgs/development/python-modules/img2pdf/default.nix
++++ b/pkgs/development/python-modules/img2pdf/default.nix
+@@ -2,12 +2,12 @@
  
  buildPythonPackage rec {
-   pname = "imbalanced-learn";
--  version = "0.6.2";
-+  version = "0.7.0";
-   disabled = isPy27; # scikit-learn>=0.21 doesn't work on python2
+   pname = "img2pdf";
+-  version = "0.3.6";
++  version = "0.4.0";
+   disabled = isPy27;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "942b9a7f2e1df831097fbee587c5c90a4cc6afa6105b23d3e30d8798f1a9b17d";
-+    sha256 = "da59de0d1c0fa66f62054dd9a0a295a182563aa1abbb3bf9224a3678fcfe8fa4";
+-    sha256 = "1yx0ljbg7phpix507wq584qvspp2jgax7flpp1148pxpc2d51mcc";
++    sha256 = "eaee690ab8403dd1a9cb4db10afee41dd3e6c7ed63bdace02a0121f9feadb0c9";
    };
  
-   propagatedBuildInputs = [ scikitlearn ];
+   propagatedBuildInputs = [
