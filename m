@@ -1,68 +1,89 @@
 From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] openvr: init at 1.12.5
-Date: Sun, 16 Aug 2020 22:54:55 +0000
-Message-ID: <95627.patch.a2a8eae20a6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] vr-video-player: init at 2020.07.28
+Date: Sun, 16 Aug 2020 22:54:56 +0000
+Message-ID: <95627.patch.5243ea10fe5b@nixpkgs.nixlore.dev>
 In-Reply-To: <95627@nixpkgs.nixlore.dev>
 References: <95627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95627/commits/a2a8eae20a6fa48b9fa8917110c2d5b9714e77f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95627/commits/5243ea10fe5b9b0e165ee1358546cf94d3abc9f3
 X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/openvr/default.nix | 29 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/libraries/openvr/default.nix
+ .../video/vr-video-player/default.nix         | 50 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/applications/video/vr-video-player/default.nix
 
-diff --git a/pkgs/development/libraries/openvr/default.nix b/pkgs/development/libraries/openvr/default.nix
+diff --git a/pkgs/applications/video/vr-video-player/default.nix b/pkgs/applications/video/vr-video-player/default.nix
 new file mode 100644
-index 000000000000..d8aaa4c12ecc
+index 000000000000..fd8d97519448
 --- /dev/null
-+++ b/pkgs/development/libraries/openvr/default.nix
-@@ -0,0 +1,29 @@
-+{ stdenv, fetchFromGitHub, cmake, pkgconfig }:
++++ b/pkgs/applications/video/vr-video-player/default.nix
+@@ -0,0 +1,50 @@
++{ stdenv, fetchgit, pkg-config, gcc, glm, glew, SDL2, x11, xorg, openvr
++, makeWrapper, steam-run }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "openvr";
-+  version = "1.12.5";
++  pname = "vr-video-player";
++  version = "2020.07.28";
 +
-+  src = fetchFromGitHub {
-+    owner = "ValveSoftware";
-+    repo = "openvr";
-+    rev = "v${version}";
-+    sha256 = "1v85qrhgdrmzall4f533l8qw5fbjkkkgw99dmj78hwnz5jbk4rd2";
++  src = fetchgit {
++    url = "https://git.dec05eba.com/vr-video-player";
++    rev = "9f104ba2f9ab2f05cc2d296cb1abbfd1011c6b25";
++    sha256 = "0ayhp1sxpjd94xzzl1m1nz410al5j3hxkyzz4zcgccqnfwjbdqy0";
 +  };
 +
-+  nativeBuildInputs = [ cmake pkgconfig ];
++  buildInputs = [
++    gcc
++    pkg-config
++    glm
++    glew
++    SDL2
++    x11
++    xorg.libXcomposite
++    xorg.libXfixes
++    openvr
++  ];
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  buildPhase = ''
++    substituteInPlace src/main.cpp \
++      --replace "config/hellovr_actions.json" "$out/config/hellovr_actions.json"
++    ./build.sh
++  '';
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp vr-video-player $out/bin/.vr-video-player
++    cp -ar config $out
++    makeWrapper ${steam-run}/bin/steam-run $out/bin/vr-video-player \
++      --add-flags $out/bin/.vr-video-player
++
++  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "OpenVR SDK";
-+    longDescription = ''
-+      OpenVR is an API and runtime that allows access to VR hardware from multiple vendors
-+      without requiring that applications have specific knowledge of the hardware they are
-+      targeting. This repository is an SDK that contains the API and samples. The runtime
-+      is under SteamVR in Tools on Steam.
-+    '';
++    description = "A virtual reality video player for Linux running X11";
 +    license = licenses.bsd3;
-+    homepage = "http://steamvr.com";
++    homepage = "https://git.dec05eba.com/vr-video-player";
 +    platforms = platforms.linux;
 +    maintainers = with maintainers; [ nyanloutre ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 227cdccaec1f..f6ce15eae4f9 100644
+index f6ce15eae4f9..ccfe38cd0292 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -19581,6 +19581,8 @@ with pkgs;
+@@ -29921,6 +29921,8 @@ with pkgs;
+     autoreconfHook = buildPackages.autoreconfHook269;
+   };
  
-   openvdb = callPackage ../development/libraries/openvdb {};
- 
-+  openvr = callPackage ../development/libraries/openvr {};
++  vr-video-player = callPackage ../applications/video/vr-video-player { };
 +
-   inherit (callPackages ../development/libraries/libressl { })
-     libressl_3_4;
- 
+   vscode = callPackage ../applications/editors/vscode/vscode.nix { };
+   vscode-fhs = vscode.fhs;
+   vscode-fhsWithPackages = vscode.fhsWithPackages;
