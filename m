@@ -1,15 +1,15 @@
-From: "rski" <rski@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibc: undefined symbol __clock_nanosleep in librt.so
-Date: Sun, 16 Aug 2020 12:19:07 +0000
-Message-ID: <95425.c674519683@nixpkgs.nixlore.dev>
-In-Reply-To: <95425@nixpkgs.nixlore.dev>
-References: <95425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/modules: improve error-message for undeclared options if prefix contains no options
+Date: Sun, 16 Aug 2020 12:19:50 +0000
+Message-ID: <95446.c674519747@nixpkgs.nixlore.dev>
+In-Reply-To: <95446@nixpkgs.nixlore.dev>
+References: <95446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95425#issuecomment-674519683
-X-GitHub-Login: rski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95446#issuecomment-674519747
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fwiw, I ended up  consolidating all my confix (nixos/nixpkgs) to use a single  channel and this went away. As a stab in the dark, I think this might be due to the shell (in my case fish) being linked with one version of glibc, and the executable with another. On exec() the linker might consider the already loaded glibc as fine, resulting in haskell-language-server being dynamically linked with a different version of glibc it was built against.
+Rebased onto master. @Infinisil as you authored those changes, could you please take a look? :)
