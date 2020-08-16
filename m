@@ -1,15 +1,38 @@
-From: "bennofs" <bennofs@users.noreply.github.com>
+From: "TheEvilSkeleton" <TheEvilSkeleton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustPackage: add support for parallel build
-Date: Sun, 16 Aug 2020 22:37:04 +0000
-Message-ID: <95622.c674586657@nixpkgs.nixlore.dev>
-In-Reply-To: <95622@nixpkgs.nixlore.dev>
-References: <95622@nixpkgs.nixlore.dev>
+Subject: LibreWolf
+Date: Sun, 16 Aug 2020 22:37:37 +0000
+Message-ID: <95624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95622#issuecomment-674586657
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95624
+X-GitHub-Login: TheEvilSkeleton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we should pass `--jobs 1` if `enableParallelBuilding` is false, otherwise cargo will default to just use as many jobs as there a cpus available.
+**Project description**
+
+This project is an independent “fork” of Firefox, with the primary goals of privacy security and user freedom. It is the community run successor to LibreFox.
+
+LibreWolf is designed to minimize data collection and telemetry as much as possible. This is achieved through hundreds of privacy/security/performance settings and patches. Intrusive integrated addons including updater, crashreporter, and pocket are removed too.
+
+**Metadata**
+
+* homepage URL:
+
+https://librewolf-community.gitlab.io/docs/
+
+* source URL:
+
+https://gitlab.com/librewolf-community/browser/linux
+
+* license: mit, bsd, gpl2+ , ...
+
+mpl2
+
+* platforms: unix, linux, darwin, ...
+
+linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/95624
