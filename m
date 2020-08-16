@@ -1,33 +1,36 @@
-From: "paholg" <paholg@users.noreply.github.com>
+From: "Paho Lurie-Gregg" <paho@paholg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python: tvnamer: 2.5.1 -> 3.0
-Date: Sun, 16 Aug 2020 22:49:35 +0000
-Message-ID: <95626@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python: tvnamer: 2.5.1 -> 3.0
+Date: Sun, 16 Aug 2020 22:49:36 +0000
+Message-ID: <95626.patch.3c5db3589781@nixpkgs.nixlore.dev>
+In-Reply-To: <95626@nixpkgs.nixlore.dev>
+References: <95626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95626/commits/3c5db3589781023e6be5c5d8d65e2c275aed0ba3
 X-GitHub-Login: paholg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New upstream version
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95626
-base-commit: d93c4e2f85cefff85d2bc09b696539cfa5189f50
+ pkgs/development/python-modules/tvnamer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tvnamer/default.nix b/pkgs/development/python-modules/tvnamer/default.nix
+index 29db9a702b03..dc5259017753 100644
+--- a/pkgs/development/python-modules/tvnamer/default.nix
++++ b/pkgs/development/python-modules/tvnamer/default.nix
+@@ -7,11 +7,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "tvnamer";
+-  version = "2.5.1";
++  version = "3.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "ba181a947dcfe20c860825b3580d2a6f1a896cf9b5fef093b8c3f00640581a1f";
++    sha256 = "0szg3k9zcnba7a8fw1fz3hr72lwlysfbm7hkabkaik69vra77bh0";
+   };
+ 
+   checkInputs = [ pytest ];
