@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Libgaminggear, roccat-tools fix compilation
-Date: Sun, 16 Aug 2020 13:08:59 +0000
-Message-ID: <95365.merged.1597583339@nixpkgs.nixlore.dev>
-In-Reply-To: <95365@nixpkgs.nixlore.dev>
-References: <95365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mariadb: 10.4.13 -> 10.4.14
+Date: Sun, 16 Aug 2020 13:09:30 +0000
+Message-ID: <95158.c674524802@nixpkgs.nixlore.dev>
+In-Reply-To: <95158@nixpkgs.nixlore.dev>
+References: <95158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95365
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95158#issuecomment-674524802
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b843475bdd3087066eacc5e1c2d055afcd12c566.
+@GrahamcOfBorg eval
