@@ -1,17 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] freeimage: Unbundle dependencies, fix aarch64 support, and other fixes
-Date: Sun, 16 Aug 2020 20:20:28 +0000
-Message-ID: <92708.c674573058@nixpkgs.nixlore.dev>
-In-Reply-To: <92708@nixpkgs.nixlore.dev>
-References: <92708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fslint: init at 2.46
+Date: Sun, 16 Aug 2020 22:00:35 +0000
+Message-ID: <92833.merged.1597615235@nixpkgs.nixlore.dev>
+In-Reply-To: <92833@nixpkgs.nixlore.dev>
+References: <92833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92708#issuecomment-674573058
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92833
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One problem with this is it breaks the darwin build, because it adds the `jxrlib` dependency and nobody's got `jxrlib` building on darwin yet.
-
-Edit: spoke too soon :point_down:
+Merged into master as 9ca1f49410aafc0f21afa79b111f65cc39773fcb.
