@@ -1,31 +1,44 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.librosa: fix required package pooch
-Date: Sun, 16 Aug 2020 16:29:53 +0000
-Message-ID: <95605.rc471131920@nixpkgs.nixlore.dev>
-In-Reply-To: <95605.patch.72483bb21607@nixpkgs.nixlore.dev>
-References: <95605@nixpkgs.nixlore.dev> <95605.patch.72483bb21607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] arrow-cpp: 0.17.1 -> 1.0.0
+Date: Sun, 16 Aug 2020 17:09:31 +0000
+Message-ID: <95607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95605#discussion_r471131920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95607
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/librosa/default.nix b/pkgs/development/python-modules/librosa/default.nix
-> @@ -9,20 +9,23 @@
-> [...]
->  
-> -  propagatedBuildInputs = [ joblib matplotlib six scikitlearn decorator audioread resampy soundfile ];
-> +  propagatedBuildInputs = [ joblib matplotlib six scikitlearn decorator audioread resampy soundfile pooch ];
->  
->    # No tests
-> +  # 1. Internet connection is required
-> +  # 2. Got error "module 'librosa' has no attribute 'version'"
->    doCheck = false;
+###### Motivation for this change
+fixes pyarrow packages
 
-This will catch the previous error
-```suggestion
-  doCheck = false;
-  pythonImportsCheck = [ "librosa" ];
+cc @FRidh
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+failures broken on master
 ```
+https://github.com/NixOS/nixpkgs/pull/95607
+3 packages failed to build:
+python37Packages.google_cloud_bigquery python37Packages.ibis-framework python38Packages.google_cloud_bigquery
+
+5 packages built:
+arrow-cpp python37Packages.intake python37Packages.pyarrow python38Packages.intake python38Packages.pyarrow
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95607
+base-commit: bda86eee87658f25cc918adb4c821e482ff24249
