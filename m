@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] python: jupyterhub-ldapauthenticator: 1.3.0 -> 1.3.1
-Date: Sun, 16 Aug 2020 17:33:54 +0000
-Message-ID: <95609.patch.1b6d4d75df22@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] python: jupyterlab: 2.1.5 -> 2.2.4
+Date: Sun, 16 Aug 2020 17:33:55 +0000
+Message-ID: <95609.patch.ff1b42bcc9c8@nixpkgs.nixlore.dev>
 In-Reply-To: <95609@nixpkgs.nixlore.dev>
 References: <95609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95609/commits/1b6d4d75df2215ac991efcaa75f7a0cd8c2d7b95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95609/commits/ff1b42bcc9c89571dc7ed2cb7df3bee141c5c628
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/jupyterhub-ldapauthenticator/default.nix   | 4 ++--
+ pkgs/development/python-modules/jupyterlab/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupyterhub-ldapauthenticator/default.nix b/pkgs/development/python-modules/jupyterhub-ldapauthenticator/default.nix
-index 9d5d2a4c23fa..3aa3cebbfa5e 100644
---- a/pkgs/development/python-modules/jupyterhub-ldapauthenticator/default.nix
-+++ b/pkgs/development/python-modules/jupyterhub-ldapauthenticator/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/python-modules/jupyterlab/default.nix b/pkgs/development/python-modules/jupyterlab/default.nix
+index 0aab09117e75..0ee36a5c0c09 100644
+--- a/pkgs/development/python-modules/jupyterlab/default.nix
++++ b/pkgs/development/python-modules/jupyterlab/default.nix
+@@ -8,12 +8,12 @@
  
  buildPythonPackage rec {
-   pname = "jupyterhub-ldapauthenticator";
--  version = "1.3.0";
-+  version = "1.3.1";
+   pname = "jupyterlab";
+-  version = "2.1.5";
++  version = "2.2.4";
+   disabled = pythonOlder "3.5";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "920b115babdc32e7b159fc497a0a794bb0f57b222ce2c26c74a23594892f9d3c";
-+    sha256 = "913cc67a1e8c50e7e301a16f25a4125ffd020a7c5dd22ccfb3f7707af2ee9157";
+-    sha256 = "162jn51cg36fsn4l2zhnb5n4nbkhm9wlv974ggcnmdij3i4r4yya";
++    sha256 = "e9d26c4c1cf4f7760dfa9ccd3fd5ea5027ae2767f22c7766dbb2fbb5e5dfcd4b";
    };
  
-   # No tests implemented
+   propagatedBuildInputs = [ jupyterlab_server notebook ];
