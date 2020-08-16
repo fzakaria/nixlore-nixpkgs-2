@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.Dotenv: init at 0.002
-Date: Sun, 16 Aug 2020 14:10:04 +0000
-Message-ID: <92605.c674531187@nixpkgs.nixlore.dev>
-In-Reply-To: <92605@nixpkgs.nixlore.dev>
-References: <92605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remmina: 1.4.4 -> 1.4.7
+Date: Sun, 16 Aug 2020 21:00:00 +0000
+Message-ID: <92560.merged.1597611600@nixpkgs.nixlore.dev>
+In-Reply-To: <92560@nixpkgs.nixlore.dev>
+References: <92560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92605#issuecomment-674531187
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92560
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build perlPackages.Dotenv perldevelPackages.Dotenv
+Merged into master as e087c629a4f8f7c2f4ece449a0e6e9a99577088b.
