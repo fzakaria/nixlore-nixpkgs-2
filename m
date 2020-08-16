@@ -1,22 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: 1.18.6 -> 1.18.8
-Date: Sun, 16 Aug 2020 19:02:27 +0000
-Message-ID: <95613.c674564348@nixpkgs.nixlore.dev>
-In-Reply-To: <95613@nixpkgs.nixlore.dev>
-References: <95613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qosmic: init at 1.6.0
+Date: Sun, 16 Aug 2020 19:05:10 +0000
+Message-ID: <95574.rc471146992@nixpkgs.nixlore.dev>
+In-Reply-To: <95574.rc471107654@nixpkgs.nixlore.dev>
+References: <95574@nixpkgs.nixlore.dev> <95574.rc471107654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95613#issuecomment-674564348
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95574#discussion_r471146992
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll wait for ofborg to finish checks
+> diff --git a/pkgs/applications/graphics/qosmic/default.nix b/pkgs/applications/graphics/qosmic/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +    libjpeg
+> +  ];
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    INSTALL_ROOT=$out make install
+> +    mv $out/usr/bin $out/bin
+> +    mv $out/usr/share $out/share
 
-but, the `v` for version is usually left off for commits:
-```
-kubernetes: 1.18.6 -> 1.18.8
-```
-
-some repo's will prefix the version tags with `v` just to help separate those tags from others
+That's indeed a great cleanup! Proposed it upstream in https://github.com/bitsed/qosmic/pull/39 and in the mean time added that commit as a patch here.
