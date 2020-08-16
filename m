@@ -1,34 +1,40 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildRustPackage: add support for parallel build
-Date: Sun, 16 Aug 2020 21:29:09 +0000
-Message-ID: <95622@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildRustPackage: add support for parallel build
+Date: Sun, 16 Aug 2020 21:29:10 +0000
+Message-ID: <95622.patch.b52808f1ad48@nixpkgs.nixlore.dev>
+In-Reply-To: <95622@nixpkgs.nixlore.dev>
+References: <95622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95622/commits/b52808f1ad485da9e6202ed840140e434ede3c00
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes https://github.com/NixOS/nixpkgs/issues/95595
-cc: @bennofs
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95622
-base-commit: d4d9ad66a082f46c6e46010101aad7fcd64e110a
+ pkgs/build-support/rust/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
+index c292b8ea4d43..f270fe97326c 100644
+--- a/pkgs/build-support/rust/default.nix
++++ b/pkgs/build-support/rust/default.nix
+@@ -181,7 +181,7 @@ stdenv.mkDerivation (args // {
+       "CXX_${rust.toRustTarget stdenv.buildPlatform}"="${cxxForBuild}" \
+       "CC_${rust.toRustTarget stdenv.hostPlatform}"="${ccForHost}" \
+       "CXX_${rust.toRustTarget stdenv.hostPlatform}"="${cxxForHost}" \
+-      cargo build \
++      cargo build -j $NIX_BUILD_CORES \
+         ${stdenv.lib.optionalString (buildType == "release") "--release"} \
+         --target ${rustTarget} \
+         --frozen ${concatStringsSep " " cargoBuildFlags}
+@@ -208,7 +208,7 @@ stdenv.mkDerivation (args // {
+     ${stdenv.lib.optionalString (buildAndTestSubdir != null) "pushd ${buildAndTestSubdir}"}
+     runHook preCheck
+     echo "Running cargo test ${argstr} -- ''${checkFlags} ''${checkFlagsArray+''${checkFlagsArray[@]}}"
+-    cargo test ${argstr} -- ''${checkFlags} ''${checkFlagsArray+"''${checkFlagsArray[@]}"}
++    cargo test -j $NIX_BUILD_CORES ${argstr} -- --test-threads=$NIX_BUILD_CORES ''${checkFlags} ''${checkFlagsArray+"''${checkFlagsArray[@]}"}
+     runHook postCheck
+     ${stdenv.lib.optionalString (buildAndTestSubdir != null) "popd"}
+   '');
