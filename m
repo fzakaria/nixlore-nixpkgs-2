@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] python: nunavut: 0.3.0 -> 0.3.4
-Date: Sun, 16 Aug 2020 17:34:27 +0000
-Message-ID: <95609.patch.fbe9b2303bb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] python: openwrt-luci-rpc: 1.1.2 -> 1.1.3
+Date: Sun, 16 Aug 2020 17:34:28 +0000
+Message-ID: <95609.patch.bb410a27777b@nixpkgs.nixlore.dev>
 In-Reply-To: <95609@nixpkgs.nixlore.dev>
 References: <95609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95609/commits/fbe9b2303bb78d6f8939a5e325645809c8f8ef0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95609/commits/bb410a27777b9f904518653108afe524fcac0085
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nunavut/default.nix | 4 ++--
+ pkgs/development/python-modules/openwrt-luci-rpc/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nunavut/default.nix b/pkgs/development/python-modules/nunavut/default.nix
-index 96247c93000b..da0b106b7cea 100644
---- a/pkgs/development/python-modules/nunavut/default.nix
-+++ b/pkgs/development/python-modules/nunavut/default.nix
-@@ -2,12 +2,12 @@
+diff --git a/pkgs/development/python-modules/openwrt-luci-rpc/default.nix b/pkgs/development/python-modules/openwrt-luci-rpc/default.nix
+index cba755020de5..718dc48d005b 100644
+--- a/pkgs/development/python-modules/openwrt-luci-rpc/default.nix
++++ b/pkgs/development/python-modules/openwrt-luci-rpc/default.nix
+@@ -10,11 +10,11 @@ with lib;
  
-  buildPythonPackage rec {
-   pname = "nunavut";
--  version = "0.3.0";
-+  version = "0.3.4";
-   disabled = pythonOlder "3.5"; # only python>=3.5 is supported
+ buildPythonPackage rec {
+   pname = "openwrt-luci-rpc";
+-  version = "1.1.2";
++  version = "1.1.3";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1ycnxrw2qgm7kdapsnhz80jsqkghgvb5giqwapn0m30rplwc3s36";
-+    sha256 = "5455946d069ac8cfd86e93d3977c1bd31ee7d68d22accdf130addb038e73564a";
+-    sha256 = "144bw7w1xvpdkad5phflpkl15ih5pvi19799wmvfv8mj1dn1yjhp";
++    sha256 = "c8c27c98c0a1deac2d32d417c4ca536b08be2655a9a6de8a7897e8bc6431858c";
    };
  
-   propagatedBuildInputs = [
+   postPatch = ''
