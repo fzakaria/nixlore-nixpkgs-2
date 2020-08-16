@@ -1,41 +1,53 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] buildRustPackage: add darwin Security to buildInputs
-Date: Sun, 16 Aug 2020 04:44:29 +0000
-Message-ID: <95556.patch.380ae8ba733b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] shadowenv: remove darwin Security
+Date: Sun, 16 Aug 2020 04:44:30 +0000
+Message-ID: <95556.patch.d1cc4cfc3e94@nixpkgs.nixlore.dev>
 In-Reply-To: <95556@nixpkgs.nixlore.dev>
 References: <95556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95556/commits/380ae8ba733b5ffc0160398ff678a90479989e20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95556/commits/d1cc4cfc3e94beeca91635edeed4edf7d12cf903
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/rust/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/tools/misc/shadowenv/default.nix | 4 +---
+ pkgs/top-level/all-packages.nix       | 4 +---
+ 2 files changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
-index c292b8ea4d43..05182d493afc 100644
---- a/pkgs/build-support/rust/default.nix
-+++ b/pkgs/build-support/rust/default.nix
-@@ -8,6 +8,7 @@
- , rust
- , rustc
- , windows
-+, darwin
- }:
+diff --git a/pkgs/tools/misc/shadowenv/default.nix b/pkgs/tools/misc/shadowenv/default.nix
+index 9becd52273e6..b6a1004cc1be 100644
+--- a/pkgs/tools/misc/shadowenv/default.nix
++++ b/pkgs/tools/misc/shadowenv/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, rustPlatform, installShellFiles, Security }:
++{ stdenv, fetchFromGitHub, rustPlatform, installShellFiles }:
  
- { name ? "${args.pname}-${args.version}"
-@@ -89,7 +90,9 @@ stdenv.mkDerivation (args // {
-   patchRegistryDeps = ./patch-registry-deps;
+ rustPlatform.buildRustPackage rec {
+   pname = "shadowenv";
+@@ -15,8 +15,6 @@ rustPlatform.buildRustPackage rec {
  
-   nativeBuildInputs = nativeBuildInputs ++ [ cacert git cargo rustc ];
--  buildInputs = buildInputs ++ stdenv.lib.optional stdenv.hostPlatform.isMinGW windows.pthreads;
-+  buildInputs = buildInputs
-+  ++ stdenv.lib.optional stdenv.hostPlatform.isMinGW windows.pthreads
-+  ++ stdenv.lib.optional stdenv.hostPlatform.isDarwin darwin.apple_sdk.frameworks.Security;
+   nativeBuildInputs = [ installShellFiles ];
  
-   patches = cargoPatches ++ patches;
+-  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security ];
+-
+   postInstall = ''
+     installManPage man/man1/shadowenv.1
+     installManPage man/man5/shadowlisp.5
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 56342cad1210..b1b4da76b1de 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11251,9 +11251,7 @@ in
+ 
+   scss-lint = callPackage ../development/tools/scss-lint { };
+ 
+-  shadowenv = callPackage ../tools/misc/shadowenv {
+-    inherit (darwin.apple_sdk.frameworks) Security;
+-  };
++  shadowenv = callPackage ../tools/misc/shadowenv { };
+ 
+   shake = haskell.lib.justStaticExecutables haskellPackages.shake;
  
