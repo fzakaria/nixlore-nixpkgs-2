@@ -1,45 +1,33 @@
-From: =?utf-8?q?Daniel_=C8=98erb=C4=83nescu?= <daniel@serbanescu.dk>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ant: 1.10.2 -> 1.10.8
-Date: Sun, 16 Aug 2020 15:22:54 +0000
-Message-ID: <95600.patch.c7224f12c37b@nixpkgs.nixlore.dev>
-In-Reply-To: <95600@nixpkgs.nixlore.dev>
-References: <95600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacs: use autoreconfHook instead of manually invoking it
+Date: Sun, 16 Aug 2020 15:29:06 +0000
+Message-ID: <95601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95600/commits/c7224f12c37bc90b452591cd597e1ac8f160d9c9
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95601
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/tools/build-managers/apache-ant/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/build-managers/apache-ant/default.nix b/pkgs/development/tools/build-managers/apache-ant/default.nix
-index f06467867ce2..b0411090fbe5 100644
---- a/pkgs/development/tools/build-managers/apache-ant/default.nix
-+++ b/pkgs/development/tools/build-managers/apache-ant/default.nix
-@@ -1,6 +1,6 @@
- { fetchurl, stdenv, coreutils, makeWrapper }:
- 
--let version = "1.10.2"; in
-+let version = "1.10.8"; in
- 
- stdenv.mkDerivation {
-   pname = "ant";
-@@ -10,12 +10,12 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "mirror://apache/ant/binaries/apache-ant-${version}-bin.tar.bz2";
--    sha256 = "0662qammjvibh9kgkxzadkayfn2r7iwnagbwaw28crqqclrb2rp1";
-+    sha256 = "0zh94csb2hl6ir2ccn18ps506mjgh3mffnrb8wpsmp1x5fcykha5";
-   };
- 
-   contrib = fetchurl {
-     url = "mirror://sourceforge/ant-contrib/ant-contrib-1.0b3-bin.tar.bz2";
--    sha256 = "96effcca2581c1ab42a4828c770b48d54852edf9e71cefc9ed2ffd6590571ad1";
-+    sha256 = "1l8say86bz9gxp4yy777z7nm4j6m905pg342li1aphc14p5grvwn";
-   };
- 
-   installPhase =
+We have an auto hook - let's just use it.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95601
+base-commit: 52b424a2482116f5317dc9d64b0040e619010b46
