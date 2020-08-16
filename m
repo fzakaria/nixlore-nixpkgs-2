@@ -1,38 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] python: netdisco: 2.7.1 -> 2.8.1
-Date: Sun, 16 Aug 2020 17:34:23 +0000
-Message-ID: <95609.patch.7118302e34af@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] python: notebook: 6.0.3 -> 6.1.3
+Date: Sun, 16 Aug 2020 17:34:24 +0000
+Message-ID: <95609.patch.bc2303f1090d@nixpkgs.nixlore.dev>
 In-Reply-To: <95609@nixpkgs.nixlore.dev>
 References: <95609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95609/commits/7118302e34af1e9ca9820ee02a18671369a7cfbd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95609/commits/bc2303f1090d8fbfbcd0c0fb52d220a3c0b61a5b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/netdisco/default.nix | 4 ++--
+ pkgs/development/python-modules/notebook/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/netdisco/default.nix b/pkgs/development/python-modules/netdisco/default.nix
-index 3d5c1520d31f..a641f4cf558f 100644
---- a/pkgs/development/python-modules/netdisco/default.nix
-+++ b/pkgs/development/python-modules/netdisco/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/python-modules/notebook/default.nix b/pkgs/development/python-modules/notebook/default.nix
+index 4550bb636318..3860c34b8805 100644
+--- a/pkgs/development/python-modules/notebook/default.nix
++++ b/pkgs/development/python-modules/notebook/default.nix
+@@ -25,12 +25,12 @@
  
  buildPythonPackage rec {
-   pname = "netdisco";
--  version = "2.7.1";
-+  version = "2.8.1";
- 
+   pname = "notebook";
+-  version = "6.0.3";
++  version = "6.1.3";
    disabled = !isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0rkaz9377f4ldxcqxcmcc9hwdv5dda8nl7vrnp2pj3ppivq5629w";
-+    sha256 = "05ca5a8a0be88aa1a919818b0c5208293aa1197518a561545c6947232ee22bc1";
+-    sha256 = "47a9092975c9e7965ada00b9a20f0cf637d001db60d241d479f53c0be117ad48";
++    sha256 = "9990d51b9931a31e681635899aeb198b4c4b41586a9e87fbfaaed1a71d0a05b6";
    };
  
-   propagatedBuildInputs = [ requests zeroconf netifaces ];
+   LC_ALL = "en_US.utf8";
