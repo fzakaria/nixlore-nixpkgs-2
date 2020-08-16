@@ -1,57 +1,33 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] genpass: fix darwin build
-Date: Sun, 16 Aug 2020 13:25:38 +0000
-Message-ID: <95590.patch.b8db04f58573@nixpkgs.nixlore.dev>
-In-Reply-To: <95590@nixpkgs.nixlore.dev>
-References: <95590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildRustPackage: add darwin Security to buildInputs
+Date: Sun, 16 Aug 2020 13:29:21 +0000
+Message-ID: <95556.rc471113270@nixpkgs.nixlore.dev>
+In-Reply-To: <95556.rc471066522@nixpkgs.nixlore.dev>
+References: <95556@nixpkgs.nixlore.dev> <95556.rc471066522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95590/commits/b8db04f58573539825314fbaed145d1a5b0c9e2b
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95556#discussion_r471113270
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/genpass/default.nix | 5 +++++
- pkgs/top-level/all-packages.nix         | 4 +++-
- 2 files changed, 8 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
+> @@ -89,7 +90,9 @@ stdenv.mkDerivation (args // {
+>    patchRegistryDeps = ./patch-registry-deps;
+>  
+>    nativeBuildInputs = nativeBuildInputs ++ [ cacert git cargo rustc ];
+> -  buildInputs = buildInputs ++ stdenv.lib.optional stdenv.hostPlatform.isMinGW windows.pthreads;
+> +  buildInputs = buildInputs
+> +  ++ stdenv.lib.optional stdenv.hostPlatform.isMinGW windows.pthreads
+> +  ++ stdenv.lib.optional stdenv.hostPlatform.isDarwin darwin.apple_sdk.frameworks.Security;
 
-diff --git a/pkgs/tools/security/genpass/default.nix b/pkgs/tools/security/genpass/default.nix
-index 54a084ff596b..39a84112d63d 100644
---- a/pkgs/tools/security/genpass/default.nix
-+++ b/pkgs/tools/security/genpass/default.nix
-@@ -1,6 +1,9 @@
- { stdenv
- , fetchFromGitHub
- , rustPlatform
-+, CoreFoundation
-+, libiconv
-+, Security
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "genpass";
-@@ -15,6 +18,8 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoSha256 = "1p6l64s9smhwka8bh3pamqimamxziad859i62nrmxzqc49nq5s7m";
- 
-+  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ CoreFoundation libiconv Security ];
-+
-   meta = with stdenv.lib; {
-     description = "A simple yet robust commandline random password generator.";
-     homepage = "https://github.com/cyplo/genpass";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 56342cad1210..057726c3e78d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -995,7 +995,9 @@ in
- 
-   fxlinuxprintutil = callPackage ../tools/misc/fxlinuxprintutil { };
- 
--  genpass = callPackage ../tools/security/genpass { };
-+  genpass = callPackage ../tools/security/genpass {
-+    inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
-+  };
- 
-   genymotion = callPackage ../development/mobile/genymotion { };
- 
+Not to import the discussion of #89563 here. But the underlying problem here is that `buildRustPackage` et al. do not properly define the crate dependency graph in Nix, so it is all or nothing. If dependent crates were also defined as Nix derivations (as e.g. `buildRustCrate` does), then we could just add the `Security` dependency to the small number of crates (`rand` etc.) that require it. In fact, we already have a bunch of these in `defaultCrateOverrides`:
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/rust/default-crate-overrides.nix
+
+This issue also resurfaces with other Rust crates that depend on a native library., it's just that they are not as widely used. E.g., from a quick grep we have ~90 `buildRustPackage` derivations (out of ~280) that use `openssl`.
+
+**Edit:** removed the last paragraph, too opinionated ;).
+
+**Edit 2:** sorry for repeating your point @LnL7, I didn't see your comment yet.
