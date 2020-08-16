@@ -1,27 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smimesign: 0.0.13 -> 0.1.0
-Date: Sun, 16 Aug 2020 13:17:30 +0000
-Message-ID: <95468.rc471111979@nixpkgs.nixlore.dev>
-In-Reply-To: <95468.rc471109180@nixpkgs.nixlore.dev>
-References: <95468@nixpkgs.nixlore.dev> <95468.rc471109180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neomutt: 20200626 -> 20200814
+Date: Sun, 16 Aug 2020 13:18:22 +0000
+Message-ID: <95095.c674525777@nixpkgs.nixlore.dev>
+In-Reply-To: <95095@nixpkgs.nixlore.dev>
+References: <95095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95468#discussion_r471111979
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95095#issuecomment-674525777
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/smimesign/default.nix b/pkgs/os-specific/darwin/smimesign/default.nix
-> @@ -2,27 +2,24 @@
-> [...]
-> -
-> -    homepage    = "https://github.com/github/smimesign";
-> -    license     = licenses.mit;
-> -    platforms   = platforms.darwin;
-> +    description = "An S/MIME signing utility for macOS and Windows that is compatible with Git";
-> +    homepage = "https://github.com/github/smimesign";
-> +    license = licenses.mit;
-> +    platforms = platforms.darwin;
-
-Added platforms.windows.
+@GrahamcOfBorg build neomutt
