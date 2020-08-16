@@ -1,36 +1,21 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] psrecord: 1.1 -> 1.2
-Date: Sun, 16 Aug 2020 02:48:04 +0000
-Message-ID: <95550.patch.bc47c4c27022@nixpkgs.nixlore.dev>
-In-Reply-To: <95550@nixpkgs.nixlore.dev>
-References: <95550@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildRustPackage: remove platform.all from packages
+Date: Sun, 16 Aug 2020 02:54:20 +0000
+Message-ID: <95551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95550/commits/bc47c4c270225b07ffdc9db8ae70c48c672f2079
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95551
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/psrecord/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+`buildRustPackage` already sets `meta.platforms`.
 
-diff --git a/pkgs/tools/misc/psrecord/default.nix b/pkgs/tools/misc/psrecord/default.nix
-index 7df2b47497f0..728314e6e769 100644
---- a/pkgs/tools/misc/psrecord/default.nix
-+++ b/pkgs/tools/misc/psrecord/default.nix
-@@ -1,11 +1,11 @@
- { lib, buildPythonApplication, fetchPypi, psutil, matplotlib, pytest }:
- buildPythonApplication rec {
-   pname = "psrecord";
--  version = "1.1";
-+  version = "1.2";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "151rynca97v5wq1drl2yfrqmqil1km72cizn3159c2ip14626mp6";
-+    sha256 = "5d48410e543b71e5dc4677705acc2a753db65814d3ccbdfbca8d5d3a09b053b1";
-   };
- 
-   propagatedBuildInputs = [
+https://github.com/NixOS/nixpkgs/blob/4789d6feafd9ba0613b9f1fd4dcd6b1ed0572f4b/pkgs/build-support/rust/default.nix#L244-L247
+
+cc @bhipple @Ma27 @Mic92
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95551
+base-commit: 4789d6feafd9ba0613b9f1fd4dcd6b1ed0572f4b
