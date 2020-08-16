@@ -1,15 +1,24 @@
-From: "purcell" <purcell@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jackett: 0.16.175 -> 0.16.998, switch to Mono, adding Darwin support
-Date: Sun, 16 Aug 2020 04:02:20 +0000
-Message-ID: <94839.c674475711@nixpkgs.nixlore.dev>
-In-Reply-To: <94839@nixpkgs.nixlore.dev>
-References: <94839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] nixos/openldap: switch to slapd.d configuration with structured settings
+Date: Sun, 16 Aug 2020 04:29:47 +0000
+Message-ID: <94610.rc471063752@nixpkgs.nixlore.dev>
+In-Reply-To: <94610.patch.db5bb4e26bb1@nixpkgs.nixlore.dev>
+References: <94610@nixpkgs.nixlore.dev> <94610.patch.db5bb4e26bb1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94839#issuecomment-674475711
-X-GitHub-Login: purcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94610#discussion_r471063752
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumped to even newer version in the meantime. One consequence of the Mono change is that Jackett appears to display a banner message at first run suggesting the use of a self-contained binary instead, in the interest of performance. This message persists only until settings have been applied and saved. I think that message is probably misguided, and would personally consider suppressing it.
+> diff --git a/nixos/modules/services/databases/openldap.nix b/nixos/modules/services/databases/openldap.nix
+> @@ -77,58 +135,101 @@ in
+>          example = [ "ldaps:///" ];
+>        };
+>  
+> +      settings = mkOption {
+> +        type = ldapAttrsType;
+> +        description = "Configuration for OpenLDAP, in OLC format";
+
+I am more a casual openldap user. Can you tell me what the advantages of the OLC format over the old format is? Most of the openldap manual that I read seems to use the old one.
