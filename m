@@ -1,37 +1,65 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] binwalk-full: enable visual entropy graphing (needs matplotlib)
-Date: Sun, 16 Aug 2020 11:21:18 +0000
-Message-ID: <95580@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] binwalk-full: add matplotlib module
+Date: Sun, 16 Aug 2020 11:21:19 +0000
+Message-ID: <95580.patch.4cfcd2f9be55@nixpkgs.nixlore.dev>
+In-Reply-To: <95580@nixpkgs.nixlore.dev>
+References: <95580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95580/commits/4cfcd2f9be558fe8baddd834628c46b47a6dc64d
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This is used for visual entropy graphing (`-E` argument)
-
-Fixes https://github.com/NixOS/nixpkgs/issues/95578.
-
-![image](https://user-images.githubusercontent.com/183879/90333108-2de7bc80-dfc3-11ea-8230-fc957573ac00.png)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @asbachb
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95580
-base-commit: 0cb79c953d7f184d2dd51c7ce54b2e047b45d448
+ pkgs/development/python-modules/binwalk/default.nix | 5 +++--
+ pkgs/top-level/python-packages.nix                  | 2 ++
+ 2 files changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/binwalk/default.nix b/pkgs/development/python-modules/binwalk/default.nix
+index d31113b92147..0970cc18249e 100644
+--- a/pkgs/development/python-modules/binwalk/default.nix
++++ b/pkgs/development/python-modules/binwalk/default.nix
+@@ -12,12 +12,13 @@
+ , cramfsprogs
+ , cramfsswap
+ , lzma
++, matplotlib
+ , nose
+ , pycrypto
+ , pyqtgraph ? null }:
+ 
+ let
+-  visualizationSupport = (pyqtgraph != null);
++  visualizationSupport = (pyqtgraph != null) && (matplotlib != null);
+   version = "2.2.0";
+ in
+ buildPythonPackage {
+@@ -32,7 +33,7 @@ buildPythonPackage {
+   };
+ 
+   propagatedBuildInputs = [ zlib xz ncompress gzip bzip2 gnutar p7zip cabextract cramfsswap cramfsprogs lzma pycrypto ]
+-  ++ stdenv.lib.optional visualizationSupport pyqtgraph;
++  ++ stdenv.lib.optionals visualizationSupport [ matplotlib pyqtgraph ];
+ 
+   # setup.py only installs version.py during install, not test
+   postPatch = ''
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4ac616e62eb9..2ea10df4a6ec 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2050,10 +2050,12 @@ in {
+ 
+   binwalk = callPackage ../development/python-modules/binwalk {
+     pyqtgraph = null;
++    matplotlib = null;
+   };
+ 
+   binwalk-full = appendToName "full" (self.binwalk.override {
+     pyqtgraph = self.pyqtgraph;
++    matplotlib = self.matplotlib;
+   });
+ 
+   bitmath = callPackage ../development/python-modules/bitmath { };
