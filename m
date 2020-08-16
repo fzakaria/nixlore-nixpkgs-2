@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] apache ant: 1.9.6 -> 1.9.15; 1.10.2 -> 1.10.8
-Date: Sun, 16 Aug 2020 22:34:42 +0000
-Message-ID: <95600.merged.1597617282@nixpkgs.nixlore.dev>
-In-Reply-To: <95600@nixpkgs.nixlore.dev>
-References: <95600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustPackage: add support for parallel build
+Date: Sun, 16 Aug 2020 22:37:04 +0000
+Message-ID: <95622.c674586657@nixpkgs.nixlore.dev>
+In-Reply-To: <95622@nixpkgs.nixlore.dev>
+References: <95622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95600
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95622#issuecomment-674586657
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d93c4e2f85cefff85d2bc09b696539cfa5189f50.
+I think we should pass `--jobs 1` if `enableParallelBuilding` is false, otherwise cargo will default to just use as many jobs as there a cpus available.
