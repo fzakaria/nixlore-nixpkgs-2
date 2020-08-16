@@ -1,29 +1,21 @@
 From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jwto: init at 0.3.0
-Date: Sun, 16 Aug 2020 13:32:24 +0000
-Message-ID: <95173.rc471113660@nixpkgs.nixlore.dev>
-In-Reply-To: <95173.patch.8b101d805f75@nixpkgs.nixlore.dev>
-References: <95173@nixpkgs.nixlore.dev> <95173.patch.8b101d805f75@nixpkgs.nixlore.dev>
+Date: Sun, 16 Aug 2020 13:42:04 +0000
+Message-ID: <95173.r468064744@nixpkgs.nixlore.dev>
+In-Reply-To: <95173@nixpkgs.nixlore.dev>
+References: <95173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95173#discussion_r471113660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95173#pullrequestreview-468064744
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/jwto/default.nix b/pkgs/development/ocaml-modules/jwto/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  version = "0.3.0";
-> +
-> +  minimumOCamlVersion = "4.05";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "sporto";
-> +    repo = "jwto";
-> +    rev = "${version}";
+A few nits, otherwise LGTM :+1: 
 
-```suggestion
-    rev = version;
+result of `nixpkgs-review pr 95173`:
+```
+1 package built:
+ocamlPackages.jwto
 ```
