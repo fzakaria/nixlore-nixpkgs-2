@@ -1,16 +1,31 @@
-From: "troydm" <troydm@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 20.03: Kernelmodule `rtl8192eu` causes kernel panics during boot when using 5.x kernel
-Date: Sun, 16 Aug 2020 01:08:17 +0000
-Message-ID: <95448.c674464505@nixpkgs.nixlore.dev>
-In-Reply-To: <95448@nixpkgs.nixlore.dev>
-References: <95448@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresqlPackages.postgis: 3.0.1 -> 3.0.2
+Date: Sun, 16 Aug 2020 01:16:04 +0000
+Message-ID: <95545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95448#issuecomment-674464505
-X-GitHub-Login: troydm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95545
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did PR not long ago which I've checked personally and it's working fine, but it's still open: https://github.com/NixOS/nixpkgs/pull/82451
-Haven't tried your PR @mweinelt but will try it out when I'll have some time
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95545
+base-commit: c339c1c488c7dfa864123b43a88a192b55bce50e
