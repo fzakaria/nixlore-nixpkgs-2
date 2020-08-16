@@ -1,12 +1,12 @@
 From: "RonanMacF" <macfhlar@tcd.ie>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] vimPlugins.vim-carbon-now-sh: init at 2019-02-14
-Date: Sun, 16 Aug 2020 19:55:40 +0000
-Message-ID: <95618.patch.bfb3060c2fc5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] vimPlugins.vim-matchup: init at 2020-08-16
+Date: Sun, 16 Aug 2020 19:55:41 +0000
+Message-ID: <95618.patch.3afefe76477d@nixpkgs.nixlore.dev>
 In-Reply-To: <95618@nixpkgs.nixlore.dev>
 References: <95618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95618/commits/bfb3060c2fc5335652beae73586a92b2a15fcf0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95618/commits/3afefe76477d3c0e2cda1a7b13b275f3d00a1041
 X-GitHub-Login: RonanMacF
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +18,37 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 2a64214825d4..749e43b4f85f 100644
+index 749e43b4f85f..56a49061e339 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -4320,6 +4320,18 @@ let
-     meta.homepage = "https://github.com/qpkorr/vim-bufkill/";
+@@ -5701,6 +5701,18 @@ let
+     meta.homepage = "https://github.com/plasticboy/vim-markdown/";
    };
  
-+  vim-carbon-now-sh = buildVimPluginFrom2Nix {
-+    pname = "vim-carbon-now-sh";
-+    version = "2019-02-14";
++  vim-matchup = buildVimPluginFrom2Nix {
++    pname = "vim-matchup";
++    version = "2020-08-16";
 +    src = fetchFromGitHub {
-+      owner = "kristijanhusak";
-+      repo = "vim-carbon-now-sh";
-+      rev = "789b15d17966a1100ed2889d670923dd6d9ff063";
-+      sha256 = "1vfhdqv8mf8w0s4nv8k2rqzvahvh1lxm4zsd3ks1n334f580w8x4";
++      owner = "andymass";
++      repo = "vim-matchup";
++      rev = "b1af5a28242ae58ece98d833a2bf28e030d57230";
++      sha256 = "1nnn0cxvpgmgi8xpqmhxr3vi42s3g1d0rn683hyizdn4i0l888k3";
 +    };
-+    meta.homepage = "https://github.com/kristijanhusak/vim-carbon-now-sh/";
++    meta.homepage = "https://github.com/andymass/vim-matchup/";
 +  };
 +
-   vim-choosewin = buildVimPluginFrom2Nix {
-     pname = "vim-choosewin";
-     version = "2019-09-17";
+   vim-mergetool = buildVimPluginFrom2Nix {
+     pname = "vim-mergetool";
+     version = "2019-06-22";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 93824696ac1f..5c115f7139fc 100644
+index 5c115f7139fc..bbe0bf273dba 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -233,6 +233,7 @@ konfekt/fastfold
- kristijanhusak/defx-git
- kristijanhusak/defx-icons
- kristijanhusak/deoplete-phpactor
-+kristijanhusak/vim-carbon-now-sh
- kristijanhusak/vim-dirvish-git
- kristijanhusak/vim-hybrid-material
- kshenoy/vim-signature
+@@ -14,6 +14,7 @@ andreshazard/vim-logreview
+ AndrewRadev/splitjoin.vim
+ andsild/peskcolor.vim
+ andviro/flake8-vim
++andymass/vim-matchup
+ andys8/vim-elm-syntax
+ antoinemadec/coc-fzf
+ ap/vim-css-color
