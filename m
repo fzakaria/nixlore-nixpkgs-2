@@ -1,25 +1,31 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-update: fix darwin build
-Date: Sun, 16 Aug 2020 14:11:15 +0000
-Message-ID: <95581.rc471117651@nixpkgs.nixlore.dev>
-In-Reply-To: <95581.patch.b12099956c41@nixpkgs.nixlore.dev>
-References: <95581@nixpkgs.nixlore.dev> <95581.patch.b12099956c41@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] SoftHSM: 2.5.0 -> 2.6.1
+Date: Sun, 16 Aug 2020 14:13:11 +0000
+Message-ID: <95594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95581#discussion_r471117651
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95594
+X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/cargo-update/default.nix b/pkgs/tools/package-management/cargo-update/default.nix
-> @@ -25,7 +27,7 @@ rustPlatform.buildRustPackage rec {
->  
->    nativeBuildInputs = [ cmake pkg-config ];
->    buildInputs = [ libgit2 libssh2 openssl zlib ]
-> -    ++ stdenv.lib.optional stdenv.isDarwin curl;
-> +    ++ stdenv.lib.optional stdenv.isDarwin [ curl Security ];
+###### Motivation for this change
 
-```suggestion
-    ++ stdenv.lib.optionals stdenv.isDarwin [ curl Security ];
-```
+Simple version bump with update to botan2 and additional longDescription.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95594
+base-commit: 15affbfbd590275e9d123644b706436d285fd358
