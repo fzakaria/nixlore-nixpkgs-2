@@ -1,27 +1,27 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kresd: runtime fixes
-Date: Sun, 16 Aug 2020 11:23:57 +0000
-Message-ID: <95222.rc471100712@nixpkgs.nixlore.dev>
-In-Reply-To: <95222.patch.68366adf3c30@nixpkgs.nixlore.dev>
-References: <95222@nixpkgs.nixlore.dev> <95222.patch.68366adf3c30@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoModule/vend: use upstream instead of fork
+Date: Sun, 16 Aug 2020 11:26:46 +0000
+Message-ID: <95487.rc471101026@nixpkgs.nixlore.dev>
+In-Reply-To: <95487.rc471020877@nixpkgs.nixlore.dev>
+References: <95487@nixpkgs.nixlore.dev> <95487.rc471020877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95222#discussion_r471100712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95487#discussion_r471101026
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/kresd.nix b/nixos/modules/services/networking/kresd.nix
-> @@ -129,12 +129,18 @@ in {
+> diff --git a/pkgs/development/tools/vend/default.nix b/pkgs/development/tools/vend/default.nix
+> @@ -1,28 +1,36 @@
 > [...]
-> +      RuntimeDirectory = "knot-resolver";
-> +      RuntimeDirectoryMode = "0750";
-> +      # Ensure /var/lib/knot-resolver exists
-> +      StateDirectory = "knot-resolver";
-> +      StateDirectoryMode = "0750";
->        # Ensure correct ownership in case UID or GID changes.
->        CacheDirectory = "knot-resolver";
->        CacheDirectoryMode = "0750";
+> +
+> +  Do not update this package without checking that the vendorSha256
+> +  hashes of packages using the `runVend` option are unchanged
+> +  or updating their vendorSha256 hashes if necessary.
+> +  */
+> +  version = "1.0.2";
+> +  # Disable the bot
+> +  # nixpkgs-update: no auto update
 
-These permissions should all be 0770 (to be consistent with what's in the tmpfiles file)
+the bot won't update `vendorSha256`?
