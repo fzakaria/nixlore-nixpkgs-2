@@ -1,16 +1,27 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] padthv1: 0.9.15 -> 0.9.16
-Date: Sun, 16 Aug 2020 13:14:06 +0000
-Message-ID: <95547.c674525292@nixpkgs.nixlore.dev>
-In-Reply-To: <95547@nixpkgs.nixlore.dev>
-References: <95547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smimesign: 0.0.13 -> 0.1.0
+Date: Sun, 16 Aug 2020 13:17:30 +0000
+Message-ID: <95468.rc471111979@nixpkgs.nixlore.dev>
+In-Reply-To: <95468.rc471109180@nixpkgs.nixlore.dev>
+References: <95468@nixpkgs.nixlore.dev> <95468.rc471109180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95547#issuecomment-674525292
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95468#discussion_r471111979
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ryantm Did anybody ever tell you that you are a hero for writing r-ryantm?
-You are.
+> diff --git a/pkgs/os-specific/darwin/smimesign/default.nix b/pkgs/os-specific/darwin/smimesign/default.nix
+> @@ -2,27 +2,24 @@
+> [...]
+> -
+> -    homepage    = "https://github.com/github/smimesign";
+> -    license     = licenses.mit;
+> -    platforms   = platforms.darwin;
+> +    description = "An S/MIME signing utility for macOS and Windows that is compatible with Git";
+> +    homepage = "https://github.com/github/smimesign";
+> +    license = licenses.mit;
+> +    platforms = platforms.darwin;
+
+Added platforms.windows.
