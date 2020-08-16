@@ -1,38 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.azure-mgmt-netapp: 0.10.0 -> 0.12.0
-Date: Sun, 16 Aug 2020 10:12:53 +0000
-Message-ID: <95571.patch.8488ecfa6adf@nixpkgs.nixlore.dev>
-In-Reply-To: <95571@nixpkgs.nixlore.dev>
-References: <95571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flam3: fix license (gpl3Only, not cc-by-nc-sa-20)
+Date: Sun, 16 Aug 2020 10:23:44 +0000
+Message-ID: <95572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95571/commits/8488ecfa6adf5ca02f744b13650f53d5e8061a6a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95572
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/azure-mgmt-netapp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/scottdraves/flam3/blob/v3.1.1/COPYING
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-netapp/default.nix b/pkgs/development/python-modules/azure-mgmt-netapp/default.nix
-index 42ebac80e677..03388c427674 100644
---- a/pkgs/development/python-modules/azure-mgmt-netapp/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-netapp/default.nix
-@@ -5,13 +5,13 @@
- }:
- 
- buildPythonPackage rec {
--  version = "0.10.0";
-+  version = "0.12.0";
-   pname = "azure-mgmt-netapp";
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "380b2153c52a861ae9069fcd601cbaeb9a6f91c49cba823443a9b5fe461c3998";
-+    sha256 = "7d773119bc02e3d6f9d7cffb7effc17e85676d5c5b1f656d05abc4489e472c76";
-     extension = "zip";
-   };
- 
+###### Motivation for this change
+
+To be able to package qosmic without having to allow nonfree packages.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95572
+base-commit: cf568e31f88769b1af42648608774d1998bbd8d2
