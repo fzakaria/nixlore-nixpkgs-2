@@ -1,120 +1,36 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Attempting to build Iosevka Sparkle results in monospace (should be proportional)
-Date: Sun, 16 Aug 2020 18:35:20 +0000
-Message-ID: <95610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [haskell-updates] haskellPackages.hls-ghcide: Fix hydra-build
+Date: Sun, 16 Aug 2020 18:38:24 +0000
+Message-ID: <95611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95610
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95611
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-I am trying to use overrides in the `iosevka` package to build the proportional Iosevka Sparkle variant, but the resulting font is monospaced.
+Rearrange the scope override of the haskell-language-server in a way
+that intermediate packages don‘t cause build fails on hydra.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. The relevant parts of my `configuration.nix`:
-```nix
-{ config, pkgs, ... }:
+My last pr broke the hls-ghcide build on hydra. Which I didn‘t think of because no one uses it other than in hls.
 
-let
-  unstable = import <nixos-unstable> { config = config.nixpkgs.config; };
-in
-{
-  # -snip-
-  nixpkgs.config.packageOverrides = pkgs: {
-    iosevka-sparkle = unstable.iosevka.override {
-      set = "sparkle";
-      privateBuildPlan = {
-        family = "Iosevka Sparkle";
-        design = [
-          "type"
-          "v-at-fourfold"
-          "v-j-narrow-serifed"
-          "no-cv-ss"
-          "no-ligation"
-        ];
-        upright = [
-          "v-i-serifed"
-          "v-l-serifed"
-          "v-f-serifed"
-          "v-r-serifed"
-        ];
-        italic = [
-          "v-i-italic"
-          "v-l-italic"
-          "v-f-tailed"
-          "v-r-top-serifed"
-        ];
-        oblique = [
-          "v-i-serifed"
-          "v-l-serifed"
-          "v-f-serifed"
-          "v-r-serifed"
-        ];
-        quasiProportionalDiversity = 1;
-        snapshotFamily = "iosevka-sparkle";
-        widths = {
-          normal =
-            {
-              shape = 576;
-              menu = 5;
-              css = "normal";
-            };
-          };
-        };
-      };
-      # -snip-
-    };
+###### Motivation for this change
 
-  fonts.fonts = with pkgs; [
-    # -snip-
-    iosevka-sparkle
-  ];
-  # -snip-
-}
-```
-2. `nix-rebuild test`
-3. Use "Iosevka Sparkle" in e.g. Libreoffice Writer
+###### Things done
 
-**Expected behavior**
-"Iosevka Sparkle" should be proportional but is monospaced
-
-**Screenshots**
-
-![20200816_19h26m51s_grim](https://user-images.githubusercontent.com/13547699/90341331-a451e200-dff6-11ea-9766-e838d6349c50.png)
-
-**Additional context**
-I took the paramters used in `privateBuildPlan` from https://github.com/be5invis/Iosevka/blob/master/build-plans.toml
-
-**Notify maintainers**
-
-@cstrahan
-@jfrankenau
-@ttuegel
-@babariviere
-@rileyinman
-
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.7.15, NixOS, 20.03.2791.05195accdc5 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `relaxed`
- - version: `nix-env (Nix) 2.3.6`
- - channels(root): `"nixos-20.03.2791.05195accdc5, nixos-unstable-20.09pre237781.32b46dd897a"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-  - iosevka
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/95610
+GitHub: https://github.com/NixOS/nixpkgs/pull/95611
+base-commit: c8e5633c7af28b4850eb8cba0401a94350b9b2f7
