@@ -1,36 +1,51 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kopia: 0.6.0 -> 0.6.2
-Date: Sun, 16 Aug 2020 21:07:43 +0000
-Message-ID: <95620@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kopia: 0.6.0 -> 0.6.2
+Date: Sun, 16 Aug 2020 21:07:44 +0000
+Message-ID: <95620.patch.6030e2794045@nixpkgs.nixlore.dev>
+In-Reply-To: <95620@nixpkgs.nixlore.dev>
+References: <95620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95620/commits/6030e2794045d68266e9618d36173b4b52377e86
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-I also fixed `--version` with `buildFlagsArray`.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-/nix/store/7qqy57h48ffh5ha5jcc5ai89cnl8fvw4-kopia-0.6.0   61.5M
-/nix/store/lp3a3pmkcgzq42z839pbqb8vv1igjy4h-kopia-0.6.2   61.5M
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95620
-base-commit: e087c629a4f8f7c2f4ece449a0e6e9a99577088b
+ pkgs/tools/backup/kopia/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/backup/kopia/default.nix b/pkgs/tools/backup/kopia/default.nix
+index 83429dcf3c7d..4c338eed4b05 100644
+--- a/pkgs/tools/backup/kopia/default.nix
++++ b/pkgs/tools/backup/kopia/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "kopia";
+-  version = "0.6.0";
++  version = "0.6.2";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0jxl2zq3s3czz52ndq7zbj8liij0519745pbcqaj42x851c1p6mj";
++    sha256 = "1wz4sqjcih1m4bjxxdrsggai931q72zz8ikf2rwkp4alz12wr355";
+   };
+ 
+   vendorSha256 = "1npxr7gp59xv38zdx1diilfxij6lb0cmvsnzvjx6n8g0326gf2ii";
+@@ -17,6 +17,12 @@ buildGoModule rec {
+ 
+   subPackages = [ "." ];
+ 
++  buildFlagsArray = ''
++    -ldflags=
++       -X github.com/kopia/kopia/repo.BuildVersion=${version}
++       -X github.com/kopia/kopia/repo.BuildInfo=${src.rev}
++  '';
++
+   postConfigure = ''
+     # make 'vendor' writable
+     cp -L -r vendor tmp-vendor
