@@ -1,12 +1,12 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/18] nginxModules.shibboleth: 2017.04.06 -> 2020.08.12
-Date: Sun, 16 Aug 2020 10:24:25 +0000
-Message-ID: <95573.patch.d3fdff5cbf9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/18] nginxModules.subsFilter: 2016.04.13 -> 2019.08.06
+Date: Sun, 16 Aug 2020 10:24:26 +0000
+Message-ID: <95573.patch.e40dd8d4b95a@nixpkgs.nixlore.dev>
 In-Reply-To: <95573@nixpkgs.nixlore.dev>
 References: <95573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95573/commits/d3fdff5cbf9e33a1b6fda4305b478b4b1e84020a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95573/commits/e40dd8d4b95a2c213ad1b16969cc018af45454f7
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
-index c296434a6f71..dfe4aaede301 100644
+index dfe4aaede301..e8f6d0ea9784 100644
 --- a/pkgs/servers/http/nginx/modules.nix
 +++ b/pkgs/servers/http/nginx/modules.nix
-@@ -307,8 +307,8 @@ in
+@@ -370,8 +370,8 @@ in
      src = fetchFromGitHub {
-       owner = "nginx-shib";
-       repo = "nginx-http-shibboleth";
--      rev = "48b70d87bf7796d7813813a837e52b3a86e6f6f4";
--      sha256 = "0k8xcln5sf0m4r0m550dkhl07zhncp285dpysk6r4v6vqzqmhzdc";
-+      rev = "5eadab80b2f5940d8873398bca000d93d3f0cf27";
-+      sha256 = "1l0h3ic9mfsci89d0k5q3igkfpzq052ia25xj5hc8fq388yrhpap";
+       owner = "yaoweibin";
+       repo = "ngx_http_substitutions_filter_module";
+-      rev = "bc58cb11844bc42735bbaef7085ea86ace46d05b";
+-      sha256 = "1q5hr3sqys4f365gzjci549rn9ylhgj4xb29ril04zr5vkhzlnar";
++      rev = "b8a71eacc7f986ba091282ab8b1bbbc6ae1807e0";
++      sha256 = "027jxzx66q9a6ycn47imjh40xmnqr0z423lz0ds3w4rf1c2x130f";
      };
    };
  
