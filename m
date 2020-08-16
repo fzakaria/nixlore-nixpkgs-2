@@ -1,36 +1,43 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "Sascha Grunert" <sgrunert@suse.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cri-o: add pinns path and witch to crio.conf.d config style
-Date: Sun, 16 Aug 2020 10:37:03 +0000
-Message-ID: <95576@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cri-o: add pinns path and witch to crio.conf.d config style
+Date: Sun, 16 Aug 2020 10:37:04 +0000
+Message-ID: <95576.patch.dc6b8ce3ef71@nixpkgs.nixlore.dev>
+In-Reply-To: <95576@nixpkgs.nixlore.dev>
+References: <95576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95576/commits/dc6b8ce3ef71b25ac4f8b1e350dc983f135348a0
 X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 This adds the pinns path to the configuration let CRI-O start properly.
 We also change the configuration to the new drop-in syntax.
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @NixOS/podman
-
+Signed-off-by: Sascha Grunert <sgrunert@suse.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95576
-base-commit: 0cb79c953d7f184d2dd51c7ce54b2e047b45d448
+ nixos/modules/virtualisation/cri-o.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/virtualisation/cri-o.nix b/nixos/modules/virtualisation/cri-o.nix
+index f267c97b1788..f8a75d3faa5a 100644
+--- a/nixos/modules/virtualisation/cri-o.nix
++++ b/nixos/modules/virtualisation/cri-o.nix
+@@ -85,7 +85,7 @@ in
+ 
+     environment.etc."crictl.yaml".source = copyFile "${pkgs.cri-o-unwrapped.src}/crictl.yaml";
+ 
+-    environment.etc."crio/crio.conf".text = ''
++    environment.etc."crio/crio.conf.d/00-default.conf".text = ''
+       [crio]
+       storage_driver = "${cfg.storageDriver}"
+ 
+@@ -100,6 +100,7 @@ in
+       cgroup_manager = "systemd"
+       log_level = "${cfg.logLevel}"
+       manage_ns_lifecycle = true
++      pinns_path = "${cfg.package}/bin/pinns"
+ 
+       ${optionalString (cfg.runtime != null) ''
+       default_runtime = "${cfg.runtime}"
