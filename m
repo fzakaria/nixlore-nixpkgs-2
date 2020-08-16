@@ -1,43 +1,36 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flink: 1.9.0 -> 1.11.1
-Date: Sun, 16 Aug 2020 13:45:34 +0000
-Message-ID: <95592.patch.67326dfbe8d2@nixpkgs.nixlore.dev>
-In-Reply-To: <95592@nixpkgs.nixlore.dev>
-References: <95592@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xxe-pe: init at 9.4.0
+Date: Sun, 16 Aug 2020 14:01:18 +0000
+Message-ID: <95593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95592/commits/67326dfbe8d2fc00f4e80cb9238a9afbce46ec37
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95593
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-addressing CVE-2020-1960
----
- pkgs/applications/networking/cluster/flink/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Add a proprietary DocBook editor free for personal use.
 
-diff --git a/pkgs/applications/networking/cluster/flink/default.nix b/pkgs/applications/networking/cluster/flink/default.nix
-index 3d418f9a47fb..f99c708161eb 100644
---- a/pkgs/applications/networking/cluster/flink/default.nix
-+++ b/pkgs/applications/networking/cluster/flink/default.nix
-@@ -8,8 +8,8 @@ let
-       sha256 = "18wqcqi3gyqd40nspih99gq7ylfs20b35f4dcrspffagwkfp2l4z";
-     };
-     "1.6" = {
--      flinkVersion = "1.9.0";
--      sha256 = "1dzfcmqz5j4b545wq2q3xb2xkbhqllr04s3av1afv54y61l5y952";
-+      flinkVersion = "1.11.1";
-+      sha256 = "0338bg2sb427c1rrf2cmsz63sz0yk6gclpli2lskq0mpx72wxpl0";
-     };
-   };
- in
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [ jre ];
- 
-   installPhase = ''
--    rm bin/*.bat
-+    rm bin/*.bat || true
- 
-     mkdir -p $out/bin $out/opt/flink
-     mv * $out/opt/flink/
+https://www.xmlmind.com/xmleditor/
+
+Based on ghidra derivation. Would prefer to use `openjdk14` as that is what the [installation guide](https://www.xmlmind.com/xmleditor/_distrib/doc/help/installing_xxe.html) shows but that seems to need to be built from scratch (including webkit:exclamation:), the guide also says Java 8+ is needed so `openjdk11` should be fine.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95593
+base-commit: c7afa5fac0e7acad30678b18435b3b54b7df71fa
