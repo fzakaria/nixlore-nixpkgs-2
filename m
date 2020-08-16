@@ -1,33 +1,38 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "Jack Kelly" <jack@jackkelly.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ultimate-oldschool-pc-font-pack: 1.0 -> 2.0
-Date: Sun, 16 Aug 2020 00:26:57 +0000
-Message-ID: <95544@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ultimate-oldschool-pc-font-pack: 1.0 -> 2.0
+Date: Sun, 16 Aug 2020 00:26:58 +0000
+Message-ID: <95544.patch.b84a56bddbae@nixpkgs.nixlore.dev>
+In-Reply-To: <95544@nixpkgs.nixlore.dev>
+References: <95544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95544/commits/b84a56bddbae6259852bb97bd0d40c49db245ab0
 X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version bump
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95544
-base-commit: c339c1c488c7dfa864123b43a88a192b55bce50e
+ pkgs/data/fonts/ultimate-oldschool-pc-font-pack/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/data/fonts/ultimate-oldschool-pc-font-pack/default.nix b/pkgs/data/fonts/ultimate-oldschool-pc-font-pack/default.nix
+index 5b07adf822e6..b1da06ccd8b4 100644
+--- a/pkgs/data/fonts/ultimate-oldschool-pc-font-pack/default.nix
++++ b/pkgs/data/fonts/ultimate-oldschool-pc-font-pack/default.nix
+@@ -1,12 +1,12 @@
+ { lib, fetchzip }:
+ 
+ let
+-  version = "1.0";
++  version = "2.0";
+ in
+ fetchzip {
+   name = "ultimate-oldschool-pc-font-pack-${version}";
+-  url = "https://int10h.org/oldschool-pc-fonts/download/ultimate_oldschool_pc_font_pack_v${version}.zip";
+-  sha256 = "0hid4dgqfy2w26734vcw2rxmpacd9vd1r2qpdr9ww1n3kgc92k9y";
++  url = "https://int10h.org/oldschool-pc-fonts/download/oldschool_pc_font_pack_v${version}_ttf.zip";
++  sha256 = "0z0fw6ni7iq806y4m83xrfx46r14xxxql09ch2gxjqi062awqyh8";
+ 
+   postFetch= ''
+     mkdir -p $out/share/fonts/truetype
