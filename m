@@ -1,15 +1,23 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] saga: 7.6.3 -> 7.7.0
-Date: Sun, 16 Aug 2020 10:17:17 +0000
-Message-ID: <94619.merged.1597573037@nixpkgs.nixlore.dev>
-In-Reply-To: <94619@nixpkgs.nixlore.dev>
-References: <94619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Allow openfortivpn to be used on Darwin
+Date: Sun, 16 Aug 2020 10:26:57 +0000
+Message-ID: <94895.rc471095101@nixpkgs.nixlore.dev>
+In-Reply-To: <94895.patch.00037f13b9ab@nixpkgs.nixlore.dev>
+References: <94895@nixpkgs.nixlore.dev> <94895.patch.00037f13b9ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94619
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94895#discussion_r471095101
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a3aa5360059b2ba1b8c00a819d49807eae5cd3b.
+> diff --git a/pkgs/tools/networking/openfortivpn/default.nix b/pkgs/tools/networking/openfortivpn/default.nix
+> @@ -29,6 +29,6 @@ in stdenv.mkDerivation {
+>      homepage = "https://github.com/adrienverge/openfortivpn";
+>      license = stdenv.lib.licenses.gpl3;
+>      maintainers = [ stdenv.lib.maintainers.madjar ];
+> -    platforms = stdenv.lib.platforms.linux;
+> +    platforms = with stdenv.lib.platforms; linux ++ darwin;
+
+Is there any reason to believe this will be specific to Linux and Darwin? If not, this should be `platforms.unix`.
