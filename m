@@ -1,66 +1,58 @@
-From: "Profpatsch" <mail@profpatsch.de>
+From: "poscat0x04" <poscat0x04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bgnet: 3.0.21 -> 3.1.2
-Date: Mon, 17 Aug 2020 00:42:26 +0000
-Message-ID: <95635.patch.cf71eed06efc@nixpkgs.nixlore.dev>
-In-Reply-To: <95635@nixpkgs.nixlore.dev>
-References: <95635@nixpkgs.nixlore.dev>
+Subject: Plasma broke after recent updates on unstable channel
+Date: Mon, 17 Aug 2020 00:46:44 +0000
+Message-ID: <95636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95635/commits/cf71eed06efccdfdc6fe9319b5df76621601a98f
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95636
+X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also builds from source now, the old tarball was long gone.
----
- pkgs/data/documentation/bgnet/default.nix | 27 +++++++++++++----------
- 1 file changed, 15 insertions(+), 12 deletions(-)
+**Describe the bug**
+A lot of kde widgets and functions broke after recent updates on the unstable channel (nixos-unstable). Opening the bluetooth widget shows this error message:
+> Error loading QML file: file:///nix/store/74xnbqp5gmaq5s3b1xs6d7iaahkjrh72-bluedevil-5.17.5/share/plasma/plasmoids/org.kde.plasma.bluetooth/contents/ui/BluetoothApplet.qml:24:1: module "org.kde.bluezqt" is not installed
 
-diff --git a/pkgs/data/documentation/bgnet/default.nix b/pkgs/data/documentation/bgnet/default.nix
-index f5ac07f1b7fe..a69a2d7a64f9 100644
---- a/pkgs/data/documentation/bgnet/default.nix
-+++ b/pkgs/data/documentation/bgnet/default.nix
-@@ -1,27 +1,30 @@
--{ stdenv, lib, fetchurl, python, zip, fop }:
-+{ stdenv, lib, fetchFromGitHub, python3, pandoc }:
- 
- stdenv.mkDerivation {
-   pname = "bgnet";
--  version = "3.0.21";
-+  # to be found in the Makefile
-+  version = "3.1.2";
- 
--  src = fetchurl {
--    url = "https://beej.us/guide/bgnet/bgnet.tgz";
--    sha256 = "00ggr5prc5i3w9gaaw2sadfq6haq7lmh0vdilaxx8xz9z5znxvyv";
-+  src = fetchFromGitHub {
-+    owner = "beejjorgensen";
-+    repo = "bgnet";
-+    rev = "782a785a35d43c355951b8151628d7c64e4d0346";
-+    sha256 = "19w0r3zr71ydd29amqwn8q3npgrpy5kkshyshyji2hw5hky6iy92";
-   };
- 
--  buildInputs = [ python zip fop ];
--
--  preBuild = ''
--    sed -i "s/#disable=1/disable=1/" bin/bgvalidate
-+  buildPhase = ''
-     # build scripts need some love
--    patchShebangs .
-+    patchShebangs bin/preproc
-+
-+    make -C src bgnet.html
-   '';
- 
-   installPhase = ''
--    mkdir -p $out
--    mv * $out/
-+    install -Dm644 src/bgnet.html $out/share/doc/bgnet/html/index.html
-   '';
- 
-+  nativeBuildInputs = [ python3 pandoc ];
-+
-   meta = {
-     description = "Beej’s Guide to Network Programming";
-     homepage = "https://beej.us/guide/bgnet/";
+Other broken widgets/functions includes bluetooth widget, printer widget and desktop (the desktop disappeared resulting in a black background)
+
+xsession log: https://fars.ee/Z2vb
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Install plasma
+2. open plasma
+
+**Expected behavior**
+Plasma widgets should work normally
+
+**Screenshots**
+A broken widget:
+![image](https://user-images.githubusercontent.com/53291983/90347928-e7976980-e065-11ea-8363-a163b584781b.png)
+
+**Additional context**
+Add any other context about the problem here.
+
+**Notify maintainers**
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.7.15, NixOS, 20.09pre238896.16fc531784a (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20200721_ff314f1`
+ - channels(root): `"nixos-20.09pre238896.16fc531784a, home-manager"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module: services.xserver.desktopManager.plasma5
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/95636
