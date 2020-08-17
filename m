@@ -1,23 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Bump a few packages related to the Matrix ecosystem
-Date: Mon, 17 Aug 2020 20:05:18 +0000
-Message-ID: <95708.rc471745495@nixpkgs.nixlore.dev>
-In-Reply-To: <95708.rc471722915@nixpkgs.nixlore.dev>
-References: <95708@nixpkgs.nixlore.dev> <95708.rc471722915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openambit: init at 0.5
+Date: Mon, 17 Aug 2020 20:05:38 +0000
+Message-ID: <95706.r468792472@nixpkgs.nixlore.dev>
+In-Reply-To: <95706@nixpkgs.nixlore.dev>
+References: <95706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95708#discussion_r471745495
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95706#pullrequestreview-468792472
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/canonicaljson/default.nix b/pkgs/development/python-modules/canonicaljson/default.nix
-> @@ -4,11 +4,11 @@
->  
->  buildPythonPackage rec {
->    pname = "canonicaljson";
-> -  version = "1.1.4";
-> +  version = "1.3.0";
+Changes requested.
 
-Fixed.
+* [x] Diff needs some work. See comments below, mostly related to qt5 apps
+* [x] Commits style LGTM
+* [x] Builds via ``nix-review``
