@@ -1,15 +1,27 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python27Packages.blis: 0.4.1 -> 0.7.1
-Date: Mon, 17 Aug 2020 15:52:57 +0000
-Message-ID: <95652.c674962255@nixpkgs.nixlore.dev>
-In-Reply-To: <95652@nixpkgs.nixlore.dev>
-References: <95652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] foot: init at 1.4.4
+Date: Mon, 17 Aug 2020 15:54:42 +0000
+Message-ID: <95596.rc471575976@nixpkgs.nixlore.dev>
+In-Reply-To: <95596.rc471559257@nixpkgs.nixlore.dev>
+References: <95596@nixpkgs.nixlore.dev> <95596.rc471559257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95652#issuecomment-674962255
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95596#discussion_r471575976
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Shall I do a PR against staging with the changes against thinc and space?
+> diff --git a/pkgs/applications/misc/foot/default.nix b/pkgs/applications/misc/foot/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +  src = fetchgit {
+> +    url = "https://codeberg.org/dnkl/foot.git";
+> +    rev = "${version}";
+> +    sha256 = "1cr4sz075v18clh8nlvgyxlbvfkhbsg0qrqgnclip5rwa24ry1lg";
+> +  };
+> +
+> +  nativeBuildInputs = [ meson ninja ncurses scdoc tllist wayland-protocols ];
+
+whoops, pkg-config is in the wrong place indeed
