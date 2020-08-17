@@ -1,74 +1,108 @@
 From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] python3Packages.qiskit-ignis: 0.3.3 -> 0.4.0
-Date: Mon, 17 Aug 2020 19:50:40 +0000
-Message-ID: <95713.patch.83d7ae81b708@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] python3Packages.qiskit-aqua: 0.7.3 -> 0.7.5
+Date: Mon, 17 Aug 2020 19:50:41 +0000
+Message-ID: <95713.patch.cd48f59876ce@nixpkgs.nixlore.dev>
 In-Reply-To: <95713@nixpkgs.nixlore.dev>
 References: <95713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95713/commits/83d7ae81b708ff39a5a9888552cd86c8a699b724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95713/commits/cd48f59876ce5c3a72a742c9845bbcb61928d55d
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/qiskit-ignis/default.nix    | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+ .../python-modules/qiskit-aqua/default.nix    | 24 +++++++++++++++----
+ 1 file changed, 19 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qiskit-ignis/default.nix b/pkgs/development/python-modules/qiskit-ignis/default.nix
-index bfd2bffbf470..d40afe43f9e7 100644
---- a/pkgs/development/python-modules/qiskit-ignis/default.nix
-+++ b/pkgs/development/python-modules/qiskit-ignis/default.nix
-@@ -9,14 +9,15 @@
+diff --git a/pkgs/development/python-modules/qiskit-aqua/default.nix b/pkgs/development/python-modules/qiskit-aqua/default.nix
+index fe90ee63e001..c90f9ddf2e2c 100644
+--- a/pkgs/development/python-modules/qiskit-aqua/default.nix
++++ b/pkgs/development/python-modules/qiskit-aqua/default.nix
+@@ -2,6 +2,7 @@
+ , pythonOlder
+ , buildPythonPackage
+ , fetchFromGitHub
++, fetchpatch
+ # , cplex
+ , cvxpy
+ , dlx
+@@ -16,6 +17,7 @@
+ , qiskit-terra
+ , quandl
  , scikitlearn
- , scipy
++, yfinance
    # Check Inputs
--, ddt
+ , ddt
  , pytestCheckHook
-+, ddt
-+, pyfakefs
- , qiskit-aer
- }:
+@@ -24,7 +26,7 @@
  
  buildPythonPackage rec {
-   pname = "qiskit-ignis";
--  version = "0.3.3";
-+  version = "0.4.0";
+   pname = "qiskit-aqua";
+-  version = "0.7.3";
++  version = "0.7.5";
  
-   disabled = pythonOlder "3.6";
+   disabled = pythonOlder "3.5";
  
-@@ -25,7 +26,7 @@ buildPythonPackage rec {
+@@ -33,9 +35,18 @@ buildPythonPackage rec {
      owner = "Qiskit";
-     repo = "qiskit-ignis";
+     repo = "qiskit-aqua";
      rev = version;
--    sha256 = "0sy9qpw0jqirsk9y61j5kr18jrw1wa812n7y98fjj6w668rrv560";
-+    sha256 = "07mxhaknkp121xm6mgrpcrbj9qw6j924ra3k0s6vr8qgvfcxvh0y";
+-    sha256 = "04zcnrc0vi6dfjahp1019h2ngdgi7l7jvfs9aw0y306nd9g6qgjc";
++    sha256 = "19sdv7lnc4b1c86rd1dv7pjpi8cmrpzbv7nav0fb899ki8ldqdwq";
    };
  
-   propagatedBuildInputs = [
-@@ -41,18 +42,21 @@ buildPythonPackage rec {
-   dontUseSetuptoolsCheck = true;
-   preCheck = "export HOME=$TMPDIR";
-   checkInputs = [
--    ddt
-     pytestCheckHook
-+    ddt
-+    pyfakefs
-     qiskit-aer
-   ];
--  # Test is in test/verification/test_entanglemet.py. test fails due to out-of-date calls & bad logic with this file since qiskit-ignis#328
--  # see qiskit-ignis#386 for all issues. Should be able to re-enable in future.
--  disabledTests = [ "TestEntanglement" ];
-+  disabledTests = [
-+    "test_tensored_meas_cal_on_circuit" # Flaky test, occasionally returns result outside bounds
-+    "test_qv_fitter"  # execution hangs, ran for several minutes
++  # TODO: remove in next release
++  patches = [
++    (fetchpatch {
++      name = "qiskit-aqua-fix-test-issue-1214.patch";
++      url = "https://github.com/Qiskit/qiskit-aqua/commit/284a4323192ac85787b22cbe5f344996fae16f7d.patch";
++      sha256 = "0zl8hqa2fq9ng793x4dhh0ny67nnbjcd8l1cdsaaab4ca1y0xcfr";
++    })
 +  ];
++
+   # Optional packages: pyscf (see below NOTE) & pytorch. Can install via pip/nix if needed.
+   propagatedBuildInputs = [
+     # cplex
+@@ -51,6 +62,7 @@ buildPythonPackage rec {
+     qiskit-ignis
+     quandl
+     scikitlearn
++    yfinance
+   ];
+ 
+   # *** NOTE ***
+@@ -105,8 +117,9 @@ buildPythonPackage rec {
+     # Disabled due to missing pyscf
+     "test_validate" # test/chemistry/test_inputparser.py
+ 
+-    "test_binary" # in SklearnSVM, seems to have trouble with eigenvectors converging
+-    "test_pauli_expect_single"  # fails for unknown reason, 3e-3 out of tolerance
++    # Online tests
++    "test_exchangedata"
++    "test_yahoo"
+ 
+     # Disabling slow tests > 10 seconds
+     "TestVQE"
+@@ -119,7 +132,6 @@ buildPythonPackage rec {
+     "TestQGAN"
+     "test_evaluate_qasm_mode"
+     "test_measurement_error_mitigation_auto_refresh"
+-    "test_exchangedata"
+     "test_wikipedia"
+     "test_shor_factoring_1__15___qasm_simulator____3__5__"
+     "test_readme_sample"
+@@ -138,11 +150,13 @@ buildPythonPackage rec {
+     "test_oh"
+     "test_confidence_intervals_00001"
+     "test_eoh"
++    "test_qasm_5"
+   ];
  
    meta = with lib; {
-     description = "Qiskit tools for quantum hardware verification, noise characterization, and error correction";
-     homepage = "https://qiskit.org/ignis";
-     downloadPage = "https://github.com/QISKit/qiskit-ignis/releases";
+     description = "An extensible library of quantum computing algorithms";
+     homepage = "https://github.com/QISKit/qiskit-aqua";
 +    changelog = "https://qiskit.org/documentation/release_notes.html";
      license = licenses.asl20;
      maintainers = with maintainers; [ drewrisinger ];
