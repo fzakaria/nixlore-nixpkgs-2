@@ -1,27 +1,29 @@
-From: "koslambrou" <koslambrou@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.rdflib-jsonld: init at 0.5.0
-Date: Mon, 17 Aug 2020 21:55:58 +0000
-Message-ID: <95711.rc471796799@nixpkgs.nixlore.dev>
-In-Reply-To: <95711.rc471730348@nixpkgs.nixlore.dev>
-References: <95711@nixpkgs.nixlore.dev> <95711.rc471730348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shadowsocks-v2ray-plugin: init at 1.3.1
+Date: Mon, 17 Aug 2020 22:08:54 +0000
+Message-ID: <95567.rc471802054@nixpkgs.nixlore.dev>
+In-Reply-To: <95567.patch.7c452fec9d4d@nixpkgs.nixlore.dev>
+References: <95567@nixpkgs.nixlore.dev> <95567.patch.7c452fec9d4d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95711#discussion_r471796799
-X-GitHub-Login: koslambrou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95567#discussion_r471802054
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rdflib-jsonld/default.nix b/pkgs/development/python-modules/rdflib-jsonld/default.nix
+> diff --git a/pkgs/tools/networking/shadowsocks-v2ray-plugin/default.nix b/pkgs/tools/networking/shadowsocks-v2ray-plugin/default.nix
 > @@ -0,0 +1,23 @@
 > [...]
-> +  version = "0.5.0";
-> +  src = fetchurl {
-> +    url = "https://files.pythonhosted.org/packages/f5/17/45e137be0d93b70827fe5529c0400731344a978bc792193d7d9152e6dbe4/${name}-${version}.tar.gz";
-> +    sha256 = "4f7d55326405071c7bce9acf5484643bcb984eadb84a6503053367da207105ed";
-> +};
-> +  doCheck = true;
-> +  format = "setuptools";
-> +  propagatedBuildInputs = [ rdflib ];
+> +
+> +buildGoModule rec {
+> +  pname = "shadowsocks-v2ray-plugin";
+> +  version = "1.3.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "shadowsocks";
+> +    repo = "shadowsocks-v2ray";
 
-What command told you that `nose` was missing in my dependencies ?
+```suggestion
+    repo = "v2ray-plugin";
+```
