@@ -1,35 +1,41 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "Lassulus" <github@lassul.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.03] tor-browser: disable hardening by default (#93154)
-Date: Mon, 17 Aug 2020 12:38:07 +0000
-Message-ID: <95688@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tor-browser: disable hardening by default (#93154)
+Date: Mon, 17 Aug 2020 12:38:08 +0000
+Message-ID: <95688.patch.bfdf25f3ff5a@nixpkgs.nixlore.dev>
+In-Reply-To: <95688@nixpkgs.nixlore.dev>
+References: <95688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95688/commits/bfdf25f3ff5a9f1f379f4372aada780ba27f1892
 X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-tor-browser crash with certain website (like http://planet.blogsport.de/) in 20.03
+* tor-browser: disable hardening by default
 
-original pull request: https://github.com/NixOS/nixpkgs/pull/93154
-###### Things done
+this seems to cause crashes with certain tabs.
+relevant issue: https://github.com/NixOS/nixpkgs/issues/86356
 
-bissected the change and backported the change that fixed this
+* Update pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
 
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Co-authored-by: Jörg Thalheim <Mic92@users.noreply.github.com>
+(cherry picked from commit 45e2ff349fab4f61cb1cc6f4a331b47dec9b0bec)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95688
-base-commit: f184fe352bcffc12e8a80ea970dbb74732171320
+ .../networking/browsers/tor-browser-bundle-bin/default.nix     | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
+index 9675a4756cda..c12b6e11e29e 100644
+--- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
++++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
+@@ -46,7 +46,8 @@
+ 
+ # Hardening
+ , graphene-hardened-malloc
+-, useHardenedMalloc ? graphene-hardened-malloc != null && builtins.elem stdenv.system graphene-hardened-malloc.meta.platforms
++# crashes with intel driver
++, useHardenedMalloc ? false
+ 
+ # Whether to disable multiprocess support to work around crashing tabs
+ # TODO: fix the underlying problem instead of this terrible work-around
