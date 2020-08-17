@@ -1,66 +1,41 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] doc/python: Add pythonImportsCheck mention
-Date: Mon, 17 Aug 2020 17:27:38 +0000
-Message-ID: <95700.patch.233dc9c7d189@nixpkgs.nixlore.dev>
-In-Reply-To: <95700@nixpkgs.nixlore.dev>
-References: <95700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] source-han-*: reduce closure size by 2x
+Date: Mon, 17 Aug 2020 17:28:06 +0000
+Message-ID: <95701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95700/commits/233dc9c7d1893efb04c974e5d91f3b4a04fad4fe
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95701
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/languages-frameworks/python.section.md | 30 +++++++++++++++++++---
- 1 file changed, 26 insertions(+), 4 deletions(-)
+The file name of the installed font was the path returned by fetchurl:
+`xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-SourceHanSans.ttc`
 
-diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-index c68bb843f8e5..f189ce31448a 100644
---- a/doc/languages-frameworks/python.section.md
-+++ b/doc/languages-frameworks/python.section.md
-@@ -543,9 +543,9 @@ Note also the line `doCheck = false;`, we explicitly disabled running the test-s
- It is highly encouraged to have testing as part of the package build. This
- helps to avoid situations where the package was able to build and install,
- but is not usable at runtime. Currently, all packages will use the `test`
--command provided by the setup.py. However, this is currently deprecated
--https://github.com/pypa/setuptools/pull/1878 and your package should provide
--it's own checkPhase.
-+command provided by the setup.py (i.e. `python setup.py test`). However,
-+this is currently deprecated https://github.com/pypa/setuptools/pull/1878
-+and your package should provide its own checkPhase.
- 
- *NOTE:* The `checkPhase` for python maps to the `installCheckPhase` on a
- normal derivation. This is due to many python packages not behaving well
-@@ -632,7 +632,29 @@ Trying to concatenate the related strings to disable tests in a regular checkPha
- would be much harder to read. This also enables us to comment on why specific tests
- are disabled.
- 
--#### Develop local package
-+#### Using pythonImportsCheck
-+
-+Although unit tests are highly prefered to valid correctness of a package. Not
-+all packages have test suites that can be ran easily, and some have none at all.
-+To help ensure the package still works, `pythonImportsCheck` can attempt to import
-+the listed modules.
-+
-+```
-+  pythonImportsCheck = [ "requests" "urllib" ];
-+```
-+roughly translates to:
-+```
-+  postCheck = ''
-+    PYTHONPATH=$out/${python.sitePackages}:$PYTHONPATH
-+    python -c "import requests; import urllib"
-+  '';
-+```
-+However, this is done in it's own phase, and not dependent on whether `doCheck = true;`
-+
-+This can also be useful in verifying that the package doesn't assume commonly
-+present packages (e.g. `setuptools`)
-+
-+### Develop local package
- 
- As a Python developer you're likely aware of [development mode](http://setuptools.readthedocs.io/en/latest/setuptools.html#development-mode)
- (`python setup.py develop`); instead of installing the package this command
+This caused the derivation to reference the downloaded font file,
+storing the font twice unless you optimise the store (each file is
+~150M).
+
+cc maintainers @taku0 @emilazy
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+
+:smile: Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95701
+base-commit: 1e3f09feaa5667be4ed6eca96a984b4642420b83
