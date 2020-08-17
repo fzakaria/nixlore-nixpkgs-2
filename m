@@ -1,15 +1,21 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "rissson" <rissson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.prometheus_flask_exporter: init at 0.15.4
-Date: Sun, 16 Aug 2020 04:07:59 +0000
-Message-ID: <89720.c674475975@nixpkgs.nixlore.dev>
-In-Reply-To: <89720@nixpkgs.nixlore.dev>
-References: <89720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/unbound: add settings option, deprecate extraConfig
+Date: Mon, 17 Aug 2020 22:14:58 +0000
+Message-ID: <89572.c675141720@nixpkgs.nixlore.dev>
+In-Reply-To: <89572@nixpkgs.nixlore.dev>
+References: <89572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89720#issuecomment-674475975
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89572#issuecomment-675141720
+X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bump @nphilou
+> The correct way is to do
+> 
+> ```
+> else throw (traceSeq v "services.unbound.settings: unexpected type");
+> ```
+
+Done!
