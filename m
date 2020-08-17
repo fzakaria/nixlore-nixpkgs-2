@@ -1,35 +1,66 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bgnet: 3.0.21 -> 3.1.2
-Date: Mon, 17 Aug 2020 00:42:25 +0000
-Message-ID: <95635@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bgnet: 3.0.21 -> 3.1.2
+Date: Mon, 17 Aug 2020 00:42:26 +0000
+Message-ID: <95635.patch.cf71eed06efc@nixpkgs.nixlore.dev>
+In-Reply-To: <95635@nixpkgs.nixlore.dev>
+References: <95635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95635/commits/cf71eed06efccdfdc6fe9319b5df76621601a98f
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Also builds from source now, the old tarball was long gone.
-
-Thanks to @flokli for noticing.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95635
-base-commit: d93c4e2f85cefff85d2bc09b696539cfa5189f50
+ pkgs/data/documentation/bgnet/default.nix | 27 +++++++++++++----------
+ 1 file changed, 15 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/data/documentation/bgnet/default.nix b/pkgs/data/documentation/bgnet/default.nix
+index f5ac07f1b7fe..a69a2d7a64f9 100644
+--- a/pkgs/data/documentation/bgnet/default.nix
++++ b/pkgs/data/documentation/bgnet/default.nix
+@@ -1,27 +1,30 @@
+-{ stdenv, lib, fetchurl, python, zip, fop }:
++{ stdenv, lib, fetchFromGitHub, python3, pandoc }:
+ 
+ stdenv.mkDerivation {
+   pname = "bgnet";
+-  version = "3.0.21";
++  # to be found in the Makefile
++  version = "3.1.2";
+ 
+-  src = fetchurl {
+-    url = "https://beej.us/guide/bgnet/bgnet.tgz";
+-    sha256 = "00ggr5prc5i3w9gaaw2sadfq6haq7lmh0vdilaxx8xz9z5znxvyv";
++  src = fetchFromGitHub {
++    owner = "beejjorgensen";
++    repo = "bgnet";
++    rev = "782a785a35d43c355951b8151628d7c64e4d0346";
++    sha256 = "19w0r3zr71ydd29amqwn8q3npgrpy5kkshyshyji2hw5hky6iy92";
+   };
+ 
+-  buildInputs = [ python zip fop ];
+-
+-  preBuild = ''
+-    sed -i "s/#disable=1/disable=1/" bin/bgvalidate
++  buildPhase = ''
+     # build scripts need some love
+-    patchShebangs .
++    patchShebangs bin/preproc
++
++    make -C src bgnet.html
+   '';
+ 
+   installPhase = ''
+-    mkdir -p $out
+-    mv * $out/
++    install -Dm644 src/bgnet.html $out/share/doc/bgnet/html/index.html
+   '';
+ 
++  nativeBuildInputs = [ python3 pandoc ];
++
+   meta = {
+     description = "Beej’s Guide to Network Programming";
+     homepage = "https://beej.us/guide/bgnet/";
