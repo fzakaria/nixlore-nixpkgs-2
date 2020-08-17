@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.librosa: fix required package pooch
-Date: Mon, 17 Aug 2020 22:42:44 +0000
-Message-ID: <95605.rc471814073@nixpkgs.nixlore.dev>
+Date: Mon, 17 Aug 2020 22:44:33 +0000
+Message-ID: <95605.rc471814660@nixpkgs.nixlore.dev>
 In-Reply-To: <95605.rc471607143@nixpkgs.nixlore.dev>
 References: <95605@nixpkgs.nixlore.dev> <95605.rc471607143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95605#discussion_r471814073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95605#discussion_r471814660
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      and not processor_multiplefiles \
 > +      and not integration"
 
-example expression https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/xdg/default.nix
+If you prefer watching videos, I made one on packaging python packages https://www.youtube.com/watch?v=jXd-hkP4xnU
