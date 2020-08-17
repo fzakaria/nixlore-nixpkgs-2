@@ -1,31 +1,67 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] buildGo{Module,Package}: remove enableParallelBuilding
-Date: Mon, 17 Aug 2020 06:58:52 +0000
-Message-ID: <95657@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] buildGoModule: remove enableParallelBuilding
+Date: Mon, 17 Aug 2020 06:58:53 +0000
+Message-ID: <95657.patch.b5ee673288f3@nixpkgs.nixlore.dev>
+In-Reply-To: <95657@nixpkgs.nixlore.dev>
+References: <95657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95657/commits/b5ee673288f3fd63de1694f3688333da952e7e87
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95657
-base-commit: d4d9ad66a082f46c6e46010101aad7fcd64e110a
+ pkgs/development/go-modules/generic/default.nix | 6 ------
+ pkgs/development/go-modules/generic/old.nix     | 6 ------
+ 2 files changed, 12 deletions(-)
+
+diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+index c15502387211..825b3fb8ee8a 100644
+--- a/pkgs/development/go-modules/generic/default.nix
++++ b/pkgs/development/go-modules/generic/default.nix
+@@ -26,9 +26,6 @@
+ 
+ , modSha256 ? null
+ 
+-# We want parallel builds by default
+-, enableParallelBuilding ? true
+-
+ # Disabled flag
+ , disabled ? false
+ 
+@@ -193,9 +190,6 @@ let
+       else
+         touch $TMPDIR/buildFlagsArray
+       fi
+-      if [ -z "$enableParallelBuilding" ]; then
+-          export NIX_BUILD_CORES=1
+-      fi
+       for pkg in $(getGoDirs ""); do
+         echo "Building subPackage $pkg"
+         buildGoDir install "$pkg"
+diff --git a/pkgs/development/go-modules/generic/old.nix b/pkgs/development/go-modules/generic/old.nix
+index 42b446b9fa86..37f2843e70ba 100644
+--- a/pkgs/development/go-modules/generic/old.nix
++++ b/pkgs/development/go-modules/generic/old.nix
+@@ -20,9 +20,6 @@
+ # this in nixpkgs as Hydra won't build those packages.
+ , modSha256
+ 
+-# We want parallel builds by default
+-, enableParallelBuilding ? true
+-
+ # Disabled flag
+ , disabled ? false
+ 
+@@ -161,9 +158,6 @@ let
+       else
+         touch $TMPDIR/buildFlagsArray
+       fi
+-      if [ -z "$enableParallelBuilding" ]; then
+-          export NIX_BUILD_CORES=1
+-      fi
+       for pkg in $(getGoDirs ""); do
+         echo "Building subPackage $pkg"
+         buildGoDir install "$pkg"
