@@ -1,35 +1,38 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-release: fix darwin build
-Date: Mon, 17 Aug 2020 00:38:07 +0000
-Message-ID: <95634@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-release: fix darwin build
+Date: Mon, 17 Aug 2020 00:38:08 +0000
+Message-ID: <95634.patch.cea5c7f95f03@nixpkgs.nixlore.dev>
+In-Reply-To: <95634@nixpkgs.nixlore.dev>
+References: <95634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95634/commits/cea5c7f95f03f236956d59a0fcaa574b3b6a6c41
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Noticed that is wasn't building on darwin.
-
-https://hydra.nixos.org/build/125179215/nixlog/1/tail
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95634
-base-commit: d93c4e2f85cefff85d2bc09b696539cfa5189f50
+ pkgs/tools/package-management/cargo-release/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/package-management/cargo-release/default.nix b/pkgs/tools/package-management/cargo-release/default.nix
+index 0b92e5fb9ae6..66c5b29f6aca 100644
+--- a/pkgs/tools/package-management/cargo-release/default.nix
++++ b/pkgs/tools/package-management/cargo-release/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, rustPlatform, fetchFromGitHub, Security, openssl, pkg-config }:
++{ stdenv, rustPlatform, fetchFromGitHub, libiconv, Security, openssl, pkg-config }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-release";
+@@ -14,7 +14,8 @@ rustPlatform.buildRustPackage rec {
+   cargoSha256 = "1a6ac4x51i1rg0bgrxbbdd54gmwldsiv7nn8vi81y20llnshgjk7";
+ 
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ openssl ] ++ stdenv.lib.optional stdenv.isDarwin Security;
++  buildInputs = [ openssl ]
++  ++ stdenv.lib.optionals stdenv.isDarwin [ libiconv Security ];
+ 
+   meta = with stdenv.lib; {
+     description = ''Cargo subcommand "release": everything about releasing a rust crate'';
