@@ -1,35 +1,36 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.03] palemoon: 28.10.0 -> 28.12.0
-Date: Mon, 17 Aug 2020 06:33:17 +0000
-Message-ID: <95654@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python27Packages.colander: 1.7.0 -> 1.8.2
+Date: Mon, 17 Aug 2020 06:33:18 +0000
+Message-ID: <95653.patch.6352290ae531@nixpkgs.nixlore.dev>
+In-Reply-To: <95653@nixpkgs.nixlore.dev>
+References: <95653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95654
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95653/commits/6352290ae5313f7735be82c29de7fb1cc732080f
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a5ffb7cf8a0af97bd4302d1ab27fd8cf3a16f6f3)
-
-Backport of #93407
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95654
-base-commit: cb1996818edf506c0d1665ab147c253c558a7426
+ pkgs/development/python-modules/colander/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/colander/default.nix b/pkgs/development/python-modules/colander/default.nix
+index 944a7818452c..0492e2717465 100644
+--- a/pkgs/development/python-modules/colander/default.nix
++++ b/pkgs/development/python-modules/colander/default.nix
+@@ -3,11 +3,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "colander";
+-  version = "1.7.0";
++  version = "1.8.2";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "d758163a22d22c39b9eaae049749a5cd503f341231a02ed95af480b1145e81f2";
++    sha256 = "54878d2ffd1afb020daca6cd5c6cfe6c0e44d0069fc825d57fe59aa6e4f6a499";
+   };
+ 
+   propagatedBuildInputs = [ translationstring iso8601 enum34 ];
