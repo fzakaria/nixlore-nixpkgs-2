@@ -1,15 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [20.03] palemoon: 28.10.0 -> 28.12.0
-Date: Mon, 17 Aug 2020 09:01:43 +0000
-Message-ID: <95654.merged.1597654903@nixpkgs.nixlore.dev>
+Date: Mon, 17 Aug 2020 09:01:50 +0000
+Message-ID: <95654.c674756395@nixpkgs.nixlore.dev>
 In-Reply-To: <95654@nixpkgs.nixlore.dev>
 References: <95654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95654#issuecomment-674756395
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.03 as f184fe352bcffc12e8a80ea970dbb74732171320.
+thx @OPNA2608 :sparkles:
