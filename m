@@ -1,97 +1,38 @@
-From: "Christian Kampka" <christian@kampka.net>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] trilium: 0.43.2 -> 0.43.3
-Date: Mon, 17 Aug 2020 03:54:03 +0000
-Message-ID: <95643.patch.8e1d9bd188a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] sfizz: 0.3.2 -> 0.4.0
+Date: Mon, 17 Aug 2020 03:54:04 +0000
+Message-ID: <95643.patch.27475d1f4a25@nixpkgs.nixlore.dev>
 In-Reply-To: <95643@nixpkgs.nixlore.dev>
 References: <95643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95643/commits/8e1d9bd188a7013e47232707017558666eb1db98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95643/commits/27475d1f4a251e5ff920ac2e1bd01fbde4e90965
 X-GitHub-Login: wchresta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/trilium/default.nix | 26 ++++++++++----------
- 1 file changed, 13 insertions(+), 13 deletions(-)
+ pkgs/applications/audio/sfizz/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/office/trilium/default.nix b/pkgs/applications/office/trilium/default.nix
-index 60d352b7c948..3d577a8852ed 100644
---- a/pkgs/applications/office/trilium/default.nix
-+++ b/pkgs/applications/office/trilium/default.nix
-@@ -19,27 +19,27 @@ let
-     maintainers = with maintainers; [ emmanuelrosa dtzWill kampka ];
-   };
+diff --git a/pkgs/applications/audio/sfizz/default.nix b/pkgs/applications/audio/sfizz/default.nix
+index acec8c54e53c..b4ff5fc56d56 100644
+--- a/pkgs/applications/audio/sfizz/default.nix
++++ b/pkgs/applications/audio/sfizz/default.nix
+@@ -2,13 +2,13 @@
  
--  version = "0.43.2";
-+  version = "0.43.3";
+ stdenv.mkDerivation rec {
+   pname = "sfizz";
+-  version = "0.3.2";
++  version = "0.4.0";
  
-   desktopSource = {
-     url = "https://github.com/zadam/trilium/releases/download/v${version}/trilium-linux-x64-${version}.tar.xz";
--    sha256 = "0q04brfiwllyxh99k8rhx6q3kysj9vl67dj2yvl5bkm8lf5x2l2g";
-+    sha256 = "1k9vcs7pwa89bzivqp0gfs45jzqw216fpypg3ja4n2dzn4qkv2as";
-   };
- 
-   serverSource = {
-     url = "https://github.com/zadam/trilium/releases/download/v${version}/trilium-linux-x64-server-${version}.tar.xz";
--    sha256 = "1993765gi8c890vf5ljrvfhc1bqmsdy58ksblzz08dwdj44frry5";
-+    sha256 = "1n3v7wdav6mvgcy72mmfhncsa74i0ax1ij5rjczgfjjyiyc5y0rk";
-   };
- 
- in {
--  
-+
-   trilium-desktop = stdenv.mkDerivation rec {
-     pname = "trilium-desktop";
-     inherit version;
-     inherit meta;
- 
-     src = fetchurl desktopSource;
--  
-+
-     # Fetch from source repo, no longer included in release.
-     # (they did special-case icon.png but we want the scalable svg)
-     # Use the version here to ensure we get any changes.
-@@ -47,33 +47,33 @@ in {
-       url = "https://raw.githubusercontent.com/zadam/trilium/v${version}/images/trilium.svg";
-       sha256 = "1rgj7pza20yndfp8n12k93jyprym02hqah36fkk2b3if3kcmwnfg";
-     };
--  
--  
-+
-+
-     nativeBuildInputs = [
-       autoPatchelfHook
-       makeWrapper
-       wrapGAppsHook
-     ];
--  
-+
-     buildInputs = atomEnv.packages ++ [ gtk3 ];
--  
-+
-     installPhase = ''
-       mkdir -p $out/bin
-       mkdir -p $out/share/trilium
-       mkdir -p $out/share/{applications,icons/hicolor/scalable/apps}
--  
-+
-       cp -r ./* $out/share/trilium
-       ln -s $out/share/trilium/trilium $out/bin/trilium
--  
-+
-       ln -s ${trilium_svg} $out/share/icons/hicolor/scalable/apps/trilium.svg
-       cp ${desktopItem}/share/applications/* $out/share/applications
-     '';
--  
-+
-     # LD_LIBRARY_PATH "shouldn't" be needed, remove when possible :)
-     preFixup = ''
-       gappsWrapperArgs+=(--prefix LD_LIBRARY_PATH : ${atomEnv.libPath})
-     '';
--  
-+
-     dontStrip = true;
+   src = fetchFromGitHub {
+     owner = "sfztools";
+     repo = pname;
+     rev = version;
+-    sha256 = "1px22x9lb6wyqfbv1jg1sbl1rsnwrzs8sm4dnas1w4ifchiv3ymd";
++    sha256 = "0zpmvmh7n0064rxfqxb7z9rnz493k7yq7nl0vxppqnasg97jn5f3";
+     fetchSubmodules = true;
    };
  
