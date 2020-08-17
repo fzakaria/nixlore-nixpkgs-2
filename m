@@ -1,31 +1,32 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "koslambrou" <koslambrou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Bump a few packages related to the Matrix ecosystem
-Date: Mon, 17 Aug 2020 19:26:53 +0000
-Message-ID: <95708.rc471727164@nixpkgs.nixlore.dev>
-In-Reply-To: <95708.rc471722915@nixpkgs.nixlore.dev>
-References: <95708@nixpkgs.nixlore.dev> <95708.rc471722915@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.rdflib-jsonld: init at 0.5.0
+Date: Mon, 17 Aug 2020 19:28:42 +0000
+Message-ID: <95711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95708#discussion_r471727164
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95711
+X-GitHub-Login: koslambrou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/canonicaljson/default.nix b/pkgs/development/python-modules/canonicaljson/default.nix
-> @@ -4,11 +4,11 @@
->  
->  buildPythonPackage rec {
->    pname = "canonicaljson";
-> -  version = "1.1.4";
-> +  version = "1.3.0";
+#### Motivation for this change
+added rdflib-jsonld python package
 
-otherwise LGTM
-```
-https://github.com/NixOS/nixpkgs/pull/95708
-2 packages failed to build:
-python27Packages.canonicaljson python27Packages.signedjson
+###### Things done
 
-7 packages built:
-element-desktop matrix-synapse matrixcli python37Packages.canonicaljson python37Packages.signedjson python38Packages.canonicaljson python38Packages.signedjson
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95711
+base-commit: fe7bab33d75cece4750fd1a51406a6e8993807ce
