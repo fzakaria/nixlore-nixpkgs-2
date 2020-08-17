@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "marius851000" <marius851000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/fonts: remove fontconfig-penultimate
-Date: Mon, 17 Aug 2020 12:39:01 +0000
-Message-ID: <95681.r468424439@nixpkgs.nixlore.dev>
-In-Reply-To: <95681@nixpkgs.nixlore.dev>
-References: <95681@nixpkgs.nixlore.dev>
+Subject: Re: tor-browser-bundle-bin: Some website tabs crash reproducibly
+Date: Mon, 17 Aug 2020 12:39:43 +0000
+Message-ID: <95665.c674856876@nixpkgs.nixlore.dev>
+In-Reply-To: <95665@nixpkgs.nixlore.dev>
+References: <95665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95681#pullrequestreview-468424439
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95665#issuecomment-674856876
+X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+backported here: https://github.com/NixOS/nixpkgs/pull/95688
