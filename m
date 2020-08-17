@@ -1,39 +1,38 @@
-From: =?utf-8?q?Daniel_=C8=98erb=C4=83nescu?= <daniel@serbanescu.dk>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome-shell: 3.36.4 -> 3.36.5
-Date: Mon, 17 Aug 2020 15:26:50 +0000
-Message-ID: <95694.patch.9f35b009f597@nixpkgs.nixlore.dev>
-In-Reply-To: <95694@nixpkgs.nixlore.dev>
-References: <95694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] foot: init at 1.4.4
+Date: Mon, 17 Aug 2020 15:29:41 +0000
+Message-ID: <95596.rc471558972@nixpkgs.nixlore.dev>
+In-Reply-To: <95596.patch.18aeaaeccd80@nixpkgs.nixlore.dev>
+References: <95596@nixpkgs.nixlore.dev> <95596.patch.18aeaaeccd80@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95694/commits/9f35b009f597324aad4f6ebd9e31f05e780ee9ea
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95596#discussion_r471558972
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/core/gnome-shell/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/misc/foot/default.nix b/pkgs/applications/misc/foot/default.nix
+> @@ -0,0 +1,33 @@
+> +{ stdenv, fetchgit, fcft, freetype, pixman, libxkbcommon, fontconfig, wayland
+> +, meson, ninja, ncurses, scdoc, tllist, wayland-protocols, pkg-config
+> +}:
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-shell/default.nix b/pkgs/desktops/gnome-3/core/gnome-shell/default.nix
-index 17f359e7d28a..8f2e78c639c2 100644
---- a/pkgs/desktops/gnome-3/core/gnome-shell/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-shell/default.nix
-@@ -67,13 +67,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "gnome-shell";
--  version = "3.36.4";
-+  version = "3.36.5";
- 
-   outputs = [ "out" "devdoc" ];
- 
-   src = fetchurl {
--    url = "mirror://gnome/sources/gnome-shell/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1nyibrr98ijn65z9ki0k7xzcwcliwy2jqssz0l0jalpbkhnr751d";
-+    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-+    sha256 = "1hj7gmjmy92xndlgw7pzk5m6j2fbzcgfd1pxc32k38gml8qg19d4";
-   };
- 
-   patches = [
+```suggestion
+{ stdenv
+, fetchgit
+, pkg-config
+, fcft
+, freetype
+, pixman
+, libxkbcommon
+, fontconfig
+, wayland
+, meson
+, ninja
+, ncurses
+, scdoc
+, tllist
+, wayland-protocols
+}:
+```
