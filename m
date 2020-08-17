@@ -1,31 +1,37 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sqlite: 3.32.3 -> 3.33.0
-Date: Mon, 17 Aug 2020 00:24:50 +0000
-Message-ID: <95633@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sqlite-analyzer: 3.32.3 -> 3.33.0
+Date: Mon, 17 Aug 2020 00:24:51 +0000
+Message-ID: <95633.patch.d74dfc171b76@nixpkgs.nixlore.dev>
+In-Reply-To: <95633@nixpkgs.nixlore.dev>
+References: <95633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95633/commits/d74dfc171b7629af82ac9a0f4c0a9bf5c616b649
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://www.sqlite.org/releaselog/3_33_0.html
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95633
-base-commit: d4d9ad66a082f46c6e46010101aad7fcd64e110a
+ pkgs/development/libraries/sqlite/analyzer.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/sqlite/analyzer.nix b/pkgs/development/libraries/sqlite/analyzer.nix
+index 5c65c84e54dd..d0100edd345b 100644
+--- a/pkgs/development/libraries/sqlite/analyzer.nix
++++ b/pkgs/development/libraries/sqlite/analyzer.nix
+@@ -6,11 +6,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "sqlite-analyzer";
+-  version = "3.32.3";
++  version = "3.33.0";
+ 
+   src = assert version == sqlite.version; fetchurl {
+     url = "https://sqlite.org/2020/sqlite-src-${archiveVersion version}.zip";
+-    sha256 = "1fgmslzf013ry3a7g2vms7zyg24gs53gfj308r6ki4inbn3g04lk";
++    sha256 = "1f09srlrmcab1sf8j2d89s2kvknlbxk7mbsiwpndw9mall27dgwh";
+   };
+ 
+   nativeBuildInputs = [ unzip ];
