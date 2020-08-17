@@ -1,27 +1,24 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "waynee95" <waynee95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildRustPackage: add darwin Security to buildInputs
-Date: Mon, 17 Aug 2020 01:25:08 +0000
-Message-ID: <95556.rc471189012@nixpkgs.nixlore.dev>
-In-Reply-To: <95556.rc471066522@nixpkgs.nixlore.dev>
-References: <95556@nixpkgs.nixlore.dev> <95556.rc471066522@nixpkgs.nixlore.dev>
+Subject: Update Haxe Version to 4.1.3
+Date: Mon, 17 Aug 2020 01:39:07 +0000
+Message-ID: <95638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95556#discussion_r471189012
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95638
+X-GitHub-Login: waynee95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
-> @@ -89,7 +90,9 @@ stdenv.mkDerivation (args // {
->    patchRegistryDeps = ./patch-registry-deps;
->  
->    nativeBuildInputs = nativeBuildInputs ++ [ cacert git cargo rustc ];
-> -  buildInputs = buildInputs ++ stdenv.lib.optional stdenv.hostPlatform.isMinGW windows.pthreads;
-> +  buildInputs = buildInputs
-> +  ++ stdenv.lib.optional stdenv.hostPlatform.isMinGW windows.pthreads
-> +  ++ stdenv.lib.optional stdenv.hostPlatform.isDarwin darwin.apple_sdk.frameworks.Security;
+There was a new release on Haxe not too long ago. It's now on 4.1.3 
 
-So solutions like `crate2nix` mean that the darwin `Security`, etc inputs in packages is literally cruft?
+https://github.com/HaxeFoundation/haxe/releases/tag/4.1.3
 
-We're adding it to packages knowing that it will be removed anyway?
+The version in nixpkgs is pretty old, it's still on 3.4.6
+
+Would be cool if this could be updated.
+
+Maintainer: @MarcWeber
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/95638
