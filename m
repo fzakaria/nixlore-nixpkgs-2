@@ -1,36 +1,30 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python27Packages.blis: 0.4.1 -> 0.7.1
-Date: Mon, 17 Aug 2020 06:26:32 +0000
-Message-ID: <95652.patch.ded3f23836a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.thinc: relax blis version bound
+Date: Mon, 17 Aug 2020 06:26:33 +0000
+Message-ID: <95652.patch.b75a01cf7231@nixpkgs.nixlore.dev>
 In-Reply-To: <95652@nixpkgs.nixlore.dev>
 References: <95652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95652/commits/ded3f23836a6779109652066b1c8bff5883c404a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95652/commits/b75a01cf7231de7692d18af6cf1e6c5e4c46ed1d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/blis/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/thinc/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/blis/default.nix b/pkgs/development/python-modules/blis/default.nix
-index 596545093a98..596579f81489 100644
---- a/pkgs/development/python-modules/blis/default.nix
-+++ b/pkgs/development/python-modules/blis/default.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/development/python-modules/thinc/default.nix b/pkgs/development/python-modules/thinc/default.nix
+index b32b996ffd6f..9272e25a1ba3 100644
+--- a/pkgs/development/python-modules/thinc/default.nix
++++ b/pkgs/development/python-modules/thinc/default.nix
+@@ -60,6 +60,7 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-   pname = "blis";
--  version = "0.4.1";
-+  version = "0.7.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "d69257d317e86f34a7f230a2fd1f021fd2a1b944137f40d8cdbb23bd334cd0c4";
-+    sha256 = "014771a0f753a64ef5610c5b3d4a090b263073bdd59b8ad0d872ce1e06e7315a";
-   };
- 
-   nativeBuildInputs = [
+   postPatch = ''
+     substituteInPlace setup.py \
++      --replace "blis>=0.4.0,<0.5.0" "blis>=0.4.0,<1.0" \
+       --replace "catalogue>=0.0.7,<1.1.0" "catalogue>=0.0.7,<3.0" \
+       --replace "plac>=0.9.6,<1.2.0" "plac>=0.9.6,<2.0" \
+       --replace "srsly>=0.0.6,<1.1.0" "srsly>=0.0.6,<3.0"
