@@ -1,56 +1,36 @@
-From: "Steve Purcell" <steve@sanityinc.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] netcdf: prevent bogus runtime dependency on gcc
-Date: Mon, 17 Aug 2020 03:52:48 +0000
-Message-ID: <95643.patch.176922359c43@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] pythonPackages.sphinxcontrib-qthelp: disable python2
+Date: Mon, 17 Aug 2020 03:52:49 +0000
+Message-ID: <95643.patch.0a8787508ca2@nixpkgs.nixlore.dev>
 In-Reply-To: <95643@nixpkgs.nixlore.dev>
 References: <95643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95643/commits/176922359c4393a4817151cfea2afd0876fa8f14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95643/commits/0a8787508ca26409158bd71983bcc0002571c6e3
 X-GitHub-Login: wchresta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Installation includes the the captured compilation settings in the
-outputs, and the full gcc path then leads to a bogus runtime
-dependency. To defeat this, we remove any occurrences of the
-compiler's store dir prefix from this file after installation.
 ---
- pkgs/development/libraries/netcdf/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ .../development/python-modules/sphinxcontrib-qthelp/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/netcdf/default.nix b/pkgs/development/libraries/netcdf/default.nix
-index 2e16f58d9fb5..fecc4100f5e6 100644
---- a/pkgs/development/libraries/netcdf/default.nix
-+++ b/pkgs/development/libraries/netcdf/default.nix
-@@ -3,6 +3,7 @@
- , hdf5
- , m4
- , curl # for DAP
-+, removeReferencesTo
+diff --git a/pkgs/development/python-modules/sphinxcontrib-qthelp/default.nix b/pkgs/development/python-modules/sphinxcontrib-qthelp/default.nix
+index 60b8a06510ff..f8e826adf1f3 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-qthelp/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-qthelp/default.nix
+@@ -1,11 +1,13 @@
+ { stdenv
+ , buildPythonPackage
+ , fetchPypi
++, isPy27
  }:
  
- let
-@@ -26,7 +27,7 @@ in stdenv.mkDerivation rec {
-     done
-   '';
+ buildPythonPackage rec {
+   pname = "sphinxcontrib-qthelp";
+   version = "1.0.3";
++  disabled = isPy27;
  
--  nativeBuildInputs = [ m4 ];
-+  nativeBuildInputs = [ m4 removeReferencesTo ];
-   buildInputs = [ hdf5 curl mpi ];
- 
-   passthru = {
-@@ -42,6 +43,12 @@ in stdenv.mkDerivation rec {
-   ]
-   ++ (stdenv.lib.optionals mpiSupport [ "--enable-parallel-tests" "CC=${mpi}/bin/mpicc" ]);
- 
-+  disallowedReferences = [ stdenv.cc ];
-+
-+  postFixup = ''
-+    remove-references-to -t ${stdenv.cc} "$(readlink -f $out/lib/libnetcdf.settings)"
-+  '';
-+
-   doCheck = !mpiSupport;
- 
-   meta = {
+   src = fetchPypi {
+     inherit pname version;
