@@ -1,31 +1,39 @@
-From: "maxxk" <maxxk@users.noreply.github.com>
+From: "Maxim Krivchikov" <maxim.krivchikov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pylint-django: 2.1.0 -> 2.3.0, run tests
-Date: Mon, 17 Aug 2020 10:36:55 +0000
-Message-ID: <95672@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pylint-django: 2.1.0 -> 2.3.0
+Date: Mon, 17 Aug 2020 10:36:56 +0000
+Message-ID: <95672.patch.da6db56c2080@nixpkgs.nixlore.dev>
+In-Reply-To: <95672@nixpkgs.nixlore.dev>
+References: <95672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95672/commits/da6db56c20808d7ebaf55c240d7fb0f7697afbe2
 X-GitHub-Login: maxxk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95672
-base-commit: 240db8476ad536da42190db1a6dc4e95065e4d48
+ pkgs/development/python-modules/pylint-django/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pylint-django/default.nix b/pkgs/development/python-modules/pylint-django/default.nix
+index 9a33f10ddeec..ba9a684f5d9b 100644
+--- a/pkgs/development/python-modules/pylint-django/default.nix
++++ b/pkgs/development/python-modules/pylint-django/default.nix
+@@ -10,14 +10,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pylint-django";
+-  version = "2.1.0";
++  version = "2.3.0";
+   disabled = !isPy3k;
+ 
+   src = fetchFromGitHub {
+     owner = "PyCQA";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1gvbh2a480x3ddrq6xzray7kdsz8nb8n16xm2lf03w2nqnsdbkwy";
++    sha256 = "1088waraiigi2bnlighn7bvnvqmpx5fbw70c8jd8sh25mj38wgly";
+   };
+ 
+   propagatedBuildInputs = [
