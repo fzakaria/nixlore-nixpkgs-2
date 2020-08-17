@@ -1,15 +1,15 @@
-From: "SuperBo" <SuperBo@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vietnamese input method ibus-bamboo
-Date: Mon, 17 Aug 2020 06:41:58 +0000
-Message-ID: <93828.c674692400@nixpkgs.nixlore.dev>
-In-Reply-To: <93828@nixpkgs.nixlore.dev>
-References: <93828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv/darwin: enable tapi support in cctools
+Date: Mon, 17 Aug 2020 07:42:01 +0000
+Message-ID: <93912.c674718311@nixpkgs.nixlore.dev>
+In-Reply-To: <93912@nixpkgs.nixlore.dev>
+References: <93912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93828#issuecomment-674692400
-X-GitHub-Login: SuperBo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93912#issuecomment-674718311
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/89176. Waited so long for it to be reviewed or merged
+I'm interested in advancing this as a step towards a Big Sur compatible stdenv. Is there anything I can do to help get this merged?
