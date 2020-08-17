@@ -1,29 +1,33 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "JohnTitor" <JohnTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixpkgs-fmt: 0.9.0 -> 1.0.0
-Date: Mon, 17 Aug 2020 09:13:21 +0000
-Message-ID: <95659.rc471346980@nixpkgs.nixlore.dev>
-In-Reply-To: <95659.patch.f85c04ab5587@nixpkgs.nixlore.dev>
-References: <95659@nixpkgs.nixlore.dev> <95659.patch.f85c04ab5587@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-crev: 0.16.1 -> 0.17.0
+Date: Mon, 17 Aug 2020 09:16:42 +0000
+Message-ID: <95667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95659#discussion_r471346980
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95667
+X-GitHub-Login: JohnTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/nix/nixpkgs-fmt/default.nix b/pkgs/tools/nix/nixpkgs-fmt/default.nix
-> @@ -1,16 +1,16 @@
-> [...]
->      repo = pname;
->      rev = "v${version}";
-> -    sha256 = "1kkw87c63nx5pqsxcwn6iw27k02j9ls21zyhb5dvf0zaqd9sz7ad";
-> +    sha256 = "sha256-rO30/B+mH/ZOEH8IF2fF4uHK7XQqyR4zIDueHnmNMHA=";
->    };
->  
-> -  cargoSha256 = "1wybvm9qckx9cd656gx9zrbszmaj66ihh2kk6qqdb6maixcq5k0x";
-> +  cargoSha256 = "sha256-fP/8yDg+W7hiWGucbRr338y9PEDTb2bdq71JKE6M8OM=";
+###### Motivation for this change
 
-I believe from reading https://github.com/NixOS/nixpkgs/pull/89308 that sri and base64 hashes are fine, it just that the fetcher function needs to support it, and fetchgit doesn't yet https://github.com/NixOS/nixpkgs/pull/79987. (though this is going to use fetchzip/fetchurl under the hood which does). So can you please use `hash` instead of `sha256`?
+Updates `cargo-crev` to the latest release.
 
-Though for `cargoSha256` there isn't a `cargoHash`, so I think it would make sense for this to just be base64 encoded. (not sri)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95667
+base-commit: 02446aa671e297f0376a556f32a19c97be5582cf
