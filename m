@@ -1,95 +1,33 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.finalfusion: init at 0.7.1
-Date: Mon, 17 Aug 2020 08:10:43 +0000
-Message-ID: <95660.patch.138aa000bc4b@nixpkgs.nixlore.dev>
-In-Reply-To: <95660@nixpkgs.nixlore.dev>
-References: <95660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] labplot, cantor, liborigin, analitza: inits
+Date: Mon, 17 Aug 2020 08:13:50 +0000
+Message-ID: <95661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95660/commits/138aa000bc4bfd01d8ae6bb47f4c339ce25dd9f8
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95661
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/finalfusion/default.nix    | 56 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/development/python-modules/finalfusion/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/finalfusion/default.nix b/pkgs/development/python-modules/finalfusion/default.nix
-new file mode 100644
-index 000000000000..62287487e3b7
---- /dev/null
-+++ b/pkgs/development/python-modules/finalfusion/default.nix
-@@ -0,0 +1,56 @@
-+{ buildPythonPackage
-+, fetchFromGitHub
-+, lib
-+, isPy3k
-+, cython
-+, numpy
-+, toml
-+, pytest
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "finalfusion";
-+  version = "0.7.1";
-+
-+  disabled = !isPy3k;
-+
-+  src = fetchFromGitHub {
-+    owner = "finalfusion";
-+    repo = "finalfusion-python";
-+    rev = version;
-+    sha256 = "0pwzflamxqvpl1wcz0zbhhd6aa4xn18rmza6rggaic3ckidhyrh4";
-+  };
-+
-+  nativeBuildInputs = [
-+    cython
-+  ];
-+
-+  propagatedBuildInputs = [
-+    numpy
-+    toml
-+  ];
-+
-+  checkInputs = [
-+    pytest
-+  ];
-+
-+  postPatch = ''
-+    patchShebangs tests/integration
-+  '';
-+
-+  checkPhase = ''
-+    # Regular unit tests.
-+    pytest
-+
-+    # Integration tests for command-line utilities.
-+    PATH=$PATH:$out/bin tests/integration/all.sh
-+  '';
-+
-+  meta = with lib; {
-+    description = "Python module for using finalfusion, word2vec, and fastText word embeddings";
-+    homepage = "https://github.com/finalfusion/finalfusion-python/";
-+    maintainers = with maintainers; [ danieldk ];
-+    platforms = platforms.all;
-+    license = licenses.blueOak100;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5affc624e9f7..219730545597 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -764,6 +764,8 @@ in {
- 
-   filemagic = callPackage ../development/python-modules/filemagic { };
- 
-+  finalfusion = callPackage ../development/python-modules/finalfusion { };
-+
-   fints = callPackage ../development/python-modules/fints { };
- 
-   fire = callPackage ../development/python-modules/fire { };
+Add [labplot](https://labplot.kde.org).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95661
+base-commit: 9ed4ff16ac9f1d94f5d9efc40f2f737835b950c1
