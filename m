@@ -1,40 +1,54 @@
-From: "wchresta" <wchresta@users.noreply.github.com>
+From: "Andrey Kuznetsov" <fear@loathing.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] idris2: Enable --install, bugfixes
-Date: Mon, 17 Aug 2020 03:52:33 +0000
-Message-ID: <95643@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] vimPlugins.coc-explorer: init at 2020-07-07
+Date: Mon, 17 Aug 2020 03:52:34 +0000
+Message-ID: <95643.patch.6bd50acb66ec@nixpkgs.nixlore.dev>
+In-Reply-To: <95643@nixpkgs.nixlore.dev>
+References: <95643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95643/commits/6bd50acb66ece9791a280109e78fef1fe020b3c0
 X-GitHub-Login: wchresta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This removes the need of the bin/idris2_app folder
-and replaces it with proper links to the nix-storage folders
-This also allows the user to override IDRIS2_PREFIX which
-will allow them to use --install to install libraries.
-
-* Fix: idris2_app/ was exposed in bin/
-* Remove native Idris2 wrapper that set LD_LIBRARY_PATH
-* Improve new Idris2 wrapper to set Idris2 paths to out folders
-
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95643
-base-commit: ceed263e4c6a1e703f8106fc0898ffec6cb14e30
+ pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 2 files changed, 13 insertions(+)
+
+diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+index 9de3ff79383b..4a3899848687 100644
+--- a/pkgs/misc/vim-plugins/generated.nix
++++ b/pkgs/misc/vim-plugins/generated.nix
+@@ -411,6 +411,18 @@ let
+     meta.homepage = "https://github.com/neoclide/coc-eslint/";
+   };
+ 
++  coc-explorer = buildVimPluginFrom2Nix {
++    pname = "coc-explorer";
++    version = "2020-07-07";
++    src = fetchFromGitHub {
++      owner = "weirongxu";
++      repo = "coc-explorer";
++      rev = "ec4b3f67c677211d65491c3bb042b27e92188efc";
++      sha256 = "13xqs85brqmcj06dndqhxgjxk8z178jpd2qjis0j8h92w0wwac71";
++    };
++    meta.homepage = "https://github.com/weirongxu/coc-explorer/";
++  };
++
+   coc-fzf = buildVimPluginFrom2Nix {
+     pname = "coc-fzf";
+     version = "2020-08-13";
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index 5cb6b7a72ef9..55ce6d1a8923 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -609,6 +609,7 @@ VundleVim/Vundle.vim
+ w0ng/vim-hybrid
+ wakatime/vim-wakatime
+ wannesm/wmgraphviz.vim
++weirongxu/coc-explorer
+ wellle/targets.vim
+ wellle/tmux-complete.vim
+ will133/vim-dirdiff
