@@ -1,26 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] nginx: update nginxMainline and nginxModules
-Date: Mon, 17 Aug 2020 07:22:15 +0000
-Message-ID: <95573.rc471288691@nixpkgs.nixlore.dev>
-In-Reply-To: <95573.rc471265300@nixpkgs.nixlore.dev>
-References: <95573@nixpkgs.nixlore.dev> <95573.rc471265300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] coq: default to version 8.11
+Date: Mon, 17 Aug 2020 07:22:45 +0000
+Message-ID: <95562.c674710245@nixpkgs.nixlore.dev>
+In-Reply-To: <95562@nixpkgs.nixlore.dev>
+References: <95562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95573#discussion_r471288691
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95562#issuecomment-674710245
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -326,6 +326,8 @@ mapAliases ({
->    neutral-style = throw "neural-style has been removed, as the upstream project has been abandoned"; # added 2020-03-28
->    nfsUtils = nfs-utils;  # added 2014-12-06
->    nginxUnstable = nginxMainline; # added 2018-04-25
-> +  nginxModules.fastcgi-cache-purge = nginxModules.cache-purge; # added 2020.08.16
-> +  nginxModules.ngx_aws_auth = nginxModules.aws-auth; # added 2020.08.16
-
-Thanks, with this variant worked:
-```
-error: module fastcgi-cache-purge renamed to cache-purge
-```
+@GrahamcOfBorg build framac satallax why3
