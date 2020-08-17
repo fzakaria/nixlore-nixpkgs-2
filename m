@@ -1,24 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] nginx: update nginxMainline and nginxModules
-Date: Mon, 17 Aug 2020 06:53:54 +0000
-Message-ID: <95573.rc471265300@nixpkgs.nixlore.dev>
-In-Reply-To: <95573@nixpkgs.nixlore.dev>
-References: <95573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] foot: init at 1.4.4
+Date: Mon, 17 Aug 2020 06:53:58 +0000
+Message-ID: <95596.r468203843@nixpkgs.nixlore.dev>
+In-Reply-To: <95596@nixpkgs.nixlore.dev>
+References: <95596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95573#discussion_r471265300
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95596#pullrequestreview-468203843
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -326,6 +326,8 @@ mapAliases ({
->    neutral-style = throw "neural-style has been removed, as the upstream project has been abandoned"; # added 2020-03-28
->    nfsUtils = nfs-utils;  # added 2014-12-06
->    nginxUnstable = nginxMainline; # added 2018-04-25
-> +  nginxModules.fastcgi-cache-purge = nginxModules.cache-purge; # added 2020.08.16
-> +  nginxModules.ngx_aws_auth = nginxModules.aws-auth; # added 2020.08.16
-
-I don't think this works for nested attrsets. At least it does not work for `pythonPackages`.
-You could try to add a `throw` statement within `nginxModules` so.
+Changes requested.
