@@ -1,27 +1,24 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.taskserver: Port to python
-Date: Mon, 17 Aug 2020 11:20:11 +0000
-Message-ID: <93413.rc471411688@nixpkgs.nixlore.dev>
-In-Reply-To: <93413.rc471045861@nixpkgs.nixlore.dev>
-References: <93413@nixpkgs.nixlore.dev> <93413.rc471045861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update google-api-core
+Date: Mon, 17 Aug 2020 16:41:51 +0000
+Message-ID: <93231.c674987726@nixpkgs.nixlore.dev>
+In-Reply-To: <93231@nixpkgs.nixlore.dev>
+References: <93231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93413#discussion_r471411688
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93231#issuecomment-674987726
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/taskserver.nix b/nixos/tests/taskserver.nix
-> @@ -105,187 +105,178 @@ in {
-> [...]
-> +        return f"su - {user} -c {quote(cmd)}"
-> +
-> +
-> +    def no_extra_init(client, org, user):
-> +        pass
-> +
-> +
-> +    def setup_clients_for(org, user, extra_init=no_extra_init):
-
-Just to keep the call site slightly simpler, I guess. This is longer than it needs to be, though, since the `no_extra_init` function could be replaced by just `lambda: None`.
+unfortunately, we already have more up-to-date versions in staging:
+```
+/nix/store/43i4y6jnqg2rkilic1wmbc9cm6sn95jy-python3.8-google-api-core-1.22.1
+[09:40:41] jon@jon-desktop /home/jon/projects/nixpkgs (python-unstable)
+$ nix-build -A python3Packages.google_auth
+/nix/store/q2s0kw1h5d45n1myyfwnvkr3h5i6m2vs-python3.8-google-auth-1.20.1
+[09:40:51] jon@jon-desktop /home/jon/projects/nixpkgs (python-unstable)
+$
+```
+this will make their way to master in ~2 weeks
