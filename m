@@ -1,33 +1,33 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] transmission: fix BindReadOnlyPaths=
-Date: Mon, 17 Aug 2020 12:11:22 +0000
-Message-ID: <95686@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] transmission: fix BindReadOnlyPaths=
+Date: Mon, 17 Aug 2020 12:11:23 +0000
+Message-ID: <95686.patch.f6c3d4f723d9@nixpkgs.nixlore.dev>
+In-Reply-To: <95686@nixpkgs.nixlore.dev>
+References: <95686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95686/commits/f6c3d4f723d9c8f1809308ec91ff2f63f6475b29
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-See https://github.com/NixOS/nixpkgs/pull/92106#issuecomment-674839918
-
-###### Things done
-- [X] Expose all `/etc` to transmission-daemon mount namespace.
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95686
-base-commit: a153452e54c616c7634af273c2808688cae839c4
+ nixos/modules/services/torrent/transmission.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
+index 92df46083ecc..6041a1b182d7 100644
+--- a/nixos/modules/services/torrent/transmission.nix
++++ b/nixos/modules/services/torrent/transmission.nix
+@@ -225,9 +225,7 @@ in
+           # No confinement done of /nix/store here like in systemd-confinement.nix,
+           # an AppArmor profile is provided to get a confinement based upon paths and rights.
+           builtins.storeDir
+-          "-/etc/hosts"
+-          "-/etc/ld-nix.so.preload"
+-          "-/etc/localtime"
++          "/etc"
+           ] ++
+           optional (cfg.settings.script-torrent-done-enabled &&
+                     cfg.settings.script-torrent-done-filename != "")
