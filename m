@@ -1,25 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mangohud: init at 0.4.1
-Date: Mon, 17 Aug 2020 08:18:56 +0000
-Message-ID: <95225.r468182613@nixpkgs.nixlore.dev>
-In-Reply-To: <95225@nixpkgs.nixlore.dev>
-References: <95225@nixpkgs.nixlore.dev>
+Subject: Re: 20.03: Kernelmodule `rtl8192eu` causes kernel panics during boot when using 5.x kernel
+Date: Mon, 17 Aug 2020 08:24:08 +0000
+Message-ID: <95448.c674737594@nixpkgs.nixlore.dev>
+In-Reply-To: <95448@nixpkgs.nixlore.dev>
+References: <95448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95225#pullrequestreview-468182613
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95448#issuecomment-674737594
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 95225` [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-- mangohud
-
-When I try to run something with it I get a bunch of
-```
-MANGOHUD: Failed to open 64bit libnvidia-ml.so.1: libnvidia-ml.so.1: cannot open shared object file: No such file or directory
-MANGOHUD: Failed to open 64bit libXNVCtrl.so.0: libXNVCtrl.so.0: cannot open shared object file: No such file or directory
-```
-though and it doesn't work :/
+I am currently rebuilding my system based on @mweinelt PR. I think this will take quite a while. The laptop in question is just a ~10yr old dualcore with 4GiB of RAM and my regular buildHost is currently not available.
