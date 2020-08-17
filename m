@@ -1,10 +1,12 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/fontconfig: fix 50-user.conf handling
-Date: Mon, 17 Aug 2020 21:15:24 +0000
-Message-ID: <95716@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/fontconfig: fix 50-user.conf handling
+Date: Mon, 17 Aug 2020 21:15:25 +0000
+Message-ID: <95716.patch.8425726f86a2@nixpkgs.nixlore.dev>
+In-Reply-To: <95716@nixpkgs.nixlore.dev>
+References: <95716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95716/commits/8425726f86a2f4a38d0022f3d5cb1d2001da6999
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,25 +18,26 @@ rebasing https://github.com/NixOS/nixpkgs/pull/93562.
 Provide 50-user.conf in fontconfig if includeUserConf is true (the
 default), and don't try removing the non-existent one if it's disabled
 
-Fixes #95685
-Fixes #95712
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixes https://github.com/NixOS/nixpkgs/issues/95685
+Fixes https://github.com/NixOS/nixpkgs/issues/95712
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95716
-base-commit: d45c287d9a8403351ec17d60e3ad8aa4e878853e
+ nixos/modules/config/fonts/fontconfig.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/config/fonts/fontconfig.nix b/nixos/modules/config/fonts/fontconfig.nix
+index 846430194716..2c6a21828764 100644
+--- a/nixos/modules/config/fonts/fontconfig.nix
++++ b/nixos/modules/config/fonts/fontconfig.nix
+@@ -204,8 +204,10 @@ let
+     ln -s ${renderConf}       $dst/10-nixos-rendering.conf
+ 
+     # 50-user.conf
+-    ${optionalString (!cfg.includeUserConf) ''
+-    rm $dst/50-user.conf
++    # Since latest fontconfig looks for default files inside the package,
++    # we had to move this one elsewhere to be able to exclude it here.
++    ${optionalString cfg.includeUserConf ''
++    ln -s ${pkg.out}/etc/fonts/conf.d.bak/50-user.conf $dst/50-user.conf
+     ''}
+ 
+     # local.conf (indirect priority 51)
