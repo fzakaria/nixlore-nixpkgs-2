@@ -1,23 +1,26 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustPackage: add support for parallel build
-Date: Mon, 17 Aug 2020 07:18:50 +0000
-Message-ID: <95622.rc471287118@nixpkgs.nixlore.dev>
-In-Reply-To: <95622.rc471256111@nixpkgs.nixlore.dev>
-References: <95622@nixpkgs.nixlore.dev> <95622.rc471256111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] nginx: update nginxMainline and nginxModules
+Date: Mon, 17 Aug 2020 07:22:15 +0000
+Message-ID: <95573.rc471288691@nixpkgs.nixlore.dev>
+In-Reply-To: <95573.rc471265300@nixpkgs.nixlore.dev>
+References: <95573@nixpkgs.nixlore.dev> <95573.rc471265300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95622#discussion_r471287118
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95573#discussion_r471288691
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
-> @@ -181,7 +181,7 @@ stdenv.mkDerivation (args // {
->        "CXX_${rust.toRustTarget stdenv.buildPlatform}"="${cxxForBuild}" \
->        "CC_${rust.toRustTarget stdenv.hostPlatform}"="${ccForHost}" \
->        "CXX_${rust.toRustTarget stdenv.hostPlatform}"="${cxxForHost}" \
-> -      cargo build \
-> +      cargo build -j $NIX_BUILD_CORES \
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -326,6 +326,8 @@ mapAliases ({
+>    neutral-style = throw "neural-style has been removed, as the upstream project has been abandoned"; # added 2020-03-28
+>    nfsUtils = nfs-utils;  # added 2014-12-06
+>    nginxUnstable = nginxMainline; # added 2018-04-25
+> +  nginxModules.fastcgi-cache-purge = nginxModules.cache-purge; # added 2020.08.16
+> +  nginxModules.ngx_aws_auth = nginxModules.aws-auth; # added 2020.08.16
 
-Let's leave it out.
+Thanks, with this variant worked:
+```
+error: module fastcgi-cache-purge renamed to cache-purge
+```
