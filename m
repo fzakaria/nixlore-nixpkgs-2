@@ -1,15 +1,17 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] broot: 0.19.4 -> 0.20.0
-Date: Mon, 17 Aug 2020 19:35:24 +0000
-Message-ID: <95651.merged.1597692924@nixpkgs.nixlore.dev>
-In-Reply-To: <95651@nixpkgs.nixlore.dev>
-References: <95651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.rdflib-jsonld: init at 0.5.0
+Date: Mon, 17 Aug 2020 19:35:33 +0000
+Message-ID: <95711.c675071736@nixpkgs.nixlore.dev>
+In-Reply-To: <95711@nixpkgs.nixlore.dev>
+References: <95711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95651
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95711#issuecomment-675071736
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 644ecea529209ad1a7b1a1c0db03c81d206d66c0.
+@koslambrou thanks for opening your first PR
+
+please look at https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/rope/default.nix for an example of a python package which uses nose
