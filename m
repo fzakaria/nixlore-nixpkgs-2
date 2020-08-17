@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: update nginx config
-Date: Mon, 17 Aug 2020 11:47:03 +0000
-Message-ID: <95508.c674833588@nixpkgs.nixlore.dev>
-In-Reply-To: <95508@nixpkgs.nixlore.dev>
-References: <95508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] maintainers: prefix number with underscore
+Date: Mon, 17 Aug 2020 11:48:51 +0000
+Message-ID: <95553.r468393488@nixpkgs.nixlore.dev>
+In-Reply-To: <95553@nixpkgs.nixlore.dev>
+References: <95553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95508#issuecomment-674833588
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95553#pullrequestreview-468393488
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 Will you take care of the backport?
+Changes requested.
+
+Fine by me. It's been fun, but became very tiring eventually. It pisses off too many people and since there is no simple solution, it's not worth arguing over.
+
+Let's change it and, ideally, document the need for an underscore somewhere - maybe [here](https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix#L27)?
