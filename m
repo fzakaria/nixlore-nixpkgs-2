@@ -1,15 +1,17 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "thongpv87" <thongpv87@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fontconfig_210: remove package
-Date: Mon, 17 Aug 2020 10:45:01 +0000
-Message-ID: <93562.c674807267@nixpkgs.nixlore.dev>
-In-Reply-To: <93562@nixpkgs.nixlore.dev>
-References: <93562@nixpkgs.nixlore.dev>
+Subject: Re: Vietnamese input method ibus-bamboo
+Date: Mon, 17 Aug 2020 10:56:05 +0000
+Message-ID: <93828.c674812203@nixpkgs.nixlore.dev>
+In-Reply-To: <93828@nixpkgs.nixlore.dev>
+References: <93828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93562#issuecomment-674807267
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93828#issuecomment-674812203
+X-GitHub-Login: thongpv87
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NixOS module `fonts.fontconfig.penultimate` still relies on `fontconfig_210` and will trip the assertion. I suppose that the code which generates the fontconfig 2.10 caches in that module can be deleted.
+> #89176. Waited so long for it to be reviewed or merged
+
+I think you should ping worldofpeace since he is maintainer of `ibus` package
