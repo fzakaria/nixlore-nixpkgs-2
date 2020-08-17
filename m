@@ -1,64 +1,40 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "Dmitry Bogatov" <KAction@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] sigil: 0.9.14 -> 1.3.0
-Date: Mon, 17 Aug 2020 03:53:32 +0000
-Message-ID: <95643.patch.2c7c87395f81@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] git: make nls support optional
+Date: Mon, 17 Aug 2020 03:53:33 +0000
+Message-ID: <95643.patch.384a8600319b@nixpkgs.nixlore.dev>
 In-Reply-To: <95643@nixpkgs.nixlore.dev>
 References: <95643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95643/commits/2c7c87395f81a3c456b4ec9fb9feaf3d37319b69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95643/commits/384a8600319b024b7389c33aed6b29d4aabe86a2
 X-GitHub-Login: wchresta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-addressing CVE-2019-14452
-
-package still needs some proper maintenance love e.g.
-elimination of vendored libs. this will have to do
-for now.
+Add option "nlsSupport" (true by default, maching upstream defaults) to
+make nls support configurable. This change does not trigger rebuild.
 ---
- pkgs/applications/editors/sigil/default.nix | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+ .../version-management/git-and-tools/git/default.nix            | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/editors/sigil/default.nix b/pkgs/applications/editors/sigil/default.nix
-index cbb9f7bd5b87..869c20c1d6c4 100644
---- a/pkgs/applications/editors/sigil/default.nix
-+++ b/pkgs/applications/editors/sigil/default.nix
-@@ -1,18 +1,18 @@
- { stdenv, mkDerivation, fetchFromGitHub, cmake, pkgconfig, makeWrapper
--, boost, xercesc
--, qtbase, qttools, qtwebkit, qtxmlpatterns
--, python3, python3Packages
-+, boost, xercesc, hunspell, zlib, pcre16
-+, qtbase, qttools, qtwebengine, qtxmlpatterns
-+, python3Packages
- }:
- 
- mkDerivation rec {
-   pname = "sigil";
--  version = "0.9.14";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
--    sha256 = "0fmfbfpnmhclbbv9cbr1xnv97si6ls7331kk3ix114iqkngqwgl1";
--    rev = version;
-     repo = "Sigil";
-     owner = "Sigil-Ebook";
-+    rev = version;
-+    sha256 = "02bkyi9xpaxdcivm075y3praxgvfay9z0189gvr6g8yc3ml1miyr";
-   };
- 
-   pythonPath = with python3Packages; [ lxml ];
-@@ -20,8 +20,9 @@ mkDerivation rec {
-   nativeBuildInputs = [ cmake pkgconfig makeWrapper ];
- 
-   buildInputs = [
--    boost xercesc qtbase qttools qtwebkit qtxmlpatterns
--    python3Packages.lxml ];
-+    boost xercesc qtbase qttools qtwebengine qtxmlpatterns
-+    python3Packages.lxml
-+  ];
- 
-   dontWrapQtApps = true;
- 
+diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
+index e370fcd5b424..b0042b2ee9e9 100644
+--- a/pkgs/applications/version-management/git-and-tools/git/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
+@@ -6,6 +6,7 @@
+ , libxslt, tcl, tk, makeWrapper, libiconv
+ , svnSupport, subversionClient, perlLibs, smtpPerlLibs
+ , perlSupport ? true
++, nlsSupport ? true
+ , guiSupport
+ , withManual ? true
+ , pythonSupport ? true
+@@ -98,6 +99,7 @@ stdenv.mkDerivation {
+   ++ (if stdenv.isDarwin then ["NO_APPLE_COMMON_CRYPTO=1"] else ["sysconfdir=/etc"])
+   ++ stdenv.lib.optionals stdenv.hostPlatform.isMusl ["NO_SYS_POLL_H=1" "NO_GETTEXT=YesPlease"]
+   ++ stdenv.lib.optional withpcre2 "USE_LIBPCRE2=1"
++  ++ stdenv.lib.optional (!nlsSupport) "NO_GETTEXT=1"
+   # git-gui refuses to start with the version of tk distributed with
+   # macOS Catalina. We can prevent git from building the .app bundle
+   # by specifying an invalid tk framework. The postInstall step will
