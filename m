@@ -1,15 +1,35 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "valencik" <valencik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] buildGo{Module,Package} packages: remove enableParallelBuilding = true
-Date: Mon, 17 Aug 2020 02:36:20 +0000
-Message-ID: <95639.c674625068@nixpkgs.nixlore.dev>
-In-Reply-To: <95639@nixpkgs.nixlore.dev>
-References: <95639@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] idris2: 0.2.0 -> 0.2.1
+Date: Mon, 17 Aug 2020 02:43:51 +0000
+Message-ID: <95640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95639#issuecomment-674625068
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95640
+X-GitHub-Login: valencik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do we even need a `enableParallelBuilding` option for `buildGo{Module,Package}`?
+##### Motivation for this change
+
+Updating idris2 to latest version 0.2.1
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+\cc @bcdarwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95640
+base-commit: 0a3611bd763e4c3eb5e3c8b92b3d0201b792e9ea
