@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rescuetime: 2.15.0.1 -> 2.16.2.1
-Date: Mon, 17 Aug 2020 04:50:02 +0000
-Message-ID: <93770.r468162233@nixpkgs.nixlore.dev>
-In-Reply-To: <93770@nixpkgs.nixlore.dev>
-References: <93770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] z3: 4.8.7 -> 4.8.8
+Date: Mon, 17 Aug 2020 05:02:24 +0000
+Message-ID: <93756.c674656618@nixpkgs.nixlore.dev>
+In-Reply-To: <93756@nixpkgs.nixlore.dev>
+References: <93756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93770#pullrequestreview-468162233
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93756#issuecomment-674656618
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+@ofborg build z3-tptp isabelle cppcheck
