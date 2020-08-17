@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appmenu-gtk-module: init at 0.7.6
-Date: Mon, 17 Aug 2020 12:33:02 +0000
-Message-ID: <95412.rc471446586@nixpkgs.nixlore.dev>
-In-Reply-To: <95412@nixpkgs.nixlore.dev>
-References: <95412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] maintainers: prefix number with underscore
+Date: Mon, 17 Aug 2020 12:33:39 +0000
+Message-ID: <95553.c674854099@nixpkgs.nixlore.dev>
+In-Reply-To: <95553@nixpkgs.nixlore.dev>
+References: <95553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95412#discussion_r471446586
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95553#issuecomment-674854099
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/appmenu-gtk-module/default.nix b/pkgs/applications/misc/appmenu-gtk-module/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    sha256 = "0fp8d38sjxpx8xpq0hxm67p7clhc3cbag581srxba6rhdcj5brkd";
-> +  };
-> +  sourceRoot = "source/subprojects/appmenu-gtk-module";
-> +  nativeBuildInputs = [ meson cmake pkg-config systemd gtk-doc ninja ];
-> +  buildInputs = [ glib gtk2 gtk3 ];
-> +
-> +   mesonFlags = [
-> +    "-DGTK3_INCLUDE_GDK="
-
-This is not used.
+I suggest also mapping over the keys and asserting none start with a number.
