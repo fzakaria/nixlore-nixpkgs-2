@@ -1,42 +1,41 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] dex: drop included patch
-Date: Mon, 17 Aug 2020 03:54:07 +0000
-Message-ID: <95643.patch.e34d14d7430f@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] agave: 16 -> 17
+Date: Mon, 17 Aug 2020 03:54:08 +0000
+Message-ID: <95643.patch.621197601332@nixpkgs.nixlore.dev>
 In-Reply-To: <95643@nixpkgs.nixlore.dev>
 References: <95643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95643/commits/e34d14d7430f21a69995f85a48349a020317ffb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95643/commits/62119760133238acb5c00c46f66c2cad433fadb8
 X-GitHub-Login: wchresta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/agarick/agave/releases/tag/v17
 ---
- pkgs/tools/X11/dex/default.nix | 9 +--------
- 1 file changed, 1 insertion(+), 8 deletions(-)
+ pkgs/data/fonts/agave/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/X11/dex/default.nix b/pkgs/tools/X11/dex/default.nix
-index 63f339453246..22d6c1bfdeca 100644
---- a/pkgs/tools/X11/dex/default.nix
-+++ b/pkgs/tools/X11/dex/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, python3, fetchpatch }:
-+{ stdenv, fetchFromGitHub, python3 }:
+diff --git a/pkgs/data/fonts/agave/default.nix b/pkgs/data/fonts/agave/default.nix
+index 974034be358b..1c10d3185fb5 100644
+--- a/pkgs/data/fonts/agave/default.nix
++++ b/pkgs/data/fonts/agave/default.nix
+@@ -2,7 +2,7 @@
  
- stdenv.mkDerivation rec {
-   program = "dex";
-@@ -16,13 +16,6 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ python3.pkgs.sphinx ];
-   makeFlags = [ "PREFIX=$(out)" "VERSION=$(version)" ];
+ let
+   pname = "agave";
+-  version = "16";
++  version = "17";
+ in fetchurl {
+   name = "${pname}-${version}";
+   url = "https://github.com/agarick/agave/releases/download/v${version}/Agave-Regular.ttf";
+@@ -13,7 +13,7 @@ in fetchurl {
+     install -D $downloadedFile $out/share/fonts/truetype/Agave-Regular.ttf
+   '';
  
--  patches = [
--    (fetchpatch {
--      url = "https://github.com/jceb/dex/commit/107358ddf5e1ca4fa56ef1a7ab161dc3b6adc45a.patch";
--      sha256 = "06dfkfzxp8199by0jc5wim8g8qw38j09dq9p6n9w4zaasla60pjq";
--    })
--  ];
--
-   meta = with stdenv.lib; {
-     description = "A program to generate and execute DesktopEntry files of the Application type";
-     homepage = "https://github.com/jceb/dex";
+-  sha256 = "108jvcijnx06v1jzhnb28ql9nvmwqd83309834wcd4aii6bgf9ka";
++  sha256 = "1h61j1nbiwip71gxmz8my6xwy0j8ahf2p39hmrl1rxpsqvsj6dlz";
+ 
+   meta = with lib; {
+     description = "truetype monospaced typeface designed for X environments";
