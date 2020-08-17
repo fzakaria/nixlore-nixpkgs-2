@@ -1,15 +1,24 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "CrystalGamma" <CrystalGamma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] GHC / Haskell packages, wasm cross compilation support
-Date: Sun, 16 Aug 2020 19:59:19 +0000
-Message-ID: <92168.c674570743@nixpkgs.nixlore.dev>
-In-Reply-To: <92168@nixpkgs.nixlore.dev>
-References: <92168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeModulesClosure: handle builtin modules better
+Date: Mon, 17 Aug 2020 06:15:04 +0000
+Message-ID: <92081.rc471251933@nixpkgs.nixlore.dev>
+In-Reply-To: <92081.rc468267228@nixpkgs.nixlore.dev>
+References: <92081@nixpkgs.nixlore.dev> <92081.rc468267228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92168#issuecomment-674570743
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92081#discussion_r471251933
+X-GitHub-Login: CrystalGamma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry I didn't see the new version earlier!
+> diff --git a/pkgs/build-support/kernel/modules-closure.sh b/pkgs/build-support/kernel/modules-closure.sh
+> @@ -19,36 +19,55 @@ version=$(cd $kernel/lib/modules && ls -d *)
+>  echo "kernel version is $version"
+>  
+>  # Determine the dependencies of each root module.
+> -closure=
+> +mkdir -p $out/lib/modules/"$version"
+> +touch closure
+
+The reason I used a file here was because the `while read` loop seems to run in a subshell, so code afterwards can't use any variables that are set in the loop. I personally don't have experience with arrays in Bourne-based shells (I use fish where I can) but I would assume the same holds for them. Anyway, thanks for merging. :)
