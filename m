@@ -1,12 +1,12 @@
 From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nar-serve: init at 0.3.0
-Date: Mon, 17 Aug 2020 12:53:29 +0000
-Message-ID: <95420.rc471457460@nixpkgs.nixlore.dev>
+Date: Mon, 17 Aug 2020 12:55:22 +0000
+Message-ID: <95420.rc471458589@nixpkgs.nixlore.dev>
 In-Reply-To: <95420.rc471401284@nixpkgs.nixlore.dev>
 References: <95420@nixpkgs.nixlore.dev> <95420.rc471401284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95420#discussion_r471457460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95420#discussion_r471458589
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          - LegacySSHStore (ssh://) for implement remote builds and nix-copy-closure
 > +          - SSHStore (ssh-ng://) for arbitrary Nix operations on a remote machine via the same protocol used by nix-daemon
 
-It's a pure Go implementation at the moment. Having our own implementation will allow to add support for on-disk caching for example (that doesn't necessarily unpack the NAR file).
+This also allowed us to easily add Google Cloud Storage as a supported backend.
