@@ -1,90 +1,110 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] analitza: init at 20.08.0
-Date: Mon, 17 Aug 2020 08:13:52 +0000
-Message-ID: <95661.patch.864bc8edce72@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] cantor: init at 20.08.0
+Date: Mon, 17 Aug 2020 08:13:53 +0000
+Message-ID: <95661.patch.a4e15443d3b8@nixpkgs.nixlore.dev>
 In-Reply-To: <95661@nixpkgs.nixlore.dev>
 References: <95661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95661/commits/864bc8edce72b3576c8d794207005646818e781c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95661/commits/a4e15443d3b85629f10434beb70e10a2e4d42024
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/math/analitza/default.nix         | 51 +++++++++++++++++++
+ .../science/math/cantor/default.nix           | 71 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/libraries/science/math/analitza/default.nix
+ 2 files changed, 73 insertions(+)
+ create mode 100644 pkgs/applications/science/math/cantor/default.nix
 
-diff --git a/pkgs/development/libraries/science/math/analitza/default.nix b/pkgs/development/libraries/science/math/analitza/default.nix
+diff --git a/pkgs/applications/science/math/cantor/default.nix b/pkgs/applications/science/math/cantor/default.nix
 new file mode 100644
-index 000000000000..2b93dbbf0440
+index 000000000000..5cbda45e7b2a
 --- /dev/null
-+++ b/pkgs/development/libraries/science/math/analitza/default.nix
-@@ -0,0 +1,51 @@
-+{ stdenv
++++ b/pkgs/applications/science/math/cantor/default.nix
+@@ -0,0 +1,71 @@
++{ mkDerivation
++, stdenv
 +, fetchurl
-+, mkDerivation
 +# native
 +, cmake
 +, extra-cmake-modules
 +, kdoctools
-+, qttools
 +# not native
-+, eigen
-+, qtbase
++, qtxmlpatterns
++, kconfig
++, kconfigwidgets
++, syntax-highlighting
++, karchive
++, kcrash
++, knewstuff
++, kparts
++, ktexteditor
++, poppler
++, kpty
++, libqalculate
++, luajit
++, analitza
++, libspectre
 +}:
 +
 +mkDerivation rec {
-+  pname = "analitza";
++  pname = "cantor";
 +  version = "20.08.0";
 +
 +  src = fetchurl {
 +    url = "https://download.kde.org/stable/release-service/${version}/src/${pname}-${version}.tar.xz";
-+    sha256 = "18as819f5yi2gk1v42smhvil9vk6m254amqfcvszqmz5676mxg2i";
++    sha256 = "10jhf4k7ly12mcvkrpc3cfv8kfbsvfn0sf22xbq2jfgmhgvsnjqx";
 +  };
 +
 +  nativeBuildInputs = [
 +    cmake
 +    extra-cmake-modules
 +    kdoctools
-+    qttools
 +  ];
++
 +  buildInputs = [
-+    eigen
-+    qtbase
++    qtxmlpatterns
++    poppler
++    libqalculate
++    luajit
++    analitza
++    libspectre
 +  ];
-+  outputs = [ "out" "dev" ];
-+  doCheck = true;
-+  # Disable failing tests - due to Xorg not available
-+  preConfigure = ''
-+    sed -i '/add_subdirectory(tests)/d' analitzaplot/CMakeLists.txt
-+  '';
-+  # Make tests succeed
-+  preCheck = ''
-+    export LD_LIBRARY_PATH="$(pwd)/analitza:$(pwd)/analitzagui:$(pwd)/analitzaplot:$(pwd)/analitzawidgets:$(pwd)/declarative''${LD_LIBRARY_PATH:+:}$LD_LIBRARY_PATH"
-+  '';
++
++  propagatedBuildInputs = [
++    kconfig
++    kconfigwidgets
++    syntax-highlighting
++    karchive
++    kcrash
++    knewstuff
++    kparts
++    ktexteditor
++    kpty
++  ];
++  # All tests fail due to Xorg not available.
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
 +    license = with stdenv.lib.licenses; [ gpl2 lgpl21 fdl12 ];
-+    homepage = "https://github.com/KDE/analitza";
-+    description = "Application for interactive graphing and analysis of scientific data";
++    homepage = "https://github.com/KDE/cantor";
++    description = "Application that lets you use your favorite mathematical applications from within a nice KDE-integrated Worksheet Interface";
 +    maintainers = with maintainers; [ doronbehar ];
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f961adcf2699..74755f8048fe 100644
+index 74755f8048fe..a8a516ae8f15 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -20999,6 +20999,8 @@ in
      keditbookmarks kfind kfloppy kget kgpg khelpcenter kig kleopatra kmail kmix kmplot kolourpaint kompare konsole yakuake
      kpkpass kitinerary kontact korganizer krdc krfb ksystemlog ktouch kwalletmanager marble minuet okular picmi spectacle;
  
-+  analitza = libsForQt5.callPackage ../development/libraries/science/math/analitza {};
++  cantor = libsForQt5.callPackage ../applications/science/math/cantor { };
 +
-   okteta = libsForQt5.callPackage ../applications/editors/okteta { };
+   analitza = libsForQt5.callPackage ../development/libraries/science/math/analitza {};
  
-   k4dirstat = libsForQt5.callPackage ../applications/misc/k4dirstat { };
+   okteta = libsForQt5.callPackage ../applications/editors/okteta { };
