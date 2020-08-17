@@ -1,21 +1,31 @@
-From: "prehonor" <prehonor@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Not_access_local_directory_(such_as_'/home/user/...')_in_the_ru?= =?utf-8?q?nHook_such_as_=E2=80=9CpatchPhase=E2=80=9D=EF=BC=8C=E2=80=9Cins?= =?utf-8?q?tallPhase=E2=80=9D_..._=3F?=
-Date: Mon, 17 Aug 2020 06:56:16 +0000
-Message-ID: <95656@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] buildGo{Module,Package}: remove enableParallelBuilding
+Date: Mon, 17 Aug 2020 06:58:52 +0000
+Message-ID: <95657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95656
-X-GitHub-Login: prehonor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95657
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+###### Motivation for this change
 
-I change the file /home/prehonor/Public/Code/nixpkgs/pkgs/applications/editors/jetbrains/common.nix as below:
-  makeWrapper "${yourProgrameLoc}/bin/${loName}.sh" "$out/bin/${execName}" \
-  ...
-Then ,I got the error
-"Builder called die: Cannot wrap '/ah/prehonor/Programmers/WebStorm/bin/webstorm.sh' because it is not an executable file"
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/95656
+GitHub: https://github.com/NixOS/nixpkgs/pull/95657
+base-commit: d4d9ad66a082f46c6e46010101aad7fcd64e110a
