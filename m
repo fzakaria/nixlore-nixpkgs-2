@@ -1,27 +1,19 @@
-From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.librosa: fix required package pooch
-Date: Mon, 17 Aug 2020 22:49:47 +0000
-Message-ID: <95605.rc471816345@nixpkgs.nixlore.dev>
-In-Reply-To: <95605.rc471607143@nixpkgs.nixlore.dev>
-References: <95605@nixpkgs.nixlore.dev> <95605.rc471607143@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Not_access_local_directory_(such_as_'/home/user/...')_in_th?= =?utf-8?q?e_runHook_such_as_=E2=80=9CpatchPhase=E2=80=9D=EF=BC=8C?= =?utf-8?q?=E2=80=9CinstallPhase=E2=80=9D_..._=3F?=
+Date: Mon, 17 Aug 2020 22:54:16 +0000
+Message-ID: <95656.c675154447@nixpkgs.nixlore.dev>
+In-Reply-To: <95656@nixpkgs.nixlore.dev>
+References: <95656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95605#discussion_r471816345
-X-GitHub-Login: GuillaumeDesforges
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95656#issuecomment-675154447
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pooch/default.nix b/pkgs/development/python-modules/pooch/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +      and not decompress \
-> +      and not decompress_fails \
-> +      and not extractprocessor_fails \
-> +      and not processors \
-> +      and not processors \
-> +      and not processor_multiplefiles \
-> +      and not processor_multiplefiles \
-> +      and not integration"
+You can use a local file as an input to a derivation. It will then be converted into a derivation itself and copied to `/nix/store`.
 
-thanks for the pointers :)
+Just make sure `yourProgrameLoc` points to a valid path and `webstorm.sh` can be executed which `makeWrapper` complains about.
+
+You also might not want to edit nix expressions in nixpkgs: It works just fine, but it's annoying to maintain and update what is effectively your own fork of it then: For every upstream update you have to make sure your change is still good. You could use an [overlay](https://nixos.org/nixpkgs/manual/#chap-overlays) and override the `postInstall` hook to achieve what you want for example.
