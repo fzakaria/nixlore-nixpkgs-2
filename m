@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildRustPackage: add support for parallel build
-Date: Mon, 17 Aug 2020 07:17:40 +0000
-Message-ID: <95622.rc471286528@nixpkgs.nixlore.dev>
+Date: Mon, 17 Aug 2020 07:18:50 +0000
+Message-ID: <95622.rc471287118@nixpkgs.nixlore.dev>
 In-Reply-To: <95622.rc471256111@nixpkgs.nixlore.dev>
 References: <95622@nixpkgs.nixlore.dev> <95622.rc471256111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95622#discussion_r471286528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95622#discussion_r471287118
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -      cargo build \
 > +      cargo build -j $NIX_BUILD_CORES \
 
-~It is true already as far as I know.~ it is not.
+Let's leave it out.
