@@ -1,34 +1,38 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] sogo: 4.3.2 -> 5.0.0
-Date: Mon, 17 Aug 2020 11:06:58 +0000
-Message-ID: <95678@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] sope: 4.3.2 -> 5.0.0
+Date: Mon, 17 Aug 2020 11:06:59 +0000
+Message-ID: <95678.patch.5d9c31cea7a1@nixpkgs.nixlore.dev>
+In-Reply-To: <95678@nixpkgs.nixlore.dev>
+References: <95678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95678/commits/5d9c31cea7a102c1338d2ad776c42a8701e24471
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New upstream release.
-
-cc @herrwiese @dasJ
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95678
-base-commit: 240db8476ad536da42190db1a6dc4e95065e4d48
+ pkgs/development/libraries/sope/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/sope/default.nix b/pkgs/development/libraries/sope/default.nix
+index 9d0b3bf76b36..2c73ff24df2a 100644
+--- a/pkgs/development/libraries/sope/default.nix
++++ b/pkgs/development/libraries/sope/default.nix
+@@ -1,13 +1,13 @@
+ { gnustep, lib, fetchFromGitHub , libxml2, openssl_1_1
+ , openldap, mysql, libmysqlclient, postgresql }: with lib; gnustep.stdenv.mkDerivation rec {
+   pname = "sope";
+-  version = "4.3.2";
++  version = "5.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "inverse-inc";
+     repo = pname;
+     rev = "SOPE-${version}";
+-    sha256 = "0ny1ihx38gd25w8f3dfybyswvyjfljvb2fhfmkajgg6hhjrkfar2";
++    sha256 = "sha256-7NM9wcyHDSVmjjqu489Ff3iJgl9VM+UBF3XYWoiHHTg=";
+   };
+ 
+   nativeBuildInputs = [ gnustep.make ];
