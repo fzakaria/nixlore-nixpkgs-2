@@ -1,27 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aisleriot: 3.22.9 -> 3.22.11
-Date: Mon, 17 Aug 2020 12:48:03 +0000
-Message-ID: <95671.rc471454424@nixpkgs.nixlore.dev>
-In-Reply-To: <95671.patch.6e34cdadd3d8@nixpkgs.nixlore.dev>
-References: <95671@nixpkgs.nixlore.dev> <95671.patch.6e34cdadd3d8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python27Packages.blis: 0.4.1 -> 0.7.1
+Date: Mon, 17 Aug 2020 12:52:28 +0000
+Message-ID: <95652.c674862907@nixpkgs.nixlore.dev>
+In-Reply-To: <95652@nixpkgs.nixlore.dev>
+References: <95652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95671#discussion_r471454424
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95652#issuecomment-674862907
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/games/aisleriot/default.nix b/pkgs/desktops/gnome-3/games/aisleriot/default.nix
-> @@ -26,6 +34,17 @@ stdenv.mkDerivation rec {
-> [...]
-> +    patchShebangs data/meson_desktopfile.py
-> +    patchShebangs data/icons/meson_updateiconcache.py
-> +    patchShebangs src/lib/meson_compileschemas.py
-> +  '';
-> +
-> +  mesonFlags = [
-> +    "-Dtheme_kde=false"
-> +  ];
+Added to commits to make thinc/spacy build again.
 
-These should probably be above `passthru`, see https://discourse.nixos.org/t/document-attribute-ordering-in-package-expressions/4887.
+@ofborg build python37Packages.spacy python38Packages.spacy
