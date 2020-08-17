@@ -1,27 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "wchresta" <wchresta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.librosa: fix required package pooch
-Date: Mon, 17 Aug 2020 22:44:33 +0000
-Message-ID: <95605.rc471814660@nixpkgs.nixlore.dev>
-In-Reply-To: <95605.rc471607143@nixpkgs.nixlore.dev>
-References: <95605@nixpkgs.nixlore.dev> <95605.rc471607143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] idris2: Enable --install, bugfixes
+Date: Mon, 17 Aug 2020 22:47:36 +0000
+Message-ID: <95643.c675152377@nixpkgs.nixlore.dev>
+In-Reply-To: <95643@nixpkgs.nixlore.dev>
+References: <95643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95605#discussion_r471814660
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95643#issuecomment-675152377
+X-GitHub-Login: wchresta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pooch/default.nix b/pkgs/development/python-modules/pooch/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +      and not decompress \
-> +      and not decompress_fails \
-> +      and not extractprocessor_fails \
-> +      and not processors \
-> +      and not processors \
-> +      and not processor_multiplefiles \
-> +      and not processor_multiplefiles \
-> +      and not integration"
-
-If you prefer watching videos, I made one on packaging python packages https://www.youtube.com/watch?v=jXd-hkP4xnU
+ARGH
