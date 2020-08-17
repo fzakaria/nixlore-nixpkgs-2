@@ -1,24 +1,33 @@
-From: "koslambrou" <koslambrou@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging request: pythonPackages.argparse
-Date: Mon, 17 Aug 2020 18:44:10 +0000
-Message-ID: <95705@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openambit: init at 0.5
+Date: Mon, 17 Aug 2020 18:44:49 +0000
+Message-ID: <95706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95705
-X-GitHub-Login: koslambrou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95706
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-The argparse module in Python makes it easy to write user friendly command line interfaces.
+##### Motivation for this change
 
-**Metadata**
+To package openambit.
 
-* homepage URL: https://pypi.org/project/argparse/
-* source URL: https://pypi.org/project/argparse/
-* license: Python Software Foundation License 
-* platforms: linux
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/95705
+GitHub: https://github.com/NixOS/nixpkgs/pull/95706
+base-commit: a1b634bd7e1d3ab8106e9d569808855eff302130
