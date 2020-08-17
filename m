@@ -1,17 +1,17 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtdeclarative: Patch for scrollbar regression
-Date: Mon, 17 Aug 2020 16:52:30 +0000
-Message-ID: <95091.c674992993@nixpkgs.nixlore.dev>
-In-Reply-To: <95091@nixpkgs.nixlore.dev>
-References: <95091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] maintainers: prefix number with underscore
+Date: Mon, 17 Aug 2020 17:50:40 +0000
+Message-ID: <95553.r468692505@nixpkgs.nixlore.dev>
+In-Reply-To: <95553@nixpkgs.nixlore.dev>
+References: <95553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95091#issuecomment-674992993
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95553#pullrequestreview-468692505
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Note the list appears to be private.
+Changes requested.
 
-Ah, actually the list was deleted (merged with another list).
+Please use the common pattern ```with maintainers; [ _0x4A6F ];```.
