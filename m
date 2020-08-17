@@ -1,61 +1,41 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] element-desktop: 1.7.3 -> 1.7.4
-Date: Mon, 17 Aug 2020 18:57:47 +0000
-Message-ID: <95708.patch.2cb4d19268cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.canonicaljson: 1.1.4 -> 1.3.0
+Date: Mon, 17 Aug 2020 18:57:48 +0000
+Message-ID: <95708.patch.2d72eaf616c6@nixpkgs.nixlore.dev>
 In-Reply-To: <95708@nixpkgs.nixlore.dev>
 References: <95708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95708/commits/2cb4d19268cfeeb7bc52df1fc3a4f9a1d1a0122f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95708/commits/2d72eaf616c601dc842ecf9ebb45a0682608a37a
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/vector-im/element-desktop/releases/tag/v1.7.4
 ---
- .../instant-messengers/element/element-desktop-package.json   | 4 ++--
- .../networking/instant-messengers/element/element-desktop.nix | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/canonicaljson/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json b/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
-index 148e06fa88e5..306457937287 100644
---- a/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
-+++ b/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
-@@ -2,7 +2,7 @@
-   "name": "element-desktop",
-   "productName": "Element",
-   "main": "src/electron-main.js",
--  "version": "1.7.3",
-+  "version": "1.7.4",
-   "description": "A feature-rich client for Matrix.org",
-   "author": "Element",
-   "repository": {
-@@ -61,7 +61,7 @@
-   },
-   "build": {
-     "appId": "im.riot.app",
--    "electronVersion": "9.0.5",
-+    "electronVersion": "9.1.2",
-     "files": [
-       "package.json",
-       {
-diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
-index 7c42f9c1e0c4..09fd89b0da7f 100644
---- a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
-+++ b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
-@@ -8,12 +8,12 @@
+diff --git a/pkgs/development/python-modules/canonicaljson/default.nix b/pkgs/development/python-modules/canonicaljson/default.nix
+index 24cccc3aa770..34d75d77a9c4 100644
+--- a/pkgs/development/python-modules/canonicaljson/default.nix
++++ b/pkgs/development/python-modules/canonicaljson/default.nix
+@@ -1,14 +1,15 @@
+ { stdenv, buildPythonPackage, fetchPypi
+-, frozendict, simplejson, six
++, frozendict, simplejson, six, isPy27
+ }:
  
- let
-   executableName = "element-desktop";
--  version = "1.7.3";
-+  version = "1.7.4";
-   src = fetchFromGitHub {
-     owner = "vector-im";
-     repo = "riot-desktop";
-     rev = "v${version}";
--    sha256 = "1qr00g2a8dibnkxn4pv9qkv09wwalfbgi2jq4wkq66anbgj9f39g";
-+    sha256 = "16ilkf5b8mz74x1r9fym5xjb4plxzhg3g5njj1sl4qvsbrkk6r9a";
+ buildPythonPackage rec {
+   pname = "canonicaljson";
+-  version = "1.1.4";
++  version = "1.3.0";
++  disabled = isPy27;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "45bce530ff5fd0ca93703f71bfb66de740a894a3b5dd6122398c6d8f18539725";
++    sha256 = "0v2b72n28fi763xxv9vrf4qc61anl2ys9njy7hlm719fdaq3sxml";
    };
-   electron = electron_9;
  
+   propagatedBuildInputs = [
