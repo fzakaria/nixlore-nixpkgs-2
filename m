@@ -1,15 +1,27 @@
-From: "syberant" <syberant@users.noreply.github.com>
+From: "LouisDK1" <LouisDK1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitoxide: init at 0.3.0
-Date: Mon, 17 Aug 2020 08:45:45 +0000
-Message-ID: <95418.c674748225@nixpkgs.nixlore.dev>
-In-Reply-To: <95418@nixpkgs.nixlore.dev>
-References: <95418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appmenu-gtk-module: init at 0.7.6
+Date: Mon, 17 Aug 2020 09:15:22 +0000
+Message-ID: <95412.rc471348016@nixpkgs.nixlore.dev>
+In-Reply-To: <95412.rc471141874@nixpkgs.nixlore.dev>
+References: <95412@nixpkgs.nixlore.dev> <95412.rc471141874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95418#issuecomment-674748225
-X-GitHub-Login: syberant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95412#discussion_r471348016
+X-GitHub-Login: LouisDK1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No problem @turion, I saw it on reddit and thought it an interesting project. Your issue was the final push.
+> diff --git a/pkgs/applications/misc/appmenu-gtk-module/default.nix b/pkgs/applications/misc/appmenu-gtk-module/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +      url = "https://raw.githubusercontent.com/archlinux/svntogit-community/packages/appmenu-gtk-module/trunk/80-appmenu-gtk-module";
+> +      sha256 = "1g4zjqnr89achb8k97j26f0dl8wy7afm4dbdmmq60mdqlx76q02c";
+> +};
+> +in
+> +stdenv.mkDerivation {
+> +  pname = "appmenu-gtk-module";
+> +  version = "0.7.3.2";
+> +  src = fetchFromGitHub {
+
+I've change it to fetch from git.
