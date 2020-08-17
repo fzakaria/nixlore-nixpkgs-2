@@ -1,27 +1,32 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oci-seccomp-bpf-hook: new at 1.2.0
-Date: Mon, 17 Aug 2020 10:25:12 +0000
-Message-ID: <95662.rc471385276@nixpkgs.nixlore.dev>
-In-Reply-To: <95662.rc471379742@nixpkgs.nixlore.dev>
-References: <95662@nixpkgs.nixlore.dev> <95662.rc471379742@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aisleriot: 3.22.9 -> 3.22.11
+Date: Mon, 17 Aug 2020 10:36:31 +0000
+Message-ID: <95671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95662#discussion_r471385276
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95671
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/oci-seccomp-bpf-hook/default.nix b/pkgs/applications/virtualization/oci-seccomp-bpf-hook/default.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = "https://github.com/containers/oci-seccomp-bpf-hook";
-> +    description = ''
-> +      OCI hook to trace syscalls and generate a seccomp profile
-> +    '';
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [ ] ++ teams.podman.members;
+###### Motivation for this change
+Version bump. Adjusted dependencies to please meson.
 
-Not? I mean I can remove the team if you prefer it, but the hook would be used mostly from Podman and CRI-O from my point of view. :) My idea was to add the hook to the Podman and CRI-O wrappers later on…
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95671
+base-commit: 496818f702f01dd8a896d702f2d75029d9af924b
