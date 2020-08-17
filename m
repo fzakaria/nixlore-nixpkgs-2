@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "wesleybowman" <wesleybowman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] palemoon: 28.10.0 -> 28.12.0
-Date: Mon, 17 Aug 2020 09:01:58 +0000
-Message-ID: <93407.merged.1597654918@nixpkgs.nixlore.dev>
-In-Reply-To: <93407@nixpkgs.nixlore.dev>
-References: <93407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update google-api-core
+Date: Mon, 17 Aug 2020 09:09:09 +0000
+Message-ID: <93231.c674760102@nixpkgs.nixlore.dev>
+In-Reply-To: <93231@nixpkgs.nixlore.dev>
+References: <93231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93407
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93231#issuecomment-674760102
+X-GitHub-Login: wesleybowman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1219001ff7e96a93dd719581fe97e890c62065cf.
+@jonringer Done!
