@@ -1,15 +1,27 @@
-From: "neonfuz" <neonfuz@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmenu: init at 4.3.1
-Date: Sun, 16 Aug 2020 18:33:14 +0000
-Message-ID: <94095.c674561161@nixpkgs.nixlore.dev>
-In-Reply-To: <94095@nixpkgs.nixlore.dev>
-References: <94095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Introduce BuildFHSUserEnv with Bubblewrap as an alternative to chrootenv
+Date: Mon, 17 Aug 2020 06:30:14 +0000
+Message-ID: <94442.rc471256793@nixpkgs.nixlore.dev>
+In-Reply-To: <94442.patch.dca51dc3fd6c@nixpkgs.nixlore.dev>
+References: <94442@nixpkgs.nixlore.dev> <94442.patch.dca51dc3fd6c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94095#issuecomment-674561161
-X-GitHub-Login: neonfuz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94442#discussion_r471256793
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed the 3 requested changes.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -153,7 +153,10 @@ in
+>  
+>    buildEnv = callPackage ../build-support/buildenv { }; # not actually a package
+>  
+> -  buildFHSUserEnv = callPackage ../build-support/build-fhs-userenv { };
+> +  # TODO: eventually migrate everything to buildFHSUserEnvBubblewrap
+> +  buildFHSUserEnv = buildFHSUserEnvChrootenv;
+> +  buildFHSUserEnvChrootenv = callPackage ../build-support/build-fhs-userenv { };
+
+```suggestion
+  buildFHSUserEnvChroot = callPackage ../build-support/build-fhs-userenv/chroot.nix { };
+```
