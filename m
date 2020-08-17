@@ -1,19 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.python-redis-lock: 3.5.0 -> 3.6.0
-Date: Mon, 17 Aug 2020 20:54:33 +0000
-Message-ID: <95696.r468825755@nixpkgs.nixlore.dev>
-In-Reply-To: <95696@nixpkgs.nixlore.dev>
-References: <95696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.toPythonModule: also support `overridePythonAttrs`.
+Date: Mon, 17 Aug 2020 20:55:14 +0000
+Message-ID: <95687.rc471769946@nixpkgs.nixlore.dev>
+In-Reply-To: <95687.patch.55dbdefef174@nixpkgs.nixlore.dev>
+References: <95687@nixpkgs.nixlore.dev> <95687.patch.55dbdefef174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95696#pullrequestreview-468825755
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95687#discussion_r471769946
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -81,7 +81,9 @@ let
+>          pythonPath = [ ]; # Deprecated, for compatibility.
+>          requiredPythonModules = requiredPythonModules drv.propagatedBuildInputs;
+>        };
+> -    });
+> +    }) // {
+> +      overridePythonAttrs = drv.overrideAttrs;
+> +    };
 
-updated as part of #95609
-
-leaving open to prevent additional PRs
+Problems:
+- This is not composable: You can't `overridePythonAttrs` twice
+- `overrideAttrs` doesn't support non-functions, so `.overridePythonAttrs {}` fails, leading to inconsistent behavior with the `overridePythonAttrs` that `makeOverridablePythonPackage` defines.
