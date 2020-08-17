@@ -1,29 +1,25 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openambit: init at 0.5
-Date: Mon, 17 Aug 2020 20:04:54 +0000
-Message-ID: <95706.rc471745285@nixpkgs.nixlore.dev>
-In-Reply-To: <95706.patch.fa2c4ffc2689@nixpkgs.nixlore.dev>
-References: <95706@nixpkgs.nixlore.dev> <95706.patch.fa2c4ffc2689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python3Packages.qiskit: 0.19.6 -> 0.20.0 & update components
+Date: Mon, 17 Aug 2020 20:05:14 +0000
+Message-ID: <95713.rc471745470@nixpkgs.nixlore.dev>
+In-Reply-To: <95713.patch.10c4fd26d87f@nixpkgs.nixlore.dev>
+References: <95713@nixpkgs.nixlore.dev> <95713.patch.10c4fd26d87f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95706#discussion_r471745285
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95713#discussion_r471745470
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/openambit/default.nix b/pkgs/applications/misc/openambit/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  postInstall = ''
-> +    install -m755 -D $src/tools/openambit2gpx.py $out/bin/openambit2gpx
-> +
-> +    mv -v $out/lib/udev/rules.d/libambit.rules \
-> +          $out/lib/udev/rules.d/20-libambit.rules
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
+> diff --git a/pkgs/development/libraries/muparserx/default.nix b/pkgs/development/libraries/muparserx/default.nix
+> @@ -0,0 +1,31 @@
+> +{ stdenv
+> +, fetchFromGitHub
+> +, cmake
+> +  # Check Inputs
+> +, python
 
+unused
 ```suggestion
-  meta = with lib; {
 ```
