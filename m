@@ -1,17 +1,17 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjdk11: 11.0.8+10 -> 11.0.8-ga
-Date: Mon, 17 Aug 2020 16:44:13 +0000
-Message-ID: <95123.r468627420@nixpkgs.nixlore.dev>
-In-Reply-To: <95123@nixpkgs.nixlore.dev>
-References: <95123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtdeclarative: Patch for scrollbar regression
+Date: Mon, 17 Aug 2020 16:52:30 +0000
+Message-ID: <95091.c674992993@nixpkgs.nixlore.dev>
+In-Reply-To: <95091@nixpkgs.nixlore.dev>
+References: <95091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95123#pullrequestreview-468627420
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95091#issuecomment-674992993
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Note the list appears to be private.
 
-Reviewed-by: bachp <bachp@users.noreply.github.com>
+Ah, actually the list was deleted (merged with another list).
