@@ -1,24 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update google-api-core
-Date: Mon, 17 Aug 2020 16:41:51 +0000
-Message-ID: <93231.c674987726@nixpkgs.nixlore.dev>
-In-Reply-To: <93231@nixpkgs.nixlore.dev>
-References: <93231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add buildFontPackage with test
+Date: Mon, 17 Aug 2020 21:36:00 +0000
+Message-ID: <93533.c675127823@nixpkgs.nixlore.dev>
+In-Reply-To: <93533@nixpkgs.nixlore.dev>
+References: <93533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93231#issuecomment-674987726
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93533#issuecomment-675127823
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-unfortunately, we already have more up-to-date versions in staging:
-```
-/nix/store/43i4y6jnqg2rkilic1wmbc9cm6sn95jy-python3.8-google-api-core-1.22.1
-[09:40:41] jon@jon-desktop /home/jon/projects/nixpkgs (python-unstable)
-$ nix-build -A python3Packages.google_auth
-/nix/store/q2s0kw1h5d45n1myyfwnvkr3h5i6m2vs-python3.8-google-auth-1.20.1
-[09:40:51] jon@jon-desktop /home/jon/projects/nixpkgs (python-unstable)
-$
-```
-this will make their way to master in ~2 weeks
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/how-many-people-are-paid-to-work-on-nix-nixpkgs/8307/51
