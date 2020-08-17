@@ -1,29 +1,29 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] python2Packages.sphinxcontrib-htmlhelp: disable python2
-Date: Mon, 17 Aug 2020 03:52:55 +0000
-Message-ID: <95643.patch.3015553eda00@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] python2Packages.sphinxcontrib-serializinghtml: disable python2
+Date: Mon, 17 Aug 2020 03:52:56 +0000
+Message-ID: <95643.patch.eae65b7e5c11@nixpkgs.nixlore.dev>
 In-Reply-To: <95643@nixpkgs.nixlore.dev>
 References: <95643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95643/commits/3015553eda004cff3f06971d0a2f445c7d790c8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95643/commits/eae65b7e5c11c761e75f5fe13e78dd46468134ec
 X-GitHub-Login: wchresta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ```
-  Processing ./sphinxcontrib_htmlhelp-1.0.3-py2.py3-none-any.whl
-  ERROR: Package 'sphinxcontrib-htmlhelp' requires a different Python: 2.7.18 not in '>=3.5
+  Processing ./sphinxcontrib_serializinghtml-1.1.4-py2.py3-none-any.whl
+  ERROR: Package 'sphinxcontrib-serializinghtml' requires a different Python: 2.7.18 not in '>=3.5'
 ```
 ---
- .../python-modules/sphinxcontrib-htmlhelp/default.nix           | 2 ++
+ .../python-modules/sphinxcontrib-serializinghtml/default.nix    | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/sphinxcontrib-htmlhelp/default.nix b/pkgs/development/python-modules/sphinxcontrib-htmlhelp/default.nix
-index 859181d675fc..8eec8ab3267a 100644
---- a/pkgs/development/python-modules/sphinxcontrib-htmlhelp/default.nix
-+++ b/pkgs/development/python-modules/sphinxcontrib-htmlhelp/default.nix
+diff --git a/pkgs/development/python-modules/sphinxcontrib-serializinghtml/default.nix b/pkgs/development/python-modules/sphinxcontrib-serializinghtml/default.nix
+index 5a5c0e3df6fd..05f2749c49d6 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-serializinghtml/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-serializinghtml/default.nix
 @@ -1,11 +1,13 @@
  { stdenv
  , buildPythonPackage
@@ -32,8 +32,8 @@ index 859181d675fc..8eec8ab3267a 100644
  }:
  
  buildPythonPackage rec {
-   pname = "sphinxcontrib-htmlhelp";
-   version = "1.0.3";
+   pname = "sphinxcontrib-serializinghtml";
+   version = "1.1.4";
 +  disabled = isPy27;
  
    src = fetchPypi {
