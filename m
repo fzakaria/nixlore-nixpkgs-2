@@ -1,29 +1,29 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] python3Packages.qiskit: 0.19.6 -> 0.20.0 & update components
-Date: Mon, 17 Aug 2020 20:07:10 +0000
-Message-ID: <95713.rc471746427@nixpkgs.nixlore.dev>
-In-Reply-To: <95713.patch.c0f2898bb3ad@nixpkgs.nixlore.dev>
-References: <95713@nixpkgs.nixlore.dev> <95713.patch.c0f2898bb3ad@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc/python: add pytestCheckHook section
+Date: Mon, 17 Aug 2020 20:07:17 +0000
+Message-ID: <95700.rc471746500@nixpkgs.nixlore.dev>
+In-Reply-To: <95700.patch.233dc9c7d189@nixpkgs.nixlore.dev>
+References: <95700@nixpkgs.nixlore.dev> <95700.patch.233dc9c7d189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95713#discussion_r471746427
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95700#discussion_r471746500
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/retworkx/default.nix b/pkgs/development/python-modules/retworkx/default.nix
-> @@ -1,62 +1,65 @@
+> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+> @@ -538,6 +538,95 @@ buildPythonPackage rec {
 > [...]
-> 
-> -  src = fetchPypi {
-> -    inherit pname version format;
-> -    inherit (wheel-args) python sha256;
-> -    abi = if pythonOlder "3.8" then "${wheel-args.python}m" else wheel-args.python;
-> -    platform = "manylinux2010_x86_64"; # i686, aarch64, and ppc64 also available, restricting to x86 for simplicity
-> -  };
-> +  propagatedBuildInputs = [ python3 ];
+> +#### Testing Python Packages
+> +
+> +It is highly encouraged to have testing as part of the package build. This
+> +helps to avoid situations where the package was able to build and install,
+> +but is not usable at runtime. Currently, all packages will use the `test`
+> +command provided by the setup.py. However, this is currently deprecated
+> +https://github.com/pypa/setuptools/pull/1878 and your package should provide
+> +it's own checkPhase.
 
 ```suggestion
-  propagatedBuildInputs = [ python ];
+its own checkPhase.
 ```
