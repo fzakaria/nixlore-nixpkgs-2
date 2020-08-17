@@ -1,15 +1,27 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navidrome: 0.27.0 -> 0.29.0
-Date: Mon, 17 Aug 2020 13:11:56 +0000
-Message-ID: <95150.merged.1597669916@nixpkgs.nixlore.dev>
-In-Reply-To: <95150@nixpkgs.nixlore.dev>
-References: <95150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] screenkey: 0.9 -> 1.2
+Date: Mon, 17 Aug 2020 13:21:35 +0000
+Message-ID: <95437.rc471473911@nixpkgs.nixlore.dev>
+In-Reply-To: <95437.rc471442489@nixpkgs.nixlore.dev>
+References: <95437@nixpkgs.nixlore.dev> <95437.rc471442489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95150
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95437#discussion_r471473911
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 962e4953218d670d5851cfddfd1a5a02f0d926aa.
+> diff --git a/pkgs/applications/video/screenkey/default.nix b/pkgs/applications/video/screenkey/default.nix
+> @@ -1,53 +1,65 @@
+> [...]
+>      intltool
+> -
+> +    # We are not sure why is this needed, but without it we get "file: command
+> +    # not found" errors during build.
+> +    file
+> +    # This is here and not in buildInputs to avoid scrictDeps issue:
+> +    # https://github.com/NixOS/nixpkgs/issues/56943
+> +    gobject-introspection
+
+I meant that it should remain in `nativeBuildInputs` (since that is the correct place) and `strictDeps` should be disabled (to bypass the bug).
