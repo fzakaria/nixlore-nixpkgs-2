@@ -1,35 +1,33 @@
-From: "Andika Demas Riyandi" <andika.riyan@gmail.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixpkgs-fmt: 0.9.0 -> 1.0.0
-Date: Mon, 17 Aug 2020 08:09:23 +0000
-Message-ID: <95659.patch.f85c04ab5587@nixpkgs.nixlore.dev>
-In-Reply-To: <95659@nixpkgs.nixlore.dev>
-References: <95659@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.finalfusion: init at 0.7.1
+Date: Mon, 17 Aug 2020 08:10:41 +0000
+Message-ID: <95660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95659/commits/f85c04ab55879f7bd89546edc6f49a9fe3074452
-X-GitHub-Login: rizary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95660
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/nix/nixpkgs-fmt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/nix/nixpkgs-fmt/default.nix b/pkgs/tools/nix/nixpkgs-fmt/default.nix
-index 44e418577598..40e74fba8a86 100644
---- a/pkgs/tools/nix/nixpkgs-fmt/default.nix
-+++ b/pkgs/tools/nix/nixpkgs-fmt/default.nix
-@@ -7,10 +7,10 @@ rustPlatform.buildRustPackage rec {
-     owner = "nix-community";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-rO30/B+mH/ZOEH8IF2fF4uHK7XQqyR4zIDueHnmNMHA=";
-+    sha256 = "0w1himwix7iv40rixj9afknwmqg2qmkif23z217gc7x63zyg9vdc";
-   };
- 
--  cargoSha256 = "sha256-fP/8yDg+W7hiWGucbRr338y9PEDTb2bdq71JKE6M8OM=";
-+  cargoSha256 = "1qzhii72hjdxmgfncvyk80ybvk6zywd6v73bb1ibhnry734grzvw";
- 
-   meta = with lib; {
-     description = "Nix code formatter for nixpkgs";
+This is a package for working with many different word embedding formats (word2vec, finalfusion, fastText, etc.). It can read/write these formats, expose embeddings as numpy matrices, and do queries (e.g. similarity).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95660
+base-commit: cb02aa394f471e67ba0505910c1b91148c1ee319
