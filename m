@@ -1,38 +1,84 @@
-From: "Benjamin Esham" <benjamin@esham.io>
+From: "paumr" <paum@bdisk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] swiftformat: 0.44.2 -> 0.44.9
-Date: Mon, 17 Aug 2020 03:53:23 +0000
-Message-ID: <95643.patch.05823ef46dda@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] nixos/emacs: formatted with nixpkgs-fmt
+Date: Mon, 17 Aug 2020 03:53:24 +0000
+Message-ID: <95643.patch.51406b3d44d8@nixpkgs.nixlore.dev>
 In-Reply-To: <95643@nixpkgs.nixlore.dev>
 References: <95643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95643/commits/05823ef46dda9ecee0a1d95c19cc21f1edf7a8b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95643/commits/51406b3d44d8c37b7f7eb10de86e19f2e4d49c07
 X-GitHub-Login: wchresta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/swiftformat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/editors/emacs.nix | 47 ++++++++++++------------
+ 1 file changed, 24 insertions(+), 23 deletions(-)
 
-diff --git a/pkgs/development/tools/swiftformat/default.nix b/pkgs/development/tools/swiftformat/default.nix
-index ac4502b05ab7..c47955695f5c 100644
---- a/pkgs/development/tools/swiftformat/default.nix
-+++ b/pkgs/development/tools/swiftformat/default.nix
-@@ -7,13 +7,13 @@
+diff --git a/nixos/modules/services/editors/emacs.nix b/nixos/modules/services/editors/emacs.nix
+index d791b387665f..00d9eaad9eb9 100644
+--- a/nixos/modules/services/editors/emacs.nix
++++ b/nixos/modules/services/editors/emacs.nix
+@@ -15,26 +15,27 @@ let
+     fi
+   '';
  
- stdenv.mkDerivation rec {
-   pname = "swiftformat";
--  version = "0.44.2";
-+  version = "0.44.9";
+-desktopApplicationFile = pkgs.writeTextFile {
+-  name = "emacsclient.desktop";
+-  destination = "/share/applications/emacsclient.desktop";
+-  text = ''
+-[Desktop Entry]
+-Name=Emacsclient
+-GenericName=Text Editor
+-Comment=Edit text
+-MimeType=text/english;text/plain;text/x-makefile;text/x-c++hdr;text/x-c++src;text/x-chdr;text/x-csrc;text/x-java;text/x-moc;text/x-pascal;text/x-tcl;text/x-tex;application/x-shellscript;text/x-c;text/x-c++;
+-Exec=emacseditor %F
+-Icon=emacs
+-Type=Application
+-Terminal=false
+-Categories=Development;TextEditor;
+-StartupWMClass=Emacs
+-Keywords=Text;Editor;
+-'';
+-};
+-
+-in {
++  desktopApplicationFile = pkgs.writeTextFile {
++    name = "emacsclient.desktop";
++    destination = "/share/applications/emacsclient.desktop";
++    text = ''
++      [Desktop Entry]
++      Name=Emacsclient
++      GenericName=Text Editor
++      Comment=Edit text
++      MimeType=text/english;text/plain;text/x-makefile;text/x-c++hdr;text/x-c++src;text/x-chdr;text/x-csrc;text/x-java;text/x-moc;text/x-pascal;text/x-tcl;text/x-tex;application/x-shellscript;text/x-c;text/x-c++;
++      Exec=emacseditor %F
++      Icon=emacs
++      Type=Application
++      Terminal=false
++      Categories=Development;TextEditor;
++      StartupWMClass=Emacs
++      Keywords=Text;Editor;
++    '';
++  };
++
++in
++{
  
-   src = fetchFromGitHub {
-     owner = "nicklockwood";
-     repo = "SwiftFormat";
-     rev = "${version}";
--    sha256 = "17g4w8kmkrhcp7lrfi525ck9jhcm96d0nn93yadacdjcdnchmih1";
-+    sha256 = "0zajvbaf3r02k53lv5zdxf13apc6chnjmj69zkyac48lpnpbcxq6";
-   };
+   options.services.emacs = {
+     enable = mkOption {
+@@ -86,10 +87,10 @@ in {
+       description = "Emacs: the extensible, self-documenting text editor";
  
-   preConfigure = "LD=$CC";
+       serviceConfig = {
+-        Type      = "forking";
++        Type = "forking";
+         ExecStart = "${pkgs.bash}/bin/bash -c 'source ${config.system.build.setEnvironment}; exec ${cfg.package}/bin/emacs --daemon'";
+-        ExecStop  = "${cfg.package}/bin/emacsclient --eval (kill-emacs)";
+-        Restart   = "always";
++        ExecStop = "${cfg.package}/bin/emacsclient --eval (kill-emacs)";
++        Restart = "always";
+       };
+     } // optionalAttrs cfg.enable { wantedBy = [ "default.target" ]; };
+ 
