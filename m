@@ -1,39 +1,49 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "Justin Humm" <justin.humm@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] roccat-tools: apply workaround for missing hb.h
-Date: Mon, 17 Aug 2020 03:53:53 +0000
-Message-ID: <95643.patch.f74177b5b4db@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] stabber: 2016-11-09 -> 2020-06-08
+Date: Mon, 17 Aug 2020 03:53:54 +0000
+Message-ID: <95643.patch.943f1888defb@nixpkgs.nixlore.dev>
 In-Reply-To: <95643@nixpkgs.nixlore.dev>
 References: <95643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95643/commits/f74177b5b4dbbfa851f8abaedfd1983404505d3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95643/commits/943f1888defba3b36cebabb3d2ec022094a2c24c
 X-GitHub-Login: wchresta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same issue as https://github.com/NixOS/nixpkgs/pull/75789
+Also updated meta.homepage
 ---
- pkgs/os-specific/linux/roccat-tools/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/misc/stabber/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/roccat-tools/default.nix b/pkgs/os-specific/linux/roccat-tools/default.nix
-index 5c4848980a94..f8a1b836a6c6 100644
---- a/pkgs/os-specific/linux/roccat-tools/default.nix
-+++ b/pkgs/os-specific/linux/roccat-tools/default.nix
-@@ -1,5 +1,6 @@
- { stdenv, fetchurl, cmake, pkgconfig, gettext
- , dbus, dbus-glib, libgaminggear, libgudev, lua
-+, harfbuzz
- }:
+diff --git a/pkgs/misc/stabber/default.nix b/pkgs/misc/stabber/default.nix
+index 17ef047ede73..2c63bf40d36b 100644
+--- a/pkgs/misc/stabber/default.nix
++++ b/pkgs/misc/stabber/default.nix
+@@ -6,13 +6,13 @@ with stdenv.lib;
  
- stdenv.mkDerivation rec {
-@@ -32,6 +33,8 @@ stdenv.mkDerivation rec {
-     "-DLIBDIR=lib"
-   ];
+ stdenv.mkDerivation {
+   pname = "stabber-unstable";
+-  version = "2016-11-09";
++  version = "2020-06-08";
  
-+  NIX_CFLAGS_COMPILE = [ "-I${harfbuzz.dev}/include/harfbuzz" ];
-+
+   src = fetchFromGitHub {
+     owner = "boothj5";
+     repo = "stabber";
+-    rev = "ed75087e4483233eb2cc5472dbd85ddfb7a1d4d4";
+-    sha256 = "1l6cibggi9rx6d26j1g92r1m8zm1g899f6z7n4pfqp84mrfqgz0p";
++    rev = "3e5c2200715666aad403d0076e8ab584b329965e";
++    sha256 = "0042nbgagl4gcxa5fj7bikjdi1gbk0jwyqnzc5lswpb0l5y0i1ql";
+   };
+ 
+   preAutoreconf = ''
+@@ -23,7 +23,7 @@ stdenv.mkDerivation {
+ 
    meta = {
-     description = "Tools to configure ROCCAT devices";
-     homepage = "http://roccat.sourceforge.net/";
+     description = "Stubbed XMPP Server";
+-    homepage = "https://github.com/boothj5/stabber";
++    homepage = "https://github.com/profanity-im/stabber";
+     license = licenses.gpl3;
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ hschaeidt ];
