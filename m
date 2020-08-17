@@ -1,21 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rargs: init at 0.3.0
-Date: Mon, 17 Aug 2020 19:13:58 +0000
-Message-ID: <95509.r468764586@nixpkgs.nixlore.dev>
-In-Reply-To: <95509@nixpkgs.nixlore.dev>
-References: <95509@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.hocker marked as broken
+Date: Mon, 17 Aug 2020 19:35:08 +0000
+Message-ID: <95517.c675071528@nixpkgs.nixlore.dev>
+In-Reply-To: <95517@nixpkgs.nixlore.dev>
+References: <95517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95509#pullrequestreview-468764586
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95517#issuecomment-675071528
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-otherwise LGTM
+hocker has been uploaded to hackage: https://github.com/awakesecurity/hocker/issues/52#issuecomment-674980745
 
-```
-https://github.com/NixOS/nixpkgs/pull/95509
-1 package built:
-rargs
-```
+@maralorn Would you mind doing a bump?
