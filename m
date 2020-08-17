@@ -1,24 +1,35 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.azure-mgmt-netapp: 0.10.0 -> 0.12.0
-Date: Mon, 17 Aug 2020 00:36:16 +0000
-Message-ID: <95571.r468111815@nixpkgs.nixlore.dev>
-In-Reply-To: <95571@nixpkgs.nixlore.dev>
-References: <95571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-release: fix darwin build
+Date: Mon, 17 Aug 2020 00:38:07 +0000
+Message-ID: <95634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95571#pullrequestreview-468111815
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95634
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-LGTM
+Noticed that is wasn't building on darwin.
 
-Result of nixpkgs-review pr 95571 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
-- azure-cli
-- python37Packages.azure-mgmt-netapp
-- python38Packages.azure-mgmt-netapp
+https://hydra.nixos.org/build/125179215/nixlog/1/tail
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95634
+base-commit: d93c4e2f85cefff85d2bc09b696539cfa5189f50
