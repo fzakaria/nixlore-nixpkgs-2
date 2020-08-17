@@ -1,19 +1,17 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rescuetime: 2.15.0.1 -> 2.16.2.1
-Date: Mon, 17 Aug 2020 22:11:30 +0000
-Message-ID: <93770.r468866355@nixpkgs.nixlore.dev>
-In-Reply-To: <93770@nixpkgs.nixlore.dev>
-References: <93770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Purity checking should accept $TMP and not just /tmp
+Date: Mon, 17 Aug 2020 23:47:24 +0000
+Message-ID: <93560.r468902323@nixpkgs.nixlore.dev>
+In-Reply-To: <93560@nixpkgs.nixlore.dev>
+References: <93560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93770#pullrequestreview-468866355
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93560#pullrequestreview-468902323
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
-
-Reviewed-by: fzakaria <fzakaria@users.noreply.github.com>
+Reviewed-by: matthewbauer <matthewbauer@users.noreply.github.com>
