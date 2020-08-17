@@ -1,15 +1,15 @@
-From: "bratorange" <bratorange@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] geogebra 6 : init at 6-0-598-0
-Date: Mon, 17 Aug 2020 13:24:23 +0000
-Message-ID: <95422.c674879413@nixpkgs.nixlore.dev>
-In-Reply-To: <95422@nixpkgs.nixlore.dev>
-References: <95422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.mutter: 3.36.4 -> 3.36.5
+Date: Mon, 17 Aug 2020 14:52:55 +0000
+Message-ID: <95474.c674929182@nixpkgs.nixlore.dev>
+In-Reply-To: <95474@nixpkgs.nixlore.dev>
+References: <95474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95422#issuecomment-674879413
-X-GitHub-Login: bratorange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95474#issuecomment-674929182
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-allright thanks for your patience :)
+Maybe we need to update gnome-shell as well... there is a release ready for that package as well... I'll do a separate PR for that.
