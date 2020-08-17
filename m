@@ -1,17 +1,22 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dovecot: 2.3.10.1 -> 2.3.11.3
-Date: Mon, 17 Aug 2020 10:37:13 +0000
-Message-ID: <95318.c674803940@nixpkgs.nixlore.dev>
-In-Reply-To: <95318@nixpkgs.nixlore.dev>
-References: <95318@nixpkgs.nixlore.dev>
+Subject: Re: 20.03: Kernelmodule `rtl8192eu` causes kernel panics during boot when using 5.x kernel
+Date: Mon, 17 Aug 2020 10:46:43 +0000
+Message-ID: <95448.c674808031@nixpkgs.nixlore.dev>
+In-Reply-To: <95448@nixpkgs.nixlore.dev>
+References: <95448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95318#issuecomment-674803940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95448#issuecomment-674808031
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, let's update to v2.3.11.3. The changelog does not look very breaking to me.
+> I did PR not long ago which I've checked personally and it's working fine, but it's still open: #82451
+> Haven't tried your PR @mweinelt but will try it out when I'll have some time
 
-Those 4 CVEs would require quite a bunch of patches, especially https://security-tracker.debian.org/tracker/CVE-2020-12100.
+Sorry, I missed that.
+
+> Okay. It seems as if @mweinelt PR works for me.
+
+Okay, so when @troydm is also happy we can merge #95497.
