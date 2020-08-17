@@ -1,28 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] Introduce BuildFHSUserEnv with Bubblewrap as an alternative to chrootenv
-Date: Mon, 17 Aug 2020 06:35:32 +0000
-Message-ID: <94442.rc471258555@nixpkgs.nixlore.dev>
-In-Reply-To: <94442.patch.dca51dc3fd6c@nixpkgs.nixlore.dev>
-References: <94442@nixpkgs.nixlore.dev> <94442.patch.dca51dc3fd6c@nixpkgs.nixlore.dev>
+Date: Mon, 17 Aug 2020 07:03:00 +0000
+Message-ID: <94442.c674700792@nixpkgs.nixlore.dev>
+In-Reply-To: <94442@nixpkgs.nixlore.dev>
+References: <94442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94442#discussion_r471258555
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94442#issuecomment-674700792
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -153,7 +153,10 @@ in
->  
->    buildEnv = callPackage ../build-support/buildenv { }; # not actually a package
->  
-> -  buildFHSUserEnv = callPackage ../build-support/build-fhs-userenv { };
-> +  # TODO: eventually migrate everything to buildFHSUserEnvBubblewrap
-> +  buildFHSUserEnv = buildFHSUserEnvChrootenv;
-> +  buildFHSUserEnvChrootenv = callPackage ../build-support/build-fhs-userenv { };
-> +  buildFHSUserEnvBubblewrap = callPackage ../build-support/build-fhs-userenv-bw { };
+Sorry but this is just bikeshedding at this point. The FHSEnv infrastructure is in need of a refactoring but that's *WAY* out of scope for this PR.
 
-```suggestion
-  buildFHSUserEnvBubblewrap = callPackage ../build-support/build-fhs-userenv/bubblewrap.nix { };
-```
+Feel free to commit that stuff yourself (the branch is open) but honestly, it'd be better put in a separate PR. *After* we have deprecated chrootenv ideally.
