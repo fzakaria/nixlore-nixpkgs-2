@@ -1,38 +1,45 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] sope: 4.3.2 -> 5.0.0
-Date: Mon, 17 Aug 2020 11:06:59 +0000
-Message-ID: <95678.patch.5d9c31cea7a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] sogo: 4.3.2 -> 5.0.0
+Date: Mon, 17 Aug 2020 11:07:00 +0000
+Message-ID: <95678.patch.a0afc29460af@nixpkgs.nixlore.dev>
 In-Reply-To: <95678@nixpkgs.nixlore.dev>
 References: <95678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95678/commits/5d9c31cea7a102c1338d2ad776c42a8701e24471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95678/commits/a0afc29460af23eae8a19c452acd87cb4bf1b6df
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/sope/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/web-apps/sogo/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/sope/default.nix b/pkgs/development/libraries/sope/default.nix
-index 9d0b3bf76b36..2c73ff24df2a 100644
---- a/pkgs/development/libraries/sope/default.nix
-+++ b/pkgs/development/libraries/sope/default.nix
-@@ -1,13 +1,13 @@
- { gnustep, lib, fetchFromGitHub , libxml2, openssl_1_1
- , openldap, mysql, libmysqlclient, postgresql }: with lib; gnustep.stdenv.mkDerivation rec {
-   pname = "sope";
+diff --git a/pkgs/servers/web-apps/sogo/default.nix b/pkgs/servers/web-apps/sogo/default.nix
+index 3e78b5d9d436..2cd24583e5f7 100644
+--- a/pkgs/servers/web-apps/sogo/default.nix
++++ b/pkgs/servers/web-apps/sogo/default.nix
+@@ -1,17 +1,18 @@
+ { gnustep, lib, fetchFromGitHub, fetchpatch, makeWrapper, python2, lndir
+-, openssl_1_1, openldap, sope, libmemcached, curl }: with lib; gnustep.stdenv.mkDerivation rec {
++, openssl_1_1, openldap, sope, libmemcached, curl, libsodium, libzip, pkgconfig }:
++with lib; gnustep.stdenv.mkDerivation rec {
+   pname = "SOGo";
 -  version = "4.3.2";
 +  version = "5.0.0";
  
    src = fetchFromGitHub {
      owner = "inverse-inc";
      repo = pname;
-     rev = "SOPE-${version}";
--    sha256 = "0ny1ihx38gd25w8f3dfybyswvyjfljvb2fhfmkajgg6hhjrkfar2";
-+    sha256 = "sha256-7NM9wcyHDSVmjjqu489Ff3iJgl9VM+UBF3XYWoiHHTg=";
+     rev = "SOGo-${version}";
+-    sha256 = "1xxad23a8zy6w850x5nrrf54db0x73lc9drmc5kpfk870fk2lmr0";
++    sha256 = "sha256-SEyyHekUCSkb5rOh7Ty8AhtT4S9KicTRbo9iWhijdGE=";
    };
  
-   nativeBuildInputs = [ gnustep.make ];
+   nativeBuildInputs = [ gnustep.make makeWrapper python2 ];
+-  buildInputs = [ gnustep.base sope openssl_1_1 libmemcached (curl.override { openssl = openssl_1_1; }) ]
++  buildInputs = [ gnustep.base sope openssl_1_1 libmemcached (curl.override { openssl = openssl_1_1; }) libsodium libzip pkgconfig ]
+     ++ optional (openldap != null) openldap;
+ 
+   patches = [
