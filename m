@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "StephenWithPH" <StephenWithPH@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pidgin-skypeweb: 1.5 -> 1.6
-Date: Sun, 16 Aug 2020 13:35:11 +0000
-Message-ID: <91830.merged.1597584911@nixpkgs.nixlore.dev>
-In-Reply-To: <91830@nixpkgs.nixlore.dev>
-References: <91830@nixpkgs.nixlore.dev>
+Subject: Re: slack does not work with kernelPackages set to linuxPackages_latest_hardened
+Date: Mon, 17 Aug 2020 18:09:25 +0000
+Message-ID: <91973.c675031493@nixpkgs.nixlore.dev>
+In-Reply-To: <91973@nixpkgs.nixlore.dev>
+References: <91973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91830
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91973#issuecomment-675031493
+X-GitHub-Login: StephenWithPH
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7afa5fac0e7acad30678b18435b3b54b7df71fa.
+Of note, this also happens on a Debian OS using nix for package management to install Slack.
