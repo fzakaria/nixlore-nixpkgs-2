@@ -1,15 +1,15 @@
-From: "StephenWithPH" <StephenWithPH@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: slack does not work with kernelPackages set to linuxPackages_latest_hardened
-Date: Mon, 17 Aug 2020 18:09:25 +0000
-Message-ID: <91973.c675031493@nixpkgs.nixlore.dev>
-In-Reply-To: <91973@nixpkgs.nixlore.dev>
-References: <91973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] openafs: 1.6.23 -> 1.6.24
+Date: Mon, 17 Aug 2020 23:08:48 +0000
+Message-ID: <91937.merged.1597705728@nixpkgs.nixlore.dev>
+In-Reply-To: <91937@nixpkgs.nixlore.dev>
+References: <91937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91973#issuecomment-675031493
-X-GitHub-Login: StephenWithPH
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91937
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Of note, this also happens on a Debian OS using nix for package management to install Slack.
+Merged into release-20.03 as 38bfbd5d6fed5d89d5a95a494443e82f1d14e07a.
