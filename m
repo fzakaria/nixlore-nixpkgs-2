@@ -1,18 +1,32 @@
-From: "maxxk" <maxxk@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pylint-django: 2.1.0 -> 2.3.0, run tests
-Date: Mon, 17 Aug 2020 17:18:09 +0000
-Message-ID: <95672.c675005688@nixpkgs.nixlore.dev>
-In-Reply-To: <95672@nixpkgs.nixlore.dev>
-References: <95672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] doc/python: add pytestCheckHook section
+Date: Mon, 17 Aug 2020 17:27:36 +0000
+Message-ID: <95700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95672#issuecomment-675005688
-X-GitHub-Login: maxxk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95700
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! 
+###### Motivation for this change
+noticed in #95605 that we didn't have a good example of how to use `pytestCheckHook`
 
-Prospector is broken due to `pyflakes` and `astroid` version mismatch.
-Current version of prospector (1.3.0) requires `astroid == 2.4.1`, nixpkgs has 2.4.2, so unfortunately we can't update yet.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95700
+base-commit: d45c287d9a8403351ec17d60e3ad8aa4e878853e
