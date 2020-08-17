@@ -1,55 +1,35 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "marius851000" <marius851000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.toPythonModule: also support `overridePythonAttrs`.
-Date: Mon, 17 Aug 2020 12:29:47 +0000
-Message-ID: <95687.patch.55dbdefef174@nixpkgs.nixlore.dev>
-In-Reply-To: <95687@nixpkgs.nixlore.dev>
-References: <95687@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.03] tor-browser: disable hardening by default (#93154)
+Date: Mon, 17 Aug 2020 12:38:07 +0000
+Message-ID: <95688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95687/commits/55dbdefef174c39d7f94107cc144f12a01cffab3
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95688
+X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `overridePythonAttrs` method is for overriding `buildPython*`
-builders. Packages that use `toPythonModule` directly are typically
-bindings build not using `buildPython*`.
+###### Motivation for this change
+tor-browser crash with certain website (like http://planet.blogsport.de/) in 20.03
 
-This commit allows also those packages to be overridden with
-`overridePythonAttrs`, insteading actually invoking `overrideAttrs`.
+original pull request: https://github.com/NixOS/nixpkgs/pull/93154
+###### Things done
 
-The motivation for this is to offer a common user interface for users of
-the Python packages set. This way they only need to know about
-`overridePythonAttrs` when overriding the builder, and `override` when
-overriding the `callPackage` call.
+bissected the change and backported the change that fixed this
 
-Related RFC https://github.com/NixOS/rfcs/pull/67.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/top-level/python-packages.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 76e5fd9dcd1b..33daf75120f7 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -42,7 +42,7 @@ let
-       }
-       else ff;
- 
--  buildPythonPackage = makeOverridablePythonPackage ( makeOverridable (callPackage ../development/interpreters/python/mk-python-derivation.nix {
-+  buildPythonPackage = makeOverridablePythonPackage (makeOverridable (callPackage ../development/interpreters/python/mk-python-derivation.nix {
-     inherit namePrefix;     # We want Python libraries to be named like e.g. "python3.6-${name}"
-     inherit toPythonModule; # Libraries provide modules
-   }));
-@@ -81,7 +81,9 @@ let
-         pythonPath = [ ]; # Deprecated, for compatibility.
-         requiredPythonModules = requiredPythonModules drv.propagatedBuildInputs;
-       };
--    });
-+    }) // {
-+      overridePythonAttrs = drv.overrideAttrs;
-+    };
- 
-   # Convert a Python library to an application.
-   toPythonApplication = drv:
+GitHub: https://github.com/NixOS/nixpkgs/pull/95688
+base-commit: f184fe352bcffc12e8a80ea970dbb74732171320
