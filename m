@@ -1,36 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.openwrt-luci-rpc: 1.1.2 -> 1.1.3
-Date: Mon, 17 Aug 2020 10:47:39 +0000
-Message-ID: <95674.patch.4681091c4d24@nixpkgs.nixlore.dev>
-In-Reply-To: <95674@nixpkgs.nixlore.dev>
-References: <95674@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xdg-utils: add missing dependencies
+Date: Mon, 17 Aug 2020 10:54:35 +0000
+Message-ID: <95675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95674/commits/4681091c4d2437251b8b715d6ec4384d10fe40cd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95675
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/openwrt-luci-rpc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Add coreutils to PATH, because the xdg scripts use other not yet provided coreutils like head.
+  This makes the custom 'cut' and 'sort' functions obsolete.
+  Remove double quotes around $out because $out contains no Bash field separators.
+- Replace all instances of 'which' with 'type -P'.
+  The previous sed command only replaced instances with a leading space.
 
-diff --git a/pkgs/development/python-modules/openwrt-luci-rpc/default.nix b/pkgs/development/python-modules/openwrt-luci-rpc/default.nix
-index cba755020de5..718dc48d005b 100644
---- a/pkgs/development/python-modules/openwrt-luci-rpc/default.nix
-+++ b/pkgs/development/python-modules/openwrt-luci-rpc/default.nix
-@@ -10,11 +10,11 @@ with lib;
- 
- buildPythonPackage rec {
-   pname = "openwrt-luci-rpc";
--  version = "1.1.2";
-+  version = "1.1.3";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "144bw7w1xvpdkad5phflpkl15ih5pvi19799wmvfv8mj1dn1yjhp";
-+    sha256 = "c8c27c98c0a1deac2d32d417c4ca536b08be2655a9a6de8a7897e8bc6431858c";
-   };
- 
-   postPatch = ''
+#### Reproduce
+```bash
+firefox=$(nix-build --no-out-link '<nixpkgs>' -A firefox)
+xdgUtils=$(nix-build --no-out-link '<nixpkgs>' -A xdg_utils)
+env -i XDG_DATA_DIRS=$firefox/share PATH=$firefox/bin $xdgUtils/bin/xdg-mime query default x-scheme-handler/http
+## Output before this patch:
+# /nix/store/.../bin/xdg-mime: line 1031: head: command not found
+# /nix/store/.../bin/xdg-mime: line 1031: head: command not found
+# /nix/store/.../bin/xdg-mime: line 1031: head: command not found
+# /nix/store/.../bin/xdg-mime: line 1031: head: command not found
+# /nix/store/.../bin/xdg-mime: line 947: basename: command not found
+## Output after this patch:
+# firefox.desktop
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95675
+base-commit: 240db8476ad536da42190db1a6dc4e95065e4d48
