@@ -1,15 +1,24 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "koslambrou" <koslambrou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openambit: init at 0.5
-Date: Mon, 17 Aug 2020 18:45:19 +0000
-Message-ID: <95706.c675048792@nixpkgs.nixlore.dev>
-In-Reply-To: <95706@nixpkgs.nixlore.dev>
-References: <95706@nixpkgs.nixlore.dev>
+Subject: Packaging request: pythonPackages.rdflib-jsonld
+Date: Mon, 17 Aug 2020 18:46:08 +0000
+Message-ID: <95707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95706#issuecomment-675048792
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95707
+X-GitHub-Login: koslambrou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build openambit
+**Project description**
+This is an implementation of JSON-LD for RDFLib.
+
+**Metadata**
+
+* homepage URL: https://pypi.org/project/rdflib-jsonld/
+* source URL: https://github.com/RDFLib/rdflib-jsonld
+* license: bsd
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/95707
