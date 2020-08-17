@@ -1,41 +1,17 @@
-From: "Lassulus" <github@lassul.us>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tor-browser: disable hardening by default (#93154)
-Date: Mon, 17 Aug 2020 12:38:08 +0000
-Message-ID: <95688.patch.bfdf25f3ff5a@nixpkgs.nixlore.dev>
-In-Reply-To: <95688@nixpkgs.nixlore.dev>
-References: <95688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/fonts: remove fontconfig-penultimate
+Date: Mon, 17 Aug 2020 12:39:01 +0000
+Message-ID: <95681.r468424439@nixpkgs.nixlore.dev>
+In-Reply-To: <95681@nixpkgs.nixlore.dev>
+References: <95681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95688/commits/bfdf25f3ff5a9f1f379f4372aada780ba27f1892
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95681#pullrequestreview-468424439
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* tor-browser: disable hardening by default
+Approved.
 
-this seems to cause crashes with certain tabs.
-relevant issue: https://github.com/NixOS/nixpkgs/issues/86356
-
-* Update pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-
-Co-authored-by: Jörg Thalheim <Mic92@users.noreply.github.com>
-(cherry picked from commit 45e2ff349fab4f61cb1cc6f4a331b47dec9b0bec)
----
- .../networking/browsers/tor-browser-bundle-bin/default.nix     | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-index 9675a4756cda..c12b6e11e29e 100644
---- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-@@ -46,7 +46,8 @@
- 
- # Hardening
- , graphene-hardened-malloc
--, useHardenedMalloc ? graphene-hardened-malloc != null && builtins.elem stdenv.system graphene-hardened-malloc.meta.platforms
-+# crashes with intel driver
-+, useHardenedMalloc ? false
- 
- # Whether to disable multiprocess support to work around crashing tabs
- # TODO: fix the underlying problem instead of this terrible work-around
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
