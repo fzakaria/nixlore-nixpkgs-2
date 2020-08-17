@@ -1,19 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aisleriot: 3.22.9 -> 3.22.11
-Date: Mon, 17 Aug 2020 15:41:44 +0000
-Message-ID: <95671.c674956202@nixpkgs.nixlore.dev>
-In-Reply-To: <95671@nixpkgs.nixlore.dev>
-References: <95671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.mautrix: 0.5.8 -> 0.6.1
+Date: Mon, 17 Aug 2020 15:43:42 +0000
+Message-ID: <95695.r468579997@nixpkgs.nixlore.dev>
+In-Reply-To: <95695@nixpkgs.nixlore.dev>
+References: <95695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95671#issuecomment-674956202
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95695#pullrequestreview-468579997
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, looks like there is ton of the following messages at the end of the build now:
+Changes requested.
 
-```
-patchelf: cannot find section '.dynstr'. The input file is most likely statically linked
-```
+already in staging, leaving PR open to avoid a new pr
