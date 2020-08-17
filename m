@@ -1,15 +1,17 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.python-stdnum: 1.13 -> 1.14
-Date: Mon, 17 Aug 2020 19:07:48 +0000
-Message-ID: <95699.closed.1597691268@nixpkgs.nixlore.dev>
-In-Reply-To: <95699@nixpkgs.nixlore.dev>
-References: <95699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.argparse: init at 1.4.0
+Date: Mon, 17 Aug 2020 19:10:04 +0000
+Message-ID: <95710.c675060493@nixpkgs.nixlore.dev>
+In-Reply-To: <95710@nixpkgs.nixlore.dev>
+References: <95710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95699
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95710#issuecomment-675060493
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+please see https://github.com/NixOS/nixpkgs/pull/78672
+
+this is part of the standard library, and no longer needed to be packaged
