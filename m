@@ -1,17 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "koslambrou" <koslambrou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.rdflib-jsonld: init at 0.5.0
-Date: Mon, 17 Aug 2020 19:35:33 +0000
-Message-ID: <95711.c675071736@nixpkgs.nixlore.dev>
-In-Reply-To: <95711@nixpkgs.nixlore.dev>
-References: <95711@nixpkgs.nixlore.dev>
+Date: Mon, 17 Aug 2020 19:40:31 +0000
+Message-ID: <95711.rc471733574@nixpkgs.nixlore.dev>
+In-Reply-To: <95711.rc471729661@nixpkgs.nixlore.dev>
+References: <95711@nixpkgs.nixlore.dev> <95711.rc471729661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95711#issuecomment-675071736
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95711#discussion_r471733574
+X-GitHub-Login: koslambrou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@koslambrou thanks for opening your first PR
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -4414,6 +4414,12 @@
+> [...]
+>      name = "Koral";
+>    };
+> +  koslambrou = {
+> +    email = "koslambrou@gmail.com";
+> +    github = "koslambrou";
+> +    githubId = 2037002;
+> +    name = "Konstantinos";
+> +  };
 
-please look at https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/rope/default.nix for an example of a python package which uses nose
+a commit in this PR or in a new PR ?
