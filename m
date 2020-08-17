@@ -1,17 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "rizary" <rizary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] nginx: update nginxMainline and nginxModules
-Date: Mon, 17 Aug 2020 08:04:45 +0000
-Message-ID: <95573.c674728641@nixpkgs.nixlore.dev>
-In-Reply-To: <95573@nixpkgs.nixlore.dev>
-References: <95573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixpkgs-fmt: 0.9.0 -> 1.0.0
+Date: Mon, 17 Aug 2020 08:09:21 +0000
+Message-ID: <95659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95573#issuecomment-674728641
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95659
+X-GitHub-Login: rizary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Attribute `meta.broken = true;` does not work. How to mark non-working modules?
+###### Motivation for this change
 
-you can add an `assert` in the module itself however given that nginx modules are passed at build time rather than being independent derivations there is no `meta` or `meta.broken`.
+update nixpkgs-fmt from 0.9.0 to 1.0.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95659
+base-commit: cb02aa394f471e67ba0505910c1b91148c1ee319
