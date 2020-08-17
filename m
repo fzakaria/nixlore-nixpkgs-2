@@ -1,27 +1,15 @@
 From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] factorio: update all versions to 1.0.0
-Date: Mon, 17 Aug 2020 07:05:02 +0000
-Message-ID: <95655.rc471274996@nixpkgs.nixlore.dev>
-In-Reply-To: <95655.patch.f09253944bf9@nixpkgs.nixlore.dev>
-References: <95655@nixpkgs.nixlore.dev> <95655.patch.f09253944bf9@nixpkgs.nixlore.dev>
+Date: Mon, 17 Aug 2020 07:05:09 +0000
+Message-ID: <95655.r468215269@nixpkgs.nixlore.dev>
+In-Reply-To: <95655@nixpkgs.nixlore.dev>
+References: <95655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95655#discussion_r471274996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95655#pullrequestreview-468215269
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/factorio/default.nix b/pkgs/games/factorio/default.nix
-> @@ -62,15 +62,15 @@ let
-> [...]
-> +        experimental  = bdist { sha256 = "0r0lplns8nxna2viv8qyx9mp4cckdvx6k20w2g2fwnj3jjmf3nc1"; version = "1.0.0"; };
->        };
->        demo = {
-> -        stable        = bdist { sha256 = "07qknasaqvzl9vy1fglm7xmdi7ynhmslrb0a209fhbfs0s7qqlgi"; version = "0.17.79"; };
-> +        stable        = bdist { sha256 = "0h9cqbp143w47zcl4qg4skns4cngq0k40s5jwbk0wi5asjz8whqn"; version = "1.0.0"; };
->        };
->      };
->      i686-linux = let bdist = bdistForArch { inUrl = "linux32"; inTar = "i386"; }; in {
-
-You missed the update of `i686-linux`
+Changes requested.
