@@ -1,33 +1,27 @@
-From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
+From: "marius851000" <marius851000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] transmission: fix BindReadOnlyPaths=
-Date: Mon, 17 Aug 2020 12:11:23 +0000
-Message-ID: <95686.patch.f6c3d4f723d9@nixpkgs.nixlore.dev>
-In-Reply-To: <95686@nixpkgs.nixlore.dev>
-References: <95686@nixpkgs.nixlore.dev>
+Subject: Re: tor-browser-bundle-bin: Some website tabs crash reproducibly
+Date: Mon, 17 Aug 2020 12:29:32 +0000
+Message-ID: <95665.c674852376@nixpkgs.nixlore.dev>
+In-Reply-To: <95665@nixpkgs.nixlore.dev>
+References: <95665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95686/commits/f6c3d4f723d9c8f1809308ec91ff2f63f6475b29
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95665#issuecomment-674852376
+X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/torrent/transmission.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+Found this was solved with the commit 45e2ff349fab4f61cb1cc6f4a331b47dec9b0bec
+It explicitly say:
+```
 
-diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
-index 92df46083ecc..6041a1b182d7 100644
---- a/nixos/modules/services/torrent/transmission.nix
-+++ b/nixos/modules/services/torrent/transmission.nix
-@@ -225,9 +225,7 @@ in
-           # No confinement done of /nix/store here like in systemd-confinement.nix,
-           # an AppArmor profile is provided to get a confinement based upon paths and rights.
-           builtins.storeDir
--          "-/etc/hosts"
--          "-/etc/ld-nix.so.preload"
--          "-/etc/localtime"
-+          "/etc"
-           ] ++
-           optional (cfg.settings.script-torrent-done-enabled &&
-                     cfg.settings.script-torrent-done-filename != "")
+    * tor-browser: disable hardening by default
+    
+    this seems to cause crashes with certain tabs.
+    relevant issue: https://github.com/NixOS/nixpkgs/issues/86356
+    
+    * Update pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
+    
+    Co-authored-by: Jörg Thalheim <Mic92@users.noreply.github.com>
+```
