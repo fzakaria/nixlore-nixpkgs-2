@@ -1,17 +1,18 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "maxxk" <maxxk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildPerlPackage: fix patchShebangs when cross-compiling
-Date: Mon, 17 Aug 2020 17:17:04 +0000
-Message-ID: <95623.c675005150@nixpkgs.nixlore.dev>
-In-Reply-To: <95623@nixpkgs.nixlore.dev>
-References: <95623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pylint-django: 2.1.0 -> 2.3.0, run tests
+Date: Mon, 17 Aug 2020 17:18:09 +0000
+Message-ID: <95672.c675005688@nixpkgs.nixlore.dev>
+In-Reply-To: <95672@nixpkgs.nixlore.dev>
+References: <95672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95623#issuecomment-675005150
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95672#issuecomment-675005688
+X-GitHub-Login: maxxk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, the `or perl` part is not necessary. I guess I was thinking that native Perl did not use multiple outputs.
+Thanks! 
 
-The important part is that plain `perl` adds both `perl.out` and `perl.dev` to `$HOST_PATH`, which we can avoid by explicitly specifying `perl.out`.
+Prospector is broken due to `pyflakes` and `astroid` version mismatch.
+Current version of prospector (1.3.0) requires `astroid == 2.4.1`, nixpkgs has 2.4.2, so unfortunately we can't update yet.
