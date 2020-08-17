@@ -1,33 +1,90 @@
-From: "trepetti" <trepetti@users.noreply.github.com>
+From: "Tom Repetti" <trepetti@cs.columbia.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ujprog: init at 3.0.92
-Date: Mon, 17 Aug 2020 23:16:54 +0000
-Message-ID: <95720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ujprog: init at 3.0.92
+Date: Mon, 17 Aug 2020 23:16:55 +0000
+Message-ID: <95720.patch.e2d2541bc13e@nixpkgs.nixlore.dev>
+In-Reply-To: <95720@nixpkgs.nixlore.dev>
+References: <95720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95720/commits/e2d2541bc13ee1e926a081fbb42caa75de20a6a2
 X-GitHub-Login: trepetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[ujprog](https://github.com/f32c/tools/tree/master/ujprog) is a JTAG programmer for the ULX3S and ULX2S open source FPGA development boards. The boards use Lattice parts that are capable of being programmed using the reverse engineered prjtrellis and icestorm toolchains, respectively. This addition will allow Nix users to program their devices after generating FPGA bitstreams using the tools described above (both are already packaged in NIx).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95720
-base-commit: 1551f30187eb1cc072592ccdff7f48745a244a9c
+ .../development/tools/misc/ujprog/default.nix | 51 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/ujprog/default.nix
+
+diff --git a/pkgs/development/tools/misc/ujprog/default.nix b/pkgs/development/tools/misc/ujprog/default.nix
+new file mode 100644
+index 000000000000..2196b2e68357
+--- /dev/null
++++ b/pkgs/development/tools/misc/ujprog/default.nix
+@@ -0,0 +1,51 @@
++{ stdenv
++, fetchFromGitHub
++, pkgconfig
++, libftdi
++, libusb-compat-0_1
++}:
++
++stdenv.mkDerivation {
++  name = "ujprog";
++  version = "3.0.92";
++
++  src = fetchFromGitHub {
++    owner = "f32c";
++    repo = "tools";
++    rev = "0698352b0e912caa9b8371b8f692e19aac547a69";
++    sha256 = "05gqvhg2yydvkfhzfr1kxr89amfzyvrnvx2pgnzi7qb2wljsj21a";
++  };
++
++  nativeBuildInputs = [
++    pkgconfig
++  ];
++
++  buildInputs = [
++    libftdi
++    libusb-compat-0_1
++  ];
++
++  # The Mac OS X Makefile is more portable and better suited to NixOS across all platforms because,
++  # unlike the Linux Makefile, it does not rely on explicit /usr/lib* library paths.
++  unpackPhase = ''
++    cp $src/ujprog/Makefile.osx Makefile
++    cp $src/ujprog/ujprog.c .
++  '';
++
++  buildPhase = ''
++    make ujprog
++  '';
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp ujprog $out/bin/ujprog
++  '';
++
++  meta = with stdenv.lib; {
++    description = "JTAG Programmer for the ULX3S and ULX2S open hardware FPGA development boards.";
++    homepage = "https://github.com/f32c/tools";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ trepetti ];
++    platforms = platforms.linux ++ platforms.darwin;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8c6d61f7099a..7a5b96c36701 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11415,6 +11415,8 @@ in
+ 
+   uisp = callPackage ../development/tools/misc/uisp { };
+ 
++  ujprog = callPackage ../development/tools/misc/ujprog { };
++
+   uncrustify = callPackage ../development/tools/misc/uncrustify { };
+ 
+   universal-ctags = callPackage ../development/tools/misc/universal-ctags { };
