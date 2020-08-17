@@ -1,34 +1,45 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "Martin Milata" <martin@martinmilata.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] xfce.tumbler: 0.2.8 -> 0.2.9
-Date: Mon, 17 Aug 2020 03:54:01 +0000
-Message-ID: <95643.patch.f664ecc66c3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] btcdeb: 0.2.19 -> unstable-20200806
+Date: Mon, 17 Aug 2020 03:54:02 +0000
+Message-ID: <95643.patch.3bd904aed932@nixpkgs.nixlore.dev>
 In-Reply-To: <95643@nixpkgs.nixlore.dev>
 References: <95643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95643/commits/f664ecc66c3cc2a481164c0c5fac81950133b730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95643/commits/3bd904aed9321c4a108d0c5714885051f3fa2990
 X-GitHub-Login: wchresta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- now lives under bitcoin-core github org
+- there seem to be no tags/releases
 ---
- pkgs/desktops/xfce/core/tumbler/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/blockchains/btcdeb/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/desktops/xfce/core/tumbler/default.nix b/pkgs/desktops/xfce/core/tumbler/default.nix
-index 1a615b8f66a5..cb6f90e5b96e 100644
---- a/pkgs/desktops/xfce/core/tumbler/default.nix
-+++ b/pkgs/desktops/xfce/core/tumbler/default.nix
-@@ -14,9 +14,9 @@
- mkXfceDerivation {
-   category = "xfce";
-   pname = "tumbler";
--  version = "0.2.8";
-+  version = "0.2.9";
+diff --git a/pkgs/applications/blockchains/btcdeb/default.nix b/pkgs/applications/blockchains/btcdeb/default.nix
+index 9a8db94401cd..39d2197626a1 100644
+--- a/pkgs/applications/blockchains/btcdeb/default.nix
++++ b/pkgs/applications/blockchains/btcdeb/default.nix
+@@ -7,14 +7,14 @@
  
--  sha256 = "1y9sphaz3izal96v53lps692xxzp5pad1d09kxsmmpm7pic4n1r2";
-+  sha256 = "0b3mli40msv35qn67c1m9rn5bigj6ls10l08qk7fa3fwvzl49hmw";
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+-  pname = "btcdeb";
+-  version = "0.2.19";
++  pname = "btcdeb-unstable";
++  version = "200806";
  
-   buildInputs = [
-     ffmpegthumbnailer
+   src = fetchFromGitHub {
+-    owner = "kallewoof";
+-    repo = pname;
+-    rev = "fb2dace4cd115dc9529a81515cee855b8ce94784";
+-    sha256 = "0l0niamcjxmgyvc6w0wiygfgwsjam3ypv8mvjglgsj50gyv1vnb3";
++    owner = "bitcoin-core";
++    repo = "btcdeb";
++    rev = "f6708c397c64894c9f9e31bea2d22285d9462de7";
++    sha256 = "0qkmf89z2n7s95vhw3n9vh9dbi14zy4vqw3ffdh1w911jwm5ry3z";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig autoreconfHook ];
