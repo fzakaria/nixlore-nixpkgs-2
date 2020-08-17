@@ -1,10 +1,12 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.toPythonModule: also support `overridePythonAttrs`.
-Date: Mon, 17 Aug 2020 12:29:46 +0000
-Message-ID: <95687@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.toPythonModule: also support `overridePythonAttrs`.
+Date: Mon, 17 Aug 2020 12:29:47 +0000
+Message-ID: <95687.patch.55dbdefef174@nixpkgs.nixlore.dev>
+In-Reply-To: <95687@nixpkgs.nixlore.dev>
+References: <95687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95687/commits/55dbdefef174c39d7f94107cc144f12a01cffab3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,23 +25,31 @@ the Python packages set. This way they only need to know about
 overriding the `callPackage` call.
 
 Related RFC https://github.com/NixOS/rfcs/pull/67.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95687
-base-commit: edadf130fc8d707e07b2591252cb9019d04ad796
+ pkgs/top-level/python-packages.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 76e5fd9dcd1b..33daf75120f7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -42,7 +42,7 @@ let
+       }
+       else ff;
+ 
+-  buildPythonPackage = makeOverridablePythonPackage ( makeOverridable (callPackage ../development/interpreters/python/mk-python-derivation.nix {
++  buildPythonPackage = makeOverridablePythonPackage (makeOverridable (callPackage ../development/interpreters/python/mk-python-derivation.nix {
+     inherit namePrefix;     # We want Python libraries to be named like e.g. "python3.6-${name}"
+     inherit toPythonModule; # Libraries provide modules
+   }));
+@@ -81,7 +81,9 @@ let
+         pythonPath = [ ]; # Deprecated, for compatibility.
+         requiredPythonModules = requiredPythonModules drv.propagatedBuildInputs;
+       };
+-    });
++    }) // {
++      overridePythonAttrs = drv.overrideAttrs;
++    };
+ 
+   # Convert a Python library to an application.
+   toPythonApplication = drv:
