@@ -1,27 +1,33 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] foot: init at 1.4.4
-Date: Mon, 17 Aug 2020 12:56:05 +0000
-Message-ID: <95596.rc471458988@nixpkgs.nixlore.dev>
-In-Reply-To: <95596.rc471265245@nixpkgs.nixlore.dev>
-References: <95596@nixpkgs.nixlore.dev> <95596.rc471265245@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python3Packages.sopel: 7.0.5 -> 7.0.6
+Date: Mon, 17 Aug 2020 13:00:00 +0000
+Message-ID: <95689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95596#discussion_r471458988
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95689
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/foot/default.nix b/pkgs/applications/misc/foot/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    rev = "${version}";
-> +    sha256 = "1cr4sz075v18clh8nlvgyxlbvfkhbsg0qrqgnclip5rwa24ry1lg";
-> +  };
-> +
-> +  nativeBuildInputs = [ meson ninja ncurses scdoc tllist wayland-protocols ];
-> +  buildInputs = [ fontconfig freetype pixman wayland libxkbcommon fcft pkg-config ];
-> +
-> +  # recommended build flags for foot as per INSTALL.md
+###### Motivation for this change
 
-done
+Noticed it was broken in https://github.com/NixOS/nixpkgs/pull/95673#issuecomment-674837203.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95689
+base-commit: feb9c28902eca0384484004e0b7dfe5ac8661d6c
