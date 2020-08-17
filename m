@@ -1,23 +1,49 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] nginx: update nginxMainline and nginxModules
-Date: Mon, 17 Aug 2020 07:43:34 +0000
-Message-ID: <95573.rc471299061@nixpkgs.nixlore.dev>
-In-Reply-To: <95573.rc471297783@nixpkgs.nixlore.dev>
-References: <95573@nixpkgs.nixlore.dev> <95573.rc471297783@nixpkgs.nixlore.dev>
+Subject: pantheon: log out stalls from wingpanel-indicator-session
+Date: Mon, 17 Aug 2020 07:58:41 +0000
+Message-ID: <95658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95573#discussion_r471299061
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95658
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
-> @@ -18,12 +19,26 @@ let
->  in
->  
->  {
-> +  fastcgi-cache-purge = throw "module fastcgi-cache-purge renamed to cache-purge";
-> +  ngx_aws_auth = throw "module fastcgi-cache-purge renamed to aws-auth";
+**Describe the bug**
+When I click log out in wingpanel-indicator-session it stalls for a really long time before logging out.
 
-Fixed.
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Open popover for wingpanel-indicator-session
+2. Click log out
+3. It stalls a really long time or doesn't happen
+
+**Expected behavior**
+It should log out really quickly.
+
+**Additional context**
+Maybe related to https://github.com/NixOS/nixpkgs/issues/84634?
+
+**Logs**
+TODO: I need to get these
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.57, NixOS, 20.09.20200810.dirty (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20200721_ff314f1`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/n91kpnknj9jgj43kx710ha3aik4hy1l6-ww95ysky2vm95fri2vqqi4glklvg0qya-source`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: pantheon
+# a list of nixos modules affected by the problem
+module: pantheon
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/95658
