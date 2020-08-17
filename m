@@ -1,27 +1,27 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zeratax" <zeratax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nar-serve: init at 0.3.0
-Date: Mon, 17 Aug 2020 12:55:22 +0000
-Message-ID: <95420.rc471458589@nixpkgs.nixlore.dev>
-In-Reply-To: <95420.rc471401284@nixpkgs.nixlore.dev>
-References: <95420@nixpkgs.nixlore.dev> <95420.rc471401284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mangohud: init at 0.4.1
+Date: Mon, 17 Aug 2020 12:58:31 +0000
+Message-ID: <95225.rc471460410@nixpkgs.nixlore.dev>
+In-Reply-To: <95225.rc471247956@nixpkgs.nixlore.dev>
+References: <95225@nixpkgs.nixlore.dev> <95225.rc471247956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95420#discussion_r471458589
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95225#discussion_r471460410
+X-GitHub-Login: zeratax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/nar-serve.nix b/nixos/modules/services/networking/nar-serve.nix
-> @@ -0,0 +1,57 @@
+> diff --git a/pkgs/tools/graphics/mangohud/default.nix b/pkgs/tools/graphics/mangohud/default.nix
+> @@ -0,0 +1,71 @@
 > [...]
-> +        description = ''
-> +          Binary cache URL to connect to.
-> +
-> +          nar-serve also compatible with nix remote url style, such as:
-> +          - HttpBinaryCacheStore (http://, https://) for binary caches via HTTP or HTTPS
-> +          - S3BinaryCacheStore (s3://) for binary caches stored in Amazon S3
-> +          - LegacySSHStore (ssh://) for implement remote builds and nix-copy-closure
-> +          - SSHStore (ssh-ng://) for arbitrary Nix operations on a remote machine via the same protocol used by nix-daemon
+> +  meta = with lib; {
+> +    description = "A Vulkan and OpenGL overlay for monitoring FPS, temperatures, CPU/GPU load and more";
+> +    homepage = "https://github.com/flightlessmango/MangoHud";
+> +    platforms = platforms.linux;
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ zeratax ];
+> +  };
+> +}
 
-This also allowed us to easily add Google Cloud Storage as a supported backend.
+ah yeah thanks!
