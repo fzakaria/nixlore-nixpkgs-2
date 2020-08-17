@@ -1,39 +1,48 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] nixos/test-instrumentation.nix: Fix evaluation error
-Date: Mon, 17 Aug 2020 03:53:36 +0000
-Message-ID: <95643.patch.3a2ed3b8bf57@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] unit: 1.18.0 -> 1.19.0
+Date: Mon, 17 Aug 2020 03:53:37 +0000
+Message-ID: <95643.patch.dc147ac78034@nixpkgs.nixlore.dev>
 In-Reply-To: <95643@nixpkgs.nixlore.dev>
 References: <95643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95643/commits/3a2ed3b8bf5757b89d026f89176289ed2cf1fe4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95643/commits/dc147ac780345e4791d71bdbf51449b655d3af30
 X-GitHub-Login: wchresta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Discovered via https://github.com/NixOS/nixpkgs/pull/82743 which
-improved option checking, causing an evaluation error that was
-hard to understand without running the evaluation manually.
 ---
- nixos/modules/testing/test-instrumentation.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/servers/http/unit/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/testing/test-instrumentation.nix b/nixos/modules/testing/test-instrumentation.nix
-index 1baeab53b0c2..a6b34e36d20e 100644
---- a/nixos/modules/testing/test-instrumentation.nix
-+++ b/nixos/modules/testing/test-instrumentation.nix
-@@ -55,7 +55,12 @@ with import ../../lib/qemu-flags.nix { inherit pkgs; };
-     systemd.services."serial-getty@hvc0".enable = false;
+diff --git a/pkgs/servers/http/unit/default.nix b/pkgs/servers/http/unit/default.nix
+index 913ed201f48e..2f73a5d92439 100644
+--- a/pkgs/servers/http/unit/default.nix
++++ b/pkgs/servers/http/unit/default.nix
+@@ -8,7 +8,7 @@
+ , withPerldevel ? false, perldevel
+ , withRuby_2_5 ? false, ruby_2_5
+ , withRuby_2_6 ? true, ruby_2_6
+-, withRuby_2_7 ? true, ruby_2_7
++, withRuby_2_7 ? false, ruby_2_7
+ , withSSL ? true, openssl ? null
+ , withIPv6 ? true
+ , withDebug ? false
+@@ -30,14 +30,14 @@ let
+   php74-unit = php74.override phpConfig;
  
-     # Only use a serial console, no TTY.
--    virtualisation.qemu.consoles = [ qemuSerialDevice ];
-+    # NOTE: optionalAttrs
-+    #       test-instrumentation.nix appears to be used without qemu-vm.nix, so
-+    #       we avoid defining consoles if not possible.
-+    # TODO: refactor such that test-instrumentation can import qemu-vm
-+    #       or declare virtualisation.qemu.console option in a module that's always imported
-+    virtualisation = lib.optionalAttrs (options ? virtualisation.qemu.consoles) { qemu.consoles = [ qemuSerialDevice ]; };
+ in stdenv.mkDerivation rec {
+-  version = "1.18.0";
++  version = "1.19.0";
+   pname = "unit";
  
-     boot.initrd.preDeviceCommands =
-       ''
+   src = fetchFromGitHub {
+     owner = "nginx";
+     repo = "unit";
+     rev = version;
+-    sha256 = "0r2l3ra63qjjbpjzrmx75jp9fvz83yis4j3qxqdnmxm77psykwy8";
++    sha256 = "0k3q42q198sb0w6hyyymw92dbhz67axn6w6vnzr0d883xw3sva7k";
+   };
+ 
+   nativeBuildInputs = [ which ];
