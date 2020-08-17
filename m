@@ -1,15 +1,17 @@
-From: "ikervagyok" <ikervagyok@users.noreply.github.com>
+From: "ktor" <ktor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.idris2-vim: init at 2020-05-25
-Date: Mon, 17 Aug 2020 09:37:37 +0000
-Message-ID: <93021.c674774856@nixpkgs.nixlore.dev>
-In-Reply-To: <93021@nixpkgs.nixlore.dev>
-References: <93021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Zettlr: init at 1.7.5
+Date: Mon, 17 Aug 2020 10:54:53 +0000
+Message-ID: <92799.r468362884@nixpkgs.nixlore.dev>
+In-Reply-To: <92799@nixpkgs.nixlore.dev>
+References: <92799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93021#issuecomment-674774856
-X-GitHub-Login: ikervagyok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92799#pullrequestreview-468362884
+X-GitHub-Login: ktor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer I hope I haven't messed up the steps, as I thought in this case redoing everything is better then rebasing...
+Approved.
+
+Reviewed-by: ktor <ktor@users.noreply.github.com>
