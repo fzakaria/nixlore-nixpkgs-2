@@ -1,12 +1,12 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] nixos/openldap: switch to slapd.d configuration with structured settings
-Date: Mon, 17 Aug 2020 21:16:03 +0000
-Message-ID: <94610.rc471779471@nixpkgs.nixlore.dev>
+Date: Mon, 17 Aug 2020 21:17:05 +0000
+Message-ID: <94610.rc471779994@nixpkgs.nixlore.dev>
 In-Reply-To: <94610.patch.db5bb4e26bb1@nixpkgs.nixlore.dev>
 References: <94610@nixpkgs.nixlore.dev> <94610.patch.db5bb4e26bb1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94610#discussion_r471779471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94610#discussion_r471779994
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/databases/openldap.nix b/nixos/modules/services/databases/openldap.nix
 > @@ -244,57 +356,156 @@ in
 > [...]
-> +        slapcat -F ${configDir} -n0 -H 'ldap:///???(!(objectClass=olcSchemaConfig))'
-> +      on the same host to print your current configuration in LDIF format,
-> +      which should be straightforward to convert into Nix settings.
-> +    '') ++ (flatten (map (args@{old, new, ...}: lib.optional ((lib.hasAttr old cfg) && (lib.getAttr old cfg) != null) ''
-> +      The attribute `services.openldap.${old}` is deprecated. Please set it to
-> +      `null` and use the following option instead:
-> +
-> +        services.openldap.settings.${new} = ${args.newValue or (
+> -    };
+> -
+> -    users.users.openldap =
+> -      { name = cfg.user;
+> -        group = cfg.group;
+> -        uid = config.ids.uids.openldap;
+> +      serviceConfig = {
+> +        ExecStart = lib.concatStringsSep " " [
 
-Consider using `mkChangedOptionModule` for this instead
+Should be able to use `lib.escapeShellArgs` for this as well
