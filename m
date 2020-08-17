@@ -1,15 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] foot: init at 1.4.4
-Date: Mon, 17 Aug 2020 15:13:26 +0000
-Message-ID: <95596.c674940865@nixpkgs.nixlore.dev>
-In-Reply-To: <95596@nixpkgs.nixlore.dev>
-References: <95596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aisleriot: 3.22.9 -> 3.22.11
+Date: Mon, 17 Aug 2020 15:23:25 +0000
+Message-ID: <95671.rc471554758@nixpkgs.nixlore.dev>
+In-Reply-To: <95671.patch.6e34cdadd3d8@nixpkgs.nixlore.dev>
+References: <95671@nixpkgs.nixlore.dev> <95671.patch.6e34cdadd3d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95596#issuecomment-674940865
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95671#discussion_r471554758
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build foot fuzzel
+> diff --git a/pkgs/desktops/gnome-3/games/aisleriot/default.nix b/pkgs/desktops/gnome-3/games/aisleriot/default.nix
+> @@ -1,23 +1,64 @@
+> [...]
+> -    "--with-card-theme-formats=svg"
+> -    "--with-platform=gtk-only" # until they remove GConf
+> +  nativeBuildInputs = [
+> +    wrapGAppsHook
+> +    meson
+> +    ninja
+> +    appstream-glib
+> +    pkgconfig
+
+While at it, could we use `pkg-config` instead of the `pkgconfig` alias.
