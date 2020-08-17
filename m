@@ -1,17 +1,34 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mangohud: init at 0.4.1
-Date: Mon, 17 Aug 2020 12:32:01 +0000
-Message-ID: <95225.c674853404@nixpkgs.nixlore.dev>
-In-Reply-To: <95225@nixpkgs.nixlore.dev>
-References: <95225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appmenu-gtk-module: init at 0.7.6
+Date: Mon, 17 Aug 2020 12:32:51 +0000
+Message-ID: <95412.rc471446478@nixpkgs.nixlore.dev>
+In-Reply-To: <95412@nixpkgs.nixlore.dev>
+References: <95412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95225#issuecomment-674853404
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95412#discussion_r471446478
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes it's an nvidia GPU, sorry should've mentioned that.
+> diff --git a/pkgs/applications/misc/appmenu-gtk-module/default.nix b/pkgs/applications/misc/appmenu-gtk-module/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +      url = "https://raw.githubusercontent.com/archlinux/svntogit-community/packages/appmenu-gtk-module/trunk/80-appmenu-gtk-module";
+> +      sha256 = "1g4zjqnr89achb8k97j26f0dl8wy7afm4dbdmmq60mdqlx76q02c";
+> +};
+> +in
+> +stdenv.mkDerivation {
+> +  pname = "appmenu-gtk-module";
+> +  version = "0.7.3.2";
+> +  src = fetchFromGitLab {
 
-I tried Guild Wars 2 but these messages even appear when I try to run bash. Same story with vkcube.
+To preserve the `gtk-doc`-generated documentation:
+
+```suggestion
+
+  outputs = [ "out" "devdoc" ];
+
+  src = fetchFromGitLab {
+```
