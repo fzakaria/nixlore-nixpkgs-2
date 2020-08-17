@@ -1,15 +1,17 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 20.03: Kernelmodule `rtl8192eu` causes kernel panics during boot when using 5.x kernel
-Date: Mon, 17 Aug 2020 09:25:40 +0000
-Message-ID: <95448.c674768692@nixpkgs.nixlore.dev>
-In-Reply-To: <95448@nixpkgs.nixlore.dev>
-References: <95448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] maintainers: prefix number with underscore
+Date: Mon, 17 Aug 2020 09:27:02 +0000
+Message-ID: <95553.r468306449@nixpkgs.nixlore.dev>
+In-Reply-To: <95553@nixpkgs.nixlore.dev>
+References: <95553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95448#issuecomment-674768692
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95553#pullrequestreview-468306449
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay. It seems as if @mweinelt PR works for me.
+Approved.
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
