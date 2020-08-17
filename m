@@ -1,27 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mangohud: init at 0.4.1
-Date: Mon, 17 Aug 2020 06:01:48 +0000
-Message-ID: <95225.rc471247956@nixpkgs.nixlore.dev>
-In-Reply-To: <95225.patch.5debc5776042@nixpkgs.nixlore.dev>
-References: <95225@nixpkgs.nixlore.dev> <95225.patch.5debc5776042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoModule/vend: use upstream instead of fork
+Date: Mon, 17 Aug 2020 06:09:20 +0000
+Message-ID: <95487.rc471250251@nixpkgs.nixlore.dev>
+In-Reply-To: <95487.rc471167630@nixpkgs.nixlore.dev>
+References: <95487@nixpkgs.nixlore.dev> <95487.rc471167630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95225#discussion_r471247956
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95487#discussion_r471250251
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/mangohud/default.nix b/pkgs/tools/graphics/mangohud/default.nix
-> @@ -0,0 +1,71 @@
+> diff --git a/pkgs/development/tools/vend/default.nix b/pkgs/development/tools/vend/default.nix
+> @@ -1,28 +1,37 @@
 > [...]
-> +  meta = with lib; {
-> +    description = "A Vulkan and OpenGL overlay for monitoring FPS, temperatures, CPU/GPU load and more";
-> +    homepage = "https://github.com/flightlessmango/MangoHud";
-> +    platforms = platforms.linux;
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ zeratax ];
-> +  };
-> +}
+>  
+> -  doCheck = false;
+> -
+>    meta = with stdenv.lib; {
+> -    homepage = "https://github.com/c00w/vend";
+> +    homepage = "https://github.com/nomad-software/vend";
+>      description = "A utility which vendors go code including c dependencies";
+>      maintainers = with maintainers; [ c00w ];
 
-Final newline missing. Best set up your editor to use our [editorconfig](https://github.com/NixOS/nixpkgs/blob/9ef63825d9698906209a20005628a5c8748edb97/.editorconfig#L10) automatically.
+Added.
