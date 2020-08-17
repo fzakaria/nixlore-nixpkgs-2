@@ -1,15 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.ihaskell-*: unbreak
-Date: Mon, 17 Aug 2020 00:16:00 +0000
-Message-ID: <95606.merged.1597623360@nixpkgs.nixlore.dev>
-In-Reply-To: <95606@nixpkgs.nixlore.dev>
-References: <95606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SoftHSM: 2.5.0 -> 2.6.1
+Date: Mon, 17 Aug 2020 00:18:07 +0000
+Message-ID: <95594.c674598446@nixpkgs.nixlore.dev>
+In-Reply-To: <95594@nixpkgs.nixlore.dev>
+References: <95594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95606
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95594#issuecomment-674598446
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 0b965d11e134119febf76e5d64345b3b935b2ad4.
+@GrahamcOfBorg build softhsm
