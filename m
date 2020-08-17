@@ -1,65 +1,90 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] liborigin: init at 3.0.0
-Date: Mon, 17 Aug 2020 08:13:51 +0000
-Message-ID: <95661.patch.a8b071d1f9af@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] analitza: init at 20.08.0
+Date: Mon, 17 Aug 2020 08:13:52 +0000
+Message-ID: <95661.patch.864bc8edce72@nixpkgs.nixlore.dev>
 In-Reply-To: <95661@nixpkgs.nixlore.dev>
 References: <95661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95661/commits/a8b071d1f9afbc54cd510c6437fd3f18135400b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95661/commits/864bc8edce72b3576c8d794207005646818e781c
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/liborigin/default.nix           | 26 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/libraries/liborigin/default.nix
+ .../science/math/analitza/default.nix         | 51 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/libraries/science/math/analitza/default.nix
 
-diff --git a/pkgs/development/libraries/liborigin/default.nix b/pkgs/development/libraries/liborigin/default.nix
+diff --git a/pkgs/development/libraries/science/math/analitza/default.nix b/pkgs/development/libraries/science/math/analitza/default.nix
 new file mode 100644
-index 000000000000..a4faecc256da
+index 000000000000..2b93dbbf0440
 --- /dev/null
-+++ b/pkgs/development/libraries/liborigin/default.nix
-@@ -0,0 +1,26 @@
++++ b/pkgs/development/libraries/science/math/analitza/default.nix
+@@ -0,0 +1,51 @@
 +{ stdenv
 +, fetchurl
++, mkDerivation
++# native
 +, cmake
++, extra-cmake-modules
++, kdoctools
++, qttools
++# not native
++, eigen
++, qtbase
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "liborigin";
-+  version = "3.0.0";
++mkDerivation rec {
++  pname = "analitza";
++  version = "20.08.0";
 +
 +  src = fetchurl {
-+    url = "mirror://sourceforge/liborigin/liborigin/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.gz";
-+    sha256 = "19i05x9fgjvcwc0l1by3l2n1ag6qfbvwkpqap6mx3bnlz3w0grmy";
++    url = "https://download.kde.org/stable/release-service/${version}/src/${pname}-${version}.tar.xz";
++    sha256 = "18as819f5yi2gk1v42smhvil9vk6m254amqfcvszqmz5676mxg2i";
 +  };
 +
 +  nativeBuildInputs = [
 +    cmake
++    extra-cmake-modules
++    kdoctools
++    qttools
 +  ];
++  buildInputs = [
++    eigen
++    qtbase
++  ];
++  outputs = [ "out" "dev" ];
++  doCheck = true;
++  # Disable failing tests - due to Xorg not available
++  preConfigure = ''
++    sed -i '/add_subdirectory(tests)/d' analitzaplot/CMakeLists.txt
++  '';
++  # Make tests succeed
++  preCheck = ''
++    export LD_LIBRARY_PATH="$(pwd)/analitza:$(pwd)/analitzagui:$(pwd)/analitzaplot:$(pwd)/analitzawidgets:$(pwd)/declarative''${LD_LIBRARY_PATH:+:}$LD_LIBRARY_PATH"
++  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "A library for reading OriginLab OPJ project files";
-+    homepage = "https://sourceforge.net/projects/liborigin/";
-+    license = licenses.gpl3Plus;
-+    maintainers = [ maintainers.doronbehar ];
-+    platforms = platforms.all;
++    license = with stdenv.lib.licenses; [ gpl2 lgpl21 fdl12 ];
++    homepage = "https://github.com/KDE/analitza";
++    description = "Application for interactive graphing and analysis of scientific data";
++    maintainers = with maintainers; [ doronbehar ];
++    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 59aaa5f02067..f961adcf2699 100644
+index f961adcf2699..74755f8048fe 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -21163,6 +21163,8 @@ in
+@@ -20999,6 +20999,8 @@ in
+     keditbookmarks kfind kfloppy kget kgpg khelpcenter kig kleopatra kmail kmix kmplot kolourpaint kompare konsole yakuake
+     kpkpass kitinerary kontact korganizer krdc krfb ksystemlog ktouch kwalletmanager marble minuet okular picmi spectacle;
  
-   libowfat = callPackage ../development/libraries/libowfat { };
- 
-+  liborigin = callPackage ../development/libraries/liborigin { };
++  analitza = libsForQt5.callPackage ../development/libraries/science/math/analitza {};
 +
-   librecad = libsForQt5.callPackage ../applications/misc/librecad { };
+   okteta = libsForQt5.callPackage ../applications/editors/okteta { };
  
-   libreoffice = hiPrio libreoffice-still;
+   k4dirstat = libsForQt5.callPackage ../applications/misc/k4dirstat { };
