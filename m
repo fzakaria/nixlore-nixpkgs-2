@@ -1,53 +1,70 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] cc-wrapper: make it introspectable for tooling
-Date: Tue, 18 Aug 2020 06:08:48 +0000
-Message-ID: <95733.patch.11cb98c87343@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] clang-tools: get libc/c++ stdlib headers from $NIX_CC
+Date: Tue, 18 Aug 2020 06:08:49 +0000
+Message-ID: <95733.patch.d3b46332818c@nixpkgs.nixlore.dev>
 In-Reply-To: <95733@nixpkgs.nixlore.dev>
 References: <95733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95733/commits/11cb98c873431d38ee88a63da8a895a58c09d4cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95733/commits/d3b46332818c18b91374356c78feffd4a2bb08fa
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At runtime in a nix-shell we want to find include paths
-used by the current c/c++ compiler for use in c/c++ tooling i.e.
-clangd/clang-tools.
+This way it should respect the current environment instead
+of hard-coding what was used at build-time.
+Also only include c++ specific headers in CPLUS_INCLUDE_PATH
+as CPATH is respected for c++ as well according to clang(1).
 ---
- pkgs/build-support/cc-wrapper/default.nix | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ .../development/tools/clang-tools/default.nix |  3 ---
+ pkgs/development/tools/clang-tools/wrapper    | 19 +++++++++++++++----
+ 2 files changed, 15 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index f720319f5900..1a10184e9281 100644
---- a/pkgs/build-support/cc-wrapper/default.nix
-+++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -330,6 +330,27 @@ stdenv.mkDerivation {
-       echo "-lc++abi" >> $out/nix-support/libcxx-ldflags
-     '')
+diff --git a/pkgs/development/tools/clang-tools/default.nix b/pkgs/development/tools/clang-tools/default.nix
+index 2e8f48901aba..39ca33cdcd78 100644
+--- a/pkgs/development/tools/clang-tools/default.nix
++++ b/pkgs/development/tools/clang-tools/default.nix
+@@ -13,9 +13,6 @@ in stdenv.mkDerivation {
+     runHook preInstall
  
-+    ##
-+    ## Tooling support
-+    ##
+     mkdir -p $out/bin
+-    export libc_includes="${stdenv.lib.getDev stdenv.cc.libc}/include"
+-    export libcpp_includes="${llvmPackages.libcxx}/include/c++/v1"
+-
+     export clang=${clang}
+     substituteAll ${./wrapper} $out/bin/clangd
+     chmod +x $out/bin/clangd
+diff --git a/pkgs/development/tools/clang-tools/wrapper b/pkgs/development/tools/clang-tools/wrapper
+index 53c99a67f2d3..e1480c571d6d 100644
+--- a/pkgs/development/tools/clang-tools/wrapper
++++ b/pkgs/development/tools/clang-tools/wrapper
+@@ -1,4 +1,4 @@
+-#!/bin/sh
++#!/usr/bin/env bash
+ 
+ buildcpath() {
+   local path
+@@ -13,8 +13,19 @@ buildcpath() {
+   echo $path
+ }
+ 
+-export CPATH=${CPATH}${CPATH:+':'}$(buildcpath ${NIX_CFLAGS_COMPILE})
+-export CPATH=${CPATH}${CPATH:+':'}@libc_includes@
+-export CPLUS_INCLUDE_PATH=${CPATH}${CPATH:+':'}@libcpp_includes@
++setpaths() {
++  local nix_cpath=$(buildcpath ${NIX_CFLAGS_COMPILE})
++  export CPATH=${CPATH}${CPATH:+':'}${nix_cpath}
 +
-+    # At runtime we need these flags to find libc / c++ stdlib headers with tools such as clangd.
-+    # We can read those by accessing $NIX_CC in a nix-shell.
-+    # Multiple paths should be seperated by colon.
-+    # We don't need this for libc yet, but we should keep the option open and make it consistent with c++.
-+    + optionalString (libc != null) ''
-+      echo ${libc_dev}${libc.incdir or "/include"} > $out/nix-support/cpath
-+    ''
-+    # c++ includes come from gcc
-+    + optionalString (gccForLibs.langCC or false) ''
-+      echo "$(echo ${gccForLibs}/include/c++/*):$(echo ${gccForLibs}/include/c++/*/${targetPlatform.config})" \
-+        > $out/nix-support/cxxpath
-+    ''
-+    # c++ includes come from clang
-+    + optionalString (libcxx != null) ''
-+      echo "${stdenv.lib.getDev libcxx}/include/c++/v1" > $out/nix-support/cxxpath
-+    ''
++  if [[ -f "$NIX_CC/nix-support/cpath" ]]; then
++    export CPATH=${CPATH}${CPATH:+':'}$(< "$NIX_CC/nix-support/cpath")
++  fi
 +
-     ##
-     ## Initial CFLAGS
-     ##
++  if [[ -f "$NIX_CC/nix-support/cxxpath" ]]; then
++    export CPLUS_INCLUDE_PATH=${CPLUS_INCLUDE_PATH}${CPLUS_INCLUDE_PATH:+':'}$(< "$NIX_CC/nix-support/cxxpath")
++  fi
++}
++
++setpaths
+ 
+ exec -a "$0" @clang@/bin/$(basename $0) "$@"
