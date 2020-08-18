@@ -1,31 +1,30 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskellPackages.taskell: unbreak
-Date: Tue, 18 Aug 2020 04:50:02 +0000
-Message-ID: <95729@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskellPackages.taskell: unbreak
+Date: Tue, 18 Aug 2020 04:50:03 +0000
+Message-ID: <95729.patch.bd6371a93d81@nixpkgs.nixlore.dev>
+In-Reply-To: <95729@nixpkgs.nixlore.dev>
+References: <95729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95729/commits/bd6371a93d815b96dcc343bb34123609f287f997
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95729
-base-commit: 18e7dc19d5c1597dfc5afc4313effd97b84ecb73
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index e6f75b1b69fc..ed35261eaee9 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -10157,7 +10157,6 @@ broken-packages:
+   - tart
+   - task
+   - task-distribution
+-  - taskell
+   - TaskMonad
+   - tasty-auto
+   - tasty-bdd
