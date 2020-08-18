@@ -1,15 +1,17 @@
-From: "wesleybowman" <wesleybowman@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update google-api-core
-Date: Tue, 18 Aug 2020 05:50:58 +0000
-Message-ID: <93231.closed.1597729858@nixpkgs.nixlore.dev>
-In-Reply-To: <93231@nixpkgs.nixlore.dev>
-References: <93231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildGoModule: remove modSha256
+Date: Tue, 18 Aug 2020 06:36:03 +0000
+Message-ID: <93513.r469028874@nixpkgs.nixlore.dev>
+In-Reply-To: <93513@nixpkgs.nixlore.dev>
+References: <93513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93231
-X-GitHub-Login: wesleybowman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93513#pullrequestreview-469028874
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
