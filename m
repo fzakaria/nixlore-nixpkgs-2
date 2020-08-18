@@ -1,31 +1,29 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium: prefer VMS with 'big-parallel'
-Date: Mon, 17 Aug 2020 23:42:30 +0000
-Message-ID: <95721.patch.f4bdf2c862b1@nixpkgs.nixlore.dev>
-In-Reply-To: <95721@nixpkgs.nixlore.dev>
-References: <95721@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/dovecot: Improve mailboxes type
+Date: Tue, 18 Aug 2020 00:07:20 +0000
+Message-ID: <95722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95721/commits/f4bdf2c862b1e6c748596688935b4b7374b15c41
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95722
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/chromium/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
-index 2429baba4b36..2e7bcad13a91 100644
---- a/pkgs/applications/networking/browsers/chromium/default.nix
-+++ b/pkgs/applications/networking/browsers/chromium/default.nix
-@@ -214,6 +214,8 @@ in stdenv.mkDerivation {
-     done
-   '';
- 
-+  # prefer high core count VMs for hydra
-+  requireSystemFeatures = [ "big-parallel" ];
-   inherit (chromium.browser) packageName;
-   meta = chromium.browser.meta;
-   passthru = {
+The previous use of `types.either` disallowed assigning a list at one point and an attrset an another. This fixes this plus some other improvements like:
+- Only throwing the deprecation warning once and mentioning the release notes for more info
+- Have `config.services.dovecot2.mailboxes` be an attrset instead of a list, by not using `apply`
+
+I couldn't easily keep the informative `name` assignment error, so I removed that in favor of `name` being `readOnly` (meaning it can only be assigned once, which is already done in the module itself).
+
+Ping @Ma27 and @nlewo from the PR that introduced mailboxes as attrsets (nice!) https://github.com/NixOS/nixpkgs/pull/89486
+
+###### Things done
+
+Tested with https://gitlab.com/simple-nixos-mailserver/nixos-mailserver (which uses a list to assign mailboxes) and some custom mailboxes in my own config (which uses an attrset).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95722
+base-commit: 6622ba5b25ce4942f54751274576cd7b22515d1c
