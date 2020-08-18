@@ -1,27 +1,17 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-cli: lessen number of overrides
-Date: Tue, 18 Aug 2020 03:20:11 +0000
-Message-ID: <95645.r468964061@nixpkgs.nixlore.dev>
-In-Reply-To: <95645@nixpkgs.nixlore.dev>
-References: <95645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio: update all versions to 1.0.0
+Date: Tue, 18 Aug 2020 03:21:00 +0000
+Message-ID: <95655.c675226033@nixpkgs.nixlore.dev>
+In-Reply-To: <95655@nixpkgs.nixlore.dev>
+References: <95655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95645#pullrequestreview-468964061
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95655#issuecomment-675226033
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-* [x] Diff LGTM
-* [x] Commits LGTM
-* [x] Builds via ``nix-review``
-
-```
-https://github.com/NixOS/nixpkgs/pull/95645
-1 package built:
-azure-cli
-```
-
-Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
+https://discourse.nixos.org/t/factorio-community-server/8622/1
