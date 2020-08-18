@@ -1,24 +1,15 @@
-From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Defold game engine
-Date: Tue, 18 Aug 2020 17:12:49 +0000
-Message-ID: <95761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cloud-init: 0.7.9 -> 20.2 (python3!)
+Date: Tue, 18 Aug 2020 17:57:57 +0000
+Message-ID: <95746.c675627076@nixpkgs.nixlore.dev>
+In-Reply-To: <95746@nixpkgs.nixlore.dev>
+References: <95746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95761
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95746#issuecomment-675627076
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-A game engine that can be used to create cross-platform games.
-
-**Metadata**
-
-* homepage URL: https://defold.com/
-* source URL: https://github.com/defold/defold/
-* license: [Defold License](https://defold.com/license) which is derived from the Apache 2.0 license.
-* platforms: linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/95761
+maybe @rbvermaa ?
