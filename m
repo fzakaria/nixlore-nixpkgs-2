@@ -1,39 +1,58 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] Revert "python: breezy: 3.0.2 -> 3.1.0"
-Date: Tue, 18 Aug 2020 08:44:26 +0000
-Message-ID: <95738.patch.6da1d2e778d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] python3Packages.pipdate: fix build
+Date: Tue, 18 Aug 2020 08:44:27 +0000
+Message-ID: <95738.patch.8a0a1feab33f@nixpkgs.nixlore.dev>
 In-Reply-To: <95738@nixpkgs.nixlore.dev>
 References: <95738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95738/commits/6da1d2e778d8832e091aed8f754a84c043d0495c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95738/commits/8a0a1feab33fa91d451f691e5cba4f8e3519ed75
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 89437751f958b32123f5593a7268da5e40de0e80.
-
-Build adds more dependencies
 ---
- pkgs/development/python-modules/breezy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pipdate/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/breezy/default.nix b/pkgs/development/python-modules/breezy/default.nix
-index 55fb8deb5fc3..79a80451d028 100644
---- a/pkgs/development/python-modules/breezy/default.nix
-+++ b/pkgs/development/python-modules/breezy/default.nix
-@@ -11,11 +11,11 @@
+diff --git a/pkgs/development/python-modules/pipdate/default.nix b/pkgs/development/python-modules/pipdate/default.nix
+index c0a34d1d8a30..35fbb624e6b7 100644
+--- a/pkgs/development/python-modules/pipdate/default.nix
++++ b/pkgs/development/python-modules/pipdate/default.nix
+@@ -7,11 +7,13 @@
+ , importlib-metadata
+ , requests
+ , pytest
++, wheel
+ }:
  
  buildPythonPackage rec {
-   pname = "breezy";
--  version = "3.1.0";
-+  version = "3.0.2";
+   pname = "pipdate";
+   version = "0.5.2";
++  format = "pyproject";
+   disabled = isPy27; # abandoned
  
    src = fetchPypi {
-     inherit pname version;
--    sha256 = "1eff207403f48898fa3b3ffa7a4275197c6c58fec105ef267caf1f5fd5a6c7be";
-+    sha256 = "50f16bc7faf299f98fe58573da55b0664078f94b1a0e7f0ce9e1e6a0d47e68e0";
+@@ -19,6 +21,8 @@ buildPythonPackage rec {
+     sha256 = "507065231f2d50b6319d483432cba82aadad78be21b7a2969b5881ed8dee9ab4";
    };
  
-   propagatedBuildInputs = [ configobj six fastimport dulwich launchpadlib ];
++  nativeBuildInputs = [ wheel ];
++
+   propagatedBuildInputs = [
+     appdirs
+     requests
+@@ -26,12 +30,6 @@ buildPythonPackage rec {
+     importlib-metadata
+   ];
+ 
+-  # can be removed when https://github.com/nschloe/pipdate/pull/41 gets merged
+-  postPatch = ''
+-    substituteInPlace setup.cfg \
+-      --replace "importlib_metadata" "importlib_metadata; python_version < \"3.8\""
+-  '';
+-
+   checkInputs = [
+     pytest
+   ];
