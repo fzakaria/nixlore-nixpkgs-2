@@ -1,53 +1,32 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_pdfpc:_4.3.4_=E2=86=92_4.4.0?=
-Date: Tue, 18 Aug 2020 13:57:07 +0000
-Message-ID: <95753.patch.3cbef27b952e@nixpkgs.nixlore.dev>
-In-Reply-To: <95753@nixpkgs.nixlore.dev>
-References: <95753@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mozwire: init at 0.4.1
+Date: Tue, 18 Aug 2020 14:08:04 +0000
+Message-ID: <95754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95753/commits/3cbef27b952e383aaf98fc1bc8cd8ba007e6472f
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95754
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/pdfpc/default.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+###### Motivation for this change
+Add mozwire.
 
-diff --git a/pkgs/applications/misc/pdfpc/default.nix b/pkgs/applications/misc/pdfpc/default.nix
-index d8203b9e7b5d..4e172e5fd7c1 100644
---- a/pkgs/applications/misc/pdfpc/default.nix
-+++ b/pkgs/applications/misc/pdfpc/default.nix
-@@ -4,13 +4,13 @@
- stdenv.mkDerivation rec {
-   name = "${product}-${version}";
-   product = "pdfpc";
--  version = "4.3.4";
-+  version = "4.4.0";
- 
-   src = fetchFromGitHub {
-     repo = product;
-     owner = product;
-     rev = "v${version}";
--    sha256 = "07aafsm4jzdgpahz83p0ajv40hry7gviyadqi13ahr8xdhhwy2sd";
-+    sha256 = "0vh2r32akvasdrghkaq7ard24r2qncp34jfiyshi3zxabm9bhfaa";
-   };
- 
-   nativeBuildInputs = [
-@@ -31,14 +31,6 @@ stdenv.mkDerivation rec {
- 
-   cmakeFlags = stdenv.lib.optional stdenv.isDarwin "-DMOVIES=OFF";
- 
--  patches = [
--    # Fix build vala 0.46
--    (fetchpatch {
--      url = "https://github.com/pdfpc/pdfpc/commit/bbc16b97ecbdcdd22c2dc827a5c0e8b569073312.patch";
--      sha256 = "0wi1rqcvg65cxnxvmvavcvghqyksnpijq1p91m57jaby3hb0pdcy";
--    })
--  ];
--
-   meta = with stdenv.lib; {
-     description = "A presenter console with multi-monitor support for PDF files";
-     homepage = "https://pdfpc.github.io/";
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95754
+base-commit: eb87f723bb4a8da0d6db043dde36f314f4809481
