@@ -1,15 +1,18 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [r20.03] sigil: 0.9.14 -> 0.9.16, addressing CVE-2019-14452
-Date: Tue, 18 Aug 2020 22:49:31 +0000
-Message-ID: <95583.c675757302@nixpkgs.nixlore.dev>
-In-Reply-To: <95583@nixpkgs.nixlore.dev>
-References: <95583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] homeassistant: 0.114.0 -> 0.114.2
+Date: Tue, 18 Aug 2020 22:56:32 +0000
+Message-ID: <95679.c675759244@nixpkgs.nixlore.dev>
+In-Reply-To: <95679@nixpkgs.nixlore.dev>
+References: <95679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95583#issuecomment-675757302
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95679#issuecomment-675759244
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`QGuiApplication::font()` ? That's weird. I needed to run it under `nixGL` but it ran for me. Will take a closer look tomorrow.
+Result of `nixpkgs-review pr 95679` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+- home-assistant
