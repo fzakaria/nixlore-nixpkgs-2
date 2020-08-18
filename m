@@ -1,39 +1,84 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] patchelfUnstable: 2020-06-03 -> 2020-07-11
-Date: Tue, 18 Aug 2020 12:11:38 +0000
-Message-ID: <95748.patch.552c4d84caa5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] p4v: 2017.3.1601999 -> 2020.1.1966006
+Date: Tue, 18 Aug 2020 12:11:39 +0000
+Message-ID: <95748.patch.041f70f62f38@nixpkgs.nixlore.dev>
 In-Reply-To: <95748@nixpkgs.nixlore.dev>
 References: <95748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95748/commits/552c4d84caa5f1a7a806dd6e143889a84b821205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95748/commits/041f70f62f38de7bc77eeea725fda313cfe71fcd
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/patchelf/unstable.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../version-management/p4v/default.nix        | 29 ++++++++++++-------
+ 1 file changed, 18 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/patchelf/unstable.nix b/pkgs/development/tools/misc/patchelf/unstable.nix
-index 858e8e5a9b8f..0d9eeb84bfb4 100644
---- a/pkgs/development/tools/misc/patchelf/unstable.nix
-+++ b/pkgs/development/tools/misc/patchelf/unstable.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/applications/version-management/p4v/default.nix b/pkgs/applications/version-management/p4v/default.nix
+index 148f122f7c8b..01ea365b76c3 100644
+--- a/pkgs/applications/version-management/p4v/default.nix
++++ b/pkgs/applications/version-management/p4v/default.nix
+@@ -1,16 +1,16 @@
+-{ stdenv, fetchurl, lib, qtbase, qtmultimedia, qtscript, qtsensors, qtwebkit, openssl_1_0_2, xkeyboard_config, wrapQtAppsHook }:
++{ stdenv, fetchurl, lib, qtbase, qtmultimedia, qtscript, qtsensors, qtwebengine, qtwebkit, openssl, xkeyboard_config, patchelfUnstable, wrapQtAppsHook }:
  
  stdenv.mkDerivation rec {
-   name = "patchelf-${version}";
--  version = "2020-06-03";
-+  version = "2020-07-11";
+   pname = "p4v";
+-  version = "2017.3.1601999";
++  version = "2020.1.1966006";
  
-   src = fetchFromGitHub {
-     owner = "NixOS";
-     repo = "patchelf";
--    rev = "4aff679d9eaa1a3ec0228901a4e79b57361b4094";
--    sha256 = "1i47z2dl6pgv5krl58lwy3xs327jmhy9cni3b8yampab1kh9ad1l";
-+    rev = "126372b636733b160e693c9913e871f6755c02e";
-+    sha256 = "07cn40ypys5pyc3jfgxvqj7qk5v6m2rr5brnpmxdsl1557ryx226";
+   src = fetchurl {
+-    url = "https://cdist2.perforce.com/perforce/r17.3/bin.linux26x86_64/p4v.tgz";
+-    sha256 = "9ded42683141e1808535ec3e87d3149f890315c192d6e97212794fd54862b9a4";
++    url = "https://cdist2.perforce.com/perforce/r20.1/bin.linux26x86_64/p4v.tgz";
++    sha256 = "0zc70d7jgdrd2jli338n1h05hgb7jmmv8hvq205wh78vvllrlv10";
    };
  
-   # Drop test that fails on musl (?)
+   dontBuild = true;
+-  nativeBuildInputs = [ wrapQtAppsHook ];
++  nativeBuildInputs = [ patchelfUnstable wrapQtAppsHook ];
+ 
+   ldLibraryPath = lib.makeLibraryPath [
+       stdenv.cc.cc.lib
+@@ -18,26 +18,33 @@ stdenv.mkDerivation rec {
+       qtmultimedia
+       qtscript
+       qtsensors
++      qtwebengine
+       qtwebkit
+-      openssl_1_0_2
++      openssl
+   ];
+ 
+   dontWrapQtApps = true;
+   installPhase = ''
+     mkdir $out
+     cp -r bin $out
+-    mkdir -p $out/lib/p4v
+-    cp -r lib/p4v/P4VResources $out/lib/p4v
++    mkdir -p $out/lib
++    cp -r lib/P4VResources $out/lib
+ 
+     for f in $out/bin/*.bin ; do
+-      patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $f
+-
++      patchelf --set-rpath $ldLibraryPath --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $f
++      # combining this with above breaks rpath (patchelf bug?)
++      patchelf --add-needed libstdc++.so $f \
++               --clear-symbol-version _ZNSt20bad_array_new_lengthD1Ev \
++               --clear-symbol-version _ZTVSt20bad_array_new_length \
++               --clear-symbol-version _ZTISt20bad_array_new_length \
++               $f
+       wrapQtApp $f \
+-        --suffix LD_LIBRARY_PATH : ${ldLibraryPath} \
+         --suffix QT_XKB_CONFIG_ROOT : ${xkeyboard_config}/share/X11/xkb
+     done
+   '';
+ 
++  dontFixup = true;
++
+   meta = {
+     description = "Perforce Visual Client";
+     homepage = "https://www.perforce.com";
