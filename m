@@ -1,21 +1,31 @@
-From: "JJJollyjim" <JJJollyjim@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plasma broke after recent updates on unstable channel
-Date: Tue, 18 Aug 2020 20:14:26 +0000
-Message-ID: <95636.c675689834@nixpkgs.nixlore.dev>
-In-Reply-To: <95636@nixpkgs.nixlore.dev>
-References: <95636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.sopel: 7.0.5 -> 7.0.6
+Date: Tue, 18 Aug 2020 20:19:35 +0000
+Message-ID: <95689.rc472462554@nixpkgs.nixlore.dev>
+In-Reply-To: <95689.rc472388793@nixpkgs.nixlore.dev>
+References: <95689@nixpkgs.nixlore.dev> <95689.rc472388793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95636#issuecomment-675689834
-X-GitHub-Login: JJJollyjim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95689#discussion_r472462554
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The likely culprit (though I'm not super familiar with QML) is that these lines:
+> diff --git a/pkgs/development/python-modules/mocket/default.nix b/pkgs/development/python-modules/mocket/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    decorator
+> +    python_magic
+> +    urllib3
+> +    six
+> +  ] ++ lib.optionals (isPy27) [ six ];
+> +
+> +  # Pypi has no runtests.py, github has no requirements.txt. No way to test, no way to install.
+> +  doCheck = false;
 
-https://github.com/NixOS/nixpkgs/blob/feb9c28902eca0384484004e0b7dfe5ac8661d6c/pkgs/development/libraries/qt-5/5.12/qtdeclarative.patch#L8-L18
+Testing mocket requires packaging of pook, which requires mocket for testing.
 
-Are not present in the 5.14 version of the patch:
+Boom. Infinite loop.
 
-https://github.com/NixOS/nixpkgs/blob/feb9c28902eca0384484004e0b7dfe5ac8661d6c/pkgs/development/libraries/qt-5/5.14/qtdeclarative.patch#L1-L13
+I only ever wanted to fixup those packages, not maintain them :disappointed:
