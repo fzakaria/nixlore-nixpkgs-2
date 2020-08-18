@@ -1,37 +1,33 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] Revert "python: pecan: 1.3.3 -> 1.4.0"
-Date: Tue, 18 Aug 2020 08:44:28 +0000
-Message-ID: <95738.patch.fb8dfb756518@nixpkgs.nixlore.dev>
-In-Reply-To: <95738@nixpkgs.nixlore.dev>
-References: <95738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aisleriot: 3.22.9 -> 3.22.11
+Date: Tue, 18 Aug 2020 08:50:36 +0000
+Message-ID: <95671.c675350265@nixpkgs.nixlore.dev>
+In-Reply-To: <95671@nixpkgs.nixlore.dev>
+References: <95671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95738/commits/fb8dfb7565187bf605696df4e30660adcefef6b4
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95671#issuecomment-675350265
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit ab855922d2e72a528c05da5c6b8e94b2970cf1c1.
----
- pkgs/development/python-modules/pecan/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Looking at the derivation output, previously:
 
-diff --git a/pkgs/development/python-modules/pecan/default.nix b/pkgs/development/python-modules/pecan/default.nix
-index 88dff59dfe07..9f3c009f8c12 100644
---- a/pkgs/development/python-modules/pecan/default.nix
-+++ b/pkgs/development/python-modules/pecan/default.nix
-@@ -17,11 +17,11 @@
- 
- buildPythonPackage rec {
-   pname = "pecan";
--  version = "1.4.0";
-+  version = "1.3.3";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "4b2acd6802a04b59e306d0a6ccf37701d24376f4dc044bbbafba3afdf9d3389a";
-+    sha256 = "b5461add4e3f35a7ee377b3d7f72ff13e93f40f3823b3208ab978b29bde936ff";
-   };
- 
-   propagatedBuildInputs = [ singledispatch logutils ];
+```ShellSession
+$ file result/lib/aisleriot/guile/2.0/accordion.go
+result/lib/aisleriot/guile/2.0/accordion.go: Guile Object, little endian, 64bit, bytecode v2.0
+```
+
+now:
+
+```ShellSession
+$ file result/bin/.sol-wrapped 
+result/bin/.sol-wrapped: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /nix/store/mh78fk3x12q2a77srgkzv16h0irl8r61-glibc-2.31/lib/ld-linux-x86-64.so.2, for GNU/Linux 2.6.32, not stripped
+$ file result/lib/aisleriot/guile/2.2/athena.go
+result/lib/aisleriot/guile/2.2/athena.go: ELF 64-bit LSB shared object, no machine, version 1 (embedded), dynamically linked, with debug_info, not stripped
+$ patchelf --print-rpath result/lib/aisleriot/guile/2.2/athena.go
+patchelf: cannot find section '.dynstr'. The input file is most likely statically linked
+```
+
+**Edit:** the warning comes from `pkgs/build-support/setup-hooks/audit-tmpdir.sh` but incorrectly recognized Guile object files are still the underlying issue.
