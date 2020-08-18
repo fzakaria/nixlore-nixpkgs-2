@@ -1,33 +1,39 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aisleriot: 3.22.9 -> 3.22.11
-Date: Tue, 18 Aug 2020 08:50:36 +0000
-Message-ID: <95671.c675350265@nixpkgs.nixlore.dev>
-In-Reply-To: <95671@nixpkgs.nixlore.dev>
-References: <95671@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] magma: 2.5.0 -> 2.5.3
+Date: Tue, 18 Aug 2020 08:59:36 +0000
+Message-ID: <95739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95671#issuecomment-675350265
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95739
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at the derivation output, previously:
+###### Motivation for this change
 
-```ShellSession
-$ file result/lib/aisleriot/guile/2.0/accordion.go
-result/lib/aisleriot/guile/2.0/accordion.go: Guile Object, little endian, 64bit, bytecode v2.0
-```
+Other changes:
 
-now:
+- Move gfortran and cmake to nativeBuildInputs.
+- Magma now (only) generates dynamic libraries by default.
+- Use ninja for faster builds.
 
-```ShellSession
-$ file result/bin/.sol-wrapped 
-result/bin/.sol-wrapped: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /nix/store/mh78fk3x12q2a77srgkzv16h0irl8r61-glibc-2.31/lib/ld-linux-x86-64.so.2, for GNU/Linux 2.6.32, not stripped
-$ file result/lib/aisleriot/guile/2.2/athena.go
-result/lib/aisleriot/guile/2.2/athena.go: ELF 64-bit LSB shared object, no machine, version 1 (embedded), dynamically linked, with debug_info, not stripped
-$ patchelf --print-rpath result/lib/aisleriot/guile/2.2/athena.go
-patchelf: cannot find section '.dynstr'. The input file is most likely statically linked
-```
+`pytorchWithCuda` tested to build successfully.
 
-**Edit:** the warning comes from `pkgs/build-support/setup-hooks/audit-tmpdir.sh` but incorrectly recognized Guile object files are still the underlying issue.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95739
+base-commit: e0c07bc2e26cb612cad4bfdbd5570ad3137b10ea
