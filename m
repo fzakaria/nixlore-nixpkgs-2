@@ -1,37 +1,78 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Sarah Brofeldt" <sarah@qtr.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/zfs: Fix boot.zfs.forceImportAll
-Date: Tue, 18 Aug 2020 13:14:35 +0000
-Message-ID: <95751@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/tests/zfs: Test boot.zfs.forceImportAll
+Date: Tue, 18 Aug 2020 13:14:36 +0000
+Message-ID: <95751.patch.ffe4dbf32f43@nixpkgs.nixlore.dev>
+In-Reply-To: <95751@nixpkgs.nixlore.dev>
+References: <95751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95751/commits/ffe4dbf32f4335d9a8f7fc124ff7614fb9413363
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to the docs of [boot.zfs.forceImportAll](https://nixos.org/nixos/options.html#forceimportall) this option makes it so that non-root pools are forcibly imported. As far as I can figure out, and as the test included in this PR demonstrates, it actually does nothing :goggles:
-
-Fix it so that the zpool pool import service forcibly imports if the option is `true` (the default.)
-
-cc @adisbladis maybe? :slightly_smiling_face:
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95751
-base-commit: d7e7fb7e7d1704a69f45085fa2a314f2bc7de1df
+ nixos/tests/zfs.nix | 35 ++++++++++++++++++++++++++++++++++-
+ 1 file changed, 34 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/tests/zfs.nix b/nixos/tests/zfs.nix
+index 87e6c900c98e..e05cd540227a 100644
+--- a/nixos/tests/zfs.nix
++++ b/nixos/tests/zfs.nix
+@@ -18,7 +18,7 @@ let
+         maintainers = [ adisbladis ];
+       };
+ 
+-      machine = { pkgs, ... }: {
++      machine = { pkgs, lib, ... }: {
+         virtualisation.emptyDiskImages = [ 4096 ];
+         networking.hostId = "deadbeef";
+         boot.kernelPackages = kernelPackage;
+@@ -26,6 +26,24 @@ let
+         boot.zfs.enableUnstable = enableUnstable;
+ 
+         environment.systemPackages = [ pkgs.parted ];
++
++        # Setup regular fileSystems machinery to ensure forceImportAll can be
++        # tested via the regular service units.
++        fileSystems = lib.mkVMOverride {
++          "/forcepool" = {
++            device = "forcepool";
++            fsType = "zfs";
++            options = [ "noauto" ];
++          };
++        };
++
++        # forcepool doesn't exist at first boot, and we need to manually test
++        # the import after tweaking the hostId.
++        systemd.services.zfs-import-forcepool.wantedBy = lib.mkVMOverride [];
++        systemd.targets.zfs.wantedBy = lib.mkVMOverride [];
++        boot.zfs.forceImportAll = true;
++        # /dev/disk/by-id doesn't get populated in the NixOS test framework
++        boot.zfs.devNodes = "/dev/disk/by-uuid";
+       };
+ 
+       testScript = ''
+@@ -57,6 +75,21 @@ let
+             "zpool destroy rpool",
+             "udevadm settle",
+         )
++
++        with subtest("boot.zfs.forceImportAll works"):
++            machine.succeed(
++                "rm /etc/hostid",
++                "zgenhostid deadcafe",
++                "zpool create forcepool /dev/vdb1 -O mountpoint=legacy",
++            )
++            machine.shutdown()
++            machine.start()
++            machine.succeed("udevadm settle")
++            machine.fail("zpool import forcepool")
++            machine.succeed(
++                "systemctl start zfs-import-forcepool.service",
++                "mount -t zfs forcepool /tmp/mnt",
++            )
+       '' + extraTest;
+ 
+     };
