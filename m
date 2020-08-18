@@ -1,17 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "maxxk" <maxxk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aisleriot: 3.22.9 -> 3.22.11
-Date: Tue, 18 Aug 2020 09:07:14 +0000
-Message-ID: <95671.c675359106@nixpkgs.nixlore.dev>
-In-Reply-To: <95671@nixpkgs.nixlore.dev>
-References: <95671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.django-widget-tweaks: init at 1.4.8
+Date: Tue, 18 Aug 2020 09:08:50 +0000
+Message-ID: <95737.rc472032337@nixpkgs.nixlore.dev>
+In-Reply-To: <95737.rc472008228@nixpkgs.nixlore.dev>
+References: <95737@nixpkgs.nixlore.dev> <95737.rc472008228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95671#issuecomment-675359106
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95737#discussion_r472032337
+X-GitHub-Login: maxxk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the change is intentional according to https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=907061:
+> diff --git a/pkgs/development/python-modules/django-widget-tweaks/default.nix b/pkgs/development/python-modules/django-widget-tweaks/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  src = fetchFromGitHub { # package from Pypi missing runtests.py
+> +    owner = "jazzband";
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "00w1ja56dc7cyw7a3mph69ax6mkch1lsh4p98ijdhzfpjdy36rbg";
+> +  };
+> +
+> +  checkPhase = "python runtests.py";
 
-> I don't know all the details here, but I believe that Guile uses the ELF format,  for its byte-compiled files, and they *are* ELF files, but they're not "normal" executables.  They contain Guile VM byte code, data sections, etc.
+Fixed, thank you! Verified that tests work in pypy (`pypy3Packages.django-widget-tweaks`).
