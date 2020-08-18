@@ -1,15 +1,17 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aisleriot: 3.22.9 -> 3.22.11
-Date: Tue, 18 Aug 2020 03:39:04 +0000
-Message-ID: <95671.c675230527@nixpkgs.nixlore.dev>
-In-Reply-To: <95671@nixpkgs.nixlore.dev>
-References: <95671@nixpkgs.nixlore.dev>
+Subject: Re: Plasma broke after recent updates on unstable channel
+Date: Tue, 18 Aug 2020 04:00:53 +0000
+Message-ID: <95636.c675235395@nixpkgs.nixlore.dev>
+In-Reply-To: <95636@nixpkgs.nixlore.dev>
+References: <95636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95671#issuecomment-675230527
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95636#issuecomment-675235395
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar I do not know how to fix those, if you encountered something similar before please let me know...
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/is-plasma-broken/8621/2
