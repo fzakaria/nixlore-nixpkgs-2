@@ -1,15 +1,17 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gocode-gomod: 2019-03-27 -> 1.0.0
-Date: Tue, 18 Aug 2020 06:46:05 +0000
-Message-ID: <89724.merged.1597733165@nixpkgs.nixlore.dev>
-In-Reply-To: <89724@nixpkgs.nixlore.dev>
-References: <89724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Promote allowUnfreePredicate in remediation message
+Date: Tue, 18 Aug 2020 10:03:29 +0000
+Message-ID: <89564.c675387071@nixpkgs.nixlore.dev>
+In-Reply-To: <89564@nixpkgs.nixlore.dev>
+References: <89564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89724
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89564#issuecomment-675387071
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f976477e9f61578c5f7f0a33830cfaa81168d75.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/260
