@@ -1,35 +1,37 @@
-From: "Kiwi" <Kiwi@users.noreply.github.com>
+From: "Robert Djubek" <envy1988@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matterhorn: fix build for update
-Date: Tue, 18 Aug 2020 22:28:17 +0000
-Message-ID: <95773@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matterhorn: fix build for update
+Date: Tue, 18 Aug 2020 22:28:18 +0000
+Message-ID: <95773.patch.95defe735306@nixpkgs.nixlore.dev>
+In-Reply-To: <95773@nixpkgs.nixlore.dev>
+References: <95773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95773/commits/95defe7353065b914424a09f0a6a0ca667480a42
 X-GitHub-Login: Kiwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 new version wants newer brick and vty than on stackage
-
-###### Motivation for this change
-it's that time again; matterhorn got updated and wants updated dependencies
-
-###### Things done
-made it use the versions of brick and vty it wants
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95773
-base-commit: 019780631c0ef15e55d43f5090ce65d7edfe63f4
+ pkgs/development/haskell-modules/configuration-common.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 9bab2defb523..6a98c9a2613a 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -315,6 +315,13 @@ self: super: {
+     then dontCheck super.math-functions # "erf table" test fails on Darwin https://github.com/bos/math-functions/issues/63
+     else super.math-functions;
+   matplotlib = dontCheck super.matplotlib;
++
++  # Needs the latest version of vty and brick.
++  matterhorn = super.matterhorn.overrideScope (self: super: {
++    brick = self.brick_0_55;
++    vty = self.vty_5_30;
++  });
++
+   memcache = dontCheck super.memcache;
+   metrics = dontCheck super.metrics;
+   milena = dontCheck super.milena;
