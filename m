@@ -1,15 +1,32 @@
-From: "afontaine" <afontaine@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minio: support building on darwin
-Date: Tue, 18 Aug 2020 14:13:23 +0000
-Message-ID: <94873.c675503417@nixpkgs.nixlore.dev>
-In-Reply-To: <94873@nixpkgs.nixlore.dev>
-References: <94873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.*: 2020.1.* -> 2020.2
+Date: Tue, 18 Aug 2020 15:53:07 +0000
+Message-ID: <94893.r469594969@nixpkgs.nixlore.dev>
+In-Reply-To: <94893@nixpkgs.nixlore.dev>
+References: <94893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94873#issuecomment-675503417
-X-GitHub-Login: afontaine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94893#pullrequestreview-469594969
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah I just noticed the merge conflicts, they are all fixed up now :rocket:
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 94893 [1](https://github.com/Mic92/nixpkgs-review)  11 packages built:
+- jetbrains.clion
+- jetbrains.datagrip
+- jetbrains.goland
+- jetbrains.idea-community
+- jetbrains.idea-ultimate
+- jetbrains.mps
+- jetbrains.phpstorm
+- jetbrains.pycharm-community
+- jetbrains.pycharm-professional
+- jetbrains.ruby-mine
+- jetbrains.webstorm
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
