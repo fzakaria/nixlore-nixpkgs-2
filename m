@@ -1,15 +1,15 @@
-From: "JJJollyjim" <JJJollyjim@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: keepassx-community: Text and images are cut-off
-Date: Tue, 18 Aug 2020 19:44:54 +0000
-Message-ID: <95749.c675676727@nixpkgs.nixlore.dev>
-In-Reply-To: <95749@nixpkgs.nixlore.dev>
-References: <95749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.coloredlogs: remove obsolete patch
+Date: Tue, 18 Aug 2020 19:48:19 +0000
+Message-ID: <95759.c675678269@nixpkgs.nixlore.dev>
+In-Reply-To: <95759@nixpkgs.nixlore.dev>
+References: <95759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95749#issuecomment-675676727
-X-GitHub-Login: JJJollyjim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95759#issuecomment-675678269
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(I feel like I've seen similar issues in the past due to display scaling misconfigurations)
+@marsam @risicle  I think you two use darwin, do you mind verifying this builds?
