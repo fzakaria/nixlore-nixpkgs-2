@@ -1,32 +1,30 @@
 From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python3Packages.sopel: 7.0.5 -> 7.0.6
-Date: Tue, 18 Aug 2020 18:14:38 +0000
-Message-ID: <95689.rc472390081@nixpkgs.nixlore.dev>
-In-Reply-To: <95689.patch.9c767bc4720a@nixpkgs.nixlore.dev>
-References: <95689@nixpkgs.nixlore.dev> <95689.patch.9c767bc4720a@nixpkgs.nixlore.dev>
+Date: Tue, 18 Aug 2020 18:15:21 +0000
+Message-ID: <95689.rc472390517@nixpkgs.nixlore.dev>
+In-Reply-To: <95689.patch.e83abafa1b3d@nixpkgs.nixlore.dev>
+References: <95689@nixpkgs.nixlore.dev> <95689.patch.e83abafa1b3d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95689#discussion_r472390081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95689#discussion_r472390517
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/geoip2/default.nix b/pkgs/development/python-modules/geoip2/default.nix
-> @@ -1,24 +1,29 @@
+> diff --git a/pkgs/development/python-modules/sopel/default.nix b/pkgs/development/python-modules/sopel/default.nix
+> @@ -29,20 +30,26 @@ buildPythonPackage rec {
 > [...]
-> +    sha256 = "06q9r5sdmncj4yaxrdf0mls05jb5n6pwhf8j8r74825cks4mvysa";
->    };
->  
-> -  propagatedBuildInputs = [ requests maxminddb ]
-> -    ++ lib.optionals isPy27 [ ipaddress ];
-> +  patchPhase = ''
-> +    substituteInPlace requirements.txt --replace "requests>=2.24.0" "requests>=2.23.0"
-> +  '';
+>      xmltodict
+>    ];
+> 
+>    # remove once https://github.com/sopel-irc/sopel/pull/1653 lands
+>    postPatch = ''
+>      substituteInPlace requirements.txt \
+> -      --replace "praw<6.0.0" "praw<7.0.0"
+> +      --replace "praw>=4.0.0,<6.0.0" "praw>=4.0.0,<8.0.0"
 
 ```suggestion
-  postPatch= ''
-    substituteInPlace requirements.txt --replace "requests>=2.24.0" "requests"
-  '';
+      --replace "praw>=4.0.0,<6.0.0" "praw"
 ```
-Personal preference is not to lock versions here at all. The tests should fail if it doesn't work with that version.
+Could try not locking version and just have failed tests indicate that it doesn't work.
