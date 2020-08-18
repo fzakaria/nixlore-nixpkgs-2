@@ -1,19 +1,18 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test-instrumentation: properly import `options` for `qemu`-check
-Date: Tue, 18 Aug 2020 10:59:20 +0000
-Message-ID: <95743.r469214340@nixpkgs.nixlore.dev>
-In-Reply-To: <95743@nixpkgs.nixlore.dev>
-References: <95743@nixpkgs.nixlore.dev>
+Subject: GHC 8.10.2 fails to compile
+Date: Tue, 18 Aug 2020 11:57:14 +0000
+Message-ID: <95747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95743#pullrequestreview-469214340
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95747
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://gitlab.haskell.org/ghc/ghc/-/issues/18549
 
-I'd recommend removing `with lib`, but otherwise lgtm.
+I'm testing a patch that reverts mentioned commit.
 
-Reviewed-by: roberth <roberth@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/95747
