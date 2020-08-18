@@ -1,15 +1,15 @@
-From: "koslambrou" <koslambrou@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: pythonPackages.rdflib-jsonld
-Date: Tue, 18 Aug 2020 09:58:58 +0000
-Message-ID: <95707.c675384872@nixpkgs.nixlore.dev>
-In-Reply-To: <95707@nixpkgs.nixlore.dev>
-References: <95707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.sopel: 7.0.5 -> 7.0.6
+Date: Tue, 18 Aug 2020 10:16:49 +0000
+Message-ID: <95689.c675393018@nixpkgs.nixlore.dev>
+In-Reply-To: <95689@nixpkgs.nixlore.dev>
+References: <95689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95707#issuecomment-675384872
-X-GitHub-Login: koslambrou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95689#issuecomment-675393018
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awaiting PR acceptance #95711
+Thanks, that explanation helped!
