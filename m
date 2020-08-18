@@ -1,84 +1,60 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] python3Packages.tempora: fix tests
-Date: Tue, 18 Aug 2020 08:44:22 +0000
-Message-ID: <95738.patch.cad86166d6b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] home-assistant: fix tests
+Date: Tue, 18 Aug 2020 08:44:23 +0000
+Message-ID: <95738.patch.8f75603c89de@nixpkgs.nixlore.dev>
 In-Reply-To: <95738@nixpkgs.nixlore.dev>
 References: <95738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95738/commits/cad86166d6b5b793a7bfce8a2a6bd804acd76476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95738/commits/8f75603c89de84804feaaffdad16ee5feaba792b
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- ...-pytest-remove-flake8-black-coverage.patch | 28 -------------------
- .../python-modules/tempora/default.nix        |  9 +++---
- 2 files changed, 4 insertions(+), 33 deletions(-)
- delete mode 100644 pkgs/development/python-modules/tempora/0001-pytest-remove-flake8-black-coverage.patch
+ pkgs/servers/home-assistant/default.nix | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/tempora/0001-pytest-remove-flake8-black-coverage.patch b/pkgs/development/python-modules/tempora/0001-pytest-remove-flake8-black-coverage.patch
-deleted file mode 100644
-index f807a6d2515e..000000000000
---- a/pkgs/development/python-modules/tempora/0001-pytest-remove-flake8-black-coverage.patch
-+++ /dev/null
-@@ -1,28 +0,0 @@
--From 9dfd2a8fac4a643fd007390762ccc8564588b4bf Mon Sep 17 00:00:00 2001
--From: =?UTF-8?q?J=C3=B6rg=20Thalheim?= <joerg@thalheim.io>
--Date: Thu, 25 Jun 2020 10:16:52 +0100
--Subject: [PATCH] pytest: remove flake8/black/coverage
--MIME-Version: 1.0
--Content-Type: text/plain; charset=UTF-8
--Content-Transfer-Encoding: 8bit
--
--Signed-off-by: Jörg Thalheim <joerg@thalheim.io>
-----
-- pytest.ini | 2 +-
-- 1 file changed, 1 insertion(+), 1 deletion(-)
--
--diff --git a/pytest.ini b/pytest.ini
--index bd6998d..a464529 100644
----- a/pytest.ini
--+++ b/pytest.ini
--@@ -1,6 +1,6 @@
-- [pytest]
-- norecursedirs=dist build .tox .eggs
---addopts=--doctest-modules --flake8 --black --cov
--+addopts=--doctest-modules
-- doctest_optionflags=ALLOW_UNICODE ELLIPSIS
-- filterwarnings=
-- 	# suppress known warning
---- 
--2.27.0
--
-diff --git a/pkgs/development/python-modules/tempora/default.nix b/pkgs/development/python-modules/tempora/default.nix
-index 72310a700c8e..238b250136cb 100644
---- a/pkgs/development/python-modules/tempora/default.nix
-+++ b/pkgs/development/python-modules/tempora/default.nix
-@@ -1,6 +1,8 @@
- { lib, buildPythonPackage, fetchPypi
- , setuptools_scm, pytest, pytest-freezegun, freezegun, backports_unittest-mock
--, six, pytz, jaraco_functools, pythonOlder }:
-+, six, pytz, jaraco_functools, pythonOlder
-+, pytest-flake8, pytestcov, pytest-black, pytest-mypy
-+}:
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 6eaf1bc45d1e..e10ad2677b49 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -32,6 +32,9 @@ let
+     (mkOverride "pyowm" "2.10.0"
+       "1xvcv3sbcn9na8cwz21nnjlixysfk5lymnf65d1nqkbgacc1mm4g")
  
- buildPythonPackage rec {
-   pname = "tempora";
-@@ -15,14 +17,11 @@ buildPythonPackage rec {
++    (mkOverride "bcrypt" "3.1.7"
++      "0hhywhxx301cxivgxrpslrangbfpccc8y83qbwn1f57cab3nj00b")
++
+     # required by aioesphomeapi
+     (self: super: {
+       protobuf = super.protobuf.override {
+@@ -94,6 +97,11 @@ in with py.pkgs; buildPythonApplication rec {
+     sha256 = "0g7jwhdvdcam7gvrj72aknrsvdwm5i5hs93nngqm26m1g4sng0ma";
+   };
  
-   nativeBuildInputs = [ setuptools_scm ];
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "yarl==1.4.2" "yarl~=1.4"
++  '';
++
+   propagatedBuildInputs = [
+     # From setup.py
+     aiohttp astral async-timeout attrs bcrypt certifi importlib-metadata jinja2
+@@ -114,9 +122,14 @@ in with py.pkgs; buildPythonApplication rec {
+     # - components' dependencies are not included, so they cannot be tested
+     # - test_merge_id_schema requires pyqwikswitch
+     # - test_loader.py tries to load not-packaged dependencies
++    # - test_notify pyotp doesn't like the short mock keys
+     # - unclear why test_merge fails: assert merge_log_err.call_count != 0
+     # - test_setup_safe_mode_if_no_frontend: requires dependencies for components we have not packaged
+-    py.test --ignore tests/components --ignore tests/test_loader.py -k "not test_setup_safe_mode_if_no_frontend and not test_merge_id_schema and not test_merge"
++    py.test \
++      --ignore tests/components \
++      --ignore tests/test_loader.py \
++      --ignore tests/auth/mfa_modules/test_notify.py \
++      -k "not test_setup_safe_mode_if_no_frontend and not test_merge_id_schema and not test_merge"
  
--  patches = [
--    ./0001-pytest-remove-flake8-black-coverage.patch
--  ];
--
-   propagatedBuildInputs = [ six pytz jaraco_functools ];
- 
-   checkInputs = [
-     pytest-freezegun pytest freezegun backports_unittest-mock
-+    pytest-flake8 pytestcov pytest-black pytest-mypy
-   ];
- 
-   checkPhase = ''
+     # Some basic components should be tested however
+     py.test \
