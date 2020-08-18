@@ -1,38 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] virt-manager-qt: 0.70.91 -> 0.71.95
-Date: Tue, 18 Aug 2020 04:14:17 +0000
-Message-ID: <95728.patch.8336ba388882@nixpkgs.nixlore.dev>
-In-Reply-To: <95728@nixpkgs.nixlore.dev>
-References: <95728@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskellPackages.taskell: unbreak
+Date: Tue, 18 Aug 2020 04:50:02 +0000
+Message-ID: <95729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95728/commits/8336ba3888820f32ddf4b331091657241a82f834
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95729
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/virt-manager/qt.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/virtualization/virt-manager/qt.nix b/pkgs/applications/virtualization/virt-manager/qt.nix
-index 85bc7c428ff2..7112a8b33e8d 100644
---- a/pkgs/applications/virtualization/virt-manager/qt.nix
-+++ b/pkgs/applications/virtualization/virt-manager/qt.nix
-@@ -6,13 +6,13 @@
- 
- mkDerivation rec {
-   pname = "virt-manager-qt";
--  version = "0.70.91";
-+  version = "0.71.95";
- 
-   src = fetchFromGitHub {
-     owner  = "F1ash";
-     repo   = "qt-virt-manager";
-     rev    = version;
--    sha256 = "1z2kq88lljvr24z1kizvg3h7ckf545h4kjhhrjggkr0w4wjjwr43";
-+    sha256 = "1s8753bzsjyixpv1c2l9d1xjcn8i47k45qj7pr50prc64ldf5f47";
-   };
- 
-   cmakeFlags = [
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95729
+base-commit: 18e7dc19d5c1597dfc5afc4313effd97b84ecb73
