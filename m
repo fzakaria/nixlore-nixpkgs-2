@@ -1,39 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qjackctl: 0.6.2 -> 0.6.3
-Date: Tue, 18 Aug 2020 05:50:07 +0000
-Message-ID: <95732.patch.cecb579cf967@nixpkgs.nixlore.dev>
-In-Reply-To: <95732@nixpkgs.nixlore.dev>
-References: <95732@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] stdenv: expose libc/c++ stdlib header at runtime
+Date: Tue, 18 Aug 2020 06:08:46 +0000
+Message-ID: <95733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95732/commits/cecb579cf9675bdc515d308def510d64710dc298
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95733
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/qjackctl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/qjackctl/default.nix b/pkgs/applications/audio/qjackctl/default.nix
-index 87666940c151..8cb28dcfd5af 100644
---- a/pkgs/applications/audio/qjackctl/default.nix
-+++ b/pkgs/applications/audio/qjackctl/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, mkDerivation, fetchurl, pkgconfig, alsaLib, libjack2, dbus, qtbase, qttools, qtx11extras }:
- 
- mkDerivation rec {
--  version = "0.6.2";
-+  version = "0.6.3";
-   pname = "qjackctl";
- 
-   # some dependencies such as killall have to be installed additionally
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/qjackctl/${pname}-${version}.tar.gz";
--    sha256 = "1rjhdyp0wzhlqr4cn80rh1qhby998cpqv81j1bbb9hfsiq77viqy";
-+    sha256 = "0zbb4jlx56qvcqyhx34mbagkqf3wbxgj84hk0ppf5cmcrxv67d4x";
-   };
- 
-   buildInputs = [
+It evaluate, but I need to test it actually.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95733
+base-commit: d7e7aaa9b679851cc666436e43bb74278926fcd7
