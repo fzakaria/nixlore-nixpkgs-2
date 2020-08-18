@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] fontconfig_210: remove package
-Date: Tue, 18 Aug 2020 23:19:45 +0000
-Message-ID: <93562.rc472545686@nixpkgs.nixlore.dev>
+Date: Tue, 18 Aug 2020 23:23:15 +0000
+Message-ID: <93562.rc472546843@nixpkgs.nixlore.dev>
 In-Reply-To: <93562.rc472213377@nixpkgs.nixlore.dev>
 References: <93562@nixpkgs.nixlore.dev> <93562.rc472213377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93562#discussion_r472545686
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93562#discussion_r472546843
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +               $dst/51-local.conf \
 > +               --replace local.conf /etc/fonts/${pkg.configVersion}/local.conf
 
-Not sure I grok this. Can you file a PR to master on what's needed to change?
+These six lines should have remained removed. I will not get to filing PR before tomorrow.
