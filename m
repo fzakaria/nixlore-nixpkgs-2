@@ -1,33 +1,43 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xdg-utils: fix mailto-vulnerability
-Date: Tue, 18 Aug 2020 15:58:49 +0000
-Message-ID: <95758@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xdg-utils: fix mailto-vulnerability
+Date: Tue, 18 Aug 2020 15:58:50 +0000
+Message-ID: <95758.patch.02eeabce4c32@nixpkgs.nixlore.dev>
+In-Reply-To: <95758@nixpkgs.nixlore.dev>
+References: <95758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95758/commits/02eeabce4c32c1d6a05ceeb4c4efac977514c74f
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://www.nds.ruhr-uni-bochum.de/media/nds/veroeffentlichungen/2020/08/15/mailto-paper.pdf
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95758
-base-commit: 466194482c2a46466a54ddf3c6adf8579ec9c7b1
+ pkgs/tools/X11/xdg-utils/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/X11/xdg-utils/default.nix b/pkgs/tools/X11/xdg-utils/default.nix
+index ccea6a2233cc..16bf0a0cecff 100644
+--- a/pkgs/tools/X11/xdg-utils/default.nix
++++ b/pkgs/tools/X11/xdg-utils/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, fetchFromGitHub
++{ stdenv, fetchurl, fetchFromGitHub, fetchpatch
+ , file, libxslt, docbook_xml_dtd_412, docbook_xsl, xmlto
+ , w3m, gnugrep, gnused, coreutils, xset, perlPackages
+ , mimiSupport ? false, gawk ? null }:
+@@ -32,6 +32,14 @@ stdenv.mkDerivation rec {
+   # just needed when built from git
+   buildInputs = [ libxslt docbook_xml_dtd_412 docbook_xsl xmlto w3m ];
+ 
++  patches = [
++    # https://gitlab.freedesktop.org/xdg/xdg-utils/-/merge_requests/28
++    (fetchpatch { 
++      url = "https://gitlab.freedesktop.org/Mic92/xdg-utils/-/commit/1f199813e0eb0246f63b54e9e154970e609575af.patch";
++      sha256 = "0vk2av4mr4b5n9xg41f9ky494l3i0hxf87461pjz33qf1hnspavi";
++    })
++  ];
++
+   postInstall = stdenv.lib.optionalString mimiSupport ''
+     cp ${mimisrc}/xdg-open $out/bin/xdg-open
+   '' + ''
