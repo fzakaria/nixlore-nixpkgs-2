@@ -1,36 +1,17 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nghttp2: 1.40.0 -> 1.41.0
-Date: Tue, 18 Aug 2020 18:23:23 +0000
-Message-ID: <95763.patch.4689be1052b6@nixpkgs.nixlore.dev>
-In-Reply-To: <95763@nixpkgs.nixlore.dev>
-References: <95763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.sopel: 7.0.5 -> 7.0.6
+Date: Tue, 18 Aug 2020 18:25:44 +0000
+Message-ID: <95689.r469716056@nixpkgs.nixlore.dev>
+In-Reply-To: <95689@nixpkgs.nixlore.dev>
+References: <95689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95763/commits/4689be1052b6ca8239f1ae72b59b7828dec51818
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95689#pullrequestreview-469716056
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/nghttp2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> is ofborg dead?
 
-diff --git a/pkgs/development/libraries/nghttp2/default.nix b/pkgs/development/libraries/nghttp2/default.nix
-index 3294674e178e..c9ccf63f8895 100644
---- a/pkgs/development/libraries/nghttp2/default.nix
-+++ b/pkgs/development/libraries/nghttp2/default.nix
-@@ -27,11 +27,11 @@ let inherit (stdenv.lib) optional optionals optionalString; in
- 
- stdenv.mkDerivation rec {
-   pname = "nghttp2";
--  version = "1.40.0";
-+  version = "1.41.0";
- 
-   src = fetchurl {
-     url = "https://github.com/${pname}/${pname}/releases/download/v${version}/${pname}-${version}.tar.bz2";
--    sha256 = "0kyrgd4s2pq51ps5z385kw1hn62m8qp7c4h6im0g4ibrf89qwxc2";
-+    sha256 = "0h12wz72paxnj8l9vv2qfgfbmj20c6pz6xbilb7ns9zcwxwa0p34";
-   };
- 
-   outputs = [ "bin" "out" "dev" "lib" ]
+@jonringer Yeah, graham is on vacation and cole and LnL apparently can't fix this.
