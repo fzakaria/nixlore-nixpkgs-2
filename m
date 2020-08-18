@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/modules: improve error-message for undeclared options if prefix contains no options
-Date: Tue, 18 Aug 2020 16:26:56 +0000
-Message-ID: <95446.merged.1597768016@nixpkgs.nixlore.dev>
-In-Reply-To: <95446@nixpkgs.nixlore.dev>
-References: <95446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mycrypto: init at 1.7.11
+Date: Tue, 18 Aug 2020 18:16:15 +0000
+Message-ID: <95534.c675635892@nixpkgs.nixlore.dev>
+In-Reply-To: <95534@nixpkgs.nixlore.dev>
+References: <95534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95446
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95534#issuecomment-675635892
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8962fd92ed4c1afeb6badbddc57002f53cc4a8f.
+was able to relaunch it, sorry for not getting back around to this
