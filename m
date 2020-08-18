@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: rename 1000101 to b1000101
-Date: Sun, 16 Aug 2020 03:11:54 +0000
-Message-ID: <90029.c674471914@nixpkgs.nixlore.dev>
-In-Reply-To: <90029@nixpkgs.nixlore.dev>
-References: <90029@nixpkgs.nixlore.dev>
+Subject: Re: Silent runtime error due to not finding LLVMPolly.so
+Date: Tue, 18 Aug 2020 07:33:34 +0000
+Message-ID: <89954.c675310536@nixpkgs.nixlore.dev>
+In-Reply-To: <89954@nixpkgs.nixlore.dev>
+References: <89954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90029#issuecomment-674471914
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89954#issuecomment-675310536
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR to use a underscore prefix like we do for packages: https://github.com/NixOS/nixpkgs/pull/95553
+Closing this as the packaged version apparently works fine and the build environment issue is no longer relevant to me.
+
+Thanks for your help & patience!
