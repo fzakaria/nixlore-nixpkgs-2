@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "d-goldin" <d-goldin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellyfin 10.5.5 -> 10.6.0
-Date: Tue, 18 Aug 2020 16:29:35 +0000
-Message-ID: <93654.c675582665@nixpkgs.nixlore.dev>
-In-Reply-To: <93654@nixpkgs.nixlore.dev>
-References: <93654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/security.gnupg: provisioning GnuPG-protected secrets through the Nix store
+Date: Tue, 18 Aug 2020 19:01:55 +0000
+Message-ID: <93659.c675657583@nixpkgs.nixlore.dev>
+In-Reply-To: <93659@nixpkgs.nixlore.dev>
+References: <93659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93654#issuecomment-675582665
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93659#issuecomment-675657583
+X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Sorry for the late response, was kinda swamped. 
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/203
+Removing myself from reviewers, since I'm personally not very keen on an approach tied to a specific "backend", but also don't want to block this PR in any way.
+
+Aside from that, without having tried it, I think this is a rather small addition easy enough to get in and can be useful enough to some people/setups with only moderate transition costs should something else come around.
+
+What I think could be important here to get more feedback is an updated documentation on the usage scenarios early on, including scenarios in which this would not work well (i.e. to aid reviewers/testers gain understanding quicker). For instance, from first glance it seems to me like this would not work with services utilizing `DynamicUser`, of which we can expect more in the future based on https://github.com/NixOS/rfcs/blob/master/rfcs/0052-dynamic-ids.md. Maybe it would be possible to add some checks to break early on for services which don't fulfill those potential expectations.
+
+What would be also good to check is whether this could benefit from some likely upcoming related changes in systemd and how this might change the interface (see https://github.com/systemd/systemd/pull/16568).
