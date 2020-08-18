@@ -1,27 +1,18 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/modules: improve error-message for undeclared options if prefix contains no options
-Date: Tue, 18 Aug 2020 13:25:43 +0000
-Message-ID: <95446.rc472193585@nixpkgs.nixlore.dev>
-In-Reply-To: <95446.rc472135697@nixpkgs.nixlore.dev>
-References: <95446@nixpkgs.nixlore.dev> <95446.rc472135697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nar-serve: init at 0.3.0
+Date: Tue, 18 Aug 2020 15:01:49 +0000
+Message-ID: <95420.c675532801@nixpkgs.nixlore.dev>
+In-Reply-To: <95420@nixpkgs.nixlore.dev>
+References: <95420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95446#discussion_r472193585
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95420#issuecomment-675532801
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/modules.nix b/lib/modules.nix
-> @@ -115,8 +115,19 @@ rec {
-> [...]
-> +            firstDef = head merged.unmatchedDefns;
-> +            baseMsg = "The option `${showOption (prefix ++ firstDef.prefix)}' defined in `${firstDef.file}' does not exist.";
-> +          in
-> +            if attrNames options == [ "_module" ]
-> +              then throw ''
-> +                ${baseMsg}
-> +
-> +                However it seems as there are no options defined in ${showOption (prefix ++ firstDef.prefix)}. Are you sure you've
+Result of `nixpkgs-review pr 95420` [1](https://github.com/Mic92/nixpkgs-review)
 
-It's changed now.
+  1 package built:
+- nar-serve
