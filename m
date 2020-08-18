@@ -1,49 +1,34 @@
-From: "wucke13" <wucke13@gmail.com>
+From: "kalekseev" <kalekseev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mattermost: 5.25.0 -> 5.25.3
-Date: Tue, 18 Aug 2020 10:30:52 +0000
-Message-ID: <95744.patch.9ce2c3804ad4@nixpkgs.nixlore.dev>
-In-Reply-To: <95744@nixpkgs.nixlore.dev>
-References: <95744@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] chamber: init at 2.8.2
+Date: Tue, 18 Aug 2020 10:32:49 +0000
+Message-ID: <95745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95744/commits/9ce2c3804ad4017aed312245dc4177735f7ad89a
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95745
+X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mattermost/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/mattermost/default.nix b/pkgs/servers/mattermost/default.nix
-index 520d28715d58..722802a019d2 100644
---- a/pkgs/servers/mattermost/default.nix
-+++ b/pkgs/servers/mattermost/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchurl, fetchFromGitHub, buildGoPackage, buildEnv }:
- 
- let
--  version = "5.25.0";
-+  version = "5.25.3";
- 
-   mattermost-server = buildGoPackage rec {
-     pname = "mattermost-server";
-@@ -11,7 +11,7 @@ let
-       owner = "mattermost";
-       repo = "mattermost-server";
-       rev = "v${version}";
--      sha256 = "002mbpgsk988pfjla84ngixq4jmgjgr3gj3h874y1njgz8xq0d92";
-+      sha256 = "03xcwlbb9ff5whsdn2m3kqskxpwpfciikjjndbhksc8k8963z07j";
-     };
- 
-     goPackagePath = "github.com/mattermost/mattermost-server";
-@@ -29,7 +29,7 @@ let
- 
-     src = fetchurl {
-       url = "https://releases.mattermost.com/${version}/mattermost-${version}-linux-amd64.tar.gz";
--      sha256 = "08sp4idms7qyafk59plfzk380r72bphqa3ka648v25wh5h3293pn";
-+      sha256 = "1p1qxzrd6rj1i43vj18ysknrw2v02s7llx94nrdd5lk10ayzmg63";
-     };
- 
-     installPhase = ''
+[Chamber](https://github.com/segmentio/chamber) is a tool for managing secrets. Currently it does so by storing secrets in SSM Parameter Store, an AWS service for storing secrets.
+Basic use case is that you want to allow some IAM role to run service that require configuration, chamber helps manage config params in AWS SSM so iam user can start service by passing config from SSM, eg: `aws-vault exec development -- chamber exec loadbalancers -- nginx`
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95745
+base-commit: fbff732e86e7b1091f2d2a0128f86516c1de4429
