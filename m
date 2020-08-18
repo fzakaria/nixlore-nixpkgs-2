@@ -1,31 +1,35 @@
-From: "maxxk" <maxxk@users.noreply.github.com>
+From: "Maxim Krivchikov" <maxim.krivchikov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.django-widget-tweaks: init at 1.4.8
-Date: Tue, 18 Aug 2020 08:01:02 +0000
-Message-ID: <95737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add maxxk
+Date: Tue, 18 Aug 2020 08:01:03 +0000
+Message-ID: <95737.patch.6e32f0732113@nixpkgs.nixlore.dev>
+In-Reply-To: <95737@nixpkgs.nixlore.dev>
+References: <95737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95737/commits/6e32f07321138125fba20ab48a3aee6bf86dae33
 X-GitHub-Login: maxxk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95737
-base-commit: 0657fe4bf44b14a9d55f40124b5026a549c3fce2
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index cc3c6b2a2213..676e67b76449 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5181,6 +5181,12 @@
+     githubId = 35892750;
+     name = "Maxine Aubrey";
+   };
++  maxxk = {
++    email = "maxim.krivchikov@gmail.com";
++    github = "maxxk";
++    githubId = 1191859;
++    name = "Maxim Krivchikov";
++  };
+   mbakke = {
+     email = "mbakke@fastmail.com";
+     github = "mbakke";
