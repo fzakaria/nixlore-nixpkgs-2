@@ -1,31 +1,39 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] p4v: 2017.3.1601999 -> 2020.1.1966006
-Date: Tue, 18 Aug 2020 12:11:37 +0000
-Message-ID: <95748@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] patchelfUnstable: 2020-06-03 -> 2020-07-11
+Date: Tue, 18 Aug 2020 12:11:38 +0000
+Message-ID: <95748.patch.552c4d84caa5@nixpkgs.nixlore.dev>
+In-Reply-To: <95748@nixpkgs.nixlore.dev>
+References: <95748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95748/commits/552c4d84caa5f1a7a806dd6e143889a84b821205
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95748
-base-commit: bae91fb6c951ae9d703195800eea60a1dc03eae3
+ pkgs/development/tools/misc/patchelf/unstable.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/patchelf/unstable.nix b/pkgs/development/tools/misc/patchelf/unstable.nix
+index 858e8e5a9b8f..0d9eeb84bfb4 100644
+--- a/pkgs/development/tools/misc/patchelf/unstable.nix
++++ b/pkgs/development/tools/misc/patchelf/unstable.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "patchelf-${version}";
+-  version = "2020-06-03";
++  version = "2020-07-11";
+ 
+   src = fetchFromGitHub {
+     owner = "NixOS";
+     repo = "patchelf";
+-    rev = "4aff679d9eaa1a3ec0228901a4e79b57361b4094";
+-    sha256 = "1i47z2dl6pgv5krl58lwy3xs327jmhy9cni3b8yampab1kh9ad1l";
++    rev = "126372b636733b160e693c9913e871f6755c02e";
++    sha256 = "07cn40ypys5pyc3jfgxvqj7qk5v6m2rr5brnpmxdsl1557ryx226";
+   };
+ 
+   # Drop test that fails on musl (?)
