@@ -1,39 +1,39 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] Revert "python: jq: 0.1.6 -> 1.0.2"
-Date: Tue, 18 Aug 2020 08:44:25 +0000
-Message-ID: <95738.patch.a40e6e1a610c@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] Revert "python: breezy: 3.0.2 -> 3.1.0"
+Date: Tue, 18 Aug 2020 08:44:26 +0000
+Message-ID: <95738.patch.6da1d2e778d8@nixpkgs.nixlore.dev>
 In-Reply-To: <95738@nixpkgs.nixlore.dev>
 References: <95738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95738/commits/a40e6e1a610ccc747c7ff71dfd0995a63cf638ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95738/commits/6da1d2e778d8832e091aed8f754a84c043d0495c
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit d7230f4d610fed5435137a2c0c112de5fbb62e86.
+This reverts commit 89437751f958b32123f5593a7268da5e40de0e80.
 
-A lot going on to build this
+Build adds more dependencies
 ---
- pkgs/development/python-modules/jq/default.nix | 4 ++--
+ pkgs/development/python-modules/breezy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jq/default.nix b/pkgs/development/python-modules/jq/default.nix
-index 9e3846090cd1..3f1941b2a2bd 100644
---- a/pkgs/development/python-modules/jq/default.nix
-+++ b/pkgs/development/python-modules/jq/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/breezy/default.nix b/pkgs/development/python-modules/breezy/default.nix
+index 55fb8deb5fc3..79a80451d028 100644
+--- a/pkgs/development/python-modules/breezy/default.nix
++++ b/pkgs/development/python-modules/breezy/default.nix
+@@ -11,11 +11,11 @@
  
  buildPythonPackage rec {
-   pname = "jq";
--  version = "1.0.2";
-+  version = "0.1.6";
+   pname = "breezy";
+-  version = "3.1.0";
++  version = "3.0.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "9fe6ce07bc8d209c385d8ba132a2971c69aef015103c46bea87a73a16c5ec147";
-+    sha256 = "34bdf9f9e49e522e1790afc03f3584c6b57329215ea0567fb2157867d6d6f602";
+-    sha256 = "1eff207403f48898fa3b3ffa7a4275197c6c58fec105ef267caf1f5fd5a6c7be";
++    sha256 = "50f16bc7faf299f98fe58573da55b0664078f94b1a0e7f0ce9e1e6a0d47e68e0";
    };
-   patches = [ ./jq-py-setup.patch ];
  
+   propagatedBuildInputs = [ configobj six fastimport dulwich launchpadlib ];
