@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] cloud-init: 0.7.9 -> 20.2 (python3!)
-Date: Tue, 18 Aug 2020 10:40:59 +0000
-Message-ID: <95746.rc472083880@nixpkgs.nixlore.dev>
-In-Reply-To: <95746.patch.a299fc23515d@nixpkgs.nixlore.dev>
-References: <95746@nixpkgs.nixlore.dev> <95746.patch.a299fc23515d@nixpkgs.nixlore.dev>
+Date: Tue, 18 Aug 2020 10:49:56 +0000
+Message-ID: <95746.rc472088160@nixpkgs.nixlore.dev>
+In-Reply-To: <95746.rc472083880@nixpkgs.nixlore.dev>
+References: <95746@nixpkgs.nixlore.dev> <95746.rc472083880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95746#discussion_r472083880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95746#discussion_r472088160
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >        local-hostname: "test"
 > -      public-keys:
 
-No idea why this is no longer picked up. The schema of this file is unclear.
+works!
