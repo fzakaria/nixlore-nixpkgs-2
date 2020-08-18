@@ -1,25 +1,29 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Improve spaCy checks
-Date: Tue, 18 Aug 2020 18:10:38 +0000
-Message-ID: <95762.r469705189@nixpkgs.nixlore.dev>
-In-Reply-To: <95762@nixpkgs.nixlore.dev>
-References: <95762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.sopel: 7.0.5 -> 7.0.6
+Date: Tue, 18 Aug 2020 18:12:19 +0000
+Message-ID: <95689.rc472388793@nixpkgs.nixlore.dev>
+In-Reply-To: <95689.patch.8db57d9df509@nixpkgs.nixlore.dev>
+References: <95689@nixpkgs.nixlore.dev> <95689.patch.8db57d9df509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95762#pullrequestreview-469705189
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95689#discussion_r472388793
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/mocket/default.nix b/pkgs/development/python-modules/mocket/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    decorator
+> +    python_magic
+> +    urllib3
+> +    six
+> +  ] ++ lib.optionals (isPy27) [ six ];
+> +
+> +  # Pypi has no runtests.py, github has no requirements.txt. No way to test, no way to install.
+> +  doCheck = false;
 
-diff LGTM
-runs on both python3 interpreters
+Maybe file an upstream issue?
 
-```
-$ nix build -f ./nixpkgs/ python3Packages.spacy.tests python37Packages.spacy.tests
-$
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Also, it looks like the ``runtest.py`` basically just runs pytest, and the tests are included in the PyPi sdist. So maybe just try running ``pytestCheckHook``?
