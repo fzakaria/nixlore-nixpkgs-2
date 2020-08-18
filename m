@@ -1,40 +1,31 @@
-From: "William Roe" <git@wjlr.org.uk>
+From: "bb2020" <bb2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hikari: 2.1.1 -> 2.1.2
-Date: Tue, 18 Aug 2020 21:08:21 +0000
-Message-ID: <95767.patch.d5cf74b527b2@nixpkgs.nixlore.dev>
-In-Reply-To: <95767@nixpkgs.nixlore.dev>
-References: <95767@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] discrete-scroll: init at 0.1.1
+Date: Tue, 18 Aug 2020 21:11:44 +0000
+Message-ID: <95768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95767/commits/d5cf74b527b2c35a8a3256322cb9fa9034106e2c
-X-GitHub-Login: wjlroe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95768
+X-GitHub-Login: bb2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/hikari/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/window-managers/hikari/default.nix b/pkgs/applications/window-managers/hikari/default.nix
-index 1e8f7ecd987b..9bf68adaef42 100644
---- a/pkgs/applications/window-managers/hikari/default.nix
-+++ b/pkgs/applications/window-managers/hikari/default.nix
-@@ -12,7 +12,7 @@
- 
- let
-   pname = "hikari";
--  version = "2.1.1";
-+  version = "2.1.2";
- in
- 
- stdenv.mkDerivation {
-@@ -20,7 +20,7 @@ stdenv.mkDerivation {
- 
-   src = fetchzip {
-     url = "https://hikari.acmelabs.space/releases/${pname}-${version}.tar.gz";
--    sha256 = "0m9akxk5kwbdi04wch4xfaahl7h3k7c6a67yjmdzqxh3bqwa8igj";
-+    sha256 = "1qzbwc8dgsvp5jb4faapcrg9npsl11gq8jvhbbk2h7hj52c5lgmv";
-   };
- 
-   nativeBuildInputs = [ pkgconfig bmake ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95768
+base-commit: 6bdf265bb6fa4d77200485c501af3c261af8230d
