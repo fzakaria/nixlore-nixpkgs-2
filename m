@@ -1,31 +1,17 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gocode-gomod: add vendorSha256
-Date: Tue, 18 Aug 2020 09:06:49 +0000
-Message-ID: <95741.patch.fc9b0725b295@nixpkgs.nixlore.dev>
-In-Reply-To: <95741@nixpkgs.nixlore.dev>
-References: <95741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aisleriot: 3.22.9 -> 3.22.11
+Date: Tue, 18 Aug 2020 09:07:14 +0000
+Message-ID: <95671.c675359106@nixpkgs.nixlore.dev>
+In-Reply-To: <95671@nixpkgs.nixlore.dev>
+References: <95671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95741/commits/fc9b0725b295b7f26e98fbae9a86a8ae3ab4cb53
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95671#issuecomment-675359106
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/gocode-gomod/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Looks like the change is intentional according to https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=907061:
 
-diff --git a/pkgs/development/tools/gocode-gomod/default.nix b/pkgs/development/tools/gocode-gomod/default.nix
-index dc6abaca5981..01ee2931c998 100644
---- a/pkgs/development/tools/gocode-gomod/default.nix
-+++ b/pkgs/development/tools/gocode-gomod/default.nix
-@@ -18,6 +18,8 @@ buildGoModule rec {
-     sha256 = "YAOYrPPKgnjCErq8+iW0Le51clGBv0MJy2Nnn7UVo/s=";
-   };
- 
-+  vendorSha256 = null;
-+
-   postInstall = ''
-     mv $out/bin/gocode $out/bin/gocode-gomod
-   '';
+> I don't know all the details here, but I believe that Guile uses the ELF format,  for its byte-compiled files, and they *are* ELF files, but they're not "normal" executables.  They contain Guile VM byte code, data sections, etc.
