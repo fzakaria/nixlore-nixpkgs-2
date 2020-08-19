@@ -1,15 +1,32 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.snap-templates jailbreak
-Date: Wed, 19 Aug 2020 12:25:36 +0000
-Message-ID: <95791.merged.1597839936@nixpkgs.nixlore.dev>
-In-Reply-To: <95791@nixpkgs.nixlore.dev>
-References: <95791@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nvidia_x11: 450.57 -> 450.66
+Date: Wed, 19 Aug 2020 12:31:29 +0000
+Message-ID: <95799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95791
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95799
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 2586c5e0467487a43eddd27bb31b44bd459aed25.
+###### Motivation for this change
+https://www.gamingonlinux.com/2020/08/nvidia-driver-45066-released-for-linux-includes-a-useful-vulkan-sync-fix
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95799
+base-commit: 9dac262767885b16294df9f35496b343b3ef9b9e
