@@ -1,16 +1,25 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sourcetrail: 2019.3.46 -> 2020.2.43
-Date: Wed, 19 Aug 2020 17:48:49 +0000
-Message-ID: <95530.c676570037@nixpkgs.nixlore.dev>
-In-Reply-To: <95530@nixpkgs.nixlore.dev>
-References: <95530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-subtitles: init at 1.7.2
+Date: Wed, 19 Aug 2020 18:27:51 +0000
+Message-ID: <95098.c676588532@nixpkgs.nixlore.dev>
+In-Reply-To: <95098@nixpkgs.nixlore.dev>
+References: <95098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95530#issuecomment-676570037
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95098#issuecomment-676588532
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> Thanks a lot for giving the example. I didn't quite get what happens in preFixup phase ... if you have some referrences it would be of great help. Thank you.
 
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+It creates a library path for the given derivations. `gappsWrapperArgs` allows you to pass extra arguments to the wrapper. The nixpkgs manual has documentation on this:
+
+https://nixos.org/nixpkgs/manual/#ssec-gnome-hooks
+
+(Last part of the section.)
+
+> I added gstreamer and gst-plugins-bad in order for video playback to work.
+
+Ack.
