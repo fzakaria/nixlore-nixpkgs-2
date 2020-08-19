@@ -1,17 +1,16 @@
-From: "lejonet" <lejonet@users.noreply.github.com>
+From: "sylvestre" <sylvestre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] nixos/packetbeat: Add basic module for packetbeat
-Date: Wed, 19 Aug 2020 06:05:11 +0000
-Message-ID: <94862.c675871251@nixpkgs.nixlore.dev>
-In-Reply-To: <94862@nixpkgs.nixlore.dev>
-References: <94862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird: Enable official branding by default
+Date: Wed, 19 Aug 2020 07:38:56 +0000
+Message-ID: <94880.c675907971@nixpkgs.nixlore.dev>
+In-Reply-To: <94880@nixpkgs.nixlore.dev>
+References: <94880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94862#issuecomment-675871251
-X-GitHub-Login: lejonet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94880#issuecomment-675907971
+X-GitHub-Login: sylvestre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sweet, I'll hopefully have some time this weekend to look at this and merge your changes, so that I can do the testruns of the module.
-
-Just as a curious question, what is the actual difference between either and oneOf? Like, semantically, it would seem like they're the same, because both of them choose exactly one of a list of options, but in this case, I guess the implementations might differ in such a way that oneOf works with the freeform module suggestion and either doesn't?
+Yeah, looks good to me. ship it!
+Just one thing, please add a comment in the patch explaining the why buildconfig is disabled.
