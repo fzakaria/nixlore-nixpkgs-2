@@ -1,39 +1,33 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nnn: 3.3 -> 3.4
-Date: Wed, 19 Aug 2020 04:16:14 +0000
-Message-ID: <95781.patch.b7e0beb306db@nixpkgs.nixlore.dev>
-In-Reply-To: <95781@nixpkgs.nixlore.dev>
-References: <95781@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iniconfig: init at 1.0.1
+Date: Wed, 19 Aug 2020 04:28:41 +0000
+Message-ID: <95782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95781/commits/b7e0beb306dbd1de7cebb68323cb447b086d7c99
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95782
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jarun/nnn/releases/tag/v3.4
----
- pkgs/applications/misc/nnn/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Added iniconfig package.
+This is a dependency for newest pytest library. After this get merged we can update pytest to version 6.
 
-diff --git a/pkgs/applications/misc/nnn/default.nix b/pkgs/applications/misc/nnn/default.nix
-index 293f1d16b1cb..9ec5018c4e3f 100644
---- a/pkgs/applications/misc/nnn/default.nix
-+++ b/pkgs/applications/misc/nnn/default.nix
-@@ -4,13 +4,13 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   pname = "nnn";
--  version = "3.3";
-+  version = "3.4";
- 
-   src = fetchFromGitHub {
-     owner = "jarun";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1dxa5blpdf0s03znhnr23zzpsz8yzqpnwknycz42h1w9g9s9jz1v";
-+    sha256 = "0lyrpyhzzs2bdgx3ifq1c5dq3s2v30xdiaq0j8zjc64s6bghfxnd";
-   };
- 
-   configFile = optionalString (conf != null) (builtins.toFile "nnn.h" conf);
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95782
+base-commit: eb87f723bb4a8da0d6db043dde36f314f4809481
