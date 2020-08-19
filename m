@@ -1,17 +1,33 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pinentry-curses doesn't provide `pinentry-curses` in PATH, when installed with nix-env
-Date: Wed, 19 Aug 2020 17:42:29 +0000
-Message-ID: <95777.c676566885@nixpkgs.nixlore.dev>
-In-Reply-To: <95777@nixpkgs.nixlore.dev>
-References: <95777@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] osslsigncode: unstable-2019-07-25 -> unstable-2020-08-02
+Date: Wed, 19 Aug 2020 17:47:22 +0000
+Message-ID: <95814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95777#issuecomment-676566885
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95814
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is from the way we use multiple outputs with pinentry. It's not a great situation IMO, but probably easier to just manually install the outputs here.
+###### Motivation for this change
 
-You can try adding `meta.outputsToInstall = [ "out" ] ++ enabledFlavors` to the derivation. If that fixes the issue, you open a PR.
+Update to include timestamp verification fixes
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95814
+base-commit: bd0e645f02416acb1683e458b4ed3ef4f9b09da9
