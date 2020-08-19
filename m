@@ -1,47 +1,27 @@
-From: "Sasha Bogicevic" <sasa.bogicevic@pm.me>
+From: "TomSmeets" <TomSmeets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.snap-templates jailbreak
-Date: Wed, 19 Aug 2020 09:27:59 +0000
-Message-ID: <95791.patch.7e6ba48ab978@nixpkgs.nixlore.dev>
-In-Reply-To: <95791@nixpkgs.nixlore.dev>
-References: <95791@nixpkgs.nixlore.dev>
+Subject: Re: keepassx-community: Text and images are cut-off
+Date: Wed, 19 Aug 2020 09:29:42 +0000
+Message-ID: <95749.c676027320@nixpkgs.nixlore.dev>
+In-Reply-To: <95749@nixpkgs.nixlore.dev>
+References: <95749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95791/commits/7e6ba48ab97840ac049f492adddbb5f6c013dc68
-X-GitHub-Login: v0d1ch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95749#issuecomment-676027320
+X-GitHub-Login: TomSmeets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-stack-templates are marked as broken because of
-hashable and template-haskell version mismatch.
-I opened up an issue on the upstream repo about it
-https://github.com/snapframework/snap-templates/issues/22
----
- pkgs/development/haskell-modules/configuration-common.nix       | 1 +
- pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
- 2 files changed, 1 insertion(+), 1 deletion(-)
+Hmm strange, I am not using any display scaling. Currently I am using lightdm + awesome wm on x11.
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 9bab2defb523..39e60d76f243 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -834,6 +834,7 @@ self: super: {
-           then dontCheck
-           else pkgs.lib.id;
-     in doJailbreak (f super.servant-docs); # jailbreak tasty < 1.2 until servant-docs > 0.11.3 is on hackage.
-+  snap-templates = doJailbreak super.snap-templates; # https://github.com/snapframework/snap-templates/issues/22
-   swagger2 = if (pkgs.stdenv.hostPlatform.isAarch32 || pkgs.stdenv.hostPlatform.isAarch64) then dontHaddock (dontCheck super.swagger2) else super.swagger2;
- 
-   # Copy hledger man pages from data directory into the proper place. This code
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index ed35261eaee9..39483d09fcba 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -9711,7 +9711,6 @@ broken-packages:
-   - snap-loader-static
-   - snap-routes
-   - snap-stream
--  - snap-templates
-   - snap-testing
-   - snap-utils
-   - snap-web-routes
+Using a different theme does not seem to make a difference.
+
+All dialog windows also have the same issue:
+![2020-08-19-112256_1918x1158_scrot](https://user-images.githubusercontent.com/6740669/90617008-7515bd80-e20e-11ea-9b18-db698c0cdb36.png)
+
+Resizing the window has a small effect on how the text is clipped.
+Tall:
+![2020-08-19-112728_1029x1131_scrot](https://user-images.githubusercontent.com/6740669/90617478-0422d580-e20f-11ea-8ffc-a96effcb3cf1.png)
+
+Less tall:
+![2020-08-19-112739_997x428_scrot](https://user-images.githubusercontent.com/6740669/90617484-05540280-e20f-11ea-8bea-4b864162406a.png)
