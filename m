@@ -1,39 +1,27 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mutableUsers=false and root.hashedPassword is set, yet nixos-install prompts for password:
-Date: Wed, 19 Aug 2020 00:08:58 +0000
-Message-ID: <95778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oci-seccomp-bpf-hook: new at 1.2.0
+Date: Wed, 19 Aug 2020 00:34:26 +0000
+Message-ID: <95662.rc472567719@nixpkgs.nixlore.dev>
+In-Reply-To: <95662.patch.b59e7c06c88d@nixpkgs.nixlore.dev>
+References: <95662@nixpkgs.nixlore.dev> <95662.patch.b59e7c06c88d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95778
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95662#discussion_r472567719
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+> diff --git a/pkgs/applications/virtualization/oci-seccomp-bpf-hook/default.nix b/pkgs/applications/virtualization/oci-seccomp-bpf-hook/default.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +  ];
+> +
+> +  buildPhase = ''
+> +    make
+> +  '';
+> +
+> +  postBuild = ''
+> +    sed -i "s;HOOK_BIN_DIR;$out/bin;g" oci-seccomp-bpf-hook.json
 
-From my `configuration.nix`:
-```
-{
-    users.users."root".hashedPassword = "redacted";
-
-    security.sudo.wheelNeedsPassword = false;
-    users.mutableUsers = false;
-}
-```
-
-Yet:
-```
-$ nixos-install ...
-
-setting root password...
-New password: 
-
-```
-
-For what it's worth, an activation script failed, but that shouldn't matter.
-
-This is on top of `eac5ef8aa9c0ddd948b20e83d9d7b37cd0132a81` (current `nixos-unstable-small`).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/95778
+Could use `substituteInPlace` here.
