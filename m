@@ -1,29 +1,43 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-appservice-irc: init at 0.17.1
-Date: Tue, 18 Aug 2020 01:44:18 +0000
-Message-ID: <89106.rc471865823@nixpkgs.nixlore.dev>
-In-Reply-To: <89106.rc432091865@nixpkgs.nixlore.dev>
-References: <89106@nixpkgs.nixlore.dev> <89106.rc432091865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geekbench5: add compute benchmark support
+Date: Wed, 19 Aug 2020 18:32:28 +0000
+Message-ID: <89124.rc473239448@nixpkgs.nixlore.dev>
+In-Reply-To: <89124.rc467422737@nixpkgs.nixlore.dev>
+References: <89124@nixpkgs.nixlore.dev> <89124.rc467422737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89106#discussion_r471865823
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89124#discussion_r473239448
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/matrix-appservice-irc.nix b/nixos/modules/services/misc/matrix-appservice-irc.nix
-> @@ -0,0 +1,121 @@
+> diff --git a/pkgs/tools/misc/geekbench/default.nix b/pkgs/tools/misc/geekbench/default.nix
+> @@ -15,12 +15,19 @@ stdenv.mkDerivation rec {
 > [...]
-> +      description = "The port to listen on";
-> +      default = 8009;
-> +    };
-> +
-> +    needBindingCap = mkOption {
-> +      type = bool;
-> +      description = "Whether the daemon needs to bind to ports less than 1024 (e.g. for the ident service)";
-> +      default = false;
+>      cp -r geekbench.plar geekbench5 geekbench_x86_64 $out/bin
+>  
+> +    # needed for compute benchmark
+> +    ln -s ${linuxPackages.nvidia_x11}/lib/libcuda.so $out/lib/
+> +    ln -s ${ocl-icd}/lib/libOpenCL.so $out/lib/
+> +    ln -s ${ocl-icd}/lib/libOpenCL.so.1 $out/lib/
+> +    ln -s ${vulkan-loader}/lib/libvulkan.so $out/lib/
+> +    ln -s ${vulkan-loader}/lib/libvulkan.so.1 $out/lib/
 
-No, because the option is unrelated to `cfg.port`. It's required when matrix-appservice-irc is supposed to run an identd server on 113/tcp. I wonder if we can get rid of this option however by parsing the configuration.
+There is actually just one version, with different names.
 
-https://github.com/matrix-org/matrix-appservice-irc/blob/master/config.sample.yaml#L367-L384
+```
+ls -la ${ocl-icd}/lib/
+-r-xr-xr-x 1 nobody nogroup    994 Jan  1  1970 libOpenCL.la
+lrwxrwxrwx 1 nobody nogroup     18 Jan  1  1970 libOpenCL.so -> libOpenCL.so.1.0.0
+lrwxrwxrwx 1 nobody nogroup     18 Jan  1  1970 libOpenCL.so.1 -> libOpenCL.so.1.0.0
+-r-xr-xr-x 1 nobody nogroup 150576 Jan  1  1970 libOpenCL.so.1.0.0
+dr-xr-xr-x 2 nobody nogroup   4096 Jan  1  1970 pkgconfig
+```
+
+```
+ls -la ${vulkan-loader}/lib/
+lrwxrwxrwx 1 nobody nogroup     14 Jan  1  1970 libvulkan.so -> libvulkan.so.1
+lrwxrwxrwx 1 nobody nogroup     20 Jan  1  1970 libvulkan.so.1 -> libvulkan.so.1.2.131
+-r-xr-xr-x 1 nobody nogroup 458168 Jan  1  1970 libvulkan.so.1.2.131
+```
