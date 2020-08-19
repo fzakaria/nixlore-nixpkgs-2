@@ -1,15 +1,29 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] openafs: 1.6.23 -> 1.6.24
-Date: Mon, 17 Aug 2020 23:08:48 +0000
-Message-ID: <91937.merged.1597705728@nixpkgs.nixlore.dev>
-In-Reply-To: <91937@nixpkgs.nixlore.dev>
-References: <91937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] littlegptracker: init at unstable-2019-04-14
+Date: Wed, 19 Aug 2020 12:26:42 +0000
+Message-ID: <91766.rc472989395@nixpkgs.nixlore.dev>
+In-Reply-To: <91766.patch.e20e2d4e740a@nixpkgs.nixlore.dev>
+References: <91766@nixpkgs.nixlore.dev> <91766.patch.e20e2d4e740a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91937
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91766#discussion_r472989395
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.03 as 38bfbd5d6fed5d89d5a95a494443e82f1d14e07a.
+> diff --git a/pkgs/applications/audio/littlegptracker/default.nix b/pkgs/applications/audio/littlegptracker/default.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +    repo = "littlegptracker";
+> +    rev = "0ed729b46739e3df5e111c6fa4d548fde2d3b891";
+> +    sha256 = "1pc6lg2qp6xh7ahs5d5pb63ms4h2dz7ryp3c7mci4g37gbwbsj5b";
+> +  };
+> +
+> +  buildInputs = [
+> +    SDL
+> +    jack2
+
+Only the Linux Makefile links against JACK, not needed on other platforms.
+```suggestion
+```
