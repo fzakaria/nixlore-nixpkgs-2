@@ -1,41 +1,27 @@
-From: "Stig Palmquist" <stig@stig.io>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] curl: 7.71.1 -> 7.72.0
-Date: Wed, 19 Aug 2020 17:28:15 +0000
-Message-ID: <95813.patch.793a55f3b13d@nixpkgs.nixlore.dev>
-In-Reply-To: <95813@nixpkgs.nixlore.dev>
-References: <95813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Androidenv update
+Date: Wed, 19 Aug 2020 17:34:33 +0000
+Message-ID: <95805.rc473207389@nixpkgs.nixlore.dev>
+In-Reply-To: <95805.patch.af213d104e5e@nixpkgs.nixlore.dev>
+References: <95805@nixpkgs.nixlore.dev> <95805.patch.af213d104e5e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95813/commits/793a55f3b13dabf9d2188cfc5a4cceb2fccf2d0d
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95805#discussion_r473207389
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://curl.haxx.se/changes.html#7_72_0
-https://curl.haxx.se/docs/CVE-2020-8231.html
----
- pkgs/tools/networking/curl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/mobile/androidenv/generated/system-images-android.nix b/pkgs/development/mobile/androidenv/generated/system-images-android.nix
+> @@ -281,6 +281,28 @@
+> [...]
+> +    revision = "29-default-x86";
+> +    displayName = "Intel x86 Atom System Image";
+> +    archives.all = fetchurl {
+> +      url = "https://dl.google.com/android/repository/sys-img/android/x86-29_r07-windows.zip";
+> +      sha1 = "e0e6504734f601c28350528d39a4b17b3e0f82dc";
+> +    };
+> +  };
+> +  "29".default."x86" = {
 
-diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
-index 9a8a245a790b..8e151bc2ead0 100644
---- a/pkgs/tools/networking/curl/default.nix
-+++ b/pkgs/tools/networking/curl/default.nix
-@@ -34,14 +34,14 @@ assert gssSupport -> libkrb5 != null;
- 
- stdenv.mkDerivation rec {
-   pname = "curl";
--  version = "7.71.1";
-+  version = "7.72.0";
- 
-   src = fetchurl {
-     urls = [
-       "https://curl.haxx.se/download/${pname}-${version}.tar.bz2"
-       "https://github.com/curl/curl/releases/download/${lib.replaceStrings ["."] ["_"] pname}-${version}/${pname}-${version}.tar.bz2"
-     ];
--    sha256 = "097jnkbayscifgzgl7v8kwd7m2crpvbyaazac3ab1yal0pca8llx";
-+    sha256 = "1vq3ay87vayfrv67l7s7h79nm7gwdqhidki0brv5jahhch49g4dd";
-   };
- 
-   outputs = [ "bin" "dev" "out" "man" "devdoc" ];
+This is the same attr as the one above. It looks like https://github.com/NixOS/nixpkgs/issues/95512 is still a problem. I guess we need to tweak generate.sh /cc @svanderburg
