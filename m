@@ -1,38 +1,224 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/logrotate: switch `paths` option type from listOf to attrsOf
-Date: Wed, 19 Aug 2020 16:48:34 +0000
-Message-ID: <95809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/logrotate: switch `paths` option type from listOf to attrsOf
+Date: Wed, 19 Aug 2020 16:48:35 +0000
+Message-ID: <95809.patch.00f08005af7d@nixpkgs.nixlore.dev>
+In-Reply-To: <95809@nixpkgs.nixlore.dev>
+References: <95809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95809/commits/00f08005af7d0c5140777d28bb6e3f8b41792d1e
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/pull/87702
-
-It was a really bad idea for me to suggest @jslight90 to use a `listOf` instead of `attrsOf` for the `paths` option. I upgraded a server to `unstable` and tried this out... `attrsOf` is a **much** better fit when given a `priority` option to control sort order.
-
-With this PR NixOS modules can actually start providing log rotation for (the very few) services that actually need it using `logrotate`. The user remains in full control with the ability to even disable log rotation via the `enable` option, like so:
-```
-services.logrotate.paths.httpd.enable = false;
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95809
-base-commit: 0447711c07e5a55400aaacc03b39e7a1eeaf8dd7
+ nixos/modules/services/logging/logrotate.nix | 146 +++++++++++++------
+ 1 file changed, 105 insertions(+), 41 deletions(-)
+
+diff --git a/nixos/modules/services/logging/logrotate.nix b/nixos/modules/services/logging/logrotate.nix
+index 565618b27a87..25dc8a328194 100644
+--- a/nixos/modules/services/logging/logrotate.nix
++++ b/nixos/modules/services/logging/logrotate.nix
+@@ -5,54 +5,93 @@ with lib;
+ let
+   cfg = config.services.logrotate;
+ 
+-  pathOptions = {
++  pathOpts = {
+     options = {
++      enable = mkOption {
++        type = types.bool;
++        default = true;
++        description = ''
++          Whether to enable log rotation for this path. This can be used to explicitly disable
++          logging that has been configured by NixOS.
++        '';
++      };
++
+       path = mkOption {
+         type = types.str;
+-        description = "The path to log files to be rotated";
++        description = ''
++          The path to log files to be rotated.
++        '';
+       };
++
+       user = mkOption {
+-        type = types.str;
+-        description = "The user account to use for rotation";
++        type = with types; nullOr str;
++        default = null;
++        description = ''
++          The user account to use for rotation.
++        '';
+       };
++
+       group = mkOption {
+-        type = types.str;
+-        description = "The group to use for rotation";
++        type = with types; nullOr str;
++        default = null;
++        description = ''
++          The group to use for rotation.
++        '';
+       };
++
+       frequency = mkOption {
+-        type = types.enum [
+-          "daily" "weekly" "monthly" "yearly"
+-        ];
++        type = types.enum [ "daily" "weekly" "monthly" "yearly" ];
+         default = "daily";
+-        description = "How often to rotate the logs";
++        description = ''
++          How often to rotate the logs.
++        '';
+       };
++
+       keep = mkOption {
+         type = types.int;
+         default = 20;
+-        description = "How many rotations to keep";
++        description = ''
++          How many rotations to keep.
++        '';
+       };
++
+       extraConfig = mkOption {
+         type = types.lines;
+         default = "";
+-        description = "Extra logrotate config options for this path";
++        description = ''
++          Extra logrotate config options for this path. Refer to
++          <link xlink:href="https://linux.die.net/man/8/logrotate"/> for details.
++        '';
++      };
++
++      priority = mkOption {
++        type = types.int;
++        default = 1000;
++        description = ''
++          Order of this logrotate block in relation to the others. The semantics are
++          the same as with `lib.mkOrder`. Smaller values have a greater priority.
++        '';
+       };
+     };
+-  };
+ 
+-  pathConfig = options: ''
+-    "${options.path}" {
+-      su ${options.user} ${options.group}
+-      ${options.frequency}
++    config.extraConfig = ''
+       missingok
+       notifempty
+-      rotate ${toString options.keep}
+-      ${options.extraConfig}
++    '';
++  };
++
++  mkConf = pathOpts: ''
++    # generated by NixOS using the `services.logrotate.paths.${pathOpts.name}` attribute set
++    "${pathOpts.path}" {
++      ${optionalString (pathOpts.user != null || pathOpts.group != null) "su ${pathOpts.user} ${pathOpts.group}"}
++      ${pathOpts.frequency}
++      rotate ${toString pathOpts.keep}
++      ${pathOpts.extraConfig}
+     }
+   '';
+ 
+-  configFile = pkgs.writeText "logrotate.conf" (
+-    (concatStringsSep "\n" ((map pathConfig cfg.paths) ++ [cfg.extraConfig]))
+-  );
++  paths = sortProperties (mapAttrsToList (name: pathOpts: pathOpts // { name = name; }) (filterAttrs (_: pathOpts: pathOpts.enable) cfg.paths));
++  configFile = pkgs.writeText "logrotate.conf" (concatStringsSep "\n" ((map mkConf paths) ++ [ cfg.extraConfig ]));
+ 
+ in
+ {
+@@ -65,41 +104,66 @@ in
+       enable = mkEnableOption "the logrotate systemd service";
+ 
+       paths = mkOption {
+-        type = types.listOf (types.submodule pathOptions);
+-        default = [];
+-        description = "List of attribute sets with paths to rotate";
+-        example = {
+-          "/var/log/myapp/*.log" = {
+-            user = "myuser";
+-            group = "mygroup";
+-            rotate = "weekly";
+-            keep = 5;
+-          };
+-        };
++        type = with types; attrsOf (submodule pathOpts);
++        default = {};
++        description = ''
++          Attribute set of paths to rotate. The order each block appears in the generated configuration file
++          can be controlled by the <link linkend="opt-services.logrotate._name_.priority">priority</link> option
++          using the same semantics as `lib.mkOrder`. Smaller values have a greater priority.
++        '';
++        example = literalExample ''
++          {
++            httpd = {
++              path = "/var/log/httpd/*.log";
++              user = config.services.httpd.user;
++              group = config.services.httpd.group;
++              keep = 7;
++            };
++
++            myapp = {
++              path = "/var/log/myapp/*.log";
++              user = "myuser";
++              group = "mygroup";
++              frequency = "weekly";
++              keep = 5;
++              priority = 1;
++            };
++          }
++        '';
+       };
+ 
+       extraConfig = mkOption {
+         default = "";
+         type = types.lines;
+         description = ''
+-          Extra contents to add to the logrotate config file.
+-          See https://linux.die.net/man/8/logrotate
++          Extra contents to append to the logrotate configuration file. Refer to
++          <link xlink:href="https://linux.die.net/man/8/logrotate"/> for details.
+         '';
+       };
+     };
+   };
+ 
+   config = mkIf cfg.enable {
+-    systemd.services.logrotate = {
+-      description   = "Logrotate Service";
+-      wantedBy      = [ "multi-user.target" ];
+-      startAt       = "*-*-* *:05:00";
++    assertions = mapAttrsToList (name: pathOpts:
++      { assertion = (pathOpts.user != null) == (pathOpts.group != null);
++        message = ''
++          If either of `services.logrotate.paths.${name}.user` or `services.logrotate.paths.${name}.group` are specified then *both* must be specified.
++        '';
++      }
++    ) cfg.paths;
+ 
+-      serviceConfig.Restart = "no";
+-      serviceConfig.User    = "root";
++    systemd.services.logrotate = {
++      description = "Logrotate Service";
++      wantedBy = [ "multi-user.target" ];
++      startAt = "*-*-* *:05:00";
+       script = ''
+         exec ${pkgs.logrotate}/sbin/logrotate ${configFile}
+       '';
++
++      serviceConfig = {
++        Restart = "no";
++        User = "root";
++      };
+     };
+   };
+ }
