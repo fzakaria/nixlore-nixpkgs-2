@@ -1,35 +1,38 @@
-From: "sbruder" <sbruder@users.noreply.github.com>
+From: "Simon Bruder" <simon@sbruder.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] osu-lazer: add unfreeRedistributable license
-Date: Wed, 19 Aug 2020 19:17:09 +0000
-Message-ID: <95817@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] osu-lazer: add unfreeRedistributable license
+Date: Wed, 19 Aug 2020 19:17:10 +0000
+Message-ID: <95817.patch.2eef8adb2b81@nixpkgs.nixlore.dev>
+In-Reply-To: <95817@nixpkgs.nixlore.dev>
+References: <95817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95817/commits/2eef8adb2b81feeedbdb15490108a9136e361dee
 X-GitHub-Login: sbruder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The [unfree BASS library](http://www.un4seen.com/bass.html#license) is a dependency of the osu framework, which [includes the shared library](https://github.com/ppy/osu-framework/tree/master/osu.Framework.NativeLibs/runtimes) in its repository. The library for the system runtime is included in the build output.
-
-###### Motivation for this change
-
-Accurately reflecting the package’s license.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The unfree BASS library is a dependency of the osu framework, which
+includes the shared library in its repository. The library for the
+system runtime is included in the build output.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95817
-base-commit: c11f75bd73e8264bbca6f4bc969ccc39cd371196
+ pkgs/games/osu-lazer/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/games/osu-lazer/default.nix b/pkgs/games/osu-lazer/default.nix
+index d8197fae1561..59e044b482bb 100644
+--- a/pkgs/games/osu-lazer/default.nix
++++ b/pkgs/games/osu-lazer/default.nix
+@@ -99,7 +99,11 @@ in stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Rhythm is just a *click* away";
+     homepage = "https://osu.ppy.sh";
+-    license = with licenses; [ mit cc-by-nc-40 ];
++    license = with licenses; [
++      mit
++      cc-by-nc-40
++      unfreeRedistributable # osu-framework contains libbass.so in repository
++    ];
+     maintainers = with maintainers; [ oxalica ];
+     platforms = [ "x86_64-linux" ];
+   };
