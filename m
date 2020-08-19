@@ -1,128 +1,19 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hivelytracker: init at unstable-2020-02-10
-Date: Wed, 19 Aug 2020 11:48:53 +0000
-Message-ID: <95797.patch.983f28360067@nixpkgs.nixlore.dev>
-In-Reply-To: <95797@nixpkgs.nixlore.dev>
-References: <95797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jupyterhub: fix authenticator configuration
+Date: Wed, 19 Aug 2020 12:05:45 +0000
+Message-ID: <95715.r470389909@nixpkgs.nixlore.dev>
+In-Reply-To: <95715@nixpkgs.nixlore.dev>
+References: <95715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95797/commits/983f28360067fa28f732dacd151892f8a74238bd
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95715#pullrequestreview-470389909
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../audio/hivelytracker/default.nix           | 89 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 91 insertions(+)
- create mode 100644 pkgs/applications/audio/hivelytracker/default.nix
+Approved.
 
-diff --git a/pkgs/applications/audio/hivelytracker/default.nix b/pkgs/applications/audio/hivelytracker/default.nix
-new file mode 100644
-index 000000000000..4cf20e3c8985
---- /dev/null
-+++ b/pkgs/applications/audio/hivelytracker/default.nix
-@@ -0,0 +1,89 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, pkg-config
-+, makeWrapper
-+, SDL
-+, SDL_image
-+, SDL_ttf
-+, gtk2
-+, glib
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "hivelytracker";
-+  version = "unstable-2020-08-19";
-+
-+  src = fetchFromGitHub {
-+    owner = "pete-gordon";
-+    repo = "hivelytracker";
-+    rev = "c8e3c7a5ee9f4a07cb4a941caecf7e4c4f4d40e0";
-+    sha256 = "1nqianlf1msir6wqwapi7ys1vbmf6aik58wa54b6cn5v6kwxh75a";
-+  };
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    makeWrapper
-+  ];
-+
-+  buildInputs = [
-+    SDL
-+    SDL_image
-+    SDL_ttf
-+    gtk2
-+    glib
-+  ];
-+
-+  makeFlags = [
-+    "-C sdl"
-+    "-f Makefile.linux"
-+    "PREFIX=$(out)"
-+  ];
-+
-+  # TODO: try to exclude gtk and glib from darwin builds
-+  NIX_CFLAGS_COMPILE = [
-+    "-I${SDL}/include/SDL"
-+    "-I${SDL_image}/include/SDL"
-+    "-I${SDL_ttf}/include/SDL"
-+    "-I${gtk2.dev}/include/gtk-2.0"
-+    "-I${glib.dev}/include/glib-2.0"
-+  ];
-+
-+  # Also build the hvl2wav tool
-+  postBuild = ''
-+    make -C hvl2wav
-+  '';
-+
-+  postInstall = ''
-+    # https://github.com/pete-gordon/hivelytracker/issues/43
-+    # Ideally we should patch the sources, but the program can't open
-+    # files passed as arguments anyway, so this works well enough until the
-+    # issue is fixed.
-+    wrapProgram $out/bin/hivelytracker \
-+      --run "cd $out/share/hivelytracker"
-+
-+    # Also install the hvl2wav tool
-+    install -Dm755 hvl2wav/hvl2wav $out/bin/hvl2wav
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "http://www.hivelytracker.co.uk/";
-+    downloadPage = "http://www.hivelytracker.co.uk/downl.php";
-+    description = "Chip music tracker based upon the AHX format";
-+    longDescription = ''
-+      Hively Tracker is a tracker program based upon the AHX format created in
-+      the mid '90s by Dexter and Pink of Abyss. The format was relatively
-+      popular, and many songs were created and used in scene productions and
-+      games. AHX was designed to create a very SID-like sound on the Amiga.
-+
-+      HivelyTracker can import and export modules and instruments in the AHX
-+      format, but it also improves on AHX in several ways and therefore has
-+      its own instrument and module formats.
-+    '';
-+    license = licenses.bsd3;
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [ fgaz ];
-+    broken = stdenv.isDarwin; # TODO: try to use xcbuild
-+  };
-+}
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4dfdcfd3ae0a..6b6d073db7a0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22012,6 +22012,8 @@ in
- 
-   hipchat = callPackage ../applications/networking/instant-messengers/hipchat { };
- 
-+  hivelytracker = callPackage ../applications/audio/hivelytracker { };
-+
-   hledger = haskell.lib.justStaticExecutables haskellPackages.hledger;
-   hledger-iadd = haskell.lib.justStaticExecutables haskellPackages.hledger-iadd;
-   hledger-interest = haskell.lib.justStaticExecutables haskellPackages.hledger-interest;
+@aborsu good catch. I was using the default authenticator class for testing and is why I did not see this issue. Thanks for finding that!
+
+Reviewed-by: costrouc <costrouc@users.noreply.github.com>
