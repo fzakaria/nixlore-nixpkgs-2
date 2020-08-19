@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "anmonteiro" <anmonteiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkDerivation: use `Generic` as system name for Redox in cmakeFlags
-Date: Wed, 19 Aug 2020 20:07:21 +0000
-Message-ID: <95129.merged.1597867641@nixpkgs.nixlore.dev>
-In-Reply-To: <95129@nixpkgs.nixlore.dev>
-References: <95129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dune_2: 2.6.2 -> 2.7.0
+Date: Wed, 19 Aug 2020 21:17:39 +0000
+Message-ID: <95391.r470971722@nixpkgs.nixlore.dev>
+In-Reply-To: <95391@nixpkgs.nixlore.dev>
+References: <95391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95129
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95391#pullrequestreview-470971722
+X-GitHub-Login: anmonteiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a378ae61e242f99a1110cd1406bc94cb570375dd.
+Hey @marsam would you mind also including the `dune-glob` and `dune-action-plugin` libraries in this PR?
