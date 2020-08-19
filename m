@@ -1,27 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flashfocus: init at 2.2.2 & pythonPackages.xpybutil: init at 0.0.6
-Date: Wed, 19 Aug 2020 19:20:28 +0000
-Message-ID: <95757.rc473264477@nixpkgs.nixlore.dev>
-In-Reply-To: <95757.rc473243721@nixpkgs.nixlore.dev>
-References: <95757@nixpkgs.nixlore.dev> <95757.rc473243721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [r20.03] sigil: 0.9.14 -> 0.9.16, addressing CVE-2019-14452
+Date: Wed, 19 Aug 2020 19:22:22 +0000
+Message-ID: <95583.c676614029@nixpkgs.nixlore.dev>
+In-Reply-To: <95583@nixpkgs.nixlore.dev>
+References: <95583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95757#discussion_r473264477
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95583#issuecomment-676614029
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/xpybutil/default.nix b/pkgs/development/python-modules/xpybutil/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  pname = "xpybutil";
-> +  version = "0.0.6";
-> +
-> +  # Pypi only offers a wheel
-> +  src = fetchFromGitHub {
-> +    owner = "BurntSushi";
-> +    repo = "${pname}";
-> +    rev = "${version}";
-
-done
+Incidentally, does the existing 0.9.14 work for you without crashing?
