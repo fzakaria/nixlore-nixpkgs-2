@@ -1,29 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rargs: init at 0.3.0
-Date: Wed, 19 Aug 2020 00:55:35 +0000
-Message-ID: <95509.rc472573500@nixpkgs.nixlore.dev>
-In-Reply-To: <95509.patch.03c83e830fb7@nixpkgs.nixlore.dev>
-References: <95509@nixpkgs.nixlore.dev> <95509.patch.03c83e830fb7@nixpkgs.nixlore.dev>
+Subject: Re: Derivations already built are not read-only - potential corruption of store
+Date: Wed, 19 Aug 2020 01:58:31 +0000
+Message-ID: <95207.c675807064@nixpkgs.nixlore.dev>
+In-Reply-To: <95207@nixpkgs.nixlore.dev>
+References: <95207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95509#discussion_r472573500
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95207#issuecomment-675807064
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/rargs/default.nix b/pkgs/tools/misc/rargs/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +
-> +  doCheck=false;
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "xargs + awk with pattern matching support. `ls *.bak | rargs -p '(.*)\.bak' mv {0} {1}` ";
-> +    homepage    = "https://github.com/lolabout/rargs";
-> +    license     = with licenses; [ mit ];
-> +    platforms   = platforms.all;
-
-`buildRustpackage` sets `meta.platforms`.
-```suggestion
-```
+Duplicate of #31547
