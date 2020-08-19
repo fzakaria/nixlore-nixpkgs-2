@@ -1,32 +1,68 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresqlPackages.plpgsql_check: init at 1.13.1
-Date: Wed, 19 Aug 2020 04:46:51 +0000
-Message-ID: <95783@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresqlPackages.plpgsql_check: init at 1.13.1
+Date: Wed, 19 Aug 2020 04:46:52 +0000
+Message-ID: <95783.patch.2021a4b8703c@nixpkgs.nixlore.dev>
+In-Reply-To: <95783@nixpkgs.nixlore.dev>
+References: <95783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95783/commits/2021a4b8703cefe575f4431708b970d219e9983e
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add https://github.com/okbob/plpgsql_check
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95783
-base-commit: eb87f723bb4a8da0d6db043dde36f314f4809481
+ .../sql/postgresql/ext/plpgsql_check.nix      | 29 +++++++++++++++++++
+ pkgs/servers/sql/postgresql/packages.nix      |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/servers/sql/postgresql/ext/plpgsql_check.nix
+
+diff --git a/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix b/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix
+new file mode 100644
+index 000000000000..b95ef73308db
+--- /dev/null
++++ b/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix
+@@ -0,0 +1,29 @@
++{ stdenv, fetchFromGitHub, postgresql }:
++
++stdenv.mkDerivation rec {
++  pname = "plpgsql_check";
++  version = "1.13.1";
++
++  src = fetchFromGitHub {
++    owner = "okbob";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "19vcvfhxh0922qgibahmkyf7czniycqbzccxdw65j1ia7fd8yyc3";
++  };
++
++  buildInputs = [ postgresql ];
++
++  installPhase = ''
++    install -D -t $out/lib *.so
++    install -D -t $out/share/postgresql/extension *.sql
++    install -D -t $out/share/postgresql/extension *.control
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Linter tool for language PL/pgSQL";
++    homepage = "https://github.com/okbob/plpgsql_check";
++    platforms = postgresql.meta.platforms;
++    license = licenses.mit;
++    maintainers = [ maintainers.marsam ];
++  };
++}
+diff --git a/pkgs/servers/sql/postgresql/packages.nix b/pkgs/servers/sql/postgresql/packages.nix
+index 44d8ff9cbb88..44e560a5f837 100644
+--- a/pkgs/servers/sql/postgresql/packages.nix
++++ b/pkgs/servers/sql/postgresql/packages.nix
+@@ -21,6 +21,8 @@ self: super: {
+ 
+     pgroonga = super.callPackage ./ext/pgroonga.nix { };
+ 
++    plpgsql_check = super.callPackage ./ext/plpgsql_check.nix { };
++
+     plv8 = super.callPackage ./ext/plv8.nix {
+         v8 = super.callPackage ../../../development/libraries/v8/plv8_6_x.nix {
+             python = self.python2;
