@@ -1,27 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-subtitles: init at 1.7.2
-Date: Wed, 19 Aug 2020 18:50:18 +0000
-Message-ID: <95098.rc473248921@nixpkgs.nixlore.dev>
-In-Reply-To: <95098.patch.6d693982a76d@nixpkgs.nixlore.dev>
-References: <95098@nixpkgs.nixlore.dev> <95098.patch.6d693982a76d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.mutter: 3.36.4 -> 3.36.5
+Date: Wed, 19 Aug 2020 18:50:32 +0000
+Message-ID: <95474.c676599174@nixpkgs.nixlore.dev>
+In-Reply-To: <95474@nixpkgs.nixlore.dev>
+References: <95474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95098#discussion_r473248921
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95474#issuecomment-676599174
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/gnome-subtitles/default.nix b/pkgs/applications/video/gnome-subtitles/default.nix
-> @@ -0,0 +1,83 @@
-> [...]
-> +    intltool
-> +    itstool
-> +    pkg-config
-> +    yelp-tools
-> +  ];
-> +
-> +  buildInputs = [
-> +    enchant1
+The test is probably just a bit flaky (IIRC that's been an issue a while). Tested on `channels/nixos-unstable` and have gotten failures and success. 
 
-Enchant 1 has been unmaintained for a long time. Cannot it use Enchant 2?
+The failure on hydra indicates that the dbus session might not be up yet? We probably need a better way to wait for gnome-shell to be properly set up.
+
+Doing some digging now.
