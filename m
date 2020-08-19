@@ -1,23 +1,33 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] emacsPackages.melpa-packages: 2020-08-19
-Date: Wed, 19 Aug 2020 18:10:01 +0000
-Message-ID: <95815.patch.462ddc56a5de@nixpkgs.nixlore.dev>
-In-Reply-To: <95815@nixpkgs.nixlore.dev>
-References: <95815@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nsis: 3.05 -> 3.06.1
+Date: Wed, 19 Aug 2020 18:16:05 +0000
+Message-ID: <95816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95815/commits/462ddc56a5de33ecb5fd42c27cd37abdfc318edb
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95816
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+###### Motivation for this change
+
+Version update
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- .../emacs-modes/recipes-archive-melpa.json    | 12178 +++++++++-------
- 1 file changed, 7253 insertions(+), 4925 deletions(-)
-
-[nixlore: this patch is 611383 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/applications/editors/emacs-modes/recipes-archive-melpa.json b/pkgs/applications/editors/emacs-modes/recipes-archive-melpa.json
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/462ddc56a5de33ecb5fd42c27cd37abdfc318edb.patch
+GitHub: https://github.com/NixOS/nixpkgs/pull/95816
+base-commit: f77e427cf6ce9c4ef4e1a7d3b18a37b7e432a13c
