@@ -1,36 +1,47 @@
-From: "v0d1ch" <v0d1ch@users.noreply.github.com>
+From: "Sasha Bogicevic" <sasa.bogicevic@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.snap-templates jailbreak
-Date: Wed, 19 Aug 2020 09:27:58 +0000
-Message-ID: <95791@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.snap-templates jailbreak
+Date: Wed, 19 Aug 2020 09:27:59 +0000
+Message-ID: <95791.patch.7e6ba48ab978@nixpkgs.nixlore.dev>
+In-Reply-To: <95791@nixpkgs.nixlore.dev>
+References: <95791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95791/commits/7e6ba48ab97840ac049f492adddbb5f6c013dc68
 X-GitHub-Login: v0d1ch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 stack-templates are marked as broken because of
 hashable and template-haskell version mismatch.
 I opened up an issue on the upstream repo about it
 https://github.com/snapframework/snap-templates/issues/22
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95791
-base-commit: 49b67b9783e0c0a8ea903d8261941c3935119056
+ pkgs/development/haskell-modules/configuration-common.nix       | 1 +
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 9bab2defb523..39e60d76f243 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -834,6 +834,7 @@ self: super: {
+           then dontCheck
+           else pkgs.lib.id;
+     in doJailbreak (f super.servant-docs); # jailbreak tasty < 1.2 until servant-docs > 0.11.3 is on hackage.
++  snap-templates = doJailbreak super.snap-templates; # https://github.com/snapframework/snap-templates/issues/22
+   swagger2 = if (pkgs.stdenv.hostPlatform.isAarch32 || pkgs.stdenv.hostPlatform.isAarch64) then dontHaddock (dontCheck super.swagger2) else super.swagger2;
+ 
+   # Copy hledger man pages from data directory into the proper place. This code
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index ed35261eaee9..39483d09fcba 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -9711,7 +9711,6 @@ broken-packages:
+   - snap-loader-static
+   - snap-routes
+   - snap-stream
+-  - snap-templates
+   - snap-testing
+   - snap-utils
+   - snap-web-routes
