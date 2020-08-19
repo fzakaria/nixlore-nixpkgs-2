@@ -1,15 +1,30 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: 7.71.1 -> 7.72.0
-Date: Wed, 19 Aug 2020 18:36:27 +0000
-Message-ID: <95813.c676592665@nixpkgs.nixlore.dev>
-In-Reply-To: <95813@nixpkgs.nixlore.dev>
-References: <95813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flashfocus: init at 2.2.2 & pythonPackages.xpybutil: init at 0.0.6
+Date: Wed, 19 Aug 2020 18:40:35 +0000
+Message-ID: <95757.rc473243721@nixpkgs.nixlore.dev>
+In-Reply-To: <95757.patch.0e4adef9bdb8@nixpkgs.nixlore.dev>
+References: <95757@nixpkgs.nixlore.dev> <95757.patch.0e4adef9bdb8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95813#issuecomment-676592665
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95757#discussion_r473243721
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be good to get this into staging at the same time as my #95763 as it also causes a `curl` rebuild.
+> diff --git a/pkgs/development/python-modules/xpybutil/default.nix b/pkgs/development/python-modules/xpybutil/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  pname = "xpybutil";
+> +  version = "0.0.6";
+> +
+> +  # Pypi only offers a wheel
+> +  src = fetchFromGitHub {
+> +    owner = "BurntSushi";
+> +    repo = "${pname}";
+> +    rev = "${version}";
+
+```suggestion
+    repo = pname;
+    rev = version;
+```
