@@ -1,15 +1,26 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [r20.03] sigil: 0.9.14 -> 0.9.16, addressing CVE-2019-14452
-Date: Wed, 19 Aug 2020 19:22:22 +0000
-Message-ID: <95583.c676614029@nixpkgs.nixlore.dev>
-In-Reply-To: <95583@nixpkgs.nixlore.dev>
-References: <95583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flashfocus: init at 2.2.2 & pythonPackages.xpybutil: init at 0.0.6
+Date: Wed, 19 Aug 2020 19:34:29 +0000
+Message-ID: <95757.r470775464@nixpkgs.nixlore.dev>
+In-Reply-To: <95757@nixpkgs.nixlore.dev>
+References: <95757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95583#issuecomment-676614029
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95757#pullrequestreview-470775464
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Incidentally, does the existing 0.9.14 work for you without crashing?
+Approved.
+
+LGTM
+shows usage
+
+```
+https://github.com/NixOS/nixpkgs/pull/95757
+4 packages built:
+flashfocus python27Packages.xpybutil python37Packages.xpybutil python38Packages.xpybutil
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
