@@ -1,26 +1,47 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5ct: 1.0 -> 1.1
-Date: Wed, 19 Aug 2020 14:57:04 +0000
-Message-ID: <95730.r470544116@nixpkgs.nixlore.dev>
-In-Reply-To: <95730@nixpkgs.nixlore.dev>
-References: <95730@nixpkgs.nixlore.dev>
+Subject: helm: fails to start with MESA errors
+Date: Wed, 19 Aug 2020 14:57:09 +0000
+Message-ID: <95806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95730#pullrequestreview-470544116
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95806
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Describe the bug**
 
-LGTM
+When I start helm (the synthesizer), I get MESA errors:
 
-Result of `nixpkgs-review pr 95730` [1](https://github.com/Mic92/nixpkgs-review)
+```
+libGL error: MESA-LOADER: failed to open iris (search paths /run/opengl-driver/lib/dri)
+libGL error: failed to load driver: iris
+libGL error: MESA-LOADER: failed to open iris (search paths /run/opengl-driver/lib/dri)
+libGL error: failed to load driver: iris
+libGL error: MESA-LOADER: failed to open swrast (search paths /run/opengl-driver/lib/dri)
+libGL error: failed to load driver: swrast
+```
 
-  1 package built:
-- qt5ct
+and the window opens, but the GUI doesn't show.
 
-Tested binary
+**Additional context**
 
-Reviewed-by: danieldk <danieldk@users.noreply.github.com>
+Similar to #87967, when I use `LD_PRELOAD` to load libstdc++ from gcc-9 instead of gcc-8 it works!
+
+**Notify maintainers**
+
+@magnetophon 
+
+**Metadata**
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.7.15, NixOS, 20.09.git.1e3f09feaa5 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(root): `"nixos-20.03pre194293.2436c27541b"`
+ - nixpkgs: `/home/aengelen/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/95806
