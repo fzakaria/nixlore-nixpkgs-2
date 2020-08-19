@@ -1,15 +1,21 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scheme-manpages: 2020-05-17 -> 2020-08-14
-Date: Wed, 19 Aug 2020 03:23:41 +0000
-Message-ID: <95735.merged.1597807421@nixpkgs.nixlore.dev>
-In-Reply-To: <95735@nixpkgs.nixlore.dev>
-References: <95735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mozwire: init at 0.4.1
+Date: Wed, 19 Aug 2020 03:38:56 +0000
+Message-ID: <95754.rc472646849@nixpkgs.nixlore.dev>
+In-Reply-To: <95754.patch.2e3621ae1bbc@nixpkgs.nixlore.dev>
+References: <95754@nixpkgs.nixlore.dev> <95754.patch.2e3621ae1bbc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95735
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95754#discussion_r472646849
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb87f723bb4a8da0d6db043dde36f314f4809481.
+> diff --git a/pkgs/tools/networking/mozwire/default.nix b/pkgs/tools/networking/mozwire/default.nix
+> @@ -0,0 +1,23 @@
+> +{ rustPlatform, stdenv, fetchFromGitHub, darwin }:
+
+```suggestion
+{ rustPlatform, stdenv, fetchFromGitHub, Security }:
+```
