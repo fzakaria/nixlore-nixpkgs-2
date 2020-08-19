@@ -1,17 +1,39 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustPackage: add support for parallel build
-Date: Tue, 18 Aug 2020 23:58:03 +0000
-Message-ID: <95622.c675775809@nixpkgs.nixlore.dev>
-In-Reply-To: <95622@nixpkgs.nixlore.dev>
-References: <95622@nixpkgs.nixlore.dev>
+Subject: mutableUsers=false and root.hashedPassword is set, yet nixos-install prompts for password:
+Date: Wed, 19 Aug 2020 00:08:58 +0000
+Message-ID: <95778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95622#issuecomment-675775809
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95778
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @bennofs 
+**Describe the bug**
 
-I think we should merge as is. If there are some issues with reproducibility or correctness, then we can introduce the `enableParallelBuilding` switch.
+From my `configuration.nix`:
+```
+{
+    users.users."root".hashedPassword = "redacted";
+
+    security.sudo.wheelNeedsPassword = false;
+    users.mutableUsers = false;
+}
+```
+
+Yet:
+```
+$ nixos-install ...
+
+setting root password...
+New password: 
+
+```
+
+For what it's worth, an activation script failed, but that shouldn't matter.
+
+This is on top of `eac5ef8aa9c0ddd948b20e83d9d7b37cd0132a81` (current `nixos-unstable-small`).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/95778
