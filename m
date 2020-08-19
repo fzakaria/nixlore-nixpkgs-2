@@ -1,16 +1,16 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sourcetrail: 2019.3.46 -> 2020.2.43
-Date: Wed, 19 Aug 2020 17:48:47 +0000
-Message-ID: <95530.c676570023@nixpkgs.nixlore.dev>
+Date: Wed, 19 Aug 2020 17:48:49 +0000
+Message-ID: <95530.c676570037@nixpkgs.nixlore.dev>
 In-Reply-To: <95530@nixpkgs.nixlore.dev>
 References: <95530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95530#issuecomment-676570023
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95530#issuecomment-676570037
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/marvin opt-in
-/status needs_reviewer
+
+Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
