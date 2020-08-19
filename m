@@ -1,31 +1,24 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] fixup! add license and maintainer
-Date: Wed, 19 Aug 2020 09:10:56 +0000
-Message-ID: <95790.patch.c3d93dd572a2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.avro: 1.9.2 -> 1.10.0
+Date: Wed, 19 Aug 2020 09:13:14 +0000
+Message-ID: <95790.c676003511@nixpkgs.nixlore.dev>
 In-Reply-To: <95790@nixpkgs.nixlore.dev>
 References: <95790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95790/commits/c3d93dd572a252a99a4dcbb93dc798a19440b330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95790#issuecomment-676003511
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/avro/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 95790` [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/avro/default.nix b/pkgs/development/python-modules/avro/default.nix
-index 02b2d433e2bc..fbda87404f69 100644
---- a/pkgs/development/python-modules/avro/default.nix
-+++ b/pkgs/development/python-modules/avro/default.nix
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-   meta = with stdenv.lib; {
-     description = "A serialization and RPC framework";
-     homepage = "https://pypi.python.org/pypi/avro/";
--    license = licenses.apache2;
-+    license = licenses.asl20;
-     maintainers = [ maintainers.zimbatm ];
-   };
- }
+  4 packages built:
+- python27Packages.avro
+
+- python27Packages.confluent-kafka
+
+- python37Packages.avro
+
+- python38Packages.avro
