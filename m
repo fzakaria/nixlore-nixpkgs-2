@@ -1,19 +1,27 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.mutter: 3.36.4 -> 3.36.5
-Date: Wed, 19 Aug 2020 18:50:32 +0000
-Message-ID: <95474.c676599174@nixpkgs.nixlore.dev>
-In-Reply-To: <95474@nixpkgs.nixlore.dev>
-References: <95474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-subtitles: init at 1.7.2
+Date: Wed, 19 Aug 2020 18:52:10 +0000
+Message-ID: <95098.rc473249784@nixpkgs.nixlore.dev>
+In-Reply-To: <95098.patch.6d693982a76d@nixpkgs.nixlore.dev>
+References: <95098@nixpkgs.nixlore.dev> <95098.patch.6d693982a76d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95474#issuecomment-676599174
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95098#discussion_r473249784
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test is probably just a bit flaky (IIRC that's been an issue a while). Tested on `channels/nixos-unstable` and have gotten failures and success. 
+> diff --git a/pkgs/applications/video/gnome-subtitles/default.nix b/pkgs/applications/video/gnome-subtitles/default.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +        glib
+> +        gnome3.gtk
+> +      ];
+> +    in
+> +    ''
+> +      gappsWrapperArgs+=(
+> +        --prefix MONO_PATH : "${gtk-sharp-3_0}/lib/mono/gtk-sharp-3.0"
+> +        --prefix LD_LIBRARY_PATH : "${libPath}"
 
-The failure on hydra indicates that the dbus session might not be up yet? We probably need a better way to wait for gnome-shell to be properly set up.
-
-Doing some digging now.
+I am not fond of setting `LD_LIBRARY_PATH` since it carries over to child processes, which can cause problems but I have not idea if there is a better way for Mono.
