@@ -1,49 +1,31 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] osslsigncode: unstable-2019-07-25 -> unstable-2020-08-02
-Date: Wed, 19 Aug 2020 17:47:23 +0000
-Message-ID: <95814.patch.12ce9f072ff5@nixpkgs.nixlore.dev>
-In-Reply-To: <95814@nixpkgs.nixlore.dev>
-References: <95814@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] emacsPackages: updates
+Date: Wed, 19 Aug 2020 18:09:58 +0000
+Message-ID: <95815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95814/commits/12ce9f072ff51f375dc0e49199b0d4272675c0a4
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95815
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/osslsigncode/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/osslsigncode/default.nix b/pkgs/development/tools/osslsigncode/default.nix
-index a867e3850e2e..6924ec9e37a7 100644
---- a/pkgs/development/tools/osslsigncode/default.nix
-+++ b/pkgs/development/tools/osslsigncode/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "osslsigncode";
--  version = "unstable-2019-07-25";
-+  version = "unstable-2020-08-02";
- 
-   src = fetchFromGitHub {
-     owner = "mtrojnar";
-     repo = pname;
--    rev = "18810b7e0bb1d8e0d25b6c2565a065cf66bce5d7";
--    sha256 = "02jnbr3xdsb5dpll3k65080ryrfr7agawmjavwxd0v40w0an5yq8";
-+    rev = "01b3fb5b542ed0b41e3860aeee7a85b735491ff2";
-+    sha256 = "03ynm1ycbi86blglma3xiwadck8kc5yb0gawjzlhyv90jidn680l";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook libgsf pkgconfig openssl curl ];
-@@ -24,8 +24,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/mtrojnar/osslsigncode";
-     description = "OpenSSL based Authenticode signing for PE/MSI/Java CAB files";
-     license = licenses.gpl3Plus;
--    maintainers = [ maintainers.mmahut ];
-+    maintainers = with maintainers; [ mmahut ];
-     platforms = platforms.all;
-   };
- }
--
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95815
+base-commit: f77e427cf6ce9c4ef4e1a7d3b18a37b7e432a13c
