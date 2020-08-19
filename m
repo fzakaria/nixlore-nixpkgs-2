@@ -1,21 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tensorflow: 1.15.2 -> 1.15.3
-Date: Tue, 18 Aug 2020 19:46:31 +0000
-Message-ID: <93177.c675677437@nixpkgs.nixlore.dev>
-In-Reply-To: <93177@nixpkgs.nixlore.dev>
-References: <93177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.hcoord: fix build
+Date: Wed, 19 Aug 2020 09:45:28 +0000
+Message-ID: <93469.c676049943@nixpkgs.nixlore.dev>
+In-Reply-To: <93469@nixpkgs.nixlore.dev>
+References: <93469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93177#issuecomment-675677437
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93469#issuecomment-676049943
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-seems to fail with:
-```
-tensorflow/python/lib/core/bfloat16.cc:607:25: note:   no known conversion for argument 2 from '<unresolved overloaded function type>' to 'PyUFuncGenericFunction' {aka 'void (*)(char**, const long int*, const long int*, void*)'}
-tensorflow/python/lib/core/bfloat16.cc:645:36: error: no match for call to '(tensorflow::{anonymous}::Initialize()::<lambda(const char*, PyUFuncGenericFunction, const std::array<int, 3>&)>) (const char [8], <unresolved overloaded function type>, const std>
-  645 |                       compare_types)) {
-```
-With how often tensorflow_1 breaks. It's largely amazing to me that it ever builds.
+@GrahamcOfBorg build haskellPackages.hcoord
