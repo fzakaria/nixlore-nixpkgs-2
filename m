@@ -1,19 +1,26 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia_x11: 450.57 -> 450.66
-Date: Wed, 19 Aug 2020 21:07:44 +0000
-Message-ID: <95799.r470965532@nixpkgs.nixlore.dev>
-In-Reply-To: <95799@nixpkgs.nixlore.dev>
-References: <95799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anydesk: 5.5.6 -> 6.0.0
+Date: Wed, 19 Aug 2020 21:09:44 +0000
+Message-ID: <95756.r470966988@nixpkgs.nixlore.dev>
+In-Reply-To: <95756@nixpkgs.nixlore.dev>
+References: <95756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95799#pullrequestreview-470965532
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95756#pullrequestreview-470966988
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Built and working fine on my end.
+diff LGTM
+gui launches fine
 
-Reviewed-by: eadwu <eadwu@users.noreply.github.com>
+```
+https://github.com/NixOS/nixpkgs/pull/95756
+1 package built:
+anydesk
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
