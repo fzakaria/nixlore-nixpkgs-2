@@ -1,30 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Maxwell-lt" <Maxwell-lt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] minecraft-server: add declarative setting for ops.json
-Date: Tue, 18 Aug 2020 12:33:01 +0000
-Message-ID: <92711.c675450521@nixpkgs.nixlore.dev>
-In-Reply-To: <92711@nixpkgs.nixlore.dev>
-References: <92711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncplay: 1.6.4a -> 1.6.5
+Date: Wed, 19 Aug 2020 00:53:58 +0000
+Message-ID: <93002.c675790230@nixpkgs.nixlore.dev>
+In-Reply-To: <93002@nixpkgs.nixlore.dev>
+References: <93002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92711#issuecomment-675450521
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93002#issuecomment-675790230
+X-GitHub-Login: Maxwell-lt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Wouldn't that be the same as having a `declarative` option?
+I tested the update, it works for me.
 
-It would be a `declarative` option for every option separately. So you could e.g. do something like
-
-```nix
-{
-  services.minecraft = {
-    whitelist.declarative = true;
-    whitelist.value = [ ... ];
-    ops.declarative = false;
-    # ops is taken from /var/lib/minecraft/ops.json
-  };
-}
-```
-
-And that without having to declare all the `declarative` options manually (so it would be a builtin module system feature)
+I had to cherry-pick into master, as this PR branch lacks https://github.com/NixOS/nixpkgs/pull/92773.
