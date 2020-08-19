@@ -1,48 +1,33 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/httpd: configure log rotation
-Date: Wed, 19 Aug 2020 16:48:36 +0000
-Message-ID: <95809.patch.06d17caf9251@nixpkgs.nixlore.dev>
-In-Reply-To: <95809@nixpkgs.nixlore.dev>
-References: <95809@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] timescale-prometheus: 0.1.0-beta.1 -> 0.1.0-beta.2
+Date: Wed, 19 Aug 2020 16:49:46 +0000
+Message-ID: <95810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95809/commits/06d17caf9251136b6e795c8729e70286efe1cd70
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95810
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../web-servers/apache-httpd/default.nix      | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/web-servers/apache-httpd/default.nix b/nixos/modules/services/web-servers/apache-httpd/default.nix
-index e1d1217943bf..0b5d57055ed5 100644
---- a/nixos/modules/services/web-servers/apache-httpd/default.nix
-+++ b/nixos/modules/services/web-servers/apache-httpd/default.nix
-@@ -655,6 +655,25 @@ in
-     # required for "apachectl configtest"
-     environment.etc."httpd/httpd.conf".source = httpdConf;
- 
-+    services.logrotate = optionalAttrs (cfg.logFormat != "none") {
-+      enable = mkDefault true;
-+      paths.httpd = {
-+        path = "${cfg.logDir}/*.log";
-+        user = cfg.user;
-+        group = cfg.group;
-+        frequency = "daily";
-+        keep = 28;
-+        extraConfig = ''
-+          sharedscripts
-+          compress
-+          delaycompress
-+          postrotate
-+            systemctl reload httpd.service > /dev/null 2>/dev/null || true
-+          endscript
-+        '';
-+      };
-+    };
-+
-     services.httpd.phpOptions =
-       ''
-         ; Needed for PHP's mail() function.
+Upgrade to [0.1.0-beta.2](https://github.com/timescale/timescale-prometheus/releases/tag/0.1.0-beta.2)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95810
+base-commit: bd0e645f02416acb1683e458b4ed3ef4f9b09da9
