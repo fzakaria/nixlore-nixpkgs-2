@@ -1,18 +1,15 @@
-From: "TomSmeets" <TomSmeets@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: keepassx-community: Text and images are cut-off
-Date: Wed, 19 Aug 2020 09:34:21 +0000
-Message-ID: <95749.c676034134@nixpkgs.nixlore.dev>
-In-Reply-To: <95749@nixpkgs.nixlore.dev>
-References: <95749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matterhorn: fix build for update
+Date: Wed, 19 Aug 2020 09:42:26 +0000
+Message-ID: <95773.c676045630@nixpkgs.nixlore.dev>
+In-Reply-To: <95773@nixpkgs.nixlore.dev>
+References: <95773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95749#issuecomment-676034134
-X-GitHub-Login: TomSmeets
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95773#issuecomment-676045630
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like some qt issue. However, I cannot reproduce this issue with some other qt apps.
-
-Dolphin emu uses Qt:
-![2020-08-19-113206_1918x1158_scrot](https://user-images.githubusercontent.com/6740669/90617983-a5aa2700-e20f-11ea-8cfe-5699117164f9.png)
+Thx for the PR!
