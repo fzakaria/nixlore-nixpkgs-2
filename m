@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osu-lazer: add unfreeRedistributable license
-Date: Wed, 19 Aug 2020 20:59:27 +0000
-Message-ID: <95817.r470953570@nixpkgs.nixlore.dev>
-In-Reply-To: <95817@nixpkgs.nixlore.dev>
-References: <95817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-tree: remove
+Date: Wed, 19 Aug 2020 21:00:15 +0000
+Message-ID: <95807.r470955375@nixpkgs.nixlore.dev>
+In-Reply-To: <95807@nixpkgs.nixlore.dev>
+References: <95807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95817#pullrequestreview-470953570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95807#pullrequestreview-470955375
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
