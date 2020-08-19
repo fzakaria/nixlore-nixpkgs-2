@@ -1,28 +1,27 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.ghcHEAD: Mark "exceptions" as a core library
-Date: Wed, 19 Aug 2020 06:40:00 +0000
-Message-ID: <95788.c675883363@nixpkgs.nixlore.dev>
-In-Reply-To: <95788@nixpkgs.nixlore.dev>
-References: <95788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oci-seccomp-bpf-hook: new at 1.2.0
+Date: Wed, 19 Aug 2020 07:00:39 +0000
+Message-ID: <95662.rc472780758@nixpkgs.nixlore.dev>
+In-Reply-To: <95662.rc471379742@nixpkgs.nixlore.dev>
+References: <95662@nixpkgs.nixlore.dev> <95662.rc471379742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95788#issuecomment-675883363
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95662#discussion_r472780758
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@utdemir Do you know of some library that I can try compiling that uses `exceptions` and compiles correctly with ghcHEAD?
+> diff --git a/pkgs/applications/virtualization/oci-seccomp-bpf-hook/default.nix b/pkgs/applications/virtualization/oci-seccomp-bpf-hook/default.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = "https://github.com/containers/oci-seccomp-bpf-hook";
+> +    description = ''
+> +      OCI hook to trace syscalls and generate a seccomp profile
+> +    '';
+> +    license = licenses.asl20;
+> +    maintainers = with maintainers; [ ] ++ teams.podman.members;
 
-I want to test that setting `exceptions` to `null` actually works for compiling libraries (well, at least one library) that depend on it.
-
-I don't think `ghcHEAD` is widely used, so breaking it is not the worst thing in the world, but I guess it is better to be safe than sorry.
-
---------------------------------------
-
-Also, I've confirmed that `exceptions` is actually a boot library.  The following is on the current `haskell-updates` branch (commit 0e2ed7a75a4f):
-
-``` console
-$ nix-shell -I nixpkgs=./. -p haskell.compiler.ghcHEAD --run 'ghc-pkg list | grep exception'
-    exceptions-0.10.4
-```
+Done :+1:
