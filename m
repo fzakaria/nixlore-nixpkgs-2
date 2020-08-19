@@ -1,24 +1,30 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pinentry-curses doesn't provide `pinentry-curses` in PATH, when installed with nix-env
-Date: Wed, 19 Aug 2020 20:19:42 +0000
-Message-ID: <95777.c676648878@nixpkgs.nixlore.dev>
-In-Reply-To: <95777@nixpkgs.nixlore.dev>
-References: <95777@nixpkgs.nixlore.dev>
+Subject: Re: blink causes error with nix-env --upgrade
+Date: Wed, 19 Aug 2020 20:24:55 +0000
+Message-ID: <95764.c676656710@nixpkgs.nixlore.dev>
+In-Reply-To: <95764@nixpkgs.nixlore.dev>
+References: <95764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95777#issuecomment-676648878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95764#issuecomment-676656710
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you can take look at #92084 , the "pinentry flavors" make it awkward to do a switch on which one you configured.
+`blink` on master is broken:
 
-but the `pinentry-curses` package does contain both versions of the executable, on unstable and release channels:
 ```
-$ nix-build -A pinentry.curses
-... 
-/nix/store/dg815gv4rl62bc0b66ghvddp8vqxvn30-pinentry-1.1.0-curses
-$ ls ./result-curses/bin/
-pinentry  pinentry-curses
+$ nix-build -A blink
+error: Package ‘python2.7-python-otr-1.2.0’ in /home/jon/projects/nixpkgs/pkgs/development/python-modules/python-otr/default.nix:26 is marked as broken, refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
 ```
+
+Although the expression looks like it should work if the package used python3
