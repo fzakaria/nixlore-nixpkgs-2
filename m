@@ -1,33 +1,76 @@
-From: "trepetti" <trepetti@users.noreply.github.com>
+From: "Tom Repetti" <trepetti@cs.columbia.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fujprog: init at 4.6
-Date: Thu, 20 Aug 2020 17:47:17 +0000
-Message-ID: <95867@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fujprog: init at 4.6
+Date: Thu, 20 Aug 2020 17:47:18 +0000
+Message-ID: <95867.patch.911b44e76341@nixpkgs.nixlore.dev>
+In-Reply-To: <95867@nixpkgs.nixlore.dev>
+References: <95867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95867/commits/911b44e763416d103247601fb52f28179f0146a2
 X-GitHub-Login: trepetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[fujprog](https://github.com/kost/fujprog) is a JTAG programmer for the ULX3S and ULX2S open source FPGA development boards. The boards use Lattice parts that are capable of being programmed using the reverse engineered prjtrellis and icestorm toolchains, respectively. This addition will allow Nix users to program their devices after generating FPGA bitstreams using the tools described above (both are already packaged in NIx).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95867
-base-commit: c59ea8b8a0e7f927e7291c14ea6cd1bd3a16ff38
+ .../tools/misc/fujprog/default.nix            | 37 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/fujprog/default.nix
+
+diff --git a/pkgs/development/tools/misc/fujprog/default.nix b/pkgs/development/tools/misc/fujprog/default.nix
+new file mode 100644
+index 000000000000..61aeea9967d3
+--- /dev/null
++++ b/pkgs/development/tools/misc/fujprog/default.nix
+@@ -0,0 +1,37 @@
++{ stdenv
++, fetchFromGitHub
++, cmake
++, pkgconfig
++, libftdi1
++, libusb-compat-0_1
++}:
++
++stdenv.mkDerivation rec {
++  pname = "fujprog";
++  version = "4.6";
++
++  src = fetchFromGitHub {
++    owner = "kost";
++    repo = "${pname}";
++    rev = "v${version}";
++    sha256 = "04l5rrfrp3pflwz5ncwvb4ibbsqib2259m23bzfi8m80aj216shd";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    pkgconfig
++  ];
++
++  buildInputs = [
++    libftdi1
++    libusb-compat-0_1
++  ];
++
++  meta = with stdenv.lib; {
++    description = "JTAG programmer for the ULX3S and ULX2S open hardware FPGA development boards.";
++    homepage = "https://github.com/kost/fujprog";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ trepetti ];
++    platforms = platforms.linux ++ platforms.darwin;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8c6d61f7099a..b97ac8e9e7de 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10745,6 +10745,8 @@ in
+     inherit (darwin.apple_sdk.frameworks) CoreServices;
+   };
+ 
++  fujprog = callPackage ../development/tools/misc/fujprog { };
++
+   funnelweb = callPackage ../development/tools/literate-programming/funnelweb { };
+ 
+   gede = libsForQt5.callPackage ../development/tools/misc/gede { };
