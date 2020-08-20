@@ -1,231 +1,212 @@
 From: "Jamie McClymont" <jamie@kwiius.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/matrix-appservice-irc: init
-Date: Thu, 20 Aug 2020 11:57:04 +0000
-Message-ID: <95854.patch.f4e79cbde01d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/matrix-appservice-irc: test
+Date: Thu, 20 Aug 2020 11:57:05 +0000
+Message-ID: <95854.patch.a2ed3d9a2b4b@nixpkgs.nixlore.dev>
 In-Reply-To: <95854@nixpkgs.nixlore.dev>
 References: <95854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95854/commits/f4e79cbde01d5a462237386fdca64a0fc897d603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95854/commits/a2ed3d9a2b4b1540bbb234171f88a14377e4a201
 X-GitHub-Login: JJJollyjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix                 |   1 +
- .../services/misc/matrix-appservice-irc.nix   | 193 ++++++++++++++++++
- 2 files changed, 194 insertions(+)
- create mode 100644 nixos/modules/services/misc/matrix-appservice-irc.nix
+ nixos/tests/all-tests.nix                     |   1 +
+ nixos/tests/matrix-appservice-irc.nix         | 162 ++++++++++++++++++
+ .../matrix-appservice-irc/default.nix         |   2 +
+ 3 files changed, 165 insertions(+)
+ create mode 100644 nixos/tests/matrix-appservice-irc.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index c837976286b4..f2ad73143a11 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -468,6 +468,7 @@
-   ./services/misc/lidarr.nix
-   ./services/misc/mame.nix
-   ./services/misc/matrix-appservice-discord.nix
-+  ./services/misc/matrix-appservice-irc.nix
-   ./services/misc/matrix-synapse.nix
-   ./services/misc/mautrix-telegram.nix
-   ./services/misc/mbpfan.nix
-diff --git a/nixos/modules/services/misc/matrix-appservice-irc.nix b/nixos/modules/services/misc/matrix-appservice-irc.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index fabd525dd90a..cbc831cca1ba 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -198,6 +198,7 @@ in
+   mariadb-galera-mariabackup = handleTest ./mysql/mariadb-galera-mariabackup.nix {};
+   mariadb-galera-rsync = handleTest ./mysql/mariadb-galera-rsync.nix {};
+   matomo = handleTest ./matomo.nix {};
++  matrix-appservice-irc = handleTest ./matrix-appservice-irc.nix {};
+   matrix-synapse = handleTest ./matrix-synapse.nix {};
+   mediawiki = handleTest ./mediawiki.nix {};
+   memcached = handleTest ./memcached.nix {};
+diff --git a/nixos/tests/matrix-appservice-irc.nix b/nixos/tests/matrix-appservice-irc.nix
 new file mode 100644
-index 000000000000..ac68d1df18a3
+index 000000000000..79b07ef83c57
 --- /dev/null
-+++ b/nixos/modules/services/misc/matrix-appservice-irc.nix
-@@ -0,0 +1,193 @@
-+{ config, pkgs, lib, ... }:
-+
-+with lib;
-+
-+let
-+  cfg = config.services.matrix-appservice-irc;
-+
-+  pkg = pkgs.matrix-appservice-irc;
-+  bin = "${pkg}/bin/matrix-appservice-irc";
-+
-+  configFile = pkgs.runCommandNoCC "matrix-appservice-irc.yml" {
-+    # Because this program will be run at build time, we need `nativeBuildInputs`
-+    nativeBuildInputs = [ (pkgs.python3.withPackages (ps: [ ps.pyyaml ps.jsonschema ])) ];
-+
-+    config = builtins.toJSON cfg.settings;
-+    passAsFile = [ "config" ];
-+  } ''
-+    # The schema is given as yaml, we need to convert it to json
-+    python -c 'import json; import yaml; import sys; json.dump(yaml.safe_load(sys.stdin), sys.stdout)' \
-+      < ${pkg}/lib/node_modules/matrix-appservice-irc/config.schema.yml \
-+      > config.schema.json
-+    python -m jsonschema config.schema.json -i $configPath
-+    cp "$configPath" "$out"
-+  '';
-+  registrationFile = "/var/lib/matrix-appservice-irc/registration.yml";
-+in {
-+  options.services.matrix-appservice-irc = with types; {
-+    enable = mkEnableOption "the Matrix/IRC bridge";
-+
-+    port = mkOption {
-+      type = port;
-+      description = "The port to listen on";
-+      default = 8009;
++++ b/nixos/tests/matrix-appservice-irc.nix
+@@ -0,0 +1,162 @@
++import ./make-test-python.nix ({ pkgs, ... }:
++  let
++    homeserverUrl = "http://homeserver:8448";
++  in
++  {
++    name = "matrix-appservice-irc";
++    meta = {
++      maintainers = pkgs.matrix-appservice-irc.meta.maintainers;
 +    };
 +
-+    needBindingCap = mkOption {
-+      type = bool;
-+      description = "Whether the daemon needs to bind to ports below 1024 (e.g. for the ident service)";
-+      default = false;
-+    };
++    nodes = {
++      homeserver = { pkgs, ... }: {
++        # We'll switch to this once the config is copied into place
++        specialisation.running.configuration = {
++          services.matrix-synapse = {
++            enable = true;
++            database_type = "sqlite3";
++            app_service_config_files = [ "/registration.yml" ];
 +
-+    passwordKeyLength = mkOption {
-+      type = ints.unsigned;
-+      description = "Length of the key to encrypt IRC passwords";
-+      default = 4096;
-+      example = 8192;
-+    };
++            enable_registration = true;
 +
-+    registrationUrl = mkOption {
-+      type = str;
-+      description = "The URL where the application service is listening for HS requests";
-+      example = "http://localhost:8009";
-+    };
-+
-+    localpart = mkOption {
-+      type = str;
-+      description = "The user_id localpart to assign to the AS";
-+      default = "appservice-irc";
-+    };
-+
-+    settings = mkOption {
-+      description = ''Configuration for the appservice, see <link xlink:href="https://github.com/matrix-org/matrix-appservice-irc/blob/${pkgs.matrix-appservice-irc.version}/config.sample.yaml"/> for supported values'';
-+      default = {};
-+      type = submodule {
-+        freeformType = unspecified;
-+
-+        options = {
-+          homeserver = mkOption {
-+            description = "Homeserver configuration";
-+            default = {};
-+            type = submodule {
-+              options = {
-+                url = mkOption {
-+                  type = str;
-+                  description = "The URL to the home server for client-server API calls";
-+                };
-+
-+                domain = mkOption {
-+                  type = str;
-+                  description = ''The 'domain' part for user IDs on this home server. Usually (but not always) is the "domain name" part of the HS URL.'';
-+                };
-+              };
-+            };
++            listeners = [
++              # The default but tls=false
++              {
++                "bind_address" = "";
++                "port" = 8448;
++                "resources" = [
++                  { "compress" = true; "names" = [ "client" "webclient" ]; }
++                  { "compress" = false; "names" = [ "federation" ]; }
++                ];
++                "tls" = false;
++                "type" = "http";
++                "x_forwarded" = false;
++              }
++            ];
 +          };
 +
-+          database = mkOption {
-+            default = {};
-+            description = "Configuration for the database";
-+            type = submodule {
-+              freeformType = unspecified;
++          networking.firewall.allowedTCPPorts = [ 8448 ];
++        };
++      };
 +
-+              options = {
-+                engine = mkOption {
-+                  type = str;
-+                  description = "Which database engine to use";
-+                  default = "nedb";
-+                };
++      ircd = { pkgs, ... }: {
++        services.ngircd = {
++          enable = true;
++          config = ''
++            [Global]
++              Name = ircd.ircd
++              Info = Server Info Text
++              AdminInfo1 = _
 +
-+                connectionString = mkOption {
-+                  type = str;
-+                  description = "The database connection string";
-+                  default = "nedb://var/lib/matrix-appservice-irc/data";
-+                };
-+              };
-+            };
-+          };
++            [Channel]
++              Name = #test
++              Topic = a cool place
 +
-+          ircService = mkOption {
-+            default = {};
-+            description = "IRC bridge configuration";
-+            type = submodule {
-+              freeformType = unspecified;
++            [Options]
++              PAM = no
++          '';
++        };
++        networking.firewall.allowedTCPPorts = [ 6667 ];
++      };
 +
-+              options = {
-+                passwordEncryptionKeyPath = mkOption {
-+                  type = str;
-+                  description = "Location of the key with which IRC passwords are encrypted for storage. Will be generated on first run if not present.";
-+                  default = "/var/lib/matrix-appservice-irc/passkey.pem";
-+                };
++      appservice = { pkgs, ... }: {
++        services.matrix-appservice-irc = {
++          enable = true;
++          registrationUrl = "http://appservice:8009";
 +
-+                servers = mkOption {
-+                  type = submodule { freeformType = unspecified; };
-+                  description = "IRC servers to connect to";
-+                };
++          settings = {
++            homeserver.url = homeserverUrl;
++            homeserver.domain = "homeserver";
++
++            ircService.servers."ircd" = {
++              name = "IRCd";
++              port = 6667;
++              dynamicChannels = {
++                enabled = true;
++                aliasTemplate = "#irc_$CHANNEL";
 +              };
 +            };
 +          };
 +        };
++
++        networking.firewall.allowedTCPPorts = [ 8009 ];
 +      };
-+    };
-+  };
-+  config = mkIf cfg.enable {
-+    systemd.services.matrix-appservice-irc = {
-+      description = "Matrix-IRC bridge";
-+      before = [ "matrix-synapse.service" ]; # So the registration can be used by Synapse
-+      wantedBy = [ "multi-user.target" ];
 +
-+      preStart = ''
-+        umask 077
++      client = { pkgs, ... }: {
++        environment.systemPackages = [
++          (pkgs.writers.writePython3Bin "do_test"
++            { libraries = [ pkgs.python3Packages.matrix-client ]; } ''
++            import socket
++            from matrix_client.client import MatrixClient
++            from time import sleep
 +
-+        # Generate key for crypting passwords
-+        if ! [ -f "${cfg.settings.ircService.passwordEncryptionKeyPath}" ]; then
-+          ${pkgs.openssl}/bin/openssl genpkey -out "${cfg.settings.ircService.passwordEncryptionKeyPath}" -outform PEM -algorithm RSA -pkeyopt "rsa_keygen_bits:${toString cfg.passwordKeyLength}"
-+        fi
++            matrix = MatrixClient("${homeserverUrl}")
++            matrix.register_with_password(username="alice", password="foobar")
 +
-+        # Generate registration
-+        if ! [ -f "${registrationFile}" ]; then
-+          ${bin} -c ${configFile} -f ${registrationFile} -r -u ${cfg.registrationUrl} -l ${cfg.localpart}
-+        fi
++            irc = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
++            irc.connect(("ircd", 6667))
++            irc.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
++            irc.send(b"USER bob bob bob :bob\n")
++            irc.send(b"NICK bob\n")
 +
-+        # Allow synapse access to the registration
-+        if ${getBin pkgs.glibc}/bin/getent group matrix-synapse > /dev/null; then
-+          chgrp matrix-synapse ${registrationFile}
-+          chmod g+r ${registrationFile}
-+        fi
-+      '';
++            m_room = matrix.join_room("#irc_#test:homeserver")
++            irc.send(b"JOIN #test\n")
 +
-+      serviceConfig = rec {
-+        Type = "simple";
-+        ExecStart = "${bin} -c ${configFile} -f ${registrationFile} -p ${toString cfg.port}";
++            # plenty of time for the joins to happen
++            sleep(10)
 +
-+        ProtectHome = true;
-+        PrivateDevices = true;
-+        ProtectKernelTunables = true;
-+        ProtectKernelModules = true;
-+        ProtectControlGroups = true;
-+        StateDirectory = "matrix-appservice-irc";
-+        StateDirectoryMode = "755";
++            m_room.send_text("hi from matrix")
++            irc.send(b"PRIVMSG #test :hi from irc \r\n")
 +
-+        User = "matrix-appservice-irc";
-+        Group = "matrix-appservice-irc";
++            print("Waiting for irc message...")
++            while True:
++                buf = irc.recv(10000)
++                if b"hi from matrix" in buf:
++                    break
 +
-+        CapabilityBoundingSet = [ "CAP_CHOWN" ] ++ optional (cfg.needBindingCap) "CAP_NET_BIND_SERVICE";
-+        AmbientCapabilities = CapabilityBoundingSet;
-+        NoNewPrivileges = true;
++            print("Waiting for matrix message...")
 +
-+        LockPersonality = true;
-+        RestrictRealtime = true;
-+        PrivateMounts = true;
-+        SystemCallFilter = "~@aio @clock @cpu-emulation @debug @keyring @memlock @module @mount @obsolete @raw-io @setuid @swap";
-+        SystemCallArchitectures = "native";
-+        RestrictAddressFamilies = "AF_INET AF_INET6";
++
++            def callback(room, e):
++                if "hi from irc" in e['content']['body']:
++                    exit(0)
++
++
++            m_room.add_listener(callback, "m.room.message")
++            matrix.listen_forever()
++          ''
++          )
++        ];
 +      };
 +    };
 +
-+    users.groups.matrix-appservice-irc = {};
-+    users.users.matrix-appservice-irc = {
-+      description = "Service user for the Matrix-IRC bridge";
-+      group = "matrix-appservice-irc";
-+      isSystemUser = true;
-+    };
-+  };
-+}
++    testScript = ''
++      start_all()
++
++      ircd.wait_for_unit("ngircd.service")
++      ircd.wait_for_open_port(6667)
++
++      with subtest("start the appservice"):
++          appservice.wait_for_unit("matrix-appservice-irc.service")
++          appservice.wait_for_open_port(8009)
++
++      with subtest("copy the registration file"):
++          appservice.copy_from_vm("/var/lib/matrix-appservice-irc/registration.yml")
++          homeserver.copy_from_host(
++              pathlib.Path(os.environ.get("out", os.getcwd())) / "registration.yml", "/"
++          )
++          homeserver.succeed("chmod 444 /registration.yml")
++
++      with subtest("start the homeserver"):
++          homeserver.succeed(
++              "/run/current-system/specialisation/running/bin/switch-to-configuration test >&2"
++          )
++
++          homeserver.wait_for_unit("matrix-synapse.service")
++          homeserver.wait_for_open_port(8448)
++
++      with subtest("ensure messages can be exchanged"):
++          client.succeed("do_test")
++    '';
++
++  })
+diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix b/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix
+index 58865c62355d..7208c6f99278 100644
+--- a/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix
++++ b/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix
+@@ -24,4 +24,6 @@ ourNodePackages."${packageName}".override {
+     homepage = "https://github.com/matrix-org/matrix-appservice-irc";
+     license = licenses.asl20;
+   };
++
++  passthru.tests.matrix-appservice-irc = nixosTests.matrix-appservice-irc;
+ }
