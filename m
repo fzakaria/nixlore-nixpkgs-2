@@ -1,21 +1,30 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkrom: init at 1.0.1
-Date: Thu, 20 Aug 2020 18:39:35 +0000
-Message-ID: <95842.r471879298@nixpkgs.nixlore.dev>
-In-Reply-To: <95842@nixpkgs.nixlore.dev>
-References: <95842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pwntools: Allow to use any debugger
+Date: Thu, 20 Aug 2020 18:40:19 +0000
+Message-ID: <95870.c677832482@nixpkgs.nixlore.dev>
+In-Reply-To: <95870@nixpkgs.nixlore.dev>
+References: <95870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95842#pullrequestreview-471879298
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95870#issuecomment-677832482
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Here is a mean to test the PR quickly in a shell (note that `pwntools` expects you to run inside a `tmux` shell to start the debugger in another window):
+```shell
+cat <<__EOF__ > script.py
+import sys
+from pwn import *
 
-The build currently fails with:
+binary = sys.argv[1]
+io = gdb.debug([binary])
 
+io.interactive()
+__EOF__
+python script.py $(which cat)
 ```
-  a2x: ERROR: "xsltproc"  --stringparam callout.graphics 0 --stringparam navig.graphics 0 --stringparam admon.textlabel 1 --stringparam admon.graphics 0  "/nix/store/wgiyabangmawlpjw3kkr0qlbgyl3qwrf-asciidoc-8.6.9/etc/asciidoc/docbook-xsl/manpage.xsl" "/build/source/mkrom.1.xml" returned non-zero exit status 5
-```
+A different debugger is used whether you started your shell with:
+  * `nix-shell -p "with import <nixpkgs> {}; pkgs.python3Packages.pwntools"` - `gdb`;
+  * or `nix-shell -p "with import <nixpkgs> {}; pkgs.python3Packages.pwntools.override{ debugger = pkgs.pwndbg; }"` - `pwndbg`.
