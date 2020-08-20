@@ -1,75 +1,36 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] intel-compute-runtime: 20.02.15268 -> 20.33.17675
-Date: Thu, 20 Aug 2020 18:11:49 +0000
-Message-ID: <95868.patch.e71aaab72a3b@nixpkgs.nixlore.dev>
-In-Reply-To: <95868@nixpkgs.nixlore.dev>
-References: <95868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/fontconfig: fix local.conf regression
+Date: Thu, 20 Aug 2020 18:16:26 +0000
+Message-ID: <95869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95868/commits/e71aaab72a3bcf72691fddd62f04703e5a307b68
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95869
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../linux/intel-compute-runtime/default.nix       |  9 +++------
- .../linux/intel-compute-runtime/etc-dir.patch     | 15 ---------------
- 2 files changed, 3 insertions(+), 21 deletions(-)
- delete mode 100644 pkgs/os-specific/linux/intel-compute-runtime/etc-dir.patch
+###### Motivation for this change
+Another part of edf2541f02c6b24ea791710d5cadeae36f9b1a3a was missed while
+rebasing https://github.com/NixOS/nixpkgs/pull/93562, resulting in incorrect path
+as described by https://github.com/NixOS/nixpkgs/issues/86601#issuecomment-675462227
 
-diff --git a/pkgs/os-specific/linux/intel-compute-runtime/default.nix b/pkgs/os-specific/linux/intel-compute-runtime/default.nix
-index 5a3a5bf7a4d3..bba3549daf67 100644
---- a/pkgs/os-specific/linux/intel-compute-runtime/default.nix
-+++ b/pkgs/os-specific/linux/intel-compute-runtime/default.nix
-@@ -11,18 +11,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "intel-compute-runtime";
--  version = "20.02.15268";
-+  version = "20.33.17675";
- 
-   src = fetchFromGitHub {
-     owner = "intel";
-     repo = "compute-runtime";
-     rev = version;
--    sha256 = "138gi92w85bn6haw5x38k39pgiyvvzfhiwpvz6hqlx2j03n8cs2k";
-+    sha256 = "1ckzspf05skdrjh947gv96finxbv5dpgc84hppm5pdsp5q70iyxp";
-   };
- 
--  # Build script tries to write the ICD to /etc
--  patches = [ ./etc-dir.patch ];
--
-   nativeBuildInputs = [ cmake pkgconfig ];
- 
-   buildInputs = [ intel-gmmlib intel-graphics-compiler libva ];
-@@ -31,7 +28,7 @@ stdenv.mkDerivation rec {
-     "-DSKIP_UNIT_TESTS=1"
- 
-     "-DIGC_DIR=${intel-graphics-compiler}"
--    "-DETC_DIR=${placeholder "out"}/etc"
-+    "-DOCL_ICD_VENDORDIR=${placeholder "out"}/etc/OpenCL/vendors"
- 
-     # The install script assumes this path is relative to CMAKE_INSTALL_PREFIX
-     "-DCMAKE_INSTALL_LIBDIR=lib"
-diff --git a/pkgs/os-specific/linux/intel-compute-runtime/etc-dir.patch b/pkgs/os-specific/linux/intel-compute-runtime/etc-dir.patch
-deleted file mode 100644
-index d9a80ffa6f97..000000000000
---- a/pkgs/os-specific/linux/intel-compute-runtime/etc-dir.patch
-+++ /dev/null
-@@ -1,15 +0,0 @@
--diff --git a/package.cmake b/package.cmake
--index 24960d5..e9a21e7 100644
----- a/package.cmake
--+++ b/package.cmake
--@@ -24,7 +24,9 @@ if(UNIX)
-- 
--   get_os_release_info(os_name os_version)
-- 
---  if("${os_name}" STREQUAL "clear-linux-os")
--+  if(DEFINED ETC_DIR)
--+    set(_dir_etc ${ETC_DIR})
--+  elseif("${os_name}" STREQUAL "clear-linux-os")
--     # clear-linux-os distribution avoids /etc for distribution defaults.
--     set(_dir_etc "/usr/share/defaults/etc")
--   else()
+cc @flokli @isaacwhanson
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95869
+base-commit: c59ea8b8a0e7f927e7291c14ea6cd1bd3a16ff38
