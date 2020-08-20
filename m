@@ -1,33 +1,33 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] r-modules: bioc and cran update
-Date: Thu, 20 Aug 2020 06:48:07 +0000
-Message-ID: <95836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] r-modules: bioc and cran update
+Date: Thu, 20 Aug 2020 06:48:08 +0000
+Message-ID: <95836.patch.6bec22ee40bb@nixpkgs.nixlore.dev>
+In-Reply-To: <95836@nixpkgs.nixlore.dev>
+References: <95836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95836/commits/6bec22ee40bb2b28bf5efd7f34cd1bdd8bad81ae
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Major motivation was to update Bioconductor from 3.8 to 3.11. Nixpkgs has R 4.0 and the corresponding release for Bioconductor is 3.11 (see https://www.bioconductor.org/about/release-announcements/).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95836
-base-commit: 345c44de53caced154daa8397ac2eb2fac53ff5c
+ .../r-modules/bioc-annotation-packages.nix    |  389 +-
+ .../r-modules/bioc-experiment-packages.nix    |  750 +-
+ pkgs/development/r-modules/bioc-packages.nix  | 3516 ++++-----
+ pkgs/development/r-modules/cran-packages.nix  | 6259 +++++++++--------
+ pkgs/development/r-modules/default.nix        |   45 +-
+ .../r-modules/generate-r-packages.R           |    2 +-
+ 6 files changed, 5910 insertions(+), 5051 deletions(-)
+
+[nixlore: this patch is 3634576 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/r-modules/bioc-annotation-packages.nix b/pkgs/development/r-modules/bioc-annotation-packages.nix
+diff --git a/pkgs/development/r-modules/bioc-experiment-packages.nix b/pkgs/development/r-modules/bioc-experiment-packages.nix
+diff --git a/pkgs/development/r-modules/bioc-packages.nix b/pkgs/development/r-modules/bioc-packages.nix
+diff --git a/pkgs/development/r-modules/cran-packages.nix b/pkgs/development/r-modules/cran-packages.nix
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+diff --git a/pkgs/development/r-modules/generate-r-packages.R b/pkgs/development/r-modules/generate-r-packages.R
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/6bec22ee40bb2b28bf5efd7f34cd1bdd8bad81ae.patch
