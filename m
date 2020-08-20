@@ -1,28 +1,15 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdb: Give it a `pname`
-Date: Thu, 20 Aug 2020 22:18:16 +0000
-Message-ID: <95875.rc474303155@nixpkgs.nixlore.dev>
-In-Reply-To: <95875.rc474285273@nixpkgs.nixlore.dev>
-References: <95875@nixpkgs.nixlore.dev> <95875.rc474285273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sommelier: init at 2020-08-10-be4e16f
+Date: Thu, 20 Aug 2020 22:22:11 +0000
+Message-ID: <95874.c677936659@nixpkgs.nixlore.dev>
+In-Reply-To: <95874@nixpkgs.nixlore.dev>
+References: <95874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95875#discussion_r474303155
-X-GitHub-Login: Pamplemousse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95874#issuecomment-677936659
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/gdb/default.nix b/pkgs/development/tools/misc/gdb/default.nix
-> @@ -16,21 +16,19 @@
-> [...]
-> -  basename = "gdb-${version}";
-> -  version = "9.2";
-> -in
-> -
->  assert pythonSupport -> python3 != null;
->  
->  stdenv.mkDerivation rec {
-> +  pname = "gdb";
-
-Which `pname` assertion?
-Should I remove the `name` attribute altogether then?
+Does my Sommelier package work? chromiumOSPackages.sommelier in https://spectrum-os.org/git/nixpkgs
