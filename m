@@ -1,44 +1,33 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "akirak" <akirak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nvidia-x11: add disable32Bit arg to not include 32-bit nvidia
-Date: Thu, 20 Aug 2020 15:34:49 +0000
-Message-ID: <95864.patch.31d8669a7266@nixpkgs.nixlore.dev>
-In-Reply-To: <95864@nixpkgs.nixlore.dev>
-References: <95864@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] melpaBuild: Update package-build
+Date: Thu, 20 Aug 2020 15:36:59 +0000
+Message-ID: <95865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95864/commits/31d8669a72667f288591669b803f560a5d5e1756
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95865
+X-GitHub-Login: akirak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In some contexts, we don’t want to have to build the whole i686 stdenv
-just to use the x86_64 nvidia driver. It’s hard to know ahead of time
-what we want, so it’s best to leave this as an overridable option.
----
- pkgs/os-specific/linux/nvidia-x11/generic.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
-index d62ade04e630..63091e9875f9 100644
---- a/pkgs/os-specific/linux/nvidia-x11/generic.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/generic.nix
-@@ -19,6 +19,9 @@
-   # nvidia-settings).  Used to support 32-bit binaries on 64-bit
-   # Linux.
-   libsOnly ? false
-+, # don't include the bundled 32-bit libraries on 64-bit platforms,
-+  # even if it’s in downloaded binary
-+  disable32Bit ? false
- }:
- 
- with stdenv.lib;
-@@ -30,7 +33,7 @@ assert ! versionOlder version "391" -> stdenv.hostPlatform.system == "x86_64-lin
- let
-   nameSuffix = optionalString (!libsOnly) "-${kernel.version}";
-   pkgSuffix = optionalString (versionOlder version "304") "-pkg0";
--  i686bundled = versionAtLeast version "391";
-+  i686bundled = versionAtLeast version "391" && !disable32Bit;
- 
-   libPathFor = pkgs: pkgs.lib.makeLibraryPath [ pkgs.libdrm pkgs.xorg.libXext pkgs.xorg.libX11
-     pkgs.xorg.libXv pkgs.xorg.libXrandr pkgs.xorg.libxcb pkgs.zlib pkgs.stdenv.cc.cc ];
+The current version of package-build used to build MELPA packages is from [2018](https://github.com/melpa/package-build/commit/0a22c3fbbf661822ec1791739953b937a12fa623), and there have been [a number of changes](https://github.com/melpa/package-build/commits/master) since then. I think it's better to update it, and this can potentially resolve various issues related to the Emacs infrastructure.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95865
+base-commit: b0705bcbcebfea359643112fd200b549035d9503
