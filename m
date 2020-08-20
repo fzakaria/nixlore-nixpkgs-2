@@ -1,29 +1,33 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "JohnTitor" <JohnTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtwebengine: fix build for darwin
-Date: Thu, 20 Aug 2020 05:13:37 +0000
-Message-ID: <95826.r471252186@nixpkgs.nixlore.dev>
-In-Reply-To: <95826@nixpkgs.nixlore.dev>
-References: <95826@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-update: 3.0.0 -> 4.1.1
+Date: Thu, 20 Aug 2020 05:28:21 +0000
+Message-ID: <95832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95826#pullrequestreview-471252186
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95832
+X-GitHub-Login: JohnTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-nixpkgs-review on x86_64-darwin
-```
-15 package marked as broken and skipped:
-ankisyncd deepin.qt5integration deepin.qt5platform-plugins melonDS nmon pysolfc qsynth qt-mobility qt-video-wlr qt3 qt4 qt5ct qtads quvi quvi_scripts
+Updates to the latest release as v3.0.0 is old a bit.
 
-20 package failed to build:
-anki mellowplayer merkaartor mnemosyne nmapsi4 plex-media-player python-qt python27Packages.pyside2 python27Packages.pyside2-tools python37Packages.pyside2 python37Packages.pyside2-tools python38Packages.pyside2 python38Packages.pyside2-tools qsyncthingtray qt5.full qt514.full qt514.qtwebengine qt514.qtwebview qutebrowser sl1-to-photon
+###### Things done
 
-7 package built:
-ghostwriter python27Packages.pyqtwebengine python37Packages.pyqtwebengine python38Packages.pyqtwebengine qt5.qtwebengine qt5.qtwebview webmacs
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: veprbl <veprbl@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95832
+base-commit: 31dae7d627a9308a2d1737df1a68d57a4105a805
