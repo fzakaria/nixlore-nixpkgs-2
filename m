@@ -1,78 +1,44 @@
 From: "Malte Brandy" <malte.brandy@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/47] haskellPackages: Fix evaluation errors
-Date: Thu, 20 Aug 2020 16:53:36 +0000
-Message-ID: <95866.patch.e5b3dd0f9ab9@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/47] haskellPackages.hocker: Mark unbroken
+Date: Thu, 20 Aug 2020 16:53:37 +0000
+Message-ID: <95866.patch.9ea04a0391e1@nixpkgs.nixlore.dev>
 In-Reply-To: <95866@nixpkgs.nixlore.dev>
 References: <95866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95866/commits/e5b3dd0f9ab94931cda300b645dca2a12010242e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95866/commits/9ea04a0391e184ed1e4576a444cc474f3aa3f857
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-hackage2nix.yaml          | 3 ++-
- pkgs/development/haskell-modules/hackage-packages.nix       | 6 ++++--
- 2 files changed, 6 insertions(+), 3 deletions(-)
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix           | 2 --
+ 2 files changed, 3 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index ed35261eaee9..140b6ec59501 100644
+index ed35261eaee9..6d02bbffab44 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -5904,6 +5904,7 @@ broken-packages:
-   - hasql-queue
-   - hasql-simple
-   - hasql-th
-+  - hasqly-mysql
-   - hastache
-   - hastache-aeson
-   - haste
-@@ -6766,7 +6767,6 @@ broken-packages:
-   - inject-function
-   - inline-asm
-   - inline-java
--  - inline-r
-   - inserts
-   - inspector-wrecker
-   - instana-haskell-trace-sdk
-@@ -10078,6 +10078,7 @@ broken-packages:
-   - sym
-   - sym-plot
-   - symantic
-+  - symantic-atom
-   - symantic-http-test
-   - symantic-lib
-   - symantic-xml
+@@ -6229,7 +6229,6 @@ broken-packages:
+   - hobbes
+   - hobbits
+   - hocilib
+-  - hocker
+   - hodatime
+   - HODE
+   - hoe
 diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 560b177585ac..2815f391f8ae 100644
+index 560b177585ac..56744b695a14 100644
 --- a/pkgs/development/haskell-modules/hackage-packages.nix
 +++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -119637,6 +119637,8 @@ self: {
+@@ -128013,8 +128013,6 @@ self: {
         ];
-        description = "composable SQL generation";
-        license = stdenv.lib.licenses.bsd3;
-+       hydraPlatforms = stdenv.lib.platforms.none;
-+       broken = true;
-      }) {};
- 
-   "hastache" = callPackage
-@@ -143717,8 +143719,6 @@ self: {
-        ];
-        description = "Seamlessly call R from Haskell and vice versa. No FFI required.";
-        license = stdenv.lib.licenses.bsd3;
+        description = "Interact with the docker registry and generate nix build instructions";
+        license = stdenv.lib.licenses.asl20;
 -       hydraPlatforms = stdenv.lib.platforms.none;
 -       broken = true;
-      }) {inherit (pkgs) R;};
- 
-   "inliterate" = callPackage
-@@ -244773,6 +244773,8 @@ self: {
-        ];
-        description = "Library for reading and writing Atom";
-        license = stdenv.lib.licenses.gpl3;
-+       hydraPlatforms = stdenv.lib.platforms.none;
-+       broken = true;
       }) {};
  
-   "symantic-base" = callPackage
+   "hodatime" = callPackage
