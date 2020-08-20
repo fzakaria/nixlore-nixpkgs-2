@@ -1,34 +1,35 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sommelier: init at 2020-08-10-be4e16f
-Date: Thu, 20 Aug 2020 21:15:44 +0000
-Message-ID: <95874.c677909322@nixpkgs.nixlore.dev>
-In-Reply-To: <95874@nixpkgs.nixlore.dev>
-References: <95874@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gdb: Give it a `pname`
+Date: Thu, 20 Aug 2020 21:20:06 +0000
+Message-ID: <95875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95874#issuecomment-677909322
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95875
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was also trying with drm support using:
+###### Motivation for this change
 
-```
-sommelier --master  --display=wayland-0 --socket=wayland-1 --shm-driver=dmabuf --drm-device=/dev/dri/card0
-sommelier --display=wayland-1 alacritty
-```
+Kinda needed for #95870 .
 
-Getting these errors:
+###### Things done
 
-```
-MESA-LOADER: failed to open iris (search paths /run/opengl-driver/lib/dri)
-failed to load driver: iris
-MESA-LOADER: failed to open kms_swrast (search paths /run/opengl-driver/lib/dri)
-failed to load driver: kms_swrast
-MESA-LOADER: failed to open swrast (search paths /run/opengl-driver/lib/dri)
-failed to load swrast driver
-error: couldn't get display device
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I have iris driver, but i did not dig too much yet, why it does not work.
+Signed-off-by: Pamplemousse <xav.maso@gmail.com>
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95875
+base-commit: d7e7aaa9b679851cc666436e43bb74278926fcd7
