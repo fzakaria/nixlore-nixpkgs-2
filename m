@@ -1,27 +1,15 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timescale-prometheus: init at 0.1.0-beta.1
-Date: Thu, 20 Aug 2020 09:59:57 +0000
-Message-ID: <95359.rc473837361@nixpkgs.nixlore.dev>
-In-Reply-To: <95359.rc470145241@nixpkgs.nixlore.dev>
-References: <95359@nixpkgs.nixlore.dev> <95359.rc470145241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/postgresql: run ExecStartPost as an unprivileged user
+Date: Thu, 20 Aug 2020 10:15:34 +0000
+Message-ID: <95294.c677509469@nixpkgs.nixlore.dev>
+In-Reply-To: <95294@nixpkgs.nixlore.dev>
+References: <95294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95359#discussion_r473837361
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95294#issuecomment-677509469
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/timescale-prometheus/default.nix b/pkgs/servers/monitoring/timescale-prometheus/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +    owner = "timescale";
-> +    repo = pname;
-> +    rev = "${version}";
-> +    sha256 = "1q6xky4h9x4j2f0f6ajxwlnqq1pgd2n0z1ldrcifyamd90qkwcm5";
-> +  };
-> +
-> +  vendorSha256 = "sha256:1vp30y59w8mksqxy9ic37vj1jw4lbq24ahhb08a72rysylw94r57";
-> +
-
-And thanks to @marsam a correct invocation in buildFlagsArray has landed in master.
+@Ma27 that's one of the problems with `stateVersion` values that go back too far... hard to find someone with an install still in place :-( So no, this hasn't directly been tested on an old install.
