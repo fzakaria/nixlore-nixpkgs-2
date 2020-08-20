@@ -1,37 +1,51 @@
-From: "max-wittig" <max-wittig@users.noreply.github.com>
+From: "Max Wittig" <max.wittig@siemens.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitlab-runner: 13.2.2 -> 13.3.0
-Date: Thu, 20 Aug 2020 07:35:35 +0000
-Message-ID: <95838@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitlab-runner: 13.2.2 -> 13.3.0
+Date: Thu, 20 Aug 2020 07:35:36 +0000
+Message-ID: <95838.patch.f7f5153b34a8@nixpkgs.nixlore.dev>
+In-Reply-To: <95838@nixpkgs.nixlore.dev>
+References: <95838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95838/commits/f7f5153b34a83711bbcbe9080ae3a99bb70c54ea
 X-GitHub-Login: max-wittig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump to latest version
-
-https://gitlab.com/gitlab-org/gitlab-runner/blob/v13.3.0/CHANGELOG.md
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x]  Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-/cc @bachp @zimbatm @globin @dlouzan
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95838
-base-commit: a3d53c5406b728ad12564ceddc46ca3828c13f46
+ .../continuous-integration/gitlab-runner/default.nix      | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
+index 07803d6bd7c7..890c561cadc9 100644
+--- a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
++++ b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
+@@ -1,16 +1,16 @@
+ { lib, buildGoPackage, fetchFromGitLab, fetchurl }:
+ 
+ let
+-  version = "13.2.2";
++  version = "13.3.0";
+   # Gitlab runner embeds some docker images these are prebuilt for arm and x86_64
+   docker_x86_64 = fetchurl {
+     url = "https://gitlab-runner-downloads.s3.amazonaws.com/v${version}/helper-images/prebuilt-x86_64.tar.xz";
+-    sha256 = "1m45jipn0lmlc4ynmm7g4nd1ryr5bzz1wvr8spd6gxvq5577i4pk";
++    sha256 = "0pi33mgcmw1n5myyczg1nx1s8rqx6b4vr7s09jsjd6z81irhc87c";
+   };
+ 
+   docker_arm = fetchurl {
+     url = "https://gitlab-runner-downloads.s3.amazonaws.com/v${version}/helper-images/prebuilt-arm.tar.xz";
+-    sha256 = "10nx0gjhbl4gz2n3yl8m7w60pmgdywgzins6y2pa7wvj5dkm04ax";
++    sha256 = "071bsfnkasdj7lfidfhwcklycan2zpyalqia3rmbwd93m5rwqgrd";
+   };
+ in
+ buildGoPackage rec {
+@@ -30,7 +30,7 @@ buildGoPackage rec {
+     owner = "gitlab-org";
+     repo = "gitlab-runner";
+     rev = "v${version}";
+-    sha256 = "1jii9rm11kcdh7hg9rif27b7rlj2cip6q9viknvs3ha1rf9fw96q";
++    sha256 = "0idbj8jmycrh61bvkzjl5xffhvv9jnjqv9q0ivl457sn2jii9bhi";
+   };
+ 
+   patches = [ ./fix-shell-path.patch ];
