@@ -1,29 +1,66 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kpack: init at 1.1.0
-Date: Thu, 20 Aug 2020 09:42:32 +0000
-Message-ID: <95846@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kpack: init at 1.1.0
+Date: Thu, 20 Aug 2020 09:42:33 +0000
+Message-ID: <95846.patch.8f9edc3aee66@nixpkgs.nixlore.dev>
+In-Reply-To: <95846@nixpkgs.nixlore.dev>
+References: <95846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95846/commits/8f9edc3aee66deee89d19f21fda8d7936b7ead3a
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95846
-base-commit: 241b65c5967ee217301d98ff19f77ea901acb5e1
+ pkgs/development/tools/misc/kpack/default.nix | 27 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/kpack/default.nix
+
+diff --git a/pkgs/development/tools/misc/kpack/default.nix b/pkgs/development/tools/misc/kpack/default.nix
+new file mode 100644
+index 000000000000..96af43e61605
+--- /dev/null
++++ b/pkgs/development/tools/misc/kpack/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, fetchFromGitHub, cmake, asciidoc, libxslt, docbook_xsl }:
++
++stdenv.mkDerivation rec {
++  pname = "kpack";
++
++  version = "1.1.0";
++
++  src = fetchFromGitHub {
++    owner = "KnightOS";
++    repo = "kpack";
++    rev = version;
++    sha256 = "0kakfbzdvq5ldv1gdzl473j73c9nfdyx4xzfkriglkrqmksqc329";
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  buildInputs = [ asciidoc libxslt.bin docbook_xsl ];
++
++  hardeningDisable = [ "fortify" ];
++
++  meta = with stdenv.lib; {
++    homepage    = "https://knightos.org/";
++    description = "A tool to create or extract KnightOS packages";
++    license     = licenses.lgpl2Only;
++    maintainers = with maintainers; [ siraben ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fbf0595b1fbc..8f2028b9e488 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10969,6 +10969,8 @@ in
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
+ 
++  kpack = callPackage ../development/tools/misc/kpack { };
++
+   kustomize = callPackage ../development/tools/kustomize { };
+ 
+   ktlint = callPackage ../development/tools/ktlint { };
