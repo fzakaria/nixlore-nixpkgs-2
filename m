@@ -1,13 +1,13 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pwntools: Allow to use any debugger
-Date: Thu, 20 Aug 2020 21:30:46 +0000
-Message-ID: <95870.rc474283837@nixpkgs.nixlore.dev>
-In-Reply-To: <95870.rc474256519@nixpkgs.nixlore.dev>
-References: <95870@nixpkgs.nixlore.dev> <95870.rc474256519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdb: Give it a `pname`
+Date: Thu, 20 Aug 2020 21:33:56 +0000
+Message-ID: <95875.rc474285273@nixpkgs.nixlore.dev>
+In-Reply-To: <95875.patch.91aed208f515@nixpkgs.nixlore.dev>
+References: <95875@nixpkgs.nixlore.dev> <95875.patch.91aed208f515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95870#discussion_r474283837
-X-GitHub-Login: Pamplemousse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95875#discussion_r474285273
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/tools/misc/gdb/default.nix b/pkgs/development/tools/misc/gdb/default.nix
 > @@ -16,21 +16,19 @@
 > [...]
->      stdenv.lib.optionalString (stdenv.targetPlatform != stdenv.hostPlatform)
->                                (stdenv.targetPlatform.config + "-")
-> -    + basename;
-> +    + "${pname}-${version}";
+> -  basename = "gdb-${version}";
+> -  version = "9.2";
+> -in
+> -
+>  assert pythonSupport -> python3 != null;
 >  
->    src = fetchurl {
-> -    url = "mirror://gnu/gdb/${basename}.tar.xz";
-> +    url = "mirror://gnu/gdb/${pname}-${version}.tar.xz";
+>  stdenv.mkDerivation rec {
+> +  pname = "gdb";
 
-Created #95875 .
+Wouldn't this break `name`/`pname` consistency?
