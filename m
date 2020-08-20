@@ -1,32 +1,36 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freeradius: 3.0.20 -> 3.0.21
-Date: Thu, 20 Aug 2020 08:40:04 +0000
-Message-ID: <95840@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freeradius: 3.0.20 -> 3.0.21
+Date: Thu, 20 Aug 2020 08:40:05 +0000
+Message-ID: <95840.patch.609cdfae9aa7@nixpkgs.nixlore.dev>
+In-Reply-To: <95840@nixpkgs.nixlore.dev>
+References: <95840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95840/commits/609cdfae9aa71ddc74e9f01ef492a19ba5482a05
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://freeradius.org/release_notes/?s=3.0.21
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95840
-base-commit: d9b0a19e99c14e69c3d1bad0061fd7a37abfb375
+ pkgs/servers/freeradius/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/freeradius/default.nix b/pkgs/servers/freeradius/default.nix
+index 9c80b7e7db39..84c92619f735 100644
+--- a/pkgs/servers/freeradius/default.nix
++++ b/pkgs/servers/freeradius/default.nix
+@@ -43,11 +43,11 @@ assert withRest -> curl != null && withJson;
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+   pname = "freeradius";
+-  version = "3.0.20";
++  version = "3.0.21";
+ 
+   src = fetchurl {
+     url = "ftp://ftp.freeradius.org/pub/freeradius/freeradius-server-${version}.tar.gz";
+-    sha256 = "0zrnlpril8lcnyd6zz0wy45wj5i2k2krcf42dwa0rldjsjh6nazp";
++    sha256 = "1bij07angf6ll6bq8lccd4fx1a1clf7k13kh5vbryh6lf7a19y9b";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook ];
