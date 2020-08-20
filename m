@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Breaking glibc changes cause crashes due to impurities
-Date: Thu, 20 Aug 2020 06:36:55 +0000
-Message-ID: <95808.c677303811@nixpkgs.nixlore.dev>
-In-Reply-To: <95808@nixpkgs.nixlore.dev>
-References: <95808@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python.nbxmpp:_0.6.10_=E2=86=92_1.0.2;_gajim:_1?= =?utf-8?q?.1.3_=E2=86=92_1.2.2?=
+Date: Thu, 20 Aug 2020 06:41:57 +0000
+Message-ID: <95785.c677322251@nixpkgs.nixlore.dev>
+In-Reply-To: <95785@nixpkgs.nixlore.dev>
+References: <95785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95808#issuecomment-677303811
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95785#issuecomment-677322251
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The libraries gets reused and **that** is what causes the breakage, I believe.  If you compile against some glibc version, you can run against any higher one &ndash; there's an insane level of compatibility in there &ndash; but not the other way around.  IIRC some libGLs also use other libraries like libstdc++ and even some libwayland-*.
-
-Well, better look at older threads like https://github.com/NixOS/nixpkgs/issues/31189
+Squashed using `git rebase -i`. This can also be achieved when choosing “squash and merge” on the web interface.
