@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] buildRustPackage: support custom targets
-Date: Thu, 20 Aug 2020 01:57:02 +0000
-Message-ID: <95542.c676850372@nixpkgs.nixlore.dev>
-In-Reply-To: <95542@nixpkgs.nixlore.dev>
-References: <95542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pandoc-plantuml-filter: init at 0.1.2
+Date: Thu, 20 Aug 2020 02:46:33 +0000
+Message-ID: <95143.c676879394@nixpkgs.nixlore.dev>
+In-Reply-To: <95143@nixpkgs.nixlore.dev>
+References: <95143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95542#issuecomment-676850372
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95143#issuecomment-676879394
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @cleverca22 & @mic92. Looks like we are on the cusp of proper custom target cross-compilation support!
+@jonringer
