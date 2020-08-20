@@ -1,51 +1,15 @@
-From: "Max Wittig" <max.wittig@siemens.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlab-runner: 13.2.2 -> 13.3.0
-Date: Thu, 20 Aug 2020 07:35:36 +0000
-Message-ID: <95838.patch.f7f5153b34a8@nixpkgs.nixlore.dev>
-In-Reply-To: <95838@nixpkgs.nixlore.dev>
-References: <95838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-tree: remove
+Date: Thu, 20 Aug 2020 07:43:21 +0000
+Message-ID: <95807.merged.1597909401@nixpkgs.nixlore.dev>
+In-Reply-To: <95807@nixpkgs.nixlore.dev>
+References: <95807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95838/commits/f7f5153b34a83711bbcbe9080ae3a99bb70c54ea
-X-GitHub-Login: max-wittig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95807
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../continuous-integration/gitlab-runner/default.nix      | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-index 07803d6bd7c7..890c561cadc9 100644
---- a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-+++ b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-@@ -1,16 +1,16 @@
- { lib, buildGoPackage, fetchFromGitLab, fetchurl }:
- 
- let
--  version = "13.2.2";
-+  version = "13.3.0";
-   # Gitlab runner embeds some docker images these are prebuilt for arm and x86_64
-   docker_x86_64 = fetchurl {
-     url = "https://gitlab-runner-downloads.s3.amazonaws.com/v${version}/helper-images/prebuilt-x86_64.tar.xz";
--    sha256 = "1m45jipn0lmlc4ynmm7g4nd1ryr5bzz1wvr8spd6gxvq5577i4pk";
-+    sha256 = "0pi33mgcmw1n5myyczg1nx1s8rqx6b4vr7s09jsjd6z81irhc87c";
-   };
- 
-   docker_arm = fetchurl {
-     url = "https://gitlab-runner-downloads.s3.amazonaws.com/v${version}/helper-images/prebuilt-arm.tar.xz";
--    sha256 = "10nx0gjhbl4gz2n3yl8m7w60pmgdywgzins6y2pa7wvj5dkm04ax";
-+    sha256 = "071bsfnkasdj7lfidfhwcklycan2zpyalqia3rmbwd93m5rwqgrd";
-   };
- in
- buildGoPackage rec {
-@@ -30,7 +30,7 @@ buildGoPackage rec {
-     owner = "gitlab-org";
-     repo = "gitlab-runner";
-     rev = "v${version}";
--    sha256 = "1jii9rm11kcdh7hg9rif27b7rlj2cip6q9viknvs3ha1rf9fw96q";
-+    sha256 = "0idbj8jmycrh61bvkzjl5xffhvv9jnjqv9q0ivl457sn2jii9bhi";
-   };
- 
-   patches = [ ./fix-shell-path.patch ];
+Merged into master as 6c0a602e0d3504969a29f5272ac9cc0562068cf4.
