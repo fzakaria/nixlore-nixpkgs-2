@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-tree: remove
-Date: Thu, 20 Aug 2020 07:43:21 +0000
-Message-ID: <95807.merged.1597909401@nixpkgs.nixlore.dev>
-In-Reply-To: <95807@nixpkgs.nixlore.dev>
-References: <95807@nixpkgs.nixlore.dev>
+Subject: Re: 20.09 Release notes
+Date: Thu, 20 Aug 2020 07:48:18 +0000
+Message-ID: <95765.c677434992@nixpkgs.nixlore.dev>
+In-Reply-To: <95765@nixpkgs.nixlore.dev>
+References: <95765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95807
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95765#issuecomment-677434992
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c0a602e0d3504969a29f5272ac9cc0562068cf4.
+@jonringer did you want me to make a pull request?
