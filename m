@@ -1,15 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: move configuration testing script into reload command
-Date: Thu, 20 Aug 2020 07:42:56 +0000
-Message-ID: <95264.c677431222@nixpkgs.nixlore.dev>
-In-Reply-To: <95264@nixpkgs.nixlore.dev>
-References: <95264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/postgresql: run ExecStartPost as an unprivileged user
+Date: Thu, 20 Aug 2020 08:16:53 +0000
+Message-ID: <95294.r471366572@nixpkgs.nixlore.dev>
+In-Reply-To: <95294@nixpkgs.nixlore.dev>
+References: <95294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95264#issuecomment-677431222
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95294#pullrequestreview-471366572
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported to 20.03 in backported to 20.03 in 300049ca51522a8d74ae5125871e7f85a9eb114e.
+Approved.
+
+LGTM. @aanderse feel free to merge, just wondering though if this change was tested against an old `postgresql`-instance from `17.03` or before.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
