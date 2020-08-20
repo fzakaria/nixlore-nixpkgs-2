@@ -1,19 +1,77 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Investigate deduplication to reduce storage and transfer
-Date: Thu, 20 Aug 2020 13:22:54 +0000
-Message-ID: <89380.c677661721@nixpkgs.nixlore.dev>
-In-Reply-To: <89380@nixpkgs.nixlore.dev>
-References: <89380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ibus-bamboo: init at 0.6.6
+Date: Thu, 20 Aug 2020 22:57:22 +0000
+Message-ID: <89176.c677946793@nixpkgs.nixlore.dev>
+In-Reply-To: <89176@nixpkgs.nixlore.dev>
+References: <89176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89380#issuecomment-677661721
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89176#issuecomment-677946793
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The ZFS file system has a deduplication feature, but in [Zfs dedup on /nix/store – Is it worth it?](https://www.reddit.com/r/NixOS/comments/e3t3q5/zfs_dedup_on_nixstore_is_it_worth_it/) it was stated that it is not very effective for the nix store.
+I came up with the following diff to suggest as changes
+```diff
+diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix
+index 5992cbd7ca3..062274c99ee 100644
+--- a/pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix
++++ b/pkgs/tools/inputmethods/ibus-engines/ibus-bamboo/default.nix
+@@ -1,5 +1,6 @@
+ { stdenv
+ , fetchFromGitHub
++, fetchpatch
+ , gettext
+ , xorg
+ , pkgconfig
+@@ -20,29 +21,35 @@ stdenv.mkDerivation rec {
+     sha256 = "0v7n86bpyplfx617xiwwr4kkpjy3w55aqhd6fhljz6q69hgpvcmm";
+   };
+ 
++  patches = [
++    # Add PREFIX to makefile
++    (fetchpatch {
++      url = "https://github.com/BambooEngine/ibus-bamboo/commit/01b9214cbe479e120de3af7d18df6bf575bead2b.patch";
++      sha256 = "1j66hlz008h1pxb9gngq1mldkynlikx5nldvpk3rpdx28ak1lvz9";
++    })
++  ];
++
+   nativeBuildInputs = [
+     gettext
+     pkgconfig
+     wrapGAppsHook
+     go
+-    xorg.libX11
+-    xorg.libXtst
+   ];
+ 
+   buildInputs = [
+-    ibus
+-    gtk3
++    xorg.libX11
++    xorg.xorgproto
++    xorg.libXtst
++    xorg.libXi
+   ];
+ 
+   preConfigure = ''
+     export GOCACHE="$TMPDIR/go-cache"
+-    sed -i 's,/usr/lib,/lib,' Makefile
+-    sed -i "s,/usr,$out," bamboo.xml
+   '';
+ 
+-  installPhase = ''
+-    make DESTDIR="$out" engine_dir=/share/ibus-bamboo ibus_dir=/share/ibus install
+-  '';
++  makeFlags = [
++    "PREFIX=${placeholder "out"}"
++  ];
+ 
+   meta = with stdenv.lib; {
+     isIbusEngine = true;
+```
 
-For my memory, I now know why it doesn't work well with ZFS: It uses _static_ chunking, which works well if you make a copy of a file and flip a few bits on it, but not if you make shift-style changes (e.g. inserting some bytes in the middle that shift all subsequent bytes to the right), and those are exactly the changes that occur if some functions are added/removed from `.o` files or binaries. _Content-defined chunking_ schemes like `bup` can handle shifts. See https://serverfault.com/questions/302584/how-does-zfs-block-level-deduplication-fit-with-variable-block-size/317651#317651
+The main issue was the dependencies, what was in nativeBuildInputs for x11 dependencies were runtime dependencies. What is in buildinputs now is from looking at all the `#include` in source to make sure it's perfect.
 
-In https://en.wikipedia.org/wiki/Rabin_fingerprint it also has a reference to _Muthitacharoen, Chen, Mazières: "A Low-bandwidth Network File System": (LBFS, from 2001), which is this deduplication approach implemented  as an alternative to caching NFS mounts (but the implementation is abandoned now).
+The one thing I wasn't sure on was need to remove `ibus` and gtk3`. From looking at the source I don't see it need their headers, or are they needed in the wrapper somehow?
