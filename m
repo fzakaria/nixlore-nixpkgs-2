@@ -1,54 +1,17 @@
-From: "claudiiii" <claudi+github@grimm.link>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextcloud-client: 2.6.5 -> 3.0.0
-Date: Thu, 20 Aug 2020 10:51:44 +0000
-Message-ID: <95850.patch.5703813f7886@nixpkgs.nixlore.dev>
-In-Reply-To: <95850@nixpkgs.nixlore.dev>
-References: <95850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [r20.03] sigil: 0.9.14 -> 0.9.16, addressing CVE-2019-14452
+Date: Thu, 20 Aug 2020 10:59:03 +0000
+Message-ID: <95583.c677526799@nixpkgs.nixlore.dev>
+In-Reply-To: <95583@nixpkgs.nixlore.dev>
+References: <95583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95850/commits/5703813f78863b5dfcb782e6d1a8b4c3e7778f8d
-X-GitHub-Login: claudiiii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95583#issuecomment-677526799
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/nextcloud-client/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+> Incidentally, does the existing 0.9.14 work for you without crashing?
 
-diff --git a/pkgs/applications/networking/nextcloud-client/default.nix b/pkgs/applications/networking/nextcloud-client/default.nix
-index bc678cd1644d..d5b384e0ddac 100644
---- a/pkgs/applications/networking/nextcloud-client/default.nix
-+++ b/pkgs/applications/networking/nextcloud-client/default.nix
-@@ -12,18 +12,20 @@
- , qtkeychain
- , qttools
- , qtwebengine
-+, qtquickcontrols2
-+, qtgraphicaleffects
- , sqlite
- }:
- 
- mkDerivation rec {
-   pname = "nextcloud-client";
--  version = "2.6.5";
-+  version = "3.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "nextcloud";
-     repo = "desktop";
-     rev = "v${version}";
--    sha256 = "0r2n9l383drnnzbyywnbqljh9kxm3kz4g0mv7bnrp6b10b2ma3pg";
-+    sha256 = "0ikya1s3zrh16hm2cmrqvd2vsxcllyg0grl37k6n9v5lygz3li4h";
-   };
- 
-   patches = [
-@@ -44,6 +46,8 @@ mkDerivation rec {
-     qtkeychain
-     qttools
-     qtwebengine
-+    qtquickcontrols2
-+    qtgraphicaleffects
-     sqlite
-   ];
- 
+Yes, it does.
