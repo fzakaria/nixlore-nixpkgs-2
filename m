@@ -1,126 +1,62 @@
-From: "Tyson Whitehead" <twhitehead@gmail.com>
+From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/47] haskell-generic-builder: Use args ? attr for passthru (closes #94246)
-Date: Thu, 20 Aug 2020 16:53:15 +0000
-Message-ID: <95866.patch.612f3324c918@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/47] spago: 0.15.3 -> 0.16.0
+Date: Thu, 20 Aug 2020 16:53:16 +0000
+Message-ID: <95866.patch.4d15ee4ada78@nixpkgs.nixlore.dev>
 In-Reply-To: <95866@nixpkgs.nixlore.dev>
 References: <95866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95866/commits/612f3324c91890db17c94d42bc257e4178e69c3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95866/commits/4d15ee4ada780058e83b2e64d2eb041732952275
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Comparing to a default value to detect if an argument was provided
-forces it to at least WHNF, which can cause failure (e.g., if the
-argument is a string with a quoted path from a broken package).
 ---
- .../haskell-modules/generic-builder.nix       | 70 +++++++++----------
- 1 file changed, 35 insertions(+), 35 deletions(-)
+ pkgs/development/haskell-modules/configuration-nix.nix | 6 +++---
+ pkgs/development/tools/purescript/spago/spago.nix      | 6 +++---
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index 20fa2c840629..29609e86389b 100644
---- a/pkgs/development/haskell-modules/generic-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -21,7 +21,7 @@ in
- , configureFlags ? []
- , buildFlags ? []
- , haddockFlags ? []
--, description ? ""
-+, description ? null
- , doCheck ? !isCross && stdenv.lib.versionOlder "7.4" ghc.version
- , doBenchmark ? false
- , doHoogle ? true
-@@ -50,7 +50,7 @@ in
- , jailbreak ? false
- , license
- , enableParallelBuilding ? true
--, maintainers ? []
-+, maintainers ? null
- , doCoverage ? false
- , doHaddock ? !(ghc.isHaLVM or false)
- , passthru ? {}
-@@ -59,14 +59,14 @@ in
- , benchmarkDepends ? [], benchmarkHaskellDepends ? [], benchmarkSystemDepends ? [], benchmarkFrameworkDepends ? []
- , testTarget ? ""
- , broken ? false
--, preCompileBuildDriver ? "", postCompileBuildDriver ? ""
--, preUnpack ? "", postUnpack ? ""
--, patches ? [], patchPhase ? "", prePatch ? "", postPatch ? ""
--, preConfigure ? "", postConfigure ? ""
--, preBuild ? "", postBuild ? ""
--, installPhase ? "", preInstall ? "", postInstall ? ""
--, checkPhase ? "", preCheck ? "", postCheck ? ""
--, preFixup ? "", postFixup ? ""
-+, preCompileBuildDriver ? null, postCompileBuildDriver ? null
-+, preUnpack ? null, postUnpack ? null
-+, patches ? null, patchPhase ? null, prePatch ? "", postPatch ? ""
-+, preConfigure ? null, postConfigure ? null
-+, preBuild ? null, postBuild ? null
-+, installPhase ? null, preInstall ? null, postInstall ? null
-+, checkPhase ? null, preCheck ? null, postCheck ? null
-+, preFixup ? null, postFixup ? null
- , shellHook ? ""
- , coreSetup ? false # Use only core packages to build Setup.hs.
- , useCpphs ? false
-@@ -636,34 +636,34 @@ stdenv.mkDerivation ({
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 7016192e91a0..54737c90aae1 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -655,16 +655,16 @@ self: super: builtins.intersectAttrs super {
+ 
+       # This defines the version of the purescript-docs-search release we are using.
+       # This is defined in the src/Spago/Prelude.hs file in the spago source.
+-      docsSearchVersion = "v0.0.8";
++      docsSearchVersion = "v0.0.10";
+ 
+       docsSearchAppJsFile = pkgs.fetchurl {
+         url = "https://github.com/spacchetti/purescript-docs-search/releases/download/${docsSearchVersion}/docs-search-app.js";
+-        sha256 = "00pzi7pgjicpa0mg0al80gh2q1q2lqiyb3kjarpydlmn8dfjny7v";
++        sha256 = "0m5ah29x290r0zk19hx2wix2djy7bs4plh9kvjz6bs9r45x25pa5";
+       };
+ 
+       purescriptDocsSearchFile = pkgs.fetchurl {
+         url = "https://github.com/spacchetti/purescript-docs-search/releases/download/${docsSearchVersion}/purescript-docs-search";
+-        sha256 = "1hsi1hc4p1z2xbw82w2jxmmczw6mravli1r89vrkivb72sqdjya7";
++        sha256 = "0wc1zyhli4m2yykc6i0crm048gyizxh7b81n8xc4yb7ibjqwhyj3";
+       };
+ 
+       spagoFixHpack = overrideCabal spagoWithOverrides (drv: {
+diff --git a/pkgs/development/tools/purescript/spago/spago.nix b/pkgs/development/tools/purescript/spago/spago.nix
+index 20a1f53f6751..b36bc26433d3 100644
+--- a/pkgs/development/tools/purescript/spago/spago.nix
++++ b/pkgs/development/tools/purescript/spago/spago.nix
+@@ -11,11 +11,11 @@
+ }:
+ mkDerivation {
+   pname = "spago";
+-  version = "0.15.3";
++  version = "0.16.0";
+   src = fetchgit {
+     url = "https://github.com/purescript/spago.git";
+-    sha256 = "0spc7r531kmh9magaxzy4jls3bzfazwf8sq3qzk6f292d7ky6n8y";
+-    rev = "da6d91c19b23f06f3ede793f78599a6589c9e7cd";
++    sha256 = "0z4s0z14n1v9wajs7mj2b295rrrw24gdca79drzlv6x1y6dj7sxh";
++    rev = "71b093cdf5e48ded645303281ab4a3ea5b730f5d";
+     fetchSubmodules = true;
    };
- 
-   meta = { inherit homepage license platforms; }
--         // optionalAttrs broken               { inherit broken; }
--         // optionalAttrs (description != "")  { inherit description; }
--         // optionalAttrs (maintainers != [])  { inherit maintainers; }
--         // optionalAttrs (hydraPlatforms != null) { inherit hydraPlatforms; }
-+         // optionalAttrs (args ? broken)         { inherit broken; }
-+         // optionalAttrs (args ? description)    { inherit description; }
-+         // optionalAttrs (args ? maintainers)    { inherit maintainers; }
-+         // optionalAttrs (args ? hydraPlatforms) { inherit hydraPlatforms; }
-          ;
- 
- }
--// optionalAttrs (preCompileBuildDriver != "")  { inherit preCompileBuildDriver; }
--// optionalAttrs (postCompileBuildDriver != "") { inherit postCompileBuildDriver; }
--// optionalAttrs (preUnpack != "")      { inherit preUnpack; }
--// optionalAttrs (postUnpack != "")     { inherit postUnpack; }
--// optionalAttrs (patches != [])        { inherit patches; }
--// optionalAttrs (patchPhase != "")     { inherit patchPhase; }
--// optionalAttrs (preConfigure != "")   { inherit preConfigure; }
--// optionalAttrs (postConfigure != "")  { inherit postConfigure; }
--// optionalAttrs (preBuild != "")       { inherit preBuild; }
--// optionalAttrs (postBuild != "")      { inherit postBuild; }
--// optionalAttrs (doBenchmark)          { inherit doBenchmark; }
--// optionalAttrs (checkPhase != "")     { inherit checkPhase; }
--// optionalAttrs (preCheck != "")       { inherit preCheck; }
--// optionalAttrs (postCheck != "")      { inherit postCheck; }
--// optionalAttrs (preInstall != "")     { inherit preInstall; }
--// optionalAttrs (installPhase != "")   { inherit installPhase; }
--// optionalAttrs (postInstall != "")    { inherit postInstall; }
--// optionalAttrs (preFixup != "")       { inherit preFixup; }
--// optionalAttrs (postFixup != "")      { inherit postFixup; }
--// optionalAttrs (dontStrip)            { inherit dontStrip; }
--// optionalAttrs (hardeningDisable != []) { inherit hardeningDisable; }
-+// optionalAttrs (args ? preCompileBuildDriver)  { inherit preCompileBuildDriver; }
-+// optionalAttrs (args ? postCompileBuildDriver) { inherit postCompileBuildDriver; }
-+// optionalAttrs (args ? preUnpack)              { inherit preUnpack; }
-+// optionalAttrs (args ? postUnpack)             { inherit postUnpack; }
-+// optionalAttrs (args ? patches)                { inherit patches; }
-+// optionalAttrs (args ? patchPhase)             { inherit patchPhase; }
-+// optionalAttrs (args ? preConfigure)           { inherit preConfigure; }
-+// optionalAttrs (args ? postConfigure)          { inherit postConfigure; }
-+// optionalAttrs (args ? preBuild)               { inherit preBuild; }
-+// optionalAttrs (args ? postBuild)              { inherit postBuild; }
-+// optionalAttrs (args ? doBenchmark)            { inherit doBenchmark; }
-+// optionalAttrs (args ? checkPhase)             { inherit checkPhase; }
-+// optionalAttrs (args ? preCheck)               { inherit preCheck; }
-+// optionalAttrs (args ? postCheck)              { inherit postCheck; }
-+// optionalAttrs (args ? preInstall)             { inherit preInstall; }
-+// optionalAttrs (args ? installPhase)           { inherit installPhase; }
-+// optionalAttrs (args ? postInstall)            { inherit postInstall; }
-+// optionalAttrs (args ? preFixup)               { inherit preFixup; }
-+// optionalAttrs (args ? postFixup)              { inherit postFixup; }
-+// optionalAttrs (args ? dontStrip)              { inherit dontStrip; }
-+// optionalAttrs (args ? hardeningDisable)       { inherit hardeningDisable; }
- // optionalAttrs (stdenv.buildPlatform.libc == "glibc"){ LOCALE_ARCHIVE = "${glibcLocales}/lib/locale/locale-archive"; }
- )
- )
+   isLibrary = true;
