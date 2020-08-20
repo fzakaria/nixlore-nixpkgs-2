@@ -1,46 +1,60 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdb: Give it a `pname`
-Date: Thu, 20 Aug 2020 21:57:07 +0000
-Message-ID: <95875.rc474295106@nixpkgs.nixlore.dev>
-In-Reply-To: <95875.rc474285273@nixpkgs.nixlore.dev>
-References: <95875@nixpkgs.nixlore.dev> <95875.rc474285273@nixpkgs.nixlore.dev>
+Subject: emacs26 is in fact emacs27
+Date: Thu, 20 Aug 2020 21:59:05 +0000
+Message-ID: <95876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95875#discussion_r474295106
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95876
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/gdb/default.nix b/pkgs/development/tools/misc/gdb/default.nix
-> @@ -16,21 +16,19 @@
-> [...]
-> -  basename = "gdb-${version}";
-> -  version = "9.2";
-> -in
-> -
->  assert pythonSupport -> python3 != null;
->  
->  stdenv.mkDerivation rec {
-> +  pname = "gdb";
+**Describe the bug**
+Package called `emacs26` is in fact `emacs27`. This seems to be caused by https://github.com/NixOS/nixpkgs/pull/95169. This might be a problem because some packages are not yet available for newer version so this can break workflow for many of users.
 
-do you mind expanding on what you mean by consistency?
-
-The refactor looks like it retains the original behavior for derivation name. (I didn't want to actually build it, so I just pulled outpath from .drv)
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `nix-shell -p emacs26 --pure`
+2. `emacs --version`
 
 ```
-[14:48:58] jon@jon-desktop /home/jon/projects/nixpkgs (master)
-$ nix-build -A gdb
-these paths will be fetched (6.53 MiB download, 34.07 MiB unpacked):
-...
-/nix/store/kk517cqri65mpy3bjwhjz0kg8csn52a4-gdb-9.2
-[14:55:43] jon@nixos ~/projects/nixpkgs (gdb)
-$ nix show-derivation /nix/store/ywpwqspy4c439819yblx5850g8zdscz2-gdb-9.2.drv
-{
-  "/nix/store/ywpwqspy4c439819yblx5850g8zdscz2-gdb-9.2.drv": {
-    "outputs": {
-      "out": {
-        "path": "/nix/store/3777ik4rss5vbzqyfsaxpmdm9zr21aq7-gdb-9.2"
-      }
-    },
+GNU Emacs 27.1
+Copyright (C) 2020 Free Software Foundation, Inc.
+GNU Emacs comes with ABSOLUTELY NO WARRANTY.
+You may redistribute copies of GNU Emacs
+under the terms of the GNU General Public License.
+For more information about these matters, see the file named COPYING.
 ```
+
+**Expected behavior**
+`emacs26` should be `Emacs 26`
+
+**Notify maintainers**
+@adisbladis
+ 
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```
+ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.136, NixOS, 20.09pre239228.bd0e645f024 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(root): `"nixos-20.09pre239228.bd0e645f024, nixos-hardware"`
+ - channels(marek): `"nixos-20.03pre212208.8130f3c1c2b"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: emacs26
+# a list of nixos modules affected by the problem
+module: 
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/95876
