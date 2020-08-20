@@ -1,76 +1,35 @@
-From: "kolam" <kolam@tuta.io>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pylode: init at 2.8.6
-Date: Thu, 20 Aug 2020 15:28:02 +0000
-Message-ID: <95863.patch.975ec901f649@nixpkgs.nixlore.dev>
-In-Reply-To: <95863@nixpkgs.nixlore.dev>
-References: <95863@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nvidia-x11: add disable32Bit arg to not include 32-bit nvidia
+Date: Thu, 20 Aug 2020 15:34:48 +0000
+Message-ID: <95864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95863/commits/975ec901f6498155713aaf6d897fd9b50dce6043
-X-GitHub-Login: koslambrou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95864
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/pylode/default.nix    | 37 +++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 ++
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/misc/pylode/default.nix
+In some contexts, we don’t want to have to build the whole i686 stdenv
+just to use the x86_64 nvidia driver. It’s hard to know ahead of time
+what we want, so it’s best to leave this as an overridable option.
 
-diff --git a/pkgs/misc/pylode/default.nix b/pkgs/misc/pylode/default.nix
-new file mode 100644
-index 000000000000..fb908151765c
---- /dev/null
-+++ b/pkgs/misc/pylode/default.nix
-@@ -0,0 +1,37 @@
-+{ lib
-+, python3Packages
-+, fetchFromGitHub
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "pyLODE";
-+  version = "2.8.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "RDFLib";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "0zbk5lj9vlg32rmvw1himlw63kxd7sim7nzglrjs5zm6vpi4x5ch";
-+  };
-+
-+  propagatedBuildInputs = with python3Packages; [
-+    dateutil
-+    falcon
-+    gunicorn
-+    isodate
-+    jinja2
-+    markdown
-+    rdflib
-+    rdflib-jsonld
-+    requests
-+    six
-+    beautifulsoup4
-+  ];
-+
-+  meta = with lib; {
-+    description = "An OWL ontology documentation tool using Python and templating, based on LODE";
-+    homepage = "https://github.com/RDFLib/pyLODE";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ koslambrou ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e9e6234e92f3..b70ac1100654 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14603,6 +14603,8 @@ in
- 
-   pybind11 = pythonPackages.pybind11;
- 
-+  pylode = callPackage ../misc/pylode {};
-+
-   python-qt = callPackage ../development/libraries/python-qt {
-     python = python27;
-     inherit (qt5) qmake qttools qtwebengine qtxmlpatterns;
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95864
+base-commit: b0705bcbcebfea359643112fd200b549035d9503
