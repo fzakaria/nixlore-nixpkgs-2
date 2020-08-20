@@ -1,36 +1,15 @@
-From: "WilliButz" <wbutz@cyberfnord.de>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] confluence: 7.6.1 -> 7.7.2
-Date: Thu, 20 Aug 2020 09:49:43 +0000
-Message-ID: <95847.patch.a94250887557@nixpkgs.nixlore.dev>
-In-Reply-To: <95847@nixpkgs.nixlore.dev>
-References: <95847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkrom: init at 1.0.1
+Date: Thu, 20 Aug 2020 09:51:17 +0000
+Message-ID: <95842.c677498574@nixpkgs.nixlore.dev>
+In-Reply-To: <95842@nixpkgs.nixlore.dev>
+References: <95842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95847/commits/a9425088755791ffd998eff24ef8dc236bba7ce5
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95842#issuecomment-677498574
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/atlassian/confluence.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/atlassian/confluence.nix b/pkgs/servers/atlassian/confluence.nix
-index 116b8b935b1f..ab5c2da5edd1 100644
---- a/pkgs/servers/atlassian/confluence.nix
-+++ b/pkgs/servers/atlassian/confluence.nix
-@@ -8,11 +8,11 @@ assert withMysql -> (mysql_jdbc != null);
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "atlassian-confluence";
--  version = "7.6.1";
-+  version = "7.7.2";
- 
-   src = fetchurl {
-     url = "https://product-downloads.atlassian.com/software/confluence/downloads/${pname}-${version}.tar.gz";
--    sha256 = "0ipkr0d4mwsah698fg320h9g5il9xcnwlifbfvfnsijs60y9ps8x";
-+    sha256 = "12ay2y7ixaxzj12pw66k65743ic3iccicn49cnjmas51c5ww09h1";
-   };
- 
-   buildPhase = ''
+@GrahamcOfBorg build mkrom
