@@ -1,71 +1,32 @@
-From: "Roger Qiu" <roger@formbay.com.au>
+From: "Roger Qiu" <roger.qiu@matrix.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pythonPackages.aioitertools: init at 0.7.0
-Date: Thu, 20 Aug 2020 02:57:19 +0000
-Message-ID: <95828.patch.fa2bc8d6d13a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] Update pkgs/development/python-modules/aioitertools/default.nix
+Date: Thu, 20 Aug 2020 02:57:20 +0000
+Message-ID: <95828.patch.24829b527288@nixpkgs.nixlore.dev>
 In-Reply-To: <95828@nixpkgs.nixlore.dev>
 References: <95828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95828/commits/fa2bc8d6d13a39c8630fed4a8cd7be8256c0e3d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95828/commits/24829b527288c8cfdf15a99a67ecfa93b26cc56c
 X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Jon <jonringer@users.noreply.github.com>
 ---
- .../python-modules/aioitertools/default.nix   | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/aioitertools/default.nix
+ pkgs/development/python-modules/aioitertools/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/aioitertools/default.nix b/pkgs/development/python-modules/aioitertools/default.nix
-new file mode 100644
-index 000000000000..46b7d605f9f4
---- /dev/null
+index 46b7d605f9f4..0f61c4732a80 100644
+--- a/pkgs/development/python-modules/aioitertools/default.nix
 +++ b/pkgs/development/python-modules/aioitertools/default.nix
-@@ -0,0 +1,32 @@
-+{ buildPythonPackage
-+, fetchPypi
-+, pythonOlder
-+, typing-extensions
-+, lib
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "aioitertools";
-+  version = "0.7.0";
-+  disabled = pythonOlder "3.6";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0xw1gg2c6zpw9s7i7q34qf0qxqdfj8nc2k1xnzqpw5q315db071l";
-+  };
-+
-+  propagatedBuildInputs = [
-+    typing-extensions
-+  ];
-+
-+  checkPhase = ''
-+    python -m aioitertools.tests
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/omnilib/aioitertools";
-+    description = "Implementation of itertools, builtins, and more for AsyncIO and mixed-type iterables.";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ cmcdragonkai ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 70841bbc822f..bcf62b8880cc 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -180,6 +180,8 @@ in {
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+   ];
  
-   agate-sql = callPackage ../development/python-modules/agate-sql { };
+   checkPhase = ''
+-    python -m aioitertools.tests
++    ${python.interpreter} -m aioitertools.tests
+   '';
  
-+  aioitertools = callPackage ../development/python-modules/aioitertools { };
-+
-   aioamqp = callPackage ../development/python-modules/aioamqp { };
- 
-   aioconsole = callPackage ../development/python-modules/aioconsole { };
+   meta = with lib; {
