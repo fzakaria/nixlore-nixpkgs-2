@@ -1,105 +1,60 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Justin Humm" <justin.humm@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/47] taskell: use haskellPackages
-Date: Thu, 20 Aug 2020 16:53:27 +0000
-Message-ID: <95866.patch.8d65ad740ce8@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/47] haskellPackages.hcoord: fix build
+Date: Thu, 20 Aug 2020 16:53:28 +0000
+Message-ID: <95866.patch.ac3de2a6c7f1@nixpkgs.nixlore.dev>
 In-Reply-To: <95866@nixpkgs.nixlore.dev>
 References: <95866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95866/commits/8d65ad740ce8d1140321883c8c1427cc167bbc0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95866/commits/ac3de2a6c7f13418b2e67701c360ecbab910b3ba
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/taskell/default.nix | 66 ----------------------
- pkgs/top-level/all-packages.nix            |  2 +-
- 2 files changed, 1 insertion(+), 67 deletions(-)
- delete mode 100644 pkgs/applications/misc/taskell/default.nix
+Increase version bounds for a hcoord dependency [0]. Also disable
+checks, as upstream doesn't include the necessary files in the release
+tarball [1].
 
-diff --git a/pkgs/applications/misc/taskell/default.nix b/pkgs/applications/misc/taskell/default.nix
-deleted file mode 100644
-index c8974c5c2752..000000000000
---- a/pkgs/applications/misc/taskell/default.nix
-+++ /dev/null
-@@ -1,66 +0,0 @@
--{ lib, haskellPackages, fetchFromGitHub }:
--
--let
--  version = "1.10.0";
--  sha256  = "102iwn6011rypdlx07fzbdll3r5cd204qf96lzwkadvjb7h8clil";
--
--in (haskellPackages.mkDerivation {
--  pname = "taskell";
--  inherit version;
--
--  src = fetchFromGitHub {
--    owner = "smallhadroncollider";
--    repo = "taskell";
--    rev = version;
--    inherit sha256;
--  };
--
--  postPatch = ''${haskellPackages.hpack}/bin/hpack'';
--
--  # basically justStaticExecutables; TODO: use justStaticExecutables
--  enableSharedExecutables = false;
--  enableLibraryProfiling = false;
--  isExecutable = true;
--  doHaddock = false;
--  postFixup = "rm -rf $out/lib $out/nix-support $out/share/doc";
--
--  # copied from packages.yaml
--  libraryHaskellDepends = with haskellPackages; [
--    classy-prelude
--    # base <=5
--    aeson
--    brick
--    # bytestring
--    config-ini
--    # containers
--    # directory
--    file-embed
--    fold-debounce
--    http-conduit
--    http-client
--    http-types
--    lens
--    raw-strings-qq
--    # mtl
--    # template-haskell
--    # text
--    time
--    vty
--    tz
--  ];
--
--  executableHaskellDepends = [];
--
--  testHaskellDepends = with haskellPackages; [
--    tasty
--    tasty-discover
--    tasty-expected-failure
--    tasty-hunit
--  ];
--
--  description = "Command-line Kanban board/task manager with support for Trello boards and GitHub projects";
--  homepage    = "https://taskell.app";
--  license     = lib.licenses.bsd3;
--  maintainers = with lib.maintainers; [ matthiasbeyer ];
--  platforms = [ "x86_64-linux" ];
--})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0f674eb02418..16f805fd7c21 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22853,7 +22853,7 @@ in
-   teamspeak_client = libsForQt512.callPackage ../applications/networking/instant-messengers/teamspeak/client.nix { };
-   teamspeak_server = callPackage ../applications/networking/instant-messengers/teamspeak/server.nix { };
+[0] https://github.com/danfran/hcoord/pull/8/
+[1] https://github.com/danfran/hcoord/issues/9
+---
+ .../haskell-modules/configuration-common.nix         | 12 ++++++++++++
+ .../haskell-modules/configuration-hackage2nix.yaml   |  1 -
+ 2 files changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 30053675fcaa..cdcc24d7e62f 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1433,6 +1433,18 @@ self: super: {
+   # https://github.com/bos/statistics/issues/170
+   statistics = dontCheck super.statistics;
  
--  taskell = callPackage ../applications/misc/taskell { };
-+  taskell = haskell.lib.justStaticExecutables haskellPackages.taskell;
++  hcoord = overrideCabal super.hcoord (drv: {
++    # Remove when https://github.com/danfran/hcoord/pull/8 is merged.
++    patches = [
++      (pkgs.fetchpatch {
++        url = "https://github.com/danfran/hcoord/pull/8/commits/762738b9e4284139f5c21f553667a9975bad688e.patch";
++        sha256 = "03r4jg9a6xh7w3jz3g4bs7ff35wa4rrmjgcggq51y0jc1sjqvhyz";
++      })
++    ];
++    # Remove when https://github.com/danfran/hcoord/issues/9 is closed.
++    doCheck = false;
++  });
++
+   # INSERT NEW OVERRIDES ABOVE THIS LINE
  
-   taskjuggler = callPackage ../applications/misc/taskjuggler { };
- 
+ } // (let
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index e6f75b1b69fc..766c4a3690dd 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -5956,7 +5956,6 @@ broken-packages:
+   - hcltest
+   - hcoap
+   - hcom
+-  - hcoord
+   - hcron
+   - hCsound
+   - hcube
