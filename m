@@ -1,74 +1,64 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] emacs: emacs26 -> emacs27
-Date: Thu, 20 Aug 2020 22:59:30 +0000
-Message-ID: <95878.patch.d339f8379d14@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixos/editors: Remove any explicit mention of Emacs 25
+Date: Thu, 20 Aug 2020 22:59:31 +0000
+Message-ID: <95878.patch.d1fdc67c539e@nixpkgs.nixlore.dev>
 In-Reply-To: <95878@nixpkgs.nixlore.dev>
 References: <95878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95878/commits/d339f8379d14e25e29206b945787ec010047f08d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95878/commits/d1fdc67c539e9e69bcd54470e0576a28a8d9ff10
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The attribute names were wrong
 ---
- .../editors/emacs-modes/updater-emacs.nix          |  2 +-
- pkgs/top-level/all-packages.nix                    | 14 +++++++-------
- 2 files changed, 8 insertions(+), 8 deletions(-)
+ nixos/modules/services/editors/emacs.xml | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs-modes/updater-emacs.nix b/pkgs/applications/editors/emacs-modes/updater-emacs.nix
-index 518ee67e4512..b5de993eaa76 100644
---- a/pkgs/applications/editors/emacs-modes/updater-emacs.nix
-+++ b/pkgs/applications/editors/emacs-modes/updater-emacs.nix
-@@ -1,7 +1,7 @@
- let
-   pkgs = import ../../../.. {};
- 
--  emacsEnv = (pkgs.emacsPackagesFor pkgs.emacs26).emacsWithPackages (epkgs: let
-+  emacsEnv = (pkgs.emacsPackagesFor pkgs.emacs).emacsWithPackages (epkgs: let
- 
-     promise = epkgs.trivialBuild {
-       pname = "promise";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e3fee57f252b..2b1f8345caf5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19878,11 +19878,11 @@ in
- 
-   elvis = callPackage ../applications/editors/elvis { };
- 
--  emacs = emacs26;
--  emacsPackages = emacs26Packages;
--  emacs-nox = emacs26-nox;
-+  emacs = emacs27;
-+  emacsPackages = emacs27Packages;
-+  emacs-nox = emacs27-nox;
- 
--  emacs26 = callPackage ../applications/editors/emacs {
-+  emacs27 = callPackage ../applications/editors/emacs {
-     # use override to enable additional features
-     libXaw = xorg.libXaw;
-     Xaw3d = null;
-@@ -19894,7 +19894,7 @@ in
-     inherit (darwin.apple_sdk.frameworks) AppKit GSS ImageIO;
-   };
- 
--  emacs26-nox = lowPrio (appendToName "nox" (emacs26.override {
-+  emacs27-nox = lowPrio (appendToName "nox" (emacs27.override {
-     withX = false;
-     withNS = false;
-     withGTK2 = false;
-@@ -19932,9 +19932,9 @@ in
-     };
-   };
- 
--  emacs26Packages = dontRecurseIntoAttrs (emacsPackagesFor emacs26);
-+  emacs27Packages = dontRecurseIntoAttrs (emacsPackagesFor emacs27);
- 
--  emacs26WithPackages = emacs26Packages.emacsWithPackages;
-+  emacs27WithPackages = emacs27Packages.emacsWithPackages;
-   emacsWithPackages = emacsPackages.emacsWithPackages;
- 
-   inherit (gnome3) empathy;
+diff --git a/nixos/modules/services/editors/emacs.xml b/nixos/modules/services/editors/emacs.xml
+index 74c60014dcea..05f87df43bcd 100644
+--- a/nixos/modules/services/editors/emacs.xml
++++ b/nixos/modules/services/editors/emacs.xml
+@@ -53,11 +53,11 @@
+        <varname>emacs</varname>
+       </term>
+       <term>
+-       <varname>emacs25</varname>
++       <varname>emacs</varname>
+       </term>
+       <listitem>
+        <para>
+-        The latest stable version of Emacs 25 using the
++        The latest stable version of Emacs using the
+         <link
+                 xlink:href="http://www.gtk.org">GTK 2</link>
+         widget toolkit.
+@@ -66,11 +66,11 @@
+      </varlistentry>
+      <varlistentry>
+       <term>
+-       <varname>emacs25-nox</varname>
++       <varname>emacs-nox</varname>
+       </term>
+       <listitem>
+        <para>
+-        Emacs 25 built without any dependency on X11 libraries.
++        Emacs built without any dependency on X11 libraries.
+        </para>
+       </listitem>
+      </varlistentry>
+@@ -79,11 +79,11 @@
+        <varname>emacsMacport</varname>
+       </term>
+       <term>
+-       <varname>emacs25Macport</varname>
++       <varname>emacsMacport</varname>
+       </term>
+       <listitem>
+        <para>
+-        Emacs 25 with the "Mac port" patches, providing a more native look and
++        Emacs with the "Mac port" patches, providing a more native look and
+         feel under macOS.
+        </para>
+       </listitem>
