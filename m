@@ -1,37 +1,37 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildbot: fix build
-Date: Fri, 21 Aug 2020 18:32:46 +0000
-Message-ID: <95918@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildbot: fix build
+Date: Fri, 21 Aug 2020 18:32:47 +0000
+Message-ID: <95918.patch.bc000537f8a9@nixpkgs.nixlore.dev>
+In-Reply-To: <95918@nixpkgs.nixlore.dev>
+References: <95918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95918/commits/bc000537f8a99b10724934599f097689d549e8ba
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Backport upstream patch to fix incompatibility with lastest SQLAlchemy.
-
-Fixes #95908
-
-cc @nand0p @ryansydnor @flokli
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95918
-base-commit: 9b06980c61028fb81d2b579539d17b3fb3c261fd
+ pkgs/development/python-modules/buildbot/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/python-modules/buildbot/default.nix b/pkgs/development/python-modules/buildbot/default.nix
+index c5a12c997d9d..9a49be777b00 100644
+--- a/pkgs/development/python-modules/buildbot/default.nix
++++ b/pkgs/development/python-modules/buildbot/default.nix
+@@ -73,6 +73,13 @@ let
+       # This patch disables the test that tries to read /etc/os-release which
+       # is not accessible in sandboxed builds.
+       ./skip_test_linux_distro.patch
++
++      # fix compatibility with the latest SQLAlchemy
++      (fetchpatch {
++        url = "https://github.com/buildbot/buildbot/commit/96f3cd1c5f5c82b733baecb133576366ecf544fc.patch";
++        sha256 = "0n1jm13h08j7ksbs8ixayn3wziq5hzyp3kscz9fpgxd8gl885y5n";
++        stripLen = 1;
++      })
+     ];
+ 
+     postPatch = ''
