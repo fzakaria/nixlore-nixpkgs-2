@@ -1,13 +1,13 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "jtcoolen" <jtcoolen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jwto: init at 0.3.0
-Date: Fri, 21 Aug 2020 10:49:30 +0000
-Message-ID: <95173.rc474622681@nixpkgs.nixlore.dev>
-In-Reply-To: <95173.patch.8b101d805f75@nixpkgs.nixlore.dev>
-References: <95173@nixpkgs.nixlore.dev> <95173.patch.8b101d805f75@nixpkgs.nixlore.dev>
+Date: Fri, 21 Aug 2020 11:02:01 +0000
+Message-ID: <95173.rc474628133@nixpkgs.nixlore.dev>
+In-Reply-To: <95173.rc474622681@nixpkgs.nixlore.dev>
+References: <95173@nixpkgs.nixlore.dev> <95173.rc474622681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95173#discussion_r474622681
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95173#discussion_r474628133
+X-GitHub-Login: jtcoolen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = lib.licenses.mit;
 > +    maintainers = with lib.maintainers; [ Zimmi48 jtcoolen ];
 
-Why is Théo listed as maintainer? (ping @Zimmi48)
+Theo and I initially decided to use this library for our application coqbot (https://github.com/coq/bot), hence the shared maintenance. We finally implemented JWT by ourselves.
