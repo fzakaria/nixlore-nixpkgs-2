@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kdesu: provide a script in bin and look for daemon first in /run/wrappers/bin
-Date: Thu, 20 Aug 2020 21:35:56 +0000
-Message-ID: <93306.c677918499@nixpkgs.nixlore.dev>
-In-Reply-To: <93306@nixpkgs.nixlore.dev>
-References: <93306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tensorflow: 1.15.2 -> 1.15.3
+Date: Fri, 21 Aug 2020 07:53:34 +0000
+Message-ID: <93177.c678100155@nixpkgs.nixlore.dev>
+In-Reply-To: <93177@nixpkgs.nixlore.dev>
+References: <93177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93306#issuecomment-677918499
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93177#issuecomment-678100155
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changed to avoid double wrapping `kdesu`.
+We are still using TF 1.x. Please keep it around, I hope to find a revision that works.
