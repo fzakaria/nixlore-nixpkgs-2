@@ -1,15 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "mikefaille" <mikefaille@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Rider 2020.1.4 -> 2020.2 + fix build
-Date: Fri, 21 Aug 2020 15:37:41 +0000
-Message-ID: <95333.closed.1598024261@nixpkgs.nixlore.dev>
-In-Reply-To: <95333@nixpkgs.nixlore.dev>
-References: <95333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tanka: add bash completion
+Date: Fri, 21 Aug 2020 16:15:04 +0000
+Message-ID: <95106.c678373346@nixpkgs.nixlore.dev>
+In-Reply-To: <95106@nixpkgs.nixlore.dev>
+References: <95106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95333
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95106#issuecomment-678373346
+X-GitHub-Login: mikefaille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I tried the UI to commit the suggestion but it creates a new commit. Could we squash it via the UI or should I do it ?
