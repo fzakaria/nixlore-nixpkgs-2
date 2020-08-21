@@ -1,16 +1,25 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/grub: generate BLS entries
-Date: Fri, 21 Aug 2020 20:23:48 +0000
-Message-ID: <95901.c678477053@nixpkgs.nixlore.dev>
-In-Reply-To: <95901@nixpkgs.nixlore.dev>
-References: <95901@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fzf: Make sure that perl path is valid
+Date: Fri, 21 Aug 2020 20:36:37 +0000
+Message-ID: <95930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95901#issuecomment-678477053
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95930
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After reading https://github.com/NixOS/nixpkgs/pull/48378, if nothing changed in the mean time, python should not be in the minimal closure unless using `systemd-boot` (due to the python generator).
-Also I think people are slowly trying to replace `perl` in the core tools / closure, but its not there yet.
+###### Motivation for this change
+Since https://github.com/NixOS/nixpkgs/pull/91213, fzf's history widget complains about a missing perl. This fixes it by having fzf depend on perl
+
+Ping @zowoq @filalex77 @Ma27 
+
+###### Things done
+
+- [x] Made sure this builds on Linux
+- [x] Made sure the `Ctrl-R` command in zsh works again
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95930
+base-commit: cf7a15a482174f80cdb69a6e365344be5889d94d
