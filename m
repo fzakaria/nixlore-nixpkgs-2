@@ -1,63 +1,40 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/26] plasma-wayland-protocols: init at 1.1.1
-Date: Fri, 21 Aug 2020 07:37:51 +0000
-Message-ID: <95893.patch.e475480ce6d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/26] kwayland: build fix
+Date: Fri, 21 Aug 2020 07:37:52 +0000
+Message-ID: <95893.patch.06db9d9f1456@nixpkgs.nixlore.dev>
 In-Reply-To: <95893@nixpkgs.nixlore.dev>
 References: <95893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95893/commits/e475480ce6d836749aee79813314cb6ee1bbd2a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95893/commits/06db9d9f1456ac74e7b2856ff4f2c8116893d9c4
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../plasma-wayland-protocols/default.nix      | 24 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/libraries/plasma-wayland-protocols/default.nix
+ pkgs/development/libraries/kde-frameworks/kwayland.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/plasma-wayland-protocols/default.nix b/pkgs/development/libraries/plasma-wayland-protocols/default.nix
-new file mode 100644
-index 000000000000..a84c3518c4a8
---- /dev/null
-+++ b/pkgs/development/libraries/plasma-wayland-protocols/default.nix
-@@ -0,0 +1,24 @@
-+{ mkDerivation, fetchurl, lib
-+, extra-cmake-modules
-+, qtbase
-+}:
-+
-+mkDerivation rec {
-+  pname = "plasma-wayland-protocols";
-+  version = "1.1.1";
-+
-+  src = fetchurl {
-+    url = "mirror://kde/stable/${pname}/${version}/${pname}-${version}.tar.xz";
-+    sha256 = "sha256-xUkzg9EVFxw0NeqaIbOWaGBjKoRFRP+sj1SJBDalHTg=";
-+  };
-+
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+
-+  buildInputs = [ qtbase ];
-+
-+  meta = {
-+    description = "Plasma Wayland Protocols";
-+    license = lib.licenses.lgpl21Plus;
-+    platforms = qtbase.meta.platforms;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5b0985e78393..381a63754463 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21771,6 +21771,8 @@ in
+diff --git a/pkgs/development/libraries/kde-frameworks/kwayland.nix b/pkgs/development/libraries/kde-frameworks/kwayland.nix
+index c19836ed7a72..36e0ddc3f94c 100644
+--- a/pkgs/development/libraries/kde-frameworks/kwayland.nix
++++ b/pkgs/development/libraries/kde-frameworks/kwayland.nix
+@@ -1,7 +1,7 @@
+ {
+   mkDerivation, lib, propagateBin,
+   extra-cmake-modules,
+-  qtbase, wayland, wayland-protocols
++  plasma-wayland-protocols, qtbase, wayland, wayland-protocols
+ }:
  
-   planner = callPackage ../applications/office/planner { };
- 
-+  plasma-wayland-protocols = libsForQt5.callPackage ../development/libraries/plasma-wayland-protocols { };
-+
-   playonlinux = callPackage ../applications/misc/playonlinux {
-      stdenv = stdenv_32bit;
+ mkDerivation {
+@@ -11,7 +11,7 @@ mkDerivation {
+     broken = builtins.compareVersions qtbase.version "5.7.0" < 0;
    };
+   nativeBuildInputs = [ extra-cmake-modules ];
+-  buildInputs = [ wayland wayland-protocols ];
++  buildInputs = [ plasma-wayland-protocols wayland wayland-protocols ];
+   propagatedBuildInputs = [ qtbase ];
+   setupHook = propagateBin; # XDG_CONFIG_DIRS
+ }
