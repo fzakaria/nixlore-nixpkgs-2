@@ -1,17 +1,17 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf: Make sure that perl path is valid
-Date: Fri, 21 Aug 2020 22:58:18 +0000
-Message-ID: <95930.r472858295@nixpkgs.nixlore.dev>
-In-Reply-To: <95930@nixpkgs.nixlore.dev>
-References: <95930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [r20.03] sigil: 0.9.14 -> 0.9.16, addressing CVE-2019-14452
+Date: Fri, 21 Aug 2020 23:10:48 +0000
+Message-ID: <95583.c678551914@nixpkgs.nixlore.dev>
+In-Reply-To: <95583@nixpkgs.nixlore.dev>
+References: <95583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95930#pullrequestreview-472858295
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95583#issuecomment-678551914
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> @mweinelt Which version worked for you in [#95583 (comment)](https://github.com/NixOS/nixpkgs/pull/95583#issuecomment-677526799) then?
 
-Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>
+I think that was 0.9.14 from master :/
