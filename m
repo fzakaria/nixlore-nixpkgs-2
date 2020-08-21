@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Not_access_local_directory_(such_as_'/home/user/...')_in_th?= =?utf-8?q?e_runHook_such_as_=E2=80=9CpatchPhase=E2=80=9D=EF=BC=8C?= =?utf-8?q?=E2=80=9CinstallPhase=E2=80=9D_..._=3F?=
-Date: Fri, 21 Aug 2020 08:24:27 +0000
-Message-ID: <95656.c678113346@nixpkgs.nixlore.dev>
-In-Reply-To: <95656@nixpkgs.nixlore.dev>
-References: <95656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.lablgtk3: propagate gtk3
+Date: Fri, 21 Aug 2020 08:52:11 +0000
+Message-ID: <95849.merged.1597999931@nixpkgs.nixlore.dev>
+In-Reply-To: <95849@nixpkgs.nixlore.dev>
+References: <95849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95656#issuecomment-678113346
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95849
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if you prefer video, I also did a recording about this as well https://youtu.be/sO57VV4Ho5s?t=378
+Merged into master as f96ec7d99439331e4b945a3fc8ee06f8882a3f02.
