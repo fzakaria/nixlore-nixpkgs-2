@@ -1,27 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "iAmMrinal0" <iAmMrinal0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] texinfo: 6.5 -> 6.7; fix cross compiling
-Date: Fri, 21 Aug 2020 19:00:51 +0000
-Message-ID: <95910.r472738342@nixpkgs.nixlore.dev>
-In-Reply-To: <95910@nixpkgs.nixlore.dev>
-References: <95910@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] google-cloud-sdk: 301.0.0 -> 306.0.0
+Date: Fri, 21 Aug 2020 19:05:00 +0000
+Message-ID: <95921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95910#pullrequestreview-472738342
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95921
+X-GitHub-Login: iAmMrinal0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-since this change causes over 500 rebuilds, do you mind targeting the staging branch
+###### Motivation for this change
 
-```
-git rebase --onto=staging HEAD~1
-git push .. ... --force
-```
-then change the base branch in the github PR from `master` -> `staging`
+###### Things done
 
-See https://nixos.org/nixpkgs/manual/#submitting-changes-staging-branch for more details on staging branch
-```
-$ nix-env -f /home/jon/.cache/nixpkgs-review/pr-95910/nixpkgs -qaP --xml --out-path --show-trace --meta
-28975 packages updated:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95921
+base-commit: 9b06980c61028fb81d2b579539d17b3fb3c261fd
