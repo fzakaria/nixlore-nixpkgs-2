@@ -1,59 +1,40 @@
-From: "Tad Fisher" <129148+tadfisher@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] zoom-us: Link libfaac to fix audio recording (#93374)
-Date: Fri, 21 Aug 2020 18:05:08 +0000
-Message-ID: <95916.patch.a90a5c51a7a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] grim: 1.3.0 -> 1.3.1
+Date: Fri, 21 Aug 2020 18:05:09 +0000
+Message-ID: <95916.patch.cbf3cb53dc7c@nixpkgs.nixlore.dev>
 In-Reply-To: <95916@nixpkgs.nixlore.dev>
 References: <95916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95916/commits/a90a5c51a7a3f40bca8ad993ba50233789327f38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95916/commits/cbf3cb53dc7c66e9c03668063402aafd95151de7
 X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #93341.
-
-Using strace reveals that zoom is attempting to load "libfaac1.so" from
-its PATH. As faac provides "libfaac.so.0", solve this by linking from
-there to "libfaac1.so" in zoom's output.
-
-This is the same solution as the one we use for libjpeg_turbo.
-
-(cherry picked from commit 903a0cac04a10ca50ca461e2fad127d05b7f1419)
+https://github.com/emersion/grim/releases/tag/v1.3.1
+(cherry picked from commit cfcc630954b346aae08d572f4ead38708dea35b3)
 ---
- .../networking/instant-messengers/zoom-us/default.nix      | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/tools/graphics/grim/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-index 360d8b4e1c9d..40d72d9ade53 100644
---- a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-@@ -6,7 +6,7 @@
- , qtquickcontrols2, qtscript, qtsvg , qttools, qtwayland, qtwebchannel
- , qtwebengine
- # Runtime
--, coreutils, libjpeg_turbo, pciutils, procps, utillinux
-+, coreutils, libjpeg_turbo, faac, pciutils, procps, utillinux
- , pulseaudioSupport ? true, libpulseaudio ? null
- }:
+diff --git a/pkgs/tools/graphics/grim/default.nix b/pkgs/tools/graphics/grim/default.nix
+index ed7ed5fdef05..df3c7d70ec5d 100644
+--- a/pkgs/tools/graphics/grim/default.nix
++++ b/pkgs/tools/graphics/grim/default.nix
+@@ -2,13 +2,13 @@
  
-@@ -40,7 +40,7 @@ in mkDerivation {
-   nativeBuildInputs = [ autoPatchelfHook ];
+ stdenv.mkDerivation rec {
+   pname = "grim";
+-  version = "1.3.0";
++  version = "1.3.1";
  
-   buildInputs = [
--    dbus glib libGL libX11 libXfixes libuuid libxcb libjpeg_turbo qtbase
-+    dbus glib libGL libX11 libXfixes libuuid libxcb libjpeg_turbo faac qtbase
-     qtdeclarative qtgraphicaleffects qtlocation qtquickcontrols qtquickcontrols2
-     qtscript qtwebchannel qtwebengine qtimageformats qtsvg qttools qtwayland
-   ];
-@@ -73,6 +73,9 @@ in mkDerivation {
-       # TODO Patch this somehow; tries to dlopen './libturbojpeg.so' from cwd
-       ln -s $(readlink -e "${libjpeg_turbo.out}/lib/libturbojpeg.so") $out/share/zoom-us/libturbojpeg.so
+   src = fetchFromGitHub {
+     owner = "emersion";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "14gqilgd27c4j2wn7fla72yj8syx0542rsanh61syikrv0hxgkvy";
++    sha256 = "0fjmjq0ws9rlblkcqxxw2lv7zvvyi618jqzlnz5z9zb477jwdfib";
+   };
  
-+      # Again, requires faac with a nonstandard filename.
-+      ln -s $(readlink -e "${faac}/lib/libfaac.so") $out/share/zoom-us/libfaac1.so
-+
-       runHook postInstall
-     '';
- 
+   nativeBuildInputs = [
