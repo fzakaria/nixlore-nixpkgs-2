@@ -1,33 +1,45 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocaml-ng.ocamlPackages=5F4=5F11.ocaml:_4.11.0+?= =?utf-8?q?=CE=B23_=E2=86=92_4.11.0?=
-Date: Fri, 21 Aug 2020 07:08:14 +0000
-Message-ID: <95892@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocaml-ng.ocamlPackages=5F4=5F11.ocaml:_4.11.0+?= =?utf-8?q?=CE=B23_=E2=86=92_4.11.0?=
+Date: Fri, 21 Aug 2020 07:08:15 +0000
+Message-ID: <95892.patch.1c9f2ab27356@nixpkgs.nixlore.dev>
+In-Reply-To: <95892@nixpkgs.nixlore.dev>
+References: <95892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95892/commits/1c9f2ab27356e53a1b57e153b5225b2905953569
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Major release: https://inbox.ocaml.org/caml-list/e9e7fc73-943a-b6e4-7e98-07e30078c7d4@inria.fr/T/#u
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95892
-base-commit: ebf11e405d7acc9aef9a8e665ed02fcd6a4d5fd7
+ pkgs/development/compilers/ocaml/4.11.nix | 4 ++--
+ pkgs/top-level/ocaml-packages.nix         | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/ocaml/4.11.nix b/pkgs/development/compilers/ocaml/4.11.nix
+index 74e3d354f12a..13cae5ae539c 100644
+--- a/pkgs/development/compilers/ocaml/4.11.nix
++++ b/pkgs/development/compilers/ocaml/4.11.nix
+@@ -1,6 +1,6 @@
+ import ./generic.nix {
+   major_version = "4";
+   minor_version = "11";
+-  patch_version = "0+beta3";
+-  sha256 = "18lpgirxil00pgy805cyi97v6ycmg93sdvbkc60i35ili030v1f7";
++  patch_version = "0";
++  sha256 = "04b13yfismkqh21ag641q9dl0i602khgh4427g1a7pb77c4skr7z";
+ }
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 7f2e2e1a4bdf..4da965bf2664 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1205,7 +1205,7 @@ in let inherit (pkgs) callPackage; in rec
+ 
+   ocamlPackages_4_11 = mkOcamlPackages (callPackage ../development/compilers/ocaml/4.11.nix { });
+ 
+-  ocamlPackages_latest = ocamlPackages_4_10;
++  ocamlPackages_latest = ocamlPackages_4_11;
+ 
+   ocamlPackages = ocamlPackages_4_10;
+ }
