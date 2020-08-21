@@ -1,39 +1,36 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/26] kdeApplications.mailimporter: add missing dependency
-Date: Fri, 21 Aug 2020 07:38:02 +0000
-Message-ID: <95893.patch.d6690a9f6fb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/26] qca-qt5: 2.2.1 -> 2.3.1
+Date: Fri, 21 Aug 2020 07:38:03 +0000
+Message-ID: <95893.patch.118ff6be39fd@nixpkgs.nixlore.dev>
 In-Reply-To: <95893@nixpkgs.nixlore.dev>
 References: <95893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95893/commits/d6690a9f6fb986e058292f7f199de15affaea0fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95893/commits/118ff6be39fdba4f4e1d3d6cfb43510ef9ef4582
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/mailimporter.nix | 4 ++--
+ pkgs/development/libraries/qca-qt5/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/kde/mailimporter.nix b/pkgs/applications/kde/mailimporter.nix
-index f002ff0f3403..5de58658777a 100644
---- a/pkgs/applications/kde/mailimporter.nix
-+++ b/pkgs/applications/kde/mailimporter.nix
-@@ -2,7 +2,7 @@
-   mkDerivation, lib, kdepimTeam,
-   extra-cmake-modules, kdoctools,
-   akonadi, akonadi-mime, karchive, kcompletion, kconfig, kcoreaddons, ki18n,
--  kmime, kxmlgui, libkdepim
-+  kmime, kxmlgui, libkdepim, pimcommon
- }:
+diff --git a/pkgs/development/libraries/qca-qt5/default.nix b/pkgs/development/libraries/qca-qt5/default.nix
+index 77f4e1b9053b..06de3f7c5693 100644
+--- a/pkgs/development/libraries/qca-qt5/default.nix
++++ b/pkgs/development/libraries/qca-qt5/default.nix
+@@ -2,11 +2,11 @@
  
- mkDerivation {
-@@ -14,6 +14,6 @@ mkDerivation {
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   buildInputs = [
-     akonadi akonadi-mime karchive kcompletion kconfig kcoreaddons ki18n kmime
--    kxmlgui libkdepim
-+    kxmlgui libkdepim pimcommon
-   ];
- }
+ stdenv.mkDerivation rec {
+   pname = "qca-qt5";
+-  version = "2.2.1";
++  version = "2.3.1";
+ 
+   src = fetchurl {
+     url = "http://download.kde.org/stable/qca/${version}/qca-${version}.tar.xz";
+-    sha256 = "00kv1vsrc8fp556hm8s6yw3240vx3l4067q6vfxrb3gdwgcd45np";
++    sha256 = "sha256-wThREJq+/EYjNwmJ+uOnRb9rGss8KhOolYU5gj6XTks=";
+   };
+ 
+   buildInputs = [ openssl qtbase ];
