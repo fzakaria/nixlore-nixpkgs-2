@@ -1,22 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "aaronjanse" <aaronjanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rargs: init at 0.3.0
-Date: Fri, 21 Aug 2020 19:05:59 +0000
-Message-ID: <95509.r472748349@nixpkgs.nixlore.dev>
-In-Reply-To: <95509@nixpkgs.nixlore.dev>
-References: <95509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] buildRustPackage: support custom targets
+Date: Fri, 21 Aug 2020 21:08:06 +0000
+Message-ID: <95542.c678499883@nixpkgs.nixlore.dev>
+In-Reply-To: <95542@nixpkgs.nixlore.dev>
+References: <95542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95509#pullrequestreview-472748349
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95542#issuecomment-678499883
+X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Can we have also an derivation that exercise this feature? 
 
-LGTM
+Yeah, that sounds like a good idea. Maybe add a derivation [1] with a new target (`x86_64-unknown-blog_os`)?
 
-Result of nixpkgs-review pr 95509 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-- rargs
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+[1] https://github.com/phil-opp/blog_os/tree/first_edition_post_4
