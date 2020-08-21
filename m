@@ -1,17 +1,15 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] go, buildGoModule, buildGoPackage: default to go 1.15
-Date: Fri, 21 Aug 2020 09:12:23 +0000
-Message-ID: <95885.c678133541@nixpkgs.nixlore.dev>
-In-Reply-To: <95885@nixpkgs.nixlore.dev>
-References: <95885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oci-seccomp-bpf-hook: new at 1.2.0
+Date: Fri, 21 Aug 2020 09:13:52 +0000
+Message-ID: <95662.merged.1598001232@nixpkgs.nixlore.dev>
+In-Reply-To: <95662@nixpkgs.nixlore.dev>
+References: <95662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95885#issuecomment-678133541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95662
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> let's get this merged before the branch-off.
-
-We'll probably want merge this master then regardless of the rebuilds so we have more time to fix any problems.
+Merged into master as e48ddd2270d77678a7890cb5c25f8f3a5cde42b9.
