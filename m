@@ -1,29 +1,17 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postgresql: replace extraConfig option with settings option
-Date: Fri, 21 Aug 2020 22:46:37 +0000
-Message-ID: <95880.rc475000347@nixpkgs.nixlore.dev>
-In-Reply-To: <95880.patch.2a4426560813@nixpkgs.nixlore.dev>
-References: <95880@nixpkgs.nixlore.dev> <95880.patch.2a4426560813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] makeBinaryWrapper: create binary wrappers
+Date: Fri, 21 Aug 2020 22:48:10 +0000
+Message-ID: <95569.c678546846@nixpkgs.nixlore.dev>
+In-Reply-To: <95569@nixpkgs.nixlore.dev>
+References: <95569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95880#discussion_r475000347
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95569#issuecomment-678546846
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
-> @@ -212,10 +212,23 @@ in
-> [...]
->        };
-> 
-> -      extraConfig = mkOption {
-> -        type = types.lines;
-> -        default = "";
-> -        description = "Additional text to be appended to <filename>postgresql.conf</filename>.";
-> +      settings = mkOption {
-> +        type = with types; attrsOf (oneOf [ bool int str ]);
+FWIW, I'm pretty :-1: on introducing another language into a core part of Nixpkgs like this, especially one that is fairly niche like Nim - presumably this means that it would need to be supported/ported/etc. on new platforms, in addition to what we already support.
 
-Floating point numbers are also supported here:
-
-> Numeric (integer and floating point): Numeric parameters can be specified in the customary integer and floating-point formats
+If Nim is indeed that much easier to use (haven't tried it personally!), what do you think about instead checking in the generated `.c` files? That way you can continue to use Nim (or whatever) to generate them, but we won't need to depend on it at build time.
