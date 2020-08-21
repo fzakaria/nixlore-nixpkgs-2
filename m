@@ -1,116 +1,15 @@
-From: "Adam Sandberg Ericsson" <adam@sandbergericsson.se>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] ghc: mention why ld.gold is disabled for musl libc
-Date: Fri, 21 Aug 2020 18:05:24 +0000
-Message-ID: <95916.patch.aea667b17bc0@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] Merge pull request #93687 from nh2/ghc-no-gold-20.03
+Date: Fri, 21 Aug 2020 18:05:25 +0000
+Message-ID: <95916.patch.93a38cd0982d@nixpkgs.nixlore.dev>
 In-Reply-To: <95916@nixpkgs.nixlore.dev>
 References: <95916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95916/commits/aea667b17bc0817b326eaae04fc6196afffc6047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95916/commits/93a38cd0982d62c8c6f35d7cbb848c06e54a9ca8
 X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 08a9d51699f275c2e183e4e40879f28b05b19673)
----
- pkgs/development/compilers/ghc/8.10.1.nix | 2 ++
- pkgs/development/compilers/ghc/8.4.4.nix  | 2 ++
- pkgs/development/compilers/ghc/8.6.5.nix  | 2 ++
- pkgs/development/compilers/ghc/8.8.1.nix  | 2 ++
- pkgs/development/compilers/ghc/8.8.2.nix  | 2 ++
- pkgs/development/compilers/ghc/8.8.3.nix  | 2 ++
- pkgs/development/compilers/ghc/head.nix   | 2 ++
- 7 files changed, 14 insertions(+)
-
-diff --git a/pkgs/development/compilers/ghc/8.10.1.nix b/pkgs/development/compilers/ghc/8.10.1.nix
-index 38b6b93b804e..80fb801bd92a 100644
---- a/pkgs/development/compilers/ghc/8.10.1.nix
-+++ b/pkgs/development/compilers/ghc/8.10.1.nix
-@@ -84,6 +84,8 @@ let
- 
-   targetCC = builtins.head toolsForTarget;
- 
-+  # ld.gold is disabled for musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
-+  # see #84670 and #49071 for more background.
-   useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
- 
- in
-diff --git a/pkgs/development/compilers/ghc/8.4.4.nix b/pkgs/development/compilers/ghc/8.4.4.nix
-index 15525aeea578..41499ba0970b 100644
---- a/pkgs/development/compilers/ghc/8.4.4.nix
-+++ b/pkgs/development/compilers/ghc/8.4.4.nix
-@@ -79,6 +79,8 @@ let
- 
-   targetCC = builtins.head toolsForTarget;
- 
-+  # ld.gold is disabled for musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
-+  # see #84670 and #49071 for more background.
-   useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
- 
- in
-diff --git a/pkgs/development/compilers/ghc/8.6.5.nix b/pkgs/development/compilers/ghc/8.6.5.nix
-index b7b12ed7eaee..05545cdc9ab8 100644
---- a/pkgs/development/compilers/ghc/8.6.5.nix
-+++ b/pkgs/development/compilers/ghc/8.6.5.nix
-@@ -84,6 +84,8 @@ let
- 
-   targetCC = builtins.head toolsForTarget;
- 
-+  # ld.gold is disabled for musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
-+  # see #84670 and #49071 for more background.
-   useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
- 
- in
-diff --git a/pkgs/development/compilers/ghc/8.8.1.nix b/pkgs/development/compilers/ghc/8.8.1.nix
-index c498d6c2bbe3..8a2062b5a6ea 100644
---- a/pkgs/development/compilers/ghc/8.8.1.nix
-+++ b/pkgs/development/compilers/ghc/8.8.1.nix
-@@ -84,6 +84,8 @@ let
- 
-   targetCC = builtins.head toolsForTarget;
- 
-+  # ld.gold is disabled for musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
-+  # see #84670 and #49071 for more background.
-   useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
- 
- in
-diff --git a/pkgs/development/compilers/ghc/8.8.2.nix b/pkgs/development/compilers/ghc/8.8.2.nix
-index 24650f366a83..cdf5f1e7a312 100644
---- a/pkgs/development/compilers/ghc/8.8.2.nix
-+++ b/pkgs/development/compilers/ghc/8.8.2.nix
-@@ -84,6 +84,8 @@ let
- 
-   targetCC = builtins.head toolsForTarget;
- 
-+  # ld.gold is disabled for musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
-+  # see #84670 and #49071 for more background.
-   useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
- 
- in
-diff --git a/pkgs/development/compilers/ghc/8.8.3.nix b/pkgs/development/compilers/ghc/8.8.3.nix
-index a628489de7a6..ccb5f4e0502f 100644
---- a/pkgs/development/compilers/ghc/8.8.3.nix
-+++ b/pkgs/development/compilers/ghc/8.8.3.nix
-@@ -84,6 +84,8 @@ let
- 
-   targetCC = builtins.head toolsForTarget;
- 
-+  # ld.gold is disabled for musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
-+  # see #84670 and #49071 for more background.
-   useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
- 
- in
-diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
-index a4cbe277e65e..a9f0f981db08 100644
---- a/pkgs/development/compilers/ghc/head.nix
-+++ b/pkgs/development/compilers/ghc/head.nix
-@@ -85,6 +85,8 @@ let
- 
-   targetCC = builtins.head toolsForTarget;
- 
-+  # ld.gold is disabled for musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
-+  # see #84670 and #49071 for more background.
-   useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
- 
- in
+[nixlore: commit 93a38cd0982d62c8c6f35d7cbb848c06e54a9ca8 is a merge and has no patch of its own.]
