@@ -1,15 +1,19 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/grub: generate BLS entries
-Date: Fri, 21 Aug 2020 17:18:00 +0000
-Message-ID: <95901.c678399479@nixpkgs.nixlore.dev>
-In-Reply-To: <95901@nixpkgs.nixlore.dev>
-References: <95901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdb: Give it a `pname`
+Date: Fri, 21 Aug 2020 17:23:24 +0000
+Message-ID: <95875.c678401664@nixpkgs.nixlore.dev>
+In-Reply-To: <95875@nixpkgs.nixlore.dev>
+References: <95875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95901#issuecomment-678399479
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95875#issuecomment-678401664
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't or shouldn't we re-use the same generator for all BLS entries generation, rather than maybe accidentally having diverging implementations?
+I would say 2.
+
+Or remove name, and set pname = targetPrefix + basename.
+
+It's only relevant when debugging cross platform, but I'm sure for some it's appreciated
