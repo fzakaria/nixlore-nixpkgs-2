@@ -1,32 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vimPlugins.dracula-vim: fix name
-Date: Fri, 21 Aug 2020 08:15:00 +0000
-Message-ID: <95895@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vimPlugins.dracula-vim: fix name
+Date: Fri, 21 Aug 2020 08:15:01 +0000
+Message-ID: <95895.patch.1a6f998619fa@nixpkgs.nixlore.dev>
+In-Reply-To: <95895@nixpkgs.nixlore.dev>
+References: <95895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95895/commits/1a6f998619fa0f93a10aeb1b4e0763535076960a
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-closes  #95371
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95895
-base-commit: d1e6e1c6b41fb9f16835ddaef0d7aeea1023b885
+ pkgs/misc/vim-plugins/vim-plugin-names | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index bbe0bf273dba..6b521cadfc3c 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -83,7 +83,7 @@ digitaltoad/vim-pug
+ direnv/direnv.vim
+ dleonard0/pony-vim-syntax
+ dmix/elvish.vim
+-dracula/vim
++dracula/vim as dracula-vim
+ drewtempelmeyer/palenight.vim
+ drmingdrmer/xptemplate
+ dylanaraps/wal.vim
