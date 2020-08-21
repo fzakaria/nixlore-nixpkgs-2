@@ -1,45 +1,119 @@
-From: "Yannis Koutras" <ioannis.koutras@gmail.com>
+From: "Adam Sandberg Ericsson" <adam@sandbergericsson.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] mattermost-desktop: 4.5.0 -> 4.5.2 (#93668)
-Date: Fri, 21 Aug 2020 18:05:22 +0000
-Message-ID: <95916.patch.1975b8687474@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] ghc: don't use ld.gold with musl libc (fixes #84670)
+Date: Fri, 21 Aug 2020 18:05:23 +0000
+Message-ID: <95916.patch.e8e92a846917@nixpkgs.nixlore.dev>
 In-Reply-To: <95916@nixpkgs.nixlore.dev>
 References: <95916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95916/commits/1975b8687474764c157e6a220fdcad2c5dc348a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95916/commits/e8e92a84691772f64c1e057269e656dfb4eada97
 X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 667b4b443c6d61ab7356e41fa7577a2db2e85aaa)
----
- .../instant-messengers/mattermost-desktop/default.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ld.gold doesn't play well with musl as is documented in #49071 and
+https://sourceware.org/bugzilla/show_bug.cgi?id=23856
 
-diff --git a/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix b/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
-index a8582cc4f587..9855c7137bee 100644
---- a/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
-@@ -43,18 +43,18 @@ let
- in
-   stdenv.mkDerivation rec {
-     pname = "mattermost-desktop";
--    version = "4.5.0";
-+    version = "4.5.2";
+(cherry picked from commit 4675649d9cd06d13f8f127855dda4993881dd81b)
+---
+ pkgs/development/compilers/ghc/8.10.1.nix | 2 +-
+ pkgs/development/compilers/ghc/8.4.4.nix  | 2 +-
+ pkgs/development/compilers/ghc/8.6.5.nix  | 2 +-
+ pkgs/development/compilers/ghc/8.8.1.nix  | 2 +-
+ pkgs/development/compilers/ghc/8.8.2.nix  | 2 +-
+ pkgs/development/compilers/ghc/8.8.3.nix  | 2 +-
+ pkgs/development/compilers/ghc/head.nix   | 2 +-
+ 7 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/compilers/ghc/8.10.1.nix b/pkgs/development/compilers/ghc/8.10.1.nix
+index dba715285b1e..38b6b93b804e 100644
+--- a/pkgs/development/compilers/ghc/8.10.1.nix
++++ b/pkgs/development/compilers/ghc/8.10.1.nix
+@@ -84,7 +84,7 @@ let
  
-     src =
-       if stdenv.hostPlatform.system == "x86_64-linux" then
-         fetchurl {
-           url = "https://releases.mattermost.com/desktop/${version}/${pname}-${version}-linux-x64.tar.gz";
--          sha256 = "1p44vxs7i9f15h4xjyr99g8x73qygv909a32lfkqip1fh8lk7sf4";
-+          sha256 = "0r9xmhzif1ia1m53yr59q6p3niyq3jv3vgv4703x68jmd46f91n6";
-         }
-       else if stdenv.hostPlatform.system == "i686-linux" then
-         fetchurl {
-           url = "https://releases.mattermost.com/desktop/${version}/${pname}-${version}-linux-ia32.tar.gz";
--          sha256 = "03pn853z2famqxcsrwayqb94pzghlpfb0qs2nfi8mc5zzsgcic7z";
-+          sha256 = "1h8lw06p3cqz9dkgbhfmzcrzjsir5cfhx28xm4zrmvkj4yfzbcnv";
-         }
-       else
-         throw "Mattermost-Desktop is not currently supported on ${stdenv.hostPlatform.system}";
+   targetCC = builtins.head toolsForTarget;
+ 
+-  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false);
++  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
+ 
+ in
+ stdenv.mkDerivation (rec {
+diff --git a/pkgs/development/compilers/ghc/8.4.4.nix b/pkgs/development/compilers/ghc/8.4.4.nix
+index a1b9d9013b36..15525aeea578 100644
+--- a/pkgs/development/compilers/ghc/8.4.4.nix
++++ b/pkgs/development/compilers/ghc/8.4.4.nix
+@@ -79,7 +79,7 @@ let
+ 
+   targetCC = builtins.head toolsForTarget;
+ 
+-  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false);
++  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
+ 
+ in
+ stdenv.mkDerivation (rec {
+diff --git a/pkgs/development/compilers/ghc/8.6.5.nix b/pkgs/development/compilers/ghc/8.6.5.nix
+index ead28a3076a8..b7b12ed7eaee 100644
+--- a/pkgs/development/compilers/ghc/8.6.5.nix
++++ b/pkgs/development/compilers/ghc/8.6.5.nix
+@@ -84,7 +84,7 @@ let
+ 
+   targetCC = builtins.head toolsForTarget;
+ 
+-  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false);
++  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
+ 
+ in
+ stdenv.mkDerivation (rec {
+diff --git a/pkgs/development/compilers/ghc/8.8.1.nix b/pkgs/development/compilers/ghc/8.8.1.nix
+index cc9dab51df73..c498d6c2bbe3 100644
+--- a/pkgs/development/compilers/ghc/8.8.1.nix
++++ b/pkgs/development/compilers/ghc/8.8.1.nix
+@@ -84,7 +84,7 @@ let
+ 
+   targetCC = builtins.head toolsForTarget;
+ 
+-  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false);
++  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
+ 
+ in
+ stdenv.mkDerivation (rec {
+diff --git a/pkgs/development/compilers/ghc/8.8.2.nix b/pkgs/development/compilers/ghc/8.8.2.nix
+index 0f9fd7731d32..24650f366a83 100644
+--- a/pkgs/development/compilers/ghc/8.8.2.nix
++++ b/pkgs/development/compilers/ghc/8.8.2.nix
+@@ -84,7 +84,7 @@ let
+ 
+   targetCC = builtins.head toolsForTarget;
+ 
+-  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false);
++  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
+ 
+ in
+ stdenv.mkDerivation (rec {
+diff --git a/pkgs/development/compilers/ghc/8.8.3.nix b/pkgs/development/compilers/ghc/8.8.3.nix
+index e4ece9b8d8c1..a628489de7a6 100644
+--- a/pkgs/development/compilers/ghc/8.8.3.nix
++++ b/pkgs/development/compilers/ghc/8.8.3.nix
+@@ -84,7 +84,7 @@ let
+ 
+   targetCC = builtins.head toolsForTarget;
+ 
+-  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false);
++  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
+ 
+ in
+ stdenv.mkDerivation (rec {
+diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
+index 2dd7d5f30c4d..a4cbe277e65e 100644
+--- a/pkgs/development/compilers/ghc/head.nix
++++ b/pkgs/development/compilers/ghc/head.nix
+@@ -85,7 +85,7 @@ let
+ 
+   targetCC = builtins.head toolsForTarget;
+ 
+-  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false);
++  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
+ 
+ in
+ stdenv.mkDerivation (rec {
