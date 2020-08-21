@@ -1,30 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] idris2: Enable --install, bugfixes
-Date: Fri, 21 Aug 2020 01:55:54 +0000
-Message-ID: <95776.rc474364747@nixpkgs.nixlore.dev>
-In-Reply-To: <95776.patch.24d5c73aa81b@nixpkgs.nixlore.dev>
-References: <95776@nixpkgs.nixlore.dev> <95776.patch.24d5c73aa81b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/logrotate: switch `paths` option type from listOf to attrsOf
+Date: Fri, 21 Aug 2020 01:57:52 +0000
+Message-ID: <95809.rc474365281@nixpkgs.nixlore.dev>
+In-Reply-To: <95809.patch.00f08005af7d@nixpkgs.nixlore.dev>
+References: <95809@nixpkgs.nixlore.dev> <95809.patch.00f08005af7d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95776#discussion_r474364747
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95809#discussion_r474365281
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/idris2/default.nix b/pkgs/development/compilers/idris2/default.nix
-> @@ -30,9 +31,41 @@ stdenv.mkDerivation rec {
+> diff --git a/nixos/modules/services/logging/logrotate.nix b/nixos/modules/services/logging/logrotate.nix
+> @@ -65,41 +106,63 @@ in
 > [...]
-> -  # idris2 needs to find scheme at runtime to compile
-> -  postInstall = ''
-> -    wrapProgram "$out/bin/idris2" --set CHEZ "${chez}/bin/scheme"
-> +  # TODO: Move this into its down derivation, such that this can be changed
-> +  #       without having to recompile idris2 every time.
-> +  postInstall = let
-> +    includedLibs = [ "base" "contrib" "network" "prelude" ];
-> +    packagePaths = builtins.map (l: "$out/${name}/" + l) includedLibs;
+> 
+>    config = mkIf cfg.enable {
+> -    systemd.services.logrotate = {
+> -      description   = "Logrotate Service";
+> -      wantedBy      = [ "multi-user.target" ];
+> -      startAt       = "*-*-* *:05:00";
+> +    assertions = mapAttrsToList (name: pathOpts:
+> +      { assertion = pathOpts.user != null || pathOpts.group != null -> pathOpts.user != null && pathOpts.group != null;
 
-```suggestion
-    name = "${pname}-${version}";
-    packagePaths = builtins.map (l: "$out/${name}/${l}") includedLibs;
-```
+Can be changed to just `(user != null) == (group != null)`
