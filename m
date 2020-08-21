@@ -1,67 +1,51 @@
-From: "Roman Kuznetsov" <roman@kuznero.com>
+From: "ralsei" <ralsei@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode, vscodium: 1.48.0 -> 1.48.1
-Date: Fri, 21 Aug 2020 20:03:47 +0000
-Message-ID: <95927.patch.d23b407be4a0@nixpkgs.nixlore.dev>
-In-Reply-To: <95927@nixpkgs.nixlore.dev>
-References: <95927@nixpkgs.nixlore.dev>
+Subject: keyctl_read_alloc: permission denied
+Date: Fri, 21 Aug 2020 20:11:56 +0000
+Message-ID: <95928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95927/commits/d23b407be4a0bac48fad74d02acc1688b3c5d684
-X-GitHub-Login: kuznero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95928
+X-GitHub-Login: ralsei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/vscode.nix   | 6 +++---
- pkgs/applications/editors/vscode/vscodium.nix | 6 +++---
- 2 files changed, 6 insertions(+), 6 deletions(-)
+**Describe the bug**
+`keyctl` from the `keyutils` package is unable to read from the user session, even as root.
 
-diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
-index 25d9eaabef4f..0bf0435d2fcb 100644
---- a/pkgs/applications/editors/vscode/vscode.nix
-+++ b/pkgs/applications/editors/vscode/vscode.nix
-@@ -11,8 +11,8 @@ let
-   archive_fmt = if system == "x86_64-darwin" then "zip" else "tar.gz";
- 
-   sha256 = {
--    x86_64-linux = "0rrs2v97xhlxyjvipss5dmk88j7b03kyszwyhy46755954nzm85j";
--    x86_64-darwin = "1vmr78wf6cpib6j0f5gxs8683n27jk96lm4mwg6ji1np6b00m8nx";
-+    x86_64-linux = "1yar8j6h39gpnq4givxh5cvi336p56sgc8pg32j6sasqk6mxv02c";
-+    x86_64-darwin = "1d68xkqkd49z7v4y3230l2v77aw34d7jkdbgj0wnc04kv6n8wx88";
-   }.${system};
- in
-   callPackage ./generic.nix rec {
-@@ -21,7 +21,7 @@ in
- 
-     # Please backport all compatible updates to the stable release.
-     # This is important for the extension ecosystem.
--    version = "1.48.0";
-+    version = "1.48.1";
-     pname = "vscode";
- 
-     executableName = "code" + lib.optionalString isInsiders "-insiders";
-diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
-index aa63bce7b530..edb55264354c 100644
---- a/pkgs/applications/editors/vscode/vscodium.nix
-+++ b/pkgs/applications/editors/vscode/vscodium.nix
-@@ -11,8 +11,8 @@ let
-   archive_fmt = if system == "x86_64-darwin" then "zip" else "tar.gz";
- 
-   sha256 = {
--    x86_64-linux = "1zf2z6rbm18cib4crnn8r6ggx3cc2irwqjhbka2zmq38z7l3qv6c";
--    x86_64-darwin = "1rgbr1q35q0q64kzap6g72nyvcp5wjmyzi8701536az7mxjfvjz4";
-+    x86_64-linux = "0f8p25963i7bbm2zxb4ra935maxk3sxims6j873wqwqnzn701diq";
-+    x86_64-darwin = "0k8ylcbiqvb0cnvbz3059rbyjqxmvig8zf7bfqgln1w591i411c4";
-   }.${system};
- 
-   sourceRoot = {
-@@ -27,7 +27,7 @@ in
- 
-     # Please backport all compatible updates to the stable release.
-     # This is important for the extension ecosystem.
--    version = "1.48.0";
-+    version = "1.48.1";
-     pname = "vscodium";
- 
-     executableName = "codium";
+**To Reproduce**
+```
+~
+λ keyctl add user test payload @u
+736202180
+~
+λ keyctl show @u
+Keyring
+ 466901436 --alswrv   1000 65534  keyring: _uid.1000
+ 736202180 --alswrv   1000   100   \_ user: test
+~
+λ keyctl read 736202180
+keyctl_read_alloc: Permission denied
+~
+λ sudo keyctl read 736202180
+keyctl_read_alloc: Permission denied
+```
+This is very similar to an [old systemd bug](https://github.com/systemd/systemd/issues/5522). Replacing `@u` with `@s` here functions fine.
+
+**Expected behavior**
+`keyctl read <id>` should... read the data at the given ID.
+
+**Metadata**
+```yaml
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.58, NixOS, 20.03.2806.cb1996818ed (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.6`
+ - channels(root): `"home-manager-20.03, nixos-20.03.2806.cb1996818ed, nixos-hardware, nixos-unstable-20.09pre239139.a19e16756b6"`
+ - channels(hazel): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/95928
