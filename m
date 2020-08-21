@@ -1,35 +1,42 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] cogl: drop old patch
-Date: Fri, 21 Aug 2020 18:04:31 +0000
-Message-ID: <95916.patch.26ef93b868c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] libsecret: remove obsolete patch
+Date: Fri, 21 Aug 2020 18:04:32 +0000
+Message-ID: <95916.patch.2e5c1808b326@nixpkgs.nixlore.dev>
 In-Reply-To: <95916@nixpkgs.nixlore.dev>
 References: <95916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95916/commits/26ef93b868c71b14a4a334138076013c367eff63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95916/commits/2e5c1808b32611c19d652a47efb37a93e09c5504
 X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/cogl/default.nix | 6 ------
- 1 file changed, 6 deletions(-)
+remove patch that was merged into the 0.20.1 patch.
 
-diff --git a/pkgs/development/libraries/cogl/default.nix b/pkgs/development/libraries/cogl/default.nix
-index f9c9a146e89d..3c72881f79dc 100644
---- a/pkgs/development/libraries/cogl/default.nix
-+++ b/pkgs/development/libraries/cogl/default.nix
-@@ -29,12 +29,6 @@ in stdenv.mkDerivation rec {
-       url = https://bug787443.bugzilla-attachments.gnome.org/attachment.cgi?id=361056;
-       sha256 = "09fyrdci4727fg6qm5aaapsbv71sf4wgfaqz8jqlyy61dibgg490";
-     })
--
--    # Fix build with libglvnd headers (these headers used to be provided by mesa)
--    (fetchpatch {
--      url = "https://gitlab.gnome.org/GNOME/cogl/commit/9c4764224aded552fb855b1c2b85b26d2b894adf.patch";
--      sha256 = "1v9drpzgcd5pq2shhdcw5px7mdiggk6ga13qjbklq8xpd92ac0i1";
--    })
-   ];
+regression introduced in c6a1e23eb7337ced431644d218e4f684ddde3842
+
+(cherry picked from commit 35f00b429b54b01a753a16339305d14a3d9d087e)
+---
+ pkgs/development/libraries/libsecret/default.nix | 8 --------
+ 1 file changed, 8 deletions(-)
+
+diff --git a/pkgs/development/libraries/libsecret/default.nix b/pkgs/development/libraries/libsecret/default.nix
+index 572274849e65..bb1d8ff2dbf5 100644
+--- a/pkgs/development/libraries/libsecret/default.nix
++++ b/pkgs/development/libraries/libsecret/default.nix
+@@ -11,14 +11,6 @@ stdenv.mkDerivation rec {
+     sha256 = "1r4habxdzmn02id324m0m4mg5isf22q1z436bg3vjjmcz1b3rjsg";
+   };
  
-   outputs = [ "out" "dev" ];
+-  patches = [
+-    (fetchpatch {
+-      name = "rename-internal-functions-to-avoid-conflicts-and-fix-build.patch";
+-      url = "https://gitlab.gnome.org/GNOME/libsecret/commit/cf21ad50b62f7c8e4b22ef374f0a73290a99bdb8.patch";
+-      sha256 = "1n9nyzq5qrvw7s6sj5gzj33ia3rrx719jpys1cfhfbayg2sxyd4n";
+-    })
+-  ];
+-
+   postPatch = ''
+     patchShebangs .
+   '';
