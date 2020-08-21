@@ -1,27 +1,25 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/logrotate: switch `paths` option type from listOf to attrsOf
-Date: Fri, 21 Aug 2020 01:52:16 +0000
-Message-ID: <95809.rc474363817@nixpkgs.nixlore.dev>
-In-Reply-To: <95809.patch.00f08005af7d@nixpkgs.nixlore.dev>
-References: <95809@nixpkgs.nixlore.dev> <95809.patch.00f08005af7d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] idris2: Enable --install, bugfixes
+Date: Fri, 21 Aug 2020 01:55:09 +0000
+Message-ID: <95776.rc474364569@nixpkgs.nixlore.dev>
+In-Reply-To: <95776.patch.24d5c73aa81b@nixpkgs.nixlore.dev>
+References: <95776@nixpkgs.nixlore.dev> <95776.patch.24d5c73aa81b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95809#discussion_r474363817
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95776#discussion_r474364569
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/logging/logrotate.nix b/nixos/modules/services/logging/logrotate.nix
-> @@ -65,41 +106,63 @@ in
-> [...]
-> +        '';
-> +        example = literalExample ''
-> +          {
-> +            httpd = {
-> +              path = "/var/log/httpd/*.log";
-> +              user = config.services.httpd.user;
-> +              group = config.services.httpd.group;
-> +              keep = 7;
+> diff --git a/pkgs/development/compilers/idris2/default.nix b/pkgs/development/compilers/idris2/default.nix
+> @@ -4,8 +4,9 @@
+>  
+>  # Uses scheme to bootstrap the build of idris2
+>  stdenv.mkDerivation rec {
+> -  name = "idris2";
+> +  pname = "idris2";
+>    version = "0.2.1";
+> +  name = "${pname}-${version}";
 
-Should probably mention and demonstrate the `priority` option in the description and example respectively
+This line is redundant. Please remove it.
