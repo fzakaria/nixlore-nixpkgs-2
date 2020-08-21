@@ -1,26 +1,25 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kimg: init at 0.3.0
-Date: Fri, 21 Aug 2020 16:09:24 +0000
-Message-ID: <95890.rc474792531@nixpkgs.nixlore.dev>
-In-Reply-To: <95890.rc474777442@nixpkgs.nixlore.dev>
-References: <95890@nixpkgs.nixlore.dev> <95890.rc474777442@nixpkgs.nixlore.dev>
+Subject: Re: Support for Apple Silicon (aarch64-darwin)
+Date: Fri, 21 Aug 2020 16:20:59 +0000
+Message-ID: <95903.c678375807@nixpkgs.nixlore.dev>
+In-Reply-To: <95903@nixpkgs.nixlore.dev>
+References: <95903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95890#discussion_r474792531
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95903#issuecomment-678375807
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -4828,6 +4828,8 @@ in
->  
->    kippo = callPackage ../servers/kippo { };
->  
-> +  kimg = callPackage ../development/tools/misc/kimg { };
+Yeah - we will probably have to assume aarch64-darwin means Mac instead of iOS now. With the LLVM triple we do have a way to disambiguate:
 
-> That would make sense. Should I make a new folder, `development/tools/knightos` as well?
+aarch64-apple-ios
 
-I wouldn't do that, but you could rename the directory to `knightos-kimg`.
+vs.
 
-Edit: I guess another option would be to call the directory `knightos` and then name this derivation `kimg.nix` in that directory and the compiler `kcc.nix` in the same directory (which is probably what you meant). No strong preference :).
+aarch64-apple-darwin
+
+Which is even more confusing, since iOS is technically still using the Darwin kernel! But nevermind that, I suspect this distinction will get even more blurred with Mac Catalyst. I'd be interested if you can just execute an iOS binary from CLI on the DTK.
+
+Unfortunately, pure-darwin stdenv is left to wait for update of https://github.com/tpoechtrager/cctools-port. We can probably either use the native stdenv or `useiOSPrebuilt` stuff to get something working though.
