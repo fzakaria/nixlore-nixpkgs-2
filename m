@@ -1,33 +1,39 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "Michael Hoang" <enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firefox: fix libXScrnSaver dynamic dependency
-Date: Fri, 21 Aug 2020 09:17:29 +0000
-Message-ID: <95896@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefox: fix libXScrnSaver dynamic dependency
+Date: Fri, 21 Aug 2020 09:17:30 +0000
+Message-ID: <95896.patch.b979b1212887@nixpkgs.nixlore.dev>
+In-Reply-To: <95896@nixpkgs.nixlore.dev>
+References: <95896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95896/commits/b979b12128870c7c214b591fd737b9ad958a2cea
 X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Firefox loads `libXss.so.1` dynamically and was not able to load it previously, leading to the screen turning off while watching videos.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95896
-base-commit: e48ddd2270d77678a7890cb5c25f8f3a5cde42b9
+ pkgs/applications/networking/browsers/firefox/common.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index 4ecdec77ddbb..2fc15a42a8bf 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -108,7 +108,7 @@ stdenv.mkDerivation ({
+     dbus dbus-glib pango freetype fontconfig xorg.libXi xorg.libXcursor
+     xorg.libX11 xorg.libXrender xorg.libXft xorg.libXt file
+     libnotify xorg.pixman yasm libGLU libGL
+-    xorg.libXScrnSaver xorg.xorgproto
++    xorg.xorgproto
+     xorg.libXext unzip makeWrapper
+     libevent libstartup_notification /* cairo */
+     libpng jemalloc glib
+@@ -277,6 +277,7 @@ stdenv.mkDerivation ({
+     patchelf --set-rpath "${lib.getLib libnotify
+       }/lib:$(patchelf --print-rpath "$out"/lib/${binaryName}*/libxul.so)" \
+         "$out"/lib/${binaryName}*/libxul.so
++    patchelf --add-needed ${xorg.libXScrnSaver.out}/lib/libXss.so $out/lib/${binaryName}/${binaryName}
+   '';
+ 
+   doInstallCheck = true;
