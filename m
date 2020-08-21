@@ -1,15 +1,22 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytorch-lightning: init at 0.8.5
-Date: Fri, 21 Aug 2020 14:02:42 +0000
-Message-ID: <95827.c678306796@nixpkgs.nixlore.dev>
-In-Reply-To: <95827@nixpkgs.nixlore.dev>
-References: <95827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkrom: init at 1.0.1
+Date: Fri, 21 Aug 2020 14:19:36 +0000
+Message-ID: <95842.r472530468@nixpkgs.nixlore.dev>
+In-Reply-To: <95842@nixpkgs.nixlore.dev>
+References: <95842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95827#issuecomment-678306796
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95842#pullrequestreview-472530468
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #77155
+Approved.
+
+Result of `nixpkgs-review pr 95842` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+- mkrom
+
+Reviewed-by: danieldk <danieldk@users.noreply.github.com>
