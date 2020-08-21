@@ -1,47 +1,38 @@
-From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
+From: "lassulus" <lassulus@lassul.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] python3.pkgs.ihatemoney: 4.1 -> 4.1.4
-Date: Fri, 21 Aug 2020 18:04:55 +0000
-Message-ID: <95916.patch.3cf6501aaaff@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] nixos-generators: 1.0.0 -> 1.1.0
+Date: Fri, 21 Aug 2020 18:04:56 +0000
+Message-ID: <95916.patch.5c56247b15da@nixpkgs.nixlore.dev>
 In-Reply-To: <95916@nixpkgs.nixlore.dev>
 References: <95916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95916/commits/3cf6501aaaff2926de82f5fea3b3bec8d2af8780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95916/commits/5c56247b15da0457dd37408b093cf27cd8e628b0
 X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 3a47333f9fdf6aadb5f25ad3ee06476e42791e06)
 ---
- .../development/python-modules/ihatemoney/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ pkgs/tools/nix/nixos-generators/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ihatemoney/default.nix b/pkgs/development/python-modules/ihatemoney/default.nix
-index 5df5e6b18cd2..102ab10421cb 100644
---- a/pkgs/development/python-modules/ihatemoney/default.nix
-+++ b/pkgs/development/python-modules/ihatemoney/default.nix
-@@ -33,15 +33,22 @@
+diff --git a/pkgs/tools/nix/nixos-generators/default.nix b/pkgs/tools/nix/nixos-generators/default.nix
+index 4e51b9b46dd3..c1e844946094 100644
+--- a/pkgs/tools/nix/nixos-generators/default.nix
++++ b/pkgs/tools/nix/nixos-generators/default.nix
+@@ -2,12 +2,12 @@
  
- buildPythonPackage rec {
-   pname = "ihatemoney";
--  version = "4.1";
-+  version = "4.1.4";
- 
+ stdenv.mkDerivation rec {
+   pname = "nixos-generators";
+-  version = "1.0.0";
++  version = "1.1.0";
    src = fetchFromGitHub {
-     owner = "spiral-project";
-     repo = pname;
+     owner = "nix-community";
+     repo = "nixos-generators";
      rev = version;
--    sha256 = "1ai7v2i2rvswzv21nwyq51fvp8lr2x2cl3n34p11br06kc1pcmin";
-+    sha256 = "1k9pgjvhvmr9wh15zrsxi14cg1fvj41lz2pq9lm03crlxv0frbcm";
+-    sha256 = "10xncifdfhilxclxyf72h7dcfn8yn1h34qbkvdq9l76ghv5qjniq";
++    sha256 = "04cfhj42c2m7lafir9ksh36n3nhx3x20lhamyk4zc5p3pm1xdbs6";
    };
- 
-+  postPatch = ''
-+    # remove patch release level pinning
-+    sed -i 's/==\([0-9]*\.[0-9]*\).*"/~=\1"/' setup.py
-+    # https://github.com/spiral-project/ihatemoney/issues/567
-+    sed -i 's/WTForms~=2.2/WTForms>=2.1,<2.3/' setup.py
-+  '';
-+
-   propagatedBuildInputs = [
-     alembic
-     aniso8601
+   nativeBuildInputs = [ makeWrapper ];
+   installFlags = [ "PREFIX=$(out)" ];
