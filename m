@@ -1,13 +1,13 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gdb: Give it a `pname`
-Date: Fri, 21 Aug 2020 00:02:16 +0000
-Message-ID: <95875.rc474335389@nixpkgs.nixlore.dev>
+Date: Fri, 21 Aug 2020 00:06:30 +0000
+Message-ID: <95875.rc474336469@nixpkgs.nixlore.dev>
 In-Reply-To: <95875.rc474285273@nixpkgs.nixlore.dev>
 References: <95875@nixpkgs.nixlore.dev> <95875.rc474285273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95875#discussion_r474335389
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95875#discussion_r474336469
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,14 +24,14 @@ Content-Transfer-Encoding: 8bit
 >  stdenv.mkDerivation rec {
 > +  pname = "gdb";
 
-Make it just like Binutils: 
+His `(builtins.parseDrvName name).name == pname` would fail in the case of cross compiling
 
-https://github.com/NixOS/nixpkgs/blob/7d6e7b3cd3573236a24a3ff39a3a04bcc1a4c9b6/pkgs/development/tools/misc/binutils/default.nix#L25-L45
+however, it would fail from existing behavior as the file currently has:
+```
+  name =
+    stdenv.lib.optionalString (stdenv.targetPlatform != stdenv.hostPlatform)
+                              (stdenv.targetPlatform.config + "-")
+    + basename;
+```
 
-i.e. we have
-```
-basename = "gdb";
-```
-```
-pname = targetPrefix + basename;
-```
+to make it not fail, you would need to remove the above code for setting `gdb`
