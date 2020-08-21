@@ -1,34 +1,32 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdb: Give it a `pname`
-Date: Fri, 21 Aug 2020 15:24:44 +0000
-Message-ID: <95875.c678349577@nixpkgs.nixlore.dev>
-In-Reply-To: <95875@nixpkgs.nixlore.dev>
-References: <95875@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitAndTools.diff-so-fancy: Fix shebang patching and clean up
+Date: Fri, 21 Aug 2020 15:24:57 +0000
+Message-ID: <95909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95875#issuecomment-678349577
-X-GitHub-Login: Pamplemousse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95909
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 , @jonringer
+###### Motivation for this change
+perl is a runtime dependency so it needs to be in buildInputs, otherwise patchShebangs hook will not see it. This impurity was revealed by #91213
 
-Sorry, it's unclear to me what the conclusion of the thread is:
-  1. Remove `name` and that's it;
-  2. Or remove `name`, and set `pname = targetPrefix + basename;`.
+###### Things done
 
-##### 1.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Breaks the original behavior.
-Still somewhat path of least resistance in terms of amount of edit in this PR, but unsure what the consequence might be on `nixpkgs`.
-
-##### 2.
-
-Seems to conserve original behavior... But I don't know how to test it:
-  * Help: Is there a way to call `nix-build` to have a different `stdenv.buildPlatform`?
-  * Questions:
-    - Is verifying the assertion `(builtins.parseDrvName name).name == pname` satisfactory?
-    - What about the name of the binaries en the `PATH`? If we are going down the road of distinguishing between cross compiled `gdb` from a "host compliant" one, wouldn't that be consistent to have separate commands `gdb`, `<PLATFORM>-gdb` in a shell? (I don't see any logic doing that in the expression - I might very well be missing something)
-
-Thanks for your help and feedback :slightly_smiling_face:
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95909
+base-commit: 7d03cf2c8d2ef8895719c4cc386ede0050f77cd0
