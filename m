@@ -1,26 +1,34 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildbot: fix build
-Date: Fri, 21 Aug 2020 18:42:03 +0000
-Message-ID: <95918.rc474865300@nixpkgs.nixlore.dev>
-In-Reply-To: <95918.patch.bc000537f8a9@nixpkgs.nixlore.dev>
-References: <95918@nixpkgs.nixlore.dev> <95918.patch.bc000537f8a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] storebrowse: remove
+Date: Fri, 21 Aug 2020 18:42:34 +0000
+Message-ID: <95919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95918#discussion_r474865300
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95919
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/buildbot/default.nix b/pkgs/development/python-modules/buildbot/default.nix
-> @@ -73,6 +73,11 @@ let
->        # This patch disables the test that tries to read /etc/os-release which
->        # is not accessible in sandboxed builds.
->        ./skip_test_linux_distro.patch
-> +      (fetchpatch {
+I don't even bother to add it as deprecated to aliases.nix.
+It was marked as broken in 2016.
 
-```suggestion
+###### Motivation for this change
 
-      # fix for the latest SQLAlchemy
-      (fetchpatch {
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95919
+base-commit: 9b06980c61028fb81d2b579539d17b3fb3c261fd
