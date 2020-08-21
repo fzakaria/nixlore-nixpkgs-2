@@ -1,27 +1,15 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-subtitles: init at 1.7.2
-Date: Fri, 21 Aug 2020 07:13:58 +0000
-Message-ID: <95098.rc474456929@nixpkgs.nixlore.dev>
-In-Reply-To: <95098.rc473246486@nixpkgs.nixlore.dev>
-References: <95098@nixpkgs.nixlore.dev> <95098.rc473246486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dune_2: 2.6.2 -> 2.7.0
+Date: Fri, 21 Aug 2020 07:14:21 +0000
+Message-ID: <95391.c678084613@nixpkgs.nixlore.dev>
+In-Reply-To: <95391@nixpkgs.nixlore.dev>
+References: <95391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95098#discussion_r474456929
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95391#issuecomment-678084613
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/gnome-subtitles/default.nix b/pkgs/applications/video/gnome-subtitles/default.nix
-> @@ -0,0 +1,83 @@
-> [...]
-> +    itstool
-> +    pkg-config
-> +    yelp-tools
-> +  ];
-> +
-> +  buildInputs = [
-> +    enchant1
-> +    gnome3.gtk
-
-Applied. Thanks.
+@GrahamcOfBorg build ocamlPackages.dune-action-plugin
