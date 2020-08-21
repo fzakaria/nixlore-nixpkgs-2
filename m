@@ -1,27 +1,34 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postgresql: replace extraConfig option with settings option
-Date: Fri, 21 Aug 2020 15:28:29 +0000
-Message-ID: <95880.rc474770494@nixpkgs.nixlore.dev>
-In-Reply-To: <95880.patch.2a4426560813@nixpkgs.nixlore.dev>
-References: <95880@nixpkgs.nixlore.dev> <95880.patch.2a4426560813@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] texinfo: 6.5 -> 6.7; fix cross compiling
+Date: Fri, 21 Aug 2020 15:29:26 +0000
+Message-ID: <95910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95880#discussion_r474770494
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95910
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
-> @@ -212,10 +211,20 @@ in
-> [...]
-> -        type = types.lines;
-> -        default = "";
-> -        description = "Additional text to be appended to <filename>postgresql.conf</filename>.";
-> +      settings = mkOption {
-> +        type = with types; attrsOf (oneOf [ bool int str ]);
-> +        default = {};
-> +        description = ''
-> +        '';
+###### Motivation for this change
 
-Description missing :)
+The current derivation does not correctly cross-build when building in non-interactive mode.
+Looking at the derivation, I don't see a reason for this distinction at all, hence this PR removes it.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95910
+base-commit: 728f8e21d4a62153c633ada0adbabaf05e0ca6f0
