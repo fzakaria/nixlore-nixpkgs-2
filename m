@@ -1,17 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nasadorian" <nasadorian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_15: 1.15beta1 -> 1.15
-Date: Fri, 21 Aug 2020 00:25:07 +0000
-Message-ID: <95235.c677970977@nixpkgs.nixlore.dev>
-In-Reply-To: <95235@nixpkgs.nixlore.dev>
-References: <95235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Rename incorrectly named vim Dracula plugin
+Date: Fri, 21 Aug 2020 01:41:35 +0000
+Message-ID: <95371.c677990914@nixpkgs.nixlore.dev>
+In-Reply-To: <95371@nixpkgs.nixlore.dev>
+References: <95371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95235#issuecomment-677970977
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95371#issuecomment-677990914
+X-GitHub-Login: nasadorian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can we still move forward without setting go1.15 as the default?
-
-Yes, we can merge this and switch the default in another PR.
+@timokau @jonringer Does that mean I should just edit https://github.com/NixOS/nixpkgs/blob/master/pkgs/misc/vim-plugins/vim-plugin-names and submit a new PR? Do I have to run the update script myself or does the build do that?
