@@ -1,34 +1,37 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Justin Humm" <justin.humm@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jellyfin: 10.6.2 -> 10.6.3
-Date: Fri, 21 Aug 2020 06:34:51 +0000
-Message-ID: <95889@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jellyfin: 10.6.2 -> 10.6.3
+Date: Fri, 21 Aug 2020 06:34:52 +0000
+Message-ID: <95889.patch.73b2f8356075@nixpkgs.nixlore.dev>
+In-Reply-To: <95889@nixpkgs.nixlore.dev>
+References: <95889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95889/commits/73b2f83560751036c1575ae8763bdd4fac225e47
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-10.6.2 broke, as Jellyfin apparently [depublizes their old releases](https://repo.jellyfin.org/releases/server/portable/stable/combined/)…
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95889
-base-commit: fdc7e050b04fc88951468ff21b019a97b7e6412f
+ pkgs/servers/jellyfin/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/jellyfin/default.nix b/pkgs/servers/jellyfin/default.nix
+index 9194681d63b6..5ae355ab8b28 100644
+--- a/pkgs/servers/jellyfin/default.nix
++++ b/pkgs/servers/jellyfin/default.nix
+@@ -18,12 +18,12 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "jellyfin";
+-  version = "10.6.2";
++  version = "10.6.3";
+ 
+   # Impossible to build anything offline with dotnet
+   src = fetchurl {
+     url = "https://repo.jellyfin.org/releases/server/portable/stable/combined/jellyfin_${version}.tar.gz";
+-    sha256 = "16yib2k9adch784p6p0whgfb6lrjzwiigg1n14cp88dx64hyhxhb";
++    sha256 = "bqGIXS+T82jGMObMPMyYSjzQ+qZnACW4Q7WpV948crc=";
+   };
+ 
+   buildInputs = [
