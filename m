@@ -1,15 +1,21 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nsis: 3.05 -> 3.06.1
-Date: Fri, 21 Aug 2020 14:56:23 +0000
-Message-ID: <95816.c678334688@nixpkgs.nixlore.dev>
-In-Reply-To: <95816@nixpkgs.nixlore.dev>
-References: <95816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php: use system-sendmail
+Date: Fri, 21 Aug 2020 14:58:34 +0000
+Message-ID: <95898.r472562038@nixpkgs.nixlore.dev>
+In-Reply-To: <95898@nixpkgs.nixlore.dev>
+References: <95898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95816#issuecomment-678334688
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95898#pullrequestreview-472562038
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build nsis
+Approved.
+
+LGTM :+1: 
+
+Looking for one more approval before merge. Thanks @xfix :tada:
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
