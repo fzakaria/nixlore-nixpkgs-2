@@ -1,34 +1,59 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Tad Fisher" <129148+tadfisher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] nextcloud: 19.0.0 -> 19.0.1
-Date: Fri, 21 Aug 2020 18:05:07 +0000
-Message-ID: <95916.patch.190e79d0f381@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] zoom-us: Link libfaac to fix audio recording (#93374)
+Date: Fri, 21 Aug 2020 18:05:08 +0000
+Message-ID: <95916.patch.a90a5c51a7a3@nixpkgs.nixlore.dev>
 In-Reply-To: <95916@nixpkgs.nixlore.dev>
 References: <95916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95916/commits/190e79d0f381ee44fa7d72eb1dc0f0b0124ae7f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95916/commits/a90a5c51a7a3f40bca8ad993ba50233789327f38
 X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nextcloud.com/changelog/#19-0-1
-(cherry picked from commit 2d543718fb56833a75cacae0e15d868a908d56d2)
----
- pkgs/servers/nextcloud/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fixes #93341.
 
-diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index c7a71fa68378..e513022d6257 100644
---- a/pkgs/servers/nextcloud/default.nix
-+++ b/pkgs/servers/nextcloud/default.nix
-@@ -36,7 +36,7 @@ in {
-   };
+Using strace reveals that zoom is attempting to load "libfaac1.so" from
+its PATH. As faac provides "libfaac.so.0", solve this by linking from
+there to "libfaac1.so" in zoom's output.
+
+This is the same solution as the one we use for libjpeg_turbo.
+
+(cherry picked from commit 903a0cac04a10ca50ca461e2fad127d05b7f1419)
+---
+ .../networking/instant-messengers/zoom-us/default.nix      | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
+index 360d8b4e1c9d..40d72d9ade53 100644
+--- a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
++++ b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
+@@ -6,7 +6,7 @@
+ , qtquickcontrols2, qtscript, qtsvg , qttools, qtwayland, qtwebchannel
+ , qtwebengine
+ # Runtime
+-, coreutils, libjpeg_turbo, pciutils, procps, utillinux
++, coreutils, libjpeg_turbo, faac, pciutils, procps, utillinux
+ , pulseaudioSupport ? true, libpulseaudio ? null
+ }:
  
-   nextcloud19 = generic {
--    version = "19.0.0";
--    sha256 = "1bhazqj5f02sclh5pmifzqfahhhfqypixbvkgrnlgqy5ayb44gfj";
-+    version = "19.0.1";
-+    sha256 = "0bavwvjjgx62i150wqh4gqavjva3mnhx6k3im79ib6ck1ph13wsf";
-   };
- }
+@@ -40,7 +40,7 @@ in mkDerivation {
+   nativeBuildInputs = [ autoPatchelfHook ];
+ 
+   buildInputs = [
+-    dbus glib libGL libX11 libXfixes libuuid libxcb libjpeg_turbo qtbase
++    dbus glib libGL libX11 libXfixes libuuid libxcb libjpeg_turbo faac qtbase
+     qtdeclarative qtgraphicaleffects qtlocation qtquickcontrols qtquickcontrols2
+     qtscript qtwebchannel qtwebengine qtimageformats qtsvg qttools qtwayland
+   ];
+@@ -73,6 +73,9 @@ in mkDerivation {
+       # TODO Patch this somehow; tries to dlopen './libturbojpeg.so' from cwd
+       ln -s $(readlink -e "${libjpeg_turbo.out}/lib/libturbojpeg.so") $out/share/zoom-us/libturbojpeg.so
+ 
++      # Again, requires faac with a nonstandard filename.
++      ln -s $(readlink -e "${faac}/lib/libfaac.so") $out/share/zoom-us/libfaac1.so
++
+       runHook postInstall
+     '';
+ 
