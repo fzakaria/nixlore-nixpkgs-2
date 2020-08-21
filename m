@@ -1,29 +1,35 @@
-From: "prehonor" <prehonor@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Not_access_local_directory_(such_as_'/home/user/...')_in_th?= =?utf-8?q?e_runHook_such_as_=E2=80=9CpatchPhase=E2=80=9D=EF=BC=8C?= =?utf-8?q?=E2=80=9CinstallPhase=E2=80=9D_..._=3F?=
-Date: Fri, 21 Aug 2020 10:29:48 +0000
-Message-ID: <95656.c678201076@nixpkgs.nixlore.dev>
-In-Reply-To: <95656@nixpkgs.nixlore.dev>
-References: <95656@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] php: use system-sendmail
+Date: Fri, 21 Aug 2020 10:38:48 +0000
+Message-ID: <95898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95656#issuecomment-678201076
-X-GitHub-Login: prehonor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95898
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> at build time, yes it is.
-> 
-> instead of trying to make nix aware of your script, why don you make your script aware of nix?
-> 
-> ```
-> #!/usr/bin/env nix-shell
-> #!nix-shell -i bash -p bash wget curl
-> 
-> # the rest of t he script
-> ```
-> 
-> you can also look at https://github.com/NixOS/nixpkgs/blob/master/maintainers/scripts/nix-diff.sh
+By default PHP is looking for sendmail in /usr/bin/sendmail which isn't a correct path for NixOS.
 
-I'm changing the package script instead of just writing a script。So，  I want to know the underlying mechanism of 
-“nixos-rebuild is unaware of a particular users home”.
+###### Motivation for this change
+
+Fixes #95856.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95898
+base-commit: ae18f738a2a697cf0625a1324d70914cd1e60293
