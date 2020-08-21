@@ -1,27 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/logrotate: switch `paths` option type from listOf to attrsOf
-Date: Fri, 21 Aug 2020 16:42:22 +0000
-Message-ID: <95809.rc474809120@nixpkgs.nixlore.dev>
-In-Reply-To: <95809.rc474362104@nixpkgs.nixlore.dev>
-References: <95809@nixpkgs.nixlore.dev> <95809.rc474362104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pubs: v0.8.2 -> v0.8.3
+Date: Fri, 21 Aug 2020 16:54:49 +0000
+Message-ID: <95899.c678389737@nixpkgs.nixlore.dev>
+In-Reply-To: <95899@nixpkgs.nixlore.dev>
+References: <95899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95809#discussion_r474809120
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95899#issuecomment-678389737
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/logging/logrotate.nix b/nixos/modules/services/logging/logrotate.nix
-> @@ -5,54 +5,95 @@ with lib;
-> [...]
-> -        description = "How many rotations to keep";
-> -      };
-> -      extraConfig = mkOption {
-> -        type = types.lines;
-> -        default = "";
-> -        description = "Extra logrotate config options for this path";
-> +  pathOpts =
-> +    { config, name, ... }:
-
-Nah not needed since the `config` variable is not referenced (assigning `config` is different)
+@GrahamcOfBorg build pubs
