@@ -1,15 +1,20 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "ardumont" <ardumont@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tensorflow: 1.15.2 -> 1.15.3
-Date: Fri, 21 Aug 2020 07:53:34 +0000
-Message-ID: <93177.c678100155@nixpkgs.nixlore.dev>
-In-Reply-To: <93177@nixpkgs.nixlore.dev>
-References: <93177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] mediatomb: Improve service + add gerbera support and tests
+Date: Fri, 21 Aug 2020 09:40:02 +0000
+Message-ID: <93450.c678145643@nixpkgs.nixlore.dev>
+In-Reply-To: <93450@nixpkgs.nixlore.dev>
+References: <93450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93177#issuecomment-678100155
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93450#issuecomment-678145643
+X-GitHub-Login: ardumont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We are still using TF 1.x. Please keep it around, I hope to find a revision that works.
+> Have we found anyone to review this yet? Did you post on https://discourse.nixos.org/?
+
+No, I did not know i'd need to do something and don't know how to actually search for someone to review.
+(Also, i was offline a bit ;)
+
+Cheers,
