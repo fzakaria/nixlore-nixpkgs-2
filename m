@@ -1,17 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dhruvio" <dhruvio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [r20.03] sigil: 0.9.14 -> 0.9.16, addressing CVE-2019-14452
-Date: Fri, 21 Aug 2020 23:10:48 +0000
-Message-ID: <95583.c678551914@nixpkgs.nixlore.dev>
-In-Reply-To: <95583@nixpkgs.nixlore.dev>
-References: <95583@nixpkgs.nixlore.dev>
+Subject: Re: GHCJS failing to build on x86_64-linux
+Date: Fri, 21 Aug 2020 23:18:38 +0000
+Message-ID: <95931.c678553482@nixpkgs.nixlore.dev>
+In-Reply-To: <95931@nixpkgs.nixlore.dev>
+References: <95931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95583#issuecomment-678551914
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95931#issuecomment-678553482
+X-GitHub-Login: dhruvio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @mweinelt Which version worked for you in [#95583 (comment)](https://github.com/NixOS/nixpkgs/pull/95583#issuecomment-677526799) then?
+Looks like this is the commit that results in this regression: https://github.com/NixOS/nixpkgs/commit/e037eb4046df34520780af723a33bee3ee15032d
 
-I think that was 0.9.14 from master :/
+cc @peti
