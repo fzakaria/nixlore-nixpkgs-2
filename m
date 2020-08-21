@@ -1,36 +1,63 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "Alex Rice" <alexrice999@hotmail.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Agda: add release notes
-Date: Fri, 21 Aug 2020 08:09:32 +0000
-Message-ID: <95894@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Agda: add release notes
+Date: Fri, 21 Aug 2020 08:09:33 +0000
+Message-ID: <95894.patch.e4e0c4b8cd2f@nixpkgs.nixlore.dev>
+In-Reply-To: <95894@nixpkgs.nixlore.dev>
+References: <95894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95894/commits/e4e0c4b8cd2f6d1b58fd3756e732122ebf0b9565
 X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/issues/95765
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-I have tried to build the docs locally and I think it worked though it seemed to reformat a lot of files. I am not sure if what I have done is the best way to cross reference the nixpkgs manual
-
-@jonringer
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95894
-base-commit: 737f4ec73a2dc68972e7e976eded4fab13bc0dba
+ nixos/doc/manual/release-notes/rl-2009.xml | 34 ++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+index 83bc2f82bbfc..a85f771c9844 100644
+--- a/nixos/doc/manual/release-notes/rl-2009.xml
++++ b/nixos/doc/manual/release-notes/rl-2009.xml
+@@ -971,6 +971,40 @@ services.transmission.settings.rpc-bind-address = "0.0.0.0";
+       the previous behaviour using <literal>undervolt.useTimer</literal>.
+     </para>
+    </listitem>
++   <listitem>
++     <para>
++      Agda has been heavily reworked.
++      <itemizedlist>
++	<listitem>
++	  <para>
++	    <literal>agda.mkDerivation</literal> has been heavily changed and
++	    is now located at <package>agdaPackages.mkDerivation</package>.
++	  </para>
++	</listitem>
++	<listitem>
++	  <para>
++	    New top-level packages <package>agda</package> and
++	    <literal>agda.withPackages</literal> have been added, the second
++	    of which sets up agda with access to chosen libraries.
++	  </para>
++	</listitem>
++	<listitem>
++	  <para>
++	    All agda libraries now live under
++	    <literal>agdaPackages</literal>.
++	  </para>
++	</listitem>
++	<listitem>
++	  <para>
++	    Many broken libraries have been removed.
++	  </para>
++	</listitem>
++      </itemizedlist>
++      See the <link
++      xlink:href="https://nixos.org/nixpkgs/manual/#agda">new
++      documentation</link> for more information.
++    </para>
++   </listitem>
+   </itemizedlist>
+  </section>
+ </section>
