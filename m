@@ -1,20 +1,30 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python.nbxmpp:_0.6.10_=E2=86=92_1.0.2;_gajim:_1?= =?utf-8?q?.1.3_=E2=86=92_1.2.2?=
-Date: Fri, 21 Aug 2020 13:27:07 +0000
-Message-ID: <95785.c678290059@nixpkgs.nixlore.dev>
-In-Reply-To: <95785@nixpkgs.nixlore.dev>
-References: <95785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pylode: init at 2.8.6
+Date: Fri, 21 Aug 2020 13:27:12 +0000
+Message-ID: <95863.rc474695445@nixpkgs.nixlore.dev>
+In-Reply-To: <95863.r472486226@nixpkgs.nixlore.dev>
+References: <95863@nixpkgs.nixlore.dev> <95863.r472486226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95785#issuecomment-678290059
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95863#discussion_r474695445
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-generally I do the changes on the branch, then
+> diff --git a/pkgs/applications/misc/pylode/default.nix b/pkgs/applications/misc/pylode/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  pname = "pylode";
+> +  version = "2.8.3";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "RDFLib";
+> +    repo = "pyLODE";
+> +    rev = version;
+> +    sha256 = "sha256:01a6b916r32irnllfr0rxz2mn9v6xn94lrgjdb8dhkki9ninqddy";
+
+```suggestion
+    sha256 = "01a6b916r32irnllfr0rxz2mn9v6xn94lrgjdb8dhkki9ninqddy";
 ```
-git add pkgs
-git commit --amend --no-edit
-git push .. .. --force
-```
+Redundant
