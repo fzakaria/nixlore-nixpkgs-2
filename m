@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eddy: init at 2020/04/16
-Date: Fri, 21 Aug 2020 13:01:34 +0000
-Message-ID: <95857.r472465079@nixpkgs.nixlore.dev>
-In-Reply-To: <95857@nixpkgs.nixlore.dev>
-References: <95857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] kdeApplications: 20.04.3 -> 20.08.0
+Date: Fri, 21 Aug 2020 13:04:00 +0000
+Message-ID: <95893.c678279294@nixpkgs.nixlore.dev>
+In-Reply-To: <95893@nixpkgs.nixlore.dev>
+References: <95893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95857#pullrequestreview-472465079
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95893#issuecomment-678279294
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@GrahamcOfBorg test plasma5
