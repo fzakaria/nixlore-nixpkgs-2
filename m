@@ -1,55 +1,37 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] element-web: warn about obsolete feature-flags
-Date: Fri, 21 Aug 2020 18:05:34 +0000
-Message-ID: <95916.patch.477c36e0c312@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] [20.03] python: aiohue: 1.10.1 -> 2.1.0
+Date: Fri, 21 Aug 2020 18:05:35 +0000
+Message-ID: <95916.patch.6d1823615ac0@nixpkgs.nixlore.dev>
 In-Reply-To: <95916@nixpkgs.nixlore.dev>
 References: <95916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95916/commits/477c36e0c3123f3c43915ca2b36fd4fd952c4ff1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95916/commits/6d1823615ac00f8e347b74d232fcff984b781e83
 X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 42abb5091155949dfaece46dd38e31966d9d3e2b)
 ---
- .../element/element-web.nix                   | 26 ++++++++++++++++++-
- 1 file changed, 25 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/aiohue/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/element/element-web.nix b/pkgs/applications/networking/instant-messengers/element/element-web.nix
-index 22631d59acc2..4e2bd1e769fd 100644
---- a/pkgs/applications/networking/instant-messengers/element/element-web.nix
-+++ b/pkgs/applications/networking/instant-messengers/element/element-web.nix
-@@ -8,7 +8,31 @@ let
-     disable_guests = true; # disable automatic guest account registration at matrix.org
-     piwik = false; # disable analytics
-   };
--  configOverrides = writeText "element-config-overrides.json" (builtins.toJSON (noPhoningHome // conf));
-+
-+  opts = with lib;
-+    let
-+      removed = { "features" = [ "feature_irc_ui" "feature_state_counters" "feature_font_scaling" ]; };
-+    in mapAttrs
-+      (name: value: let
-+        attrs = attrNames value;
-+        handler = if all (o: !(elem o attrs)) (removed.${name} or [])
-+          then id
-+          else warn ''
-+            Please note that the following feature-flags were removed in `element-web` 1.7 (formerly known
-+            as `riot-web`) and are now available by default:
-+
-+            - ${concatStringsSep "- " (flatten (mapAttrsToList (
-+              k: v: map (n: "${k}.${n}\n") v
-+            ) removed))}
-+
-+            For further upgrade-instructions please read the changelog:
-+
-+              https://github.com/vector-im/riot-web/blob/develop/CHANGELOG.md#changes-in-171-2020-07-16
-+          '';
-+      in handler value)
-+      (noPhoningHome // conf);
-+
-+  configOverrides = writeText "element-config-overrides.json" (builtins.toJSON opts);
+diff --git a/pkgs/development/python-modules/aiohue/default.nix b/pkgs/development/python-modules/aiohue/default.nix
+index ede51da9ef1b..b23b70fc8d62 100644
+--- a/pkgs/development/python-modules/aiohue/default.nix
++++ b/pkgs/development/python-modules/aiohue/default.nix
+@@ -2,11 +2,11 @@
  
- in stdenv.mkDerivation rec {
-   pname = "element-web";
+ buildPythonPackage rec {
+   pname = "aiohue";
+-  version = "1.10.1";
++  version = "2.1.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "d95e51f15c442d769004774e7b4220155e32dc6c8ae834b035a2f0d8ff783ff0";
++    sha256 = "bdd08ad65505057b9dc8fc1b5558250bd13aeba681a493080f710ffffc4260a3";
+   };
+ 
+   propagatedBuildInputs = [ aiohttp ];
