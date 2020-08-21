@@ -1,15 +1,15 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: "HarryMakes" <HarryMakes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doh-proxy-rust: init at 0.3.8
-Date: Tue, 18 Aug 2020 06:39:17 +0000
-Message-ID: <91318.c675286124@nixpkgs.nixlore.dev>
-In-Reply-To: <91318@nixpkgs.nixlore.dev>
-References: <91318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] itm-tools: init at 2019-11-15
+Date: Fri, 21 Aug 2020 09:28:40 +0000
+Message-ID: <91552.c678140701@nixpkgs.nixlore.dev>
+In-Reply-To: <91552@nixpkgs.nixlore.dev>
+References: <91552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91318#issuecomment-675286124
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91552#issuecomment-678140701
+X-GitHub-Login: HarryMakes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review! I rebased on master, redid the commits, and also updated `Cargo.lock` for minor dep upgrades. (The original project doesn't have a lockfile.)
+Just force pushed my branch to use the master HEAD of japaric/itm-tools instead. I didn't rename this branch, should it be fine?
