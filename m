@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jwto: init at 0.3.0
-Date: Fri, 21 Aug 2020 11:34:58 +0000
-Message-ID: <95173.closed.1598009698@nixpkgs.nixlore.dev>
-In-Reply-To: <95173@nixpkgs.nixlore.dev>
-References: <95173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Update ROCm to 3.7.0
+Date: Fri, 21 Aug 2020 12:34:20 +0000
+Message-ID: <95489.c678267106@nixpkgs.nixlore.dev>
+In-Reply-To: <95489@nixpkgs.nixlore.dev>
+References: <95489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95173
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95489#issuecomment-678267106
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Added a commit that removes `clinfo`.
