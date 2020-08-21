@@ -1,38 +1,44 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] matrix-synapse: 1.16.1 -> 1.17.0
-Date: Fri, 21 Aug 2020 18:04:47 +0000
-Message-ID: <95916.patch.b103b4bc6208@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] commitIdFromGitRepo: fix stackoverflow if many branches are used.
+Date: Fri, 21 Aug 2020 18:04:48 +0000
+Message-ID: <95916.patch.e7c435cbbdf5@nixpkgs.nixlore.dev>
 In-Reply-To: <95916@nixpkgs.nixlore.dev>
 References: <95916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95916/commits/b103b4bc62085f475d81e61dca85fe03e7eff935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95916/commits/e7c435cbbdf5920d823a319a7552f180bcbe6a4a
 X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/matrix-org/synapse/releases/tag/v1.17.0
-(cherry picked from commit 91f1d323e854b4cd580c761e31b47db8e45c7133)
----
- pkgs/servers/matrix-synapse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+If many branches are created than builtins.match stack overflows because
+of a bug in libstdc++: see https://github.com/NixOS/nix/issues/2147
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index 2438f6d6e80f..01805be591c2 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -23,11 +23,11 @@ let
+(cherry picked from commit d7e89fa661d94edcdfb8c16ed8a74beee6b8d63d)
+---
+ lib/sources.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/lib/sources.nix b/lib/sources.nix
+index 05519c3e392e..282113524eee 100644
+--- a/lib/sources.nix
++++ b/lib/sources.nix
+@@ -148,10 +148,14 @@ rec {
+            # packed-refs file, so we have to grep through it:
+            then
+              let fileContent = readFile packedRefsName;
+-                 matchRef    = match (".*\n([^\n ]*) " + file + "\n.*") fileContent;
+-             in if  matchRef == null
++                 matchRef = builtins.match "([a-z0-9]+) ${file}";
++                 isRef = s: builtins.isString s && (matchRef s) != null;
++                 # there is a bug in libstdc++ leading to stackoverflow for long strings:
++                 # https://github.com/NixOS/nix/issues/2147#issuecomment-659868795
++                 refs = builtins.filter isRef (builtins.split "\n" fileContent);
++             in if refs == []
+                 then throw ("Could not find " + file + " in " + packedRefsName)
+-                else lib.head matchRef
++                else lib.head (matchRef (lib.head refs))
  
- in buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.16.1";
-+  version = "1.17.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0kkja67h5ky94q5zj3790zx0nw5r8qksndvdg6gk6h0s1xb74iqa";
-+    sha256 = "16hc82qhzb5maxp6f4xqarcv93sa6pg7i585vg97khgy6ryp3m7p";
-   };
- 
-   patches = [
+            else throw ("Not a .git directory: " + path);
+     in readCommitFromFile "HEAD";
