@@ -1,27 +1,33 @@
-From: "jappeace" <jappeace@users.noreply.github.com>
+From: "bzizou" <bzizou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postgresql: replace extraConfig option with settings option
-Date: Fri, 21 Aug 2020 06:10:34 +0000
-Message-ID: <95880.rc474428311@nixpkgs.nixlore.dev>
-In-Reply-To: <95880.patch.2a4426560813@nixpkgs.nixlore.dev>
-References: <95880@nixpkgs.nixlore.dev> <95880.patch.2a4426560813@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] charliecloud: 0.12 -> 0.18
+Date: Fri, 21 Aug 2020 06:10:53 +0000
+Message-ID: <95888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95880#discussion_r474428311
-X-GitHub-Login: jappeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95888
+X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
-> @@ -212,10 +211,20 @@ in
-> [...]
-> +        '';
-> +        example = literalExample ''
-> +          {
-> +            log_connections = true;
-> +            log_statement = "'all'";
-> +            logging_collector = true
-> +            log_disconnections = true
-> +            log_destination = lib.mkForce "'syslog'";
+###### Motivation for this change
 
-`${lib.mkForce "'syslog'"}` ?
+An important bug has been fixed https://github.com/hpc/charliecloud/pull/826/files
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95888
+base-commit: 4eb9188da609619800e36c445dac5a21c6108395
