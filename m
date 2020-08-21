@@ -1,33 +1,50 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "syberant" <syberant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/release-notes: mention GRUB boot loader entries
-Date: Fri, 21 Aug 2020 11:56:25 +0000
-Message-ID: <95901.patch.7b71abeaac8f@nixpkgs.nixlore.dev>
-In-Reply-To: <95901@nixpkgs.nixlore.dev>
-References: <95901@nixpkgs.nixlore.dev>
+Subject: pipes.sh misses runtime dependency on coreutils and ncurses
+Date: Fri, 21 Aug 2020 12:10:36 +0000
+Message-ID: <95902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95901/commits/7b71abeaac8f9c370512bcb93016e3de92eefaaf
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95902
+X-GitHub-Login: syberant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2505.section.md | 4 ++++
- 1 file changed, 4 insertions(+)
+**Describe the bug**
+pipes.sh doesn't pull in its dependencies (though most people will have them in their PATH and not notice).
 
-diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-index 351cba01c58a..f03ec4cafcc2 100644
---- a/nixos/doc/manual/release-notes/rl-2505.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2505.section.md
-@@ -510,6 +510,10 @@
- 
- - `services.gitea` now supports CAPTCHA usage through the `services.gitea.captcha` variable.
- 
-+- The GRUB bootloader (`boot.loader.grub`) now generates [boot loader entries](https://uapi-group.org/specifications/specs/boot_loader_specification/).
-+  These files are used by userspace tools (for example, `bootctl`) to inspect the bootloader status, getting the default boot entry, the path of the kernel binary, etc.
-+  As a consequence, `systemctl kexec` now works automatically: specifying the kernel and its arguments with `kexec --load` is no longer required.
-+
- - `bind.cacheNetworks` now only controls access for recursive queries, where it previously controlled access for all queries.
- 
- - [`services.mongodb.enableAuth`](#opt-services.mongodb.enableAuth) now uses the newer [mongosh](https://github.com/mongodb-js/mongosh) shell instead of the legacy shell to configure the initial superuser. You can configure the mongosh package to use through the [`services.mongodb.mongoshPackage`](#opt-services.mongodb.mongoshPackage) option.
+Note: I have a PR coming up to fix this.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Install pipes.sh (`nix-env -i pipes`)
+2. Run `PATH="" pipes.sh`
+3. It fails
+
+**Expected behavior**
+I expect pipes.sh to add its dependencies to its path (with makeWrapper).
+
+**Notify maintainers**
+
+@matthiasbeyer (though it's been a long time)
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.54, NixOS, 20.09pre-git (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(root): `"nixos-20.03.1926.f45ccd9d20b"`
+ - channels(sybrand): `""`
+ - nixpkgs: `/nix/store/arflmijkm4rmkdfk6m1sf9512lhnx63a-source`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: pipes
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/95902
