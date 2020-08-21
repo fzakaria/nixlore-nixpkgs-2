@@ -1,31 +1,37 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.Apprainbarf: init at 1.4
-Date: Thu, 20 Aug 2020 23:47:44 +0000
-Message-ID: <95872.rc474331256@nixpkgs.nixlore.dev>
-In-Reply-To: <95872.patch.1683f3ae53d7@nixpkgs.nixlore.dev>
-References: <95872@nixpkgs.nixlore.dev> <95872.patch.1683f3ae53d7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdb: Give it a `pname`
+Date: Fri, 21 Aug 2020 00:02:16 +0000
+Message-ID: <95875.rc474335389@nixpkgs.nixlore.dev>
+In-Reply-To: <95875.rc474285273@nixpkgs.nixlore.dev>
+References: <95875@nixpkgs.nixlore.dev> <95875.rc474285273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95872#discussion_r474331256
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95875#discussion_r474335389
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -16716,6 +16716,21 @@ let
+> diff --git a/pkgs/development/tools/misc/gdb/default.nix b/pkgs/development/tools/misc/gdb/default.nix
+> @@ -16,21 +16,19 @@
 > [...]
-> +    version = "1.4";
-> +    src = fetchurl {
-> +      url = "mirror://cpan/authors/id/S/SY/SYP/App-rainbarf-1.4.tar.gz";
-> +      sha256 = "4f139ad35faaf2de0623dc0bb1dd89fa5a431e548bfec87dee194cf0e25cc97d";
-> +    };
-> +    buildInputs = [ ModuleBuild ];
-> +    meta = {
-> +      homepage = https://github.com/creaktive/rainbarf;
+> -  basename = "gdb-${version}";
+> -  version = "9.2";
+> -in
+> -
+>  assert pythonSupport -> python3 != null;
+>  
+>  stdenv.mkDerivation rec {
+> +  pname = "gdb";
 
-```suggestion
-      homepage = "https://github.com/creaktive/rainbarf";
+Make it just like Binutils: 
+
+https://github.com/NixOS/nixpkgs/blob/7d6e7b3cd3573236a24a3ff39a3a04bcc1a4c9b6/pkgs/development/tools/misc/binutils/default.nix#L25-L45
+
+i.e. we have
 ```
-
-Unquoted URLs are deprecated by https://github.com/NixOS/rfcs/pull/45
+basename = "gdb";
+```
+```
+pname = targetPrefix + basename;
+```
