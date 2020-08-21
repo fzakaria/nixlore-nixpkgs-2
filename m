@@ -1,24 +1,25 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ansible: 2.9.12 -> 2.10.0; ansible_2_7: drop
-Date: Fri, 21 Aug 2020 13:42:36 +0000
-Message-ID: <95683.rc474705714@nixpkgs.nixlore.dev>
-In-Reply-To: <95683.rc474689378@nixpkgs.nixlore.dev>
-References: <95683@nixpkgs.nixlore.dev> <95683.rc474689378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hivelytracker: init at unstable-2020-02-10
+Date: Fri, 21 Aug 2020 13:42:42 +0000
+Message-ID: <95797.c678297367@nixpkgs.nixlore.dev>
+In-Reply-To: <95797@nixpkgs.nixlore.dev>
+References: <95797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95683#discussion_r474705714
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95797#issuecomment-678297367
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ansible/default.nix b/pkgs/development/python-modules/ansible/default.nix
-> @@ -24,7 +24,7 @@ buildPythonPackage rec {
->      owner = "ansible";
->      repo = "ansible";
->      rev = "v${version}";
-> -    sha256 = "0c794k0cyl54807sh9in0l942ah6g6wlz5kf3qvy5lhd581zlgyb";
-> +    sha256 = "0k9rs5ajx0chaq0xr1cj4x7fr5n8kd4y856miss6k01iv2m7yx42";
->    };
+I don't know how well the Windows support works, or even if it works natively. But you can select it as a cross-compilation target when building derivations and some things do compile. Be ready to hit some unsupported packages
 
-Whoops, fixed.
+Assuming a local checkout in `~/devel/nixpkgs/`, you could target i686 Windows for a cross-compilation like so:
+
+```sh
+nix-build ~/devel/nixpkgs --arg crossSystem '(import ~/devel/nixpkgs {}).lib.systems.examples.mingw32' -A [package-name]
+```
+
+Gave this a shot as-is, but i didn't manage to get all dependencies to compile (hivelytracker -> SDL_ttf -> freetype static linking failure). Can't hurt to keep this in mind though.
+
+(`littlepgtracker` for example gets quite far, but the Windows-specific part of the build seems to have gone unmaintained over the years so it fails on moved/missing files and instantiation of not fully implemented abstract classes.)
