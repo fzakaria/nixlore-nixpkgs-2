@@ -1,27 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.librosa: fix required package pooch
-Date: Fri, 21 Aug 2020 17:57:33 +0000
-Message-ID: <95605.rc474845513@nixpkgs.nixlore.dev>
-In-Reply-To: <95605.patch.84e8bf89fa02@nixpkgs.nixlore.dev>
-References: <95605@nixpkgs.nixlore.dev> <95605.patch.84e8bf89fa02@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdb: Give it a `pname`
+Date: Fri, 21 Aug 2020 17:58:39 +0000
+Message-ID: <95875.rc474846053@nixpkgs.nixlore.dev>
+In-Reply-To: <95875.patch.91aed208f515@nixpkgs.nixlore.dev>
+References: <95875@nixpkgs.nixlore.dev> <95875.patch.91aed208f515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95605#discussion_r474845513
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95875#discussion_r474846053
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pooch/default.nix b/pkgs/development/python-modules/pooch/default.nix
-> @@ -0,0 +1,46 @@
+> diff --git a/pkgs/development/tools/misc/gdb/default.nix b/pkgs/development/tools/misc/gdb/default.nix
+> @@ -17,20 +17,19 @@
 > [...]
-> +, packaging
-> +, appdirs
-> +, requests
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "pooch";
-> +  version = "1.0.0";
+> -                              (stdenv.targetPlatform.config + "-")
+> -    + basename;
+> +  pname = targetPrefix + basename;
+> +  version = "9.2";
+>  
+>    src = fetchurl {
+> -    url = "mirror://gnu/gdb/${basename}.tar.xz";
+> +    url = "mirror://gnu/gdb/${pname}-${version}.tar.xz";
 
-this should a separate commit
+Thanks! Looks good, except for one small quibble:
+```suggestion
+    url = "mirror://gnu/gdb/${basename}-${version}.tar.xz";
+```
+Since we never want the target prefix in the url.
