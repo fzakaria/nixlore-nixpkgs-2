@@ -1,12 +1,12 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] gvisor: pin to go 1.14
-Date: Fri, 21 Aug 2020 02:24:49 +0000
-Message-ID: <95885.patch.80e950f1c862@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] ncdns: pin to go 1.14
+Date: Fri, 21 Aug 2020 02:24:50 +0000
+Message-ID: <95885.patch.251b50daaffc@nixpkgs.nixlore.dev>
 In-Reply-To: <95885@nixpkgs.nixlore.dev>
 References: <95885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95885/commits/80e950f1c862e259b646323387368293f28fa144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95885/commits/251b50daaffc4c887e9edabad06bb61f1a2b148b
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c4ce3dfd6b1d..0498ece7649e 100644
+index 0498ece7649e..944469b1c842 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -20624,7 +20624,9 @@ in
+@@ -16332,7 +16332,9 @@ in
  
-   gv = callPackage ../applications/misc/gv { };
+   unit = callPackage ../servers/http/unit { };
  
--  gvisor = callPackage ../applications/virtualization/gvisor { };
-+  gvisor = callPackage ../applications/virtualization/gvisor {
-+    go = go_1_14;
+-  ncdns = callPackage ../servers/dns/ncdns { };
++  ncdns = callPackage ../servers/dns/ncdns {
++    buildGoPackage = buildGo114Package;
 +  };
  
-   gvisor-containerd-shim = callPackage ../applications/virtualization/gvisor/containerd-shim.nix { };
+   nginx = nginxStable;
  
