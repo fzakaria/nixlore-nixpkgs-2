@@ -1,23 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] go, buildGoModule, buildGoPackage: default to go 1.15
-Date: Fri, 21 Aug 2020 14:48:38 +0000
-Message-ID: <95885.rc474746263@nixpkgs.nixlore.dev>
-In-Reply-To: <95885.rc474744640@nixpkgs.nixlore.dev>
-References: <95885@nixpkgs.nixlore.dev> <95885.rc474744640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php: use system-sendmail
+Date: Fri, 21 Aug 2020 14:51:48 +0000
+Message-ID: <95898.c678331804@nixpkgs.nixlore.dev>
+In-Reply-To: <95898@nixpkgs.nixlore.dev>
+References: <95898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95885#discussion_r474746263
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95898#issuecomment-678331804
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/kpt/default.nix b/pkgs/applications/networking/cluster/kpt/default.nix
-> @@ -1,6 +1,6 @@
-> -{ buildGoModule, fetchFromGitHub, lib }:
-> +{ buildGo114Module, fetchFromGitHub, lib }:
->  
-> -buildGoModule rec {
-> +buildGo114Module rec {
+9 packages failed to build:
+hhvm php73Extensions.v8 php73Extensions.v8js php73Extensions.zmq php74Extensions.pcs php74Extensions.pthreads php74Extensions.v8 php74Extensions.v8js php74Extensions.zmq
 
-TBH I don't like doing that as it isn't apparent if you just looking at the package.
+202 packages built:
+adminer arcanist drush engelsystem icingaweb2 kcachegrind lsp-plugins piwik matomo-beta nagios nextcloud-news-updater phoronix-test-suite php php73 php73Extensions.apcu php73Extensions.apcu_bc php73Extensions.ast php73Extensions.bcmath php73Extensions.bz2 php73Extensions.calendar php73Extensions.couchbase php73Extensions.ctype php73Extensions.curl php73Extensions.dba php73Extensions.dom php73Extensions.enchant php73Extensions.event php73Extensions.exif php73Extensions.fileinfo php73Extensions.filter php73Extensions.ftp php73Extensions.gd php73Extensions.gettext php73Extensions.gmp php73Extensions.hash php73Extensions.iconv php73Extensions.igbinary php73Extensions.imagick php73Extensions.imap php73Extensions.intl php73Extensions.json php73Extensions.ldap php73Extensions.mailparse php73Extensions.maxminddb php73Extensions.mbstring php73Extensions.memcached php73Extensions.mongodb php73Extensions.mysqli php73Extensions.mysqlnd php73Extensions.oci8 php73Extensions.opcache php73Extensions.openssl php73Extensions.pcntl php73Extensions.pcov php73Extensions.pcs php73Extensions.pdo php73Extensions.pdo_dblib php73Extensions.pdo_mysql php73Extensions.pdo_oci php73Extensions.pdo_odbc php73Extensions.pdo_pgsql php73Extensions.pdo_sqlite php73Extensions.pdo_sqlsrv php73Extensions.pgsql php73Extensions.php_excel php73Extensions.pinba php73Extensions.posix php73Extensions.protobuf php73Extensions.pspell php73Extensions.pthreads php73Extensions.rdkafka php73Extensions.readline php73Extensions.redis php73Extensions.session php73Extensions.shmop php73Extensions.simplexml php73Extensions.snmp php73Extensions.soap php73Extensions.sockets php73Extensions.sodium php73Extensions.sqlite3 php73Extensions.sqlsrv php73Extensions.sysvmsg php73Extensions.sysvsem php73Extensions.sysvshm php73Extensions.tidy php73Extensions.tokenizer php73Extensions.wddx php73Extensions.xdebug php73Extensions.xml php73Extensions.xmlreader php73Extensions.xmlrpc php73Extensions.xmlwriter php73Extensions.xsl php73Extensions.yaml php73Extensions.zend_test php73Extensions.zip php73Extensions.zlib php73Packages.box php73Packages.composer php73Packages.php-cs-fixer php73Packages.php-parallel-lint php73Packages.phpcbf php73Packages.phpcs php73Packages.phpmd php73Packages.phpstan php73Packages.psalm php74Extensions.apcu php74Extensions.apcu_bc php74Extensions.ast php74Extensions.bcmath php74Extensions.bz2 php74Extensions.calendar php74Extensions.couchbase php74Extensions.ctype php74Extensions.curl php74Extensions.dba php74Extensions.dom php74Extensions.enchant php74Extensions.event php74Extensions.exif php74Extensions.ffi php74Extensions.fileinfo php74Extensions.filter php74Extensions.ftp php74Extensions.gd php74Extensions.gettext php74Extensions.gmp php74Extensions.iconv php74Extensions.igbinary php74Extensions.imagick php74Extensions.imap php74Extensions.intl php74Extensions.json php74Extensions.ldap php74Extensions.mailparse php74Extensions.maxminddb php74Extensions.mbstring php74Extensions.memcached php74Extensions.mongodb php74Extensions.mysqli php74Extensions.mysqlnd php74Extensions.oci8 php74Extensions.opcache php74Extensions.openssl php74Extensions.pcntl php74Extensions.pcov php74Extensions.pdo php74Extensions.pdo_dblib php74Extensions.pdo_mysql php74Extensions.pdo_oci php74Extensions.pdo_odbc php74Extensions.pdo_pgsql php74Extensions.pdo_sqlite php74Extensions.pdo_sqlsrv php74Extensions.pgsql php74Extensions.php_excel php74Extensions.pinba php74Extensions.posix php74Extensions.protobuf php74Extensions.pspell php74Extensions.rdkafka php74Extensions.readline php74Extensions.redis php74Extensions.session php74Extensions.shmop php74Extensions.simplexml php74Extensions.snmp php74Extensions.soap php74Extensions.sockets php74Extensions.sodium php74Extensions.sqlite3 php74Extensions.sqlsrv php74Extensions.sysvmsg php74Extensions.sysvsem php74Extensions.sysvshm php74Extensions.tidy php74Extensions.tokenizer php74Extensions.xdebug php74Extensions.xml php74Extensions.xmlreader php74Extensions.xmlrpc php74Extensions.xmlwriter php74Extensions.xsl php74Extensions.yaml php74Extensions.zend_test php74Extensions.zip php74Extensions.zlib php74Packages.box php74Packages.composer php74Packages.php-cs-fixer php74Packages.php-parallel-lint php74Packages.phpcbf php74Packages.phpcs php74Packages.phpmd php74Packages.phpstan php74Packages.psalm pulseeffects qcachegrind unit wp-cli yle-dl
