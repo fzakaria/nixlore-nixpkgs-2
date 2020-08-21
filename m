@@ -1,25 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] go, buildGoModule, buildGoPackage: default to go 1.15
-Date: Fri, 21 Aug 2020 14:52:19 +0000
-Message-ID: <95885.rc474748413@nixpkgs.nixlore.dev>
-In-Reply-To: <95885.rc474744640@nixpkgs.nixlore.dev>
-References: <95885@nixpkgs.nixlore.dev> <95885.rc474744640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osslsigncode: unstable-2019-07-25 -> unstable-2020-08-02
+Date: Fri, 21 Aug 2020 14:56:06 +0000
+Message-ID: <95814.c678334232@nixpkgs.nixlore.dev>
+In-Reply-To: <95814@nixpkgs.nixlore.dev>
+References: <95814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95885#discussion_r474748413
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95814#issuecomment-678334232
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/kpt/default.nix b/pkgs/applications/networking/cluster/kpt/default.nix
-> @@ -1,6 +1,6 @@
-> -{ buildGoModule, fetchFromGitHub, lib }:
-> +{ buildGo114Module, fetchFromGitHub, lib }:
->  
-> -buildGoModule rec {
-> +buildGo114Module rec {
-
-I prefer it for the following reasons:
-- A quick scan of all-packages can tell us what packages take what.
-- Override calls in people's overlays outside nixpkgs will work before/after having changed the version.
+@GrahamcOfBorg build osslsigncode
