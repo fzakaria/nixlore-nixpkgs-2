@@ -1,25 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "dhess" <dhess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helm: compile with gcc9
-Date: Fri, 21 Aug 2020 12:56:48 +0000
-Message-ID: <95862.rc474679177@nixpkgs.nixlore.dev>
-In-Reply-To: <95862.rc474678662@nixpkgs.nixlore.dev>
-References: <95862@nixpkgs.nixlore.dev> <95862.rc474678662@nixpkgs.nixlore.dev>
+Subject: Re: Support for Apple Silicon (aarch64-darwin)
+Date: Fri, 21 Aug 2020 12:57:01 +0000
+Message-ID: <95903.c678276275@nixpkgs.nixlore.dev>
+In-Reply-To: <95903@nixpkgs.nixlore.dev>
+References: <95903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95862#discussion_r474679177
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95903#issuecomment-678276275
+X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/helm/default.nix b/pkgs/applications/audio/helm/default.nix
-> @@ -20,8 +31,17 @@
->  
->    CXXFLAGS = "-DHAVE_LROUND";
->  
-> +  patches = [
-> +    # gcc9 compatibility https://github.com/mtytel/helm/pull/233
-> +    (fetchpatch {
-> +      url = "https://github.com/mtytel/helm/pull/233.patch";
+My company has a DTK, so I'm planning to test Nixpkgs on it as soon as Nixpkgs is ready :)
 
-I got this kind of review in a PR I opened once.
+There is already support for a `aarch64-darwin` platform, but it looks like that was added awhile ago for iOS support. Do we need a new platform tuple?
