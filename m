@@ -1,24 +1,50 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] buildRustPackage: support custom targets
-Date: Fri, 21 Aug 2020 18:52:49 +0000
-Message-ID: <95542.rc474870110@nixpkgs.nixlore.dev>
-In-Reply-To: <95542.rc474456224@nixpkgs.nixlore.dev>
-References: <95542@nixpkgs.nixlore.dev> <95542.rc474456224@nixpkgs.nixlore.dev>
+Subject: Re: Tracking GNOME 3.38 update in September
+Date: Fri, 21 Aug 2020 18:53:55 +0000
+Message-ID: <95248.c678439949@nixpkgs.nixlore.dev>
+In-Reply-To: <95248@nixpkgs.nixlore.dev>
+References: <95248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95542#discussion_r474870110
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95248#issuecomment-678439949
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
-> @@ -181,9 +299,11 @@ stdenv.mkDerivation (args // {
->        "CXX_${rust.toRustTarget stdenv.buildPlatform}"="${cxxForBuild}" \
->        "CC_${rust.toRustTarget stdenv.hostPlatform}"="${ccForHost}" \
->        "CXX_${rust.toRustTarget stdenv.hostPlatform}"="${cxxForHost}" \
-> -      cargo build \
-> +      ${stdenv.lib.optionalString
-> +          (targetIsJSON && !dontAddSysroot) "RUSTFLAGS=\"--sysroot ${sysroot} $RUSTFLAGS\" "
+Not sure how useful it is but here are some notes on some obvious breakages / issues I spotted so far (without actually checking any release notes thoroughly):
 
-Ok. we should mark it as an internal flag.
+- packages needing libhandy-1 (non-exhaustive) (https://github.com/NixOS/nixpkgs/pull/92204)
+    - gnome-clocks
+    - gnome-maps
+    - gnome-screenshot
+    - epiphany
+
+- gdm
+    - switched to meson
+
+- gnome-initial-setup
+    - switched from yelp to gnome-tour
+
+- gedit
+    - needs a development version of `tepl`
+        - development version of `tepl` switched to meson
+
+- gnome-terminal
+    - needs a development version of `vte`
+
+- geary
+    - bundles its own copy of libhandy
+
+- gnome-usage
+  - meson.build:22:2: ERROR: Git program not found.
+
+- gnome-boxes
+  - new dependencies - libhandy and gtksourceview-4
+
+- gnome-todo
+  - patches need updating
+
+- epiphany
+  - needs libhandy-1 as per above
+  - also needs libportal and a dev version of webkitgtk :-/
