@@ -1,17 +1,27 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "jappeace" <jappeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-shell: 3.36.4 -> 3.36.5
-Date: Fri, 21 Aug 2020 06:04:59 +0000
-Message-ID: <95694.c678058426@nixpkgs.nixlore.dev>
-In-Reply-To: <95694@nixpkgs.nixlore.dev>
-References: <95694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/postgresql: replace extraConfig option with settings option
+Date: Fri, 21 Aug 2020 06:10:34 +0000
+Message-ID: <95880.rc474428311@nixpkgs.nixlore.dev>
+In-Reply-To: <95880.patch.2a4426560813@nixpkgs.nixlore.dev>
+References: <95880@nixpkgs.nixlore.dev> <95880.patch.2a4426560813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95694#issuecomment-678058426
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95880#discussion_r474428311
+X-GitHub-Login: jappeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @dasj19 I'm noticing alot of your commit messages are missing the `gnome3` attribute. I believe for package updates it's important that the attribute is always buildable. I do understand it's a bit confusing since we haven't moved all of gnome to toplevel yet grin
+> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+> @@ -212,10 +211,20 @@ in
+> [...]
+> +        '';
+> +        example = literalExample ''
+> +          {
+> +            log_connections = true;
+> +            log_statement = "'all'";
+> +            logging_collector = true
+> +            log_disconnections = true
+> +            log_destination = lib.mkForce "'syslog'";
 
-Okay, I'll keep that in mind for the next time.
+`${lib.mkForce "'syslog'"}` ?
