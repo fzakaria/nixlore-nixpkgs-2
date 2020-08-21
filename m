@@ -1,44 +1,36 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "syberant" <syberant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Support for Apple Silicon (aarch64-darwin)
-Date: Fri, 21 Aug 2020 12:12:10 +0000
-Message-ID: <95903@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pipes: fix dependencies
+Date: Fri, 21 Aug 2020 12:17:48 +0000
+Message-ID: <95904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95903
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95904
+X-GitHub-Login: syberant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apple will be transitioning to ARM in the near future, starting with their Big Sur release.
+This change uses `makeWrapper` to set the PATH to include the runtime dependencies of pipes.sh: `coreutils` and `ncurses`.
 
-It would be great if we can get nixpkgs support for compiling ARM packages on Darwin
+It also removes some unnecessary code like including `bash` in `buildInputs`.
 
-The NixOS Foundation has [access](https://github.com/NixOS/nix/issues/3853#issuecomment-678249700) to a [Developer Transition Kit](https://developer.apple.com/programs/universal/)  for testing, thanks to the friendly folks at Apple.
+###### Motivation for this change
+Fixes: https://github.com/NixOS/nixpkgs/issues/95902
 
-For now @edolstra and @rbvermaa have access to this DTK.  
+###### Things done
 
-Note that we can get additional DTKs approved for anyone interested working on this ticket. We have a contact at Developer Relations who can help us with this. Please contact me if you would like to order a DTK  to work on Nixpkgs support. (Cost is 500 US Dollars)
-
-
-We also could get access to cloud machines through MacStadium. This might be interesting at a later stage for Hydra?
-
- The original email that I got  from Apple DevRel
-> 
-> 
-> Firstly, the most expedient way of obtaining a DTK would be for companies who have Nix maintainers and are registered as Apple developers can learn about the Universal Quick Start Program and apply for a DTK here:
-> 
-> https://developer.apple.com/programs/universal/
-> 
-> If this is the way your maintainers want to go, I would be happy to approve the applications to purchase the program. Someone noted on the thread they had applied and not been approved. I have approved then. Please let me know if there are any others. 
-> 
-> Secondly, we have a relationship with MacStadium where qualified open source projects can simply get access to a DTK in the cloud. The maintainers of Nix should email opensource@macstadium.com.  
-> 
-> The process for qualified OSS developers will be:
-> 
-> Developer signs up for a general MacStadium account so the MSA can be accepted.
-> MacStadium will manually add the DTK asset to their account at no cost. 
-> Developer will have access to screen sharing on a DTK and can log in right away
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md) **(I think)**.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/95903
+GitHub: https://github.com/NixOS/nixpkgs/pull/95904
+base-commit: 0447711c07e5a55400aaacc03b39e7a1eeaf8dd7
