@@ -1,15 +1,23 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] go, buildGoModule, buildGoPackage: default to go 1.15
-Date: Fri, 21 Aug 2020 14:46:49 +0000
-Message-ID: <95885.r472551904@nixpkgs.nixlore.dev>
-In-Reply-To: <95885@nixpkgs.nixlore.dev>
-References: <95885@nixpkgs.nixlore.dev>
+Date: Fri, 21 Aug 2020 14:48:38 +0000
+Message-ID: <95885.rc474746263@nixpkgs.nixlore.dev>
+In-Reply-To: <95885.rc474744640@nixpkgs.nixlore.dev>
+References: <95885@nixpkgs.nixlore.dev> <95885.rc474744640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95885#pullrequestreview-472551904
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95885#discussion_r474746263
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/networking/cluster/kpt/default.nix b/pkgs/applications/networking/cluster/kpt/default.nix
+> @@ -1,6 +1,6 @@
+> -{ buildGoModule, fetchFromGitHub, lib }:
+> +{ buildGo114Module, fetchFromGitHub, lib }:
+>  
+> -buildGoModule rec {
+> +buildGo114Module rec {
+
+TBH I don't like doing that as it isn't apparent if you just looking at the package.
