@@ -1,38 +1,39 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] linuxPackages.wireguard: 1.0.20200623 -> 1.0.20200712
-Date: Fri, 21 Aug 2020 18:04:39 +0000
-Message-ID: <95916.patch.890f7af262ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] linux: 4.19.132 -> 4.19.133
+Date: Fri, 21 Aug 2020 18:04:40 +0000
+Message-ID: <95916.patch.82401968ba4e@nixpkgs.nixlore.dev>
 In-Reply-To: <95916@nixpkgs.nixlore.dev>
 References: <95916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95916/commits/890f7af262ba8f3dba91a6b448980b664ec51efe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95916/commits/82401968ba4e0bce214a443bb0937694780779aa
 X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.zx2c4.com/pipermail/wireguard/2020-July/005639.html
-(cherry picked from commit 2c275f85130529ba6316df868dc722edd47bb193)
 ---
- pkgs/os-specific/linux/wireguard/default.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-4.19.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/wireguard/default.nix b/pkgs/os-specific/linux/wireguard/default.nix
-index 22db152f59ca..b20da16f7c85 100644
---- a/pkgs/os-specific/linux/wireguard/default.nix
-+++ b/pkgs/os-specific/linux/wireguard/default.nix
-@@ -7,11 +7,11 @@ assert stdenv.lib.versionOlder kernel.version "5.6";
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.19.nix b/pkgs/os-specific/linux/kernel/linux-4.19.nix
+index 1ba3f96e0c5d..f7bdc93cd6de 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.19.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.19.nix
+@@ -3,7 +3,7 @@
+ with stdenv.lib;
  
- stdenv.mkDerivation rec {
-   pname = "wireguard";
--  version = "1.0.20200623";
-+  version = "1.0.20200712";
+ buildLinux (args // rec {
+-  version = "4.19.132";
++  version = "4.19.133";
  
-   src = fetchzip {
-     url = "https://git.zx2c4.com/wireguard-linux-compat/snapshot/wireguard-linux-compat-${version}.tar.xz";
--    sha256 = "1siybpd14la9c5diigniwis1q9f5fhq2ris9bvgzhh8g8vr3xmqh";
-+    sha256 = "04f8hh6rz6ibavvga5z2mjpccnkacj1h24y3vj2kpya132qpavfr";
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "0i3xka0n26iqslvc8xzxlcig3gjwfprzgdwd1q3wrr1cjsafxmyp";
++    sha256 = "1i6vfzg8xds4lvvzkxaak74727iq35hx4vxr14w65bq9gpzfacxr";
    };
- 
-   hardeningDisable = [ "pic" ];
+ } // (args.argsOverride or {}))
