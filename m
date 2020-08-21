@@ -1,29 +1,36 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] nixos/network-interfaces: fix too restrictive assertion on DHCP for bridges
-Date: Fri, 21 Aug 2020 18:04:08 +0000
-Message-ID: <95916@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] gnome3.gnome-getting-started-docs: 3.34.1 -> 3.34.2
+Date: Fri, 21 Aug 2020 18:04:09 +0000
+Message-ID: <95916.patch.22462acdd943@nixpkgs.nixlore.dev>
+In-Reply-To: <95916@nixpkgs.nixlore.dev>
+References: <95916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95916/commits/22462acdd943e2fe2610e090cdd0d0ec014327c5
 X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95916
-base-commit: c8384cc8a59946046a67aeda2f3a56bea59b9d6c
+ .../gnome-3/apps/gnome-getting-started-docs/default.nix       | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/gnome-3/apps/gnome-getting-started-docs/default.nix b/pkgs/desktops/gnome-3/apps/gnome-getting-started-docs/default.nix
+index f5261011d113..74938a1a0805 100644
+--- a/pkgs/desktops/gnome-3/apps/gnome-getting-started-docs/default.nix
++++ b/pkgs/desktops/gnome-3/apps/gnome-getting-started-docs/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnome-getting-started-docs";
+-  version = "3.34.1";
++  version = "3.34.2";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gnome-getting-started-docs/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "00in6yc02pdalyx8g0fncmch0l7nr819587ngjm83ara9qa8z6fa";
++    sha256 = "0m38ias77y9ks2y2ssn2fvgr9i8zfkrc5nv3lv617444x5iycz3w";
+   };
+ 
+   passthru = {
