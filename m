@@ -1,15 +1,18 @@
 From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] go, buildGoModule, buildGoPackage: default to go 1.15
-Date: Fri, 21 Aug 2020 09:05:48 +0000
-Message-ID: <95885.c678130723@nixpkgs.nixlore.dev>
-In-Reply-To: <95885@nixpkgs.nixlore.dev>
-References: <95885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin: 10.6.2 -> 10.6.3
+Date: Fri, 21 Aug 2020 09:07:30 +0000
+Message-ID: <95889.c678131415@nixpkgs.nixlore.dev>
+In-Reply-To: <95889@nixpkgs.nixlore.dev>
+References: <95889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95885#issuecomment-678130723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95889#issuecomment-678131415
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sounds good, let's get this merged before the branch-off.
+Result of `nixpkgs-review pr 95889` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+- jellyfin
