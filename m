@@ -1,25 +1,22 @@
-From: "aaronjanse" <aaronjanse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] buildRustPackage: support custom targets
-Date: Fri, 21 Aug 2020 18:55:22 +0000
-Message-ID: <95542.rc474871302@nixpkgs.nixlore.dev>
-In-Reply-To: <95542.rc474443549@nixpkgs.nixlore.dev>
-References: <95542@nixpkgs.nixlore.dev> <95542.rc474443549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rargs: init at 0.3.0
+Date: Fri, 21 Aug 2020 19:05:59 +0000
+Message-ID: <95509.r472748349@nixpkgs.nixlore.dev>
+In-Reply-To: <95509@nixpkgs.nixlore.dev>
+References: <95509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95542#discussion_r474871302
-X-GitHub-Login: aaronjanse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95509#pullrequestreview-472748349
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
-> @@ -66,14 +72,126 @@ let
->      else ''
->        cargoDepsCopy="$sourceRoot/${cargoVendorDir}"
->      '';
-> +  
-> +  targetIsJSON = stdenv.lib.hasSuffix ".json" target;
-> +
-> +  rustSrc = stdenv.mkDerivation {
+Approved.
 
-Ah, iirc, rustcSrc has `rm -rf tools`, which is a directory I need. Should I modify the derivation to keep that directory?
+LGTM
+
+Result of nixpkgs-review pr 95509 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+- rargs
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
