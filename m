@@ -1,17 +1,27 @@
-From: "dhess" <dhess@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support for Apple Silicon (aarch64-darwin)
-Date: Fri, 21 Aug 2020 12:57:01 +0000
-Message-ID: <95903.c678276275@nixpkgs.nixlore.dev>
-In-Reply-To: <95903@nixpkgs.nixlore.dev>
-References: <95903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eddy: init at 2020/04/16
+Date: Fri, 21 Aug 2020 12:57:41 +0000
+Message-ID: <95857.rc474679601@nixpkgs.nixlore.dev>
+In-Reply-To: <95857.patch.868686b79aa2@nixpkgs.nixlore.dev>
+References: <95857@nixpkgs.nixlore.dev> <95857.patch.868686b79aa2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95903#issuecomment-678276275
-X-GitHub-Login: dhess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95857#discussion_r474679601
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My company has a DTK, so I'm planning to test Nixpkgs on it as soon as Nixpkgs is ready :)
+> diff --git a/pkgs/applications/graphics/eddy/default.nix b/pkgs/applications/graphics/eddy/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    owner = "obdasystems";
+> +    repo = "${pname}";
+> +    rev = "4514b72ea21d910af8102b5a3c17ffff32b5fa6e";
+> +    sha256 = "sha256:18hwdg70y2id4s9i46ypvnihzldkn9awz6wxf0c59q5jxjqrs1ca";
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +    qt5.full
 
-There is already support for a `aarch64-darwin` platform, but it looks like that was added awhile ago for iOS support. Do we need a new platform tuple?
+Should be in `buildInputs`.
