@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdb: Give it a `pname`
-Date: Fri, 21 Aug 2020 18:12:24 +0000
-Message-ID: <95875.c678421920@nixpkgs.nixlore.dev>
-In-Reply-To: <95875@nixpkgs.nixlore.dev>
-References: <95875@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/network-interfaces: fix too restrictive assertion on DHCP for bridges
+Date: Fri, 21 Aug 2020 18:13:35 +0000
+Message-ID: <95917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95875#issuecomment-678421920
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95917
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks again!
+Deleted. This PR was based on wrong assumptions.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95917
+base-commit: de3780b937d2984f9b5e20d191f23be4f857b3aa
