@@ -1,37 +1,16 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tt-rss-theme-feedly: 2.3.1 -> 2.5.0
-Date: Fri, 21 Aug 2020 20:12:19 +0000
-Message-ID: <95929.patch.5ac88239e0d4@nixpkgs.nixlore.dev>
-In-Reply-To: <95929@nixpkgs.nixlore.dev>
-References: <95929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/grub: generate BLS entries
+Date: Fri, 21 Aug 2020 20:23:48 +0000
+Message-ID: <95901.c678477053@nixpkgs.nixlore.dev>
+In-Reply-To: <95901@nixpkgs.nixlore.dev>
+References: <95901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95929/commits/5ac88239e0d4390425574611438359c19e41d42e
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95901#issuecomment-678477053
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/tt-rss/theme-feedly/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/tt-rss/theme-feedly/default.nix b/pkgs/servers/tt-rss/theme-feedly/default.nix
-index 8ad511e5b5b8..1f47f5b2226b 100644
---- a/pkgs/servers/tt-rss/theme-feedly/default.nix
-+++ b/pkgs/servers/tt-rss/theme-feedly/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchFromGitHub }: stdenv.mkDerivation rec {
-   pname = "tt-rss-theme-feedly";
--  version = "2.3.1";
-+  version = "2.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "levito";
-     repo = "tt-rss-feedly-theme";
-     rev = "v${version}";
--    sha256 = "0rl5g664grx3m7yxa14rgnbvnlc3xnn44kzjji5layxww6jd8h2s";
-+    sha256 = "sha256-wZ6Q4cxvJKot1TWE8tOVZeaaeBSXghmkYkOK9GjAnEM=";
-   };
- 
-   dontBuild = true;
+After reading https://github.com/NixOS/nixpkgs/pull/48378, if nothing changed in the mean time, python should not be in the minimal closure unless using `systemd-boot` (due to the python generator).
+Also I think people are slowly trying to replace `perl` in the core tools / closure, but its not there yet.
