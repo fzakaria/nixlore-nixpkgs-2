@@ -1,39 +1,55 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] linux: 5.7.9 -> 5.7.10
-Date: Fri, 21 Aug 2020 18:05:20 +0000
-Message-ID: <95916.patch.ac842446ad9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] pantheon.appcenter: fix build
+Date: Fri, 21 Aug 2020 18:05:21 +0000
+Message-ID: <95916.patch.297f3387c6ef@nixpkgs.nixlore.dev>
 In-Reply-To: <95916@nixpkgs.nixlore.dev>
 References: <95916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95916/commits/ac842446ad9aea265ea6f0adba55f4fd95bb04f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95916/commits/297f3387c6efcbe1671d9b12b8ec9dab0cc147bc
 X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-5.7.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I believe I misunderstood some things greatly 😅️
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-5.7.nix b/pkgs/os-specific/linux/kernel/linux-5.7.nix
-index eb77023e6755..c32f4a2352f9 100644
---- a/pkgs/os-specific/linux/kernel/linux-5.7.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-5.7.nix
-@@ -3,7 +3,7 @@
- with stdenv.lib;
+(cherry picked from commit d74da4fe5273a3350719a07ae230e92dcc705de1)
+---
+ pkgs/desktops/pantheon/apps/appcenter/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/desktops/pantheon/apps/appcenter/default.nix b/pkgs/desktops/pantheon/apps/appcenter/default.nix
+index a6f43aa6de8a..f107dcd01641 100644
+--- a/pkgs/desktops/pantheon/apps/appcenter/default.nix
++++ b/pkgs/desktops/pantheon/apps/appcenter/default.nix
+@@ -23,6 +23,8 @@
+ , pkgconfig
+ , python3
+ , vala
++, polkit
++, libhandy
+ , wrapGAppsHook
+ }:
  
- buildLinux (args // rec {
--  version = "5.7.9";
-+  version = "5.7.10";
+@@ -58,17 +60,19 @@ stdenv.mkDerivation rec {
  
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
+   buildInputs = [
+     appstream
+-    elementary-icon-theme
+     elementary-gtk-theme
++    elementary-icon-theme
+     flatpak
+     glib
+     granite
+     gtk3
+     json-glib
+     libgee
++    libhandy
+     libsoup
+     libxml2
+     packagekit
++    polkit
+   ];
  
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
--    sha256 = "qH0wZqeEnNa6mgBDEanuBALSnRfxL2StfZQkRwcLQ/g=";
-+    sha256 = "0i1x347q1rs9r11f7qic62d5465dzngxs0n44ryknmxpcl6469a7";
-   };
- } // (args.argsOverride or {}))
+   mesonFlags = [
