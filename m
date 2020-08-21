@@ -1,29 +1,68 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kimg: init at 0.3.0
-Date: Fri, 21 Aug 2020 06:45:55 +0000
-Message-ID: <95890@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kimg: init at 0.3.0
+Date: Fri, 21 Aug 2020 06:45:56 +0000
+Message-ID: <95890.patch.a105fd3820f7@nixpkgs.nixlore.dev>
+In-Reply-To: <95890@nixpkgs.nixlore.dev>
+References: <95890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95890/commits/a105fd3820f78f801439ef3cd2b34bb6769c0952
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95890
-base-commit: 9f52537716bd9a8251cf14efc2ff296ca1cd276a
+ pkgs/development/tools/misc/kimg/default.nix | 26 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  5 ++++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/kimg/default.nix
+
+diff --git a/pkgs/development/tools/misc/kimg/default.nix b/pkgs/development/tools/misc/kimg/default.nix
+new file mode 100644
+index 000000000000..b6f490e1d9d4
+--- /dev/null
++++ b/pkgs/development/tools/misc/kimg/default.nix
+@@ -0,0 +1,26 @@
++{ stdenv, fetchFromGitHub, cmake, asciidoc, pkg-config, imagemagick }:
++
++stdenv.mkDerivation rec {
++  pname = "kimg";
++  version = "0.3.0";
++
++  src = fetchFromGitHub {
++    owner = "KnightOS";
++    repo = "kimg";
++    rev = version;
++    sha256 = "00gj420m0jvhgm8kkslw8r69nl7r73bxrh6gqs2mx16ymcpkanpk";
++  };
++
++  nativeBuildInputs = [ cmake asciidoc pkg-config ];
++
++  buildInputs = [ imagemagick ];
++
++  hardeningDisable = [ "format" ];
++
++  meta = with stdenv.lib; {
++    homepage    = "https://knightos.org/";
++    description = "Converts image formats supported by ImageMagick to the KnightOS image format";
++    license     = licenses.mit;
++    maintainers = with maintainers; [ siraben ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 59916f919c67..ccf4cec01328 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4828,6 +4828,11 @@ in
+ 
+   kippo = callPackage ../servers/kippo { };
+ 
++  kimg = callPackage ../development/tools/misc/kimg {
++    asciidoc = asciidoc-full;
++    imagemagick = imagemagick7Big;
++  };
++  
+   kristall = libsForQt5.callPackage ../applications/networking/browsers/kristall { };
+ 
+   kzipmix = pkgsi686Linux.callPackage ../tools/compression/kzipmix { };
