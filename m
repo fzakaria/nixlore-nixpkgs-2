@@ -1,15 +1,15 @@
-From: "mikefaille" <mikefaille@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tanka: add bash completion
-Date: Fri, 21 Aug 2020 16:15:04 +0000
-Message-ID: <95106.c678373346@nixpkgs.nixlore.dev>
-In-Reply-To: <95106@nixpkgs.nixlore.dev>
-References: <95106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] p4: init at 2020.1.1991450
+Date: Fri, 21 Aug 2020 16:37:11 +0000
+Message-ID: <95103.merged.1598027831@nixpkgs.nixlore.dev>
+In-Reply-To: <95103@nixpkgs.nixlore.dev>
+References: <95103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95106#issuecomment-678373346
-X-GitHub-Login: mikefaille
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95103
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried the UI to commit the suggestion but it creates a new commit. Could we squash it via the UI or should I do it ?
+Merged into master as 348051b40ab31863f40ea7cac06005b4af228163.
