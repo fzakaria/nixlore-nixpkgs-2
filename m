@@ -1,25 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ingenieroariel" <ingenieroariel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pandoc-plantuml-filter: init at 0.1.2
-Date: Fri, 21 Aug 2020 13:24:13 +0000
-Message-ID: <95143.r472483983@nixpkgs.nixlore.dev>
-In-Reply-To: <95143@nixpkgs.nixlore.dev>
-References: <95143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hasura: 1.2.1 -> 1.3.1-beta.1
+Date: Fri, 21 Aug 2020 14:04:19 +0000
+Message-ID: <95369.c678307645@nixpkgs.nixlore.dev>
+In-Reply-To: <95369@nixpkgs.nixlore.dev>
+References: <95369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95143#pullrequestreview-472483983
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95369#issuecomment-678307645
+X-GitHub-Login: ingenieroariel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I don't think I saw this mentioned above, but I'd also recommend you urge the author of `hasura` to release to Hackage. It is often easier for distros (and Nixpkgs in specific) to package Haskell packages when they come from Hackage.
 
-diff LGTM
-
-```
-https://github.com/NixOS/nixpkgs/pull/95143
-1 package built:
-pandoc-plantuml-filter
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I will create a ticket upstream referencing this comment / PR
