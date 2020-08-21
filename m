@@ -1,30 +1,35 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Not_access_local_directory_(such_as_'/home/user/...')_in_th?= =?utf-8?q?e_runHook_such_as_=E2=80=9CpatchPhase=E2=80=9D=EF=BC=8C?= =?utf-8?q?=E2=80=9CinstallPhase=E2=80=9D_..._=3F?=
-Date: Fri, 21 Aug 2020 12:41:44 +0000
-Message-ID: <95656.c678270005@nixpkgs.nixlore.dev>
-In-Reply-To: <95656@nixpkgs.nixlore.dev>
-References: <95656@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clpeak: init at 1.1.0
+Date: Fri, 21 Aug 2020 12:50:32 +0000
+Message-ID: <95905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95656#issuecomment-678270005
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95905
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  I want to know the underlying mechanism of
-> “nixos-rebuild is unaware of a particular users home”.
+###### Motivation for this change
 
-Any time you "realize" (build) a derivation, it's done in an isolated build environment. `/home` doesn't exist in this context, so you can't target a script.
+A tool which profiles OpenCL devices to find their peak capacities.
 
-You can however add your script to the store (e.g. `myScript = /home/user/script.sh`) then wrap it later:
-```
-let
-  myScript = /home/user/script.sh;
-in
-stdenv.mkDerivation {
-  ...
-  makeWrapper ${myScript} $out/bin/script.sh \
-    --prefix ....
-```
-since "myScript" is a file_path, nix will add it to the store, and then can reference the store path when calling makeWrapper
+Thanks to @acowley for pointing me to this very useful tool!
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95905
+base-commit: fcd447bfed52b95d8e63314c0e8ab3c01649dfdc
