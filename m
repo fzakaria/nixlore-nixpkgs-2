@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] kdeApplications: 20.04.3 -> 20.08.0
-Date: Fri, 21 Aug 2020 07:39:47 +0000
-Message-ID: <95893.c678094587@nixpkgs.nixlore.dev>
-In-Reply-To: <95893@nixpkgs.nixlore.dev>
-References: <95893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.Apprainbarf: init at 1.4
+Date: Fri, 21 Aug 2020 07:44:48 +0000
+Message-ID: <95872.c678096561@nixpkgs.nixlore.dev>
+In-Reply-To: <95872@nixpkgs.nixlore.dev>
+References: <95872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95893#issuecomment-678094587
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95872#issuecomment-678096561
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cc @ttuegel
+Thank you for the kind review! :pray: I added the suggested changes, please take a look again. :)
