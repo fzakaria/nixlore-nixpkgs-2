@@ -1,29 +1,27 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/logrotate: switch `paths` option type from listOf to attrsOf
-Date: Fri, 21 Aug 2020 16:41:28 +0000
-Message-ID: <95809.rc474808699@nixpkgs.nixlore.dev>
-In-Reply-To: <95809.rc474363625@nixpkgs.nixlore.dev>
-References: <95809@nixpkgs.nixlore.dev> <95809.rc474363625@nixpkgs.nixlore.dev>
+Date: Fri, 21 Aug 2020 16:42:22 +0000
+Message-ID: <95809.rc474809120@nixpkgs.nixlore.dev>
+In-Reply-To: <95809.rc474362104@nixpkgs.nixlore.dev>
+References: <95809@nixpkgs.nixlore.dev> <95809.rc474362104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95809#discussion_r474808699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95809#discussion_r474809120
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/logging/logrotate.nix b/nixos/modules/services/logging/logrotate.nix
-> @@ -65,41 +106,63 @@ in
+> @@ -5,54 +5,95 @@ with lib;
 > [...]
-> -          "/var/log/myapp/*.log" = {
-> -            user = "myuser";
-> -            group = "mygroup";
-> -            rotate = "weekly";
-> -            keep = 5;
-> -          };
-> -        };
-> +        type = with types; attrsOf (submodule pathOpts);
+> -        description = "How many rotations to keep";
+> -      };
+> -      extraConfig = mkOption {
+> -        type = types.lines;
+> -        default = "";
+> -        description = "Extra logrotate config options for this path";
+> +  pathOpts =
+> +    { config, name, ... }:
 
-I see, extraConfig seems fine then yeah :)
-
-I haven't thought about breaking changes being allowed while they haven't landed in stable, but I guess that makes sense.
+Nah not needed since the `config` variable is not referenced (assigning `config` is different)
