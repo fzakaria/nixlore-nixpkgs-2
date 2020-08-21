@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mstflint: 4.14.0-1 -> 4.14.0-3
-Date: Fri, 21 Aug 2020 08:19:28 +0000
-Message-ID: <92703.merged.1597997968@nixpkgs.nixlore.dev>
-In-Reply-To: <92703@nixpkgs.nixlore.dev>
-References: <92703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.aiohttp-socks: 0.3.9 -> 0.4.0
+Date: Fri, 21 Aug 2020 18:27:54 +0000
+Message-ID: <92827.c678428452@nixpkgs.nixlore.dev>
+In-Reply-To: <92827@nixpkgs.nixlore.dev>
+References: <92827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92703
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92827#issuecomment-678428452
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ad1fc6115b41fda9a65325508449c8d36a9a3c2.
+most lkely in staging
