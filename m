@@ -1,21 +1,25 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pylode: init at 2.8.6
-Date: Fri, 21 Aug 2020 13:37:24 +0000
-Message-ID: <95863.r472486226@nixpkgs.nixlore.dev>
-In-Reply-To: <95863@nixpkgs.nixlore.dev>
-References: <95863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helm: compile with gcc9
+Date: Fri, 21 Aug 2020 13:40:45 +0000
+Message-ID: <95862.rc474704575@nixpkgs.nixlore.dev>
+In-Reply-To: <95862.rc474678662@nixpkgs.nixlore.dev>
+References: <95862@nixpkgs.nixlore.dev> <95862.rc474678662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95863#pullrequestreview-472486226
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95862#discussion_r474704575
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/audio/helm/default.nix b/pkgs/applications/audio/helm/default.nix
+> @@ -20,8 +31,17 @@
+>  
+>    CXXFLAGS = "-DHAVE_LROUND";
+>  
+> +  patches = [
+> +    # gcc9 compatibility https://github.com/mtytel/helm/pull/233
+> +    (fetchpatch {
+> +      url = "https://github.com/mtytel/helm/pull/233.patch";
 
-It looks like this is supposed to be used as a standalone package. I recommend following the example of https://github.com/NixOS/nixpkgs/blob/master/pkgs/misc/autotiling/default.nix.
-
-In ``all-packages.nix``, it's called as: ``autotiling = python3Packages.callPackage PATH_TO_NIX_FILE { };``
-
-I'll review this more thoroughly once it more closely matches existing best practices.
+I guess it's more stable to refer to the commit rather than the PR (which can be amended) - will update.
