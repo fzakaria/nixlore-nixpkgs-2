@@ -1,17 +1,22 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-slim: 1.30.0 -> 1.31.0
-Date: Fri, 21 Aug 2020 15:54:32 +0000
-Message-ID: <95884.r472606087@nixpkgs.nixlore.dev>
-In-Reply-To: <95884@nixpkgs.nixlore.dev>
-References: <95884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kimg: init at 0.3.0
+Date: Fri, 21 Aug 2020 15:56:24 +0000
+Message-ID: <95890.rc474785945@nixpkgs.nixlore.dev>
+In-Reply-To: <95890.rc474777442@nixpkgs.nixlore.dev>
+References: <95890@nixpkgs.nixlore.dev> <95890.rc474777442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95884#pullrequestreview-472606087
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95890#discussion_r474785945
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -4828,6 +4828,8 @@ in
+>  
+>    kippo = callPackage ../servers/kippo { };
+>  
+> +  kimg = callPackage ../development/tools/misc/kimg { };
 
-Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
+That would make sense. Should I make a new folder, `development/tools/knightos` as well?
