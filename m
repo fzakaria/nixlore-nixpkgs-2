@@ -1,23 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.Apprainbarf: init at 1.4
-Date: Fri, 21 Aug 2020 00:20:42 +0000
-Message-ID: <95872.r472066868@nixpkgs.nixlore.dev>
-In-Reply-To: <95872@nixpkgs.nixlore.dev>
-References: <95872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timescaledb-tune: 0.6.0 -> 0.9.0
+Date: Fri, 21 Aug 2020 00:37:49 +0000
+Message-ID: <95852.merged.1597970269@nixpkgs.nixlore.dev>
+In-Reply-To: <95852@nixpkgs.nixlore.dev>
+References: <95852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95872#pullrequestreview-472066868
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95852
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-To make `rainbarf` run on darwin:
-```nix
-    nativeBuildInputs = stdenv.lib.optional stdenv.isDarwin shortenPerlShebang;
-    postInstall = stdenv.lib.optionalString stdenv.isDarwin ''
-      shortenPerlShebang $out/bin/rainbarf
-    '';
-```
+Merged into master as 4ac63391763bfedcc83bfbe945403c25d1a4d6cd.
