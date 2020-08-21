@@ -1,25 +1,44 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support for Apple Silicon (aarch64-darwin)
-Date: Fri, 21 Aug 2020 16:20:59 +0000
-Message-ID: <95903.c678375807@nixpkgs.nixlore.dev>
-In-Reply-To: <95903@nixpkgs.nixlore.dev>
-References: <95903@nixpkgs.nixlore.dev>
+Subject: Lack of MSBuild inside the Mono6 package
+Date: Fri, 21 Aug 2020 16:25:47 +0000
+Message-ID: <95911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95903#issuecomment-678375807
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95911
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah - we will probably have to assume aarch64-darwin means Mac instead of iOS now. With the LLVM triple we do have a way to disambiguate:
+From what I understand (which is not much), the Mono 6 package is supposed to include MSBuild 16.0. Nevertheless, this doesn't seem to be the case in `nixos-unstable`. Is there a reason? Is there something we can do about that?
 
-aarch64-apple-ios
+**Notify maintainers**
 
-vs.
+@jdanekrh
 
-aarch64-apple-darwin
 
-Which is even more confusing, since iOS is technically still using the Darwin kernel! But nevermind that, I suspect this distinction will get even more blurred with Mac Catalyst. I'd be interested if you can just execute an iOS binary from CLI on the DTK.
 
-Unfortunately, pure-darwin stdenv is left to wait for update of https://github.com/tpoechtrager/cctools-port. We can probably either use the native stdenv or `useiOSPrebuilt` stuff to get something working though.
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.59, NixOS, 20.09.git.da7092f2755M (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(root): `""`
+ - nixpkgs: `/home/cassou/Documents/projects/nix-system/nixpkgs`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/95911
