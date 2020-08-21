@@ -1,17 +1,27 @@
-From: "wchresta" <wchresta@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] idris2: Enable --install, bugfixes
-Date: Fri, 21 Aug 2020 01:44:02 +0000
-Message-ID: <95776.c677991476@nixpkgs.nixlore.dev>
-In-Reply-To: <95776@nixpkgs.nixlore.dev>
-References: <95776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/logrotate: switch `paths` option type from listOf to attrsOf
+Date: Fri, 21 Aug 2020 01:45:31 +0000
+Message-ID: <95809.rc474362104@nixpkgs.nixlore.dev>
+In-Reply-To: <95809.patch.00f08005af7d@nixpkgs.nixlore.dev>
+References: <95809@nixpkgs.nixlore.dev> <95809.patch.00f08005af7d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95776#issuecomment-677991476
-X-GitHub-Login: wchresta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95809#discussion_r474362104
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we're ready to merge here.
+> diff --git a/nixos/modules/services/logging/logrotate.nix b/nixos/modules/services/logging/logrotate.nix
+> @@ -5,54 +5,95 @@ with lib;
+> [...]
+> -        description = "How many rotations to keep";
+> -      };
+> -      extraConfig = mkOption {
+> -        type = types.lines;
+> -        default = "";
+> -        description = "Extra logrotate config options for this path";
+> +  pathOpts =
+> +    { config, name, ... }:
 
-pinging @veprbl and @Lassulus (as they've merged previous idris2 PRs)
+Can remove this line, not needed
