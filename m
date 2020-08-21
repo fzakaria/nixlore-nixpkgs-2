@@ -1,15 +1,38 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php: use system-sendmail
-Date: Fri, 21 Aug 2020 19:51:20 +0000
-Message-ID: <95898.merged.1598039480@nixpkgs.nixlore.dev>
-In-Reply-To: <95898@nixpkgs.nixlore.dev>
-References: <95898@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xdragon: Init at 1.1.1
+Date: Fri, 21 Aug 2020 19:53:55 +0000
+Message-ID: <95925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95898
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95925
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18f6323fabf3c354cbb669745b3e56cd08ae1a82.
+The package is renamed from `dragon` to prevent name conflicts with the
+existing package as recommended in [1].
+
+1: https://github.com/mwh/dragon/issues/17
+
+###### Motivation for this change
+
+I use this.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95925
+base-commit: 7db58b93d0d1d3ae0afba9b5aec67d9bd722b2f2
