@@ -1,24 +1,34 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake-format: 0.6.11 -> 0.6.13
-Date: Fri, 21 Aug 2020 00:47:42 +0000
-Message-ID: <95844.rc474347472@nixpkgs.nixlore.dev>
-In-Reply-To: <95844.patch.899f0d924c3b@nixpkgs.nixlore.dev>
-References: <95844@nixpkgs.nixlore.dev> <95844.patch.899f0d924c3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/postgresql: replace extraConfig option with settings option
+Date: Fri, 21 Aug 2020 00:57:37 +0000
+Message-ID: <95880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95844#discussion_r474347472
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95880
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/cmake-format/default.nix b/pkgs/development/tools/cmake-format/default.nix
-> @@ -10,12 +10,15 @@
->  
->  buildPythonApplication rec {
->    pname = "cmake-format";
-> -  version = "0.6.11";
-> +  version = "0.6.13";
-> +  # The source distribution does not build because of missing files.
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/pull/94231
 
-I think we should package `cmakelang` and add an alias to `cmake-format`
+ping @jappeace
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95880
+base-commit: a68011ec05275d696d571631cd98e6fe09fd2ff5
