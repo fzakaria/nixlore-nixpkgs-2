@@ -1,10 +1,12 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xdragon: Init at 1.1.1
-Date: Fri, 21 Aug 2020 19:53:55 +0000
-Message-ID: <95925@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xdragon: Init at 1.1.1
+Date: Fri, 21 Aug 2020 19:53:56 +0000
+Message-ID: <95925.patch.8f729e53bc09@nixpkgs.nixlore.dev>
+In-Reply-To: <95925@nixpkgs.nixlore.dev>
+References: <95925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95925/commits/8f729e53bc0961c784c89d53707d8c1b87377ae1
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,25 +16,56 @@ The package is renamed from `dragon` to prevent name conflicts with the
 existing package as recommended in [1].
 
 1: https://github.com/mwh/dragon/issues/17
-
-###### Motivation for this change
-
-I use this.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95925
-base-commit: 7db58b93d0d1d3ae0afba9b5aec67d9bd722b2f2
+ pkgs/applications/misc/xdragon/default.nix | 28 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/applications/misc/xdragon/default.nix
+
+diff --git a/pkgs/applications/misc/xdragon/default.nix b/pkgs/applications/misc/xdragon/default.nix
+new file mode 100644
+index 000000000000..74f1f755ec8a
+--- /dev/null
++++ b/pkgs/applications/misc/xdragon/default.nix
+@@ -0,0 +1,28 @@
++{ stdenv, fetchFromGitHub, pkg-config, gtk3 }:
++
++stdenv.mkDerivation rec {
++  pname = "xdragon";
++  version = "1.1.1";
++
++  src = fetchFromGitHub {
++    owner = "mwh";
++    repo = "dragon";
++    rev = "v${version}";
++    sha256 = "0fgzz39007fdjwq72scp0qygp2v3zc5f1xkm0sxaa8zxm25g1bra";
++  };
++
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ gtk3 ];
++
++  installFlags = [ "PREFIX=${placeholder "out"}/bin" ];
++  postInstall = ''
++    ln -s $out/bin/dragon $out/bin/xdragon
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Simple drag-and-drop source/sink for X (called dragon in upstream)";
++    homepage = "https://github.com/mwh/dragon";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ das_j ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d9eb70096fbe..ed8054dbe9fd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26872,6 +26872,8 @@ in
+ 
+   sift = callPackage ../tools/text/sift { };
+ 
++  xdragon = lowPrio (callPackage ../applications/misc/xdragon { });
++
+   xlockmore = callPackage ../misc/screensavers/xlockmore { };
+ 
+   xtrlock-pam = callPackage ../misc/screensavers/xtrlock-pam { };
