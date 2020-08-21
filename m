@@ -1,33 +1,34 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "baracoder" <baracoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helm: compile with gcc9
-Date: Fri, 21 Aug 2020 12:52:27 +0000
-Message-ID: <95862.rc474676974@nixpkgs.nixlore.dev>
-In-Reply-To: <95862.patch.1e66bf407b88@nixpkgs.nixlore.dev>
-References: <95862@nixpkgs.nixlore.dev> <95862.patch.1e66bf407b88@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lutris: 0.5.6 -> 0.5.7.1
+Date: Fri, 21 Aug 2020 12:55:28 +0000
+Message-ID: <95906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95862#discussion_r474676974
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95906
+X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/helm/default.nix b/pkgs/applications/audio/helm/default.nix
-> @@ -20,8 +31,17 @@
-> [...]
-> +      sha256 = "1i2289srcfz17c3zzab6f51aznzdj62kk53l4afr32bkjh9s4ixk";
-> +    })
-> +  ];
-> +
->    patchPhase = ''
->      sed -i 's|usr/||g' Makefile
-> +    patchPhase
->    '';
+###### Motivation for this change
 
-That doesn't make any sense and I'm surprised it didn't cause infinite recursion. How about:
+Runner configuration dialogue was crashing with new wine versions, which seems fixed in 0.5.7.1
+`libgnome-keyring` dependency is replaced with python `keyring` package (last change cc @jonringer )
 
-```suggestion
-  prePatch = ''
-    sed -i 's|usr/||g' Makefile
-  '';
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95906
+base-commit: fcd447bfed52b95d8e63314c0e8ab3c01649dfdc
