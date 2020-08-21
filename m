@@ -1,51 +1,33 @@
-From: "ralsei" <ralsei@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: keyctl_read_alloc: permission denied
-Date: Fri, 21 Aug 2020 20:11:56 +0000
-Message-ID: <95928@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tt-rss-theme-feedly: 2.3.1 -> 2.5.0
+Date: Fri, 21 Aug 2020 20:12:18 +0000
+Message-ID: <95929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95928
-X-GitHub-Login: ralsei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95929
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-`keyctl` from the `keyutils` package is unable to read from the user session, even as root.
+###### Motivation for this change
 
-**To Reproduce**
-```
-~
-λ keyctl add user test payload @u
-736202180
-~
-λ keyctl show @u
-Keyring
- 466901436 --alswrv   1000 65534  keyring: _uid.1000
- 736202180 --alswrv   1000   100   \_ user: test
-~
-λ keyctl read 736202180
-keyctl_read_alloc: Permission denied
-~
-λ sudo keyctl read 736202180
-keyctl_read_alloc: Permission denied
-```
-This is very similar to an [old systemd bug](https://github.com/systemd/systemd/issues/5522). Replacing `@u` with `@s` here functions fine.
+Supports more recent ttrss versions.
 
-**Expected behavior**
-`keyctl read <id>` should... read the data at the given ID.
+###### Things done
 
-**Metadata**
-```yaml
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.58, NixOS, 20.03.2806.cb1996818ed (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.6`
- - channels(root): `"home-manager-20.03, nixos-20.03.2806.cb1996818ed, nixos-hardware, nixos-unstable-20.09pre239139.a19e16756b6"`
- - channels(hazel): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/95928
+GitHub: https://github.com/NixOS/nixpkgs/pull/95929
+base-commit: cf7a15a482174f80cdb69a6e365344be5889d94d
