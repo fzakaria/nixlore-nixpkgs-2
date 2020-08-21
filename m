@@ -1,25 +1,27 @@
 From: "wchresta" <wchresta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] idris2: Enable --install, bugfixes
-Date: Fri, 21 Aug 2020 02:10:09 +0000
-Message-ID: <95776.rc474368415@nixpkgs.nixlore.dev>
-In-Reply-To: <95776.rc474364569@nixpkgs.nixlore.dev>
-References: <95776@nixpkgs.nixlore.dev> <95776.rc474364569@nixpkgs.nixlore.dev>
+Date: Fri, 21 Aug 2020 02:10:17 +0000
+Message-ID: <95776.rc474368464@nixpkgs.nixlore.dev>
+In-Reply-To: <95776.rc474364747@nixpkgs.nixlore.dev>
+References: <95776@nixpkgs.nixlore.dev> <95776.rc474364747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95776#discussion_r474368415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95776#discussion_r474368464
 X-GitHub-Login: wchresta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/compilers/idris2/default.nix b/pkgs/development/compilers/idris2/default.nix
-> @@ -4,8 +4,9 @@
->  
->  # Uses scheme to bootstrap the build of idris2
->  stdenv.mkDerivation rec {
-> -  name = "idris2";
-> +  pname = "idris2";
->    version = "0.2.1";
-> +  name = "${pname}-${version}";
+> @@ -30,9 +31,41 @@ stdenv.mkDerivation rec {
+> [...]
+> -  # idris2 needs to find scheme at runtime to compile
+> -  postInstall = ''
+> -    wrapProgram "$out/bin/idris2" --set CHEZ "${chez}/bin/scheme"
+> +  # TODO: Move this into its down derivation, such that this can be changed
+> +  #       without having to recompile idris2 every time.
+> +  postInstall = let
+> +    includedLibs = [ "base" "contrib" "network" "prelude" ];
+> +    packagePaths = builtins.map (l: "$out/${name}/" + l) includedLibs;
 
-I see; done - thanks :)
+Yup :)
