@@ -1,40 +1,41 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] tcpreplay: 4.3.2 -> 4.3.3 (security)
-Date: Fri, 21 Aug 2020 18:05:31 +0000
-Message-ID: <95916.patch.076c67fdea6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] riot-desktop: switch back to electron_8 for now
+Date: Fri, 21 Aug 2020 18:05:32 +0000
+Message-ID: <95916.patch.c7a15c19c7d7@nixpkgs.nixlore.dev>
 In-Reply-To: <95916@nixpkgs.nixlore.dev>
 References: <95916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95916/commits/076c67fdea6d0529a568c7d0e0a72e6bc161ecf5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95916/commits/c7a15c19c7d7499c1ecbf98284e9bd08e7506f2a
 X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 22ae4633c710533f676686a5a9e71c6b77e4e321)
-Fixes CVE-2020-12740 and maybe some others are important:
-https://github.com/appneta/tcpreplay/blob/4.3.3/docs/CHANGELOG
-/cc roundup #90981.
+It used to work with this version and `electron_9` isn't available on
+20.03.
 ---
- pkgs/tools/networking/tcpreplay/default.nix | 4 ++--
+ .../networking/instant-messengers/element/element-desktop.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/tcpreplay/default.nix b/pkgs/tools/networking/tcpreplay/default.nix
-index 032adbff74fb..211a99e4b123 100644
---- a/pkgs/tools/networking/tcpreplay/default.nix
-+++ b/pkgs/tools/networking/tcpreplay/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tcpreplay";
--  version = "4.3.2";
-+  version = "4.3.3";
- 
-   src = fetchurl {
-     url = "https://github.com/appneta/tcpreplay/releases/download/v${version}/tcpreplay-${version}.tar.gz";
--    sha256 = "0ld9v88g5xs2rykimksmhlkwbv2r97575c4aqmqdxbvc37crnisg";
-+    sha256 = "1plgjm3dr9rr5q71s7paqk2wgrvkihbk2yrf9g3zaks3m750497d";
+diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
+index db2acfca8c0c..1dfe2e32c71c 100644
+--- a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
++++ b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchFromGitHub
+ , makeWrapper, makeDesktopItem, mkYarnPackage
+-, electron_9, element-web
++, electron_8, element-web
+ }:
+ # Notes for maintainers:
+ # * versions of `element-web` and `element-desktop` should be kept in sync.
+@@ -15,7 +15,7 @@ let
+     rev = "v${version}";
+     sha256 = "0sl45mxgp0sngxnba8ilsghzgv6cv36ggah1k2204ggzby13blg6";
    };
+-  electron = electron_9;
++  electron = electron_8;
  
-   buildInputs = [ libpcap ];
+ in mkYarnPackage rec {
+   name = "element-desktop-${version}";
