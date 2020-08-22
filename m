@@ -1,35 +1,33 @@
-From: "georgyo" <georgyo@users.noreply.github.com>
+From: "George Shammas" <george@shamm.as>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Ipfs: pin go114
-Date: Sat, 22 Aug 2020 17:13:46 +0000
-Message-ID: <96009@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ipfs: pin to go 1.14
+Date: Sat, 22 Aug 2020 17:13:47 +0000
+Message-ID: <96009.patch.cea0d8953118@nixpkgs.nixlore.dev>
+In-Reply-To: <96009@nixpkgs.nixlore.dev>
+References: <96009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96009/commits/cea0d8953118c82d8b65328afeadbcd4bc8cb9b6
 X-GitHub-Login: georgyo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-go-Ipfs does not run when build with go1.15.
-
-#94632 disabled the check on all go modules, which prevented this from getting caught sooner.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96009
-base-commit: ecaebb0ec6cc732bffc949f5b541bbece91fa654
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 74bc0377eafa..cd11f8e3028d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4507,7 +4507,9 @@ in
+   iperf3 = callPackage ../tools/networking/iperf/3.nix { };
+   iperf = iperf3;
+ 
+-  ipfs = callPackage ../applications/networking/ipfs { };
++  ipfs = callPackage ../applications/networking/ipfs {
++    buildGoModule = buildGo114Module;
++  };
+   ipfs-migrator = callPackage ../applications/networking/ipfs-migrator { };
+   ipfs-cluster = callPackage ../applications/networking/ipfs-cluster { };
+ 
