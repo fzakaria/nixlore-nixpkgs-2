@@ -1,32 +1,32 @@
-From: "Gabriel Ebner" <gebner@gebner.org>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qalculate-gtk: fix parallel build
-Date: Sat, 22 Aug 2020 17:07:12 +0000
-Message-ID: <96007.patch.a3ce3f59319c@nixpkgs.nixlore.dev>
-In-Reply-To: <96007@nixpkgs.nixlore.dev>
-References: <96007@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] makeModulesClosure: fixup firmware extraction
+Date: Sat, 22 Aug 2020 17:07:32 +0000
+Message-ID: <96008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96007/commits/a3ce3f59319c35f13cb966547bd76b3fa85e0014
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96008
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/qalculate-gtk/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Motivation for this change
+When building on a non nixos platform, I would get error trying to lookup the firmware for unix module. `modinfo -F firmware unix` output looks wrong. This is an attempt  to work around that. Also I'm not sure we were loading module information from the to-be-loaded kernel, but rather the currently running one.
 
-diff --git a/pkgs/applications/science/math/qalculate-gtk/default.nix b/pkgs/applications/science/math/qalculate-gtk/default.nix
-index c3976d5601ae..d1ab05d4cde8 100644
---- a/pkgs/applications/science/math/qalculate-gtk/default.nix
-+++ b/pkgs/applications/science/math/qalculate-gtk/default.nix
-@@ -14,6 +14,9 @@ stdenv.mkDerivation rec {
-   patchPhase = ''
-     # https://github.com/Qalculate/qalculate-gtk/pull/178
-     substituteInPlace configure.ac --replace 'libxml-2.0' 'libxml-2.0 gio-unix-2.0'
-+
-+    # https://github.com/Qalculate/qalculate-gtk/pull/179
-+    echo searchprovider.o: gnome-search-provider2.c >>src/Makefile.am
-   '';
- 
-   hardeningDisable = [ "format" ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96008
+base-commit: 6eae50cca8014a2eb773d73bbe10552c60841217
