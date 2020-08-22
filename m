@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanji-stroke-order-font: 4.002 -> 4.003
-Date: Sat, 22 Aug 2020 14:58:54 +0000
-Message-ID: <94747.merged.1598108334@nixpkgs.nixlore.dev>
-In-Reply-To: <94747@nixpkgs.nixlore.dev>
-References: <94747@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 91: freerdp-2.1.2: 1 advisory [3.5]
+Date: Sat, 22 Aug 2020 15:17:16 +0000
+Message-ID: <94718.c678652969@nixpkgs.nixlore.dev>
+In-Reply-To: <94718@nixpkgs.nixlore.dev>
+References: <94718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94747
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94718#issuecomment-678652969
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3645476e861588cec3b8aaa71d06d4b7487abcd4.
+20.03: b83b54d0a8336746e4cd130bb7beb2ddd032ac87
