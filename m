@@ -1,39 +1,37 @@
-From: "Gabriel Ebner" <gebner@gebner.org>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ibus-engines.mozc: wrap mozc_tool
-Date: Sat, 22 Aug 2020 15:56:58 +0000
-Message-ID: <96000.patch.8309faafc389@nixpkgs.nixlore.dev>
-In-Reply-To: <96000@nixpkgs.nixlore.dev>
-References: <96000@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tensorflow-lite: init at 2.5.0
+Date: Sat, 22 Aug 2020 15:57:14 +0000
+Message-ID: <96001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96000/commits/8309faafc3899b98d01dc627cb87ecba1dfa7243
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96001
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix
-index bd34f2c49a5f..ee038f822e4d 100644
---- a/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix
-+++ b/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix
-@@ -21,7 +21,7 @@ in clangStdenv.mkDerivation rec {
-     maintainers  = with maintainers; [ gebner ericsagnes ];
-   };
- 
--  nativeBuildInputs = [ which ninja python gyp pkgconfig ];
-+  nativeBuildInputs = [ which ninja python gyp pkgconfig qt5.wrapQtAppsHook ];
-   buildInputs = [ protobuf ibus gtk2 zinnia qt5.qtbase libxcb ];
- 
-   src = fetchFromGitHub {
-@@ -70,6 +70,7 @@ in clangStdenv.mkDerivation rec {
- 
-     install -D -m 755 out_linux/Release/mozc_server $out/lib/mozc/mozc_server
-     install    -m 755 out_linux/Release/mozc_tool   $out/lib/mozc/mozc_tool
-+    wrapQtApp $out/lib/mozc/mozc_tool
- 
-     install -d        $out/share/doc/mozc
-     install -m 644    data/installer/*.html         $out/share/doc/mozc/
+This change introduces `tensorflow-lite`, including associated headers, libraries and binaries
+at the `v2.5.0` tag for tensorflow.
+
+I have a follow-up patch ready to go to introduce the Coral libraries and headers for
+development against Coral edge devices, initially supporting only the USB-C accelerator.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96001
+base-commit: 3f7c764f0eef19e3c850ce2e96a40ef1bbef62af
