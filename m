@@ -1,33 +1,46 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] enlightenment.terminology: 1.8.0 -> 1.8.1
-Date: Sat, 22 Aug 2020 10:40:32 +0000
-Message-ID: <95981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] enlightenment.terminology: 1.8.0 -> 1.8.1
+Date: Sat, 22 Aug 2020 10:40:33 +0000
+Message-ID: <95981.patch.14a51b5bb4ba@nixpkgs.nixlore.dev>
+In-Reply-To: <95981@nixpkgs.nixlore.dev>
+References: <95981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95981/commits/14a51b5bb4baa497829248da641b6a4ab8bade3f
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [1.8.1](https://www.enlightenment.org/news/2020-08-11-terminology-1.8.1)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95981
-base-commit: f8e229a09608ff29f0dd95d8715b418a38bff3fc
+ pkgs/desktops/enlightenment/terminology/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/desktops/enlightenment/terminology/default.nix b/pkgs/desktops/enlightenment/terminology/default.nix
+index 72aab7617541..e70b9cdc9b53 100644
+--- a/pkgs/desktops/enlightenment/terminology/default.nix
++++ b/pkgs/desktops/enlightenment/terminology/default.nix
+@@ -1,19 +1,18 @@
+-{ stdenv, fetchurl, meson, ninja, pkgconfig, efl, pcre, mesa, makeWrapper }:
++{ stdenv, fetchurl, meson, ninja, pkg-config, efl, pcre, mesa }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "terminology";
+-  version = "1.8.0";
++  version = "1.8.1";
+ 
+   src = fetchurl {
+     url = "http://download.enlightenment.org/rel/apps/${pname}/${pname}-${version}.tar.xz";
+-    sha256 = "0pvn8mdzxlx7181xdha32fbr0w8xl7hsnb3hfxr5099g841v1xf6";
++    sha256 = "1fxqjf7g30ix4qxi6366rrax27s3maxq43z2vakwnhz4mp49m9h4";
+   };
+ 
+   nativeBuildInputs = [
+     meson
+     ninja
+-    pkgconfig
+-    makeWrapper
++    pkg-config
+   ];
+ 
+   buildInputs = [
