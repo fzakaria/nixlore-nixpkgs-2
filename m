@@ -1,38 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/release-notes: mention GRUB password support
-Date: Sat, 22 Aug 2020 13:33:11 +0000
-Message-ID: <95988.patch.106723615096@nixpkgs.nixlore.dev>
-In-Reply-To: <95988@nixpkgs.nixlore.dev>
-References: <95988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] charliecloud: 0.12 -> 0.18
+Date: Sat, 22 Aug 2020 13:35:12 +0000
+Message-ID: <95888.rc475091979@nixpkgs.nixlore.dev>
+In-Reply-To: <95888.patch.1601ff7dd494@nixpkgs.nixlore.dev>
+References: <95888@nixpkgs.nixlore.dev> <95888.patch.1601ff7dd494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95988/commits/106723615096b7c85ae2b9ec4add851a7cbdef81
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95888#discussion_r475091979
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2009.xml | 9 +++++++++
- 1 file changed, 9 insertions(+)
+> diff --git a/pkgs/applications/virtualization/charliecloud/default.nix b/pkgs/applications/virtualization/charliecloud/default.nix
+> @@ -1,35 +1,31 @@
+> [...]
+>      rev = "v${version}";
+> -    sha256 = "177rcf1klcxsp6x9cw75cmz3y2izgd1hvi1rb9vc6iz9qx1nmk3v";
+> +    sha256 = "0x2kvp95ld0yii93z9i0k9sknfx7jkgy4rkw9l369fl7f73ghsiq";
+>    };
+>  
+> -  buildInputs = [ python ];
+> +  nativeBuildInputs = [ autoconf automake ];
+> +  buildInputs = [ python docker buildah ];
 
-diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
-index d5d17299d88a..b958aab07c56 100644
---- a/nixos/doc/manual/release-notes/rl-2009.xml
-+++ b/nixos/doc/manual/release-notes/rl-2009.xml
-@@ -195,6 +195,15 @@ GRANT ALL PRIVILEGES ON *.* TO 'mysql'@'localhost' WITH GRANT OPTION;
-       The NixOS module system now supports freeform modules as a mix between <literal>types.attrsOf</literal> and <literal>types.submodule</literal>. These allow you to explicitly declare a subset of options while still permitting definitions without an associated option. See <xref linkend='sec-freeform-modules'/> for how to use them.
-      </para>
-    </listitem>
-+   <listitem>
-+     <para>
-+       The GRUB module gained support for basic password protection, which
-+       allows to restrict non-default entries in the boot menu to one or more
-+       users. The users and passwords are defined via the option
-+       <option>boot.loader.grub.users</option>.
-+       Note: Password support is only avaiable in GRUB version 2.
-+     </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
- 
+Does this work with `python3`?
