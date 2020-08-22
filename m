@@ -1,16 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] undervolt: expose power limits as Nixopts
-Date: Sat, 22 Aug 2020 10:29:34 +0000
-Message-ID: <95011.c678623852@nixpkgs.nixlore.dev>
-In-Reply-To: <95011@nixpkgs.nixlore.dev>
-References: <95011@nixpkgs.nixlore.dev>
+Subject: Re: Git not found when trying to upgrade pubs
+Date: Sat, 22 Aug 2020 12:17:30 +0000
+Message-ID: <94663.c678633541@nixpkgs.nixlore.dev>
+In-Reply-To: <94663@nixpkgs.nixlore.dev>
+References: <94663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95011#issuecomment-678623852
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94663#issuecomment-678633541
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+Fixed by #95899.
