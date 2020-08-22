@@ -1,37 +1,45 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cryptol: remove
-Date: Sat, 22 Aug 2020 02:56:16 +0000
-Message-ID: <95948@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cryptol: remove
+Date: Sat, 22 Aug 2020 02:56:17 +0000
+Message-ID: <95948.patch.5eed8045c9a5@nixpkgs.nixlore.dev>
+In-Reply-To: <95948@nixpkgs.nixlore.dev>
+References: <95948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95948/commits/5eed8045c9a570216f18f92a059492a82e2f5189
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-noticed it was broken in another review, broken since Aug 2019
-
-cc @Mic92
-
-was marked broken  in c4cfd7506bebcc74f7aac9303bd832bf45f45ea7
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+was removed in c4cfd7506bebcc74f7aac9303bd832bf45f45ea7
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95948
-base-commit: 67bca7b04280b43356f3b1ad29f9e83602feb07f
+ pkgs/top-level/aliases.nix      | 1 +
+ pkgs/top-level/all-packages.nix | 2 --
+ 2 files changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index c884b40ef2a0..d639ed95554d 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -87,6 +87,7 @@ mapAliases ({
+   coprthr = throw "coprthr has been removed."; # added 2019-12-08
+   corebird = throw "deprecated 2019-10-02: See https://www.patreon.com/posts/corebirds-future-18921328. Please use Cawbird as replacement.";
+   coredumper = throw "coredumper has been removed: Abandoned by upstream."; # added 2019-11-16
++  cryptol = throw "cryptol was remove fro prolonged broken build"; # added 2020-08-21
+   cpp-gsl = microsoft_gsl; # added 2019-05-24
+   cupsBjnp = cups-bjnp; # added 2016-01-02
+   cups_filters = cups-filters; # added 2016-08
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 173118bad898..9cf4f63b2b83 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8429,8 +8429,6 @@ in
+     '';
+   };
+ 
+-  cryptol = haskell.lib.justStaticExecutables haskellPackages.cryptol;
+-
+   inherit (callPackages ../development/compilers/crystal {
+     inherit (llvmPackages_10) stdenv clang llvm;
+   })
