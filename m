@@ -1,32 +1,32 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "Arthur Gautier" <baloo@superbaloo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unbound: disable lto on static builds
-Date: Sat, 22 Aug 2020 17:39:26 +0000
-Message-ID: <96020@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unbound: disable lto on static builds
+Date: Sat, 22 Aug 2020 17:39:27 +0000
+Message-ID: <96020.patch.b28584771719@nixpkgs.nixlore.dev>
+In-Reply-To: <96020@nixpkgs.nixlore.dev>
+References: <96020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96020/commits/b285847717190f65d2aae3d760e998e6a47c73ae
 X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Arthur Gautier <baloo@superbaloo.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96020
-base-commit: 2fb9ee9caa4cd7359ba28ec147646d67189218ac
+ pkgs/tools/networking/unbound/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/tools/networking/unbound/default.nix b/pkgs/tools/networking/unbound/default.nix
+index 39a7b11f09f1..6f8dca574bb7 100644
+--- a/pkgs/tools/networking/unbound/default.nix
++++ b/pkgs/tools/networking/unbound/default.nix
+@@ -30,6 +30,8 @@ stdenv.mkDerivation rec {
+     "--with-rootkey-file=${dns-root-data}/root.key"
+     "--enable-pie"
+     "--enable-relro-now"
++  ] ++ stdenv.lib.optional stdenv.hostPlatform.isMusl [
++    "--disable-flto"
+   ];
+ 
+   installFlags = [ "configfile=\${out}/etc/unbound/unbound.conf" ];
