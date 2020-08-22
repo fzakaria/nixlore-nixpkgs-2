@@ -1,38 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bazel-kazel: 0.0.11 -> 0.0.12
-Date: Sat, 22 Aug 2020 02:51:20 +0000
-Message-ID: <95947.patch.7a4527f0c2a1@nixpkgs.nixlore.dev>
-In-Reply-To: <95947@nixpkgs.nixlore.dev>
-References: <95947@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cryptol: remove
+Date: Sat, 22 Aug 2020 02:56:16 +0000
+Message-ID: <95948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95947/commits/7a4527f0c2a18680c1ad2d8abe74adf2f9d21b1f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95948
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/bazel-kazel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/bazel-kazel/default.nix b/pkgs/development/tools/bazel-kazel/default.nix
-index 62c5e6c9ef98..4ae2a3e68f90 100644
---- a/pkgs/development/tools/bazel-kazel/default.nix
-+++ b/pkgs/development/tools/bazel-kazel/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "bazel-kazel";
--  version = "0.0.11";
-+  version = "0.0.12";
- 
-   src = fetchFromGitHub {
-     owner = "kubernetes";
-     repo = "repo-infra";
-     rev = "v${version}";
--    sha256 = "0fcm7gjsv70qxnwbgy2sgx7clyhlfnkvdxsjgcrkaf5xds8hpys7";
-+    sha256 = "1mnyp116q54xy7flml4cdcsbczhyyqnpyn2pnqrzy49aahbhpn5z";
-   };
- 
-   vendorSha256 = "1pzkjh4n9ai8yqi98bkdhicjdr2l8j3fckl5n90c2gdcwqyxvgkf";
+###### Motivation for this change
+noticed it was broken in another review, broken since Aug 2019
+
+cc @Mic92
+
+was marked broken  in c4cfd7506bebcc74f7aac9303bd832bf45f45ea7
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95948
+base-commit: 67bca7b04280b43356f3b1ad29f9e83602feb07f
