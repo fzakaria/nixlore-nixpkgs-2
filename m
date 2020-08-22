@@ -1,47 +1,39 @@
 From: "Phillip Cloud" <cloud@standard.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] fix: use fetchpatch
-Date: Sat, 22 Aug 2020 20:01:08 +0000
-Message-ID: <96028.patch.e22577261ac3@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] fix: depend on rpi tools to pickup libbcm_host.so
+Date: Sat, 22 Aug 2020 20:01:09 +0000
+Message-ID: <96028.patch.af3a16e79ec3@nixpkgs.nixlore.dev>
 In-Reply-To: <96028@nixpkgs.nixlore.dev>
 References: <96028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96028/commits/e22577261ac3b38990c2e663620a6f0ec3523cf4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96028/commits/af3a16e79ec3fc9e473fb982361050f76042a310
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/picamera/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/picamera/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/development/python-modules/picamera/default.nix b/pkgs/development/python-modules/picamera/default.nix
-index c7a23652acce..be5b62af61b7 100644
+index be5b62af61b7..65cc0bf4f241 100644
 --- a/pkgs/development/python-modules/picamera/default.nix
 +++ b/pkgs/development/python-modules/picamera/default.nix
-@@ -2,10 +2,15 @@
- , buildPythonPackage
+@@ -3,6 +3,7 @@
  , numpy
  , fetchPypi
-+, fetchpatch
+ , fetchpatch
++, raspberrypi-tools
  }:
  let
    pname = "picamera";
-   version = "1.13";
-+  removeCustomInstallCommandPatch = fetchpatch {
-+    url = "https://github.com/waveform80/picamera/commit/c145015837caf512cdef777894b8c203998c1359.patch";
-+    sha256 = "0m9s3nrrqkalpywl8zjbcji1nbgf97c4biigil4v2gmpg4gc94b5";
-+  };
- in
- buildPythonPackage rec {
-   inherit pname version;
-@@ -16,7 +21,7 @@ buildPythonPackage rec {
-   };
- 
+@@ -23,6 +24,8 @@ buildPythonPackage rec {
    patches = [
--    https://github.com/waveform80/picamera/commit/c145015837caf512cdef777894b8c203998c1359.patch
-+    removeCustomInstallCommandPatch
+     removeCustomInstallCommandPatch
    ];
++
++  buildInputs = [ raspberrypi-tools ];
    propagatedBuildInputs = [ numpy ];
  
+   meta = with lib; {
