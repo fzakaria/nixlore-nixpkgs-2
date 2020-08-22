@@ -1,15 +1,27 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kimg: init at 0.3.0
-Date: Sat, 22 Aug 2020 02:04:38 +0000
-Message-ID: <95890.c678579282@nixpkgs.nixlore.dev>
-In-Reply-To: <95890@nixpkgs.nixlore.dev>
-References: <95890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] foot: init at 1.4.4
+Date: Sat, 22 Aug 2020 02:05:19 +0000
+Message-ID: <95596.rc475033114@nixpkgs.nixlore.dev>
+In-Reply-To: <95596.rc471542759@nixpkgs.nixlore.dev>
+References: <95596@nixpkgs.nixlore.dev> <95596.rc471542759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95890#issuecomment-678579282
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95596#discussion_r475033114
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Applying suggestions causes the build to fail on darwin.
+> diff --git a/pkgs/applications/misc/foot/default.nix b/pkgs/applications/misc/foot/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "foot";
+> +  version = "1.4.4";
+> +
+> +  src = fetchgit {
+> +    url = "https://codeberg.org/dnkl/foot.git";
+
+nixpkgs-review worked for me.
