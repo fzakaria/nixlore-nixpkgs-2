@@ -1,32 +1,31 @@
-From: "Arthur Gautier" <baloo@superbaloo.net>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unbound: disable lto on static builds
-Date: Sat, 22 Aug 2020 17:39:27 +0000
-Message-ID: <96020.patch.b28584771719@nixpkgs.nixlore.dev>
-In-Reply-To: <96020@nixpkgs.nixlore.dev>
-References: <96020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] initrd: cross compile fix
+Date: Sat, 22 Aug 2020 17:39:40 +0000
+Message-ID: <96005.rc475113245@nixpkgs.nixlore.dev>
+In-Reply-To: <96005.patch.bd01069b0ed4@nixpkgs.nixlore.dev>
+References: <96005@nixpkgs.nixlore.dev> <96005.patch.bd01069b0ed4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96020/commits/b285847717190f65d2aae3d760e998e6a47c73ae
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96005#discussion_r475113245
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Arthur Gautier <baloo@superbaloo.net>
----
- pkgs/tools/networking/unbound/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
+> @@ -511,12 +513,20 @@ in
+> [...]
+>        description = "The compressor to use on the initrd image.";
+>        example = "xz";
+>      };
+>  
+> +    boot.initrd.compressorArgs = mkOption {
+> +      internal = true;
+> +      default = null;
+> +      type = types.nullOr types.str;
 
-diff --git a/pkgs/tools/networking/unbound/default.nix b/pkgs/tools/networking/unbound/default.nix
-index 39a7b11f09f1..6f8dca574bb7 100644
---- a/pkgs/tools/networking/unbound/default.nix
-+++ b/pkgs/tools/networking/unbound/default.nix
-@@ -30,6 +30,8 @@ stdenv.mkDerivation rec {
-     "--with-rootkey-file=${dns-root-data}/root.key"
-     "--enable-pie"
-     "--enable-relro-now"
-+  ] ++ stdenv.lib.optional stdenv.hostPlatform.isMusl [
-+    "--disable-flto"
-   ];
- 
-   installFlags = [ "configfile=\${out}/etc/unbound/unbound.conf" ];
+
+
+I think this would be better as `types.listOf types.str`. Then you could use `escapeShellArgs` and it would handle spaces in arguments. I'm not sure why you would need spaces in compressor arguments, but it doesn't hurt to do it right.
+
+Also, you could get rid of `types.nullOr` by specifying the gzip fallback using `boot.initrd.compressorArgs = mkIf (config.boot.initrd.compressor == "gzip") mkDefault [ "-9n" ]` (that might need a few more parens to work right).
