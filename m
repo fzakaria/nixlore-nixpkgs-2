@@ -1,34 +1,79 @@
-From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
+From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] release-notes: mention changes to makeInitrd and initrd module
-Date: Sat, 22 Aug 2020 16:40:21 +0000
-Message-ID: <96005.patch.c7510d4c9d44@nixpkgs.nixlore.dev>
-In-Reply-To: <96005@nixpkgs.nixlore.dev>
-References: <96005@nixpkgs.nixlore.dev>
+Subject: mkRenamedOptionModule doesn't work in submodules
+Date: Sat, 22 Aug 2020 16:50:34 +0000
+Message-ID: <96006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96005/commits/c7510d4c9d4480737590f92f35012d290a12e89f
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96006
+X-GitHub-Login: jD91mZM2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2009.xml | 5 +++++
- 1 file changed, 5 insertions(+)
+**Describe the bug**
 
-diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
-index 83bc2f82bbfc..84aa57e79f9c 100644
---- a/nixos/doc/manual/release-notes/rl-2009.xml
-+++ b/nixos/doc/manual/release-notes/rl-2009.xml
-@@ -743,6 +743,11 @@ CREATE ROLE postgres LOGIN SUPERUSER;
-      See <link xlink:href="https://github.com/NixOS/nixpkgs/pull/82743#issuecomment-674520472">the PR that changed this</link> for more info.
-     </para>
-    </listitem>
-+   <listitem>
-+    <para>
-+     The <literal>makeInitrd</literal> helper package now seperates the <literal>compressor</literal> parameter from the arguments passed to the <literal>compressor</literal> (which will be properly escaped). So if you previously used e.g. <programlisting>makeInitrd { compressor = "xz --check=crc32 --lzma2=dict=512KiB"; }</programlisting>, replace this by: <programlisting>makeInitrd { compressor = "xz"; compressorArgs = [ "--check=crc32" "--lzma2=dict=512KiB" ]; }</programlisting> Similar changes were made to the compressor option of the <literal>boot.initrd</literal> module, which is no longer marked as internal.
-+    </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
- 
+I'm working on a home-manager module, where I now want to rename
+```
+programs.firefox.profiles.<name>.privacy.enableSettings
+```
+to
+```
+programs.firefox.profiles.<name>.privacy.settings.enable
+```
+The problem is, that list of submodules.
+
+I tried to add
+```nix
+imports = [
+  (mkRenamedOptionModule
+    [ "privacy" "enableSettings" ]
+    [ "privacy" "settings" "enable" ])
+];
+```
+to the `programs.firefox.profiles.<name>` module, but that causes the error
+```
+warning: Git tree '/home/user/dotfiles' is dirty
+warning: Git tree '/home/user/dotfiles' is dirty
+error: --- ThrownError ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ nix-build
+The option `programs.firefox.profiles.main.warnings' defined in `/home/user/dotfiles/nur-packages/hm-modules/programs/firefox-privacy.nix' does not exist.
+(use '--show-trace' to show detailed location information)
+
+There are 135 unread and relevant news items.
+Read them by running the command 'home-manager news'.
+```
+because each submodule doesn't have a separate warning system.
+
+Obviously doing
+```nix
+imports = [
+  (mkRenamedOptionModule
+    [ "programs" "firefox" "profiles" "privacy" "enableSettings" ]
+    [ "programs" "firefox" "profiles" "privacy" "settings" "enable" ])
+];
+```
+doesn't work either, because it's missing the profile name.
+
+**To Reproduce**
+
+Try to rename a suboption in an option of type `types.attrsOf (types.submodule ({ config, ... }: {`.
+
+The error I got can be seen [on my nur-packages' GitLab](https://gitlab.com/jD91mZM2/nur-packages/-/blob/nixpkgs-issue-96006/hm-modules/programs/firefox-privacy.nix#L92-96) (on tag `nixpkgs-issue-96006` which I created for this occasion).
+
+**Expected behavior**
+
+Unclear. I guess `warnings` would be propagated upwards, somehow, using magic?
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.7.16, NixOS, 20.09.20200821.4a87da1 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20200721_ff314f1`
+ - channels(user): `""`
+ - channels(root): `"nixos-20.09pre237781.32b46dd897a"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/96006
