@@ -1,38 +1,35 @@
-From: "Aldwin Vlasblom" <aldwin@avaq.it>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minecraft-server: 1.16.1 -> 1.16.2
-Date: Sat, 22 Aug 2020 14:13:36 +0000
-Message-ID: <95993.patch.362a5bfcc2b6@nixpkgs.nixlore.dev>
-In-Reply-To: <95993@nixpkgs.nixlore.dev>
-References: <95993@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/unifi-poller: add unifi-poller service
+Date: Sat, 22 Aug 2020 14:14:24 +0000
+Message-ID: <95994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95993/commits/362a5bfcc2b695b00cede7c80b8116b7ca4cb79e
-X-GitHub-Login: Avaq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95994
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/minecraft-server/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/games/minecraft-server/default.nix b/pkgs/games/minecraft-server/default.nix
-index 5ba4b4de2f6a..3c2ab9b3fcd0 100644
---- a/pkgs/games/minecraft-server/default.nix
-+++ b/pkgs/games/minecraft-server/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, jre_headless }:
- stdenv.mkDerivation {
-   pname = "minecraft-server";
--  version = "1.16.1";
-+  version = "1.16.2";
- 
-   src = fetchurl {
--    url = "https://launcher.mojang.com/v1/objects/a412fd69db1f81db3f511c1463fd304675244077/server.jar";
-+    url = "https://launcher.mojang.com/v1/objects/c5f6fb23c3876461d46ec380421e42b289789530/server.jar";
-     # sha1 because that comes from mojang via api
--    sha1 = "a412fd69db1f81db3f511c1463fd304675244077";
-+    sha1 = "c5f6fb23c3876461d46ec380421e42b289789530";
-   };
- 
-   preferLocalBuild = true;
+Replace unifi_exporter and resolve #88846
+
+It is not a drop in replacement so I added it in addition to the old unifi exporter.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95994
+base-commit: 9ed4ff16ac9f1d94f5d9efc40f2f737835b950c1
