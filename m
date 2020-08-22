@@ -1,27 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] makeBinaryWrapper: create binary wrappers
-Date: Sat, 22 Aug 2020 08:13:38 +0000
-Message-ID: <95569.rc475062097@nixpkgs.nixlore.dev>
-In-Reply-To: <95569.rc475057241@nixpkgs.nixlore.dev>
-References: <95569@nixpkgs.nixlore.dev> <95569.rc475057241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coolreader: init at 3.2.45
+Date: Sat, 22 Aug 2020 08:33:17 +0000
+Message-ID: <95923.c678613677@nixpkgs.nixlore.dev>
+In-Reply-To: <95923@nixpkgs.nixlore.dev>
+References: <95923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95569#discussion_r475062097
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95923#issuecomment-678613677
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/make-binary-wrapper/src/lib/libwrapper/wrapper.nim b/pkgs/build-support/make-binary-wrapper/src/lib/libwrapper/wrapper.nim
-> @@ -0,0 +1,102 @@
-> [...]
-> +        item.modifyEnv()
-> +
-> +
-> +if existsEnv("NIX_DEBUG_WRAPPER"):
-> +    echo(jsonString)
-> +else:
-> +    # Unfortunately parsing JSON during compile-time is not supported.
-> +    let wrapperDescription = parseJson(jsonString)
-
-… or just generate Nim code directly?
+Thanks for the reviews!
