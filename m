@@ -1,25 +1,26 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libselinux: fixup musl support
-Date: Sat, 22 Aug 2020 20:39:39 +0000
-Message-ID: <96016.rc475136355@nixpkgs.nixlore.dev>
-In-Reply-To: <96016.patch.e64524cc18b3@nixpkgs.nixlore.dev>
-References: <96016@nixpkgs.nixlore.dev> <96016.patch.e64524cc18b3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsepol: fixup static compilation
+Date: Sat, 22 Aug 2020 20:40:12 +0000
+Message-ID: <96015.rc475136418@nixpkgs.nixlore.dev>
+In-Reply-To: <96015.patch.1ec7c5f788e7@nixpkgs.nixlore.dev>
+References: <96015@nixpkgs.nixlore.dev> <96015.patch.1ec7c5f788e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96016#discussion_r475136355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96015#discussion_r475136418
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/libselinux/default.nix b/pkgs/os-specific/linux/libselinux/default.nix
-> @@ -43,7 +43,11 @@ stdenv.mkDerivation rec {
->      "LIBSEPOLA=${stdenv.lib.getLib libsepol}/lib/libsepol.a"
+> diff --git a/pkgs/os-specific/linux/libsepol/default.nix b/pkgs/os-specific/linux/libsepol/default.nix
+> @@ -23,10 +23,16 @@ stdenv.mkDerivation rec {
+> [...]
+> +  ] ++ stdenv.lib.optional stdenv.hostPlatform.isMusl [
+> +    "-f" "Makefile.static"
 >    ];
 >  
-> -  installTargets = [ "install" ] ++ optional enablePython "install-pywrap";
-> +  installTargets = [ "install" ] ++ optional (!stdenv.hostPlatform.isMusl && enablePython) "install-pywrap";
-> +
+>    NIX_CFLAGS_COMPILE = "-Wno-error";
+>  
 > +  patches = stdenv.lib.optional stdenv.hostPlatform.isMusl [
 > +    ./static.patch
 
