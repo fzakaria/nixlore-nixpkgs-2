@@ -1,26 +1,31 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/release-notes: mention GRUB password support
-Date: Sat, 22 Aug 2020 13:33:09 +0000
-Message-ID: <95988@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/release-notes: fix typo
+Date: Sat, 22 Aug 2020 13:33:10 +0000
+Message-ID: <95988.patch.b14e1581c8ee@nixpkgs.nixlore.dev>
+In-Reply-To: <95988@nixpkgs.nixlore.dev>
+References: <95988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95988/commits/b14e1581c8ee27869d5a65ae350581618722dd8b
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add a change worth of being in the highlights.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
-- [x] Built manual
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95988
-base-commit: 7cc4c7a8e2c120353f1cff6869fad9e94283736f
+ nixos/doc/manual/release-notes/rl-2009.xml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+index 83bc2f82bbfc..d5d17299d88a 100644
+--- a/nixos/doc/manual/release-notes/rl-2009.xml
++++ b/nixos/doc/manual/release-notes/rl-2009.xml
+@@ -128,7 +128,7 @@ GRANT ALL PRIVILEGES ON *.* TO 'mysql'@'localhost' WITH GRANT OPTION;
+    </listitem>
+    <listitem>
+     <para>
+-      Two new option <link linkend="opt-documentation.man.generateCaches">documentation.man.generateCaches</link>
++      The new option <link linkend="opt-documentation.man.generateCaches">documentation.man.generateCaches</link>
+       has been added to automatically generate the <literal>man-db</literal> caches, which are needed by utilities
+       like <command>whatis</command> and <command>apropos</command>. The caches are generated during the build of
+       the NixOS configuration: since this can be expensive when a large number of packages are installed, the
