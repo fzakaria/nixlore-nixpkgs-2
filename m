@@ -1,16 +1,16 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "trepetti" <trepetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fujprog: init at 4.6
-Date: Sat, 22 Aug 2020 03:07:38 +0000
-Message-ID: <95867.c678585254@nixpkgs.nixlore.dev>
-In-Reply-To: <95867@nixpkgs.nixlore.dev>
-References: <95867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatcam: init at 8.5
+Date: Sat, 22 Aug 2020 03:08:00 +0000
+Message-ID: <95734.c678585294@nixpkgs.nixlore.dev>
+In-Reply-To: <95734@nixpkgs.nixlore.dev>
+References: <95734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95867#issuecomment-678585254
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95734#issuecomment-678585294
+X-GitHub-Login: trepetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+/marvin opt-in
+/status needs_reviewer
