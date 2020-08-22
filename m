@@ -1,12 +1,12 @@
 From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] initrd: cross compile fix
-Date: Sat, 22 Aug 2020 21:39:48 +0000
-Message-ID: <96005.rc475140860@nixpkgs.nixlore.dev>
+Date: Sat, 22 Aug 2020 21:42:34 +0000
+Message-ID: <96005.rc475141294@nixpkgs.nixlore.dev>
 In-Reply-To: <96005.rc475113245@nixpkgs.nixlore.dev>
 References: <96005@nixpkgs.nixlore.dev> <96005.rc475113245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96005#discussion_r475140860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96005#discussion_r475141294
 X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      default = null;
 > +      type = types.nullOr types.str;
 
-On second thought, I have issues passing the compressor to the builder shell script. I guess this would be easier with structured attributes, but there is a lot of `bashism` in the shell script, that I am not familiar with and don't want to touch.
-The way I do it now, the compression command gets passed to the build as a string, but this then requires using `eval`..
+well I guess the current version also does `eval` by expanding the variable like this, so its not worse than before I guess
