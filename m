@@ -1,19 +1,22 @@
-From: "equirosa" <equirosa@users.noreply.github.com>
+From: "JJJollyjim" <JJJollyjim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] croc: 8.0.12 -> 8.0.13
-Date: Sat, 22 Aug 2020 05:34:33 +0000
-Message-ID: <95958.r472899530@nixpkgs.nixlore.dev>
-In-Reply-To: <95958@nixpkgs.nixlore.dev>
-References: <95958@nixpkgs.nixlore.dev>
+Subject: Re: mirage doesn't start in plasma DE - incompatible Qt version
+Date: Sat, 22 Aug 2020 05:35:43 +0000
+Message-ID: <95887.c678598128@nixpkgs.nixlore.dev>
+In-Reply-To: <95887@nixpkgs.nixlore.dev>
+References: <95887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95958#pullrequestreview-472899530
-X-GitHub-Login: equirosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95887#issuecomment-678598128
+X-GitHub-Login: JJJollyjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Does clearing the QML cache work?
 
-LGTM!
+https://github.com/mirukana/mirage/issues/90
 
-Reviewed-by: equirosa <equirosa@users.noreply.github.com>
+
+--
+
+Edit: nevermind, this is probably a different issue?
