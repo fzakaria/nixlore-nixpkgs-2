@@ -1,10 +1,12 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] runInLinuxVM, test-driver: use -cpu max instead of -cpu host
-Date: Sat, 22 Aug 2020 04:43:50 +0000
-Message-ID: <95956@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] runInLinuxVM, test-driver: use -cpu max instead of -cpu host
+Date: Sat, 22 Aug 2020 04:43:51 +0000
+Message-ID: <95956.patch.47b56e7c19c2@nixpkgs.nixlore.dev>
+In-Reply-To: <95956@nixpkgs.nixlore.dev>
+References: <95956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95956/commits/47b56e7c19c2e3af685ee408f02f232efb3d12b1
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -29,9 +31,37 @@ though.
 Fixes https://github.com/NixOS/nixpkgs/issues/85394
 
 Alternative to https://github.com/NixOS/nixpkgs/pull/83920
-
-/cc @volth @offlinehacker @jpgu-epam
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95956
-base-commit: 60a133f5d19f3cc5d5cfb7f47fff564e748bd702
+ nixos/lib/qemu-flags.nix  | 4 ++--
+ nixos/tests/installer.nix | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/lib/qemu-flags.nix b/nixos/lib/qemu-flags.nix
+index 0cf6977af4bb..0f0662458935 100644
+--- a/nixos/lib/qemu-flags.nix
++++ b/nixos/lib/qemu-flags.nix
+@@ -22,9 +22,9 @@ rec {
+         else throw "Unknown QEMU serial device for system '${pkgs.stdenv.hostPlatform.system}'";
+ 
+   qemuBinary = qemuPkg: {
+-    x86_64-linux = "${qemuPkg}/bin/qemu-kvm -cpu host";
++    x86_64-linux = "${qemuPkg}/bin/qemu-kvm -cpu max";
+     armv7l-linux = "${qemuPkg}/bin/qemu-system-arm -enable-kvm -machine virt -cpu host";
+     aarch64-linux = "${qemuPkg}/bin/qemu-system-aarch64 -enable-kvm -machine virt,gic-version=host -cpu host";
+-    x86_64-darwin = "${qemuPkg}/bin/qemu-kvm -cpu host";
++    x86_64-darwin = "${qemuPkg}/bin/qemu-kvm -cpu max";
+   }.${pkgs.stdenv.hostPlatform.system} or "${qemuPkg}/bin/qemu-kvm";
+ }
+diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
+index 02b839fee3f5..420951eb715c 100644
+--- a/nixos/tests/installer.nix
++++ b/nixos/tests/installer.nix
+@@ -74,7 +74,7 @@ let
+       throw "Non-EFI boot methods are only supported on i686 / x86_64"
+     else ''
+       def assemble_qemu_flags():
+-          flags = "-cpu host"
++          flags = "-cpu max"
+           ${if system == "x86_64-linux"
+             then ''flags += " -m 768"''
+             else ''flags += " -m 512 -enable-kvm -machine virt,gic-version=host"''
