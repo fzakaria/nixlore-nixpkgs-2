@@ -1,23 +1,22 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] util-linux: fixup musl compilation
-Date: Sat, 22 Aug 2020 20:58:59 +0000
-Message-ID: <96022.rc475137836@nixpkgs.nixlore.dev>
-In-Reply-To: <96022.rc475136029@nixpkgs.nixlore.dev>
-References: <96022@nixpkgs.nixlore.dev> <96022.rc475136029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.pandas: fix for darwin
+Date: Sat, 22 Aug 2020 20:59:14 +0000
+Message-ID: <95992.rc475137851@nixpkgs.nixlore.dev>
+In-Reply-To: <95992.rc475117629@nixpkgs.nixlore.dev>
+References: <95992@nixpkgs.nixlore.dev> <95992.rc475117629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96022#discussion_r475137836
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95992#discussion_r475137851
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/util-linux/default.nix b/pkgs/os-specific/linux/util-linux/default.nix
-> @@ -12,6 +12,8 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/python-modules/pandas/default.nix b/pkgs/development/python-modules/pandas/default.nix
+> @@ -58,6 +58,8 @@ in buildPythonPackage rec {
+>      xlwt
+>    ];
 >  
->    patches = [
->      ./rtcwake-search-PATH-for-shutdown.patch
-> +  ] ++ lib.optional stdenv.hostPlatform.isMusl [
-> +    ./musl.patch
+> +  hardeningDisable = optional isDarwin "strictoverflow";
 
-not submitted upstream. It's mostly a workaround an compatibility between glibc and the version of musl nix is running.
+That's better.
