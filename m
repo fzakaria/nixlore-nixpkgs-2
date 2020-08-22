@@ -1,33 +1,31 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "Sascha Grunert" <sgrunert@suse.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cri-o: add loobpack CNI config to module
-Date: Sat, 22 Aug 2020 20:50:12 +0000
-Message-ID: <96031@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cri-o: add loobpack CNI config to module
+Date: Sat, 22 Aug 2020 20:50:13 +0000
+Message-ID: <96031.patch.b6394150782f@nixpkgs.nixlore.dev>
+In-Reply-To: <96031@nixpkgs.nixlore.dev>
+References: <96031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96031/commits/b6394150782f4d47608cb1d08dff36d5e9299263
 X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-I think we should ship the loopback config beside the bridge, too.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Sascha Grunert <sgrunert@suse.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96031
-base-commit: 6a7b11055c6ceb2b224cd99a33fcd93b4ed66749
+ nixos/modules/virtualisation/cri-o.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/virtualisation/cri-o.nix b/nixos/modules/virtualisation/cri-o.nix
+index f8a75d3faa5a..9c818eee73b6 100644
+--- a/nixos/modules/virtualisation/cri-o.nix
++++ b/nixos/modules/virtualisation/cri-o.nix
+@@ -110,6 +110,7 @@ in
+     '';
+ 
+     environment.etc."cni/net.d/10-crio-bridge.conf".source = copyFile "${pkgs.cri-o-unwrapped.src}/contrib/cni/10-crio-bridge.conf";
++    environment.etc."cni/net.d/99-loopback.conf".source = copyFile "${pkgs.cri-o-unwrapped.src}/contrib/cni/99-loopback.conf";
+ 
+     # Enable common /etc/containers configuration
+     virtualisation.containers.enable = true;
