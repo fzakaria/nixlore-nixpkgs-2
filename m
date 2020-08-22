@@ -1,29 +1,27 @@
 From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] streamlink-twitch-gui-bin: init at 1.10.0
-Date: Sat, 22 Aug 2020 14:22:53 +0000
-Message-ID: <89282.rc475095863@nixpkgs.nixlore.dev>
-In-Reply-To: <89282.patch.cf1a51ceefd0@nixpkgs.nixlore.dev>
-References: <89282@nixpkgs.nixlore.dev> <89282.patch.cf1a51ceefd0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swtpm: init at 0.3.1
+Date: Sat, 22 Aug 2020 14:24:30 +0000
+Message-ID: <89143.rc475095985@nixpkgs.nixlore.dev>
+In-Reply-To: <89143.patch.3ceb5efad98d@nixpkgs.nixlore.dev>
+References: <89143@nixpkgs.nixlore.dev> <89143.patch.3ceb5efad98d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89282#discussion_r475095863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89143#discussion_r475095985
 X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/streamlink-twitch-gui/bin.nix b/pkgs/applications/video/streamlink-twitch-gui/bin.nix
-> @@ -0,0 +1,100 @@
+> diff --git a/pkgs/applications/virtualization/swtpm/default.nix b/pkgs/applications/virtualization/swtpm/default.nix
+> @@ -0,0 +1,69 @@
 > [...]
-> +    genericName = meta.description;
-> +    categories = "AudioVideo;Network;";
-> +  };
+> +  ];
 > +
 > +  meta = with stdenv.lib; {
-> +    description = "Twitch.tv browser for Streamlink";
-> +    longDescription = "Browse Twitch.tv and watch streams in your videoplayer of choice";
-> +    homepage = https://streamlink.github.io/streamlink-twitch-gui/;
+> +    description = "Libtpms-based TPM emulator with socket, character device, and Linux CUSE interface.";
+> +    homepage = "https://github.com/stefanberger/swtpm";
+> +    license = licenses.bsd3;
+> +    platforms = platforms.linux;
+> +    maintainers = with maintainers; [ ];
 
-```suggestion
-    homepage = "https://streamlink.github.io/streamlink-twitch-gui/";
-```
+please add yourself as a maintainer. adding packages without a maintainer is frowned upon
