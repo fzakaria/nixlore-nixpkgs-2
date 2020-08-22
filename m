@@ -1,18 +1,23 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] initrd: cross compile fix
-Date: Sat, 22 Aug 2020 22:10:31 +0000
-Message-ID: <96005.c678701140@nixpkgs.nixlore.dev>
-In-Reply-To: <96005@nixpkgs.nixlore.dev>
-References: <96005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] util-linux: fixup musl compilation
+Date: Sat, 22 Aug 2020 22:20:49 +0000
+Message-ID: <96022.rc475144132@nixpkgs.nixlore.dev>
+In-Reply-To: <96022.rc475136029@nixpkgs.nixlore.dev>
+References: <96022@nixpkgs.nixlore.dev> <96022.rc475136029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96005#issuecomment-678701140
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96022#discussion_r475144132
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/pkgs/os-specific/linux/util-linux/default.nix b/pkgs/os-specific/linux/util-linux/default.nix
+> @@ -12,6 +12,8 @@ stdenv.mkDerivation rec {
+>  
+>    patches = [
+>      ./rtcwake-search-PATH-for-shutdown.patch
+> +  ] ++ lib.optional stdenv.hostPlatform.isMusl [
+> +    ./musl.patch
 
-> Strictly speaking the `compressor` option is marked as internal, so breaking it should not need documentation? On the other hand I can imagine people actually use this option, internal or not.
-
-Yeah, I don't see why it should be internal. I'd say we should remove the internal flag and document the breakage since users are definitely using the option.
+it looks like it's fixed upstream with the lastest release. I'm trying to get a build going right now.
