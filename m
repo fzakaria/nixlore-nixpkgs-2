@@ -1,15 +1,16 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.tempita: fix sources location
-Date: Fri, 21 Aug 2020 18:04:36 +0000
-Message-ID: <93719.c678418758@nixpkgs.nixlore.dev>
-In-Reply-To: <93719@nixpkgs.nixlore.dev>
-References: <93719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qdirstat: 1.6.1 -> 1.7
+Date: Sat, 22 Aug 2020 08:23:31 +0000
+Message-ID: <94031.c678612787@nixpkgs.nixlore.dev>
+In-Reply-To: <94031@nixpkgs.nixlore.dev>
+References: <94031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93719#issuecomment-678418758
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94031#issuecomment-678612787
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sounds good. Do they have a mirror? as long as it's an official upstream, not too picky about the source
+/marvin opt-in
+/status needs_merger
