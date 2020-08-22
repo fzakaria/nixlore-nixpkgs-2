@@ -1,31 +1,33 @@
-From: "George Shammas" <george@shamm.as>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ipfs: Enable doCheck
-Date: Sat, 22 Aug 2020 17:13:48 +0000
-Message-ID: <96009.patch.26a6db266cc9@nixpkgs.nixlore.dev>
-In-Reply-To: <96009@nixpkgs.nixlore.dev>
-References: <96009@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] thin-provisioning-tools: 0.7.6 -> 0.9.0
+Date: Sat, 22 Aug 2020 17:17:08 +0000
+Message-ID: <96010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96009/commits/26a6db266cc915830ef2a4196fb423f6fcdb864f
-X-GitHub-Login: georgyo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96010
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/ipfs/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/ipfs/default.nix b/pkgs/applications/networking/ipfs/default.nix
-index 8928cafa74e0..dbc6dc97ef20 100644
---- a/pkgs/applications/networking/ipfs/default.nix
-+++ b/pkgs/applications/networking/ipfs/default.nix
-@@ -26,8 +26,6 @@ buildGoModule rec {
- 
-   vendorSha256 = null;
- 
--  doCheck = false;
--
-   postInstall = ''
-     install -D misc/systemd/ipfs.service $out/etc/systemd/system/ipfs.service
-     install -D misc/systemd/ipfs-api.socket $out/etc/systemd/system/ipfs-api.socket
+thin-provisinoning-tool 0.9.0 includes some fixes regarding static builds.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96010
+base-commit: ecaebb0ec6cc732bffc949f5b541bbece91fa654
