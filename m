@@ -1,33 +1,66 @@
-From: "koslambrou" <koslambrou@users.noreply.github.com>
+From: "kolam" <kolam@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hdt: init at 1.3.3
-Date: Sat, 22 Aug 2020 22:09:38 +0000
-Message-ID: <96038@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hdt: init at 1.3.3
+Date: Sat, 22 Aug 2020 22:09:39 +0000
+Message-ID: <96038.patch.016dad9debb8@nixpkgs.nixlore.dev>
+In-Reply-To: <96038@nixpkgs.nixlore.dev>
+References: <96038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96038/commits/016dad9debb804f82f3da5d939d486c80a54dad8
 X-GitHub-Login: koslambrou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added the hdt package in Nixpkgs.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Closes: #94670
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96038
-base-commit: c449e59e2c77ca1f83174f8a6d2dc74e8b5ab0b6
+ pkgs/misc/hdt/default.nix       | 27 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/misc/hdt/default.nix
+
+diff --git a/pkgs/misc/hdt/default.nix b/pkgs/misc/hdt/default.nix
+new file mode 100644
+index 000000000000..8a4c7c3e6f54
+--- /dev/null
++++ b/pkgs/misc/hdt/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, fetchFromGitHub, autoreconfHook, libtool, pkgconfig, zlib, serd }:
++
++stdenv.mkDerivation rec {
++  pname = "hdt";
++  version = "1.3.3";
++
++  src = fetchFromGitHub {
++    owner = "rdfhdt";
++    repo = "hdt-cpp";
++    rev = "v${version}";
++    sha256 = "1vsq80jnix6cy78ayag7v8ajyw7h8dqyad1q6xkf2hzz3skvr34z";
++  };
++
++  buildInputs = [ zlib serd ];
++
++  nativeBuildInputs = [ autoreconfHook libtool pkgconfig ];
++
++  enableParallelBuilding = true;
++
++  meta = with stdenv.lib; {
++    homepage = "http://www.rdfhdt.org/";
++    description = "Header Dictionary Triples (HDT) is a compression format for RDF data that can also be queried for Triple Patterns.";
++    license = licenses.lgpl21;
++    platforms = platforms.linux;
++    maintainers = [ maintainers.koslambrou ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e9e6234e92f3..3af07c731d39 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12659,6 +12659,8 @@ in
+ 
+   haxor-news = callPackage ../applications/misc/haxor-news { };
+ 
++  hdt = callPackage ../misc/hdt {};
++
+   herqq = libsForQt5.callPackage ../development/libraries/herqq { };
+ 
+   heyefi = haskellPackages.heyefi;
