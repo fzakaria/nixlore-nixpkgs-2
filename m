@@ -1,66 +1,18 @@
-From: "kolam" <kolam@tuta.io>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hdt: init at 1.3.3
-Date: Sat, 22 Aug 2020 22:09:39 +0000
-Message-ID: <96038.patch.016dad9debb8@nixpkgs.nixlore.dev>
-In-Reply-To: <96038@nixpkgs.nixlore.dev>
-References: <96038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] initrd: cross compile fix
+Date: Sat, 22 Aug 2020 22:10:31 +0000
+Message-ID: <96005.c678701140@nixpkgs.nixlore.dev>
+In-Reply-To: <96005@nixpkgs.nixlore.dev>
+References: <96005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96038/commits/016dad9debb804f82f3da5d939d486c80a54dad8
-X-GitHub-Login: koslambrou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96005#issuecomment-678701140
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/hdt/default.nix       | 27 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/misc/hdt/default.nix
 
-diff --git a/pkgs/misc/hdt/default.nix b/pkgs/misc/hdt/default.nix
-new file mode 100644
-index 000000000000..8a4c7c3e6f54
---- /dev/null
-+++ b/pkgs/misc/hdt/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, fetchFromGitHub, autoreconfHook, libtool, pkgconfig, zlib, serd }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "hdt";
-+  version = "1.3.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "rdfhdt";
-+    repo = "hdt-cpp";
-+    rev = "v${version}";
-+    sha256 = "1vsq80jnix6cy78ayag7v8ajyw7h8dqyad1q6xkf2hzz3skvr34z";
-+  };
-+
-+  buildInputs = [ zlib serd ];
-+
-+  nativeBuildInputs = [ autoreconfHook libtool pkgconfig ];
-+
-+  enableParallelBuilding = true;
-+
-+  meta = with stdenv.lib; {
-+    homepage = "http://www.rdfhdt.org/";
-+    description = "Header Dictionary Triples (HDT) is a compression format for RDF data that can also be queried for Triple Patterns.";
-+    license = licenses.lgpl21;
-+    platforms = platforms.linux;
-+    maintainers = [ maintainers.koslambrou ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e9e6234e92f3..3af07c731d39 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12659,6 +12659,8 @@ in
- 
-   haxor-news = callPackage ../applications/misc/haxor-news { };
- 
-+  hdt = callPackage ../misc/hdt {};
-+
-   herqq = libsForQt5.callPackage ../development/libraries/herqq { };
- 
-   heyefi = haskellPackages.heyefi;
+> Strictly speaking the `compressor` option is marked as internal, so breaking it should not need documentation? On the other hand I can imagine people actually use this option, internal or not.
+
+Yeah, I don't see why it should be internal. I'd say we should remove the internal flag and document the breakage since users are definitely using the option.
