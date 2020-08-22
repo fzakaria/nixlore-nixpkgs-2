@@ -1,31 +1,32 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "Arthur Gautier" <baloo@superbaloo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] guile: fixup musl support
-Date: Sat, 22 Aug 2020 17:31:47 +0000
-Message-ID: <96017@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] guile: fixup musl support
+Date: Sat, 22 Aug 2020 17:31:48 +0000
+Message-ID: <96017.patch.230a563bfe10@nixpkgs.nixlore.dev>
+In-Reply-To: <96017@nixpkgs.nixlore.dev>
+References: <96017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96017/commits/230a563bfe10c81f1a0cb51329fdb4ac97415169
 X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Arthur Gautier <baloo@superbaloo.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96017
-base-commit: 2fb9ee9caa4cd7359ba28ec147646d67189218ac
+ pkgs/development/interpreters/guile/2.0.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/guile/2.0.nix b/pkgs/development/interpreters/guile/2.0.nix
+index b5b83e180254..5b26b38dbd4e 100644
+--- a/pkgs/development/interpreters/guile/2.0.nix
++++ b/pkgs/development/interpreters/guile/2.0.nix
+@@ -59,7 +59,7 @@
+   # "libgcc_s.so.1 must be installed for pthread_cancel to work".
+ 
+   # don't have "libgcc_s.so.1" on darwin
+-  LDFLAGS = stdenv.lib.optionalString (!stdenv.isDarwin) "-lgcc_s";
++  LDFLAGS = stdenv.lib.optionalString (!stdenv.isDarwin && !stdenv.hostPlatform.isMusl) "-lgcc_s";
+ 
+   configureFlags = [ "--with-libreadline-prefix" ]
+     ++ stdenv.lib.optionals stdenv.isSunOS [
