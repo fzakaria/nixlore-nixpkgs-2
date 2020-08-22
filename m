@@ -1,40 +1,81 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wofi: do not follow symlinks in PATH
-Date: Sat, 22 Aug 2020 12:01:21 +0000
-Message-ID: <95984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wofi: do not follow symlinks in PATH
+Date: Sat, 22 Aug 2020 12:01:22 +0000
+Message-ID: <95984.patch.9b742a6a1bce@nixpkgs.nixlore.dev>
+In-Reply-To: <95984@nixpkgs.nixlore.dev>
+References: <95984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95984/commits/9b742a6a1bcecd51332fecd56bb4757f74f34793
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-wofi resolves the symlink in `/run/current-system/sw/bin` and the resolved binary paths are stored in `~/.cache/wofi-run`:
-```
-3 /nix/store/i10xnplpxdi9iyydzgkka079n61rvl5m-system-path/bin/firefox
-```
-This has the (security-related) effect that if you run firefox once, then wofi will always run that version from then on.  Even if you upgraded the system.
-
-Reported upstream:
-https://todo.sr.ht/~scoopta/wofi/121
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95984
-base-commit: a778e66ebb08e12d78b088a0a81c406bb7e362fb
+ pkgs/applications/misc/wofi/default.nix       |  5 +++
+ .../misc/wofi/do_not_follow_symlinks.patch    | 39 +++++++++++++++++++
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/applications/misc/wofi/do_not_follow_symlinks.patch
+
+diff --git a/pkgs/applications/misc/wofi/default.nix b/pkgs/applications/misc/wofi/default.nix
+index 69ec8fffaa1a..4aeff6c9ec8d 100644
+--- a/pkgs/applications/misc/wofi/default.nix
++++ b/pkgs/applications/misc/wofi/default.nix
+@@ -13,6 +13,11 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkg-config meson ninja wrapGAppsHook installShellFiles ];
+   buildInputs = [ wayland gtk3 ];
+ 
++  patches = [
++    # https://todo.sr.ht/~scoopta/wofi/121
++    ./do_not_follow_symlinks.patch
++  ];
++
+   postInstall = ''
+     installManPage man/wofi*
+   '';
+diff --git a/pkgs/applications/misc/wofi/do_not_follow_symlinks.patch b/pkgs/applications/misc/wofi/do_not_follow_symlinks.patch
+new file mode 100644
+index 000000000000..f917c4c1685d
+--- /dev/null
++++ b/pkgs/applications/misc/wofi/do_not_follow_symlinks.patch
+@@ -0,0 +1,39 @@
++diff -r 3414ab984249 modes/run.c
++--- a/modes/run.c	Tue Aug 11 19:07:49 2020 -0700
+++++ b/modes/run.c	Sat Aug 22 13:39:52 2020 +0200
++@@ -91,23 +91,10 @@
++ 
++ 	char* path = strdup(getenv("PATH"));
++ 
++-	struct map* paths = map_init();
++-
++ 	char* save_ptr;
++ 	char* str = strtok_r(path, ":", &save_ptr);
++ 	do {
++ 
++-		str = realpath(str, NULL);
++-		if(str == NULL) {
++-			continue;
++-		}
++-		if(map_contains(paths, str)) {
++-			free(str);
++-			continue;
++-		}
++-
++-		map_put(paths, str, "true");
++-
++ 		DIR* dir = opendir(str);
++ 		if(dir == NULL) {
++ 			continue;
++@@ -132,11 +119,9 @@
++ 			}
++ 			free(full_path);
++ 		}
++-		free(str);
++ 		closedir(dir);
++ 	} while((str = strtok_r(NULL, ":", &save_ptr)) != NULL);
++ 	free(path);
++-	map_free(paths);
++ 	map_free(cached);
++ 	map_free(entries);
++ }
