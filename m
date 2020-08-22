@@ -1,32 +1,31 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "Tobias Mayer" <tobim@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.pandas: fix for darwin
-Date: Sat, 22 Aug 2020 14:13:25 +0000
-Message-ID: <95992@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.pandas: fix for darwin
+Date: Sat, 22 Aug 2020 14:13:26 +0000
+Message-ID: <95992.patch.b07b9291fa26@nixpkgs.nixlore.dev>
+In-Reply-To: <95992@nixpkgs.nixlore.dev>
+References: <95992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95992/commits/b07b9291fa268ba9082b89b3056bccb4647f79d6
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The build failed because `-Werror` causes clang to complain about `-fno-strict-overflow`.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95992
-base-commit: d626d15282b8af4d8cd6e7395ef175895ad30e06
+ pkgs/development/python-modules/pandas/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/pandas/default.nix b/pkgs/development/python-modules/pandas/default.nix
+index cebb7c2b9383..b62eb7d1a1c7 100644
+--- a/pkgs/development/python-modules/pandas/default.nix
++++ b/pkgs/development/python-modules/pandas/default.nix
+@@ -58,6 +58,8 @@ in buildPythonPackage rec {
+     xlwt
+   ];
+ 
++  hardeningDisable = optional isDarwin "strictoverflow";
++
+   # For OSX, we need to add a dependency on libcxx, which provides
+   # `complex.h` and other libraries that pandas depends on to build.
+   postPatch = optionalString isDarwin ''
