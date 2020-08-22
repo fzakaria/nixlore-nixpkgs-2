@@ -1,18 +1,33 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "koslambrou" <koslambrou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] initrd: cross compile fix
-Date: Sat, 22 Aug 2020 21:59:56 +0000
-Message-ID: <96005.c678700014@nixpkgs.nixlore.dev>
-In-Reply-To: <96005@nixpkgs.nixlore.dev>
-References: <96005@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hdt: init at 1.3.3
+Date: Sat, 22 Aug 2020 22:09:38 +0000
+Message-ID: <96038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96005#issuecomment-678700014
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96038
+X-GitHub-Login: koslambrou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also, this will need a changelog entry because it is a breaking change.
+Added the hdt package in Nixpkgs.
 
-Just the changes to `makeInitrd`, or those to the `boot.initrd` module as well?
-Strictly speaking the `compressor` option is marked as internal, so breaking it should not need documentation? On the other hand I can imagine people actually use this option, internal or not.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Closes: #94670
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96038
+base-commit: c449e59e2c77ca1f83174f8a6d2dc74e8b5ab0b6
