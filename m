@@ -1,39 +1,32 @@
-From: "Phillip Cloud" <cloud@standard.ai>
+From: "oyren" <oyren@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] fix: depend on rpi tools to pickup libbcm_host.so
-Date: Sat, 22 Aug 2020 20:01:09 +0000
-Message-ID: <96028.patch.af3a16e79ec3@nixpkgs.nixlore.dev>
-In-Reply-To: <96028@nixpkgs.nixlore.dev>
-References: <96028@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] write_stylus: refactor (sha256)
+Date: Sat, 22 Aug 2020 20:04:24 +0000
+Message-ID: <96029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96028/commits/af3a16e79ec3fc9e473fb982361050f76042a310
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96029
+X-GitHub-Login: oyren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/picamera/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Motivation for this change
+Checksum updated and https://github.com/NixOS/nixpkgs/issues/95963 fixed.
 
-diff --git a/pkgs/development/python-modules/picamera/default.nix b/pkgs/development/python-modules/picamera/default.nix
-index be5b62af61b7..65cc0bf4f241 100644
---- a/pkgs/development/python-modules/picamera/default.nix
-+++ b/pkgs/development/python-modules/picamera/default.nix
-@@ -3,6 +3,7 @@
- , numpy
- , fetchPypi
- , fetchpatch
-+, raspberrypi-tools
- }:
- let
-   pname = "picamera";
-@@ -23,6 +24,8 @@ buildPythonPackage rec {
-   patches = [
-     removeCustomInstallCommandPatch
-   ];
-+
-+  buildInputs = [ raspberrypi-tools ];
-   propagatedBuildInputs = [ numpy ];
- 
-   meta = with lib; {
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96029
+base-commit: 7e545bd7f353692cb803d799a3a5aab98b021b4d
