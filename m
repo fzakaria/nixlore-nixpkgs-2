@@ -1,32 +1,15 @@
-From: "Arthur Gautier" <baloo@superbaloo.net>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] guile: fixup musl support
-Date: Sat, 22 Aug 2020 17:31:48 +0000
-Message-ID: <96017.patch.230a563bfe10@nixpkgs.nixlore.dev>
-In-Reply-To: <96017@nixpkgs.nixlore.dev>
-References: <96017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtwebengine: fix build for darwin
+Date: Sat, 22 Aug 2020 17:33:03 +0000
+Message-ID: <95826.c678669185@nixpkgs.nixlore.dev>
+In-Reply-To: <95826@nixpkgs.nixlore.dev>
+References: <95826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96017/commits/230a563bfe10c81f1a0cb51329fdb4ac97415169
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95826#issuecomment-678669185
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Arthur Gautier <baloo@superbaloo.net>
----
- pkgs/development/interpreters/guile/2.0.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/interpreters/guile/2.0.nix b/pkgs/development/interpreters/guile/2.0.nix
-index b5b83e180254..5b26b38dbd4e 100644
---- a/pkgs/development/interpreters/guile/2.0.nix
-+++ b/pkgs/development/interpreters/guile/2.0.nix
-@@ -59,7 +59,7 @@
-   # "libgcc_s.so.1 must be installed for pthread_cancel to work".
- 
-   # don't have "libgcc_s.so.1" on darwin
--  LDFLAGS = stdenv.lib.optionalString (!stdenv.isDarwin) "-lgcc_s";
-+  LDFLAGS = stdenv.lib.optionalString (!stdenv.isDarwin && !stdenv.hostPlatform.isMusl) "-lgcc_s";
- 
-   configureFlags = [ "--with-libreadline-prefix" ]
-     ++ stdenv.lib.optionals stdenv.isSunOS [
+@eqyiel That would require this change to be backported to "release-20.03" branch first. If you can, please open another PR against that branch, will need to test it again. The commit will need to be cherry-picked with "-x" option, as documented in https://nixos.org/nixpkgs/manual/#submitting-changes-stable-release-branches .
