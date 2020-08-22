@@ -1,35 +1,39 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/jellyfin: document stateVersion 20.09 in release notes
-Date: Sat, 22 Aug 2020 13:04:19 +0000
-Message-ID: <95987@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/jellyfin: document stateVersion 20.09 in release notes
+Date: Sat, 22 Aug 2020 13:04:20 +0000
+Message-ID: <95987.patch.ad48050cadd5@nixpkgs.nixlore.dev>
+In-Reply-To: <95987@nixpkgs.nixlore.dev>
+References: <95987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95987/commits/ad48050cadd58e45c6d065601474a3a9d98f863c
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Document changes made in #93654 in release notes.
-
-cc @Church-
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95987
-base-commit: 09d00b5b98be0ffaf53d887ed44ee7414be70839
+ nixos/doc/manual/release-notes/rl-2009.xml | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+index c5863f3219ea..e8d672836bd5 100644
+--- a/nixos/doc/manual/release-notes/rl-2009.xml
++++ b/nixos/doc/manual/release-notes/rl-2009.xml
+@@ -805,6 +805,16 @@ CREATE ROLE postgres LOGIN SUPERUSER;
+      New option <xref linkend="opt-services.caddy.adapter"/> has been added.
+     </para>
+    </listitem>
++   <listitem>
++    <para>
++     The <link linkend="opt-services.jellyfin.enable">jellyfin</link> module will use and stay on the Jellyfin version <literal>10.5.5</literal>
++     if <literal>stateVersion</literal> is lower than <literal>20.09</literal>. This is because significant changes were made to the database schema,
++     and it is highly recommended to backup your instance before upgrading. After making your backup, you can upgrade to the latest version either by
++     setting your <literal>stateVersion</literal> to <literal>20.09</literal> or higher, or set the <option>services.jellyfin.package</option> to
++     <literal>pkgs.jellyfin</literal>. If you do not wish to upgrade Jellyfin, but want to change your <literal>stateVersion</literal>, you can set
++     the value of <option>services.jellyfin.package</option> to <literal>pkgs.jellyfin_10_5</literal>.
++    </para>
++   </listitem>
+   </itemizedlist>
+  </section>
+ 
