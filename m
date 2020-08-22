@@ -1,31 +1,38 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/release-notes: fix typo
-Date: Sat, 22 Aug 2020 13:33:10 +0000
-Message-ID: <95988.patch.b14e1581c8ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/release-notes: mention GRUB password support
+Date: Sat, 22 Aug 2020 13:33:11 +0000
+Message-ID: <95988.patch.106723615096@nixpkgs.nixlore.dev>
 In-Reply-To: <95988@nixpkgs.nixlore.dev>
 References: <95988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95988/commits/b14e1581c8ee27869d5a65ae350581618722dd8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95988/commits/106723615096b7c85ae2b9ec4add851a7cbdef81
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2009.xml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/doc/manual/release-notes/rl-2009.xml | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
-index 83bc2f82bbfc..d5d17299d88a 100644
+index d5d17299d88a..b958aab07c56 100644
 --- a/nixos/doc/manual/release-notes/rl-2009.xml
 +++ b/nixos/doc/manual/release-notes/rl-2009.xml
-@@ -128,7 +128,7 @@ GRANT ALL PRIVILEGES ON *.* TO 'mysql'@'localhost' WITH GRANT OPTION;
+@@ -195,6 +195,15 @@ GRANT ALL PRIVILEGES ON *.* TO 'mysql'@'localhost' WITH GRANT OPTION;
+       The NixOS module system now supports freeform modules as a mix between <literal>types.attrsOf</literal> and <literal>types.submodule</literal>. These allow you to explicitly declare a subset of options while still permitting definitions without an associated option. See <xref linkend='sec-freeform-modules'/> for how to use them.
+      </para>
     </listitem>
-    <listitem>
-     <para>
--      Two new option <link linkend="opt-documentation.man.generateCaches">documentation.man.generateCaches</link>
-+      The new option <link linkend="opt-documentation.man.generateCaches">documentation.man.generateCaches</link>
-       has been added to automatically generate the <literal>man-db</literal> caches, which are needed by utilities
-       like <command>whatis</command> and <command>apropos</command>. The caches are generated during the build of
-       the NixOS configuration: since this can be expensive when a large number of packages are installed, the
++   <listitem>
++     <para>
++       The GRUB module gained support for basic password protection, which
++       allows to restrict non-default entries in the boot menu to one or more
++       users. The users and passwords are defined via the option
++       <option>boot.loader.grub.users</option>.
++       Note: Password support is only avaiable in GRUB version 2.
++     </para>
++   </listitem>
+   </itemizedlist>
+  </section>
+ 
