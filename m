@@ -1,32 +1,72 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "Arthur Gautier" <baloo@superbaloo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] util-linux: fixup musl compilation
-Date: Sat, 22 Aug 2020 17:45:10 +0000
-Message-ID: <96022@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] util-linux: fixup musl compilation
+Date: Sat, 22 Aug 2020 17:45:11 +0000
+Message-ID: <96022.patch.3a1b51695c3a@nixpkgs.nixlore.dev>
+In-Reply-To: <96022@nixpkgs.nixlore.dev>
+References: <96022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96022/commits/3a1b51695c3aa039a544ecd8ace17e076219043e
 X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96022
-base-commit: 2fb9ee9caa4cd7359ba28ec147646d67189218ac
+ pkgs/os-specific/linux/util-linux/default.nix |  2 ++
+ pkgs/os-specific/linux/util-linux/musl.patch  | 33 +++++++++++++++++++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/util-linux/musl.patch
+
+diff --git a/pkgs/os-specific/linux/util-linux/default.nix b/pkgs/os-specific/linux/util-linux/default.nix
+index fafa8fe6e836..029cb8815735 100644
+--- a/pkgs/os-specific/linux/util-linux/default.nix
++++ b/pkgs/os-specific/linux/util-linux/default.nix
+@@ -12,6 +12,8 @@ stdenv.mkDerivation rec {
+ 
+   patches = [
+     ./rtcwake-search-PATH-for-shutdown.patch
++  ] ++ lib.optional stdenv.hostPlatform.isMusl [
++    ./musl.patch
+   ];
+ 
+   outputs = [ "bin" "dev" "out" "man" ];
+diff --git a/pkgs/os-specific/linux/util-linux/musl.patch b/pkgs/os-specific/linux/util-linux/musl.patch
+new file mode 100644
+index 000000000000..e8a07d09ad37
+--- /dev/null
++++ b/pkgs/os-specific/linux/util-linux/musl.patch
+@@ -0,0 +1,33 @@
++Fixup musl compilation
++
++In file included from misc-utils/kill.c:57:
++./include/pidfd-utils.h: In function 'pidfd_open':
++./include/pidfd-utils.h:20:17: error: 'SYS_pidfd_open' undeclared (first use in this function); did you mean 'pidfd_open'?
++   20 |  return syscall(SYS_pidfd_open, pid, flags);
++      |                 ^~~~~~~~~~~~~~
++      |                 pidfd_open
++./include/pidfd-utils.h:20:17: note: each undeclared identifier is reported only once for each function it appears in
++./include/pidfd-utils.h:21:1: warning: control reaches end of non-void function [-Wreturn-type]
++   21 | }
++      | ^
++
++diff -ur util-linux-2.35.2.orig/include/pidfd-utils.h util-linux-2.35.2/include/pidfd-utils.h
++--- util-linux-2.35.2.orig/include/pidfd-utils.h	2020-05-20 05:27:43.451013558 -0700
+++++ util-linux-2.35.2/include/pidfd-utils.h	2020-07-18 19:28:01.513860196 -0700
++@@ -3,6 +3,7 @@
++ 
++ #if defined(__linux__)
++ # include <sys/syscall.h>
+++# include <asm-generic/unistd.h>
++ # if defined(SYS_pidfd_send_signal)
++ #  include <sys/types.h>
++ 
++@@ -17,7 +18,7 @@
++ #  ifndef HAVE_PIDFD_SEND_SIGNAL
++ static inline int pidfd_open(pid_t pid, unsigned int flags)
++ {
++-	return syscall(SYS_pidfd_open, pid, flags);
+++	return syscall(__NR_pidfd_open, pid, flags);
++ }
++ #  endif
++ 
