@@ -1,44 +1,33 @@
-From: "Gabriel Ebner" <gebner@gebner.org>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] qalculate-gtk: 3.8.0a -> 3.12.1
-Date: Sat, 22 Aug 2020 15:14:42 +0000
-Message-ID: <95998.patch.294cd72be302@nixpkgs.nixlore.dev>
-In-Reply-To: <95998@nixpkgs.nixlore.dev>
-References: <95998@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] calculix: 2.15 -> 2.17
+Date: Sat, 22 Aug 2020 15:15:55 +0000
+Message-ID: <95999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95998/commits/294cd72be3023f4da3d0f6b8f482a060926d8e1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95999
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/qalculate-gtk/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/math/qalculate-gtk/default.nix b/pkgs/applications/science/math/qalculate-gtk/default.nix
-index 213530b60a91..c3976d5601ae 100644
---- a/pkgs/applications/science/math/qalculate-gtk/default.nix
-+++ b/pkgs/applications/science/math/qalculate-gtk/default.nix
-@@ -2,17 +2,18 @@
- 
- stdenv.mkDerivation rec {
-   pname = "qalculate-gtk";
--  version = "3.8.0a";
-+  version = "3.12.1";
- 
-   src = fetchFromGitHub {
-     owner = "qalculate";
-     repo = "qalculate-gtk";
-     rev = "v${version}";
--    sha256 = "0bjd61bbc5b2i09kz3ss01c0xmxrhmiv5wpbhhplkp3yhw2qrf3m";
-+    sha256 = "0ylsxj9rn3dc1grn9w6jisci3ak0hxgbwzqp54azs3aj5cmvkfgg";
-   };
- 
-   patchPhase = ''
--    substituteInPlace src/main.cc --replace 'getPackageDataDir().c_str()' \"$out/share\"
-+    # https://github.com/Qalculate/qalculate-gtk/pull/178
-+    substituteInPlace configure.ac --replace 'libxml-2.0' 'libxml-2.0 gio-unix-2.0'
-   '';
- 
-   hardeningDisable = [ "format" ];
+New upstream version.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95999
+base-commit: 2710fed815a18340ea770030795a162b1e8c9aee
