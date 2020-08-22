@@ -1,27 +1,22 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kimg: init at 0.3.0
-Date: Sat, 22 Aug 2020 02:02:11 +0000
-Message-ID: <95890.rc475032807@nixpkgs.nixlore.dev>
-In-Reply-To: <95890.rc474776340@nixpkgs.nixlore.dev>
-References: <95890@nixpkgs.nixlore.dev> <95890.rc474776340@nixpkgs.nixlore.dev>
+Subject: Re: mutableUsers=false and root.hashedPassword is set, yet nixos-install prompts for password:
+Date: Sat, 22 Aug 2020 02:03:23 +0000
+Message-ID: <95778.c678579126@nixpkgs.nixlore.dev>
+In-Reply-To: <95778@nixpkgs.nixlore.dev>
+References: <95778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95890#discussion_r475032807
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95778#issuecomment-678579126
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/kimg/default.nix b/pkgs/development/tools/misc/kimg/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  buildInputs = [ asciidoc docbook_xsl imagemagick7Big ];
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    mkdir -p $out/share/man/man1
-> +    mv kimg $out/bin
-> +    mv kimg.1 $out/share/man/man1
-> +  '';
+```
 
-I tried and it did not.
+    users.users."root".initialHashedPassword = "$6...";
+    users.users."root".hashedPassword = config.users.users."root".initialHashedPassword;
+
+```
+
+it's still prompting me
