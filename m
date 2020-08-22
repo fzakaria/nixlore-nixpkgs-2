@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatcam: init at 8.5
-Date: Sat, 22 Aug 2020 02:47:34 +0000
-Message-ID: <95734.c678583407@nixpkgs.nixlore.dev>
-In-Reply-To: <95734@nixpkgs.nixlore.dev>
-References: <95734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: fix libXScrnSaver dynamic dependency
+Date: Sat, 22 Aug 2020 02:47:56 +0000
+Message-ID: <95896.c678583452@nixpkgs.nixlore.dev>
+In-Reply-To: <95896@nixpkgs.nixlore.dev>
+References: <95896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95734#issuecomment-678583407
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95896#issuecomment-678583452
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Tested both `firefox` and `firefox-unwrapped` by checking that they loaded `libXss` after playing a video with:
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/262
+    MOZ_LOG=LinuxWakeLog:5 ./result/bin/firefox
+    lsof -p <pid> | grep libXss
+
+Using the `MOZ_LOG` tells Firefox to log when it tries to disable DPMS (should be when you play a video) which also includes the main thread PID.
