@@ -1,23 +1,27 @@
 From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] tensorflow: update to 2.3.0
-Date: Sat, 22 Aug 2020 06:08:11 +0000
-Message-ID: <95824.rc475052314@nixpkgs.nixlore.dev>
-In-Reply-To: <95824.rc475051963@nixpkgs.nixlore.dev>
-References: <95824@nixpkgs.nixlore.dev> <95824.rc475051963@nixpkgs.nixlore.dev>
+Date: Sat, 22 Aug 2020 06:09:13 +0000
+Message-ID: <95824.rc475052388@nixpkgs.nixlore.dev>
+In-Reply-To: <95824.patch.59eecacd2d2c@nixpkgs.nixlore.dev>
+References: <95824@nixpkgs.nixlore.dev> <95824.patch.59eecacd2d2c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95824#discussion_r475052314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95824#discussion_r475052388
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/tensorflow/2/default.nix b/pkgs/development/python-modules/tensorflow/2/default.nix
-> @@ -272,31 +269,26 @@ let
->        runHook postConfigure
->      '';
->  
-> -    # FIXME: Tensorflow uses dlopen() for CUDA libraries.
-> -    NIX_LDFLAGS = lib.optionalString cudaSupport "-lcudart -lcublas -lcufft -lcurand -lcusolver -lcusparse -lcudnn";
+> @@ -392,6 +386,8 @@ in buildPythonPackage {
+>    postFixup = lib.optionalString cudaSupport ''
+>      find $out -type f \( -name '*.so' -or -name '*.so.*' \) | while read lib; do
+>        addOpenGLRunpath "$lib"
+> +
+> +      patchelf --set-rpath "${cudatoolkit.lib}/lib:${cudnn}/lib:${nccl}/lib:$(patchelf --print-rpath "$lib")" "$lib"
 
-Nevermind, I didn't see the `patchelf` below.
+```suggestion
+      patchelf --set-rpath "${cudatoolkit}/lib:${cudatoolkit.lib}/lib:${cudnn}/lib:${nccl}/lib:$(patchelf --print-rpath "$lib")" "$lib"
+```
+
+Because currently libcublas, libcurand, etc. are not found.
