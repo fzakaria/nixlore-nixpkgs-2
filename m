@@ -1,32 +1,52 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "Arthur Gautier" <baloo@superbaloo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libpwquality: fixup static build
-Date: Sat, 22 Aug 2020 17:47:10 +0000
-Message-ID: <96023@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libpwquality: fixup static build
+Date: Sat, 22 Aug 2020 17:47:11 +0000
+Message-ID: <96023.patch.f64a5850f96c@nixpkgs.nixlore.dev>
+In-Reply-To: <96023@nixpkgs.nixlore.dev>
+References: <96023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96023/commits/f64a5850f96c098b9427042e4755449522e0b262
 X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96023
-base-commit: d1183332d224cbbdd46e709d20753efe6ff1ff05
+ .../libraries/libpwquality/default.nix        | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/libpwquality/default.nix b/pkgs/development/libraries/libpwquality/default.nix
+index bd45cb529f1a..34e02436c5d9 100644
+--- a/pkgs/development/libraries/libpwquality/default.nix
++++ b/pkgs/development/libraries/libpwquality/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchFromGitHub, autoreconfHook, perl, cracklib, python3 }:
++{ stdenv, lib, fetchFromGitHub, autoreconfHook, perl, cracklib, python3, fetchpatch }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libpwquality";
+@@ -11,8 +11,21 @@ stdenv.mkDerivation rec {
+     sha256 = "0n4pjhm7wfivk0wizggaxq4y4mcxic876wcarjabkp5z9k14y36h";
+   };
+ 
+-  nativeBuildInputs = [ autoreconfHook perl ];
+-  buildInputs = [ cracklib python3 ];
++  nativeBuildInputs = [ autoreconfHook perl python3 ];
++  buildInputs = [ cracklib ];
++
++  patches = lib.optional stdenv.hostPlatform.isMusl [
++    (fetchpatch {
++      name = "static-build.patch";
++      url = "https://github.com/libpwquality/libpwquality/pull/40.patch";
++      sha256 = "1ypccq437wxwgddd98cvd330jfm7jscdlzlyxgy05g6yzrr68xyk";
++    })
++  ];
++
++  configureFlags = lib.optional stdenv.hostPlatform.isMusl [
++    # Python binding generates a shared library which are unavailable with musl build
++    "--disable-python-bindings"
++  ];
+ 
+   meta = with lib; {
+     description = "Password quality checking and random password generation library";
