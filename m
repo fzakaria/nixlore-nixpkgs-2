@@ -1,17 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] qdirstat: 1.6.1 -> 1.7
-Date: Sat, 22 Aug 2020 08:23:34 +0000
-Message-ID: <94031.c678612794@nixpkgs.nixlore.dev>
+Date: Sat, 22 Aug 2020 08:29:05 +0000
+Message-ID: <94031.c678613263@nixpkgs.nixlore.dev>
 In-Reply-To: <94031@nixpkgs.nixlore.dev>
 References: <94031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94031#issuecomment-678612794
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94031#issuecomment-678613263
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR author cannot set the status to `needs_merger`. Please wait for an external review.
-
-If you are not the PR author and you are reading this, please review the [usage](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md) of this bot. You may be able to help. Please make an honest attempt to resolve all outstanding issues before setting to `needs_merger`.
+/status needs_reviewer
