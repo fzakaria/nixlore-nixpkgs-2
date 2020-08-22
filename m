@@ -1,22 +1,34 @@
-From: "steshaw" <steshaw@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rescuetime: 2.16.2.1 -> 2.16.3.1
-Date: Sat, 22 Aug 2020 00:38:44 +0000
-Message-ID: <95883.c678567884@nixpkgs.nixlore.dev>
-In-Reply-To: <95883@nixpkgs.nixlore.dev>
-References: <95883@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] recursive: 1.054 -> 1.057
+Date: Sat, 22 Aug 2020 00:57:55 +0000
+Message-ID: <95943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95883#issuecomment-678567884
-X-GitHub-Login: steshaw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95943
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@danieldk I retested after applying your suggestion and discovered that I'd goofed the `url`. Essentially,
 
-https://www.rescuetime.com/installers/rescuetime_2.16.3.1_amb64.deb # was this
-https://www.rescuetime.com/installers/rescuetime_2.16.3.1_amd64.deb # now this
+###### Motivation for this change
 
-No doubt that was causing the issue with the hashes that you were seeing.
+https://github.com/arrowtype/recursive/releases/tag/1.057
 
-I've rebased the 3 commits to tidy up.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95943
+base-commit: 5f212d693fe1c82f9c7e20cd57bc69802b36a321
