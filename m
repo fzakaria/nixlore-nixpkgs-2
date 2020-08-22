@@ -1,27 +1,18 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] initrd: cross compile fix
-Date: Sat, 22 Aug 2020 21:56:04 +0000
-Message-ID: <96005.rc475142344@nixpkgs.nixlore.dev>
-In-Reply-To: <96005.rc475113245@nixpkgs.nixlore.dev>
-References: <96005@nixpkgs.nixlore.dev> <96005.rc475113245@nixpkgs.nixlore.dev>
+Date: Sat, 22 Aug 2020 21:59:56 +0000
+Message-ID: <96005.c678700014@nixpkgs.nixlore.dev>
+In-Reply-To: <96005@nixpkgs.nixlore.dev>
+References: <96005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96005#discussion_r475142344
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96005#issuecomment-678700014
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
-> @@ -511,12 +513,20 @@ in
-> [...]
->        description = "The compressor to use on the initrd image.";
->        example = "xz";
->      };
->  
-> +    boot.initrd.compressorArgs = mkOption {
-> +      internal = true;
-> +      default = null;
-> +      type = types.nullOr types.str;
+> Also, this will need a changelog entry because it is a breaking change.
 
-Yeah, that is an annoying problem. I don't think eval is too bad here, but maybe someone else has an opinion.
+Just the changes to `makeInitrd`, or those to the `boot.initrd` module as well?
+Strictly speaking the `compressor` option is marked as internal, so breaking it should not need documentation? On the other hand I can imagine people actually use this option, internal or not.
