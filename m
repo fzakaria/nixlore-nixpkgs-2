@@ -1,32 +1,40 @@
-From: "neonfuz" <neonfuz@users.noreply.github.com>
+From: "Sage Raflik" <neonfuz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] crispy-doom: upgrade 5.8.0 -> 5.9.2 + add manpages
-Date: Sat, 22 Aug 2020 14:32:48 +0000
-Message-ID: <95996@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] crispy-doom: add python to generate manpages
+Date: Sat, 22 Aug 2020 14:32:49 +0000
+Message-ID: <95996.patch.23e5901ef3c9@nixpkgs.nixlore.dev>
+In-Reply-To: <95996@nixpkgs.nixlore.dev>
+References: <95996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95996/commits/23e5901ef3c97e2ba17113d1a22db1e35c3923c6
 X-GitHub-Login: neonfuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version bump. While doing the version bump I realized manpages were failing to build because python was a missing build dependency, so I added that too.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95996
-base-commit: cc287b21a7d8c201e6bd2c415a29a0f9e40592bf
+ pkgs/games/crispy-doom/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/crispy-doom/default.nix b/pkgs/games/crispy-doom/default.nix
+index 5bd6e714e427..241d9440344f 100644
+--- a/pkgs/games/crispy-doom/default.nix
++++ b/pkgs/games/crispy-doom/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, autoreconfHook, pkgconfig, SDL2, SDL2_mixer, SDL2_net, fetchFromGitHub, fetchpatch }:
++{ stdenv, autoreconfHook, pkgconfig, SDL2, SDL2_mixer, SDL2_net, fetchFromGitHub, fetchpatch, python }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "crispy-doom";
+@@ -25,9 +25,10 @@ stdenv.mkDerivation rec {
+ 
+   postPatch = ''
+     sed -e 's#/games#/bin#g' -i src{,/setup}/Makefile.am
++    for script in $(grep -lr '^#!/usr/bin/env python$'); do patchShebangs $script; done
+   '';
+ 
+-  nativeBuildInputs = [ autoreconfHook pkgconfig ];
++  nativeBuildInputs = [ autoreconfHook pkgconfig python ];
+   buildInputs = [ SDL2 SDL2_mixer SDL2_net ];
+   enableParallelBuilding = true;
+ 
