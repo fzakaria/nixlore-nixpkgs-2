@@ -1,27 +1,17 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "JJJollyjim" <JJJollyjim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tensorflow: update to 2.3.0
-Date: Sat, 22 Aug 2020 06:09:13 +0000
-Message-ID: <95824.rc475052388@nixpkgs.nixlore.dev>
-In-Reply-To: <95824.patch.59eecacd2d2c@nixpkgs.nixlore.dev>
-References: <95824@nixpkgs.nixlore.dev> <95824.patch.59eecacd2d2c@nixpkgs.nixlore.dev>
+Subject: Re: mirage doesn't start in plasma DE - incompatible Qt version
+Date: Sat, 22 Aug 2020 06:17:11 +0000
+Message-ID: <95887.c678601872@nixpkgs.nixlore.dev>
+In-Reply-To: <95887@nixpkgs.nixlore.dev>
+References: <95887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95824#discussion_r475052388
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95887#issuecomment-678601872
+X-GitHub-Login: JJJollyjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tensorflow/2/default.nix b/pkgs/development/python-modules/tensorflow/2/default.nix
-> @@ -392,6 +386,8 @@ in buildPythonPackage {
->    postFixup = lib.optionalString cudaSupport ''
->      find $out -type f \( -name '*.so' -or -name '*.so.*' \) | while read lib; do
->        addOpenGLRunpath "$lib"
-> +
-> +      patchelf --set-rpath "${cudatoolkit.lib}/lib:${cudnn}/lib:${nccl}/lib:$(patchelf --print-rpath "$lib")" "$lib"
+Hmm, I'm now suprised this issue doesn't show up for more qt packages.
 
-```suggestion
-      patchelf --set-rpath "${cudatoolkit}/lib:${cudatoolkit.lib}/lib:${cudnn}/lib:${nccl}/lib:$(patchelf --print-rpath "$lib")" "$lib"
-```
-
-Because currently libcublas, libcurand, etc. are not found.
+As far as I can tell, mirage is correctly wrapped, but the wrapper script doesn't overwrite `QT_PLUGIN_PATH`, it prepends to it (thus it prepends to the one inherited from plasma). That means it ends up with both versions included. It runs successfully with `QT_PLUGIN_PATH= mirage`.
