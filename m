@@ -1,15 +1,15 @@
-From: "stianlagstad" <stianlagstad@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: "Obsidian" knowledge management tool
-Date: Fri, 21 Aug 2020 14:43:37 +0000
-Message-ID: <89089.c678327628@nixpkgs.nixlore.dev>
-In-Reply-To: <89089@nixpkgs.nixlore.dev>
-References: <89089@nixpkgs.nixlore.dev>
+Subject: Re: newtonwars: binary name differs from package name
+Date: Sat, 22 Aug 2020 03:20:16 +0000
+Message-ID: <89377.c678586446@nixpkgs.nixlore.dev>
+In-Reply-To: <89377@nixpkgs.nixlore.dev>
+References: <89377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89089#issuecomment-678327628
-X-GitHub-Login: stianlagstad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89377#issuecomment-678586446
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes. I've been happily using Obsidian (which has been available since https://github.com/NixOS/nixpkgs/pull/91454) in NixOS for a while now.
+Closing as won't fix
