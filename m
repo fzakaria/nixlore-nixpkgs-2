@@ -1,15 +1,24 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "danielfullmer" <danielfullmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: adds tpm support
-Date: Sat, 22 Aug 2020 23:44:41 +0000
-Message-ID: <96019.c678709760@nixpkgs.nixlore.dev>
-In-Reply-To: <96019@nixpkgs.nixlore.dev>
-References: <96019@nixpkgs.nixlore.dev>
+Subject: Package Photoprism
+Date: Sat, 22 Aug 2020 23:47:13 +0000
+Message-ID: <96043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96019#issuecomment-678709760
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96043
+X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Considering this doesn't any new dependencies (libraries), you might as well just enable it unconditionally.
+**Project description**
+PhotoPrism is a server-based application for browsing, organizing and sharing your personal photo collection.
+
+**Metadata**
+
+* homepage URL: https://photoprism.org/
+* source URL: https://github.com/photoprism/photoprism
+* license: agpl3
+* platforms: linux, darwin, windows
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/96043
