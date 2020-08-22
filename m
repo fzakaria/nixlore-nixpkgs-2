@@ -1,33 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/lib/make-options-doc: remove loaOf subs
-Date: Sat, 22 Aug 2020 23:37:25 +0000
-Message-ID: <96042.patch.3f8a3246f409@nixpkgs.nixlore.dev>
-In-Reply-To: <96042@nixpkgs.nixlore.dev>
-References: <96042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdt: init at 1.3.3
+Date: Sat, 22 Aug 2020 23:39:27 +0000
+Message-ID: <96038.rc475149430@nixpkgs.nixlore.dev>
+In-Reply-To: <96038.patch.016dad9debb8@nixpkgs.nixlore.dev>
+References: <96038@nixpkgs.nixlore.dev> <96038.patch.016dad9debb8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96042/commits/3f8a3246f409513653a9e8739c69371af3e9f7b0
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96038#discussion_r475149430
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove the substitution for the <name?> placeholder used by loaOf,
-now that the type has been deprecated.
----
- nixos/lib/make-options-doc/options-to-docbook.xsl | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/misc/hdt/default.nix b/pkgs/misc/hdt/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "rdfhdt";
+> +    repo = "hdt-cpp";
+> +    rev = "v${version}";
+> +    sha256 = "1vsq80jnix6cy78ayag7v8ajyw7h8dqyad1q6xkf2hzz3skvr34z";
+> +  };
+> +
+> +  phases = "unpackPhase patchPhase preConfigurePhases configurePhase buildPhase installPhase";
 
-diff --git a/nixos/lib/make-options-doc/options-to-docbook.xsl b/nixos/lib/make-options-doc/options-to-docbook.xsl
-index 72ac89d4ff62..18d19fddaca2 100644
---- a/nixos/lib/make-options-doc/options-to-docbook.xsl
-+++ b/nixos/lib/make-options-doc/options-to-docbook.xsl
-@@ -20,7 +20,7 @@
-       <title>Configuration Options</title>
-       <variablelist xml:id="configuration-variable-list">
-         <xsl:for-each select="attrs">
--          <xsl:variable name="id" select="concat('opt-', str:replace(str:replace(str:replace(str:replace(attr[@name = 'name']/string/@value, '*', '_'), '&lt;', '_'), '>', '_'), '?', '_'))" />
-+          <xsl:variable name="id" select="concat('opt-', str:replace(str:replace(str:replace(attr[@name = 'name']/string/@value, '*', '_'), '&lt;', '_'), '>', '_'))" />
-           <varlistentry>
-             <term xlink:href="#{$id}">
-               <xsl:attribute name="xml:id"><xsl:value-of select="$id"/></xsl:attribute>
+Don't specify the phases. If you want to disable a single phase, do `dontBuild = true;` as an example.
