@@ -1,22 +1,31 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "numkem" <numkem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lvm2: support static compilation
-Date: Sat, 22 Aug 2020 20:42:47 +0000
-Message-ID: <96014.rc475136624@nixpkgs.nixlore.dev>
-In-Reply-To: <96014.patch.bb9c1e548319@nixpkgs.nixlore.dev>
-References: <96014@nixpkgs.nixlore.dev> <96014.patch.bb9c1e548319@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] espanso: 0.6.3 -> 0.7.0
+Date: Sat, 22 Aug 2020 20:46:48 +0000
+Message-ID: <96030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96014#discussion_r475136624
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96030
+X-GitHub-Login: numkem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/lvm2/default.nix b/pkgs/os-specific/linux/lvm2/default.nix
-> @@ -84,6 +85,7 @@ stdenv.mkDerivation rec {
->        url = "https://git.alpinelinux.org/aports/plain/main/lvm2/mlockall-default-config.patch?h=3.7-stable&id=31bd4a8c2dc00ae79a821f6fe0ad2f23e1534f50";
->        sha256 = "1ivbj3sphgf8n1ykfiv5rbw7s8dgnj5jcr9jl2v8cwf28lkacw5l";
->      })
-> +    ./no-dynamic.patch
+###### Motivation for this change
 
-Where does this patch come from? Was it submitted upstream? Can it be fetched from there?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96030
+base-commit: 6a7b11055c6ceb2b224cd99a33fcd93b4ed66749
