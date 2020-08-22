@@ -1,71 +1,15 @@
-From: "Gabriel Ebner" <gebner@gebner.org>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wstunnel: unstable-2019-01-28 -> unstable-2020-07-12
-Date: Sat, 22 Aug 2020 14:34:09 +0000
-Message-ID: <95997.patch.58ff57004ff9@nixpkgs.nixlore.dev>
-In-Reply-To: <95997@nixpkgs.nixlore.dev>
-References: <95997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/services.imwheel: sleep 3s before restarting
+Date: Sat, 22 Aug 2020 14:34:11 +0000
+Message-ID: <95986.c678648357@nixpkgs.nixlore.dev>
+In-Reply-To: <95986@nixpkgs.nixlore.dev>
+References: <95986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95997/commits/58ff57004ff99f61b54a3e854ba5753dc23da490
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95986#issuecomment-678648357
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/wstunnel/default.nix | 18 ++++++------------
- 1 file changed, 6 insertions(+), 12 deletions(-)
-
-diff --git a/pkgs/tools/networking/wstunnel/default.nix b/pkgs/tools/networking/wstunnel/default.nix
-index 2488d874e6db..161b08a7d39e 100644
---- a/pkgs/tools/networking/wstunnel/default.nix
-+++ b/pkgs/tools/networking/wstunnel/default.nix
-@@ -2,28 +2,21 @@
- , classy-prelude, cmdargs, connection, hslogger, mtl, network
- , network-conduit-tls, stdenv, streaming-commons, text
- , unordered-containers, websockets
-+, hspec, iproute
- , lib, fetchFromGitHub, fetchpatch
- }:
- 
- mkDerivation rec {
-   pname = "wstunnel";
--  version = "unstable-2019-01-28";
-+  version = "unstable-2020-07-12";
- 
-   src = fetchFromGitHub {
-     owner = "erebe";
-     repo = pname;
--    rev = "78cc5a5f1aa4dbcb25fa9b0efc9cfef3640672e4";
--    sha256 = "17y3yn7qg1h7jx9xs041sw63g51vyns236f60d2m2mghi49lm9i2";
-+    rev = "093a01fa3a34eee5efd8f827900e64eab9d16c05";
-+    sha256 = "17p9kq0ssz05qzl6fyi5a5fjbpn4bxkkwibb9si3fhzrxc508b59";
-   };
- 
--  patches = [
--    # Support GHC 8.6   https://github.com/erebe/wstunnel/pull/18
--    (fetchpatch {
--      url = "https://github.com/erebe/wstunnel/commit/8f348fea4dbf75874d5d930334377843763335ab.patch";
--      sha256 = "0a66jx7k97j3iyr7j5npbyq1lkhzz74r81mkas4nig7z3hny1gn9";
--    })
--  ];
--
-   isLibrary = false;
-   isExecutable = true;
- 
-@@ -31,13 +24,14 @@ mkDerivation rec {
-     async base base64-bytestring binary bytestring classy-prelude
-     connection hslogger mtl network network-conduit-tls
-     streaming-commons text unordered-containers websockets
-+    iproute
-   ];
- 
-   executableHaskellDepends = [
-     base bytestring classy-prelude cmdargs hslogger text
-   ];
- 
--  testHaskellDepends = [ base text ];
-+  testHaskellDepends = [ base text hspec ];
- 
-   homepage = "https://github.com/erebe/wstunnel";
-   description = "UDP and TCP tunnelling over WebSocket";
+Hm well I guess if we can't figure out the actual cause, this is the next best thing.
