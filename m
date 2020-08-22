@@ -1,31 +1,38 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "Arthur Gautier" <baloo@superbaloo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qemu: adds tpm support
-Date: Sat, 22 Aug 2020 17:37:53 +0000
-Message-ID: <96019@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qemu: adds tpm support
+Date: Sat, 22 Aug 2020 17:37:54 +0000
+Message-ID: <96019.patch.4e73ee6a53aa@nixpkgs.nixlore.dev>
+In-Reply-To: <96019@nixpkgs.nixlore.dev>
+References: <96019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96019/commits/4e73ee6a53aa13eb0e922971f7c34f7dc5de4590
 X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96019
-base-commit: e4dbe2aab608f3d02298536701d0ec52ad26f275
+ pkgs/applications/virtualization/qemu/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+index 7cbc3e4c6197..535f83711534 100644
+--- a/pkgs/applications/virtualization/qemu/default.nix
++++ b/pkgs/applications/virtualization/qemu/default.nix
+@@ -18,6 +18,7 @@
+ , openGLSupport ? sdlSupport, mesa, epoxy, libdrm
+ , virglSupport ? openGLSupport, virglrenderer
+ , smbdSupport ? false, samba
++, tpmSupport ? true
+ , hostCpuOnly ? false
+ , hostCpuTargets ? (if hostCpuOnly
+                     then (stdenv.lib.optional stdenv.isx86_64 "i386-softmmu"
+@@ -127,6 +128,7 @@ stdenv.mkDerivation rec {
+     ++ optional cephSupport "--enable-rbd"
+     ++ optional openGLSupport "--enable-opengl"
+     ++ optional virglSupport "--enable-virglrenderer"
++    ++ optional tpmSupport "--enable-tpm"
+     ++ optional smbdSupport "--smbd=${samba}/bin/smbd";
+ 
+   doCheck = false; # tries to access /dev
