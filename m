@@ -1,24 +1,24 @@
-From: "ardumont" <ardumont@users.noreply.github.com>
+From: "numkem" <numkem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] mediatomb: Improve service + add gerbera support and tests
-Date: Sat, 22 Aug 2020 07:53:25 +0000
-Message-ID: <93450.c678610289@nixpkgs.nixlore.dev>
-In-Reply-To: <93450@nixpkgs.nixlore.dev>
-References: <93450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/espanso: init module
+Date: Sat, 22 Aug 2020 13:22:52 +0000
+Message-ID: <93483.rc475089977@nixpkgs.nixlore.dev>
+In-Reply-To: <93483.rc473474203@nixpkgs.nixlore.dev>
+References: <93483@nixpkgs.nixlore.dev> <93483.rc473474203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93450#issuecomment-678610289
-X-GitHub-Login: ardumont
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93483#discussion_r475089977
+X-GitHub-Login: numkem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'll update the PR to resolve the conflicts on doc again and check the references you sent me.
+> diff --git a/nixos/modules/services/desktops/espanso.nix b/nixos/modules/services/desktops/espanso.nix
+> @@ -0,0 +1,25 @@
+> +{ config, lib, pkgs, ... }:
+> +
+> +with lib;
+> +let cfg = config.services.espanso;
+> +in {
+> +  meta = { maintainers = with stdenv.lib.maintainers; [ numkem ]; };
 
-done.
-
-----
-
-I like what I read about marvin.
-Thanks again ;)
-
-Cheers,
+Fixed!
