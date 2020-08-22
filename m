@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crawl: 0.24.1 -> 0.25.0
-Date: Sat, 22 Aug 2020 13:05:17 +0000
-Message-ID: <90215.c678638770@nixpkgs.nixlore.dev>
-In-Reply-To: <90215@nixpkgs.nixlore.dev>
-References: <90215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stm32cubemx: 5.3.0 -> 5.6.1
+Date: Sat, 22 Aug 2020 16:11:41 +0000
+Message-ID: <90254.closed.1598112701@nixpkgs.nixlore.dev>
+In-Reply-To: <90254@nixpkgs.nixlore.dev>
+References: <90254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90215#issuecomment-678638770
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90254
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-they looked fine for me in both version
+Closed without merging.
