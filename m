@@ -1,33 +1,32 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "Marek Fajkus" <marek.faj@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/services.imwheel: sleep 3s before restarting
-Date: Sat, 22 Aug 2020 12:51:21 +0000
-Message-ID: <95986@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/services.imwheel: sleep 3s before restarting
+Date: Sat, 22 Aug 2020 12:51:22 +0000
+Message-ID: <95986.patch.dcaa2d2c7414@nixpkgs.nixlore.dev>
+In-Reply-To: <95986@nixpkgs.nixlore.dev>
+References: <95986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95986/commits/dcaa2d2c7414028963fbaf1fefac87bb7aa80b11
 X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Imwheel service required restarting (`systemctl; --user restart imwheel.service`) in order to start working. Probably because it was racing with some other services initialization.
-
-###### Things done
-Delay imwheel start by 3s (value taken from redshift) to prevent the issue.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/95986
-base-commit: 379348cd5f3a10fee4a47afe3cd411833b09c849
+ nixos/modules/services/x11/imwheel.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/x11/imwheel.nix b/nixos/modules/services/x11/imwheel.nix
+index 3923df498e79..51f72dadbd43 100644
+--- a/nixos/modules/services/x11/imwheel.nix
++++ b/nixos/modules/services/x11/imwheel.nix
+@@ -61,7 +61,8 @@ in
+             "--kill"
+           ] ++ cfg.extraOptions);
+           ExecStop = "${pkgs.procps}/bin/pkill imwheel";
+-          Restart = "on-failure";
++          RestartSec = 3;
++          Restart = "always";
+         };
+       };
+     };
