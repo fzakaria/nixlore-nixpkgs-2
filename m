@@ -1,15 +1,33 @@
-From: "JJJollyjim" <JJJollyjim@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] matrix-appservice-irc: init at 0.20.1
-Date: Sat, 22 Aug 2020 06:25:57 +0000
-Message-ID: <95854.c678602626@nixpkgs.nixlore.dev>
-In-Reply-To: <95854@nixpkgs.nixlore.dev>
-References: <95854@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.03] rescuetime: 2.16.2.1 -> 2.16.3.1
+Date: Sat, 22 Aug 2020 06:26:34 +0000
+Message-ID: <95964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95854#issuecomment-678602626
-X-GitHub-Login: JJJollyjim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95964
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+###### Motivation for this change
+
+rescuetime currently fails to build in 20.03 due to an incorrect hash. This change fixes that by (1) pointing to a particular version, rather than the most recent version, (2) updating the hashes.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95964
+base-commit: 666d3103bb7cc0a21b3e37e45b0c314ec1c59c8b
