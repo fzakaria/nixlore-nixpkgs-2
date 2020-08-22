@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "ardumont" <ardumont@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitlab: Support incoming mail
-Date: Sat, 22 Aug 2020 01:24:05 +0000
-Message-ID: <93424.c678574494@nixpkgs.nixlore.dev>
-In-Reply-To: <93424@nixpkgs.nixlore.dev>
-References: <93424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] mediatomb: Improve service + add gerbera support and tests
+Date: Sat, 22 Aug 2020 07:19:44 +0000
+Message-ID: <93450.c678607398@nixpkgs.nixlore.dev>
+In-Reply-To: <93450@nixpkgs.nixlore.dev>
+References: <93450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93424#issuecomment-678574494
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93450#issuecomment-678607398
+X-GitHub-Login: ardumont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+@timokau @aanderse Cool, thanks for the information.
+
+I'll update the PR to resolve the conflicts on doc again and check the references you sent me.
