@@ -1,28 +1,57 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tensorflow: update to 2.3.0
-Date: Sat, 22 Aug 2020 03:33:26 +0000
-Message-ID: <95824.rc475040504@nixpkgs.nixlore.dev>
-In-Reply-To: <95824.patch.9cd240c14a57@nixpkgs.nixlore.dev>
-References: <95824@nixpkgs.nixlore.dev> <95824.patch.9cd240c14a57@nixpkgs.nixlore.dev>
+Subject: Re: envparse
+Date: Sat, 22 Aug 2020 03:33:58 +0000
+Message-ID: <95933.c678587721@nixpkgs.nixlore.dev>
+In-Reply-To: <95933@nixpkgs.nixlore.dev>
+References: <95933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95824#discussion_r475040504
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95933#issuecomment-678587721
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/h5py/default.nix b/pkgs/development/python-modules/h5py/default.nix
-> @@ -10,20 +10,14 @@ let
->    mpi = hdf5.mpi;
->    mpiSupport = hdf5.mpiSupport;
->  in buildPythonPackage rec {
-> -  version = "2.9.0";
-> +  version = "2.10.0";
->    pname = "h5py";
+Hey Steven!
 
-h5py doesn't seem to be compatible with the older version of numpy available for python2
-```suggestion
-  pname = "h5py";
-  disabled = isPy27;
+Here's a simple(?) example of building envparse at the commit you mentioned:
+
+```nix
+let
+  nixpkgs-src = builtins.fetchTarball {
+    # This is the `haskell-updates` branch as of 2020-08-22.  (This is only
+    # slightly ahead of `master`.  A recent commit from `master` could probably
+    # be used as well.)
+    url = "https://github.com/NixOS/nixpkgs/archive/36559bc6063706feeebd596b2505ed8b76607bf8.tar.gz";
+    sha256 = "0g0655wayr3jy1y9x3yswsv66flgp6xgvznggv1q3hh7hqx52v3r";
+  };
+
+  envparse-overlay = self: super: {
+    haskell = super.haskell // {
+      packageOverrides = hself: hsuper:
+        super.haskell.packageOverrides hself hsuper // {
+          envparse =
+            let
+              envparse-src = builtins.fetchTarball {
+                url = "https://github.com/supki/envparse/archive/de5944fb09e9d941fafa35c0f05446af348e7b4d.tar.gz";
+                sha256 = "0piljyzplj3bjylnxqfl4zpc3vc88i9fjhsj06bk7xj48dv3jg3b";
+              };
+            in
+            hself.callCabal2nix "envparse" envparse-src {};
+        };
+    };
+  };
+
+  nixpkgs = import nixpkgs-src {
+    overlays = [
+      envparse-overlay
+    ];
+  };
+in
+
+nixpkgs.haskellPackages.envparse
 ```
+
+This seems to build fine for me.  Note that the above is from a commit close to `master`, so it is possible that `envparse` is not working on the current 20.03 release branch.
+
+Does this help at all?  Or are you seeing problems with the hastory build as well?
