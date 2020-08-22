@@ -1,15 +1,27 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcoin-abc: 0.21.12 -> 0.21.13
-Date: Sat, 22 Aug 2020 08:03:41 +0000
-Message-ID: <95952.merged.1598083421@nixpkgs.nixlore.dev>
-In-Reply-To: <95952@nixpkgs.nixlore.dev>
-References: <95952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] makeBinaryWrapper: create binary wrappers
+Date: Sat, 22 Aug 2020 08:13:38 +0000
+Message-ID: <95569.rc475062097@nixpkgs.nixlore.dev>
+In-Reply-To: <95569.rc475057241@nixpkgs.nixlore.dev>
+References: <95569@nixpkgs.nixlore.dev> <95569.rc475057241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95952
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95569#discussion_r475062097
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8dce5a2e030b97ed2006a6dc0303ea5256c48bf6.
+> diff --git a/pkgs/build-support/make-binary-wrapper/src/lib/libwrapper/wrapper.nim b/pkgs/build-support/make-binary-wrapper/src/lib/libwrapper/wrapper.nim
+> @@ -0,0 +1,102 @@
+> [...]
+> +        item.modifyEnv()
+> +
+> +
+> +if existsEnv("NIX_DEBUG_WRAPPER"):
+> +    echo(jsonString)
+> +else:
+> +    # Unfortunately parsing JSON during compile-time is not supported.
+> +    let wrapperDescription = parseJson(jsonString)
+
+… or just generate Nim code directly?
