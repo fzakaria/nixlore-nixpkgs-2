@@ -1,15 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] go, buildGoModule, buildGoPackage: default to go 1.15
-Date: Sat, 22 Aug 2020 07:08:00 +0000
-Message-ID: <95885.merged.1598080080@nixpkgs.nixlore.dev>
-In-Reply-To: <95885@nixpkgs.nixlore.dev>
-References: <95885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] makeBinaryWrapper: create binary wrappers
+Date: Sat, 22 Aug 2020 07:10:26 +0000
+Message-ID: <95569.rc475057241@nixpkgs.nixlore.dev>
+In-Reply-To: <95569.patch.64062c91d869@nixpkgs.nixlore.dev>
+References: <95569@nixpkgs.nixlore.dev> <95569.patch.64062c91d869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95885
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95569#discussion_r475057241
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8a135660996c9e27e5f5c9eeaa929610226df3a.
+> diff --git a/pkgs/build-support/make-binary-wrapper/src/lib/libwrapper/wrapper.nim b/pkgs/build-support/make-binary-wrapper/src/lib/libwrapper/wrapper.nim
+> @@ -0,0 +1,102 @@
+> [...]
+> +        item.modifyEnv()
+> +
+> +
+> +if existsEnv("NIX_DEBUG_WRAPPER"):
+> +    echo(jsonString)
+> +else:
+> +    # Unfortunately parsing JSON during compile-time is not supported.
+> +    let wrapperDescription = parseJson(jsonString)
+
+I think the Npeg library could parse the environment at compile time - https://github.com/zevv/npeg
