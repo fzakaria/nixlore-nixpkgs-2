@@ -1,47 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyp2mat: 0.0.17 -> 0.0.18
-Date: Sat, 22 Aug 2020 09:27:25 +0000
-Message-ID: <95975.patch.55d5e762d072@nixpkgs.nixlore.dev>
-In-Reply-To: <95975@nixpkgs.nixlore.dev>
-References: <95975@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.ocamlgraph: make GTK support optional
+Date: Sat, 22 Aug 2020 09:32:48 +0000
+Message-ID: <95976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95975/commits/55d5e762d0720b572352f510e06e8843b3619306
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95976
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/electronics/hyp2mat/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/electronics/hyp2mat/default.nix b/pkgs/applications/science/electronics/hyp2mat/default.nix
-index 1fa2c23b5698..154b68dd5aa2 100644
---- a/pkgs/applications/science/electronics/hyp2mat/default.nix
-+++ b/pkgs/applications/science/electronics/hyp2mat/default.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "hyp2mat";
--  version = "0.0.17";
-+  version = "0.0.18";
- 
-   src = fetchFromGitHub {
-     owner = "koendv";
-     repo = "hyp2mat";
-     rev = "v${version}";
--    sha256 = "04bd2vrn8y1izir7pwl34a60cg2v05baqcrmpfdx5fvf33bbflaj";
-+    sha256 = "03ibk51swxfl7pfrhcrfiffdi4mnf8kla0g1xj1lsrvrjwapfx03";
-   };
- 
-   nativeBuildInputs = [
-@@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "Import Hyperlynx Boardsim files to openEMS, an open source 3D full-wave electromagnetic field solver";
--    homepage = https://github.com/koendv/hyp2mat;
-+    homepage = "https://github.com/koendv/hyp2mat";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ matthuszagh ];
-     platforms = platforms.linux;
+https://github.com/NixOS/nixpkgs/pull/95849#issuecomment-677998060
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/95976
+base-commit: 5a6da75b7d00232f09d6b8742299e45de7ab1a46
