@@ -1,65 +1,180 @@
 From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] unifi-poller: init at 2.0.1
-Date: Sat, 22 Aug 2020 14:14:25 +0000
-Message-ID: <95994.patch.9ef4d11344d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/unifi-poller: add unifi-poller service
+Date: Sat, 22 Aug 2020 14:14:26 +0000
+Message-ID: <95994.patch.6d9305ec9483@nixpkgs.nixlore.dev>
 In-Reply-To: <95994@nixpkgs.nixlore.dev>
 References: <95994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95994/commits/9ef4d11344d7eb908ea43ea7798f2ca182515afa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95994/commits/6d9305ec9483a70930b4497a5210f020a8d7c7ae
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../monitoring/unifi-poller/default.nix       | 26 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/servers/monitoring/unifi-poller/default.nix
+The module is somewhat opionionanted in the sense that it supports
+multiple controllers only in the recommnded approach described in
+https://github.com/unifi-poller/unifi-poller/wiki/Prometheus#approach-4-recommended
 
-diff --git a/pkgs/servers/monitoring/unifi-poller/default.nix b/pkgs/servers/monitoring/unifi-poller/default.nix
+In the longterm this should replace unifi-exporter which is no longer
+maintained.
+---
+ nixos/modules/module-list.nix                 |   1 +
+ .../services/monitoring/unifi-poller.nix      | 136 ++++++++++++++++++
+ 2 files changed, 137 insertions(+)
+ create mode 100644 nixos/modules/services/monitoring/unifi-poller.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index aee1fdb368d3..5dabdddaaf5e 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -553,6 +553,7 @@
+   ./services/monitoring/telegraf.nix
+   ./services/monitoring/thanos.nix
+   ./services/monitoring/tuptime.nix
++  ./services/monitoring/unifi-poller.nix
+   ./services/monitoring/ups.nix
+   ./services/monitoring/uptime.nix
+   ./services/monitoring/vnstat.nix
+diff --git a/nixos/modules/services/monitoring/unifi-poller.nix b/nixos/modules/services/monitoring/unifi-poller.nix
 new file mode 100644
-index 000000000000..2e5367e3ac67
+index 000000000000..c9d052e9f253
 --- /dev/null
-+++ b/pkgs/servers/monitoring/unifi-poller/default.nix
-@@ -0,0 +1,26 @@
-+{ stdenv, buildGoModule, fetchFromGitHub }:
++++ b/nixos/modules/services/monitoring/unifi-poller.nix
+@@ -0,0 +1,136 @@
++{ config, pkgs, lib, ... }:
 +
-+buildGoModule rec {
-+  pname = "unifi-poller";
-+  version = "2.0.1";
++with lib;
 +
-+  src = fetchFromGitHub {
-+    owner = "unifi-poller";
-+    repo = "unifi-poller";
-+    rev = "v${version}";
-+    sha256 = "16q9hrbl9qgilj3vb7865l1yx0xhm7m4sx5j1ys5vi63drq59g93";
++let
++  cfg = config.services.unifi-poller;
++
++  controllerConfig = types.submodule {
++    options = {
++      role = mkOption {
++        type = types.nullOr types.str;
++        description = "Role allows grouping of controllers. By default grouping is done on the URL.";
++        default = null;
++      };
++      url = mkOption {
++        type = types.str;
++        description = "URL of the Unifi controller.";
++        example = "https://127.0.0.1:8443";
++      };
++      username = mkOption {
++        type = types.str;
++        description = "Username used to access the unifi controller. The user needs read access.";
++        example = "unifipoller";
++      };
++      passwordFile = mkOption {
++        description = "File that containts the password to access the unifi controller.";
++        type = types.path;
++      };
++      verifySSL = mkOption {
++        description = "Wheter to verify the TLS certificate of the unifi controller.";
++        type = types.bool;
++        default = false;
++      };
++    };
 +  };
++  controllerToEnv = i: controller: (''
++    # Controller ${toString i}
++    export UP_UNIFI_CONTROLLER_${toString i}_URL="${controller.url}"
++    export UP_UNIFI_CONTROLLER_${toString i}_USER="${controller.username}"
++    export UP_UNIFI_CONTROLLER_${toString i}_PASS="$(cat ${escapeShellArg controller.passwordFile})"
++    export UP_UNIFI_CONTROLLER_${toString i}_VERIFY_SSL="${if controller.verifySSL then "true" else "false"}"
++  ''
++  + lib.optionalString (controller.role != null) ''
++    export UP_UNIFI_CONTROLLER_${toString i}_ROLE="${controller.role}"
++  '');
++  controllerEnvOptions = foldr (l: r: l + r) "" (imap0 controllerToEnv cfg.controllers);
 +
-+  vendorSha256 = "1fgcbg34g0a0f85qv7bjanv2lpnnszcrspfppp2lnj9kv52j4c1w";
++  influxdbEnvOptions = optionalString (cfg.influxdb.url != null) ''
++    # InfluxDB
++    export UP_INFLUXDB_URL="${cfg.influxdb.url}"
++    export UP_INFLUXDB_DB="${cfg.influxdb.db}"
++    export UP_INFLUXDB_USER="${cfg.influxdb.username}"
++    export UP_INFLUXDB_PASS="$(cat ${escapeShellArg cfg.influxdb.passwordFile})"
++    export UP_INFLUXDB_INTERVAL="${cfg.influxdb.interval}"
++  '';
 +
-+  subPackages = [ "." ];
++  prometheusEnvOptions = ''
++    # Prometheus
++    export UP_PROMETHEUS_DISABLE="${if cfg.prometheus.enable then "false" else "true"}"
++    export UP_PROMETHEUS_HTTP_LISTEN="${cfg.prometheus.httpListen}"
++  '';
 +
-+  buildFlagsArray = [ "-ldflags=-s -w -X github.com/prometheus/common/version.Version=${version}" ];
++in {
++  options = {
++    services.unifi-poller = {
++      enable = mkEnableOption "unifi-poller service";
 +
-+  meta = with stdenv.lib; {
-+    description = "Unifi-polles collects UniFi Controller, Site, Device & Client Data - Export to InfluxDB or Prometheus";
-+    homepage = "https://github.com/unifi-poller/unifi-poller";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ bachp ];
++      controllers = mkOption {
++        description = "Unifi controller configuration";
++        type = types.listOf controllerConfig;
++      };
++
++      prometheus = {
++        enable = mkOption {
++          description = "Enable the prometheus exporter.";
++          type = types.bool;
++          default = true;
++        };
++
++        httpListen = mkOption {
++          description = "Address and port to listen for incomming prometheus requests.";
++          type = types.str;
++          default = "0.0.0.0:9130";
++        };
++      };
++
++      influxdb = {
++        url = mkOption {
++          type = types.nullOr types.str;
++          description = "URL of the influx database server.";
++          example = "http://127.0.0.1:8086";
++          default = null;
++        };
++        db = mkOption {
++          type = types.str;
++          description = "Name of influx database. Must already exist and be writable.";
++          default = "unifi";
++        };
++        username = mkOption {
++          type = types.str;
++          description = "Username to access the influx database.";
++        };
++        passwordFile = mkOption {
++          description = "File that containts the password to access the influx database.";
++          type = types.path;
++        };
++        interval = mkOption {
++          type = types.str;
++          description = "How often to poll and collect metrics.";
++          example = "1m";
++          default = "30s";
++        };
++      };
++    };
 +  };
++  config = mkIf cfg.enable {
++    systemd.services.unifi-poller = {
++      description = "Unifi poller service";
++      wantedBy = ["multi-user.target"];
++      after = ["networking.target"];
++      script = ''
++        ${prometheusEnvOptions}
++        ${controllerEnvOptions}
++        ${influxdbEnvOptions}
++
++        # We configure unifi-poller via env variable, but it still tries to load a config file from /etc
++        # so we pass /dev/null as config file which is sufficient as the content of the file is not used.
++        exec ${pkgs.unifi-poller}/bin/unifi-poller -c /dev/null
++      '';
++      serviceConfig = {
++        DynamicUser = true;
++      };
++    };
++  };
++  meta.maintainers = with lib.maintainers; [ bachp ];
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 00735014afbc..748ed6684aeb 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16937,6 +16937,8 @@ in
- 
-   urserver = callPackage ../servers/urserver { };
- 
-+  unifi-poller = callPackage ../servers/monitoring/unifi-poller { };
-+
-   victoriametrics = callPackage ../servers/nosql/victoriametrics { };
- 
-   virtlyst = libsForQt5.callPackage ../servers/web-apps/virtlyst { };
