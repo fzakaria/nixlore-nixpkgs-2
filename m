@@ -1,24 +1,56 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "hloeffler" <hloeffler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pciutils: fixup musl support
-Date: Sat, 22 Aug 2020 20:52:44 +0000
-Message-ID: <96012.rc475137384@nixpkgs.nixlore.dev>
-In-Reply-To: <96012.patch.983967cdf414@nixpkgs.nixlore.dev>
-References: <96012@nixpkgs.nixlore.dev> <96012.patch.983967cdf414@nixpkgs.nixlore.dev>
+Subject: nix-channel --help not working
+Date: Sat, 22 Aug 2020 20:57:06 +0000
+Message-ID: <96032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96012#discussion_r475137384
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96032
+X-GitHub-Login: hloeffler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/pciutils/default.nix b/pkgs/tools/system/pciutils/default.nix
-> @@ -12,12 +12,15 @@ stdenv.mkDerivation rec {
->    buildInputs = [ zlib kmod which ];
->  
->    makeFlags = [
-> -    "SHARED=yes"
+**Describe the bug**
+nix-channel --help
+shows
+`sh: nroff: command not found`
 
-```suggestion
-    "SHARED=${if (!stdenv.hostPlatform.isMusl) then "yes" else "no"}"
+**To Reproduce**
+Steps to reproduce the behavior:
+1. nix-channel --help
+
+**Expected behavior**
+output
+
+**Additional context**
+nix-channel --help =>` sh: nroff: command not found`
+
+man man =>`man: no manual entry for 'man'`
+
+nixos-option documentation.man.enable => `Value:true`
+
+this is working:
+
+nix run nixpkgs.groff -c nix-channel --help
+
+**Notify maintainers**
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.58, NixOS, 20.03.2835.ebf59916232 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.6`
+ - channels(root): `"nixos-20.03.2835.ebf59916232, nixos-hardware"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
 ```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/96032
