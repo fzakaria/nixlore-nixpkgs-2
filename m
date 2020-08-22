@@ -1,15 +1,25 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus: 2.19.3 -> 2.20.1, fix thanos test
-Date: Sat, 22 Aug 2020 19:22:39 +0000
-Message-ID: <95845.merged.1598124159@nixpkgs.nixlore.dev>
-In-Reply-To: <95845@nixpkgs.nixlore.dev>
-References: <95845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] initrd: cross compile fix
+Date: Sat, 22 Aug 2020 19:31:49 +0000
+Message-ID: <96005.rc475123132@nixpkgs.nixlore.dev>
+In-Reply-To: <96005.rc475114553@nixpkgs.nixlore.dev>
+References: <96005@nixpkgs.nixlore.dev> <96005.rc475114553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95845
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96005#discussion_r475123132
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0436b987539b5447cadd1ea9c1eaea52b27a9be2.
+> diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
+> @@ -511,12 +513,20 @@ in
+>  
+>      boot.initrd.compressor = mkOption {
+>        internal = true;
+> -      default = "gzip -9n";
+> -      type = types.str;
+> +      default = "gzip";
+> +      type = types.oneOf [ "cat" "gzip" "bzip2" "xz" "lz4" "zstd" ];
+
+will add `lzop`, `xz` can do old `lzma` via `--format` (and is considered strictly better then `lzma` I think)
