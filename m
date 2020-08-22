@@ -1,34 +1,105 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresqlPackages.age: init at 0.2.0
-Date: Sat, 22 Aug 2020 18:16:20 +0000
-Message-ID: <96025@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresqlPackages.age: init at 0.2.0
+Date: Sat, 22 Aug 2020 18:16:21 +0000
+Message-ID: <96025.patch.58ba6ca2fe39@nixpkgs.nixlore.dev>
+In-Reply-To: <96025@nixpkgs.nixlore.dev>
+References: <96025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96025/commits/58ba6ca2fe390f1c6ada3cf1d6510e9a93990d34
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Apache AGE is an extension of PostgreSQL that provides an implementation
-of the openCypher query language.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Apache AGE is an extension of PostgreSQL that provides an
+implementation of the openCypher query language.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96025
-base-commit: c6fb81d90010cfde93f6890df1d891d3a2f4954c
+ pkgs/servers/sql/postgresql/ext/age.nix  | 65 ++++++++++++++++++++++++
+ pkgs/servers/sql/postgresql/packages.nix |  2 +
+ 2 files changed, 67 insertions(+)
+ create mode 100644 pkgs/servers/sql/postgresql/ext/age.nix
+
+diff --git a/pkgs/servers/sql/postgresql/ext/age.nix b/pkgs/servers/sql/postgresql/ext/age.nix
+new file mode 100644
+index 000000000000..09021317cd13
+--- /dev/null
++++ b/pkgs/servers/sql/postgresql/ext/age.nix
+@@ -0,0 +1,65 @@
++{ stdenv, fetchFromGitHub, bison, flex, postgresql }:
++
++stdenv.mkDerivation rec {
++  pname = "age";
++  version = "0.2.0";
++
++  src = fetchFromGitHub {
++    owner = "bitnine-oss";
++    repo = "AgensGraph-Extension";
++    rev = "v${version}";
++    sha256 = "0way59lj30727jlz2qz6rnw4fsxcd5028xcwgrwk7jxcaqi5fa17";
++  };
++
++  buildInputs = [ postgresql ];
++
++  makeFlags = [
++    "BISON=${bison}/bin/bison"
++    "FLEX=${flex}/bin/flex"
++  ];
++
++  installPhase = ''
++    install -D -t $out/lib *.so
++    install -D -t $out/share/postgresql/extension *.sql
++    install -D -t $out/share/postgresql/extension *.control
++  '';
++
++  passthru.tests = stdenv.mkDerivation {
++    inherit version src;
++
++    pname = "age-regression";
++
++    dontConfigure = true;
++
++    buildPhase = let
++      postgresqlAge = postgresql.withPackages (ps: [ ps.age ]);
++    in ''
++      # The regression tests need to be run in the order specified in the Makefile.
++      echo -e "include Makefile\nfiles:\n\t@echo \$(REGRESS)" > Makefile.regress
++      REGRESS_TESTS=$(make -f Makefile.regress files)
++
++      ${postgresql}/lib/pgxs/src/test/regress/pg_regress \
++        --inputdir=./ \
++        --bindir='${postgresqlAge}/bin' \
++        --encoding=UTF-8 \
++        --load-extension=age \
++        --inputdir=./regress --outputdir=./regress --temp-instance=./regress/instance \
++        --port=61958 --dbname=contrib_regression \
++        $REGRESS_TESTS
++    '';
++
++    installPhase = ''
++      touch $out
++    '';
++  };
++
++  meta = with stdenv.lib; {
++    description = "A graph database extension for PostgreSQL";
++    homepage = "https://github.com/bitnine-oss/AgensGraph-Extension";
++    changelog = "https://github.com/bitnine-oss/AgensGraph-Extension/releases/tag/v${version}";
++    maintainers = with maintainers; [ danieldk ];
++    platforms = postgresql.meta.platforms;
++    license = licenses.asl20;
++    broken = versionOlder postgresql.version "11.0";
++  };
++}
+diff --git a/pkgs/servers/sql/postgresql/packages.nix b/pkgs/servers/sql/postgresql/packages.nix
+index 44e560a5f837..6dbb7a8ed11a 100644
+--- a/pkgs/servers/sql/postgresql/packages.nix
++++ b/pkgs/servers/sql/postgresql/packages.nix
+@@ -1,5 +1,7 @@
+ self: super: {
+ 
++    age = super.callPackage ./ext/age.nix { };
++
+     periods = super.callPackage ./ext/periods.nix { };
+ 
+     postgis = super.callPackage ./ext/postgis.nix {
