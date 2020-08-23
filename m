@@ -1,31 +1,31 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] cri-o, podman: add/update passthru.tests
-Date: Sun, 23 Aug 2020 22:51:49 +0000
-Message-ID: <96124@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] cni-plugins: inherit tests
+Date: Sun, 23 Aug 2020 22:51:50 +0000
+Message-ID: <96124.patch.b3dd11e33b8f@nixpkgs.nixlore.dev>
+In-Reply-To: <96124@nixpkgs.nixlore.dev>
+References: <96124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96124/commits/b3dd11e33b8f4d26b8829d46599f7df41ebe8595
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96124
-base-commit: 1c551f977890f4414787d4f42d91e767d8f421ea
+ pkgs/applications/networking/cluster/cni/plugins.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/cluster/cni/plugins.nix b/pkgs/applications/networking/cluster/cni/plugins.nix
+index d3b2addee109..1b97a3651c7d 100644
+--- a/pkgs/applications/networking/cluster/cni/plugins.nix
++++ b/pkgs/applications/networking/cluster/cni/plugins.nix
+@@ -38,7 +38,7 @@ buildGoModule rec {
+     "plugins/meta/tuning"
+   ];
+ 
+-  passthru.tests.podman = nixosTests.podman;
++  passthru.tests = { inherit (nixosTests) podman; };
+ 
+   meta = with lib; {
+     description = "Some standard networking plugins, maintained by the CNI team";
