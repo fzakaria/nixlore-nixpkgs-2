@@ -1,27 +1,27 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/hercules-ci-agent: init
-Date: Sun, 23 Aug 2020 18:19:04 +0000
-Message-ID: <94804.rc475249339@nixpkgs.nixlore.dev>
-In-Reply-To: <94804.rc471782939@nixpkgs.nixlore.dev>
-References: <94804@nixpkgs.nixlore.dev> <94804.rc471782939@nixpkgs.nixlore.dev>
+Date: Sun, 23 Aug 2020 18:19:09 +0000
+Message-ID: <94804.rc475249356@nixpkgs.nixlore.dev>
+In-Reply-To: <94804.rc471790110@nixpkgs.nixlore.dev>
+References: <94804@nixpkgs.nixlore.dev> <94804.rc471790110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94804#discussion_r475249339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94804#discussion_r475249356
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/hercules-ci-agent/common.nix b/nixos/modules/services/continuous-integration/hercules-ci-agent/common.nix
-> @@ -0,0 +1,215 @@
+> diff --git a/nixos/modules/services/continuous-integration/hercules-ci-agent/default.nix b/nixos/modules/services/continuous-integration/hercules-ci-agent/default.nix
+> @@ -0,0 +1,85 @@
 > [...]
-> +  options.services.hercules-ci-agent = {
-> +    enable = mkOption {
-> +      type = types.bool;
-> +      default = false;
-> +      description = ''
-> +        Enable to run Hercules CI Agent as a system service.
-> +
-> +        <link xlink:href="https://hercules-ci.com">Hercules CI</link> is a
+> +        # Wait a bit, with the effect of bundling up file changes into a single
+> +        # run of this script and hopefully a single restart.
+> +        sleep 10
+> +        if systemctl is-active --quiet hercules-ci-agent.service; then
+> +          if ${testCommand}; then
+> +            systemctl restart hercules-ci-agent.service
+> +          else
+> +            echo 1>&2 "WARNING: Not restarting agent because config is not valid at this time."
 
-Good point. In this specific case I think making it a URL just adds noise, but further down I've done it to a 'deep' link. Thanks!
+Done.
