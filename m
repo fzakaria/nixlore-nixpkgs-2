@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tflint: 0.19.0 -> 0.19.1
-Date: Sun, 23 Aug 2020 17:10:42 +0000
-Message-ID: <96095.merged.1598202642@nixpkgs.nixlore.dev>
-In-Reply-To: <96095@nixpkgs.nixlore.dev>
-References: <96095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixosTests.containers-reloadable: fixes
+Date: Sun, 23 Aug 2020 17:22:25 +0000
+Message-ID: <96070.merged.1598203345@nixpkgs.nixlore.dev>
+In-Reply-To: <96070@nixpkgs.nixlore.dev>
+References: <96070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96095
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96070
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09b6b045693372a5b89d0434344ad4dd632e742a.
+Merged into master as 54cb0ed5cf8988f2d71a3964e65c4b81450f7735.
