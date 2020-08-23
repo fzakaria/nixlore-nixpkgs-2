@@ -1,26 +1,17 @@
-From: "oyren" <oyren@users.noreply.github.com>
+From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] write_stylus: refactor (sha256)
-Date: Sun, 23 Aug 2020 19:44:35 +0000
-Message-ID: <96029.rc475257325@nixpkgs.nixlore.dev>
-In-Reply-To: <96029.rc475251492@nixpkgs.nixlore.dev>
-References: <96029@nixpkgs.nixlore.dev> <96029.rc475251492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.librosa: fix required package pooch
+Date: Sun, 23 Aug 2020 19:47:03 +0000
+Message-ID: <95605.c678816395@nixpkgs.nixlore.dev>
+In-Reply-To: <95605@nixpkgs.nixlore.dev>
+References: <95605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96029#discussion_r475257325
-X-GitHub-Login: oyren
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95605#issuecomment-678816395
+X-GitHub-Login: GuillaumeDesforges
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/write_stylus/default.nix b/pkgs/applications/graphics/write_stylus/default.nix
-> @@ -36,8 +29,11 @@ mkDerivation rec {
->      # symlink the binary to bin/
->      ln -s $out/Write/Write $out/bin/Write
->  
-> +    # Create desktop item
->      mkdir -p $out/share/applications
->      ln -s ${desktopItem}/share/applications/* $out/share/applications/
-> +    mkdir -p $out/share/icons
-> +    ln -s $out/Write/Write144x144.png $out/share/icons/write.png
+> Please follow CONTRIBUTING.md and manual#submitting-changes-making-patches when creating commits.
 
-You're right, I changed it.
+I understand your reply, however I have looked at the manual again and could not find anything about "1 commit per package" policy. It makes sense though, and I will make the required changes.
