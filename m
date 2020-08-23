@@ -1,19 +1,24 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lvm2: 2.03.09 -> 2.03.10
-Date: Sun, 23 Aug 2020 15:51:52 +0000
-Message-ID: <96013.r473022180@nixpkgs.nixlore.dev>
-In-Reply-To: <96013@nixpkgs.nixlore.dev>
-References: <96013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jxrlib: fix/enable for darwin
+Date: Sun, 23 Aug 2020 15:57:47 +0000
+Message-ID: <95625.rc475235468@nixpkgs.nixlore.dev>
+In-Reply-To: <95625.patch.1bee13eff3a1@nixpkgs.nixlore.dev>
+References: <95625@nixpkgs.nixlore.dev> <95625.patch.1bee13eff3a1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96013#pullrequestreview-473022180
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95625#discussion_r475235468
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/jxrlib/default.nix b/pkgs/development/libraries/jxrlib/default.nix
+> @@ -13,6 +13,12 @@ stdenv.mkDerivation rec {
+>      sha256 = "0rk3hbh00nw0wgbfbqk1szrlfg3yq7w6ar16napww3nrlm9cj65w";
+>    };
+>  
+> +  postPatch = stdenv.lib.optionalString stdenv.isDarwin ''
+> +    substituteInPlace Makefile \
+> +      --replace '-shared' '-dynamiclib -undefined dynamic_lookup' \
 
-Do not see anything suspicious in the changelog: https://sourceware.org/git/?p=lvm2.git;a=blob;f=WHATS_NEW;h=c735f3466ac85917b1d379715bcc2e1814436ae6;hb=4d9f0606beb0acb329794909560433c08b50875d
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+What does `-dynamiclib` do out of interest?
