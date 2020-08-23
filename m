@@ -1,36 +1,65 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] wxGTK*: Remove abandoned dependencies
-Date: Sun, 23 Aug 2020 20:48:35 +0000
-Message-ID: <96120@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] wxGTK28: drop ancient deps
+Date: Sun, 23 Aug 2020 20:48:36 +0000
+Message-ID: <96120.patch.55a7a01e8086@nixpkgs.nixlore.dev>
+In-Reply-To: <96120@nixpkgs.nixlore.dev>
+References: <96120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96120/commits/55a7a01e808654c8f251ce177ba4e5e7c2b0eb78
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 The many-years abandoned GStreamer 0.10 branch no longer builds so let's remove it. Hopefully nothing used it these days.
 
 GConf has been abandoned for years too and would not work without user running the daemon.
-
-cc https://github.com/NixOS/nixpkgs/issues/39975 https://github.com/NixOS/nixpkgs/pull/93540
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96120
-base-commit: c30c1b501ecf18d8b6316547a9bc8194bf3e63cb
+ pkgs/development/libraries/wxwidgets/2.8/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix                      | 5 +----
+ 2 files changed, 3 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/libraries/wxwidgets/2.8/default.nix b/pkgs/development/libraries/wxwidgets/2.8/default.nix
+index 98cf0d58479b..deb7d19c0de1 100644
+--- a/pkgs/development/libraries/wxwidgets/2.8/default.nix
++++ b/pkgs/development/libraries/wxwidgets/2.8/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, pkgconfig, gtk2, libXinerama, libSM, libXxf86vm, xorgproto
+-, gstreamer, gst-plugins-base, GConf, libX11, cairo
++, libX11, cairo
+ , libGLSupported ? stdenv.lib.elem stdenv.hostPlatform.system stdenv.lib.platforms.mesaPlatforms
+ , withMesa ? stdenv.lib.elem stdenv.hostPlatform.system stdenv.lib.platforms.mesaPlatforms
+ , libGLU ? null, libGL ? null
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+     sha256 = "1l1w4i113csv3bd5r8ybyj0qpxdq83lj6jrc5p7cc10mkwyiagqz";
+   };
+ 
+-  buildInputs = [ gtk2 libXinerama libSM libXxf86vm xorgproto gstreamer gst-plugins-base GConf libX11 cairo ]
++  buildInputs = [ gtk2 libXinerama libSM libXxf86vm xorgproto libX11 cairo ]
+     ++ optional withMesa libGLU;
+ 
+   nativeBuildInputs = [ pkgconfig ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5b0985e78393..fc051bf193da 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15563,9 +15563,7 @@ in
+   wxGTK30 = wxGTK30-gtk2;
+   wxGTK31 = wxGTK31-gtk2;
+ 
+-  wxGTK28 = callPackage ../development/libraries/wxwidgets/2.8 {
+-    inherit (gnome2) GConf;
+-  };
++  wxGTK28 = callPackage ../development/libraries/wxwidgets/2.8 { };
+ 
+   wxGTK29 = callPackage ../development/libraries/wxwidgets/2.9 {
+     inherit (gnome2) GConf;
+@@ -24400,7 +24398,6 @@ in
+   fsg = callPackage ../games/fsg {
+     wxGTK = wxGTK28.override {
+       unicode = false;
+-      gst-plugins-base = null;
+     };
+   };
+ 
