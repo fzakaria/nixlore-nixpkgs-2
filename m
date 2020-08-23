@@ -1,13 +1,13 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] printrun: 1.6.0 -> 2.0.0rc5
-Date: Sun, 23 Aug 2020 07:20:31 +0000
-Message-ID: <90272.rc475183345@nixpkgs.nixlore.dev>
+Date: Sun, 23 Aug 2020 07:25:26 +0000
+Message-ID: <90272.rc475183903@nixpkgs.nixlore.dev>
 In-Reply-To: <90272.rc475079273@nixpkgs.nixlore.dev>
 References: <90272@nixpkgs.nixlore.dev> <90272.rc475079273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90272#discussion_r475183345
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90272#discussion_r475183903
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +python36Packages.buildPythonApplication rec {
 > +  name = "printrun";
 
-hmm, indeed. Weird. can you bump the version anyway so I can try it localy?
+Done
