@@ -1,12 +1,12 @@
 From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] makeModulesClosure: fixup firmware extraction
-Date: Sun, 23 Aug 2020 16:42:08 +0000
-Message-ID: <96008.rc475239843@nixpkgs.nixlore.dev>
+Date: Sun, 23 Aug 2020 16:44:15 +0000
+Message-ID: <96008.rc475240035@nixpkgs.nixlore.dev>
 In-Reply-To: <96008.rc475213901@nixpkgs.nixlore.dev>
 References: <96008@nixpkgs.nixlore.dev> <96008.rc475213901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96008#discussion_r475239843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96008#discussion_r475240035
 X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,6 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +        # name:           unix
 > +        if test "$i" = "name:"; then break; fi
 
-The intention is to "continue" to the next module. But because it's two nested loops, I break the inner one, otherwise (using the example provided) we match on `name:` which we would continue/skip, then we're feeded  `unix` (which is wrong too).
-
-We should break the inner one, and continue on the outer one.
+I somewhat agree `modinfo` acts weird, piping it to `| grep -v` actually sounds better. Let me know.
