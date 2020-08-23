@@ -1,15 +1,15 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.mutter: 3.36.4 -> 3.36.5
-Date: Sun, 23 Aug 2020 16:10:38 +0000
-Message-ID: <95474.c678792948@nixpkgs.nixlore.dev>
-In-Reply-To: <95474@nixpkgs.nixlore.dev>
-References: <95474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tk: fix installation on macOS
+Date: Sun, 23 Aug 2020 17:23:11 +0000
+Message-ID: <95510.c678801010@nixpkgs.nixlore.dev>
+In-Reply-To: <95510@nixpkgs.nixlore.dev>
+References: <95510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95474#issuecomment-678792948
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95510#issuecomment-678801010
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, autostart file looks promising, will make a PR.
+@GrahamcOfBorg build tk
