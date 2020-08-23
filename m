@@ -1,15 +1,23 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.awkward1: 0.2.27 -> 0.2.33
-Date: Sun, 23 Aug 2020 06:52:52 +0000
-Message-ID: <96053.c678737247@nixpkgs.nixlore.dev>
-In-Reply-To: <96053@nixpkgs.nixlore.dev>
-References: <96053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] util-linux: 2.35.2 -> 2.36
+Date: Sun, 23 Aug 2020 06:53:36 +0000
+Message-ID: <96040.r472985653@nixpkgs.nixlore.dev>
+In-Reply-To: <96040@nixpkgs.nixlore.dev>
+References: <96040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96053#issuecomment-678737247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96040#pullrequestreview-472985653
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-staging has 0.2.31, so i guess this is still an upgrade
+since this change causes over 5000 rebuilds, do you mind targeting the staging branch
+
+```
+git rebase --onto=staging HEAD~1
+git push .. ... --force
+```
+then change the base branch in the github PR from `master` -> `staging`
+
+See https://nixos.org/nixpkgs/manual/#submitting-changes-staging-branch for more details on staging branch
