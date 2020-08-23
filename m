@@ -1,32 +1,74 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/security/misc: add option unprivilegedUsernsClone
-Date: Sun, 23 Aug 2020 10:24:17 +0000
-Message-ID: <96080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/security/misc: add option unprivilegedUsernsClone
+Date: Sun, 23 Aug 2020 10:24:18 +0000
+Message-ID: <96080.patch.e21e5a948393@nixpkgs.nixlore.dev>
+In-Reply-To: <96080@nixpkgs.nixlore.dev>
+References: <96080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96080/commits/e21e5a94839383e542f2e4b5629e9087658e0984
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Needed to work Podman with hardened profile.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96080
-base-commit: 6a6d4c9b39a4e1e85b0241c6eff1f99d282d9a4f
+ nixos/modules/profiles/hardened.nix |  5 ++++-
+ nixos/modules/security/misc.nix     | 14 ++++++++++++++
+ 2 files changed, 18 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/profiles/hardened.nix b/nixos/modules/profiles/hardened.nix
+index ef8c0d74f062..7bff79e82730 100644
+--- a/nixos/modules/profiles/hardened.nix
++++ b/nixos/modules/profiles/hardened.nix
+@@ -1,7 +1,7 @@
+ # A profile with most (vanilla) hardening options enabled by default,
+ # potentially at the cost of features and performance.
+ 
+-{ lib, pkgs, ... }:
++{ config, lib, pkgs, ... }:
+ 
+ with lib;
+ 
+@@ -27,6 +27,9 @@ with lib;
+ 
+   security.forcePageTableIsolation = mkDefault true;
+ 
++  # This is required by podman to run containers in rootless mode.
++  security.unprivilegedUsernsClone = mkDefault config.virtualisation.containers.enable;
++
+   security.virtualisation.flushL1DataCache = mkDefault "always";
+ 
+   security.apparmor.enable = mkDefault true;
+diff --git a/nixos/modules/security/misc.nix b/nixos/modules/security/misc.nix
+index 16e3bfb14199..d51dbbb77f71 100644
+--- a/nixos/modules/security/misc.nix
++++ b/nixos/modules/security/misc.nix
+@@ -27,6 +27,16 @@ with lib;
+       '';
+     };
+ 
++    security.unprivilegedUsernsClone = mkOption {
++      type = types.bool;
++      default = false;
++      description = ''
++        When disabled, unprivileged users will not be able to create new namespaces.
++        By default unprivileged user namespaces are disabled.
++        This option only works in a hardened profile.
++      '';
++    };
++
+     security.protectKernelImage = mkOption {
+       type = types.bool;
+       default = false;
+@@ -115,6 +125,10 @@ with lib;
+       ];
+     })
+ 
++    (mkIf config.security.unprivilegedUsernsClone {
++      boot.kernel.sysctl."kernel.unprivileged_userns_clone" = mkDefault true;
++    })
++
+     (mkIf config.security.protectKernelImage {
+       # Disable hibernation (allows replacing the running kernel)
+       boot.kernelParams = [ "nohibernate" ];
