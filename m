@@ -1,38 +1,32 @@
-From: "kraem" <ebrin.ronnie@protonmail.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rar2fs: 1.29.0 -> 1.29.1
-Date: Sun, 23 Aug 2020 10:10:35 +0000
-Message-ID: <96079.patch.afe699eb058b@nixpkgs.nixlore.dev>
-In-Reply-To: <96079@nixpkgs.nixlore.dev>
-References: <96079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/security/misc: add option unprivilegedUsernsClone
+Date: Sun, 23 Aug 2020 10:24:17 +0000
+Message-ID: <96080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96079/commits/afe699eb058bf288e08fbc4155d74cb790ea1a6c
-X-GitHub-Login: kraem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96080
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/rar2fs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Needed to work Podman with hardened profile.
 
-diff --git a/pkgs/tools/filesystems/rar2fs/default.nix b/pkgs/tools/filesystems/rar2fs/default.nix
-index 81cd1191b0bf..816aa1498cc6 100644
---- a/pkgs/tools/filesystems/rar2fs/default.nix
-+++ b/pkgs/tools/filesystems/rar2fs/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rar2fs";
--  version = "1.29.0";
-+  version = "1.29.1";
- 
-   src = fetchFromGitHub {
-     owner = "hasse69";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "137hv2fhlbdca6qyf4vjv1sl87g02zn137ja0fdjbzcc9y1n96d3";
-+    sha256 = "03m20bnlm70xamrxnswxs4fzc2lr2wr6f7jq6b3a8sdwq3pqbzzx";
-   };
- 
-   postPatch = ''
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96080
+base-commit: 6a6d4c9b39a4e1e85b0241c6eff1f99d282d9a4f
