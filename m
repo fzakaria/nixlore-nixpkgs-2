@@ -1,32 +1,31 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests.hocker-fetchdocker: mark as broken
-Date: Sun, 23 Aug 2020 09:23:24 +0000
-Message-ID: <96076.patch.aa55b14beba7@nixpkgs.nixlore.dev>
-In-Reply-To: <96076@nixpkgs.nixlore.dev>
-References: <96076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] radicale: 3.0.3 -> 3.0.4
+Date: Sun, 23 Aug 2020 09:33:08 +0000
+Message-ID: <96077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96076/commits/aa55b14beba76e60a50c2c9381da1e768e96b925
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96077
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This test tries to download from the official docker registry. I don't
-know how this could ever work, but let's mark it as broken for now.
----
- nixos/tests/hocker-fetchdocker/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/nixos/tests/hocker-fetchdocker/default.nix b/nixos/tests/hocker-fetchdocker/default.nix
-index 6dbd8031174c..978dbf310b12 100644
---- a/nixos/tests/hocker-fetchdocker/default.nix
-+++ b/nixos/tests/hocker-fetchdocker/default.nix
-@@ -2,6 +2,7 @@ import ../make-test-python.nix ({ pkgs, ...} : {
-   name = "test-hocker-fetchdocker";
-   meta = with pkgs.stdenv.lib.maintainers; {
-     maintainers = [ ixmatus ];
-+    broken = true; # tries to download from registry-1.docker.io - how did this ever work?
-   };
- 
-   machine = import ./machine.nix;
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96077
+base-commit: 15d98507ee48dd016b2740462edb7ecf49c5c846
