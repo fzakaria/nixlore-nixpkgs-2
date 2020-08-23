@@ -1,42 +1,37 @@
-From: "Serg Nesterov" <i.am.cust0dian@gmail.com>
+From: "LouisDK1" <LouisDK1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] navi: 2.7.1 -> 2.8.0
-Date: Sun, 23 Aug 2020 19:37:01 +0000
-Message-ID: <96110.patch.2eba4b7ae576@nixpkgs.nixlore.dev>
-In-Reply-To: <96110@nixpkgs.nixlore.dev>
-References: <96110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: Add optional libdbusmenu-glib support
+Date: Sun, 23 Aug 2020 19:38:49 +0000
+Message-ID: <96078.rc475256791@nixpkgs.nixlore.dev>
+In-Reply-To: <96078.rc475207195@nixpkgs.nixlore.dev>
+References: <96078@nixpkgs.nixlore.dev> <96078.rc475207195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96110/commits/2eba4b7ae576e32a9e90d1c8d2063766900f2b93
-X-GitHub-Login: cust0dian-old
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96078#discussion_r475256791
+X-GitHub-Login: LouisDK1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/navi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+> @@ -110,10 +112,9 @@ in stdenv.mkDerivation rec {
+>  
+>    preFixup = ''
+>      gappsWrapperArgs+=(
+> -      --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [ stdenv.cc.cc ] }"
+> +      --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath ([ stdenv.cc.cc ] ++ stdenv.lib.optional enableLibdbusmenuSupport libdbusmenu-glib) }"
 
-diff --git a/pkgs/applications/misc/navi/default.nix b/pkgs/applications/misc/navi/default.nix
-index e403ccea0da3..548d49422b52 100644
---- a/pkgs/applications/misc/navi/default.nix
-+++ b/pkgs/applications/misc/navi/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "navi";
--  version = "2.7.1";
-+  version = "2.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "denisidoro";
-     repo = "navi";
-     rev = "v${version}";
--    sha256 = "12p9l41k7isaapr0xbsm7brkjrv7i8826y029i12psz92nsynk29";
-+    sha256 = "0w63yx4c60r05nfswv61jw3l3zbl5n1s396a6f4ayn52fb6rxwg1";
-   };
- 
--  cargoSha256 = "11dc3gc7fyikbbgacmljhysr2sl7lmq6w3bsfcf2cqny39r25yp0";
-+  cargoSha256 = "06xpk04nxkm7h4nn235x8a4gi0qhscj8kkl2f9gqphlfmm56kjfn";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+I tried this:
+
+>   runtimeDependencies = [
+>     gappsWrapperArgs+=(
+>       --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath ([ stdenv.cc.cc ] ++ stdenv.lib.optional enableLibdbusmenuSupport libdbusmenu) }"
+>       ${customLanguageWrapperArgs}
+>     )
+>   ]
+
+But get this error at build:
+
+> error: syntax error, unexpected '+', at ~/nixpkgs/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix:114:21
+> (use '--show-trace' to show detailed location information)
+
+Line 114 is the line under "runtimeDependencies = ["
