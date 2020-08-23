@@ -1,33 +1,43 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mailnag: Fix pluginDeps usage & comment
-Date: Sun, 23 Aug 2020 13:07:41 +0000
-Message-ID: <96091@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mailnag: Fix pluginDeps usage & comment
+Date: Sun, 23 Aug 2020 13:07:42 +0000
+Message-ID: <96091.patch.62f2fea77b22@nixpkgs.nixlore.dev>
+In-Reply-To: <96091@nixpkgs.nixlore.dev>
+References: <96091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96091/commits/62f2fea77b2254cb8bc65f335f73781cfb94f033
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-After doing a fresh NixOS installation, I noticed the goa plugin wasn't even usable, but it worked for me when I wrote https://github.com/NixOS/nixpkgs/pull/94202 due to the proper environment being set never the less. cc @jonringer who reviewed https://github.com/NixOS/nixpkgs/pull/94202 .
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96091
-base-commit: 3a84452a6e32131110f6094945b49443b59fa849
+ .../networking/mailreaders/mailnag/default.nix             | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/mailnag/default.nix b/pkgs/applications/networking/mailreaders/mailnag/default.nix
+index 6d315049d240..d74797dbc50b 100644
+--- a/pkgs/applications/networking/mailreaders/mailnag/default.nix
++++ b/pkgs/applications/networking/mailreaders/mailnag/default.nix
+@@ -16,7 +16,7 @@
+ # Available plugins (can be overriden)
+ , availablePlugins
+ # Used in the withPlugins interface at passthru, can be overrided directly, or
+-# prefarably via e.g: `mailnag.withPlugins(["goa"])`
++# prefarably via e.g: `mailnag.withPlugins([mailnag.availablePlugins.goa])`
+ , mailnag
+ , userPlugins ? [ ]
+ , pluginsDeps ? [ ]
+@@ -72,7 +72,10 @@ python3Packages.buildPythonApplication rec {
+         pluginsDeps = lib.flatten (lib.catAttrs "buildInputs" plugs);
+         self = mailnag;
+       in
+-        self.override { userPlugins = plugs; };
++        self.override {
++          userPlugins = plugs;
++          inherit pluginsDeps;
++        };
+   };
+ 
+   # See https://nixos.org/nixpkgs/manual/#ssec-gnome-common-issues-double-wrapped
