@@ -1,21 +1,22 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "masipcat" <masipcat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixosTests.virtualbox: Port to python
-Date: Sun, 23 Aug 2020 11:59:04 +0000
-Message-ID: <94858.r473005328@nixpkgs.nixlore.dev>
-In-Reply-To: <94858@nixpkgs.nixlore.dev>
-References: <94858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add Chatty and feedbackd
+Date: Sun, 23 Aug 2020 15:09:17 +0000
+Message-ID: <94820.rc475230555@nixpkgs.nixlore.dev>
+In-Reply-To: <94820.rc471118173@nixpkgs.nixlore.dev>
+References: <94820@nixpkgs.nixlore.dev> <94820.rc471118173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94858#pullrequestreview-473005328
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94820#discussion_r475230555
+X-GitHub-Login: masipcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -70,6 +70,7 @@ mapAliases ({
+>    casperjs = throw "casperjs has been removed, it was abandoned by upstream and broken.";
+>    catfish = xfce.catfish; # added 2019-12-22
+>    cgmanager = throw "cgmanager was deprecated by lxc and therefore removed from nixpkgs."; # added 2020-06-05
+> +  chatty-with-plugins = chatty; # added 2020-08-16
 
-I think this is an excellent first step towards rescuing this important test. We can improve on it later on to make it more reliable.
-
-I'm personally in favor of using the 64-bit / nested KVM options by default, but that can be a different PR.
-
-Reviewed-by: blitz <blitz@users.noreply.github.com>
+I'm sorry, we don't want an alias for the plugins or this file isn't the right place?
