@@ -1,15 +1,15 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/gnome3: start terminal with autostart file
-Date: Sun, 23 Aug 2020 17:10:00 +0000
-Message-ID: <96102.merged.1598202600@nixpkgs.nixlore.dev>
-In-Reply-To: <96102@nixpkgs.nixlore.dev>
-References: <96102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mutagen: 0.11.6 -> 0.11.7
+Date: Sun, 23 Aug 2020 17:10:11 +0000
+Message-ID: <96066.merged.1598202611@nixpkgs.nixlore.dev>
+In-Reply-To: <96066@nixpkgs.nixlore.dev>
+References: <96066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96102
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96066
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7aaf5262258a4c2e7366510d0978050f0ed965c4.
+Merged into master as ccce76bc2e50332281bdb747252b7d43e52eb57d.
