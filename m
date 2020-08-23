@@ -1,26 +1,19 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] makeModulesClosure: fixup firmware extraction
-Date: Sun, 23 Aug 2020 16:13:10 +0000
-Message-ID: <96008.rc475237045@nixpkgs.nixlore.dev>
-In-Reply-To: <96008.rc475213901@nixpkgs.nixlore.dev>
-References: <96008@nixpkgs.nixlore.dev> <96008.rc475213901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-shell: 3.36.4 -> 3.36.5
+Date: Sun, 23 Aug 2020 16:13:56 +0000
+Message-ID: <95694.r473023749@nixpkgs.nixlore.dev>
+In-Reply-To: <95694@nixpkgs.nixlore.dev>
+References: <95694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96008#discussion_r475237045
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95694#pullrequestreview-473023749
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/kernel/modules-closure.sh b/pkgs/build-support/kernel/modules-closure.sh
-> @@ -68,7 +68,11 @@ done
->  
->  mkdir -p $out/lib/firmware
->  for module in $(cat closure); do
-> -    for i in $(modinfo -F firmware $module); do
-> +    for i in $(modinfo -b $kernel --set-version "$version" -F firmware $module); do
-> +        # $ modinfo -F firmware unix
-> +        # name:           unix
-> +        if test "$i" = "name:"; then break; fi
+Approved.
 
-Hm, it only seems to do this for built-in modules. That confuses me some more.
+Ran the gnome3 test locally with gnome-shell 3.36.5 (with a fix which should hopefully make the test more stable). Should be fine :)
+
+Reviewed-by: hedning <hedning@users.noreply.github.com>
