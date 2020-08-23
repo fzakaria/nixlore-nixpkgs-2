@@ -1,124 +1,63 @@
-From: "mjlbach" <mjlbach@users.noreply.github.com>
+From: "goffrie" <goffrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: onedark-vim: Error detected while processing package
-Date: Sun, 23 Aug 2020 07:01:03 +0000
-Message-ID: <96062@nixpkgs.nixlore.dev>
+Subject: discord: Frequent segmentation faults in libappindicator
+Date: Sun, 23 Aug 2020 07:01:09 +0000
+Message-ID: <96063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96062
-X-GitHub-Login: mjlbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96063
+X-GitHub-Login: goffrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 **Describe the bug**
-For some reason, onedark.vim is failing to load.
-
-```
-Error detected while processing /nix/store/462h5wxl2g88nyj5mck4x85fqfhf79i7-vim
-plugin-onedark-vim-2020-08-12/share/vim-plugins/onedark-vim/colors/onedark.vim:
-
-line  133:
-E117: Unknown function: onedark#GetColors
-E15: Invalid expression: onedark#GetColors()
-line  135:
-E121: Undefined variable: s:colors
-E15: Invalid expression: s:colors.red
-line  136:
-E121: Undefined variable: s:colors
-E15: Invalid expression: s:colors.dark_red
-line  137:
-E121: Undefined variable: s:colors
-E15: Invalid expression: s:colors.green
-line  138:
-E121: Undefined variable: s:colors
-E15: Invalid expression: s:colors.yellow
-line  139:
-E121: Undefined variable: s:colors
-E15: Invalid expression: s:colors.dark_yellow
-line  140:
-```
+Discord crashes intermittently (maybe every 30 minutes) for me. This is especially noticeable when in a voice room, but I think it happens independently of that.
 
 **To Reproduce**
-Steps to reproduce the behavior (if using home-manager)
-```
-programs.neovim = {
-      enable = true;
-      configure = {
-      customRC = ''
-         colorscheme onedark
-        '';
-      packages.myVimPackage = with pkgs.vimPlugins; {
-        start = [
-            onedark-vim
+Steps to reproduce the behavior:
+1. Leave Discord running for a long period of time.
+2. Observe that Discord segfaults.
 
-          ];
-        };
-    };
-  };
+**Additional context**
+Stack trace in libappindicator-gtk3:
 ```
-or
+(gdb) bt
+#0  0x00007f09f8fa015b in status_icon_changes () from /nix/store/s20y6yrgbrr1p5h70ydwim8z1q9niizk-libappindicator-gtk3-12.10.0/lib/libappindicator3.so
+#1  0x00007f0a1ad94ec2 in g_closure_invoke () from /nix/store/mazsps24z01540n3g01m8yf52wm6avkd-glib-2.64.4/lib/libgobject-2.0.so.0
+#2  0x00007f0a1ada7dc4 in signal_emit_unlocked_R () from /nix/store/mazsps24z01540n3g01m8yf52wm6avkd-glib-2.64.4/lib/libgobject-2.0.so.0
+#3  0x00007f0a1adb2fef in g_signal_emit_valist () from /nix/store/mazsps24z01540n3g01m8yf52wm6avkd-glib-2.64.4/lib/libgobject-2.0.so.0
+#4  0x00007f0a1adb397f in g_signal_emit () from /nix/store/mazsps24z01540n3g01m8yf52wm6avkd-glib-2.64.4/lib/libgobject-2.0.so.0
+#5  0x00007f09f8f9f1d6 in app_indicator_set_icon_full () from /nix/store/s20y6yrgbrr1p5h70ydwim8z1q9niizk-libappindicator-gtk3-12.10.0/lib/libappindicator3.so
 ```
-  programs.neovim = {
-      enable = true;
-      extraConfig = ''
-         colorscheme onedark
-        '';
-      plugins = with pkgs.vimPlugins; [
-            onedark-vim
-          ];
-    };
-```
-if the customRC attribute is left out, onedark-vim loads fine if invoked manually after neovim start.
 
-Furthermore, this can be fixed by ammending the rtp:
-The following amendment to rtp fixes it:
-```
-{ config, pkgs, libs, ... }:
+The rest of the stack has no symbols at all.
 
-let 
+This has also been reported at https://www.reddit.com/r/linuxquestions/comments/fprclz/discord_segmentation_fault/ with the workaround being to remove libappindicator.
 
-    loadPlugin = plugin: ''
-      set rtp^=${plugin.rtp}
-      set rtp+=${plugin.rtp}/after
-    '';
-    plugins = with pkgs.vimPlugins; [
-          onedark-vim
-        ];
-in
-{
-  home.packages = with pkgs;  with stdenv.lib; [
-    # neovim
-    rnix-lsp
-  ] ++ optionals stdenv.isLinux [ python-language-server ] ;
-  # xdg.configFile."nvim/init.vim".source = ../configs/neovim/init.vim;
-  programs.neovim = {
-      enable = true;
-      extraConfig = ''
-            " Workaround for broken handling of packpath by vim8/neovim for ftplugins -- see https://github.com/NixOS/nixpkgs/issues/39364#issuecomment-425536054 for more info
-            filetype off | syn off
-            ${builtins.concatStringsSep "\n"
-            (map loadPlugin plugins)}
-            filetype indent plugin on | syn on
-            colorscheme onedark
-        '';
-    };
-}
-```
+The crashes only started recently, presumably when #91375 landed.
+
+**Notify maintainers**
+@ldesgoui @MP2E @tadeokondrak @benley 
 
 **Metadata**
-❯ nix-shell -p nix-info --run "nix-info -m"
-these paths will be fetched (0.00 MiB download, 0.00 MiB unpacked):
-  /nix/store/1hg7ssk7dzpmccsz018p8vb9jr3pq47i-nix-info
-copying path '/nix/store/1hg7ssk7dzpmccsz018p8vb9jr3pq47i-nix-info' from 'https://cache.nixos.org'...
+```
  - system: `"x86_64-linux"`
- - host os: `Linux 5.7.15-200.fc32.x86_64, Fedora, 32 (Workstation Edition)`
- - multi-user?: `no`
+ - host os: `Linux 5.4.57, NixOS, 20.09pre237781.32b46dd897a (Nightingale)`
+ - multi-user?: `yes`
  - sandbox: `yes`
  - version: `nix-env (Nix) 2.3.7`
- - channels(michael): `"nixos-unstable-20.09pre239318.c59ea8b8a0e, nixpkgs-20.09pre239803.909539e6a09"`
- - nixpkgs: `/home/michael/.nix-defexpr/channels/nixpkgs`
+ - channels(goffrie): `"home-manager, nixpkgs-20.09pre238508.729e7295cf7"`
+ - channels(root): `"nixos-20.09pre237781.32b46dd897a"`
+ - nixpkgs: `/home/goffrie/.nix-defexpr/channels/nixpkgs`
+```
 
-This seems like it's related to: https://github.com/NixOS/nixpkgs/issues/39364 https://github.com/NixOS/nixpkgs/pull/78385
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/96062
+GitHub: https://github.com/NixOS/nixpkgs/issues/96063
