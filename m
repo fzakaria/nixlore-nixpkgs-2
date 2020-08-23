@@ -1,18 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] makeModulesClosure: fixup firmware extraction
-Date: Sun, 23 Aug 2020 21:27:16 +0000
-Message-ID: <96008.c678827130@nixpkgs.nixlore.dev>
-In-Reply-To: <96008@nixpkgs.nixlore.dev>
-References: <96008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/data/fonts: merge back the split otb output
+Date: Sun, 23 Aug 2020 21:46:02 +0000
+Message-ID: <95907.merged.1598219162@nixpkgs.nixlore.dev>
+In-Reply-To: <95907@nixpkgs.nixlore.dev>
+References: <95907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96008#issuecomment-678827130
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95907
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, the following patch works for me: [0001-modinfo-dont-print-module-name-when-field-is-given.txt](https://github.com/NixOS/nixpkgs/files/5115091/0001-modinfo-dont-print-module-name-when-field-is-given.txt)
-Is linux-modules@vger.kernel.org the right place to post this?
-
-(edit: updated patch)
+Merged into master as f467d79b92c00d9b5e3caaa3b4fab4885670a450.
