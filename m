@@ -1,35 +1,58 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "Sascha Grunert" <sgrunert@suse.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cri-o: add NixOS test via critest
-Date: Sun, 23 Aug 2020 14:37:36 +0000
-Message-ID: <96096@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cri-o: add NixOS test via critest
+Date: Sun, 23 Aug 2020 14:37:37 +0000
+Message-ID: <96096.patch.bcbe1166a548@nixpkgs.nixlore.dev>
+In-Reply-To: <96096@nixpkgs.nixlore.dev>
+References: <96096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96096/commits/bcbe1166a54869e8294e5ddbdd7d0edc883dea63
 X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-Add a critest based test for the CRI-O module.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-@zowoq I assume it is not possible to have network access in the tests, right? Most of the tests required this.
-
+Signed-off-by: Sascha Grunert <sgrunert@suse.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96096
-base-commit: 6792240ac4d15543524387afed1ebdea01d5d1ea
+ nixos/tests/all-tests.nix |  1 +
+ nixos/tests/cri-o.nix     | 19 +++++++++++++++++++
+ 2 files changed, 20 insertions(+)
+ create mode 100644 nixos/tests/cri-o.nix
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 346407f99385..229cd42871e1 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -71,6 +71,7 @@ in
+   convos = handleTest ./convos.nix {};
+   corerad = handleTest ./corerad.nix {};
+   couchdb = handleTest ./couchdb.nix {};
++  cri-o = handleTestOn ["x86_64-linux"] ./cri-o.nix {};
+   deluge = handleTest ./deluge.nix {};
+   dhparams = handleTest ./dhparams.nix {};
+   dnscrypt-proxy2 = handleTestOn ["x86_64-linux"] ./dnscrypt-proxy2.nix {};
+diff --git a/nixos/tests/cri-o.nix b/nixos/tests/cri-o.nix
+new file mode 100644
+index 000000000000..f13f1bdacb6a
+--- /dev/null
++++ b/nixos/tests/cri-o.nix
+@@ -0,0 +1,19 @@
++# This test runs CRI-O and verifies via critest
++import ./make-test-python.nix ({ pkgs, ... }: {
++  name = "cri-o";
++  maintainers = with pkgs.stdenv.lib.maintainers; teams.podman.members;
++
++  nodes = {
++    crio = {
++      virtualisation.cri-o.enable = true;
++    };
++  };
++
++  testScript = ''
++    start_all()
++    crio.wait_for_unit("crio.service")
++    crio.succeed(
++        "critest --ginkgo.focus='Runtime info' --runtime-endpoint unix:///var/run/crio/crio.sock"
++    )
++  '';
++})
