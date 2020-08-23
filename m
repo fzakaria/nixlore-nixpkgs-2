@@ -1,31 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdragon: Init at 1.1.1
-Date: Sun, 23 Aug 2020 17:45:51 +0000
-Message-ID: <95925.rc475246186@nixpkgs.nixlore.dev>
-In-Reply-To: <95925.patch.8f729e53bc09@nixpkgs.nixlore.dev>
-References: <95925@nixpkgs.nixlore.dev> <95925.patch.8f729e53bc09@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: completely remove types.loaOf
+Date: Sun, 23 Aug 2020 17:52:16 +0000
+Message-ID: <96042.c678804215@nixpkgs.nixlore.dev>
+In-Reply-To: <96042@nixpkgs.nixlore.dev>
+References: <96042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95925#discussion_r475246186
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96042#issuecomment-678804215
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/xdragon/default.nix b/pkgs/applications/misc/xdragon/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "mwh";
-> +    repo = "dragon";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-Kq/wiqj9I6W6BnX24Ar7Y4v7PAaXaXEwl80dANL4/zk=";
-> +  };
-> +
-> +  buildInputs = [ pkgconfig gtk3 ];
-
-for cross compilation
-```suggestion
-  naviteBuildInputs = [ pkg-config ];
-  buildInputs = [ gtk3 ];
-```
+No idea either, haven't looked into it
