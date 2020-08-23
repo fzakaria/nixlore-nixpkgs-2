@@ -1,86 +1,37 @@
 From: "Henri Menke" <henrimenke@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/shadowsocks: support plugins
-Date: Sun, 23 Aug 2020 23:48:08 +0000
-Message-ID: <96127.patch.d35cb1515348@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] maintainers: add hmenke
+Date: Sun, 23 Aug 2020 23:48:09 +0000
+Message-ID: <96127.patch.ef6c9fbd6b18@nixpkgs.nixlore.dev>
 In-Reply-To: <96127@nixpkgs.nixlore.dev>
 References: <96127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96127/commits/d35cb151534861162478079877818e71e6838ac1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96127/commits/ef6c9fbd6b18dbea1ea6548ac8cb1aa625420563
 X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/networking/shadowsocks.nix       | 36 +++++++++++++++++--
- 1 file changed, 33 insertions(+), 3 deletions(-)
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/nixos/modules/services/networking/shadowsocks.nix b/nixos/modules/services/networking/shadowsocks.nix
-index af12db590f00..4fd988297f6d 100644
---- a/nixos/modules/services/networking/shadowsocks.nix
-+++ b/nixos/modules/services/networking/shadowsocks.nix
-@@ -11,8 +11,13 @@ let
-     method = cfg.encryptionMethod;
-     mode = cfg.mode;
-     user = "nobody";
--    fast_open = true;
--  } // optionalAttrs (cfg.password != null) { password = cfg.password; };
-+    fast_open = cfg.fastOpen;
-+  } // optionalAttrs (cfg.plugin != null) {
-+    plugin = cfg.plugin;
-+    plugin_opts = cfg.pluginOpts;
-+  } // optionalAttrs (cfg.password != null) {
-+    password = cfg.password;
-+  };
- 
-   configFile = pkgs.writeText "shadowsocks.json" (builtins.toJSON opts);
- 
-@@ -74,6 +79,14 @@ in
-         '';
-       };
- 
-+      fastOpen = mkOption {
-+        type = types.bool;
-+        default = true;
-+        description = ''
-+          use TCP fast-open
-+        '';
-+      };
-+
-       encryptionMethod = mkOption {
-         type = types.str;
-         default = "chacha20-ietf-poly1305";
-@@ -82,6 +95,23 @@ in
-         '';
-       };
- 
-+      plugin = mkOption {
-+        type = types.nullOr types.str;
-+        default = null;
-+        example = "\${pkgs.shadowsocks-v2ray-plugin}/bin/v2ray-plugin";
-+        description = ''
-+          SIP003 plugin for shadowsocks
-+        '';
-+      };
-+
-+      pluginOpts = mkOption {
-+        type = types.str;
-+        default = "";
-+        example = "server;host=example.com";
-+        description = ''
-+          Options to pass to the plugin if one was specified
-+        '';
-+      };
-     };
- 
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index fe06e428ff05..c6d59b621d05 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9468,4 +9468,14 @@
+     github = "yevhenshymotiuk";
+     githubId = 44244245;
    };
-@@ -99,7 +129,7 @@ in
-       description = "shadowsocks-libev Daemon";
-       after = [ "network.target" ];
-       wantedBy = [ "multi-user.target" ];
--      path = [ pkgs.shadowsocks-libev ] ++ optional (cfg.passwordFile != null) pkgs.jq;
-+      path = [ pkgs.shadowsocks-libev cfg.plugin ] ++ optional (cfg.passwordFile != null) pkgs.jq;
-       serviceConfig.PrivateTmp = true;
-       script = ''
-         ${optionalString (cfg.passwordFile != null) ''
++  hmenke = {
++    name = "Henri Menke";
++    email = "henri@henrimenke.de";
++    github = "hmenke";
++    githubId = 1903556;
++    keys = [{
++      longkeyid = "rsa4096/0xD65C9AFB4C224DA3";
++      fingerprint = "F1C5 760E 45B9 9A44 72E9  6BFB D65C 9AFB 4C22 4DA3";
++    }];
++  };
+ }
