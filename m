@@ -1,24 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jxrlib: fix/enable for darwin
-Date: Sun, 23 Aug 2020 15:57:47 +0000
-Message-ID: <95625.rc475235468@nixpkgs.nixlore.dev>
-In-Reply-To: <95625.patch.1bee13eff3a1@nixpkgs.nixlore.dev>
-References: <95625@nixpkgs.nixlore.dev> <95625.patch.1bee13eff3a1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] kdeApplications: 20.04.3 -> 20.08.0
+Date: Sun, 23 Aug 2020 16:00:31 +0000
+Message-ID: <95893.c678791599@nixpkgs.nixlore.dev>
+In-Reply-To: <95893@nixpkgs.nixlore.dev>
+References: <95893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95625#discussion_r475235468
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95893#issuecomment-678791599
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/jxrlib/default.nix b/pkgs/development/libraries/jxrlib/default.nix
-> @@ -13,6 +13,12 @@ stdenv.mkDerivation rec {
->      sha256 = "0rk3hbh00nw0wgbfbqk1szrlfg3yq7w6ar16napww3nrlm9cj65w";
->    };
->  
-> +  postPatch = stdenv.lib.optionalString stdenv.isDarwin ''
-> +    substituteInPlace Makefile \
-> +      --replace '-shared' '-dynamiclib -undefined dynamic_lookup' \
-
-What does `-dynamiclib` do out of interest?
+Almost there. There's a few already broken packages according to `nix-review` but we need #61077 for partitionmanager to compile as well. Otherwise good to go.
