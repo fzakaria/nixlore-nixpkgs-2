@@ -1,15 +1,18 @@
-From: "leo60228" <leo60228@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SideQuest is unfree, not MIT
-Date: Sun, 23 Aug 2020 18:18:54 +0000
-Message-ID: <96107.c678807079@nixpkgs.nixlore.dev>
-In-Reply-To: <96107@nixpkgs.nixlore.dev>
-References: <96107@nixpkgs.nixlore.dev>
+Subject: gst-plugin-base doesn't build on master
+Date: Sun, 23 Aug 2020 18:34:57 +0000
+Message-ID: <96108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96107#issuecomment-678807079
-X-GitHub-Login: leo60228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96108
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-relevant: #94946 (by @afreakk), #87225
+Ran `nix-build -A gst-streamer-base` on master, [build log](https://gist.github.com/sternenseemann/15c28c6ad666169d6b091d2b79013d15).
+
+cc @matthewbauer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/96108
