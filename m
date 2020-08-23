@@ -1,16 +1,16 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@debian.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/modules/security/rngd: Disable by default
-Date: Sun, 23 Aug 2020 13:14:15 +0000
-Message-ID: <96092@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/modules/security/rngd: Disable by default
+Date: Sun, 23 Aug 2020 13:14:16 +0000
+Message-ID: <96092.patch.e64d3f60fbc7@nixpkgs.nixlore.dev>
+In-Reply-To: <96092@nixpkgs.nixlore.dev>
+References: <96092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96092/commits/e64d3f60fbc77887534838de7208df853275fd01
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 `rngd` seems to be the root cause for slow boot issues, and its functionality is
 redundant since kernel v3.17 (2014), which introduced a `krngd` task (in kernel
@@ -33,20 +33,40 @@ space) that takes care of pulling in data from hardware RNGs:
 >     is used to bias the entropy estimation and to disable this
 >     mechanism entirely when set to zero.
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Closes: #96067
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96092
-base-commit: 50feed19a620cd67d41e039f13cfac47b75ef002
+ nixos/modules/security/rngd.nix | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
+
+diff --git a/nixos/modules/security/rngd.nix b/nixos/modules/security/rngd.nix
+index cffa1a5849f9..cb885c4762d0 100644
+--- a/nixos/modules/security/rngd.nix
++++ b/nixos/modules/security/rngd.nix
+@@ -10,11 +10,10 @@ in
+     security.rngd = {
+       enable = mkOption {
+         type = types.bool;
+-        default = true;
++        default = false;
+         description = ''
+-          Whether to enable the rng daemon, which adds entropy from
+-          hardware sources of randomness to the kernel entropy pool when
+-          available.
++          Whether to enable the rng daemon.  Devices that the kernel recognises
++          as entropy sources are handled automatically by krngd.
+         '';
+       };
+       debug = mkOption {
+@@ -26,12 +25,6 @@ in
+   };
+ 
+   config = mkIf cfg.enable {
+-    services.udev.extraRules = ''
+-      KERNEL=="random", TAG+="systemd"
+-      SUBSYSTEM=="cpu", ENV{MODALIAS}=="cpu:type:x86,*feature:*009E*", TAG+="systemd", ENV{SYSTEMD_WANTS}+="rngd.service"
+-      KERNEL=="hw_random", TAG+="systemd", ENV{SYSTEMD_WANTS}+="rngd.service"
+-    '';
+-
+     systemd.services.rngd = {
+       bindsTo = [ "dev-random.device" ];
+ 
