@@ -1,36 +1,15 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rl-2009: document rngd
-Date: Sun, 23 Aug 2020 13:14:17 +0000
-Message-ID: <96092.patch.ca674c176918@nixpkgs.nixlore.dev>
-In-Reply-To: <96092@nixpkgs.nixlore.dev>
-References: <96092@nixpkgs.nixlore.dev>
+Subject: Re: nixos starts rngd on default installs
+Date: Sun, 23 Aug 2020 13:14:46 +0000
+Message-ID: <96067.c678773170@nixpkgs.nixlore.dev>
+In-Reply-To: <96067@nixpkgs.nixlore.dev>
+References: <96067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96092/commits/ca674c176918f7b33407608b7894e32e6211dab9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96067#issuecomment-678773170
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2009.xml | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
-index 8bc51c906ae8..1b51fbd566d5 100644
---- a/nixos/doc/manual/release-notes/rl-2009.xml
-+++ b/nixos/doc/manual/release-notes/rl-2009.xml
-@@ -815,6 +815,13 @@ CREATE ROLE postgres LOGIN SUPERUSER;
-      the value of <option>services.jellyfin.package</option> to <literal>pkgs.jellyfin_10_5</literal>.
-     </para>
-    </listitem>
-+   <listitem>
-+    <para>
-+     The <literal>security.rngd</literal> service is now disabled by default.
-+     This choice was made because there's krngd in the linux kernel space making it (for most usecases)
-+     functionally redundent.
-+    </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
- 
+I prepared PR #96092 which resolves this.
