@@ -1,18 +1,28 @@
-From: "CloudArtAdmins" <CloudArtAdmins@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: protonmail-bridge: 1.2.3-1 -> 1.3.3-1
-Date: Sun, 23 Aug 2020 16:40:44 +0000
-Message-ID: <96036.c678796419@nixpkgs.nixlore.dev>
-In-Reply-To: <96036@nixpkgs.nixlore.dev>
-References: <96036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] makeModulesClosure: fixup firmware extraction
+Date: Sun, 23 Aug 2020 16:42:08 +0000
+Message-ID: <96008.rc475239843@nixpkgs.nixlore.dev>
+In-Reply-To: <96008.rc475213901@nixpkgs.nixlore.dev>
+References: <96008@nixpkgs.nixlore.dev> <96008.rc475213901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96036#issuecomment-678796419
-X-GitHub-Login: CloudArtAdmins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96008#discussion_r475239843
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You may be right.
-I'm not familiar with Qt.
-`results/protonmail-bridge/bin/protonmail-bridge: symbol lookup error: results/protonmail-bridge/bin/protonmail-bridge: undefined symbol: _ZdlPvm, version Qt_5`
-It does run, at least, just need to find out if this is something new in the package or because the version needs to be 5.13.
+> diff --git a/pkgs/build-support/kernel/modules-closure.sh b/pkgs/build-support/kernel/modules-closure.sh
+> @@ -68,7 +68,11 @@ done
+>  
+>  mkdir -p $out/lib/firmware
+>  for module in $(cat closure); do
+> -    for i in $(modinfo -F firmware $module); do
+> +    for i in $(modinfo -b $kernel --set-version "$version" -F firmware $module); do
+> +        # $ modinfo -F firmware unix
+> +        # name:           unix
+> +        if test "$i" = "name:"; then break; fi
+
+The intention is to "continue" to the next module. But because it's two nested loops, I break the inner one, otherwise (using the example provided) we match on `name:` which we would continue/skip, then we're feeded  `unix` (which is wrong too).
+
+We should break the inner one, and continue on the outer one.
