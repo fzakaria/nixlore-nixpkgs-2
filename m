@@ -1,53 +1,86 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "Henri Menke" <henrimenke@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] shadowsocks service: support plugins
-Date: Sun, 23 Aug 2020 23:48:07 +0000
-Message-ID: <96127@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/shadowsocks: support plugins
+Date: Sun, 23 Aug 2020 23:48:08 +0000
+Message-ID: <96127.patch.d35cb1515348@nixpkgs.nixlore.dev>
+In-Reply-To: <96127@nixpkgs.nixlore.dev>
+References: <96127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96127/commits/d35cb151534861162478079877818e71e6838ac1
 X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Some firewalls performs deep packet inspection to block VPN traffic, such as the Greaf Firewall (GFW) of the Chinese government.  Therefore it is required to obfuscate the traffic which can be done using the v2ray software.  The v2ray-plugin for the shadowsocks VPN was introduced in #95567.  This PR makes the shadowsocks service for NixOS aware of plugins.
-
-Personally, I'm using this in production for myself and for a friend in Beijing for a couple of months without problems.  This is what my configuration roughly looks like:
-```nix
-{
-  networking.firewall = {
-    enable = true;
-    allowedTCPPorts = [ 8488 ];
-    allowedUDPPorts = [ 8488 ];
-  };
-  services.shadowsocks = {
-    enable = true;
-    encryptionMethod = "chacha20-ietf-poly1305";
-    passwordFile = "/path/to/shadowsocks/key";
-    localAddress = [ "0.0.0.0" ];
-    port = 8488;
-    mode = "tcp_and_udp";
-    plugin = "${pkgs.shadowsocks-v2ray-plugin}/bin/v2ray-plugin";
-    pluginOpts = "server;host=henrimenke.com";
-  };
-}
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96127
-base-commit: c5dc3692b8ce0037c7004f9e7aec3af206056244
+ .../services/networking/shadowsocks.nix       | 36 +++++++++++++++++--
+ 1 file changed, 33 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/networking/shadowsocks.nix b/nixos/modules/services/networking/shadowsocks.nix
+index af12db590f00..4fd988297f6d 100644
+--- a/nixos/modules/services/networking/shadowsocks.nix
++++ b/nixos/modules/services/networking/shadowsocks.nix
+@@ -11,8 +11,13 @@ let
+     method = cfg.encryptionMethod;
+     mode = cfg.mode;
+     user = "nobody";
+-    fast_open = true;
+-  } // optionalAttrs (cfg.password != null) { password = cfg.password; };
++    fast_open = cfg.fastOpen;
++  } // optionalAttrs (cfg.plugin != null) {
++    plugin = cfg.plugin;
++    plugin_opts = cfg.pluginOpts;
++  } // optionalAttrs (cfg.password != null) {
++    password = cfg.password;
++  };
+ 
+   configFile = pkgs.writeText "shadowsocks.json" (builtins.toJSON opts);
+ 
+@@ -74,6 +79,14 @@ in
+         '';
+       };
+ 
++      fastOpen = mkOption {
++        type = types.bool;
++        default = true;
++        description = ''
++          use TCP fast-open
++        '';
++      };
++
+       encryptionMethod = mkOption {
+         type = types.str;
+         default = "chacha20-ietf-poly1305";
+@@ -82,6 +95,23 @@ in
+         '';
+       };
+ 
++      plugin = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        example = "\${pkgs.shadowsocks-v2ray-plugin}/bin/v2ray-plugin";
++        description = ''
++          SIP003 plugin for shadowsocks
++        '';
++      };
++
++      pluginOpts = mkOption {
++        type = types.str;
++        default = "";
++        example = "server;host=example.com";
++        description = ''
++          Options to pass to the plugin if one was specified
++        '';
++      };
+     };
+ 
+   };
+@@ -99,7 +129,7 @@ in
+       description = "shadowsocks-libev Daemon";
+       after = [ "network.target" ];
+       wantedBy = [ "multi-user.target" ];
+-      path = [ pkgs.shadowsocks-libev ] ++ optional (cfg.passwordFile != null) pkgs.jq;
++      path = [ pkgs.shadowsocks-libev cfg.plugin ] ++ optional (cfg.passwordFile != null) pkgs.jq;
+       serviceConfig.PrivateTmp = true;
+       script = ''
+         ${optionalString (cfg.passwordFile != null) ''
