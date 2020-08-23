@@ -1,13 +1,13 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cloudfoundry-cli: 6.51.0 -> 7.0.1
-Date: Sun, 23 Aug 2020 22:25:28 +0000
-Message-ID: <94030.rc475274701@nixpkgs.nixlore.dev>
-In-Reply-To: <94030.patch.399d85511038@nixpkgs.nixlore.dev>
-References: <94030@nixpkgs.nixlore.dev> <94030.patch.399d85511038@nixpkgs.nixlore.dev>
+Date: Sun, 23 Aug 2020 22:30:37 +0000
+Message-ID: <94030.rc475275154@nixpkgs.nixlore.dev>
+In-Reply-To: <94030.rc475274701@nixpkgs.nixlore.dev>
+References: <94030@nixpkgs.nixlore.dev> <94030.rc475274701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94030#discussion_r475274701
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94030#discussion_r475275154
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    installShellCompletion --bash "$src/ci/installers/completion/cf"
 > +    installShellCompletion --bash $bashCompletionScript
 
-This is installing the completion as `cf7`, not sure if it needs to be renamed?
+It seems to work for me as cf7, and that's what the official deb packages built by pivotal seem to put it under.
