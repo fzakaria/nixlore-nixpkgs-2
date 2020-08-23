@@ -1,27 +1,27 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_harfbuzz:_2.6.7_=E2=86=92_2.7.1?=
-Date: Sun, 23 Aug 2020 19:25:43 +0000
-Message-ID: <96105.rc475255556@nixpkgs.nixlore.dev>
-In-Reply-To: <96105.rc475253917@nixpkgs.nixlore.dev>
-References: <96105@nixpkgs.nixlore.dev> <96105.rc475253917@nixpkgs.nixlore.dev>
+Date: Sun, 23 Aug 2020 19:26:02 +0000
+Message-ID: <96105.rc475255586@nixpkgs.nixlore.dev>
+In-Reply-To: <96105.rc475254402@nixpkgs.nixlore.dev>
+References: <96105@nixpkgs.nixlore.dev> <96105.rc475254402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96105#discussion_r475255556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96105#discussion_r475255586
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/libraries/harfbuzz/default.nix b/pkgs/development/libraries/harfbuzz/default.nix
-> @@ -1,28 +1,33 @@
+> @@ -33,19 +38,23 @@ stdenv.mkDerivation {
 > [...]
-> +, python3
->  }:
->  
->  let
-> -  version = "2.6.7";
-> +  version = "2.7.1";
->    inherit (stdenv.lib) optional optionals optionalString;
-> +  boolMesonFlag = opt: b:
+> -    ++ stdenv.lib.optional withCoreText "--with-coretext=yes";
+> +  mesonFlags = [
+> +    (boolMesonFlag "graphite" withGraphite2)
+> +    (boolMesonFlag "icu" withIcu)
+> +    (boolMesonFlag "coretext" withCoreText)
+> +    (boolMesonFlag "gobject" true)
+> +    (boolMesonFlag "introspection" true)
+> +    (boolMesonFlag "tests" true)
 
-Renamed for clarity.
+Right, removed the unnecessary ones.
