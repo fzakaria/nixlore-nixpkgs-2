@@ -1,31 +1,33 @@
-From: "ajs124" <git@ajs124.de>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.installer.btrfsSubvolDefault: fix warning
-Date: Sun, 23 Aug 2020 14:10:18 +0000
-Message-ID: <96094.patch.b4fab1cdff24@nixpkgs.nixlore.dev>
-In-Reply-To: <96094@nixpkgs.nixlore.dev>
-References: <96094@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tflint: 0.19.0 -> 0.19.1
+Date: Sun, 23 Aug 2020 14:24:50 +0000
+Message-ID: <96095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96094/commits/b4fab1cdff24fd17f729450c0d753818d5d6e352
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96095
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/installer.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
-index 02b839fee3f5..50c6af485da2 100644
---- a/nixos/tests/installer.nix
-+++ b/nixos/tests/installer.nix
-@@ -799,7 +799,7 @@ in {
-           "btrfs subvol create /mnt/badpath/boot",
-           "btrfs subvol create /mnt/nixos",
-           "btrfs subvol set-default "
--          + "$(btrfs subvol list /mnt | grep 'nixos' | awk '{print \$2}') /mnt",
-+          + "$(btrfs subvol list /mnt | grep 'nixos' | awk '{print $2}') /mnt",
-           "umount /mnt",
-           "mount -o defaults LABEL=root /mnt",
-           "mkdir -p /mnt/badpath/boot",  # Help ensure the detection mechanism
+###### Motivation for this change
+https://github.com/terraform-linters/tflint/releases/tag/v0.19.1
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96095
+base-commit: 40ae9e79dda88912d37d83a7a07bb5d863425c2a
