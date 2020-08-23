@@ -1,10 +1,12 @@
-From: "holymonson" <holymonson@users.noreply.github.com>
+From: "Monson Shao" <holymonson@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] z-lua: reveal bin name z to z.lua
-Date: Sun, 23 Aug 2020 10:28:06 +0000
-Message-ID: <96081@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] z-lua: reveal bin name z to z.lua
+Date: Sun, 23 Aug 2020 10:28:07 +0000
+Message-ID: <96081.patch.8f64caedbcce@nixpkgs.nixlore.dev>
+In-Reply-To: <96081@nixpkgs.nixlore.dev>
+References: <96081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96081/commits/8f64caedbcce6291784296a58763cb1dc84a7553
 X-GitHub-Login: holymonson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,25 +14,24 @@ Content-Transfer-Encoding: 8bit
 
 According to document, user should call `eval "$(z.lua --init zsh)"` to initialize, it will create a _zlua() function and alias z to it, so there is no need to rename z.lua to z.
 The formal bin name z.lua is better accordant with other distros.
-
-###### Motivation for this change
-
-Better accordant with official and other distros.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96081
-base-commit: 08970e66abb4c599af819e3db864dc6106c34632
+ pkgs/tools/misc/z-lua/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/z-lua/default.nix b/pkgs/tools/misc/z-lua/default.nix
+index 59149506e6c0..dc6892368673 100644
+--- a/pkgs/tools/misc/z-lua/default.nix
++++ b/pkgs/tools/misc/z-lua/default.nix
+@@ -20,8 +20,10 @@ stdenv.mkDerivation rec {
+   installPhase = ''
+     runHook preInstall
+ 
+-    install -Dm755 z.lua $out/bin/z
+-    wrapProgram $out/bin/z --set LUA_CPATH "${lua52Packages.luafilesystem}/lib/lua/5.2/lfs.so" --set _ZL_USE_LFS 1;
++    install -Dm755 z.lua $out/bin/z.lua
++    wrapProgram $out/bin/z.lua --set LUA_CPATH "${lua52Packages.luafilesystem}/lib/lua/5.2/lfs.so" --set _ZL_USE_LFS 1;
++    # Create symlink for backwards compatibility. See: https://github.com/NixOS/nixpkgs/pull/96081
++    ln -s $out/bin/z.lua $out/bin/z
+ 
+     runHook postInstall
+   '';
