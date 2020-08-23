@@ -1,32 +1,46 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "Alex Rice" <alexrice999@hotmail.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.gspread: fix build
-Date: Sun, 23 Aug 2020 21:10:34 +0000
-Message-ID: <96122@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.gspread: fix build
+Date: Sun, 23 Aug 2020 21:10:35 +0000
+Message-ID: <96122.patch.afa048c54d8b@nixpkgs.nixlore.dev>
+In-Reply-To: <96122@nixpkgs.nixlore.dev>
+References: <96122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96122/commits/afa048c54d8b8321570de913e7bd352f6bdd8006
 X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes build of gspread
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96122
-base-commit: 9ed4ff16ac9f1d94f5d9efc40f2f737835b950c1
+ pkgs/development/python-modules/gspread/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/gspread/default.nix b/pkgs/development/python-modules/gspread/default.nix
+index 5c9c644abd3c..5fd73541dd42 100644
+--- a/pkgs/development/python-modules/gspread/default.nix
++++ b/pkgs/development/python-modules/gspread/default.nix
+@@ -3,6 +3,7 @@
+ , fetchPypi
+ , requests
+ , google_auth
++, google-auth-oauthlib
+ }:
+ 
+ buildPythonPackage rec {
+@@ -14,14 +15,12 @@ buildPythonPackage rec {
+     sha256 = "e04f1a6267b3929fc1600424c5ec83906d439672cafdd61a9d5b916a139f841c";
+   };
+ 
+-  propagatedBuildInputs = [ requests ];
++  propagatedBuildInputs = [ requests google_auth google-auth-oauthlib ];
+ 
+   meta = with stdenv.lib; {
+     description = "Google Spreadsheets client library";
+     homepage = "https://github.com/burnash/gspread";
+     license = licenses.mit;
+-    # missing multiple google libraries
+-    broken = true; # 2020-08-15
+   };
+ 
+   # No tests included
