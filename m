@@ -1,24 +1,32 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "cust0dian-old" <cust0dian-old@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_harfbuzz:_2.6.7_=E2=86=92_2.7.1?=
-Date: Sun, 23 Aug 2020 19:27:16 +0000
-Message-ID: <96105.rc475255712@nixpkgs.nixlore.dev>
-In-Reply-To: <96105.rc475254528@nixpkgs.nixlore.dev>
-References: <96105@nixpkgs.nixlore.dev> <96105.rc475254528@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] navi: 2.7.1 -> 2.8.0
+Date: Sun, 23 Aug 2020 19:37:00 +0000
+Message-ID: <96110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96105#discussion_r475255712
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96110
+X-GitHub-Login: cust0dian-old
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/harfbuzz/default.nix b/pkgs/development/libraries/harfbuzz/default.nix
-> @@ -71,12 +79,9 @@ stdenv.mkDerivation {
->  
->    meta = with stdenv.lib; {
->      description = "An OpenType text shaping engine";
-> -    homepage = "http://www.freedesktop.org/wiki/Software/HarfBuzz";
-> -    downloadPage = "https://www.freedesktop.org/software/harfbuzz/release/";
-> +    homepage = "https://github.com/harfbuzz/harfbuzz";
+###### Motivation for this change
+https://github.com/denisidoro/navi/releases/tag/v2.8.0
 
-Right.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96110
+base-commit: 7e545bd7f353692cb803d799a3a5aab98b021b4d
