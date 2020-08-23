@@ -1,33 +1,35 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] utf8proc: install pkg-config file
-Date: Sun, 23 Aug 2020 11:52:25 +0000
-Message-ID: <96087@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] utf8proc: install pkg-config file
+Date: Sun, 23 Aug 2020 11:52:26 +0000
+Message-ID: <96087.patch.4008c7eac5d5@nixpkgs.nixlore.dev>
+In-Reply-To: <96087@nixpkgs.nixlore.dev>
+References: <96087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96087/commits/4008c7eac5d5b21f016adf3f89761c24fa00f7ae
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Some packages would want to use pkg-config to find the link flags for `utf8proc`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96087
-base-commit: 3a84452a6e32131110f6094945b49443b59fa849
+ pkgs/development/libraries/utf8proc/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/libraries/utf8proc/default.nix b/pkgs/development/libraries/utf8proc/default.nix
+index 00c09179f1fd..e08aea2e1ee5 100644
+--- a/pkgs/development/libraries/utf8proc/default.nix
++++ b/pkgs/development/libraries/utf8proc/default.nix
+@@ -17,6 +17,12 @@ stdenv.mkDerivation rec {
+     "-DBUILD_SHARED_LIBS=ON"
+   ];
+ 
++  # the pkg-config file is not created in the cmake installation
++  # process, so we use the Makefile and install it manually
++  # see https://github.com/JuliaStrings/utf8proc/issues/198
++  preConfigure = "make libutf8proc.pc prefix=$out";
++  postInstall = "install -Dm644 ../libutf8proc.pc -t $out/lib/pkgconfig/";
++
+   meta = with stdenv.lib; {
+     description = "A clean C library for processing UTF-8 Unicode data";
+     homepage = "https://juliastrings.github.io/utf8proc/";
