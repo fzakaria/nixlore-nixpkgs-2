@@ -1,27 +1,33 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_harfbuzz:_2.6.7_=E2=86=92_2.7.1?=
-Date: Sun, 23 Aug 2020 21:02:00 +0000
-Message-ID: <96105.rc475267022@nixpkgs.nixlore.dev>
-In-Reply-To: <96105.rc475254422@nixpkgs.nixlore.dev>
-References: <96105@nixpkgs.nixlore.dev> <96105.rc475254422@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] katago: 1.5.0 -> 1.6.0
+Date: Sun, 23 Aug 2020 21:02:21 +0000
+Message-ID: <96121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96105#discussion_r475267022
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96121
+X-GitHub-Login: OmnipotentEntity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/harfbuzz/default.nix b/pkgs/development/libraries/harfbuzz/default.nix
-> @@ -33,19 +38,23 @@ stdenv.mkDerivation {
-> [...]
-> +    (boolMesonFlag "graphite" withGraphite2)
-> +    (boolMesonFlag "icu" withIcu)
-> +    (boolMesonFlag "coretext" withCoreText)
-> +    (boolMesonFlag "gobject" true)
-> +    (boolMesonFlag "introspection" true)
-> +    (boolMesonFlag "tests" true)
-> +    # TODO build docs with gtk-docs without it trying to access the network
-> +    (boolMesonFlag "docs" false)
+###### Motivation for this change
 
-That fixed everything, enabled documentation.
+Update to the latest version.  Add CPU only version of the engine.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96121
+base-commit: e207de63f4f4a8f377eed1f522dc872f338eb26c
