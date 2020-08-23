@@ -1,53 +1,31 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] cri-o: add passthru.tests
-Date: Sun, 23 Aug 2020 22:51:57 +0000
-Message-ID: <96124.patch.7a091c17f001@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] cni-plugins: add cri-o to passthru.tests
+Date: Sun, 23 Aug 2020 22:51:58 +0000
+Message-ID: <96124.patch.1f006f89121e@nixpkgs.nixlore.dev>
 In-Reply-To: <96124@nixpkgs.nixlore.dev>
 References: <96124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96124/commits/7a091c17f001cccf9ffbc649d409844857c6c97a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96124/commits/1f006f89121efd6f58a8a1857377b95d67acca74
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/virtualization/cri-o/default.nix | 3 +++
- pkgs/applications/virtualization/cri-o/wrapper.nix | 2 +-
- 2 files changed, 4 insertions(+), 1 deletion(-)
+ pkgs/applications/networking/cluster/cni/plugins.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/virtualization/cri-o/default.nix b/pkgs/applications/virtualization/cri-o/default.nix
-index 9ec34e1b54a9..d0c8938e6def 100644
---- a/pkgs/applications/virtualization/cri-o/default.nix
-+++ b/pkgs/applications/virtualization/cri-o/default.nix
-@@ -10,6 +10,7 @@
- , libselinux
- , lvm2
- , pkg-config
-+, nixosTests
- }:
+diff --git a/pkgs/applications/networking/cluster/cni/plugins.nix b/pkgs/applications/networking/cluster/cni/plugins.nix
+index 1b97a3651c7d..3822f453a30b 100644
+--- a/pkgs/applications/networking/cluster/cni/plugins.nix
++++ b/pkgs/applications/networking/cluster/cni/plugins.nix
+@@ -38,7 +38,7 @@ buildGoModule rec {
+     "plugins/meta/tuning"
+   ];
  
- buildGoModule rec {
-@@ -57,6 +58,8 @@ buildGoModule rec {
-     installManPage docs/*.[1-9]
-   '';
+-  passthru.tests = { inherit (nixosTests) podman; };
++  passthru.tests = { inherit (nixosTests) cri-o podman; };
  
-+  passthru.tests = { inherit (nixosTests) cri-o; };
-+
-   meta = with stdenv.lib; {
-     homepage = "https://cri-o.io";
-     description = ''
-diff --git a/pkgs/applications/virtualization/cri-o/wrapper.nix b/pkgs/applications/virtualization/cri-o/wrapper.nix
-index 1578eaf4f585..298bec6550e5 100644
---- a/pkgs/applications/virtualization/cri-o/wrapper.nix
-+++ b/pkgs/applications/virtualization/cri-o/wrapper.nix
-@@ -27,7 +27,7 @@ let
- 
- in runCommand cri-o.name {
-   name = "${cri-o.pname}-wrapper-${cri-o.version}";
--  inherit (cri-o) pname version;
-+  inherit (cri-o) pname version passthru;
- 
-   meta = builtins.removeAttrs cri-o.meta [ "outputsToInstall" ];
- 
+   meta = with lib; {
+     description = "Some standard networking plugins, maintained by the CNI team";
