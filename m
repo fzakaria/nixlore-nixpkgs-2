@@ -1,26 +1,15 @@
 From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] makeModulesClosure: fixup firmware extraction
-Date: Sun, 23 Aug 2020 16:44:15 +0000
-Message-ID: <96008.rc475240035@nixpkgs.nixlore.dev>
-In-Reply-To: <96008.rc475213901@nixpkgs.nixlore.dev>
-References: <96008@nixpkgs.nixlore.dev> <96008.rc475213901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pciutils: fixup musl support
+Date: Sun, 23 Aug 2020 16:46:10 +0000
+Message-ID: <96012.c678796983@nixpkgs.nixlore.dev>
+In-Reply-To: <96012@nixpkgs.nixlore.dev>
+References: <96012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96008#discussion_r475240035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96012#issuecomment-678796983
 X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/kernel/modules-closure.sh b/pkgs/build-support/kernel/modules-closure.sh
-> @@ -68,7 +68,11 @@ done
->  
->  mkdir -p $out/lib/firmware
->  for module in $(cat closure); do
-> -    for i in $(modinfo -F firmware $module); do
-> +    for i in $(modinfo -b $kernel --set-version "$version" -F firmware $module); do
-> +        # $ modinfo -F firmware unix
-> +        # name:           unix
-> +        if test "$i" = "name:"; then break; fi
-
-I somewhat agree `modinfo` acts weird, piping it to `| grep -v` actually sounds better. Let me know.
+I didn't actually know about `pkgsMusl` ones. I have to admit. I'll fix that.
