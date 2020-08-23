@@ -1,15 +1,17 @@
 From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos starts rngd on default installs
-Date: Sun, 23 Aug 2020 16:48:07 +0000
-Message-ID: <96067.c678797156@nixpkgs.nixlore.dev>
-In-Reply-To: <96067@nixpkgs.nixlore.dev>
-References: <96067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/modules/security/rngd: Disable by default
+Date: Sun, 23 Aug 2020 16:49:06 +0000
+Message-ID: <96092.c678797274@nixpkgs.nixlore.dev>
+In-Reply-To: <96092@nixpkgs.nixlore.dev>
+References: <96092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96067#issuecomment-678797156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96092#issuecomment-678797274
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@shlevy Any device with a TPM (incl. an fTPM) registers to Linux as having an hardware RNG.  So, pretty-much all desktop and server x86 systems, at least?
+> Hmm, why did you remove the udev rules?
+
+I removed the udev rules because they were all for hardware that's already handled by the kernel directly.
