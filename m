@@ -1,42 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] navi: 2.7.1 -> 2.8.0
-Date: Sun, 23 Aug 2020 08:27:21 +0000
-Message-ID: <96068.patch.563e56a8a22d@nixpkgs.nixlore.dev>
-In-Reply-To: <96068@nixpkgs.nixlore.dev>
-References: <96068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Pin more packages to go 1.14
+Date: Sun, 23 Aug 2020 08:32:32 +0000
+Message-ID: <96065.r472991909@nixpkgs.nixlore.dev>
+In-Reply-To: <96065@nixpkgs.nixlore.dev>
+References: <96065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96068/commits/563e56a8a22d91176928a178a011ea62d7ea7a75
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96065#pullrequestreview-472991909
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/navi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/misc/navi/default.nix b/pkgs/applications/misc/navi/default.nix
-index e403ccea0da3..548d49422b52 100644
---- a/pkgs/applications/misc/navi/default.nix
-+++ b/pkgs/applications/misc/navi/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "navi";
--  version = "2.7.1";
-+  version = "2.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "denisidoro";
-     repo = "navi";
-     rev = "v${version}";
--    sha256 = "12p9l41k7isaapr0xbsm7brkjrv7i8826y029i12psz92nsynk29";
-+    sha256 = "0w63yx4c60r05nfswv61jw3l3zbl5n1s396a6f4ayn52fb6rxwg1";
-   };
- 
--  cargoSha256 = "11dc3gc7fyikbbgacmljhysr2sl7lmq6w3bsfcf2cqny39r25yp0";
-+  cargoSha256 = "06xpk04nxkm7h4nn235x8a4gi0qhscj8kkl2f9gqphlfmm56kjfn";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+Thanks!
+
+Reviewed-by: zowoq <zowoq@users.noreply.github.com>
