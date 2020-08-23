@@ -1,33 +1,36 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.mirage-crypto*:_0.8.3_=E2=86=92_0.8.4?=
-Date: Sun, 23 Aug 2020 12:05:23 +0000
-Message-ID: <96088@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.mirage-crypto*:_0.8.3_=E2=86=92_0.8.4?=
+Date: Sun, 23 Aug 2020 12:05:24 +0000
+Message-ID: <96088.patch.579ae8f62f77@nixpkgs.nixlore.dev>
+In-Reply-To: <96088@nixpkgs.nixlore.dev>
+References: <96088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96088/commits/579ae8f62f771b88b88a10d5a30f9fc2ba91d20a
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-<https://github.com/mirage/mirage-crypto/releases/tag/v0.8.4>
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96088
-base-commit: 3a84452a6e32131110f6094945b49443b59fa849
+ pkgs/development/ocaml-modules/mirage-crypto/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/mirage-crypto/default.nix b/pkgs/development/ocaml-modules/mirage-crypto/default.nix
+index e85fa5bef241..71c044a8cc12 100644
+--- a/pkgs/development/ocaml-modules/mirage-crypto/default.nix
++++ b/pkgs/development/ocaml-modules/mirage-crypto/default.nix
+@@ -4,11 +4,11 @@ buildDunePackage rec {
+   minimumOCamlVersion = "4.08";
+ 
+   pname = "mirage-crypto";
+-  version = "0.8.3";
++  version = "0.8.4";
+ 
+   src = fetchurl {
+     url = "https://github.com/mirage/mirage-crypto/releases/download/v${version}/mirage-crypto-v${version}.tbz";
+-    sha256 = "08rmhjrk046nnhbdk16vg7w7ink4bj6yq9dsjcky5psn982aqiwi";
++    sha256 = "1w09wllls4rp1abq0awffxf69dn0xciy6hsqz413ing5r151wjxr";
+   };
+ 
+   useDune2 = true;
