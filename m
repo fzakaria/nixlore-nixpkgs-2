@@ -1,26 +1,15 @@
-From: "LouisDK1" <LouisDK1@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: Add optional libdbusmenu-glib support
-Date: Sun, 23 Aug 2020 19:40:35 +0000
-Message-ID: <96078.rc475256957@nixpkgs.nixlore.dev>
-In-Reply-To: <96078.rc475207285@nixpkgs.nixlore.dev>
-References: <96078@nixpkgs.nixlore.dev> <96078.rc475207285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rfkill: remove
+Date: Sun, 23 Aug 2020 19:42:44 +0000
+Message-ID: <96103.c678815919@nixpkgs.nixlore.dev>
+In-Reply-To: <96103@nixpkgs.nixlore.dev>
+References: <96103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96078#discussion_r475256957
-X-GitHub-Login: LouisDK1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96103#issuecomment-678815919
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-> @@ -110,10 +112,9 @@ in stdenv.mkDerivation rec {
->  
->    preFixup = ''
->      gappsWrapperArgs+=(
-> -      --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [ stdenv.cc.cc ] }"
-> +      --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath ([ stdenv.cc.cc ] ++ stdenv.lib.optional enableLibdbusmenuSupport libdbusmenu-glib) }"
->        ${customLanguageWrapperArgs}
->      )
-> -
-
-Reinserted.
+Eval failed because we require that any in-tree packages can't reference the aliases, they must refer to the actual package (`utillinux`).
