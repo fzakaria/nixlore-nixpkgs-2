@@ -1,18 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gst-plugin-base doesn't build on master
-Date: Sun, 23 Aug 2020 18:34:57 +0000
-Message-ID: <96108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.installer.btrfsSubvolDefault: fix warning
+Date: Sun, 23 Aug 2020 18:42:08 +0000
+Message-ID: <96094.merged.1598208128@nixpkgs.nixlore.dev>
+In-Reply-To: <96094@nixpkgs.nixlore.dev>
+References: <96094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96108
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96094
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ran `nix-build -A gst-streamer-base` on master, [build log](https://gist.github.com/sternenseemann/15c28c6ad666169d6b091d2b79013d15).
-
-cc @matthewbauer
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/96108
+Merged into master as 7e545bd7f353692cb803d799a3a5aab98b021b4d.
