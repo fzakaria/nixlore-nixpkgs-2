@@ -1,23 +1,27 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] util-linux: 2.35.2 -> 2.36
-Date: Sun, 23 Aug 2020 06:53:36 +0000
-Message-ID: <96040.r472985653@nixpkgs.nixlore.dev>
-In-Reply-To: <96040@nixpkgs.nixlore.dev>
-References: <96040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.coloredlogs: disable tests on darwin
+Date: Sun, 23 Aug 2020 06:55:28 +0000
+Message-ID: <96037.rc475180954@nixpkgs.nixlore.dev>
+In-Reply-To: <96037.patch.5cf8a80d2e29@nixpkgs.nixlore.dev>
+References: <96037@nixpkgs.nixlore.dev> <96037.patch.5cf8a80d2e29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96040#pullrequestreview-472985653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96037#discussion_r475180954
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-since this change causes over 5000 rebuilds, do you mind targeting the staging branch
+> diff --git a/pkgs/development/python-modules/coloredlogs/default.nix b/pkgs/development/python-modules/coloredlogs/default.nix
+> @@ -20,13 +22,14 @@ buildPythonPackage rec {
+> [...]
+>      PATH=$PATH:$out/bin pytest . -k "not test_plain_text_output_format \
+>                                       and not test_auto_install"
+>    '';
+> -  checkInputs = [ pytest mock utillinux ];
+> +  checkInputs = [ pytest mock utillinux verboselogs capturer ];
+>  
+> -  propagatedBuildInputs = [ humanfriendly verboselogs capturer ];
+> +  propagatedBuildInputs = [ humanfriendly ];
 
-```
-git rebase --onto=staging HEAD~1
-git push .. ... --force
-```
-then change the base branch in the github PR from `master` -> `staging`
-
-See https://nixos.org/nixpkgs/manual/#submitting-changes-staging-branch for more details on staging branch
+If tests are not available, then please use `pythonImportsCheck` to import the most important modules. This isn't as good as unit tests, but will usually give a good indication of run-time errors. Please see [pythonImportsCheck documentation](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#using-pythonimportscheck) for more information.
