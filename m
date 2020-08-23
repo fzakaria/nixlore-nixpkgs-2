@@ -1,38 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "JJJollyjim" <JJJollyjim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minder: 1.9.1 -> 1.9.2
-Date: Sun, 23 Aug 2020 07:24:41 +0000
-Message-ID: <96064.patch.c026e2820697@nixpkgs.nixlore.dev>
-In-Reply-To: <96064@nixpkgs.nixlore.dev>
-References: <96064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Pin more packages to go 1.14
+Date: Sun, 23 Aug 2020 07:39:25 +0000
+Message-ID: <96065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96064/commits/c026e28206972073c6f057e67890fe42c64665f0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96065
+X-GitHub-Login: JJJollyjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/minder/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I noticed syncthing, ipfs, and caddy's nixos tests were broken by lucas-clemente/quic-go#2614 after #95885.
 
-diff --git a/pkgs/applications/misc/minder/default.nix b/pkgs/applications/misc/minder/default.nix
-index 52db4d0c6cc6..14b9ebfe4c7d 100644
---- a/pkgs/applications/misc/minder/default.nix
-+++ b/pkgs/applications/misc/minder/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "minder";
--  version = "1.9.1";
-+  version = "1.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "phase1geo";
-     repo = pname;
-     rev = version;
--    sha256 = "1823nl9hgsa9l04ra1drj3c7r8s5ybx6c06d9ijpwqz191sz2jg2";
-+    sha256 = "0lhwwx515f0ycpinkhgbjnik7dj2c7fckikbgzwkzzs25xqp9ayj";
-   };
- 
-   nativeBuildInputs = [ pkgconfig meson ninja python3 wrapGAppsHook vala shared-mime-info ];
+ipfs was fixed in #96009, this catches the others. I might see if I can figure out a systematic way to find things that depend on quic-go now.
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96065
+base-commit: bfd706923e4d0781f4aad65beca9d5d7d167de6b
