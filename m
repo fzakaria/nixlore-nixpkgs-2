@@ -1,15 +1,15 @@
-From: "aaronjanse" <aaronjanse@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] buildRustPackage: support custom targets
-Date: Sun, 23 Aug 2020 21:14:51 +0000
-Message-ID: <95542.c678825808@nixpkgs.nixlore.dev>
-In-Reply-To: <95542@nixpkgs.nixlore.dev>
-References: <95542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sysstat: 12.2.0 -> 12.2.3
+Date: Sun, 23 Aug 2020 21:20:33 +0000
+Message-ID: <95263.merged.1598217633@nixpkgs.nixlore.dev>
+In-Reply-To: <95263@nixpkgs.nixlore.dev>
+References: <95263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95542#issuecomment-678825808
-X-GitHub-Login: aaronjanse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95263
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I feel like there should be some way to create a new pkgsCross without using `import`. Something like `pkgsCross.fromCrossSystem { ... }`
+Merged into release-20.03 as a5584ab70d829a73705439d5f182341186268687.
