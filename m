@@ -1,37 +1,41 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixosTests.hocker-fetchdocker
-Date: Sun, 23 Aug 2020 09:23:22 +0000
-Message-ID: <96076@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixosTests.hocker-fetchdocker: port to python
+Date: Sun, 23 Aug 2020 09:23:23 +0000
+Message-ID: <96076.patch.0e817997a2c1@nixpkgs.nixlore.dev>
+In-Reply-To: <96076@nixpkgs.nixlore.dev>
+References: <96076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96076/commits/0e817997a2c1da691a77f66bfaac75543b8c2523
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This ports over the `hocker-fetchdocker` VM test to the python tooling.
-The test itself seems broken without internet access, so I marked it as broken for now.
-
-I opened https://github.com/NixOS/nixpkgs/issues/96075 to unbreak the test.
-
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/issues/72828
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96076
-base-commit: 9ed4ff16ac9f1d94f5d9efc40f2f737835b950c1
+ nixos/tests/hocker-fetchdocker/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/tests/hocker-fetchdocker/default.nix b/nixos/tests/hocker-fetchdocker/default.nix
+index 4f30f01e4032..6dbd8031174c 100644
+--- a/nixos/tests/hocker-fetchdocker/default.nix
++++ b/nixos/tests/hocker-fetchdocker/default.nix
+@@ -1,4 +1,4 @@
+-import ../make-test.nix ({ pkgs, ...} : {
++import ../make-test-python.nix ({ pkgs, ...} : {
+   name = "test-hocker-fetchdocker";
+   meta = with pkgs.stdenv.lib.maintainers; {
+     maintainers = [ ixmatus ];
+@@ -7,9 +7,9 @@ import ../make-test.nix ({ pkgs, ...} : {
+   machine = import ./machine.nix;
+ 
+   testScript = ''
+-    startAll;
++    start_all()
+ 
+-    $machine->waitForUnit("sockets.target");
+-    $machine->waitUntilSucceeds("docker run registry-1.docker.io/v2/library/hello-world:latest");
++    machine.wait_for_unit("sockets.target")
++    machine.wait_until_succeeds("docker run registry-1.docker.io/v2/library/hello-world:latest")
+   '';
+ })
