@@ -1,35 +1,32 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] samba: disable cephfs on aarch64
-Date: Sun, 23 Aug 2020 11:10:53 +0000
-Message-ID: <96085@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] samba: disable cephfs on aarch64
+Date: Sun, 23 Aug 2020 11:10:54 +0000
+Message-ID: <96085.patch.2647686ca165@nixpkgs.nixlore.dev>
+In-Reply-To: <96085@nixpkgs.nixlore.dev>
+References: <96085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96085/commits/2647686ca16545142da3978e09c61a67255d8ee4
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 not supported there.
-
-Not yet tested, Let's see what ofborg says.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96085
-base-commit: f84aae6f67c921aa942d6b506db6509215c05591
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 56792c2e6123..bcfb236ecd8d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16816,7 +16816,7 @@ in
+     enableMDNS = true;
+     enableDomainController = true;
+     enableRegedit = true;
+-    enableCephFS = true;
++    enableCephFS = !pkgs.stdenv.hostPlatform.isAarch64;
+     enableGlusterFS = true;
+   });
+ 
