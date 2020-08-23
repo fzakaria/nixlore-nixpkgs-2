@@ -1,92 +1,33 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] .github/workflows: pending-{set,clear}
-Date: Sun, 23 Aug 2020 06:09:01 +0000
-Message-ID: <96056.patch.63f2a6dfdf74@nixpkgs.nixlore.dev>
-In-Reply-To: <96056@nixpkgs.nixlore.dev>
-References: <96056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nvidia_x11_beta: 450.66 -> 440.66.14
+Date: Sun, 23 Aug 2020 06:15:38 +0000
+Message-ID: <96057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96056/commits/63f2a6dfdf7471e93417d3ce0420701c1b242e42
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96057
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/workflows/pending-clear.yml | 30 +++++++++++++++++++++++++++++
- .github/workflows/pending-set.yml   | 29 ++++++++++++++++++++++++++++
- 2 files changed, 59 insertions(+)
- create mode 100644 .github/workflows/pending-clear.yml
- create mode 100644 .github/workflows/pending-set.yml
+This is fetched from a different URL, so allow passing that explicitly.
 
-diff --git a/.github/workflows/pending-clear.yml b/.github/workflows/pending-clear.yml
-new file mode 100644
-index 000000000000..d888a414506c
---- /dev/null
-+++ b/.github/workflows/pending-clear.yml
-@@ -0,0 +1,30 @@
-+name: "clear pending status"
-+
-+on:
-+  check_suite:
-+    types: [ completed ]
-+
-+jobs:
-+  action:
-+    runs-on: ubuntu-latest
-+    steps:
-+    - name: clear pending status
-+      if: github.repository_owner == 'NixOS' && github.event.check_suite.app.name == 'OfBorg'
-+      env:
-+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-+        GSU_VERSION: "0.5.0"
-+        GSU_URL: "https://github.com/cloudposse/github-status-updater/releases/download"
-+      run: |
-+        curl -sSf -O -L -C - \
-+        "$GSU_URL/$GSU_VERSION/github-status-updater_linux_amd64" && \
-+        chmod +x github-status-updater_linux_amd64 && \
-+        ./github-status-updater_linux_amd64 \
-+          -action update_state \
-+          -token "$GITHUB_TOKEN" \
-+          -owner NixOS \
-+          -repo nixpkgs \
-+          -state success \
-+          -context "Wait for ofborg" \
-+          -description " " \
-+          -url " " \
-+          -ref "${{ github.event.check_suite.head_sha }}"
-diff --git a/.github/workflows/pending-set.yml b/.github/workflows/pending-set.yml
-new file mode 100644
-index 000000000000..ee1d537295c7
---- /dev/null
-+++ b/.github/workflows/pending-set.yml
-@@ -0,0 +1,29 @@
-+name: "set pending status"
-+
-+on:
-+  pull_request_target:
-+
-+jobs:
-+  action:
-+    runs-on: ubuntu-latest
-+    steps:
-+    - name: set pending status
-+      if: github.repository_owner == 'NixOS'
-+      env:
-+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-+        GSU_VERSION: "0.5.0"
-+        GSU_URL: "https://github.com/cloudposse/github-status-updater/releases/download"
-+      run: |
-+        curl -sSf -O -L -C - \
-+        "$GSU_URL/$GSU_VERSION/github-status-updater_linux_amd64" && \
-+        chmod +x github-status-updater_linux_amd64 && \
-+        ./github-status-updater_linux_amd64 \
-+          -action update_state \
-+          -token "$GITHUB_TOKEN" \
-+          -owner NixOS \
-+          -repo nixpkgs \
-+          -state failure \
-+          -context "Wait for ofborg" \
-+          -description "This failed status will be cleared when ofborg finishes eval." \
-+          -url " " \
-+          -ref "${{ github.event.pull_request.head.sha }}"
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96057
+base-commit: 2983c1b7167859e9560dc66a3605a003cdf66286
