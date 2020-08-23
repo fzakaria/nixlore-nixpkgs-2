@@ -1,32 +1,31 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixosTests.containers-reloadable: fixes
-Date: Sun, 23 Aug 2020 09:04:41 +0000
-Message-ID: <96070@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixosTests.containers-reloadable: expose test
+Date: Sun, 23 Aug 2020 09:04:42 +0000
+Message-ID: <96070.patch.ab62d4f9f0e1@nixpkgs.nixlore.dev>
+In-Reply-To: <96070@nixpkgs.nixlore.dev>
+References: <96070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96070/commits/ab62d4f9f0e170ca1ed771f0c47b4eafd10e1af1
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This exposes the test at nixosTests.containers-reloadable, and fixes typos/outdated references.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This hasn't been available before in nixosTests.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96070
-base-commit: a5bdd58821b889a0b6060f2909672179e7e460ce
+ nixos/tests/all-tests.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 346407f99385..fdfe2cfef290 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -66,6 +66,7 @@ in
+   containers-macvlans = handleTest ./containers-macvlans.nix {};
+   containers-physical_interfaces = handleTest ./containers-physical_interfaces.nix {};
+   containers-portforward = handleTest ./containers-portforward.nix {};
++  containers-reloadable = handleTest ./containers-reloadable.nix {};
+   containers-restart_networking = handleTest ./containers-restart_networking.nix {};
+   containers-tmpfs = handleTest ./containers-tmpfs.nix {};
+   convos = handleTest ./convos.nix {};
