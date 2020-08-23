@@ -1,15 +1,23 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "oyren" <oyren@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] kdeApplications: 20.04.3 -> 20.08.0
-Date: Sun, 23 Aug 2020 16:00:31 +0000
-Message-ID: <95893.c678791599@nixpkgs.nixlore.dev>
-In-Reply-To: <95893@nixpkgs.nixlore.dev>
-References: <95893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] write_stylus: refactor (sha256)
+Date: Sun, 23 Aug 2020 16:11:24 +0000
+Message-ID: <96029.rc475236863@nixpkgs.nixlore.dev>
+In-Reply-To: <96029.rc475193758@nixpkgs.nixlore.dev>
+References: <96029@nixpkgs.nixlore.dev> <96029.rc475193758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95893#issuecomment-678791599
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96029#discussion_r475236863
+X-GitHub-Login: oyren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Almost there. There's a few already broken packages according to `nix-review` but we need #61077 for partitionmanager to compile as well. Otherwise good to go.
+> diff --git a/pkgs/applications/graphics/write_stylus/default.nix b/pkgs/applications/graphics/write_stylus/default.nix
+> @@ -23,7 +23,7 @@ mkDerivation rec {
+>  
+>    src = fetchurl {
+>      url = "http://www.styluslabs.com/write/write${version}.tar.gz";
+> -    sha256 = "1kg4qqxgg7iyxl13hkbl3j27dykra56dj67hbv0392mwdcgavihq";
+> +    sha256 = "0h1wf3af7jzp3f3l8mlnshi83d7a4v4y8nfqfai4lmskyicqlz7c";
+
+Done. Kind of ;). Let's see what comes back. I would still like to make the changes, so the package work again.
