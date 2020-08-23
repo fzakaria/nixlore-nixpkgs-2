@@ -1,38 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] miller: 5.8.0 -> 5.9.0
-Date: Sun, 23 Aug 2020 06:48:50 +0000
-Message-ID: <96060.patch.9a7318af2156@nixpkgs.nixlore.dev>
-In-Reply-To: <96060@nixpkgs.nixlore.dev>
-References: <96060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] _1password-gui: 0.8.0 -> 0.8.2-1
+Date: Sun, 23 Aug 2020 06:51:02 +0000
+Message-ID: <96061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96060/commits/9a7318af2156a74efada98408a5b15cd17c9badd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96061
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/miller/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/text/miller/default.nix b/pkgs/tools/text/miller/default.nix
-index ead501763e70..4137fd4d2789 100644
---- a/pkgs/tools/text/miller/default.nix
-+++ b/pkgs/tools/text/miller/default.nix
-@@ -3,13 +3,13 @@
- stdenv.mkDerivation rec {
-   pname = "miller";
- 
--  version = "5.8.0";
-+  version = "5.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "johnkerl";
-     repo = "miller";
-     rev = "v${version}";
--    sha256 = "06y1l730xps196jbnxahmd5alc9ba5m8hakm9sc8hx1q5b9ylfih";
-+    sha256 = "14fi6jlqb980qjcpb90fk85cglskq9b9i2k0216bhpvjmagywgp7";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook flex libtool ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96061
+base-commit: 4165f9869ef46d936e89c4ab891a22ed02cce709
