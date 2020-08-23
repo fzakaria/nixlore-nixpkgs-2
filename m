@@ -1,15 +1,15 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Agda: add release notes
-Date: Sun, 23 Aug 2020 09:45:14 +0000
-Message-ID: <95894.c678752852@nixpkgs.nixlore.dev>
-In-Reply-To: <95894@nixpkgs.nixlore.dev>
-References: <95894@nixpkgs.nixlore.dev>
+Subject: Re: nix-channel --help not working
+Date: Sun, 23 Aug 2020 10:53:12 +0000
+Message-ID: <96032.c678759059@nixpkgs.nixlore.dev>
+In-Reply-To: <96032@nixpkgs.nixlore.dev>
+References: <96032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95894#issuecomment-678752852
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96032#issuecomment-678759059
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have split this into a list and rebased
+Do you have `man-pages` installed on your system?
