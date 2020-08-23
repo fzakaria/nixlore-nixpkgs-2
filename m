@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: onedark-vim: Error detected while processing package
-Date: Sun, 23 Aug 2020 16:42:00 +0000
-Message-ID: <96062.c678796542@nixpkgs.nixlore.dev>
-In-Reply-To: <96062@nixpkgs.nixlore.dev>
-References: <96062@nixpkgs.nixlore.dev>
+Subject: Re: nixos starts rngd on default installs
+Date: Sun, 23 Aug 2020 16:48:07 +0000
+Message-ID: <96067.c678797156@nixpkgs.nixlore.dev>
+In-Reply-To: <96067@nixpkgs.nixlore.dev>
+References: <96067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96062#issuecomment-678796542
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96067#issuecomment-678797156
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-really wish we didn't have like 3 different conventions in how to configure vim. Makes it really confusing as to which one is preferred.
+@shlevy Any device with a TPM (incl. an fTPM) registers to Linux as having an hardware RNG.  So, pretty-much all desktop and server x86 systems, at least?
