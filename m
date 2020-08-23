@@ -1,15 +1,15 @@
-From: "tnias" <tnias@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/opendkim: systemd sandbox
-Date: Sun, 23 Aug 2020 16:20:14 +0000
-Message-ID: <93314.c678794107@nixpkgs.nixlore.dev>
-In-Reply-To: <93314@nixpkgs.nixlore.dev>
-References: <93314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/postfix: systemd sandbox
+Date: Sun, 23 Aug 2020 20:33:26 +0000
+Message-ID: <93305.c678821855@nixpkgs.nixlore.dev>
+In-Reply-To: <93305@nixpkgs.nixlore.dev>
+References: <93305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93314#issuecomment-678794107
-X-GitHub-Login: tnias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93305#issuecomment-678821855
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nlewo sorry, forgot to respond. Sounds good. :+1: Added it as a new commit to this PR.
+I would also say to have it tested in unstable for a bit longer and merge it after the branch-off. Postfix itself already does quite a bit of privilege separation so these sandboxes would not improve too much in terms of security.
