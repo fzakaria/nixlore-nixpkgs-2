@@ -1,38 +1,63 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mutagen: 0.11.6 -> 0.11.7
-Date: Sun, 23 Aug 2020 08:09:25 +0000
-Message-ID: <96066.patch.49aa7ddfdb76@nixpkgs.nixlore.dev>
-In-Reply-To: <96066@nixpkgs.nixlore.dev>
-References: <96066@nixpkgs.nixlore.dev>
+Subject: nixos starts rngd on default installs
+Date: Sun, 23 Aug 2020 08:15:42 +0000
+Message-ID: <96067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96066/commits/49aa7ddfdb761d5df4c95324fd5d15e10bc2e4f9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96067
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/mutagen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+On a fresh install of nixos, `rngd` is started at boot.
 
-diff --git a/pkgs/tools/misc/mutagen/default.nix b/pkgs/tools/misc/mutagen/default.nix
-index c5096ea35798..ca75bf34dd13 100644
---- a/pkgs/tools/misc/mutagen/default.nix
-+++ b/pkgs/tools/misc/mutagen/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "mutagen";
--  version = "0.11.6";
-+  version = "0.11.7";
- 
-   src = fetchFromGitHub {
-     owner = "mutagen-io";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0gn0ra2fbnggp82h910hz34b2l5fk7f0p9dk7zl50wxrkydfzrk3";
-+    sha256 = "11wp94khj9bzmadij0nq6i6q0x9z6h0zy4a6fhf322y5nxsmvcgy";
-   };
- 
-   vendorSha256 = "0szs9yc49fyh55ra1wf8zj76kdah0x49d45cgivk3gqh2hl17j6l";
+Not only do other nixpkgs issues point to `rngd` being the root cause for slow boots, but its functionality is redundant since kernel v3.17 (2014), which introduced a `krngd` task (in kernel space) that takes care of pulling in data from hardware RNGs into the “entropy pools”:
+
+> commit be4000bc4644d027c519b6361f5ae3bbfc52c347
+> Author: Torsten Duwe <duwe@lst.de>
+> Date:   Sat Jun 14 23:46:03 2014 -0400
+>
+>     hwrng: create filler thread
+>
+>     This can be viewed as the in-kernel equivalent of hwrngd;
+>     like FUSE it is a good thing to have a mechanism in user land,
+>     but for some reasons (simplicity, secrecy, integrity, speed)
+>     it may be better to have it in kernel space.
+>
+>     This patch creates a thread once a hwrng registers, and uses
+>     the previously established add_hwgenerator_randomness() to feed
+>     its data to the input pool as long as needed. A derating factor
+>     is used to bias the entropy estimation and to disable this
+>     mechanism entirely when set to zero.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. install nixos
+2. reboot on the fresh install
+3. `systemctl status rngd.service`
+
+**Expected behavior**
+`rngd` is not installed, as it does not provide useful functionality on the vast majority of installs.
+
+**Notify maintainers**
+@worldofpeace
+
+**Metadata**
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.60, NixOS, 20.03.2838.b83b54d0a83 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.6`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+attribute: []
+module: [ security/rngd ]
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/96067
