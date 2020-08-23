@@ -1,15 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Rework androidenv package list generation
-Date: Sat, 22 Aug 2020 21:33:02 +0000
-Message-ID: <89775.c678697404@nixpkgs.nixlore.dev>
-In-Reply-To: <89775@nixpkgs.nixlore.dev>
-References: <89775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ytalk: init at 3.3.0
+Date: Sun, 23 Aug 2020 18:03:49 +0000
+Message-ID: <89857.c678805497@nixpkgs.nixlore.dev>
+In-Reply-To: <89857@nixpkgs.nixlore.dev>
+References: <89857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89775#issuecomment-678697404
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89857#issuecomment-678805497
+X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be ready to go. There is a fully functional example that creates a FHS env with Android licenses accepted in examples/.
+Oh, I thought this was already merged into nixpkgs.
+
+I'm not actually sure how to do what you're asking. I tried running `git rebase -i <ytalk commit>` and the list included neither the merge commit nor my ytalk commit.
