@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_harfbuzz:_2.6.7_=E2=86=92_2.7.1?=
-Date: Sun, 23 Aug 2020 21:13:44 +0000
-Message-ID: <96105.r473046310@nixpkgs.nixlore.dev>
-In-Reply-To: <96105@nixpkgs.nixlore.dev>
-References: <96105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/modules/security/rngd: Disable by default
+Date: Sun, 23 Aug 2020 21:22:19 +0000
+Message-ID: <96092.c678826635@nixpkgs.nixlore.dev>
+In-Reply-To: <96092@nixpkgs.nixlore.dev>
+References: <96092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96105#pullrequestreview-473046310
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96092#issuecomment-678826635
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+@nbraud Perhaps we should remove rngd altogether, but this is the only hardware that rngd helps for anyway. If someone explicitly enables it presumably they want it for their devices?
