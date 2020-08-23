@@ -1,15 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mkRenamedOptionModule doesn't work in submodules
-Date: Sun, 23 Aug 2020 15:01:18 +0000
-Message-ID: <96006.c678784697@nixpkgs.nixlore.dev>
-In-Reply-To: <96006@nixpkgs.nixlore.dev>
-References: <96006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/unifi-poller: add unifi-poller service
+Date: Sun, 23 Aug 2020 15:06:29 +0000
+Message-ID: <95994.rc475230259@nixpkgs.nixlore.dev>
+In-Reply-To: <95994.patch.6d9305ec9483@nixpkgs.nixlore.dev>
+References: <95994@nixpkgs.nixlore.dev> <95994.patch.6d9305ec9483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96006#issuecomment-678784697
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95994#discussion_r475230259
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've got a plan for fixing this! Will work on this soon probably :)
+> diff --git a/nixos/modules/services/monitoring/unifi-poller.nix b/nixos/modules/services/monitoring/unifi-poller.nix
+> @@ -0,0 +1,128 @@
+> [...]
+> +    # Prometheus
+> +    export UP_PROMETHEUS_DISABLE="${if cfg.prometheus.enable then "false" else "true"}"
+> +  '';
+> +
+> +in {
+> +  options = {
+> +    services.unifi-poller = {
+> +      enable = mkEnableOption "Enable the unifi-poller service";
+
+"Enable" is redundant text here. See definition of `mkEnableOption`.
