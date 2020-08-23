@@ -1,15 +1,29 @@
 From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] makeModulesClosure: fixup firmware extraction
-Date: Sun, 23 Aug 2020 23:48:11 +0000
-Message-ID: <96008.c678841279@nixpkgs.nixlore.dev>
-In-Reply-To: <96008@nixpkgs.nixlore.dev>
-References: <96008@nixpkgs.nixlore.dev>
+Date: Sun, 23 Aug 2020 23:50:44 +0000
+Message-ID: <96008.rc475283537@nixpkgs.nixlore.dev>
+In-Reply-To: <96008.patch.70bc1a3f4951@nixpkgs.nixlore.dev>
+References: <96008@nixpkgs.nixlore.dev> <96008.patch.70bc1a3f4951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96008#issuecomment-678841279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96008#discussion_r475283537
 X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To note: There was also fixes on the kernel modules to read included. If #96123 is merged, we still need those.
+> diff --git a/pkgs/build-support/kernel/modules-closure.sh b/pkgs/build-support/kernel/modules-closure.sh
+> @@ -68,7 +68,11 @@ done
+>  
+>  mkdir -p $out/lib/firmware
+>  for module in $(cat closure); do
+> -    for i in $(modinfo -F firmware $module); do
+> +    for i in $(modinfo -b $kernel --set-version "$version" -F firmware $module); do
+> +        # $ modinfo -F firmware unix
+> +        # name:           unix
+> +        if test "$i" = "name:"; then break; fi
+
+Once modinfo patches are merged, we still need this in:
+`-b $kernel --set-version "$version" `
+```suggestion
+```
