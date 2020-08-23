@@ -1,15 +1,33 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sponsorblock.nix in mpvScripts has a typo
-Date: Sun, 23 Aug 2020 01:59:50 +0000
-Message-ID: <96041.c678718985@nixpkgs.nixlore.dev>
-In-Reply-To: <96041@nixpkgs.nixlore.dev>
-References: <96041@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libguestfs: Add Berkeley DB as a dependency
+Date: Sun, 23 Aug 2020 02:43:50 +0000
+Message-ID: <96050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96041#issuecomment-678718985
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96050
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @pacien
+###### Motivation for this change
+
+Berkeley DB is an optional dependency for libguestfs. However, without it, libguestfs fails to sysprep CentOS/RHEL-based images.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96050
+base-commit: ddfa22167019726c015a5638e815d028031162e8
