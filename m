@@ -1,17 +1,27 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 20.09 Blocker Project
-Date: Sun, 23 Aug 2020 19:06:09 +0000
-Message-ID: <95269.c678812020@nixpkgs.nixlore.dev>
-In-Reply-To: <95269@nixpkgs.nixlore.dev>
-References: <95269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hasura: 1.2.1 -> 1.3.1-beta.1
+Date: Sun, 23 Aug 2020 20:44:30 +0000
+Message-ID: <95369.rc475265267@nixpkgs.nixlore.dev>
+In-Reply-To: <95369.rc475149698@nixpkgs.nixlore.dev>
+References: <95369@nixpkgs.nixlore.dev> <95369.rc475149698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95269#issuecomment-678812020
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95369#discussion_r475265267
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fair enough, was mainly referring to the number of issues submitted about a single problem.
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1445,6 +1445,39 @@ self: super: {
+> [...]
+> +
+> +  Spock-core = dontCheck self.Spock-core;
+> + 
+> +  stm-containers = dontCheck self.stm-containers;
+> +
+> +  stm-hamt = doJailbreak self.stm-hamt;
+> +
+> +  monoidal-containers = doJailbreak self.monoidal-containers;
 
-~~In a similar vein, how's rpi4 support coming? If we want it for 20.09, we might want to get #91295 integrated.~~ Full rpi4 support will probably be for 21.03 as there is no upstream kernel support.
+Oh, wow. I use that one, but I hadn‘t dreamed of getting it into nixpkgs. Good luck with that.
