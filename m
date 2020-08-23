@@ -1,19 +1,16 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] utf8proc: enable tests
-Date: Sun, 23 Aug 2020 12:34:53 +0000
-Message-ID: <96089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] utf8proc: enable tests
+Date: Sun, 23 Aug 2020 12:34:54 +0000
+Message-ID: <96089.patch.d9aed71a3887@nixpkgs.nixlore.dev>
+In-Reply-To: <96089@nixpkgs.nixlore.dev>
+References: <96089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96089/commits/d9aed71a388775a62bc37414bd5a5fcaa8a5751d
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-
-###### Motivation for this change
-
-Enable test suite of `utf8proc`.
 
 For the current version normtest and graphemetest are disabled. This
 will probably change in the future. Those tests are problematic because
@@ -27,23 +24,30 @@ time:
 
 For the next update, we'll probably need to patch out this section of
 CMakeLists.txt and download the files in question with fetchurl
-ourselves. It's trivial, but a little more maintenance work because
-you have two more hashes to update.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+ourselves.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96089
-base-commit: 7daac927676b499dbe7e92d987a1730ad7ce647d
+ pkgs/development/libraries/utf8proc/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/libraries/utf8proc/default.nix b/pkgs/development/libraries/utf8proc/default.nix
+index e08aea2e1ee5..6505a7d125a2 100644
+--- a/pkgs/development/libraries/utf8proc/default.nix
++++ b/pkgs/development/libraries/utf8proc/default.nix
+@@ -15,6 +15,8 @@ stdenv.mkDerivation rec {
+ 
+   cmakeFlags = [
+     "-DBUILD_SHARED_LIBS=ON"
++    "-DUTF8PROC_ENABLE_TESTING=ON"
++    "-DCMAKE_SKIP_BUILD_RPATH=OFF"
+   ];
+ 
+   # the pkg-config file is not created in the cmake installation
+@@ -23,6 +25,8 @@ stdenv.mkDerivation rec {
+   preConfigure = "make libutf8proc.pc prefix=$out";
+   postInstall = "install -Dm644 ../libutf8proc.pc -t $out/lib/pkgconfig/";
+ 
++  doCheck = true;
++
+   meta = with stdenv.lib; {
+     description = "A clean C library for processing UTF-8 Unicode data";
+     homepage = "https://juliastrings.github.io/utf8proc/";
