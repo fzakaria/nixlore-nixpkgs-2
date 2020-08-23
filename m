@@ -1,24 +1,25 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kicad: reenable scriptingSupport
-Date: Sun, 23 Aug 2020 11:28:04 +0000
-Message-ID: <94934.rc475207722@nixpkgs.nixlore.dev>
-In-Reply-To: <94934.rc475201578@nixpkgs.nixlore.dev>
-References: <94934@nixpkgs.nixlore.dev> <94934.rc475201578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixosTests.virtualbox: Port to python
+Date: Sun, 23 Aug 2020 11:35:21 +0000
+Message-ID: <94858.c678763117@nixpkgs.nixlore.dev>
+In-Reply-To: <94858@nixpkgs.nixlore.dev>
+References: <94858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94934#discussion_r475207722
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94858#issuecomment-678763117
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/kicad/libraries.nix b/pkgs/applications/science/electronics/kicad/libraries.nix
-> @@ -15,7 +15,8 @@ let
->    mkLib = name:
->      stdenv.mkDerivation {
->        pname = "kicad-${name}";
-> -      version = "${version}";
-> +      # don't duplicate a library because the day changed
+This worked for me on the second try. On the first one of the tests hung on shutting down the VM. (This also happened to me for the Perl tests IIRC).
 
-clarified it a bit based on this suggestion, thanks
-though i think these "libraries" should be made into fixed output derivations at some point, it's just a dataset, so changes to cmake etc shouldn't affect the output...
+```
+% nix-build -A nixosTests.virtualbox
+/nix/store/z1gb3scy4hh1fbpkk57v0qhqkabk8nnm-vm-test-run-virtualbox-headless
+/nix/store/xmrjijnz7f0j4d8511w0m384gkhakp5j-vm-test-run-virtualbox-host-usb-permissions
+/nix/store/1mppl36a05i5w9yz1b2jypj9ksm3ir4i-vm-test-run-virtualbox-net-hostonlyif
+/nix/store/qvsj04n44i8cjj78wihavgw8vin4ikcv-vm-test-run-virtualbox-simple-cli
+/nix/store/0dwrmq6zjkrgmj5wvzswm7lvv5jy2wia-vm-test-run-virtualbox-simple-gui
+/nix/store/ahqy6n0lhbjhaf28hxx8x76s1bqbdbgf-vm-test-run-virtualbox-systemd-detect-virt
+```
