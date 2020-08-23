@@ -1,33 +1,36 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "Sascha Grunert" <sgrunert@suse.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apparmor: fix apparmor_parser path for utils package
-Date: Sun, 23 Aug 2020 18:43:52 +0000
-Message-ID: <96109@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apparmor: fix apparmor_parser path for utils package
+Date: Sun, 23 Aug 2020 18:43:53 +0000
+Message-ID: <96109.patch.372edacef218@nixpkgs.nixlore.dev>
+In-Reply-To: <96109@nixpkgs.nixlore.dev>
+References: <96109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96109/commits/372edacef218efe37e222ada723e100e43ba272f
 X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-The paths are hardcoded to /sbin so we have to path them as well.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Sascha Grunert <sgrunert@suse.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96109
-base-commit: 7e545bd7f353692cb803d799a3a5aab98b021b4d
+ pkgs/os-specific/linux/apparmor/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/apparmor/default.nix b/pkgs/os-specific/linux/apparmor/default.nix
+index 807ab4fa44be..0e10add55613 100644
+--- a/pkgs/os-specific/linux/apparmor/default.nix
++++ b/pkgs/os-specific/linux/apparmor/default.nix
+@@ -130,7 +130,11 @@ let
+       libapparmor.python
+     ];
+ 
+-    prePatch = prePatchCommon;
++    prePatch = prePatchCommon + ''
++      substituteInPlace ./utils/apparmor/easyprof.py --replace "/sbin/apparmor_parser" "${apparmor-parser}/bin/apparmor_parser"
++      substituteInPlace ./utils/apparmor/aa.py --replace "/sbin/apparmor_parser" "${apparmor-parser}/bin/apparmor_parser"
++      substituteInPlace ./utils/logprof.conf --replace "/sbin/apparmor_parser" "${apparmor-parser}/bin/apparmor_parser"
++    '';
+     inherit patches;
+     postPatch = "cd ./utils";
+     makeFlags = [ "LANGS=" ];
