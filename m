@@ -1,15 +1,21 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/hardened: Port test to Python and fix it
-Date: Sun, 23 Aug 2020 08:06:45 +0000
-Message-ID: <95924.merged.1598170005@nixpkgs.nixlore.dev>
-In-Reply-To: <95924@nixpkgs.nixlore.dev>
-References: <95924@nixpkgs.nixlore.dev>
+Subject: Re: [aarch64]: haskellPackages.shellFor local hoogle index fails
+Date: Sun, 23 Aug 2020 08:12:24 +0000
+Message-ID: <96004.c678744185@nixpkgs.nixlore.dev>
+In-Reply-To: <96004@nixpkgs.nixlore.dev>
+References: <96004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95924
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96004#issuecomment-678744185
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2a75a80418a452a1d05a9b5f0fd4f6c9308696a.
+I don't see _too_ many people sending PRs for aarch64 for the Haskell architecture, so I'm not sure you're going to be able to find anyone to help you out.
+
+If no one responds, you may also want to post a message to the NixOS discourse: https://discourse.nixos.org/
+
+If you can track this down to an upstream hoogle bug, you may want to post about it upstream as well.
+
+You're probably well aware, but aarch64 doesn't get as much love as x86_64 here in nixpkgs.
