@@ -1,39 +1,29 @@
-From: "numinit" <me@numin.it>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libguestfs: Add Berkeley DB as a dependency
-Date: Sun, 23 Aug 2020 02:43:51 +0000
-Message-ID: <96050.patch.3a8a327ffa4f@nixpkgs.nixlore.dev>
-In-Reply-To: <96050@nixpkgs.nixlore.dev>
-References: <96050@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.swspotify: init at 1.2.1, swaglyrics: init at 1.2.2
+Date: Sun, 23 Aug 2020 03:23:20 +0000
+Message-ID: <96051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96050/commits/3a8a327ffa4f4354eedf61d1ce7288aa6fb5f564
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96051
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libguestfs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Things done
 
-diff --git a/pkgs/development/libraries/libguestfs/default.nix b/pkgs/development/libraries/libguestfs/default.nix
-index 411ae0a33160..234e1164893e 100644
---- a/pkgs/development/libraries/libguestfs/default.nix
-+++ b/pkgs/development/libraries/libguestfs/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchurl, pkgconfig, autoreconfHook, makeWrapper
- , ncurses, cpio, gperf, cdrkit, flex, bison, qemu, pcre, augeas, libxml2
--, acl, libcap, libcap_ng, libconfig, systemd, fuse, yajl, libvirt, hivex
-+, acl, libcap, libcap_ng, libconfig, systemd, fuse, yajl, libvirt, hivex, db
- , gmp, readline, file, numactl, xen, libapparmor, jansson
- , getopt, perlPackages, ocamlPackages
- , appliance ? null
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     ncurses cpio gperf jansson
-     cdrkit flex bison qemu pcre augeas libxml2 acl libcap libcap_ng libconfig
--    systemd fuse yajl libvirt gmp readline file hivex
-+    systemd fuse yajl libvirt gmp readline file hivex db
-     numactl xen libapparmor getopt perlPackages.ModuleBuild
-   ] ++ (with perlPackages; [ perl libintl_perl GetoptLong SysVirt ])
-     ++ (with ocamlPackages; [ ocaml findlib ocamlbuild ocaml_libvirt gettext-stub ounit ])
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96051
+base-commit: 9ae60c874749f2bdbfb1ffb1249621f050410ad7
