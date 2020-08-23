@@ -1,19 +1,28 @@
-From: "lightdiscord" <lightdiscord@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: protonmail-bridge: 1.2.3-1 -> 1.3.3-1
-Date: Sun, 23 Aug 2020 12:21:05 +0000
-Message-ID: <96036.c678767498@nixpkgs.nixlore.dev>
-In-Reply-To: <96036@nixpkgs.nixlore.dev>
-References: <96036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] makeModulesClosure: fixup firmware extraction
+Date: Sun, 23 Aug 2020 12:32:42 +0000
+Message-ID: <96008.rc475213901@nixpkgs.nixlore.dev>
+In-Reply-To: <96008.patch.70bc1a3f4951@nixpkgs.nixlore.dev>
+References: <96008@nixpkgs.nixlore.dev> <96008.patch.70bc1a3f4951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96036#issuecomment-678767498
-X-GitHub-Login: lightdiscord
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96008#discussion_r475213901
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not sure why, but it appears to be building and running with qt 5.12, still. Despite qtbase being 5.14.
+> diff --git a/pkgs/build-support/kernel/modules-closure.sh b/pkgs/build-support/kernel/modules-closure.sh
+> @@ -68,7 +68,11 @@ done
+>  
+>  mkdir -p $out/lib/firmware
+>  for module in $(cat closure); do
+> -    for i in $(modinfo -F firmware $module); do
+> +    for i in $(modinfo -b $kernel --set-version "$version" -F firmware $module); do
+> +        # $ modinfo -F firmware unix
+> +        # name:           unix
+> +        if test "$i" = "name:"; then break; fi
 
-`protonmail-bridge` is called using `libsForQt512.callPackage` in [pkgs/top-level/all-packages.nix](https://raw.githubusercontent.com/NixOS/nixpkgs/master/pkgs/top-level/all-packages.nix). You need to replace it with `libsForQt5` or `libsForQt514`.
+Should this really break, as opposed to skipping the line? Maybe piping modinfo into `grep -v ^name:` would make more sense?
 
-But I thought they were using qt 5.13 so I don't know if it will work with 5.14.
+That said, this seems to me like modinfo is behaving incorrectly, given its manpage ­— it should only print the value of the field if given a `-F` option.
