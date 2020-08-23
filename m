@@ -1,74 +1,36 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "holymonson" <holymonson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/security/misc: add option unprivilegedUsernsClone
-Date: Sun, 23 Aug 2020 10:24:18 +0000
-Message-ID: <96080.patch.e21e5a948393@nixpkgs.nixlore.dev>
-In-Reply-To: <96080@nixpkgs.nixlore.dev>
-References: <96080@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] z-lua: reveal bin name z to z.lua
+Date: Sun, 23 Aug 2020 10:28:06 +0000
+Message-ID: <96081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96080/commits/e21e5a94839383e542f2e4b5629e9087658e0984
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96081
+X-GitHub-Login: holymonson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/profiles/hardened.nix |  5 ++++-
- nixos/modules/security/misc.nix     | 14 ++++++++++++++
- 2 files changed, 18 insertions(+), 1 deletion(-)
+According to document, user should call `eval "$(z.lua --init zsh)"` to initialize, it will create a _zlua() function and alias z to it, so there is no need to rename z.lua to z.
+The formal bin name z.lua is better accordant with other distros.
 
-diff --git a/nixos/modules/profiles/hardened.nix b/nixos/modules/profiles/hardened.nix
-index ef8c0d74f062..7bff79e82730 100644
---- a/nixos/modules/profiles/hardened.nix
-+++ b/nixos/modules/profiles/hardened.nix
-@@ -1,7 +1,7 @@
- # A profile with most (vanilla) hardening options enabled by default,
- # potentially at the cost of features and performance.
- 
--{ lib, pkgs, ... }:
-+{ config, lib, pkgs, ... }:
- 
- with lib;
- 
-@@ -27,6 +27,9 @@ with lib;
- 
-   security.forcePageTableIsolation = mkDefault true;
- 
-+  # This is required by podman to run containers in rootless mode.
-+  security.unprivilegedUsernsClone = mkDefault config.virtualisation.containers.enable;
-+
-   security.virtualisation.flushL1DataCache = mkDefault "always";
- 
-   security.apparmor.enable = mkDefault true;
-diff --git a/nixos/modules/security/misc.nix b/nixos/modules/security/misc.nix
-index 16e3bfb14199..d51dbbb77f71 100644
---- a/nixos/modules/security/misc.nix
-+++ b/nixos/modules/security/misc.nix
-@@ -27,6 +27,16 @@ with lib;
-       '';
-     };
- 
-+    security.unprivilegedUsernsClone = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = ''
-+        When disabled, unprivileged users will not be able to create new namespaces.
-+        By default unprivileged user namespaces are disabled.
-+        This option only works in a hardened profile.
-+      '';
-+    };
-+
-     security.protectKernelImage = mkOption {
-       type = types.bool;
-       default = false;
-@@ -115,6 +125,10 @@ with lib;
-       ];
-     })
- 
-+    (mkIf config.security.unprivilegedUsernsClone {
-+      boot.kernel.sysctl."kernel.unprivileged_userns_clone" = mkDefault true;
-+    })
-+
-     (mkIf config.security.protectKernelImage {
-       # Disable hibernation (allows replacing the running kernel)
-       boot.kernelParams = [ "nohibernate" ];
+###### Motivation for this change
+
+Better accordant with official and other distros.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96081
+base-commit: 08970e66abb4c599af819e3db864dc6106c34632
