@@ -1,15 +1,19 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pciutils: fixup musl support
-Date: Sun, 23 Aug 2020 16:46:10 +0000
-Message-ID: <96012.c678796983@nixpkgs.nixlore.dev>
-In-Reply-To: <96012@nixpkgs.nixlore.dev>
-References: <96012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildPerlPackage: fix patchShebangs when cross-compiling
+Date: Sun, 23 Aug 2020 16:51:36 +0000
+Message-ID: <95623.r473026378@nixpkgs.nixlore.dev>
+In-Reply-To: <95623@nixpkgs.nixlore.dev>
+References: <95623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96012#issuecomment-678796983
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95623#pullrequestreview-473026378
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't actually know about `pkgsMusl` ones. I have to admit. I'll fix that.
+Approved.
+
+The approach looks good to me, but don't have an env to properly test cross compilation.
+
+Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
