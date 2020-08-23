@@ -1,101 +1,35 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xfce.xfce4-volumed: drop
-Date: Sun, 23 Aug 2020 20:37:04 +0000
-Message-ID: <96118.patch.2ff80c4b3f84@nixpkgs.nixlore.dev>
-In-Reply-To: <96118@nixpkgs.nixlore.dev>
-References: <96118@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.test-tube: init at 0.7.5
+Date: Sun, 23 Aug 2020 20:37:14 +0000
+Message-ID: <96119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96118/commits/2ff80c4b3f848d1556ae56149b1d4667258e06ca
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96119
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unmaintained and broken
----
- .../applications/xfce4-volumed/default.nix    | 52 -------------------
- pkgs/desktops/xfce/default.nix                |  4 --
- 2 files changed, 56 deletions(-)
- delete mode 100644 pkgs/desktops/xfce/applications/xfce4-volumed/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/desktops/xfce/applications/xfce4-volumed/default.nix b/pkgs/desktops/xfce/applications/xfce4-volumed/default.nix
-deleted file mode 100644
-index aec898161ffb..000000000000
---- a/pkgs/desktops/xfce/applications/xfce4-volumed/default.nix
-+++ /dev/null
-@@ -1,52 +0,0 @@
--{ stdenv, fetchurl, pkgconfig, makeWrapper
--, gstreamer, gtk2, gst-plugins-base, libnotify
--, keybinder, xfconf, xfce
--}:
--
--let
--  category = "apps";
--
--  # The usual Gstreamer plugins package has a zillion dependencies
--  # that we don't need for a simple mixer, so build a minimal package.
--  gst_plugins_minimal = gst-plugins-base.override {
--    minimalDeps = true;
--  };
--
--in
--
--stdenv.mkDerivation rec {
--  pname  = "xfce4-volumed";
--  version = "0.1.13";
--
--  src = fetchurl {
--    url = "mirror://xfce/src/${category}/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.bz2";
--    sha256 = "1aa0a1sbf9yzi7bc78kw044m0xzg1li3y4w9kf20wqv5kfjs7v2c";
--  };
--
--  buildInputs =
--    [ gstreamer gst_plugins_minimal gtk2
--      keybinder xfconf libnotify
--    ];
--
--  nativeBuildInputs = [ pkgconfig makeWrapper ];
--
--  postInstall =
--    ''
--      wrapProgram "$out/bin/xfce4-volumed" \
--        --prefix GST_PLUGIN_SYSTEM_PATH : "$GST_PLUGIN_SYSTEM_PATH"
--    '';
--
--  passthru.updateScript = xfce.updateScript {
--    inherit pname version;
--    attrPath = "xfce.${pname}";
--    versionLister = xfce.archiveLister category pname;
--  };
--
--  meta = with stdenv.lib; {
--    homepage = "https://www.xfce.org/projects/xfce4-volumed"; # referenced but inactive
--    description = "A volume keys control daemon for the Xfce desktop environment";
--    license = licenses.gpl3;
--    platforms = platforms.linux;
--    maintainers = [ maintainers.abbradar ];
--  };
--}
-diff --git a/pkgs/desktops/xfce/default.nix b/pkgs/desktops/xfce/default.nix
-index 579e863bf9c8..09df8d79dca0 100644
---- a/pkgs/desktops/xfce/default.nix
-+++ b/pkgs/desktops/xfce/default.nix
-@@ -88,9 +88,6 @@ lib.makeScope pkgs.newScope (self: with self; {
- 
-   xfdashboard = callPackage ./applications/xfdashboard {};
- 
--  # TODO: this repo is inactive for many years. Remove?
--  xfce4-volumed = callPackage ./applications/xfce4-volumed { };
--
-   xfce4-volumed-pulse = callPackage ./applications/xfce4-volumed-pulse { };
- 
-   xfce4-notifyd = callPackage ./applications/xfce4-notifyd { };
-@@ -175,7 +172,6 @@ lib.makeScope pkgs.newScope (self: with self; {
-   xfce4notifyd = xfce4-notifyd;
-   xfce4taskmanager = xfce4-taskmanager;
-   xfce4terminal = xfce4-terminal;
--  xfce4volumed = xfce4-volumed;
-   xfce4volumed_pulse = xfce4-volumed-pulse;
-   xfce4icontheme = xfce4-icon-theme;
-   xfwm4themes = xfwm4-themes;
+Optional dependency of `python3Packages.pytorch-lightning` (finishes the refresh of #77155 started with #95827).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [NA] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [NA] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @tbenst
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96119
+base-commit: 9ed4ff16ac9f1d94f5d9efc40f2f737835b950c1
