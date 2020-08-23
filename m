@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pciutils: fixup musl support
-Date: Sun, 23 Aug 2020 09:40:56 +0000
-Message-ID: <96012.c678752480@nixpkgs.nixlore.dev>
-In-Reply-To: <96012@nixpkgs.nixlore.dev>
-References: <96012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Agda: add release notes
+Date: Sun, 23 Aug 2020 09:45:14 +0000
+Message-ID: <95894.c678752852@nixpkgs.nixlore.dev>
+In-Reply-To: <95894@nixpkgs.nixlore.dev>
+References: <95894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96012#issuecomment-678752480
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95894#issuecomment-678752852
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Example: `pkgsMusl.pciutils` seems to work just fine, with musl and dynamic.
+Have split this into a list and rebased
