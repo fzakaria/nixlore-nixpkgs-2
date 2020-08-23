@@ -1,15 +1,27 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] chore: add typed pr templates
-Date: Sat, 22 Aug 2020 13:48:59 +0000
-Message-ID: <92676.c678643553@nixpkgs.nixlore.dev>
-In-Reply-To: <92676@nixpkgs.nixlore.dev>
-References: <92676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] freeimage: Unbundle dependencies, fix aarch64 support, and other fixes
+Date: Sun, 23 Aug 2020 11:52:48 +0000
+Message-ID: <92708.rc475210187@nixpkgs.nixlore.dev>
+In-Reply-To: <92708.patch.be94ded77feb@nixpkgs.nixlore.dev>
+References: <92708@nixpkgs.nixlore.dev> <92708.patch.be94ded77feb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92676#issuecomment-678643553
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92708#discussion_r475210187
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream stalled. Desisting.
+> diff --git a/pkgs/development/libraries/freeimage/default.nix b/pkgs/development/libraries/freeimage/default.nix
+> @@ -33,6 +64,19 @@ stdenv.mkDerivation {
+> [...]
+> +    > Source/FreeImage/PluginG3.cpp
+> +    > Source/FreeImageToolkit/JPEGTransform.cpp
+> +  '';
+> +
+> +  preBuild = ''
+> +    makeFlagsArray+=(CFLAGS="$(pkg-config --cflags libjxr)" LDFLAGS="$(pkg-config --libs libjxr)")
+> +    sh gensrclist.sh
+> +  '' + (if !stdenv.isDarwin then ''
+
+`optionalString` is clearer for this kind of thing
