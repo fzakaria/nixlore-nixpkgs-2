@@ -1,17 +1,15 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/modules/security/rngd: Disable by default
-Date: Sun, 23 Aug 2020 16:49:06 +0000
-Message-ID: <96092.c678797274@nixpkgs.nixlore.dev>
-In-Reply-To: <96092@nixpkgs.nixlore.dev>
-References: <96092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/gnome3: start terminal with autostart file
+Date: Sun, 23 Aug 2020 17:10:00 +0000
+Message-ID: <96102.merged.1598202600@nixpkgs.nixlore.dev>
+In-Reply-To: <96102@nixpkgs.nixlore.dev>
+References: <96102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96092#issuecomment-678797274
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96102
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hmm, why did you remove the udev rules?
-
-I removed the udev rules because they were all for hardware that's already handled by the kernel directly.
+Merged into master as 7aaf5262258a4c2e7366510d0978050f0ed965c4.
