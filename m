@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iputils: 20190709 -> 20200821
-Date: Mon, 24 Aug 2020 12:15:46 +0000
-Message-ID: <95922.c679091018@nixpkgs.nixlore.dev>
-In-Reply-To: <95922@nixpkgs.nixlore.dev>
-References: <95922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pylode: init at 2.8.6
+Date: Mon, 24 Aug 2020 12:17:25 +0000
+Message-ID: <95863.rc475557018@nixpkgs.nixlore.dev>
+In-Reply-To: <95863.rc475544656@nixpkgs.nixlore.dev>
+References: <95863@nixpkgs.nixlore.dev> <95863.rc475544656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95922#issuecomment-679091018
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95863#discussion_r475557018
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke [a test](https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.systemd-networkd-ipv6-prefix-delegation.x86_64-linux) and is blocking `nixos-unstable` channel.  I don't know what's wrong ATM.
+> diff --git a/pkgs/misc/pylode/default.nix b/pkgs/misc/pylode/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    rev = version;
+> +    sha256 = "01a6b916r32irnllfr0rxz2mn9v6xn94lrgjdb8dhkki9ninqddy";
+> +  };
+> +
+> +  # Waiting for argparse to be removed in requirements.txt from upstream package
+> +  postPatch = ''
+> +    substituteInPlace requirements.txt --replace "argparse" ""
+> +  '';
+
+Huh. Strange. Thanks for checking 👍
