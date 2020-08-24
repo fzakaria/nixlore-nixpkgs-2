@@ -1,27 +1,33 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: test systemd-networkd-ipv6-prefix-delegation broken
-Date: Mon, 24 Aug 2020 18:59:43 +0000
-Message-ID: <96188.c679306875@nixpkgs.nixlore.dev>
-In-Reply-To: <96188@nixpkgs.nixlore.dev>
-References: <96188@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cmake: 3.18.1 -> 3.18.2
+Date: Mon, 24 Aug 2020 19:04:48 +0000
+Message-ID: <96201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96188#issuecomment-679306875
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96201
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@primeos
->Ok, so from the test log the issue is (just to post it here as well):
->```
->router: waiting for success: ping -6 -c1 2001:DB8::
->router # ping: connect: Network is unreachable
->[...]
->```
+###### Motivation for this change
 
-not quite — the "Network is unreachable" error is expected for the first attempt, since the prefix delegation/router advertisement/whatever hasn't taken place yet. The problem is that later attempts fail silently (with no error, just as if the echo request were dropped), since a route is available and a packet is sent, but no reply arrives (at least not from an expected source address).
+Note: I didn't really test this (apart from building CMake). I'm only replacing `@r-ryantm` here, since I added the temporary patch which breaks automatic version+hash updates.
 
-What also "fixed" the test was making the prefix length of the address for the `isp` machine 32 instead of 64 (making the route setting setuid wrapper script obsolete). I'm not sure exactly why this works — I think it may be because it then sends router advertisements which `router` accepts, giving it the knowledge of where to reach `2001:db8::`. While semantically (probably) incorrect, it may be an adequate solution given that the `isp` machine is more of a test fixture than a test subject (the test being about networkd's prefix delegation)?
+###### Things done
 
-(also, I already cc'd Andi in the issue description ;) )
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96201
+base-commit: 40d2968ebf3b2b4c547caaa776b6eb875e1e5f83
