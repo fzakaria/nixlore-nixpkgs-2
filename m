@@ -1,17 +1,33 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: oci-seccomp-bpf-hook does not work at runtime
-Date: Mon, 24 Aug 2020 05:59:24 +0000
-Message-ID: <96111.c678920486@nixpkgs.nixlore.dev>
-In-Reply-To: <96111@nixpkgs.nixlore.dev>
-References: <96111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] ocamlPackages.posix-{base,socket,types}: init at 2.0.0
+Date: Mon, 24 Aug 2020 06:00:26 +0000
+Message-ID: <96142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96111#issuecomment-678920486
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96142
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could we set the flags at build time so we don't need a wrapper?
+###### Motivation for this change
 
-Yes I think by injecting a global variable.
+Dependency of recent liquidsoap.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96142
+base-commit: 6792240ac4d15543524387afed1ebdea01d5d1ea
