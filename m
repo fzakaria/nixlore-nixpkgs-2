@@ -1,38 +1,27 @@
-From: "Gabriel Ebner" <gebner@gebner.org>
+From: "dhruvio" <dhruvio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] ibus-engines.mozc: enable handwriting recognition
+Subject: Re: [PATCH 000/100] Fix ghcjs 8.6
 Date: Mon, 24 Aug 2020 05:25:51 +0000
-Message-ID: <96141.patch.812d64b0133d@nixpkgs.nixlore.dev>
+Message-ID: <96141.rc475349901@nixpkgs.nixlore.dev>
 In-Reply-To: <96141@nixpkgs.nixlore.dev>
 References: <96141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96141/commits/812d64b0133db4d7df73c195a554130c21ac698a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96141#discussion_r475349901
 X-GitHub-Login: dhruvio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/ghcjs-ng/8.6/dep-overrides.nix b/pkgs/development/compilers/ghcjs-ng/8.6/dep-overrides.nix
+> @@ -1,11 +1,14 @@
+> [...]
+> +{ lib, haskellLib, fetchFromGitHub }:
+>  
+> -let inherit (haskellLib) doJailbreak dontHaddock;
+> +let inherit (haskellLib) doJailbreak dontHaddock dontCheck;
+>  in self: super: {
+> +  ghcjs = super.ghcjs.override {
+> +    shelly = super.shelly_1_8_1;
+> +  };
 
-diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix
-index ee038f822e4d..41a04d018355 100644
---- a/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix
-+++ b/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix
-@@ -1,5 +1,5 @@
- { clangStdenv, fetchFromGitHub, fetchpatch, which, ninja, python, gyp, pkgconfig
--, protobuf, ibus, gtk2, zinnia, qt5, libxcb }:
-+, protobuf, ibus, gtk2, zinnia, qt5, libxcb, tegaki-zinnia-japanese }:
- 
- let
-   japanese_usage_dictionary = fetchFromGitHub {
-@@ -50,7 +50,7 @@ in clangStdenv.mkDerivation rec {
-   '';
- 
-   configurePhase = ''
--    export GYP_DEFINES="document_dir=$out/share/doc/mozc use_libzinnia=1 use_libprotobuf=1 ibus_mozc_path=$out/lib/ibus-mozc/ibus-engine-mozc"
-+    export GYP_DEFINES="document_dir=$out/share/doc/mozc use_libzinnia=1 use_libprotobuf=1 ibus_mozc_path=$out/lib/ibus-mozc/ibus-engine-mozc zinnia_model_file=${tegaki-zinnia-japanese}/share/tegaki/models/zinnia/handwriting-ja.model"
-     cd src && python build_mozc.py gyp --gypdir=${gyp}/bin --server_dir=$out/lib/mozc
-   '';
- 
+GHC 8.6.5 is used as the "boot" GHC for GHCJS. At some point, the `shelly` dependency was upgraded to 1.9.0, which introduced a breaking change in the API. `ghcjs` works fine with `shelly` 1.8.1.
