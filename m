@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ugrep: 2.5.1 -> 2.5.3
-Date: Mon, 24 Aug 2020 18:55:14 +0000
-Message-ID: <96200.patch.a22da2e04344@nixpkgs.nixlore.dev>
-In-Reply-To: <96200@nixpkgs.nixlore.dev>
-References: <96200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pipx: init at 0.15.5.0
+Date: Mon, 24 Aug 2020 18:58:04 +0000
+Message-ID: <96151.rc475828749@nixpkgs.nixlore.dev>
+In-Reply-To: <96151.rc475749949@nixpkgs.nixlore.dev>
+References: <96151@nixpkgs.nixlore.dev> <96151.rc475749949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96200/commits/a22da2e04344f74d2a3e5828a8d40720991436ad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96151#discussion_r475828749
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/ugrep/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/pipx/default.nix b/pkgs/development/python-modules/pipx/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +  ];
+> +
+> +  disabledTestsExpression = lib.concatMapStringsSep " and " (s: "not " + s) disabledTests;
+> +
+> +  checkPhase = ''
+> +    runHook preCheck
+> +    python -m pytest -k "${disabledTestsExpression}"
+> +  '';
 
-diff --git a/pkgs/tools/text/ugrep/default.nix b/pkgs/tools/text/ugrep/default.nix
-index 3f3cbd8efcdb..3e225ec3567c 100644
---- a/pkgs/tools/text/ugrep/default.nix
-+++ b/pkgs/tools/text/ugrep/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ugrep";
--  version = "2.5.1";
-+  version = "2.5.3";
- 
-   src = fetchFromGitHub {
-     owner = "Genivia";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0z62rqcvcz8iy6ig7y05gn90m0pn99jc0ll9b82kdbr257kz91r1";
-+    sha256 = "16ly1dz8wxnjk6kc88dl2x0ijmzw5v87fhai9fnardwfmycn7ivc";
-   };
- 
-   buildInputs = [ boost bzip2 lz4 pcre2 xz zlib ];
+I made a PR https://github.com/pipxproject/pipx/pull/476 to fix this properly
