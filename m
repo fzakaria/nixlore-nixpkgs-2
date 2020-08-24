@@ -1,15 +1,15 @@
-From: "ktor" <ktor@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timeular: init at 3.4.1
-Date: Fri, 21 Aug 2020 20:34:03 +0000
-Message-ID: <92286.c678481079@nixpkgs.nixlore.dev>
-In-Reply-To: <92286@nixpkgs.nixlore.dev>
-References: <92286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Docker cross compile fixes v2
+Date: Mon, 24 Aug 2020 10:09:27 +0000
+Message-ID: <92140.merged.1598263767@nixpkgs.nixlore.dev>
+In-Reply-To: <92140@nixpkgs.nixlore.dev>
+References: <92140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92286#issuecomment-678481079
-X-GitHub-Login: ktor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92140
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thx @Lassulus!
+Merged into staging as 6d122d67fa3ae31f36405ecad6bf0cbfc156ed79.
