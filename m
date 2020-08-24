@@ -1,17 +1,18 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "framp" <framp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/modules/security/rngd: Disable by default
-Date: Mon, 24 Aug 2020 12:58:29 +0000
-Message-ID: <96092.r473439486@nixpkgs.nixlore.dev>
-In-Reply-To: <96092@nixpkgs.nixlore.dev>
-References: <96092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] assimp: add platforms.darwin
+Date: Mon, 24 Aug 2020 13:10:15 +0000
+Message-ID: <96175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96092#pullrequestreview-473439486
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96175
+X-GitHub-Login: framp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This builds fine on darwin as well
+No changes needed
 
-Reviewed-by: NeQuissimus <NeQuissimus@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96175
+base-commit: c557ea5cae7b7c4d85627212bfca3504b45f4948
