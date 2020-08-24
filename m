@@ -1,22 +1,40 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test: colour machine names
-Date: Mon, 24 Aug 2020 14:13:25 +0000
-Message-ID: <96152.c679152253@nixpkgs.nixlore.dev>
-In-Reply-To: <96152@nixpkgs.nixlore.dev>
-References: <96152@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/sssd: fix the module
+Date: Mon, 24 Aug 2020 14:13:52 +0000
+Message-ID: <96179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96152#issuecomment-679152253
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96179
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is the python logging module even needed? `print` should be thread-safe, no? What is the issue with the current `eprint` method?
 
-Things still weren't thread-safe, as I wrote in the linked comment.
-I also experienced some random stalls, which are probably connected to the non-thread-safety.
+###### Motivation for this change
 
-> I am actually a bit reluctant to ask a contributor to implement something completely different from what they change in a PR.
+'system.nssModules' was not set correctly
 
-Agreed, but I'd also be hesitant adding more features into something we end up needing to refactor anyways. Maybe it's best to keep this PR open, until someone picked up the initial refactor.
+fix #91242
+
+###### Things done
+
+I added a simple test just to make sure the service builds and starts when using `services.sssd.enable`. I'm interested in making that test better eventually.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @e-user
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96179
+base-commit: e467148f67725e58faf87f963461fb27a32cb9c3
