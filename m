@@ -1,35 +1,35 @@
-From: "JJJollyjim" <JJJollyjim@users.noreply.github.com>
+From: "Jamie McClymont" <jamie@kwiius.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/acme: fix subjectAltName in test snakeoil certs
-Date: Mon, 24 Aug 2020 07:57:11 +0000
-Message-ID: <96149@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lego: specify passthru.tests
+Date: Mon, 24 Aug 2020 07:57:12 +0000
+Message-ID: <96149.patch.51f9c0c447ba@nixpkgs.nixlore.dev>
+In-Reply-To: <96149@nixpkgs.nixlore.dev>
+References: <96149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96149/commits/51f9c0c447bad04cf976b0d1ce392f8be6d5a1c5
 X-GitHub-Login: JJJollyjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`nixosTests.acme` has been [broken](https://hydra.nixos.org/build/125652497/nixlog/2/tail) since the bump to Go 1.15, as go's https client now requires subjectAltName in servers' certificates, and the snakeoil cert we were generating only had a CN, thanks to openssl's command line ~footgun~ interface. The generator script has been fixed and the certs regenerated.
-
-Additionally, lego's passthru.tests has been set, since it was lacking before :)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96149
-base-commit: 76b71929721a01d9f29aa97d5ac1a7f8f68ee1a2
+ pkgs/tools/admin/lego/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/admin/lego/default.nix b/pkgs/tools/admin/lego/default.nix
+index 4517077ac46b..4b2d88cdf275 100644
+--- a/pkgs/tools/admin/lego/default.nix
++++ b/pkgs/tools/admin/lego/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, fetchFromGitHub, buildGoModule }:
++{ lib, fetchFromGitHub, buildGoModule, nixosTests }:
+ 
+ buildGoModule rec {
+   pname = "lego";
+@@ -27,4 +27,6 @@ buildGoModule rec {
+     homepage = "https://go-acme.github.io/lego/";
+     maintainers = teams.acme.members;
+   };
++
++  passthru.tests.lego = nixosTests.acme;
+ }
