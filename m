@@ -1,34 +1,35 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.03] ghostscript: add patch for CVE-2020-15900
-Date: Mon, 24 Aug 2020 18:04:17 +0000
-Message-ID: <96196@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghostscript: add patch for CVE-2020-15900
+Date: Mon, 24 Aug 2020 18:04:18 +0000
+Message-ID: <96196.patch.6884c3135f01@nixpkgs.nixlore.dev>
+In-Reply-To: <96196@nixpkgs.nixlore.dev>
+References: <96196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96196/commits/6884c3135f01c26f9ea60a6e00afbdf876a3d70b
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nvd.nist.gov/vuln/detail/CVE-2020-15900
-
-Backport of #96129
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 9292dbf7fac6b4367cb24f2ce50d1b9d67c8f1b9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96196
-base-commit: 14006b724f3d1f25ecf38238ee723d38b0c2f4ce
+ pkgs/misc/ghostscript/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/misc/ghostscript/default.nix b/pkgs/misc/ghostscript/default.nix
+index 37974e41080f..0df339a754d6 100644
+--- a/pkgs/misc/ghostscript/default.nix
++++ b/pkgs/misc/ghostscript/default.nix
+@@ -45,6 +45,11 @@ stdenv.mkDerivation rec {
+   };
+ 
+   patches = [
++    (fetchpatch {
++      name = "CVE-2020-15900.patch";
++      url = "https://github.com/ArtifexSoftware/ghostpdl/commit/5d499272b95a6b890a1397e11d20937de000d31b.patch";
++      sha256 = "1nnnrn8q33x7nc8227ygc60f3mj4bjzrhj40sxp6dah58rb5x5jz";
++    })
+     ./urw-font-files.patch
+     ./doc-no-ref.diff
+     (fetchpatch {
