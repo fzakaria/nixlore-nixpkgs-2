@@ -1,27 +1,47 @@
-From: "yshym" <yshym@users.noreply.github.com>
+From: "schmittlauch" <schmittlauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pipx: init at 0.15.5.0
-Date: Mon, 24 Aug 2020 18:40:00 +0000
-Message-ID: <96151.rc475818946@nixpkgs.nixlore.dev>
-In-Reply-To: <96151.rc475749949@nixpkgs.nixlore.dev>
-References: <96151@nixpkgs.nixlore.dev> <96151.rc475749949@nixpkgs.nixlore.dev>
+Subject: picard records chromaprint's store path in its INI file but doesn't update that path when chromaprint changes
+Date: Mon, 24 Aug 2020 18:44:43 +0000
+Message-ID: <96199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96151#discussion_r475818946
-X-GitHub-Login: yshym
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96199
+X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pipx/default.nix b/pkgs/development/python-modules/pipx/default.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +  ];
-> +
-> +  disabledTestsExpression = lib.concatMapStringsSep " and " (s: "not " + s) disabledTests;
-> +
-> +  checkPhase = ''
-> +    runHook preCheck
-> +    python -m pytest -k "${disabledTestsExpression}"
-> +  '';
+**Describe the bug**
+One of the main features of musicbrainz picard is being able to identify music. But this feature is not working in picard-2.3.2 because the required `fpcalc` binary cannot be found.
 
-Ok, but i should instantiate and activate venv anyway, because tests require it. Actually everything should work after substituting these lines with `pytestCheckHook` as it runs `preCheck` hook during its `checkPhase` https://github.com/NixOS/nixpkgs/blob/29062cec8d214013a8e1f944d16e32c36294e0d0/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh#L29-L31 but something is wrong and hook is not executed
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `nix-shell -p picard --run picard`
+2. add a music file
+3. Click on "Scan"
+4. See the following error message in the terminal: `E: 20:24:35,435 /nix/store/ji2f4gx9d3l68c46z72rak7lgfcg8vzp-picard-2.3.2/lib/python3.8/site-packages/picard/acoustid/__init__._on_fpcalc_error:208: Fingerprint calculator failed error = execvp: No such file or directory (0)`
+
+**Notify maintainers**
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.58, NixOS, 20.03.2819.f0924dbf552 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.6`
+ - channels(root): `"nixos-20.03.2819.f0924dbf552, home-manager-20.03, nixos-unstable-20.09pre235279.5717d9d2f7c"`
+ - channels(user): `"home-manager-20.03"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: picard
+# a list of nixos modules affected by the problem
+module:
+```
+pinging @ehmry as the maintainer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/96199
