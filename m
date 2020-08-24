@@ -1,27 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Rework androidenv package list generation
-Date: Sun, 23 Aug 2020 22:35:52 +0000
-Message-ID: <89775.rc475275661@nixpkgs.nixlore.dev>
-In-Reply-To: <89775.patch.5b91d4ab6574@nixpkgs.nixlore.dev>
-References: <89775@nixpkgs.nixlore.dev> <89775.patch.5b91d4ab6574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ytalk: init at 3.3.0
+Date: Mon, 24 Aug 2020 07:47:57 +0000
+Message-ID: <89857.merged.1598255277@nixpkgs.nixlore.dev>
+In-Reply-To: <89857@nixpkgs.nixlore.dev>
+References: <89857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89775#discussion_r475275661
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89857
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/mobile/androidenv/compose-android-packages.nix b/pkgs/development/mobile/androidenv/compose-android-packages.nix
-> @@ -28,47 +36,58 @@ let
-> [...]
-> +  in
-> +  stdenv.mkDerivation {
-> +    name = "androidenv-repo-json";
-> +    buildInputs = [ mkRepoRuby ];
-> +    preferLocalBuild = true;
-> +    unpackPhase = "true";
-> +    buildPhase = ''
-> +      ruby ${./mkrepo.rb} ${builtins.concatStringsSep " " mkRepoRubyArguments} > repo.json
-
-Is there a better way to generate arguments for commands?
+Merged into master as 27ff76db67ed179a7b52239c28408b6a47f75066.
