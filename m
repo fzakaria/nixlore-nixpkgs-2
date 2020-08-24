@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rfkill: remove
-Date: Mon, 24 Aug 2020 16:14:14 +0000
-Message-ID: <96103.merged.1598285654@nixpkgs.nixlore.dev>
-In-Reply-To: <96103@nixpkgs.nixlore.dev>
-References: <96103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kmod: add patch to correct behaviour with --field
+Date: Mon, 24 Aug 2020 16:18:27 +0000
+Message-ID: <96153.c679227104@nixpkgs.nixlore.dev>
+In-Reply-To: <96153@nixpkgs.nixlore.dev>
+References: <96153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96103
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96153#issuecomment-679227104
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63b8d53640ca33f8e7ffe9f20e84a9dbf9638806.
+Upstream submission: https://lore.kernel.org/linux-modules/20200823215433.j5gc5rnsmahpf43v@blumerang/T/#u
