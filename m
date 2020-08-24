@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.pelican: 4.2.0 -> 4.5.0
-Date: Mon, 24 Aug 2020 04:14:11 +0000
-Message-ID: <96137.merged.1598242451@nixpkgs.nixlore.dev>
-In-Reply-To: <96137@nixpkgs.nixlore.dev>
-References: <96137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghcHEAD: 8.11.20200731 -> 8.11.20200824
+Date: Mon, 24 Aug 2020 04:42:14 +0000
+Message-ID: <96125.c678899827@nixpkgs.nixlore.dev>
+In-Reply-To: <96125@nixpkgs.nixlore.dev>
+References: <96125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96137
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96125#issuecomment-678899827
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d285ed197d1f3023aefb17db5a03020a49f9f2c8.
+All the above packages appear to compile on x86_64 Linux, so this looks good to me!
+
+@utdemir Thanks!
