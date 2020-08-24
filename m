@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] utillinux: 2.35.2 -> 2.36
-Date: Mon, 24 Aug 2020 10:04:07 +0000
-Message-ID: <94688.closed.1598263447@nixpkgs.nixlore.dev>
-In-Reply-To: <94688@nixpkgs.nixlore.dev>
-References: <94688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidStudioPackages.{dev,canary}: 4.2.0.5 -> 4.2.0.7
+Date: Mon, 24 Aug 2020 11:41:16 +0000
+Message-ID: <94936.c679076309@nixpkgs.nixlore.dev>
+In-Reply-To: <94936@nixpkgs.nixlore.dev>
+References: <94936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94688
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94936#issuecomment-679076309
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@primeos Sorry, I know you said feel free to ping you, but are you sure? You seem so active and busy with nixpkgs already.
