@@ -1,15 +1,15 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "TomSmeets" <TomSmeets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pylode: init at 2.8.6
-Date: Mon, 24 Aug 2020 16:51:40 +0000
-Message-ID: <95863.c679244475@nixpkgs.nixlore.dev>
-In-Reply-To: <95863@nixpkgs.nixlore.dev>
-References: <95863@nixpkgs.nixlore.dev>
+Subject: Re: keepassx-community: Text and images are cut-off
+Date: Mon, 24 Aug 2020 16:52:30 +0000
+Message-ID: <95749.c679244904@nixpkgs.nixlore.dev>
+In-Reply-To: <95749@nixpkgs.nixlore.dev>
+References: <95749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95863#issuecomment-679244475
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95749#issuecomment-679244904
+X-GitHub-Login: TomSmeets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd also still prefer to see some sort of self-test because python applications are fairly unstable due to constant library updates.
+Indeed reverting that commit, or just specifying Qt 5.12 for keepassxc works fine. See 7ff4990a96146df4abb45d9c6ca6504694cae39e.
