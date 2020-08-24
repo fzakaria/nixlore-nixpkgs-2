@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.mirage-crypto*:_0.8.3_=E2=86=92_0?= =?utf-8?q?.8.4?=
-Date: Mon, 24 Aug 2020 12:10:46 +0000
-Message-ID: <96088.merged.1598271046@nixpkgs.nixlore.dev>
-In-Reply-To: <96088@nixpkgs.nixlore.dev>
-References: <96088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libseccomp: 2.4.3 -> 2.5.0
+Date: Mon, 24 Aug 2020 12:11:17 +0000
+Message-ID: <96172.c679088886@nixpkgs.nixlore.dev>
+In-Reply-To: <96172@nixpkgs.nixlore.dev>
+References: <96172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96088
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96172#issuecomment-679088886
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e207de63f4f4a8f377eed1f522dc872f338eb26c.
+@GrahamcOfBorg build libseccomp
