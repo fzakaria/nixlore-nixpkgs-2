@@ -1,54 +1,31 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ocamlPackages.posix-types: init at 2.0.0
-Date: Mon, 24 Aug 2020 06:00:29 +0000
-Message-ID: <96142.patch.5965937f1e04@nixpkgs.nixlore.dev>
-In-Reply-To: <96142@nixpkgs.nixlore.dev>
-References: <96142@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] softmaker-office: 1016 -> 1018
+Date: Mon, 24 Aug 2020 06:23:24 +0000
+Message-ID: <96143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96142/commits/5965937f1e047b0970b7ebcdbf828b698da08edc
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96143
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/posix/types.nix | 15 +++++++++++++++
- pkgs/top-level/ocaml-packages.nix              |  2 ++
- 2 files changed, 17 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/posix/types.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/ocaml-modules/posix/types.nix b/pkgs/development/ocaml-modules/posix/types.nix
-new file mode 100644
-index 000000000000..2512fe892c13
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/posix/types.nix
-@@ -0,0 +1,15 @@
-+{ lib, buildDunePackage, posix-base }:
-+
-+buildDunePackage {
-+  pname = "posix-types";
-+
-+  inherit (posix-base) version src useDune2;
-+
-+  minimumOCamlVersion = "4.03";
-+
-+  propagatedBuildInputs = [ posix-base ];
-+
-+  meta = posix-base.meta // {
-+    description = "Bindings for the types defined in <sys/types.h>";
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 23c4be26515c..a964ba38174f 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -750,6 +750,8 @@ let
- 
-     posix-socket = callPackage ../development/ocaml-modules/posix/socket.nix { };
- 
-+    posix-types = callPackage ../development/ocaml-modules/posix/types.nix { };
-+
-     ppxfind = callPackage ../development/ocaml-modules/ppxfind { };
- 
-     ppxlib = callPackage ../development/ocaml-modules/ppxlib { };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96143
+base-commit: 6792240ac4d15543524387afed1ebdea01d5d1ea
