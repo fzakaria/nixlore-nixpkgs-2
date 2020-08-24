@@ -1,27 +1,15 @@
-From: "yshym" <yshym@users.noreply.github.com>
+From: "ixmatus" <ixmatus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pipx: init at 0.15.5.0
-Date: Mon, 24 Aug 2020 16:04:44 +0000
-Message-ID: <96151.rc475724432@nixpkgs.nixlore.dev>
-In-Reply-To: <96151.rc475434078@nixpkgs.nixlore.dev>
-References: <96151@nixpkgs.nixlore.dev> <96151.rc475434078@nixpkgs.nixlore.dev>
+Subject: Re: unbreak nixosTests.hocker-fetchdocker
+Date: Mon, 24 Aug 2020 16:05:07 +0000
+Message-ID: <96075.c679218467@nixpkgs.nixlore.dev>
+In-Reply-To: <96075@nixpkgs.nixlore.dev>
+References: <96075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96151#discussion_r475724432
-X-GitHub-Login: yshym
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96075#issuecomment-679218467
+X-GitHub-Login: ixmatus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pipx/default.nix b/pkgs/development/python-modules/pipx/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "pipx";
-> +  version = "0.15.5.0";
-> +
-> +  # pypi tarball doesn't contain tests but we have no reason to fetch from github
-> +  # because tests require venv (https://github.com/pipxproject/pipx/blob/master/tests/helpers.py#L10)
-
-Currently trying to make it work using `venv`
+Odd, the test itself shouldn't need external network access since pulling from the registry should happen outside of the VM. Thanks for the ticket and I'll take a look when I have some free time today or tomorrow.
