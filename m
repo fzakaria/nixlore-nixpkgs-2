@@ -1,22 +1,55 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "zeonin" <zeonin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: androidenv: ability to use packages outside of android-sdk
-Date: Mon, 24 Aug 2020 20:55:31 +0000
-Message-ID: <96205@nixpkgs.nixlore.dev>
+Subject: nixos/victoriametrics: NixOS module incorrectly formats arguments
+Date: Mon, 24 Aug 2020 20:59:09 +0000
+Message-ID: <96206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96205
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96206
+X-GitHub-Login: zeonin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is a need to use e.g. cmake, outside of android-sdk, at least setting `cmake.dir` in `local.properties`, which is required to package some android apps.
+All arguments passed to Victoriametrics by the systemd service after httpListenAddr are improperly formatted and ignored.
 
-Currently I have to use this one-time-hack `printf "cmake.dir = ${sdk.androidsdk}/libexec/android-sdk/cmake/3.10.2.4988404\n" >> local.properties`.
+[Source](https://github.com/NixOS/nixpkgs/blob/32718c9992f5b49fbe6fb81bfc3dd3cc8316a3a8/nixos/modules/services/databases/victoriametrics.nix#L52)
 
-Can this currently be archived, is it a bug, or is there a better way?
+**Test Case:**
 
-Ping @numinit @jakubgs  and anyone else that knows about androidenv.
+```
+{
+  services.victoriametrics.enable = true;
+}
+```
+
+Renders to:
+
+```
+ExecStart=/nix/store/dvbwzwkiyb729jxbcsly05zzdb8ljb3g-VictoriaMetrics-1.33.1/bin/victoria-metrics \
+    -storageDataPath=/var/lib/victoriametrics \
+    -httpListenAddr :8428
+    -retentionPeriod 1
+```
+
+Which gives the following error messages in the logs:
+
+```
+Aug 24 14:22:40 thor systemd[1]: Started VictoriaMetrics time series database.
+Aug 24 14:23:43 thor systemd[1]: /nix/store/gsmmm1yzb74w321r53q483idk1yjias6-unit-victoriametrics.service/victoriametrics.service:14: Missing '=', ignoring line.
+```
+
+Looks like the generated service config should be escaping newlines in the whole file.
+
+**Maintainer:** @yorickvP
+
+**System info:**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.5.13, NixOS, 20.09.git.ae6bdcc5358 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.3`
+ - channels(root): `"nixos-20.09pre239318.c59ea8b8a0e"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/96205
+GitHub: https://github.com/NixOS/nixpkgs/issues/96206
