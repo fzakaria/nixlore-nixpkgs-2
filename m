@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The option `services.mysql.configFile' defined in `/etc/nixos/configuration.nix' does not exist
-Date: Mon, 24 Aug 2020 17:09:12 +0000
-Message-ID: <96176.c679253094@nixpkgs.nixlore.dev>
-In-Reply-To: <96176@nixpkgs.nixlore.dev>
-References: <96176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libseccomp: 2.4.3 -> 2.5.0
+Date: Mon, 24 Aug 2020 17:16:24 +0000
+Message-ID: <96172.c679256814@nixpkgs.nixlore.dev>
+In-Reply-To: <96172@nixpkgs.nixlore.dev>
+References: <96172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96176#issuecomment-679253094
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96172#issuecomment-679256814
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could use a few more details, like how to reproduce please.
+> Please rebase this on top of `staging`, not `master`.
+
+Done. Thanks for the hint!
