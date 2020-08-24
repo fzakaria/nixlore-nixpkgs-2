@@ -1,45 +1,36 @@
 From: "Maxim Krivchikov" <maxim.krivchikov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/13] netsurf.libcss: 0.9.0 -> 0.9.1
-Date: Mon, 24 Aug 2020 13:27:21 +0000
-Message-ID: <96177.patch.5ad7d622f435@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/13] netsurf.libhubbub: 0.3.6 -> 0.3.7
+Date: Mon, 24 Aug 2020 13:27:22 +0000
+Message-ID: <96177.patch.041440074064@nixpkgs.nixlore.dev>
 In-Reply-To: <96177@nixpkgs.nixlore.dev>
 References: <96177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96177/commits/5ad7d622f43595b4a2812df53cfdebc1415e9086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96177/commits/041440074064ec1772a61fcd9fe3fb7c96b33279
 X-GitHub-Login: maxxk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/netsurf/libcss/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/applications/misc/netsurf/libhubbub/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/netsurf/libcss/default.nix b/pkgs/applications/misc/netsurf/libcss/default.nix
-index 528b0d9b9585..79af1e64bb1f 100644
---- a/pkgs/applications/misc/netsurf/libcss/default.nix
-+++ b/pkgs/applications/misc/netsurf/libcss/default.nix
-@@ -8,11 +8,11 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/misc/netsurf/libhubbub/default.nix b/pkgs/applications/misc/netsurf/libhubbub/default.nix
+index 7cfd0a935f3d..704e4ab36d40 100644
+--- a/pkgs/applications/misc/netsurf/libhubbub/default.nix
++++ b/pkgs/applications/misc/netsurf/libhubbub/default.nix
+@@ -7,11 +7,11 @@ stdenv.mkDerivation rec {
  
    name = "netsurf-${libname}-${version}";
-   libname = "libcss";
--  version = "0.9.0";
-+  version = "0.9.1";
+   libname = "libhubbub";
+-  version = "0.3.6";
++  version = "0.3.7";
  
    src = fetchurl {
      url = "http://download.netsurf-browser.org/libs/releases/${libname}-${version}-src.tar.gz";
--    sha256 = "1vw9j3d2mr4wbvs8fyqmgslkbxknvac10456775hflxxcivbm3xr";
-+    sha256 = "1p66sdiiqm7w4jkq23hsf08khsnmq93hshh9f9m8sbirjdpf3p6j";
+-    sha256 = "1x3v7xvagx85v9h3pypzc86rcxs4mij87mmcqkp8pq50q6awfmnp";
++    sha256 = "1dimfyblmym98qa1b80c5jslv2zk8r44xbdrgrsrw1n9wr9y4yly";
    };
  
    nativeBuildInputs = [ pkgconfig ];
-@@ -27,8 +27,6 @@ stdenv.mkDerivation rec {
-     "NSSHARED=${buildsystem}/share/netsurf-buildsystem"
-   ];
- 
--  NIX_CFLAGS_COMPILE= "-Wno-error=implicit-fallthrough";
--
-   meta = with stdenv.lib; {
-     homepage = "http://www.netsurf-browser.org/";
-     description = "Cascading Style Sheets library for netsurf browser";
