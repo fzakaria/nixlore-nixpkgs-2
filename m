@@ -1,38 +1,57 @@
-From: "Gabriel Ebner" <gebner@gebner.org>
+From: "Yusuf Bera Ertan" <y.bera003.06@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] fcitx-engines.mozc: enable handwriting recognition
-Date: Mon, 24 Aug 2020 05:25:47 +0000
-Message-ID: <96141.patch.b360e99095a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] godot-headless: init at 3.2.2
+Date: Mon, 24 Aug 2020 05:25:48 +0000
+Message-ID: <96141.patch.92470eba197e@nixpkgs.nixlore.dev>
 In-Reply-To: <96141@nixpkgs.nixlore.dev>
 References: <96141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96141/commits/b360e99095a15759e7ac42852a924cc3cad25a6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96141/commits/92470eba197efc2024582da6787f39f2f72008e2
 X-GitHub-Login: dhruvio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/inputmethods/fcitx-engines/fcitx-mozc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/godot/headless.nix | 18 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 20 insertions(+)
+ create mode 100644 pkgs/development/tools/godot/headless.nix
 
-diff --git a/pkgs/tools/inputmethods/fcitx-engines/fcitx-mozc/default.nix b/pkgs/tools/inputmethods/fcitx-engines/fcitx-mozc/default.nix
-index 1261888a2205..69ff9c1fe53d 100644
---- a/pkgs/tools/inputmethods/fcitx-engines/fcitx-mozc/default.nix
-+++ b/pkgs/tools/inputmethods/fcitx-engines/fcitx-mozc/default.nix
-@@ -1,5 +1,5 @@
- { clangStdenv, fetchFromGitHub, fetchurl, fetchpatch, gyp, which, ninja,
--  python, pkgconfig, protobuf, gtk2, zinnia, qt5, libxcb,
-+  python, pkgconfig, protobuf, gtk2, zinnia, qt5, libxcb, tegaki-zinnia-japanese,
-   fcitx, gettext }:
- let
-   japanese_usage_dictionary = fetchFromGitHub {
-@@ -57,7 +57,7 @@ in clangStdenv.mkDerivation rec {
-   '';
+diff --git a/pkgs/development/tools/godot/headless.nix b/pkgs/development/tools/godot/headless.nix
+new file mode 100644
+index 000000000000..0ae28b774fbc
+--- /dev/null
++++ b/pkgs/development/tools/godot/headless.nix
+@@ -0,0 +1,18 @@
++{ godot, stdenv }:
++godot.overrideAttrs (oldAttrs: rec {
++  pname = "godot-headless";
++  sconsFlags = "target=release_debug platform=server tools=yes";
++  installPhase = ''
++    mkdir -p "$out/bin"
++    cp bin/godot_server.* $out/bin/godot-headless
++
++    mkdir "$dev"
++    cp -r modules/gdnative/include $dev
++
++    mkdir -p "$man/share/man/man6"
++    cp misc/dist/linux/godot.6 "$man/share/man/man6/"
++  '';
++  meta.description =
++    "Free and Open Source 2D and 3D game engine (headless build)";
++  meta.maintainers = with stdenv.lib.maintainers; [ twey yusdacra ];
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7a2698856060..be6c06d440ac 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3969,6 +3969,8 @@ in
+   gocryptfs = callPackage ../tools/filesystems/gocryptfs { };
  
-   configurePhase = ''
--    export GYP_DEFINES="document_dir=$out/share/doc/mozc use_libzinnia=1 use_libprotobuf=1 use_fcitx5=0"
-+    export GYP_DEFINES="document_dir=$out/share/doc/mozc use_libzinnia=1 use_libprotobuf=1 use_fcitx5=0 zinnia_model_file=${tegaki-zinnia-japanese}/share/tegaki/models/zinnia/handwriting-ja.model"
-     cd src && python build_mozc.py gyp --gypdir=${gyp}/bin --server_dir=$out/lib/mozc
-   '';
+   godot = callPackage ../development/tools/godot {};
++  
++  godot-headless = callPackage ../development/tools/godot/headless.nix { };
+ 
+   goklp = callPackage ../tools/networking/goklp {};
  
