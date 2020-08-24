@@ -1,36 +1,32 @@
 From: "Arthur Gautier" <baloo@superbaloo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] lvm2: 2.03.09 -> 2.03.10
-Date: Mon, 24 Aug 2020 05:26:07 +0000
-Message-ID: <96141.patch.0bd5a7d3ba32@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] guile: fixup musl support
+Date: Mon, 24 Aug 2020 05:26:08 +0000
+Message-ID: <96141.patch.230a563bfe10@nixpkgs.nixlore.dev>
 In-Reply-To: <96141@nixpkgs.nixlore.dev>
 References: <96141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96141/commits/0bd5a7d3ba32b885ee81b9984a6cf889578a4aa3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96141/commits/230a563bfe10c81f1a0cb51329fdb4ac97415169
 X-GitHub-Login: dhruvio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Arthur Gautier <baloo@superbaloo.net>
 ---
- pkgs/os-specific/linux/lvm2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/interpreters/guile/2.0.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/lvm2/default.nix b/pkgs/os-specific/linux/lvm2/default.nix
-index 8bfdb37360dc..7bbd1768c043 100644
---- a/pkgs/os-specific/linux/lvm2/default.nix
-+++ b/pkgs/os-specific/linux/lvm2/default.nix
-@@ -16,11 +16,11 @@ assert enableDmeventd -> enableCmdlib;
+diff --git a/pkgs/development/interpreters/guile/2.0.nix b/pkgs/development/interpreters/guile/2.0.nix
+index b5b83e180254..5b26b38dbd4e 100644
+--- a/pkgs/development/interpreters/guile/2.0.nix
++++ b/pkgs/development/interpreters/guile/2.0.nix
+@@ -59,7 +59,7 @@
+   # "libgcc_s.so.1 must be installed for pthread_cancel to work".
  
- stdenv.mkDerivation rec {
-   pname = "lvm2" + stdenv.lib.optionalString enableDmeventd "with-dmeventd";
--  version = "2.03.09";
-+  version = "2.03.10";
+   # don't have "libgcc_s.so.1" on darwin
+-  LDFLAGS = stdenv.lib.optionalString (!stdenv.isDarwin) "-lgcc_s";
++  LDFLAGS = stdenv.lib.optionalString (!stdenv.isDarwin && !stdenv.hostPlatform.isMusl) "-lgcc_s";
  
-   src = fetchurl {
-     url = "https://mirrors.kernel.org/sourceware/lvm2/LVM2.${version}.tgz";
--    sha256 = "0xdr9qbqw6kja267wmx6ajnfv1nhw056gpxx9v2qmfh3bj6qnfn0";
-+    sha256 = "1l0fkn9abrgk5mfn6jfh9qhdr86b59l1c5pk6lp8jh0491d69las";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+   configureFlags = [ "--with-libreadline-prefix" ]
+     ++ stdenv.lib.optionals stdenv.isSunOS [
