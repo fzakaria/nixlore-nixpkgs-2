@@ -1,15 +1,16 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ytalk: init at 3.3.0
-Date: Mon, 24 Aug 2020 11:05:52 +0000
-Message-ID: <89857.c679061866@nixpkgs.nixlore.dev>
-In-Reply-To: <89857@nixpkgs.nixlore.dev>
-References: <89857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Rework androidenv package list generation
+Date: Mon, 24 Aug 2020 19:48:28 +0000
+Message-ID: <89775.c679330224@nixpkgs.nixlore.dev>
+In-Reply-To: <89775@nixpkgs.nixlore.dev>
+References: <89775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89857#issuecomment-679061866
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89775#issuecomment-679330224
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Radvendii thx for the contribution.
+Seems love, I am in for anything that makes AndroidEnv better.
+Anything you might need from me? Testing, anything?
