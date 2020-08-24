@@ -1,24 +1,24 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: oci-seccomp-bpf-hook does not work at runtime
-Date: Mon, 24 Aug 2020 12:28:20 +0000
-Message-ID: <96111.c679096663@nixpkgs.nixlore.dev>
-In-Reply-To: <96111@nixpkgs.nixlore.dev>
-References: <96111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] katago: 1.5.0 -> 1.6.0
+Date: Mon, 24 Aug 2020 12:31:09 +0000
+Message-ID: <96121.rc475564141@nixpkgs.nixlore.dev>
+In-Reply-To: <96121.rc475274253@nixpkgs.nixlore.dev>
+References: <96121@nixpkgs.nixlore.dev> <96121.rc475274253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96111#issuecomment-679096663
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96121#discussion_r475564141
+X-GitHub-Login: OmnipotentEntity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, it looks like that the referring headers are missing from any nix package:
-```
-#include <linux/bpf.h>
-#include <linux/nsproxy.h>
-#include <linux/pid_namespace.h>
-#include <linux/ns_common.h>
-#include <linux/sched.h>
-#include <linux/tracepoint.h>
-```
-:thinking:
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -24383,6 +24383,11 @@ in
+>      cudatoolkit = cudatoolkit_10_2;
+>    };
+>  
+> +  katagoCPU = katago.override {
+> +    gpuEnabled = false;
+> +    eigen = eigen;
+
+The `eigen = eigen` part?  Roger.  I'll take it out.  I know it's a no-op.  I just thought it would make the dependency clearer to a reader.
