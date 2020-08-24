@@ -1,15 +1,15 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixosTests.hocker-fetchdocker
-Date: Mon, 24 Aug 2020 05:36:35 +0000
-Message-ID: <96076.merged.1598247395@nixpkgs.nixlore.dev>
-In-Reply-To: <96076@nixpkgs.nixlore.dev>
-References: <96076@nixpkgs.nixlore.dev>
+Subject: Re: ocamlPackages.irmin-http tests broken on master
+Date: Mon, 24 Aug 2020 05:42:16 +0000
+Message-ID: <96090.c678915484@nixpkgs.nixlore.dev>
+In-Reply-To: <96090@nixpkgs.nixlore.dev>
+References: <96090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96076
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96090#issuecomment-678915484
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45dd255d61cb6eccf1e1eb311ad72f86b2e04986.
+I’ve observed this kind of failures on busy machines. Might be worth to report it upstream.
