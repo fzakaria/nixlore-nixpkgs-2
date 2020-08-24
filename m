@@ -1,29 +1,24 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.swspotify: init at 1.2.1, swaglyrics: init at 1.2.2
-Date: Mon, 24 Aug 2020 03:40:44 +0000
-Message-ID: <96051.rc475325483@nixpkgs.nixlore.dev>
-In-Reply-To: <96051.patch.56ae3c3f1196@nixpkgs.nixlore.dev>
-References: <96051@nixpkgs.nixlore.dev> <96051.patch.56ae3c3f1196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] write_stylus: refactor (sha256)
+Date: Mon, 24 Aug 2020 04:53:03 +0000
+Message-ID: <96029.r473118696@nixpkgs.nixlore.dev>
+In-Reply-To: <96029@nixpkgs.nixlore.dev>
+References: <96029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96051#discussion_r475325483
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96029#pullrequestreview-473118696
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/swaglyrics/default.nix b/pkgs/tools/misc/swaglyrics/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +
-> +  propagatedBuildInputs = with python3.pkgs; [
-> +    unidecode colorama beautifulsoup4 flask requests swspotify
-> +  ];
-> +
-> +  preConfigure = ''
-> +    substituteInPlace setup.py \
-> +      --replace 'requests>=2.24.0' 'requests~=2.23.0'
+Approved.
 
-```suggestion
-      --replace 'requests>=2.24.0' 'requests~=2.23'
-```
+Thanks a lot LGTM.
+
+Result of `nixpkgs-review pr 96029` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+- write_stylus
+
+Reviewed-by: danieldk <danieldk@users.noreply.github.com>
