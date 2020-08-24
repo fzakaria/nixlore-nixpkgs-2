@@ -1,15 +1,26 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arcanist: copy directly from $PWD to pick up any applied patches
-Date: Mon, 24 Aug 2020 16:12:55 +0000
-Message-ID: <95879.c679223856@nixpkgs.nixlore.dev>
-In-Reply-To: <95879@nixpkgs.nixlore.dev>
-References: <95879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] makeModulesClosure: fixup firmware extraction
+Date: Mon, 24 Aug 2020 16:13:41 +0000
+Message-ID: <96008.rc475730316@nixpkgs.nixlore.dev>
+In-Reply-To: <96008.rc475213901@nixpkgs.nixlore.dev>
+References: <96008@nixpkgs.nixlore.dev> <96008.rc475213901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95879#issuecomment-679223856
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96008#discussion_r475730316
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Darn, ok. I'll put up a fix later this evening.
+> diff --git a/pkgs/build-support/kernel/modules-closure.sh b/pkgs/build-support/kernel/modules-closure.sh
+> @@ -68,7 +68,11 @@ done
+>  
+>  mkdir -p $out/lib/firmware
+>  for module in $(cat closure); do
+> -    for i in $(modinfo -F firmware $module); do
+> +    for i in $(modinfo -b $kernel --set-version "$version" -F firmware $module); do
+> +        # $ modinfo -F firmware unix
+> +        # name:           unix
+> +        if test "$i" = "name:"; then break; fi
+
+Yeah, while the kmod fix is my main preference, my preferred _workaround_ is the grep approach, since otherwise we'll fail to load firmware for any built-in modules that require it.
