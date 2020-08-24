@@ -1,32 +1,33 @@
-From: "Gabriel Ebner" <gebner@gebner.org>
+From: "George Shammas" <george@shamm.as>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] qalculate-gtk: fix parallel build
-Date: Mon, 24 Aug 2020 05:26:01 +0000
-Message-ID: <96141.patch.a3ce3f59319c@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] ipfs: pin to go 1.14
+Date: Mon, 24 Aug 2020 05:26:02 +0000
+Message-ID: <96141.patch.cea0d8953118@nixpkgs.nixlore.dev>
 In-Reply-To: <96141@nixpkgs.nixlore.dev>
 References: <96141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96141/commits/a3ce3f59319c35f13cb966547bd76b3fa85e0014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96141/commits/cea0d8953118c82d8b65328afeadbcd4bc8cb9b6
 X-GitHub-Login: dhruvio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/math/qalculate-gtk/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/science/math/qalculate-gtk/default.nix b/pkgs/applications/science/math/qalculate-gtk/default.nix
-index c3976d5601ae..d1ab05d4cde8 100644
---- a/pkgs/applications/science/math/qalculate-gtk/default.nix
-+++ b/pkgs/applications/science/math/qalculate-gtk/default.nix
-@@ -14,6 +14,9 @@ stdenv.mkDerivation rec {
-   patchPhase = ''
-     # https://github.com/Qalculate/qalculate-gtk/pull/178
-     substituteInPlace configure.ac --replace 'libxml-2.0' 'libxml-2.0 gio-unix-2.0'
-+
-+    # https://github.com/Qalculate/qalculate-gtk/pull/179
-+    echo searchprovider.o: gnome-search-provider2.c >>src/Makefile.am
-   '';
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 74bc0377eafa..cd11f8e3028d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4507,7 +4507,9 @@ in
+   iperf3 = callPackage ../tools/networking/iperf/3.nix { };
+   iperf = iperf3;
  
-   hardeningDisable = [ "format" ];
+-  ipfs = callPackage ../applications/networking/ipfs { };
++  ipfs = callPackage ../applications/networking/ipfs {
++    buildGoModule = buildGo114Module;
++  };
+   ipfs-migrator = callPackage ../applications/networking/ipfs-migrator { };
+   ipfs-cluster = callPackage ../applications/networking/ipfs-cluster { };
+ 
