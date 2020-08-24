@@ -1,29 +1,33 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/workflows: pending-{set,clear}
-Date: Mon, 24 Aug 2020 22:49:22 +0000
-Message-ID: <96056.rc475936609@nixpkgs.nixlore.dev>
-In-Reply-To: <96056.patch.63f2a6dfdf74@nixpkgs.nixlore.dev>
-References: <96056@nixpkgs.nixlore.dev> <96056.patch.63f2a6dfdf74@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] podman: 2.0.4 -> 2.0.5
+Date: Mon, 24 Aug 2020 23:18:14 +0000
+Message-ID: <96213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96056#discussion_r475936609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96213
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/pending-set.yml b/.github/workflows/pending-set.yml
-> @@ -0,0 +1,29 @@
-> [...]
-> +        ./github-status-updater_linux_amd64 \
-> +          -action update_state \
-> +          -token "$GITHUB_TOKEN" \
-> +          -owner NixOS \
-> +          -repo nixpkgs \
-> +          -state failure \
-> +          -context "Wait for ofborg" \
-> +          -description "This failed status will be cleared when ofborg finishes eval." \
+https://github.com/containers/podman/releases/tag/v2.0.5
 
-For now I've changed this from pending to failure, currently ofborg only sends `check_suite` at the end of eval so a PR that fails early will stay as pending which might be more confusing for contributors.
+###### Motivation for this change
 
-https://github.com/NixOS/ofborg/pull/527 should allow us to use pending.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96213
+base-commit: b2b1d3da0396824f0a79afade36f18b64f3d3d42
