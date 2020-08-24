@@ -1,12 +1,12 @@
 From: "Sascha Grunert" <sgrunert@suse.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libseccomp: format with nixpkgs-fmt
-Date: Mon, 24 Aug 2020 11:57:09 +0000
-Message-ID: <96172.patch.3829a407936b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] libseccomp: 2.4.3 -> 2.5.0
+Date: Mon, 24 Aug 2020 11:57:10 +0000
+Message-ID: <96172.patch.33842cacde06@nixpkgs.nixlore.dev>
 In-Reply-To: <96172@nixpkgs.nixlore.dev>
 References: <96172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96172/commits/3829a407936b07318f18660d7a9409539a22ffa8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96172/commits/33842cacde06b4a1c67137cdbbdc76bd3c16e1f2
 X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,31 +14,32 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Sascha Grunert <sgrunert@suse.com>
 ---
- pkgs/development/libraries/libseccomp/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/libseccomp/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/libraries/libseccomp/default.nix b/pkgs/development/libraries/libseccomp/default.nix
-index f3816c2ef0c9..b4352c68da27 100644
+index b4352c68da27..7d5ced788826 100644
 --- a/pkgs/development/libraries/libseccomp/default.nix
 +++ b/pkgs/development/libraries/libseccomp/default.nix
-@@ -25,13 +25,15 @@ stdenv.mkDerivation rec {
+@@ -1,17 +1,17 @@
+-{ stdenv, fetchurl, getopt, makeWrapper, utillinux }:
++{ stdenv, fetchurl, getopt, makeWrapper, utillinux, gperf }:
  
-   meta = with stdenv.lib; {
-     description = "High level library for the Linux Kernel seccomp filter";
--    homepage    = "https://github.com/seccomp/libseccomp";
--    license     = licenses.lgpl21;
--    platforms   = platforms.linux;
-+    homepage = "https://github.com/seccomp/libseccomp";
-+    license = licenses.lgpl21;
-+    platforms = platforms.linux;
-     badPlatforms = [
-       "alpha-linux"
--      "riscv64-linux" "riscv32-linux"
--      "sparc-linux" "sparc64-linux"
-+      "riscv64-linux"
-+      "riscv32-linux"
-+      "sparc-linux"
-+      "sparc64-linux"
-     ];
-     maintainers = with maintainers; [ thoughtpolice ];
+ stdenv.mkDerivation rec {
+   pname = "libseccomp";
+-  version = "2.4.3";
++  version = "2.5.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/seccomp/libseccomp/releases/download/v${version}/libseccomp-${version}.tar.gz";
+-    sha256 = "07crwxqzvl5k2b90a47ii9wgvi09s9hsy5b5jddw9ylp351d25fg";
++    sha256 = "1wql62cg8f95cwpy057cl764nni9g4sdn5lqj68x22kjs8w71yhz";
    };
+ 
+   outputs = [ "out" "lib" "dev" "man" ];
+ 
+-  buildInputs = [ getopt makeWrapper ];
++  buildInputs = [ getopt makeWrapper gperf ];
+ 
+   patchPhase = ''
+     patchShebangs .
