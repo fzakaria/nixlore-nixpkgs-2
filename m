@@ -1,28 +1,38 @@
 From: "Dhruv Dang" <hi@dhruv.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] remove unnecessary imports in ghcjs-ng/8.6/dep-overrides.nix
-Date: Mon, 24 Aug 2020 17:38:56 +0000
-Message-ID: <96193.patch.a6ac08e37c43@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] move shelly dependency to extra-packages section of configuration-hackage2nix.yaml
+Date: Mon, 24 Aug 2020 17:38:57 +0000
+Message-ID: <96193.patch.991527b16970@nixpkgs.nixlore.dev>
 In-Reply-To: <96193@nixpkgs.nixlore.dev>
 References: <96193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96193/commits/a6ac08e37c439b4d1ab364189fa7d2fb267c71b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96193/commits/991527b16970d0caf9ca0c08dfb00543d1350fdd
 X-GitHub-Login: dhruvio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/ghcjs-ng/8.6/dep-overrides.nix | 2 +-
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/ghcjs-ng/8.6/dep-overrides.nix b/pkgs/development/compilers/ghcjs-ng/8.6/dep-overrides.nix
-index c2f2cb3b81a5..bbf8a579919f 100644
---- a/pkgs/development/compilers/ghcjs-ng/8.6/dep-overrides.nix
-+++ b/pkgs/development/compilers/ghcjs-ng/8.6/dep-overrides.nix
-@@ -1,4 +1,4 @@
--{ lib, haskellLib, fetchFromGitHub }:
-+{ haskellLib }:
- 
- let inherit (haskellLib) doJailbreak dontHaddock dontCheck;
- in self: super: {
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 86f0e8e640eb..efafdb8dd244 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -72,7 +72,6 @@ default-package-overrides:
+   # gi-gdkx11-4.x requires gtk-4.x, which is still under development and
+   # not yet available in Nixpkgs
+   - gi-gdkx11 < 4
+-  - shelly ==1.8.1
+   # LTS Haskell 16.10
+   - abstract-deque ==0.3
+   - abstract-par ==0.3.3
+@@ -2605,6 +2604,7 @@ extra-packages:
+   - resourcet ==1.1.*                   # pre-lts-11.x versions neeed by git-annex 6.20180227
+   - seqid < 0.2                         # newer versions depend on transformers 0.4.x which we cannot provide in GHC 7.8.x
+   - seqid-streams < 0.2                 # newer versions depend on transformers 0.4.x which we cannot provide in GHC 7.8.x
++  - shelly ==1.8.1                      # ghcjs depends on shelly < 1.9
+   - split < 0.2                         # newer versions don't work with GHC 6.12.3
+   - tar < 0.4.2.0                       # later versions don't work with GHC < 7.6.x
+   - transformers == 0.4.3.*             # the latest version isn't supported by mtl yet
