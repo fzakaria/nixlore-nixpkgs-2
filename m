@@ -1,33 +1,23 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/octoprint: improve example
-Date: Mon, 24 Aug 2020 20:35:35 +0000
-Message-ID: <96204.patch.d4a51caefdea@nixpkgs.nixlore.dev>
-In-Reply-To: <96204@nixpkgs.nixlore.dev>
-References: <96204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix ghcjs 8.6 [haskell-updates]
+Date: Mon, 24 Aug 2020 20:37:24 +0000
+Message-ID: <96193.c679352893@nixpkgs.nixlore.dev>
+In-Reply-To: <96193@nixpkgs.nixlore.dev>
+References: <96193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96204/commits/d4a51caefdea87e723721ca67f686e0384fbcf80
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96193#issuecomment-679352893
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/octoprint.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@dhruvio If you wanna try to test that changes to the yaml file do the following:
 
-diff --git a/nixos/modules/services/misc/octoprint.nix b/nixos/modules/services/misc/octoprint.nix
-index 7a71d2c8c6aa..e2fbd3b401cc 100644
---- a/nixos/modules/services/misc/octoprint.nix
-+++ b/nixos/modules/services/misc/octoprint.nix
-@@ -68,8 +68,8 @@ in
-       plugins = mkOption {
-         default = plugins: [];
-         defaultText = "plugins: []";
--        example = literalExample "plugins: [ m3d-fio ]";
--        description = "Additional plugins.";
-+        example = literalExample "plugins: with plugins; [ m33-fio stlviewer ]";
-+        description = "Additional plugins to be used. Available plugins are passed through the plugins input.";
-       };
- 
-       extraConfig = mkOption {
+1. Clone nixos/cabal2nix
+2. Symlink your nixpkgs into cabal2nix/nixpkgs
+3. Run caba2nix/regenerate-nixpkgs.sh
+
+See that script for more explanations in the comments.
+
+EDIT: We should _really_ make a written how-to guide about this …
