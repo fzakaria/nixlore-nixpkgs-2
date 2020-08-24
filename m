@@ -1,21 +1,33 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildPerlPackage: fix patchShebangs when cross-compiling
-Date: Mon, 24 Aug 2020 15:45:43 +0000
-Message-ID: <95623.r473627418@nixpkgs.nixlore.dev>
-In-Reply-To: <95623@nixpkgs.nixlore.dev>
-References: <95623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pwntools: Allow to use any debugger
+Date: Mon, 24 Aug 2020 15:45:47 +0000
+Message-ID: <95870.c679207102@nixpkgs.nixlore.dev>
+In-Reply-To: <95870@nixpkgs.nixlore.dev>
+References: <95870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95623#pullrequestreview-473627418
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95870#issuecomment-679207102
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@kristoff3r, thanks for your feedback!
 
-OK, well, this looks good. Reading https://arsv.github.io/perl-cross/design.html it looks like mini Perl is a holdover from the regular build. It shouldn't be needed at all for the cross build as it is just for bootstrapping, but I am fully sympathetic that Perl was too much of a mess to fix that.
+The way I described the `tmux` setup is a bit bogus...
 
-Because it is weird, it's good that we renamed the output so we can figure out what's using it.
+Here is a more accurate test process:
+```
+tmux
 
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+nix-shell -p "with import <nixpkgs> {}; pkgs.python3Packages.pwntools"
+python script.py $(which cat)
+# This should have created a new pane with a `gdb` instance.
+
+# Quit GDB, exit the nix-shell (but not the tmux session!)
+
+nix-shell -p "with import <nixpkgs> {}; pkgs.python3Packages.pwntools.override{ debugger = pkgs.pwndbg; }"
+python script.py $(which cat)
+# This should have created a new pane with a `pwndbg` instance.
+```
+As for the error you encountered, I could not reproduce it...
