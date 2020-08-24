@@ -1,42 +1,35 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "JJJollyjim" <JJJollyjim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sequoia: 0.18.0 -> 0.19.0
-Date: Mon, 24 Aug 2020 07:54:48 +0000
-Message-ID: <96148.patch.77507d625731@nixpkgs.nixlore.dev>
-In-Reply-To: <96148@nixpkgs.nixlore.dev>
-References: <96148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/acme: fix subjectAltName in test snakeoil certs
+Date: Mon, 24 Aug 2020 07:57:11 +0000
+Message-ID: <96149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96148/commits/77507d6257317482b477db0abcc7390773ed27c3
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96149
+X-GitHub-Login: JJJollyjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/sequoia/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/security/sequoia/default.nix b/pkgs/tools/security/sequoia/default.nix
-index 6b389a379d68..60f2234ffbdd 100644
---- a/pkgs/tools/security/sequoia/default.nix
-+++ b/pkgs/tools/security/sequoia/default.nix
-@@ -9,16 +9,16 @@ assert pythonSupport -> pythonPackages != null;
- 
- rustPlatform.buildRustPackage rec {
-   pname = "sequoia";
--  version = "0.18.0";
-+  version = "0.19.0";
- 
-   src = fetchFromGitLab {
-     owner = "sequoia-pgp";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "18acv0185y51yz6jwchi1vf701shz37z5qmnzpq6z419lpjdaskd";
-+    sha256 = "1870wd03c3x0da9p3jmkvfx8am87ak0dcsvp2qkjvglbl396kd8y";
-   };
- 
--  cargoSha256 = "1jazwpv5mrsd0hxfavk0lvq8n26iglzl8pggw311ysi0lwabjq0y";
-+  cargoSha256 = "0bb51vdppdjhsxbfy3lyqvw5r5j58r3wi0qb68m2a45k3za7liss";
- 
-   nativeBuildInputs = [
-     pkgconfig
+`nixosTests.acme` has been [broken](https://hydra.nixos.org/build/125652497/nixlog/2/tail) since the bump to Go 1.15, as go's https client now requires subjectAltName in servers' certificates, and the snakeoil cert we were generating only had a CN, thanks to openssl's command line ~footgun~ interface. The generator script has been fixed and the certs regenerated.
+
+Additionally, lego's passthru.tests has been set, since it was lacking before :)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96149
+base-commit: 76b71929721a01d9f29aa97d5ac1a7f8f68ee1a2
