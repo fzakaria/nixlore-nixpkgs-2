@@ -1,22 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.swspotify: init at 1.2.1, swaglyrics: init at 1.2.2
-Date: Mon, 24 Aug 2020 06:48:49 +0000
-Message-ID: <96051.rc475376019@nixpkgs.nixlore.dev>
-In-Reply-To: <96051.patch.05acbd367214@nixpkgs.nixlore.dev>
-References: <96051@nixpkgs.nixlore.dev> <96051.patch.05acbd367214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] kdeApplications: 20.04.3 -> 20.08.0
+Date: Mon, 24 Aug 2020 08:07:03 +0000
+Message-ID: <95893.c678975981@nixpkgs.nixlore.dev>
+In-Reply-To: <95893@nixpkgs.nixlore.dev>
+References: <95893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96051#discussion_r475376019
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95893#issuecomment-678975981
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/swspotify/default.nix b/pkgs/development/python-modules/swspotify/default.nix
-> @@ -0,0 +1,27 @@
-> +{ stdenv, lib, buildPythonPackage, fetchPypi, python3 }:
-
-the individual packages also need to be passed as inputs.
-```suggestion
-{ stdenv, lib, buildPythonPackage, fetchPypi, reqests, flask-cors, dbus-python }:
-```
+@GrahamcOfBorg build drawpile drawpile-server-headless
