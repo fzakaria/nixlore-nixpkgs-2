@@ -1,18 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghcHEAD: 8.11.20200731 -> 8.11.20200824
-Date: Mon, 24 Aug 2020 01:37:51 +0000
-Message-ID: <96125.c678860778@nixpkgs.nixlore.dev>
-In-Reply-To: <96125@nixpkgs.nixlore.dev>
-References: <96125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-fuzz: disable tests
+Date: Mon, 24 Aug 2020 01:43:55 +0000
+Message-ID: <96113.merged.1598233435@nixpkgs.nixlore.dev>
+In-Reply-To: <96113@nixpkgs.nixlore.dev>
+References: <96113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96125#issuecomment-678860778
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96113
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build haskell.compiler.ghcHEAD
-@GrahamcOfBorg build haskell.packages.ghcHEAD.base-compat
-@GrahamcOfBorg build haskell.compiler.native-bignum.ghcHEAD
-@GrahamcOfBorg build haskell.packages.native-bignum.ghcHEAD.base-compat
+Merged into master as be4e296c1a79e5f9cc148b7659ebae0f33fb9c9b.
