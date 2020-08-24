@@ -1,27 +1,19 @@
-From: "yshym" <yshym@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pipx: init at 0.15.5.0
-Date: Mon, 24 Aug 2020 09:29:55 +0000
-Message-ID: <96151.rc475464836@nixpkgs.nixlore.dev>
-In-Reply-To: <96151.rc475434078@nixpkgs.nixlore.dev>
-References: <96151@nixpkgs.nixlore.dev> <96151.rc475434078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skaffold: 1.13.1 -> 1.13.2
+Date: Mon, 24 Aug 2020 09:31:43 +0000
+Message-ID: <96150.r473291496@nixpkgs.nixlore.dev>
+In-Reply-To: <96150@nixpkgs.nixlore.dev>
+References: <96150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96151#discussion_r475464836
-X-GitHub-Login: yshym
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96150#pullrequestreview-473291496
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pipx/default.nix b/pkgs/development/python-modules/pipx/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "pipx";
-> +  version = "0.15.5.0";
-> +
-> +  # pypi tarball doesn't contain tests but we have no reason to fetch from github
-> +  # because tests require venv (https://github.com/pipxproject/pipx/blob/master/tests/helpers.py#L10)
+Approved.
 
-The problem is i don't know, how to run pytest tests under venv here
+LGTM
+
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
