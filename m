@@ -1,40 +1,40 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nspr: 4.27 -> 4.28
-Date: Mon, 24 Aug 2020 15:46:39 +0000
-Message-ID: <96185.patch.4c6464415b9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nss: 3.55 -> 3.56
+Date: Mon, 24 Aug 2020 15:46:40 +0000
+Message-ID: <96185.patch.95bc87422e4d@nixpkgs.nixlore.dev>
 In-Reply-To: <96185@nixpkgs.nixlore.dev>
 References: <96185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96185/commits/4c6464415b9f57f97a49155cd07abb6f9d438400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96185/commits/95bc87422e4d062f250f83e69528281eb2893cb6
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/nspr/default.nix | 4 ++--
+ pkgs/development/libraries/nss/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/nspr/default.nix b/pkgs/development/libraries/nspr/default.nix
-index 8a16803fd8bf..d9b7ff13d1a1 100644
---- a/pkgs/development/libraries/nspr/default.nix
-+++ b/pkgs/development/libraries/nspr/default.nix
-@@ -2,7 +2,7 @@
- , CoreServices ? null
- , buildPackages }:
+diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
+index a504aae6a980..e378cd5554cf 100644
+--- a/pkgs/development/libraries/nss/default.nix
++++ b/pkgs/development/libraries/nss/default.nix
+@@ -5,7 +5,7 @@ let
+     url = "http://dev.gentoo.org/~polynomial-c/mozilla/nss-3.15.4-pem-support-20140109.patch.xz";
+     sha256 = "10ibz6y0hknac15zr6dw4gv9nb5r5z9ym6gq18j3xqx7v7n3vpdw";
+   };
+-  version = "3.55";
++  version = "3.56";
+   underscoreVersion = builtins.replaceStrings ["."] ["_"] version;
  
--let version = "4.27"; in
-+let version = "4.28"; in
- 
- stdenv.mkDerivation {
-   pname = "nspr";
-@@ -10,7 +10,7 @@ stdenv.mkDerivation {
+ in stdenv.mkDerivation rec {
+@@ -14,7 +14,7 @@ in stdenv.mkDerivation rec {
  
    src = fetchurl {
-     url = "mirror://mozilla/nspr/releases/v${version}/src/nspr-${version}.tar.gz";
--    sha256 = "16z82qc1l4cqn66p59ai0dy9ycllywn4jlxhip1a605bns952jbd";
-+    sha256 = "0miv8ggil1xdywxw2sxaa05kqw7ahjgaimf7zjc6y2x8367grpk3";
+     url = "mirror://mozilla/security/nss/releases/NSS_${underscoreVersion}_RTM/src/${pname}-${version}.tar.gz";
+-    sha256 = "0100hm7n1xrp144xy665z46s0wf1jpkqkncc6bk2w22snhyjwsgw";
++    sha256 = "174f0ki2f8szkgv02jlsg2ci332sl9dabr2vcwnyjp1vxplf0xgq";
    };
  
-   patches = [
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
