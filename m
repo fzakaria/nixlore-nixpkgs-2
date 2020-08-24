@@ -1,34 +1,22 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdragon: Init at 1.1.1
-Date: Mon, 24 Aug 2020 16:39:56 +0000
-Message-ID: <95925.rc475748859@nixpkgs.nixlore.dev>
-In-Reply-To: <95925.patch.8f729e53bc09@nixpkgs.nixlore.dev>
-References: <95925@nixpkgs.nixlore.dev> <95925.patch.8f729e53bc09@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lvm2: support static compilation
+Date: Mon, 24 Aug 2020 16:46:33 +0000
+Message-ID: <96014.rc475752720@nixpkgs.nixlore.dev>
+In-Reply-To: <96014.rc475136624@nixpkgs.nixlore.dev>
+References: <96014@nixpkgs.nixlore.dev> <96014.rc475136624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95925#discussion_r475748859
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96014#discussion_r475752720
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/xdragon/default.nix b/pkgs/applications/misc/xdragon/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  postInstall = ''
-> +    mv $out/bin/dragon $out/bin/xdragon
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Simple drag-and-drop source/sink for X (called dragon in upstream)";
-> +    homepage = "https://github.com/mwh/dragon";
-> +    licenses = licenses.gpl3;
+> diff --git a/pkgs/os-specific/linux/lvm2/default.nix b/pkgs/os-specific/linux/lvm2/default.nix
+> @@ -84,6 +85,7 @@ stdenv.mkDerivation rec {
+>        url = "https://git.alpinelinux.org/aports/plain/main/lvm2/mlockall-default-config.patch?h=3.7-stable&id=31bd4a8c2dc00ae79a821f6fe0ad2f23e1534f50";
+>        sha256 = "1ivbj3sphgf8n1ykfiv5rbw7s8dgnj5jcr9jl2v8cwf28lkacw5l";
+>      })
+> +    ./no-dynamic.patch
 
-```suggestion
-    license = licenses.gpl3;
-```
-```
-evaluation aborted with the following error message: 'Failed to evaluate xdragon-1.1.1: «unknown-meta»: has an invalid meta attrset:
-        - key 'licenses' is unrecognized; expected one of: 
-         ['available', 'badPlatforms', 'branch', 'broken', 'changelog', 'description', 'downloadPage', 'downloadURLRegexp', 'executables', 'homepage', 'hydraPlatforms', 'isBuildPythonPackage', 'isFcitxEngine', 'isGutenprint', 'isIbusEngine', 'knownVulnerabilities', 'license', 'longDescription', 'maintainers', 'name', 'outputsToInstall', 'platforms', 'position', 'priority', 'repositories', 'schedulingPriority', 'tag', 'tests', 'timeout', 'updateWalker', 'version']'
-```
+https://www.redhat.com/archives/lvm-devel/2020-August/msg00016.html
