@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "JJJollyjim" <JJJollyjim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages_latest-libre.sysdig: 0.26.7 -> 0.27.0
-Date: Mon, 24 Aug 2020 09:33:41 +0000
-Message-ID: <96156.patch.8c5d3c3b2b75@nixpkgs.nixlore.dev>
-In-Reply-To: <96156@nixpkgs.nixlore.dev>
-References: <96156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/test: colour machine names
+Date: Mon, 24 Aug 2020 09:33:49 +0000
+Message-ID: <96152.rc475468986@nixpkgs.nixlore.dev>
+In-Reply-To: <96152.rc475437886@nixpkgs.nixlore.dev>
+References: <96152@nixpkgs.nixlore.dev> <96152.rc475437886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96156/commits/8c5d3c3b2b758868cb8f4bf3f0c87024dc15c6af
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96152#discussion_r475468986
+X-GitHub-Login: JJJollyjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/sysdig/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
+> @@ -88,6 +90,17 @@
+> [...]
+>  
+> +# 31-36 inclusive are the main non-greyscale colours. we cycle them infinitely, just in case there are more than 6 machines
+> +machine_colours_iter = (
+> +    "\x1b[{}m".format(x) for x in itertools.cycle(reversed(range(31, 37)))
+> +)
+> +
+> +
+> +@functools.lru_cache()
 
-diff --git a/pkgs/os-specific/linux/sysdig/default.nix b/pkgs/os-specific/linux/sysdig/default.nix
-index 59577eb8d519..bef9231385a0 100644
---- a/pkgs/os-specific/linux/sysdig/default.nix
-+++ b/pkgs/os-specific/linux/sysdig/default.nix
-@@ -5,13 +5,13 @@
- with stdenv.lib;
- stdenv.mkDerivation rec {
-   pname = "sysdig";
--  version = "0.26.7";
-+  version = "0.27.0";
- 
-   src = fetchFromGitHub {
-     owner = "draios";
-     repo = "sysdig";
-     rev = version;
--    sha256 = "09m6j2cl70jxb0k4ydsgrida381bipf0v026xz661152cy23r3ff";
-+    sha256 = "0lpp271g0749sx7qgpwl6myi0kgfpsxk1kc4yp3r9k1pynv8bq1b";
-   };
- 
-   nativeBuildInputs = [ cmake perl ];
+*which has maybe_prefix, which needs the colour
