@@ -1,39 +1,44 @@
-From: "Yusuf Bera Ertan" <y.bera003.06@protonmail.com>
+From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] maintainers: add yusdacra
-Date: Mon, 24 Aug 2020 05:25:32 +0000
-Message-ID: <96141.patch.1566bd75204d@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] qalculate-gtk: 3.8.0a -> 3.12.1
+Date: Mon, 24 Aug 2020 05:25:33 +0000
+Message-ID: <96141.patch.294cd72be302@nixpkgs.nixlore.dev>
 In-Reply-To: <96141@nixpkgs.nixlore.dev>
 References: <96141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96141/commits/1566bd75204d700af2330b987c6b29e0cef3cab6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96141/commits/294cd72be3023f4da3d0f6b8f482a060926d8e1e
 X-GitHub-Login: dhruvio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/applications/science/math/qalculate-gtk/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 7c9551519cad..7a24db3bc203 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -9138,6 +9138,16 @@
-       fingerprint = "85F8 E850 F8F2 F823 F934  535B EC50 6589 9AEA AF4C";
-     }];
+diff --git a/pkgs/applications/science/math/qalculate-gtk/default.nix b/pkgs/applications/science/math/qalculate-gtk/default.nix
+index 213530b60a91..c3976d5601ae 100644
+--- a/pkgs/applications/science/math/qalculate-gtk/default.nix
++++ b/pkgs/applications/science/math/qalculate-gtk/default.nix
+@@ -2,17 +2,18 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "qalculate-gtk";
+-  version = "3.8.0a";
++  version = "3.12.1";
+ 
+   src = fetchFromGitHub {
+     owner = "qalculate";
+     repo = "qalculate-gtk";
+     rev = "v${version}";
+-    sha256 = "0bjd61bbc5b2i09kz3ss01c0xmxrhmiv5wpbhhplkp3yhw2qrf3m";
++    sha256 = "0ylsxj9rn3dc1grn9w6jisci3ak0hxgbwzqp54azs3aj5cmvkfgg";
    };
-+  yusdacra = {
-+    email = "y.bera003.06@protonmail.com";
-+    github = "yusdacra";
-+    githubId = 19897088;
-+    name = "Yusuf Bera Ertan";
-+    keys = [{
-+      longkeyid = "rsa2048/0x61807181F60EFCB2";
-+      fingerprint = "9270 66BD 8125 A45B 4AC4 0326 6180 7181 F60E FCB2";
-+    }];
-+  };
-   yvesf = {
-     email = "yvesf+nix@xapek.org";
-     github = "yvesf";
+ 
+   patchPhase = ''
+-    substituteInPlace src/main.cc --replace 'getPackageDataDir().c_str()' \"$out/share\"
++    # https://github.com/Qalculate/qalculate-gtk/pull/178
++    substituteInPlace configure.ac --replace 'libxml-2.0' 'libxml-2.0 gio-unix-2.0'
+   '';
+ 
+   hardeningDisable = [ "format" ];
