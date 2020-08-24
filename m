@@ -1,85 +1,80 @@
-From: "golddranks" <golddranks@users.noreply.github.com>
+From: "hannesweisbach" <hannesweisbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pandoc doesn't build on Raspberry Pi 4
-Date: Mon, 24 Aug 2020 09:19:44 +0000
-Message-ID: <96154@nixpkgs.nixlore.dev>
+Subject: install_name_tool fails rewriting install names/rpath of libcache.dylib on macOS
+Date: Mon, 24 Aug 2020 09:25:52 +0000
+Message-ID: <96155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96154
-X-GitHub-Login: golddranks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96155
+X-GitHub-Login: hannesweisbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-On latest unstable, installing pandoc with `nix-env -f "<nixpkgs>" -iA pandoc` doesn't manage to build it. The haskell library that actually fails the build is Trifecta 2.1. The dependency chain is: pandoc-2.9.2.1→haddock-library-1.8.0→tree-diff-0.1->trifecta-2.1. This also affects packages that uses pandoc, such as ShellCheck.
+**I hit enter by accident, still typing this up — sorry :/**
 
+**Describe the bug**
+I am trying to build KiCad on macOS. To this end I made already the dependencies tcl/tk and libngspice compile on macOS/Darwin. KiCad compiles fine for me locally, however it fails during the install phase:
+```
+error: /nix/store/4jhsnmp85b2y30cwyg3xzyffdzzbqasz-cctools-binutils-darwin-927.0.2/bin/install_name_tool: changing install names or rpaths can't be redone for: /nix/store/d853iifddn0y5lapckm5l8mlnwsgp5aw-kicad-base-5.1.6/eeschema.app/Contents/Frameworks/libcache.dylib (for architecture i386) because larger updated load commands do not fit (the program must be relinked, and you may need to use -headerpad or -headerpad_max_install_names)
+CMake Error at /nix/store/86n8a7g44r7wxqjsi4i72r33c5s22i8j-cmake-3.18.0/share/cmake-3.18/Modules/BundleUtilities.cmake:901 (message):
+  Command failed:
+
+   '/nix/store/4jhsnmp85b2y30cwyg3xzyffdzzbqasz-cctools-binutils-darwin-927.0.2/bin/install_name_tool' '-change' '/usr/lib/system/libcompiler_rt.dylib' '@executable_path/../Frameworks/libcompiler_rt.dylib' '-change' '/usr/lib/system/libdispatch.dylib' '@executable_path/../Frameworks/libdispatch.dylib' '-change' '/usr/lib/system/libdyld.dylib' '@executable_path/../Frameworks/libdyld.dylib' '-change' '/usr/lib/system/libsystem_blocks.dylib' '@executable_path/../Frameworks/libsystem_blocks.dylib' '-change' '/usr/lib/system/libsystem_c.dylib' '@executable_path/../Frameworks/libsystem_c.dylib' '-change' '/usr/lib/system/libsystem_kernel.dylib' '@executable_path/../Frameworks/libsystem_kernel.dylib' '-change' '/usr/lib/system/libsystem_malloc.dylib' '@executable_path/../Frameworks/libsystem_malloc.dylib' '-change' '/usr/lib/system/libsystem_platform.dylib' '@executable_path/../Frameworks/libsystem_platform.dylib' '-change' '/usr/lib/system/libsystem_pthread.dylib' '@executable_path/../Frameworks/libsystem_pthread.dylib' '-id' '@executable_path/../Frameworks/libcache.dylib' '/nix/store/d853iifddn0y5lapckm5l8mlnwsgp5aw-kicad-base-5.1.6/eeschema.app/Contents/Frameworks/libcache.dylib'
+Call Stack (most recent call first):
+  /nix/store/86n8a7g44r7wxqjsi4i72r33c5s22i8j-cmake-3.18.0/share/cmake-3.18/Modules/BundleUtilities.cmake:975 (fixup_bundle_item)
+  eeschema/cmake_install.cmake:78 (fixup_bundle)
+  cmake_install.cmake:62 (include)
+
+
+make: *** [Makefile:138: install] Error 1
+```
+Obviously I can't re-compile and/or re-link libcache.dylib, as it is a system library. I'm not sure what to do here. As far as I can tell, I don't even need the i386-stuff.
+
+To compile KiCad I used the already-patched repo of wxwidgets maintained by KiCad and a default.nix to override the default wxGTK in KiCad contained in the following gist:
+
+https://gist.github.com/hannesweisbach/e1a9203e3bc2a00f482309cc5a1bfc73
+
+kicad/base.nix still contains some modifications (because I couldn't figure out how to overlay a "nested" callpackages: base inside kicad):
+
+*     ++ [ (if ngspiceSupport then "-DKICAD_SPICE=ON" else "-DKICAD_SPICE=OFF") ]
+*   nativeBuildInputs = [ cmake doxygen pkgconfig lndir file which ];
+
+Compiling KiCad from source, with the dependencies from Nix, i.e. only KiCad itself outside of Nix, compiles and runs fine:
+```
+CMAKE_PREFIX_PATH=/nix/store/cwp8bxkigri244ab6bjnw66hi8k8knhr-wxwidgets-kicad-kicad/:/nix/store/qmf2xw5p6wmy47iaq3lff6dh45hnlvfl-glm-0.9.8.5/include cmake .. -DKICAD_SPICE=OFF -DKICAD_USE_OCE=OFF -DKICAD_USE_OCC=ON -DOCC_INCLUDE_DIR=/nix/store/rnm43hk5l640grcgrg2sqa87m40llpyj-opencascade-occt-7.3.0p3/include/opencascade -DOCC_LIBRARY_DIR=/nix/store/rnm43hk5l640grcgrg2sqa87m40llpyj-opencascade-occt-7.3.0p3/lib/ -DKICAD_SCRIPTING=OFF
+```
 **To Reproduce**
 Steps to reproduce the behavior:
-1. On Raspberry Pi 4, type `nix-env -f "<nixpkgs>" -iA pandoc`
-2. Observe the failure:
-```
-...
-Preprocessing library for trifecta-2.1..
-Building library for trifecta-2.1..
-[ 1 of 13] Compiling Text.Trifecta.Util.Combinators ( src/Text/Trifecta/Util/Combinators.hs, dist/build/Text/Trifecta/Util/Combinators.o )
-[ 2 of 13] Compiling Text.Trifecta.Util.IntervalMap ( src/Text/Trifecta/Util/IntervalMap.hs, dist/build/Text/Trifecta/Util/IntervalMap.o )
-[ 3 of 13] Compiling Text.Trifecta.Util.Pretty ( src/Text/Trifecta/Util/Pretty.hs, dist/build/Text/Trifecta/Util/Pretty.o )
-[ 4 of 13] Compiling Text.Trifecta.Delta ( src/Text/Trifecta/Delta.hs, dist/build/Text/Trifecta/Delta.o )
-[ 5 of 13] Compiling Text.Trifecta.Rope ( src/Text/Trifecta/Rope.hs, dist/build/Text/Trifecta/Rope.o )
-[ 6 of 13] Compiling Text.Trifecta.Util.It ( src/Text/Trifecta/Util/It.hs, dist/build/Text/Trifecta/Util/It.o )
-[ 7 of 13] Compiling Text.Trifecta.Rendering ( src/Text/Trifecta/Rendering.hs, dist/build/Text/Trifecta/Rendering.o )
-[ 8 of 13] Compiling Text.Trifecta.Result ( src/Text/Trifecta/Result.hs, dist/build/Text/Trifecta/Result.o )
-[ 9 of 13] Compiling Text.Trifecta.Highlight ( src/Text/Trifecta/Highlight.hs, dist/build/Text/Trifecta/Highlight.o )
-[10 of 13] Compiling Text.Trifecta.Combinators ( src/Text/Trifecta/Combinators.hs, dist/build/Text/Trifecta/Combinators.o )
-[11 of 13] Compiling Text.Trifecta.Parser ( src/Text/Trifecta/Parser.hs, dist/build/Text/Trifecta/Parser.o )
-[12 of 13] Compiling Text.Trifecta    ( src/Text/Trifecta.hs, dist/build/Text/Trifecta.o )
-[13 of 13] Compiling Text.Trifecta.Tutorial ( src/Text/Trifecta/Tutorial.hs, dist/build/Text/Trifecta/Tutorial.o )
-Preprocessing test suite 'doctests' for trifecta-2.1..
-Building test suite 'doctests' for trifecta-2.1..
-[1 of 2] Compiling Build_doctests   ( dist/build/doctests/autogen/Build_doctests.hs, dist/build/doctests/doctests-tmp/Build_doctests.o )
-[2 of 2] Compiling Main             ( tests/doctests.hs, dist/build/doctests/doctests-tmp/Main.o )
-Linking dist/build/doctests/doctests ...
-Preprocessing test suite 'quickcheck' for trifecta-2.1..
-Building test suite 'quickcheck' for trifecta-2.1..
-[1 of 1] Compiling Main             ( tests/QuickCheck.hs, dist/build/quickcheck/quickcheck-tmp/Main.o )
-Linking dist/build/quickcheck/quickcheck ...
-running tests
-Running 2 test suites...
-Test suite doctests: RUNNING...
-doctests: rts/linker/elf_reloc_aarch64.c:95: encodeAddendAarch64: Assertion `isInt64(21+12, addend)' failed.
-Test suite doctests: FAIL
-Test suite logged to: dist/test/trifecta-2.1-doctests.log
-Test suite quickcheck: RUNNING...
-Test suite quickcheck: PASS
-Test suite logged to: dist/test/trifecta-2.1-quickcheck.log
-1 of 2 test suites (1 of 2 test cases) passed.
-builder for '/nix/store/s69nqi4s3zmkccngmszgqg90fb8ax66g-trifecta-2.1.drv' failed with exit code 1
-cannot build derivation '/nix/store/bq2xlk5vnn229db7gzrj9mqllz5nx4qv-tree-diff-0.1.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/idjfga934g9iyw2q6c7kip2lxiqrgr0j-haddock-library-1.8.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/dah5382l9shy5qh6addsjrl8wd1d6v0h-pandoc-2.9.2.1.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/dah5382l9shy5qh6addsjrl8wd1d6v0h-pandoc-2.9.2.1.drv' failed
-```
+1. Download kicad-wxwidgets.nix and default.nix
+2. Execute nix-shell
+3. Build should succeed, but install phase failes.
+
 **Expected behavior**
-Pandoc builds succesfully.
+KiCad should install fine.
+
+**Screenshots**
+
+Full backlog available here:
+https://gist.github.com/hannesweisbach/3c3b20123275f450ef92bc7235c8bf37
 
 **Additional context**
-I suspect that the bug is this one, fixed by GHC 8.10.2, but I haven't been able to test it: https://gitlab.haskell.org/ghc/ghc/-/issues/15275
+Add any other context about the problem here.
+
+**Notify maintainers**
+I don't think this does apply here, still adding maintainers, for completeness:
 
 **Metadata**
-```
-these paths will be fetched (0.05 MiB download, 0.28 MiB unpacked):
-  /nix/store/vjz9r8xp8j2i4hlr81dgpkb7srn936ki-bash-interactive-4.4-p23-dev
-copying path '/nix/store/vjz9r8xp8j2i4hlr81dgpkb7srn936ki-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
- - system: `"aarch64-linux"`
- - host os: `Linux 4.19.118, NixOS, 20.09pre239318.c59ea8b8a0e (Nightingale)`
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 19.5.0, macOS 10.15.5`
  - multi-user?: `yes`
- - sandbox: `yes`
+ - sandbox: `no`
  - version: `nix-env (Nix) 2.3.7`
- - channels(root): `"nixos-20.09pre239912.7e545bd7f35"`
- - channels(nixos): `"nixos-20.03pre209708.5088ef5a19c"`
- - channels(kon): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+ - channels(hannesweisbach): `""`
+ - channels(root): `"nixpkgs-20.09pre239930.b4aa1309779"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+
 Maintainer information:
 ```yaml
 # a list of nixpkgs attributes affected by the problem
@@ -87,6 +82,7 @@ attribute:
 # a list of nixos modules affected by the problem
 module:
 ```
+***Edit: this might be a bug in KiCad; still investigating***
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/96154
+GitHub: https://github.com/NixOS/nixpkgs/issues/96155
