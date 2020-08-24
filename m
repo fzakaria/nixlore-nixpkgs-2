@@ -1,27 +1,23 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pipx: init at 0.15.5.0
-Date: Mon, 24 Aug 2020 19:06:50 +0000
-Message-ID: <96151.rc475833227@nixpkgs.nixlore.dev>
-In-Reply-To: <96151.rc475749949@nixpkgs.nixlore.dev>
-References: <96151@nixpkgs.nixlore.dev> <96151.rc475749949@nixpkgs.nixlore.dev>
+Date: Mon, 24 Aug 2020 19:07:31 +0000
+Message-ID: <96151.c679310809@nixpkgs.nixlore.dev>
+In-Reply-To: <96151@nixpkgs.nixlore.dev>
+References: <96151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96151#discussion_r475833227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96151#issuecomment-679310809
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pipx/default.nix b/pkgs/development/python-modules/pipx/default.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +  ];
-> +
-> +  disabledTestsExpression = lib.concatMapStringsSep " and " (s: "not " + s) disabledTests;
-> +
-> +  checkPhase = ''
-> +    runHook preCheck
-> +    python -m pytest -k "${disabledTestsExpression}"
-> +  '';
+Please follow [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md) and [manual#submitting-changes-making-patches ](https://nixos.org/nixpkgs/manual/#submitting-changes-making-patches) and squash the fix-up commits.
 
-actually, closed 476 in favor of https://github.com/pipxproject/pipx/pull/477
+This can be done with:
+```
+git reset HEAD~<num of fix up commits>   # move fix-up commits into unstaged
+git add -- pkgs/                    # move changes into staged
+git commit --amend --no-edit        # add changes to previous commit
+git push ... ... --force            # modify current PR branch
+```
