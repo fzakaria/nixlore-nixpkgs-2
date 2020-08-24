@@ -1,40 +1,66 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kmod: add patch to correct behaviour with --field
-Date: Mon, 24 Aug 2020 09:02:30 +0000
-Message-ID: <96153@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kmod: add patch to correct behaviour with --field
+Date: Mon, 24 Aug 2020 09:02:31 +0000
+Message-ID: <96153.patch.40d33887db7c@nixpkgs.nixlore.dev>
+In-Reply-To: <96153@nixpkgs.nixlore.dev>
+References: <96153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96153/commits/40d33887db7cd72bbb9daeae2a4e382ad16ee96f
 X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#96123 targeted at staging
-
----
 This came up in https://github.com/NixOS/nixpkgs/pull/96008.
 Without this patch modinfo always prints the module name for builtin
 modules, even if an explicit --field is passed.
-
-(I also posted this patch upstream, waiting for feedback there)
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96153
-base-commit: 11e9af8b7dea40e02664abf555e120903d02dc31
+ pkgs/os-specific/linux/kmod/default.nix       |  2 +-
+ .../linux/kmod/no-name-field.patch            | 24 +++++++++++++++++++
+ 2 files changed, 25 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/os-specific/linux/kmod/no-name-field.patch
+
+diff --git a/pkgs/os-specific/linux/kmod/default.nix b/pkgs/os-specific/linux/kmod/default.nix
+index f1cc4558b05e..805b8a32aedd 100644
+--- a/pkgs/os-specific/linux/kmod/default.nix
++++ b/pkgs/os-specific/linux/kmod/default.nix
+@@ -24,7 +24,7 @@ in stdenv.mkDerivation rec {
+     "--with-modulesdirs=${modulesDirs}"
+   ] ++ lib.optional withStatic "--enable-static";
+ 
+-  patches = [ ./module-dir.patch ]
++  patches = [ ./module-dir.patch ./no-name-field.patch ]
+     ++ lib.optional stdenv.isDarwin ./darwin.patch
+     ++ lib.optional withStatic ./enable-static.patch;
+ 
+diff --git a/pkgs/os-specific/linux/kmod/no-name-field.patch b/pkgs/os-specific/linux/kmod/no-name-field.patch
+new file mode 100644
+index 000000000000..282f59e55e52
+--- /dev/null
++++ b/pkgs/os-specific/linux/kmod/no-name-field.patch
+@@ -0,0 +1,24 @@
++
++---
++ tools/modinfo.c | 5 ++++-
++ 1 file changed, 4 insertions(+), 1 deletion(-)
++
++diff --git a/tools/modinfo.c b/tools/modinfo.c
++index 0231bb0..7b2259e 100644
++--- a/tools/modinfo.c
+++++ b/tools/modinfo.c
++@@ -178,7 +178,10 @@ static int modinfo_do(struct kmod_module *mod)
++ 	is_builtin = (filename == NULL);
++ 
++ 	if (is_builtin) {
++-		printf("%-16s%s%c", "name:", kmod_module_get_name(mod), separator);
+++		if (field == NULL || field != NULL && streq(field, "name")){
+++			printf("%-16s%s%c", "name:",
+++			       kmod_module_get_name(mod), separator);
+++		}
++ 		filename = "(builtin)";
++ 	}
++ 
++-- 
++2.28.0
++
