@@ -1,17 +1,25 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "yshym" <yshym@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: test systemd-networkd-ipv6-prefix-delegation broken
-Date: Mon, 24 Aug 2020 19:49:30 +0000
-Message-ID: <96188.c679330683@nixpkgs.nixlore.dev>
-In-Reply-To: <96188@nixpkgs.nixlore.dev>
-References: <96188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pipx: init at 0.15.5.0
+Date: Mon, 24 Aug 2020 19:50:14 +0000
+Message-ID: <96151.c679330985@nixpkgs.nixlore.dev>
+In-Reply-To: <96151@nixpkgs.nixlore.dev>
+References: <96151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96188#issuecomment-679330683
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96151#issuecomment-679330985
+X-GitHub-Login: yshym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> And that's due to the iputils change? If that's the case and they don't return an error then we should open an upstream issue as well.
-
-No, I think iputils is doing everything right — pinging an address and not getting a reply (from an expected address) should make it time out eventually and report 100% packet loss. Now I'm confused though, since the test logs don't look like it's doing that, even though it _did_ when I ran it manually iirc.
+> Please follow [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md?rgh-link-date=2020-08-24T19%3A07%3A31Z) and [manual#submitting-changes-making-patches ](https://nixos.org/nixpkgs/manual/#submitting-changes-making-patches) and squash the fix-up commits.
+>
+> This can be done with:
+>
+> ```
+> git reset HEAD~<num of fix up commits>   # move fix-up commits into unstaged
+> git add -- pkgs/                    # move changes into staged
+> git commit --amend --no-edit        # add changes to previous commit
+> git push ... ... --force            # modify current PR branch
+> ```
+Done.
