@@ -1,32 +1,38 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "oxalica" <oxalicc@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] systembus-notify: 1.0 -> 1.1
-Date: Mon, 24 Aug 2020 15:18:02 +0000
-Message-ID: <96183@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systembus-notify: 1.0 -> 1.1
+Date: Mon, 24 Aug 2020 15:18:03 +0000
+Message-ID: <96183.patch.990e2f210b95@nixpkgs.nixlore.dev>
+In-Reply-To: <96183@nixpkgs.nixlore.dev>
+References: <96183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96183/commits/990e2f210b95549e441cbaef91fe3787a264ea35
 X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bump version
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96183
-base-commit: 34f77c012cd93fd50d6f84651441c559192f9e02
+ pkgs/applications/misc/systembus-notify/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/systembus-notify/default.nix b/pkgs/applications/misc/systembus-notify/default.nix
+index 28c1be4219d6..374adc6c89bf 100644
+--- a/pkgs/applications/misc/systembus-notify/default.nix
++++ b/pkgs/applications/misc/systembus-notify/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "systembus-notify";
+-  version = "1.0";
++  version = "1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "rfjakob";
+     repo = "systembus-notify";
+     rev = "v${version}";
+-    sha256 = "11zq84qfmbyl51d3r6294l2bjhlgwa9bx7d263g9fkqrwsg0si0y";
++    sha256 = "1pdn45rfpwhrf20hs87qmk2j8sr7ab8161f81019wnypnb1q2fsv";
+   };
+ 
+   buildInputs = [ systemd ];
