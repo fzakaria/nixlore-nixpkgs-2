@@ -1,37 +1,61 @@
-From: "JJJollyjim" <JJJollyjim@users.noreply.github.com>
+From: "Jamie McClymont" <jamie@kwiius.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/test: colour machine names
-Date: Mon, 24 Aug 2020 08:17:00 +0000
-Message-ID: <96152@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/test: colour machine names
+Date: Mon, 24 Aug 2020 08:17:01 +0000
+Message-ID: <96152.patch.d7875caf76fb@nixpkgs.nixlore.dev>
+In-Reply-To: <96152@nixpkgs.nixlore.dev>
+References: <96152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96152/commits/d7875caf76fb2196096ccbec0da48f55f8d7b734
 X-GitHub-Login: JJJollyjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This makes NixOS Test output involving many machines a lot easier to visually parse:
-
-![2020-08-24-200736_1929x1264_scrot](https://user-images.githubusercontent.com/691552/91019707-8e22d200-e645-11ea-96f3-a7e73d2b2a94.png)
-
-The machine-readable XML output is unaffected.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96152
-base-commit: 9c3ab4fdc6982d60bdd696753175ca5fe2d8d573
+ nixos/lib/test-driver/test-driver.py | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
+index 99c6eb06de3c..dc11eaa1982f 100644
+--- a/nixos/lib/test-driver/test-driver.py
++++ b/nixos/lib/test-driver/test-driver.py
+@@ -3,6 +3,7 @@ import argparse
+ import atexit
+ import base64
+ import io
++import itertools
+ import logging
+ import os
+ import pathlib
+@@ -92,10 +93,17 @@ logging.basicConfig(format="%(message)s")
+ logger = logging.getLogger("test-driver")
+ logger.setLevel(logging.INFO)
+ 
++machine_colours_iter = (
++    "\x1b[{}m".format(x) for x in itertools.cycle(reversed(range(31, 37)))
++)
++
+ 
+ class MachineLogAdapter(logging.LoggerAdapter):
+     def process(self, msg: str, kwargs: Any) -> Tuple[str, Any]:
+-        return f"{self.extra['machine']}: {msg}", kwargs
++        return (
++            f"{self.extra['colour_code']}{self.extra['machine']}\x1b[39m: {msg}",
++            kwargs,
++        )
+ 
+ 
+ def make_command(args: list) -> str:
+@@ -172,7 +180,10 @@ class Machine:
+         self.socket = None
+         self.monitor: Optional[socket.socket] = None
+         self.allow_reboot = args.get("allowReboot", False)
+-        self.logger = MachineLogAdapter(logger, extra=dict(machine=self.name))
++        self.logger = MachineLogAdapter(
++            logger,
++            extra=dict(machine=self.name, colour_code=next(machine_colours_iter)),
++        )
+ 
+     @staticmethod
+     def create_startcommand(args: Dict[str, str]) -> str:
