@@ -1,31 +1,38 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] softmaker-office: 1016 -> 1018
-Date: Mon, 24 Aug 2020 06:23:24 +0000
-Message-ID: <96143@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] softmaker-office: 1016 -> 1018
+Date: Mon, 24 Aug 2020 06:23:25 +0000
+Message-ID: <96143.patch.e097fbbe1179@nixpkgs.nixlore.dev>
+In-Reply-To: <96143@nixpkgs.nixlore.dev>
+References: <96143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96143/commits/e097fbbe1179a837bec318df4ae8011e94727ef5
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96143
-base-commit: 6792240ac4d15543524387afed1ebdea01d5d1ea
+ pkgs/applications/office/softmaker/softmaker_office.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/office/softmaker/softmaker_office.nix b/pkgs/applications/office/softmaker/softmaker_office.nix
+index 39a6c9288b43..e41e9fc8b29e 100644
+--- a/pkgs/applications/office/softmaker/softmaker_office.nix
++++ b/pkgs/applications/office/softmaker/softmaker_office.nix
+@@ -2,13 +2,13 @@
+ 
+ callPackage ./generic.nix (args // rec {
+   pname = "softmaker-office";
+-  version = "1016";
++  version = "1018";
+   edition = "2021";
+   suiteName = "SoftMaker Office";
+ 
+   src = fetchurl {
+     url = "https://www.softmaker.net/down/softmaker-office-${edition}-${version}-amd64.tgz";
+-    sha256 = "0s8kzpc6w2cjkfqmhb2p1pkmkiq9vk9gnc7z2992kijaf9bwk3qz";
++    sha256 = "1g9mcn0z7s3xw7d5bcjxbnamh6knzndcysahydskfcds6czdxg0c";
+   };
+ 
+   archive = "office${edition}.tar.lzma";
