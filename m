@@ -1,23 +1,15 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pipx: init at 0.15.5.0
-Date: Mon, 24 Aug 2020 19:07:31 +0000
-Message-ID: <96151.c679310809@nixpkgs.nixlore.dev>
-In-Reply-To: <96151@nixpkgs.nixlore.dev>
-References: <96151@nixpkgs.nixlore.dev>
+Subject: Re: NixOS Tests broken in master and staging
+Date: Mon, 24 Aug 2020 19:11:04 +0000
+Message-ID: <96197.c679312494@nixpkgs.nixlore.dev>
+In-Reply-To: <96197@nixpkgs.nixlore.dev>
+References: <96197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96151#issuecomment-679310809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96197#issuecomment-679312494
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please follow [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md) and [manual#submitting-changes-making-patches ](https://nixos.org/nixpkgs/manual/#submitting-changes-making-patches) and squash the fix-up commits.
-
-This can be done with:
-```
-git reset HEAD~<num of fix up commits>   # move fix-up commits into unstaged
-git add -- pkgs/                    # move changes into staged
-git commit --amend --no-edit        # add changes to previous commit
-git push ... ... --force            # modify current PR branch
-```
+reverting 72c8ed038946850d345db13f30e259a368d7c3c5 does allow me to run tests again cc @flokli
