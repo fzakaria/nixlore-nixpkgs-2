@@ -1,33 +1,31 @@
 From: "George Shammas" <george@shamm.as>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] ipfs: pin to go 1.14
-Date: Mon, 24 Aug 2020 05:26:02 +0000
-Message-ID: <96141.patch.cea0d8953118@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] ipfs: Enable doCheck
+Date: Mon, 24 Aug 2020 05:26:03 +0000
+Message-ID: <96141.patch.26a6db266cc9@nixpkgs.nixlore.dev>
 In-Reply-To: <96141@nixpkgs.nixlore.dev>
 References: <96141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96141/commits/cea0d8953118c82d8b65328afeadbcd4bc8cb9b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96141/commits/26a6db266cc915830ef2a4196fb423f6fcdb864f
 X-GitHub-Login: dhruvio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/applications/networking/ipfs/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 74bc0377eafa..cd11f8e3028d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4507,7 +4507,9 @@ in
-   iperf3 = callPackage ../tools/networking/iperf/3.nix { };
-   iperf = iperf3;
+diff --git a/pkgs/applications/networking/ipfs/default.nix b/pkgs/applications/networking/ipfs/default.nix
+index 8928cafa74e0..dbc6dc97ef20 100644
+--- a/pkgs/applications/networking/ipfs/default.nix
++++ b/pkgs/applications/networking/ipfs/default.nix
+@@ -26,8 +26,6 @@ buildGoModule rec {
  
--  ipfs = callPackage ../applications/networking/ipfs { };
-+  ipfs = callPackage ../applications/networking/ipfs {
-+    buildGoModule = buildGo114Module;
-+  };
-   ipfs-migrator = callPackage ../applications/networking/ipfs-migrator { };
-   ipfs-cluster = callPackage ../applications/networking/ipfs-cluster { };
+   vendorSha256 = null;
  
+-  doCheck = false;
+-
+   postInstall = ''
+     install -D misc/systemd/ipfs.service $out/etc/systemd/system/ipfs.service
+     install -D misc/systemd/ipfs-api.socket $out/etc/systemd/system/ipfs-api.socket
