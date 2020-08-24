@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hdt: init at 1.3.3
-Date: Mon, 24 Aug 2020 09:27:05 +0000
-Message-ID: <96038.merged.1598261225@nixpkgs.nixlore.dev>
-In-Reply-To: <96038@nixpkgs.nixlore.dev>
-References: <96038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nim: fix dynamic library loading, wrap for cross-compilation
+Date: Mon, 24 Aug 2020 09:43:40 +0000
+Message-ID: <95692.c679025319@nixpkgs.nixlore.dev>
+In-Reply-To: <95692@nixpkgs.nixlore.dev>
+References: <95692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96038
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95692#issuecomment-679025319
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6072bac139d421e84de0032ef0a3e9f3db257803.
+For cross a test could be added that uses a qemu emulator. See e.g. https://github.com/NixOS/nixpkgs/blob/master/pkgs/test/cross/default.nix.
