@@ -1,65 +1,34 @@
-From: "brainrake" <brainrake@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: terraform.withPlugins does not work for Terraform 0.13
-Date: Mon, 24 Aug 2020 18:00:33 +0000
-Message-ID: <96195@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.03] ghostscript: add patch for CVE-2020-15900
+Date: Mon, 24 Aug 2020 18:04:17 +0000
+Message-ID: <96196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96195
-X-GitHub-Login: brainrake
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96196
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
+https://nvd.nist.gov/vuln/detail/CVE-2020-15900
 
-Terraform 0.13 has a new plugin directory structure, so it doesn't find plugins in the directory created by the `withPlugins` helper.
+Backport of #96129
 
-The documentation describes the new format: https://www.terraform.io/docs/configuration/provider-requirements.html#source-addresses
+###### Things done
 
-**To Reproduce**
-```
-$ echo 'provider "aws" {}' > example.tf
-$ nix-shell -p 'terraform_0_13.withPlugins (p : [p.aws])' --run 'terraform init
-
-Initializing the backend...
-
-Initializing provider plugins...
-- Finding latest version of hashicorp/aws...
-
-Error: Failed to query available provider packages
-
-Could not retrieve the list of available versions for provider hashicorp/aws:
-provider registry.terraform.io/hashicorp/aws was not found in any of the
-search locations
-
-- /nix/store/854kmpfd5bl8q0gs6jrbaswxy5s3vpcx-tf-plugin-env/bin
-```
-**Expected behavior**
-Terraform should find the plugin.
-
-**Additional Context**
-Here's an earlier similar bug: https://github.com/NixOS/nixpkgs/issues/49316
-
-**Notify maintainers**
-
-@zimbatm @peterhoeg @kalbasit @marsam @babariviere @Chili-Man
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.51, NixOS, 20.09pre234194.8d05772134f (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.7`
- - channels(root): `"nixos-20.09pre239228.bd0e645f024"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: terraform_0_13
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/96195
+GitHub: https://github.com/NixOS/nixpkgs/pull/96196
+base-commit: 14006b724f3d1f25ecf38238ee723d38b0c2f4ce
