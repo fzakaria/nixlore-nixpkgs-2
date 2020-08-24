@@ -1,17 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radare2-cutter: 1.11.0 -> 1.11.1
-Date: Mon, 24 Aug 2020 11:37:08 +0000
-Message-ID: <96138.r473383657@nixpkgs.nixlore.dev>
-In-Reply-To: <96138@nixpkgs.nixlore.dev>
-References: <96138@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] marwaita: 7.4.2 -> 7.4.3
+Date: Mon, 24 Aug 2020 11:40:42 +0000
+Message-ID: <96168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96138#pullrequestreview-473383657
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96168
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
 
-Should also check if the underlying radare2 needs an upgrade.
+Update to version [7.4.3](https://github.com/darkomarko42/Marwaita/releases/tag/7.4.3)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96168
+base-commit: c79d88f17872130eadfdaedbf09e3822c8a6dd5f
