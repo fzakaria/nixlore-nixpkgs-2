@@ -1,15 +1,17 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add basic support for the ESP32
-Date: Mon, 24 Aug 2020 16:53:28 +0000
-Message-ID: <96131.r473681073@nixpkgs.nixlore.dev>
-In-Reply-To: <96131@nixpkgs.nixlore.dev>
-References: <96131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libseccomp: 2.4.3 -> 2.5.0
+Date: Mon, 24 Aug 2020 17:01:50 +0000
+Message-ID: <96172.r473688545@nixpkgs.nixlore.dev>
+In-Reply-To: <96172@nixpkgs.nixlore.dev>
+References: <96172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96131#pullrequestreview-473681073
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96172#pullrequestreview-473688545
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I absolutely love the idea of building my ESP32 firmware with nix! I have some little implementation niggles, but thank you for this!
+Changes requested.
+
+Please rebase this on top of `staging`, not `master`.
