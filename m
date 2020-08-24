@@ -1,31 +1,21 @@
-From: "Maxim Krivchikov" <maxim.krivchikov@gmail.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] netsurf: use gtk3 for gtk ui
-Date: Mon, 24 Aug 2020 13:27:31 +0000
-Message-ID: <96177.patch.1525aabdce99@nixpkgs.nixlore.dev>
-In-Reply-To: <96177@nixpkgs.nixlore.dev>
-References: <96177@nixpkgs.nixlore.dev>
+Subject: fzf fails to find perl
+Date: Mon, 24 Aug 2020 13:44:56 +0000
+Message-ID: <96178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96177/commits/1525aabdce99e7dd53608f21abbb56857837ae56
-X-GitHub-Login: maxxk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96178
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+**Describe the bug**
+I use fzf to search history and after updating to nixos-unstable today saw ctrl+r fails with `perl: can not find binary` or something similar.
+Seems like fzf-history-widget()  (fzf 0.22)  references perl like `selected=( $(fc -rl 1 | perl -ne 'print if !$seen{(/^\s*[0-9]+\s+(.*)/, $1)}++' |` 
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 694516f80a23..09da9b532cd0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4956,7 +4956,7 @@ in
-     # or xterm -ti 340
-     ui = "sixel";
- 
--    uilib = if ui == "gtk" then "gtk" else "framebuffer";
-+    uilib = if ui == "gtk" then "gtk3" else "framebuffer";
- 
-     SDL = if ui == "gtk" then null else if ui == "sixel" then SDL_sixel else SDL;
- 
+the package doesn't list perl as a dependency. As a quickfix, I've installed perl globally.
+CC @zowoq
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/96178
