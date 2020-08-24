@@ -1,40 +1,33 @@
-From: "ajs124" <git@ajs124.de>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nss: 3.55 -> 3.56
-Date: Mon, 24 Aug 2020 15:46:40 +0000
-Message-ID: <96185.patch.95bc87422e4d@nixpkgs.nixlore.dev>
-In-Reply-To: <96185@nixpkgs.nixlore.dev>
-References: <96185@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] anystyle-cli: Init at 1.3.10
+Date: Mon, 24 Aug 2020 15:47:46 +0000
+Message-ID: <96186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96185/commits/95bc87422e4d062f250f83e69528281eb2893cb6
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96186
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/nss/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Answer to https://github.com/NixOS/nixpkgs/issues/96082 packaging request.
 
-diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
-index a504aae6a980..e378cd5554cf 100644
---- a/pkgs/development/libraries/nss/default.nix
-+++ b/pkgs/development/libraries/nss/default.nix
-@@ -5,7 +5,7 @@ let
-     url = "http://dev.gentoo.org/~polynomial-c/mozilla/nss-3.15.4-pem-support-20140109.patch.xz";
-     sha256 = "10ibz6y0hknac15zr6dw4gv9nb5r5z9ym6gq18j3xqx7v7n3vpdw";
-   };
--  version = "3.55";
-+  version = "3.56";
-   underscoreVersion = builtins.replaceStrings ["."] ["_"] version;
- 
- in stdenv.mkDerivation rec {
-@@ -14,7 +14,7 @@ in stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://mozilla/security/nss/releases/NSS_${underscoreVersion}_RTM/src/${pname}-${version}.tar.gz";
--    sha256 = "0100hm7n1xrp144xy665z46s0wf1jpkqkncc6bk2w22snhyjwsgw";
-+    sha256 = "174f0ki2f8szkgv02jlsg2ci332sl9dabr2vcwnyjp1vxplf0xgq";
-   };
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
+###### Things done
+Packaged anystyle-cli 1.3.10 with bundix (had to modify the gemspec file though).
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96186
+base-commit: 911d003b1f4c9f2f07ec4ff2e13e7f3c3f4d5ac7
