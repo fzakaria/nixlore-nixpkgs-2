@@ -1,17 +1,21 @@
-From: "kristoff3r" <kristoff3r@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pwntools: Allow to use any debugger
-Date: Mon, 24 Aug 2020 20:59:36 +0000
-Message-ID: <95870.r473852512@nixpkgs.nixlore.dev>
-In-Reply-To: <95870@nixpkgs.nixlore.dev>
-References: <95870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python3Packages.qiskit: 0.19.6 -> 0.20.0 & update components
+Date: Mon, 24 Aug 2020 21:04:04 +0000
+Message-ID: <95713.c679365296@nixpkgs.nixlore.dev>
+In-Reply-To: <95713@nixpkgs.nixlore.dev>
+References: <95713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95870#pullrequestreview-473852512
-X-GitHub-Login: kristoff3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95713#issuecomment-679365296
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> That is the CPU you tested it against, right?
 
-Reviewed-by: kristoff3r <kristoff3r@users.noreply.github.com>
+yes
+
+> I'm sure they have a few high-core-count systems like Summit that they could test this on if they really wanted :D 
+
+right, or AMD's rome 7742 also has 64/128 https://www.newegg.com/amd-epyc-7742-socket-sp3/p/N82E16819113581
