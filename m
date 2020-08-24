@@ -1,15 +1,22 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/octoprint: improve example
-Date: Mon, 24 Aug 2020 20:38:47 +0000
-Message-ID: <96204.c679353502@nixpkgs.nixlore.dev>
-In-Reply-To: <96204@nixpkgs.nixlore.dev>
-References: <96204@nixpkgs.nixlore.dev>
+Subject: androidenv: ability to use packages outside of android-sdk
+Date: Mon, 24 Aug 2020 20:55:31 +0000
+Message-ID: <96205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96204#issuecomment-679353502
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96205
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also changed it to show `m33-fio` as `m3d-fio` i guess is deprecated
+There is a need to use e.g. cmake, outside of android-sdk, at least setting `cmake.dir` in `local.properties`, which is required to package some android apps.
+
+Currently I have to use this one-time-hack `printf "cmake.dir = ${sdk.androidsdk}/libexec/android-sdk/cmake/3.10.2.4988404\n" >> local.properties`.
+
+Can this currently be archived, is it a bug, or is there a better way?
+
+Ping @numinit @jakubgs  and anyone else that knows about androidenv.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/96205
