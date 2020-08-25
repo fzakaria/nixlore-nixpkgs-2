@@ -1,37 +1,141 @@
-From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
+From: "Rakesh Gupta" <rakesh.gupta@formbay.com.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python37Packages.tensorflow: 1.15.2 Fix
-Date: Tue, 25 Aug 2020 11:49:50 +0000
-Message-ID: <96273@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python37Packaes.tensorflow: 1.15.2 Fix
+Date: Tue, 25 Aug 2020 11:49:51 +0000
+Message-ID: <96273.patch.eeffb1b3568c@nixpkgs.nixlore.dev>
+In-Reply-To: <96273@nixpkgs.nixlore.dev>
+References: <96273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96273/commits/eeffb1b3568c82e422cd643aeb14347bbc21a2d7
 X-GitHub-Login: Rakesh4G
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixing Broken python37Packages.tensorflow: 1.15.2 since
-https://github.com/NixOS/nixpkgs/commit/377324ca6d05eaf76788ff95f17bcb6895bdcf10
-
-As per https://github.com/tensorflow/tensorflow/issues/41061#issuecomment-662222308
-
-Numpy < 1.19 should fix the issue
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96273
-base-commit: 9f52537716bd9a8251cf14efc2ff296ca1cd276a
+ .../python-modules/numpy/1.18.5.nix           | 94 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  3 +
+ 2 files changed, 97 insertions(+)
+ create mode 100644 pkgs/development/python-modules/numpy/1.18.5.nix
+
+diff --git a/pkgs/development/python-modules/numpy/1.18.5.nix b/pkgs/development/python-modules/numpy/1.18.5.nix
+new file mode 100644
+index 000000000000..0c9bac973203
+--- /dev/null
++++ b/pkgs/development/python-modules/numpy/1.18.5.nix
+@@ -0,0 +1,94 @@
++{ lib
++, fetchPypi
++, python
++, buildPythonPackage
++, gfortran
++, pytest
++, blas
++, lapack
++, writeTextFile
++, isPyPy
++, cython
++, setuptoolsBuildHook
++ }:
++
++assert (!blas.isILP64) && (!lapack.isILP64);
++
++let
++  cfg = writeTextFile {
++    name = "site.cfg";
++    text = (lib.generators.toINI {} {
++      ${blas.implementation} = {
++        include_dirs = "${lib.getDev blas}/include:${lib.getDev lapack}/include";
++        library_dirs = "${blas}/lib:${lapack}/lib";
++        libraries = "lapack,lapacke,blas,cblas";
++      };
++      lapack = {
++        include_dirs = "${lib.getDev lapack}/include";
++        library_dirs = "${lapack}/lib";
++      };
++      blas = {
++        include_dirs = "${lib.getDev blas}/include";
++        library_dirs = "${blas}/lib";
++      };
++    });
++  };
++in buildPythonPackage rec {
++  pname = "numpy";
++  version = "1.18.5";
++  format = "pyproject.toml";
++
++  src = fetchPypi {
++    inherit pname version;
++    extension = "zip";
++    sha256 = "34e96e9dae65c4839bd80012023aadd6ee2ccb73ce7fdf3074c62f301e63120b";
++  };
++
++  nativeBuildInputs = [ gfortran pytest cython setuptoolsBuildHook ];
++  buildInputs = [ blas lapack ];
++
++  patches = lib.optionals python.hasDistutilsCxxPatch [
++    # We patch cpython/distutils to fix https://bugs.python.org/issue1222585
++    # Patching of numpy.distutils is needed to prevent it from undoing the
++    # patch to distutils.
++    ./numpy-distutils-C++.patch
++  ];
++
++  preConfigure = ''
++    sed -i 's/-faltivec//' numpy/distutils/system_info.py
++    export NPY_NUM_BUILD_JOBS=$NIX_BUILD_CORES
++  '';
++
++  preBuild = ''
++    ln -s ${cfg} site.cfg
++  '';
++
++  enableParallelBuilding = true;
++
++  doCheck = !isPyPy; # numpy 1.16+ hits a bug in pypy's ctypes, using either numpy or pypy HEAD fixes this (https://github.com/numpy/numpy/issues/13807)
++
++  checkPhase = ''
++    runHook preCheck
++    pushd dist
++    ${python.interpreter} -c 'import numpy; numpy.test("fast", verbose=10)'
++    popd
++    runHook postCheck
++  '';
++
++  passthru = {
++    # just for backwards compatibility
++    blas = blas.provider;
++    blasImplementation = blas.implementation;
++    inherit cfg;
++  };
++
++  # Disable test
++  # - test_large_file_support: takes a long time and can cause the machine to run out of disk space
++  NOSE_EXCLUDE="test_large_file_support";
++
++  meta = {
++    description = "Scientific tools for Python";
++    homepage = "https://numpy.org/";
++    maintainers = with lib.maintainers; [ fridh ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8ca643bf6efd..4f4febef93ac 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5095,6 +5095,8 @@ in {
+     else
+       callPackage ../development/python-modules/numpy { };
+ 
++  numpy_1_18_5 = callPackage ../development/python-modules/numpy/1.18.5.nix { }
++
+   numpydoc = callPackage ../development/python-modules/numpydoc { };
+ 
+   numpy-stl = callPackage ../development/python-modules/numpy-stl { };
+@@ -7344,6 +7346,7 @@ in {
+     cudnn = pkgs.cudnn_cudatoolkit_10;
+     nccl = pkgs.nccl_cudatoolkit_10;
+     openssl = pkgs.openssl_1_1;
++    numpy = numpy_1_18_5;
+     inherit (pkgs.darwin.apple_sdk.frameworks) Foundation Security;
+   };
+ 
