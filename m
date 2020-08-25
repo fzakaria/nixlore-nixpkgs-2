@@ -1,17 +1,15 @@
-From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
+From: "golddranks" <golddranks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sequoia: 0.18.0 -> 0.19.0
-Date: Tue, 25 Aug 2020 13:39:44 +0000
-Message-ID: <96180.r474449025@nixpkgs.nixlore.dev>
-In-Reply-To: <96180@nixpkgs.nixlore.dev>
-References: <96180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Disable trifecta tests on AArch64, as they tend to fail and prevent the build
+Date: Tue, 25 Aug 2020 13:40:17 +0000
+Message-ID: <96271.c680031753@nixpkgs.nixlore.dev>
+In-Reply-To: <96271@nixpkgs.nixlore.dev>
+References: <96271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96180#pullrequestreview-474449025
-X-GitHub-Login: puzzlewolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96271#issuecomment-680031753
+X-GitHub-Login: golddranks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Thank you :+1: I haven't had time to build this yet. So, only some comments about comments :)
+I'll send a new PR!
