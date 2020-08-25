@@ -1,17 +1,21 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fixing/adding python27 derivations
-Date: Tue, 25 Aug 2020 10:39:24 +0000
-Message-ID: <96262.r474352427@nixpkgs.nixlore.dev>
-In-Reply-To: <96262@nixpkgs.nixlore.dev>
-References: <96262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stage-1 find-libs: initialise left to empty array
+Date: Tue, 25 Aug 2020 10:40:05 +0000
+Message-ID: <96259.r474353724@nixpkgs.nixlore.dev>
+In-Reply-To: <96259@nixpkgs.nixlore.dev>
+References: <96259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96262#pullrequestreview-474352427
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96259#pullrequestreview-474353724
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Thanks. One commit per change though. In this case that would mean one commit per package.
+I see, thanks.  Works for me locally.
+
+It's interesting that indexing an associative array (`seen`) does pass even before it "exists".
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
