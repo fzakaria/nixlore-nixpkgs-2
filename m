@@ -1,32 +1,35 @@
-From: "ImExtends" <ImExtends@users.noreply.github.com>
+From: "ImExtends" <sharosari@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Electron player: init at 2.0.8
-Date: Tue, 25 Aug 2020 08:36:36 +0000
-Message-ID: <96253@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] adding extends to maintainer list
+Date: Tue, 25 Aug 2020 08:36:37 +0000
+Message-ID: <96253.patch.62f394c31ce1@nixpkgs.nixlore.dev>
+In-Reply-To: <96253@nixpkgs.nixlore.dev>
+References: <96253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96253/commits/62f394c31ce111afd1556f1f28e8d4b4c25bb311
 X-GitHub-Login: ImExtends
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Electron player wasn't packaged yet.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96253
-base-commit: 13209156c191524437d5556bd8b24a132c4a899a
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index fe06e428ff05..45cc79aa0531 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2717,6 +2717,12 @@
+     githubId = 857308;
+     name = "Joe Hermaszewski";
+   };
++  extends = {
++    email = "sharosari@gmail.com";
++    github = "ImExtends";
++    githubId = 55919390;
++    name = "Vincent VILLIAUMEY";
++  };
+   eyjhb = {
+     email = "eyjhbb@gmail.com";
+     github = "eyJhb";
