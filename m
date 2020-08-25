@@ -1,81 +1,39 @@
-From: "Cyril Cohen" <cohen@crans.org>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] ocamlPackages.elpi: 1.11.2 -> 1.11.4
-Date: Tue, 25 Aug 2020 11:19:23 +0000
-Message-ID: <96272.patch.9dc0a0d9ae61@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] havoc: 2019-12-08 -> 0.3.1
+Date: Tue, 25 Aug 2020 11:19:24 +0000
+Message-ID: <96272.patch.39bac98fd4b8@nixpkgs.nixlore.dev>
 In-Reply-To: <96272@nixpkgs.nixlore.dev>
 References: <96272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96272/commits/9dc0a0d9ae619d1d6fdcc00f372a9ab504f3f6ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96272/commits/39bac98fd4b8af4f2b6b09660e3582d5a190c2fd
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and fixing dependencies
 ---
- pkgs/development/coq-modules/coq-elpi/default.nix |  8 ++++----
- pkgs/development/ocaml-modules/elpi/default.nix   | 12 ++++++++----
- 2 files changed, 12 insertions(+), 8 deletions(-)
+ pkgs/applications/misc/havoc/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/coq-modules/coq-elpi/default.nix b/pkgs/development/coq-modules/coq-elpi/default.nix
-index e58e51c63aee..230320671a7f 100644
---- a/pkgs/development/coq-modules/coq-elpi/default.nix
-+++ b/pkgs/development/coq-modules/coq-elpi/default.nix
-@@ -2,14 +2,14 @@
+diff --git a/pkgs/applications/misc/havoc/default.nix b/pkgs/applications/misc/havoc/default.nix
+index fc4cc680ca4d..a6d5278fc3c5 100644
+--- a/pkgs/applications/misc/havoc/default.nix
++++ b/pkgs/applications/misc/havoc/default.nix
+@@ -4,13 +4,13 @@
+ stdenv.mkDerivation rec {
  
- let params = {
-   "8.11" = rec {
--    version = "1.5.0";
-+    version = "1.6.0_8.11";
-     rev = "v${version}";
--    sha256 = "0dlw869j6ib58i8fhbr7x3hq2cy088arihhfanv8i08djqml6g8x";
-+    sha256 = "0ahxjnzmd7kl3gl38kyjqzkfgllncr2ybnw8bvgrc6iddgga7bpq";
-   };
-   "8.12" = rec {
--    version = "1.5.1";
-+    version = "1.6.0";
-     rev = "v${version}";
--    sha256 = "1znjc8c8rivsawmz5bgm9ddl69p62p2pwxphvpap1gfmi5cp8lwi";
-+    sha256 = "0kf99i43mlf750fr7fric764mm495a53mg5kahnbp6zcjcxxrm0b";
-   };
- };
-   param = params.${coq.coq-version};
-diff --git a/pkgs/development/ocaml-modules/elpi/default.nix b/pkgs/development/ocaml-modules/elpi/default.nix
-index 93e29d3d34a1..865c5448c5bd 100644
---- a/pkgs/development/ocaml-modules/elpi/default.nix
-+++ b/pkgs/development/ocaml-modules/elpi/default.nix
-@@ -1,19 +1,19 @@
- { lib, fetchzip, buildDunePackage, camlp5
--, ppx_tools_versioned, ppx_deriving, re
-+, ppxlib, ppx_deriving, re, perl, ncurses
- }:
+   pname = "havoc";
+-  version = "2019-12-08";
++  version = "0.3.1";
  
- buildDunePackage rec {
-   pname = "elpi";
--  version = "1.11.2";
-+  version = "1.11.4";
- 
-    src = fetchzip {
-      url = "https://github.com/LPCIC/elpi/releases/download/v${version}/elpi-v${version}.tbz";
--     sha256 = "15hamy9ifr05kczadwh3yj2gmr12a9z1jwppmp5yrns0vykjbj76";
-+     sha256 = "1hmjp2z52j17vwhhdkj45n9jx11jxkdg2dwa0n04yyw0qqy4m7c1";
-    };
- 
-   minimumOCamlVersion = "4.04";
- 
--  buildInputs = [ ppx_tools_versioned ];
-+  buildInputs = [ perl ncurses ppxlib ];
- 
-   propagatedBuildInputs = [ camlp5 ppx_deriving re ];
- 
-@@ -24,5 +24,9 @@ buildDunePackage rec {
-     homepage = "https://github.com/LPCIC/elpi";
+   src = fetchFromGitHub {
+     owner = "ii8";
+     repo = pname;
+-    rev = "507446c92ed7bf8380a58c5ba2b14aba5cdf412c";
+-    sha256 = "13nfnan1gmy4cqxmqv0rc8a4mcb1g62v73d56hy7z2psv4am7a09";
++    rev = version;
++    sha256 = "1g05r9j6srwz1krqvzckx80jn8fm48rkb4xp68953gy9yp2skg3k";
    };
  
-+  postPatch = ''
-+    substituteInPlace elpi_REPL.ml --replace "tput cols" "${ncurses}/bin/tput cols"
-+  '';
-+
-   useDune2 = true;
- }
+   nativeBuildInputs = [ pkgconfig ];
