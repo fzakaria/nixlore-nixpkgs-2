@@ -1,23 +1,42 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "Poetastrophe" <Poetastrophe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/test-driver: use pythons logging module
-Date: Tue, 25 Aug 2020 08:56:19 +0000
-Message-ID: <96254.rc476289191@nixpkgs.nixlore.dev>
-In-Reply-To: <96254.patch.87214dbd10be@nixpkgs.nixlore.dev>
-References: <96254@nixpkgs.nixlore.dev> <96254.patch.87214dbd10be@nixpkgs.nixlore.dev>
+Subject: Akregator bug: Plugin library 'kde_grantlee_plugin' not found.
+Date: Tue, 25 Aug 2020 09:06:01 +0000
+Message-ID: <96255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96254#discussion_r476289191
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96255
+X-GitHub-Login: Poetastrophe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
-> @@ -381,16 +313,16 @@ def systemctl(self, q: str, user: Optional[str] = None) -> Tuple[int, str]:
->          return self.execute("systemctl {}".format(q))
->  
->      def require_unit_state(self, unit: str, require_state: str = "active") -> None:
-> -        with self.nested(
-> +        logger.info(
+**Describe the bug**
+The news aggregator will not show the content of any news-feed, and will instead report the error in the title.
 
-`self.`?
+**To Reproduce**
+`$ nix-shell -p akregator`
+`$ akregator`
+then click on any news-feed.
+
+**Expected behavior**
+To see the content of the news-feed
+
+**Screenshots**
+![kdeplugin](https://user-images.githubusercontent.com/17691932/91154862-55750e00-e6c2-11ea-8113-3a0e19a8a295.png)
+
+**Notify maintainers**
+
+@vandenoever
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.42, NixOS, 20.03.1998.93b68c7cc5a (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.5`
+ - channels(chris): `"home-manager"`
+ - channels(root): `"nixos-20.03.1998.93b68c7cc5a"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/96255
