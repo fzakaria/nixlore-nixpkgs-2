@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] python: ldap3: 2.7 -> 2.8
-Date: Tue, 25 Aug 2020 13:03:40 +0000
-Message-ID: <96280.patch.cbcbf465fc4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] python: librosa: 0.7.2 -> 0.8.0
+Date: Tue, 25 Aug 2020 13:03:41 +0000
+Message-ID: <96280.patch.29ed1d146a67@nixpkgs.nixlore.dev>
 In-Reply-To: <96280@nixpkgs.nixlore.dev>
 References: <96280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96280/commits/cbcbf465fc4d4037c526619705d4ca5fb62099f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96280/commits/29ed1d146a6726f59fc432e8970a54093646ed23
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ldap3/default.nix | 4 ++--
+ pkgs/development/python-modules/librosa/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ldap3/default.nix b/pkgs/development/python-modules/ldap3/default.nix
-index eb2d09d8d264..9842c4d7596c 100644
---- a/pkgs/development/python-modules/ldap3/default.nix
-+++ b/pkgs/development/python-modules/ldap3/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/librosa/default.nix b/pkgs/development/python-modules/librosa/default.nix
+index ade83d6721ae..3f841dabcdac 100644
+--- a/pkgs/development/python-modules/librosa/default.nix
++++ b/pkgs/development/python-modules/librosa/default.nix
+@@ -13,11 +13,11 @@
  
  buildPythonPackage rec {
-   pname = "ldap3";
--  version = "2.7";
-+  version = "2.8";
+   pname = "librosa";
+-  version = "0.7.2";
++  version = "0.8.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1h1q8g1c2nkhx8p5n91bzkvjx5js5didi9xqbnmfrxqbnyc45w0p";
-+    sha256 = "59d1adcd5ead263387039e2a37d7cd772a2006b1cdb3ecfcbaab5192a601c515";
+-    sha256 = "656bbda80e98e6330db1ead79cd084b13a762284834d7603fcf7cf7c0dc65f3c";
++    sha256 = "af0b9f2ed4bbf6aecbc448a4cd27c16453c397cb6bef0f0cfba0e63afea2b839";
    };
  
-   propagatedBuildInputs = [ pyasn1 ];
+   propagatedBuildInputs = [ joblib matplotlib six scikitlearn decorator audioread resampy soundfile ];
