@@ -1,72 +1,31 @@
-From: "ImExtends" <sharosari@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Electron Player: init at 2.0.8
-Date: Tue, 25 Aug 2020 08:36:38 +0000
-Message-ID: <96253.patch.d8f5a66b0c72@nixpkgs.nixlore.dev>
-In-Reply-To: <96253@nixpkgs.nixlore.dev>
-References: <96253@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixos/test-driver: use pythons logging module
+Date: Tue, 25 Aug 2020 08:39:13 +0000
+Message-ID: <96254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96253/commits/d8f5a66b0c7215120b4034e42b1c08ac4c54f761
-X-GitHub-Login: ImExtends
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96254
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../video/electronplayer/electronplayer.nix   | 33 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/applications/video/electronplayer/electronplayer.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/video/electronplayer/electronplayer.nix b/pkgs/applications/video/electronplayer/electronplayer.nix
-new file mode 100644
-index 000000000000..577c85c6b27c
---- /dev/null
-+++ b/pkgs/applications/video/electronplayer/electronplayer.nix
-@@ -0,0 +1,33 @@
-+{ appimageTools, stdenv, fetchurl }:
-+let
-+  pname = "electronplayer";
-+  version = "2.0.8";
-+  name = "${pname}-${version}";
-+
-+  #TODO: remove the -rc4 from the tag in the url when possible
-+  src = fetchurl {
-+    url = "https://github.com/oscartbeaumont/ElectronPlayer/releases/download/v${version}-rc4/${name}.AppImage";
-+    sha256 = "wAsmSFdbRPnYnDyWQSbtyj+GLJLN7ibksUE7cegfkhI=";
-+  };
-+
-+  appimageContents = appimageTools.extractType2 { inherit name src; };
-+in appimageTools.wrapType2 {
-+  inherit name src;
-+
-+  extraInstallCommands = ''
-+    mv $out/bin/${name} $out/bin/${pname}
-+
-+    install -m 444 -D ${appimageContents}/${pname}.desktop $out/share/applications/${pname}.desktop
-+    substituteInPlace $out/share/applications/${pname}.desktop \
-+      --replace 'Exec=AppRun' 'Exec=ElectronPlayer'
-+    cp -r ${appimageContents}/usr/share/icons $out/share
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "An electron based web video services player";
-+    homepage = "https://github.com/oscartbeaumont/ElectronPlayer";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ extends ];
-+    platforms = [ "x86_64-linux" ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 694516f80a23..5026259e1c78 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1852,6 +1852,8 @@ in
- 
-   eksctl = callPackage ../tools/admin/eksctl { };
- 
-+  electronplayer = callPackage ../applications/video/electronplayer/electronplayer.nix { };
-+
-   element-desktop = callPackage ../applications/networking/instant-messengers/element/element-desktop.nix { };
- 
-   element-web = callPackage ../applications/networking/instant-messengers/element/element-web.nix {
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96254
+base-commit: b9ba82ef8ad6d8997840332ca3a2986e360291e3
