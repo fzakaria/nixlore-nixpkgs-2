@@ -1,101 +1,39 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "Vincent Bernat" <vincent@bernat.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] python3Packages.trezor: 0.12.1 -> 0.12.2
-Date: Tue, 25 Aug 2020 11:18:48 +0000
-Message-ID: <96272.patch.8a0d9e2239ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] maintainers: add vincentbernat
+Date: Tue, 25 Aug 2020 11:18:49 +0000
+Message-ID: <96272.patch.f06811785daf@nixpkgs.nixlore.dev>
 In-Reply-To: <96272@nixpkgs.nixlore.dev>
 References: <96272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96272/commits/8a0d9e2239ead57ee0c0da4ba53d82e1bab43b22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96272/commits/f06811785daf2290aa990b8677b091e107ba4162
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+ add attrs, pillow to dependencies
 ---
- .../python-modules/trezor/default.nix         | 48 ++++++++++++++-----
- 1 file changed, 35 insertions(+), 13 deletions(-)
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/python-modules/trezor/default.nix b/pkgs/development/python-modules/trezor/default.nix
-index 3d1bb053cd4d..0e0c6da021fb 100644
---- a/pkgs/development/python-modules/trezor/default.nix
-+++ b/pkgs/development/python-modules/trezor/default.nix
-@@ -1,34 +1,56 @@
--{ lib, fetchPypi, buildPythonPackage, isPy3k, python, pytest
--, typing-extensions
--, protobuf
--, hidapi
--, ecdsa
--, mnemonic
--, requests
--, pyblake2
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, isPy3k
-+, installShellFiles
-+, attrs
- , click
- , construct
-+, ecdsa
-+, hidapi
- , libusb1
-+, mnemonic
-+, pillow
-+, protobuf
-+, pyblake2
-+, requests
- , rlp
- , shamir-mnemonic
-+, typing-extensions
- , trezor-udev-rules
--, installShellFiles
-+, pytest
- }:
- 
- buildPythonPackage rec {
-   pname = "trezor";
--  version = "0.12.1";
-+  version = "0.12.2";
- 
-   disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1w19m9lws55k9sjhras47hpfpqwq1jm5vy135nj65yhkblygqg19";
-+    sha256 = "0r0j0y0ii62ppawc8qqjyaq0fkmmb0zk1xb3f9navxp556w2dljv";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 2507b7f20baf..41a39e3d6997 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8798,6 +8798,16 @@
+       fingerprint = "B3C0 DA1A C18B 82E8 CA8B  B1D1 4F62 CD07 CE64 796A";
+     }];
    };
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
--  propagatedBuildInputs = [ typing-extensions protobuf hidapi ecdsa mnemonic requests pyblake2 click construct libusb1 rlp shamir-mnemonic trezor-udev-rules ];
-+  propagatedBuildInputs = [
-+    attrs
-+    click
-+    construct
-+    ecdsa
-+    hidapi
-+    libusb1
-+    mnemonic
-+    pillow
-+    protobuf
-+    pyblake2
-+    requests
-+    rlp
-+    shamir-mnemonic
-+    typing-extensions
-+    trezor-udev-rules
-+  ];
- 
-   checkInputs = [
-     pytest
-@@ -52,7 +74,7 @@ buildPythonPackage rec {
-   '';
- 
-   meta = with lib; {
--    description = "Python library for communicating with TREZOR Bitcoin Hardware Wallet";
-+    description = "Python library for communicating with Trezor Hardware Wallet";
-     homepage = "https://github.com/trezor/trezor-firmware/tree/master/python";
-     license = licenses.gpl3;
-     maintainers = with maintainers; [ np prusnak mmahut _1000101 ];
++  vincentbernat = {
++    email = "vincent@bernat.ch";
++    github = "vincentbernat";
++    githubId = 631446;
++    name = "Vincent Bernat";
++    keys = [{
++      longkeyid = "rsa4096/0x95A42FE8353525F9";
++      fingerprint = "AEF2 3487 66F3 71C6 89A7  3600 95A4 2FE8 3535 25F9";
++    }];
++  };
+   vinymeuh = {
+     email = "vinymeuh@gmail.com";
+     github = "vinymeuh";
