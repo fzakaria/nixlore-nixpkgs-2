@@ -1,25 +1,42 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS Tests broken in master and staging
-Date: Tue, 25 Aug 2020 12:46:13 +0000
-Message-ID: <96197.c680002823@nixpkgs.nixlore.dev>
-In-Reply-To: <96197@nixpkgs.nixlore.dev>
-References: <96197@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] papermc: cleanup
+Date: Tue, 25 Aug 2020 12:48:02 +0000
+Message-ID: <96277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96197#issuecomment-680002823
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96277
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```$ /nix/store/0bkyaqz81g7q7fjgdnddszjif44hb088-extra-utils/bin/dmsetup
-/nix/store/0bkyaqz81g7q7fjgdnddszjif44hb088-extra-utils/bin/dmsetup: error while loading shared libraries: libblkid.so.1: cannot open shared object file: No such file or directory
+###### Motivation for this change
 
-$ ldd /nix/store/0bkyaqz81g7q7fjgdnddszjif44hb088-extra-utils/bin/dmsetup
-        linux-vdso.so.1 (0x00007ffdc4d9a000)
-        libdevmapper.so.1.02 => /nix/store/0bkyaqz81g7q7fjgdnddszjif44hb088-extra-utils/lib/libdevmapper.so.1.02 (0x00007f3a6cf4f000)
-        libc.so.6 => /nix/store/0bkyaqz81g7q7fjgdnddszjif44hb088-extra-utils/lib/libc.so.6 (0x00007f3a6cd90000)
-        libblkid.so.1 => not found
-        libm.so.6 => /nix/store/bqbg6hb2jsl3kvf6jgmgfdqy06fpjrrn-glibc-2.30/lib/libm.so.6 (0x00007f3a6cc50000)
-        libpthread.so.0 => /nix/store/bqbg6hb2jsl3kvf6jgmgfdqy06fpjrrn-glibc-2.30/lib/libpthread.so.0 (0x00007f3a6cc2f000)
-        /nix/store/0bkyaqz81g7q7fjgdnddszjif44hb088-extra-utils/lib/ld-linux-x86-64.so.2 => /nix/store/bqbg6hb2jsl3kvf6jgmgfdqy06fpjrrn-glibc-2.30/lib64/ld-linux-x86-64.so.2 (0x00007f3a6cfd6000)
+- Use Nix store path for the shebang to make this work on systems
+  without /bin/sh.
+- Replace phases by dont*.
+- Install jar file to $out/share/papermc rather than $out.
+- License gpl3 -> gpl3Only (couldn't find any evidence that this is
+  gpl3Plus).
+
+I don't use this, so I cannot really verify if this server works correctly.
+
+cc @aaronjanse  @TheUserCreated
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96277
+base-commit: 7dd3f3d191cf72ac73e9b5b90ae66dbe60b7bbca
