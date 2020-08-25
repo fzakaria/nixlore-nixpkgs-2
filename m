@@ -1,15 +1,44 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "jpgu-epam" <jpgu-epam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etcd_3_4: 3.4.10 -> 3.4.13
-Date: Tue, 25 Aug 2020 10:29:51 +0000
-Message-ID: <96256.merged.1598351391@nixpkgs.nixlore.dev>
-In-Reply-To: <96256@nixpkgs.nixlore.dev>
-References: <96256@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fixing/adding python27 derivations
+Date: Tue, 25 Aug 2020 10:35:25 +0000
+Message-ID: <96262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96256
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96262
+X-GitHub-Login: jpgu-epam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb267240dfc2f36c83251cbf4d700e044e2f9d64.
+###### Motivation for this change
+
+As the channel keeps supporting python27 some derivations need to be fixed or added to still working is this python version.
+
+###### Things done
+
+- Add python27 support for the following derivations:
+
+    GitPython
+    Venusian
+    Uritools
+    Sphinxcontrib-blockdiag
+
+- Adding Protobuf 3.3.0 derivation
+
+- Fix tremor repository which was moved to GitLab
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96262
+base-commit: 14006b724f3d1f25ecf38238ee723d38b0c2f4ce
