@@ -1,25 +1,19 @@
-From: "dminuoso" <dminuoso@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libsodium: feed c2hs dependency
-Date: Tue, 25 Aug 2020 10:57:37 +0000
-Message-ID: <96266.rc476359951@nixpkgs.nixlore.dev>
-In-Reply-To: <96266.rc476357231@nixpkgs.nixlore.dev>
-References: <96266@nixpkgs.nixlore.dev> <96266.rc476357231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ginkgo: init at 1.14.0
+Date: Tue, 25 Aug 2020 10:58:08 +0000
+Message-ID: <96264.rc476360228@nixpkgs.nixlore.dev>
+In-Reply-To: <96264.rc476358815@nixpkgs.nixlore.dev>
+References: <96264@nixpkgs.nixlore.dev> <96264.rc476358815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96266#discussion_r476359951
-X-GitHub-Login: dminuoso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96264#discussion_r476360228
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-> @@ -158089,14 +158089,15 @@ self: {
->  
->    "libsodium" = callPackage
->      ({ mkDerivation, base, hedgehog, libsodium, tasty, tasty-hedgehog
-> -     , tasty-hunit
-> +     , tasty-hunit, c2hs
+> diff --git a/pkgs/development/tools/ginkgo/default.nix b/pkgs/development/tools/ginkgo/default.nix
+> @@ -0,0 +1,22 @@
+> +{ stdenv, go, buildGoModule, fetchFromGitHub }:
 
-Oh shoot! I did not realize this file was generated.
-
-Let me analyze what's going on.
+Fixed :+1:
