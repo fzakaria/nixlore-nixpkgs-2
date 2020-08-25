@@ -1,33 +1,39 @@
-From: "rople380" <rople380@users.noreply.github.com>
+From: "rople380" <55679162+rople380@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] godu: init at 1.3.0
-Date: Tue, 25 Aug 2020 13:10:25 +0000
-Message-ID: <96282@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add rople380
+Date: Tue, 25 Aug 2020 13:10:26 +0000
+Message-ID: <96282.patch.8511890fe06d@nixpkgs.nixlore.dev>
+In-Reply-To: <96282@nixpkgs.nixlore.dev>
+References: <96282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96282/commits/8511890fe06da29fe76bf14be619a5f669a6836f
 X-GitHub-Login: rople380
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-godu: init at 1.3.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] macOS
-  - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96282
-base-commit: b268e89ff7430bb0d52bcc10ab68b9c774854d75
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index cc2aa5a7efc3..d618f42a9661 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7117,6 +7117,16 @@
+     githubId = 3621083;
+     name = "Roosembert (Roosemberth) Palacios";
+   };
++  rople380 = {
++    name = "rople380";
++    email = "55679162+rople380@users.noreply.github.com";
++    github = "rople380";
++    githubId = 55679162;
++    keys = [{
++      longkeyid = "rsa2048/0x8526B7574A536236";
++      fingerprint = "1401 1B63 393D 16C1 AA9C  C521 8526 B757 4A53 6236";
++    }];
++  };
+   royneary = {
+     email = "christian@ulrich.earth";
+     github = "royneary";
