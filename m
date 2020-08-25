@@ -1,31 +1,29 @@
-From: =?utf-8?q?Andr=C3=A9-Patrick_Bubel?= <code@apb.name>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libgdiplus: enable parallel building
-Date: Tue, 25 Aug 2020 05:46:24 +0000
-Message-ID: <96237.patch.573920313455@nixpkgs.nixlore.dev>
-In-Reply-To: <96237@nixpkgs.nixlore.dev>
-References: <96237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Allow alloy on Darwin
+Date: Tue, 25 Aug 2020 05:47:19 +0000
+Message-ID: <96216.rc476192035@nixpkgs.nixlore.dev>
+In-Reply-To: <96216.patch.d7c8a477d05c@nixpkgs.nixlore.dev>
+References: <96216@nixpkgs.nixlore.dev> <96216.patch.d7c8a477d05c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96237/commits/5739203134552e6b77869b437475ae5cd895cf57
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96216#discussion_r476192035
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libgdiplus/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/development/tools/alloy/default.nix b/pkgs/development/tools/alloy/default.nix
+> @@ -44,7 +44,7 @@ let generic = { major, version, src }:
+>        homepage = "http://alloytools.org/";
+>        downloadPage = "http://alloytools.org/download.html";
+>        license = licenses.mit;
+> -      platforms = platforms.linux;
+> +      platforms = platforms.unix;
 
-diff --git a/pkgs/development/libraries/libgdiplus/default.nix b/pkgs/development/libraries/libgdiplus/default.nix
-index 1ff02a8709d4..70043d1132d0 100644
---- a/pkgs/development/libraries/libgdiplus/default.nix
-+++ b/pkgs/development/libraries/libgdiplus/default.nix
-@@ -23,6 +23,8 @@ stdenv.mkDerivation rec {
- 
-   configureFlags = stdenv.lib.optional stdenv.cc.isClang "--host=${stdenv.hostPlatform.system}";
- 
-+  enableParallelBuilding = true;
-+
-   buildInputs =
-     [ glib cairo fontconfig libtiff giflib
-       libjpeg libpng libXrender libexif
+Could you change the commit message to
+
+```
+alloy: enable build on Darwin
+```
+
+The format for commit messages is described in [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
