@@ -1,61 +1,42 @@
-From: "Jamie McClymont" <jamie@kwiius.com>
+From: "JesusMtnez" <jesusmartinez93@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] nixos/test: colour machine names
-Date: Tue, 25 Aug 2020 11:18:30 +0000
-Message-ID: <96272.patch.882157b1c5dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] vscode: 1.48.1 -> 1.48.2
+Date: Tue, 25 Aug 2020 11:18:31 +0000
+Message-ID: <96272.patch.5189fc9b5269@nixpkgs.nixlore.dev>
 In-Reply-To: <96272@nixpkgs.nixlore.dev>
 References: <96272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96272/commits/882157b1c5dd4de214b17b77bdfaaea4d5d41937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96272/commits/5189fc9b52697d9d55e893c3108e612e61e367fd
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/lib/test-driver/test-driver.py | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/vscode/vscode.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
-index 99c6eb06de3c..dc11eaa1982f 100644
---- a/nixos/lib/test-driver/test-driver.py
-+++ b/nixos/lib/test-driver/test-driver.py
-@@ -3,6 +3,7 @@ import argparse
- import atexit
- import base64
- import io
-+import itertools
- import logging
- import os
- import pathlib
-@@ -92,10 +93,17 @@ logging.basicConfig(format="%(message)s")
- logger = logging.getLogger("test-driver")
- logger.setLevel(logging.INFO)
+diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
+index 0bf0435d2fcb..bedc8c60c707 100644
+--- a/pkgs/applications/editors/vscode/vscode.nix
++++ b/pkgs/applications/editors/vscode/vscode.nix
+@@ -11,8 +11,8 @@ let
+   archive_fmt = if system == "x86_64-darwin" then "zip" else "tar.gz";
  
-+machine_colours_iter = (
-+    "\x1b[{}m".format(x) for x in itertools.cycle(reversed(range(31, 37)))
-+)
-+
+   sha256 = {
+-    x86_64-linux = "1yar8j6h39gpnq4givxh5cvi336p56sgc8pg32j6sasqk6mxv02c";
+-    x86_64-darwin = "1d68xkqkd49z7v4y3230l2v77aw34d7jkdbgj0wnc04kv6n8wx88";
++    x86_64-linux = "1i4vq8a81jgshn9iqkj8rp0yqihq2bjim27c8sh4vl9d6a8a6vcr";
++    x86_64-darwin = "090xj8pq3fdn7dcfrzvgvx906k6gs2xm04xkymz8vpm3a4rq1svn";
+   }.${system};
+ in
+   callPackage ./generic.nix rec {
+@@ -21,7 +21,7 @@ in
  
- class MachineLogAdapter(logging.LoggerAdapter):
-     def process(self, msg: str, kwargs: Any) -> Tuple[str, Any]:
--        return f"{self.extra['machine']}: {msg}", kwargs
-+        return (
-+            f"{self.extra['colour_code']}{self.extra['machine']}\x1b[39m: {msg}",
-+            kwargs,
-+        )
+     # Please backport all compatible updates to the stable release.
+     # This is important for the extension ecosystem.
+-    version = "1.48.1";
++    version = "1.48.2";
+     pname = "vscode";
  
- 
- def make_command(args: list) -> str:
-@@ -172,7 +180,10 @@ class Machine:
-         self.socket = None
-         self.monitor: Optional[socket.socket] = None
-         self.allow_reboot = args.get("allowReboot", False)
--        self.logger = MachineLogAdapter(logger, extra=dict(machine=self.name))
-+        self.logger = MachineLogAdapter(
-+            logger,
-+            extra=dict(machine=self.name, colour_code=next(machine_colours_iter)),
-+        )
- 
-     @staticmethod
-     def create_startcommand(args: Dict[str, str]) -> str:
+     executableName = "code" + lib.optionalString isInsiders "-insiders";
