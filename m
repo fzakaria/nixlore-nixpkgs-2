@@ -1,36 +1,74 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bb2020" <bb2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] python27Packages.bitarray: 1.5.1 -> 1.5.3
-Date: Tue, 25 Aug 2020 11:19:18 +0000
-Message-ID: <96272.patch.0f9246da44c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] discrete-scroll: init at 0.1.1
+Date: Tue, 25 Aug 2020 11:19:19 +0000
+Message-ID: <96272.patch.be451392420f@nixpkgs.nixlore.dev>
 In-Reply-To: <96272@nixpkgs.nixlore.dev>
 References: <96272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96272/commits/0f9246da44c72b598af1bf9d03af6a7e189a0bc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96272/commits/be451392420f766f7b2d90b636664ae6a7df3e7a
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bitarray/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../darwin/discrete-scroll/default.nix        | 35 +++++++++++++++++++
+ pkgs/top-level/darwin-packages.nix            |  4 +++
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/os-specific/darwin/discrete-scroll/default.nix
 
-diff --git a/pkgs/development/python-modules/bitarray/default.nix b/pkgs/development/python-modules/bitarray/default.nix
-index c6a82d8ec42c..1e995af39207 100644
---- a/pkgs/development/python-modules/bitarray/default.nix
-+++ b/pkgs/development/python-modules/bitarray/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/os-specific/darwin/discrete-scroll/default.nix b/pkgs/os-specific/darwin/discrete-scroll/default.nix
+new file mode 100644
+index 000000000000..e72402b77933
+--- /dev/null
++++ b/pkgs/os-specific/darwin/discrete-scroll/default.nix
+@@ -0,0 +1,35 @@
++{ stdenv, lib, fetchFromGitHub, Cocoa }:
++
++## after launching for the first time, grant access for parent application (e.g. Terminal.app)
++## from 'system preferences >> security & privacy >> accessibility'
++## and then launch again
++
++stdenv.mkDerivation rec {
++  pname = "discrete-scroll";
++  version = "0.1.1";
++
++  src = fetchFromGitHub {
++    owner = "emreyolcu";
++    repo = "discrete-scroll";
++    rev = "v${version}";
++    sha256 = "0aqkp4kkwjlkll91xbqwf8asjww8ylsdgqvdk8d06bwdvg2cgvhg";
++  };
++
++  buildInputs = [ Cocoa ];
++
++  buildPhase = ''
++    cc -std=c99 -O3 -Wall -framework Cocoa -o dc DiscreteScroll/main.m
++  '';
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp ./dc $out/bin/discretescroll
++  '';
++
++  meta = with lib; {
++    description = "Fix for OS X's scroll wheel problem";
++    homepage = "https://github.com/emreyolcu/discrete-scroll";
++    platforms = platforms.darwin;
++    license = licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
+index 02184a5685e6..affb4ae92c19 100644
+--- a/pkgs/top-level/darwin-packages.nix
++++ b/pkgs/top-level/darwin-packages.nix
+@@ -88,4 +88,8 @@ in
  
- buildPythonPackage rec {
-   pname = "bitarray";
--  version = "1.5.1";
-+  version = "1.5.3";
+   ios-deploy = callPackage ../os-specific/darwin/ios-deploy {};
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "45bba08bc142781ec7e18a847735219390808f9b6279c356252edddaee1f5fcd";
-+    sha256 = "567631fc922b1c2c528c376795f18dcc0604d18702e0b8b50e8e35f0474214a5";
-   };
- 
-   meta = with lib; {
++  discrete-scroll = callPackage ../os-specific/darwin/discrete-scroll {
++    inherit (darwin.apple_sdk.frameworks) Cocoa;
++  };
++
+ })
