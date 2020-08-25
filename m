@@ -1,38 +1,58 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] conspy: 1.14 -> 1.16
-Date: Tue, 25 Aug 2020 06:33:41 +0000
-Message-ID: <96243.patch.3f14af58eb1a@nixpkgs.nixlore.dev>
-In-Reply-To: <96243@nixpkgs.nixlore.dev>
-References: <96243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nano: 5.0 -> 5.2
+Date: Tue, 25 Aug 2020 06:36:27 +0000
+Message-ID: <96181.r474173892@nixpkgs.nixlore.dev>
+In-Reply-To: <96181@nixpkgs.nixlore.dev>
+References: <96181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96243/commits/3f14af58eb1a7b68600a0affdfdc64d0ef9330ce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96181#pullrequestreview-474173892
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/conspy/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/os-specific/linux/conspy/default.nix b/pkgs/os-specific/linux/conspy/default.nix
-index 32905b8ec39f..a52b87385706 100644
---- a/pkgs/os-specific/linux/conspy/default.nix
-+++ b/pkgs/os-specific/linux/conspy/default.nix
-@@ -3,11 +3,11 @@ let
-   s = # Generated upstream information
-   rec {
-     baseName="conspy";
--    version="1.14";
-+    version="1.16";
-     name="${baseName}-${version}";
--    hash="069k26xpzsvrn3197ix5yd294zvz03zi2xqj4fip6rlsw74habsf";
--    url="mirror://sourceforge/project/conspy/conspy-1.14-1/conspy-1.14.tar.gz";
--    sha256="069k26xpzsvrn3197ix5yd294zvz03zi2xqj4fip6rlsw74habsf";
-+    hash="02andak806vd04bgjlr0y0d2ddx7cazyf8nvca80vlh8x94gcppf";
-+    url="mirror://sourceforge/project/conspy/conspy-1.16-1/conspy-1.16.tar.gz";
-+    sha256="02andak806vd04bgjlr0y0d2ddx7cazyf8nvca80vlh8x94gcppf";
-   };
-   buildInputs = [
-     autoconf automake ncurses
+LGTM
+
+Result of `nixpkgs-review pr 96181` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+- rssh
+
+  2 packages blacklisted:
+- tests.nixos-functions.nixos-test
+
+- tests.nixos-functions.nixosTest-test
+
+  12 packages built:
+- cabal2nix
+
+- crip
+
+- cvs
+
+- cvs2svn
+
+- cvs_fast_export
+
+- cvsps
+
+- cvsq
+
+- dep2nix
+
+- nano
+
+- nix-prefetch-cvs
+
+- nix-prefetch-scripts
+
+- nix-update-source
+
+No regressions compared to the previous version bump.
+
+Nano runs as expected.
+
+Reviewed-by: danieldk <danieldk@users.noreply.github.com>
