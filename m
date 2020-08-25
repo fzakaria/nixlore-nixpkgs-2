@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] python: pymongo: 3.10.1 -> 3.11.0
-Date: Tue, 25 Aug 2020 13:04:39 +0000
-Message-ID: <96280.patch.eb0b218ceabb@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] python: PyMuPDF: 1.17.4 -> 1.17.5
+Date: Tue, 25 Aug 2020 13:04:40 +0000
+Message-ID: <96280.patch.3eba8374403b@nixpkgs.nixlore.dev>
 In-Reply-To: <96280@nixpkgs.nixlore.dev>
 References: <96280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96280/commits/eb0b218ceabba0b133dd7dc2030a22d8e6504bfb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96280/commits/3eba8374403b9042321eaad7d6047f1bcf55183a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pymongo/default.nix | 4 ++--
+ pkgs/development/python-modules/pymupdf/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pymongo/default.nix b/pkgs/development/python-modules/pymongo/default.nix
-index b7da796d3bb5..2838362f1dba 100644
---- a/pkgs/development/python-modules/pymongo/default.nix
-+++ b/pkgs/development/python-modules/pymongo/default.nix
-@@ -2,11 +2,11 @@
- 
+diff --git a/pkgs/development/python-modules/pymupdf/default.nix b/pkgs/development/python-modules/pymupdf/default.nix
+index a1fbe4b8dc7c..53eee6ed186f 100644
+--- a/pkgs/development/python-modules/pymupdf/default.nix
++++ b/pkgs/development/python-modules/pymupdf/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, buildPythonPackage, fetchPypi, mupdf, swig }:
  buildPythonPackage rec {
-   pname = "pymongo";
--  version = "3.10.1";
-+  version = "3.11.0";
+   pname = "PyMuPDF";
+-  version = "1.17.4";
++  version = "1.17.5";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "993257f6ca3cde55332af1f62af3e04ca89ce63c08b56a387cdd46136c72f2fa";
-+    sha256 = "076a7f2f7c251635cf6116ac8e45eefac77758ee5a77ab7bd2f63999e957613b";
+-    sha256 = "e04421ac7e9e892ea482d0bbf8b590ae7a4f82858faa6fd24943b037122971c0";
++    sha256 = "ddec02c4dd1c2e0ead4d61cd97b52e725d643602f1f7832b5016190f5c653add";
    };
  
-   # Tests call a running mongodb instance
+   patchPhase = ''
