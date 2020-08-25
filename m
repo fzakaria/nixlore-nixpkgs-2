@@ -1,31 +1,76 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vid-stab: 0.98b -> 1.1.0
-Date: Tue, 25 Aug 2020 00:22:08 +0000
-Message-ID: <96219@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vid-stab: 0.98b -> 1.1.0
+Date: Tue, 25 Aug 2020 00:22:09 +0000
+Message-ID: <96219.patch.b8b50f7ff6a9@nixpkgs.nixlore.dev>
+In-Reply-To: <96219@nixpkgs.nixlore.dev>
+References: <96219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96219/commits/b8b50f7ff6a95470ab19080f6d4e2a5722c16d48
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96219
-base-commit: 0fa82116835b07f958755c29ef30706eebdde66b
+ .../libraries/vid-stab/default.nix            | 27 ++++++++++---------
+ pkgs/top-level/all-packages.nix               |  4 ++-
+ 2 files changed, 18 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/libraries/vid-stab/default.nix b/pkgs/development/libraries/vid-stab/default.nix
+index e22396f8aa39..2921719e7554 100644
+--- a/pkgs/development/libraries/vid-stab/default.nix
++++ b/pkgs/development/libraries/vid-stab/default.nix
+@@ -1,22 +1,25 @@
+-{ stdenv, fetchurl, cmake }:
++{ stdenv, fetchFromGitHub, cmake, openmp }:
+ 
+ stdenv.mkDerivation rec {
+-  pname = "vid-stab";
+-  version = "0.98b";
+-  
+-  src = fetchurl {
+-    url = "https://github.com/georgmartius/vid.stab/archive/release-${version}.tar.gz";
+-    sha256 = "09fh6xbd1f5xp3il3dpvr87skmnp2mm2hfmg4s9rvj4y8zvhn3sk";
++  pname = "vid.stab";
++  version = "1.1.0";
++
++  src = fetchFromGitHub {
++    owner = "georgmartius";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0a3frpm2kdbx7vszhg64p3alisag73bcspl7fp3a2f1kgq7rbh38";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+-  
++
++  buildInputs = stdenv.lib.optionals stdenv.cc.isClang [ openmp ];
++
+   meta = with stdenv.lib; {
+     description = "Video stabilization library";
+-    homepage    = "http://public.hronopik.de/vid.stab/";
+-    license     = licenses.gpl2;
++    homepage = "http://public.hronopik.de/vid.stab/";
++    license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ codyopel ];
+-    platforms   = platforms.all;
++    platforms = platforms.all;
+   };
+ }
+-
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 694516f80a23..42c4cd62954f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15521,7 +15521,9 @@ in
+ 
+   vcg = callPackage ../development/libraries/vcg { };
+ 
+-  vid-stab = callPackage ../development/libraries/vid-stab { };
++  vid-stab = callPackage ../development/libraries/vid-stab {
++    inherit (llvmPackages) openmp;
++  };
+ 
+   vigra = callPackage ../development/libraries/vigra { };
+ 
