@@ -1,17 +1,15 @@
-From: "ImExtends" <ImExtends@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Electron player: init at 2.0.8
-Date: Tue, 25 Aug 2020 22:11:33 +0000
-Message-ID: <96253.c680295003@nixpkgs.nixlore.dev>
-In-Reply-To: <96253@nixpkgs.nixlore.dev>
-References: <96253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next
+Date: Tue, 25 Aug 2020 22:13:54 +0000
+Message-ID: <96280.c680295917@nixpkgs.nixlore.dev>
+In-Reply-To: <96280@nixpkgs.nixlore.dev>
+References: <96280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96253#issuecomment-680295003
-X-GitHub-Login: ImExtends
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96280#issuecomment-680295917
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> hey, can you maybe do it the other way around, since the package addition depends on the maintainer addition
-
-Ah, didn't thought of that haha, done!
+just FYI, this will likely be the last staging-next before the branch-off on Sept 4th.
