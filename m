@@ -1,73 +1,26 @@
-From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt5.qtwebkit: fix build with bison-3.7
-Date: Tue, 25 Aug 2020 20:44:02 +0000
-Message-ID: <96309.patch.f82565f87dfe@nixpkgs.nixlore.dev>
-In-Reply-To: <96309@nixpkgs.nixlore.dev>
-References: <96309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python37Packages.tensorflow: 1.15.2 Fix
+Date: Tue, 25 Aug 2020 21:00:34 +0000
+Message-ID: <96273.c680267473@nixpkgs.nixlore.dev>
+In-Reply-To: <96273@nixpkgs.nixlore.dev>
+References: <96273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96309/commits/f82565f87dfe4086a3b2d53dc5a832141be48b5e
-X-GitHub-Login: B4dM4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96273#issuecomment-680267473
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qt-5/5.12/default.nix | 16 +++++++++++-----
- pkgs/development/libraries/qt-5/5.14/default.nix | 16 +++++++++++-----
- 2 files changed, 22 insertions(+), 10 deletions(-)
+> If you or anyone else needs older versions around, then you need to maintain them yourselves elsewhere.
 
-diff --git a/pkgs/development/libraries/qt-5/5.12/default.nix b/pkgs/development/libraries/qt-5/5.12/default.nix
-index e89c0a8b4035..fcceb6d6cf2b 100644
---- a/pkgs/development/libraries/qt-5/5.12/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.12/default.nix
-@@ -101,11 +101,17 @@ let
-       ./qtwebengine-darwin-no-platform-check.patch
-       ./qtwebengine-darwin-fix-failed-static-assertion.patch
-     ];
--    qtwebkit = [ ./qtwebkit.patch ]
--      ++ optionals stdenv.isDarwin [
--        ./qtwebkit-darwin-no-readline.patch
--        ./qtwebkit-darwin-no-qos-classes.patch
--      ];
-+    qtwebkit = [
-+      (fetchpatch {
-+        name = "qtwebkit-bison-3.7-build.patch";
-+        url = "https://github.com/qtwebkit/qtwebkit/commit/d92b11fea65364fefa700249bd3340e0cd4c5b31.patch";
-+        sha256 = "0h8ymfnwgkjkwaankr3iifiscsvngqpwb91yygndx344qdiw9y0n";
-+      })
-+      ./qtwebkit.patch
-+    ] ++ optionals stdenv.isDarwin [
-+      ./qtwebkit-darwin-no-readline.patch
-+      ./qtwebkit-darwin-no-qos-classes.patch
-+    ];
-     qttools = [ ./qttools.patch ];
-   };
- 
-diff --git a/pkgs/development/libraries/qt-5/5.14/default.nix b/pkgs/development/libraries/qt-5/5.14/default.nix
-index 1a90c610a5b5..469157a5f727 100644
---- a/pkgs/development/libraries/qt-5/5.14/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.14/default.nix
-@@ -72,11 +72,17 @@ let
-     qtserialport = [ ./qtserialport.patch ];
-     qtwebengine = [ ]
-       ++ optional stdenv.isDarwin ./qtwebengine-darwin-no-platform-check.patch;
--    qtwebkit = [ ./qtwebkit.patch ]
--      ++ optionals stdenv.isDarwin [
--        ./qtwebkit-darwin-no-readline.patch
--        ./qtwebkit-darwin-no-qos-classes.patch
--      ];
-+    qtwebkit = [
-+      (fetchpatch {
-+        name = "qtwebkit-bison-3.7-build.patch";
-+        url = "https://github.com/qtwebkit/qtwebkit/commit/d92b11fea65364fefa700249bd3340e0cd4c5b31.patch";
-+        sha256 = "0h8ymfnwgkjkwaankr3iifiscsvngqpwb91yygndx344qdiw9y0n";
-+      })
-+      ./qtwebkit.patch
-+    ] ++ optionals stdenv.isDarwin [
-+      ./qtwebkit-darwin-no-readline.patch
-+      ./qtwebkit-darwin-no-qos-classes.patch
-+    ];
-     qttools = [ ./qttools.patch ];
-   };
- 
+That will likely need to be the path we go. 
+
+One option off the top of my head would be to have a top_level attr, then apply an overlay so that there's valid python package sets for those packages:
+
+```
+  tensorflow_1.python37Packages.tensorflow
+  tensorflow_2.python37Packages.tensorflow
+```
+
+however, this will likely lead to confusion as picking packages between `tensorflow_1.python37Packages` and `pkgs.python37Packages` will likely lead to runtime errors. Also, the python package set in it's current form doesn't allow for many overlays to be composed, so users wouldn't be able to apply their own overlays
