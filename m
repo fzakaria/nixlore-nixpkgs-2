@@ -1,36 +1,46 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] abcmidi: 2020.07.28 -> 2020.08.09
-Date: Tue, 25 Aug 2020 11:18:28 +0000
-Message-ID: <96272.patch.e4caac74df33@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] marwaita: 7.4.2 -> 7.4.3
+Date: Tue, 25 Aug 2020 11:18:29 +0000
+Message-ID: <96272.patch.b1fde819894b@nixpkgs.nixlore.dev>
 In-Reply-To: <96272@nixpkgs.nixlore.dev>
 References: <96272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96272/commits/e4caac74df33be6a34877fbad5cd510cd9d64cb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96272/commits/b1fde819894bd202e9ac6d9bce770ff3b0926f5b
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/audio/abcmidi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/data/themes/marwaita/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/audio/abcmidi/default.nix b/pkgs/tools/audio/abcmidi/default.nix
-index f075f503ae5a..4ab394516a84 100644
---- a/pkgs/tools/audio/abcmidi/default.nix
-+++ b/pkgs/tools/audio/abcmidi/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/data/themes/marwaita/default.nix b/pkgs/data/themes/marwaita/default.nix
+index 6426f2a222f1..7a4735675891 100644
+--- a/pkgs/data/themes/marwaita/default.nix
++++ b/pkgs/data/themes/marwaita/default.nix
+@@ -8,13 +8,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "abcMIDI";
--  version = "2020.07.28";
-+  version = "2020.08.09";
+   pname = "marwaita";
+-  version = "7.4.2";
++  version = "7.4.3";
  
-   src = fetchzip {
-     url = "https://ifdo.ca/~seymour/runabc/${pname}-${version}.zip";
--    sha256 = "05nsakvnx1jz2k9bvabpw5v3js28ng9z7n6ch58brd3qxc2p76zv";
-+    sha256 = "1j7jkv2fdrhyyjavffb5nrs8p9mfp8zqqravcad1ayv1z2wxr8vl";
+   src = fetchFromGitHub {
+     owner = "darkomarko42";
+     repo = pname;
+     rev = version;
+-    sha256 = "0kq7d8nqp8m0kbh2k9s0yybfdkyfkhbkjsv22lplnzh1p84pnlx7";
++    sha256 = "1g8xyv0najy4lpwa9xplx3ylxvn86dyi58j7qanc6r9yddy85ln9";
    };
  
-   # There is also a file called "makefile" which seems to be preferred by the standard build phase
+   buildInputs = [
+@@ -33,7 +33,6 @@ stdenv.mkDerivation rec {
+     runHook preInstall
+     mkdir -p $out/share/themes
+     cp -a Marwaita* $out/share/themes
+-    rm $out/share/themes/*/COPYING
+     runHook postInstall
+   '';
+ 
