@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] python: parse: 1.15.0 -> 1.16.0
-Date: Tue, 25 Aug 2020 13:04:09 +0000
-Message-ID: <96280.patch.8c43f1cecf96@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] python: parso: 0.7.1 -> 0.8.0
+Date: Tue, 25 Aug 2020 13:04:10 +0000
+Message-ID: <96280.patch.85e0a467a2df@nixpkgs.nixlore.dev>
 In-Reply-To: <96280@nixpkgs.nixlore.dev>
 References: <96280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96280/commits/8c43f1cecf96adbdee05ac6131434cca92093b24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96280/commits/85e0a467a2df3bfe69d40eb5f810109db519aa10
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/parse/default.nix | 4 ++--
+ pkgs/development/python-modules/parso/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/parse/default.nix b/pkgs/development/python-modules/parse/default.nix
-index bb09646b6b46..4fb029bad509 100644
---- a/pkgs/development/python-modules/parse/default.nix
-+++ b/pkgs/development/python-modules/parse/default.nix
-@@ -3,11 +3,11 @@
- }:
+diff --git a/pkgs/development/python-modules/parso/default.nix b/pkgs/development/python-modules/parso/default.nix
+index 4406524bdaa1..4ab09f5938ef 100644
+--- a/pkgs/development/python-modules/parso/default.nix
++++ b/pkgs/development/python-modules/parso/default.nix
+@@ -6,11 +6,11 @@
+ 
  buildPythonPackage rec {
-   pname = "parse";
--  version = "1.15.0";
-+  version = "1.16.0";
+   pname = "parso";
+-  version = "0.7.1";
++  version = "0.8.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1h4m5df5grjpaf087g8ciishz5ajl28s3140s8bngppvy71f5m56";
-+    sha256 = "cd89e57aed38dcf3e0ff8253f53121a3b23e6181758993323658bffc048a5c19";
+-    sha256 = "caba44724b994a8a5e086460bb212abc5a8bc46951bf4a9a1210745953622eb9";
++    sha256 = "2b6db14759c528d857eeb9eac559c2166b2554548af39f5198bdfb976f72aa64";
    };
  
-   checkPhase = ''
+   checkInputs = [ pytest ];
