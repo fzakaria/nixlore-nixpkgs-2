@@ -1,27 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] farge: init at 1.0.8
-Date: Mon, 24 Aug 2020 21:04:29 +0000
-Message-ID: <93793.rc475893276@nixpkgs.nixlore.dev>
-In-Reply-To: <93793.rc460728201@nixpkgs.nixlore.dev>
-References: <93793@nixpkgs.nixlore.dev> <93793.rc460728201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] Add matrix corporal
+Date: Tue, 25 Aug 2020 00:44:39 +0000
+Message-ID: <93777.c679437227@nixpkgs.nixlore.dev>
+In-Reply-To: <93777@nixpkgs.nixlore.dev>
+References: <93777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93793#discussion_r475893276
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93777#issuecomment-679437227
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/farge/default.nix b/pkgs/applications/graphics/farge/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "sdushantha";
-> +    repo = "farge";
-> +    rev = "f8fa80f7bebc174ab38efb02292b4d0dec03a7dc";
-> +    sha256 = "08z7dgc3wygl6s922s4gsi2fkrfmghzy82ivnivxr293b9mll7ar";
-> +  };
-> +
-> +  propagatedBuildInputs = with pkgs;
+@dali99 I pinged @Infinisil so not your fault. Feel free to open draft PRs whenever you want, it won't bother anyone.
 
-@laikq You're very much on point with your explanation, nice!
+You specified `StateDirectory` so the directory should be created once the service starts. As far as secrets management with `DynamicUser` goes there is a [new feature](https://github.com/systemd/systemd/pull/16568) being added to `systemd` to fix the existing shortcomings.
