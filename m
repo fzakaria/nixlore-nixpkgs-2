@@ -1,15 +1,17 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rssh: remove
-Date: Tue, 25 Aug 2020 11:46:39 +0000
-Message-ID: <96244.merged.1598355999@nixpkgs.nixlore.dev>
-In-Reply-To: <96244@nixpkgs.nixlore.dev>
-References: <96244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mathematica: 12.1.0 -> 12.1.1
+Date: Tue, 25 Aug 2020 11:47:55 +0000
+Message-ID: <96126.c679975979@nixpkgs.nixlore.dev>
+In-Reply-To: <96126@nixpkgs.nixlore.dev>
+References: <96126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96244
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96126#issuecomment-679975979
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff7b4841110be46991576c78bba591dcc3cc92d2.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/266
