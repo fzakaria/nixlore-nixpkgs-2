@@ -1,17 +1,18 @@
-From: "j0hax" <j0hax@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Octoprint: 1.4.0 -> 1.4.2
-Date: Tue, 25 Aug 2020 21:54:59 +0000
-Message-ID: <96294.c680288798@nixpkgs.nixlore.dev>
-In-Reply-To: <96294@nixpkgs.nixlore.dev>
-References: <96294@nixpkgs.nixlore.dev>
+Subject: Re: discord: Frequent segmentation faults in libappindicator
+Date: Tue, 25 Aug 2020 21:56:45 +0000
+Message-ID: <96063.c680289482@nixpkgs.nixlore.dev>
+In-Reply-To: <96063@nixpkgs.nixlore.dev>
+References: <96063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96294#issuecomment-680288798
-X-GitHub-Login: j0hax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96063#issuecomment-680289482
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, I think everything should be looking good now.
-
-Plugins are still working as expected.
+please try discord off of master to ensure this works:
+```
+NIX_PATH=nixpkgs=https://github.com/NixOS/nixpkgs/archive/master.tar.gz nix-shell -p discord --run Discord
+```
