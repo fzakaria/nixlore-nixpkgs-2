@@ -1,38 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] python: pyhomematic: 0.1.67 -> 0.1.68
-Date: Tue, 25 Aug 2020 13:04:35 +0000
-Message-ID: <96280.patch.89860851793b@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] python: pylibftdi: 0.18.1 -> 0.19.0
+Date: Tue, 25 Aug 2020 13:04:36 +0000
+Message-ID: <96280.patch.fe87c8047bb0@nixpkgs.nixlore.dev>
 In-Reply-To: <96280@nixpkgs.nixlore.dev>
 References: <96280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96280/commits/89860851793b709493107b64ac55e34ecf727918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96280/commits/fe87c8047bb057667a33893d9c424faad82c9cbc
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyhomematic/default.nix | 4 ++--
+ pkgs/development/python-modules/pylibftdi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyhomematic/default.nix b/pkgs/development/python-modules/pyhomematic/default.nix
-index 14bf1cfe7be0..3f12888d5319 100644
---- a/pkgs/development/python-modules/pyhomematic/default.nix
-+++ b/pkgs/development/python-modules/pyhomematic/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/python-modules/pylibftdi/default.nix b/pkgs/development/python-modules/pylibftdi/default.nix
+index 54058ae1982d..c001594d625a 100644
+--- a/pkgs/development/python-modules/pylibftdi/default.nix
++++ b/pkgs/development/python-modules/pylibftdi/default.nix
+@@ -7,11 +7,11 @@
  
  buildPythonPackage rec {
-   pname = "pyhomematic";
--  version = "0.1.67";
-+  version = "0.1.68";
- 
-   disabled = !isPy3k;
+   pname = "pylibftdi";
+-  version = "0.18.1";
++  version = "0.19.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "2d18e0059367e9e32d6472023322113fce431bcc72187b4a6eb7402fe5d2794b";
-+    sha256 = "7f8ec68238a441cfe593fa9028509fd0c3dc67400b4dd520c8c02088f177302e";
+-    sha256 = "17c5h4xz1grynbpffngjflk3dlw2g2zbhkwb7h5v4n9rjdv41l5x";
++    sha256 = "bb0ec74df292ef884aa37bf1e98fb9df4d338718e1559eebda363317a792123e";
    };
  
-   # PyPI tarball does not include tests/ directory
+   propagatedBuildInputs = [
