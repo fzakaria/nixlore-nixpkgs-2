@@ -1,19 +1,17 @@
-From: "JJJollyjim" <JJJollyjim@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: use buildFHSUserEnv to avoid crashing
-Date: Tue, 25 Aug 2020 21:29:20 +0000
-Message-ID: <96246.c680279391@nixpkgs.nixlore.dev>
-In-Reply-To: <96246@nixpkgs.nixlore.dev>
-References: <96246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: wpa_supplicant: warn on unused config
+Date: Tue, 25 Aug 2020 21:31:42 +0000
+Message-ID: <96263.c680280273@nixpkgs.nixlore.dev>
+In-Reply-To: <96263@nixpkgs.nixlore.dev>
+References: <96263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96246#issuecomment-680279391
-X-GitHub-Login: JJJollyjim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96263#issuecomment-680280273
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer sorry, I'm still not sure I understand. My conception of what's happening:
-* Discord is segfaulting in libappindicator, thus crashing
-* As part of crashing, it tries to phone home with wget, and fails
+> I assume the echo in `script` ends up in one of systemd's logs? (I'm not very well acquainted with systemd)
 
-It's going to crash either way right?
+Yep, and the `<3>` marks it as error priority.
