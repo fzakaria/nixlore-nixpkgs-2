@@ -1,74 +1,79 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/18] pythonPackages.ufoprocessor: init at 1.9.0
-Date: Tue, 25 Aug 2020 22:17:41 +0000
-Message-ID: <96315.patch.7ed16839301f@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/18] pythonPackages.psautohint: init at 2.1.0
+Date: Tue, 25 Aug 2020 22:17:42 +0000
+Message-ID: <96315.patch.b0b3ec492bfa@nixpkgs.nixlore.dev>
 In-Reply-To: <96315@nixpkgs.nixlore.dev>
 References: <96315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96315/commits/7ed16839301f03efc4e50f2d79db31ed1768fb25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96315/commits/b0b3ec492bfa78c872c7812f54297adb358620a4
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ufoprocessor/default.nix   | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/ufoprocessor/default.nix
+ .../python-modules/psautohint/default.nix     | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/psautohint/default.nix
 
-diff --git a/pkgs/development/python-modules/ufoprocessor/default.nix b/pkgs/development/python-modules/ufoprocessor/default.nix
+diff --git a/pkgs/development/python-modules/psautohint/default.nix b/pkgs/development/python-modules/psautohint/default.nix
 new file mode 100644
-index 000000000000..db5b1400fe45
+index 000000000000..0f89069c7d8f
 --- /dev/null
-+++ b/pkgs/development/python-modules/ufoprocessor/default.nix
-@@ -0,0 +1,35 @@
-+{ lib, buildPythonPackage, fetchPypi
-+, defcon, fonttools, lxml, fs
-+, mutatormath, fontmath, fontparts
++++ b/pkgs/development/python-modules/psautohint/default.nix
+@@ -0,0 +1,40 @@
++{ lib, buildPythonPackage, fetchFromGitHub, pythonOlder
++, fonttools, lxml, fs
 +, setuptools_scm
++, pytest, pytestcov, pytest_xdist, pytest-randomly
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "ufoProcessor";
-+  version = "1.9.0";
++  pname = "psautohint";
++  version = "2.1.0";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0ns11aamgavgsfj8qf5kq7dvzmgl0mhr1cbych2f075ipfdvva5s";
-+    extension = "zip";
++  disabled = pythonOlder "3.6";
++
++  src = fetchFromGitHub {
++    owner  = "adobe-type-tools";
++    repo   = pname;
++    sha256 = "1k1rx1adqxdxj5v3788lwnvygylp73sps1p0q44hws2vmsag2s8r";
++    rev    = "v${version}";
++    fetchSubmodules = true; # data dir for tests
 +  };
++
++  postPatch = ''
++    echo '#define PSAUTOHINT_VERSION "${version}"' > libpsautohint/src/version.h
++    sed -i '/use_scm_version/,+3d' setup.py
++    sed -i '/setup(/a \     version="${version}",' setup.py
++  '';
 +
 +  nativeBuildInputs = [ setuptools_scm ];
 +
-+  propagatedBuildInputs = [
-+    defcon
-+    lxml
-+    fonttools
-+    fs
-+    fontmath
-+    fontparts
-+    mutatormath
-+  ];
++  propagatedBuildInputs = [ fonttools lxml fs ];
++
++  checkInputs = [ pytest pytestcov pytest_xdist pytest-randomly ];
++  checkPhase = "pytest tests";
 +
 +  meta = with lib; {
-+    description = "Read, write and generate UFOs with designspace data";
-+    homepage = "https://github.com/LettError/ufoProcessor";
-+    license = licenses.mit;
++    description = "Script to normalize the XML and other data inside of a UFO";
++    homepage = "https://github.com/adobe-type-tools/psautohint";
++    license = licenses.bsd3;
 +    maintainers = [ maintainers.sternenseemann ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 58530a5ad5d7..57c3786af883 100644
+index 57c3786af883..535bd563ace1 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1721,6 +1721,8 @@ in {
+@@ -5494,6 +5494,8 @@ in {
+     protobuf = pkgs.protobuf;
+   };
  
-   ufonormalizer = callPackage ../development/python-modules/ufonormalizer { };
- 
-+  ufoprocessor = callPackage ../development/python-modules/ufoprocessor { };
++  psautohint = callPackage ../development/python-modules/psautohint { };
 +
-   unifi = callPackage ../development/python-modules/unifi { };
+   psd-tools = callPackage ../development/python-modules/psd-tools { };
  
-   uvcclient = callPackage ../development/python-modules/uvcclient { };
+   psutil = callPackage ../development/python-modules/psutil { };
