@@ -1,40 +1,36 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] libfabric: 1.10.1 -> 1.11.0
-Date: Tue, 25 Aug 2020 11:19:04 +0000
-Message-ID: <96272.patch.a2c1a8c20916@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] pipenv: 2020.6.2 -> 2020.8.13
+Date: Tue, 25 Aug 2020 11:19:05 +0000
+Message-ID: <96272.patch.e5a289bfc521@nixpkgs.nixlore.dev>
 In-Reply-To: <96272@nixpkgs.nixlore.dev>
 References: <96272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96272/commits/a2c1a8c20916fbca86742b6cb15b9ecb6dff54d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96272/commits/e5a289bfc521b67d328e5d57148b64165ca06d78
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/libfabric/default.nix | 4 ++--
+ pkgs/development/tools/pipenv/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/libfabric/default.nix b/pkgs/os-specific/linux/libfabric/default.nix
-index 40f92f38d164..52de79e1f2df 100644
---- a/pkgs/os-specific/linux/libfabric/default.nix
-+++ b/pkgs/os-specific/linux/libfabric/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/development/tools/pipenv/default.nix b/pkgs/development/tools/pipenv/default.nix
+index 1474ba56a140..3a6ea879e58b 100644
+--- a/pkgs/development/tools/pipenv/default.nix
++++ b/pkgs/development/tools/pipenv/default.nix
+@@ -18,11 +18,11 @@ let
  
- stdenv.mkDerivation rec {
-   pname = "libfabric";
--  version = "1.10.1";
-+  version = "1.11.0";
+ in buildPythonApplication rec {
+   pname = "pipenv";
+-  version = "2020.6.2";
++  version = "2020.8.13";
  
-   enableParallelBuilding = true;
- 
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
-     owner = "ofiwg";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0nf5x4v9rhyd67r6f6q3dw4sraaja8jfdkhhg9g8x41czmx4d456";
-+    sha256 = "1wgn6gsiy64rb76i46dsqlvp687lwqzxwg5lgj1y5y7lyqbq96wp";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "12s7c3f3k5v1szdhklsxwisf9v3dk4mb9fh7762afpgs8mrrmm3x";
++    sha256 = "eff0e10eadb330f612edfa5051d3d8e775e9e0e918c3c50361da703bd0daa035";
    };
  
-   nativeBuildInputs = [ pkgconfig autoreconfHook ] ;
+   LC_ALL = "en_US.UTF-8";
