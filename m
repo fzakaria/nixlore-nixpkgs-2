@@ -1,31 +1,34 @@
-From: =?utf-8?q?Lio=E6=9D=8E=E6=AC=A7?= <lionello@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alloy: enable build on Darwin
-Date: Tue, 25 Aug 2020 00:12:43 +0000
-Message-ID: <96216.patch.d7c8a477d05c@nixpkgs.nixlore.dev>
-In-Reply-To: <96216@nixpkgs.nixlore.dev>
-References: <96216@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] i3lock-fancy-rapid: init at 2019-10-09
+Date: Tue, 25 Aug 2020 00:19:55 +0000
+Message-ID: <96217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96216/commits/d7c8a477d05c06de39ff9d8e3e6599733c990663
-X-GitHub-Login: lionello
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96217
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/alloy/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/alloy/default.nix b/pkgs/development/tools/alloy/default.nix
-index ed91df066c3a..44a6d7329baa 100644
---- a/pkgs/development/tools/alloy/default.nix
-+++ b/pkgs/development/tools/alloy/default.nix
-@@ -44,7 +44,7 @@ let generic = { major, version, src }:
-       homepage = "http://alloytools.org/";
-       downloadPage = "http://alloytools.org/download.html";
-       license = licenses.mit;
--      platforms = platforms.linux;
-+      platforms = platforms.unix;
-       maintainers = with maintainers; [ notbandali ];
-     };
-   };
+The other `i3lock-*` packages are *way* **way** too slow at pixelating my
+screen; this one only takes 150ms.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96217
+base-commit: 0c7803f1441580f70998709b1e9749143fcc0ab1
