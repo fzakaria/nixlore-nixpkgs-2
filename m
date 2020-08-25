@@ -1,19 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos boot extra-utils: ensure we use working lvm2
-Date: Tue, 25 Aug 2020 18:15:51 +0000
-Message-ID: <96290.r474736451@nixpkgs.nixlore.dev>
-In-Reply-To: <96290@nixpkgs.nixlore.dev>
-References: <96290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] viw: init at 20171029
+Date: Tue, 25 Aug 2020 18:20:26 +0000
+Message-ID: <96285.c680192549@nixpkgs.nixlore.dev>
+In-Reply-To: <96285@nixpkgs.nixlore.dev>
+References: <96285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96290#pullrequestreview-474736451
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96285#issuecomment-680192549
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+It is not updated because it is very stable and simple I think. 
 
-I am able to run nixos tests again
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+About the NUR: well, I need to study it! This being the case, maybe I will just reformat the expression locally and drop this PR.
