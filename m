@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] python: pdftotext: 2.1.4 -> 2.1.5
-Date: Tue, 25 Aug 2020 13:04:12 +0000
-Message-ID: <96280.patch.1e5f0609f62f@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] python: pecan: 1.3.3 -> 1.4.0
+Date: Tue, 25 Aug 2020 13:04:13 +0000
+Message-ID: <96280.patch.ab855922d2e7@nixpkgs.nixlore.dev>
 In-Reply-To: <96280@nixpkgs.nixlore.dev>
 References: <96280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96280/commits/1e5f0609f62fbdcd82f8ff484575a34de803c89a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96280/commits/ab855922d2e72a528c05da5c6b8e94b2970cf1c1
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pdftotext/default.nix | 4 ++--
+ pkgs/development/python-modules/pecan/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pdftotext/default.nix b/pkgs/development/python-modules/pdftotext/default.nix
-index 24be7ce7f864..a52160363df9 100644
---- a/pkgs/development/python-modules/pdftotext/default.nix
-+++ b/pkgs/development/python-modules/pdftotext/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/pecan/default.nix b/pkgs/development/python-modules/pecan/default.nix
+index 9f3c009f8c12..88dff59dfe07 100644
+--- a/pkgs/development/python-modules/pecan/default.nix
++++ b/pkgs/development/python-modules/pecan/default.nix
+@@ -17,11 +17,11 @@
  
  buildPythonPackage rec {
-   pname = "pdftotext";
--  version = "2.1.4";
-+  version = "2.1.5";
+   pname = "pecan";
+-  version = "1.3.3";
++  version = "1.4.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "00xf3jmpb4m3q758wvk4khpcmiys4gmd88vvrz6i7yw1jl268y6k";
-+    sha256 = "98aeb8b07a4127e1a30223bd933ef080bbd29aa88f801717ca6c5618380b8aa6";
+-    sha256 = "b5461add4e3f35a7ee377b3d7f72ff13e93f40f3823b3208ab978b29bde936ff";
++    sha256 = "4b2acd6802a04b59e306d0a6ccf37701d24376f4dc044bbbafba3afdf9d3389a";
    };
  
-   buildInputs = [ poppler ];
+   propagatedBuildInputs = [ singledispatch logutils ];
