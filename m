@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] python: parso: 0.7.1 -> 0.8.0
-Date: Tue, 25 Aug 2020 13:04:10 +0000
-Message-ID: <96280.patch.85e0a467a2df@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] python: patator: 0.7 -> 0.9
+Date: Tue, 25 Aug 2020 13:04:11 +0000
+Message-ID: <96280.patch.5c1c22ad8cfd@nixpkgs.nixlore.dev>
 In-Reply-To: <96280@nixpkgs.nixlore.dev>
 References: <96280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96280/commits/85e0a467a2df3bfe69d40eb5f810109db519aa10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96280/commits/5c1c22ad8cfde07d6d6c45cd2ea5f3508842116f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/parso/default.nix | 4 ++--
+ pkgs/development/python-modules/patator/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/parso/default.nix b/pkgs/development/python-modules/parso/default.nix
-index 4406524bdaa1..4ab09f5938ef 100644
---- a/pkgs/development/python-modules/parso/default.nix
-+++ b/pkgs/development/python-modules/parso/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/development/python-modules/patator/default.nix b/pkgs/development/python-modules/patator/default.nix
+index 46601c167553..81d9e50b28ff 100644
+--- a/pkgs/development/python-modules/patator/default.nix
++++ b/pkgs/development/python-modules/patator/default.nix
+@@ -5,12 +5,12 @@
  
  buildPythonPackage rec {
-   pname = "parso";
--  version = "0.7.1";
-+  version = "0.8.0";
+   pname = "patator";
+-  version = "0.7";
++  version = "0.9";
+   disabled = !(isPy3k);
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "caba44724b994a8a5e086460bb212abc5a8bc46951bf4a9a1210745953622eb9";
-+    sha256 = "2b6db14759c528d857eeb9eac559c2166b2554548af39f5198bdfb976f72aa64";
+-    sha256 = "335e432e6cc591437e316ba8c1da935484ca39fc79e595ccf60ccd9166e965f1";
++    sha256 = "68cb24bdc3042ee0d47a288b19a8b99a6c54bdbd4ddf0c5817d9b9ac0a0d8a15";
    };
  
-   checkInputs = [ pytest ];
+   propagatedBuildInputs = [
