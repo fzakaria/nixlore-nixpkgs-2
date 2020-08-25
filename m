@@ -1,36 +1,26 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] python: librosa: 0.7.2 -> 0.8.0
-Date: Tue, 25 Aug 2020 13:03:41 +0000
-Message-ID: <96280.patch.29ed1d146a67@nixpkgs.nixlore.dev>
-In-Reply-To: <96280@nixpkgs.nixlore.dev>
-References: <96280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python37Packages.tensorflow: 1.15.2 Fix
+Date: Tue, 25 Aug 2020 13:03:42 +0000
+Message-ID: <96273.rc476431427@nixpkgs.nixlore.dev>
+In-Reply-To: <96273.patch.b35b8a32c0ff@nixpkgs.nixlore.dev>
+References: <96273@nixpkgs.nixlore.dev> <96273.patch.b35b8a32c0ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96280/commits/29ed1d146a6726f59fc432e8970a54093646ed23
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96273#discussion_r476431427
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/librosa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -5095,6 +5095,8 @@ in {
+>      else
+>        callPackage ../development/python-modules/numpy { };
+>  
+> +  numpy_1_18_5 = callPackage ../development/python-modules/numpy/1.18.5.nix { }
 
-diff --git a/pkgs/development/python-modules/librosa/default.nix b/pkgs/development/python-modules/librosa/default.nix
-index ade83d6721ae..3f841dabcdac 100644
---- a/pkgs/development/python-modules/librosa/default.nix
-+++ b/pkgs/development/python-modules/librosa/default.nix
-@@ -13,11 +13,11 @@
- 
- buildPythonPackage rec {
-   pname = "librosa";
--  version = "0.7.2";
-+  version = "0.8.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "656bbda80e98e6330db1ead79cd084b13a762284834d7603fcf7cf7c0dc65f3c";
-+    sha256 = "af0b9f2ed4bbf6aecbc448a4cd27c16453c397cb6bef0f0cfba0e63afea2b839";
-   };
- 
-   propagatedBuildInputs = [ joblib matplotlib six scikitlearn decorator audioread resampy soundfile ];
+Missing semicolon breaks the build.
+
+```suggestion
+  numpy_1_18_5 = callPackage ../development/python-modules/numpy/1.18.5.nix { };
+```
