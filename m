@@ -1,17 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Add matrix corporal
-Date: Tue, 25 Aug 2020 00:44:39 +0000
-Message-ID: <93777.c679437227@nixpkgs.nixlore.dev>
-In-Reply-To: <93777@nixpkgs.nixlore.dev>
-References: <93777@nixpkgs.nixlore.dev>
+Subject: Re: Shouldn't environment.homeBinInPath put ~/bin at the end of $PATH instead?
+Date: Tue, 25 Aug 2020 01:52:59 +0000
+Message-ID: <93723.c679455418@nixpkgs.nixlore.dev>
+In-Reply-To: <93723@nixpkgs.nixlore.dev>
+References: <93723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93777#issuecomment-679437227
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93723#issuecomment-679455418
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dali99 I pinged @Infinisil so not your fault. Feel free to open draft PRs whenever you want, it won't bother anyone.
-
-You specified `StateDirectory` so the directory should be created once the service starts. As far as secrets management with `DynamicUser` goes there is a [new feature](https://github.com/systemd/systemd/pull/16568) being added to `systemd` to fix the existing shortcomings.
+And also, if some program can write to `~/.bin`, it can also just read `~/.ssh` directly, no need to mess with overriding binaries. As soon as you run malicious code with full user permissions, it's game over, unless you protect against that with apparmor or so.
