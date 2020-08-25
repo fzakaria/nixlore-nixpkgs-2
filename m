@@ -1,70 +1,60 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/18] pythonPackages.pytest-randomly: init at 3.4.1
-Date: Tue, 25 Aug 2020 22:17:30 +0000
-Message-ID: <96315.patch.6273d3888820@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/18] pythonPackages.zopfli: init at 0.1.6
+Date: Tue, 25 Aug 2020 22:17:31 +0000
+Message-ID: <96315.patch.82ea302a3180@nixpkgs.nixlore.dev>
 In-Reply-To: <96315@nixpkgs.nixlore.dev>
 References: <96315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96315/commits/6273d388882038f27ebfe6713b7dc0a19efb5e16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96315/commits/82ea302a3180bacfcd495f5cfcf35cc0d14c7e15
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pytest-randomly/default.nix               | 31 +++++++++++++++++++
+ .../python-modules/zopfli/default.nix         | 21 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-randomly/default.nix
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/python-modules/zopfli/default.nix
 
-diff --git a/pkgs/development/python-modules/pytest-randomly/default.nix b/pkgs/development/python-modules/pytest-randomly/default.nix
+diff --git a/pkgs/development/python-modules/zopfli/default.nix b/pkgs/development/python-modules/zopfli/default.nix
 new file mode 100644
-index 000000000000..c4523ac728c6
+index 000000000000..58b7d43f3d22
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-randomly/default.nix
-@@ -0,0 +1,31 @@
-+{ lib, buildPythonPackage, fetchPypi, isPy27
-+, factory_boy, faker, numpy
-+, pytest, pytest_xdist
-+}:
++++ b/pkgs/development/python-modules/zopfli/default.nix
+@@ -0,0 +1,21 @@
++{ lib, buildPythonPackage, fetchPypi, pytest }:
 +
 +buildPythonPackage rec {
-+  pname = "pytest-randomly";
-+  version = "3.4.1";
-+
-+  disabled = isPy27;
++  pname = "zopfli";
++  version = "0.1.6";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0s9cx692cdchfrjqx7fgf9wnm3fdac211a4hjq1cx9qqnbpdpl2z";
++    sha256 = "0smaxh7iihjr9mwxw1ifc9vnlh3ra8l060dd1gbvp1963k0r68pd";
++    extension = "zip";
 +  };
 +
-+  propagatedBuildInputs = [ numpy factory_boy faker ];
-+
-+  checkInputs = [ pytest pytest_xdist ];
-+
-+  # test warnings are fixed on an unreleased version:
-+  # https://github.com/pytest-dev/pytest-randomly/pull/281
-+  checkPhase = "pytest -p no:randomly";
++  checkInputs = [ pytest ];
 +
 +  meta = with lib; {
-+    description = "Pytest plugin to randomly order tests and control random.seed";
-+    homepage = "https://github.com/pytest-dev/pytest-randomly";
-+    license = licenses.bsd3;
++    description = "cPython bindings for zopfli";
++    homepage = "https://github.com/obp/py-zopfli";
++    license = licenses.asl20;
 +    maintainers = [ maintainers.sternenseemann ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1e07285cd21c..68939e314331 100644
+index 68939e314331..0d900cfc3f5a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2746,6 +2746,8 @@ in {
+@@ -6928,6 +6928,8 @@ in {
  
-   pytest-raisesregexp = callPackage ../development/python-modules/pytest-raisesregexp { };
+   zope_interface = callPackage ../development/python-modules/zope_interface { };
  
-+  pytest-randomly = callPackage ../development/python-modules/pytest-randomly { };
++  zopfli = callPackage ../development/python-modules/zopfli { };
 +
-   pytest-random-order = callPackage ../development/python-modules/pytest-random-order { };
+   hgsvn = callPackage ../development/python-modules/hgsvn { };
  
-   pytest-repeat = callPackage ../development/python-modules/pytest-repeat { };
+   cliapp = callPackage ../development/python-modules/cliapp { };
