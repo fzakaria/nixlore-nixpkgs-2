@@ -1,12 +1,12 @@
 From: "bzizou" <bzizou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] charliecloud: 0.12 -> 0.18
-Date: Tue, 25 Aug 2020 07:41:55 +0000
-Message-ID: <95888.rc476242146@nixpkgs.nixlore.dev>
+Date: Tue, 25 Aug 2020 07:52:01 +0000
+Message-ID: <95888.rc476248034@nixpkgs.nixlore.dev>
 In-Reply-To: <95888.rc475091979@nixpkgs.nixlore.dev>
 References: <95888@nixpkgs.nixlore.dev> <95888.rc475091979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95888#discussion_r476242146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95888#discussion_r476248034
 X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +  nativeBuildInputs = [ autoconf automake ];
 > +  buildInputs = [ python docker buildah ];
 
-Sorry WIP, I'm currently doing the suggested changes
+So :-)
+Thanks to your suggestions @danieldk and @reidpr, I use python3, I removed Buildah support and managed to correctly activate ch-grow by adding the correct dependencies (`lark-parser` and `requests` python3 packages), and use the autoReconfHook
