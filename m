@@ -1,39 +1,42 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] havoc: 2019-12-08 -> 0.3.1
-Date: Tue, 25 Aug 2020 11:19:24 +0000
-Message-ID: <96272.patch.39bac98fd4b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] nix-du: 0.3.1 -> 0.3.3
+Date: Tue, 25 Aug 2020 11:19:25 +0000
+Message-ID: <96272.patch.22bbdbebc422@nixpkgs.nixlore.dev>
 In-Reply-To: <96272@nixpkgs.nixlore.dev>
 References: <96272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96272/commits/39bac98fd4b8af4f2b6b09660e3582d5a190c2fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96272/commits/22bbdbebc42255de7a4a229531f4ce0c3f1d9d14
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/havoc/default.nix | 6 +++---
+ pkgs/tools/package-management/nix-du/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/havoc/default.nix b/pkgs/applications/misc/havoc/default.nix
-index fc4cc680ca4d..a6d5278fc3c5 100644
---- a/pkgs/applications/misc/havoc/default.nix
-+++ b/pkgs/applications/misc/havoc/default.nix
-@@ -4,13 +4,13 @@
- stdenv.mkDerivation rec {
+diff --git a/pkgs/tools/package-management/nix-du/default.nix b/pkgs/tools/package-management/nix-du/default.nix
+index 417962733af6..8356e43e2e65 100644
+--- a/pkgs/tools/package-management/nix-du/default.nix
++++ b/pkgs/tools/package-management/nix-du/default.nix
+@@ -2,16 +2,16 @@
  
-   pname = "havoc";
--  version = "2019-12-08";
-+  version = "0.3.1";
+ rustPlatform.buildRustPackage rec {
+   pname = "nix-du";
+-  version = "0.3.1";
++  version = "0.3.3";
  
    src = fetchFromGitHub {
-     owner = "ii8";
-     repo = pname;
--    rev = "507446c92ed7bf8380a58c5ba2b14aba5cdf412c";
--    sha256 = "13nfnan1gmy4cqxmqv0rc8a4mcb1g62v73d56hy7z2psv4am7a09";
-+    rev = version;
-+    sha256 = "1g05r9j6srwz1krqvzckx80jn8fm48rkb4xp68953gy9yp2skg3k";
+     owner = "symphorien";
+     repo = "nix-du";
+     rev = "v${version}";
+-    sha256 = "149d60mid29s5alv5m3d7jrhyzc6cj7b6hpiq399gsdwzgxr00wq";
++    sha256 = "0h8ya0nn65hbyi3ssmrjarfxadx2sa61sspjlrln8knk7ppxk3mq";
    };
  
-   nativeBuildInputs = [ pkgconfig ];
+-  cargoSha256 = "1a6svl89dcdb5fpvs2i32i6agyhl0sx7kkkw70rqr17fyzl5psai";
++  cargoSha256 = "0d86bn6myr29bwrzw3ihnzg1yij673s80bm1l8srk2k2szyfwwh5";
+ 
+   doCheck = true;
+   checkInputs = [ nix graphviz ];
