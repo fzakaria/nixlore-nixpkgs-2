@@ -1,37 +1,74 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] python27Packages.azure-mgmt-cosmosdb: 0.16.0 -> 1.0.0
-Date: Tue, 25 Aug 2020 11:19:21 +0000
-Message-ID: <96272.patch.e9201d283253@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] python3Packages.cvxpy: 1.1.4 -> 1.1.5
+Date: Tue, 25 Aug 2020 11:19:22 +0000
+Message-ID: <96272.patch.06313ef34846@nixpkgs.nixlore.dev>
 In-Reply-To: <96272@nixpkgs.nixlore.dev>
 References: <96272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96272/commits/e9201d283253bed93fbf1fefe76ff5efd780a115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96272/commits/06313ef34846dc126b79cd704b3d32f5ab2dedb5
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/azure-mgmt-cosmosdb/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changelog: https://github.com/cvxgrp/cvxpy/releases/tag/v1.1.5
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-cosmosdb/default.nix b/pkgs/development/python-modules/azure-mgmt-cosmosdb/default.nix
-index ecffc5b2a21a..38b580df2522 100644
---- a/pkgs/development/python-modules/azure-mgmt-cosmosdb/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-cosmosdb/default.nix
-@@ -10,12 +10,12 @@
+Other updates:
+    * Update to pytestCheckHook
+    * Disable slowest tests
+    * Add changelog
+---
+ .../python-modules/cvxpy/default.nix            | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cvxpy/default.nix b/pkgs/development/python-modules/cvxpy/default.nix
+index 8d2b6398c4b5..29b19414151b 100644
+--- a/pkgs/development/python-modules/cvxpy/default.nix
++++ b/pkgs/development/python-modules/cvxpy/default.nix
+@@ -11,18 +11,19 @@
+ , scs
+ , six
+   # Check inputs
++, pytestCheckHook
+ , nose
+ }:
  
  buildPythonPackage rec {
-   pname = "azure-mgmt-cosmosdb";
--  version = "0.16.0";
-+  version = "1.0.0";
+   pname = "cvxpy";
+-  version = "1.1.4";
++  version = "1.1.5";
+ 
+   disabled = pythonOlder "3.5";
  
    src = fetchPypi {
      inherit pname version;
-     extension = "zip";
--    sha256 = "308aeabdff61bf35ceb7a3d6dd19f1ab69a041bd92c85ee24d98a624968697f3";
-+    sha256 = "e08b37aea8e6b62596f55f9beb924e1759b2dc424c180ab2e752153a2b01b723";
+-    sha256 = "1f37da2f891508ebc2bbb2b75c46a2076be39a60a45c8a88261e000e8aabeef2";
++    sha256 = "7c826a874db2e4cefe54e63ebd3a3763d0d72e55a17c7d1cfec80008a87b8d81";
    };
  
    propagatedBuildInputs = [
+@@ -36,15 +37,19 @@ buildPythonPackage rec {
+     six
+   ];
+ 
+-  checkInputs = [ nose ];
+-  checkPhase = ''
+-    nosetests cvxpy
+-  '';
++  checkInputs = [ pytestCheckHook nose ];
++  pytestFlagsArray = [ "./cvxpy" ];
++  # Disable the slowest benchmarking tests, cuts test time in half
++  disabledTests = [
++    "test_tv_inpainting"
++    "test_diffcp_sdp_example"
++  ];
+ 
+   meta = with lib; {
+     description = "A domain-specific language for modeling convex optimization problems in Python.";
+     homepage = "https://www.cvxpy.org/";
+     downloadPage = "https://github.com/cvxgrp/cvxpy/releases";
++    changelog = "https://github.com/cvxgrp/cvxpy/releases/tag/v${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ drewrisinger ];
+   };
