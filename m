@@ -1,15 +1,28 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] softmaker-office, freeoffice: make it easy to override versions
-Date: Tue, 25 Aug 2020 06:11:29 +0000
-Message-ID: <96163.merged.1598335889@nixpkgs.nixlore.dev>
-In-Reply-To: <96163@nixpkgs.nixlore.dev>
-References: <96163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-analyzer: 2020-08-17 -> 2020-08-24
+Date: Tue, 25 Aug 2020 06:24:05 +0000
+Message-ID: <96182.r474167698@nixpkgs.nixlore.dev>
+In-Reply-To: <96182@nixpkgs.nixlore.dev>
+References: <96182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96163
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96182#pullrequestreview-474167698
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73c04875a627280b2432be1bec860a0064583c81.
+Approved.
+
+LGTM
+
+Result of `nixpkgs-review pr 96182` [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+- rust-analyzer
+
+- rust-analyzer-unwrapped
+
+Checked to run.
+
+Reviewed-by: danieldk <danieldk@users.noreply.github.com>
