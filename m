@@ -1,36 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] python: pyspark: 2.4.6 -> 3.0.0
-Date: Tue, 25 Aug 2020 13:04:45 +0000
-Message-ID: <96280.patch.5181547ae662@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] python: pytest-asyncio: 0.12.0 -> 0.14.0
+Date: Tue, 25 Aug 2020 13:04:46 +0000
+Message-ID: <96280.patch.08d943cb892e@nixpkgs.nixlore.dev>
 In-Reply-To: <96280@nixpkgs.nixlore.dev>
 References: <96280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96280/commits/5181547ae6624b462919a806c4d0888e6e4630f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96280/commits/08d943cb892e71590c00af498df53c131d4732c1
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyspark/default.nix | 4 ++--
+ pkgs/development/python-modules/pytest-asyncio/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyspark/default.nix b/pkgs/development/python-modules/pyspark/default.nix
-index 8c7e0f64c1f1..22b684060828 100644
---- a/pkgs/development/python-modules/pyspark/default.nix
-+++ b/pkgs/development/python-modules/pyspark/default.nix
-@@ -2,11 +2,11 @@
- 
+diff --git a/pkgs/development/python-modules/pytest-asyncio/default.nix b/pkgs/development/python-modules/pytest-asyncio/default.nix
+index c4a9b6fdd1e4..8942263a5788 100644
+--- a/pkgs/development/python-modules/pytest-asyncio/default.nix
++++ b/pkgs/development/python-modules/pytest-asyncio/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, buildPythonPackage, fetchPypi, pytest, isPy3k, isPy35, async_generator }:
  buildPythonPackage rec {
-   pname = "pyspark";
--  version = "2.4.6";
-+  version = "3.0.0";
+   pname = "pytest-asyncio";
+-  version = "0.12.0";
++  version = "0.14.0";
+ 
+   disabled = !isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "b4b319a3ffd187a3019f654ae1c8ac38048bcec2940f8cecdef829302d166feb";
-+    sha256 = "8c6e5cc51d91eb8d43e81d0b7093292b5e144ac81445491d5f887d2cf4fe121f";
+-    sha256 = "1lpb1q297rly685yl23mni3mmv6vmyx3qsv5ccj1vh8bvkrx4ns7";
++    sha256 = "9882c0c6b24429449f5f969a5158b528f39bde47dc32e85b9f0403965017e700";
    };
  
-   # pypandoc is broken with pandoc2, so we just lose docs.
+   buildInputs = [ pytest ]
