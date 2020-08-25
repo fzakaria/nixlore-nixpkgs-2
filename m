@@ -1,18 +1,20 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ImExtends" <ImExtends@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: discord: Frequent segmentation faults in libappindicator
-Date: Tue, 25 Aug 2020 21:56:45 +0000
-Message-ID: <96063.c680289482@nixpkgs.nixlore.dev>
-In-Reply-To: <96063@nixpkgs.nixlore.dev>
-References: <96063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Electron player: init at 2.0.8
+Date: Tue, 25 Aug 2020 21:58:10 +0000
+Message-ID: <96253.c680290000@nixpkgs.nixlore.dev>
+In-Reply-To: <96253@nixpkgs.nixlore.dev>
+References: <96253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96063#issuecomment-680289482
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96253#issuecomment-680290000
+X-GitHub-Login: ImExtends
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please try discord off of master to ensure this works:
-```
-NIX_PATH=nixpkgs=https://github.com/NixOS/nixpkgs/archive/master.tar.gz nix-shell -p discord --run Discord
-```
+> hey, can you make 2 commits out of this PR? one for the maintainers attributen (for which the commit message already seems correct) and one for the package addition (which seems to be inside the other commit by accident).
+> 
+> cheers
+
+Sure, done!
+Thanks for your reply
