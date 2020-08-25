@@ -1,15 +1,15 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _3mux: 0.3.0 -> 1.0.1
-Date: Tue, 25 Aug 2020 07:47:22 +0000
-Message-ID: <96211.closed.1598341642@nixpkgs.nixlore.dev>
-In-Reply-To: <96211@nixpkgs.nixlore.dev>
-References: <96211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qtdeclarative: revert "Patch for scrollbar regression"
+Date: Tue, 25 Aug 2020 07:48:58 +0000
+Message-ID: <96248.c679864130@nixpkgs.nixlore.dev>
+In-Reply-To: <96248@nixpkgs.nixlore.dev>
+References: <96248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96211
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96248#issuecomment-679864130
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@GrahamcOfBorg build qt5.qtquickcontrols
