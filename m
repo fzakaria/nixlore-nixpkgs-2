@@ -1,37 +1,49 @@
-From: "B4dM4n" <B4dM4n@users.noreply.github.com>
+From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qtwebengine: fix build with bison-3.7
-Date: Tue, 25 Aug 2020 16:59:18 +0000
-Message-ID: <96295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qtwebengine: fix build with bison-3.7
+Date: Tue, 25 Aug 2020 16:59:19 +0000
+Message-ID: <96295.patch.3ec726a9480d@nixpkgs.nixlore.dev>
+In-Reply-To: <96295@nixpkgs.nixlore.dev>
+References: <96295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96295/commits/3ec726a9480d457888057764db36792cf04ce9ea
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix the currently failing `qtwebengine` build.
-
-The `qtwebengine` builds for Qt `5.12` and `5.14` got broken by the  recent `bison` update to `3.7` (#94562).
-
-There is also a Gentoo [issue](https://bugs.gentoo.org/734356) about this build failure, which lead me to the upstream patch.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96295
-base-commit: 7e07d142e78656c5f16b18d81ee4eb9444c9b93d
+ .../libraries/qt-5/modules/qtwebengine.nix          | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
+index c0db5915b947..40b2d6837c53 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
+@@ -15,7 +15,7 @@
+ , gn
+ , cups, darwin, openbsm, runCommand, xcbuild, writeScriptBin
+ , ffmpeg_3 ? null
+-, lib, stdenv
++, lib, stdenv, fetchpatch
+ }:
+ 
+ with stdenv.lib;
+@@ -38,6 +38,17 @@ qtModule {
+   # which cannot be set at the same time as -Wformat-security
+   hardeningDisable = [ "format" ];
+ 
++  patches = [
++    # Fix build with bison-3.7: https://code.qt.io/cgit/qt/qtwebengine-chromium.git/commit/?id=1a53f599
++    (fetchpatch {
++      name = "qtwebengine-bison-3.7-build.patch";
++      url = "https://code.qt.io/cgit/qt/qtwebengine-chromium.git/patch/?id=1a53f599";
++      sha256 = "1nqpyn5fq37q7i9nasag6i14lnz0d7sld5ikqhlm8qwq9d7gbmjy";
++      stripLen = 1;
++      extraPrefix = "src/3rdparty/";
++    })
++  ];
++
+   postPatch =
+     # Patch Chromium build tools
+     ''
