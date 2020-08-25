@@ -1,44 +1,92 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libappindicator: 12.10.0 -> 12.10.1.201020200706.1
-Date: Tue, 25 Aug 2020 17:32:54 +0000
-Message-ID: <96296@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libappindicator: 12.10.0 -> 12.10.1.201020200706.1
+Date: Tue, 25 Aug 2020 17:32:55 +0000
+Message-ID: <96296.patch.af62a956f064@nixpkgs.nixlore.dev>
+In-Reply-To: <96296@nixpkgs.nixlore.dev>
+References: <96296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96296/commits/af62a956f064de980912a59aadeab7997a1df7c8
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-another attempt to fix discord
-
-closes #96246
-closes #96063
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-failures broken on master
-```
-https://github.com/NixOS/nixpkgs/pull/96296
-3 packages failed to build:
-quodlibet-full quodlibet-xine-full steam-run-native
-
-80 packages built:
-Sylk appimage-run audio-recorder autokey blueman deltachat-electron devdocs-desktop discord discord-canary discord-ptb dropbox dropbox-cli gammastep gitter gnome3.gnome-control-center gnome3.networkmanagerapplet gromit-mpx gspeech gxneur handbrake hubstaff indicator-application-gtk2 indicator-application-gtk3 irccloud joplin-desktop kazam keybase-gui ledger-live-desktop libappindicator libappindicator-gtk2 marktext mate.caja-dropbox mate.mate-control-center mate.mate-polkit meteo minetime minishift modem-manager-gui molotov mullvad-vpn mycrypto notable obsidian pantheon.elementary-greeter pantheon.switchboard-plug-network pantheon.switchboard-with-plugs pantheon.wingpanel-with-indicators pasystray perl528Packages.Gtk2AppIndicator perl530Packages.Gtk2AppIndicator plexamp protonvpn-gui python27Packages.syncthing-gtk radiotray-ng redshift redshift-plasma-applet redshift-wlr remmina runwayml safeeyes sc-controller shutter signal-desktop skype slack ssb-patchwork standardnotes station syncthing-tray systrayhelper timeular tusk udiskie uget uget-integrator ulauncher unityhub wootility xflux-gui zulip
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96296
-base-commit: 7db58b93d0d1d3ae0afba9b5aec67d9bd722b2f2
+ .../libraries/libappindicator/default.nix     | 40 ++++++++++---------
+ 1 file changed, 22 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/development/libraries/libappindicator/default.nix b/pkgs/development/libraries/libappindicator/default.nix
+index dc0542c21267..7641aafe3c6a 100644
+--- a/pkgs/development/libraries/libappindicator/default.nix
++++ b/pkgs/development/libraries/libappindicator/default.nix
+@@ -1,32 +1,41 @@
+ # TODO: Resolve the issues with the Mono bindings.
+ 
+ { stdenv, fetchurl, fetchpatch, lib
+-, pkgconfig, autoreconfHook
++, pkg-config, autoreconfHook, automake111x, gtk-doc
+ , glib, dbus-glib, gtkVersion ? "3"
+-, gtk2 ? null, libindicator-gtk2 ? null, libdbusmenu-gtk2 ? null
+-, gtk3 ? null, libindicator-gtk3 ? null, libdbusmenu-gtk3 ? null
++, gtk2 ? null, libindicator-gtk2 ? null, libdbusmenu-gtk2 ? null, gnome2
++, gtk3 ? null, libindicator-gtk3 ? null, libdbusmenu-gtk3 ? null, gnome3
+ , vala, gobject-introspection
+ , monoSupport ? false, mono ? null, gtk-sharp-2_0 ? null
+  }:
+ 
+ with lib;
+ 
+-
+ stdenv.mkDerivation rec {
+   name = let postfix = if gtkVersion == "2" && monoSupport then "sharp" else "gtk${gtkVersion}";
+           in "libappindicator-${postfix}-${version}";
+-  version = "${versionMajor}.${versionMinor}";
+-  versionMajor = "12.10";
+-  versionMinor = "0";
++  # pulled from tag, matched formatting with repology
++  version = "12.10.1.201020200706.1";
+ 
+   outputs = [ "out" "dev" ];
+ 
+   src = fetchurl {
+-    url = "${meta.homepage}/${versionMajor}/${version}/+download/libappindicator-${version}.tar.gz";
+-    sha256 = "17xlqd60v0zllrxp8bgq3k5a1jkj0svkqn8rzllcyjh8k0gpr46m";
++    name = "libappindicator-${version}.tar.gz";
++    url = "https://bazaar.launchpad.net/~indicator-applet-developers/libappindicator/trunk/tarball/298";
++    sha256 = "0l9x2dcmsgp43j4rv5brx4vv2vpz34by8lbl3wp97sircniqkbl6";
+   };
+ 
+-  nativeBuildInputs = [ pkgconfig autoreconfHook vala gobject-introspection ];
++  sourceRoot = "~indicator-applet-developers/libappindicator/trunk";
++
++  nativeBuildInputs = [
++    pkg-config
++    autoreconfHook
++    vala
++    gobject-introspection
++    gtk-doc
++  ] ++ (if gtkVersion == "2"
++    then [ gnome2.gnome-common automake111x ]
++    else [ gnome3.gnome-common ]);
+ 
+   propagatedBuildInputs =
+     if gtkVersion == "2"
+@@ -39,14 +48,9 @@ stdenv.mkDerivation rec {
+     then [ libindicator-gtk2 ] ++ optionals monoSupport [ mono gtk-sharp-2_0 ]
+     else [ libindicator-gtk3 ]);
+ 
+-  patches = [
+-    # Remove python2 from libappindicator.
+-    (fetchpatch {
+-      name = "no-python.patch";
+-      url = "https://src.fedoraproject.org/rpms/libappindicator/raw/8508f7a52437679fd95a79b4630373f08315f189/f/nopython.patch";
+-      sha256 = "18b1xzvwsbhhfpbzf5zragij4g79pa04y1dk6v5ci1wsjvii725s";
+-    })
+-  ];
++  preAutoreconf = ''
++    gnome-autogen.sh --enable-gtk-doc ''${configureFlags[@]}
++  '';
+ 
+   configureFlags = [
+     "CFLAGS=-Wno-error"
