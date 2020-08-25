@@ -1,36 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] python: pecan: 1.3.3 -> 1.4.0
-Date: Tue, 25 Aug 2020 13:04:13 +0000
-Message-ID: <96280.patch.ab855922d2e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] python: pg8000: 1.15.3 -> 1.16.5
+Date: Tue, 25 Aug 2020 13:04:14 +0000
+Message-ID: <96280.patch.8b166fa9647a@nixpkgs.nixlore.dev>
 In-Reply-To: <96280@nixpkgs.nixlore.dev>
 References: <96280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96280/commits/ab855922d2e72a528c05da5c6b8e94b2970cf1c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96280/commits/8b166fa9647a8fe4b827addd5540240959420c75
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pecan/default.nix | 4 ++--
+ pkgs/development/python-modules/pg8000/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pecan/default.nix b/pkgs/development/python-modules/pecan/default.nix
-index 9f3c009f8c12..88dff59dfe07 100644
---- a/pkgs/development/python-modules/pecan/default.nix
-+++ b/pkgs/development/python-modules/pecan/default.nix
-@@ -17,11 +17,11 @@
+diff --git a/pkgs/development/python-modules/pg8000/default.nix b/pkgs/development/python-modules/pg8000/default.nix
+index 0212e7ea425e..e4a158a7183b 100644
+--- a/pkgs/development/python-modules/pg8000/default.nix
++++ b/pkgs/development/python-modules/pg8000/default.nix
+@@ -7,13 +7,13 @@
  
  buildPythonPackage rec {
-   pname = "pecan";
--  version = "1.3.3";
-+  version = "1.4.0";
+   pname = "pg8000";
+-  version = "1.15.3";
++  version = "1.16.5";
+ 
+   disabled = !isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "b5461add4e3f35a7ee377b3d7f72ff13e93f40f3823b3208ab978b29bde936ff";
-+    sha256 = "4b2acd6802a04b59e306d0a6ccf37701d24376f4dc044bbbafba3afdf9d3389a";
+-    sha256 = "af97353076b8e5d271d91c64c8ca806e2157d11b7862c90ff6f0e23be0fc217d";
++    sha256 = "8af70cdfcc1fadafa32468a6af563e1c0b5271c4dcc99a4490030a128cb295a3";
    };
  
-   propagatedBuildInputs = [ singledispatch logutils ];
+   propagatedBuildInputs = [ passlib ];
