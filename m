@@ -1,16 +1,17 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "idontgetoutmuch" <idontgetoutmuch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.timepp: unstable-2019-03-30 -> unstable-2020-03-15
-Date: Tue, 25 Aug 2020 04:07:15 +0000
-Message-ID: <94771.c679567578@nixpkgs.nixlore.dev>
-In-Reply-To: <94771@nixpkgs.nixlore.dev>
-References: <94771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add KLU support to sundials
+Date: Tue, 25 Aug 2020 08:52:44 +0000
+Message-ID: <94930.r474272271@nixpkgs.nixlore.dev>
+In-Reply-To: <94930@nixpkgs.nixlore.dev>
+References: <94930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94771#issuecomment-679567578
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94930#pullrequestreview-474272271
+X-GitHub-Login: idontgetoutmuch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
 
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+Reviewed-by: idontgetoutmuch <idontgetoutmuch@users.noreply.github.com>
