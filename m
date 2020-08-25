@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] python: PyChromecast: 7.1.2 -> 7.2.0
-Date: Tue, 25 Aug 2020 13:04:31 +0000
-Message-ID: <96280.patch.3c7c290e66b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] python: pycoin: 0.90.20200322 -> 0.90.20200809
+Date: Tue, 25 Aug 2020 13:04:32 +0000
+Message-ID: <96280.patch.6ab2623d5269@nixpkgs.nixlore.dev>
 In-Reply-To: <96280@nixpkgs.nixlore.dev>
 References: <96280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96280/commits/3c7c290e66b37704911b4c0fc46542ca6e88dcc3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96280/commits/6ab2623d52692e840fae5e2fc58efb0321720863
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pychromecast/default.nix | 4 ++--
+ pkgs/development/python-modules/pycoin/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pychromecast/default.nix b/pkgs/development/python-modules/pychromecast/default.nix
-index 72a527b80738..07ed842368e6 100644
---- a/pkgs/development/python-modules/pychromecast/default.nix
-+++ b/pkgs/development/python-modules/pychromecast/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/pycoin/default.nix b/pkgs/development/python-modules/pycoin/default.nix
+index a0b743bb8b57..da09cfdd64e2 100644
+--- a/pkgs/development/python-modules/pycoin/default.nix
++++ b/pkgs/development/python-modules/pycoin/default.nix
+@@ -8,11 +8,11 @@
  
  buildPythonPackage rec {
-   pname = "PyChromecast";
--  version = "7.1.2";
-+  version = "7.2.0";
+   pname = "pycoin";
+-  version = "0.90.20200322";
++  version = "0.90.20200809";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "adcf478d7fc539e9decde59b2db7b6a4b1d679c4cf78d515d880adb1c4bc1c30";
-+    sha256 = "c522c5ecb554471ca8e5690c05530b1c237c301349061d3839c506984f8d3c2d";
+-    sha256 = "c8af579e86c118deb64d39e0d844d53a065cdd8227ddd632112e5667370b53a3";
++    sha256 = "301dd6df9d9d580701d7325c4d1c341233ba1a94cb805305ea3a43c31bdaaa4c";
    };
  
-   disabled = !isPy3k;
+   propagatedBuildInputs = [ setuptools ];
