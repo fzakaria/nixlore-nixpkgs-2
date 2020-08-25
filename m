@@ -1,35 +1,89 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] viewnior: 1.6 -> 1.7 & change upstream
-Date: Tue, 25 Aug 2020 23:00:18 +0000
-Message-ID: <96319@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] viewnior: 1.6 -> 1.7
+Date: Tue, 25 Aug 2020 23:00:19 +0000
+Message-ID: <96319.patch.c565facd9d68@nixpkgs.nixlore.dev>
+In-Reply-To: <96319@nixpkgs.nixlore.dev>
+References: <96319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96319/commits/c565facd9d685e6be9e53dedb153af44346677c2
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-updated the version and changed the upstream to the official repo since the old one is dead
-also changed how it builds because it was changed in 1.7 according to this
-http://siyanpanayotov.com/project/viewnior/download
-
-[OLD REPO](https://github.com/xsisqox/Viewnior/)
-[NEW REPO](https://github.com/hellosiyan/Viewnior/)
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96319
-base-commit: 7f3a18d33b8159d2993484c7b35cf685bff7e4f9
+ .../graphics/viewnior/default.nix             | 46 +++++++++++--------
+ 1 file changed, 28 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/applications/graphics/viewnior/default.nix b/pkgs/applications/graphics/viewnior/default.nix
+index 41463a7627ae..1addb2d7bd56 100644
+--- a/pkgs/applications/graphics/viewnior/default.nix
++++ b/pkgs/applications/graphics/viewnior/default.nix
+@@ -1,24 +1,38 @@
+-{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, gtk2, libpng, exiv2, lcms
++{ stdenv, fetchFromGitHub, meson, ninja, pkgconfig, desktop-file-utils, gtk2, libpng, exiv2, lcms
+ , intltool, gettext, shared-mime-info, glib, gdk-pixbuf, perl}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "viewnior";
+-  version = "1.6";
++  version = "1.7";
+ 
+   src = fetchFromGitHub {
+-    owner = "xsisqox";
++    owner = "hellosiyan";
+     repo = "Viewnior";
+     rev = "${pname}-${version}";
+-    sha256 = "06ppv3r85l3id4ij6h4y5fgm3nib2587fdrdv9fccyi75zk7fs0p";
++    sha256 = "0y4hk3vq8psba5k615w18qj0kbdfp5w0lm98nv5apy6hmcpwfyig";
+   };
+ 
+-  nativeBuildInputs = [ autoreconfHook ];
+-  buildInputs =
+-    [ pkgconfig gtk2 libpng exiv2 lcms intltool gettext
+-      shared-mime-info glib gdk-pixbuf perl
+-    ];
+-
+-  meta = {
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkgconfig
++    desktop-file-utils
++    intltool
++    gettext
++  ];
++
++  buildInputs = [
++    gtk2
++    libpng
++    exiv2
++    lcms
++    shared-mime-info
++    glib
++    gdk-pixbuf
++    perl
++  ];
++
++  meta = with stdenv.lib; {
+     description = "Fast and simple image viewer";
+     longDescription =
+       '' Viewnior is insipred by big projects like Eye of Gnome, because of it's
+@@ -27,13 +41,9 @@ stdenv.mkDerivation rec {
+          with the quality of it's functions. The program is made with better integration
+          in mind (follows Gnome HIG2).
+       '';
+-
+-    license = stdenv.lib.licenses.gpl3;
+-
++    license = licenses.gpl3;
+     homepage = "http://siyanpanayotov.com/project/viewnior/";
+-
+-    maintainers = [ stdenv.lib.maintainers.smironov ];
+-
+-    platforms = stdenv.lib.platforms.gnu ++ stdenv.lib.platforms.linux;
++    maintainers = with maintainers; [ smironov artturin ];
++    platforms = platforms.gnu ++ platforms.linux;
+   };
+ }
