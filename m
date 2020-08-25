@@ -1,15 +1,34 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "JJJollyjim" <JJJollyjim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qtdeclarative: revert "Patch for scrollbar regression"
-Date: Tue, 25 Aug 2020 10:02:16 +0000
-Message-ID: <96248.merged.1598349736@nixpkgs.nixlore.dev>
-In-Reply-To: <96248@nixpkgs.nixlore.dev>
-References: <96248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/test-driver: use pythons logging module
+Date: Tue, 25 Aug 2020 10:04:34 +0000
+Message-ID: <96254.rc476332630@nixpkgs.nixlore.dev>
+In-Reply-To: <96254.rc476315687@nixpkgs.nixlore.dev>
+References: <96254@nixpkgs.nixlore.dev> <96254.rc476315687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96248
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96254#discussion_r476332630
+X-GitHub-Login: JJJollyjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b527223fde76cdfb8adec63c8546d60b795a9fb.
+> diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
+> @@ -566,15 +492,12 @@ def screenshot(self, filename: str) -> None:
+> [...]
+> -        ):
+> -            self.send_monitor_command("screendump {}".format(tmp))
+> -            ret = subprocess.run("pnmtopng {} > {}".format(tmp, filename), shell=True)
+> -            os.unlink(tmp)
+> -            if ret.returncode != 0:
+> -                raise Exception("Cannot convert screenshot")
+> +        self.logger.info(f"making screenshot {filename}")
+> +        self.send_monitor_command("screendump {}".format(tmp))
+
+I believe `%s` will always act the same as `{}`:
+```
+>>> "%s" % 5.6
+'5.6'
+>>>
+```
+
+(unlike C where it causes horrifying undefined behaviour :D)
