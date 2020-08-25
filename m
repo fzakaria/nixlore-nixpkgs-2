@@ -1,42 +1,36 @@
-From: "Narek Asadorian" <narek.asadorian@gmail.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update pkgs/tools/networking/slackcat/default.nix
-Date: Tue, 25 Aug 2020 01:46:46 +0000
-Message-ID: <96222.patch.661129cb45da@nixpkgs.nixlore.dev>
-In-Reply-To: <96222@nixpkgs.nixlore.dev>
-References: <96222@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Make pkgsStatic set "static" argument to true
+Date: Tue, 25 Aug 2020 01:50:24 +0000
+Message-ID: <96223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96222/commits/661129cb45da37b1411cf42a02eafda2aab1a583
-X-GitHub-Login: nasadorian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96223
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/tools/networking/slackcat/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+This change allows derivations to define "static ? false" arguments to
+have way to distinguish dynamic musl build and static musl build in
+cases where upstream build system can't detect it by itself.
 
-diff --git a/pkgs/tools/networking/slackcat/default.nix b/pkgs/tools/networking/slackcat/default.nix
-index 69d911a1366b..77453decde64 100644
---- a/pkgs/tools/networking/slackcat/default.nix
-+++ b/pkgs/tools/networking/slackcat/default.nix
-@@ -3,14 +3,16 @@
- buildGoPackage rec {
-   pname = "slackcat";
-   version = "1.6";
--  goPackagePath = "github.com/bcicen/slackcat";
-+
-   src = fetchFromGitHub {
-     owner = "bcicen";
-     repo = "${pname}";
-     rev = "v${version}";
-     sha256 = "1ha9b2dffpxqs159ldqdh1aibn3316xab19vdn2yjgk8r508wm31";
-   };
--  goDeps = ./deps.nix;
-+
-+  goPackagePath = "github.com/bcicen/slackcat";
-+
-   meta = with stdenv.lib; {
-     description = "CLI utility to post files and command output to slack";
-     homepage = "http://slackcat.chat/";
+###### Motivation for this change
+
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96223
+base-commit: f99908924015bb83df8186b2c473919be35b43f0
