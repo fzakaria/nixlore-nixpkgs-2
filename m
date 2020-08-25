@@ -1,38 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flow: 0.131.0 -> 0.132.0
-Date: Tue, 25 Aug 2020 21:38:09 +0000
-Message-ID: <96312.patch.df686f82a09f@nixpkgs.nixlore.dev>
-In-Reply-To: <96312@nixpkgs.nixlore.dev>
-References: <96312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: use buildFHSUserEnv to avoid crashing
+Date: Tue, 25 Aug 2020 21:44:10 +0000
+Message-ID: <96246.c680284917@nixpkgs.nixlore.dev>
+In-Reply-To: <96246@nixpkgs.nixlore.dev>
+References: <96246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96312/commits/df686f82a09fd927735de6ddbf7410b8baae3141
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96246#issuecomment-680284917
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/flow/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@JJJollyjim  you're absolutely right, please look at https://github.com/NixOS/nixpkgs/pull/96296
 
-diff --git a/pkgs/development/tools/analysis/flow/default.nix b/pkgs/development/tools/analysis/flow/default.nix
-index 60a7499c72d4..a9ea826e2f63 100644
---- a/pkgs/development/tools/analysis/flow/default.nix
-+++ b/pkgs/development/tools/analysis/flow/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "flow";
--  version = "0.131.0";
-+  version = "0.132.0";
- 
-   src = fetchFromGitHub {
-     owner  = "facebook";
-     repo   = "flow";
-     rev    = "refs/tags/v${version}";
--    sha256 = "13a7gfsnfyssyi3b48s0d9k34rim493rarxd2rdyxyr4ir7jnb1p";
-+    sha256 = "1080kf2zxhbgz1zhm54w3hqbbvwpfllapcq4pgwahfyvf6zb86d7";
-   };
- 
-   installPhase = ''
+I was able to "hang" in a voice channel for 3 hours, previously I was crashing every <10mins
