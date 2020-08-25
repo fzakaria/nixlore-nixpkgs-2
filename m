@@ -1,62 +1,108 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/18] pythonPackages.unicodedata2: init at 13.0.0-2
-Date: Tue, 25 Aug 2020 22:17:32 +0000
-Message-ID: <96315.patch.ca485d929cd5@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_04/18]_pythonPackages.fonttools:_4.13.0_=E2=86=92_4.14.0?=
+Date: Tue, 25 Aug 2020 22:17:33 +0000
+Message-ID: <96315.patch.f15f5ca925a2@nixpkgs.nixlore.dev>
 In-Reply-To: <96315@nixpkgs.nixlore.dev>
 References: <96315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96315/commits/ca485d929cd5ec812ccc24d2660df0174caff6a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96315/commits/f15f5ca925a2e2e53f784ddd0b3455e35f01d9a4
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/unicodedata2/default.nix   | 23 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/python-modules/unicodedata2/default.nix
+ .../python-modules/fonttools/default.nix      | 62 ++++++++++++++-----
+ 1 file changed, 47 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/python-modules/unicodedata2/default.nix b/pkgs/development/python-modules/unicodedata2/default.nix
-new file mode 100644
-index 000000000000..e36f0f7b03cb
---- /dev/null
-+++ b/pkgs/development/python-modules/unicodedata2/default.nix
-@@ -0,0 +1,23 @@
-+{ lib, buildPythonPackage, fetchFromGitHub, pytest }:
-+
-+buildPythonPackage rec {
-+  pname = "unicodedata2";
-+  version = "13.0.0-2";
-+
+diff --git a/pkgs/development/python-modules/fonttools/default.nix b/pkgs/development/python-modules/fonttools/default.nix
+index 9fe285a8e697..a1433d08bd04 100644
+--- a/pkgs/development/python-modules/fonttools/default.nix
++++ b/pkgs/development/python-modules/fonttools/default.nix
+@@ -1,38 +1,70 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
+-, isPy27
+-, numpy
++, fetchFromGitHub
++, pythonOlder
++, brotlipy
++, zopfli
++, fs
++, lxml
++, scipy
++, munkres
++, unicodedata2
++, sympy
++, matplotlib
++, reportlab
+ , pytest
+-, pytestrunner
++, pytest-randomly
+ , glibcLocales
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "fonttools";
+-  version = "4.13.0";
+-  disabled = isPy27;
++  version = "4.14.0";
++  disabled = pythonOlder "3.6";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "63987cd374c39a75146748f8be8637634221e53fef15cdf76f17777676d8545a";
+-    extension = "zip";
 +  src = fetchFromGitHub {
-+    owner  = "mikekap";
++    owner  = pname;
 +    repo   = pname;
 +    rev    = version;
-+    sha256 = "0p9brbiwyg98q52y0gfyps52xv57fwqfpq0mn18p1xc1imip3h2b";
-+  };
-+
-+  checkInputs = [ pytest ];
-+  checkPhase = "pytest tests";
-+
-+  meta = with lib; {
-+    description = "";
-+    homepage = "http://github.com/mikekap/unicodedata2";
-+    license = licenses.asl20;
-+    maintainers = [ maintainers.sternenseemann ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0d900cfc3f5a..f961ce4756e8 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6811,6 +6811,8 @@ in {
++    sha256 = "0aiaxjg2v2391gxnhp4nvmgfb3ygm6x7n080s5mnkfjq2bq319in";
+   };
  
-   unicodecsv = callPackage ../development/python-modules/unicodecsv { };
+-  buildInputs = [
+-    numpy
+-  ];
+-
++  # all dependencies are optional, but
++  # we run the checks with them
+   checkInputs = [
+     pytest
+-    pytestrunner
++    pytest-randomly
+     glibcLocales
++    # etree extra
++    lxml
++    # ufo extra
++    fs
++    # woff extra
++    brotlipy
++    zopfli
++    # unicode extra
++    unicodedata2
++    # interpolatable extra
++    scipy
++    munkres
++    # symfont
++    sympy
++    # varLib
++    matplotlib
++    # pens
++    reportlab
+   ];
  
-+  unicodedata2 = callPackage ../development/python-modules/unicodedata2 { };
+   preCheck = ''
+     export LC_ALL="en_US.UTF-8"
+   '';
+ 
++  # avoid timing issues with timestamps in subset_test.py and ttx_test.py
++  checkPhase = ''
++    pytest Tests fontTools \
++      -k 'not ttcompile_timestamp_calcs and not recalc_timestamp'
++  '';
 +
-   unicode-slugify = callPackage ../development/python-modules/unicode-slugify { };
- 
-   unidiff = callPackage ../development/python-modules/unidiff { };
+   meta = {
+     homepage = "https://github.com/fonttools/fonttools";
+     description = "A library to manipulate font files from Python";
