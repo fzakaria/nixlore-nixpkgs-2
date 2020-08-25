@@ -1,50 +1,89 @@
-From: "WilliButz" <wbutz@cyberfnord.de>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] grafana: 7.1.3 -> 7.1.5
-Date: Tue, 25 Aug 2020 11:18:33 +0000
-Message-ID: <96272.patch.b4c8140339f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] viewnior: 1.6 -> 1.7
+Date: Tue, 25 Aug 2020 11:18:34 +0000
+Message-ID: <96272.patch.8b61d0f78989@nixpkgs.nixlore.dev>
 In-Reply-To: <96272@nixpkgs.nixlore.dev>
 References: <96272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96272/commits/b4c8140339f5c3b0f20e0c3987dfc2c225266093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96272/commits/8b61d0f78989f3f6e159cebf8e3ddd16fe598a42
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/monitoring/grafana/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../graphics/viewnior/default.nix             | 46 +++++++++++--------
+ 1 file changed, 28 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
-index 1f4d91c9c874..0bcad77c4155 100644
---- a/pkgs/servers/monitoring/grafana/default.nix
-+++ b/pkgs/servers/monitoring/grafana/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/applications/graphics/viewnior/default.nix b/pkgs/applications/graphics/viewnior/default.nix
+index 41463a7627ae..1addb2d7bd56 100644
+--- a/pkgs/applications/graphics/viewnior/default.nix
++++ b/pkgs/applications/graphics/viewnior/default.nix
+@@ -1,24 +1,38 @@
+-{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, gtk2, libpng, exiv2, lcms
++{ stdenv, fetchFromGitHub, meson, ninja, pkgconfig, desktop-file-utils, gtk2, libpng, exiv2, lcms
+ , intltool, gettext, shared-mime-info, glib, gdk-pixbuf, perl}:
  
- buildGoModule rec {
-   pname = "grafana";
--  version = "7.1.3";
-+  version = "7.1.5";
+ stdenv.mkDerivation rec {
+   pname = "viewnior";
+-  version = "1.6";
++  version = "1.7";
  
-   excludedPackages = [ "release_publisher" ];
- 
-@@ -10,15 +10,15 @@ buildGoModule rec {
-     rev = "v${version}";
-     owner = "grafana";
-     repo = "grafana";
--    sha256 = "1acvvqsgwfrkqmbgzdxfa8shwmx7c91agaqv3gsfgpqkqwp3pnmh";
-+    sha256 = "089z2x6jhiv5cx70vm7f1pyj5avappnaxrwah8jbnlkaz2kisp79";
+   src = fetchFromGitHub {
+-    owner = "xsisqox";
++    owner = "hellosiyan";
+     repo = "Viewnior";
+     rev = "${pname}-${version}";
+-    sha256 = "06ppv3r85l3id4ij6h4y5fgm3nib2587fdrdv9fccyi75zk7fs0p";
++    sha256 = "0y4hk3vq8psba5k615w18qj0kbdfp5w0lm98nv5apy6hmcpwfyig";
    };
  
-   srcStatic = fetchurl {
-     url = "https://dl.grafana.com/oss/release/grafana-${version}.linux-amd64.tar.gz";
--    sha256 = "0c72xmazr3rgiccrqcy02w30159vsq9d78dkqf5c2yjqn8zzwf98";
-+    sha256 = "0l1lw3y5w4s6qfkmclzc6h6hqwxqmxlppnwsq1zpm2hmrndy440j";
+-  nativeBuildInputs = [ autoreconfHook ];
+-  buildInputs =
+-    [ pkgconfig gtk2 libpng exiv2 lcms intltool gettext
+-      shared-mime-info glib gdk-pixbuf perl
+-    ];
+-
+-  meta = {
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkgconfig
++    desktop-file-utils
++    intltool
++    gettext
++  ];
++
++  buildInputs = [
++    gtk2
++    libpng
++    exiv2
++    lcms
++    shared-mime-info
++    glib
++    gdk-pixbuf
++    perl
++  ];
++
++  meta = with stdenv.lib; {
+     description = "Fast and simple image viewer";
+     longDescription =
+       '' Viewnior is insipred by big projects like Eye of Gnome, because of it's
+@@ -27,13 +41,9 @@ stdenv.mkDerivation rec {
+          with the quality of it's functions. The program is made with better integration
+          in mind (follows Gnome HIG2).
+       '';
+-
+-    license = stdenv.lib.licenses.gpl3;
+-
++    license = licenses.gpl3;
+     homepage = "http://siyanpanayotov.com/project/viewnior/";
+-
+-    maintainers = [ stdenv.lib.maintainers.smironov ];
+-
+-    platforms = stdenv.lib.platforms.gnu ++ stdenv.lib.platforms.linux;
++    maintainers = with maintainers; [ smironov artturin ];
++    platforms = platforms.gnu ++ platforms.linux;
    };
- 
--  vendorSha256 = "11zi7a4mqi80m5z4zcrc6wnzhgk6xnmzisrk2v4vpmfp33s732lz";
-+  vendorSha256 = "0i0qdfh6cjdjg2mrrabm42427aaxs6a90ydb554ds14k6r4jdf8b";
- 
-   postPatch = ''
-     substituteInPlace pkg/cmd/grafana-server/main.go \
+ }
