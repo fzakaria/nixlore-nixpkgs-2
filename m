@@ -1,26 +1,24 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "yvesf" <yvesf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python37Packages.tensorflow: 1.15.2 Fix
-Date: Tue, 25 Aug 2020 21:00:34 +0000
-Message-ID: <96273.c680267473@nixpkgs.nixlore.dev>
-In-Reply-To: <96273@nixpkgs.nixlore.dev>
-References: <96273@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] update qcad to 3.25.0.0
+Date: Tue, 25 Aug 2020 21:04:36 +0000
+Message-ID: <96310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96273#issuecomment-680267473
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96310
+X-GitHub-Login: yvesf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If you or anyone else needs older versions around, then you need to maintain them yourselves elsewhere.
+* update upstream version to 3.25.0.0
+* fix the application desktop file to use the right binary name
+* make building more robust when qt version changes, automatically try
+  to copy qtscriptgenerator directory
 
-That will likely need to be the path we go. 
+- Built on platform(s)
+   - [x] NixOS
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
 
-One option off the top of my head would be to have a top_level attr, then apply an overlay so that there's valid python package sets for those packages:
-
-```
-  tensorflow_1.python37Packages.tensorflow
-  tensorflow_2.python37Packages.tensorflow
-```
-
-however, this will likely lead to confusion as picking packages between `tensorflow_1.python37Packages` and `pkgs.python37Packages` will likely lead to runtime errors. Also, the python package set in it's current form doesn't allow for many overlays to be composed, so users wouldn't be able to apply their own overlays
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96310
+base-commit: e92a5564686eb888eeb61bfcbd61a3a89bbeb7bf
