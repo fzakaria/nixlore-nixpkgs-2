@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] python: pip-tools: 5.2.1 -> 5.3.1
-Date: Tue, 25 Aug 2020 13:04:20 +0000
-Message-ID: <96280.patch.42ad51aa8513@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] python: plotly: 4.8.2 -> 4.9.0
+Date: Tue, 25 Aug 2020 13:04:21 +0000
+Message-ID: <96280.patch.d1ed1e5f2fe9@nixpkgs.nixlore.dev>
 In-Reply-To: <96280@nixpkgs.nixlore.dev>
 References: <96280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96280/commits/42ad51aa85136f5ac06a1c4e9cca0ea2bc34f6fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96280/commits/d1ed1e5f2fe9b08622ee2c2a9dae90cefe429d2c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pip-tools/default.nix | 4 ++--
+ pkgs/development/python-modules/plotly/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pip-tools/default.nix b/pkgs/development/python-modules/pip-tools/default.nix
-index e9d3159382e1..104619711a72 100644
---- a/pkgs/development/python-modules/pip-tools/default.nix
-+++ b/pkgs/development/python-modules/pip-tools/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/development/python-modules/plotly/default.nix b/pkgs/development/python-modules/plotly/default.nix
+index a9a46bfc9e29..cc33babd64ba 100644
+--- a/pkgs/development/python-modules/plotly/default.nix
++++ b/pkgs/development/python-modules/plotly/default.nix
+@@ -11,11 +11,11 @@
  
  buildPythonPackage rec {
-   pname = "pip-tools";
--  version = "5.2.1";
-+  version = "5.3.1";
+   pname = "plotly";
+-  version = "4.8.2";
++  version = "4.9.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "5b4b6e7b6e66357685c73e856296b4792b2d159ff6074729e250e291834bfd9d";
-+    sha256 = "5672c2b6ca0f1fd803f3b45568c2cf7fadf135b4971e7d665232b2075544c0ef";
+-    sha256 = "ce55e1a9669ea7455574ddbfe2fb52636eb63a6c29387ee0c0a929ed2325f916";
++    sha256 = "257f530ffd73754bd008454826905657b329053364597479bb9774437a396837";
    };
  
-   LC_ALL = "en_US.UTF-8";
+   propagatedBuildInputs = [
