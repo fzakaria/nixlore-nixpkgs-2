@@ -1,13 +1,13 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] charliecloud: 0.12 -> 0.18
-Date: Tue, 25 Aug 2020 09:32:28 +0000
-Message-ID: <95888.rc476313254@nixpkgs.nixlore.dev>
+Date: Tue, 25 Aug 2020 09:40:37 +0000
+Message-ID: <95888.rc476318309@nixpkgs.nixlore.dev>
 In-Reply-To: <95888.rc476291750@nixpkgs.nixlore.dev>
 References: <95888@nixpkgs.nixlore.dev> <95888.rc476291750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95888#discussion_r476313254
-X-GitHub-Login: bzizou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95888#discussion_r476318309
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,16 @@ Content-Transfer-Encoding: 8bit
 > +  nativeBuildInputs = [ autoreconfHook ];
 > +  propagatedBuildInputs = [ python3 docker ] ++ (with python3Packages; [ lark-parser requests ]);
 
-So, 
-1. NOK
-2. Don't know how to patch the code for the python packages to be invlolved with their full path...
-3. Is there a Nix function to wrap some specific python binaries? or do I have to use `buildPythonApplication` (which requires a `setup.py` file which is not provided here)
+>     1. NOK
+
+The configure script seems to support `--with-python`. Did you try:
+
+```nix
+  configureFlags = let
+    pythonEnv = python3.withPackages (ps: [ ps.lark-parser ps.requests ]);
+  in [
+    "--with-python=${pythonEnv}/bin/python3"
+  ];
+```
+
+You could check if there is a similar flag for Docker.
