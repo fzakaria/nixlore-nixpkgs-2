@@ -1,36 +1,26 @@
-From: =?utf-8?q?J=C3=A9r=C3=B4me_LOYET?= <822436+fatpat@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chirp: 20200430 -> 20200807
-Date: Tue, 25 Aug 2020 06:32:36 +0000
-Message-ID: <96241.patch.fd51d8a3d541@nixpkgs.nixlore.dev>
-In-Reply-To: <96241@nixpkgs.nixlore.dev>
-References: <96241@nixpkgs.nixlore.dev>
+Subject: qtquickcontrols does not compile on master
+Date: Tue, 25 Aug 2020 06:32:43 +0000
+Message-ID: <96242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96241/commits/fd51d8a3d541295e031d31c17d6bbb340c42fbda
-X-GitHub-Login: fatpat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96242
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/chirp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I can no longer compile various packages that depend on `qt5`, because `qtquickcontrols` is broken in current versions of `master`. According to git bisect, the commit that caused this issue is 5530043208f0bef7aa4963f14cf599b74e9fd7e8 by @ttuegel. The error message I during the build is:
 
-diff --git a/pkgs/applications/radio/chirp/default.nix b/pkgs/applications/radio/chirp/default.nix
-index 377619f5088c..8fb719567d55 100644
---- a/pkgs/applications/radio/chirp/default.nix
-+++ b/pkgs/applications/radio/chirp/default.nix
-@@ -4,11 +4,11 @@
- }:
- python2.pkgs.buildPythonApplication rec {
-   pname = "chirp-daily";
--  version = "20200430";
-+  version = "20200807";
- 
-   src = fetchurl {
-     url = "https://trac.chirp.danplanet.com/chirp_daily/daily-${version}/${pname}-${version}.tar.gz";
--    sha256 = "060fzplgmpfrk6wkfaasx7phpfk90mmylk6drbwzk4f9r1655vda";
-+    sha256 = "60b682793698e6427ad485546eae3a044b8290a220f190633158a2fb0e942fa0";
-   };
- 
-   propagatedBuildInputs = with python2.pkgs; [
+~~~
+mkdir: cannot create directory '/nix/store/w8k3lq0mxlwkjxqvak956p3jfrhhbmx7-qtdeclarative-5.14.2-bin/lib/qt-5.14.2/qml/QtQuick/Controls': Permission denied
+make[2]: *** [Makefile:1642: install_qmlcacheinst] Error 1
+make[2]: Leaving directory '/build/qtquickcontrols-everywhere-src-5.14.2/src/controls'
+make[1]: *** [Makefile:64: sub-controls-install_subtargets] Error 2
+make[1]: Leaving directory '/build/qtquickcontrols-everywhere-src-5.14.2/src'
+make: *** [Makefile:61: sub-src-install_subtargets] Error 2
+builder for '/nix/store/682c2y33slg99jznhp1nzcymjs8jxdnb-qtquickcontrols-5.14.2.drv' failed with exit code 2
+~~~
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/96242
