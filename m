@@ -1,45 +1,36 @@
-From: "georgewhewell" <georgerw@gmail.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] spotipy: fix build
-Date: Tue, 25 Aug 2020 11:19:14 +0000
-Message-ID: <96272.patch.e1fe7570dbf9@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] python27Packages.jwcrypto: 0.7 -> 0.8
+Date: Tue, 25 Aug 2020 11:19:15 +0000
+Message-ID: <96272.patch.ed54d16c5f0c@nixpkgs.nixlore.dev>
 In-Reply-To: <96272@nixpkgs.nixlore.dev>
 References: <96272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96272/commits/e1fe7570dbf91b31824fa455a38df8dbdc202445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96272/commits/ed54d16c5f0c750036cc018644e532d875cba266
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/spotipy/default.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/jwcrypto/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/spotipy/default.nix b/pkgs/development/python-modules/spotipy/default.nix
-index 52f4d32f0e37..47b12a3565dd 100644
---- a/pkgs/development/python-modules/spotipy/default.nix
-+++ b/pkgs/development/python-modules/spotipy/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, buildPythonPackage, fetchPypi, requests }:
-+{ stdenv, buildPythonPackage, fetchPypi, requests, six, mock }:
+diff --git a/pkgs/development/python-modules/jwcrypto/default.nix b/pkgs/development/python-modules/jwcrypto/default.nix
+index 997e3aedf531..42ed4cf8794b 100644
+--- a/pkgs/development/python-modules/jwcrypto/default.nix
++++ b/pkgs/development/python-modules/jwcrypto/default.nix
+@@ -6,11 +6,11 @@
  
  buildPythonPackage rec {
-   pname = "spotipy";
-@@ -9,7 +9,15 @@ buildPythonPackage rec {
-     sha256 = "d1a85b8831ed60d2290ab9bbba289c548fb9680889757252c02dab2f2327d865";
+   pname = "jwcrypto";
+-  version = "0.7";
++  version = "0.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "002i60yidafpr642qcxrd74d8frbc4ci8vfysm05vqydcri1zgmd";
++    sha256 = "b7fee2635bbefdf145399392f5be26ad54161c8271c66b5fe107b4b452f06c24";
    };
  
--  propagatedBuildInputs = [ requests ];
-+  propagatedBuildInputs = [ requests six ];
-+  checkInputs = [ mock ];
-+
-+  preConfigure = ''
-+    substituteInPlace setup.py \
-+      --replace "mock==2.0.0" "mock"
-+  '';
-+
-+  pythonImportsCheck = [ "spotipy" ];
- 
-   meta = with stdenv.lib; {
-     homepage = "https://spotipy.readthedocs.org/";
+   propagatedBuildInputs = [
