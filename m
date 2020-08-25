@@ -1,53 +1,165 @@
-From: "Guillaume Desforges" <aceus02@gmail.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] pythonPackages.librosa: fix required package pooch
-Date: Tue, 25 Aug 2020 11:18:58 +0000
-Message-ID: <96272.patch.9317aa779410@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] python.pkgs.graphviz: 0.10.1 -> 0.14.1
+Date: Tue, 25 Aug 2020 11:18:59 +0000
+Message-ID: <96272.patch.1b260a893852@nixpkgs.nixlore.dev>
 In-Reply-To: <96272@nixpkgs.nixlore.dev>
 References: <96272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96272/commits/9317aa779410047fb9ba20a672c72e5d20aff806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96272/commits/1b260a89385276d64dd55343a8a2ac3e8a10b8f3
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/librosa/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ .../python-modules/graphviz/default.nix       |  4 +-
+ .../graphviz/hardcode-graphviz-path.patch     | 73 ++++++++-----------
+ 2 files changed, 31 insertions(+), 46 deletions(-)
 
-diff --git a/pkgs/development/python-modules/librosa/default.nix b/pkgs/development/python-modules/librosa/default.nix
-index 3f841dabcdac..0fc5d857fb84 100644
---- a/pkgs/development/python-modules/librosa/default.nix
-+++ b/pkgs/development/python-modules/librosa/default.nix
-@@ -9,6 +9,7 @@
- , audioread
- , resampy
- , soundfile
-+, pooch
- }:
+diff --git a/pkgs/development/python-modules/graphviz/default.nix b/pkgs/development/python-modules/graphviz/default.nix
+index 78f810df4104..f531c547f9cc 100644
+--- a/pkgs/development/python-modules/graphviz/default.nix
++++ b/pkgs/development/python-modules/graphviz/default.nix
+@@ -13,14 +13,14 @@
  
  buildPythonPackage rec {
-@@ -20,15 +21,21 @@ buildPythonPackage rec {
-     sha256 = "af0b9f2ed4bbf6aecbc448a4cd27c16453c397cb6bef0f0cfba0e63afea2b839";
+   pname = "graphviz";
+-  version = "0.10.1";
++  version = "0.14.1";
+ 
+   # patch does not apply to PyPI tarball due to different line endings
+   src = fetchFromGitHub {
+     owner = "xflr6";
+     repo = "graphviz";
+     rev = version;
+-    sha256 = "1vqk4xy45c72la56j24z9jmjp5a0aa2k32fybnlbkzqjvvbl72d8";
++    sha256 = "02bdiac5x93f2mjw5kpgs6kv81hzg07y0mw1nxvhyg8aignzmh3c";
    };
  
--  propagatedBuildInputs = [ joblib matplotlib six scikitlearn decorator audioread resampy soundfile ];
-+  propagatedBuildInputs = [ joblib matplotlib six scikitlearn decorator audioread resampy soundfile pooch ];
- 
-   # No tests
-+  # 1. Internet connection is required
-+  # 2. Got error "module 'librosa' has no attribute 'version'"
-   doCheck = false;
- 
-+  # check that import works, this allows to capture errors like https://github.com/librosa/librosa/issues/1160
-+  pythonImportsCheck = [ "librosa" ];
-+
-   meta = with stdenv.lib; {
-     description = "Python module for audio and music processing";
-     homepage = "http://librosa.github.io/";
-     license = licenses.isc;
-+    maintainers = with maintainers; [ GuillaumeDesforges ];
-   };
- 
- }
+   patches = [
+diff --git a/pkgs/development/python-modules/graphviz/hardcode-graphviz-path.patch b/pkgs/development/python-modules/graphviz/hardcode-graphviz-path.patch
+index ad632974c28c..d6da1ff47ce7 100644
+--- a/pkgs/development/python-modules/graphviz/hardcode-graphviz-path.patch
++++ b/pkgs/development/python-modules/graphviz/hardcode-graphviz-path.patch
+@@ -1,38 +1,39 @@
+ diff --git a/graphviz/backend.py b/graphviz/backend.py
+-index 704017b..fe4aefe 100644
++index 6f4cc0c..bc4781e 100644
+ --- a/graphviz/backend.py
+ +++ b/graphviz/backend.py
+-@@ -114,7 +114,7 @@ def command(engine, format, filepath=None, renderer=None, formatter=None):
+-     suffix = '.'.join(reversed(format_arg))
+-     format_arg = ':'.join(format_arg)
++@@ -122,7 +122,7 @@ def command(engine, format_, filepath=None, renderer=None, formatter=None):
++         raise ValueError('unknown formatter: %r' % formatter)
+  
+--    cmd = [engine, '-T%s' % format_arg]
+-+    cmd = [os.path.join('@graphviz@/bin', engine), '-T%s' % format_arg]
+-     rendered = None
+-     if filepath is not None:
+-         cmd.extend(['-O', filepath])
+-@@ -217,7 +217,7 @@ def version():
++     output_format = [f for f in (format_, renderer, formatter) if f is not None]
++-    cmd = [engine, '-T%s' % ':'.join(output_format)]
+++    cmd = [os.path.join('@graphviz@/bin', engine), '-T%s' % ':'.join(output_format)]
++ 
++     if filepath is None:
++         rendered = None
++@@ -255,7 +255,7 @@ def version():
+          subprocess.CalledProcessError: If the exit status is non-zero.
+          RuntimmeError: If the output cannot be parsed into a version number.
+      """
+ -    cmd = ['dot', '-V']
+ +    cmd = ['@graphviz@/bin/dot', '-V']
+-     out, _ = run(cmd, check=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+- 
+-     info = out.decode('ascii')
++     out, _ = run(cmd, check=True, encoding='ascii',
++                  stdout=subprocess.PIPE,
++                  stderr=subprocess.STDOUT)
+ diff --git a/tests/test_backend.py b/tests/test_backend.py
+-index 7ec12f7..2e8550d 100644
++index 9f307f5..e43bf5b 100644
+ --- a/tests/test_backend.py
+ +++ b/tests/test_backend.py
+-@@ -47,6 +47,7 @@ def test_render_formatter_unknown():
+-         render('dot', 'ps', 'nonfilepath', 'ps', '')
++@@ -50,7 +50,7 @@ def test_run_encoding_mocked(mocker, Popen, input=u'sp\xe4m', encoding='utf-8'):
++         m.decode.assert_called_once_with(encoding)
+  
+  
++-@pytest.exe
+ +@pytest.mark.skip(reason='empty $PATH has no effect')
+  @pytest.mark.usefixtures('empty_path')
+- def test_render_missing_executable():
+-     with pytest.raises(ExecutableNotFound, match=r'execute'):
+-@@ -85,7 +86,7 @@ def test_render_mocked(capsys, mocker, Popen, quiet):
++ @pytest.mark.parametrize('func, args', [
++     (render, ['dot', 'pdf', 'nonfilepath']),
++@@ -143,7 +143,7 @@ def test_render_mocked(capsys, mocker, Popen, quiet):  # noqa: N803
+  
+      assert render('dot', 'pdf', 'nonfilepath', quiet=quiet) == 'nonfilepath.pdf'
+  
+@@ -40,25 +41,17 @@ index 7ec12f7..2e8550d 100644
+ +    Popen.assert_called_once_with(['@graphviz@/bin/dot', '-Tpdf', '-O', 'nonfilepath'],
+                                    stdout=subprocess.PIPE,
+                                    stderr=subprocess.PIPE,
+-                                   startupinfo=mocker.ANY)
+-@@ -94,6 +95,7 @@ def test_render_mocked(capsys, mocker, Popen, quiet):
+-     assert capsys.readouterr() == ('', '' if quiet else 'stderr')
+- 
+- 
+-+@pytest.mark.skip(reason='empty $PATH has no effect')
+- @pytest.mark.usefixtures('empty_path')
+- def test_pipe_missing_executable():
+-     with pytest.raises(ExecutableNotFound, match=r'execute'):
+-@@ -143,7 +145,7 @@ def test_pipe_pipe_invalid_data_mocked(mocker, py2, Popen, quiet):  # noqa: N803
+-     assert e.value.returncode is mocker.sentinel.returncode
++                                   cwd=None, startupinfo=mocker.ANY)
++@@ -201,7 +201,7 @@ def test_pipe_pipe_invalid_data_mocked(mocker, py2, Popen, quiet):  # noqa: N803
+      assert e.value.stdout is mocker.sentinel.out
+-     assert e.value.stderr is err
++     e.value.stdout = mocker.sentinel.new_stdout
++     assert e.value.stdout is mocker.sentinel.new_stdout
+ -    Popen.assert_called_once_with(['dot', '-Tpng'],
+ +    Popen.assert_called_once_with(['@graphviz@/bin/dot', '-Tpng'],
+                                    stdin=subprocess.PIPE,
+                                    stdout=subprocess.PIPE,
+                                    stderr=subprocess.PIPE,
+-@@ -166,7 +168,7 @@ def test_pipe_mocked(capsys, mocker, Popen, quiet):  # noqa: N803
++@@ -224,7 +224,7 @@ def test_pipe_mocked(capsys, mocker, Popen, quiet):  # noqa: N803
+  
+      assert pipe('dot', 'png', b'nongraph', quiet=quiet) is mocker.sentinel.out
+  
+@@ -67,16 +60,8 @@ index 7ec12f7..2e8550d 100644
+                                    stdin=subprocess.PIPE,
+                                    stdout=subprocess.PIPE,
+                                    stderr=subprocess.PIPE,
+-@@ -176,6 +178,7 @@ def test_pipe_mocked(capsys, mocker, Popen, quiet):  # noqa: N803
+-     assert capsys.readouterr() == ('', '' if quiet else 'stderr')
+- 
+- 
+-+@pytest.mark.skip(reason='empty $PATH has no effect')
+- @pytest.mark.usefixtures('empty_path')
+- def test_version_missing_executable():
+-     with pytest.raises(ExecutableNotFound, match=r'execute'):
+-@@ -196,7 +199,7 @@ def test_version_parsefail_mocked(mocker, Popen):
+-     with pytest.raises(RuntimeError):
++@@ -250,7 +250,7 @@ def test_version_parsefail_mocked(mocker, Popen):  # noqa: N803
++     with pytest.raises(RuntimeError, match=r'nonversioninfo'):
+          version()
+  
+ -    Popen.assert_called_once_with(['dot', '-V'],
+@@ -84,9 +69,9 @@ index 7ec12f7..2e8550d 100644
+                                    stdout=subprocess.PIPE,
+                                    stderr=subprocess.STDOUT,
+                                    startupinfo=mocker.ANY)
+-@@ -211,7 +214,7 @@ def test_version_mocked(mocker, Popen):
++@@ -269,7 +269,7 @@ def test_version_mocked(mocker, Popen, stdout, expected):  # noqa: N803
+  
+-     assert version() == (1, 2, 3)
++     assert version() == expected
+  
+ -    Popen.assert_called_once_with(['dot', '-V'],
+ +    Popen.assert_called_once_with(['@graphviz@/bin/dot', '-V'],
