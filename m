@@ -1,40 +1,25 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elvish: 0.14.0 -> 0.14.1
-Date: Tue, 25 Aug 2020 12:44:49 +0000
-Message-ID: <96276.patch.7ec800fda1b1@nixpkgs.nixlore.dev>
-In-Reply-To: <96276@nixpkgs.nixlore.dev>
-References: <96276@nixpkgs.nixlore.dev>
+Subject: Re: NixOS Tests broken in master and staging
+Date: Tue, 25 Aug 2020 12:46:13 +0000
+Message-ID: <96197.c680002823@nixpkgs.nixlore.dev>
+In-Reply-To: <96197@nixpkgs.nixlore.dev>
+References: <96197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96276/commits/7ec800fda1b1a6cbc6042c1d4cbfd095134b1e5f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96197#issuecomment-680002823
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/elvish/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```$ /nix/store/0bkyaqz81g7q7fjgdnddszjif44hb088-extra-utils/bin/dmsetup
+/nix/store/0bkyaqz81g7q7fjgdnddszjif44hb088-extra-utils/bin/dmsetup: error while loading shared libraries: libblkid.so.1: cannot open shared object file: No such file or directory
 
-diff --git a/pkgs/shells/elvish/default.nix b/pkgs/shells/elvish/default.nix
-index 64dd3cd70c7f..2cb45f33f7bc 100644
---- a/pkgs/shells/elvish/default.nix
-+++ b/pkgs/shells/elvish/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "elvish";
--  version = "0.14.0";
-+  version = "0.14.1";
- 
-   excludedPackages = [ "website" ];
- 
-@@ -12,7 +12,7 @@ buildGoModule rec {
-     owner = "elves";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1jsxhnm82pjzwvcjq7vrlldyjnv5j6c83a13dj6zphlqq99z68l4";
-+    sha256 = "05wp3cx4s2cjf60yncdpmycs5h4z1dlin56dmljmfwz4z099079b";
-   };
- 
-   vendorSha256 = "1f971n17h9bc0qcgs9ipiaw0x9807mz761fqm605br4ch1kp0897";
+$ ldd /nix/store/0bkyaqz81g7q7fjgdnddszjif44hb088-extra-utils/bin/dmsetup
+        linux-vdso.so.1 (0x00007ffdc4d9a000)
+        libdevmapper.so.1.02 => /nix/store/0bkyaqz81g7q7fjgdnddszjif44hb088-extra-utils/lib/libdevmapper.so.1.02 (0x00007f3a6cf4f000)
+        libc.so.6 => /nix/store/0bkyaqz81g7q7fjgdnddszjif44hb088-extra-utils/lib/libc.so.6 (0x00007f3a6cd90000)
+        libblkid.so.1 => not found
+        libm.so.6 => /nix/store/bqbg6hb2jsl3kvf6jgmgfdqy06fpjrrn-glibc-2.30/lib/libm.so.6 (0x00007f3a6cc50000)
+        libpthread.so.0 => /nix/store/bqbg6hb2jsl3kvf6jgmgfdqy06fpjrrn-glibc-2.30/lib/libpthread.so.0 (0x00007f3a6cc2f000)
+        /nix/store/0bkyaqz81g7q7fjgdnddszjif44hb088-extra-utils/lib/ld-linux-x86-64.so.2 => /nix/store/bqbg6hb2jsl3kvf6jgmgfdqy06fpjrrn-glibc-2.30/lib64/ld-linux-x86-64.so.2 (0x00007f3a6cfd6000)
