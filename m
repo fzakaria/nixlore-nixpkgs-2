@@ -1,74 +1,73 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/18] pythonPackages.defcon: init at 0.7.2
-Date: Tue, 25 Aug 2020 22:17:36 +0000
-Message-ID: <96315.patch.721ebaac5d88@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/18] pythonPackages.booleanoperations: init at 0.9.0
+Date: Tue, 25 Aug 2020 22:17:37 +0000
+Message-ID: <96315.patch.fe4e1dd71b99@nixpkgs.nixlore.dev>
 In-Reply-To: <96315@nixpkgs.nixlore.dev>
 References: <96315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96315/commits/721ebaac5d881ab8f37c949e914e740cdd6bda16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96315/commits/fe4e1dd71b99209fb80e880bebb35a51f87d88c8
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/defcon/default.nix         | 35 +++++++++++++++++++
+ .../booleanoperations/default.nix             | 34 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/defcon/default.nix
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/booleanoperations/default.nix
 
-diff --git a/pkgs/development/python-modules/defcon/default.nix b/pkgs/development/python-modules/defcon/default.nix
+diff --git a/pkgs/development/python-modules/booleanoperations/default.nix b/pkgs/development/python-modules/booleanoperations/default.nix
 new file mode 100644
-index 000000000000..25c590299922
+index 000000000000..c747df90f5a5
 --- /dev/null
-+++ b/pkgs/development/python-modules/defcon/default.nix
-@@ -0,0 +1,35 @@
-+{ lib, buildPythonPackage, fetchPypi, pythonOlder
-+, fonttools
-+, pytest, pytestrunner, lxml, fs, unicodedata2, fontpens
++++ b/pkgs/development/python-modules/booleanoperations/default.nix
+@@ -0,0 +1,34 @@
++{ lib, buildPythonPackage, fetchPypi
++, fonttools, fs, pyclipper, defcon, fontpens
++, setuptools_scm, pytest
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "defcon";
-+  version = "0.7.2";
++  pname = "booleanOperations";
++  version = "0.9.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1lfqsvxmq1j0nvp26gidnqkj1dyxv7jalc6i7fz1r3nc7niflrqr";
++    sha256 = "1f41lb19m8azchl1aqz6j5ycbspb8jsf1cnn42hlydxd68f85ylc";
 +    extension = "zip";
 +  };
 +
++  nativeBuildInputs = [ setuptools_scm ];
++
 +  propagatedBuildInputs = [
 +    fonttools
-+  ];
-+
-+  checkInputs = [
-+    pytest
-+    pytestrunner
-+    lxml
 +    fs
-+    unicodedata2
++    pyclipper
++    defcon
 +    fontpens
 +  ];
 +
++  checkInputs = [ pytest ];
++
 +  meta = with lib; {
-+    description = "A set of UFO based objects for use in font editing applications";
-+    homepage = "https://github.com/robotools/defcon";
++    description = "Boolean operations on paths";
++    homepage = "https://github.com/typemytype/booleanOperations";
 +    license = licenses.mit;
 +    maintainers = [ maintainers.sternenseemann ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b096d911b2a9..37b386dbd96a 100644
+index 37b386dbd96a..ac20b9776592 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2206,6 +2206,8 @@ in {
+@@ -2087,6 +2087,8 @@ in {
  
-   debian = callPackage ../development/python-modules/debian {};
+   boltztrap2 = callPackage ../development/python-modules/boltztrap2 { };
  
-+  defcon = callPackage ../development/python-modules/defcon { };
++  booleanoperations = callPackage ../development/python-modules/booleanoperations { };
 +
-   defusedxml = callPackage ../development/python-modules/defusedxml {};
+   boolean-py = callPackage ../development/python-modules/boolean-py { };
  
-   dodgy = callPackage ../development/python-modules/dodgy { };
+   bumps = callPackage ../development/python-modules/bumps {};
