@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qtdeclarative: revert "Patch for scrollbar regression"
-Date: Tue, 25 Aug 2020 11:07:56 +0000
-Message-ID: <96248.c679959046@nixpkgs.nixlore.dev>
-In-Reply-To: <96248@nixpkgs.nixlore.dev>
-References: <96248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: convert patch series files to Nix expressions
+Date: Tue, 25 Aug 2020 11:08:07 +0000
+Message-ID: <96269.r474372018@nixpkgs.nixlore.dev>
+In-Reply-To: <96269@nixpkgs.nixlore.dev>
+References: <96269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96248#issuecomment-679959046
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96269#pullrequestreview-474372018
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, yes, I pushed that Picard update here by mistake. Will fix that in a second... The patch is in master already anyway.
+Approved.
+
+Reviewed-by: edolstra <edolstra@users.noreply.github.com>
