@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] python: pytest-doctestplus: 0.7.0 -> 0.8.0
-Date: Tue, 25 Aug 2020 13:04:48 +0000
-Message-ID: <96280.patch.a5df5657e398@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] python: pytest-forked: 1.1.3 -> 1.3.0
+Date: Tue, 25 Aug 2020 13:04:49 +0000
+Message-ID: <96280.patch.43654c03852a@nixpkgs.nixlore.dev>
 In-Reply-To: <96280@nixpkgs.nixlore.dev>
 References: <96280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96280/commits/a5df5657e398b4e75325434be5b88639710d148f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96280/commits/43654c03852ae5a395308326eab5c394f6499277
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/pytest-doctestplus/default.nix | 4 ++--
+ pkgs/development/python-modules/pytest-forked/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-doctestplus/default.nix b/pkgs/development/python-modules/pytest-doctestplus/default.nix
-index 421cca339844..c9c373a27525 100644
---- a/pkgs/development/python-modules/pytest-doctestplus/default.nix
-+++ b/pkgs/development/python-modules/pytest-doctestplus/default.nix
-@@ -9,12 +9,12 @@
+diff --git a/pkgs/development/python-modules/pytest-forked/default.nix b/pkgs/development/python-modules/pytest-forked/default.nix
+index 3139e32a0b17..89200f519e76 100644
+--- a/pkgs/development/python-modules/pytest-forked/default.nix
++++ b/pkgs/development/python-modules/pytest-forked/default.nix
+@@ -7,11 +7,11 @@
  
  buildPythonPackage rec {
-   pname = "pytest-doctestplus";
--  version = "0.7.0";
-+  version = "0.8.0";
-   disabled = isPy27; # abandoned upstream
+   pname = "pytest-forked";
+-  version = "1.1.3";
++  version = "1.3.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "ed440f43e33191f09aed7bbc4f60db3dfb8f295ab33e04c59302af7eda9e29aa";
-+    sha256 = "fb083925a17ce636f33997c275f61123e63372c1db11fefac1e991ed25a4ca37";
+-    sha256 = "1805699ed9c9e60cb7a8179b8d4fa2b8898098e82d229b0825d8095f0f261100";
++    sha256 = "6aa9ac7e00ad1a539c41bec6d21011332de671e938c7637378ec9710204e37ca";
    };
  
-   propagatedBuildInputs = [
+   buildInputs = [ pytest setuptools_scm ];
