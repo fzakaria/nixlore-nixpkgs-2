@@ -1,42 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fly: 6.4.1 -> 6.5.0
-Date: Tue, 25 Aug 2020 03:36:49 +0000
-Message-ID: <96229.patch.46d33689d5c6@nixpkgs.nixlore.dev>
-In-Reply-To: <96229@nixpkgs.nixlore.dev>
-References: <96229@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.rising: init at 0.2.0post0
+Date: Tue, 25 Aug 2020 03:41:19 +0000
+Message-ID: <96230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96229/commits/46d33689d5c6fd338e896edffa8df2779834e6d2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96230
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/fly/default.nix            | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/continuous-integration/fly/default.nix b/pkgs/development/tools/continuous-integration/fly/default.nix
-index 55a4434658f8..34d30e08c500 100644
---- a/pkgs/development/tools/continuous-integration/fly/default.nix
-+++ b/pkgs/development/tools/continuous-integration/fly/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "fly";
--  version = "6.4.1";
-+  version = "6.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "concourse";
-     repo = "concourse";
-     rev = "v${version}";
--    sha256 = "16si1qm835yyvk2f0kwn9wnk8vpy5q4whgws1s2p6jr7dswg43h8";
-+    sha256 = "0x8q1l56h24mmq01j3hib2qg0g44z82mxhmmljy8yv5s2iir0sfh";
-   };
- 
--  vendorSha256 = "0nv9q3j9cja8c6d7ac8fzb8zf82zz1z77f8cxvn3vxjki7fhlavm";
-+  vendorSha256 = "1fxbxkg7disndlmb065abnfn7sn79qclkcbizmrq49f064w1ijr4";
- 
-   doCheck = false;
- 
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [NA] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [NA] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96230
+base-commit: a95bf523fcaeba58e93fdf27c3ee7dc5911beb8b
