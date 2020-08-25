@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Electron player: init at 2.0.8
-Date: Tue, 25 Aug 2020 11:50:11 +0000
-Message-ID: <96253.c679976931@nixpkgs.nixlore.dev>
-In-Reply-To: <96253@nixpkgs.nixlore.dev>
-References: <96253@nixpkgs.nixlore.dev>
+Subject: Re: qtquickcontrols-5.14.2 fails to build
+Date: Tue, 25 Aug 2020 11:53:29 +0000
+Message-ID: <96268.c679978256@nixpkgs.nixlore.dev>
+In-Reply-To: <96268@nixpkgs.nixlore.dev>
+References: <96268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96253#issuecomment-679976931
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96268#issuecomment-679978256
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/268
+May have been "fixed" by the revert merged in https://github.com/NixOS/nixpkgs/pull/96248
