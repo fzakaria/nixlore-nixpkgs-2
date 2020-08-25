@@ -1,38 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] enchant: 2.2.8 -> 2.2.9
-Date: Tue, 25 Aug 2020 12:06:59 +0000
-Message-ID: <96274.patch.468bf6a54405@nixpkgs.nixlore.dev>
-In-Reply-To: <96274@nixpkgs.nixlore.dev>
-References: <96274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] shadowsocks service: support plugins
+Date: Tue, 25 Aug 2020 12:11:46 +0000
+Message-ID: <96127.c679986365@nixpkgs.nixlore.dev>
+In-Reply-To: <96127@nixpkgs.nixlore.dev>
+References: <96127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96274/commits/468bf6a544059a440e66525ca48d1cd8af06f136
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96127#issuecomment-679986365
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/enchant/2.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/enchant/2.x.nix b/pkgs/development/libraries/enchant/2.x.nix
-index 65d85eddbe40..51f13de08a8b 100644
---- a/pkgs/development/libraries/enchant/2.x.nix
-+++ b/pkgs/development/libraries/enchant/2.x.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "enchant";
--  version = "2.2.8";
-+  version = "2.2.9";
- 
-   outputs = [ "out" "dev" ];
- 
-   src = fetchurl {
-     url = "https://github.com/AbiWord/${pname}/releases/download/v${version}/${pname}-${version}.tar.gz";
--    sha256 = "0m9m564qqwbssvvf7y3dlz1yxzqsjiqy1yd2zsmb3l0d7y2y5df7";
-+    sha256 = "0g1gf86jzxxhnhkn7jvgi0k9agzav2zr8pjnpgdwpvgmfci3v6mj";
-   };
- 
-   nativeBuildInputs = [
+can you add examples to the options also? If you have time, you could maybe add a nixos test for the service.
