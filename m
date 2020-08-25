@@ -1,15 +1,15 @@
-From: "xavierzwirtz" <xavierzwirtz@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esy: init at 0.6.6
-Date: Tue, 25 Aug 2020 21:33:56 +0000
-Message-ID: <96234.c680281088@nixpkgs.nixlore.dev>
-In-Reply-To: <96234@nixpkgs.nixlore.dev>
-References: <96234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: wpa_supplicant: warn on unused config
+Date: Tue, 25 Aug 2020 21:34:18 +0000
+Message-ID: <96263.merged.1598391258@nixpkgs.nixlore.dev>
+In-Reply-To: <96263@nixpkgs.nixlore.dev>
+References: <96263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96234#issuecomment-680281088
-X-GitHub-Login: xavierzwirtz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96263
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Benefit of the FHS root is the OPAM ecosystem will work without requiring changes to any packages. I do not have an amazing amount of experience with Nix though, so I am unsure what the trade-offs are with this solution. I copied this approach from the flutter compiler.
+Merged into master as 49dba2c4ad8c8d2d7d94db94366093f83af913ba.
