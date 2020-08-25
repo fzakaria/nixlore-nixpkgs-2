@@ -1,36 +1,40 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] python: libtmux: 0.8.2 -> 0.8.3
-Date: Tue, 25 Aug 2020 13:03:42 +0000
-Message-ID: <96280.patch.61b006e9de7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] python: lightparam: 0.3.7 -> 0.4.6
+Date: Tue, 25 Aug 2020 13:03:43 +0000
+Message-ID: <96280.patch.3658ffdb5454@nixpkgs.nixlore.dev>
 In-Reply-To: <96280@nixpkgs.nixlore.dev>
 References: <96280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96280/commits/61b006e9de7de7c25532da4707a49fa55dfcb81d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96280/commits/3658ffdb5454ecc4e65ec9d5b8edf98094ead97b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/libtmux/default.nix | 4 ++--
+ pkgs/development/python-modules/lightparam/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/libtmux/default.nix b/pkgs/development/python-modules/libtmux/default.nix
-index 65accea559a1..605cbe040269 100644
---- a/pkgs/development/python-modules/libtmux/default.nix
-+++ b/pkgs/development/python-modules/libtmux/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/lightparam/default.nix b/pkgs/development/python-modules/lightparam/default.nix
+index 6681b528b8c1..b3ddb7655c0c 100644
+--- a/pkgs/development/python-modules/lightparam/default.nix
++++ b/pkgs/development/python-modules/lightparam/default.nix
+@@ -4,7 +4,7 @@
  
  buildPythonPackage rec {
-   pname = "libtmux";
--  version = "0.8.2";
-+  version = "0.8.3";
+   pname = "lightparam";
+-  version = "0.3.7";
++  version = "0.4.6";
+   disabled = !isPy3k;
+   format = "wheel";
  
-   src = fetchPypi {
+@@ -12,7 +12,7 @@ buildPythonPackage rec {
      inherit pname version;
--    sha256 = "0nh6dvf8g93hv7cma6r8l88k8l20zck6a0ax29mrdg03f9hqdk9a";
-+    sha256 = "a4c7379604ccdc684aa865723211184709f9a2b45511772989b5f26ad156650e";
+     format = "wheel";
+     python = "py3";
+-    sha256 = "53d5d5b225bac27bc14929c9ad4e51ece4f692813dd367f317fb1586145d93f1";
++    sha256 = "eca63016524208afb6a06db19baf659e698cce3ae2e57be15b37bc988549c631";
    };
  
-   checkInputs = [ pytest ];
+   propagatedBuildInputs = [
