@@ -1,38 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bpytop: 1.0.13 -> 1.0.21
-Date: Tue, 25 Aug 2020 06:26:47 +0000
-Message-ID: <96240.patch.9464310d3fe0@nixpkgs.nixlore.dev>
-In-Reply-To: <96240@nixpkgs.nixlore.dev>
-References: <96240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin: fix download URL
+Date: Tue, 25 Aug 2020 06:26:55 +0000
+Message-ID: <96221.c679828545@nixpkgs.nixlore.dev>
+In-Reply-To: <96221@nixpkgs.nixlore.dev>
+References: <96221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96240/commits/9464310d3fe0dff73488f5a33ca7c284f0db05ef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96221#issuecomment-679828545
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/bpytop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I have nothing against changing the URL, but the old one seems to work again?
 
-diff --git a/pkgs/tools/system/bpytop/default.nix b/pkgs/tools/system/bpytop/default.nix
-index 2751689209ba..a408f44ec10c 100644
---- a/pkgs/tools/system/bpytop/default.nix
-+++ b/pkgs/tools/system/bpytop/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bpytop";
--  version = "1.0.13";
-+  version = "1.0.21";
- 
-   src = fetchFromGitHub {
-     owner = "aristocratos";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1mrzl5ry5janifykp58gf5g7xw7522wvpp8hgq2hpfx52z6my1bj";
-+    sha256 = "10cygn4srmzk1b279hrlp4rjbldkzq7354fhm0jbmd3rp15b454p";
-   };
- 
-   buildInputs = [ makeWrapper ];
+Gah, you're right - I think I was actually seeing the failure fixed by #95889, due to an older nixpkgs ref, and wrongly jumped to the conclusion that things had changed since that PR. I think we can just delete this then. Sorry for the noise.
