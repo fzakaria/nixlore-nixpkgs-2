@@ -1,37 +1,31 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] python: ptpython: 3.0.3 -> 3.0.5
+Subject: [PATCH 0/1] haskellPackages.haskell-language-server: fix typo in update script
 Date: Tue, 25 Aug 2020 13:04:25 +0000
-Message-ID: <96280.patch.11d3fda5354e@nixpkgs.nixlore.dev>
-In-Reply-To: <96280@nixpkgs.nixlore.dev>
-References: <96280@nixpkgs.nixlore.dev>
+Message-ID: <96281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96280/commits/11d3fda5354e0873b0ac2debba0114d5e24f4f84
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96281
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ptpython/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/ptpython/default.nix b/pkgs/development/python-modules/ptpython/default.nix
-index 496dc2d2aaa2..30626972252a 100644
---- a/pkgs/development/python-modules/ptpython/default.nix
-+++ b/pkgs/development/python-modules/ptpython/default.nix
-@@ -3,12 +3,12 @@
- 
- buildPythonPackage rec {
-   pname = "ptpython";
--  version = "3.0.3";
-+  version = "3.0.5";
-   disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "9ac4e4047ca3a03133702a353a93cf56ca1ec1162bc7ecaff087a91c03e3827b";
-+    sha256 = "5094e7e4daa77453d3c33eb7b7ebbf1060be4446521865a94e698bc85ff15930";
-   };
- 
-   propagatedBuildInputs = [ appdirs prompt_toolkit docopt jedi pygments ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96281
+base-commit: 7dd3f3d191cf72ac73e9b5b90ae66dbe60b7bbca
