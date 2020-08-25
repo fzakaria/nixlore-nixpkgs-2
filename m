@@ -1,17 +1,15 @@
-From: "JJJollyjim" <JJJollyjim@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/test-driver: use pythons logging module
-Date: Tue, 25 Aug 2020 10:25:45 +0000
-Message-ID: <96254.c679941195@nixpkgs.nixlore.dev>
-In-Reply-To: <96254@nixpkgs.nixlore.dev>
-References: <96254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etcd_3_4: 3.4.10 -> 3.4.13
+Date: Tue, 25 Aug 2020 10:29:51 +0000
+Message-ID: <96256.merged.1598351391@nixpkgs.nixlore.dev>
+In-Reply-To: <96256@nixpkgs.nixlore.dev>
+References: <96256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96254#issuecomment-679941195
-X-GitHub-Login: JJJollyjim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96256
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Personally, I'd like to see automatic (streaming) output to the logger from `.succeed` and related functions, which would remove the need for most of these log statements (and generally make test development easier in some cases)
-
-(not saying that's needed for this PR, of course)
+Merged into master as bb267240dfc2f36c83251cbf4d700e044e2f9d64.
