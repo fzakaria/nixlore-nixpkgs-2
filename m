@@ -1,36 +1,30 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] python: rsa: 4.1.1 -> 4.6
-Date: Tue, 25 Aug 2020 13:05:12 +0000
-Message-ID: <96280.patch.f3d0e33dbd33@nixpkgs.nixlore.dev>
-In-Reply-To: <96280@nixpkgs.nixlore.dev>
-References: <96280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ginkgo: init at 1.14.0
+Date: Tue, 25 Aug 2020 13:05:13 +0000
+Message-ID: <96264.rc476432401@nixpkgs.nixlore.dev>
+In-Reply-To: <96264.patch.f5a35eaea432@nixpkgs.nixlore.dev>
+References: <96264@nixpkgs.nixlore.dev> <96264.patch.f5a35eaea432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96280/commits/f3d0e33dbd336d6266fdb9c00c187ddcce491f71
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96264#discussion_r476432401
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rsa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/ginkgo/default.nix b/pkgs/development/tools/ginkgo/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  vendorSha256 = "072amyw1ir18v9vk268j2y7dhw3lfwvxzvzsdqhnp50rxsa911bx";
+> +  doCheck = false;
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "BDD Testing Framework for Go";
+> +    homepage = "https://github.com/onsi/ginkgo";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ sascagrunert ];
 
-diff --git a/pkgs/development/python-modules/rsa/default.nix b/pkgs/development/python-modules/rsa/default.nix
-index 41bb4f17a1d3..a5380709eda9 100644
---- a/pkgs/development/python-modules/rsa/default.nix
-+++ b/pkgs/development/python-modules/rsa/default.nix
-@@ -11,11 +11,11 @@
- 
- buildPythonPackage rec {
-   pname = "rsa";
--  version = "4.1.1";
-+  version = "4.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1a7245638fa914ed6196b5e88fa5064cd95c7e65df800ec5d4f288e2b19fb4af";
-+    sha256 = "109ea5a66744dd859bf16fe904b8d8b627adafb9408753161e766a92e7d681fa";
-   };
- 
-   checkInputs = [ unittest2 mock ];
+```suggestion
+    maintainers = with maintainers; [ saschagrunert ];
+```
+Typo
