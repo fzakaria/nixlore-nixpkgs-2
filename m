@@ -1,17 +1,17 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libreoffice: Templates for LibreOffice Impress
-Date: Tue, 25 Aug 2020 19:54:56 +0000
-Message-ID: <94753.c680237444@nixpkgs.nixlore.dev>
-In-Reply-To: <94753@nixpkgs.nixlore.dev>
-References: <94753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] borgbackup: Allow backup of data streams
+Date: Tue, 25 Aug 2020 20:15:10 +0000
+Message-ID: <94685.c680246663@nixpkgs.nixlore.dev>
+In-Reply-To: <94685@nixpkgs.nixlore.dev>
+References: <94685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94753#issuecomment-680237444
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94685#issuecomment-680246663
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LouisDK1 please don't start to cc me randomly, I can only help if I'm familiar with the things you change. If that was due mentioned Chromium plugins then that makes sense. But I never touched the plugin related stuff. You can use things like the GitHub UI or `git shortlog -sne pkgs/applications/office/libreoffice/` (`pkgs/applications/networking/browsers/chromium/plugins.nix`, etc.) to find people that can potentially help ;)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-**Edit:** But as a hint: If you look at https://github.com/NixOS/nixpkgs/pull/94753/files the parts with a red text background are due to syntax errors.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/269
