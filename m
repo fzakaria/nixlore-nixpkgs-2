@@ -1,19 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python37Packages.tensorflow: 1.15.2 Fix
-Date: Tue, 25 Aug 2020 13:27:39 +0000
-Message-ID: <96273.r474479510@nixpkgs.nixlore.dev>
-In-Reply-To: <96273@nixpkgs.nixlore.dev>
-References: <96273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ginkgo: init at 1.14.0
+Date: Tue, 25 Aug 2020 13:28:45 +0000
+Message-ID: <96264.rc476448046@nixpkgs.nixlore.dev>
+In-Reply-To: <96264.rc476432401@nixpkgs.nixlore.dev>
+References: <96264@nixpkgs.nixlore.dev> <96264.rc476432401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96273#pullrequestreview-474479510
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96264#discussion_r476448046
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/tools/ginkgo/default.nix b/pkgs/development/tools/ginkgo/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  vendorSha256 = "072amyw1ir18v9vk268j2y7dhw3lfwvxzvzsdqhnp50rxsa911bx";
+> +  doCheck = false;
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "BDD Testing Framework for Go";
+> +    homepage = "https://github.com/onsi/ginkgo";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ sascagrunert ];
 
-Having another version of numpy is not an option. 
-
-In my opinion this expression needs to be removed. If you or anyone else needs older versions around, then you need to maintain them yourselves elsewhere.
+Ah yeah, thank you for the hint. Fixed :+1:
