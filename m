@@ -1,29 +1,21 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/workflows: pending-{set,clear}
-Date: Tue, 25 Aug 2020 07:25:03 +0000
-Message-ID: <96056.rc476232891@nixpkgs.nixlore.dev>
-In-Reply-To: <96056.rc476226506@nixpkgs.nixlore.dev>
-References: <96056@nixpkgs.nixlore.dev> <96056.rc476226506@nixpkgs.nixlore.dev>
+Subject: Re: test systemd-networkd-ipv6-prefix-delegation broken
+Date: Tue, 25 Aug 2020 07:33:43 +0000
+Message-ID: <96188.c679857245@nixpkgs.nixlore.dev>
+In-Reply-To: <96188@nixpkgs.nixlore.dev>
+References: <96188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96056#discussion_r476232891
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96188#issuecomment-679857245
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/pending-clear.yml b/.github/workflows/pending-clear.yml
-> @@ -0,0 +1,30 @@
-> [...]
-> +    runs-on: ubuntu-latest
-> +    steps:
-> +    - name: clear pending status
-> +      if: github.repository_owner == 'NixOS' && github.event.check_suite.app.name == 'OfBorg'
-> +      env:
-> +        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-> +        GSU_VERSION: "0.5.0"
-> +        GSU_URL: "https://github.com/cloudposse/github-status-updater/releases/download"
-
-> The $GITHUB_TOKEN token has some potentially-abusable permissions
-
-Sorry, meant to say it's using `pull_request_target` so the workflow would need to be modified on the base branch.
+Looking at the routing table of the ISP:
+```
+::1 dev lo proto kernel metric 256 pref medium
+2001:db8::/64 dev eth1 proto kernel metric 256 pref medium
+fe80::/64 dev eth1 proto kernel metric 256 pref medium
+```
+It's clear that the ISP machine does not know how to answer pings from any prefix within `2001:db8::/36` without it being exactly `2001:db8::/64` by chance. The ISP delegates prefixes from `2001:db8::/36` but does not have a routable entry for any but one `/64` prefix. IMO the correct fix here is to use `2001:db8::/36` to have a route for all delegated prefixes.
