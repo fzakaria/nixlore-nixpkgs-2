@@ -1,141 +1,31 @@
 From: "Rakesh Gupta" <rakesh.gupta@formbay.com.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python37Packaes.tensorflow: 1.15.2 Fix
-Date: Tue, 25 Aug 2020 11:49:51 +0000
-Message-ID: <96273.patch.eeffb1b3568c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] Fixed
+Date: Tue, 25 Aug 2020 11:49:52 +0000
+Message-ID: <96273.patch.1a3a3afafcac@nixpkgs.nixlore.dev>
 In-Reply-To: <96273@nixpkgs.nixlore.dev>
 References: <96273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96273/commits/eeffb1b3568c82e422cd643aeb14347bbc21a2d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96273/commits/1a3a3afafcac4d8d5bd7cf47c59e5d80d2365f66
 X-GitHub-Login: Rakesh4G
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/numpy/1.18.5.nix           | 94 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  3 +
- 2 files changed, 97 insertions(+)
- create mode 100644 pkgs/development/python-modules/numpy/1.18.5.nix
+ pkgs/top-level/python-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/numpy/1.18.5.nix b/pkgs/development/python-modules/numpy/1.18.5.nix
-new file mode 100644
-index 000000000000..0c9bac973203
---- /dev/null
-+++ b/pkgs/development/python-modules/numpy/1.18.5.nix
-@@ -0,0 +1,94 @@
-+{ lib
-+, fetchPypi
-+, python
-+, buildPythonPackage
-+, gfortran
-+, pytest
-+, blas
-+, lapack
-+, writeTextFile
-+, isPyPy
-+, cython
-+, setuptoolsBuildHook
-+ }:
-+
-+assert (!blas.isILP64) && (!lapack.isILP64);
-+
-+let
-+  cfg = writeTextFile {
-+    name = "site.cfg";
-+    text = (lib.generators.toINI {} {
-+      ${blas.implementation} = {
-+        include_dirs = "${lib.getDev blas}/include:${lib.getDev lapack}/include";
-+        library_dirs = "${blas}/lib:${lapack}/lib";
-+        libraries = "lapack,lapacke,blas,cblas";
-+      };
-+      lapack = {
-+        include_dirs = "${lib.getDev lapack}/include";
-+        library_dirs = "${lapack}/lib";
-+      };
-+      blas = {
-+        include_dirs = "${lib.getDev blas}/include";
-+        library_dirs = "${blas}/lib";
-+      };
-+    });
-+  };
-+in buildPythonPackage rec {
-+  pname = "numpy";
-+  version = "1.18.5";
-+  format = "pyproject.toml";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    extension = "zip";
-+    sha256 = "34e96e9dae65c4839bd80012023aadd6ee2ccb73ce7fdf3074c62f301e63120b";
-+  };
-+
-+  nativeBuildInputs = [ gfortran pytest cython setuptoolsBuildHook ];
-+  buildInputs = [ blas lapack ];
-+
-+  patches = lib.optionals python.hasDistutilsCxxPatch [
-+    # We patch cpython/distutils to fix https://bugs.python.org/issue1222585
-+    # Patching of numpy.distutils is needed to prevent it from undoing the
-+    # patch to distutils.
-+    ./numpy-distutils-C++.patch
-+  ];
-+
-+  preConfigure = ''
-+    sed -i 's/-faltivec//' numpy/distutils/system_info.py
-+    export NPY_NUM_BUILD_JOBS=$NIX_BUILD_CORES
-+  '';
-+
-+  preBuild = ''
-+    ln -s ${cfg} site.cfg
-+  '';
-+
-+  enableParallelBuilding = true;
-+
-+  doCheck = !isPyPy; # numpy 1.16+ hits a bug in pypy's ctypes, using either numpy or pypy HEAD fixes this (https://github.com/numpy/numpy/issues/13807)
-+
-+  checkPhase = ''
-+    runHook preCheck
-+    pushd dist
-+    ${python.interpreter} -c 'import numpy; numpy.test("fast", verbose=10)'
-+    popd
-+    runHook postCheck
-+  '';
-+
-+  passthru = {
-+    # just for backwards compatibility
-+    blas = blas.provider;
-+    blasImplementation = blas.implementation;
-+    inherit cfg;
-+  };
-+
-+  # Disable test
-+  # - test_large_file_support: takes a long time and can cause the machine to run out of disk space
-+  NOSE_EXCLUDE="test_large_file_support";
-+
-+  meta = {
-+    description = "Scientific tools for Python";
-+    homepage = "https://numpy.org/";
-+    maintainers = with lib.maintainers; [ fridh ];
-+  };
-+}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8ca643bf6efd..4f4febef93ac 100644
+index 4f4febef93ac..46a181204145 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5095,6 +5095,8 @@ in {
+@@ -5095,7 +5095,7 @@ in {
      else
        callPackage ../development/python-modules/numpy { };
  
-+  numpy_1_18_5 = callPackage ../development/python-modules/numpy/1.18.5.nix { }
-+
-   numpydoc = callPackage ../development/python-modules/numpydoc { };
+-  numpy_1_18_5 = callPackage ../development/python-modules/numpy/1.18.5.nix { }
++  numpy_1_18_5 = callPackage ../development/python-modules/numpy/1.18.5.nix { };
  
-   numpy-stl = callPackage ../development/python-modules/numpy-stl { };
-@@ -7344,6 +7346,7 @@ in {
-     cudnn = pkgs.cudnn_cudatoolkit_10;
-     nccl = pkgs.nccl_cudatoolkit_10;
-     openssl = pkgs.openssl_1_1;
-+    numpy = numpy_1_18_5;
-     inherit (pkgs.darwin.apple_sdk.frameworks) Foundation Security;
-   };
+   numpydoc = callPackage ../development/python-modules/numpydoc { };
  
