@@ -1,27 +1,26 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libappindicator: 12.10.0 -> 12.10.1.201020200706.1
-Date: Tue, 25 Aug 2020 20:21:54 +0000
-Message-ID: <96296.rc476714234@nixpkgs.nixlore.dev>
-In-Reply-To: <96296.patch.af62a956f064@nixpkgs.nixlore.dev>
-References: <96296@nixpkgs.nixlore.dev> <96296.patch.af62a956f064@nixpkgs.nixlore.dev>
+Subject: Re: pinentry-tty: skip build qt5 and gtk2 libraries
+Date: Tue, 25 Aug 2020 20:23:34 +0000
+Message-ID: <96306.c680250571@nixpkgs.nixlore.dev>
+In-Reply-To: <96306@nixpkgs.nixlore.dev>
+References: <96306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96296#discussion_r476714234
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96306#issuecomment-680250571
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libappindicator/default.nix b/pkgs/development/libraries/libappindicator/default.nix
-> @@ -1,32 +1,41 @@
-> [...]
-> +  sourceRoot = "~indicator-applet-developers/libappindicator/trunk";
-> +
-> +  nativeBuildInputs = [
-> +    pkg-config
-> +    autoreconfHook
-> +    vala
-> +    gobject-introspection
-> +    gnome2.gtkdoc # couldn't find a gnome3.gtkdoc related tool
+I have tested with this configuration:
+```
+  programs.gnupg.agent = {
+    enable = true;
+    pinentryFlavor = "tty";
+  };
+```
+With `pinentry-tty =  (stdenv.lib.getOutput "tty" pinentry);`:
 
-This is actually an alias for toplevel `gtk-doc`. not sure if it's just the gtk 3 version that needs this?
+```
+[2/0/5 built, 0.0 MiB DL] building qtquickcontrols-5.14.2 (installPhase): /nix/store/qcxqlgs73pjhx0aahnn0f7mziwldj35a-qtbase-5.14.2-dev/bin/qmake -install qinstall /build/qtquick
+```
