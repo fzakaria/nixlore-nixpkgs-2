@@ -1,36 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glib: 2.64.4 -> 2.64.5
-Date: Tue, 25 Aug 2020 21:17:09 +0000
-Message-ID: <96311.patch.dca4eb107ef1@nixpkgs.nixlore.dev>
-In-Reply-To: <96311@nixpkgs.nixlore.dev>
-References: <96311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] katago: 1.5.0 -> 1.6.0
+Date: Tue, 25 Aug 2020 21:24:35 +0000
+Message-ID: <96121.merged.1598390675@nixpkgs.nixlore.dev>
+In-Reply-To: <96121@nixpkgs.nixlore.dev>
+References: <96121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96311/commits/dca4eb107ef1199178f1fa34688184bdb47ba46b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96121
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/glib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
-index f7b0667741d3..1208aea97005 100644
---- a/pkgs/development/libraries/glib/default.nix
-+++ b/pkgs/development/libraries/glib/default.nix
-@@ -48,11 +48,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "glib";
--  version = "2.64.4";
-+  version = "2.64.5";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/glib/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0l6fggcgdnjif9kzy4crq7520f43bbrgzxz0c821ya3jn8jv7q7p";
-+    sha256 = "04fczq693wivkqd2qxvvi3sncqgznsvzfiiwsll1rbayf795pgcw";
-   };
- 
-   patches = optionals stdenv.isDarwin [
+Merged into master as 8c48e5007e6c4706f915bdf89893c2ba1ff62470.
