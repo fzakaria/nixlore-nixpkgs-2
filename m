@@ -1,38 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] notmuch-bower: 0.11 -> 0.12
-Date: Tue, 25 Aug 2020 05:41:35 +0000
-Message-ID: <96236.patch.658faaf78660@nixpkgs.nixlore.dev>
-In-Reply-To: <96236@nixpkgs.nixlore.dev>
-References: <96236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin: fix download URL
+Date: Tue, 25 Aug 2020 05:44:32 +0000
+Message-ID: <96221.r474150689@nixpkgs.nixlore.dev>
+In-Reply-To: <96221@nixpkgs.nixlore.dev>
+References: <96221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96236/commits/658faaf78660e5f5d1ab083c73d50ce0fda144b9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96221#pullrequestreview-474150689
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/mailreaders/notmuch-bower/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I have nothing against changing the URL, but the old one seems to work again?
 
-diff --git a/pkgs/applications/networking/mailreaders/notmuch-bower/default.nix b/pkgs/applications/networking/mailreaders/notmuch-bower/default.nix
-index 0b2a76cc00f8..214f4311e691 100644
---- a/pkgs/applications/networking/mailreaders/notmuch-bower/default.nix
-+++ b/pkgs/applications/networking/mailreaders/notmuch-bower/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "notmuch-bower";
--  version = "0.11";
-+  version = "0.12";
- 
-   src = fetchFromGitHub {
-     owner = "wangp";
-     repo = "bower";
-     rev = version;
--    sha256 = "0vhac8yjnhb1gz60jfzg27spyn96c1rr849gc6vjym5xamw7zp0v";
-+    sha256 = "0hvvlbvad6h73iiyn9xshlj073p2ddchgh0pyizh9gi8niir4fn5";
-   };
- 
-   nativeBuildInputs = [ gawk mercury pandoc ];
+```
+$ nix-prefetch-url --unpack https://repo.jellyfin.org/releases/server/portable/stable/combined/jellyfin_10.6.3.tar.gz
+unpacking...
+[69.7 MiB DL]
+path is '/nix/store/zrq7v4mwq6f9flvzj2kp97wy8fqsmavn-jellyfin_10.6.3.tar.gz'
+0yyh7x6b707vxdibaj3vwkdl2iaf8dv6kwm8rn277c8nri52hqy7
+```
