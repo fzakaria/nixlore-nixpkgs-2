@@ -1,42 +1,42 @@
 From: "JesusMtnez" <jesusmartinez93@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] vscode: 1.48.1 -> 1.48.2
-Date: Tue, 25 Aug 2020 11:18:31 +0000
-Message-ID: <96272.patch.5189fc9b5269@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] vscodium: 1.48.1 -> 1.48.2
+Date: Tue, 25 Aug 2020 11:18:32 +0000
+Message-ID: <96272.patch.2995527b48d3@nixpkgs.nixlore.dev>
 In-Reply-To: <96272@nixpkgs.nixlore.dev>
 References: <96272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96272/commits/5189fc9b52697d9d55e893c3108e612e61e367fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96272/commits/2995527b48d3029b724cc4e3b9fc1b6002484ee0
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vscode/vscode.nix | 6 +++---
+ pkgs/applications/editors/vscode/vscodium.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
-index 0bf0435d2fcb..bedc8c60c707 100644
---- a/pkgs/applications/editors/vscode/vscode.nix
-+++ b/pkgs/applications/editors/vscode/vscode.nix
+diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
+index edb55264354c..5039fa4707c7 100644
+--- a/pkgs/applications/editors/vscode/vscodium.nix
++++ b/pkgs/applications/editors/vscode/vscodium.nix
 @@ -11,8 +11,8 @@ let
    archive_fmt = if system == "x86_64-darwin" then "zip" else "tar.gz";
  
    sha256 = {
--    x86_64-linux = "1yar8j6h39gpnq4givxh5cvi336p56sgc8pg32j6sasqk6mxv02c";
--    x86_64-darwin = "1d68xkqkd49z7v4y3230l2v77aw34d7jkdbgj0wnc04kv6n8wx88";
-+    x86_64-linux = "1i4vq8a81jgshn9iqkj8rp0yqihq2bjim27c8sh4vl9d6a8a6vcr";
-+    x86_64-darwin = "090xj8pq3fdn7dcfrzvgvx906k6gs2xm04xkymz8vpm3a4rq1svn";
+-    x86_64-linux = "0f8p25963i7bbm2zxb4ra935maxk3sxims6j873wqwqnzn701diq";
+-    x86_64-darwin = "0k8ylcbiqvb0cnvbz3059rbyjqxmvig8zf7bfqgln1w591i411c4";
++    x86_64-linux = "17frdyli375l20mb7sb5bmw000p9cplj4pagmhnb6nibi9wqypdx";
++    x86_64-darwin = "1dh5k36fjdfwhidlsg1grjwy3s9jik3pg6xpdgi6946vzqv1vxll";
    }.${system};
- in
-   callPackage ./generic.nix rec {
-@@ -21,7 +21,7 @@ in
+ 
+   sourceRoot = {
+@@ -27,7 +27,7 @@ in
  
      # Please backport all compatible updates to the stable release.
      # This is important for the extension ecosystem.
 -    version = "1.48.1";
 +    version = "1.48.2";
-     pname = "vscode";
+     pname = "vscodium";
  
-     executableName = "code" + lib.optionalString isInsiders "-insiders";
+     executableName = "codium";
