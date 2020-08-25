@@ -1,40 +1,39 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] python: marshmallow: 3.6.1 -> 3.7.1
-Date: Tue, 25 Aug 2020 13:03:47 +0000
-Message-ID: <96280.patch.9c9ddab10443@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] python: matplotlib: 3.3.0 -> 3.3.1
+Date: Tue, 25 Aug 2020 13:03:48 +0000
+Message-ID: <96280.patch.1bcc07f8f515@nixpkgs.nixlore.dev>
 In-Reply-To: <96280@nixpkgs.nixlore.dev>
 References: <96280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96280/commits/9c9ddab104434f0f8b11693fbe1b6ebb530c66e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96280/commits/1bcc07f8f5155564599b9da61871e37af277fd94
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/marshmallow/default.nix | 4 ++--
+ pkgs/development/python-modules/matplotlib/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/marshmallow/default.nix b/pkgs/development/python-modules/marshmallow/default.nix
-index 4dd2ac8bcaa9..cf54e38385df 100644
---- a/pkgs/development/python-modules/marshmallow/default.nix
-+++ b/pkgs/development/python-modules/marshmallow/default.nix
-@@ -4,7 +4,7 @@
+diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
+index 774fbc287937..1922c6a75a8b 100644
+--- a/pkgs/development/python-modules/matplotlib/default.nix
++++ b/pkgs/development/python-modules/matplotlib/default.nix
+@@ -20,14 +20,14 @@ assert enableTk -> (tcl != null)
+ assert enableQt -> pyqt5 != null;
  
  buildPythonPackage rec {
-   pname = "marshmallow";
--  version = "3.6.1";
-+  version = "3.7.1";
-   disabled = isPy27;
+-  version = "3.3.0";
++  version = "3.3.1";
+   pname = "matplotlib";
  
-   meta = {
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
+   disabled = !isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "35ee2fb188f0bd9fc1cf9ac35e45fd394bd1c153cee430745a465ea435514bd5";
-+    sha256 = "a2a5eefb4b75a3b43f05be1cca0b6686adf56af7465c3ca629e5ad8d1e1fe13d";
+-    sha256 = "24e8db94948019d531ce0bcd637ac24b1c8f6744ac86d2aa0eb6dbaeb1386f82";
++    sha256 = "87f53bcce90772f942c2db56736788b39332d552461a5cb13f05ff45c1680f0e";
    };
  
-   propagatedBuildInputs = [ dateutil simplejson ];
+   XDG_RUNTIME_DIR = "/tmp";
