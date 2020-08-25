@@ -1,19 +1,31 @@
-From: "basilgood" <basilgood@users.noreply.github.com>
+From: "lucperkins" <lucperkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: onedark-vim: Error detected while processing package
-Date: Tue, 25 Aug 2020 14:24:22 +0000
-Message-ID: <96062.c680057406@nixpkgs.nixlore.dev>
-In-Reply-To: <96062@nixpkgs.nixlore.dev>
-References: <96062@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] open-policy-agent: 0.22.0 -> 0.23.2
+Date: Tue, 25 Aug 2020 14:26:01 +0000
+Message-ID: <96291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96062#issuecomment-680057406
-X-GitHub-Login: basilgood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96291
+X-GitHub-Login: lucperkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mjlbach It's a vim8 native package manager behavior.
-Nixpkgs follows the same behavior. 
-In this case (onedark.vim) it's a colorscheme plugin and they probably didn't expect from a colorscheme plugin to contain an autoload folder and so autoload it's not loaded.
-Same thing with dracula colorscheme and probably with some other plugins which does not follow vim8 pack rules.
-But nvim-lsp in my experience works out of the box either in start or opt.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96291
+base-commit: d9e6beab26fea286c4d2a31c6c9d52c608214a40
