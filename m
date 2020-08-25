@@ -1,46 +1,36 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] enlightenment.terminology: 1.8.0 -> 1.8.1
-Date: Tue, 25 Aug 2020 11:18:27 +0000
-Message-ID: <96272.patch.c8554bc3c485@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] abcmidi: 2020.07.28 -> 2020.08.09
+Date: Tue, 25 Aug 2020 11:18:28 +0000
+Message-ID: <96272.patch.e4caac74df33@nixpkgs.nixlore.dev>
 In-Reply-To: <96272@nixpkgs.nixlore.dev>
 References: <96272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96272/commits/c8554bc3c485a0f06a780b7abc20fb6c760f9f3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96272/commits/e4caac74df33be6a34877fbad5cd510cd9d64cb8
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/enlightenment/terminology/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/tools/audio/abcmidi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/enlightenment/terminology/default.nix b/pkgs/desktops/enlightenment/terminology/default.nix
-index 72aab7617541..e70b9cdc9b53 100644
---- a/pkgs/desktops/enlightenment/terminology/default.nix
-+++ b/pkgs/desktops/enlightenment/terminology/default.nix
-@@ -1,19 +1,18 @@
--{ stdenv, fetchurl, meson, ninja, pkgconfig, efl, pcre, mesa, makeWrapper }:
-+{ stdenv, fetchurl, meson, ninja, pkg-config, efl, pcre, mesa }:
+diff --git a/pkgs/tools/audio/abcmidi/default.nix b/pkgs/tools/audio/abcmidi/default.nix
+index f075f503ae5a..4ab394516a84 100644
+--- a/pkgs/tools/audio/abcmidi/default.nix
++++ b/pkgs/tools/audio/abcmidi/default.nix
+@@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "terminology";
--  version = "1.8.0";
-+  version = "1.8.1";
+   pname = "abcMIDI";
+-  version = "2020.07.28";
++  version = "2020.08.09";
  
-   src = fetchurl {
-     url = "http://download.enlightenment.org/rel/apps/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "0pvn8mdzxlx7181xdha32fbr0w8xl7hsnb3hfxr5099g841v1xf6";
-+    sha256 = "1fxqjf7g30ix4qxi6366rrax27s3maxq43z2vakwnhz4mp49m9h4";
+   src = fetchzip {
+     url = "https://ifdo.ca/~seymour/runabc/${pname}-${version}.zip";
+-    sha256 = "05nsakvnx1jz2k9bvabpw5v3js28ng9z7n6ch58brd3qxc2p76zv";
++    sha256 = "1j7jkv2fdrhyyjavffb5nrs8p9mfp8zqqravcad1ayv1z2wxr8vl";
    };
  
-   nativeBuildInputs = [
-     meson
-     ninja
--    pkgconfig
--    makeWrapper
-+    pkg-config
-   ];
- 
-   buildInputs = [
+   # There is also a file called "makefile" which seems to be preferred by the standard build phase
