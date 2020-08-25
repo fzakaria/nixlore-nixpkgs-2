@@ -1,30 +1,37 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ginkgo: init at 1.14.0
+Subject: [PATCH 098/100] python: rubymarshal: 1.2.6 -> 1.2.7
 Date: Tue, 25 Aug 2020 13:05:13 +0000
-Message-ID: <96264.rc476432401@nixpkgs.nixlore.dev>
-In-Reply-To: <96264.patch.f5a35eaea432@nixpkgs.nixlore.dev>
-References: <96264@nixpkgs.nixlore.dev> <96264.patch.f5a35eaea432@nixpkgs.nixlore.dev>
+Message-ID: <96280.patch.8f77783742df@nixpkgs.nixlore.dev>
+In-Reply-To: <96280@nixpkgs.nixlore.dev>
+References: <96280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96264#discussion_r476432401
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96280/commits/8f77783742df267567c0c9da40b787b4f8a08fa8
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ginkgo/default.nix b/pkgs/development/tools/ginkgo/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +  vendorSha256 = "072amyw1ir18v9vk268j2y7dhw3lfwvxzvzsdqhnp50rxsa911bx";
-> +  doCheck = false;
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "BDD Testing Framework for Go";
-> +    homepage = "https://github.com/onsi/ginkgo";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ sascagrunert ];
+---
+ pkgs/development/python-modules/rubymarshal/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-```suggestion
-    maintainers = with maintainers; [ saschagrunert ];
-```
-Typo
+diff --git a/pkgs/development/python-modules/rubymarshal/default.nix b/pkgs/development/python-modules/rubymarshal/default.nix
+index 4f042dcf90f7..9668a26e0944 100644
+--- a/pkgs/development/python-modules/rubymarshal/default.nix
++++ b/pkgs/development/python-modules/rubymarshal/default.nix
+@@ -2,12 +2,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "rubymarshal";
+-  version = "1.2.6";
++  version = "1.2.7";
+   disabled = !isPy3k;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0gq344jlb9wkapzpxj7jqwjlc5ccdhhspkw6rfb1d0rammq6hpf6";
++    sha256 = "94aa84fa42393f773c8215fab679bd3b72bbdb9f7931643d3672184cde9981d9";
+   };
+ 
+   propagatedBuildInputs = [ hypothesis ];
