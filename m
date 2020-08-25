@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stage-1 find-libs: initialise left to empty array
-Date: Tue, 25 Aug 2020 10:41:38 +0000
-Message-ID: <96259.merged.1598352098@nixpkgs.nixlore.dev>
-In-Reply-To: <96259@nixpkgs.nixlore.dev>
-References: <96259@nixpkgs.nixlore.dev>
+Subject: Re: discord: Frequent segmentation faults in libappindicator
+Date: Tue, 25 Aug 2020 10:41:47 +0000
+Message-ID: <96063.c679947989@nixpkgs.nixlore.dev>
+In-Reply-To: <96063@nixpkgs.nixlore.dev>
+References: <96063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96259
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96063#issuecomment-679947989
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f157f45f5d9023ae67622bcc7cfd77574796b9c.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/discord-0-0-11-package-sometimes-randomly-crashes/8725/7
