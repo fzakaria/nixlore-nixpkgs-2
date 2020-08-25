@@ -1,35 +1,20 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libappindicator: 12.10.0 -> 12.10.1.201020200706.1
-Date: Tue, 25 Aug 2020 20:33:16 +0000
-Message-ID: <96296.rc476720156@nixpkgs.nixlore.dev>
-In-Reply-To: <96296.rc476714234@nixpkgs.nixlore.dev>
-References: <96296@nixpkgs.nixlore.dev> <96296.rc476714234@nixpkgs.nixlore.dev>
+Subject: Re: murmur: skip build qt5 libraries
+Date: Tue, 25 Aug 2020 20:36:35 +0000
+Message-ID: <96305.c680256822@nixpkgs.nixlore.dev>
+In-Reply-To: <96305@nixpkgs.nixlore.dev>
+References: <96305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96296#discussion_r476720156
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96305#issuecomment-680256822
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libappindicator/default.nix b/pkgs/development/libraries/libappindicator/default.nix
-> @@ -1,32 +1,41 @@
-> [...]
-> +  sourceRoot = "~indicator-applet-developers/libappindicator/trunk";
-> +
-> +  nativeBuildInputs = [
-> +    pkg-config
-> +    autoreconfHook
-> +    vala
-> +    gobject-introspection
-> +    gnome2.gtkdoc # couldn't find a gnome3.gtkdoc related tool
-
-without it, you will get:
+If I building the murmur package, then the qt5 libraries are downloaded for its building. The murmur server does not use them.
+If the qt5 libraries are not found at `cache.nixos.org`, they start buildied locally.
 ```
-checking for gtk-doc >= 1.0...
-  testing gtkdocize... not found.
-***Error***: You must have gtk-doc >= 1.0 installed
-  to build libappindicator.  Download the appropriate package for
-  from your distribution or get the source tarball at
-    http://ftp.gnome.org/pub/GNOME/sources/gtk-doc/
+nix build -f ./default.nix murmur
+[1/0/4 built] building qtquickcontrols-5.14.2 (buildPhase): /nix/store/jd400l0y85igavsj0q4jj6c76d8vn7j8-qtdeclarative-5.14.2-dev/bin/qmlcachegen -o ../../qml/QtQuick/Controls/Sta
 ```
