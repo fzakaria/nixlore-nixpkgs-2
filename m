@@ -1,49 +1,42 @@
-From: "Narek Asadorian" <nasadorian@salesforce.com>
+From: "Narek Asadorian" <narek.asadorian@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] maintainers: add nasadorian
-Date: Tue, 25 Aug 2020 01:46:45 +0000
-Message-ID: <96222.patch.b8996cb7eb70@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Update pkgs/tools/networking/slackcat/default.nix
+Date: Tue, 25 Aug 2020 01:46:46 +0000
+Message-ID: <96222.patch.661129cb45da@nixpkgs.nixlore.dev>
 In-Reply-To: <96222@nixpkgs.nixlore.dev>
 References: <96222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96222/commits/b8996cb7eb70ca9ecc55a8aa72833b4e271a2b8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96222/commits/661129cb45da37b1411cf42a02eafda2aab1a583
 X-GitHub-Login: nasadorian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-maintainers: add nasadorian
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- maintainers/maintainer-list.nix            | 6 ++++++
- pkgs/tools/networking/slackcat/default.nix | 2 +-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+ pkgs/tools/networking/slackcat/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index a35b7956d3ca..fb53c93c4f80 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5935,6 +5935,12 @@
-     githubId = 1916245;
-     name = "Fernando Jose Pando";
-   };
-+  nasadorian = {
-+    email = "narek.asadorian@gmail.com";
-+    github = "nasadorian";
-+    githubId = 1136563;
-+    name = "Narek Asadorian";
-+  };
-   Nate-Devv = {
-     email = "natedevv@gmail.com";
-     name = "Nathan Moore";
 diff --git a/pkgs/tools/networking/slackcat/default.nix b/pkgs/tools/networking/slackcat/default.nix
-index 976d8011c71f..69d911a1366b 100644
+index 69d911a1366b..77453decde64 100644
 --- a/pkgs/tools/networking/slackcat/default.nix
 +++ b/pkgs/tools/networking/slackcat/default.nix
-@@ -15,6 +15,6 @@ buildGoPackage rec {
+@@ -3,14 +3,16 @@
+ buildGoPackage rec {
+   pname = "slackcat";
+   version = "1.6";
+-  goPackagePath = "github.com/bcicen/slackcat";
++
+   src = fetchFromGitHub {
+     owner = "bcicen";
+     repo = "${pname}";
+     rev = "v${version}";
+     sha256 = "1ha9b2dffpxqs159ldqdh1aibn3316xab19vdn2yjgk8r508wm31";
+   };
+-  goDeps = ./deps.nix;
++
++  goPackagePath = "github.com/bcicen/slackcat";
++
+   meta = with stdenv.lib; {
      description = "CLI utility to post files and command output to slack";
      homepage = "http://slackcat.chat/";
-     license = licenses.mit;
--    maintainers = with maintainers; [];
-+    maintainers = with maintainers; [ nasadorian ];
-   };
- }
