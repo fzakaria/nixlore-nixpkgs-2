@@ -1,39 +1,38 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] faust: unstable-2020-08-03 -> unstable-2020-08-27
-Date: Tue, 25 Aug 2020 11:19:01 +0000
-Message-ID: <96272.patch.8a3bc02b2081@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] nomacs: 3.17.2045 -> 3.17.2206
+Date: Tue, 25 Aug 2020 11:19:02 +0000
+Message-ID: <96272.patch.7697e835a04b@nixpkgs.nixlore.dev>
 In-Reply-To: <96272@nixpkgs.nixlore.dev>
 References: <96272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96272/commits/8a3bc02b208174c8dbce86b76919b864b1e16cbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96272/commits/7697e835a04b1588fcbf613fcdeece1b6408a017
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/faust/faust2.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/graphics/nomacs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/faust/faust2.nix b/pkgs/applications/audio/faust/faust2.nix
-index de90bd038bef..9bf4d3a5704d 100644
---- a/pkgs/applications/audio/faust/faust2.nix
-+++ b/pkgs/applications/audio/faust/faust2.nix
-@@ -21,13 +21,13 @@ with stdenv.lib.strings;
+diff --git a/pkgs/applications/graphics/nomacs/default.nix b/pkgs/applications/graphics/nomacs/default.nix
+index f1bd85bae0c7..d23c02dbbdff 100644
+--- a/pkgs/applications/graphics/nomacs/default.nix
++++ b/pkgs/applications/graphics/nomacs/default.nix
+@@ -18,13 +18,13 @@
  
- let
- 
--  version = "unstable-2020-08-03";
-+  version = "unstable-2020-08-27";
+ mkDerivation rec {
+   pname = "nomacs";
+-  version = "3.17.2045";
++  version = "3.17.2206";
  
    src = fetchFromGitHub {
-     owner = "grame-cncm";
-     repo = "faust";
--    rev = "b6045f4592384076d3b383d116e602a95a000eb3";
--    sha256 = "1wcpilwnkc7rrbv9gbkj5hb7kamkh8nrc3r4hbcvbz5ar2pfc6d5";
-+    rev = "c10f316fa90f338e248787ebf55e3795c3a0d70e";
-+    sha256 = "068pm04ddafbsj2r8akdpqyzb0m8mp9ql0rgi83hcqs4ndr8v7sb";
-     fetchSubmodules = true;
+     owner = "nomacs";
+     repo = "nomacs";
+     rev = version;
+-    sha256 = "1lchdmmw2sg0xbpcnsk3sxh120xpcv1lh2khf4h5zzdlccbklq7l";
++    sha256 = "1bq7bv4p7w67172y893lvpk90d6fgdpnylynbj2kn8m2hs6khya4";
    };
  
+   enableParallelBuilding = true;
