@@ -1,38 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "j0hax" <j0hax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fio: 3.21 -> 3.22
-Date: Tue, 25 Aug 2020 18:58:13 +0000
-Message-ID: <96302.patch.35d908a875fb@nixpkgs.nixlore.dev>
-In-Reply-To: <96302@nixpkgs.nixlore.dev>
-References: <96302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Octoprint: 1.4.0 -> 1.4.2
+Date: Tue, 25 Aug 2020 19:02:38 +0000
+Message-ID: <96294.rc476672621@nixpkgs.nixlore.dev>
+In-Reply-To: <96294.rc476651920@nixpkgs.nixlore.dev>
+References: <96294@nixpkgs.nixlore.dev> <96294.rc476651920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96302/commits/35d908a875fbdb00056f64e5ad37bc58395cad83
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96294#discussion_r476672621
+X-GitHub-Login: j0hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/fio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/octoprint/default.nix b/pkgs/applications/misc/octoprint/default.nix
+> @@ -16,58 +16,60 @@ let
+> [...]
+>            propagatedBuildInputs = with super; [
+> -            awesome-slugify flask flask_assets rsa requests pkginfo watchdog
+> -            semantic-version werkzeug flaskbabel tornado
+> -            psutil pyserial flask_login netaddr markdown
+> -            pylru pyyaml sarge feedparser netifaces click websocket_client
+> -            scandir chainmap future wrapt monotonic emoji jinja2
+> -            frozendict cachelib sentry-sdk filetype markupsafe
+> +            octoprint-firmwarecheck octoprint-filecheck markupsafe tornado markdown rsa regex flask jinja2 flask_login flask-babel flask_assets werkzeug itsdangerous cachelib pyyaml pyserial netaddr watchdog sarge netifaces pylru pkginfo requests semantic-version psutil click feedparser future websocket_client wrapt emoji frozendict sentry-sdk filetype unidecode blinker
 
-diff --git a/pkgs/tools/system/fio/default.nix b/pkgs/tools/system/fio/default.nix
-index 80789681fc47..77a85e014734 100644
---- a/pkgs/tools/system/fio/default.nix
-+++ b/pkgs/tools/system/fio/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fio";
--  version = "3.21";
-+  version = "3.22";
- 
-   src = fetchFromGitHub {
-     owner  = "axboe";
-     repo   = "fio";
-     rev    = "fio-${version}";
--    sha256 = "0v8bq79n2nfnrs8pw2f3a93f8k691dnfzd5qxb5srwak4y2za7hn";
-+    sha256 = "16p17l1xbqqkgppvwmfaywknhk4ybafnx8hm56ffd8bls9vaqw5m";
-   };
- 
-   buildInputs = [ python zlib ]
+> Please keep the dependencies split over multiple lines. Otherwise the line becomes too long. It would also be OK to have one dependency per line.
+
+I hope using [nixpkgs-fmt](https://github.com/nix-community/nixpkgs-fmt) is acceptable.
