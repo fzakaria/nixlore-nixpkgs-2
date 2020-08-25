@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvmaf: 1.5.2 -> 1.5.3
-Date: Tue, 25 Aug 2020 13:48:45 +0000
-Message-ID: <96215.merged.1598363325@nixpkgs.nixlore.dev>
-In-Reply-To: <96215@nixpkgs.nixlore.dev>
-References: <96215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enchant: 2.2.8 -> 2.2.9
+Date: Tue, 25 Aug 2020 13:49:08 +0000
+Message-ID: <96274.merged.1598363348@nixpkgs.nixlore.dev>
+In-Reply-To: <96274@nixpkgs.nixlore.dev>
+References: <96274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96215
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96274
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08ab7f16a0c2874a6b0008a6a488e896a47fc4cf.
+Merged into staging as c9e9856c5215d3bdf46f5a40c9e9c29a0b1a31be.
