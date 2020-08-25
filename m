@@ -1,64 +1,74 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/18] pythonPackages.mutatormath: init at 3.0.1
-Date: Tue, 25 Aug 2020 22:17:40 +0000
-Message-ID: <96315.patch.8ba693d36723@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/18] pythonPackages.ufoprocessor: init at 1.9.0
+Date: Tue, 25 Aug 2020 22:17:41 +0000
+Message-ID: <96315.patch.7ed16839301f@nixpkgs.nixlore.dev>
 In-Reply-To: <96315@nixpkgs.nixlore.dev>
 References: <96315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96315/commits/8ba693d36723a37646742b05dd00a217da305931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96315/commits/7ed16839301f03efc4e50f2d79db31ed1768fb25
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mutatormath/default.nix    | 25 +++++++++++++++++++
+ .../python-modules/ufoprocessor/default.nix   | 35 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/mutatormath/default.nix
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ufoprocessor/default.nix
 
-diff --git a/pkgs/development/python-modules/mutatormath/default.nix b/pkgs/development/python-modules/mutatormath/default.nix
+diff --git a/pkgs/development/python-modules/ufoprocessor/default.nix b/pkgs/development/python-modules/ufoprocessor/default.nix
 new file mode 100644
-index 000000000000..9336dbf354af
+index 000000000000..db5b1400fe45
 --- /dev/null
-+++ b/pkgs/development/python-modules/mutatormath/default.nix
-@@ -0,0 +1,25 @@
++++ b/pkgs/development/python-modules/ufoprocessor/default.nix
+@@ -0,0 +1,35 @@
 +{ lib, buildPythonPackage, fetchPypi
-+, defcon, fontmath
-+, unicodedata2, fs
++, defcon, fonttools, lxml, fs
++, mutatormath, fontmath, fontparts
++, setuptools_scm
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "MutatorMath";
-+  version = "3.0.1";
++  pname = "ufoProcessor";
++  version = "1.9.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0r1qq45np49x14zz1zwkaayqrn7m8dn2jlipjldg2ihnmpzw29w1";
++    sha256 = "0ns11aamgavgsfj8qf5kq7dvzmgl0mhr1cbych2f075ipfdvva5s";
 +    extension = "zip";
 +  };
 +
-+  propagatedBuildInputs = [ fontmath unicodedata2 defcon ];
-+  checkInputs = [ unicodedata2 fs ];
++  nativeBuildInputs = [ setuptools_scm ];
++
++  propagatedBuildInputs = [
++    defcon
++    lxml
++    fonttools
++    fs
++    fontmath
++    fontparts
++    mutatormath
++  ];
 +
 +  meta = with lib; {
-+    description = "Piecewise linear interpolation in multiple dimensions with multiple, arbitrarily placed, masters";
-+    homepage = "https://github.com/LettError/MutatorMath";
-+    license = licenses.bsd3;
++    description = "Read, write and generate UFOs with designspace data";
++    homepage = "https://github.com/LettError/ufoProcessor";
++    license = licenses.mit;
 +    maintainers = [ maintainers.sternenseemann ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7dd2cb2bb4be..58530a5ad5d7 100644
+index 58530a5ad5d7..57c3786af883 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4946,6 +4946,8 @@ in {
-     else
-       callPackage ../development/python-modules/mutagen { };
+@@ -1721,6 +1721,8 @@ in {
  
-+  mutatormath = callPackage ../development/python-modules/mutatormath { };
+   ufonormalizer = callPackage ../development/python-modules/ufonormalizer { };
+ 
++  ufoprocessor = callPackage ../development/python-modules/ufoprocessor { };
 +
-   muttils = callPackage ../development/python-modules/muttils { };
+   unifi = callPackage ../development/python-modules/unifi { };
  
-   mygpoclient = callPackage ../development/python-modules/mygpoclient { };
+   uvcclient = callPackage ../development/python-modules/uvcclient { };
