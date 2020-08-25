@@ -1,19 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "golddranks" <golddranks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blender: 2.83.4 -> 2.83.5
-Date: Tue, 25 Aug 2020 00:58:06 +0000
-Message-ID: <96214.r474022663@nixpkgs.nixlore.dev>
-In-Reply-To: <96214@nixpkgs.nixlore.dev>
-References: <96214@nixpkgs.nixlore.dev>
+Subject: Re: pandoc doesn't build on Raspberry Pi 4
+Date: Tue, 25 Aug 2020 01:08:57 +0000
+Message-ID: <96154.c679443615@nixpkgs.nixlore.dev>
+In-Reply-To: <96154@nixpkgs.nixlore.dev>
+References: <96154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96214#pullrequestreview-474022663
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96154#issuecomment-679443615
+X-GitHub-Login: golddranks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Builds on x86_64-darwin
-
-Reviewed-by: veprbl <veprbl@users.noreply.github.com>
+Confirmed that building with GHC 8.10.2 (`$ nix-env -iA nixos.haskell.packages.ghc8102.trifecta`) doesn't help. Reported the situation at https://gitlab.haskell.org/ghc/ghc/-/issues/15275#note_295437 .
