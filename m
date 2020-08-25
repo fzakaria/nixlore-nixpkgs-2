@@ -1,36 +1,101 @@
-From: "Justin Bedo" <cu@cua0.org>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] singularity: 3.6.1 -> 3.6.2
-Date: Tue, 25 Aug 2020 11:18:47 +0000
-Message-ID: <96272.patch.11531a807992@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] python3Packages.trezor: 0.12.1 -> 0.12.2
+Date: Tue, 25 Aug 2020 11:18:48 +0000
+Message-ID: <96272.patch.8a0d9e2239ea@nixpkgs.nixlore.dev>
 In-Reply-To: <96272@nixpkgs.nixlore.dev>
 References: <96272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96272/commits/11531a8079920d41c69145b0cff2f03549ea7e0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96272/commits/8a0d9e2239ead57ee0c0da4ba53d82e1bab43b22
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
++ add attrs, pillow to dependencies
 ---
- pkgs/applications/virtualization/singularity/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/trezor/default.nix         | 48 ++++++++++++++-----
+ 1 file changed, 35 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/singularity/default.nix b/pkgs/applications/virtualization/singularity/default.nix
-index 8cec24534d43..7154b8e614c8 100644
---- a/pkgs/applications/virtualization/singularity/default.nix
-+++ b/pkgs/applications/virtualization/singularity/default.nix
-@@ -18,11 +18,11 @@ with lib;
+diff --git a/pkgs/development/python-modules/trezor/default.nix b/pkgs/development/python-modules/trezor/default.nix
+index 3d1bb053cd4d..0e0c6da021fb 100644
+--- a/pkgs/development/python-modules/trezor/default.nix
++++ b/pkgs/development/python-modules/trezor/default.nix
+@@ -1,34 +1,56 @@
+-{ lib, fetchPypi, buildPythonPackage, isPy3k, python, pytest
+-, typing-extensions
+-, protobuf
+-, hidapi
+-, ecdsa
+-, mnemonic
+-, requests
+-, pyblake2
++{ lib
++, buildPythonPackage
++, fetchPypi
++, isPy3k
++, installShellFiles
++, attrs
+ , click
+ , construct
++, ecdsa
++, hidapi
+ , libusb1
++, mnemonic
++, pillow
++, protobuf
++, pyblake2
++, requests
+ , rlp
+ , shamir-mnemonic
++, typing-extensions
+ , trezor-udev-rules
+-, installShellFiles
++, pytest
+ }:
  
- buildGoPackage rec {
-   pname = "singularity";
--  version = "3.6.1";
-+  version = "3.6.2";
+ buildPythonPackage rec {
+   pname = "trezor";
+-  version = "0.12.1";
++  version = "0.12.2";
  
-   src = fetchurl {
-     url = "https://github.com/hpcng/singularity/releases/download/v${version}/singularity-${version}.tar.gz";
--    sha256 = "070jj6kbiw23sd2p4xhvmyb8gd83imwgisdf18ahkwp7dq85db3c";
-+    sha256 = "16sd08bfa2b1qgpnd3q6k7glw0w1wyrqyf47fz2220yafrryrmyz";
+   disabled = !isPy3k;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1w19m9lws55k9sjhras47hpfpqwq1jm5vy135nj65yhkblygqg19";
++    sha256 = "0r0j0y0ii62ppawc8qqjyaq0fkmmb0zk1xb3f9navxp556w2dljv";
    };
  
-   goPackagePath = "github.com/sylabs/singularity";
+   nativeBuildInputs = [ installShellFiles ];
+ 
+-  propagatedBuildInputs = [ typing-extensions protobuf hidapi ecdsa mnemonic requests pyblake2 click construct libusb1 rlp shamir-mnemonic trezor-udev-rules ];
++  propagatedBuildInputs = [
++    attrs
++    click
++    construct
++    ecdsa
++    hidapi
++    libusb1
++    mnemonic
++    pillow
++    protobuf
++    pyblake2
++    requests
++    rlp
++    shamir-mnemonic
++    typing-extensions
++    trezor-udev-rules
++  ];
+ 
+   checkInputs = [
+     pytest
+@@ -52,7 +74,7 @@ buildPythonPackage rec {
+   '';
+ 
+   meta = with lib; {
+-    description = "Python library for communicating with TREZOR Bitcoin Hardware Wallet";
++    description = "Python library for communicating with Trezor Hardware Wallet";
+     homepage = "https://github.com/trezor/trezor-firmware/tree/master/python";
+     license = licenses.gpl3;
+     maintainers = with maintainers; [ np prusnak mmahut _1000101 ];
