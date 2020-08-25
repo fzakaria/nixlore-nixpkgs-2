@@ -1,34 +1,33 @@
-From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] x265: dont build high bit-depths for 32bit systems
-Date: Tue, 25 Aug 2020 10:12:42 +0000
-Message-ID: <96260.patch.22efbaeb26e2@nixpkgs.nixlore.dev>
-In-Reply-To: <96260@nixpkgs.nixlore.dev>
-References: <96260@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_bemenu:_0.4.1_=E2=86=92_0.5.0?=
+Date: Tue, 25 Aug 2020 10:12:57 +0000
+Message-ID: <96261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96260/commits/22efbaeb26e215563bb7ad7c2d527718900a9ebd
-X-GitHub-Login: B4dM4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96261
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/x265/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/x265/default.nix b/pkgs/development/libraries/x265/default.nix
-index ae3392aeb12a..48ed6cf46802 100644
---- a/pkgs/development/libraries/x265/default.nix
-+++ b/pkgs/development/libraries/x265/default.nix
-@@ -84,9 +84,11 @@ stdenv.mkDerivation rec {
-     "-DENABLE_SHARED=ON"
-     "-DHIGH_BIT_DEPTH=OFF"
-     "-DENABLE_HDR10_PLUS=OFF"
-+  ] ++ stdenv.lib.optionals is64bit [
-     "-DEXTRA_LIB=${libx265-10}/lib/libx265.a;${libx265-12}/lib/libx265.a"
-     "-DLINKED_10BIT=ON"
-     "-DLINKED_12BIT=ON"
-+  ] ++ [
-     (mkFlag cliSupport "ENABLE_CLI")
-   ] ++ cmakeFlagsAll;
- 
+New [major release](https://github.com/Cloudef/bemenu/releases/tag/0.5.0).
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96261
+base-commit: 7b527223fde76cdfb8adec63c8546d60b795a9fb
