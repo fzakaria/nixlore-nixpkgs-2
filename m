@@ -1,27 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/workflows: pending-{set,clear}
-Date: Tue, 25 Aug 2020 13:35:24 +0000
-Message-ID: <96056.rc476452950@nixpkgs.nixlore.dev>
-In-Reply-To: <96056.rc476226506@nixpkgs.nixlore.dev>
-References: <96056@nixpkgs.nixlore.dev> <96056.rc476226506@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] viw: init at 20171029
+Date: Tue, 25 Aug 2020 13:36:33 +0000
+Message-ID: <96285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96056#discussion_r476452950
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96285
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/pending-clear.yml b/.github/workflows/pending-clear.yml
-> @@ -0,0 +1,30 @@
-> [...]
-> +    runs-on: ubuntu-latest
-> +    steps:
-> +    - name: clear pending status
-> +      if: github.repository_owner == 'NixOS' && github.event.check_suite.app.name == 'OfBorg'
-> +      env:
-> +        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-> +        GSU_VERSION: "0.5.0"
-> +        GSU_URL: "https://github.com/cloudposse/github-status-updater/releases/download"
+###### Motivation for this change
 
-We could just compute the checksum before unpacking the tarball.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96285
+base-commit: ee40d9e480bb7aa4923991636924bda751cba96a
