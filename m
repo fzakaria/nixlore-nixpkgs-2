@@ -1,34 +1,29 @@
-From: "JJJollyjim" <JJJollyjim@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/test-driver: use pythons logging module
-Date: Tue, 25 Aug 2020 10:04:34 +0000
-Message-ID: <96254.rc476332630@nixpkgs.nixlore.dev>
-In-Reply-To: <96254.rc476315687@nixpkgs.nixlore.dev>
-References: <96254@nixpkgs.nixlore.dev> <96254.rc476315687@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stage-1 find-libs: initialise left to empty array
+Date: Tue, 25 Aug 2020 10:12:10 +0000
+Message-ID: <96259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96254#discussion_r476332630
-X-GitHub-Login: JJJollyjim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96259
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
-> @@ -566,15 +492,12 @@ def screenshot(self, filename: str) -> None:
-> [...]
-> -        ):
-> -            self.send_monitor_command("screendump {}".format(tmp))
-> -            ret = subprocess.run("pnmtopng {} > {}".format(tmp, filename), shell=True)
-> -            os.unlink(tmp)
-> -            if ret.returncode != 0:
-> -                raise Exception("Cannot convert screenshot")
-> +        self.logger.info(f"making screenshot {filename}")
-> +        self.send_monitor_command("screendump {}".format(tmp))
+###### Motivation for this change
+declare -a is not sufficient to make the array variable actually
+exist, which resulted in the script failing when the target object did
+not have any DT_NEEDED entries. This in turn resulted in some
+initramfs libraries not having their rpaths patched to point to
+extra-utils, which in turn broke the extra-utils tests.
 
-I believe `%s` will always act the same as `{}`:
-```
->>> "%s" % 5.6
-'5.6'
->>>
-```
+cc @vcunat who pointed this out
 
-(unlike C where it causes horrifying undefined behaviour :D)
+###### Things done
+
+- [x] Tested building iso_minimal, which was failing before (`nix-build nixos/release.nix -A iso_minimal.x86_64-linux`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96259
+base-commit: 7b527223fde76cdfb8adec63c8546d60b795a9fb
