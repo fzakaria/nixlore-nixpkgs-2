@@ -1,36 +1,31 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "Joe Hermaszewski" <git@monoid.al>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] python: PuLP: 2.1 -> 2.3
+Subject: [PATCH 1/1] haskellPackages.haskell-language-server: fix typo in update script
 Date: Tue, 25 Aug 2020 13:04:26 +0000
-Message-ID: <96280.patch.e8641e07036d@nixpkgs.nixlore.dev>
-In-Reply-To: <96280@nixpkgs.nixlore.dev>
-References: <96280@nixpkgs.nixlore.dev>
+Message-ID: <96281.patch.e34b5375cd9b@nixpkgs.nixlore.dev>
+In-Reply-To: <96281@nixpkgs.nixlore.dev>
+References: <96281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96280/commits/e8641e07036db7dd015c1f39712f8c522ca317bf
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96281/commits/e34b5375cd9b256ce7030fec4430dde275fe140f
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pulp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/tools/haskell/haskell-language-server/update.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pulp/default.nix b/pkgs/development/python-modules/pulp/default.nix
-index ab6fda9d3d45..60b34f098333 100644
---- a/pkgs/development/python-modules/pulp/default.nix
-+++ b/pkgs/development/python-modules/pulp/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/development/tools/haskell/haskell-language-server/update.sh b/pkgs/development/tools/haskell/haskell-language-server/update.sh
+index 498859843c4d..002ccab40111 100755
+--- a/pkgs/development/tools/haskell/haskell-language-server/update.sh
++++ b/pkgs/development/tools/haskell/haskell-language-server/update.sh
+@@ -26,7 +26,7 @@ ghcide_old_version="$(sed -En 's/.*\bversion = "(.*?)".*/\1/p' "$ghcide_derivati
+ # This is the revision of ghcide used by hls on GitHub.
+ ghcide_new_version=$(curl --silent "https://api.github.com/repos/haskell/haskell-language-server/contents/ghcide" | jq '.sha' --raw-output)
  
- buildPythonPackage rec {
-   pname = "PuLP";
--  version = "2.1";
-+  version = "2.3";
+-echo "Updating haskell-language-server from old version $ghcide_old_version to new version $ghcide_new_version."
++echo "Updating haskell-language-server's ghcide from old version $ghcide_old_version to new version $ghcide_new_version."
+ echo "Running cabal2nix and outputting to ${ghcide_derivation_file}..."
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "06swbi7wygh7y0kxc85q1pdhzk662375d9a5jnahgr76hkwwkybn";
-+    sha256 = "9d8ecf532868cc31fa9ff59ee5d5b2049600c5c902c18c794a2bad677c1f92e5";
-   };
- 
-   propagatedBuildInputs = [ pyparsing ];
+ cabal2nix --revision "$ghcide_new_version" "https://github.com/wz1000/ghcide" > "$ghcide_derivation_file"
