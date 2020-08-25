@@ -1,27 +1,17 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libsodium: feed c2hs dependency
-Date: Tue, 25 Aug 2020 11:16:25 +0000
-Message-ID: <96266.rc476369067@nixpkgs.nixlore.dev>
-In-Reply-To: <96266.patch.68a6c74c3b2c@nixpkgs.nixlore.dev>
-References: <96266@nixpkgs.nixlore.dev> <96266.patch.68a6c74c3b2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] Update Haskell package set to LTS 16.11 (plus other fixes)
+Date: Tue, 25 Aug 2020 11:17:45 +0000
+Message-ID: <96272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96266#discussion_r476369067
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96272
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1330,6 +1330,10 @@ self: super: {
->    # https://github.com/ennocramer/monad-dijkstra/issues/4
->    monad-dijkstra = dontCheck (doJailbreak super.monad-dijkstra);
->  
-> +  libsodium = overrideCabal super.libsodium (drv: {
-> +    libraryToolDepends = drv.libraryToolDepends or [self.c2hs];
+This PR is test-built by Hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. I'll fix up the remaining errors and merge it on Friday, 2020-08-28 20:00 +02:00. You can watch this live on Twitch at https://www.twitch.tv/peti343. In addition to the chat features offered by Twitch, there is also a voice conference at https://discord.gg/YTEa3XR that viewers can use to chat with me and with each other.
 
-I think something like this would be slightly safer:
-
-```suggestion
-    libraryToolDepends = (drv.libraryToolDepends or []) ++ [self.c2hs];
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96272
+base-commit: 4eb9188da609619800e36c445dac5a21c6108395
