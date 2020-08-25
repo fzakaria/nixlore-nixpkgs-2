@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] python: patator: 0.7 -> 0.9
-Date: Tue, 25 Aug 2020 13:04:11 +0000
-Message-ID: <96280.patch.5c1c22ad8cfd@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] python: pdftotext: 2.1.4 -> 2.1.5
+Date: Tue, 25 Aug 2020 13:04:12 +0000
+Message-ID: <96280.patch.1e5f0609f62f@nixpkgs.nixlore.dev>
 In-Reply-To: <96280@nixpkgs.nixlore.dev>
 References: <96280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96280/commits/5c1c22ad8cfde07d6d6c45cd2ea5f3508842116f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96280/commits/1e5f0609f62fbdcd82f8ff484575a34de803c89a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/patator/default.nix | 4 ++--
+ pkgs/development/python-modules/pdftotext/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/patator/default.nix b/pkgs/development/python-modules/patator/default.nix
-index 46601c167553..81d9e50b28ff 100644
---- a/pkgs/development/python-modules/patator/default.nix
-+++ b/pkgs/development/python-modules/patator/default.nix
-@@ -5,12 +5,12 @@
+diff --git a/pkgs/development/python-modules/pdftotext/default.nix b/pkgs/development/python-modules/pdftotext/default.nix
+index 24be7ce7f864..a52160363df9 100644
+--- a/pkgs/development/python-modules/pdftotext/default.nix
++++ b/pkgs/development/python-modules/pdftotext/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "patator";
--  version = "0.7";
-+  version = "0.9";
-   disabled = !(isPy3k);
+   pname = "pdftotext";
+-  version = "2.1.4";
++  version = "2.1.5";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "335e432e6cc591437e316ba8c1da935484ca39fc79e595ccf60ccd9166e965f1";
-+    sha256 = "68cb24bdc3042ee0d47a288b19a8b99a6c54bdbd4ddf0c5817d9b9ac0a0d8a15";
+-    sha256 = "00xf3jmpb4m3q758wvk4khpcmiys4gmd88vvrz6i7yw1jl268y6k";
++    sha256 = "98aeb8b07a4127e1a30223bd933ef080bbd29aa88f801717ca6c5618380b8aa6";
    };
  
-   propagatedBuildInputs = [
+   buildInputs = [ poppler ];
