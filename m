@@ -1,12 +1,12 @@
 From: "bzizou" <bzizou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] charliecloud: 0.12 -> 0.18
-Date: Tue, 25 Aug 2020 09:14:54 +0000
-Message-ID: <95888.rc476302475@nixpkgs.nixlore.dev>
+Date: Tue, 25 Aug 2020 09:32:28 +0000
+Message-ID: <95888.rc476313254@nixpkgs.nixlore.dev>
 In-Reply-To: <95888.rc476291750@nixpkgs.nixlore.dev>
 References: <95888@nixpkgs.nixlore.dev> <95888.rc476291750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95888#discussion_r476302475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95888#discussion_r476313254
 X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,10 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +  nativeBuildInputs = [ autoreconfHook ];
 > +  propagatedBuildInputs = [ python3 docker ] ++ (with python3Packages; [ lark-parser requests ]);
 
-Yes, you are right...
-```
-[bzizou@bart:~/git/nixpkgs]$ ./result/bin/ch-grow --list
-error: missing dependency: Python module "lark-parser"
-error: missing dependency: Python module "requests"
-```
-Going to fix this... thank you!
+So, 
+1. NOK
+2. Don't know how to patch the code for the python packages to be invlolved with their full path...
+3. Is there a Nix function to wrap some specific python binaries? or do I have to use `buildPythonApplication` (which requires a `setup.py` file which is not provided here)
