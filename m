@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/systemPackages: clean up
-Date: Mon, 24 Aug 2020 09:21:04 +0000
-Message-ID: <91213.c679013227@nixpkgs.nixlore.dev>
+Date: Tue, 25 Aug 2020 08:20:22 +0000
+Message-ID: <91213.c679879795@nixpkgs.nixlore.dev>
 In-Reply-To: <91213@nixpkgs.nixlore.dev>
 References: <91213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91213#issuecomment-679013227
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91213#issuecomment-679879795
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:-1: on this. Removing perl is pointless, since we still depend on perl in the base system. So we may as well make it available to users. `strace` is IMHO an indispensable debugging tool. I'd hate to log into a server to diagnose a problem and find that `strace` isn't available.
+I don't think removing `perl` from systemPackages is a good idea. In addition to being a general purpose language, it is frequently used for oneliners, as a awk/grep/sed/etc replacement in shell scripts, etc.
