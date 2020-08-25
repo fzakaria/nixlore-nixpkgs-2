@@ -1,19 +1,34 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/workflows: pending-{set,clear}
-Date: Tue, 25 Aug 2020 06:56:37 +0000
-Message-ID: <96056.rc476218584@nixpkgs.nixlore.dev>
-In-Reply-To: <96056.rc476217871@nixpkgs.nixlore.dev>
-References: <96056@nixpkgs.nixlore.dev> <96056.rc476217871@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lutris: add harfbuzz to fhsenv
+Date: Tue, 25 Aug 2020 06:57:55 +0000
+Message-ID: <96245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96056#discussion_r476218584
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96245
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/pending-clear.yml b/.github/workflows/pending-clear.yml
-> @@ -0,0 +1,30 @@
-> +name: "clear pending status"
 
-Deleting a status doesn't seem to be possible.
+###### Motivation for this change
+
+libpango needs harfbuff, I can't find the log line that lead me to the problem anymore though.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96245
+base-commit: 39b5a159b4bb35b8c8fe0fcfb03c7875f76fcb33
