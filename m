@@ -1,29 +1,15 @@
-From: "reidpr" <reidpr@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] charliecloud: 0.12 -> 0.18
-Date: Tue, 25 Aug 2020 15:51:53 +0000
-Message-ID: <95888.rc476554743@nixpkgs.nixlore.dev>
-In-Reply-To: <95888.rc476291750@nixpkgs.nixlore.dev>
-References: <95888@nixpkgs.nixlore.dev> <95888.rc476291750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpwquality: fixup static build
+Date: Tue, 25 Aug 2020 16:48:30 +0000
+Message-ID: <96023.c680143598@nixpkgs.nixlore.dev>
+In-Reply-To: <96023@nixpkgs.nixlore.dev>
+References: <96023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95888#discussion_r476554743
-X-GitHub-Login: reidpr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96023#issuecomment-680143598
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/charliecloud/default.nix b/pkgs/applications/virtualization/charliecloud/default.nix
-> @@ -1,35 +1,30 @@
-> [...]
->      rev = "v${version}";
-> -    sha256 = "177rcf1klcxsp6x9cw75cmz3y2izgd1hvi1rb9vc6iz9qx1nmk3v";
-> +    sha256 = "0x2kvp95ld0yii93z9i0k9sknfx7jkgy4rkw9l369fl7f73ghsiq";
->    };
->  
-> -  buildInputs = [ python ];
-> +  nativeBuildInputs = [ autoreconfHook ];
-> +  propagatedBuildInputs = [ python3 docker ] ++ (with python3Packages; [ lark-parser requests ]);
-
-> In pure Nix environments, such packages cannot be expected to be in the environment.
-
-OK, yes, @bzizou let's please have an upstream discussion about how to make your packaging work easier.
+patch has been merged upstream. Not released yet
