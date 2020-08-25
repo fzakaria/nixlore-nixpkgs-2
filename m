@@ -1,15 +1,30 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS Tests broken in master and staging
-Date: Tue, 25 Aug 2020 14:20:15 +0000
-Message-ID: <96197.c680054919@nixpkgs.nixlore.dev>
-In-Reply-To: <96197@nixpkgs.nixlore.dev>
-References: <96197@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Is_there_the_yarn2+_that_yarnpkg_/_berry_=EF=BC=9F?=
+Date: Tue, 25 Aug 2020 14:23:15 +0000
+Message-ID: <96283.c680056766@nixpkgs.nixlore.dev>
+In-Reply-To: <96283@nixpkgs.nixlore.dev>
+References: <96283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96197#issuecomment-680054919
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96283#issuecomment-680056766
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Comments, please: #96290
+I'm not sure if I'm using it in the optimal way but you can use yarn 2 with yarn 1. I use it on NixOS.
+
+> Yarn 2 and later are meant to be managed on a by-project basis
+
+```sh
+# Move into your project folder:
+
+cd ~/path/to/project
+
+# Run the following command:
+
+yarn policies set-version berry # below v1.22
+yarn set version berry          # on v1.22+
+```
+
+https://yarnpkg.com/getting-started/install/
