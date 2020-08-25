@@ -1,29 +1,27 @@
-From: "Sascha Grunert" <sgrunert@suse.com>
+From: "dminuoso" <dminuoso@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gopls: remove unnecessary `go` input
-Date: Tue, 25 Aug 2020 11:13:31 +0000
-Message-ID: <96270.patch.1d3e61a87a42@nixpkgs.nixlore.dev>
-In-Reply-To: <96270@nixpkgs.nixlore.dev>
-References: <96270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libsodium: feed c2hs dependency
+Date: Tue, 25 Aug 2020 11:13:37 +0000
+Message-ID: <96266.rc476367713@nixpkgs.nixlore.dev>
+In-Reply-To: <96266.rc476357231@nixpkgs.nixlore.dev>
+References: <96266@nixpkgs.nixlore.dev> <96266.rc476357231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96270/commits/1d3e61a87a421b6d148e6db49a80bd2267bde14c
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96266#discussion_r476367713
+X-GitHub-Login: dminuoso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sascha Grunert <sgrunert@suse.com>
----
- pkgs/development/tools/gopls/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+> @@ -158089,14 +158089,15 @@ self: {
+>  
+>    "libsodium" = callPackage
+>      ({ mkDerivation, base, hedgehog, libsodium, tasty, tasty-hedgehog
+> -     , tasty-hunit
+> +     , tasty-hunit, c2hs
 
-diff --git a/pkgs/development/tools/gopls/default.nix b/pkgs/development/tools/gopls/default.nix
-index 85aab26e415d..4ce65518a856 100644
---- a/pkgs/development/tools/gopls/default.nix
-+++ b/pkgs/development/tools/gopls/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, go, buildGoModule, fetchgit }:
-+{ stdenv, buildGoModule, fetchgit }:
- 
- buildGoModule rec {
-   pname = "gopls";
+Fixed it with a cabal override in `configuration-common.nix`
+
+The reason we need to do this is because the author neglected to include c2hs in build-tool-depends in the package uploaded to hackage. It's fixed in their repo, but no release to hackage yet.
+
+I've now written this in a style, that this only overrides libraryToolDepends if it's not specified already.
