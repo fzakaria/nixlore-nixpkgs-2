@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] python: Keras: 2.3.1 -> 2.4.3
-Date: Tue, 25 Aug 2020 13:03:36 +0000
-Message-ID: <96280.patch.9363f34613c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] python: keyring: 21.2.1 -> 21.3.0
+Date: Tue, 25 Aug 2020 13:03:37 +0000
+Message-ID: <96280.patch.4ba8c6db6e6e@nixpkgs.nixlore.dev>
 In-Reply-To: <96280@nixpkgs.nixlore.dev>
 References: <96280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96280/commits/9363f34613c074704f9c7ca0b8cb0764d0828ab8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96280/commits/4ba8c6db6e6eecbff9ff1952d09d2c512657f01f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/keras/default.nix | 4 ++--
+ pkgs/development/python-modules/keyring/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/keras/default.nix b/pkgs/development/python-modules/keras/default.nix
-index e255789aaf7d..8b6301ab59b7 100644
---- a/pkgs/development/python-modules/keras/default.nix
-+++ b/pkgs/development/python-modules/keras/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/development/python-modules/keyring/default.nix b/pkgs/development/python-modules/keyring/default.nix
+index 9495245ea6cb..ebb1031796b8 100644
+--- a/pkgs/development/python-modules/keyring/default.nix
++++ b/pkgs/development/python-modules/keyring/default.nix
+@@ -11,12 +11,12 @@
  
  buildPythonPackage rec {
-   pname = "Keras";
--  version = "2.3.1";
-+  version = "2.4.3";
+   pname = "keyring";
+-  version = "21.2.1";
++  version = "21.3.0";
+   disabled = isPy27;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "321d43772006a25a1d58eea17401ef2a34d388b588c9f7646c34796151ebc8cc";
-+    sha256 = "fedd729b52572fb108a98e3d97e1bac10a81d3917d2103cc20ab2a5f03beb973";
+-    sha256 = "c53e0e5ccde3ad34284a40ce7976b5b3a3d6de70344c3f8ee44364cc340976ec";
++    sha256 = "22df6abfed49912fc560806030051067fba9f0069cffa79da72899aeea4ccbd5";
    };
  
-   checkInputs = [
+   nativeBuildInputs = [
