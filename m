@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bzizou" <bzizou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] nginx: update nginxMainline and nginxModules
-Date: Tue, 25 Aug 2020 06:58:50 +0000
-Message-ID: <95573.merged.1598338730@nixpkgs.nixlore.dev>
-In-Reply-To: <95573@nixpkgs.nixlore.dev>
-References: <95573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] charliecloud: 0.12 -> 0.18
+Date: Tue, 25 Aug 2020 07:41:55 +0000
+Message-ID: <95888.rc476242146@nixpkgs.nixlore.dev>
+In-Reply-To: <95888.rc475091979@nixpkgs.nixlore.dev>
+References: <95888@nixpkgs.nixlore.dev> <95888.rc475091979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95573
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95888#discussion_r476242146
+X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 25e1ebbe0f3a6e9e0f4b9f1a80007c65b0942900.
+> diff --git a/pkgs/applications/virtualization/charliecloud/default.nix b/pkgs/applications/virtualization/charliecloud/default.nix
+> @@ -1,35 +1,31 @@
+> [...]
+>      rev = "v${version}";
+> -    sha256 = "177rcf1klcxsp6x9cw75cmz3y2izgd1hvi1rb9vc6iz9qx1nmk3v";
+> +    sha256 = "0x2kvp95ld0yii93z9i0k9sknfx7jkgy4rkw9l369fl7f73ghsiq";
+>    };
+>  
+> -  buildInputs = [ python ];
+> +  nativeBuildInputs = [ autoconf automake ];
+> +  buildInputs = [ python docker buildah ];
+
+Sorry WIP, I'm currently doing the suggested changes
