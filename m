@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] python: python-ptrace: 0.9.5 -> 0.9.7
-Date: Tue, 25 Aug 2020 13:04:57 +0000
-Message-ID: <96280.patch.d9dfed5e2019@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] python: python-redis-lock: 3.5.0 -> 3.6.0
+Date: Tue, 25 Aug 2020 13:04:58 +0000
+Message-ID: <96280.patch.46211297007e@nixpkgs.nixlore.dev>
 In-Reply-To: <96280@nixpkgs.nixlore.dev>
 References: <96280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96280/commits/d9dfed5e201942a4258cba41e5bfbca0b0c337fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96280/commits/46211297007ece9e4e19b697c014b5c9e2d37544
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-ptrace/default.nix | 4 ++--
+ pkgs/development/python-modules/python-redis-lock/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-ptrace/default.nix b/pkgs/development/python-modules/python-ptrace/default.nix
-index f116ec556de8..5eff4707d4e2 100644
---- a/pkgs/development/python-modules/python-ptrace/default.nix
-+++ b/pkgs/development/python-modules/python-ptrace/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/development/python-modules/python-redis-lock/default.nix b/pkgs/development/python-modules/python-redis-lock/default.nix
+index f3e58a1a621e..2ee21137141a 100644
+--- a/pkgs/development/python-modules/python-redis-lock/default.nix
++++ b/pkgs/development/python-modules/python-redis-lock/default.nix
+@@ -10,11 +10,11 @@
  
  buildPythonPackage rec {
-   pname = "python-ptrace";
--  version = "0.9.5";
-+  version = "0.9.7";
+   pname = "python-redis-lock";
+-  version = "3.5.0";
++  version = "3.6.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "c46287ae611e3041bbd0572221cd1f121100dfc98d1d6c9ad6dd97e35f62501a";
-+    sha256 = "b998e3436cec975b6907552af6e7f3ff8779097e32d2b905696e5a9feb09e070";
+-    sha256 = "06f28f63bf4ea3d739ff5c472e76563e24aa5c887002a85cbdb7a5b13aa05897";
++    sha256 = "6c79b87f2fefcf47bbcebea56056d324e9d7971c9b98123b79590e08cbb0a8f7";
    };
  
-   # requires distorm, which is optionally
+   checkInputs = [ pytest process-tests pkgs.redis ];
