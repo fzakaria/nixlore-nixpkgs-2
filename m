@@ -1,17 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "j0hax" <j0hax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libappindicator: 12.10.0 -> 12.10.1.201020200706.1
-Date: Tue, 25 Aug 2020 21:47:41 +0000
-Message-ID: <96296.c680286153@nixpkgs.nixlore.dev>
-In-Reply-To: <96296@nixpkgs.nixlore.dev>
-References: <96296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Octoprint: 1.4.0 -> 1.4.2
+Date: Tue, 25 Aug 2020 21:54:59 +0000
+Message-ID: <96294.c680288798@nixpkgs.nixlore.dev>
+In-Reply-To: <96294@nixpkgs.nixlore.dev>
+References: <96294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96296#issuecomment-680286153
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96294#issuecomment-680288798
+X-GitHub-Login: j0hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is this different from #93453 ?
+Alright, I think everything should be looking good now.
 
-not significantly, and I think I like theirs more
+Plugins are still working as expected.
