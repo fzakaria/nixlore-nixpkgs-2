@@ -1,101 +1,27 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.trezor: 0.12.1 -> 0.12.2
-Date: Tue, 25 Aug 2020 09:32:32 +0000
-Message-ID: <96257.patch.a39edded2f42@nixpkgs.nixlore.dev>
-In-Reply-To: <96257@nixpkgs.nixlore.dev>
-References: <96257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/test-driver: use pythons logging module
+Date: Tue, 25 Aug 2020 09:36:21 +0000
+Message-ID: <96254.rc476315687@nixpkgs.nixlore.dev>
+In-Reply-To: <96254.patch.87214dbd10be@nixpkgs.nixlore.dev>
+References: <96254@nixpkgs.nixlore.dev> <96254.patch.87214dbd10be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96257/commits/a39edded2f428001a4572411e73c27a55d20ff04
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96254#discussion_r476315687
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+ add attrs, pillow to dependencies
----
- .../python-modules/trezor/default.nix         | 48 ++++++++++++++-----
- 1 file changed, 35 insertions(+), 13 deletions(-)
+> diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
+> @@ -566,15 +492,12 @@ def screenshot(self, filename: str) -> None:
+> [...]
+> -        ):
+> -            self.send_monitor_command("screendump {}".format(tmp))
+> -            ret = subprocess.run("pnmtopng {} > {}".format(tmp, filename), shell=True)
+> -            os.unlink(tmp)
+> -            if ret.returncode != 0:
+> -                raise Exception("Cannot convert screenshot")
+> +        self.logger.info(f"making screenshot {filename}")
+> +        self.send_monitor_command("screendump {}".format(tmp))
 
-diff --git a/pkgs/development/python-modules/trezor/default.nix b/pkgs/development/python-modules/trezor/default.nix
-index 3d1bb053cd4d..0e0c6da021fb 100644
---- a/pkgs/development/python-modules/trezor/default.nix
-+++ b/pkgs/development/python-modules/trezor/default.nix
-@@ -1,34 +1,56 @@
--{ lib, fetchPypi, buildPythonPackage, isPy3k, python, pytest
--, typing-extensions
--, protobuf
--, hidapi
--, ecdsa
--, mnemonic
--, requests
--, pyblake2
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, isPy3k
-+, installShellFiles
-+, attrs
- , click
- , construct
-+, ecdsa
-+, hidapi
- , libusb1
-+, mnemonic
-+, pillow
-+, protobuf
-+, pyblake2
-+, requests
- , rlp
- , shamir-mnemonic
-+, typing-extensions
- , trezor-udev-rules
--, installShellFiles
-+, pytest
- }:
- 
- buildPythonPackage rec {
-   pname = "trezor";
--  version = "0.12.1";
-+  version = "0.12.2";
- 
-   disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1w19m9lws55k9sjhras47hpfpqwq1jm5vy135nj65yhkblygqg19";
-+    sha256 = "0r0j0y0ii62ppawc8qqjyaq0fkmmb0zk1xb3f9navxp556w2dljv";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
--  propagatedBuildInputs = [ typing-extensions protobuf hidapi ecdsa mnemonic requests pyblake2 click construct libusb1 rlp shamir-mnemonic trezor-udev-rules ];
-+  propagatedBuildInputs = [
-+    attrs
-+    click
-+    construct
-+    ecdsa
-+    hidapi
-+    libusb1
-+    mnemonic
-+    pillow
-+    protobuf
-+    pyblake2
-+    requests
-+    rlp
-+    shamir-mnemonic
-+    typing-extensions
-+    trezor-udev-rules
-+  ];
- 
-   checkInputs = [
-     pytest
-@@ -52,7 +74,7 @@ buildPythonPackage rec {
-   '';
- 
-   meta = with lib; {
--    description = "Python library for communicating with TREZOR Bitcoin Hardware Wallet";
-+    description = "Python library for communicating with Trezor Hardware Wallet";
-     homepage = "https://github.com/trezor/trezor-firmware/tree/master/python";
-     license = licenses.gpl3;
-     maintainers = with maintainers; [ np prusnak mmahut _1000101 ];
+i know that you basically just changed the indentation of this code after removing the nesting that we don't support any longer. but can you please at the same time homogenize a bit the formatting to use more `f"screendump {tmp}"` style?
