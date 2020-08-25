@@ -1,15 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sogo: 4.3.2 -> 5.0.0
-Date: Tue, 25 Aug 2020 22:04:37 +0000
-Message-ID: <95678.merged.1598393077@nixpkgs.nixlore.dev>
-In-Reply-To: <95678@nixpkgs.nixlore.dev>
-References: <95678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] secp256k1: 2017-12-18 -> 2020-08-16
+Date: Tue, 25 Aug 2020 22:33:33 +0000
+Message-ID: <95801.r474997117@nixpkgs.nixlore.dev>
+In-Reply-To: <95801@nixpkgs.nixlore.dev>
+References: <95801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95678
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95801#pullrequestreview-474997117
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e357d0ec8cf5bee003c1d124e27cb1eab4b82083.
+Approved.
+
+Reviewed-by: chris-martin <chris-martin@users.noreply.github.com>
