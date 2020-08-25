@@ -1,108 +1,27 @@
-From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glibc: fix /etc/ld-nix.so.preload sharing
-Date: Tue, 25 Aug 2020 13:46:21 +0000
-Message-ID: <96289.patch.64673bba0e49@nixpkgs.nixlore.dev>
-In-Reply-To: <96289@nixpkgs.nixlore.dev>
-References: <96289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/test-driver: use pythons logging module
+Date: Tue, 25 Aug 2020 13:47:16 +0000
+Message-ID: <96254.rc476461492@nixpkgs.nixlore.dev>
+In-Reply-To: <96254.rc476315687@nixpkgs.nixlore.dev>
+References: <96254@nixpkgs.nixlore.dev> <96254.rc476315687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96289/commits/64673bba0e49a32802ee3baaa536010ac91c043e
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96254#discussion_r476461492
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/config/malloc.nix                   |  4 +++-
- nixos/modules/services/torrent/transmission.nix   |  8 ++++----
- pkgs/development/libraries/glibc/common.nix       | 15 ++++++++++++---
- .../glibc/dont-use-system-ld-so-preload.patch     | 12 ------------
- 4 files changed, 19 insertions(+), 20 deletions(-)
- delete mode 100644 pkgs/development/libraries/glibc/dont-use-system-ld-so-preload.patch
+> diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
+> @@ -566,15 +492,12 @@ def screenshot(self, filename: str) -> None:
+> [...]
+> -        ):
+> -            self.send_monitor_command("screendump {}".format(tmp))
+> -            ret = subprocess.run("pnmtopng {} > {}".format(tmp, filename), shell=True)
+> -            os.unlink(tmp)
+> -            if ret.returncode != 0:
+> -                raise Exception("Cannot convert screenshot")
+> +        self.logger.info(f"making screenshot {filename}")
+> +        self.send_monitor_command("screendump {}".format(tmp))
 
-diff --git a/nixos/modules/config/malloc.nix b/nixos/modules/config/malloc.nix
-index 31a659ee83fe..93089c220a21 100644
---- a/nixos/modules/config/malloc.nix
-+++ b/nixos/modules/config/malloc.nix
-@@ -84,7 +84,9 @@ in
-   };
- 
-   config = mkIf (cfg.provider != "libc") {
--    environment.etc."ld-nix.so.preload".text = ''
-+    # See comment in pkgs/development/libraries/glibc/common.nix
-+    # for an explanation about the name of this file.
-+    environment.etc."ld-nix.${pkgs.glibc.src.outputHash}.so.preload".text = ''
-       ${providerLibPath}
-     '';
-   };
-diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
-index 014a22bb5a8d..35a309da3655 100644
---- a/nixos/modules/services/torrent/transmission.nix
-+++ b/nixos/modules/services/torrent/transmission.nix
-@@ -368,11 +368,11 @@ in
-           # NOTE: https://github.com/NixOS/nixpkgs/pull/93457
-           # will remove the need for these by fixing <abstractions/base>
-           r ${etc."hosts".source},
--          r /etc/ld-nix.so.preload,
--          ${lib.optionalString (builtins.hasAttr "ld-nix.so.preload" etc) ''
--            r ${etc."ld-nix.so.preload".source},
-+          r /etc/ld-nix.${pkgs.glibc.src.outputHash}.so.preload,
-+          ${lib.optionalString (builtins.hasAttr "ld-nix.${pkgs.glibc.src.outputHash}.so.preload" etc) ''
-+            r ${etc."ld-nix.${pkgs.glibc.src.outputHash}.so.preload".source},
-             ${concatMapStrings (p: optionalString (p != "") ("mr ${p},\n"))
--              (splitString "\n" config.environment.etc."ld-nix.so.preload".text)}
-+              (splitString "\n" config.environment.etc."ld-nix.${pkgs.glibc.src.outputHash}.so.preload".text)}
-           ''}
-           r ${etc."ssl/certs/ca-certificates.crt".source},
-           r ${pkgs.tzdata}/share/zoneinfo/**,
-diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
-index 0b2f34c7b765..e1349c0076ba 100644
---- a/pkgs/development/libraries/glibc/common.nix
-+++ b/pkgs/development/libraries/glibc/common.nix
-@@ -68,9 +68,6 @@ stdenv.mkDerivation ({
-       /* Don't use /etc/ld.so.cache, for non-NixOS systems.  */
-       ./dont-use-system-ld-so-cache.patch
- 
--      /* Don't use /etc/ld.so.preload, but /etc/ld-nix.so.preload.  */
--      ./dont-use-system-ld-so-preload.patch
--
-       /* The command "getconf CS_PATH" returns the default search path
-          "/bin:/usr/bin", which is inappropriate on NixOS machines. This
-          patch extends the search path by "/run/current-system/sw/bin". */
-@@ -128,6 +125,18 @@ stdenv.mkDerivation ({
-       # nscd needs libgcc, and we don't want it dynamically linked
-       # because we don't want it to depend on bootstrap-tools libs.
-       echo "LDFLAGS-nscd += -static-libgcc" >> nscd/Makefile
-+
-+      # Don't use /etc/ld.so.preload, but /etc/ld-nix.${sha256}.so.preload.
-+      # ${sha256} is included in the name
-+      # in order to only share a same .so.preload between the programs
-+      # built with that version of glibc,
-+      # otherwise it could break programs
-+      # requiring symbols from a more recent glibc
-+      # than the one loaded by shared libraries in that file.
-+      # This file may later be generated by a NixOS module,
-+      # using pkgs.glibc.src.outputHash instead of sha256
-+      substituteInPlace elf/rtld.c \
-+       --replace /etc/ld.so.preload /etc/ld-nix.${sha256}.so.preload
-     ''
-     # FIXME: find a solution for infinite recursion in cross builds.
-     # For now it's hopefully acceptable that IDN from libc doesn't reliably work.
-diff --git a/pkgs/development/libraries/glibc/dont-use-system-ld-so-preload.patch b/pkgs/development/libraries/glibc/dont-use-system-ld-so-preload.patch
-deleted file mode 100644
-index 894e2a11cf87..000000000000
---- a/pkgs/development/libraries/glibc/dont-use-system-ld-so-preload.patch
-+++ /dev/null
-@@ -1,12 +0,0 @@
--diff -ru glibc-2.20-orig/elf/rtld.c glibc-2.20/elf/rtld.c
----- glibc-2.20-orig/elf/rtld.c	2014-09-07 10:09:09.000000000 +0200
--+++ glibc-2.20/elf/rtld.c	2014-10-27 11:32:25.203043157 +0100
--@@ -1513,7 +1513,7 @@
--      open().  So we do this first.  If it succeeds we do almost twice
--      the work but this does not matter, since it is not for production
--      use.  */
---  static const char preload_file[] = "/etc/ld.so.preload";
--+  static const char preload_file[] = "/etc/ld-nix.so.preload";
--   if (__glibc_unlikely (__access (preload_file, R_OK) == 0))
--     {
--       /* Read the contents of the file.  */
+No, the PR is already quite big. This is another refactoring.
