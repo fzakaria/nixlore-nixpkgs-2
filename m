@@ -1,48 +1,70 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_00/18]_noto-fonts-emoji:_unstable-2019-10-22_=E2=86=92_u?= =?utf-8?q?nstable-2020-08-20;_twitter-color-emoji:_12.1.5_=E2=86=92_13.0.?= =?utf-8?q?1?=
-Date: Tue, 25 Aug 2020 22:17:29 +0000
-Message-ID: <96315@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/18] pythonPackages.pytest-randomly: init at 3.4.1
+Date: Tue, 25 Aug 2020 22:17:30 +0000
+Message-ID: <96315.patch.6273d3888820@nixpkgs.nixlore.dev>
+In-Reply-To: <96315@nixpkgs.nixlore.dev>
+References: <96315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96315/commits/6273d388882038f27ebfe6713b7dc0a19efb5e16
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update Noto Color Emoji and Twitter Color Emoji to support Unicode 13.0 for new emojis like 🏳️‍⚧️.
-
-Following renderings are with the updated fonts from this PR:
-
-* [Twitter Color Emoji](https://sterni.lv/tmp/twemoji.png) (the hole stems from the fact as far as I can see that twemoji is missing man with veil, person with veil and their variations)
-* [Noto Color Emoji](https://sterni.lv/tmp/noto.png)
-
-###### TODO
-
-- [x] update `noto-fonts-emoji`
-- [x] update / fix `twitter-emoji-color`
-- [ ] test packages depending on these changes (aka `nixpkgs-review`)?
-
-Also feedback especially on the new python packages would be appreciated. I'm not sure if there's a better way to handle the `extras` than I'm doing right now.
-
-Also sorry for the huge PR, but all these changes are more or less related to each other, so opening thousands of PRs would be more of a hassle, I guess.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96315
-base-commit: 1e82e12a40ed65316e9e221aec74b3d1b51a80ba
+ .../pytest-randomly/default.nix               | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-randomly/default.nix
+
+diff --git a/pkgs/development/python-modules/pytest-randomly/default.nix b/pkgs/development/python-modules/pytest-randomly/default.nix
+new file mode 100644
+index 000000000000..c4523ac728c6
+--- /dev/null
++++ b/pkgs/development/python-modules/pytest-randomly/default.nix
+@@ -0,0 +1,31 @@
++{ lib, buildPythonPackage, fetchPypi, isPy27
++, factory_boy, faker, numpy
++, pytest, pytest_xdist
++}:
++
++buildPythonPackage rec {
++  pname = "pytest-randomly";
++  version = "3.4.1";
++
++  disabled = isPy27;
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0s9cx692cdchfrjqx7fgf9wnm3fdac211a4hjq1cx9qqnbpdpl2z";
++  };
++
++  propagatedBuildInputs = [ numpy factory_boy faker ];
++
++  checkInputs = [ pytest pytest_xdist ];
++
++  # test warnings are fixed on an unreleased version:
++  # https://github.com/pytest-dev/pytest-randomly/pull/281
++  checkPhase = "pytest -p no:randomly";
++
++  meta = with lib; {
++    description = "Pytest plugin to randomly order tests and control random.seed";
++    homepage = "https://github.com/pytest-dev/pytest-randomly";
++    license = licenses.bsd3;
++    maintainers = [ maintainers.sternenseemann ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1e07285cd21c..68939e314331 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2746,6 +2746,8 @@ in {
+ 
+   pytest-raisesregexp = callPackage ../development/python-modules/pytest-raisesregexp { };
+ 
++  pytest-randomly = callPackage ../development/python-modules/pytest-randomly { };
++
+   pytest-random-order = callPackage ../development/python-modules/pytest-random-order { };
+ 
+   pytest-repeat = callPackage ../development/python-modules/pytest-repeat { };
