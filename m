@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jupyterhub: fix authenticator configuration
-Date: Tue, 25 Aug 2020 11:50:19 +0000
-Message-ID: <95715.merged.1598356219@nixpkgs.nixlore.dev>
-In-Reply-To: <95715@nixpkgs.nixlore.dev>
-References: <95715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: fix libXScrnSaver dynamic dependency
+Date: Tue, 25 Aug 2020 12:04:59 +0000
+Message-ID: <95896.merged.1598357099@nixpkgs.nixlore.dev>
+In-Reply-To: <95896@nixpkgs.nixlore.dev>
+References: <95896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95715
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95896
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19a7012769093df2858a2fe4abe230ea447eaf54.
+Merged into master as a607e0e1283eaeaca28e47282f755dfad641620d.
