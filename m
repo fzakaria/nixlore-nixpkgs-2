@@ -1,74 +1,45 @@
-From: "bb2020" <bb2020@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] discrete-scroll: init at 0.1.1
-Date: Tue, 25 Aug 2020 11:19:19 +0000
-Message-ID: <96272.patch.be451392420f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_095/100]_ocaml-ng.ocamlPackages=5F4=5F11.ocaml:_4.11.0+?= =?utf-8?q?=CE=B23_=E2=86=92_4.11.0?=
+Date: Tue, 25 Aug 2020 11:19:20 +0000
+Message-ID: <96272.patch.7b8448dd1c3a@nixpkgs.nixlore.dev>
 In-Reply-To: <96272@nixpkgs.nixlore.dev>
 References: <96272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96272/commits/be451392420f766f7b2d90b636664ae6a7df3e7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96272/commits/7b8448dd1c3a371f9c349e46f1b8c3f835d0656b
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../darwin/discrete-scroll/default.nix        | 35 +++++++++++++++++++
- pkgs/top-level/darwin-packages.nix            |  4 +++
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/os-specific/darwin/discrete-scroll/default.nix
+ pkgs/development/compilers/ocaml/4.11.nix | 4 ++--
+ pkgs/top-level/ocaml-packages.nix         | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/discrete-scroll/default.nix b/pkgs/os-specific/darwin/discrete-scroll/default.nix
-new file mode 100644
-index 000000000000..e72402b77933
---- /dev/null
-+++ b/pkgs/os-specific/darwin/discrete-scroll/default.nix
-@@ -0,0 +1,35 @@
-+{ stdenv, lib, fetchFromGitHub, Cocoa }:
-+
-+## after launching for the first time, grant access for parent application (e.g. Terminal.app)
-+## from 'system preferences >> security & privacy >> accessibility'
-+## and then launch again
-+
-+stdenv.mkDerivation rec {
-+  pname = "discrete-scroll";
-+  version = "0.1.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "emreyolcu";
-+    repo = "discrete-scroll";
-+    rev = "v${version}";
-+    sha256 = "0aqkp4kkwjlkll91xbqwf8asjww8ylsdgqvdk8d06bwdvg2cgvhg";
-+  };
-+
-+  buildInputs = [ Cocoa ];
-+
-+  buildPhase = ''
-+    cc -std=c99 -O3 -Wall -framework Cocoa -o dc DiscreteScroll/main.m
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp ./dc $out/bin/discretescroll
-+  '';
-+
-+  meta = with lib; {
-+    description = "Fix for OS X's scroll wheel problem";
-+    homepage = "https://github.com/emreyolcu/discrete-scroll";
-+    platforms = platforms.darwin;
-+    license = licenses.mit;
-+  };
-+}
-diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
-index 02184a5685e6..affb4ae92c19 100644
---- a/pkgs/top-level/darwin-packages.nix
-+++ b/pkgs/top-level/darwin-packages.nix
-@@ -88,4 +88,8 @@ in
+diff --git a/pkgs/development/compilers/ocaml/4.11.nix b/pkgs/development/compilers/ocaml/4.11.nix
+index 74e3d354f12a..13cae5ae539c 100644
+--- a/pkgs/development/compilers/ocaml/4.11.nix
++++ b/pkgs/development/compilers/ocaml/4.11.nix
+@@ -1,6 +1,6 @@
+ import ./generic.nix {
+   major_version = "4";
+   minor_version = "11";
+-  patch_version = "0+beta3";
+-  sha256 = "18lpgirxil00pgy805cyi97v6ycmg93sdvbkc60i35ili030v1f7";
++  patch_version = "0";
++  sha256 = "04b13yfismkqh21ag641q9dl0i602khgh4427g1a7pb77c4skr7z";
+ }
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index dfc2fd2fb98f..a9bea0a60f64 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1221,7 +1221,7 @@ in let inherit (pkgs) callPackage; in rec
  
-   ios-deploy = callPackage ../os-specific/darwin/ios-deploy {};
+   ocamlPackages_4_11 = mkOcamlPackages (callPackage ../development/compilers/ocaml/4.11.nix { });
  
-+  discrete-scroll = callPackage ../os-specific/darwin/discrete-scroll {
-+    inherit (darwin.apple_sdk.frameworks) Cocoa;
-+  };
-+
- })
+-  ocamlPackages_latest = ocamlPackages_4_10;
++  ocamlPackages_latest = ocamlPackages_4_11;
+ 
+   ocamlPackages = ocamlPackages_4_10;
+ }
