@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] python: keyring: 21.2.1 -> 21.3.0
-Date: Tue, 25 Aug 2020 13:03:37 +0000
-Message-ID: <96280.patch.4ba8c6db6e6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] python: kombu: 4.6.11 -> 5.0.0
+Date: Tue, 25 Aug 2020 13:03:38 +0000
+Message-ID: <96280.patch.a34aba72c9ff@nixpkgs.nixlore.dev>
 In-Reply-To: <96280@nixpkgs.nixlore.dev>
 References: <96280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96280/commits/4ba8c6db6e6eecbff9ff1952d09d2c512657f01f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96280/commits/a34aba72c9ff1b80a888b6762008191595a7ca58
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/keyring/default.nix | 4 ++--
+ pkgs/development/python-modules/kombu/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/keyring/default.nix b/pkgs/development/python-modules/keyring/default.nix
-index 9495245ea6cb..ebb1031796b8 100644
---- a/pkgs/development/python-modules/keyring/default.nix
-+++ b/pkgs/development/python-modules/keyring/default.nix
-@@ -11,12 +11,12 @@
+diff --git a/pkgs/development/python-modules/kombu/default.nix b/pkgs/development/python-modules/kombu/default.nix
+index 560cd4383b1e..73c8485ae7a4 100644
+--- a/pkgs/development/python-modules/kombu/default.nix
++++ b/pkgs/development/python-modules/kombu/default.nix
+@@ -12,11 +12,11 @@
  
  buildPythonPackage rec {
-   pname = "keyring";
--  version = "21.2.1";
-+  version = "21.3.0";
-   disabled = isPy27;
+   pname = "kombu";
+-  version = "4.6.11";
++  version = "5.0.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "c53e0e5ccde3ad34284a40ce7976b5b3a3d6de70344c3f8ee44364cc340976ec";
-+    sha256 = "22df6abfed49912fc560806030051067fba9f0069cffa79da72899aeea4ccbd5";
+-    sha256 = "ca1b45faac8c0b18493d02a8571792f3c40291cf2bcf1f55afed3d8f3aa7ba74";
++    sha256 = "7c949fe33573a971f06c8836ca025390088f3747533b78438f9a57344a142b59";
    };
  
-   nativeBuildInputs = [
+   postPatch = ''
