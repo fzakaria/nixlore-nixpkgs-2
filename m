@@ -1,76 +1,29 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vid-stab: 0.98b -> 1.1.0
-Date: Tue, 25 Aug 2020 00:22:09 +0000
-Message-ID: <96219.patch.b8b50f7ff6a9@nixpkgs.nixlore.dev>
-In-Reply-To: <96219@nixpkgs.nixlore.dev>
-References: <96219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix ghcjs 8.6 [haskell-updates]
+Date: Tue, 25 Aug 2020 00:35:15 +0000
+Message-ID: <96193.rc476003547@nixpkgs.nixlore.dev>
+In-Reply-To: <96193.patch.991527b16970@nixpkgs.nixlore.dev>
+References: <96193@nixpkgs.nixlore.dev> <96193.patch.991527b16970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96219/commits/b8b50f7ff6a95470ab19080f6d4e2a5722c16d48
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96193#discussion_r476003547
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/vid-stab/default.nix            | 27 ++++++++++---------
- pkgs/top-level/all-packages.nix               |  4 ++-
- 2 files changed, 18 insertions(+), 13 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+> @@ -64,14 +64,15 @@ core-packages:
+> [...]
+>  # lost the next time `update-stackage.sh` runs.
+>  default-package-overrides:
+>    # This was only intended for ghc-7.0.4, and has very old deps, one hidden behind a flag
+>    - MissingH ==1.4.2.0
+>    # gi-gdkx11-4.x requires gtk-4.x, which is still under development and
+>    # not yet available in Nixpkgs
+>    - gi-gdkx11 < 4
+> +  - shelly ==1.8.1
 
-diff --git a/pkgs/development/libraries/vid-stab/default.nix b/pkgs/development/libraries/vid-stab/default.nix
-index e22396f8aa39..2921719e7554 100644
---- a/pkgs/development/libraries/vid-stab/default.nix
-+++ b/pkgs/development/libraries/vid-stab/default.nix
-@@ -1,22 +1,25 @@
--{ stdenv, fetchurl, cmake }:
-+{ stdenv, fetchFromGitHub, cmake, openmp }:
- 
- stdenv.mkDerivation rec {
--  pname = "vid-stab";
--  version = "0.98b";
--  
--  src = fetchurl {
--    url = "https://github.com/georgmartius/vid.stab/archive/release-${version}.tar.gz";
--    sha256 = "09fh6xbd1f5xp3il3dpvr87skmnp2mm2hfmg4s9rvj4y8zvhn3sk";
-+  pname = "vid.stab";
-+  version = "1.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "georgmartius";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0a3frpm2kdbx7vszhg64p3alisag73bcspl7fp3a2f1kgq7rbh38";
-   };
- 
-   nativeBuildInputs = [ cmake ];
--  
-+
-+  buildInputs = stdenv.lib.optionals stdenv.cc.isClang [ openmp ];
-+
-   meta = with stdenv.lib; {
-     description = "Video stabilization library";
--    homepage    = "http://public.hronopik.de/vid.stab/";
--    license     = licenses.gpl2;
-+    homepage = "http://public.hronopik.de/vid.stab/";
-+    license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ codyopel ];
--    platforms   = platforms.all;
-+    platforms = platforms.all;
-   };
- }
--
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 694516f80a23..42c4cd62954f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15521,7 +15521,9 @@ in
- 
-   vcg = callPackage ../development/libraries/vcg { };
- 
--  vid-stab = callPackage ../development/libraries/vid-stab { };
-+  vid-stab = callPackage ../development/libraries/vid-stab {
-+    inherit (llvmPackages) openmp;
-+  };
- 
-   vigra = callPackage ../development/libraries/vigra { };
- 
+This shouldn't be here, but instead in the `extra-packages` section below.
+
+We don't want to force the `haskellPackages.shelly` derivation to be version 1.8.1, but instead we want to generate a `haskellPackages.shelly_1_8_1` derivation in addition.
