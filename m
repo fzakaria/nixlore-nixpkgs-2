@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] python: kombu: 4.6.11 -> 5.0.0
-Date: Tue, 25 Aug 2020 13:03:38 +0000
-Message-ID: <96280.patch.a34aba72c9ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] python: labelbox: 2.4.1 -> 2.4.4
+Date: Tue, 25 Aug 2020 13:03:39 +0000
+Message-ID: <96280.patch.73dbb5944f33@nixpkgs.nixlore.dev>
 In-Reply-To: <96280@nixpkgs.nixlore.dev>
 References: <96280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96280/commits/a34aba72c9ff1b80a888b6762008191595a7ca58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96280/commits/73dbb5944f3316cdce0b32c0fa97597806f176a5
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/kombu/default.nix | 4 ++--
+ pkgs/development/python-modules/labelbox/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/kombu/default.nix b/pkgs/development/python-modules/kombu/default.nix
-index 560cd4383b1e..73c8485ae7a4 100644
---- a/pkgs/development/python-modules/kombu/default.nix
-+++ b/pkgs/development/python-modules/kombu/default.nix
-@@ -12,11 +12,11 @@
+diff --git a/pkgs/development/python-modules/labelbox/default.nix b/pkgs/development/python-modules/labelbox/default.nix
+index ffc393ab4521..a3dc365908ce 100644
+--- a/pkgs/development/python-modules/labelbox/default.nix
++++ b/pkgs/development/python-modules/labelbox/default.nix
+@@ -10,11 +10,11 @@
  
  buildPythonPackage rec {
-   pname = "kombu";
--  version = "4.6.11";
-+  version = "5.0.0";
+   pname = "labelbox";
+-  version = "2.4.1";
++  version = "2.4.4";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "ca1b45faac8c0b18493d02a8571792f3c40291cf2bcf1f55afed3d8f3aa7ba74";
-+    sha256 = "7c949fe33573a971f06c8836ca025390088f3747533b78438f9a57344a142b59";
+-    sha256 = "1d7a7304fe6a33c1345ab569e70019f7fa11c97d49948e4fc4bf3bbc1f202703";
++    sha256 = "a455ae30ccb9328731fca7f7f4cefaa7da69a2fe3e43d1b742bae5ff4693c695";
    };
  
-   postPatch = ''
+   propagatedBuildInputs = [ jinja2 requests pillow rasterio shapely ];
