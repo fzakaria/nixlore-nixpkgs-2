@@ -1,15 +1,33 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/95] Fix cycle detected in Darwin->Linux cross GCC
-Date: Wed, 26 Aug 2020 21:52:15 +0000
-Message-ID: <96404.c681142906@nixpkgs.nixlore.dev>
-In-Reply-To: <96404@nixpkgs.nixlore.dev>
-References: <96404@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cni-plugins: 0.8.6 -> 0.8.7
+Date: Wed, 26 Aug 2020 21:53:30 +0000
+Message-ID: <96407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96404#issuecomment-681142906
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96407
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh ok, so origin/master should merge into origin/staging-next first then origin/staging? Usually I think it went the other way where origin/master merges into origin/staging which eventually merges back into origin/staging-next.
+https://github.com/containernetworking/plugins/releases/tag/v0.8.7
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96407
+base-commit: 5622b6b6feb669edc227aaf000413d5b593d4051
