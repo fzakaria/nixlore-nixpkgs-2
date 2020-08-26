@@ -1,36 +1,38 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/43] fswebcam: 20140113 -> 20200725
-Date: Wed, 26 Aug 2020 15:05:57 +0000
-Message-ID: <96381.patch.8593feb957b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/43] node-problem-detector: 0.8.2 -> 0.8.3
+Date: Wed, 26 Aug 2020 15:05:58 +0000
+Message-ID: <96381.patch.8e6d8fe9f37a@nixpkgs.nixlore.dev>
 In-Reply-To: <96381@nixpkgs.nixlore.dev>
 References: <96381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96381/commits/8593feb957b9d53602c505c861bcc6437a8adc1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96381/commits/8e6d8fe9f37a4565aa3c9bfe938003118c96e1f0
 X-GitHub-Login: GovanifY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/fswebcam/default.nix | 4 ++--
+ .../networking/cluster/node-problem-detector/default.nix      | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/fswebcam/default.nix b/pkgs/os-specific/linux/fswebcam/default.nix
-index 53a1bdbc4c7e..fc1a25633821 100644
---- a/pkgs/os-specific/linux/fswebcam/default.nix
-+++ b/pkgs/os-specific/linux/fswebcam/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, libv4l, gd }:
+diff --git a/pkgs/applications/networking/cluster/node-problem-detector/default.nix b/pkgs/applications/networking/cluster/node-problem-detector/default.nix
+index 48dabaac90e0..3ff0e4b397cf 100644
+--- a/pkgs/applications/networking/cluster/node-problem-detector/default.nix
++++ b/pkgs/applications/networking/cluster/node-problem-detector/default.nix
+@@ -2,13 +2,13 @@
  
- stdenv.mkDerivation rec {
--  name = "fswebcam-20140113";
-+  name = "fswebcam-20200725";
+ buildGoModule rec {
+   pname = "node-problem-detector";
+-  version = "0.8.2";
++  version = "0.8.3";
  
-   src = fetchurl {
-     url = "https://www.sanslogic.co.uk/fswebcam/files/${name}.tar.gz";
--    sha256 = "3ee389f72a7737700d22e0c954720b1e3bbadc8a0daad6426c25489ba9dc3199";
-+    sha256 = "1dazsrcaw9s30zz3jpxamk9lkff5dkmflp1s0jjjvdbwa0k6k6ii";
+   src = fetchFromGitHub {
+     owner = "kubernetes";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0cphlaf9k2va879jgqd6fzdgkscpwg29j1cpr677i3zj3hfgaw1g";
++    sha256 = "1sga5l8bvqgm0j71yj3l1ykqvchxa7cg8pkfvjsrqlikgrfb54f3";
    };
  
-   buildInputs =
+   vendorSha256 = null;
