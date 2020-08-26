@@ -1,47 +1,21 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] k9s: 0.21.2 -> 0.21.7
-Date: Wed, 26 Aug 2020 04:54:05 +0000
-Message-ID: <96333.patch.d2cb83d72c3f@nixpkgs.nixlore.dev>
-In-Reply-To: <96333@nixpkgs.nixlore.dev>
-References: <96333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python37Packages.tensorflow: 1.15.2 Fix
+Date: Wed, 26 Aug 2020 04:58:26 +0000
+Message-ID: <96273.c680627803@nixpkgs.nixlore.dev>
+In-Reply-To: <96273@nixpkgs.nixlore.dev>
+References: <96273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96333/commits/d2cb83d72c3f6ab8fb8faccafb3bf98380522c0d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96273#issuecomment-680627803
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/k9s/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Can you leave the breaking of compatibility (i.e. removing TF1) after 20.09 is released.
 
-diff --git a/pkgs/applications/networking/cluster/k9s/default.nix b/pkgs/applications/networking/cluster/k9s/default.nix
-index 1e700f2339cf..3c793cc9ec34 100644
---- a/pkgs/applications/networking/cluster/k9s/default.nix
-+++ b/pkgs/applications/networking/cluster/k9s/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "k9s";
--  version = "0.21.2";
-+  version = "0.21.7";
- 
-   src = fetchFromGitHub {
-     owner  = "derailed";
-     repo   = "k9s";
-     rev    = "v${version}";
--    sha256 = "06yjc4lrqr3y7428xkfcgfg3aal71r437ij2hqd2yjxsq8r7zvif";
-+    sha256 = "1rw1vzxfjzklzdpcxz7mplvlmggavaym260s7vzvbgvd1snf38cb";
-   };
- 
-   buildFlagsArray = ''
-@@ -18,7 +18,7 @@ buildGoModule rec {
-       -X github.com/derailed/k9s/cmd.commit=${src.rev}
-   '';
- 
--  vendorSha256 = "1hmqvcvlffd8cpqcnn2f9mnyiwdhw8k46sl2p6rk16yrj06la9mr";
-+  vendorSha256 = "05rsbi40pihdh212d5zn6cchnkrqd6rsyl3vfsw77ksybwakrbf7";
- 
-   doCheck = false;
- 
+The build has been broken for ~1.5 month, so I am not sure what value providing the Tensorflow 1 derivation as-is has (I propose to mark it broken now, see #96288 ). Also NixOS 20.03 also has Tensorflow 1.15.2 and it builds succesfully:
+
+https://hydra.nixos.org/build/125031248
+
+So people who need it, but do not want to maintain their own Tensorflow 1 derivation can always compose a Python environment from release-20.03.
