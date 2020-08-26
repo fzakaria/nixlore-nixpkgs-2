@@ -1,10 +1,12 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tests/postgresql-wal-receiver: Port to Python
-Date: Wed, 26 Aug 2020 08:54:38 +0000
-Message-ID: <96349@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tests/postgresql-wal-receiver: Port to Python
+Date: Wed, 26 Aug 2020 08:54:39 +0000
+Message-ID: <96349.patch.ead6de5d3d71@nixpkgs.nixlore.dev>
+In-Reply-To: <96349@nixpkgs.nixlore.dev>
+References: <96349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96349/commits/ead6de5d3d71a935b0aa9d96d2c750296a79926f
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +17,7 @@ Content-Transfer-Encoding: 8bit
 - Port to Python
 - Drop the extra pkgs, config, system args
 - Drop all `with`
-- Use a more standard PostgreSQL data directory
+- Don't override the standard PostgreSQL directory
 - Use pkgs and lib from the test runner
 
 Tested with:
@@ -27,23 +29,212 @@ Tested with:
 
 Closes #96347
 cc @flokli
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96349
-base-commit: 1ad014b3d0a250af2eedfb04b6728ea80ea0a12a
+ nixos/tests/postgresql-wal-receiver.nix | 186 ++++++++++++------------
+ 1 file changed, 97 insertions(+), 89 deletions(-)
+
+diff --git a/nixos/tests/postgresql-wal-receiver.nix b/nixos/tests/postgresql-wal-receiver.nix
+index c50746aa838e..3be95187fe2c 100644
+--- a/nixos/tests/postgresql-wal-receiver.nix
++++ b/nixos/tests/postgresql-wal-receiver.nix
+@@ -1,103 +1,111 @@
+-{ system ? builtins.currentSystem
+-, config ? { }
+-, pkgs ? import ../.. { inherit system config; } }:
+-
+-with import ../lib/testing.nix { inherit system pkgs; };
+-with pkgs.lib;
+-
+ let
+-  makePostgresqlWalReceiverTest = subTestName: postgresqlPackage: let
++  # Makes a test for a PostgreSQL package, given by name and looked up from `pkgs`.
++  makePostgresqlWalReceiverTest = postgresqlPackage:
++  {
++    name = postgresqlPackage;
++    value =
++      import ./make-test-python.nix ({ pkgs, lib, ... }: let
+ 
+-  postgresqlDataDir = "/var/db/postgresql/test";
+-  replicationUser = "wal_receiver_user";
+-  replicationSlot = "wal_receiver_slot";
+-  replicationConn = "postgresql://${replicationUser}@localhost";
+-  baseBackupDir = "/tmp/pg_basebackup";
+-  walBackupDir = "/tmp/pg_wal";
+-  atLeast12 = versionAtLeast postgresqlPackage.version "12.0";
+-  restoreCommand = ''
+-    restore_command = 'cp ${walBackupDir}/%f %p'
+-  '';
++        pkg = pkgs."${postgresqlPackage}";
++        postgresqlDataDir = "/var/lib/postgresql/${pkg.psqlSchema}";
++        replicationUser = "wal_receiver_user";
++        replicationSlot = "wal_receiver_slot";
++        replicationConn = "postgresql://${replicationUser}@localhost";
++        baseBackupDir = "/tmp/pg_basebackup";
++        walBackupDir = "/tmp/pg_wal";
++        atLeast12 = lib.versionAtLeast pkg.version "12.0";
++        restoreCommand = ''
++          restore_command = 'cp ${walBackupDir}/%f %p'
++        '';
+ 
+-  recoveryFile = if atLeast12
+-      then pkgs.writeTextDir "recovery.signal" ""
+-      else pkgs.writeTextDir "recovery.conf" "${restoreCommand}";
++        recoveryFile = if atLeast12
++            then pkgs.writeTextDir "recovery.signal" ""
++            else pkgs.writeTextDir "recovery.conf" "${restoreCommand}";
+ 
+-  in makeTest {
+-    name = "postgresql-wal-receiver-${subTestName}";
+-    meta.maintainers = with maintainers; [ pacien ];
++      in {
++        name = "postgresql-wal-receiver-${postgresqlPackage}";
++        meta.maintainers = with lib.maintainers; [ pacien ];
+ 
+-    machine = { ... }: {
+-      # Needed because this test uses a non-default 'services.postgresql.dataDir'.
+-      systemd.tmpfiles.rules = [
+-        "d /var/db/postgresql 0700 postgres postgres"
+-      ];
+-      services.postgresql = {
+-        package = postgresqlPackage;
+-        enable = true;
+-        dataDir = postgresqlDataDir;
+-        extraConfig = ''
+-          wal_level = archive # alias for replica on pg >= 9.6
+-          max_wal_senders = 10
+-          max_replication_slots = 10
+-        '' + optionalString atLeast12 ''
+-          ${restoreCommand}
+-          recovery_end_command = 'touch recovery.done'
+-        '';
+-        authentication = ''
+-          host replication ${replicationUser} all trust
+-        '';
+-        initialScript = pkgs.writeText "init.sql" ''
+-          create user ${replicationUser} replication;
+-          select * from pg_create_physical_replication_slot('${replicationSlot}');
+-        '';
+-      };
++        machine = { ... }: {
++          services.postgresql = {
++            package = pkg;
++            enable = true;
++            extraConfig = ''
++              wal_level = archive # alias for replica on pg >= 9.6
++              max_wal_senders = 10
++              max_replication_slots = 10
++            '' + lib.optionalString atLeast12 ''
++              ${restoreCommand}
++              recovery_end_command = 'touch recovery.done'
++            '';
++            authentication = ''
++              host replication ${replicationUser} all trust
++            '';
++            initialScript = pkgs.writeText "init.sql" ''
++              create user ${replicationUser} replication;
++              select * from pg_create_physical_replication_slot('${replicationSlot}');
++            '';
++          };
+ 
+-      services.postgresqlWalReceiver.receivers.main = {
+-        inherit postgresqlPackage;
+-        connection = replicationConn;
+-        slot = replicationSlot;
+-        directory = walBackupDir;
+-      };
+-      # This is only to speedup test, it isn't time racing. Service is set to autorestart always,
+-      # default 60sec is fine for real system, but is too much for a test
+-      systemd.services.postgresql-wal-receiver-main.serviceConfig.RestartSec = mkForce 5;
+-    };
++          services.postgresqlWalReceiver.receivers.main = {
++            postgresqlPackage = pkg;
++            connection = replicationConn;
++            slot = replicationSlot;
++            directory = walBackupDir;
++          };
++          # This is only to speedup test, it isn't time racing. Service is set to autorestart always,
++          # default 60sec is fine for real system, but is too much for a test
++          systemd.services.postgresql-wal-receiver-main.serviceConfig.RestartSec = lib.mkForce 5;
++        };
+ 
+-    testScript = ''
+-      # make an initial base backup
+-      $machine->waitForUnit('postgresql');
+-      $machine->waitForUnit('postgresql-wal-receiver-main');
+-      # WAL receiver healthchecks PG every 5 seconds, so let's be sure they have connected each other
+-      # required only for 9.4
+-      $machine->sleep(5);
+-      $machine->succeed('${postgresqlPackage}/bin/pg_basebackup --dbname=${replicationConn} --pgdata=${baseBackupDir}');
++        testScript = ''
++          # make an initial base backup
++          machine.wait_for_unit("postgresql")
++          machine.wait_for_unit("postgresql-wal-receiver-main")
++          # WAL receiver healthchecks PG every 5 seconds, so let's be sure they have connected each other
++          # required only for 9.4
++          machine.sleep(5)
++          machine.succeed(
++              "${pkg}/bin/pg_basebackup --dbname=${replicationConn} --pgdata=${baseBackupDir}"
++          )
+ 
+-      # create a dummy table with 100 records
+-      $machine->succeed('sudo -u postgres psql --command="create table dummy as select * from generate_series(1, 100) as val;"');
++          # create a dummy table with 100 records
++          machine.succeed(
++              "sudo -u postgres psql --command='create table dummy as select * from generate_series(1, 100) as val;'"
++          )
+ 
+-      # stop postgres and destroy data
+-      $machine->systemctl('stop postgresql');
+-      $machine->systemctl('stop postgresql-wal-receiver-main');
+-      $machine->succeed('rm -r ${postgresqlDataDir}/{base,global,pg_*}');
++          # stop postgres and destroy data
++          machine.systemctl("stop postgresql")
++          machine.systemctl("stop postgresql-wal-receiver-main")
++          machine.succeed("rm -r ${postgresqlDataDir}/{base,global,pg_*}")
+ 
+-      # restore the base backup
+-      $machine->succeed('cp -r ${baseBackupDir}/* ${postgresqlDataDir} && chown postgres:postgres -R ${postgresqlDataDir}');
++          # restore the base backup
++          machine.succeed(
++              "cp -r ${baseBackupDir}/* ${postgresqlDataDir} && chown postgres:postgres -R ${postgresqlDataDir}"
++          )
+ 
+-      # prepare WAL and recovery
+-      $machine->succeed('chmod a+rX -R ${walBackupDir}');
+-      $machine->execute('for part in ${walBackupDir}/*.partial; do mv $part ''${part%%.*}; done'); # make use of partial segments too
+-      $machine->succeed('cp ${recoveryFile}/* ${postgresqlDataDir}/ && chmod 666 ${postgresqlDataDir}/recovery*');
++          # prepare WAL and recovery
++          machine.succeed("chmod a+rX -R ${walBackupDir}")
++          machine.execute(
++              "for part in ${walBackupDir}/*.partial; do mv $part ''${part%%.*}; done"
++          )  # make use of partial segments too
++          machine.succeed(
++              "cp ${recoveryFile}/* ${postgresqlDataDir}/ && chmod 666 ${postgresqlDataDir}/recovery*"
++          )
+ 
+-      # replay WAL
+-      $machine->systemctl('start postgresql');
+-      $machine->waitForFile('${postgresqlDataDir}/recovery.done');
+-      $machine->systemctl('restart postgresql');
+-      $machine->waitForUnit('postgresql');
++          # replay WAL
++          machine.systemctl("start postgresql")
++          machine.wait_for_file("${postgresqlDataDir}/recovery.done")
++          machine.systemctl("restart postgresql")
++          machine.wait_for_unit("postgresql")
+ 
+-      # check that our records have been restored
+-      $machine->succeed('test $(sudo -u postgres psql --pset="pager=off" --tuples-only --command="select count(distinct val) from dummy;") -eq 100');
+-    '';
+-  };
++          # check that our records have been restored
++          machine.succeed(
++              "test $(sudo -u postgres psql --pset='pager=off' --tuples-only --command='select count(distinct val) from dummy;') -eq 100"
++          )
++        '';
++      });
++    };
+ 
+-in mapAttrs makePostgresqlWalReceiverTest (import ../../pkgs/servers/sql/postgresql pkgs)
++# Maps the generic function over all attributes of PostgreSQL packages
++in builtins.listToAttrs (map makePostgresqlWalReceiverTest (builtins.attrNames (import ../../pkgs/servers/sql/postgresql { })))
