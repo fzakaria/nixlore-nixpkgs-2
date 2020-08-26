@@ -1,22 +1,33 @@
-From: "d4g" <d4g@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SideQuest is unfree, not MIT
-Date: Wed, 26 Aug 2020 07:33:40 +0000
-Message-ID: <96107.c680712277@nixpkgs.nixlore.dev>
-In-Reply-To: <96107@nixpkgs.nixlore.dev>
-References: <96107@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] go-ethereum: 1.9.19 -> 1.9.20
+Date: Wed, 26 Aug 2020 07:42:28 +0000
+Message-ID: <96343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96107#issuecomment-680712277
-X-GitHub-Login: d4g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96343
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Things have changed:
-New Repo:
-https://github.com/SideQuestVR/SideQuest
+###### Motivation for this change
 
-Announcement to OpenSource:
-https://old.reddit.com/r/sidequest/comments/icmxsn/sidequest_update_with_loads_of_new_features_3/
+New upstream version
 
-License is MIT again. Probably the issue can be closed?
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96343
+base-commit: 8e6d8fe9f37a4565aa3c9bfe938003118c96e1f0
