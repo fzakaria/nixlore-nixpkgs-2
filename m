@@ -1,40 +1,94 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fossil: install man page and bash shell completions, use system sqlite
-Date: Wed, 26 Aug 2020 06:59:17 +0000
-Message-ID: <96339@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fossil: install man page and bash shell completions
+Date: Wed, 26 Aug 2020 06:59:18 +0000
+Message-ID: <96339.patch.9d941bcd7b72@nixpkgs.nixlore.dev>
+In-Reply-To: <96339@nixpkgs.nixlore.dev>
+References: <96339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96339/commits/9d941bcd7b7284616c36f71e2f23c7e1bc67b2f7
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Some improvement for the fossil derivation:
-
-- Install the fossil(1) man page.
-- Install the bash shell completions.
-- Cleanup the derivation a bit.
-- Build against sqlite from `buildInputs` rather than the vendored sqlite.
-
-Targets staging, because it requires the sqlite version that was merged into staging.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+While at it, clean the derivation up a little.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96339
-base-commit: 081bd762e5faa4c1550fdffcce9d44401560ff20
+ .../version-management/fossil/default.nix     | 38 ++++++++++++-------
+ 1 file changed, 25 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/applications/version-management/fossil/default.nix b/pkgs/applications/version-management/fossil/default.nix
+index d23728a060f9..4135964d76ed 100644
+--- a/pkgs/applications/version-management/fossil/default.nix
++++ b/pkgs/applications/version-management/fossil/default.nix
+@@ -1,6 +1,16 @@
+ { stdenv
+-, libiconv, fetchurl, zlib, openssl, tcl, readline, sqlite, ed, which
+-, tcllib, withJson ? true
++, installShellFiles
++, tcl
++, libiconv
++, fetchurl
++, zlib
++, openssl
++, readline
++, sqlite
++, ed
++, which
++, tcllib
++, withJson ? true
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -16,26 +26,32 @@ stdenv.mkDerivation rec {
+     sha256 = "1sxq1hn87fdikhbg9y3v4sjy4gxaifnx4dig8nx6xwd5mm7z74dk";
+   };
+ 
++  nativeBuildInputs = [ installShellFiles tcl ];
++
+   buildInputs = [ zlib openssl readline sqlite which ed ]
+-             ++ stdenv.lib.optional stdenv.isDarwin libiconv;
+-  nativeBuildInputs = [ tcl ];
++    ++ stdenv.lib.optional stdenv.isDarwin libiconv;
+ 
+   doCheck = stdenv.hostPlatform == stdenv.buildPlatform;
++
++  configureFlags = stdenv.lib.optional withJson "--json";
++
+   preCheck = ''
+     export TCLLIBPATH="${tcllib}/lib/tcllib${tcllib.version}"
+   '';
+-  configureFlags = stdenv.lib.optional withJson "--json";
+ 
+-  preBuild=''
++  preBuild = ''
+     export USER=nonexistent-but-specified-user
+   '';
+ 
+   installPhase = ''
+     mkdir -p $out/bin
+     INSTALLDIR=$out/bin make install
++
++    installManPage fossil.1
++    installShellCompletion --name fossil.bash tools/fossil-autocomplete.bash
+   '';
+ 
+-  meta = {
++  meta = with stdenv.lib; {
+     description = "Simple, high-reliability, distributed software configuration management";
+     longDescription = ''
+       Fossil is a software configuration management system.  Fossil is
+@@ -45,11 +61,7 @@ stdenv.mkDerivation rec {
+       from the others by being extremely simple to setup and operate.
+     '';
+     homepage = "http://www.fossil-scm.org/";
+-    license = stdenv.lib.licenses.bsd2;
+-    platforms = with stdenv.lib.platforms; all;
+-    maintainers = [ #Add your name here!
+-      stdenv.lib.maintainers.maggesi
+-      stdenv.lib.maintainers.viric
+-    ];
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ maggesi viric ];
+   };
+ }
