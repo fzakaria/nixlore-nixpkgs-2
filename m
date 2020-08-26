@@ -1,15 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/test-driver: use pythons logging module
-Date: Wed, 26 Aug 2020 18:45:25 +0000
-Message-ID: <96254.merged.1598467525@nixpkgs.nixlore.dev>
-In-Reply-To: <96254@nixpkgs.nixlore.dev>
-References: <96254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/workflows: pending-{set,clear}
+Date: Wed, 26 Aug 2020 18:47:29 +0000
+Message-ID: <96056.rc477512942@nixpkgs.nixlore.dev>
+In-Reply-To: <96056.rc476226506@nixpkgs.nixlore.dev>
+References: <96056@nixpkgs.nixlore.dev> <96056.rc476226506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96056#discussion_r477512942
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4fc708567f6d9cf28f9ba426702069aa5a0b89c2.
+> diff --git a/.github/workflows/pending-clear.yml b/.github/workflows/pending-clear.yml
+> @@ -0,0 +1,30 @@
+> [...]
+> +    runs-on: ubuntu-latest
+> +    steps:
+> +    - name: clear pending status
+> +      if: github.repository_owner == 'NixOS' && github.event.check_suite.app.name == 'OfBorg'
+> +      env:
+> +        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+> +        GSU_VERSION: "0.5.0"
+> +        GSU_URL: "https://github.com/cloudposse/github-status-updater/releases/download"
+
+Yeah github-script looks nice too.
