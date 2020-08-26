@@ -1,153 +1,256 @@
-From: "Thibaut Marty" <github@thibautmarty.fr>
+From: "Gaelan Steele" <gbs@canishe.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/95] treewide: fix modules options types where the default is null
-Date: Wed, 26 Aug 2020 21:16:40 +0000
-Message-ID: <96404.patch.4a0beed5c0cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/95] gcc: fix building darwin->linux cross compiler
+Date: Wed, 26 Aug 2020 21:16:41 +0000
+Message-ID: <96404.patch.459c60dda240@nixpkgs.nixlore.dev>
 In-Reply-To: <96404@nixpkgs.nixlore.dev>
 References: <96404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96404/commits/4a0beed5c0cd04f1641c03847eed83841e9f85fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96404/commits/459c60dda2406d2207d2afd90f210ffc87efde54
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They can be caught with `nixos-option -r` on an empty ({...}:{}) NixOS
-configuration.
----
- nixos/modules/security/duosec.nix                             | 2 +-
- nixos/modules/services/audio/icecast.nix                      | 2 +-
- nixos/modules/services/hardware/fancontrol.nix                | 2 +-
- nixos/modules/services/misc/gammu-smsd.nix                    | 2 +-
- .../modules/services/network-filesystems/orangefs/server.nix  | 4 ++--
- nixos/modules/services/networking/monero.nix                  | 2 +-
- nixos/modules/services/networking/namecoind.nix               | 2 +-
- nixos/modules/system/boot/luksroot.nix                        | 2 +-
- nixos/modules/virtualisation/parallels-guest.nix              | 2 +-
- 9 files changed, 10 insertions(+), 10 deletions(-)
+This reverts d9feea5 with some slight modifications to work with
+other changes since then.
 
-diff --git a/nixos/modules/security/duosec.nix b/nixos/modules/security/duosec.nix
-index 71428b82f5da..c47be80b9dc3 100644
---- a/nixos/modules/security/duosec.nix
-+++ b/nixos/modules/security/duosec.nix
-@@ -51,7 +51,7 @@ in
-       };
+Fixes #88213.
+---
+ pkgs/development/compilers/gcc/4.8/default.nix | 15 +++++++++------
+ pkgs/development/compilers/gcc/4.9/default.nix | 15 +++++++++------
+ pkgs/development/compilers/gcc/6/default.nix   | 15 +++++++++------
+ pkgs/development/compilers/gcc/7/default.nix   | 15 +++++++++------
+ pkgs/development/compilers/gcc/8/default.nix   | 15 +++++++++------
+ pkgs/development/compilers/gcc/9/default.nix   | 15 +++++++++------
+ pkgs/development/compilers/gcc/builder.sh      | 12 +++++++++++-
+ 7 files changed, 65 insertions(+), 37 deletions(-)
+
+diff --git a/pkgs/development/compilers/gcc/4.8/default.nix b/pkgs/development/compilers/gcc/4.8/default.nix
+index ef697b74bbe3..b96f16aebb29 100644
+--- a/pkgs/development/compilers/gcc/4.8/default.nix
++++ b/pkgs/development/compilers/gcc/4.8/default.nix
+@@ -10,7 +10,7 @@
+ , enableLTO ? true
+ , texinfo ? null
+ , perl ? null # optional, for texi2pod (then pod2man); required for Java
+-, gmp, mpfr, libmpc, gettext, which
++, gmp, mpfr, libmpc, gettext, which, patchelf
+ , libelf                      # optional, for link-time optimizations (LTO)
+ , cloog ? null, isl ? null # optional, for the Graphite optimization framework.
+ , zlib ? null, boehmgc ? null
+@@ -159,11 +159,14 @@ stdenv.mkDerivation ({
  
-       secretKeyFile = mkOption {
--        type = types.path;
-+        type = types.nullOr types.path;
-         default = null;
-         description = ''
-           A file containing your secret key. The security of your Duo application is tied to the security of your secret key.
-diff --git a/nixos/modules/services/audio/icecast.nix b/nixos/modules/services/audio/icecast.nix
-index 6a8a0f9975b3..e9a54c5c2559 100644
---- a/nixos/modules/services/audio/icecast.nix
-+++ b/nixos/modules/services/audio/icecast.nix
-@@ -47,7 +47,7 @@ in {
-       enable = mkEnableOption "Icecast server";
+   # For building runtime libs
+   depsBuildTarget =
+-    if hostPlatform == buildPlatform then [
+-      targetPackages.stdenv.cc.bintools # newly-built gcc will be used
+-    ] else assert targetPlatform == hostPlatform; [ # build != host == target
+-      stdenv.cc
+-    ];
++    (
++      if hostPlatform == buildPlatform then [
++        targetPackages.stdenv.cc.bintools # newly-built gcc will be used
++      ] else assert targetPlatform == hostPlatform; [ # build != host == target
++        stdenv.cc
++      ]
++    )
++    ++ optional targetPlatform.isLinux patchelf;
  
-       hostname = mkOption {
--        type = types.str;
-+        type = types.nullOr types.str;
-         description = "DNS name or IP address that will be used for the stream directory lookups or possibily the playlist generation if a Host header is not provided.";
-         default = config.networking.domain;
-       };
-diff --git a/nixos/modules/services/hardware/fancontrol.nix b/nixos/modules/services/hardware/fancontrol.nix
-index bb4541a784da..e1ce11a5aef6 100644
---- a/nixos/modules/services/hardware/fancontrol.nix
-+++ b/nixos/modules/services/hardware/fancontrol.nix
-@@ -12,7 +12,7 @@ in{
+   buildInputs = [
+     gmp mpfr libmpc libelf
+diff --git a/pkgs/development/compilers/gcc/4.9/default.nix b/pkgs/development/compilers/gcc/4.9/default.nix
+index 270d118f97eb..4b30e3d83d4e 100644
+--- a/pkgs/development/compilers/gcc/4.9/default.nix
++++ b/pkgs/development/compilers/gcc/4.9/default.nix
+@@ -10,7 +10,7 @@
+ , enableLTO ? true
+ , texinfo ? null
+ , perl ? null # optional, for texi2pod (then pod2man); required for Java
+-, gmp, mpfr, libmpc, gettext, which
++, gmp, mpfr, libmpc, gettext, which, patchelf
+ , libelf                      # optional, for link-time optimizations (LTO)
+ , cloog ? null, isl ? null # optional, for the Graphite optimization framework.
+ , zlib ? null, boehmgc ? null
+@@ -171,11 +171,14 @@ stdenv.mkDerivation ({
  
-     config = mkOption {
-       default = null;
--      type = types.lines;
-+      type = types.nullOr types.lines;
-       description = "Fancontrol configuration file content. See <citerefentry><refentrytitle>pwmconfig</refentrytitle><manvolnum>8</manvolnum></citerefentry> from the lm_sensors package.";
-       example = ''
-         # Configuration file generated by pwmconfig
-diff --git a/nixos/modules/services/misc/gammu-smsd.nix b/nixos/modules/services/misc/gammu-smsd.nix
-index 3057d7fd1a09..552725f1384d 100644
---- a/nixos/modules/services/misc/gammu-smsd.nix
-+++ b/nixos/modules/services/misc/gammu-smsd.nix
-@@ -172,7 +172,7 @@ in {
-           };
+   # For building runtime libs
+   depsBuildTarget =
+-    if hostPlatform == buildPlatform then [
+-      targetPackages.stdenv.cc.bintools # newly-built gcc will be used
+-    ] else assert targetPlatform == hostPlatform; [ # build != host == target
+-      stdenv.cc
+-    ];
++    (
++      if hostPlatform == buildPlatform then [
++        targetPackages.stdenv.cc.bintools # newly-built gcc will be used
++      ] else assert targetPlatform == hostPlatform; [ # build != host == target
++        stdenv.cc
++      ]
++    )
++    ++ optional targetPlatform.isLinux patchelf;
  
-           database = mkOption {
--            type = types.str;
-+            type = types.nullOr types.str;
-             default = null;
-             description = "Database name to store sms data";
-           };
-diff --git a/nixos/modules/services/network-filesystems/orangefs/server.nix b/nixos/modules/services/network-filesystems/orangefs/server.nix
-index 74ebdc134024..8eb754fe6110 100644
---- a/nixos/modules/services/network-filesystems/orangefs/server.nix
-+++ b/nixos/modules/services/network-filesystems/orangefs/server.nix
-@@ -83,14 +83,14 @@ in {
-       };
+   buildInputs = [
+     gmp mpfr libmpc libelf
+diff --git a/pkgs/development/compilers/gcc/6/default.nix b/pkgs/development/compilers/gcc/6/default.nix
+index b1a981cfdf7f..9772c9aa33a0 100644
+--- a/pkgs/development/compilers/gcc/6/default.nix
++++ b/pkgs/development/compilers/gcc/6/default.nix
+@@ -11,7 +11,7 @@
+ , texinfo ? null
+ , flex
+ , perl ? null # optional, for texi2pod (then pod2man); required for Java
+-, gmp, mpfr, libmpc, gettext, which
++, gmp, mpfr, libmpc, gettext, which, patchelf
+ , libelf                      # optional, for link-time optimizations (LTO)
+ , isl ? null # optional, for the Graphite optimization framework.
+ , zlib ? null, boehmgc ? null
+@@ -184,11 +184,14 @@ stdenv.mkDerivation ({
  
-       dataStorageSpace = mkOption {
--        type = types.str;
-+        type = types.nullOr types.str;
-         default = null;
-         example = "/data/storage";
-         description = "Directory for data storage.";
-       };
+   # For building runtime libs
+   depsBuildTarget =
+-    if hostPlatform == buildPlatform then [
+-      targetPackages.stdenv.cc.bintools # newly-built gcc will be used
+-    ] else assert targetPlatform == hostPlatform; [ # build != host == target
+-      stdenv.cc
+-    ];
++    (
++      if hostPlatform == buildPlatform then [
++        targetPackages.stdenv.cc.bintools # newly-built gcc will be used
++      ] else assert targetPlatform == hostPlatform; [ # build != host == target
++        stdenv.cc
++      ]
++    )
++    ++ optional targetPlatform.isLinux patchelf;
  
-       metadataStorageSpace = mkOption {
--        type = types.str;
-+        type = types.nullOr types.str;
-         default = null;
-         example = "/data/meta";
-         description = "Directory for meta data storage.";
-diff --git a/nixos/modules/services/networking/monero.nix b/nixos/modules/services/networking/monero.nix
-index b95364308682..3e7aaf6efb51 100644
---- a/nixos/modules/services/networking/monero.nix
-+++ b/nixos/modules/services/networking/monero.nix
-@@ -87,7 +87,7 @@ in
-       };
+   buildInputs = [
+     gmp mpfr libmpc libelf
+diff --git a/pkgs/development/compilers/gcc/7/default.nix b/pkgs/development/compilers/gcc/7/default.nix
+index 22d772cff6d6..174d441c67e3 100644
+--- a/pkgs/development/compilers/gcc/7/default.nix
++++ b/pkgs/development/compilers/gcc/7/default.nix
+@@ -9,7 +9,7 @@
+ , enableLTO ? true
+ , texinfo ? null
+ , perl ? null # optional, for texi2pod (then pod2man)
+-, gmp, mpfr, libmpc, gettext, which
++, gmp, mpfr, libmpc, gettext, which, patchelf
+ , libelf                      # optional, for link-time optimizations (LTO)
+ , isl ? null # optional, for the Graphite optimization framework.
+ , zlib ? null
+@@ -155,11 +155,14 @@ stdenv.mkDerivation ({
  
-       rpc.password = mkOption {
--        type = types.str;
-+        type = types.nullOr types.str;
-         default = null;
-         description = ''
-           Password for RPC connections.
-diff --git a/nixos/modules/services/networking/namecoind.nix b/nixos/modules/services/networking/namecoind.nix
-index ead7f0859434..19cedb7bfc6a 100644
---- a/nixos/modules/services/networking/namecoind.nix
-+++ b/nixos/modules/services/networking/namecoind.nix
-@@ -89,7 +89,7 @@ in
-       };
+   # For building runtime libs
+   depsBuildTarget =
+-    if hostPlatform == buildPlatform then [
+-      targetPackages.stdenv.cc.bintools # newly-built gcc will be used
+-    ] else assert targetPlatform == hostPlatform; [ # build != host == target
+-      stdenv.cc
+-    ];
++    (
++      if hostPlatform == buildPlatform then [
++        targetPackages.stdenv.cc.bintools # newly-built gcc will be used
++      ] else assert targetPlatform == hostPlatform; [ # build != host == target
++        stdenv.cc
++      ]
++    )
++    ++ optional targetPlatform.isLinux patchelf;
  
-       rpc.password = mkOption {
--        type = types.str;
-+        type = types.nullOr types.str;
-         default = null;
-         description = ''
-           Password for RPC connections.
-diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
-index 31f1e22cda32..262fffafd173 100644
---- a/nixos/modules/system/boot/luksroot.nix
-+++ b/nixos/modules/system/boot/luksroot.nix
-@@ -637,7 +637,7 @@ in
-             credential = mkOption {
-               default = null;
-               example = "f1d00200d8dc783f7fb1e10ace8da27f8312d72692abfca2f7e4960a73f48e82e1f7571f6ebfcee9fb434f9886ccc8fcc52a6614d8d2";
--              type = types.str;
-+              type = types.nullOr types.str;
-               description = "The FIDO2 credential ID.";
-             };
+   buildInputs = [
+     gmp mpfr libmpc libelf
+diff --git a/pkgs/development/compilers/gcc/8/default.nix b/pkgs/development/compilers/gcc/8/default.nix
+index 58248093d24d..0187a73d8131 100644
+--- a/pkgs/development/compilers/gcc/8/default.nix
++++ b/pkgs/development/compilers/gcc/8/default.nix
+@@ -9,7 +9,7 @@
+ , enableLTO ? true
+ , texinfo ? null
+ , perl ? null # optional, for texi2pod (then pod2man)
+-, gmp, mpfr, libmpc, gettext, which
++, gmp, mpfr, libmpc, gettext, which, patchelf
+ , libelf                      # optional, for link-time optimizations (LTO)
+ , isl ? null # optional, for the Graphite optimization framework.
+ , zlib ? null
+@@ -147,11 +147,14 @@ stdenv.mkDerivation ({
  
-diff --git a/nixos/modules/virtualisation/parallels-guest.nix b/nixos/modules/virtualisation/parallels-guest.nix
-index 828419fb4b9d..55605b388b7c 100644
---- a/nixos/modules/virtualisation/parallels-guest.nix
-+++ b/nixos/modules/virtualisation/parallels-guest.nix
-@@ -32,7 +32,7 @@ in
-       };
+   # For building runtime libs
+   depsBuildTarget =
+-    if hostPlatform == buildPlatform then [
+-      targetPackages.stdenv.cc.bintools # newly-built gcc will be used
+-    ] else assert targetPlatform == hostPlatform; [ # build != host == target
+-      stdenv.cc
+-    ];
++    (
++      if hostPlatform == buildPlatform then [
++        targetPackages.stdenv.cc.bintools # newly-built gcc will be used
++      ] else assert targetPlatform == hostPlatform; [ # build != host == target
++        stdenv.cc
++      ]
++    )
++    ++ optional targetPlatform.isLinux patchelf;
  
-       package = mkOption {
--        type = types.package;
-+        type = types.nullOr types.package;
-         default = config.boot.kernelPackages.prl-tools;
-         defaultText = "config.boot.kernelPackages.prl-tools";
-         example = literalExample "config.boot.kernelPackages.prl-tools";
+   buildInputs = [
+     gmp mpfr libmpc libelf
+diff --git a/pkgs/development/compilers/gcc/9/default.nix b/pkgs/development/compilers/gcc/9/default.nix
+index f660a59a790a..bb97c79351af 100644
+--- a/pkgs/development/compilers/gcc/9/default.nix
++++ b/pkgs/development/compilers/gcc/9/default.nix
+@@ -9,7 +9,7 @@
+ , enableLTO ? true
+ , texinfo ? null
+ , perl ? null # optional, for texi2pod (then pod2man)
+-, gmp, mpfr, libmpc, gettext, which
++, gmp, mpfr, libmpc, gettext, which, patchelf
+ , libelf                      # optional, for link-time optimizations (LTO)
+ , isl ? null # optional, for the Graphite optimization framework.
+ , zlib ? null
+@@ -146,11 +146,14 @@ stdenv.mkDerivation ({
+ 
+   # For building runtime libs
+   depsBuildTarget =
+-    if hostPlatform == buildPlatform then [
+-      targetPackages.stdenv.cc.bintools # newly-built gcc will be used
+-    ] else assert targetPlatform == hostPlatform; [ # build != host == target
+-      stdenv.cc
+-    ];
++    (
++      if hostPlatform == buildPlatform then [
++        targetPackages.stdenv.cc.bintools # newly-built gcc will be used
++      ] else assert targetPlatform == hostPlatform; [ # build != host == target
++        stdenv.cc
++      ]
++    )
++    ++ optional targetPlatform.isLinux patchelf;
+ 
+   buildInputs = [
+     gmp mpfr libmpc libelf
+diff --git a/pkgs/development/compilers/gcc/builder.sh b/pkgs/development/compilers/gcc/builder.sh
+index b153687980a0..d17ad7bf747e 100644
+--- a/pkgs/development/compilers/gcc/builder.sh
++++ b/pkgs/development/compilers/gcc/builder.sh
+@@ -240,7 +240,7 @@ postInstall() {
+     # More dependencies with the previous gcc or some libs (gccbug stores the build command line)
+     rm -rf $out/bin/gccbug
+ 
+-    if type "patchelf"; then
++    if [[ buildConfig == *"linux"* ]]; then
+         # Take out the bootstrap-tools from the rpath, as it's not needed at all having $out
+         for i in $(find "$out"/libexec/gcc/*/*/* -type f -a \! -name '*.la'); do
+             PREV_RPATH=`patchelf --print-rpath "$i"`
+@@ -249,6 +249,16 @@ postInstall() {
+         done
+     fi
+ 
++    if [[ targetConfig == *"linux"* ]]; then
++        # For some reason, when building for linux on darwin, the libs retain
++	# RPATH to $out.
++        for i in "$lib"/"$targetConfig"/lib/{libtsan,libasan,libubsan}.so.*.*.*; do
++            PREV_RPATH=`patchelf --print-rpath "$i"`
++            NEW_RPATH=`echo "$PREV_RPATH" | sed "s,:${out}[^:]*,,g"`
++            patchelf --set-rpath "$NEW_RPATH" "$i" && echo OK
++        done
++    fi
++
+     if type "install_name_tool"; then
+         for i in "$lib"/lib/*.*.dylib; do
+             install_name_tool -id "$i" "$i" || true
