@@ -1,54 +1,20 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vimPlugins.deoplete-vim-lsp: init at 2020-07-24
-Date: Wed, 26 Aug 2020 13:48:07 +0000
-Message-ID: <96377.patch.fdf3ade24ed0@nixpkgs.nixlore.dev>
-In-Reply-To: <96377@nixpkgs.nixlore.dev>
-References: <96377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klavaro: add link to changelog
+Date: Wed, 26 Aug 2020 13:51:59 +0000
+Message-ID: <96375.c680893165@nixpkgs.nixlore.dev>
+In-Reply-To: <96375@nixpkgs.nixlore.dev>
+References: <96375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96377/commits/fdf3ade24ed02035c861628edc6a873965a10204
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96375#issuecomment-680893165
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+klavaro is not built with 
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index cfb45ee4da76..f555e25dca25 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -1350,6 +1350,18 @@ let
-     meta.homepage = "https://github.com/carlitux/deoplete-ternjs/";
-   };
- 
-+  deoplete-vim-lsp = buildVimPluginFrom2Nix {
-+    pname = "deoplete-vim-lsp";
-+    version = "2020-07-24";
-+    src = fetchFromGitHub {
-+      owner = "lighttiger2505";
-+      repo = "deoplete-vim-lsp";
-+      rev = "2ea06074dc07c67ccffc24b976b92e17e9d795d1";
-+      sha256 = "03rpw1z5fgglba7vymi3ln810nh5x3x9hjqlm41shdik9pgmg867";
-+    };
-+    meta.homepage = "https://github.com/lighttiger2505/deoplete-vim-lsp/";
-+  };
-+
-   deoplete-zsh = buildVimPluginFrom2Nix {
-     pname = "deoplete-zsh";
-     version = "2019-11-10";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 79b9012ab331..c8b3f9cfa90a 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -249,6 +249,7 @@ lepture/vim-jinja
- lervag/vimtex
- lfilho/cosco.vim
- lifepillar/vim-mucomplete
-+lighttiger2505/deoplete-vim-lsp
- lilydjwg/colorizer
- liuchengxu/vim-clap
- liuchengxu/vim-which-key
+`[d@n:~/code/nixpkgs]$ nix-shell -p nixpkgs-review --run "nixpkgs-review pr 96375"`
+
+probably because i have it already and the change does not influence the end package?
+at least i don't get an error
