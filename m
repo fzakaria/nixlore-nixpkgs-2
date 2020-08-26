@@ -1,37 +1,40 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] marvin: 20.16.0 -> 20.17.0
-Date: Wed, 26 Aug 2020 12:54:33 +0000
-Message-ID: <96369.patch.ee4c871ecd53@nixpkgs.nixlore.dev>
-In-Reply-To: <96369@nixpkgs.nixlore.dev>
-References: <96369@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fetchCrate: accept pname besides crateName
+Date: Wed, 26 Aug 2020 13:01:47 +0000
+Message-ID: <96370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96369/commits/ee4c871ecd531d1b2ed77d33385a424e7fedf238
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96370
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/chemistry/marvin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/chemistry/marvin/default.nix b/pkgs/applications/science/chemistry/marvin/default.nix
-index 88a55b52b5c3..e8cd077afd20 100644
---- a/pkgs/applications/science/chemistry/marvin/default.nix
-+++ b/pkgs/applications/science/chemistry/marvin/default.nix
-@@ -4,12 +4,12 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   pname = "marvin";
--  version = "20.16.0";
-+  version = "20.17.0";
- 
-   src = fetchurl {
-     name = "marvin-${version}.deb";
-     url = "http://dl.chemaxon.com/marvin/${version}/marvin_linux_${versions.majorMinor version}.deb";
--    sha256 = "0wfg5zd8dvjy6x6al58jd5d53gar3ds326q3b6771h5p5jzv0x2g";
-+    sha256 = "0ip6ma9ivk5b74s9najn2rrkiha7hya1rjhgyrc71kwsj5gqgli0";
-   };
- 
-   nativeBuildInputs = [ dpkg makeWrapper ];
+This enables short argument attrsets similar to `fetchPypi`:
+```nix    
+src = fetchCrate {
+  inherit pname version;
+  sha256 = "02h8pikmk19ziqw9jgxxf7kjhnb3792vz9is446p1xfvlh4mzmyx";
+};
+```
+The PR includes a change to the `broot` derivation to use this new argument.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96370
+base-commit: b72fd5c9dfb62cbadaa1a5eb925da284f27ea1fa
