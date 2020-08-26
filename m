@@ -1,66 +1,36 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/95] tty-solitaire: init at 1.3.0
-Date: Wed, 26 Aug 2020 21:16:57 +0000
-Message-ID: <96404.patch.8fd02cfde5c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/95] fasm: 1.73.24 -> 1.73.25
+Date: Wed, 26 Aug 2020 21:16:58 +0000
+Message-ID: <96404.patch.a4701ba18d31@nixpkgs.nixlore.dev>
 In-Reply-To: <96404@nixpkgs.nixlore.dev>
 References: <96404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96404/commits/8fd02cfde5c9eeee40fae967a216d38dcce1ee0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96404/commits/a4701ba18d312c148acd0a82b89a566e21265021
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../misc/tty-solitaire/default.nix            | 27 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/applications/misc/tty-solitaire/default.nix
+ pkgs/development/compilers/fasm/bin.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/tty-solitaire/default.nix b/pkgs/applications/misc/tty-solitaire/default.nix
-new file mode 100644
-index 000000000000..00e6efb713e5
---- /dev/null
-+++ b/pkgs/applications/misc/tty-solitaire/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, fetchFromGitHub, ncurses }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "tty-solitaire";
-+  version = "1.3.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "mpereira";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0kix7wfy2bda8cw5kfm7bm5acd5fqmdl9g52ms9bza4kf2jnb754";
-+  };
-+
-+  buildInputs = [ ncurses ];
-+
-+  patchPhase = "sed -i -e '/^CFLAGS *?= *-g *$/d' Makefile";
-+
-+  makeFlags = [ "CC=cc" "PREFIX=${placeholder "out"}" ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Klondike Solitaire in your ncurses terminal";
-+    license = licenses.mit;
-+    homepage = "https://github.com/mpereira/tty-solitaire";
-+    platforms = ncurses.meta.platforms;
-+    maintainers = [ maintainers.AndersonTorres ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0ee91ac59ab3..6d19f1476c8f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23136,6 +23136,8 @@ in
+diff --git a/pkgs/development/compilers/fasm/bin.nix b/pkgs/development/compilers/fasm/bin.nix
+index c595c86615b8..8013b443162c 100644
+--- a/pkgs/development/compilers/fasm/bin.nix
++++ b/pkgs/development/compilers/fasm/bin.nix
+@@ -3,11 +3,11 @@
+ stdenvNoCC.mkDerivation rec {
+   pname = "fasm-bin";
  
-   terminus = callPackage ../applications/misc/terminus { };
+-  version = "1.73.24";
++  version = "1.73.25";
  
-+  tty-solitaire = callPackage ../applications/misc/tty-solitaire { };
-+
-   lxterminal = callPackage ../applications/misc/lxterminal { };
+   src = fetchurl {
+     url = "https://flatassembler.net/fasm-${version}.tgz";
+-    sha256 = "142vxhs8mh8isvlzq7ir0asmqda410phzxmk9gk9b43dldskkj7k";
++    sha256 = "0k3h61mfwslyb34kf4dnapfwl8jxlmrp4dv666wc057hkj047knn";
+   };
  
-   aminal = callPackage ../applications/misc/aminal {
+   installPhase = ''
