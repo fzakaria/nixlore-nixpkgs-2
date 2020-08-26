@@ -1,86 +1,59 @@
-From: "Orivej Desh" <orivej@gmx.fr>
+From: "Christian Theune" <ct@flyingcircus.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] wkhtmltopdf: fix build with gcc9
-Date: Wed, 26 Aug 2020 14:29:42 +0000
-Message-ID: <96379.patch.29b70864c077@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Fix trailing whitespace.
+Date: Wed, 26 Aug 2020 14:29:43 +0000
+Message-ID: <96379.patch.747d8182d7a8@nixpkgs.nixlore.dev>
 In-Reply-To: <96379@nixpkgs.nixlore.dev>
 References: <96379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96379/commits/29b70864c077e1b7c43028a4ce99ddfa158a9895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96379/commits/747d8182d7a81f010a0d60931293dc7d893c0f3c
 X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/wkhtmltopdf/default.nix   | 11 ++++++++--
- .../tools/graphics/wkhtmltopdf/qt4-gcc9.patch | 20 +++++++++++++++++++
- 2 files changed, 29 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/tools/graphics/wkhtmltopdf/qt4-gcc9.patch
+ pkgs/tools/graphics/wkhtmltopdf/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/tools/graphics/wkhtmltopdf/default.nix b/pkgs/tools/graphics/wkhtmltopdf/default.nix
-index e88aef78e789..ac9567fca712 100644
+index ac9567fca712..05739a6b2be1 100644
 --- a/pkgs/tools/graphics/wkhtmltopdf/default.nix
 +++ b/pkgs/tools/graphics/wkhtmltopdf/default.nix
-@@ -1,4 +1,5 @@
--{ stdenv, fetchFromGitHub, qt4, fontconfig, freetype, libpng, zlib, libjpeg
-+{ stdenv, fetchFromGitHub, removeReferencesTo
-+, qt4, fontconfig, freetype, libpng, zlib, libjpeg
- , openssl, libX11, libXext, libXrender, lib }:
+@@ -18,18 +18,18 @@
+ #
+ # Previously (before this solution here) we thought that individual versions
+ # of wkhtmltopdf like 0.12.3, 0.12.4, 0.12.5 had different bugs that users
+-# were experiencing, but the "patched QT" fix seems to have shown us that 
++# were experiencing, but the "patched QT" fix seems to have shown us that
+ # NixOS (and our own builds) didn't properly include the patched QT version
+ # all the time.
+ #
+ # As a history of this code, here are the bugs we had in our hands:
+ #
+-# * #128175 triggered a full review of this code and has shown us that 
+-#   we maybe do not need pin the versions but need to be careful about 
++# * #128175 triggered a full review of this code and has shown us that
++#   we maybe do not need pin the versions but need to be careful about
+ #   including the right version of QT.
+ #
  
- # wkhtmltopdf is a weird beast.
-@@ -47,7 +48,7 @@ let
-       "qt4-openssl-1.1.patch"
-       "libressl.patch"
-       "qt4-gcc6.patch" ];
--    patches = builtins.filter (
-+    patches = [ ./qt4-gcc9.patch ] ++ builtins.filter (
-       patch: ! lib.any (exclude: builtins.baseNameOf patch == exclude)
-                        excludePatches ) oldAttrs.patches;
-     configureFlags =
-@@ -146,6 +147,8 @@ stdenv.mkDerivation rec {
-     sha256 = "0m2zy986kzcpg0g3bvvm815ap9n5ann5f6bdy7pfj6jv482bm5mg";
-   };
+-let 
++let
+   wkQt = qt4.overrideAttrs (oldAttrs: rec {
+     name = "qt-mod-4.8.7-7480f44";
+     enableParallelBuilding = true;
+@@ -130,11 +130,11 @@ let
+         -system-libjpeg
+         -system-libpng
+         -system-zlib
+-        -webkit 
++        -webkit
+         -xmlpatterns
+       '';
+   });
+-in 
++in
  
-+  nativeBuildInputs = [ removeReferencesTo ];
-+
-   buildInputs = [
-     wkQt fontconfig freetype libpng zlib libjpeg openssl
-     libX11 libXext libXrender
-@@ -159,6 +162,10 @@ stdenv.mkDerivation rec {
- 
-   configurePhase = "qmake wkhtmltopdf.pro INSTALLBASE=$out";
- 
-+  postFixup = ''
-+    remove-references-to -t ${wkQt} $out/bin/* $out/lib/*
-+  '';
-+
-   enableParallelBuilding = true;
- 
-   meta = with stdenv.lib; {
-diff --git a/pkgs/tools/graphics/wkhtmltopdf/qt4-gcc9.patch b/pkgs/tools/graphics/wkhtmltopdf/qt4-gcc9.patch
-new file mode 100644
-index 000000000000..64895d2fba67
---- /dev/null
-+++ b/pkgs/tools/graphics/wkhtmltopdf/qt4-gcc9.patch
-@@ -0,0 +1,20 @@
-+--- a/configure
-++++ b/configure
-+@@ -7744,7 +7744,7 @@
-+     *-g++*)
-+ 	# Check gcc's version
-+ 	case "$(${QMAKE_CONF_COMPILER} -dumpversion)" in
-+-	    8*|7*|6*|5*|4*|3.4*)
-++	    *)
-+ 		;;
-+             3.3*)
-+                 canBuildWebKit="no"
-+@@ -8060,7 +8060,7 @@
-+     3.*)
-+         COMPILER_VERSION="3.*"
-+         ;;
-+-    8*|7*|6*|5*|4.*)
-++    *)
-+         COMPILER_VERSION="4"
-+         ;;
-+     *)
+ stdenv.mkDerivation rec {
+   version = "0.12.6";
