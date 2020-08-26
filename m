@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "GovanifY" <GovanifY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] viewnior: 1.6 -> 1.7 & change upstream
-Date: Wed, 26 Aug 2020 17:29:02 +0000
-Message-ID: <96319.c681019275@nixpkgs.nixlore.dev>
-In-Reply-To: <96319@nixpkgs.nixlore.dev>
-References: <96319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jinja2: fix dependencies
+Date: Wed, 26 Aug 2020 17:32:06 +0000
+Message-ID: <96385.c681020881@nixpkgs.nixlore.dev>
+In-Reply-To: <96385@nixpkgs.nixlore.dev>
+References: <96385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96319#issuecomment-681019275
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96385#issuecomment-681020881
+X-GitHub-Login: GovanifY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+@jonringer It is already targeting the staging branch
