@@ -1,31 +1,36 @@
-From: "basilgood" <basilgood@users.noreply.github.com>
+From: "vasile luta" <elsile69@yahoo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] atlassian-jira: 8.10.0 -> 8.11.1
-Date: Wed, 26 Aug 2020 11:39:38 +0000
-Message-ID: <96362@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] atlassian-jira: 8.10.0 -> 8.11.1
+Date: Wed, 26 Aug 2020 11:39:39 +0000
+Message-ID: <96362.patch.52703c746b13@nixpkgs.nixlore.dev>
+In-Reply-To: <96362@nixpkgs.nixlore.dev>
+References: <96362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96362/commits/52703c746b133366a9fd9a6800d3bba0735d12ba
 X-GitHub-Login: basilgood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96362
-base-commit: 4d43de37b26e5d887d9a1b20e2e0294a560b42b9
+ pkgs/servers/atlassian/jira.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/atlassian/jira.nix b/pkgs/servers/atlassian/jira.nix
+index 81bb6a0e5d2e..5a8952ec5f5b 100644
+--- a/pkgs/servers/atlassian/jira.nix
++++ b/pkgs/servers/atlassian/jira.nix
+@@ -8,11 +8,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "atlassian-jira";
+-  version = "8.10.0";
++  version = "8.11.1";
+ 
+   src = fetchurl {
+     url = "https://product-downloads.atlassian.com/software/jira/downloads/atlassian-jira-software-${version}.tar.gz";
+-    sha256 = "1l0kxh4cwqyciylbccd4vfmsvq9cr5sfd0v2gbs3lz41av79mlwa";
++    sha256 = "e73ddf61f15738d70271c50e17bb7206c8ccbca2b265ee2d59aaa8554ee4a85b";
+   };
+ 
+   buildPhase = ''
