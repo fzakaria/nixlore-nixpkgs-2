@@ -1,15 +1,17 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Docs: dockerTools
-Date: Wed, 26 Aug 2020 23:41:20 +0000
-Message-ID: <96413.c681178917@nixpkgs.nixlore.dev>
-In-Reply-To: <96413@nixpkgs.nixlore.dev>
-References: <96413@nixpkgs.nixlore.dev>
+Date: Wed, 26 Aug 2020 23:45:09 +0000
+Message-ID: <96406.c681179877@nixpkgs.nixlore.dev>
+In-Reply-To: <96406@nixpkgs.nixlore.dev>
+References: <96406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96413#issuecomment-681178917
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96406#issuecomment-681179877
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If anybody gives answers to those question, I'm going to submit one or several PR myself - promised!!! :wink:
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/dockertools-imprecisions/8770/1
