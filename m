@@ -1,83 +1,74 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "adamlwgriffiths" <adamlwgriffiths@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vokosscreenNG: Init at 3.0.5
-Date: Wed, 26 Aug 2020 12:21:59 +0000
-Message-ID: <96297.c680845707@nixpkgs.nixlore.dev>
-In-Reply-To: <96297@nixpkgs.nixlore.dev>
-References: <96297@nixpkgs.nixlore.dev>
+Subject: virtualbox-guestadditions 6.1.6 vboxvideo fails to build with linux 5.7.17-dev
+Date: Wed, 26 Aug 2020 12:35:53 +0000
+Message-ID: <96365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96297#issuecomment-680845707
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96365
+X-GitHub-Login: adamlwgriffiths
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Testing locally, I am getting some issues:
-- no áudio device has been detected
-- camera is unavailable
-- `Qt-PluginsPath` with unexpanded variables: `/build/qtbase-everywhere-src-5.14.2/$(out)/$(qtPluginPrefix)`
+**Describe the bug**
+
+vboxguest-6.1.6 fails to compile the vboxvideo module
 
 ```
-$ result/bin/vokoscreenNG 
-[vokoscreenNG] Version: 3.0.5
-[vokoscreenNG] Locale: en_US
-[vokoscreenNG] Log from: 2020-08-26 08:51:50
-[vokoscreenNG] Country: United States
-[vokoscreenNG] Qt: 5.14.2
-[vokoscreenNG] GStreamer 1.16.2
-[vokoscreenNG] Operating system: NixOS 20.09 (Nightingale)
-[vokoscreenNG] CPU Architecture: x86_64
-[vokoscreenNG] vokoscreenNG running as: xcb client
-[vokoscreenNG] vokoscreenNG running on: x11
-[vokoscreenNG] Desktop: none+awesome
-[vokoscreenNG] Icon-Theme: breeze
-[vokoscreenNG] Styles: (Breeze, kvantum-dark, kvantum, qt5ct-style, Windows, Fusion)
-[vokoscreenNG] Qt-PluginsPath:      /build/qtbase-everywhere-src-5.14.2/$(out)/$(qtPluginPrefix)
-[vokoscreenNG] Qt-TranslationsPath: /nix/store/mk31d0mxsk4a0aamlfqwrwwg74nj6p5d-qtbase-5.14.2/translations
-[vokoscreenNG] Qt-LibraryPath:      /nix/store/mk31d0mxsk4a0aamlfqwrwwg74nj6p5d-qtbase-5.14.2/lib
-[vokoscreenNG] Settings: /home/romildo/.config/vokoscreenNG/vokoscreenNG.ini
-[vokoscreenNG] Log: /home/romildo/.config/vokoscreenNG/log/2020_08_26_08_51_50.log
-[vokoscreenNG] CompositingManager running: false
-
-[vokoscreenNG] Symbols: + available, - not available
-[vokoscreenNG] - matroskamux
-[vokoscreenNG] - webmmux
-[vokoscreenNG] - avimux
-[vokoscreenNG] - mp4mux
-[vokoscreenNG] - qtmux
-[vokoscreenNG] - ximagesrc
-[vokoscreenNG] - pulsesrc
-[vokoscreenNG] - pipewiresrc
-[vokoscreenNG] + queue
-[vokoscreenNG] + capsfilter
-[vokoscreenNG] - videoconvert
-[vokoscreenNG] - videorate
-[vokoscreenNG] - audioconvert
-[vokoscreenNG] - audiorate
-[vokoscreenNG] + filesink
-[vokoscreenNG] - videoscale
-[vokoscreenNG] - h264parse
-[vokoscreenNG] - audiomixer
-[vokoscreenNG] - adder
-
-[vokoscreenNG] Name from screen:  eDP-1-1
-[vokoscreenNG] Screen available desktop width : 1920
-[vokoscreenNG] Screen available desktop height: 1080
-[vokoscreenNG] DevicePixelRatio: 1  (Normal displays is 1, Retina display is 2)
-[vokoscreenNG] Vertical refresh rate of the screen in Hz: 60.0204
-[vokoscreenNG] Screen orientation Qt::LandscapeOrientation
-[vokoscreenNG] Color depth of the screen:  24
-[vokoscreenNG] Model from screen:  
-[vokoscreenNG] Manufactur from screen:  
-[vokoscreenNG] SerialNumber from screen:  
-[vokoscreenNG] ItemText in Combobox: eDP-1-1 :  1920 x 1080
-[vokoscreenNG] ItemData in Combobox: x=0 y=0 with=1920 height=1080
-
-[vokoscreenNG] [Camera] Found: Integrated_Webcam_HD: Integrate /dev/video0
-Warning: Error: cannot create camera service, the 'camerabin' plugin is missing for GStreamer 1.16.
-Please install the 'bad' GStreamer plugin package. ((null):0, (null))
-[vokoscreenNG] Camera service missing error
-[vokoscreenNG] Desktop session is a X11 session
+/build/install/src/vboxguest-6.1.6/vboxvideo/vbox_fb.c: In function 'vbox_fbdev_init':
+/build/install/src/vboxguest-6.1.6/vboxvideo/vbox_fb.c:430:8: error: too many arguments to function 'drm_fb_helper_init'
+  430 |  ret = drm_fb_helper_init(dev, &fbdev->helper, vbox->num_crtcs);
+      |        ^~~~~~~~~~~~~~~~~~
+In file included from /build/install/src/vboxguest-6.1.6/vboxvideo/vbox_drv.h:117,
+                 from /build/install/src/vboxguest-6.1.6/vboxvideo/vbox_fb.c:41:
+/nix/store/233b79hfvhsac1nmdwwqqsd8p5nmgyjg-linux-5.7.17-dev/lib/modules/5.7.17/source/include/drm/drm_fb_helper.h:216:5: note: declared here
+  216 | int drm_fb_helper_init(struct drm_device *dev, struct drm_fb_helper *helper);
+      |     ^~~~~~~~~~~~~~~~~~
+/build/install/src/vboxguest-6.1.6/vboxvideo/vbox_fb.c:439:8: warning: implicit declaration of function 'drm_fb_helper_single_add_all_connectors' [-Wimplicit-function-declaration]
+  439 |  ret = drm_fb_helper_single_add_all_connectors(&fbdev->helper);
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+make[4]: *** [/nix/store/233b79hfvhsac1nmdwwqqsd8p5nmgyjg-linux-5.7.17-dev/lib/modules/5.7.17/source/scripts/Makefile.build:267: /build/install/src/vboxguest-6.1.6/vboxvideo/vbox_fb.o] Error 1
 ```
 
-Probably it needs some gstream plugins as runtime dependencies (added to `buildInputs`).
+```
+$ uname -a
+Linux nixos 5.4.60 #1-NixOS SMP Fri Aug 21 11:05:39 UTC 2020 x86_64 GNU/Linux
+```
+
+**To Reproduce**
+Using configuration.nix attached
+
+`$ sudo nixos-rebuild switch`
+
+**Screenshots**
+![image](https://user-images.githubusercontent.com/1239156/91303108-df1ffb00-e7ea-11ea-88f0-2bde0a1dbb3a.png)
+
+**Additional context**
+Running inside latest VirtualBox (6.1.12 r139181)
+
+Literally just updated.
+Updated as 6.0 was unable to run X/GDM. 6.1 Seems to have fixed that.
+
+**Notify maintainers**
+@svanderburg 
+
+**Metadata**
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.60, NixOS, 20.03.2839.0c59c1296b2 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.6`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: linuxPackages_5_7.virtualboxGuestAdditions
+# a list of nixos modules affected by the problem
+module: ?
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/96365
