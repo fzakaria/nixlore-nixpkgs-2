@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: oci-seccomp-bpf-hook does not work at runtime
-Date: Wed, 26 Aug 2020 02:38:47 +0000
-Message-ID: <96111.c680429324@nixpkgs.nixlore.dev>
-In-Reply-To: <96111@nixpkgs.nixlore.dev>
-References: <96111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] shadowsocks service: support plugins
+Date: Wed, 26 Aug 2020 03:12:08 +0000
+Message-ID: <96127.c680476905@nixpkgs.nixlore.dev>
+In-Reply-To: <96127@nixpkgs.nixlore.dev>
+References: <96127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96111#issuecomment-680429324
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96127#issuecomment-680476905
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the `linuxHeaders` package is how they are supposed to be accessed?
+@ofborg test shadowsocks
