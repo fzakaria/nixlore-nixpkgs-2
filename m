@@ -1,36 +1,16 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libpipeline: 1.5.1 -> 1.5.3
-Date: Wed, 26 Aug 2020 10:52:19 +0000
-Message-ID: <96359.patch.5a156f8762eb@nixpkgs.nixlore.dev>
-In-Reply-To: <96359@nixpkgs.nixlore.dev>
-References: <96359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Electron player: init at 2.0.8
+Date: Wed, 26 Aug 2020 10:54:39 +0000
+Message-ID: <96253.c680807918@nixpkgs.nixlore.dev>
+In-Reply-To: <96253@nixpkgs.nixlore.dev>
+References: <96253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96359/commits/5a156f8762eb4f8f3974ca105105b3117833a445
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96253#issuecomment-680807918
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libpipeline/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libpipeline/default.nix b/pkgs/development/libraries/libpipeline/default.nix
-index bf80562a0b19..be3ab953c0a5 100644
---- a/pkgs/development/libraries/libpipeline/default.nix
-+++ b/pkgs/development/libraries/libpipeline/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl }:
- 
- stdenv.mkDerivation rec {
--  name = "libpipeline-1.5.1";
-+  name = "libpipeline-1.5.3";
- 
-   src = fetchurl {
-     url = "mirror://savannah/libpipeline/${name}.tar.gz";
--    sha256 = "0bwh5xz5f2czwb7f564jz1mp4znm8pldnvf65fs0hpw4gmmp0cyn";
-+    sha256 = "1c5dl017xil2ssb6a5vg927bnsbc9vymfgi9ahvqbb8gypx0igsx";
-   };
- 
-   patches = stdenv.lib.optionals stdenv.isDarwin [ ./fix-on-osx.patch ];
+We have other packages which are not build from source, even though they could be. Building electron applications always tends to be a tedious process, but can also be done later if someone has the motivation to do it.
+having analytics turned on by default is not nice, but doesn't change the license to unfree IMHO.
