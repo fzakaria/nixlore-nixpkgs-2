@@ -1,36 +1,74 @@
-From: "WilliButz" <wbutz@cyberfnord.de>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/43] confluence: 7.6.1 -> 7.7.2
-Date: Wed, 26 Aug 2020 15:05:45 +0000
-Message-ID: <96381.patch.a94250887557@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/43] nixos/security/misc: add option unprivilegedUsernsClone
+Date: Wed, 26 Aug 2020 15:05:46 +0000
+Message-ID: <96381.patch.e21e5a948393@nixpkgs.nixlore.dev>
 In-Reply-To: <96381@nixpkgs.nixlore.dev>
 References: <96381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96381/commits/a9425088755791ffd998eff24ef8dc236bba7ce5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96381/commits/e21e5a94839383e542f2e4b5629e9087658e0984
 X-GitHub-Login: GovanifY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/atlassian/confluence.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/profiles/hardened.nix |  5 ++++-
+ nixos/modules/security/misc.nix     | 14 ++++++++++++++
+ 2 files changed, 18 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/atlassian/confluence.nix b/pkgs/servers/atlassian/confluence.nix
-index 116b8b935b1f..ab5c2da5edd1 100644
---- a/pkgs/servers/atlassian/confluence.nix
-+++ b/pkgs/servers/atlassian/confluence.nix
-@@ -8,11 +8,11 @@ assert withMysql -> (mysql_jdbc != null);
+diff --git a/nixos/modules/profiles/hardened.nix b/nixos/modules/profiles/hardened.nix
+index ef8c0d74f062..7bff79e82730 100644
+--- a/nixos/modules/profiles/hardened.nix
++++ b/nixos/modules/profiles/hardened.nix
+@@ -1,7 +1,7 @@
+ # A profile with most (vanilla) hardening options enabled by default,
+ # potentially at the cost of features and performance.
  
- stdenvNoCC.mkDerivation rec {
-   pname = "atlassian-confluence";
--  version = "7.6.1";
-+  version = "7.7.2";
+-{ lib, pkgs, ... }:
++{ config, lib, pkgs, ... }:
  
-   src = fetchurl {
-     url = "https://product-downloads.atlassian.com/software/confluence/downloads/${pname}-${version}.tar.gz";
--    sha256 = "0ipkr0d4mwsah698fg320h9g5il9xcnwlifbfvfnsijs60y9ps8x";
-+    sha256 = "12ay2y7ixaxzj12pw66k65743ic3iccicn49cnjmas51c5ww09h1";
-   };
+ with lib;
  
-   buildPhase = ''
+@@ -27,6 +27,9 @@ with lib;
+ 
+   security.forcePageTableIsolation = mkDefault true;
+ 
++  # This is required by podman to run containers in rootless mode.
++  security.unprivilegedUsernsClone = mkDefault config.virtualisation.containers.enable;
++
+   security.virtualisation.flushL1DataCache = mkDefault "always";
+ 
+   security.apparmor.enable = mkDefault true;
+diff --git a/nixos/modules/security/misc.nix b/nixos/modules/security/misc.nix
+index 16e3bfb14199..d51dbbb77f71 100644
+--- a/nixos/modules/security/misc.nix
++++ b/nixos/modules/security/misc.nix
+@@ -27,6 +27,16 @@ with lib;
+       '';
+     };
+ 
++    security.unprivilegedUsernsClone = mkOption {
++      type = types.bool;
++      default = false;
++      description = ''
++        When disabled, unprivileged users will not be able to create new namespaces.
++        By default unprivileged user namespaces are disabled.
++        This option only works in a hardened profile.
++      '';
++    };
++
+     security.protectKernelImage = mkOption {
+       type = types.bool;
+       default = false;
+@@ -115,6 +125,10 @@ with lib;
+       ];
+     })
+ 
++    (mkIf config.security.unprivilegedUsernsClone {
++      boot.kernel.sysctl."kernel.unprivileged_userns_clone" = mkDefault true;
++    })
++
+     (mkIf config.security.protectKernelImage {
+       # Disable hibernation (allows replacing the running kernel)
+       boot.kernelParams = [ "nohibernate" ];
