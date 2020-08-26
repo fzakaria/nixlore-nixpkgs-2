@@ -1,42 +1,39 @@
-From: "Tobias Mayer" <tobim@fastmail.fm>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 76/95] cmake-format: 0.6.11 -> 0.6.13
-Date: Wed, 26 Aug 2020 21:17:55 +0000
-Message-ID: <96404.patch.dc7912706e95@nixpkgs.nixlore.dev>
+Subject: [PATCH 77/95] linux: 4.14.194 -> 4.14.195
+Date: Wed, 26 Aug 2020 21:17:56 +0000
+Message-ID: <96404.patch.d0ad3119865b@nixpkgs.nixlore.dev>
 In-Reply-To: <96404@nixpkgs.nixlore.dev>
 References: <96404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96404/commits/dc7912706e959646d82a97477f5ec637fbef4c27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96404/commits/d0ad3119865b68a72236140598a8df8eb908a6cf
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/cmake-format/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-4.14.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/cmake-format/default.nix b/pkgs/development/tools/cmake-format/default.nix
-index b0e97de5500f..0d9edebe19b5 100644
---- a/pkgs/development/tools/cmake-format/default.nix
-+++ b/pkgs/development/tools/cmake-format/default.nix
-@@ -10,12 +10,15 @@
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.14.nix b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+index 4807ff7dba49..04d121de3071 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.14.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+@@ -3,7 +3,7 @@
+ with stdenv.lib;
  
- buildPythonApplication rec {
-   pname = "cmake-format";
--  version = "0.6.11";
-+  version = "0.6.13";
-+  # The source distribution does not build because of missing files.
-+  format = "wheel";
+ buildLinux (args // rec {
+-  version = "4.14.194";
++  version = "4.14.195";
  
-   src = fetchPypi {
--    inherit version;
--    pname = "cmake_format";
--    sha256 = "1wvmv8242xjkxgr266dkn4vrn5wm94fwn333pn7sxm5warhhwgda";
-+    inherit version format;
-+    python = "py3";
-+    pname = "cmakelang";
-+    sha256 = "0kmggnfbv6bba75l3zfzqwk0swi90brjka307m2kcz2w35kr8jvn";
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "1q7ssi2790bqjn8s8ra5ihma70hmxykahink7iq5h78738id191y";
++    sha256 = "08d08la3h48fbdlr3h8zbvdghydx3x9cwb4yrnm0n93hhrwjhkrr";
    };
- 
-   propagatedBuildInputs = [ autopep8 flake8 jinja2 pylint pyyaml ];
+ } // (args.argsOverride or {}))
