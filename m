@@ -1,38 +1,15 @@
-From: "Raghav Sood" <r@raghavsood.com>
+From: "GovanifY" <GovanifY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/43] go-ethereum: 1.9.19 -> 1.9.20
-Date: Wed, 26 Aug 2020 15:05:59 +0000
-Message-ID: <96381.patch.6f7bd51fc955@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/43] Merge pull request #94858 from liff/virtualbox-python-test
+Date: Wed, 26 Aug 2020 15:06:00 +0000
+Message-ID: <96381.patch.df2f22daa885@nixpkgs.nixlore.dev>
 In-Reply-To: <96381@nixpkgs.nixlore.dev>
 References: <96381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96381/commits/6f7bd51fc9552a6179ba0747d01b91b401fc9ea8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96381/commits/df2f22daa885f00c8adc7a8c5f09c81a3adc1482
 X-GitHub-Login: GovanifY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/go-ethereum.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/blockchains/go-ethereum.nix b/pkgs/applications/blockchains/go-ethereum.nix
-index f69489c7ffee..ab6033ee3578 100644
---- a/pkgs/applications/blockchains/go-ethereum.nix
-+++ b/pkgs/applications/blockchains/go-ethereum.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "go-ethereum";
--  version = "1.9.19";
-+  version = "1.9.20";
- 
-   src = fetchFromGitHub {
-     owner = "ethereum";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "08wf7qklk31dky2z0l2j9vbyr8721gkvy4dsc60afwrwihwd8lrp";
-+    sha256 = "031cbl8yqw5g5yrm5h1x8s5ckdw2xkym46009l579zvafn2vcnj7";
-   };
- 
-   runVend = true;
+[nixlore: commit df2f22daa885f00c8adc7a8c5f09c81a3adc1482 is a merge and has no patch of its own.]
