@@ -1,36 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "PawelLipski" <PawelLipski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libcap_ng: 0.7.10 -> 0.7.11
-Date: Wed, 26 Aug 2020 07:56:05 +0000
-Message-ID: <96344.patch.027ca67b7f28@nixpkgs.nixlore.dev>
-In-Reply-To: <96344@nixpkgs.nixlore.dev>
-References: <96344@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitAndTools.git-machete: 2.15.3 -> 2.15.4
+Date: Wed, 26 Aug 2020 08:03:54 +0000
+Message-ID: <96345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96344/commits/027ca67b7f28a2469ac51086e6fec40a528adc17
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96345
+X-GitHub-Login: PawelLipski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/libcap-ng/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update to latest upstream version
 
-diff --git a/pkgs/os-specific/linux/libcap-ng/default.nix b/pkgs/os-specific/linux/libcap-ng/default.nix
-index c9b061fe03bf..cfcaea694e51 100644
---- a/pkgs/os-specific/linux/libcap-ng/default.nix
-+++ b/pkgs/os-specific/linux/libcap-ng/default.nix
-@@ -6,11 +6,11 @@ stdenv.mkDerivation rec {
-   pname = "libcap-ng";
-   # When updating make sure to test that the version with
-   # all of the python bindings still works
--  version = "0.7.10";
-+  version = "0.7.11";
- 
-   src = fetchurl {
-     url = "${meta.homepage}/${pname}-${version}.tar.gz";
--    sha256 = "1gzzy12agfa9ddipdf72h9y68zqqnvsjjylv4vnq6hj4w2safk58";
-+    sha256 = "1s8akhnnazk0b5c6z5i3x54rjb26p8pz2wdl1m21ml3231qmr0c5";
-   };
- 
-   nativeBuildInputs = [ swig ];
+###### Things done
+ * [ ]  Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+ * Built on platform(s)
+
+   * [x]  NixOS
+   * [ ]  macOS
+   * [ ]  other Linux distributions
+ * [ ]  Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+ * [ ]  Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+ * [x]  Tested execution of all binary files (usually in `./result/bin/`)
+ * [ ]  Determined the impact on package closure size (by running `nix path-info -S` before and after)
+ * [ ]  Ensured that relevant documentation is up to date
+ * [x]  Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+cc @blitz @Ma27 @tfc @worldofpeace
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96345
+base-commit: df2f22daa885f00c8adc7a8c5f09c81a3adc1482
