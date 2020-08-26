@@ -1,33 +1,37 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "Kevin Cox" <kevincox@kevincox.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/spice-webdavd: init
-Date: Wed, 26 Aug 2020 01:22:06 +0000
-Message-ID: <96325@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] phodav: Expose udev rules.
+Date: Wed, 26 Aug 2020 01:22:07 +0000
+Message-ID: <96325.patch.3669c3315b87@nixpkgs.nixlore.dev>
+In-Reply-To: <96325@nixpkgs.nixlore.dev>
+References: <96325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96325/commits/3669c3315b87c83ba5f6f470db1e976b3c67526d
 X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Enable file sharing between a guest NixOS system and a host.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96325
-base-commit: 53880bd6c2c2f09c49598feb98210ebdad2d363d
+ pkgs/tools/networking/phodav/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/networking/phodav/default.nix b/pkgs/tools/networking/phodav/default.nix
+index c6b479dd2507..690a4397c727 100644
+--- a/pkgs/tools/networking/phodav/default.nix
++++ b/pkgs/tools/networking/phodav/default.nix
+@@ -21,7 +21,13 @@ in stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ libsoup pkgconfig meson ninja ];
+ 
+-  outputs = [ "out" "dev" "lib" ];
++  outputs = [ "out" "dev" "lib" "udev" ];
++
++  # We need to do this pre-configure otherwise the data/ folder disappears.
++  preConfigurePhases = ["udevInstallPhase"];
++  udevInstallPhase = ''
++    install -vDt $udev/lib/udev/rules.d/ data/*-spice-webdavd.rules
++  '';
+ 
+   meta = with stdenv.lib; {
+     description = "WebDav server implementation and library using libsoup";
