@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/installer: lvm2 extraDependency
-Date: Wed, 26 Aug 2020 16:17:04 +0000
-Message-ID: <96386.closed.1598458624@nixpkgs.nixlore.dev>
-In-Reply-To: <96386@nixpkgs.nixlore.dev>
-References: <96386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k9s: 0.21.2 -> 0.21.7
+Date: Wed, 26 Aug 2020 16:29:36 +0000
+Message-ID: <96333.c680987729@nixpkgs.nixlore.dev>
+In-Reply-To: <96333@nixpkgs.nixlore.dev>
+References: <96333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96386
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96333#issuecomment-680987729
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Tested locally and works fine :+1:
