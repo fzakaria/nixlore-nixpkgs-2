@@ -1,74 +1,36 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/43] nixos/security/misc: add option unprivilegedUsernsClone
-Date: Wed, 26 Aug 2020 15:05:46 +0000
-Message-ID: <96381.patch.e21e5a948393@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/43] fasm: 1.73.24 -> 1.73.25
+Date: Wed, 26 Aug 2020 15:05:47 +0000
+Message-ID: <96381.patch.a4701ba18d31@nixpkgs.nixlore.dev>
 In-Reply-To: <96381@nixpkgs.nixlore.dev>
 References: <96381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96381/commits/e21e5a94839383e542f2e4b5629e9087658e0984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96381/commits/a4701ba18d312c148acd0a82b89a566e21265021
 X-GitHub-Login: GovanifY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/profiles/hardened.nix |  5 ++++-
- nixos/modules/security/misc.nix     | 14 ++++++++++++++
- 2 files changed, 18 insertions(+), 1 deletion(-)
+ pkgs/development/compilers/fasm/bin.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/profiles/hardened.nix b/nixos/modules/profiles/hardened.nix
-index ef8c0d74f062..7bff79e82730 100644
---- a/nixos/modules/profiles/hardened.nix
-+++ b/nixos/modules/profiles/hardened.nix
-@@ -1,7 +1,7 @@
- # A profile with most (vanilla) hardening options enabled by default,
- # potentially at the cost of features and performance.
+diff --git a/pkgs/development/compilers/fasm/bin.nix b/pkgs/development/compilers/fasm/bin.nix
+index c595c86615b8..8013b443162c 100644
+--- a/pkgs/development/compilers/fasm/bin.nix
++++ b/pkgs/development/compilers/fasm/bin.nix
+@@ -3,11 +3,11 @@
+ stdenvNoCC.mkDerivation rec {
+   pname = "fasm-bin";
  
--{ lib, pkgs, ... }:
-+{ config, lib, pkgs, ... }:
+-  version = "1.73.24";
++  version = "1.73.25";
  
- with lib;
+   src = fetchurl {
+     url = "https://flatassembler.net/fasm-${version}.tgz";
+-    sha256 = "142vxhs8mh8isvlzq7ir0asmqda410phzxmk9gk9b43dldskkj7k";
++    sha256 = "0k3h61mfwslyb34kf4dnapfwl8jxlmrp4dv666wc057hkj047knn";
+   };
  
-@@ -27,6 +27,9 @@ with lib;
- 
-   security.forcePageTableIsolation = mkDefault true;
- 
-+  # This is required by podman to run containers in rootless mode.
-+  security.unprivilegedUsernsClone = mkDefault config.virtualisation.containers.enable;
-+
-   security.virtualisation.flushL1DataCache = mkDefault "always";
- 
-   security.apparmor.enable = mkDefault true;
-diff --git a/nixos/modules/security/misc.nix b/nixos/modules/security/misc.nix
-index 16e3bfb14199..d51dbbb77f71 100644
---- a/nixos/modules/security/misc.nix
-+++ b/nixos/modules/security/misc.nix
-@@ -27,6 +27,16 @@ with lib;
-       '';
-     };
- 
-+    security.unprivilegedUsernsClone = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = ''
-+        When disabled, unprivileged users will not be able to create new namespaces.
-+        By default unprivileged user namespaces are disabled.
-+        This option only works in a hardened profile.
-+      '';
-+    };
-+
-     security.protectKernelImage = mkOption {
-       type = types.bool;
-       default = false;
-@@ -115,6 +125,10 @@ with lib;
-       ];
-     })
- 
-+    (mkIf config.security.unprivilegedUsernsClone {
-+      boot.kernel.sysctl."kernel.unprivileged_userns_clone" = mkDefault true;
-+    })
-+
-     (mkIf config.security.protectKernelImage {
-       # Disable hibernation (allows replacing the running kernel)
-       boot.kernelParams = [ "nohibernate" ];
+   installPhase = ''
