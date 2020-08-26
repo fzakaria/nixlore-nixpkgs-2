@@ -1,52 +1,24 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 95/95] gcc10: fix building darwin->linux cross compiler
-Date: Wed, 26 Aug 2020 21:18:14 +0000
-Message-ID: <96404.patch.0b8312660aaa@nixpkgs.nixlore.dev>
-In-Reply-To: <96404@nixpkgs.nixlore.dev>
-References: <96404@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/18]_noto-fonts-emoji:_unstable-2019-10-22_?= =?utf-8?q?=E2=86=92_unstable-2020-08-20;_twitter-color-emoji:_12.1.5_?= =?utf-8?q?=E2=86=92_13.0.1?=
+Date: Wed, 26 Aug 2020 21:20:24 +0000
+Message-ID: <96315.c681130275@nixpkgs.nixlore.dev>
+In-Reply-To: <96315@nixpkgs.nixlore.dev>
+References: <96315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96404/commits/0b8312660aaa34cc87bdf5e3776bcaf4c5ba3c59
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96315#issuecomment-681130275
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-same as 459c60dda2406d2207d2afd90f210ffc87efde54 but for gcc10
----
- pkgs/development/compilers/gcc/10/default.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+cc @FRidh this is at 539 packages changed, around 1/4 of which are python packages. Should this go into staging?
 
-diff --git a/pkgs/development/compilers/gcc/10/default.nix b/pkgs/development/compilers/gcc/10/default.nix
-index ae723a145313..aa34798cc589 100644
---- a/pkgs/development/compilers/gcc/10/default.nix
-+++ b/pkgs/development/compilers/gcc/10/default.nix
-@@ -11,7 +11,7 @@
- , enableLTO ? true
- , texinfo ? null
- , perl ? null # optional, for texi2pod (then pod2man)
--, gmp, mpfr, libmpc, gettext, which
-+, gmp, mpfr, libmpc, gettext, which, patchelf
- , libelf                      # optional, for link-time optimizations (LTO)
- , isl ? null # optional, for the Graphite optimization framework.
- , zlib ? null
-@@ -151,11 +151,14 @@ stdenv.mkDerivation ({
- 
-   # For building runtime libs
-   depsBuildTarget =
--    if hostPlatform == buildPlatform then [
--      targetPackages.stdenv.cc.bintools # newly-built gcc will be used
--    ] else assert targetPlatform == hostPlatform; [ # build != host == target
--      stdenv.cc
--    ];
-+    (
-+      if hostPlatform == buildPlatform then [
-+        targetPackages.stdenv.cc.bintools # newly-built gcc will be used
-+      ] else assert targetPlatform == hostPlatform; [ # build != host == target
-+        stdenv.cc
-+      ]
-+    )
-+    ++ optional targetPlatform.isLinux patchelf;
- 
-   buildInputs = [
-     gmp mpfr libmpc libelf
+```
+$ nix-env -f /home/jon/.cache/nixpkgs-review/pr-96315/nixpkgs -qaP --xml --out-path --show-trace --meta
+29 packages added:
+python27Packages.ufonormalizer (init at 0.4.1) python27Packages.unicodedata2 (init at 13.0.0-2) python27Packages.zopfli (init at 0.1.6) python37Packages.afdko (init at 3.5.0) python37Packages.booleanOperations (init at 0.9.0) python37Packages.defcon (init at 0.7.2) python37Packages.fontMath (init at 0.6.0) python37Packages.fontParts (init at 0.9.2) python37Packages.fontPens (init at 0.2.4) python37Packages.mutatorMath (init at 3.0.1) python37Packages.psautohint (init at 2.1.0) python37Packages.pytest-randomly (init at 3.4.1) python37Packages.ufonormalizer (init at 0.4.1) python37Packages.ufoProcessor (init at 1.9.0) python37Packages.unicodedata2 (init at 13.0.0-2) python37Packages.zopfli (init at 0.1.6) python38Packages.afdko (init at 3.5.0) python38Packages.booleanOperations (init at 0.9.0) python38Packages.defcon (init at 0.7.2) python38Packages.fontMath (init at 0.6.0) python38Packages.fontParts (init at 0.9.2) python38Packages.fontPens (init at 0.2.4) python38Packages.mutatorMath (init at 3.0.1) python38Packages.psautohint (init at 2.1.0) python38Packages.pytest-randomly (init at 3.4.1) python38Packages.ufonormalizer (init at 0.4.1) python38Packages.ufoProcessor (init at 1.9.0) python38Packages.unicodedata2 (init at 13.0.0-2) python38Packages.zopfli (init at 0.1.6)
+
+510 packages updated:
+abcl adapta-gtk-theme adoptopenjdk-icedtea-web adoptopenjdk-icedtea-web adoptopenjdk-icedtea-web alchemy alda aldor alloy4 alloy5 alloy5 ammonite ammonite ammonite antlr antlr antlr antlr apache-directory-studio apache-flex-sdk apache-flex-sdk apache-jena apache-jena-fuseki apache-jena-fuseki apache-jena-fuseki apache-kafka apache-kafka apache-kafka apache-kafka apache-kafka apache-kafka apache-kafka apache-kafka apache-kafka apache-kafka apache-maven apache-storm ape ape-clex apktool arduino arduino-core arduino-core areca asciidoc-full asciidoc-full asciidoc-full-with-plugins asciidoctorj aspectj astrolabe-generator atlassian-cli avian avro-tools aws-mturk-clt axis2 axoloti azureus babashka baresip basex bazel bazel bazel bazel bazel-remote bazel-watcher belle-sip-unstable bfg-repo-cleaner bftools bitwig-studio bitwig-studio bitwig-studio bloop boot briss btrbk buck burpsuite cassandra cassandra cassandra cassandra ccache ccache-links-wrapper- ccemux cfr charles charles checkstyle chrome-gnome-shell chromium chromium-beta chromium-dev clevis clj-kondo clojure-lsp clooj closure-compiler collectd collectd-data confluent-platform coursier cvc4 davmail dbus-java dbvisualizer dex2jar DisnixWebService disorderfs ditaa dotty drip dwarf-fortress-full ec2-api-tools eclipse-scala-sdk elasticmq elasticmq-server elementary-session-settings-unstable emem emojione emscripten emscripten-libxml2 emscripten-xmlmirror-unstable epubcheck ergo erlang erlang exhibitor flashtool flexibee flink flink fop foundationdb foundationdb foundationdb foundationdb freemind freenet-build01475 freetts frostwire frostwire-desktop FurnitureLibraryEditor galen gama ganttproject-bin gcs geogebra GeoIPJava gephi global-platform-pro gnome-control-center gnome-session gnome-shell gnome-shell-extension-night-theme-switcher gnome-shell-gsconnect gnome-shell-pomodoro gnome-terminal gnome-tweaks gogui google-chrome google-chrome-beta google-chrome-dev graal gradle gradle gradle gremlin-console groove groovy gvisor h2 hadoop hadoop hdf-java hdfview herbstluftwm hol4-k.10 hsqldb html5validator hxjava hydra-ant-logger i2p ili2c imagej impressive ino ipscan jabref jadx jameica jasmin java-cup java-service-wrapper jbake jbidwatcher jd-gui jdepend jdiskreport jedit jflex jing-trang jing-trang jitsi jmeter jmol jmx-prometheus-httpserver jnetmap jogl jruby json-c jugglinglab junit junit junixsocket jvmci jython keycloak kodi kodi kodi kodi-platform kodi-plugin-inputstream-adaptive kodi-plugin-peripheral.joystick kodi-plugin-peripheral.steamcontroller kodi-plugin-pvr-hdhomerun kodi-plugin-pvr-hts kodi-plugin-pvr-iptvsimple kodi-plugin-vfs.libarchive kodi-plugin-vfs.sftp kodi-wayland kodi-wayland-with-plugins kodi-with-plugins kodi-with-plugins kodi-with-plugins kotlin ktlint LanguageTool legends-browser leiningen leo3 liberation-fonts liberation-fonts liberation-sans-narrow liberation-sans-narrow liblinphone-unstable libmatthew-java libreoffice libreoffice libreoffice libreoffice libreoffice libreoffice lime linphone-desktop-unstable liquibase logisim logstash logstash logstash-oss logstash-oss luksmeta lumo ma1sd macse martyr marvin maven-hello maven-hello mercury metabase metals micronaut mill minc-widgets mindustry mindustry minecraft-launcher mkgmap mkrom-unstable monosat msgviewer mucommander multimc munin mxisd mysql-workbench mysql-workbench nailgun nco neo4j netlogo notmuch-bower noto-fonts-emoji (2019-10-22 → 2020-08-20) ocaml4.10.0-ocaml-r ocaml4.10.0-phylogenetics-unstable octave octave octave odpdown omegat opa open-ecard openapi-generator-cli openapi-generator-cli openfire opengrok openjdk openjdk openjump openmodelica opentsdb pakcs papermc patroni pdf2htmlEX pdftk perl5.28.3-Inline-Java perl5.28.3-Net-ZooKeeper perl5.30.3-awstats perl5.30.3-gscan2pdf perl5.30.3-Inline-Java perl5.30.3-Net-ZooKeeper picard-tools picoLisp plantuml plm pmd polymake processing processing projectlibre python2.7-foundationdb python2.7-foundationdb python2.7-foundationdb python2.7-foundationdb python2.7-kazoo python2.7-PyStringTemplate python2.7-rpy2 python2.7-sphinxcontrib-plantuml python2.7-zake python3.7-arviz python3.7-baselines python3.7-dm-sonnet python3.7-edward python37Packages.fonttools (4.11.0 → 4.14.0) python3.7-foundationdb python3.7-foundationdb python3.7-foundationdb python3.7-foundationdb python3.7-graph_nets python3.7-kazoo python3.7-mask-rcnn python3.7-monosat python37Packages.nototools (2019-10-21 → 0.2.12) python3.7-optuna python3.7-pymc3 python3.7-rl-coach python3.7-rpy2 python3.7-skein python3.7-slither-analyzer python3.7-sphinxcontrib-plantuml python3.7-tensorflow python3.7-tensorflow python3.7-tensorflow python3.7-tensorflow-gpu python3.7-tensorflow_probability python3.7-tflearn python3.7-zake python38Packages.fonttools (4.11.0 → 4.14.0) python3.8-foundationdb python3.8-foundationdb python3.8-foundationdb python3.8-foundationdb python3.8-kazoo python3.8-monosat python38Packages.nototools (2019-10-21 → 0.2.12) python3.8-rpy2 python3.8-skein python3.8-slither-analyzer python3.8-sphinxcontrib-plantuml python3.8-zake quantomatic R R rabbitmq-java-client rascal rhino rictydiminished-with-firacode riemann ripcord RStudio RStudio sage sage sage saxon saxon-he saxonb saxonb sbt sbt sbt-extras scala scala scala scala scalafix scalafmt scfbuild schemaspy scylladb selendroid-standalone selenium-server-standalone seyren shattered-pixel-dungeon signal-cli slither-analyzer smc snpeff soapui solc solr spring spring-boot-cli spring-boot-cli springlobby sqlitebrowser squirrel-sql srcml sshoogr stdenv-linux stm32cubemx subgit subsonic swagger-codegen sweethome3d-application swi-prolog swi-prolog swingsane swt tabula tang teensyduino tessera TexturesLibraryEditor tlaplus tomcat-connectors tomcat-native tree-sitter tsm-client tuxguitar tvbrowser-bin twemoji-color-font twitter-color-emoji (12.1.5 → 13.0.1) udiskie umlet ums ungoogled-chromium unoconv varscan VASSAL vimplugin-vim-grammarous virtualbox virtualbox virtualbox virtualbox virtualbox-modules virtualbox-modules virtualbox-modules virtualbox-modules virtualbox-modules virtualbox-modules virtualbox-modules virtualbox-modules virtualbox-modules virtualbox-modules virtualbox-modules virtualbox-modules virtualbox-modules virtualbox-modules virtualbox-modules virtualbox-modules virtualbox-modules visidata visualvm vue vuze webbrowser weka welkin whirlpool-gui workcraft xits-math xmage xmind xmloscopy XtreemFS yEd youtrack yuicompressor zap zgrviewer zipkin-server zk-shell zkfuse zlib zookeeper zookeeper_mt zxing
+```
