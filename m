@@ -1,37 +1,35 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ImExtends" <sharosari@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ncgopher: Init at 0.1.5
+Subject: [PATCH 41/95] adding extends to maintainer list
 Date: Wed, 26 Aug 2020 21:17:20 +0000
-Message-ID: <96372.rc477594744@nixpkgs.nixlore.dev>
-In-Reply-To: <96372.patch.df3ddeee40d5@nixpkgs.nixlore.dev>
-References: <96372@nixpkgs.nixlore.dev> <96372.patch.df3ddeee40d5@nixpkgs.nixlore.dev>
+Message-ID: <96404.patch.62f394c31ce1@nixpkgs.nixlore.dev>
+In-Reply-To: <96404@nixpkgs.nixlore.dev>
+References: <96404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96372#discussion_r477594744
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96404/commits/62f394c31ce111afd1556f1f28e8d4b4c25bb311
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/ncgopher/default.nix b/pkgs/applications/networking/ncgopher/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +  verifyCargoDeps = true;
-> +  
-> +  nativeBuildInputs = [ pkg-config ];
-> +  buildInputs = [
-> +    (lib.getDev ncurses6)
-> +    openssl
-> +    sqlite
-> +  ];
+---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-unneeded, there's also some extraneous whitespace
-```suggestion
-  cargoSha256 = "12r4vgrg2bkr3p61yxcsg02kppg84vn956l0v1vb08i94rxzc8zk";
-
-  nativeBuildInputs = [ pkg-config ];
-  buildInputs = [
-    ncurses6
-    openssl
-    sqlite
-  ];
-```
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index fe06e428ff05..45cc79aa0531 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2717,6 +2717,12 @@
+     githubId = 857308;
+     name = "Joe Hermaszewski";
+   };
++  extends = {
++    email = "sharosari@gmail.com";
++    github = "ImExtends";
++    githubId = 55919390;
++    name = "Vincent VILLIAUMEY";
++  };
+   eyjhb = {
+     email = "eyjhbb@gmail.com";
+     github = "eyJhb";
