@@ -1,38 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libmatroska: 1.6.1 -> 1.6.2
-Date: Wed, 26 Aug 2020 10:24:40 +0000
-Message-ID: <96358.patch.c9dcac1b311c@nixpkgs.nixlore.dev>
-In-Reply-To: <96358@nixpkgs.nixlore.dev>
-References: <96358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tests/postgresql-wal-receiver: Port to Python
+Date: Wed, 26 Aug 2020 10:37:56 +0000
+Message-ID: <96349.r475363909@nixpkgs.nixlore.dev>
+In-Reply-To: <96349@nixpkgs.nixlore.dev>
+References: <96349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96358/commits/c9dcac1b311c3f6fdc9136f4ba734d5c9f521f46
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96349#pullrequestreview-475363909
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libmatroska/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/libmatroska/default.nix b/pkgs/development/libraries/libmatroska/default.nix
-index 16cdf416b244..5d065636a922 100644
---- a/pkgs/development/libraries/libmatroska/default.nix
-+++ b/pkgs/development/libraries/libmatroska/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libmatroska";
--  version = "1.6.1";
-+  version = "1.6.2";
- 
-   src = fetchFromGitHub {
-     owner  = "Matroska-Org";
-     repo   = "libmatroska";
-     rev    = "release-${version}";
--    sha256 = "1ws07ldcm5gy8z8p627vknqcb8iw1hxdby24g0xi6hbfy66p6qxs";
-+    sha256 = "0yhr9hhgljva1fx3b0r4s3wkkypdfgsysbl35a4g3krkbhaa9rsd";
-   };
- 
-   nativeBuildInputs = [ cmake pkgconfig ];
+LGTM
+
+Reviewed-by: pacien <pacien@users.noreply.github.com>
