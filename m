@@ -1,69 +1,33 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ktlint: 0.38.1 -> 0.39.0
-Date: Wed, 26 Aug 2020 07:22:49 +0000
-Message-ID: <96341.patch.11d1486a852c@nixpkgs.nixlore.dev>
-In-Reply-To: <96341@nixpkgs.nixlore.dev>
-References: <96341@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] Staging-next stabilization
+Date: Wed, 26 Aug 2020 07:24:55 +0000
+Message-ID: <96342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96341/commits/11d1486a852c6ab699697394a8c622a70a6e9fac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96342
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pinterest/ktlint/releases/tag/0.39.0
----
- pkgs/development/tools/ktlint/default.nix | 21 +++++++--------------
- 1 file changed, 7 insertions(+), 14 deletions(-)
+##### Motivation for this change
+just marking a few broken packages as disabled
 
-diff --git a/pkgs/development/tools/ktlint/default.nix b/pkgs/development/tools/ktlint/default.nix
-index 3b5233d88951..b26c328dba85 100644
---- a/pkgs/development/tools/ktlint/default.nix
-+++ b/pkgs/development/tools/ktlint/default.nix
-@@ -1,38 +1,31 @@
--{ stdenv, fetchurl, makeWrapper, jre }:
-+{ stdenv, fetchurl, makeWrapper, jre_headless }:
- 
- stdenv.mkDerivation rec {
-   pname = "ktlint";
--  version = "0.38.1";
-+  version = "0.39.0";
- 
-   src = fetchurl {
-     url = "https://github.com/shyiko/ktlint/releases/download/${version}/ktlint";
--    sha256 = "0wz839ikvqjxpx2rzaxaji12pcqxcgmmb91xypz2dzlplxvzxvdj";
-+    sha256 = "0lvi4d731ypdjcskj0hdfd37wa3ldspibs2dgaahg7d7zhp1l76g";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
--  propagatedBuildInputs = [ jre ];
--
--  unpackCmd = ''
--    mkdir -p ${pname}-${version}
--    cp $curSrc ${pname}-${version}/ktlint
--  '';
-+  dontUnpack = true;
- 
-   installPhase = ''
--    mkdir -p $out/bin
--    mv ktlint $out/bin/ktlint
--    chmod +x $out/bin/ktlint
-+    install -Dm755 $src $out/bin/ktlint
-   '';
- 
-   postFixup = ''
--    wrapProgram $out/bin/ktlint --prefix PATH : "${jre}/bin"
-+    wrapProgram $out/bin/ktlint --prefix PATH : "${jre_headless}/bin"
-   '';
- 
-   meta = with stdenv.lib; {
-     description = "An anti-bikeshedding Kotlin linter with built-in formatter";
-     homepage = "https://ktlint.github.io/";
-     license = licenses.mit;
--    platforms = platforms.all;
-+    platforms = jre_headless.meta.platforms;
-     maintainers = with maintainers; [ tadfisher ];
-   };
- }
+for the other commits, please look at commit message for details as to why they were done
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96342
+base-commit: b61ad0afc2a70c148fcc823b678c954d7dae0041
