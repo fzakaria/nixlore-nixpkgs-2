@@ -1,36 +1,37 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "Joe Hermaszewski" <git@monoid.al>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.autoapply: fix build
-Date: Wed, 26 Aug 2020 09:47:47 +0000
-Message-ID: <96355@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.autoapply: fix build
+Date: Wed, 26 Aug 2020 09:47:48 +0000
+Message-ID: <96355.patch.6b46d80113cb@nixpkgs.nixlore.dev>
+In-Reply-To: <96355@nixpkgs.nixlore.dev>
+References: <96355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96355/commits/6b46d80113cbac666137948d3c53e6bec07daf97
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-haskellPackages.autoapply: fix build
-
 - Don't run broken tests
 - Depend on correct version of th-desugar
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96355
-base-commit: 13209156c191524437d5556bd8b24a132c4a899a
+ pkgs/development/haskell-modules/configuration-common.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 131ad6ede3eb..a59eb3312202 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1444,6 +1444,12 @@ self: super: {
+   # So let's not go there any just disable the tests altogether.
+   hspec-core = dontCheck super.hspec-core;
+ 
++  # Missing a file required for tests in 0.4, fixed in 0.4.1
++  # Also use correct dependency
++  autoapply = dontCheck (super.autoapply.override {
++    th-desugar = self.th-desugar_1_11;
++  });
++
+   # INSERT NEW OVERRIDES ABOVE THIS LINE
+ 
+ } // (let
