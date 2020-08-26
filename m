@@ -1,20 +1,26 @@
-From: "shadowrylander" <shadowrylander@users.noreply.github.com>
+From: "ImExtends" <ImExtends@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Question as to whether it would be possible to update to the lastest ZFS release candidate
-Date: Wed, 26 Aug 2020 08:24:49 +0000
-Message-ID: <96348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Electron player: init at 2.0.8
+Date: Wed, 26 Aug 2020 08:27:18 +0000
+Message-ID: <96253.rc477125820@nixpkgs.nixlore.dev>
+In-Reply-To: <96253.rc477061377@nixpkgs.nixlore.dev>
+References: <96253@nixpkgs.nixlore.dev> <96253.rc477061377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96348
-X-GitHub-Login: shadowrylander
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96253#discussion_r477125820
+X-GitHub-Login: ImExtends
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello!
+> diff --git a/pkgs/applications/video/electronplayer/electronplayer.nix b/pkgs/applications/video/electronplayer/electronplayer.nix
+> @@ -0,0 +1,32 @@
+> +{ appimageTools, stdenv, fetchurl }:
+> +let
+> +  pname = "electronplayer";
+> +  version = "2.0.8";
+> +  name = "${pname}-${version}";
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/oscartbeaumont/ElectronPlayer/releases/download/v${version}-rc4/${name}.AppImage";
 
-I'd like to know whether, as the title says, it would be possible to update the ZFS derivation to the latest release candidate, `Tag 2.0.0-rc1`, as it allows for `zstd` compression, and I am exceptionally eager to try it out; if not, how could I update the derivation in my own configuration?
-
-Thank you kindly for your consideration on the matter!
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/96348
+I'm not sure I completely understand, I should add a comment to remind the other maintainers / me to remove the -rc4 for the next releases, or do you want me to downgrade the version to 2.0.7 as the appimage was released with not additionals tags than 2.0.7 ?
