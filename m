@@ -1,23 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.jupyterlab-git: init at 0.20.0
-Date: Wed, 26 Aug 2020 21:02:44 +0000
-Message-ID: <96399.r475856622@nixpkgs.nixlore.dev>
-In-Reply-To: <96399@nixpkgs.nixlore.dev>
-References: <96399@nixpkgs.nixlore.dev>
+Subject: Re: test systemd-networkd-ipv6-prefix-delegation broken
+Date: Wed, 26 Aug 2020 21:06:42 +0000
+Message-ID: <96188.c681124147@nixpkgs.nixlore.dev>
+In-Reply-To: <96188@nixpkgs.nixlore.dev>
+References: <96188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96399#pullrequestreview-475856622
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96188#issuecomment-681124147
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+We've already merged #96250 and the test passes now \o/ ;) But thanks for your update and offer to help :)
 
-LGTM
-
-Result of nixpkgs-review pr 96399 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-- python37Packages.jupyterlab-git
-- python38Packages.jupyterlab-git
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I hope you get well soon :sunflower: and wish you the best of luck :four_leaf_clover:. And thanks a lot for all of your awesome work :heart:.
