@@ -1,21 +1,29 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/jack,pulseaudio: fix pulse connection to jackd service
-Date: Wed, 26 Aug 2020 11:44:19 +0000
-Message-ID: <93431.c680828528@nixpkgs.nixlore.dev>
-In-Reply-To: <93431@nixpkgs.nixlore.dev>
-References: <93431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/opendkim: systemd sandbox
+Date: Wed, 26 Aug 2020 20:38:14 +0000
+Message-ID: <93314.c681111156@nixpkgs.nixlore.dev>
+In-Reply-To: <93314@nixpkgs.nixlore.dev>
+References: <93314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93431#issuecomment-680828528
-X-GitHub-Login: sorki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93314#issuecomment-681111156
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you please provide a case when this PR is needed? Which programs to use for test etc?
-
-Use case for this is running `pulseaudio` as a client for `jackd`, you can verify that the audio is routed thru pulse -> jack with `pavucontrol` - check if there's `Jack sink` in `Output devices` tab.
-
-Good program for testing both servers is `mpv`, with this setup you should be able to play audio with both `mpv -ao jack` and `mpv -ao pulse`.
-
-Also check that the `jackd` hooks the correct soundcard via `systemctl status jack`.
+simple-nixos-mailserver tests now pass with this diff:
+```diff
+diff --git a/mail-server/opendkim.nix b/mail-server/opendkim.nix
+index d381519..6fd0bef 100644
+--- a/mail-server/opendkim.nix
++++ b/mail-server/opendkim.nix
+@@ -56,6 +56,7 @@ in
+       services.opendkim = {
+         enable = true;
+         selector = cfg.dkimSelector;
++        keyPath = cfg.dkimKeyDirectory;
+         domains = "csl:${builtins.concatStringsSep "," cfg.domains}";
+         configFile = pkgs.writeText "opendkim.conf" (''
+           Canonicalization relaxed/simple
+```
