@@ -1,15 +1,22 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "sucrecacao" <sucrecacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rdma-core: 30.0 -> 31.0
-Date: Wed, 26 Aug 2020 09:59:13 +0000
-Message-ID: <96139.merged.1598435953@nixpkgs.nixlore.dev>
-In-Reply-To: <96139@nixpkgs.nixlore.dev>
-References: <96139@nixpkgs.nixlore.dev>
+Subject: ld doesn't find libevent
+Date: Wed, 26 Aug 2020 10:06:35 +0000
+Message-ID: <96356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96139
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96356
+X-GitHub-Login: sucrecacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e8f676a3797b9af99c16361127c27039a1cc0195.
+Tried to compile a crystal binary, but it couldn't find the libevent library that I installed with nix.
+I found the solution by adding an alias the library with the following symlink:
+`sudo ls -s /lib/x86_64-linux-gnu/libevent-2.1.so.6 /lib/x86_64-linux-gnu/libevent.so`
+
+For more details: https://github.com/alexherbo2/snippets/issues/1
+
+So the problem is solved and this could be closed. But I already encountered similar library problem with nix, so I'm wondering if I am missing something when I'm installing package  or is it nix that miss creating the right symlink ?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/96356
