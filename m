@@ -1,17 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nginx: can't change cache and log directories
-Date: Wed, 26 Aug 2020 19:19:03 +0000
-Message-ID: <96191.c681074177@nixpkgs.nixlore.dev>
-In-Reply-To: <96191@nixpkgs.nixlore.dev>
-References: <96191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radare2-cutter: 1.11.0 -> 1.11.1
+Date: Wed, 26 Aug 2020 19:19:37 +0000
+Message-ID: <96138.c681074505@nixpkgs.nixlore.dev>
+In-Reply-To: <96138@nixpkgs.nixlore.dev>
+References: <96138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96191#issuecomment-681074177
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96138#issuecomment-681074505
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't see any other variant but changing "--http-log-path=/var/log/nginx/access.log"
-https://trac.nginx.org/nginx/ticket/147
-https://trac.nginx.org/nginx/ticket/2011
+No radare2 update needed as it seems.
