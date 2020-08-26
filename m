@@ -1,61 +1,42 @@
-From: "V" <v@anomalous.eu>
+From: "Tobias Mayer" <tobim@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 75/95] featherpad: use qt5's mkDerivation
-Date: Wed, 26 Aug 2020 21:17:54 +0000
-Message-ID: <96404.patch.7f3a18d33b81@nixpkgs.nixlore.dev>
+Subject: [PATCH 76/95] cmake-format: 0.6.11 -> 0.6.13
+Date: Wed, 26 Aug 2020 21:17:55 +0000
+Message-ID: <96404.patch.dc7912706e95@nixpkgs.nixlore.dev>
 In-Reply-To: <96404@nixpkgs.nixlore.dev>
 References: <96404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96404/commits/7f3a18d33b8159d2993484c7b35cf685bff7e4f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96404/commits/dc7912706e959646d82a97477f5ec637fbef4c27
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/featherpad/default.nix | 12 ++++++------
- pkgs/top-level/all-packages.nix                  |  2 +-
- 2 files changed, 7 insertions(+), 7 deletions(-)
+ pkgs/development/tools/cmake-format/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/editors/featherpad/default.nix b/pkgs/applications/editors/featherpad/default.nix
-index c6089fd5308c..8343472fa70a 100644
---- a/pkgs/applications/editors/featherpad/default.nix
-+++ b/pkgs/applications/editors/featherpad/default.nix
-@@ -1,18 +1,18 @@
--{ stdenv, pkgconfig, qt5, fetchFromGitHub }:
--
--with qt5;
--
--stdenv.mkDerivation rec {
--  version = "0.10.0";
-+{ stdenv, mkDerivation, pkgconfig, qmake, qttools, qtbase, qtsvg, qtx11extras, fetchFromGitHub }:
-+mkDerivation rec {
-   pname = "featherpad";
-+  version = "0.10.0";
-+
-   src = fetchFromGitHub {
-     owner = "tsujan";
-     repo = "FeatherPad";
-     rev = "V${version}";
-     sha256 = "1wrbs6kni9s3x39cckm9kzpglryxn5vyarilvh9pafbzpc6rc57p";
+diff --git a/pkgs/development/tools/cmake-format/default.nix b/pkgs/development/tools/cmake-format/default.nix
+index b0e97de5500f..0d9edebe19b5 100644
+--- a/pkgs/development/tools/cmake-format/default.nix
++++ b/pkgs/development/tools/cmake-format/default.nix
+@@ -10,12 +10,15 @@
+ 
+ buildPythonApplication rec {
+   pname = "cmake-format";
+-  version = "0.6.11";
++  version = "0.6.13";
++  # The source distribution does not build because of missing files.
++  format = "wheel";
+ 
+   src = fetchPypi {
+-    inherit version;
+-    pname = "cmake_format";
+-    sha256 = "1wvmv8242xjkxgr266dkn4vrn5wm94fwn333pn7sxm5warhhwgda";
++    inherit version format;
++    python = "py3";
++    pname = "cmakelang";
++    sha256 = "0kmggnfbv6bba75l3zfzqwk0swi90brjka307m2kcz2w35kr8jvn";
    };
-+
-   nativeBuildInputs = [ qmake pkgconfig qttools ];
-   buildInputs = [ qtbase qtsvg qtx11extras ];
-+
-   meta = with stdenv.lib; {
-     description = "Lightweight Qt5 Plain-Text Editor for Linux";
-     homepage = "https://github.com/tsujan/FeatherPad";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6eed8a8d5325..216afec3be06 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3555,7 +3555,7 @@ in
  
-   fdtools = callPackage ../tools/misc/fdtools { };
- 
--  featherpad = callPackage ../applications/editors/featherpad {};
-+  featherpad = qt5.callPackage ../applications/editors/featherpad {};
- 
-   feedreader = callPackage ../applications/networking/feedreaders/feedreader {};
- 
+   propagatedBuildInputs = [ autopep8 flake8 jinja2 pylint pyyaml ];
