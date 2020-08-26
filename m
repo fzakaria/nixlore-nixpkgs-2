@@ -1,38 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] intel-gmmlib: 20.2.3 -> 20.2.5
-Date: Wed, 26 Aug 2020 00:04:25 +0000
-Message-ID: <96324.patch.564d0ddc7c25@nixpkgs.nixlore.dev>
-In-Reply-To: <96324@nixpkgs.nixlore.dev>
-References: <96324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix ghcjs 8.6 [haskell-updates]
+Date: Wed, 26 Aug 2020 00:06:57 +0000
+Message-ID: <96193.c680328739@nixpkgs.nixlore.dev>
+In-Reply-To: <96193@nixpkgs.nixlore.dev>
+References: <96193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96324/commits/564d0ddc7c25847b3bf9b3d94f42847a9fc48317
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96193#issuecomment-680328739
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/intel-gmmlib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This looks good to me.
 
-diff --git a/pkgs/development/libraries/intel-gmmlib/default.nix b/pkgs/development/libraries/intel-gmmlib/default.nix
-index c1e2fa5a6f63..ac378a8e6468 100644
---- a/pkgs/development/libraries/intel-gmmlib/default.nix
-+++ b/pkgs/development/libraries/intel-gmmlib/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "intel-gmmlib";
--  version = "20.2.3";
-+  version = "20.2.5";
- 
-   src = fetchFromGitHub {
-     owner  = "intel";
-     repo   = "gmmlib";
-     rev    = "${pname}-${version}";
--    sha256 = "1gsjcsad70pxafhw0jhxdrnfqwv8ffp5sawbgylvc009jlzxh5l8";
-+    sha256 = "0jg3kc74iqmbclx77a6dp4h85va8wi210x4zf5jypiq35c57r8hh";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+@dhruvio Thanks for fixing this up.
+
+cc @peti so he is aware of this change as well.
