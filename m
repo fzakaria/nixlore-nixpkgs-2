@@ -1,17 +1,16 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hasura: 1.2.1 -> 1.3.1-beta.1
-Date: Wed, 26 Aug 2020 20:36:51 +0000
-Message-ID: <95369.r475837332@nixpkgs.nixlore.dev>
-In-Reply-To: <95369@nixpkgs.nixlore.dev>
-References: <95369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools.streamLayeredImage: Store the customisation layer as a tarball
+Date: Wed, 26 Aug 2020 21:28:53 +0000
+Message-ID: <95409.r475872612@nixpkgs.nixlore.dev>
+In-Reply-To: <95409@nixpkgs.nixlore.dev>
+References: <95409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95369#pullrequestreview-475837332
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95409#pullrequestreview-475872612
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-So many comments by so many people. ^^ All of them look sensible. This will be one great PR, when it's ready. ;-)
+As for the no-store-paths test case, the most useful property still holds. The others are micro-optimizations. It seems like the test case now has a useless assertions about `custom-true` though.
+Otherwise looks good afaict.
