@@ -1,15 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmatroska: 1.6.1 -> 1.6.2
-Date: Wed, 26 Aug 2020 13:36:45 +0000
-Message-ID: <96358.merged.1598449005@nixpkgs.nixlore.dev>
-In-Reply-To: <96358@nixpkgs.nixlore.dev>
-References: <96358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] thunderbird, thunderbird-bin: 78.1.1 -> 78.2.1, 68.11.0 -> 68.12.0
+Date: Wed, 26 Aug 2020 13:38:36 +0000
+Message-ID: <96360.c680885468@nixpkgs.nixlore.dev>
+In-Reply-To: <96360@nixpkgs.nixlore.dev>
+References: <96360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96358
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96360#issuecomment-680885468
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d819fb800b293d783d848a4d5a9359c7449969b.
+Yes. Fixed. Thank you.
