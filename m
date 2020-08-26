@@ -1,41 +1,52 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] python3Packages.xcffib: fix tests
-Date: Wed, 26 Aug 2020 07:25:02 +0000
-Message-ID: <96342.patch.b47861f87f75@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] python3Packages.chalice: fix python3 deps
+Date: Wed, 26 Aug 2020 07:25:03 +0000
+Message-ID: <96342.patch.b158eef2da59@nixpkgs.nixlore.dev>
 In-Reply-To: <96342@nixpkgs.nixlore.dev>
 References: <96342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96342/commits/b47861f87f7579b202f0f3baac70bfaeb981ef5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96342/commits/b158eef2da598b1a751547a7a3417de109b2da45
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/xcffib/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/chalice/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/xcffib/default.nix b/pkgs/development/python-modules/xcffib/default.nix
-index 656775940c46..8f949f20e92a 100644
---- a/pkgs/development/python-modules/xcffib/default.nix
-+++ b/pkgs/development/python-modules/xcffib/default.nix
-@@ -3,6 +3,7 @@
+diff --git a/pkgs/development/python-modules/chalice/default.nix b/pkgs/development/python-modules/chalice/default.nix
+index 2c4e592f7340..fb2af329ea79 100644
+--- a/pkgs/development/python-modules/chalice/default.nix
++++ b/pkgs/development/python-modules/chalice/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
  , fetchPypi
- , xorg
- , cffi
-+, nose
- , six
- }:
++, pythonOlder
+ , attrs
+ , botocore
+ , click
+@@ -21,11 +22,11 @@
  
-@@ -22,6 +23,10 @@ buildPythonPackage rec {
+ buildPythonPackage rec {
+   pname = "chalice";
+-  version = "1.17.0";
++  version = "1.18.1";
  
-   propagatedBuildInputs = [ cffi six ];
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "b1ab4197628f4725ac50479aefe61698ea4a5d83ef88bb88978023cdf840a9a2";
++    sha256 = "0zb4xk9b553pnfzh8s909cixfdplqnc3nda0fjwjrryi2nxjxd6a";
+   };
  
-+  checkInputs = [ nose ];
-+
-+  pythonImportsCheck = [ "xcffib" ];
-+
-   meta = with stdenv.lib; {
-     description = "A drop in replacement for xpyb, an XCB python binding";
-     homepage = "https://github.com/tych0/xcffib";
+   checkInputs = [ watchdog pytest hypothesis mock ];
+@@ -41,6 +42,7 @@ buildPythonPackage rec {
+     setuptools
+     six
+     wheel
++  ] ++ lib.optionals (pythonOlder "3.5") [
+     typing
+   ];
+ 
