@@ -1,55 +1,33 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] pythonPackages.chalice: fix deps
-Date: Wed, 26 Aug 2020 07:24:58 +0000
-Message-ID: <96342.patch.46240819c5fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] pythonPackages.vulture: disable python2
+Date: Wed, 26 Aug 2020 07:24:59 +0000
+Message-ID: <96342.patch.f9d4a33f04c7@nixpkgs.nixlore.dev>
 In-Reply-To: <96342@nixpkgs.nixlore.dev>
 References: <96342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96342/commits/46240819c5fb1600280b605da0227e4127fa7fad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96342/commits/f9d4a33f04c7e7a58d894035e41a3ae1b8f33d67
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/chalice/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/vulture/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/chalice/default.nix b/pkgs/development/python-modules/chalice/default.nix
-index 6b5facdf5150..2c4e592f7340 100644
---- a/pkgs/development/python-modules/chalice/default.nix
-+++ b/pkgs/development/python-modules/chalice/default.nix
-@@ -5,16 +5,18 @@
- , botocore
- , click
- , enum-compat
-+, hypothesis
- , jmespath
-+, mock
-+, mypy-extensions
- , pip
-+, pytest
-+, pyyaml
- , setuptools
- , six
- , typing
--, wheel
- , watchdog
--, pytest
--, hypothesis
--, mock
-+, wheel
- }:
+diff --git a/pkgs/development/python-modules/vulture/default.nix b/pkgs/development/python-modules/vulture/default.nix
+index 800712b4ecbb..22b5af442d65 100644
+--- a/pkgs/development/python-modules/vulture/default.nix
++++ b/pkgs/development/python-modules/vulture/default.nix
+@@ -1,8 +1,9 @@
+-{ stdenv, buildPythonPackage, fetchPypi, coverage, pytest, pytestcov }:
++{ stdenv, buildPythonPackage, fetchPypi, isPy27, coverage, pytest, pytestcov }:
  
  buildPythonPackage rec {
-@@ -33,7 +35,9 @@ buildPythonPackage rec {
-     click
-     enum-compat
-     jmespath
-+    mypy-extensions
-     pip
-+    pyyaml
-     setuptools
-     six
-     wheel
+   pname = "vulture";
+   version = "2.0";
++  disabled = isPy27;
+ 
+   src = fetchPypi {
+     inherit pname version;
