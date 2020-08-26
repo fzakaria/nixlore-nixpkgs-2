@@ -1,33 +1,40 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] Staging-next stabilization
-Date: Wed, 26 Aug 2020 07:24:55 +0000
-Message-ID: <96342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] Revert "python: sphinx_rtd_theme: 0.4.3 -> 0.5.0"
+Date: Wed, 26 Aug 2020 07:24:56 +0000
+Message-ID: <96342.patch.5e9704ab1846@nixpkgs.nixlore.dev>
+In-Reply-To: <96342@nixpkgs.nixlore.dev>
+References: <96342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96342/commits/5e9704ab18463afd3bceec35d0a25b0fcbaf868c
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-just marking a few broken packages as disabled
+This reverts commit ff21fc43c8ecc7587685f0899d1ad940da9992bc.
 
-for the other commits, please look at commit message for details as to why they were done
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+sphinx_rtd_theme 0.5.0 requires a significant amount of bootstrapping
+with node packages, which are not trivial
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96342
-base-commit: b61ad0afc2a70c148fcc823b678c954d7dae0041
+ pkgs/development/python-modules/sphinx_rtd_theme/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/sphinx_rtd_theme/default.nix b/pkgs/development/python-modules/sphinx_rtd_theme/default.nix
+index b22cdac81dff..bb9fcb293da7 100644
+--- a/pkgs/development/python-modules/sphinx_rtd_theme/default.nix
++++ b/pkgs/development/python-modules/sphinx_rtd_theme/default.nix
+@@ -8,11 +8,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "sphinx_rtd_theme";
+-  version = "0.5.0";
++  version = "0.4.3";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "22c795ba2832a169ca301cd0a083f7a434e09c538c70beb42782c073651b707d";
++    sha256 = "728607e34d60456d736cc7991fd236afb828b21b82f956c5ea75f94c8414040a";
+   };
+ 
+   propagatedBuildInputs = [ sphinx ];
