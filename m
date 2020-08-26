@@ -1,27 +1,23 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coolreader: init at 3.2.45
-Date: Wed, 26 Aug 2020 20:42:03 +0000
-Message-ID: <95923.rc477576913@nixpkgs.nixlore.dev>
-In-Reply-To: <95923.rc474905052@nixpkgs.nixlore.dev>
-References: <95923@nixpkgs.nixlore.dev> <95923.rc474905052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tensorflow: update to 2.3.0
+Date: Wed, 26 Aug 2020 21:03:44 +0000
+Message-ID: <95824.rc477587879@nixpkgs.nixlore.dev>
+In-Reply-To: <95824.rc475051963@nixpkgs.nixlore.dev>
+References: <95824@nixpkgs.nixlore.dev> <95824.rc475051963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95923#discussion_r477576913
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95824#discussion_r477587879
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libunibreak/default.nix b/pkgs/development/libraries/libunibreak/default.nix
-> @@ -1,17 +1,21 @@
-> [...]
-> -  src = fetchurl {
-> -    url = "mirror://sourceforge/vimgadgets/libunibreak/${version}/${pname}-${version}.tar.gz";
-> -    sha256 = "02657l426bk5d8h42b9ixxy1clc50mx4bzwg02nkdhs09wqw32wn";
-> +  src = fetchFromGitHub {
-> +    owner = "adah1972";
-> +    repo = pname;
-> +    rev = "libunibreak_4_3";
-> +    sha256 = "19g3ixs1ycisfdnzd8v7j5r49h0x0hshchk9qwlz4i0mjv825plx";
+> diff --git a/pkgs/development/python-modules/tensorflow/2/default.nix b/pkgs/development/python-modules/tensorflow/2/default.nix
+> @@ -272,31 +269,26 @@ let
+>        runHook postConfigure
+>      '';
+>  
+> -    # FIXME: Tensorflow uses dlopen() for CUDA libraries.
+> -    NIX_LDFLAGS = lib.optionalString cudaSupport "-lcudart -lcublas -lcufft -lcurand -lcusolver -lcusparse -lcudnn";
 
-Thanks @gebner!
+yeah
