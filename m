@@ -1,19 +1,22 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "d4g" <d4g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] istioctl: 1.6.7 -> 1.7.0
-Date: Wed, 26 Aug 2020 07:31:04 +0000
-Message-ID: <96334.r475222910@nixpkgs.nixlore.dev>
-In-Reply-To: <96334@nixpkgs.nixlore.dev>
-References: <96334@nixpkgs.nixlore.dev>
+Subject: Re: SideQuest is unfree, not MIT
+Date: Wed, 26 Aug 2020 07:33:40 +0000
+Message-ID: <96107.c680712277@nixpkgs.nixlore.dev>
+In-Reply-To: <96107@nixpkgs.nixlore.dev>
+References: <96107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96334#pullrequestreview-475222910
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96107#issuecomment-680712277
+X-GitHub-Login: d4g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Things have changed:
+New Repo:
+https://github.com/SideQuestVR/SideQuest
 
-LGTM on macOS 10.15.6
+Announcement to OpenSource:
+https://old.reddit.com/r/sidequest/comments/icmxsn/sidequest_update_with_loads_of_new_features_3/
 
-Reviewed-by: veehaitch <veehaitch@users.noreply.github.com>
+License is MIT again. Probably the issue can be closed?
