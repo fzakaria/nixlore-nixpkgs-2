@@ -1,10 +1,12 @@
-From: "PawelLipski" <PawelLipski@users.noreply.github.com>
+From: "Travis CI" <travis@travis-ci.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitAndTools.git-machete: 2.15.3 -> 2.15.4
-Date: Wed, 26 Aug 2020 08:03:54 +0000
-Message-ID: <96345@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitAndTools.git-machete: 2.15.3 -> 2.15.4
+Date: Wed, 26 Aug 2020 08:03:55 +0000
+Message-ID: <96345.patch.b123d2223795@nixpkgs.nixlore.dev>
+In-Reply-To: <96345@nixpkgs.nixlore.dev>
+References: <96345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96345/commits/b123d22237952c83ede1b1d73870d70d45e35550
 X-GitHub-Login: PawelLipski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -29,7 +31,25 @@ Update to latest upstream version
 
 ###### Notify maintainers
 cc @blitz @Ma27 @tfc @worldofpeace
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96345
-base-commit: df2f22daa885f00c8adc7a8c5f09c81a3adc1482
+ .../version-management/git-and-tools/git-machete/default.nix  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/git-machete/default.nix b/pkgs/applications/version-management/git-and-tools/git-machete/default.nix
+index 76c991f2283b..a7d8080708eb 100644
+--- a/pkgs/applications/version-management/git-and-tools/git-machete/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git-machete/default.nix
+@@ -4,11 +4,11 @@
+ 
+ buildPythonApplication rec {
+   pname = "git-machete";
+-  version = "2.15.3";
++  version = "2.15.4";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0kpfi1w1jnn7v7mny71jil3sc9mm08lz47l9v3hzgs5z3ham98jb";
++    sha256 = "0n2lrsjs3flfv7650yfhck1c96wkn41cv49440m7csy5yw16zlim";
+   };
+ 
+   nativeBuildInputs = [ installShellFiles pbr ];
