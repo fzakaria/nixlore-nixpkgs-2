@@ -1,15 +1,15 @@
-From: "GovanifY" <GovanifY@users.noreply.github.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/43] jinja2: fix dependencies
-Date: Wed, 26 Aug 2020 15:42:52 +0000
-Message-ID: <96381.c680960528@nixpkgs.nixlore.dev>
-In-Reply-To: <96381@nixpkgs.nixlore.dev>
-References: <96381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnum4: include fix without fetchurl, update comment
+Date: Wed, 26 Aug 2020 15:45:27 +0000
+Message-ID: <96382.closed.1598456727@nixpkgs.nixlore.dev>
+In-Reply-To: <96382@nixpkgs.nixlore.dev>
+References: <96382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96381#issuecomment-680960528
-X-GitHub-Login: GovanifY
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96382
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh Should I change the branch of the PR?
+Closed without merging.
