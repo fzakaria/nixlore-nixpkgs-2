@@ -1,40 +1,36 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/43] flexibee: 2020.2.1.2 -> 2020.2.3.1
-Date: Wed, 26 Aug 2020 15:05:56 +0000
-Message-ID: <96381.patch.df2317a6e3bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/43] fswebcam: 20140113 -> 20200725
+Date: Wed, 26 Aug 2020 15:05:57 +0000
+Message-ID: <96381.patch.8593feb957b9@nixpkgs.nixlore.dev>
 In-Reply-To: <96381@nixpkgs.nixlore.dev>
 References: <96381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96381/commits/df2317a6e3bc49f8a31d1da5c9694e317820df01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96381/commits/8593feb957b9d53602c505c861bcc6437a8adc1f
 X-GitHub-Login: GovanifY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/flexibee/default.nix | 4 ++--
+ pkgs/os-specific/linux/fswebcam/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/office/flexibee/default.nix b/pkgs/applications/office/flexibee/default.nix
-index 452fc7aecdb6..f33eb98a48b4 100644
---- a/pkgs/applications/office/flexibee/default.nix
-+++ b/pkgs/applications/office/flexibee/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchurl, makeWrapper, jre }:
+diff --git a/pkgs/os-specific/linux/fswebcam/default.nix b/pkgs/os-specific/linux/fswebcam/default.nix
+index 53a1bdbc4c7e..fc1a25633821 100644
+--- a/pkgs/os-specific/linux/fswebcam/default.nix
++++ b/pkgs/os-specific/linux/fswebcam/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, libv4l, gd }:
  
- let
--  version = "2020.2.1.2";
-+  version = "2020.2.3.1";
-   majorVersion = builtins.substring 0 6 version;
- in
- 
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+ stdenv.mkDerivation rec {
+-  name = "fswebcam-20140113";
++  name = "fswebcam-20200725";
  
    src = fetchurl {
-     url = "http://download.flexibee.eu/download/${majorVersion}/${version}/${pname}-${version}.tar.gz";
--    sha256 = "1a382lwyscvl5gdax5vs0shzmbnhjgggrv0hcwid8kf2s98diw5n";
-+    sha256 = "05wzg7f6mzz7r6azzb8k2g5fakkqh6762y4q9qkmrzbixvxh4lz9";
+     url = "https://www.sanslogic.co.uk/fswebcam/files/${name}.tar.gz";
+-    sha256 = "3ee389f72a7737700d22e0c954720b1e3bbadc8a0daad6426c25489ba9dc3199";
++    sha256 = "1dazsrcaw9s30zz3jpxamk9lkff5dkmflp1s0jjjvdbwa0k6k6ii";
    };
  
-   nativeBuildInputs = [ makeWrapper ];
+   buildInputs =
