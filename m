@@ -1,27 +1,31 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hivelytracker: init at unstable-2020-02-10
-Date: Wed, 26 Aug 2020 11:55:28 +0000
-Message-ID: <95797.rc477242789@nixpkgs.nixlore.dev>
-In-Reply-To: <95797.rc476510655@nixpkgs.nixlore.dev>
-References: <95797@nixpkgs.nixlore.dev> <95797.rc476510655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coolreader: init at 3.2.45
+Date: Wed, 26 Aug 2020 14:53:48 +0000
+Message-ID: <95923.rc477364678@nixpkgs.nixlore.dev>
+In-Reply-To: <95923.rc474905052@nixpkgs.nixlore.dev>
+References: <95923@nixpkgs.nixlore.dev> <95923.rc474905052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95797#discussion_r477242789
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95923#discussion_r477364678
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/hivelytracker/default.nix b/pkgs/applications/audio/hivelytracker/default.nix
-> @@ -0,0 +1,76 @@
+> diff --git a/pkgs/development/libraries/libunibreak/default.nix b/pkgs/development/libraries/libunibreak/default.nix
+> @@ -1,17 +1,21 @@
 > [...]
-> +  makeFlags = [ "-f Makefile.linux" "PREFIX=$(out)" ];
-> +
-> +  NIX_CFLAGS_COMPILE =
-> +    "-I${SDL}/include/SDL \
-> +     -I${SDL_image}/include/SDL \
-> +     -I${SDL_ttf}/include/SDL \
-> +     -I${gtk2.dev}/include/gtk-2.0 \
-> +     -I${glib.dev}/include/glib-2.0";
+> -  src = fetchurl {
+> -    url = "mirror://sourceforge/vimgadgets/libunibreak/${version}/${pname}-${version}.tar.gz";
+> -    sha256 = "02657l426bk5d8h42b9ixxy1clc50mx4bzwg02nkdhs09wqw32wn";
+> +  src = fetchFromGitHub {
+> +    owner = "adah1972";
+> +    repo = pname;
+> +    rev = "libunibreak_4_3";
+> +    sha256 = "19g3ixs1ycisfdnzd8v7j5r49h0x0hshchk9qwlz4i0mjv825plx";
 
-We can try when the darwin builder comes back up
+needs to be
+```nix
+stdenv.lib.replaceStrings ["."] ["_"] 
+```
+not `-`. Getting 404 from at the moment github...
