@@ -1,17 +1,36 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: test systemd-networkd-ipv6-prefix-delegation broken
-Date: Wed, 26 Aug 2020 21:06:42 +0000
-Message-ID: <96188.c681124147@nixpkgs.nixlore.dev>
-In-Reply-To: <96188@nixpkgs.nixlore.dev>
-References: <96188@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcc: fix building darwin->linux cross compiler
+Date: Wed, 26 Aug 2020 21:07:15 +0000
+Message-ID: <96403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96188#issuecomment-681124147
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96403
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We've already merged #96250 and the test passes now \o/ ;) But thanks for your update and offer to help :)
+This reverts d9feea5 with some slight modifications to work with
+other changes since then.
 
-I hope you get well soon :sunflower: and wish you the best of luck :four_leaf_clover:. And thanks a lot for all of your awesome work :heart:.
+Fixes #88213.
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96403
+base-commit: deced30f9a8fbf9b39f593209236e7851bed2339
