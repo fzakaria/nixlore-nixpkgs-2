@@ -1,38 +1,39 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/43] chromiumDev: Drop the optional VA-API patches
-Date: Wed, 26 Aug 2020 15:06:14 +0000
-Message-ID: <96381.patch.bf0e13a322bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/43] chromiumDev: Fix "patchShebangs ."
+Date: Wed, 26 Aug 2020 15:06:15 +0000
+Message-ID: <96381.patch.8815c9e1866d@nixpkgs.nixlore.dev>
 In-Reply-To: <96381@nixpkgs.nixlore.dev>
 References: <96381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96381/commits/bf0e13a322bbbd7f920d34f36974ab747d81ab89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96381/commits/8815c9e1866d656594bd2576c59d7a83183fbd4b
 X-GitHub-Login: GovanifY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't look into this yet but IIRC M86 will finally have a flag for
-Linux to enable VA-API. So we shouldn't need
-enable-video-acceleration-on-linux.patch anymore.
-
-But we likely need to update enable-vdpau-support-for-nvidia.patch
-when/before M86 hits the stable channel if we want to keep VDPAU
-support.
+Note: The following might also need to be updated:
+substituteStream(): WARNING: pattern '/usr/share/xcb' doesn't match anything in file 'ui/gfx/x/BUILD.gn'
 ---
- pkgs/applications/networking/browsers/chromium/common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/networking/browsers/chromium/common.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index 45d5fc9e3f27..fc243f8b0416 100644
+index fc243f8b0416..7016887e99d4 100644
 --- a/pkgs/applications/networking/browsers/chromium/common.nix
 +++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -160,7 +160,7 @@ let
-       #
-       # ++ optionals (channel == "dev") [ ( githubPatch "<patch>" "0000000000000000000000000000000000000000000000000000000000000000" ) ]
-       # ++ optional (versionRange "68" "72") ( githubPatch "<patch>" "0000000000000000000000000000000000000000000000000000000000000000" )
--    ] ++ optionals (useVaapi) [ # Improvements for the VA-API build:
-+    ] ++ optionals (useVaapi && versionRange "68" "86") [ # Improvements for the VA-API build:
-       ./patches/enable-vdpau-support-for-nvidia.patch # https://aur.archlinux.org/cgit/aur.git/tree/vdpau-support.patch?h=chromium-vaapi
+@@ -165,7 +165,13 @@ let
        ./patches/enable-video-acceleration-on-linux.patch # Can be controlled at runtime (i.e. without rebuilding Chromium)
      ];
+ 
+-    postPatch = ''
++    postPatch = optionalString (!versionRange "0" "86") ''
++      # Required for patchShebangs (unsupported interpreter directive, basename: invalid option -- '*', etc.):
++      substituteInPlace native_client/SConstruct \
++        --replace "#! -*- python -*-" ""
++      substituteInPlace third_party/harfbuzz-ng/src/src/update-unicode-tables.make \
++        --replace "/usr/bin/env -S make -f" "/usr/bin/make -f"
++    '' + ''
+       # We want to be able to specify where the sandbox is via CHROME_DEVEL_SANDBOX
+       substituteInPlace sandbox/linux/suid/client/setuid_sandbox_host.cc \
+         --replace \
