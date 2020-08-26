@@ -1,15 +1,37 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/95] Merge pull request #95847 from WilliButz/update/confluence-7.7.2
-Date: Wed, 26 Aug 2020 21:17:19 +0000
-Message-ID: <96404.patch.13209156c191@nixpkgs.nixlore.dev>
-In-Reply-To: <96404@nixpkgs.nixlore.dev>
-References: <96404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ncgopher: Init at 0.1.5
+Date: Wed, 26 Aug 2020 21:17:20 +0000
+Message-ID: <96372.rc477594744@nixpkgs.nixlore.dev>
+In-Reply-To: <96372.patch.df3ddeee40d5@nixpkgs.nixlore.dev>
+References: <96372@nixpkgs.nixlore.dev> <96372.patch.df3ddeee40d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96404/commits/13209156c191524437d5556bd8b24a132c4a899a
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96372#discussion_r477594744
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 13209156c191524437d5556bd8b24a132c4a899a is a merge and has no patch of its own.]
+> diff --git a/pkgs/applications/networking/ncgopher/default.nix b/pkgs/applications/networking/ncgopher/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  verifyCargoDeps = true;
+> +  
+> +  nativeBuildInputs = [ pkg-config ];
+> +  buildInputs = [
+> +    (lib.getDev ncurses6)
+> +    openssl
+> +    sqlite
+> +  ];
+
+unneeded, there's also some extraneous whitespace
+```suggestion
+  cargoSha256 = "12r4vgrg2bkr3p61yxcsg02kppg84vn956l0v1vb08i94rxzc8zk";
+
+  nativeBuildInputs = [ pkg-config ];
+  buildInputs = [
+    ncurses6
+    openssl
+    sqlite
+  ];
+```
