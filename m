@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "GovanifY" <GovanifY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poetry2nix: 1.11.0 -> 1.12.0
-Date: Wed, 26 Aug 2020 15:39:03 +0000
-Message-ID: <96373.merged.1598456343@nixpkgs.nixlore.dev>
-In-Reply-To: <96373@nixpkgs.nixlore.dev>
-References: <96373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/43] jinja2: fix dependencies
+Date: Wed, 26 Aug 2020 15:42:52 +0000
+Message-ID: <96381.c680960528@nixpkgs.nixlore.dev>
+In-Reply-To: <96381@nixpkgs.nixlore.dev>
+References: <96381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96373
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96381#issuecomment-680960528
+X-GitHub-Login: GovanifY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 386a4edc86d4aa273de5e3e0f95a551f949f5775.
+@FRidh Should I change the branch of the PR?
