@@ -1,41 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/95] istioctl: 1.6.7 -> 1.7.0
-Date: Wed, 26 Aug 2020 21:17:06 +0000
-Message-ID: <96404.patch.a45fa65ff36f@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/95] intel-gmmlib: 20.2.3 -> 20.2.5
+Date: Wed, 26 Aug 2020 21:17:07 +0000
+Message-ID: <96404.patch.25d7d4752f76@nixpkgs.nixlore.dev>
 In-Reply-To: <96404@nixpkgs.nixlore.dev>
 References: <96404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96404/commits/a45fa65ff36f9cb360cc33fc7a208933aec552eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96404/commits/25d7d4752f76b07dbdb14cd6c3e1a11decd1be11
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/istioctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/intel-gmmlib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/istioctl/default.nix b/pkgs/applications/networking/cluster/istioctl/default.nix
-index 59dd92a4d22a..59be45bb5368 100644
---- a/pkgs/applications/networking/cluster/istioctl/default.nix
-+++ b/pkgs/applications/networking/cluster/istioctl/default.nix
-@@ -2,15 +2,15 @@
+diff --git a/pkgs/development/libraries/intel-gmmlib/default.nix b/pkgs/development/libraries/intel-gmmlib/default.nix
+index c1e2fa5a6f63..ac378a8e6468 100644
+--- a/pkgs/development/libraries/intel-gmmlib/default.nix
++++ b/pkgs/development/libraries/intel-gmmlib/default.nix
+@@ -4,13 +4,13 @@
  
- buildGoModule rec {
-   pname = "istioctl";
--  version = "1.6.7";
-+  version = "1.7.0";
+ stdenv.mkDerivation rec {
+   pname = "intel-gmmlib";
+-  version = "20.2.3";
++  version = "20.2.5";
  
    src = fetchFromGitHub {
-     owner = "istio";
-     repo = "istio";
-     rev = version;
--    sha256 = "0zqp78ilr39j4pyqyk8a0rc0dlmkgzdd2ksfjd7vyjns5mrrjfj7";
-+    sha256 = "0541j1wdhlbm2spl1w3m0hig7lqn05xk1xws8748wfzbr8wkir31";
+     owner  = "intel";
+     repo   = "gmmlib";
+     rev    = "${pname}-${version}";
+-    sha256 = "1gsjcsad70pxafhw0jhxdrnfqwv8ffp5sawbgylvc009jlzxh5l8";
++    sha256 = "0jg3kc74iqmbclx77a6dp4h85va8wi210x4zf5jypiq35c57r8hh";
    };
--  vendorSha256 = "0cc0lmjsxrn3f78k95wklf3yn5k7h8slwnwmssy1i1h0bkcg1bai";
-+  vendorSha256 = "0sz92nspfclqxnx0mf80jxqqwxanqsx9nl9hg7f9izks7jw544vx";
  
-   doCheck = false;
- 
+   nativeBuildInputs = [ cmake ];
