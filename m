@@ -1,40 +1,31 @@
-From: =?utf-8?q?Samuel_Gr=C3=A4fenstein?= <git@samuelgrf.com>
+From: "Olli Helenius" <liff@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/43] firefox-bin: ffmpeg_3 -> ffmpeg
-Date: Wed, 26 Aug 2020 15:05:42 +0000
-Message-ID: <96381.patch.8bf91014a717@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/43] nixosTests.virtualbox: Disable predictable interface names in guest
+Date: Wed, 26 Aug 2020 15:05:43 +0000
+Message-ID: <96381.patch.e64e92fd084c@nixpkgs.nixlore.dev>
 In-Reply-To: <96381@nixpkgs.nixlore.dev>
 References: <96381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96381/commits/8bf91014a7170efd512fd73759333a41b25587a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96381/commits/e64e92fd084c40f5a7a61081cbd39eb6bc8e2796
 X-GitHub-Login: GovanifY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/browsers/firefox-bin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/virtualbox.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/networking/browsers/firefox-bin/default.nix b/pkgs/applications/networking/browsers/firefox-bin/default.nix
-index 6f5b18bd56cb..d86b9d6f9870 100644
---- a/pkgs/applications/networking/browsers/firefox-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/firefox-bin/default.nix
-@@ -45,7 +45,7 @@
- , gnused
- , gnugrep
- , gnupg
--, ffmpeg_3
-+, ffmpeg
- , runtimeShell
- , mesa # firefox wants gbm for drm+dmabuf
- , systemLocale ? config.i18n.defaultLocale or "en-US"
-@@ -130,7 +130,7 @@ stdenv.mkDerivation {
-       libpulseaudio
-       (lib.getDev libpulseaudio)
-       systemd
--      ffmpeg_3
-+      ffmpeg
-     ] + ":" + stdenv.lib.makeSearchPathOutput "lib" "lib64" [
-       stdenv.cc.cc
+diff --git a/nixos/tests/virtualbox.nix b/nixos/tests/virtualbox.nix
+index aec8da6a2af3..d07272360dde 100644
+--- a/nixos/tests/virtualbox.nix
++++ b/nixos/tests/virtualbox.nix
+@@ -91,6 +91,8 @@ let
+       (isYes "SERIAL_8250_CONSOLE")
+       (isYes "SERIAL_8250")
      ];
++
++    networking.usePredictableInterfaceNames = false;
+   };
+ 
+   mkLog = logfile: tag: let
