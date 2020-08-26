@@ -1,15 +1,15 @@
 From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnum4: include fix without fetchurl, update comment
-Date: Wed, 26 Aug 2020 15:45:27 +0000
-Message-ID: <96382.closed.1598456727@nixpkgs.nixlore.dev>
-In-Reply-To: <96382@nixpkgs.nixlore.dev>
-References: <96382@nixpkgs.nixlore.dev>
+Subject: Re: nixos installer tests fail
+Date: Wed, 26 Aug 2020 15:46:33 +0000
+Message-ID: <96361.c680962752@nixpkgs.nixlore.dev>
+In-Reply-To: <96361@nixpkgs.nixlore.dev>
+References: <96361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96361#issuecomment-680962752
 X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Yes, looking at the discussion in https://github.com/NixOS/nixpkgs/commit/43e30b1eadac5f86fe6f91b13ebcace88bf8a597, we'll need to find the necessary `extraDepenencies` for the installer VM.
