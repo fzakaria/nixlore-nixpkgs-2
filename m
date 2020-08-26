@@ -1,17 +1,15 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k9s: 0.21.2 -> 0.21.7
-Date: Wed, 26 Aug 2020 16:29:44 +0000
-Message-ID: <96333.r475659958@nixpkgs.nixlore.dev>
-In-Reply-To: <96333@nixpkgs.nixlore.dev>
-References: <96333@nixpkgs.nixlore.dev>
+Subject: Re: nixos installer tests fail
+Date: Wed, 26 Aug 2020 16:36:16 +0000
+Message-ID: <96361.c680991399@nixpkgs.nixlore.dev>
+In-Reply-To: <96361@nixpkgs.nixlore.dev>
+References: <96361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96333#pullrequestreview-475659958
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96361#issuecomment-680991399
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: markus1189 <markus1189@users.noreply.github.com>
+Thanks.  I now also tried the other two failed `unstable-small` tests, successfully.
