@@ -1,38 +1,52 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/95] radare2-cutter: 1.11.0 -> 1.11.1
-Date: Wed, 26 Aug 2020 21:16:51 +0000
-Message-ID: <96404.patch.3a36eb3ff7d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/95] nixos/test-driver: introduce main method
+Date: Wed, 26 Aug 2020 21:16:52 +0000
+Message-ID: <96404.patch.c1667f85bb9a@nixpkgs.nixlore.dev>
 In-Reply-To: <96404@nixpkgs.nixlore.dev>
 References: <96404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96404/commits/3a36eb3ff7d4a0245f55f1695761729982f341ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96404/commits/c1667f85bb9ab44870d159e779bfb0a139f6f537
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This way we not accidentally use introduce/use global variables.
+Also it explictly mark the code for the mypy type checker.
 ---
- pkgs/development/tools/analysis/radare2/cutter.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/lib/test-driver/test-driver.py | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/analysis/radare2/cutter.nix b/pkgs/development/tools/analysis/radare2/cutter.nix
-index ff6d7765ead0..5fde4e1f4336 100644
---- a/pkgs/development/tools/analysis/radare2/cutter.nix
-+++ b/pkgs/development/tools/analysis/radare2/cutter.nix
-@@ -10,13 +10,13 @@
+diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
+index f4e2bb6100f9..b5e8b398d0b4 100644
+--- a/nixos/lib/test-driver/test-driver.py
++++ b/nixos/lib/test-driver/test-driver.py
+@@ -922,7 +922,8 @@ def subtest(name: str) -> Iterator[None]:
+     return False
  
- stdenv.mkDerivation rec {
-   pname = "radare2-cutter";
--  version = "1.11.0";
-+  version = "1.11.1";
  
-   src = fetchFromGitHub {
-     owner = "radareorg";
-     repo = "cutter";
-     rev = "v${version}";
--    sha256 = "1xvdap7hpkjz6rg0ngnql1p18p93b8w9gv130g818nwcjsh9i2y5";
-+    sha256 = "0kscl0yf5qxacqnz3pp47r94yiwnc4rwirnr2x580z10fwhsivki";
-   };
+-if __name__ == "__main__":
++def main() -> None:
++    global machines
+     arg_parser = argparse.ArgumentParser()
+     arg_parser.add_argument(
+         "-K",
+@@ -944,7 +945,8 @@ if __name__ == "__main__":
+         if not cli_args.keep_vm_state:
+             machine.cleanup_statedir()
+     machine_eval = [
+-        "{0} = machines[{1}]".format(m.name, idx) for idx, m in enumerate(machines)
++        "global {0}; {0} = machines[{1}]".format(m.name, idx)
++        for idx, m in enumerate(machines)
+     ]
+     exec("\n".join(machine_eval))
  
-   postUnpack = "export sourceRoot=$sourceRoot/src";
+@@ -964,3 +966,7 @@ if __name__ == "__main__":
+     run_tests()
+     toc = time.time()
+     print("test script finished in {:.2f}s".format(toc - tic))
++
++
++if __name__ == "__main__":
++    main()
