@@ -1,10 +1,12 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-build-uncached: remove the nix wrap
-Date: Wed, 26 Aug 2020 10:18:50 +0000
-Message-ID: <96357@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-build-uncached: remove the nix wrap
+Date: Wed, 26 Aug 2020 10:18:51 +0000
+Message-ID: <96357.patch.0d83240409d6@nixpkgs.nixlore.dev>
+In-Reply-To: <96357@nixpkgs.nixlore.dev>
+References: <96357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96357/commits/0d83240409d66d280f86dc52a2e3a8dfeb7d6d7b
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,23 +16,29 @@ Nix is one of those few things where it's actually better to use the
 version that is on the host. This avoids having to deal with Nix
 compatibility issues, and download a second version of Nix on hosts like
 GitHub Actions.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96357
-base-commit: bd37bc58f91d9e22d4fdc183d7342607b7b75610
+ pkgs/development/tools/misc/nix-build-uncached/default.nix | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/nix-build-uncached/default.nix b/pkgs/development/tools/misc/nix-build-uncached/default.nix
+index 9bff7acc81d2..eca2dc966624 100644
+--- a/pkgs/development/tools/misc/nix-build-uncached/default.nix
++++ b/pkgs/development/tools/misc/nix-build-uncached/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildGoModule, fetchFromGitHub, nix, makeWrapper }:
++{ lib, buildGoModule, fetchFromGitHub, makeWrapper }:
+ 
+ buildGoModule rec {
+   pname = "nix-build-uncached";
+@@ -17,11 +17,6 @@ buildGoModule rec {
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
+-  postInstall = ''
+-    wrapProgram $out/bin/nix-build-uncached \
+-      --prefix PATH ":" ${lib.makeBinPath [ nix ]}
+-  '';
+-
+   meta = with lib; {
+     description = "A CI friendly wrapper around nix-build";
+     license = licenses.mit;
