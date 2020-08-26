@@ -1,26 +1,27 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Electron player: init at 2.0.8
-Date: Wed, 26 Aug 2020 09:12:20 +0000
-Message-ID: <96253.rc477153553@nixpkgs.nixlore.dev>
-In-Reply-To: <96253.rc477061377@nixpkgs.nixlore.dev>
-References: <96253@nixpkgs.nixlore.dev> <96253.rc477061377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.merlin: 3.3.6 -> 3.3.8
+Date: Wed, 26 Aug 2020 09:12:29 +0000
+Message-ID: <96328.rc477153630@nixpkgs.nixlore.dev>
+In-Reply-To: <96328.patch.902fc27148a2@nixpkgs.nixlore.dev>
+References: <96328@nixpkgs.nixlore.dev> <96328.patch.902fc27148a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96253#discussion_r477153553
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96328#discussion_r477153630
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/electronplayer/electronplayer.nix b/pkgs/applications/video/electronplayer/electronplayer.nix
-> @@ -0,0 +1,32 @@
-> +{ appimageTools, stdenv, fetchurl }:
-> +let
-> +  pname = "electronplayer";
-> +  version = "2.0.8";
-> +  name = "${pname}-${version}";
-> +
-> +  src = fetchurl {
-> +    url = "https://github.com/oscartbeaumont/ElectronPlayer/releases/download/v${version}-rc4/${name}.AppImage";
+> diff --git a/pkgs/development/tools/ocaml/merlin/default.nix b/pkgs/development/tools/ocaml/merlin/default.nix
+> @@ -2,13 +2,15 @@
+> [...]
+>  buildDunePackage rec {
+>    pname = "merlin";
+> -  version = "3.3.6";
+> +  version = "3.3.7";
+>  
+>    minimumOCamlVersion = "4.02.1";
+>  
+> +  useDune2 = true;
 
-yes, just a reminder to remove the -rc4 if someone just bumps the version should be fine. since 2.0.8 seems to be proper release there is no need to downgrade to 2.0.7
+This change is not expected, is it? It might be worth reporting the issue upstream…
