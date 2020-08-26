@@ -1,15 +1,15 @@
-From: "jpgu-epam" <jpgu-epam@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fixing/adding python27 derivations
-Date: Tue, 25 Aug 2020 10:35:36 +0000
-Message-ID: <93978.closed.1598351736@nixpkgs.nixlore.dev>
-In-Reply-To: <93978@nixpkgs.nixlore.dev>
-References: <93978@nixpkgs.nixlore.dev>
+Subject: Re: Bazel is currently broken on Darwin
+Date: Wed, 26 Aug 2020 20:53:57 +0000
+Message-ID: <93787.c681118206@nixpkgs.nixlore.dev>
+In-Reply-To: <93787@nixpkgs.nixlore.dev>
+References: <93787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93978
-X-GitHub-Login: jpgu-epam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93787#issuecomment-681118206
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This should be fixed in https://github.com/NixOS/nixpkgs/pull/96402
