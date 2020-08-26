@@ -1,76 +1,40 @@
-From: "Richard Marko" <srk@48.io>
+From: =?utf-8?q?Samuel_Gr=C3=A4fenstein?= <git@samuelgrf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/95] dt-schema: init at 2020.6
-Date: Wed, 26 Aug 2020 21:16:42 +0000
-Message-ID: <96404.patch.b2118ef5bb51@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/95] firefox-bin: ffmpeg_3 -> ffmpeg
+Date: Wed, 26 Aug 2020 21:16:43 +0000
+Message-ID: <96404.patch.8bf91014a717@nixpkgs.nixlore.dev>
 In-Reply-To: <96404@nixpkgs.nixlore.dev>
 References: <96404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96404/commits/b2118ef5bb514bb4335de592a99ad2d91c8f7a90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96404/commits/8bf91014a7170efd512fd73759333a41b25587a4
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/dt-schema/default.nix | 37 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/tools/dt-schema/default.nix
+ pkgs/applications/networking/browsers/firefox-bin/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/dt-schema/default.nix b/pkgs/development/tools/dt-schema/default.nix
-new file mode 100644
-index 000000000000..5cba13b66892
---- /dev/null
-+++ b/pkgs/development/tools/dt-schema/default.nix
-@@ -0,0 +1,37 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, git
-+, ruamel_yaml
-+, jsonschema
-+, rfc3987
-+, setuptools
-+, setuptools_scm
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "dtschema";
-+  version = "2020.6";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1zdm0zbn1dfk02yqghfvd0nb26hmzivb6mln6bvxjfdcv6n7pdqf";
-+  };
-+
-+  nativeBuildInputs = [ setuptools_scm git ];
-+  propagatedBuildInputs = [
-+    setuptools
-+    ruamel_yaml
-+    jsonschema
-+    rfc3987
-+  ];
-+
-+  meta = with lib; {
-+    description = "Tooling for devicetree validation using YAML and jsonschema";
-+    homepage = "https://github.com/devicetree-org/dt-schema/";
-+    # all files have SPDX tags
-+    license = with licenses; [ bsd2 gpl2 ];
-+    maintainers = with maintainers; [ sorki ];
-+  };
-+}
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8587ee041891..4a209b048f6f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3080,6 +3080,8 @@ in
- 
-   dtc = callPackage ../development/compilers/dtc { };
- 
-+  dt-schema = python3Packages.callPackage ../development/tools/dt-schema { };
-+
-   dub = callPackage ../development/tools/build-managers/dub { };
- 
-   duc = callPackage ../tools/misc/duc { };
+diff --git a/pkgs/applications/networking/browsers/firefox-bin/default.nix b/pkgs/applications/networking/browsers/firefox-bin/default.nix
+index 6f5b18bd56cb..d86b9d6f9870 100644
+--- a/pkgs/applications/networking/browsers/firefox-bin/default.nix
++++ b/pkgs/applications/networking/browsers/firefox-bin/default.nix
+@@ -45,7 +45,7 @@
+ , gnused
+ , gnugrep
+ , gnupg
+-, ffmpeg_3
++, ffmpeg
+ , runtimeShell
+ , mesa # firefox wants gbm for drm+dmabuf
+ , systemLocale ? config.i18n.defaultLocale or "en-US"
+@@ -130,7 +130,7 @@ stdenv.mkDerivation {
+       libpulseaudio
+       (lib.getDev libpulseaudio)
+       systemd
+-      ffmpeg_3
++      ffmpeg
+     ] + ":" + stdenv.lib.makeSearchPathOutput "lib" "lib64" [
+       stdenv.cc.cc
+     ];
