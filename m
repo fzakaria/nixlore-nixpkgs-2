@@ -1,17 +1,19 @@
-From: "endocrimes" <endocrimes@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nomad: 0.12.2 -> 0.12.3
-Date: Wed, 26 Aug 2020 22:44:43 +0000
-Message-ID: <96414.c681161455@nixpkgs.nixlore.dev>
+Date: Wed, 26 Aug 2020 23:02:38 +0000
+Message-ID: <96414.c681167252@nixpkgs.nixlore.dev>
 In-Reply-To: <96414@nixpkgs.nixlore.dev>
 References: <96414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96414#issuecomment-681161455
-X-GitHub-Login: endocrimes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96414#issuecomment-681167252
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zowoq (For reference, I'm the maintainer of this package and a former member of the Nomad Core Team). Nomad is critical infrastructure software with a lot of security sensitive aspects, building it against an _untested_ and _unsupported_ go version can cause a lot of subtle issues that aren't going to be covered by any testing we can do in NixOS, and can make it significantly harder for the upstream to reproduce when they occur on a different go version to what they are currently shipping with. This has happened in the past, and I have (personally) lost days of my life to tracking those issues down. 
+Hi, pinning packages to a specific version for like a compiler is something that is done soo very commonly in nixpkgs that I don't ever think about it. Plus, there is no downside to this for a leaf package that I can think of. As long as it's documented why in the expression so people know *why* in the future go crazy. 
 
-Even ignoring the issues related to making upstream maintainers lives more difficult, go1.15 includes a lot of changes that could potentially cause issues with Nomad as I previously stated. Publishing untested software combinations to our users is actively pretty dangerous for these categories of applications.
+> I understand that usually I'd be able to just specify buildGoPackage = buildGo114Package, but because it was requested the individual versions are implemented as files, I'm not entirely sure how to achieve that - any help would be appreciated.
+
+I'm not sure I understand this. do u mean u want 0.12 and 0.11 to both do that but in one place? Because that would be to just change `buildGoPackage` to `buildGo114Package` in the generic expression.
