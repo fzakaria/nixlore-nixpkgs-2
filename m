@@ -1,27 +1,15 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "danielfullmer" <danielfullmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Unbreak haskellPackages.dhall-nix
-Date: Wed, 26 Aug 2020 00:12:44 +0000
-Message-ID: <96093.rc476900997@nixpkgs.nixlore.dev>
-In-Reply-To: <96093.rc476108369@nixpkgs.nixlore.dev>
-References: <96093@nixpkgs.nixlore.dev> <96093.rc476108369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chromium: 84.0.4147.135 -> 85.0.4183.83
+Date: Wed, 26 Aug 2020 00:14:05 +0000
+Message-ID: <96308.c680337583@nixpkgs.nixlore.dev>
+In-Reply-To: <96308@nixpkgs.nixlore.dev>
+References: <96308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96093#discussion_r476900997
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96308#issuecomment-680337583
+X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -920,7 +920,14 @@ self: super: {
-> [...]
-> -  dhall-nix = generateOptparseApplicativeCompletion "dhall-to-nix" (super.dhall-nix);
-> +  dhall-nix = generateOptparseApplicativeCompletion "dhall-to-nix" (
-> +    super.dhall-nix.override {
-> +      dhall = super.dhall_1_34_0.override {
-> +        repline = self.repline_0_4_0_0.override {
-> +          haskeline = self.haskeline_0_8_0_0;
-> +        };
-> +      };
-
-Ok, done.
+`chromium` builds and tests fine on `x86_64-linux`. However, `nixosTests.chromium` doesn't build at this commit. It looks to be an unrelated problem with `extra-utils` in `stage-1.nix`
