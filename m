@@ -1,39 +1,36 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 51/95] chromiumDev: Fix "patchShebangs ."
-Date: Wed, 26 Aug 2020 21:17:30 +0000
-Message-ID: <96404.patch.8815c9e1866d@nixpkgs.nixlore.dev>
+Subject: [PATCH 52/95] mediainfo-gui: 20.03 -> 20.08
+Date: Wed, 26 Aug 2020 21:17:31 +0000
+Message-ID: <96404.patch.db1afe3c375d@nixpkgs.nixlore.dev>
 In-Reply-To: <96404@nixpkgs.nixlore.dev>
 References: <96404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96404/commits/8815c9e1866d656594bd2576c59d7a83183fbd4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96404/commits/db1afe3c375d8257c3c1001f377d08f31cc904fa
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: The following might also need to be updated:
-substituteStream(): WARNING: pattern '/usr/share/xcb' doesn't match anything in file 'ui/gfx/x/BUILD.gn'
 ---
- pkgs/applications/networking/browsers/chromium/common.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/applications/misc/mediainfo-gui/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index fc243f8b0416..7016887e99d4 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -165,7 +165,13 @@ let
-       ./patches/enable-video-acceleration-on-linux.patch # Can be controlled at runtime (i.e. without rebuilding Chromium)
-     ];
+diff --git a/pkgs/applications/misc/mediainfo-gui/default.nix b/pkgs/applications/misc/mediainfo-gui/default.nix
+index d38113981aac..96833bb25d35 100644
+--- a/pkgs/applications/misc/mediainfo-gui/default.nix
++++ b/pkgs/applications/misc/mediainfo-gui/default.nix
+@@ -2,11 +2,11 @@
+ , desktop-file-utils, libSM, imagemagick }:
  
--    postPatch = ''
-+    postPatch = optionalString (!versionRange "0" "86") ''
-+      # Required for patchShebangs (unsupported interpreter directive, basename: invalid option -- '*', etc.):
-+      substituteInPlace native_client/SConstruct \
-+        --replace "#! -*- python -*-" ""
-+      substituteInPlace third_party/harfbuzz-ng/src/src/update-unicode-tables.make \
-+        --replace "/usr/bin/env -S make -f" "/usr/bin/make -f"
-+    '' + ''
-       # We want to be able to specify where the sandbox is via CHROME_DEVEL_SANDBOX
-       substituteInPlace sandbox/linux/suid/client/setuid_sandbox_host.cc \
-         --replace \
+ stdenv.mkDerivation rec {
+-  version = "20.03";
++  version = "20.08";
+   pname = "mediainfo-gui";
+   src = fetchurl {
+     url = "https://mediaarea.net/download/source/mediainfo/${version}/mediainfo_${version}.tar.xz";
+-    sha256 = "1f1shnycf0f1fwka9k9s250l228xjkg0k4k73h8bpld8msighgnw";
++    sha256 = "1baf2dj5s3g1x4ssqli1b2r1203syk42m09zhp36qcinmfixv11l";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
