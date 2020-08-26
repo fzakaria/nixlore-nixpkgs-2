@@ -1,25 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Request to add ocaml-print-intf
-Date: Wed, 26 Aug 2020 13:38:52 +0000
-Message-ID: <96376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klavaro: 3.10 -> 3.11
+Date: Wed, 26 Aug 2020 13:40:17 +0000
+Message-ID: <96338.merged.1598449217@nixpkgs.nixlore.dev>
+In-Reply-To: <96338@nixpkgs.nixlore.dev>
+References: <96338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96376
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96338
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-Pretty prints a compiled OCaml interface file into the corresponding human-readable OCaml signature.
-
-**Metadata**
-
-* homepage URL: https://github.com/avsm/ocaml-print-intf
-* source URL: https://github.com/avsm/ocaml-print-intf
-* license: ISC
-* platforms: unix
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/96376
+Merged into staging as f6884981bc336a1c03c0c9e7f7a78690a45c14d9.
