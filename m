@@ -1,34 +1,39 @@
-From: "IslandUsurper" <IslandUsurper@users.noreply.github.com>
+From: "Lyle Mantooth" <lyle.mantooth@primasupply.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lbry: init at 0.48.2
-Date: Wed, 26 Aug 2020 12:48:12 +0000
-Message-ID: <96368@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add islandusurper
+Date: Wed, 26 Aug 2020 12:48:13 +0000
+Message-ID: <96368.patch.189e9f18ce12@nixpkgs.nixlore.dev>
+In-Reply-To: <96368@nixpkgs.nixlore.dev>
+References: <96368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96368/commits/189e9f18ce12c0f6dd20e7e9675f63e9714fbe5c
 X-GitHub-Login: IslandUsurper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would have preferred to make it from source, but couldn't get it to work. So this is derived from the `.deb`.
-
-###### Motivation for this change
-Add application to watch videos hosted on LBRY. I used this app before I switched to NixOS, so I'm motivated to keep maintaining it, as new versions come out fairly regularly.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96368
-base-commit: 170065c92d927b6c829d8aac5553c6e909c61cce
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 9bcb1c54957f..06b3854e05de 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3733,6 +3733,16 @@
+       fingerprint = "1412 816B A9FA F62F D051 1975 D3E1 B013 B463 1293";
+     }];
+   };
++  islandusurper = {
++    email = "ashagua@gmail.com";
++    name = "Lyle Mantooth";
++    github = "IslandUsurper";
++    githubId = 17701;
++    keys = [{
++      longkeyid = "rsa3072/0x6DB52EAE123A5789";
++      fingerprint = "CA84 771F 492B C486 E07D  255C 6DB5 2EAE 123A 5789";
++    }];
++  };
+   ivan = {
+     email = "ivan@ludios.org";
+     github = "ivan";
