@@ -1,33 +1,19 @@
-From: "Johannes Arnold" <johannes.arnold@stud.uni-hannover.de>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: add j0hax
-Date: Wed, 26 Aug 2020 19:28:18 +0000
-Message-ID: <96397.patch.2b4d824eda6a@nixpkgs.nixlore.dev>
-In-Reply-To: <96397@nixpkgs.nixlore.dev>
-References: <96397@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [20.03] Add cuda 11
+Date: Wed, 26 Aug 2020 19:30:02 +0000
+Message-ID: <96398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96397/commits/2b4d824eda6acb0795c21f7a7b7d3ee64ee0f6ef
-X-GitHub-Login: j0hax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96398
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+This includes part of https://github.com/NixOS/nixpkgs/pull/95727 for 20.03. Leaving out the nccl update because that would drop support for cuda 9. So this just adds the base cudatoolkit11 library.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 2507b7f20baf..77072d4c4557 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -9490,4 +9490,10 @@
-       fingerprint = "F1C5 760E 45B9 9A44 72E9  6BFB D65C 9AFB 4C22 4DA3";
-     }];
-   };
-+  j0hax = {
-+      name = "Johannes Arnold";
-+      email = "johannes.arnold@stud.uni-hannover.de";
-+      github = "j0hax";
-+      githubId = 3802620;
-+    };
- }
+/cc @bhipple
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96398
+base-commit: feff2fa6659799fe7439038b3eba453d62a16e69
