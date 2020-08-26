@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multimc: remove unneeded flag
-Date: Wed, 26 Aug 2020 13:20:26 +0000
-Message-ID: <96192.c680875030@nixpkgs.nixlore.dev>
-In-Reply-To: <96192@nixpkgs.nixlore.dev>
-References: <96192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gerrit: 3.2.2 -> 3.2.3
+Date: Wed, 26 Aug 2020 13:24:22 +0000
+Message-ID: <96304.merged.1598448262@nixpkgs.nixlore.dev>
+In-Reply-To: <96304@nixpkgs.nixlore.dev>
+References: <96304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96192#issuecomment-680875030
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96304
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oops i was thinking of my other pr
+Merged into master as 1d8caa0db058c3ac5ad55db7bc353a56110a88f0.
