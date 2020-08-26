@@ -1,15 +1,15 @@
-From: "danielfullmer" <danielfullmer@users.noreply.github.com>
+From: "dhruvio" <dhruvio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chromium: 84.0.4147.135 -> 85.0.4183.83
-Date: Wed, 26 Aug 2020 00:14:05 +0000
-Message-ID: <96308.c680337583@nixpkgs.nixlore.dev>
-In-Reply-To: <96308@nixpkgs.nixlore.dev>
-References: <96308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix ghcjs 8.6 [haskell-updates]
+Date: Wed, 26 Aug 2020 00:15:23 +0000
+Message-ID: <96193.c680339147@nixpkgs.nixlore.dev>
+In-Reply-To: <96193@nixpkgs.nixlore.dev>
+References: <96193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96308#issuecomment-680337583
-X-GitHub-Login: danielfullmer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96193#issuecomment-680339147
+X-GitHub-Login: dhruvio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`chromium` builds and tests fine on `x86_64-linux`. However, `nixosTests.chromium` doesn't build at this commit. It looks to be an unrelated problem with `extra-utils` in `stage-1.nix`
+Thanks for your help @cdepillabout and @maralorn !
