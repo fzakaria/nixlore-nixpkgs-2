@@ -1,32 +1,23 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/18]_noto-fonts-emoji:_unstable-2019-10-22_?= =?utf-8?q?=E2=86=92_unstable-2020-08-20;_twitter-color-emoji:_12.1.5_?= =?utf-8?q?=E2=86=92_13.0.1?=
-Date: Wed, 26 Aug 2020 17:14:23 +0000
-Message-ID: <96315.rc477459794@nixpkgs.nixlore.dev>
-In-Reply-To: <96315.patch.f15f5ca925a2@nixpkgs.nixlore.dev>
-References: <96315@nixpkgs.nixlore.dev> <96315.patch.f15f5ca925a2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jinja2: fix dependencies
+Date: Wed, 26 Aug 2020 17:15:23 +0000
+Message-ID: <96385.r475696604@nixpkgs.nixlore.dev>
+In-Reply-To: <96385@nixpkgs.nixlore.dev>
+References: <96385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96315#discussion_r477459794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96385#pullrequestreview-475696604
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fonttools/default.nix b/pkgs/development/python-modules/fonttools/default.nix
-> @@ -1,38 +1,66 @@
-> [...]
-> +    reportlab
->    ];
->  
->    preCheck = ''
->      export LC_ALL="en_US.UTF-8"
->    '';
->  
-> +  checkPhase = "pytest Tests fontTools";
+since this change causes over 5000 rebuilds, do you mind targeting the staging branch
 
-```suggestion
-  # avoid timing issues with timestamps
-  checkPhase = ''
-    pytest Tests fontTools -k 'not ttcompile_timestamp_calcs'
-  '';
 ```
+git rebase --onto=staging HEAD~1
+git push .. ... --force
+```
+then change the base branch in the github PR from `master` -> `staging`
+
+See https://nixos.org/nixpkgs/manual/#submitting-changes-staging-branch for more details on staging branch
