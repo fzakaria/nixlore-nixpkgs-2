@@ -1,34 +1,37 @@
-From: "mstrangfeld" <mstrangfeld@users.noreply.github.com>
+From: "Marvin Strangfeld" <marvin@strangfeld.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gradle: 6.6 -> 6.6.1
-Date: Wed, 26 Aug 2020 18:50:18 +0000
-Message-ID: <96394@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gradle: 6.6 -> 6.6.1
+Date: Wed, 26 Aug 2020 18:50:19 +0000
+Message-ID: <96394.patch.8854285d21a9@nixpkgs.nixlore.dev>
+In-Reply-To: <96394@nixpkgs.nixlore.dev>
+References: <96394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96394/commits/8854285d21a99097f800a290ba285794bfc6cfa3
 X-GitHub-Login: mstrangfeld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixing some bugs of the 6.6 release.
-See the release notes: https://docs.gradle.org/6.6.1/release-notes.html#fixed-issues
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96394
-base-commit: 4fc708567f6d9cf28f9ba426702069aa5a0b89c2
+ pkgs/development/tools/build-managers/gradle/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
+index 73e9bc7b5601..3d3b9dd6b518 100644
+--- a/pkgs/development/tools/build-managers/gradle/default.nix
++++ b/pkgs/development/tools/build-managers/gradle/default.nix
+@@ -54,12 +54,12 @@ rec {
+   gradle_latest = gradle_6_6;
+ 
+   gradle_6_6 = gradleGen rec {
+-    name = "gradle-6.6";
++    name = "gradle-6.6.1";
+     nativeVersion = "0.22-milestone-4";
+ 
+     src = fetchurl {
+       url = "https://services.gradle.org/distributions/${name}-bin.zip";
+-      sha256 = "09a0fnz6fn8yaxm3q3iwyjm3nnaz7k8i1xlpc7sm414py043by76";
++      sha256 = "1b0h1441078nhlkb27kv7l77zb3pr1nwp3db94ss0z7lhx9fswvq";
+     };
+   };
+ 
