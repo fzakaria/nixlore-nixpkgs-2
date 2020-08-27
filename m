@@ -1,26 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-unstable is blocked because of failing luks-format1 test
-Date: Thu, 27 Aug 2020 15:08:15 +0000
-Message-ID: <96479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.elpi: 1.11.2 -> 1.11.4
+Date: Thu, 27 Aug 2020 15:12:32 +0000
+Message-ID: <96463.rc478494843@nixpkgs.nixlore.dev>
+In-Reply-To: <96463.rc478471198@nixpkgs.nixlore.dev>
+References: <96463@nixpkgs.nixlore.dev> <96463.rc478471198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96479
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96463#discussion_r478494843
+X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/development/ocaml-modules/elpi/default.nix b/pkgs/development/ocaml-modules/elpi/default.nix
+> @@ -1,21 +1,21 @@
+> [...]
+>  
+>    minimumOCamlVersion = "4.04";
+>  
+> -  buildInputs = [ ppx_tools_versioned ];
+> +  buildInputs = [ perl ppxlib ];
+>  
+> -  propagatedBuildInputs = [ camlp5 ppx_deriving re ];
+> +  propagatedBuildInputs = [ ncurses camlp5 ppx_deriving re ];
 
-https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.installer.luksroot.x86_64-linux
-https://hydra.nixos.org/build/126074627
-https://hydra.nixos.org/build/126074627/nixlog/1
-
-### Steps to reproduce
-
-```
-nix-build nixos/tests/installer.nix -A luksroot-format1
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/96479
+According to @gares if I understood well `elpi` may need `tput` at runtime to display outputs in some context, and `ncurses` was the most sensible derivation exposing it... would some other changes make more sense?
