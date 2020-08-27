@@ -1,27 +1,30 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vokosscreenNG: Init at 3.0.5
-Date: Thu, 27 Aug 2020 05:44:28 +0000
-Message-ID: <96297.rc478147931@nixpkgs.nixlore.dev>
-In-Reply-To: <96297.patch.656584ac362e@nixpkgs.nixlore.dev>
-References: <96297@nixpkgs.nixlore.dev> <96297.patch.656584ac362e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] somafm-cli: init at 0.3.1
+Date: Thu, 27 Aug 2020 05:55:16 +0000
+Message-ID: <96388.rc478155152@nixpkgs.nixlore.dev>
+In-Reply-To: <96388.patch.6f2fa2a7fb24@nixpkgs.nixlore.dev>
+References: <96388@nixpkgs.nixlore.dev> <96388.patch.6f2fa2a7fb24@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96297#discussion_r478147931
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96388#discussion_r478155152
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/vokoscreen-ng/default.nix b/pkgs/applications/video/vokoscreen-ng/default.nix
-> @@ -0,0 +1,71 @@
+> diff --git a/pkgs/tools/misc/somafm-cli/default.nix b/pkgs/tools/misc/somafm-cli/default.nix
+> @@ -0,0 +1,35 @@
 > [...]
-> +      url = "https://github.com/vkohaupt/vokoscreenNG/commit/0a3784095ecca582f7eb09551ceb34c309d83637.patch";
-> +      sha256 = "1iibimv8xfxxfk44kkbrkay37ibdndjvs9g53mxr8x8vrsp917bz";
-> +    })
-> +  ];
+> +    wrapProgram $out/bin/somafm --prefix PATH ":" ${curl}/bin:${jq}/bin:${mpv}/bin ;
+> +  '';
 > +
-> +  qmakeFlags = [ "src/vokoscreenNG.pro" ];
-> +
-> +  nativeBuildInputs = [ qttools qtbase pkg-config qmake ];
+> +  meta = with stdenv.lib; {
+> +    description = "Listen to SomaFM in your terminal via pure bash";
+> +    homepage = "https://github.com/rockymadden/somafm-cli";
+> +    license = licenses.mit;
+> +    platforms = platforms.linux;
 
-qtbase is already in buildTools and it shouldn't be here.
+I don't have a Darwin box right now, so unable to test, but dependencies are available for Darwin. Is there another reason why it's limited to linux?
+
+```suggestion
+```
