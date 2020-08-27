@@ -1,40 +1,141 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] rdma-core: 30.0 -> 31.0
-Date: Thu, 27 Aug 2020 06:52:07 +0000
-Message-ID: <96437.patch.f061b8b64fdf@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] drawpile: make it build with a recent libmicrohttpd
+Date: Thu, 27 Aug 2020 06:52:08 +0000
+Message-ID: <96437.patch.375aca6f76ea@nixpkgs.nixlore.dev>
 In-Reply-To: <96437@nixpkgs.nixlore.dev>
 References: <96437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96437/commits/f061b8b64fdf6a2c6a31233734003bc2466c0049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96437/commits/375aca6f76ea638c05583656e34ef5d7e5ed4223
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/rdma-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../graphics/drawpile/default.nix             | 69 ++++++++++++-------
+ 1 file changed, 44 insertions(+), 25 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/rdma-core/default.nix b/pkgs/os-specific/linux/rdma-core/default.nix
-index b1770a4d6189..59a7125aad6d 100644
---- a/pkgs/os-specific/linux/rdma-core/default.nix
-+++ b/pkgs/os-specific/linux/rdma-core/default.nix
-@@ -4,7 +4,7 @@
- } :
+diff --git a/pkgs/applications/graphics/drawpile/default.nix b/pkgs/applications/graphics/drawpile/default.nix
+index 0ffcb5cdb410..20e295c85e9f 100644
+--- a/pkgs/applications/graphics/drawpile/default.nix
++++ b/pkgs/applications/graphics/drawpile/default.nix
+@@ -1,7 +1,8 @@
+-{ lib
++{ stdenv
++, lib
+ , mkDerivation
+-, fetchurl
+-, cmake
++, fetchFromGitHub
++, fetchpatch
+ , extra-cmake-modules
+ 
+ # common deps
+@@ -9,6 +10,7 @@
+ 
+ # client deps
+ , qtbase
++, qtkeychain
+ , qtmultimedia
+ , qtsvg
+ , qttools
+@@ -23,6 +25,8 @@
+ # optional server deps
+ , libmicrohttpd
+ , libsodium
++, withSystemd ? stdenv.isLinux
++, systemd ? null
+ 
+ # options
+ , buildClient ? true
+@@ -35,11 +39,9 @@
+ with lib;
  
  let
--  version = "30.0";
-+  version = "31.0";
+-  commonDeps = [
+-    karchive
+-  ];
+   clientDeps = [
+     qtbase
++    qtkeychain
+     qtmultimedia
+     qtsvg
+     qttools
+@@ -49,40 +51,57 @@ let
+     libvpx # WebM video export
+     miniupnpc # automatic port forwarding
+   ];
++
+   serverDeps = [
+     # optional:
+     libmicrohttpd # HTTP admin api
+     libsodium # ext-auth support
+-  ];
++  ] ++ optional withSystemd systemd;
++
+   kisDeps = [
+     qtx11extras
+   ];
  
- in stdenv.mkDerivation {
-   pname = "rdma-core";
-@@ -14,7 +14,7 @@ in stdenv.mkDerivation {
-     owner = "linux-rdma";
-     repo = "rdma-core";
-     rev = "v${version}";
--    sha256 = "1czfh6s0qz2cv2k7ha7nr9qiwcrj5lvwqnvyrvsds463m8ndpg12";
-+    sha256 = "0qr8a25ylmkwfgyj519zvl74q16bhf4895xjich2r98rl2yg0qdl";
++  boolToFlag = bool:
++    if bool then "ON" else "OFF";
++
+ in mkDerivation rec {
+   pname = "drawpile";
+   version = "2.1.17";
+ 
+-  src = fetchurl {
+-    url = "https://drawpile.net/files/src/drawpile-${version}.tar.gz";
+-    sha256 = "11lhn1mymhqk9g5sh384xhj3qw8h9lv88pr768y9q6kg3sl7nzzf";
++  src = fetchFromGitHub {
++    owner = "drawpile";
++    repo = "drawpile";
++    rev = "${version}";
++    sha256 = "sha256-AFFY+FcY9ExAur13OoWR9285RZtBe6jnRIrwi5raiCM=";
    };
  
-   nativeBuildInputs = [ cmake pkgconfig pandoc docutils makeWrapper ];
+-  nativeBuildInputs = [
+-    cmake
+-    extra-cmake-modules
++  patches = [
++    # fix for libmicrohttpd 0.9.71
++    (fetchpatch {
++      url = "https://github.com/drawpile/Drawpile/commit/ed1a75deb113da2d1df91a28f557509c4897130e.diff";
++      sha256 = "sha256-54wabH5F3Hf+6vv9rpCwCRdhjSaUFtuF/mE1/U+CpOA=";
++      name = "mhdfix.patch"; })
++  ];
++
++  nativeBuildInputs = [ extra-cmake-modules ];
++
++  buildInputs = [
++    karchive
++  ]
++  ++ optionals buildClient      clientDeps
++  ++ optionals buildServer      serverDeps
++  ++ optionals enableKisTablet  kisDeps;
++
++  cmakeFlags = [
++    "-Wno-dev"
++    "-DINITSYS=systemd"
++    "-DCLIENT=${boolToFlag buildClient}"
++    "-DSERVER=${boolToFlag buildServer}"
++    "-DSERVERGUI=${boolToFlag buildServerGui}"
++    "-DTOOLS=${boolToFlag buildExtraTools}"
++    "-DKIS_TABLET=${boolToFlag enableKisTablet}"
+   ];
+-  buildInputs =
+-    commonDeps ++
+-    optionals buildClient      clientDeps ++
+-    optionals buildServer      serverDeps ++
+-    optionals enableKisTablet  kisDeps    ;
+-
+-  cmakeFlags =
+-    optional (!buildClient    )  "-DCLIENT=off" ++
+-    optional (!buildServer    )  "-DSERVER=off" ++
+-    optional (!buildServerGui )  "-DSERVERGUI=off" ++
+-    optional ( buildExtraTools)  "-DTOOLS=on" ++
+-    optional ( enableKisTablet)  "-DKIS_TABLET=on";
+ 
+   meta = {
+     description = "A collaborative drawing program that allows multiple users to sketch on the same canvas simultaneously";
