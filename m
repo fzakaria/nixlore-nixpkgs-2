@@ -1,38 +1,37 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] marwaita: 7.4.3 -> 7.5
-Date: Thu, 27 Aug 2020 14:09:46 +0000
-Message-ID: <96473.patch.e8633b1e2b52@nixpkgs.nixlore.dev>
-In-Reply-To: <96473@nixpkgs.nixlore.dev>
-References: <96473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.trezor: 0.12.1 -> 0.12.2
+Date: Thu, 27 Aug 2020 14:10:31 +0000
+Message-ID: <96257.r476760156@nixpkgs.nixlore.dev>
+In-Reply-To: <96257@nixpkgs.nixlore.dev>
+References: <96257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96473/commits/e8633b1e2b5285c0e3ec4809658ae089927aaef5
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96257#pullrequestreview-476760156
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/marwaita/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/data/themes/marwaita/default.nix b/pkgs/data/themes/marwaita/default.nix
-index 7a4735675891..6bd6de32f00b 100644
---- a/pkgs/data/themes/marwaita/default.nix
-+++ b/pkgs/data/themes/marwaita/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "marwaita";
--  version = "7.4.3";
-+  version = "7.5";
- 
-   src = fetchFromGitHub {
-     owner = "darkomarko42";
-     repo = pname;
-     rev = version;
--    sha256 = "1g8xyv0najy4lpwa9xplx3ylxvn86dyi58j7qanc6r9yddy85ln9";
-+    sha256 = "13p0sr5gnb8ww9fx83p6nykdn82jd6hx6l94z939g0ghj5aizbbl";
-   };
- 
-   buildInputs = [
+* [x] reviewed the diff and commit messages
+* [x] made sure ofBorg build succeeded for all applicable platforms
+* [x] ran and tested the binaries
+* [ ] ran nix-review without any failures
+```
+builder for '/nix/store/rsfz9s74znmjzm7fmpvj117s9j3vzj8d-electron-cash-4.0.14.drv' failed with exit code 1; last 10 log lines:
+  /build/source/dist /build/source
+  Processing ./Electron_Cash-4.0.14-py3-none-any.whl
+  ...
+  ERROR: Could not find a version that satisfies the requirement protobuf<3.9 (from Electron-Cash==4.0.14) (from versions: none)
+  ERROR: No matching distribution found for protobuf<3.9 (from Electron-Cash==4.0.14)
+builder for '/nix/store/fpi35mhypijbsb040rq05flwa0wn5jhn-electrum-4.0.2.drv' failed with exit code 1; last 10 log lines:
+  ERROR: Could not find a version that satisfies the requirement dnspython<2.0 (from Electrum==4.0.2) (from versions: none)
+  ERROR: No matching distribution found for dnspython<2.0 (from Electrum==4.0.2)
+...
+2 packages failed to build:
+electron-cash electrum
+```
+Packages `electron-cash` and `electrum` seems to be failing but not due to this PR.
+
+Reviewed-by: 1000101 <1000101@users.noreply.github.com>
