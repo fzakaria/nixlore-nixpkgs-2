@@ -1,34 +1,35 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] act: use go 1.14 on darwin
-Date: Thu, 27 Aug 2020 01:49:35 +0000
-Message-ID: <96422.patch.e6a10904e7e2@nixpkgs.nixlore.dev>
-In-Reply-To: <96422@nixpkgs.nixlore.dev>
-References: <96422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] modem-manager-gui: 0.0.19.1 -> 0.0.20
+Date: Thu, 27 Aug 2020 01:59:42 +0000
+Message-ID: <96418.rc477912803@nixpkgs.nixlore.dev>
+In-Reply-To: <96418.patch.22e9ad4654a4@nixpkgs.nixlore.dev>
+References: <96418@nixpkgs.nixlore.dev> <96418.patch.22e9ad4654a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96422/commits/e6a10904e7e2f59756753fcd49252d2dec4bf9b6
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96418#discussion_r477912803
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/applications/networking/modem-manager-gui/default.nix b/pkgs/applications/networking/modem-manager-gui/default.nix
+> @@ -18,22 +18,14 @@
+> [...]
+> -    url = "https://linuxonly@bitbucket.org/linuxonly/modem-manager-gui";
+> -    rev = "version ${version}";
+> -    sha256 = "11iibh36567814h2bz41sa1072b86p1l13xyj670pwkh9k8kw8fd";
+> +  src = fetchgit {
+> +    url = "https://salsa.debian.org/debian/modem-manager-gui";
+> +    rev = "upstream/${version}";
+> +    sha256 = "1pjx4rbsxa7gcs628yjkwb0zqrm5xq8pkmp0cfk4flfk1ryflmgr";
+>    };
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 54f6c26761b1..b5fc57e48a83 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -579,7 +579,10 @@ in
- 
-   acpica-tools = callPackage ../tools/system/acpica-tools { };
- 
--  act = callPackage ../development/tools/misc/act {};
-+  act = callPackage ../development/tools/misc/act {
-+    # go 1.15 cannot connect to docker-for-mac https://github.com/docker/for-mac/issues/4855
-+    buildGoModule = if stdenv.isDarwin then buildGo114Module else buildGoModule;
-+  };
- 
-   actdiag = with python3.pkgs; toPythonApplication actdiag;
- 
+you can use `fetchFromGitlab`
+```
+fetchFromGitlab {
+  domain = "salsa.debian.org";
+  owner =
+  repo
+  rev = 
+  ...
+```
