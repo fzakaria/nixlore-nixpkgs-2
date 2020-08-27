@@ -1,20 +1,15 @@
-From: "chris-martin" <chris-martin@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Amazon has killed KindleGen
-Date: Thu, 27 Aug 2020 07:02:37 +0000
-Message-ID: <96439@nixpkgs.nixlore.dev>
+Subject: Re: gst-plugin-base doesn't build on master
+Date: Thu, 27 Aug 2020 07:03:59 +0000
+Message-ID: <96108.c681651569@nixpkgs.nixlore.dev>
+In-Reply-To: <96108@nixpkgs.nixlore.dev>
+References: <96108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96439
-X-GitHub-Login: chris-martin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96108#issuecomment-681651569
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Amazon is no longer hosting KindleGen](https://www.amazon.com/gp/feature.html/?docId=1000765211). Consequently, the [nix kindlegen package](https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/typesetting/kindlegen/default.nix) is broken. I suppose we need to choose whether to remove the package or find a mirror?
-
-CC maintainer: @peterhoeg
-
-Side notes: Sadly, its replacement, [Kindle Previewer](https://www.amazon.com/gp/feature.html?ie=UTF8&docId=1000765261), has no Linux support. But on a more positive note, there are other programs that can produce mobi files, some mentioned in [this discussion](https://news.ycombinator.com/item?id=24275231).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/96439
+It's marked as broken om master since d034a0039d8937aca2f64d1d3911e8b71f416137. Did you set `allowBroken = true;`?
