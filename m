@@ -1,15 +1,34 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "dguibert" <dguibert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.trezor: 0.12.1 -> 0.12.2
-Date: Thu, 27 Aug 2020 14:10:45 +0000
-Message-ID: <96257.c681973864@nixpkgs.nixlore.dev>
-In-Reply-To: <96257@nixpkgs.nixlore.dev>
-References: <96257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libreoffice-fresh: 6.4.3.2 -> 7.0.0.3
+Date: Thu, 27 Aug 2020 14:12:58 +0000
+Message-ID: <96474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96257#issuecomment-681973864
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96474
+X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python3Packages.trezor
+###### Motivation for this change
+
+Better MS support.
+https://wiki.documentfoundation.org/ReleaseNotes/7.0
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96474
+base-commit: ef1fd9d0fb64f80aedcd77be6733d7a8c858dba8
