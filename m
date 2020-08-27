@@ -1,17 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Make pkgsStatic set "static" argument to true
-Date: Thu, 27 Aug 2020 14:44:53 +0000
-Message-ID: <96223.r476788329@nixpkgs.nixlore.dev>
-In-Reply-To: <96223@nixpkgs.nixlore.dev>
-References: <96223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wasabi: 0.7.1 -> 0.8.0
+Date: Thu, 27 Aug 2020 14:51:20 +0000
+Message-ID: <96464.r476800841@nixpkgs.nixlore.dev>
+In-Reply-To: <96464@nixpkgs.nixlore.dev>
+References: <96464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96223#pullrequestreview-476788329
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96464#pullrequestreview-476800841
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Just a little bit more work left, thanks.
+* [x] Diff LGTM
+* [x] Commits LGTM
+* [x] Builds via ``nix-review``:
+
+```
+https://github.com/NixOS/nixpkgs/pull/96464
+9 packages built:
+python27Packages.wasabi python37Packages.spacy python37Packages.textacy python37Packages.thinc python37Packages.wasabi python38Packages.spacy python38Packages.textacy python38Packages.thinc python38Packages.wasabi
+```
+
+Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
