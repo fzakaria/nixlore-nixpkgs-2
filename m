@@ -1,73 +1,64 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lcov: 1.14 -> 1.15
-Date: Thu, 27 Aug 2020 20:09:27 +0000
-Message-ID: <96495@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lcov: 1.14 -> 1.15
+Date: Thu, 27 Aug 2020 20:09:28 +0000
+Message-ID: <96495.patch.08b12f6385b3@nixpkgs.nixlore.dev>
+In-Reply-To: <96495@nixpkgs.nixlore.dev>
+References: <96495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96495/commits/08b12f6385b3ed72061891bbdf480278b41491d8
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update lcov from 1.14 to 1.15. This removes some applied patches and adds support for gcc 9.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-  - Created project with
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).\
-
-Tested by making a small project and generating coverage:
-```cpp
-// main.cpp
-#include <iostream>
-
-int main(int argc, char* argv[]) {
-  if (argc == 1)
-    std::cout << "hello, world!\n";
-  else
-    std::cout << "goodbye, world\n";
-
-  return 0;
-}
-```
-```sh
-# lcov.sh
-#!/usr/bin/env bash
-
-lcov --no-external --capture --initial --directory . --output-file /tmp/test_base.info
-./build/test abc
-lcov --no-external --capture --directory . --output-file /tmp/test_test.info
-
-lcov --add-tracefile /tmp/test_base.info --add-tracefile /tmp/test_test.info --output-file /tmp/test_total.info
-rm -rf /tmp/test-lcov/
-mkdir /tmp/test-lcov/
-
-genhtml --prefix . --ignore-errors source /tmp/test_total.info --legend --title "commit SHA1" --output-directory=/tmp/test-lcov
-```
-```cmake
-# CMakeLists.txt
-cmake_minimum_required(VERSION 3.17)
-project(TestProject)
-
-add_executable(test main.cpp)
-target_compile_options(test PRIVATE -fprofile-arcs -ftest-coverage)
-target_link_libraries(test -fprofile-arcs)
-
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96495
-base-commit: 90bc79c7cf5d0355e344db5181e4d63262f59a5c
+ .../tools/analysis/lcov/default.nix           | 27 +++++++------------
+ 1 file changed, 10 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/lcov/default.nix b/pkgs/development/tools/analysis/lcov/default.nix
+index 6ac778180b77..c6faeaa72f23 100644
+--- a/pkgs/development/tools/analysis/lcov/default.nix
++++ b/pkgs/development/tools/analysis/lcov/default.nix
+@@ -1,24 +1,16 @@
+- {stdenv, fetchurl, fetchpatch, perl, perlPackages, makeWrapper }:
++ {stdenv, fetchFromGitHub, perl, perlPackages, makeWrapper }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "lcov-1.14";
+-
+-  src = fetchurl {
+-    url = "mirror://sourceforge/ltp/${name}.tar.gz";
+-    sha256 = "06h7ixyznf6vz1qvksjgy5f3q2nw9akf6zx59npf0h3l32cmd68l";
++  pname = "lcov";
++  version = "1.15";
++
++  src = fetchFromGitHub {
++    owner = "linux-test-project";
++    repo = "lcov";
++    rev = "v${version}";
++    sha256 = "1kvc7fkp45w48f0bxwbxvxkicnjrrydki0hllg294n1wrp80zzyk";
+   };
+ 
+-  patches =
+-    [ (fetchpatch {
+-        url = "https://github.com/linux-test-project/lcov/commit/ebfeb3e179e450c69c3532f98cd5ea1fbf6ccba7.patch";
+-        sha256 = "0dalkqbjb6a4vp1lcsxd39dpn5fzdf7ihsjbiviq285s15nxdj1j";
+-      })
+-      (fetchpatch {
+-        url = "https://github.com/linux-test-project/lcov/commit/75fbae1cfc5027f818a0bb865bf6f96fab3202da.patch";
+-        sha256 = "0v1hn0511dxqbf50ppwasc6vmg0m6rns7ydbdy2rdbn0j7gxw30x";
+-      })
+-    ];
+-
+   buildInputs = [ perl makeWrapper ];
+ 
+   preBuild = ''
+@@ -28,6 +20,7 @@ stdenv.mkDerivation rec {
+ 
+   postInstall = ''
+     wrapProgram $out/bin/lcov --set PERL5LIB ${perlPackages.makeFullPerlPath [ perlPackages.PerlIOgzip perlPackages.JSON ]}
++    wrapProgram $out/bin/genpng --set PERL5LIB ${perlPackages.makeFullPerlPath [ perlPackages.GD ]}
+   '';
+ 
+   meta = with stdenv.lib; {
