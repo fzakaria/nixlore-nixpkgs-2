@@ -1,33 +1,32 @@
-From: "NickHackman" <NickHackman@users.noreply.github.com>
+From: "Nick Hackman" <snickhackman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix typo in services/editors/emacs documentation
-Date: Thu, 27 Aug 2020 21:02:47 +0000
-Message-ID: <96497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix typo in services/editors/emacs documentation
+Date: Thu, 27 Aug 2020 21:02:48 +0000
+Message-ID: <96497.patch.626bd1f11105@nixpkgs.nixlore.dev>
+In-Reply-To: <96497@nixpkgs.nixlore.dev>
+References: <96497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96497/commits/626bd1f11105bf0f72e5e976678d5d8b288968b8
 X-GitHub-Login: NickHackman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Clarity
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+In section `sec-modify-via-packageOverrides`: is -> if
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96497
-base-commit: 6daeaf26e43a73c802aad8b13d547219c60072ec
+ nixos/modules/services/editors/emacs.xml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/editors/emacs.xml b/nixos/modules/services/editors/emacs.xml
+index 05f87df43bcd..302aa1ed7c48 100644
+--- a/nixos/modules/services/editors/emacs.xml
++++ b/nixos/modules/services/editors/emacs.xml
+@@ -322,7 +322,7 @@ https://nixos.org/nixpkgs/manual/#sec-modify-via-packageOverrides
+     If you want, you can tweak the Emacs package itself from your
+     <filename>emacs.nix</filename>. For example, if you want to have a
+     GTK 3-based Emacs instead of the default GTK 2-based binary and remove the
+-    automatically generated <filename>emacs.desktop</filename> (useful is you
++    automatically generated <filename>emacs.desktop</filename> (useful if you
+     only use <command>emacsclient</command>), you can change your file
+     <filename>emacs.nix</filename> in this way:
+    </para>
