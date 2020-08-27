@@ -1,12 +1,12 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] wire-desktop: use lib.getLib udev instead of udev.lib
-Date: Thu, 27 Aug 2020 06:51:31 +0000
-Message-ID: <96437.patch.a89a4ae87e02@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] simplenote: use lib.getLib udev instead of udev.lib
+Date: Thu, 27 Aug 2020 06:51:32 +0000
+Message-ID: <96437.patch.40cc04a8b8da@nixpkgs.nixlore.dev>
 In-Reply-To: <96437@nixpkgs.nixlore.dev>
 References: <96437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96437/commits/a89a4ae87e02a398af3158c0776acae989010200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96437/commits/40cc04a8b8da01be902b55232c079ad6aa65ee89
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,22 +14,22 @@ Content-Transfer-Encoding: 8bit
 
 This will pick the `lib` output if it exists, otherwise default to `out`.
 ---
- .../networking/instant-messengers/wire-desktop/default.nix     | 3 ++-
+ pkgs/applications/misc/simplenote/default.nix | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-index 532eeb1d0387..48eb1ef202c0 100644
---- a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-@@ -5,6 +5,7 @@
+diff --git a/pkgs/applications/misc/simplenote/default.nix b/pkgs/applications/misc/simplenote/default.nix
+index 6c66987ddb51..8839dc38a532 100644
+--- a/pkgs/applications/misc/simplenote/default.nix
++++ b/pkgs/applications/misc/simplenote/default.nix
+@@ -4,6 +4,7 @@
+ , fetchurl
  , makeDesktopItem
  , makeWrapper
- , stdenv
 +, lib
+ , stdenv
  , udev
  , wrapGAppsHook
- , cpio
-@@ -107,7 +108,7 @@ let
+@@ -82,7 +83,7 @@ let
      '';
  
      runtimeDependencies = [
