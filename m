@@ -1,15 +1,17 @@
-From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode, vscodium: 1.48.1 -> 1.48.2
-Date: Thu, 27 Aug 2020 13:42:41 +0000
-Message-ID: <96445.c681956968@nixpkgs.nixlore.dev>
-In-Reply-To: <96445@nixpkgs.nixlore.dev>
-References: <96445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 7.1.3 -> 7.1.5
+Date: Thu, 27 Aug 2020 13:42:46 +0000
+Message-ID: <96351.r476732963@nixpkgs.nixlore.dev>
+In-Reply-To: <96351@nixpkgs.nixlore.dev>
+References: <96351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96445#issuecomment-681956968
-X-GitHub-Login: JesusMtnez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96351#pullrequestreview-476732963
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you! Really easy to do, really nice organization. :smile: :sunglasses:
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
