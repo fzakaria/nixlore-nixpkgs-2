@@ -1,15 +1,27 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.elpi: 1.11.2 -> 1.11.4
-Date: Thu, 27 Aug 2020 11:52:02 +0000
-Message-ID: <96463.c681900298@nixpkgs.nixlore.dev>
-In-Reply-To: <96463@nixpkgs.nixlore.dev>
-References: <96463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vokosscreenNG: Init at 3.0.5
+Date: Thu, 27 Aug 2020 11:53:43 +0000
+Message-ID: <96297.rc478359749@nixpkgs.nixlore.dev>
+In-Reply-To: <96297.rc478147931@nixpkgs.nixlore.dev>
+References: <96297@nixpkgs.nixlore.dev> <96297.rc478147931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96463#issuecomment-681900298
-X-GitHub-Login: CohenCyril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96297#discussion_r478359749
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build ocamlPackages.elpi coqPackages_8_11.coq-elpi coqPackages_8_12.coq-elpi coqPackages_8_11.hierarchy-builder coqPackages_8_12.hierarchy-builder
+> diff --git a/pkgs/applications/video/vokoscreen-ng/default.nix b/pkgs/applications/video/vokoscreen-ng/default.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +      url = "https://github.com/vkohaupt/vokoscreenNG/commit/0a3784095ecca582f7eb09551ceb34c309d83637.patch";
+> +      sha256 = "1iibimv8xfxxfk44kkbrkay37ibdndjvs9g53mxr8x8vrsp917bz";
+> +    })
+> +  ];
+> +
+> +  qmakeFlags = [ "src/vokoscreenNG.pro" ];
+> +
+> +  nativeBuildInputs = [ qttools qtbase pkg-config qmake ];
+
+Fixed
