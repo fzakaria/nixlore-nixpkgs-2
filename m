@@ -1,15 +1,17 @@
-From: "Galagora" <Galagora@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] modem-manager-gui: 0.0.19.1 -> 0.0.20
-Date: Thu, 27 Aug 2020 01:15:56 +0000
-Message-ID: <96418.c681207297@nixpkgs.nixlore.dev>
-In-Reply-To: <96418@nixpkgs.nixlore.dev>
-References: <96418@nixpkgs.nixlore.dev>
+Subject: Re: Docs: dockerTools
+Date: Thu, 27 Aug 2020 01:28:23 +0000
+Message-ID: <96406.c681236753@nixpkgs.nixlore.dev>
+In-Reply-To: <96406@nixpkgs.nixlore.dev>
+References: <96406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96418#issuecomment-681207297
-X-GitHub-Login: Galagora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96406#issuecomment-681236753
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, it works as far as I can see.
+> My prioritization algorithm is a simple graph-based popularity contest. The idea is to weight each node more heavily the deeper and more references they have.
+
+out of: https://grahamc.com/blog/nix-and-layered-docker-images
