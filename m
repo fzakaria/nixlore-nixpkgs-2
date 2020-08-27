@@ -1,23 +1,19 @@
-From: "Jappie Klooster" <jappieklooster@hotmail.com>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] emacsPackages.melpa-packages: 2020-09-27
-Date: Thu, 27 Aug 2020 09:46:50 +0000
-Message-ID: <96453.patch.1a309a48e54b@nixpkgs.nixlore.dev>
-In-Reply-To: <96453@nixpkgs.nixlore.dev>
-References: <96453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5.qtwebkit: fix build with bison-3.7
+Date: Thu, 27 Aug 2020 09:49:08 +0000
+Message-ID: <96309.c681845788@nixpkgs.nixlore.dev>
+In-Reply-To: <96309@nixpkgs.nixlore.dev>
+References: <96309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96453/commits/1a309a48e54bdae66fafbe51553d8ed69c34f2bd
-X-GitHub-Login: jappeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96309#issuecomment-681845788
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../emacs-modes/recipes-archive-melpa.json    | 6035 ++++++++++-------
- 1 file changed, 3645 insertions(+), 2390 deletions(-)
+> Maybe we can fetch the patch straight from upstream (`https://github.com/qtwebkit/qtwebkit/commit/d92b11fea65364fefa700249bd3340e0cd4c5b31.patch`), but this changes absolutely nothing (the `sha256` sum is the same).
 
-[nixlore: this patch is 320796 bytes, so its hunks are left out. The file headers below are complete.]
+Good idea. Using the upstream URL is cleaner that fetching it from a secondary source.
 
-diff --git a/pkgs/applications/editors/emacs-modes/recipes-archive-melpa.json b/pkgs/applications/editors/emacs-modes/recipes-archive-melpa.json
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/1a309a48e54bdae66fafbe51553d8ed69c34f2bd.patch
+I also checked that the hash stays the same.
