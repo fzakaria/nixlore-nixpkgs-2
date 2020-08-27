@@ -1,22 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/18]_noto-fonts-emoji:_unstable-2019-10-22_?= =?utf-8?q?=E2=86=92_unstable-2020-08-20;_twitter-color-emoji:_12.1.5_?= =?utf-8?q?=E2=86=92_13.0.1?=
-Date: Thu, 27 Aug 2020 17:34:04 +0000
-Message-ID: <96315.rc478584425@nixpkgs.nixlore.dev>
-In-Reply-To: <96315.rc478540419@nixpkgs.nixlore.dev>
-References: <96315@nixpkgs.nixlore.dev> <96315.rc478540419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lib/test*: remove perl test driver
+Date: Thu, 27 Aug 2020 17:46:57 +0000
+Message-ID: <96396.rc478591730@nixpkgs.nixlore.dev>
+In-Reply-To: <96396.rc477728477@nixpkgs.nixlore.dev>
+References: <96396@nixpkgs.nixlore.dev> <96396.rc477728477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96315#discussion_r478584425
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96396#discussion_r478591730
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -4932,6 +4950,8 @@ in {
->      else
->        callPackage ../development/python-modules/mutagen { };
->  
-> +  mutatorMath = callPackage ../development/python-modules/mutatorMath { };
+> diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+> @@ -982,6 +982,12 @@ services.transmission.settings.rpc-bind-address = "0.0.0.0";
+> [...]
+>      </para>
+>     </listitem>
+> +   <listitem>
+> +    <para>
+> +     Following its deprecation in 20.03, the Perl NixOS test driver has been removed.
+> +     All remaining tests have been ported to the Python test framework.
+> +    </para>
+> +   </listitem>
 
-the main  thing is that referencing the package should be done through the normalized name (e.g. `propagatedBuildInputs = [ mutatormath ];`
+Updated.
