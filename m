@@ -1,33 +1,32 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "Richard Marko" <srk@48.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ubootNovena: install u-boot-dtb.img instead of u-boot.bin
-Date: Thu, 27 Aug 2020 11:02:39 +0000
-Message-ID: <96459@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ubootNovena: install u-boot-dtb.img instead of u-boot.bin
+Date: Thu, 27 Aug 2020 11:02:40 +0000
+Message-ID: <96459.patch.fbc54ca20f86@nixpkgs.nixlore.dev>
+In-Reply-To: <96459@nixpkgs.nixlore.dev>
+References: <96459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96459/commits/fbc54ca20f8652796a1b6d92415ea0d2076e8bdc
 X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 SPL now looks for u-boot-dtb.img instead of u-boot.bin.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96459
-base-commit: 9c3ab4fdc6982d60bdd696753175ca5fe2d8d573
+ pkgs/misc/uboot/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
+index 85df90a9fe11..c4b9377f8f88 100644
+--- a/pkgs/misc/uboot/default.nix
++++ b/pkgs/misc/uboot/default.nix
+@@ -176,7 +176,7 @@ in {
+   ubootNovena = buildUBoot {
+     defconfig = "novena_defconfig";
+     extraMeta.platforms = ["armv7l-linux"];
+-    filesToInstall = ["u-boot.bin" "SPL"];
++    filesToInstall = ["u-boot-dtb.img" "SPL"];
+   };
+ 
+   # Flashing instructions:
