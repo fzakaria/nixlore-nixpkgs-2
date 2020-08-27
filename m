@@ -1,15 +1,15 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doc: fix wording on dockertools
-Date: Thu, 27 Aug 2020 08:35:37 +0000
-Message-ID: <96424.c681789123@nixpkgs.nixlore.dev>
-In-Reply-To: <96424@nixpkgs.nixlore.dev>
-References: <96424@nixpkgs.nixlore.dev>
+Subject: Re: gst-plugin-base doesn't build on master
+Date: Thu, 27 Aug 2020 08:37:25 +0000
+Message-ID: <96108.c681791865@nixpkgs.nixlore.dev>
+In-Reply-To: <96108@nixpkgs.nixlore.dev>
+References: <96108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96424#issuecomment-681789123
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96108#issuecomment-681791865
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No consensus, closing: https://discourse.nixos.org/t/dockertools-imprecisions-docs/8770/15?u=blaggacao
+Yeah, my bad. A bit strange that `nixpkgs-review` also adheres by this setting and tries to build broken packages?!
