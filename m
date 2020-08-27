@@ -1,27 +1,45 @@
-From: "jappeace" <jappeace@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/redis Add connection wait script to ensure connections can be made to redis
-Date: Thu, 27 Aug 2020 10:23:19 +0000
-Message-ID: <96453.c681862366@nixpkgs.nixlore.dev>
-In-Reply-To: <96453@nixpkgs.nixlore.dev>
-References: <96453@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] firefox: 79.0 -> 80.0, firefox-esr-78: 78.1.0esr -> 78.2.0esr, firefox-esr-68: 68.11.0esr -> 68.12.0esr
+Date: Thu, 27 Aug 2020 10:38:32 +0000
+Message-ID: <96454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96453#issuecomment-681862366
-X-GitHub-Login: jappeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96454
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So this is the error we got:
+###### Motivation for this change
 
-![image](https://user-images.githubusercontent.com/3874017/91430839-c0a81700-e85f-11ea-99ab-b3b01ed9bc0a.png)
+Security and bug fixes
 
-It's configured properly though:
+firefox: 79.0 -> 80.0
+https://www.mozilla.org/en-US/firefox/80.0/releasenotes/
+https://www.mozilla.org/security/advisories/mfsa2020-36/
 
-![image](https://user-images.githubusercontent.com/3874017/91430886-d74e6e00-e85f-11ea-8b02-bc757c4921a3.png)
+firefox-esr-78: 78.1.0esr -> 78.2.0esr
+https://www.mozilla.org/en-US/firefox/78.2.0/releasenotes/
+https://www.mozilla.org/security/advisories/mfsa2020-38/
 
-Note that postgres does this as well:
+firefox-esr-68: 68.11.0esr -> 68.12.0esr
+https://www.mozilla.org/en-US/firefox/68.12.0/releasenotes/
+https://www.mozilla.org/security/advisories/mfsa2020-37/
 
-https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/databases/postgresql.nix#L319
+###### Things done
 
-I'd call this a bug yes, but same for postgres. Why is it giving the ready signal while it's still loading?
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96454
+base-commit: ce8207fc15000affac491c3b5c11577d78ea6f2f
