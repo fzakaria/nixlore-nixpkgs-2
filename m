@@ -1,27 +1,27 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] emacs: Make gccemacs build on darwin
-Date: Thu, 27 Aug 2020 03:54:06 +0000
-Message-ID: <94637.rc478065478@nixpkgs.nixlore.dev>
-In-Reply-To: <94637.patch.41e34e76d880@nixpkgs.nixlore.dev>
-References: <94637@nixpkgs.nixlore.dev> <94637.patch.41e34e76d880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mblaze: fix mcom to use file utility.
+Date: Thu, 27 Aug 2020 10:04:41 +0000
+Message-ID: <94881.rc478303975@nixpkgs.nixlore.dev>
+In-Reply-To: <94881.patch.1e777e5ef02c@nixpkgs.nixlore.dev>
+References: <94881@nixpkgs.nixlore.dev> <94881.patch.1e777e5ef02c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94637#discussion_r478065478
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94881#discussion_r478303975
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/common/pre-configure.nix b/pkgs/development/compilers/gcc/common/pre-configure.nix
-> @@ -49,3 +49,11 @@ lib.optionalString (hostPlatform.isSunOS && hostPlatform.is64bit) ''
+> diff --git a/pkgs/applications/networking/mailreaders/mblaze/default.nix b/pkgs/applications/networking/mailreaders/mblaze/default.nix
+> @@ -1,31 +1,54 @@
 > [...]
->    export ac_cv_func_aligned_alloc=no
->  ''
-> +
-> +# In order to properly install on macOS Catalina, strip(1) upon
-> +# installation must not remove external symbols, otherwise the install
-> +# step errors with "symbols referenced by indirect symbol table
-> +# entries that can't be stripped".
-> ++ lib.optionalString (hostPlatform.isDarwin) ''
+> -    })
+> -  ];
+> +  # patches = [
+> +  #   (fetchpatch {
+> +  #     url = "https://github.com/leahneukirchen/mblaze/commit/53151f4f890f302291eb8d3375dec4f8ecb66ed7.patch";
+> +  #     sha256 = "1mcyrh053iiyzdhgm09g5h3a77np496whnc7jr4agpk1nkbcpfxc";
+> +  #   })
+> +  # ];
 
-Can we make this conditional on langJit?
+This should be deleted rather than commented out.
