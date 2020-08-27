@@ -1,10 +1,10 @@
 From: "arapov" <arapov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] [20.03] fix node-red build issue #89205
-Date: Thu, 27 Aug 2020 16:45:34 +0000
-Message-ID: <96484@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] fix node-red build issue #89205
+Date: Thu, 27 Aug 2020 16:46:16 +0000
+Message-ID: <96485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96485
 X-GitHub-Login: arapov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -29,5 +29,5 @@ This resolves node-red build issue #89205.
 - [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96484
-base-commit: e75598b70e5197c8ef3eefaf7f28b1f8b9669299
+GitHub: https://github.com/NixOS/nixpkgs/pull/96485
+base-commit: 607b0ae7aeb28227b8941c9a565ac20b0d38f6d5
