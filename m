@@ -1,19 +1,17 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Replace all uses of libappindicator with libayatana-appindicator
-Date: Thu, 27 Aug 2020 00:55:17 +0000
-Message-ID: <96420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] modem-manager-gui: 0.0.19.1 -> 0.0.20
+Date: Thu, 27 Aug 2020 00:56:31 +0000
+Message-ID: <96418.r476259955@nixpkgs.nixlore.dev>
+In-Reply-To: <96418@nixpkgs.nixlore.dev>
+References: <96418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96418#pullrequestreview-476259955
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-libappindicator is pretty much dead IIRC but debian is maintaining it as a fork libayatana-appindicator which is now in nixpkgs https://github.com/NixOS/nixpkgs/pull/88783.
+Changes requested.
 
-I'm opening this issue to remind people to not add libappindicator support to packages because we don't want that package in nixpkgs anyways, and to please use libayatana-appindicator if the project has made changes to support it.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/96420
+I'm seeing this uses libappindicator-gtk3 which is dead.  see https://github.com/NixOS/nixpkgs/issues/96420. I did confirm in the changelog that it supports it http://hg.code.sf.net/p/modem-manager-gui/code/file/tip/Changelog#l5
