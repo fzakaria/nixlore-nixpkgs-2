@@ -1,27 +1,17 @@
-From: "antifuchs" <antifuchs@users.noreply.github.com>
+From: "swflint" <swflint@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] emacs: Make gccemacs build on darwin
-Date: Thu, 27 Aug 2020 16:45:47 +0000
-Message-ID: <94637.rc478556492@nixpkgs.nixlore.dev>
-In-Reply-To: <94637.rc478065478@nixpkgs.nixlore.dev>
-References: <94637@nixpkgs.nixlore.dev> <94637.rc478065478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.iterfzf: init at 0.5.0.20.0
+Date: Thu, 27 Aug 2020 18:30:54 +0000
+Message-ID: <94661.c682118535@nixpkgs.nixlore.dev>
+In-Reply-To: <94661@nixpkgs.nixlore.dev>
+References: <94661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94637#discussion_r478556492
-X-GitHub-Login: antifuchs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94661#issuecomment-682118535
+X-GitHub-Login: swflint
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/common/pre-configure.nix b/pkgs/development/compilers/gcc/common/pre-configure.nix
-> @@ -49,3 +49,11 @@ lib.optionalString (hostPlatform.isSunOS && hostPlatform.is64bit) ''
-> [...]
->    export ac_cv_func_aligned_alloc=no
->  ''
-> +
-> +# In order to properly install on macOS Catalina, strip(1) upon
-> +# installation must not remove external symbols, otherwise the install
-> +# step errors with "symbols referenced by indirect symbol table
-> +# entries that can't be stripped".
-> ++ lib.optionalString (hostPlatform.isDarwin) ''
+Go figure.  Something easy enough to fix at least.
 
-Thanks for the suggestion, updated.
+First couple of weeks of this semester have been interesting.
