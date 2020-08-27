@@ -1,13 +1,13 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "patrl" <patrl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] exult: 1.4.9rc1 -> 1.6
-Date: Thu, 27 Aug 2020 20:22:25 +0000
-Message-ID: <89364.rc478673890@nixpkgs.nixlore.dev>
-In-Reply-To: <89364.patch.c8ef00283035@nixpkgs.nixlore.dev>
-References: <89364@nixpkgs.nixlore.dev> <89364.patch.c8ef00283035@nixpkgs.nixlore.dev>
+Date: Thu, 27 Aug 2020 20:49:05 +0000
+Message-ID: <89364.rc478686980@nixpkgs.nixlore.dev>
+In-Reply-To: <89364.rc478673890@nixpkgs.nixlore.dev>
+References: <89364@nixpkgs.nixlore.dev> <89364.rc478673890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89364#discussion_r478673890
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89364#discussion_r478686980
+X-GitHub-Login: patrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    sha256 = "1dm27qkxj30567zb70q4acddsizn0xyi3z87hg7lysxdkyv49s3s";
 > +    # date = 2020-06-02T10:50:06-0400;
 
-why post the date here?
+This is an artifact of John Wiegley's nix-update.el script. I can remove it if necessary.
