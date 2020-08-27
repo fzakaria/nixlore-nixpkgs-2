@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kpack: init at 1.1.0
-Date: Thu, 27 Aug 2020 03:02:49 +0000
-Message-ID: <95846.merged.1598497369@nixpkgs.nixlore.dev>
-In-Reply-To: <95846@nixpkgs.nixlore.dev>
-References: <95846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildRustPackage: add darwin Security to buildInputs
+Date: Thu, 27 Aug 2020 03:52:09 +0000
+Message-ID: <95556.closed.1598500329@nixpkgs.nixlore.dev>
+In-Reply-To: <95556@nixpkgs.nixlore.dev>
+References: <95556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95846
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95556
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6004c469e5ec79061864fc92d0686a6108463303.
+Closed without merging.
