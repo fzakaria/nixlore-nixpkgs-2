@@ -1,25 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Make pkgsStatic set "static" argument to true
-Date: Thu, 27 Aug 2020 14:39:14 +0000
-Message-ID: <96223.rc478470075@nixpkgs.nixlore.dev>
-In-Reply-To: <96223.patch.55195119d529@nixpkgs.nixlore.dev>
-References: <96223@nixpkgs.nixlore.dev> <96223.patch.55195119d529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.elpi: 1.11.2 -> 1.11.4
+Date: Thu, 27 Aug 2020 14:40:54 +0000
+Message-ID: <96463.rc478471198@nixpkgs.nixlore.dev>
+In-Reply-To: <96463.patch.accabb80a039@nixpkgs.nixlore.dev>
+References: <96463@nixpkgs.nixlore.dev> <96463.patch.accabb80a039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96223#discussion_r478470075
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96463#discussion_r478471198
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-> @@ -76,6 +76,7 @@ rec {
->           # uname -r
->           release = null;
->        };
-> +      isStatic = false;
+> diff --git a/pkgs/development/ocaml-modules/elpi/default.nix b/pkgs/development/ocaml-modules/elpi/default.nix
+> @@ -1,21 +1,21 @@
+> [...]
+>  
+>    minimumOCamlVersion = "4.04";
+>  
+> -  buildInputs = [ ppx_tools_versioned ];
+> +  buildInputs = [ perl ppxlib ];
+>  
+> -  propagatedBuildInputs = [ camlp5 ppx_deriving re ];
+> +  propagatedBuildInputs = [ ncurses camlp5 ppx_deriving re ];
 
-It is good to set a default here, but let's make it a bit more nuanced, based on https://github.com/NixOS/nixpkgs/blob/ab247348cbce60cf2c6b8a4a3ce70e25528265c0/pkgs/stdenv/cross/default.nix#L41
-```suggestion
-      isStatic = final.isWasm || final.isRedox;
-```
+Why this change?
