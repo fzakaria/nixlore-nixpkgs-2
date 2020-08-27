@@ -1,15 +1,17 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5.qtwebkit: fix build with bison-3.7
-Date: Thu, 27 Aug 2020 15:22:35 +0000
-Message-ID: <96309.c682017923@nixpkgs.nixlore.dev>
-In-Reply-To: <96309@nixpkgs.nixlore.dev>
-References: <96309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopass: 1.9.2 -> 1.10.0
+Date: Thu, 27 Aug 2020 15:24:40 +0000
+Message-ID: <96224.r476833032@nixpkgs.nixlore.dev>
+In-Reply-To: <96224@nixpkgs.nixlore.dev>
+References: <96224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96309#issuecomment-682017923
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96224#pullrequestreview-476833032
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! :smiley:
+Approved.
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
