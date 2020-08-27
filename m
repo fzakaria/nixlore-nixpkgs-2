@@ -1,22 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/18]_noto-fonts-emoji:_unstable-2019-10-22_?= =?utf-8?q?=E2=86=92_unstable-2020-08-20;_twitter-color-emoji:_12.1.5_?= =?utf-8?q?=E2=86=92_13.0.1?=
-Date: Thu, 27 Aug 2020 18:31:50 +0000
-Message-ID: <96315.rc478616254@nixpkgs.nixlore.dev>
-In-Reply-To: <96315.rc478540419@nixpkgs.nixlore.dev>
-References: <96315@nixpkgs.nixlore.dev> <96315.rc478540419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: editorconfig fixes
+Date: Thu, 27 Aug 2020 18:40:08 +0000
+Message-ID: <96438.r476985518@nixpkgs.nixlore.dev>
+In-Reply-To: <96438@nixpkgs.nixlore.dev>
+References: <96438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96315#discussion_r478616254
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96438#pullrequestreview-476985518
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -4932,6 +4950,8 @@ in {
->      else
->        callPackage ../development/python-modules/mutagen { };
->  
-> +  mutatorMath = callPackage ../development/python-modules/mutatorMath { };
+Approved.
 
-Then, all should be well now.
+Diff LGTM
+
+Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
