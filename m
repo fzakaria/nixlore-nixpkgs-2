@@ -1,36 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "equirosa" <equirosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.josepy: 1.3.0 -> 1.4.0
-Date: Thu, 27 Aug 2020 23:21:49 +0000
-Message-ID: <96505.patch.16f14c7b0c10@nixpkgs.nixlore.dev>
-In-Reply-To: <96505@nixpkgs.nixlore.dev>
-References: <96505@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gopass: 1.9.2 -> 1.10.1
+Date: Thu, 27 Aug 2020 23:23:12 +0000
+Message-ID: <96506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96505/commits/16f14c7b0c1002292bb53ee3546880c9be638ffd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96506
+X-GitHub-Login: equirosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/josepy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+There have been two new releases with several bug fixes and new features.
+https://github.com/gopasspw/gopass/releases/tag/v1.10.0
+https://github.com/gopasspw/gopass/releases/tag/v1.10.1
 
-diff --git a/pkgs/development/python-modules/josepy/default.nix b/pkgs/development/python-modules/josepy/default.nix
-index d34fc8cb5704..73bdb31da9d8 100644
---- a/pkgs/development/python-modules/josepy/default.nix
-+++ b/pkgs/development/python-modules/josepy/default.nix
-@@ -8,11 +8,11 @@
- 
- buildPythonPackage rec {
-   pname = "josepy";
--  version = "1.3.0";
-+  version = "1.4.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "068nkdbag049cjs9q3rrs5j5f1239202y0g9xblii6rr0fjgyhf3";
-+    sha256 = "c37ff4b93606e6a452b72cdb992da5e0544be12912fac01b31ddbdd61f6d5bd0";
-   };
- 
-   propagatedBuildInputs = [
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96506
+base-commit: f99908924015bb83df8186b2c473919be35b43f0
