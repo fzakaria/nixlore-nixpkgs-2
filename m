@@ -1,27 +1,32 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.elpi: 1.11.2 -> 1.11.4
-Date: Thu, 27 Aug 2020 15:19:18 +0000
-Message-ID: <96463.rc478499600@nixpkgs.nixlore.dev>
-In-Reply-To: <96463.rc478471198@nixpkgs.nixlore.dev>
-References: <96463@nixpkgs.nixlore.dev> <96463.rc478471198@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dar: 2.6.9 -> 2.6.10
+Date: Thu, 27 Aug 2020 15:19:20 +0000
+Message-ID: <96480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96463#discussion_r478499600
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96480
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/elpi/default.nix b/pkgs/development/ocaml-modules/elpi/default.nix
-> @@ -1,21 +1,21 @@
-> [...]
->  
->    minimumOCamlVersion = "4.04";
->  
-> -  buildInputs = [ ppx_tools_versioned ];
-> +  buildInputs = [ perl ppxlib ];
->  
-> -  propagatedBuildInputs = [ camlp5 ppx_deriving re ];
-> +  propagatedBuildInputs = [ ncurses camlp5 ppx_deriving re ];
+###### Motivation for this change
+Update dar to 2.6.10
 
-propagatedBuildInputs is not for runtime dependencies. You may either wrap the elpi binaries to set the PATH environment variable or hardcode the path to tput in the source code.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96480
+base-commit: f53dbc679cece3b1ad64b5ceec20c242aff2d191
