@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "mjlbach" <mjlbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postgresql: replace extraConfig option with settings option
-Date: Wed, 26 Aug 2020 21:11:33 +0000
-Message-ID: <95880.c681126330@nixpkgs.nixlore.dev>
-In-Reply-To: <95880@nixpkgs.nixlore.dev>
-References: <95880@nixpkgs.nixlore.dev>
+Subject: Re: python-language-server: fails to build on macOS
+Date: Thu, 27 Aug 2020 01:15:32 +0000
+Message-ID: <95664.c681206712@nixpkgs.nixlore.dev>
+In-Reply-To: <95664@nixpkgs.nixlore.dev>
+References: <95664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95880#issuecomment-681126330
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95664#issuecomment-681206712
+X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge conflict resolved. Anyone keen on merging?
+@siraben did you try: https://github.com/NixOS/nixpkgs/pull/89150
