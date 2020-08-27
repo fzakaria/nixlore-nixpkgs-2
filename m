@@ -1,15 +1,19 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] makeModulesClosure: fixup firmware extraction
-Date: Thu, 27 Aug 2020 10:55:25 +0000
-Message-ID: <96008.c681875799@nixpkgs.nixlore.dev>
-In-Reply-To: <96008@nixpkgs.nixlore.dev>
-References: <96008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tensorflow: update to 2.3.0
+Date: Thu, 27 Aug 2020 11:05:01 +0000
+Message-ID: <95824.r476610977@nixpkgs.nixlore.dev>
+In-Reply-To: <95824@nixpkgs.nixlore.dev>
+References: <95824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96008#issuecomment-681875799
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95824#pullrequestreview-476610977
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since the patch for `kmod` is a mass rebuild and did not make it into the last staging round before branch-off for 20.09, something like this should probably go into master (before branch-off).
+Approved.
+
+Tested with CUDA 11, `python37` and `python38`, trained a small model, worked perfectly!
+
+Reviewed-by: danieldk <danieldk@users.noreply.github.com>
