@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: fix #96408
-Date: Thu, 27 Aug 2020 01:34:38 +0000
-Message-ID: <96421.c681252299@nixpkgs.nixlore.dev>
-In-Reply-To: <96421@nixpkgs.nixlore.dev>
-References: <96421@nixpkgs.nixlore.dev>
+Subject: Re: Docs: dockerTools
+Date: Thu, 27 Aug 2020 01:35:40 +0000
+Message-ID: <96410.c681254566@nixpkgs.nixlore.dev>
+In-Reply-To: <96410@nixpkgs.nixlore.dev>
+References: <96410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96421#issuecomment-681252299
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96410#issuecomment-681254566
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> My prioritization algorithm is a simple graph-based popularity contest. The idea is to weight each node more heavily the deeper and more references they have.
 
-https://discourse.nixos.org/t/dockertools-imprecisions/8770/12
+out of: https://grahamc.com/blog/nix-and-layered-docker-images
