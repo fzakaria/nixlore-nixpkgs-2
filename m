@@ -1,25 +1,52 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doc: fix wording on dockertools
-Date: Thu, 27 Aug 2020 06:20:37 +0000
-Message-ID: <96424.rc478172654@nixpkgs.nixlore.dev>
-In-Reply-To: <96424.patch.4185a80dce72@nixpkgs.nixlore.dev>
-References: <96424@nixpkgs.nixlore.dev> <96424.patch.4185a80dce72@nixpkgs.nixlore.dev>
+Subject: Re: nginx: can't change cache and log directories
+Date: Thu, 27 Aug 2020 06:33:20 +0000
+Message-ID: <96191.c681622232@nixpkgs.nixlore.dev>
+In-Reply-To: <96191@nixpkgs.nixlore.dev>
+References: <96191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96424#discussion_r478172654
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96191#issuecomment-681622232
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/builders/images/dockertools.xml b/doc/builders/images/dockertools.xml
-> @@ -12,7 +12,7 @@
->    <title>buildImage</title>
-> 
->    <para>
-> -   This function is analogous to the <command>docker build</command> command, in that it can be used to build a Docker-compatible repository tarball containing a single image with one or multiple layers. As such, the result is suitable for being loaded in Docker with <command>docker load</command>.
-> +   This function is analogous to the <command>docker build</command> command, in that it can be used to build a Docker-compatible repository tarball containing a single image with one or multiple layers. As such, the <emphasis>result</emphasis> is suitable for being loaded into the local image store with <command>docker load ./result</command> or even directly into an image registry (e.g. using <command>skopeo</command>).
+@koslambrou check work nginx with this nginx configuration:
+```
+daemon off;
+pid /home/user/nginx_test/logs/nginx.pid;
+events {
+  use epoll;
+  worker_connections  128;
+}
+error_log /home/user/nginx_test/logs/error.log info;
+http {
+  client_body_temp_path /tmp/nginx_cache_client_body;
+  proxy_temp_path /tmp/nginx_cache_proxy;
+  fastcgi_temp_path /tmp/nginx_cache_fastcgi;
+  uwsgi_temp_path /tmp/nginx_cache_uwsgi;
+  scgi_temp_path /tmp/nginx_cache_scgi;
 
-```suggestion
-   This function is analogous to the <command>docker build</command> command, in that it can be used to build a Docker-compatible repository tarball containing a single image with one or multiple layers. As such, the <emphasis>result</emphasis> is suitable for being loaded into the local image store with <command>docker load -i ./result</command> or even directly into an image registry (e.g. using <command>skopeo</command>).
+  server {
+    listen 0.0.0.0:8080;
+    root /home/user/nginx_test;
+    access_log /home/user/nginx_test/logs/site_access.log;
+    error_log /home/user/nginx_test/logs/site_error.log;
+    location / {
+      index index.html;
+    }
+  }
+}
+```
+
+```
+nginx -c /home/user/nginx_test/test.conf -p /home/user/nginx_test
+```
+
+```
+nginx: [alert] could not open error log file: open() "/var/log/nginx/error.log" failed (2: No such file or directory)
+2020/08/27 09:29:28 [notice] 112061#112061: ModSecurity-nginx v1.0.1 (rules loaded inline/local/remote: 0/0/0)
+^C%
+Time: 0h:01m:48s
 ```
