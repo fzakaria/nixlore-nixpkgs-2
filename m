@@ -1,37 +1,31 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.black: 19.10b0 -> 20.8b1
-Date: Thu, 27 Aug 2020 13:17:31 +0000
-Message-ID: <96456.rc478411373@nixpkgs.nixlore.dev>
-In-Reply-To: <96456.patch.2743e515a5a7@nixpkgs.nixlore.dev>
-References: <96456@nixpkgs.nixlore.dev> <96456.patch.2743e515a5a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] broot: 0.20.0 -> 0.20.3
+Date: Thu, 27 Aug 2020 13:20:37 +0000
+Message-ID: <96467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96456#discussion_r478411373
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96467
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/black/default.nix b/pkgs/development/python-modules/black/default.nix
-> @@ -23,14 +23,19 @@ buildPythonPackage rec {
-> [...]
-> +      --deselect tests/test_primer.py::PrimerCLITests::test_async_main
->    '';
->  
-> -  propagatedBuildInputs = [ attrs appdirs click toml aiohttp aiohttp-cors pathspec regex typed-ast ];
-> +  propagatedBuildInputs = [ attrs appdirs click toml aiohttp aiohttp-cors pathspec regex typed-ast mypy-extensions typing-extensions ];
->  
->    meta = with stdenv.lib; {
->      description = "The uncompromising Python code formatter";
+###### Motivation for this change
 
-Add changelog below homepage:
-```suggestion
-    description = "The uncompromising Python code formatter";
-    changelog = "https://black.readthedocs.io/en/stable/change_log.html";
-```
+###### Things done
 
-or one of following:
-```
-changelog = "https://github.com/psf/black/blob/${version}/CHANGES.md";
-changelog = "https://github.com/psf/black/releases/tag/${version}";
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96467
+base-commit: 7b162ee6e7fe8d7d05752b9af823f8a7175c2ecf
