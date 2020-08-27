@@ -1,27 +1,17 @@
-From: "nagisa" <nagisa@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] odafileconverter: init at 21.7.0.0
-Date: Wed, 26 Aug 2020 23:49:41 +0000
-Message-ID: <95392.rc477703513@nixpkgs.nixlore.dev>
-In-Reply-To: <95392.rc476428637@nixpkgs.nixlore.dev>
-References: <95392@nixpkgs.nixlore.dev> <95392.rc476428637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appmenu-gtk-module: init at 0.7.6
+Date: Thu, 27 Aug 2020 00:24:15 +0000
+Message-ID: <95412.c681190842@nixpkgs.nixlore.dev>
+In-Reply-To: <95412@nixpkgs.nixlore.dev>
+References: <95412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95392#discussion_r477703513
-X-GitHub-Login: nagisa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95412#issuecomment-681190842
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/odafileconverter/default.nix b/pkgs/applications/graphics/odafileconverter/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  fixupPhase = ''
-> +    echo "setting interpreter"
-> +    patchelf --set-interpreter "''$(cat $NIX_CC/nix-support/dynamic-linker)" $out/libexec/ODAFileConverter
-> +    patchelf --set-rpath '${rpath}' $out/libexec/ODAFileConverter
-> +    wrapQtApp $out/libexec/ODAFileConverter
-> +    mv $out/libexec/ODAFileConverter $out/bin
-> +
-> +    find $out/libexec -type f | while read file; do
+> We use `GTK_PATH` environment variable for both GTK 2 and GTK 3. @worldofpeace do you remember how does GTK choose matching version of modules?
 
-Done.
+I think it's `GTK_MODULES` for both and just gtk3 is `GTK3_MODULES`.
