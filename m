@@ -1,68 +1,27 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] numpy: set runtime_library_dirs too
-Date: Thu, 27 Aug 2020 02:15:24 +0000
-Message-ID: <96423.patch.b040dff0191a@nixpkgs.nixlore.dev>
-In-Reply-To: <96423@nixpkgs.nixlore.dev>
-References: <96423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: fix #96408
+Date: Thu, 27 Aug 2020 02:31:49 +0000
+Message-ID: <96421.rc477957990@nixpkgs.nixlore.dev>
+In-Reply-To: <96421.patch.fc8876fc0512@nixpkgs.nixlore.dev>
+References: <96421@nixpkgs.nixlore.dev> <96421.patch.fc8876fc0512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96423/commits/b040dff0191aeada917bb5375de4f25e3575c210
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96421#discussion_r477957990
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This appears to be needed in some Python distutils for the library to
-get on RPATH correctly. I’m not sure why this worked before, but I
-needed this value set for Python 3.8 numpy to work correctly.
----
- pkgs/development/python-modules/numpy/1.16.nix    | 3 +++
- pkgs/development/python-modules/numpy/default.nix | 3 +++
- 2 files changed, 6 insertions(+)
+> diff --git a/doc/builders/images/dockertools.xml b/doc/builders/images/dockertools.xml
+> @@ -12,7 +12,7 @@
+>    <title>buildImage</title>
+> 
+>    <para>
+> -   This function is analogous to the <command>docker build</command> command, in that it can be used to build a Docker-compatible repository tarball containing a single image with one or multiple layers. As such, the result is suitable for being loaded in Docker with <command>docker load</command>.
+> +   This function is analogous to the <command>docker build</command> command, in that it can be used to build a Docker-compatible repository tarball containing a single image with one or multiple layers. As such, the <literal>./result/*</literal> is suitable for being loaded in Docker with <command>docker load</command>.
 
-diff --git a/pkgs/development/python-modules/numpy/1.16.nix b/pkgs/development/python-modules/numpy/1.16.nix
-index af419c5e0a41..9eedfd6cc241 100644
---- a/pkgs/development/python-modules/numpy/1.16.nix
-+++ b/pkgs/development/python-modules/numpy/1.16.nix
-@@ -21,15 +21,18 @@ let
-       ${blas.implementation} = {
-         include_dirs = "${lib.getDev blas}/include:${lib.getDev lapack}/include";
-         library_dirs = "${blas}/lib:${lapack}/lib";
-+        runtime_library_dirs = "${blas}/lib:${lapack}/lib";
-         libraries = "lapack,lapacke,blas,cblas";
-       };
-       lapack = {
-         include_dirs = "${lib.getDev lapack}/include";
-         library_dirs = "${lapack}/lib";
-+        runtime_library_dirs = "${lapack}/lib";
-       };
-       blas = {
-         include_dirs = "${lib.getDev blas}/include";
-         library_dirs = "${blas}/lib";
-+        runtime_library_dirs = "${blas}/lib";
-       };
-     });
-   };
-diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
-index 98ba0b5c6883..9502cdc5b0a0 100644
---- a/pkgs/development/python-modules/numpy/default.nix
-+++ b/pkgs/development/python-modules/numpy/default.nix
-@@ -22,15 +22,18 @@ let
-       ${blas.implementation} = {
-         include_dirs = "${lib.getDev blas}/include:${lib.getDev lapack}/include";
-         library_dirs = "${blas}/lib:${lapack}/lib";
-+        runtime_library_dirs = "${blas}/lib:${lapack}/lib";
-         libraries = "lapack,lapacke,blas,cblas";
-       };
-       lapack = {
-         include_dirs = "${lib.getDev lapack}/include";
-         library_dirs = "${lapack}/lib";
-+        runtime_library_dirs = "${lapack}/lib";
-       };
-       blas = {
-         include_dirs = "${lib.getDev blas}/include";
-         library_dirs = "${blas}/lib";
-+        runtime_library_dirs = "${blas}/lib";
-       };
-     });
-   };
+The output of a `dockerTools` is a docker image, a .tar.gz. Representing it as `./result/`, which implies a directory, is wrong.
+
+Additionally, a *result* is not necessarily a symlink as produced by `nix-build`. It is a store path, which can be used as inputs to other derivations too. The word *result* does not need further qualifications as it is just the word, with a well-known definition in the context of Nix builds.
+
+What it might benefit from, if it is possible with the documentation tooling (current or incoming) is a link to a glossary of terms. Though this circles back to the concept that the reference documentation assumes a level of familiarity with Nix.
