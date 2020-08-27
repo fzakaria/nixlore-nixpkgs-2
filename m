@@ -1,38 +1,42 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jitwit" <jitwit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.breathe: 4.19.2 -> 4.20.0
-Date: Thu, 27 Aug 2020 19:55:53 +0000
-Message-ID: <96493.patch.da22961f6b89@nixpkgs.nixlore.dev>
-In-Reply-To: <96493@nixpkgs.nixlore.dev>
-References: <96493@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] j: j901e -> j901f
+Date: Thu, 27 Aug 2020 19:55:56 +0000
+Message-ID: <96494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96493/commits/da22961f6b89e5df32be8ecc859e8cabd5527008
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96494
+X-GitHub-Login: jitwit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/breathe/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/breathe/default.nix b/pkgs/development/python-modules/breathe/default.nix
-index d6fd70031aa6..5afb3bfffcfb 100644
---- a/pkgs/development/python-modules/breathe/default.nix
-+++ b/pkgs/development/python-modules/breathe/default.nix
-@@ -1,13 +1,13 @@
- { lib, fetchPypi, buildPythonPackage, docutils, six, sphinx, isPy3k, isPy27 }:
- 
- buildPythonPackage rec {
--  version = "4.19.2";
-+  version = "4.20.0";
-   pname = "breathe";
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1mzcggfr61lqkn6sghg842ah9slfjr0ikc776vbx60iqqw9l1gvn";
-+    sha256 = "d7e1e1ee9b0615423b7e9abc64f0afe12e7bcf32c817a8fd1d9c8c3c4b3d71c9";
-   };
- 
-   propagatedBuildInputs = [ docutils six sphinx ];
+Update version. j901e has a nasty memory aliasing bug:
+```j
+   ]n=.i.3
+0 1 2
+   ]n=.>:n
+1 2 3
+   i.3
+1 2 3
+```
+which is fixed in j901f.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96494
+base-commit: 0cff30bb44063c627dd033ccca8155ace853d4d9
