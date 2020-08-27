@@ -1,27 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildRustPackage: add darwin Security to buildInputs
-Date: Thu, 27 Aug 2020 03:52:16 +0000
-Message-ID: <95556.rc478063716@nixpkgs.nixlore.dev>
-In-Reply-To: <95556.rc471066522@nixpkgs.nixlore.dev>
-References: <95556@nixpkgs.nixlore.dev> <95556.rc471066522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kimg: init at 0.3.0
+Date: Thu, 27 Aug 2020 05:47:32 +0000
+Message-ID: <95890.rc478149953@nixpkgs.nixlore.dev>
+In-Reply-To: <95890.patch.a105fd3820f7@nixpkgs.nixlore.dev>
+References: <95890@nixpkgs.nixlore.dev> <95890.patch.a105fd3820f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95556#discussion_r478063716
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95890#discussion_r478149953
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
-> @@ -89,7 +90,9 @@ stdenv.mkDerivation (args // {
->    patchRegistryDeps = ./patch-registry-deps;
->  
->    nativeBuildInputs = nativeBuildInputs ++ [ cacert git cargo rustc ];
-> -  buildInputs = buildInputs ++ stdenv.lib.optional stdenv.hostPlatform.isMinGW windows.pthreads;
-> +  buildInputs = buildInputs
-> +  ++ stdenv.lib.optional stdenv.hostPlatform.isMinGW windows.pthreads
-> +  ++ stdenv.lib.optional stdenv.hostPlatform.isDarwin darwin.apple_sdk.frameworks.Security;
+> diff --git a/pkgs/development/tools/misc/kimg/default.nix b/pkgs/development/tools/misc/kimg/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "KnightOS";
+> +    repo = "kimg";
+> +    rev = version;
+> +    sha256 = "00gj420m0jvhgm8kkslw8r69nl7r73bxrh6gqs2mx16ymcpkanpk";
+> +  };
+> +
+> +  nativeBuildInputs = [ cmake asciidoc pkgconfig imagemagick7Big ];
 
-I'd like to continue with this but I don't know that I've got the time to see it through at the moment.
-
-Apologies for my ranty comments, rereading them I probably come across harsher than I intended.
+Sounds like imagemagick should go to regular buildInputs.
