@@ -1,26 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wxGTK*: Remove abandoned dependencies
-Date: Thu, 27 Aug 2020 16:49:25 +0000
-Message-ID: <96120.c682066770@nixpkgs.nixlore.dev>
-In-Reply-To: <96120@nixpkgs.nixlore.dev>
-References: <96120@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/18]_noto-fonts-emoji:_unstable-2019-10-22_?= =?utf-8?q?=E2=86=92_unstable-2020-08-20;_twitter-color-emoji:_12.1.5_?= =?utf-8?q?=E2=86=92_13.0.1?=
+Date: Thu, 27 Aug 2020 16:51:58 +0000
+Message-ID: <96315.rc478560192@nixpkgs.nixlore.dev>
+In-Reply-To: <96315.rc478537441@nixpkgs.nixlore.dev>
+References: <96315@nixpkgs.nixlore.dev> <96315.rc478537441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96120#issuecomment-682066770
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96315#discussion_r478560192
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At least 28 builds fine.
+> diff --git a/pkgs/development/python-modules/fontPens/default.nix b/pkgs/development/python-modules/fontPens/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +    sha256 = "1za15dzsnymq6d9x7xdfqwgw4a3003wj75fn2crhyidkfd2s3nd6";
+> +    extension = "zip";
+> +  };
+> +
+> +  propagatedBuildInputs = [ fonttools ];
+> +
+> +  # can't check due to circular dependency with fontParts
+> +  doCheck = false;
 
-From the error message, it sounds like it revealed an underspecified dependency that was previously masked by propagation:
-```
-./vidxanm.cpp:23:10: fatal error: X11/Intrinsic.h: No such file or directory
-   23 | #include <X11/Intrinsic.h>
-      |          ^~~~~~~~~~~~~~~~~
-compilation terminated.
-```
-Did not have time to look into it yet, though.
-
-**Edit:** Looks like it does not affect the build.
+Added in 21d369c55f5e3952cc372764b0f58b778baac62c.
