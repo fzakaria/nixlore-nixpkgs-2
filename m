@@ -1,27 +1,33 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/18]_noto-fonts-emoji:_unstable-2019-10-22_?= =?utf-8?q?=E2=86=92_unstable-2020-08-20;_twitter-color-emoji:_12.1.5_?= =?utf-8?q?=E2=86=92_13.0.1?=
-Date: Thu, 27 Aug 2020 16:52:54 +0000
-Message-ID: <96315.rc478560709@nixpkgs.nixlore.dev>
-In-Reply-To: <96315.rc478536001@nixpkgs.nixlore.dev>
-References: <96315@nixpkgs.nixlore.dev> <96315.rc478536001@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libmesode: Add a patch from upstream to fix SSL verification
+Date: Thu, 27 Aug 2020 17:01:12 +0000
+Message-ID: <96486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96315#discussion_r478560709
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96486
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/noto-fonts/default.nix b/pkgs/data/fonts/noto-fonts/default.nix
-> @@ -110,25 +111,29 @@ in
-> [...]
-> +      sha256 = "1vak4s1p4wlwzpnqfb1c2sg62q82gnjpnmqrfz8xl6bd0z55imzy";
->      };
->  
-> -    buildInputs = [ cairo ];
-> -    nativeBuildInputs = [ pngquant optipng which cairo pkgconfig imagemagick ]
-> -                     ++ (with python3Packages; [ python fonttools nototools ]);
-> +    nativeBuildInputs = [ cairo imagemagick zopfli pngquant which
-> +                          pkgconfig emojiPythonEnv ];
+###### Motivation for this change
 
-Done in 84dfeee7d823bc2e0744b703681ae891526cd0e6.
+SSL certificate verification in `profanity` (`libmesode` consumer) does not work because NixOS ships CA certificates in a file. The upstream profanity-im/libmesode@532ed1e9d3e71e5bea0752e03dbacd4139d750d1 fixes this.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96486
+base-commit: 1e82e12a40ed65316e9e221aec74b3d1b51a80ba
