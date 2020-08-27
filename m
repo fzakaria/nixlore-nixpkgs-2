@@ -1,39 +1,17 @@
-From: "Pheoxy" <Pheoxy@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Virtualbox 6.1.x error 9 on nixos-install
-Date: Thu, 27 Aug 2020 09:40:37 +0000
-Message-ID: <96452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lib/test*: remove perl test driver
+Date: Thu, 27 Aug 2020 09:42:55 +0000
+Message-ID: <96396.c681842644@nixpkgs.nixlore.dev>
+In-Reply-To: <96396@nixpkgs.nixlore.dev>
+References: <96396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96452
-X-GitHub-Login: Pheoxy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96396#issuecomment-681842644
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Virtualbox version 6.1.x will error on install.
+@aszlig I don't see how https://github.com/NixOS/nixpkgs/issues/72964 should block merging this in. I agree this would be nice, but I don't know if finding a linter ignoring line lengths is too hard, or if just noone has picked up the task yet. All of nixpkgs managed to somewhat work around these issues too :-)
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Install Virtualbox 6.1.x
-2. Create a NixOS vm and configure normally.
-3. Run `nixos-install`
-
-**Expected behavior**
-The install will error on `nixos-system-nixos` dependencies `error 9 while decompressing xz file`.
-
-**Metadata**
-`nix-shell -p nix-info --run "nix-info -m"`
-these paths will be fetched (0.05 MiB download, 0.28 MiB unpacked):
-  /nix/store/d43v6bx7r6fcaq3fbbfd5mwh1f5s7rmg-bash-interactive-4.4-p23-dev
-copying path '/nix/store/d43v6bx7r6fcaq3fbbfd5mwh1f5s7rmg-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.61, NixOS, 20.03.2849.feff2fa6659 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.6`
- - channels(root): `"nixos-20.03.2849.feff2fa6659"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/96452
+This perl driver has been deprecated for a whole release now, and removing it from nixpkgs for the 20.09 release has been announced as well.
