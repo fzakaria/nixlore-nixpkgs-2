@@ -1,61 +1,29 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: k2pdfopt is missing tesseract data
-Date: Thu, 27 Aug 2020 19:50:53 +0000
-Message-ID: <96492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: editorconfig fixes
+Date: Thu, 27 Aug 2020 19:50:56 +0000
+Message-ID: <96438.r477032365@nixpkgs.nixlore.dev>
+In-Reply-To: <96438@nixpkgs.nixlore.dev>
+References: <96438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96492
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96438#pullrequestreview-477032365
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-k2pdfopt is missing tesseract data so I imagine OCR of french does not work so well.
+Approved.
 
-```
-k2pdfopt v2.51a (w/MuPDF,DjVuLibre,OCR) (c) 1970, GPLv3, http://willus.com
-    Compiled Jan  1 1970 with Gnu C v9.2.0 for Linux on x64.
+LGTM
 
-Initializing OCR for 2 threads ..
-4.1.1 [SSE+AVX]
-    Tesseract data folder = ''
-    Tesseract languages: eng [LSTM+Tess]
+failures are broken on target branch
 ```
+https://github.com/NixOS/nixpkgs/pull/96438
+2 packages failed to build:
+python37Packages.sumo python38Packages.sumo
 
-**To Reproduce**
-Steps to reproduce the behavior:
-```
-k2pdfopt -x -gs -ui- -col 1 /tmp/foo.pdf
+16 packages built:
+python27Packages.palettable python27Packages.rhpl python37Packages.dftfit python37Packages.lammps-cython python37Packages.nassl python37Packages.palettable python37Packages.pymatgen python37Packages.pymatgen-lammps python37Packages.sslyze python38Packages.dftfit python38Packages.lammps-cython python38Packages.nassl python38Packages.palettable python38Packages.pymatgen python38Packages.pymatgen-lammps sslyze
 ```
 
-**Expected behavior**
-Tesseract has french :)
-
-**Additional context**
-the tesseract derivation has options to enable only specific languages, and defaults to all languages.
-
-**Notify maintainers**
-@bosu @danielfullmer 
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.7.15, NixOS, 20.03.2778.20904118004 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.6`
- - channels(root): `"nixos-20.03.2778.20904118004, nixos-hardware, nixos-unstable-20.09pre237781.32b46dd897a"`
- - channels(symphorien): `"home-manager-20.03"`
- - channels(foo): `"home-manager-20.03"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: [ k2pdfopt ]
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/96492
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
