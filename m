@@ -1,38 +1,50 @@
 From: "galagora" <lightningstrikeiv@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] modem-manager-gui: remove docs patch
-Date: Thu, 27 Aug 2020 00:30:48 +0000
-Message-ID: <96418.patch.a041da0faa05@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] modem-manager-gui: replace libappindicator-gtk3
+Date: Thu, 27 Aug 2020 00:30:49 +0000
+Message-ID: <96418.patch.22e9ad4654a4@nixpkgs.nixlore.dev>
 In-Reply-To: <96418@nixpkgs.nixlore.dev>
 References: <96418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96418/commits/a041da0faa05345d14df220b9153163ed5dc9dbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96418/commits/22e9ad4654a4f8affab077bdc6bc3569f4ab06e4
 X-GitHub-Login: Galagora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Included in current release
+libappindicator-gtk3 is unmaintained, should be replaced with fork (see #96420)
 ---
- .../applications/networking/modem-manager-gui/default.nix | 8 --------
- 1 file changed, 8 deletions(-)
+ pkgs/applications/networking/modem-manager-gui/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/modem-manager-gui/default.nix b/pkgs/applications/networking/modem-manager-gui/default.nix
-index 1709db3bf031..811c89f6c815 100644
+index 811c89f6c815..64b1be363f34 100644
 --- a/pkgs/applications/networking/modem-manager-gui/default.nix
 +++ b/pkgs/applications/networking/modem-manager-gui/default.nix
-@@ -27,14 +27,6 @@ stdenv.mkDerivation rec {
-     sha256 = "1pjx4rbsxa7gcs628yjkwb0zqrm5xq8pkmp0cfk4flfk1ryflmgr";
-   };
+@@ -8,7 +8,7 @@
+ , gtkspell3
+ , ofono
+ , itstool
+-, libappindicator-gtk3
++, libayatana-appindicator-gtk3
+ , perlPackages
+ , glibcLocales
+ , meson
+@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
+     gdbm
+     gtkspell3
+     ofono
+-    libappindicator-gtk3
++    libayatana-appindicator-gtk3
+   ];
  
--  patches = [
--    # Fix docs build
--    (fetchpatch {
--      url = "https://bitbucket.org/linuxonly/modem-manager-gui/commits/68fb09c12413b7de9b7477cbf4241c3527568325/raw";
--      sha256 = "033nrlhjlk0zvadv5g9n2id53ajagswf77mda0ixnrskyi7wiig7";
--    })
--  ];
--
-   nativeBuildInputs = [
-     pkgconfig
-     python3
+   postPatch = ''
+@@ -59,7 +59,7 @@ stdenv.mkDerivation rec {
+     '';
+     homepage = "https://linuxonly.ru/page/modem-manager-gui";
+     license = licenses.gpl3;
+-    maintainers = with maintainers; [ ahuzik ];
++    maintainers = with maintainers; [ ahuzik galagora ];
+     platforms = platforms.linux;
+   };
+ }
