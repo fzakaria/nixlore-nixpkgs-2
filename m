@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: electrum: broken on master because of dnspython update
-Date: Thu, 27 Aug 2020 16:52:19 +0000
-Message-ID: <96477.c682068247@nixpkgs.nixlore.dev>
-In-Reply-To: <96477@nixpkgs.nixlore.dev>
-References: <96477@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/18]_noto-fonts-emoji:_unstable-2019-10-22_?= =?utf-8?q?=E2=86=92_unstable-2020-08-20;_twitter-color-emoji:_12.1.5_?= =?utf-8?q?=E2=86=92_13.0.1?=
+Date: Thu, 27 Aug 2020 16:52:24 +0000
+Message-ID: <96315.c682068284@nixpkgs.nixlore.dev>
+In-Reply-To: <96315@nixpkgs.nixlore.dev>
+References: <96315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96477#issuecomment-682068247
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96315#issuecomment-682068284
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If there are more failures due to this update, we may want to do this. Otherwise, electrum should instead override the Python package set with a version that fulfills its requirements.
+@GrahamcOfBorg build python3Packages.fonttools python3Packages.afdko python3Packages.nototools
