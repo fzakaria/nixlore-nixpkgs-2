@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kimg: init at 0.3.0
-Date: Thu, 27 Aug 2020 05:47:32 +0000
-Message-ID: <95890.rc478149953@nixpkgs.nixlore.dev>
-In-Reply-To: <95890.patch.a105fd3820f7@nixpkgs.nixlore.dev>
-References: <95890@nixpkgs.nixlore.dev> <95890.patch.a105fd3820f7@nixpkgs.nixlore.dev>
+Date: Thu, 27 Aug 2020 05:54:56 +0000
+Message-ID: <95890.rc478154911@nixpkgs.nixlore.dev>
+In-Reply-To: <95890.rc478149953@nixpkgs.nixlore.dev>
+References: <95890@nixpkgs.nixlore.dev> <95890.rc478149953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95890#discussion_r478149953
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95890#discussion_r478154911
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  nativeBuildInputs = [ cmake asciidoc pkgconfig imagemagick7Big ];
 
-Sounds like imagemagick should go to regular buildInputs.
+It is used with `asciidoc` to generate the man pages, so it should be in `nativeBuildInputs`.
