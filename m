@@ -1,22 +1,33 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "v0d1ch" <v0d1ch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.black: 19.10b0 -> 20.8b1
-Date: Thu, 27 Aug 2020 13:06:05 +0000
-Message-ID: <96456.rc478403859@nixpkgs.nixlore.dev>
-In-Reply-To: <96456.patch.2743e515a5a7@nixpkgs.nixlore.dev>
-References: <96456@nixpkgs.nixlore.dev> <96456.patch.2743e515a5a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] 71766 Viber hash mismatch in fixed-output derivation
+Date: Thu, 27 Aug 2020 13:06:59 +0000
+Message-ID: <96465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96456#discussion_r478403859
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96465
+X-GitHub-Login: v0d1ch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/black/default.nix b/pkgs/development/python-modules/black/default.nix
-> @@ -23,14 +23,19 @@ buildPythonPackage rec {
->  
->    # Don't know why these tests fails
->    # Disable test_expression_diff, because it fails on darwin
-> +  # Disable Primer* tests because they depend on black beeing in PATH
+###### Motivation for this change
+Viber is broken because of sha256 mismatch. It will probably happen again when they issue new version so it would be good if
+we could pin the download link to some specific version.
 
-Wouldn't it be better just to add black to the path for the purposes of this test?
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96465
+base-commit: ab247348cbce60cf2c6b8a4a3ce70e25528265c0
