@@ -1,19 +1,29 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "sveitser" <sveitser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kubernetes: certmgr.service fails on pre start because of legacy Common Name field
-Date: Thu, 27 Aug 2020 12:00:42 +0000
-Message-ID: <96083.c681903986@nixpkgs.nixlore.dev>
-In-Reply-To: <96083@nixpkgs.nixlore.dev>
-References: <96083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python.pkgs.black: 19.10b0 -> 20.8b1
+Date: Thu, 27 Aug 2020 12:15:41 +0000
+Message-ID: <96456.rc478372973@nixpkgs.nixlore.dev>
+In-Reply-To: <96456.patch.2743e515a5a7@nixpkgs.nixlore.dev>
+References: <96456@nixpkgs.nixlore.dev> <96456.patch.2743e515a5a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96083#issuecomment-681903986
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96456#discussion_r478372973
+X-GitHub-Login: sveitser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks like it's been broken on unstable for a couple of weeks.
-> 
-> I'll see if I can bisect it sometime in the next couple of days.
+> diff --git a/pkgs/development/python-modules/black/default.nix b/pkgs/development/python-modules/black/default.nix
+> @@ -23,14 +23,19 @@ buildPythonPackage rec {
+> [...]
+>    # Don't know why these tests fails
+>    # Disable test_expression_diff, because it fails on darwin
+> +  # Disable Primer* tests because they depend on black beeing in PATH
+>    checkPhase = ''
+>      LC_ALL="en_US.UTF-8" pytest \
+>        --deselect tests/test_black.py::BlackTestCase::test_expression_diff \
+>        --deselect tests/test_black.py::BlackTestCase::test_cache_multiple_files \
+>        --deselect tests/test_black.py::BlackTestCase::test_failed_formatting_does_not_get_cached
 
-This would be wonderful, thank you so much @zowoq :pray: !
+@TheDelus Missing a continuation backslash in the line above.
+
+Otherwise LGTM.
