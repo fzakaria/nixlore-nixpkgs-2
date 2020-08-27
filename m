@@ -1,36 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pipenv: 2020.6.2 -> 2020.8.13
-Date: Thu, 27 Aug 2020 08:02:41 +0000
-Message-ID: <96448.patch.f896f3b8356b@nixpkgs.nixlore.dev>
-In-Reply-To: <96448@nixpkgs.nixlore.dev>
-References: <96448@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jetbrains: update
+Date: Thu, 27 Aug 2020 08:10:05 +0000
+Message-ID: <96449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96448/commits/f896f3b8356b82a4179534f0f7482c418e8e5c0a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96449
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/pipenv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Used ./update.pl, no other changes.
 
-diff --git a/pkgs/development/tools/pipenv/default.nix b/pkgs/development/tools/pipenv/default.nix
-index 1474ba56a140..3a6ea879e58b 100644
---- a/pkgs/development/tools/pipenv/default.nix
-+++ b/pkgs/development/tools/pipenv/default.nix
-@@ -18,11 +18,11 @@ let
- 
- in buildPythonApplication rec {
-   pname = "pipenv";
--  version = "2020.6.2";
-+  version = "2020.8.13";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "12s7c3f3k5v1szdhklsxwisf9v3dk4mb9fh7762afpgs8mrrmm3x";
-+    sha256 = "eff0e10eadb330f612edfa5051d3d8e775e9e0e918c3c50361da703bd0daa035";
-   };
- 
-   LC_ALL = "en_US.UTF-8";
+Tested by building and running a Scala project in idea-community
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96449
+base-commit: c265ca02ca1ec0d6d2d510b7cd6115a3ba45298c
