@@ -1,36 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.bitarray: 1.5.1 -> 1.5.3
-Date: Thu, 27 Aug 2020 21:20:46 +0000
-Message-ID: <96498.patch.36c73f5a002a@nixpkgs.nixlore.dev>
-In-Reply-To: <96498@nixpkgs.nixlore.dev>
-References: <96498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfsUnstable: 0.8.4 -> 2.0.0-rc1
+Date: Thu, 27 Aug 2020 21:32:33 +0000
+Message-ID: <96432.c682201996@nixpkgs.nixlore.dev>
+In-Reply-To: <96432@nixpkgs.nixlore.dev>
+References: <96432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96498/commits/36c73f5a002a797193c0a4edb503a260f7d49c89
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96432#issuecomment-682201996
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bitarray/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/development/python-modules/bitarray/default.nix b/pkgs/development/python-modules/bitarray/default.nix
-index c6a82d8ec42c..1e995af39207 100644
---- a/pkgs/development/python-modules/bitarray/default.nix
-+++ b/pkgs/development/python-modules/bitarray/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "bitarray";
--  version = "1.5.1";
-+  version = "1.5.3";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "45bba08bc142781ec7e18a847735219390808f9b6279c356252edddaee1f5fcd";
-+    sha256 = "567631fc922b1c2c528c376795f18dcc0604d18702e0b8b50e8e35f0474214a5";
-   };
- 
-   meta = with lib; {
+https://discourse.nixos.org/t/prs-ready-for-review/3032/274
