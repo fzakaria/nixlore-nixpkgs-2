@@ -1,32 +1,52 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.phonopy: fix build and tests
-Date: Thu, 27 Aug 2020 22:29:58 +0000
-Message-ID: <96501@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.phonopy: fix build and tests
+Date: Thu, 27 Aug 2020 22:29:59 +0000
+Message-ID: <96501.patch.135a6f83ea10@nixpkgs.nixlore.dev>
+In-Reply-To: <96501@nixpkgs.nixlore.dev>
+References: <96501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96501/commits/135a6f83ea104b73bc118e4bf3bf92476adb4a71
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-noticed it was broken reviewing other packages
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96501
-base-commit: e14d5a2cf125d029b374d8c0ff2715be95fc829d
+ .../python-modules/phonopy/default.nix         | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/phonopy/default.nix b/pkgs/development/python-modules/phonopy/default.nix
+index 3bc510f678a4..b476543c06a9 100644
+--- a/pkgs/development/python-modules/phonopy/default.nix
++++ b/pkgs/development/python-modules/phonopy/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, buildPythonPackage, python, fetchPypi, numpy, pyyaml, matplotlib, h5py }:
++{ stdenv, buildPythonPackage, python, fetchPypi, numpy, pyyaml, matplotlib, h5py, spglib, pytestCheckHook }:
+ 
+ buildPythonPackage rec {
+   pname = "phonopy";
+@@ -9,15 +9,15 @@ buildPythonPackage rec {
+     sha256 = "482c6ff29c058d091ac885e561e28ba3e516ea9e91c44a951cad11f3ae19856c";
+   };
+ 
+-  propagatedBuildInputs = [ numpy pyyaml matplotlib h5py ];
++  propagatedBuildInputs = [ numpy pyyaml matplotlib h5py spglib ];
+ 
+-  checkPhase = ''
+-    cd test
+-    # dynamic structure factor test ocassionally fails do to roundoff
+-    # see issue https://github.com/atztogo/phonopy/issues/79
+-    rm spectrum/test_dynamic_structure_factor.py
+-    ${python.interpreter} -m unittest discover -b
+-    cd ../..
++  checkInputs = [ pytestCheckHook ];
++  # flakey due to floating point inaccuracy
++  disabledTests = [ "test_NaCl" ];
++
++  # prevent pytest from importing local directory
++  preCheck = ''
++    rm -r phonopy
+   '';
+ 
+   meta = with stdenv.lib; {
