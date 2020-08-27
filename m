@@ -1,15 +1,15 @@
-From: "jnsaff" <jnsaff@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] linux_testing_bcachefs: 5.3 -> 5.7
-Date: Tue, 25 Aug 2020 08:39:12 +0000
-Message-ID: <91749.c679888995@nixpkgs.nixlore.dev>
-In-Reply-To: <91749@nixpkgs.nixlore.dev>
-References: <91749@nixpkgs.nixlore.dev>
+Subject: Re: z3: Add Java bindings
+Date: Thu, 27 Aug 2020 11:14:28 +0000
+Message-ID: <91939.c681884144@nixpkgs.nixlore.dev>
+In-Reply-To: <91939@nixpkgs.nixlore.dev>
+References: <91939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91749#issuecomment-679888995
-X-GitHub-Login: jnsaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91939#issuecomment-681884144
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also the IOCTL error for me was a mismatch between the tools version and the kernel version. When kernel was newer than tools this error was persistent, when updated to tools it went away.
+Fixed in #92096. Thank you Lorenz!
