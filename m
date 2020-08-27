@@ -1,23 +1,23 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.spotipy: fix build
-Date: Thu, 27 Aug 2020 20:34:36 +0000
-Message-ID: <96489.r477061068@nixpkgs.nixlore.dev>
-In-Reply-To: <96489@nixpkgs.nixlore.dev>
-References: <96489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.breathe: 4.19.2 -> 4.20.0
+Date: Thu, 27 Aug 2020 20:35:53 +0000
+Message-ID: <96493.r477061918@nixpkgs.nixlore.dev>
+In-Reply-To: <96493@nixpkgs.nixlore.dev>
+References: <96493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96489#pullrequestreview-477061068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96493#pullrequestreview-477061918
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are no tests included. Please try to checkout from source and check if they have unit tests, and try to run them. Unit tests give a good indication that they package has a high degree of validity and correctness given the python package set.
+Approved.
 
-If tests are not available, then please use `pythonImportsCheck` to import the most important modules. This isn't as good as unit tests, but will usually give a good indication of run-time errors. Please see [pythonImportsCheck documentation](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#using-pythonimportscheck) for more information.
+LGTM
 
-```
+Result of nixpkgs-review pr 96493 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+- python37Packages.breathe
+- python38Packages.breathe
 
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
-```
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
