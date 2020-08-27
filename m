@@ -1,17 +1,32 @@
-From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ncgopher: Init at 0.1.5
-Date: Thu, 27 Aug 2020 13:28:03 +0000
-Message-ID: <96372.c681948793@nixpkgs.nixlore.dev>
-In-Reply-To: <96372@nixpkgs.nixlore.dev>
-References: <96372@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jetbrains-mono: 2.001 -> 2.002
+Date: Thu, 27 Aug 2020 13:32:21 +0000
+Message-ID: <96470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96372#issuecomment-681948793
-X-GitHub-Login: OmnipotentEntity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96470
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds fine.  Executable runs.  ~~Attempting to browse gopherpedia I get an error when attempting to follow a link, but entering the url directly works fine.  I do not know if this is a bug with the program or a bug with the build.  But considering this is 0.1.5 it's probably a program bug.  So lgtm~~
+###### Motivation for this change
+https://github.com/JetBrains/JetBrainsMono/releases/tag/v2.002
 
-After relaunching the program I can no longer reproduce this error.  LGTM
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96470
+base-commit: 2995fa48cb4878756b9d64b27535737278d96f07
