@@ -1,31 +1,39 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] havoc: 2019-12-08 -> 0.3.1
-Date: Thu, 27 Aug 2020 23:11:09 +0000
-Message-ID: <96504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] havoc: 2019-12-08 -> 0.3.1
+Date: Thu, 27 Aug 2020 23:11:10 +0000
+Message-ID: <96504.patch.60275700136b@nixpkgs.nixlore.dev>
+In-Reply-To: <96504@nixpkgs.nixlore.dev>
+References: <96504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96504/commits/60275700136b0b5e4af39779d76bcb01de6f0e96
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96504
-base-commit: f99908924015bb83df8186b2c473919be35b43f0
+ pkgs/applications/misc/havoc/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/havoc/default.nix b/pkgs/applications/misc/havoc/default.nix
+index fc4cc680ca4d..a6d5278fc3c5 100644
+--- a/pkgs/applications/misc/havoc/default.nix
++++ b/pkgs/applications/misc/havoc/default.nix
+@@ -4,13 +4,13 @@
+ stdenv.mkDerivation rec {
+ 
+   pname = "havoc";
+-  version = "2019-12-08";
++  version = "0.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ii8";
+     repo = pname;
+-    rev = "507446c92ed7bf8380a58c5ba2b14aba5cdf412c";
+-    sha256 = "13nfnan1gmy4cqxmqv0rc8a4mcb1g62v73d56hy7z2psv4am7a09";
++    rev = version;
++    sha256 = "1g05r9j6srwz1krqvzckx80jn8fm48rkb4xp68953gy9yp2skg3k";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
