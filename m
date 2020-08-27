@@ -1,22 +1,31 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "georgewhewell" <georgewhewell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.graphviz: 0.10.1 -> 0.14.1
-Date: Thu, 27 Aug 2020 18:51:20 +0000
-Message-ID: <96451.r476993037@nixpkgs.nixlore.dev>
-In-Reply-To: <96451@nixpkgs.nixlore.dev>
-References: <96451@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.spotipy: fix build
+Date: Thu, 27 Aug 2020 18:54:21 +0000
+Message-ID: <96489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96451#pullrequestreview-476993037
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96489
+X-GitHub-Login: georgewhewell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
+spotipy does not build
 
-Few suggested changes while upgrading:
-* add ``meta.changelog``
-* switch to ``pytestCheckHook`` instead of ``pytest``: https://github.com/NixOS/nixpkgs/blob/6770ab0771703b573a0a1c1f6c238352bebc9c31/doc/languages-frameworks/python.section.md#using-pytestcheckhook
-* (Maybe??) remove ``mock`` in favor of ``pytest-mock``, I assume ``pytest-mock`` contains ``mock`` but not sure.
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Built the ``pythonPackages.graphviz`` packages with ``nix-review``, not going to build/download all 200+ packages .
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96489
+base-commit: 80c458bbc72ca23f84453b20af381aede193fff9
