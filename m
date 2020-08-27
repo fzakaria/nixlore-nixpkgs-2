@@ -1,12 +1,12 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] axoloti: use lib.getLib systemd instead of systemd.lib
-Date: Thu, 27 Aug 2020 06:51:03 +0000
-Message-ID: <96437.patch.5b49f1fb0faf@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] brackets: use lib.getLib systemd instead of systemd.lib
+Date: Thu, 27 Aug 2020 06:51:04 +0000
+Message-ID: <96437.patch.a88186b4a242@nixpkgs.nixlore.dev>
 In-Reply-To: <96437@nixpkgs.nixlore.dev>
 References: <96437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96437/commits/5b49f1fb0faf2f1b214afeadb9c3ecc125cc19a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96437/commits/a88186b4a242efe520b884adcd08333aca09fbe2
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,25 +14,25 @@ Content-Transfer-Encoding: 8bit
 
 This will pick the `lib` output if it exists, otherwise default to `out`.
 ---
- pkgs/applications/audio/axoloti/libusb1.nix | 4 ++--
+ pkgs/applications/editors/brackets/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/axoloti/libusb1.nix b/pkgs/applications/audio/axoloti/libusb1.nix
-index 49b788f66537..255cf3f5e3bf 100644
---- a/pkgs/applications/audio/axoloti/libusb1.nix
-+++ b/pkgs/applications/audio/axoloti/libusb1.nix
+diff --git a/pkgs/applications/editors/brackets/default.nix b/pkgs/applications/editors/brackets/default.nix
+index 3e01bcdb0f9d..9d5978e605ae 100644
+--- a/pkgs/applications/editors/brackets/default.nix
++++ b/pkgs/applications/editors/brackets/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, systemd ? null, libobjc, IOKit, fetchpatch }:
-+{ stdenv, lib, fetchurl, pkgconfig, systemd ? null, libobjc, IOKit, fetchpatch }:
+-{ stdenv, fetchurl, gtk2, glib, gdk-pixbuf, alsaLib, nss, nspr, gconf
++{ stdenv, lib, fetchurl, gtk2, glib, gdk-pixbuf, alsaLib, nss, nspr, gconf
+ , cups, libgcrypt_1_5, systemd, dbus, libXdamage, expat }:
+ with stdenv.lib;
  
- stdenv.mkDerivation rec {
-   name = "libusb-1.0.19";
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
-   NIX_LDFLAGS = stdenv.lib.optionalString stdenv.isLinux "-lgcc_s";
+@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
+     rmdir $out/usr
+     ln -sf $out/opt/brackets/brackets $out/bin/brackets
  
-   preFixup = stdenv.lib.optionalString stdenv.isLinux ''
--    sed 's,-ludev,-L${systemd.lib}/lib -ludev,' -i $out/lib/libusb-1.0.la
-+    sed 's,-ludev,-L${lib.getLib systemd}/lib -ludev,' -i $out/lib/libusb-1.0.la
-   '';
+-    ln -s ${systemd.lib}/lib/libudev.so.1 $out/opt/brackets/lib/libudev.so.0
++    ln -s ${lib.getLib systemd}/lib/libudev.so.1 $out/opt/brackets/lib/libudev.so.0
  
-   meta = with stdenv.lib; {
+     substituteInPlace $out/opt/brackets/brackets.desktop \
+       --replace "Exec=/opt/brackets/brackets" "Exec=brackets"
