@@ -1,33 +1,70 @@
-From: "chiroptical" <chiroptical@users.noreply.github.com>
+From: "Barry Moore" <chiroptical@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.jupyterhub-tmpauthenticator: init at 0.6
-Date: Thu, 27 Aug 2020 14:18:53 +0000
-Message-ID: <96475@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.jupyterhub-tmpauthenticator: init at 0.6
+Date: Thu, 27 Aug 2020 14:18:54 +0000
+Message-ID: <96475.patch.fe800168a27b@nixpkgs.nixlore.dev>
+In-Reply-To: <96475@nixpkgs.nixlore.dev>
+References: <96475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96475/commits/fe800168a27b741d125e3f5122baadd80bdddd34
 X-GitHub-Login: chiroptical
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This package provides a JupyterHub authenticator that allows any user to log in to JupyterHub. The package doesn't provide any tests and therefore I use `pythonImportsCheck`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96475
-base-commit: d0e52b6b32b12e97788f99f3f6757372a240ef19
+ .../jupyterhub-tmpauthenticator/default.nix   | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/jupyterhub-tmpauthenticator/default.nix
+
+diff --git a/pkgs/development/python-modules/jupyterhub-tmpauthenticator/default.nix b/pkgs/development/python-modules/jupyterhub-tmpauthenticator/default.nix
+new file mode 100644
+index 000000000000..2aef23fe4a4a
+--- /dev/null
++++ b/pkgs/development/python-modules/jupyterhub-tmpauthenticator/default.nix
+@@ -0,0 +1,31 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++, jupyterhub
++}:
++
++buildPythonPackage rec {
++  pname = "jupyterhub-tmpauthenticator";
++  version = "0.6";
++  disabled = pythonOlder "3.5";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "064x1ypxwx1l270ic97p8czbzb7swl9758v40k3w2gaqf9762f0l";
++  };
++
++  propagatedBuildInputs = [ jupyterhub ];
++
++  # No tests available in the package
++  doCheck = false;
++
++  pythonImportsCheck = [ "tmpauthenticator" ];
++
++  meta = with lib; {
++    description = "Simple Jupyterhub authenticator that allows anyone to log in.";
++    license = with licenses; [ bsd3 ];
++    homepage = "https://github.com/jupyterhub/tmpauthenticator";
++    maintainers = with maintainers; [ chiroptical ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1e07285cd21c..e9fc6738b8fc 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4544,6 +4544,8 @@ in {
+ 
+   jupyterhub-ldapauthenticator = callPackage ../development/python-modules/jupyterhub-ldapauthenticator { };
+ 
++  jupyterhub-tmpauthenticator = callPackage ../development/python-modules/jupyterhub-tmpauthenticator { };
++
+   jupyterhub-systemdspawner = callPackage ../development/python-modules/jupyterhub-systemdspawner {
+     inherit (pkgs) bash;
+   };
