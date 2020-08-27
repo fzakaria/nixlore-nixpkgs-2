@@ -1,33 +1,26 @@
-From: "arapov" <arapov@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] fix node-red build issue #89205
-Date: Thu, 27 Aug 2020 16:46:16 +0000
-Message-ID: <96485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wxGTK*: Remove abandoned dependencies
+Date: Thu, 27 Aug 2020 16:49:25 +0000
+Message-ID: <96120.c682066770@nixpkgs.nixlore.dev>
+In-Reply-To: <96120@nixpkgs.nixlore.dev>
+References: <96120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96485
-X-GitHub-Login: arapov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96120#issuecomment-682066770
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+At least 28 builds fine.
 
-This resolves node-red build issue #89205.
+From the error message, it sounds like it revealed an underspecified dependency that was previously masked by propagation:
+```
+./vidxanm.cpp:23:10: fatal error: X11/Intrinsic.h: No such file or directory
+   23 | #include <X11/Intrinsic.h>
+      |          ^~~~~~~~~~~~~~~~~
+compilation terminated.
+```
+Did not have time to look into it yet, though.
 
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/96485
-base-commit: 607b0ae7aeb28227b8941c9a565ac20b0d38f6d5
+**Edit:** Looks like it does not affect the build.
