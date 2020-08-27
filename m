@@ -1,36 +1,69 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "singron" <singron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] parallel: 20200722 -> 20200822
-Date: Thu, 27 Aug 2020 03:59:10 +0000
-Message-ID: <96427.patch.16ca8725ff02@nixpkgs.nixlore.dev>
-In-Reply-To: <96427@nixpkgs.nixlore.dev>
-References: <96427@nixpkgs.nixlore.dev>
+Subject: ctypes_sh segfaults after glibc update
+Date: Thu, 27 Aug 2020 04:06:44 +0000
+Message-ID: <96428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96427/commits/16ca8725ff0223e60061598d022bf7c7031bab88
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96428
+X-GitHub-Login: singron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/parallel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+ctypes_sh (ctypes.sh) segfaults after sourcing ctypes.sh file.
 
-diff --git a/pkgs/tools/misc/parallel/default.nix b/pkgs/tools/misc/parallel/default.nix
-index d11c41195cee..e99f2aa12d5f 100644
---- a/pkgs/tools/misc/parallel/default.nix
-+++ b/pkgs/tools/misc/parallel/default.nix
-@@ -1,11 +1,11 @@
- { fetchurl, stdenv, perl, makeWrapper, procps }:
- 
- stdenv.mkDerivation rec {
--  name = "parallel-20200722";
-+  name = "parallel-20200822";
- 
-   src = fetchurl {
-     url = "mirror://gnu/parallel/${name}.tar.bz2";
--    sha256 = "0vqd8nhf4lkvbfy7nnibxjkpzpfandpklqm0hrix5vki5x7x80a8";
-+    sha256 = "02dy46g6f05p7s2qs8h6yg20p1zl3flxxf77n5jw74l3h1m24m4n";
-   };
- 
-   outputs = [ "out" "man" ];
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Write this content to `ctypes-shell.nix` in the nixpkgs root
+```nix
+let
+  pkgs = import ./. {};
+in
+  pkgs.mkShell {
+    shellHook = ''
+      . ${pkgs.ctypes_sh}/bin/ctypes.sh
+    '';
+  }
+```
+2. `nix-shell ./ctypes-shell.nix`
+3. See output: `Segmentation fault (core dumped)`
+
+**Expected behavior**
+ctypes.sh loads ctypes.so, which defines some extra builtins but should appear to do nothing and not crash.
+
+**Screenshots**
+If applicable, add screenshots to help explain your problem.
+
+**Additional context**
+See this gist for a backtrace taken with gdb and a git bisect log.
+https://gist.github.com/singron/15aa08eb168bb97313b8976cbf5c16ea
+
+From the git bisect:
+* first bad commit: [4a78b2b04f3f63eaf1c29dca12d44d820bb9374a] glibc: 2.30 -> 2.31
+
+**Notify maintainers**
+
+@tadeokondrak
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.7.12-arch1-1, Arch Linux, noversion`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(root): `"nixpkgs-20.09pre221814.10100a97c89"`
+ - channels(eric): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: ctypes_sh
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/96428
