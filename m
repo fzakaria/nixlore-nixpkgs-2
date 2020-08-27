@@ -1,19 +1,24 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfabric: 1.10.1 -> 1.11.0
-Date: Thu, 27 Aug 2020 10:24:57 +0000
-Message-ID: <96054.r476585165@nixpkgs.nixlore.dev>
-In-Reply-To: <96054@nixpkgs.nixlore.dev>
-References: <96054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake-format: 0.6.11 -> 0.6.13
+Date: Thu, 27 Aug 2020 10:44:53 +0000
+Message-ID: <95844.rc478325312@nixpkgs.nixlore.dev>
+In-Reply-To: <95844.rc474347472@nixpkgs.nixlore.dev>
+References: <95844@nixpkgs.nixlore.dev> <95844.rc474347472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96054#pullrequestreview-476585165
-X-GitHub-Login: bzizou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95844#discussion_r478325312
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/cmake-format/default.nix b/pkgs/development/tools/cmake-format/default.nix
+> @@ -10,12 +10,15 @@
+>  
+>  buildPythonApplication rec {
+>    pname = "cmake-format";
+> -  version = "0.6.11";
+> +  version = "0.6.13";
+> +  # The source distribution does not build because of missing files.
 
-Tested with hp2p bench and openmpi 4.0.3 on an OPA network
-
-Reviewed-by: bzizou <bzizou@users.noreply.github.com>
+I think we should wait and see if that name actually sticks and the author follows through with that change.
