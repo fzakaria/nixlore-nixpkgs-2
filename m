@@ -1,27 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mblaze: fix mcom to use file utility.
-Date: Thu, 27 Aug 2020 10:05:29 +0000
-Message-ID: <94881.rc478304487@nixpkgs.nixlore.dev>
-In-Reply-To: <94881.patch.1e777e5ef02c@nixpkgs.nixlore.dev>
-References: <94881@nixpkgs.nixlore.dev> <94881.patch.1e777e5ef02c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add KLU support to sundials
+Date: Thu, 27 Aug 2020 10:43:19 +0000
+Message-ID: <94930.c681870956@nixpkgs.nixlore.dev>
+In-Reply-To: <94930@nixpkgs.nixlore.dev>
+References: <94930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94881#discussion_r478304487
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94930#issuecomment-681870956
+X-GitHub-Login: GuillaumeDesforges
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/mblaze/default.nix b/pkgs/applications/networking/mailreaders/mblaze/default.nix
-> @@ -1,31 +1,54 @@
-> [...]
->      install -Dt $out/bin contrib/msuck contrib/mblow
-> +
-> +    # The following wrappings are used to preserve the executable
-> +    # names (the value of $0 in a script). The script mcom is
-> +    # designed to be run directly or via symlinks such as mrep. Using
-> +    # symlinks changes the value of $0 in the script, and makes it
-> +    # behave differently. When using the wrapProgram tool, the resulting
-> +    # wrapper breaks this behaviour. The following wrappers preserve it.
-
-Interesting! The argv0 option to wrapProgram doesn’t fix this?
+@jonringer is there anything left to do in order for this to be merged ?
