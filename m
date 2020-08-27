@@ -1,256 +1,94 @@
-From: "Gaelan Steele" <gbs@canishe.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] gcc: fix building darwin->linux cross compiler
-Date: Thu, 27 Aug 2020 06:50:55 +0000
-Message-ID: <96437.patch.459c60dda240@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] systemd: remove lib output
+Date: Thu, 27 Aug 2020 06:50:56 +0000
+Message-ID: <96437.patch.b68bddfbda20@nixpkgs.nixlore.dev>
 In-Reply-To: <96437@nixpkgs.nixlore.dev>
 References: <96437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96437/commits/459c60dda2406d2207d2afd90f210ffc87efde54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96437/commits/b68bddfbda2092c5fde2c4cece2f4bcf0eb214a1
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts d9feea5 with some slight modifications to work with
-other changes since then.
+systemd 246 started baking in some strings into $lib/lib/libsystemd.so
+which points back to $out.
 
-Fixes #88213.
+It might be desirable to not have these strings in there, but instead
+have systemd ask the running manager for the really active paths via
+IPC, or patch in some more mutable paths (like /run/current-system/…) -
+but as long as it is as it is, we should probably should just stop
+producing the `lib` output for now.
+
+This does increase the runtime closure for installations not pulling in
+systemd.out, or linking against multiple libsystemd's, but doesn't
+increase the runtime closure for NixOS itself, as it needs systemd
+anyways, and doesn't link against multiple variants of it.
+
+We can also remove the aarch64-specific $out/lib/systemd/catalog hack,
+and revive it at a later time if the `lib` output is reintroduced.
 ---
- pkgs/development/compilers/gcc/4.8/default.nix | 15 +++++++++------
- pkgs/development/compilers/gcc/4.9/default.nix | 15 +++++++++------
- pkgs/development/compilers/gcc/6/default.nix   | 15 +++++++++------
- pkgs/development/compilers/gcc/7/default.nix   | 15 +++++++++------
- pkgs/development/compilers/gcc/8/default.nix   | 15 +++++++++------
- pkgs/development/compilers/gcc/9/default.nix   | 15 +++++++++------
- pkgs/development/compilers/gcc/builder.sh      | 12 +++++++++++-
- 7 files changed, 65 insertions(+), 37 deletions(-)
+ pkgs/os-specific/linux/systemd/default.nix | 31 +---------------------
+ 1 file changed, 1 insertion(+), 30 deletions(-)
 
-diff --git a/pkgs/development/compilers/gcc/4.8/default.nix b/pkgs/development/compilers/gcc/4.8/default.nix
-index ef697b74bbe3..b96f16aebb29 100644
---- a/pkgs/development/compilers/gcc/4.8/default.nix
-+++ b/pkgs/development/compilers/gcc/4.8/default.nix
-@@ -10,7 +10,7 @@
- , enableLTO ? true
- , texinfo ? null
- , perl ? null # optional, for texi2pod (then pod2man); required for Java
--, gmp, mpfr, libmpc, gettext, which
-+, gmp, mpfr, libmpc, gettext, which, patchelf
- , libelf                      # optional, for link-time optimizations (LTO)
- , cloog ? null, isl ? null # optional, for the Graphite optimization framework.
- , zlib ? null, boehmgc ? null
-@@ -159,11 +159,14 @@ stdenv.mkDerivation ({
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index c0163dcafe6a..07467d5fc031 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -77,7 +77,7 @@ in stdenv.mkDerivation {
+       "find_program('${stdenv.cc.bintools.targetPrefix}objcopy'"
+   '';
  
-   # For building runtime libs
-   depsBuildTarget =
--    if hostPlatform == buildPlatform then [
--      targetPackages.stdenv.cc.bintools # newly-built gcc will be used
--    ] else assert targetPlatform == hostPlatform; [ # build != host == target
--      stdenv.cc
--    ];
-+    (
-+      if hostPlatform == buildPlatform then [
-+        targetPackages.stdenv.cc.bintools # newly-built gcc will be used
-+      ] else assert targetPlatform == hostPlatform; [ # build != host == target
-+        stdenv.cc
-+      ]
-+    )
-+    ++ optional targetPlatform.isLinux patchelf;
+-  outputs = [ "out" "lib" "man" "dev" ];
++  outputs = [ "out" "man" "dev" ];
  
-   buildInputs = [
-     gmp mpfr libmpc libelf
-diff --git a/pkgs/development/compilers/gcc/4.9/default.nix b/pkgs/development/compilers/gcc/4.9/default.nix
-index 270d118f97eb..4b30e3d83d4e 100644
---- a/pkgs/development/compilers/gcc/4.9/default.nix
-+++ b/pkgs/development/compilers/gcc/4.9/default.nix
-@@ -10,7 +10,7 @@
- , enableLTO ? true
- , texinfo ? null
- , perl ? null # optional, for texi2pod (then pod2man); required for Java
--, gmp, mpfr, libmpc, gettext, which
-+, gmp, mpfr, libmpc, gettext, which, patchelf
- , libelf                      # optional, for link-time optimizations (LTO)
- , cloog ? null, isl ? null # optional, for the Graphite optimization framework.
- , zlib ? null, boehmgc ? null
-@@ -171,11 +171,14 @@ stdenv.mkDerivation ({
+   nativeBuildInputs =
+     [ pkgconfig intltool gperf libxslt gettext docbook_xsl docbook_xml_dtd_42 docbook_xml_dtd_45
+@@ -107,7 +107,6 @@ in stdenv.mkDerivation {
+     "-Ddbussystemservicedir=${placeholder "out"}/share/dbus-1/system-services"
+     "-Dpamconfdir=${placeholder "out"}/etc/pam.d"
+     "-Drootprefix=${placeholder "out"}"
+-    "-Drootlibdir=${placeholder "lib"}/lib"
+     "-Dpkgconfiglibdir=${placeholder "dev"}/lib/pkgconfig"
+     "-Dpkgconfigdatadir=${placeholder "dev"}/share/pkgconfig"
+     "-Dloadkeys-path=${kbd}/bin/loadkeys"
+@@ -276,38 +275,10 @@ in stdenv.mkDerivation {
  
-   # For building runtime libs
-   depsBuildTarget =
--    if hostPlatform == buildPlatform then [
--      targetPackages.stdenv.cc.bintools # newly-built gcc will be used
--    ] else assert targetPlatform == hostPlatform; [ # build != host == target
--      stdenv.cc
--    ];
-+    (
-+      if hostPlatform == buildPlatform then [
-+        targetPackages.stdenv.cc.bintools # newly-built gcc will be used
-+      ] else assert targetPlatform == hostPlatform; [ # build != host == target
-+        stdenv.cc
-+      ]
-+    )
-+    ++ optional targetPlatform.isLinux patchelf;
+     # "kernel-install" shouldn't be used on NixOS.
+     find $out -name "*kernel-install*" -exec rm {} \;
+-
+-    # Keep only libudev and libsystemd in the lib output.
+-    mkdir -p $out/lib
+-    mv $lib/lib/security $lib/lib/libnss* $out/lib/
+   ''; # */
  
-   buildInputs = [
-     gmp mpfr libmpc libelf
-diff --git a/pkgs/development/compilers/gcc/6/default.nix b/pkgs/development/compilers/gcc/6/default.nix
-index b1a981cfdf7f..9772c9aa33a0 100644
---- a/pkgs/development/compilers/gcc/6/default.nix
-+++ b/pkgs/development/compilers/gcc/6/default.nix
-@@ -11,7 +11,7 @@
- , texinfo ? null
- , flex
- , perl ? null # optional, for texi2pod (then pod2man); required for Java
--, gmp, mpfr, libmpc, gettext, which
-+, gmp, mpfr, libmpc, gettext, which, patchelf
- , libelf                      # optional, for link-time optimizations (LTO)
- , isl ? null # optional, for the Graphite optimization framework.
- , zlib ? null, boehmgc ? null
-@@ -184,11 +184,14 @@ stdenv.mkDerivation ({
+   enableParallelBuilding = true;
  
-   # For building runtime libs
-   depsBuildTarget =
--    if hostPlatform == buildPlatform then [
--      targetPackages.stdenv.cc.bintools # newly-built gcc will be used
--    ] else assert targetPlatform == hostPlatform; [ # build != host == target
--      stdenv.cc
--    ];
-+    (
-+      if hostPlatform == buildPlatform then [
-+        targetPackages.stdenv.cc.bintools # newly-built gcc will be used
-+      ] else assert targetPlatform == hostPlatform; [ # build != host == target
-+        stdenv.cc
-+      ]
-+    )
-+    ++ optional targetPlatform.isLinux patchelf;
- 
-   buildInputs = [
-     gmp mpfr libmpc libelf
-diff --git a/pkgs/development/compilers/gcc/7/default.nix b/pkgs/development/compilers/gcc/7/default.nix
-index 22d772cff6d6..174d441c67e3 100644
---- a/pkgs/development/compilers/gcc/7/default.nix
-+++ b/pkgs/development/compilers/gcc/7/default.nix
-@@ -9,7 +9,7 @@
- , enableLTO ? true
- , texinfo ? null
- , perl ? null # optional, for texi2pod (then pod2man)
--, gmp, mpfr, libmpc, gettext, which
-+, gmp, mpfr, libmpc, gettext, which, patchelf
- , libelf                      # optional, for link-time optimizations (LTO)
- , isl ? null # optional, for the Graphite optimization framework.
- , zlib ? null
-@@ -155,11 +155,14 @@ stdenv.mkDerivation ({
- 
-   # For building runtime libs
-   depsBuildTarget =
--    if hostPlatform == buildPlatform then [
--      targetPackages.stdenv.cc.bintools # newly-built gcc will be used
--    ] else assert targetPlatform == hostPlatform; [ # build != host == target
--      stdenv.cc
--    ];
-+    (
-+      if hostPlatform == buildPlatform then [
-+        targetPackages.stdenv.cc.bintools # newly-built gcc will be used
-+      ] else assert targetPlatform == hostPlatform; [ # build != host == target
-+        stdenv.cc
-+      ]
-+    )
-+    ++ optional targetPlatform.isLinux patchelf;
- 
-   buildInputs = [
-     gmp mpfr libmpc libelf
-diff --git a/pkgs/development/compilers/gcc/8/default.nix b/pkgs/development/compilers/gcc/8/default.nix
-index 58248093d24d..0187a73d8131 100644
---- a/pkgs/development/compilers/gcc/8/default.nix
-+++ b/pkgs/development/compilers/gcc/8/default.nix
-@@ -9,7 +9,7 @@
- , enableLTO ? true
- , texinfo ? null
- , perl ? null # optional, for texi2pod (then pod2man)
--, gmp, mpfr, libmpc, gettext, which
-+, gmp, mpfr, libmpc, gettext, which, patchelf
- , libelf                      # optional, for link-time optimizations (LTO)
- , isl ? null # optional, for the Graphite optimization framework.
- , zlib ? null
-@@ -147,11 +147,14 @@ stdenv.mkDerivation ({
- 
-   # For building runtime libs
-   depsBuildTarget =
--    if hostPlatform == buildPlatform then [
--      targetPackages.stdenv.cc.bintools # newly-built gcc will be used
--    ] else assert targetPlatform == hostPlatform; [ # build != host == target
--      stdenv.cc
--    ];
-+    (
-+      if hostPlatform == buildPlatform then [
-+        targetPackages.stdenv.cc.bintools # newly-built gcc will be used
-+      ] else assert targetPlatform == hostPlatform; [ # build != host == target
-+        stdenv.cc
-+      ]
-+    )
-+    ++ optional targetPlatform.isLinux patchelf;
- 
-   buildInputs = [
-     gmp mpfr libmpc libelf
-diff --git a/pkgs/development/compilers/gcc/9/default.nix b/pkgs/development/compilers/gcc/9/default.nix
-index f660a59a790a..bb97c79351af 100644
---- a/pkgs/development/compilers/gcc/9/default.nix
-+++ b/pkgs/development/compilers/gcc/9/default.nix
-@@ -9,7 +9,7 @@
- , enableLTO ? true
- , texinfo ? null
- , perl ? null # optional, for texi2pod (then pod2man)
--, gmp, mpfr, libmpc, gettext, which
-+, gmp, mpfr, libmpc, gettext, which, patchelf
- , libelf                      # optional, for link-time optimizations (LTO)
- , isl ? null # optional, for the Graphite optimization framework.
- , zlib ? null
-@@ -146,11 +146,14 @@ stdenv.mkDerivation ({
- 
-   # For building runtime libs
-   depsBuildTarget =
--    if hostPlatform == buildPlatform then [
--      targetPackages.stdenv.cc.bintools # newly-built gcc will be used
--    ] else assert targetPlatform == hostPlatform; [ # build != host == target
--      stdenv.cc
--    ];
-+    (
-+      if hostPlatform == buildPlatform then [
-+        targetPackages.stdenv.cc.bintools # newly-built gcc will be used
-+      ] else assert targetPlatform == hostPlatform; [ # build != host == target
-+        stdenv.cc
-+      ]
-+    )
-+    ++ optional targetPlatform.isLinux patchelf;
- 
-   buildInputs = [
-     gmp mpfr libmpc libelf
-diff --git a/pkgs/development/compilers/gcc/builder.sh b/pkgs/development/compilers/gcc/builder.sh
-index b153687980a0..d17ad7bf747e 100644
---- a/pkgs/development/compilers/gcc/builder.sh
-+++ b/pkgs/development/compilers/gcc/builder.sh
-@@ -240,7 +240,7 @@ postInstall() {
-     # More dependencies with the previous gcc or some libs (gccbug stores the build command line)
-     rm -rf $out/bin/gccbug
- 
--    if type "patchelf"; then
-+    if [[ buildConfig == *"linux"* ]]; then
-         # Take out the bootstrap-tools from the rpath, as it's not needed at all having $out
-         for i in $(find "$out"/libexec/gcc/*/*/* -type f -a \! -name '*.la'); do
-             PREV_RPATH=`patchelf --print-rpath "$i"`
-@@ -249,6 +249,16 @@ postInstall() {
-         done
-     fi
- 
-+    if [[ targetConfig == *"linux"* ]]; then
-+        # For some reason, when building for linux on darwin, the libs retain
-+	# RPATH to $out.
-+        for i in "$lib"/"$targetConfig"/lib/{libtsan,libasan,libubsan}.so.*.*.*; do
-+            PREV_RPATH=`patchelf --print-rpath "$i"`
-+            NEW_RPATH=`echo "$PREV_RPATH" | sed "s,:${out}[^:]*,,g"`
-+            patchelf --set-rpath "$NEW_RPATH" "$i" && echo OK
-+        done
-+    fi
-+
-     if type "install_name_tool"; then
-         for i in "$lib"/lib/*.*.dylib; do
-             install_name_tool -id "$i" "$i" || true
+-  # On aarch64 we "leak" a reference to $out/lib/systemd/catalog in the lib
+-  # output. The result of that is a dependency cycle between $out and $lib.
+-  # Thus nix (rightfully) marks the build as failed. That reference originates
+-  # from an array of strings (catalog_file_dirs) in systemd
+-  # (src/src/journal/catalog.{c,h}).  The only consumer (as of v242) of the
+-  # symbol is the main function of journalctl.  Still libsystemd.so contains
+-  # the VALUE but not the symbol.  Systemd seems to be properly using function
+-  # & data sections together with the linker flags to garbage collect unused
+-  # sections (-Wl,--gc-sections).  For unknown reasons those flags do not
+-  # eliminate the unused string constants, in this case on aarch64-linux. The
+-  # hacky way is to just remove the reference after we finished compiling.
+-  # Since it can not be used (there is no symbol to actually refer to it) there
+-  # should not be any harm.  It is a bit odd and I really do not like starting
+-  # these kind of hacks but there doesn't seem to be a straight forward way at
+-  # this point in time.
+-  # The reference will be replaced by the same reference the usual nukeRefs
+-  # tooling uses.  The standard tooling can not / should not be uesd since it
+-  # is a bit too excessive and could potentially do us some (more) harm.
+-  postFixup = ''
+-    nukedRef=$(echo $out | sed -e "s,$NIX_STORE/[^-]*-\(.*\),$NIX_STORE/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-\1,")
+-    cat $lib/lib/libsystemd.so | perl -pe "s|$out/lib/systemd/catalog|$nukedRef/lib/systemd/catalog|" > $lib/lib/libsystemd.so.tmp
+-    mv $lib/lib/libsystemd.so.tmp $(readlink -f $lib/lib/libsystemd.so)
+-  '';
+-
+   # The interface version prevents NixOS from switching to an
+   # incompatible systemd at runtime.  (Switching across reboots is
+   # fine, of course.)  It should be increased whenever systemd changes
