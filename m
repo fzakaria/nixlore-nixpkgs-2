@@ -1,33 +1,49 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] convos: 4.29 -> 4.33
-Date: Thu, 27 Aug 2020 03:36:43 +0000
-Message-ID: <96426@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] convos: 4.29 -> 4.33
+Date: Thu, 27 Aug 2020 03:36:44 +0000
+Message-ID: <96426.patch.680cd3c3181a@nixpkgs.nixlore.dev>
+In-Reply-To: <96426@nixpkgs.nixlore.dev>
+References: <96426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96426/commits/680cd3c3181adbb5a1c3cd1c1291ff3b6aa44814
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/Nordaaker/convos/blob/4.33/Changes
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96426
-base-commit: f8d565f0d3c1a51f87f56659abfbff43d6a5777e
+ pkgs/applications/networking/irc/convos/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/irc/convos/default.nix b/pkgs/applications/networking/irc/convos/default.nix
+index 6adcaa7b3d6a..7a30737c0471 100644
+--- a/pkgs/applications/networking/irc/convos/default.nix
++++ b/pkgs/applications/networking/irc/convos/default.nix
+@@ -6,13 +6,13 @@ with stdenv.lib;
+ 
+ perlPackages.buildPerlPackage rec {
+   pname = "convos";
+-  version = "4.29";
++  version = "4.33";
+ 
+   src = fetchFromGitHub {
+     owner = "Nordaaker";
+     repo = pname;
+     rev = version;
+-    sha256 = "07m9lhwgqq77hi4n2zrya7n8apkjv8xi166bxa0n7pnlknlp74ar";
++    sha256 = "0mxq4jpjk4vvhi5lqslj614dvk84iq12rsdyykxr8h9cnjjs57im";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ]
+@@ -33,6 +33,10 @@ perlPackages.buildPerlPackage rec {
+   '';
+ 
+   preCheck = ''
++    # Remove online test
++    #
++    rm t/web-pwa.t
++
+     # A test fails since gethostbyaddr(127.0.0.1) fails to resolve to localhost in
+     # the sandbox, we replace the this out from a substitution expression
+     #
