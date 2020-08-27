@@ -1,19 +1,27 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nomad: 0.12.2 -> 0.12.3
-Date: Wed, 26 Aug 2020 23:55:09 +0000
-Message-ID: <96414.c681182440@nixpkgs.nixlore.dev>
-In-Reply-To: <96414@nixpkgs.nixlore.dev>
-References: <96414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lib/test*: remove perl test driver
+Date: Thu, 27 Aug 2020 00:05:26 +0000
+Message-ID: <96396.rc477728477@nixpkgs.nixlore.dev>
+In-Reply-To: <96396.patch.0620184f3f94@nixpkgs.nixlore.dev>
+References: <96396@nixpkgs.nixlore.dev> <96396.patch.0620184f3f94@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96414#issuecomment-681182440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96396#discussion_r477728477
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > pinning packages to a specific version for like a compiler is something that is done soo very commonly in nixpkgs that I don't ever think about it
-> 
-> I think it is relatively uncommon in go packages compared to the rest of nixpkgs.
+> diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+> @@ -982,6 +982,12 @@ services.transmission.settings.rpc-bind-address = "0.0.0.0";
+> [...]
+>      </para>
+>     </listitem>
+> +   <listitem>
+> +    <para>
+> +     Following its deprecation in 20.03, the Perl NixOS test driver has been removed.
+> +     All remaining tests have been ported to the Python test framework.
+> +    </para>
+> +   </listitem>
 
-I recall prs before and after 20.03 branched off where we had to cleanup old go overrides, and I think lots of prs from @kalbasit to make programs that break with newer versions to use old ones (or vice versa). What is uncommon doesn't mean it won't or could  be necessary.
+I think it might be better if this was more prominent as a highlight and mention that anyone that was using the old `testing.nix` has to use `testing-python.nix` as a part of upgrading to 20.09
