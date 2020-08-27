@@ -1,15 +1,27 @@
-From: "Galagora" <Galagora@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] modem-manager-gui: 0.0.19.1 -> 0.0.20
-Date: Thu, 27 Aug 2020 13:53:15 +0000
-Message-ID: <96418.c681963074@nixpkgs.nixlore.dev>
-In-Reply-To: <96418@nixpkgs.nixlore.dev>
-References: <96418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wasabi: 0.7.1 -> 0.8.0
+Date: Thu, 27 Aug 2020 14:04:55 +0000
+Message-ID: <96464.rc478444715@nixpkgs.nixlore.dev>
+In-Reply-To: <96464.rc478435177@nixpkgs.nixlore.dev>
+References: <96464@nixpkgs.nixlore.dev> <96464.rc478435177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96418#issuecomment-681963074
-X-GitHub-Login: Galagora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96464#discussion_r478444715
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, @worldofpeace, this should be good, right? Your requested changes are still pending because I force pushed and can't resolve them, but I changed the lib.
+> diff --git a/pkgs/development/python-modules/wasabi/default.nix b/pkgs/development/python-modules/wasabi/default.nix
+> @@ -1,30 +1,25 @@
+> [...]
+> -  checkInputs = [
+> -    pytest
+> -  ];
+> -
+> -  checkPhase = ''
+> -    pytest wasabi/tests
+> -  '';
+> +  nativeBuildInputs = [ pytestCheckHook ];
+
+Whoops, not sure how I missed that. :fearful:
