@@ -1,19 +1,28 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lvm2: support static compilation
-Date: Thu, 27 Aug 2020 15:35:48 +0000
-Message-ID: <96014.r476844916@nixpkgs.nixlore.dev>
-In-Reply-To: <96014@nixpkgs.nixlore.dev>
-References: <96014@nixpkgs.nixlore.dev>
+Subject: Re: Attempting to build Iosevka Sparkle results in monospace (should be proportional)
+Date: Thu, 27 Aug 2020 15:37:03 +0000
+Message-ID: <95610.c682026503@nixpkgs.nixlore.dev>
+In-Reply-To: <95610@nixpkgs.nixlore.dev>
+References: <95610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96014#pullrequestreview-476844916
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95610#issuecomment-682026503
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I tried removing `"type"` but the font is still monospaced.
 
-Code looks fine to me
+It's quite likely that my knowledge is out-of-date. At one point, years ago, `type` did what `sp-fixed` does now. At least, I think that's what the options did and do; as you pointed out, there's not much documentation. :sweat_smile: 
 
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+I notice that our private build plan parameter doesn't allow settings like this:
+
+```.toml
+[buildPlans.iosevka-sparkle.widths.normal]
+shape = 576
+menu  = 5
+css   = "normal"
+```
+
+I have a notion that the problem is here.
