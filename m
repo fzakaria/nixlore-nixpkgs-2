@@ -1,42 +1,32 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] broot: 0.20.0 -> 0.20.3
-Date: Thu, 27 Aug 2020 13:20:38 +0000
-Message-ID: <96467.patch.52f84b4302c4@nixpkgs.nixlore.dev>
-In-Reply-To: <96467@nixpkgs.nixlore.dev>
-References: <96467@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.cvxpy: 1.1.4 -> 1.1.5
+Date: Thu, 27 Aug 2020 13:22:21 +0000
+Message-ID: <96468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96467/commits/52f84b4302c4e590ddb4ed27bcb62118d3a37883
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96468
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/broot/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Update to latest version of ``python3Packages.cvxpy``: https://github.com/cvxgrp/cvxpy/releases/tag/v1.1.5
 
-diff --git a/pkgs/tools/misc/broot/default.nix b/pkgs/tools/misc/broot/default.nix
-index ccdb8bcd7082..8e0c71e08d71 100644
---- a/pkgs/tools/misc/broot/default.nix
-+++ b/pkgs/tools/misc/broot/default.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "broot";
--  version = "0.20.0";
-+  version = "0.20.3";
- 
-   src = fetchFromGitHub {
-     owner = "Canop";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0by4cln9ljaphqk5hz56mcavz9kc5s42zlxx33nf3idqrszfcarf";
-+    sha256 = "0hbz7cslngl77qka8sl84fjhijbqbw69dj058ghhsgaxw06nypg2";
-   };
- 
--  cargoSha256 = "1i5zq310k8gv9877rcrvash3aw1cyf3g0741qnky71d565s3n910";
-+  cargoSha256 = "1zl4p3n327iq7nm7hi79zjxv2gvw9f3lwgkg1qp52kycv1af5gqp";
- 
-   nativeBuildInputs = [ makeWrapper installShellFiles ];
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96468
+base-commit: ab247348cbce60cf2c6b8a4a3ce70e25528265c0
