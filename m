@@ -1,27 +1,19 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vokosscreenNG: Init at 3.0.5
-Date: Thu, 27 Aug 2020 11:53:43 +0000
-Message-ID: <96297.rc478359749@nixpkgs.nixlore.dev>
-In-Reply-To: <96297.rc478147931@nixpkgs.nixlore.dev>
-References: <96297@nixpkgs.nixlore.dev> <96297.rc478147931@nixpkgs.nixlore.dev>
+Subject: Re: Kubernetes: certmgr.service fails on pre start because of legacy Common Name field
+Date: Thu, 27 Aug 2020 12:00:42 +0000
+Message-ID: <96083.c681903986@nixpkgs.nixlore.dev>
+In-Reply-To: <96083@nixpkgs.nixlore.dev>
+References: <96083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96297#discussion_r478359749
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96083#issuecomment-681903986
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/vokoscreen-ng/default.nix b/pkgs/applications/video/vokoscreen-ng/default.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +      url = "https://github.com/vkohaupt/vokoscreenNG/commit/0a3784095ecca582f7eb09551ceb34c309d83637.patch";
-> +      sha256 = "1iibimv8xfxxfk44kkbrkay37ibdndjvs9g53mxr8x8vrsp917bz";
-> +    })
-> +  ];
-> +
-> +  qmakeFlags = [ "src/vokoscreenNG.pro" ];
-> +
-> +  nativeBuildInputs = [ qttools qtbase pkg-config qmake ];
+> Looks like it's been broken on unstable for a couple of weeks.
+> 
+> I'll see if I can bisect it sometime in the next couple of days.
 
-Fixed
+This would be wonderful, thank you so much @zowoq :pray: !
