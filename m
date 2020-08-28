@@ -1,17 +1,34 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kubernetes: 1.18.8 -> 1.19.1
-Date: Fri, 28 Aug 2020 11:56:54 +0000
-Message-ID: <96446.c682485118@nixpkgs.nixlore.dev>
-In-Reply-To: <96446@nixpkgs.nixlore.dev>
-References: <96446@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haste-client: Init at 0.2.3
+Date: Fri, 28 Aug 2020 11:57:55 +0000
+Message-ID: <96536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96446#issuecomment-682485118
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96536
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Note:** Golang v1.15 common name deprecation (https://golang.org/doc/go1.15#commonname , see also: https://github.com/kubernetes/kubernetes/pull/93264) breaks easyCerts and hence the Kubernetes tests are now broken as well. We need to fix easyCerts and we need at least a 20.09 release note about this, since it might break clusters with custom PKI-setups.
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/issues/86041
 
-I know that this is more a Go 1.15 thing than a Kubernetes thing, but I think it would be good to have the k8s tests passing, before merging this. I won't have time over the weekend, but will look into it first thing next week if no one beats me to it.
+###### Things done
+Packaged haste-client at release 0.2.3.
+This seems a bit unmaintained and a few warnings are given at runtime but it still works and it is quite useful to share code on IRC.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96536
+base-commit: 612a012c1c2bec77f63b66155211eff98d412215
