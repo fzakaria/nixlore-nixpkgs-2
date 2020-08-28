@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] so: init at 0.4.2
-Date: Fri, 28 Aug 2020 15:31:54 +0000
-Message-ID: <96540.c682717851@nixpkgs.nixlore.dev>
-In-Reply-To: <96540@nixpkgs.nixlore.dev>
-References: <96540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dart: 2.7.2 -> 2.10.4 (stable) + 2.9.0-4.0.dev -> 2.12.0-223.0.dev (dev)
+Date: Fri, 28 Aug 2020 15:51:25 +0000
+Message-ID: <96174.r477840861@nixpkgs.nixlore.dev>
+In-Reply-To: <96174@nixpkgs.nixlore.dev>
+References: <96174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96540#issuecomment-682717851
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96174#pullrequestreview-477840861
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/210
+Reviewed-by: ericdallo <ericdallo@users.noreply.github.com>
