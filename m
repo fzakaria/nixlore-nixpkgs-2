@@ -1,66 +1,42 @@
-From: "K900" <me@0upti.me>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] murmur: support building with grpc
-Date: Fri, 28 Aug 2020 20:20:26 +0000
-Message-ID: <96564.patch.f02ac20f9553@nixpkgs.nixlore.dev>
-In-Reply-To: <96564@nixpkgs.nixlore.dev>
-References: <96564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] pythonPackages.(datasette, mergedeep, asgi-csrf, starlette, httpx, httpcore): upgrades & new additions
+Date: Fri, 28 Aug 2020 20:28:50 +0000
+Message-ID: <96565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96564/commits/f02ac20f95537ecb7e33426237d159e2f20aa479
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96565
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/mumble/default.nix | 9 +++++++--
- pkgs/top-level/all-packages.nix                 | 1 +
- 2 files changed, 8 insertions(+), 2 deletions(-)
+###### Motivation for this change
+This started with me upgrading `datasette` from 0.39 -> 0.46, in an attempt to mitigate https://github.com/simonw/datasette/security/advisories/GHSA-q6j3-c4wc-63vw.
 
-diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
-index 8490c0509a1c..c205f18e3663 100644
---- a/pkgs/applications/networking/mumble/default.nix
-+++ b/pkgs/applications/networking/mumble/default.nix
-@@ -6,6 +6,7 @@
- , speechdSupport ? false, speechd ? null
- , pulseSupport ? false, libpulseaudio ? null
- , iceSupport ? false, zeroc-ice ? null
-+, grpcSupport ? false, grpc ? null, c-ares ? null, abseil-cpp ? null, which ? null
- , nixosTests
- }:
- 
-@@ -13,6 +14,7 @@ assert jackSupport -> libjack2 != null;
- assert speechdSupport -> speechd != null;
- assert pulseSupport -> libpulseaudio != null;
- assert iceSupport -> zeroc-ice != null;
-+assert grpcSupport -> (grpc != null && c-ares != null && abseil-cpp != null && which != null);
- 
- with stdenv.lib;
- let
-@@ -117,9 +119,12 @@ let
- 
-     configureFlags = [
-       "CONFIG+=no-client"
--    ] ++ optional (!iceSupport) "CONFIG+=no-ice";
-+    ] ++ optional (!iceSupport) "CONFIG+=no-ice"
-+      ++ optional grpcSupport "CONFIG+=grpc";
- 
--    buildInputs = [ libcap ] ++ optional iceSupport zeroc-ice;
-+    buildInputs = [ libcap ]
-+      ++ optional iceSupport zeroc-ice
-+      ++ optionals grpcSupport [ grpc c-ares abseil-cpp which ];
- 
-     installPhase = ''
-       # bin stuff
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c57a2ed6e0d9..55170ed0ee92 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21837,6 +21837,7 @@ in
-       avahi = avahi-compat;
-       pulseSupport = config.pulseaudio or false;
-       iceSupport = config.murmur.iceSupport or true;
-+      grpcSupport = config.murmur.grpcSupport or true;
-     }).murmur;
- 
-   mumble = (callPackages ../applications/networking/mumble {
+This required the addition of `mergedeep` and `asgi-csrf`.
+
+The addition of `asgi-csrf` required a bump of `starlette` and `httpx` to get the tests to pass.
+
+The bump of `httpx` required the addition of `httpcore`.
+
+It's been a fun few evenings.
+
+In the bumped packages I also performed a few cleanups, looking for no-longer-necessary dependencies, removing outdated comments etc.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96565
+base-commit: 3a9b91b486b5148e2973ed5a0a2eb22df6a13582
