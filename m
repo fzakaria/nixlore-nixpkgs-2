@@ -1,25 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "chiroptical" <chiroptical@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfsUnstable: 0.8.4 -> 2.0.0-rc1
-Date: Fri, 28 Aug 2020 20:08:49 +0000
-Message-ID: <96432.c683125581@nixpkgs.nixlore.dev>
-In-Reply-To: <96432@nixpkgs.nixlore.dev>
-References: <96432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.jupyterhub-tmpauthenticator: init at 0.6
+Date: Fri, 28 Aug 2020 20:11:22 +0000
+Message-ID: <96475.rc479513312@nixpkgs.nixlore.dev>
+In-Reply-To: <96475.rc479502430@nixpkgs.nixlore.dev>
+References: <96475@nixpkgs.nixlore.dev> <96475.rc479502430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96432#issuecomment-683125581
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96475#discussion_r479513312
+X-GitHub-Login: chiroptical
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Same issue as from my post before. Nothing's changed; however, I forgot to mention I'm on NixOS 20.09, if that makes a difference.
+> diff --git a/pkgs/development/python-modules/jupyterhub-tmpauthenticator/default.nix b/pkgs/development/python-modules/jupyterhub-tmpauthenticator/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "064x1ypxwx1l270ic97p8czbzb7swl9758v40k3w2gaqf9762f0l";
+> +  };
+> +
+> +  propagatedBuildInputs = [ jupyterhub ];
+> +
+> +  doCheck = false;
 
-you would need to check out the branch, update your configuration.nix to use the `zfsUnstable` package.
-```
-  boot.zfs.enableUnstable = true;
-```
-
-Then you would need to do a `nixos-rebuild boot -I nixpkgs=/path/to/nixpkgs` to then create a new generation pulling in changes from this PR
-
-EDIT:
-Then you would need to reboot and select the new generation
+Comment added.
