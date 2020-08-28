@@ -1,19 +1,33 @@
-From: "khumba" <khumba@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lib/test*: remove perl test driver
-Date: Fri, 28 Aug 2020 02:20:28 +0000
-Message-ID: <96396.c682287275@nixpkgs.nixlore.dev>
-In-Reply-To: <96396@nixpkgs.nixlore.dev>
-References: <96396@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xonsh: 0.9.19 -> 0.9.20
+Date: Fri, 28 Aug 2020 02:32:38 +0000
+Message-ID: <96516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96396#issuecomment-682287275
-X-GitHub-Login: khumba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96516
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LGTM, however could we please address #72964 before merging this? Most of the tests in nixpkgs are rather simple, but as soon as you use Nix to parameterize tests you'll get random failures with black.
 
-Or if you disable linting on your test suite wholesale, then an evaluation of all your packages produces a screenful of `Linting is disabled!` lines.  I've created #96515 to hopefully start a discussion.
+###### Motivation for this change
+https://github.com/xonsh/xonsh/releases/tag/0.9.20
 
-Before removing the Perl driver, I'm more concerned about #86889.  It's pretty easy to hang the Python test driver with a test that produces a lot of output on stderr.  In my experience it isn't even intermittently; if the test writes thousands of lines, it's going to hang.  This is a regression compared to the Perl driver.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96516
+base-commit: 250735e07efcf240c083928af3b227bffccf8de3
