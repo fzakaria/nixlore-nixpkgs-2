@@ -1,21 +1,34 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice-fresh: 6.4.3.2 -> 7.0.0.3
-Date: Fri, 28 Aug 2020 06:09:42 +0000
-Message-ID: <96474.c682345344@nixpkgs.nixlore.dev>
-In-Reply-To: <96474@nixpkgs.nixlore.dev>
-References: <96474@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] netdata: 1.23.2 -> 1.24.0
+Date: Fri, 28 Aug 2020 06:13:24 +0000
+Message-ID: <96523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96474#issuecomment-682345344
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96523
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I didn't know it was generated. Then of course it doesn't really matter. Just keep it as-is.
+###### Motivation for this change
+Update to v1.24.0
 
-Everything built and seems to work fine. I see some warnings (during saving in writer) but they're probably not nix-specific, so I think it's all good. I've tried to run all binaries and they all seem to work as expected.
+cc @Mic92
 
-```
-(soffice:6196): dconf-WARNING **: 07:59:06.668: failed to commit changes to dconf: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name ca.desrt.dconf was not provided by any .service files
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96523
+base-commit: b72fd5c9dfb62cbadaa1a5eb925da284f27ea1fa
