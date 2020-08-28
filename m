@@ -1,33 +1,68 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.tldextract: fix build
-Date: Fri, 28 Aug 2020 14:43:18 +0000
-Message-ID: <96547@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.tldextract: fix build
+Date: Fri, 28 Aug 2020 14:43:19 +0000
+Message-ID: <96547.patch.7ebce6f53802@nixpkgs.nixlore.dev>
+In-Reply-To: <96547@nixpkgs.nixlore.dev>
+References: <96547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96547/commits/7ebce6f5380245238769e6cd1419fca4a3b301d8
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Saw that the build of this derivation was broken.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96547
-base-commit: 192ed0a00ec4e6796a7d170163ad670e909b494f
+ .../python-modules/tldextract/default.nix     | 31 ++++++++++++++++---
+ 1 file changed, 26 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tldextract/default.nix b/pkgs/development/python-modules/tldextract/default.nix
+index 8be197e5ca58..8e05e69fcfda 100644
+--- a/pkgs/development/python-modules/tldextract/default.nix
++++ b/pkgs/development/python-modules/tldextract/default.nix
+@@ -1,10 +1,18 @@
+-{ lib, fetchPypi, buildPythonPackage
+-, requests, requests-file, idna, pytest
++{ lib
++, fetchPypi
++, buildPythonPackage
++, setuptools_scm
++, requests
++, requests-file
++, idna
++, pytest-mock
++, pytest-pylint
++, pytestCheckHook
+ , responses
+ }:
+ 
+ buildPythonPackage rec {
+-  pname   = "tldextract";
++  pname = "tldextract";
+   version = "2.2.3";
+ 
+   src = fetchPypi {
+@@ -12,8 +20,21 @@ buildPythonPackage rec {
+     sha256 = "ab0e38977a129c72729476d5f8c85a8e1f8e49e9202e1db8dca76e95da7be9a8";
+   };
+ 
+-  propagatedBuildInputs = [ requests requests-file idna ];
+-  checkInputs = [ pytest responses ];
++  nativeBuildInputs = [ setuptools_scm ];
++
++  propagatedBuildInputs = [ idna requests requests-file ];
++
++  checkInputs = [ pytestCheckHook pytest-pylint pytest-mock responses ];
++
++  # Disable test that require network access.
++  disabledTests = [
++    "test_log_snapshot_diff"
++  ];
++
++  # Avoid ImportMismatchError.
++  preCheck = ''
++    cd tests
++  '';
+ 
+   meta = {
+     homepage = "https://github.com/john-kurkowski/tldextract";
