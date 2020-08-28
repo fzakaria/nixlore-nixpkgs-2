@@ -1,41 +1,29 @@
-From: "Gabriel Ebner" <gebner@gebner.org>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] faust2: reenable emscripten
-Date: Fri, 28 Aug 2020 18:51:21 +0000
-Message-ID: <96555.patch.7c379ea8c929@nixpkgs.nixlore.dev>
-In-Reply-To: <96555@nixpkgs.nixlore.dev>
-References: <96555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] firefox: 79.0 -> 80.0, firefox-esr-78: 78.1.0esr -> 78.2.0esr, firefox-esr-68: 68.11.0esr -> 68.12.0esr
+Date: Fri, 28 Aug 2020 18:55:41 +0000
+Message-ID: <96454.c683078256@nixpkgs.nixlore.dev>
+In-Reply-To: <96454@nixpkgs.nixlore.dev>
+References: <96454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96555/commits/7c379ea8c9298f7281a8017ec5f6d2ab5ae6ad75
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96454#issuecomment-683078256
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/faust/faust2.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+Did a `substituteInPlace` on IOUtils.{h,cpp}, this seems to work and avoids having to patch `nspr`. Rebuilding, and testing.
 
-diff --git a/pkgs/applications/audio/faust/faust2.nix b/pkgs/applications/audio/faust/faust2.nix
-index 9bf4d3a5704d..515f8a6f9af2 100644
---- a/pkgs/applications/audio/faust/faust2.nix
-+++ b/pkgs/applications/audio/faust/faust2.nix
-@@ -5,8 +5,7 @@
- , pkgconfig
- , cmake
- , llvm
--# TODO: put back when it builds again
--# , emscripten
-+, emscripten
- , openssl
- , libsndfile
- , libmicrohttpd
-@@ -47,7 +46,7 @@ let
-     inherit src;
- 
-     nativeBuildInputs = [ makeWrapper pkgconfig cmake vim which ];
--    buildInputs = [ llvm /*emscripten*/ openssl libsndfile libmicrohttpd gnutls libtasn1 p11-kit ];
-+    buildInputs = [ llvm emscripten openssl libsndfile libmicrohttpd gnutls libtasn1 p11-kit ];
- 
- 
-     passthru = {
+``` 
+ postPatch = ''
+    rm -rf obj-x86_64-pc-linux-gnu
+  '' + lib.optionalString (lib.versionAtLeast ffversion "80") ''
+    substituteInPlace dom/system/IOUtils.h \
+      --replace '#include "nspr/prio.h"'          '#include "prio.h"'
+
+    substituteInPlace dom/system/IOUtils.cpp \
+      --replace '#include "nspr/prio.h"'          '#include "prio.h"' \
+      --replace '#include "nspr/private/pprio.h"' '#include "private/pprio.h"' \
+      --replace '#include "nspr/prtypes.h"'       '#include "prtypes.h"'
+  '';
+```
