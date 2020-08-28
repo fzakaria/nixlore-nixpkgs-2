@@ -1,36 +1,22 @@
-From: "JesusMtnez" <jesusmartinez93@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coursier: 2.0.0-RC6-18 -> 2.0.0-RC6-25
-Date: Fri, 28 Aug 2020 13:22:55 +0000
-Message-ID: <96543.patch.a306b38a5d30@nixpkgs.nixlore.dev>
-In-Reply-To: <96543@nixpkgs.nixlore.dev>
-References: <96543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linuxPackages.system76, system76-acpi, system76-io: init at 1.0.x
+Date: Fri, 28 Aug 2020 13:24:27 +0000
+Message-ID: <96514.rc479285623@nixpkgs.nixlore.dev>
+In-Reply-To: <96514.patch.8ea0979284f5@nixpkgs.nixlore.dev>
+References: <96514@nixpkgs.nixlore.dev> <96514.patch.8ea0979284f5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96543/commits/a306b38a5d30856a587f89eab5724be897633f20
-X-GitHub-Login: JesusMtnez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96514#discussion_r479285623
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/coursier/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -17746,6 +17746,12 @@ in
+>  
+>      systemtap = callPackage ../development/tools/profiling/systemtap { };
+>  
+> +    system76-dkms = callPackage ../os-specific/linux/system76-dkms { };
 
-diff --git a/pkgs/development/tools/coursier/default.nix b/pkgs/development/tools/coursier/default.nix
-index b54a831e9556..f30acee36675 100644
---- a/pkgs/development/tools/coursier/default.nix
-+++ b/pkgs/development/tools/coursier/default.nix
-@@ -8,11 +8,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "coursier";
--  version = "2.0.0-RC6-18";
-+  version = "2.0.0-RC6-25";
- 
-   src = fetchurl {
-     url = "https://github.com/coursier/coursier/releases/download/v${version}/coursier";
--    sha256 = "0vym99fyn0g8l5y2zvhf73ww17wywrh503wg5aw4nilj8w1ncvn2";
-+    sha256 = "0hkkfm18v2hvkf344ln9ka8gi3jdl6bvqpafc6h06f06vmp8prch";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Also this is not using the `dkms` backend to compile against the linux kernel, we should probably stick with upstream in terms of naming convention.
