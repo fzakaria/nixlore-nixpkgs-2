@@ -1,15 +1,24 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.bcc: 0.15.0 -> 0.16.0
-Date: Fri, 28 Aug 2020 21:41:16 +0000
-Message-ID: <96455.merged.1598650876@nixpkgs.nixlore.dev>
-In-Reply-To: <96455@nixpkgs.nixlore.dev>
-References: <96455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] katago: 1.6.0 -> 1.6.1
+Date: Fri, 28 Aug 2020 21:45:14 +0000
+Message-ID: <96384.rc479547874@nixpkgs.nixlore.dev>
+In-Reply-To: <96384.rc479447801@nixpkgs.nixlore.dev>
+References: <96384@nixpkgs.nixlore.dev> <96384.rc479447801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96455
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96384#discussion_r479547874
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46d49aece26e2e8f1c3c6793fa651da1bbaeec04.
+> diff --git a/pkgs/games/katago/default.nix b/pkgs/games/katago/default.nix
+> @@ -17,7 +17,8 @@
+>  , gpuEnabled ? true
+>  , useAVX2 ? false
+>  , cudaSupport ? false
+> -, useTcmalloc ? true}:
+> +, useTcmalloc ? true
+> +, bigBoardEnabled ? false}:
+
+Thank you.
