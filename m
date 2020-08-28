@@ -1,20 +1,21 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] home-assistant: 0.114.3 -> 0.114.4, also: samsungtv and ipp integration init/update
-Date: Fri, 28 Aug 2020 22:57:26 +0000
-Message-ID: <96570.rc479566849@nixpkgs.nixlore.dev>
-In-Reply-To: <96570.rc479564859@nixpkgs.nixlore.dev>
-References: <96570@nixpkgs.nixlore.dev> <96570.rc479564859@nixpkgs.nixlore.dev>
+Date: Fri, 28 Aug 2020 22:57:33 +0000
+Message-ID: <96570.rc479566888@nixpkgs.nixlore.dev>
+In-Reply-To: <96570.rc479564842@nixpkgs.nixlore.dev>
+References: <96570@nixpkgs.nixlore.dev> <96570.rc479564842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96570#discussion_r479566849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96570#discussion_r479566888
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/samsungctl/default.nix b/pkgs/development/python-modules/samsungctl/default.nix
-> @@ -0,0 +1,28 @@
-> +{ lib, buildPythonPackage, fetchPypi
+> diff --git a/pkgs/development/python-modules/samsungtvws/default.nix b/pkgs/development/python-modules/samsungtvws/default.nix
+> @@ -0,0 +1,35 @@
+> +{ lib, buildPythonPackage, fetchPypi, isPy27
+> +, requests
 > +, websocket_client }:
 
 Fixed.
