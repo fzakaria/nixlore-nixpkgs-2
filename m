@@ -1,48 +1,60 @@
 From: "Alexandre Macabies" <web+oss@zopieux.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] rtl-sdr: use hardened udev rules
-Date: Fri, 28 Aug 2020 00:24:42 +0000
-Message-ID: <96511.patch.f816402fd0b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] nixos/hardware/rtl-sdr: new module
+Date: Fri, 28 Aug 2020 00:24:43 +0000
+Message-ID: <96511.patch.b9750a9b5769@nixpkgs.nixlore.dev>
 In-Reply-To: <96511@nixpkgs.nixlore.dev>
 References: <96511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96511/commits/f816402fd0b1266d0bf3e7fc028b60da87f7ff5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96511/commits/b9750a9b5769bd0669a9b1facc1d1b55c2e1c5f1
 X-GitHub-Login: zopieux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rtl-sdr latest release 0.6.0 is from 2018. Six months ago master received
-a patch[1] to use improved udev rules that chown to plugdev instead of
-making the devices world-read-writable.
-
-This change backports [1] as an upstream patch.
-
-[1] https://osmocom.org/projects/rtl-sdr/repository/revisions/b2814731563be4d5a0a68554ece6454a2c63af12
+This is a very thin module to ensure "plugdev" user exists and some udev
+rules are enabled, a prerequisite for using rtl-sdr.
 ---
- pkgs/applications/radio/rtl-sdr/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ nixos/modules/hardware/rtl-sdr.nix | 20 ++++++++++++++++++++
+ nixos/modules/module-list.nix      |  1 +
+ 2 files changed, 21 insertions(+)
+ create mode 100644 nixos/modules/hardware/rtl-sdr.nix
 
-diff --git a/pkgs/applications/radio/rtl-sdr/default.nix b/pkgs/applications/radio/rtl-sdr/default.nix
-index 8fb5154ff788..7e044296b02c 100644
---- a/pkgs/applications/radio/rtl-sdr/default.nix
-+++ b/pkgs/applications/radio/rtl-sdr/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchgit, cmake, pkgconfig, libusb1 }:
-+{ stdenv, fetchgit, fetchpatch, cmake, pkgconfig, libusb1 }:
- 
- stdenv.mkDerivation rec {
-   pname = "rtl-sdr";
-@@ -10,6 +10,12 @@ stdenv.mkDerivation rec {
-     sha256 = "0lmvsnb4xw4hmz6zs0z5ilsah5hjz29g1s0050n59fllskqr3b8k";
-   };
- 
-+  patches = [ (fetchpatch {
-+    name = "hardened-udev-rules.patch";
-+    url = "https://osmocom.org/projects/rtl-sdr/repository/revisions/b2814731563be4d5a0a68554ece6454a2c63af12/diff?format=diff";
-+    sha256 = "0ns740s2rys4glq4la4bh0sxfv1mn61yfjns2yllhx70rsb2fqrn";
-+  }) ];
+diff --git a/nixos/modules/hardware/rtl-sdr.nix b/nixos/modules/hardware/rtl-sdr.nix
+new file mode 100644
+index 000000000000..77c8cb59a3d5
+--- /dev/null
++++ b/nixos/modules/hardware/rtl-sdr.nix
+@@ -0,0 +1,20 @@
++{ config, lib, pkgs, ... }:
 +
-   nativeBuildInputs = [ pkgconfig cmake ];
-   buildInputs = [ libusb1 ];
- 
++let
++  cfg = config.hardware.rtl-sdr;
++
++in {
++  options.hardware.rtl-sdr = {
++    enable = lib.mkEnableOption ''
++      Enables rtl-sdr udev rules and ensures 'plugdev' group exists.
++      This is a prerequisite to using devices supported by rtl-sdr without
++      being root, since rtl-sdr USB descriptors will be owned by plugdev
++      through udev.
++    '';
++  };
++
++  config = lib.mkIf cfg.enable {
++    services.udev.packages = [ pkgs.rtl-sdr ];
++    users.groups.plugdev = {};
++  };
++}
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 13b53168b318..8bf781a6a61a 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -59,6 +59,7 @@
+   ./hardware/pcmcia.nix
+   ./hardware/printers.nix
+   ./hardware/raid/hpsa.nix
++  ./hardware/rtl-sdr.nix
+   ./hardware/steam-hardware.nix
+   ./hardware/system-76.nix
+   ./hardware/tuxedo-keyboard.nix
