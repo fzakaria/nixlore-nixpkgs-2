@@ -1,68 +1,36 @@
-From: "Massimo Redaelli" <massimo@typish.io>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] so: init at 0.4.2
-Date: Fri, 28 Aug 2020 13:18:23 +0000
-Message-ID: <96540.patch.3bce24295b45@nixpkgs.nixlore.dev>
-In-Reply-To: <96540@nixpkgs.nixlore.dev>
-References: <96540@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.cryptography: 3.0 -> 3.1
+Date: Fri, 28 Aug 2020 13:21:05 +0000
+Message-ID: <96541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96540/commits/3bce24295b4537b996ac2e823e7152fe0f8f6c5d
-X-GitHub-Login: mredaelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96541
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/so/default.nix | 27 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix       |  4 ++++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/tools/so/default.nix
+Backwards incompatible changes:
+- Removed support for idna based U-label parsing in various X.509
+  classes. This support was originally deprecated in version 2.1 and
+  moved to an extra in 2.5.
 
-diff --git a/pkgs/development/tools/so/default.nix b/pkgs/development/tools/so/default.nix
-new file mode 100644
-index 000000000000..0ee2359c8413
---- /dev/null
-+++ b/pkgs/development/tools/so/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, rustPlatform, fetchFromGitHub, openssl, pkg-config, libiconv, Security }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "so";
-+  version = "0.4.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "samtay";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "09zswxxli9f5ayjwmvqhkp1yv2s4f435dcfp4cyia1zddbrh2zck";
-+  };
-+
-+  cargoSha256 = "1ddbhy1plag4ckbmlyj47wnky7vgmfa68msl3hl25h1lwmzaf1aq";
-+
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [ openssl ] ++ stdenv.lib.optionals stdenv.isDarwin [
-+    libiconv Security
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    description = "A TUI interface to the StackExchange network";
-+    homepage = "https://github.com/samtay/so";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ mredaelli ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 27183fd173a8..5bfec92fb12e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6992,6 +6992,10 @@ in
- 
-   snort = callPackage ../applications/networking/ids/snort { };
- 
-+  so = callPackage ../development/tools/so {
-+    inherit (darwin.apple_sdk.frameworks) Security;
-+  };
-+
-   soapui = callPackage ../applications/networking/soapui { };
- 
-   sshguard = callPackage ../tools/security/sshguard {};
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96541
+base-commit: 4f4d0ca1dd19bb017ae065a16889fe866b5cf5bd
