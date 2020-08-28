@@ -1,15 +1,15 @@
-From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgloader: Use OpenSSL 1.0.2 (incompatible with OpenSSL 1.1)
-Date: Fri, 28 Aug 2020 01:56:18 +0000
-Message-ID: <89533.closed.1598579778@nixpkgs.nixlore.dev>
-In-Reply-To: <89533@nixpkgs.nixlore.dev>
-References: <89533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exult: 1.4.9rc1 -> 1.6
+Date: Fri, 28 Aug 2020 09:33:00 +0000
+Message-ID: <89364.merged.1598607180@nixpkgs.nixlore.dev>
+In-Reply-To: <89364@nixpkgs.nixlore.dev>
+References: <89364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89533
-X-GitHub-Login: OmnipotentEntity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89364
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as ee80c91555f40d9b9e474eb0f06b2665929999e7.
