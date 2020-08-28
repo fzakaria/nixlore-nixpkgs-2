@@ -1,15 +1,33 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "trepetti" <trepetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] numpy: set runtime_library_dirs too
-Date: Fri, 28 Aug 2020 03:11:58 +0000
-Message-ID: <96423.c682300701@nixpkgs.nixlore.dev>
-In-Reply-To: <96423@nixpkgs.nixlore.dev>
-References: <96423@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] noaa-apt: init at 1.2.0
+Date: Fri, 28 Aug 2020 03:13:50 +0000
+Message-ID: <96519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96423#issuecomment-682300701
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96519
+X-GitHub-Login: trepetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I assume this is an issue for the proprietary alternatives like `mkl` or `cuda`, where we don't set the RPaths of the binaries themselves due to licensing restrictions and thus need the numpy cfg to handle it, unlike for `openblas`?
+###### Motivation for this change
+
+[noaa-apt](https://noaa-apt.mbernardi.com.ar/) is decoding software that enables the conversion of audio recordings of NOAA weather satellite APT protocol transmissions into a variety of image formats. Typically this recording is done using software defined radios (SDRs) like RTLSDR, HackRF, etc., which are already well supported in Nix. This software would complement the growing suite of SDR tools.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96519
+base-commit: 90210d8e5db06fd8df391e9746d57bf911830aee
