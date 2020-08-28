@@ -1,40 +1,48 @@
-From: "zopieux" <zopieux@users.noreply.github.com>
+From: "Alexandre Macabies" <web+oss@zopieux.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Add rtl_433 Prometheus exporter
-Date: Fri, 28 Aug 2020 00:24:41 +0000
-Message-ID: <96511@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] rtl-sdr: use hardened udev rules
+Date: Fri, 28 Aug 2020 00:24:42 +0000
+Message-ID: <96511.patch.f816402fd0b1@nixpkgs.nixlore.dev>
+In-Reply-To: <96511@nixpkgs.nixlore.dev>
+References: <96511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96511/commits/f816402fd0b1266d0bf3e7fc028b60da87f7ff5a
 X-GitHub-Login: zopieux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+rtl-sdr latest release 0.6.0 is from 2018. Six months ago master received
+a patch[1] to use improved udev rules that chown to plugdev instead of
+making the devices world-read-writable.
 
-NixOS already packages rtl_433, an SDR receiver that among other things can decode metrics broadcast by 433MHz appliances such as thermometers.
+This change backports [1] as an upstream patch.
 
-This PR adds a lightweight Prometheus exporter written in Go for rtl_433 metrics.
-
-I had to add further pkgs/modules (see first commits) to make that work seamlessly:
-1. upstream rtl-sdr (0.6.0) is using a very permissive udev ruleset that makes devices o+rw, which is not okay, so I backport a commit from their master branch to make it more locked-down
-1. because of 1. I had to make sure the "plugdev" group exists, so I introduce a small hardware.rtl-sdr module that enables said udev rules and ensures the group exists
-1. finally, I add the rtl_433_prometheus package and exporter module
- 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+[1] https://osmocom.org/projects/rtl-sdr/repository/revisions/b2814731563be4d5a0a68554ece6454a2c63af12
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96511
-base-commit: ffdeb02eb4762e709282aadd9d790734212faf24
+ pkgs/applications/radio/rtl-sdr/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/radio/rtl-sdr/default.nix b/pkgs/applications/radio/rtl-sdr/default.nix
+index 8fb5154ff788..7e044296b02c 100644
+--- a/pkgs/applications/radio/rtl-sdr/default.nix
++++ b/pkgs/applications/radio/rtl-sdr/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchgit, cmake, pkgconfig, libusb1 }:
++{ stdenv, fetchgit, fetchpatch, cmake, pkgconfig, libusb1 }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "rtl-sdr";
+@@ -10,6 +10,12 @@ stdenv.mkDerivation rec {
+     sha256 = "0lmvsnb4xw4hmz6zs0z5ilsah5hjz29g1s0050n59fllskqr3b8k";
+   };
+ 
++  patches = [ (fetchpatch {
++    name = "hardened-udev-rules.patch";
++    url = "https://osmocom.org/projects/rtl-sdr/repository/revisions/b2814731563be4d5a0a68554ece6454a2c63af12/diff?format=diff";
++    sha256 = "0ns740s2rys4glq4la4bh0sxfv1mn61yfjns2yllhx70rsb2fqrn";
++  }) ];
++
+   nativeBuildInputs = [ pkgconfig cmake ];
+   buildInputs = [ libusb1 ];
+ 
