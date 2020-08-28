@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "poscat0x04" <poscat0x04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] node-problem-detector: 0.8.2 -> 0.8.3
-Date: Wed, 26 Aug 2020 06:52:11 +0000
-Message-ID: <94288.merged.1598424731@nixpkgs.nixlore.dev>
-In-Reply-To: <94288@nixpkgs.nixlore.dev>
-References: <94288@nixpkgs.nixlore.dev>
+Subject: Re: plasma5 + i3 ignore qt theme settings
+Date: Fri, 28 Aug 2020 01:47:51 +0000
+Message-ID: <94482.c682278739@nixpkgs.nixlore.dev>
+In-Reply-To: <94482@nixpkgs.nixlore.dev>
+References: <94482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94288
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94482#issuecomment-682278739
+X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e6d8fe9f37a4565aa3c9bfe938003118c96e1f0.
+possible dupe of https://github.com/NixOS/nixpkgs/issues/82074, IMO the xsession generation facility should be overhauled.
