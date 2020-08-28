@@ -1,50 +1,64 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] emscripten: make emconfigure use wrapped binaries
-Date: Fri, 28 Aug 2020 18:51:19 +0000
-Message-ID: <96555.patch.fc0f11e3d533@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] emscripten: precompile libraries for wasm2c
+Date: Fri, 28 Aug 2020 18:51:20 +0000
+Message-ID: <96555.patch.ad3304340315@nixpkgs.nixlore.dev>
 In-Reply-To: <96555@nixpkgs.nixlore.dev>
 References: <96555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96555/commits/fc0f11e3d533fadbb7d2330b3d3b50bd4eae298e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96555/commits/ad330434031519fd5dd7e52f32d7d8a30f36a4db
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/emscripten/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ .../compilers/emscripten/default.nix          | 25 +++++++++++++------
+ 1 file changed, 18 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/compilers/emscripten/default.nix b/pkgs/development/compilers/emscripten/default.nix
-index ca355ce4fe65..0b43017aa120 100644
+index 0b43017aa120..ac13f9559305 100644
 --- a/pkgs/development/compilers/emscripten/default.nix
 +++ b/pkgs/development/compilers/emscripten/default.nix
-@@ -33,8 +33,6 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ makeWrapper ];
-   buildInputs = [ nodejs python3 ];
- 
--  outputs = [ "out" "appdir" ];
--
-   buildPhase = ''
-     patchShebangs .
- 
-@@ -57,10 +55,17 @@ stdenv.mkDerivation rec {
-     # to make the test(s) below work
-     # echo "SPIDERMONKEY_ENGINE = []" >> .emscripten
-     echo "BINARYEN_ROOT = '${binaryen}'" >> .emscripten
+@@ -61,6 +61,10 @@ stdenv.mkDerivation rec {
+     sed -i "s|^EMXX =.*|EMXX='$out/bin/em++'|" tools/shared.py
+     sed -i "s|^EMAR =.*|EMAR='$out/bin/emar'|" tools/shared.py
+     sed -i "s|^EMRANLIB =.*|EMRANLIB='$out/bin/emranlib'|" tools/shared.py
 +
-+    # make emconfigure/emcmake use the correct (wrapped) binaries
-+    sed -i "s|^EMCC =.*|EMCC='$out/bin/emcc'|" tools/shared.py
-+    sed -i "s|^EMXX =.*|EMXX='$out/bin/em++'|" tools/shared.py
-+    sed -i "s|^EMAR =.*|EMAR='$out/bin/emar'|" tools/shared.py
-+    sed -i "s|^EMRANLIB =.*|EMRANLIB='$out/bin/emranlib'|" tools/shared.py
++    # The tests use the C compiler to compile generated C code,
++    # use the wrapped compiler
++    sed -i 's/shared.CLANG_CC/"cc"/' tests/runner.py
    '';
  
    installPhase = ''
--    rm -rf cache
-+    appdir=$out/share/emscripten
-+    mkdir -p $appdir
-     cp -r . $appdir
-     chmod -R +w $appdir
+@@ -77,16 +81,23 @@ stdenv.mkDerivation rec {
+         --set PYTHON ${python3}/bin/python
+     done
+ 
+-    # precompile libc in all four variants:
+-    # wasm, wasm-pic, wasm-lto, wasm-lto-pic
++    # precompile libc (etc.) in all variants:
++    pushd $TMPDIR
++    echo 'int main() { return 42; }' >test.c
++    for LTO in -flto ""; do
++      # wasm2c doesn't work with PIC
++      $out/bin/emcc -s WASM2C -s STANDALONE_WASM $LTO test.c
++
++      for RELOCATABLE in "" "-s RELOCATABLE"; do
++        $out/bin/emcc $RELOCATABLE $LTO test.c
++      done
++    done
++    popd
++
+     export PYTHON=${python3}/bin/python
+     export NODE_PATH=${nodeModules}/node_modules
+     pushd $appdir
+-    for lto in wasm2 wasmlto2; do
+-      for pic in test_hello_world test_relocatable_void_function; do
+-        python tests/runner.py $lto.$pic
+-      done
+-    done
++    python tests/runner.py test_hello_world
+     popd
+   '';
  
