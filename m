@@ -1,27 +1,17 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linuxPackages.system76, system76-acpi, system76-io: init at 1.0.x
-Date: Fri, 28 Aug 2020 13:28:41 +0000
-Message-ID: <96514.rc479289677@nixpkgs.nixlore.dev>
-In-Reply-To: <96514@nixpkgs.nixlore.dev>
-References: <96514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfsUnstable: 0.8.4 -> 2.0.0-rc1
+Date: Fri, 28 Aug 2020 13:30:49 +0000
+Message-ID: <96432.c682576522@nixpkgs.nixlore.dev>
+In-Reply-To: <96432@nixpkgs.nixlore.dev>
+References: <96432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96514#discussion_r479289677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96432#issuecomment-682576522
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/system76-acpi-dkms/default.nix b/pkgs/os-specific/linux/system76-acpi-dkms/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +      owner = "pop-os";
-> +      repo = "system76-acpi-dkms";
-> +      rev = version;
-> +      inherit sha256;
-> +    };
-> +
-> +  hardeningDisable = [ "pic" ];
-> +  dontStrip = true;
+> `bareos` is marked as broken and `deepin.dde-api` (on which all other `deepin` packages depend) is marked as broken as well. I have no idea why `nixpkgs-review` tried to build them. (@Mic92?)
 
-Question: What does the `dontStrip = true;` do here? Does this use debug symbols in any form? Same for the other kernel modules
+This is fixed in master of nixpkgs-review now. Needs a release.
