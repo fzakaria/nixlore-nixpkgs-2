@@ -1,65 +1,121 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] pythonPackages.mergedeep: init at 1.3.0
-Date: Fri, 28 Aug 2020 20:28:55 +0000
-Message-ID: <96565.patch.0e7ca6016949@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] pythonPackages.datasette: 0.39 -> 0.46
+Date: Fri, 28 Aug 2020 20:28:56 +0000
+Message-ID: <96565.patch.fce2ee219abd@nixpkgs.nixlore.dev>
 In-Reply-To: <96565@nixpkgs.nixlore.dev>
 References: <96565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96565/commits/0e7ca6016949388fdd0171a0720d1b974e57beeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96565/commits/fce2ee219abd6ce681fdc2168716ee3bb7b15610
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+enable more tests that now seem to work
 ---
- .../python-modules/mergedeep/default.nix      | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/mergedeep/default.nix
+ .../python-modules/datasette/default.nix      | 24 ++++++++++---------
+ 1 file changed, 13 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mergedeep/default.nix b/pkgs/development/python-modules/mergedeep/default.nix
-new file mode 100644
-index 000000000000..3b5536ed6fbc
---- /dev/null
-+++ b/pkgs/development/python-modules/mergedeep/default.nix
-@@ -0,0 +1,26 @@
-+{ stdenv, buildPythonPackage, isPy27, fetchFromGitHub, pytest }:
-+
-+buildPythonPackage rec {
-+  pname = "mergedeep";
-+  version = "1.3.0";
-+  disabled = isPy27;
-+
-+  # PyPI tarball doesn't include tests directory
-+  src = fetchFromGitHub {
-+    owner = "clarketm";
-+    repo = "mergedeep";
-+    rev = "v${version}";
-+    sha256 = "1a0y26a04limiggjwqyyqpryxiylbqya74nq1bij75zhz42sa02b";
-+  };
-+
-+  checkInputs = [ pytest ];
-+  checkPhase = "pytest";
-+  pythonImportsCheck = [ "mergedeep" ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = "https://github.com/clarketm/mergedeep";
-+    description = "A deep merge function for python";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ ris ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d6b736cc027c..7b42376591d4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3589,6 +3589,8 @@ in {
+diff --git a/pkgs/development/python-modules/datasette/default.nix b/pkgs/development/python-modules/datasette/default.nix
+index b5d9c3dfad6a..5fa42c861ed9 100644
+--- a/pkgs/development/python-modules/datasette/default.nix
++++ b/pkgs/development/python-modules/datasette/default.nix
+@@ -2,19 +2,22 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , aiofiles
++, asgi-csrf
+ , click
+ , click-default-group
+ , janus
+ , jinja2
+ , hupper
++, mergedeep
+ , pint
+ , pluggy
++, python-baseconv
++, pyyaml
+ , uvicorn
+ # Check Inputs
+ , pytestCheckHook
+ , pytestrunner
+ , pytest-asyncio
+-, black
+ , aiohttp
+ , beautifulsoup4
+ , asgiref
+@@ -23,26 +26,30 @@
  
-   mercurial = disabledIf (!isPy3k) (toPythonModule (pkgs.mercurial.override { python3Packages = self; }));
+ buildPythonPackage rec {
+   pname = "datasette";
+-  version = "0.39";
++  version = "0.46";
  
-+  mergedeep = callPackage ../development/python-modules/mergedeep { };
-+
-   merkletools = callPackage ../development/python-modules/merkletools { };
+   src = fetchFromGitHub {
+     owner = "simonw";
+     repo = "datasette";
+     rev = version;
+-    sha256 = "07d46512bc9sdan9lv39sf1bwlf7vf1bfhcsm825vk7sv7g9kczd";
++    sha256 = "0g4dfq5ykifa9628cb4i7gvx98p8hvb99gzfxk3bkvq1v9p4kcqq";
+   };
  
-   mesa = callPackage ../development/python-modules/mesa { };
+   nativeBuildInputs = [ pytestrunner ];
+ 
+   propagatedBuildInputs = [
+     aiofiles
++    asgi-csrf
+     click
+     click-default-group
+     janus
+     jinja2
+     hupper
++    mergedeep
+     pint
+     pluggy
++    python-baseconv
++    pyyaml
+     uvicorn
+     setuptools
+   ];
+@@ -52,7 +59,6 @@ buildPythonPackage rec {
+     pytest-asyncio
+     aiohttp
+     beautifulsoup4
+-    black
+     asgiref
+   ];
+ 
+@@ -60,22 +66,17 @@ buildPythonPackage rec {
+     substituteInPlace setup.py \
+       --replace "click~=7.1.1" "click" \
+       --replace "click-default-group~=1.2.2" "click-default-group" \
+-      --replace "Jinja2~=2.10.3" "Jinja2" \
+       --replace "hupper~=1.9" "hupper" \
+       --replace "pint~=0.9" "pint" \
+-      --replace "pluggy~=0.13.0" "pint" \
++      --replace "pluggy~=0.13.0" "pluggy" \
+       --replace "uvicorn~=0.11" "uvicorn" \
+-      --replace "aiofiles~=0.4.0" "aiofiles" \
+-      --replace "janus~=0.4.0" "janus" \
+       --replace "PyYAML~=5.3" "PyYAML"
+   '';
+ 
+-  # many tests require network access
++  # test_html is very slow
+   # test_black fails on darwin
+   dontUseSetuptoolsCheck = true;
+   pytestFlagsArray = [
+-    "--ignore=tests/test_api.py"
+-    "--ignore=tests/test_csv.py"
+     "--ignore=tests/test_html.py"
+     "--ignore=tests/test_docs.py"
+     "--ignore=tests/test_black.py"
+@@ -84,6 +85,7 @@ buildPythonPackage rec {
+     "facet"
+     "_invalid_database" # checks error message when connecting to invalid database
+   ];
++  pythonImportsCheck = [ "datasette" ];
+ 
+   meta = with lib; {
+     description = "An instant JSON API for your SQLite databases";
