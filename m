@@ -1,29 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "mlen" <mlen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] firefox: 79.0 -> 80.0, firefox-esr-78: 78.1.0esr -> 78.2.0esr, firefox-esr-68: 68.11.0esr -> 68.12.0esr
-Date: Fri, 28 Aug 2020 18:55:41 +0000
-Message-ID: <96454.c683078256@nixpkgs.nixlore.dev>
-In-Reply-To: <96454@nixpkgs.nixlore.dev>
-References: <96454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] _1password-gui: 0.8.2-1 -> 0.8.3-1
+Date: Fri, 28 Aug 2020 19:03:56 +0000
+Message-ID: <96301.c683089476@nixpkgs.nixlore.dev>
+In-Reply-To: <96301@nixpkgs.nixlore.dev>
+References: <96301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96454#issuecomment-683078256
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96301#issuecomment-683089476
+X-GitHub-Login: mlen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did a `substituteInPlace` on IOUtils.{h,cpp}, this seems to work and avoids having to patch `nspr`. Rebuilding, and testing.
-
-``` 
- postPatch = ''
-    rm -rf obj-x86_64-pc-linux-gnu
-  '' + lib.optionalString (lib.versionAtLeast ffversion "80") ''
-    substituteInPlace dom/system/IOUtils.h \
-      --replace '#include "nspr/prio.h"'          '#include "prio.h"'
-
-    substituteInPlace dom/system/IOUtils.cpp \
-      --replace '#include "nspr/prio.h"'          '#include "prio.h"' \
-      --replace '#include "nspr/private/pprio.h"' '#include "private/pprio.h"' \
-      --replace '#include "nspr/prtypes.h"'       '#include "prtypes.h"'
-  '';
-```
+True, but it would grant the ability to easily use it to all those who are using the stable branch for few more months
