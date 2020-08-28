@@ -1,67 +1,74 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] pythonPackages.samsungctl: init at 0.7.1
-Date: Fri, 28 Aug 2020 22:28:31 +0000
-Message-ID: <96570.patch.77984779cbe5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python3Packages.samsungtvws: init at 1.5.3
+Date: Fri, 28 Aug 2020 22:28:32 +0000
+Message-ID: <96570.patch.b86772a8265d@nixpkgs.nixlore.dev>
 In-Reply-To: <96570@nixpkgs.nixlore.dev>
 References: <96570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96570/commits/77984779cbe5ab19ff7b2df71abea5f7c8ab8070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96570/commits/b86772a8265d33ddffbe2297eb907f4290a84748
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/samsungctl/default.nix     | 29 +++++++++++++++++++
+ .../python-modules/samsungtvws/default.nix    | 36 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/python-modules/samsungctl/default.nix
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/samsungtvws/default.nix
 
-diff --git a/pkgs/development/python-modules/samsungctl/default.nix b/pkgs/development/python-modules/samsungctl/default.nix
+diff --git a/pkgs/development/python-modules/samsungtvws/default.nix b/pkgs/development/python-modules/samsungtvws/default.nix
 new file mode 100644
-index 000000000000..d29e89db8462
+index 000000000000..b41935c58256
 --- /dev/null
-+++ b/pkgs/development/python-modules/samsungctl/default.nix
-@@ -0,0 +1,29 @@
-+{ lib, buildPythonPackage, fetchPypi
++++ b/pkgs/development/python-modules/samsungtvws/default.nix
+@@ -0,0 +1,36 @@
++{ lib, buildPythonPackage, fetchPypi, isPy27
++, requests
 +, websocket_client
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "samsungctl";
-+  version = "0.7.1";
++  pname = "samsungtvws";
++  version = "1.5.3";
++  disabled = isPy27;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0ipz3fd65rqkxlb02sql0awc3vnslrwb2pfrsnpfnf8bfgxpbh9g";
++    sha256 = "054rr8hiacdjfxqssnxnd3xp9hh8350zjzzjvh1199bpps4l1l6n";
 +  };
++
++  patchPhase = ''
++    substituteInPlace setup.py --replace "websocket-client==" "websocket-client>="
++  '';
 +
 +  propagatedBuildInputs = [
 +    websocket_client
++    requests
 +  ];
 +
 +  # no tests
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "samsungctl" ];
++  pythonImportsCheck = [ "samsungtvws" ];
 +
 +  meta = with lib; {
-+    description = "Remote control Samsung televisions via a TCP/IP connection";
-+    homepage = "https://github.com/Ape/samsungctl";
++    description = "Samsung Smart TV WS API wrapper";
++    homepage = "https://github.com/xchwarze/samsung-tv-ws-api";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ hexa ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3e43854afd20..d313599c70d5 100644
+index d313599c70d5..e91b3259e390 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3702,6 +3702,8 @@ in {
+@@ -3704,6 +3704,8 @@ in {
  
-   samplerate = callPackage ../development/python-modules/samplerate { };
+   samsungctl = callPackage ../development/python-modules/samsungctl { };
  
-+  samsungctl = callPackage ../development/python-modules/samsungctl { };
++  samsungtvws = callPackage ../development/python-modules/samsungtvws { };
 +
    screeninfo = callPackage ../development/python-modules/screeninfo { };
  
