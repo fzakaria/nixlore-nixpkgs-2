@@ -1,39 +1,39 @@
 From: "Tristan Helmich (omniIT)" <tristan.helmich@omniit.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] elasticsearch7: 7.5.1 -> 7.8.1
-Date: Fri, 28 Aug 2020 11:01:06 +0000
-Message-ID: <96533.patch.3d0c5ecebb3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] kibana7: 7.5.1 -> 7.8.1
+Date: Fri, 28 Aug 2020 11:01:07 +0000
+Message-ID: <96533.patch.4e817b3d807b@nixpkgs.nixlore.dev>
 In-Reply-To: <96533@nixpkgs.nixlore.dev>
 References: <96533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96533/commits/3d0c5ecebb3d458fdb19f34bf306275e77e516de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96533/commits/4e817b3d807bea718ab90b12720dff99e3825701
 X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/search/elasticsearch/7.x.nix | 8 ++++----
+ pkgs/development/tools/misc/kibana/7.x.nix | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/search/elasticsearch/7.x.nix b/pkgs/servers/search/elasticsearch/7.x.nix
-index 73a947066bfa..110f570280f8 100644
---- a/pkgs/servers/search/elasticsearch/7.x.nix
-+++ b/pkgs/servers/search/elasticsearch/7.x.nix
-@@ -17,12 +17,12 @@ let
+diff --git a/pkgs/development/tools/misc/kibana/7.x.nix b/pkgs/development/tools/misc/kibana/7.x.nix
+index dc3beb9866c0..0b21d9150847 100644
+--- a/pkgs/development/tools/misc/kibana/7.x.nix
++++ b/pkgs/development/tools/misc/kibana/7.x.nix
+@@ -18,12 +18,12 @@ let
    shas =
      if enableUnfree
      then {
--      x86_64-linux  = "1s27bzx5y8vcd95qrw6av3fhyxb45219x9ahwaxa2cygmbpighrp";
--      x86_64-darwin = "1ia3byir3i5qaarmcaysrg3dhnxjmxnf0m0kzyf61g9aiy87gb7q";
-+      x86_64-linux  = "07w6lvbapirpvpl5wa33fdzykg74hk8zyv97zs3if4zqj78kcwsg";
-+      x86_64-darwin = "1ph2nv8dbr73zwvf5slzs2900sky5jjafif0gvdh2lj173ph12ic";
+-      x86_64-linux  = "1wq4fc2fifkg1qz7nxdfb4yi2biay8cgdz7kl5k0p37sxn0sbkja";
+-      x86_64-darwin = "06346kj7bv49py49pmmnmh8m24322m88v1af19909pj9cxgd0p6v";
++      x86_64-linux  = "1v7ffvyxcmgzba2ny1dw5zh4i91s0jgi9vl14mvw1jzkkv2mw7pb";
++      x86_64-darwin = "03ny6gaf89gs2kpvkbj9c4bncydh0afg4xqz021jklkmik4jyd0g";
      }
      else {
--      x86_64-linux  = "005i7d7ag10qkn7bkx7md50iihvcvc84hay2j94wvsm7yghhbmi3";
--      x86_64-darwin = "01f81720rbzdqc0g1xymhz2lflldfbnb0rh7mpki99pss28vj9sh";
-+      x86_64-linux  = "1idxlb14kspqvms9n1r3pc1ff4q4pj632433fm2dwiaslyvyv7kq";
-+      x86_64-darwin = "0knjk01fliklv863l5dg1j3ps3pqf4gykya8p6ry97879p5pjvcr";
+-      x86_64-linux  = "0ygpmcm6wdcnvw8azwqc5257lyic7yw31rqvm2pw3afhpha62lpj";
+-      x86_64-darwin = "0xy81g0bhxp47p29kkkh5llfzqkzqzr5dk50ap2hy0hjw33ld6g1";
++      x86_64-linux  = "06vbxg9346hkasy62fh9rygna4kp237563lcfc7zlncqaar0wsjr";
++      x86_64-darwin = "1y5fr2sq4g21vk0mnpdksgwqkm9cq9wgpyb6qj685ps06ccg3bng";
      };
- in
- stdenv.mkDerivation (rec {
+ 
+ in stdenv.mkDerivation rec {
