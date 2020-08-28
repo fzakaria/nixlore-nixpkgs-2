@@ -1,17 +1,16 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_alt-ergo:_2.3.2_=E2=86=92_2.3.3?=
-Date: Fri, 28 Aug 2020 16:36:53 +0000
-Message-ID: <96346.r477873157@nixpkgs.nixlore.dev>
-In-Reply-To: <96346@nixpkgs.nixlore.dev>
-References: <96346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aribb25: init at 0.2.7
+Date: Fri, 28 Aug 2020 16:37:11 +0000
+Message-ID: <96553.c682847035@nixpkgs.nixlore.dev>
+In-Reply-To: <96553@nixpkgs.nixlore.dev>
+References: <96553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96346#pullrequestreview-477873157
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96553#issuecomment-682847035
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
+/marvin opt-in
+/status needs_reviewer
