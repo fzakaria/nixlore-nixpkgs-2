@@ -1,23 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "shadowrylander" <shadowrylander@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.jupyterhub-tmpauthenticator: init at 0.6
-Date: Fri, 28 Aug 2020 20:19:38 +0000
-Message-ID: <96475.r478002990@nixpkgs.nixlore.dev>
-In-Reply-To: <96475@nixpkgs.nixlore.dev>
-References: <96475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfsUnstable: 0.8.4 -> 2.0.0-rc1
+Date: Fri, 28 Aug 2020 20:33:50 +0000
+Message-ID: <96432.c683134903@nixpkgs.nixlore.dev>
+In-Reply-To: <96432@nixpkgs.nixlore.dev>
+References: <96432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96475#pullrequestreview-478002990
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96432#issuecomment-683134903
+X-GitHub-Login: shadowrylander
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 96475 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-- python37Packages.jupyterhub-tmpauthenticator
-- python38Packages.jupyterhub-tmpauthenticator
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Actually, I'm using the original overlay created by @hmenke over on reddit: https://www.reddit.com/r/NixOS/comments/ihc2se/help_in_packaging_the_latest_zfs_release/g2zifld?utm_medium=android_app&utm_source=share&context=3
