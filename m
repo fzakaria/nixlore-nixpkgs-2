@@ -1,19 +1,26 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/acme: fix subjectAltName in test snakeoil certs
-Date: Fri, 28 Aug 2020 11:39:40 +0000
-Message-ID: <96149.c682478488@nixpkgs.nixlore.dev>
-In-Reply-To: <96149@nixpkgs.nixlore.dev>
-References: <96149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "buildGoPackage: remove references in $out/libexec"
+Date: Fri, 28 Aug 2020 11:39:45 +0000
+Message-ID: <96534.rc479175500@nixpkgs.nixlore.dev>
+In-Reply-To: <96534.patch.7d8cd45025a4@nixpkgs.nixlore.dev>
+References: <96534@nixpkgs.nixlore.dev> <96534.patch.7d8cd45025a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96149#issuecomment-682478488
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96534#discussion_r479175500
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is anyone else able to reproduce this? Or @flokli are you able to investigate?
+> diff --git a/pkgs/development/go-packages/generic/default.nix b/pkgs/development/go-packages/generic/default.nix
+> @@ -212,7 +212,6 @@ let
+>  
+>      preFixup = preFixup + ''
+>        find $out/bin -type f -exec ${removeExpr removeReferences} '{}' + || true
+> -      find $out/libexec -type f -exec ${removeExpr removeReferences} '{}' + || true
 
-I had the same thing happen when working on #91121, and I can't narrow down what I did to fix it.. 
+less noise:
 
-You could try adding `acme.wait_for_unit("network.target")` before the curl commands?
+```
+find $out/{bin,libexec} -type f 2>/dev/null | xargs -r -n 1 ${removeExpr removeReferences} || true
+```
