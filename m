@@ -1,33 +1,35 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] enlightenment.terminology: use absolute path to edje_cc
-Date: Fri, 28 Aug 2020 19:29:40 +0000
-Message-ID: <96558@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] enlightenment.terminology: use absolute path to edje_cc
+Date: Fri, 28 Aug 2020 19:29:41 +0000
+Message-ID: <96558.patch.5fdb1671991f@nixpkgs.nixlore.dev>
+In-Reply-To: <96558@nixpkgs.nixlore.dev>
+References: <96558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96558/commits/5fdb1671991f9e89f3233148859dad4abdc3207b
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Indicate the absolute path to `edje_cc` instead of defaulting to the system one (assuming it can be found in `$PATH`).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Indicate the absolute path to 'edje_cc' instead of defaulting to the
+system one.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96558
-base-commit: 082fbfd29858e58bccc793769e074ec4fe8135c9
+ pkgs/desktops/enlightenment/terminology/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/desktops/enlightenment/terminology/default.nix b/pkgs/desktops/enlightenment/terminology/default.nix
+index e70b9cdc9b53..2d0d34ec067e 100644
+--- a/pkgs/desktops/enlightenment/terminology/default.nix
++++ b/pkgs/desktops/enlightenment/terminology/default.nix
+@@ -21,6 +21,10 @@ stdenv.mkDerivation rec {
+     mesa
+   ];
+ 
++  mesonFlags = [
++    "-D edje-cc=${efl}/bin/edje_cc"
++  ];
++
+   meta = {
+     description = "Powerful terminal emulator based on EFL";
+     homepage = "https://www.enlightenment.org/about-terminology";
