@@ -1,85 +1,15 @@
-From: "Orivej Desh" <orivej@gmx.fr>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tunefish: init at unstable 2020-08-13
-Date: Fri, 28 Aug 2020 12:11:06 +0000
-Message-ID: <96539.patch.5f9cef0ec579@nixpkgs.nixlore.dev>
-In-Reply-To: <96539@nixpkgs.nixlore.dev>
-References: <96539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] buildGoModule/buildGoPackage: Remove go references from lib,libexec
+Date: Fri, 28 Aug 2020 12:11:13 +0000
+Message-ID: <96538.c682490790@nixpkgs.nixlore.dev>
+In-Reply-To: <96538@nixpkgs.nixlore.dev>
+References: <96538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96539/commits/5f9cef0ec57998ca3be9cb4da183ddba6e3ed438
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96538#issuecomment-682490790
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fails to build on aarch64 due to the use of x86 intrinsics.
----
- pkgs/applications/audio/tunefish/default.nix | 43 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  4 ++
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/applications/audio/tunefish/default.nix
-
-diff --git a/pkgs/applications/audio/tunefish/default.nix b/pkgs/applications/audio/tunefish/default.nix
-new file mode 100644
-index 000000000000..72802c4f8784
---- /dev/null
-+++ b/pkgs/applications/audio/tunefish/default.nix
-@@ -0,0 +1,43 @@
-+{ stdenv, fetchFromGitHub, pkg-config, python3
-+, alsaLib, curl, freetype, gtk3, libGL, libX11, libXext, libXinerama, webkitgtk
-+}:
-+
-+stdenv.mkDerivation {
-+  pname = "tunefish";
-+  version = "unstable-2020-08-13";
-+
-+  src = fetchFromGitHub {
-+    owner = "jpcima";
-+    repo = "tunefish";
-+    rev = "b3d83cc66201619f6399500f6897fbeb1786d9ed";
-+    fetchSubmodules = true;
-+    sha256 = "0rjpq3s609fblzkvnc9729glcnfinmxljh0z8ldpzr245h367zxh";
-+  };
-+
-+  nativeBuildInputs = [ pkg-config python3 ];
-+  buildInputs = [ alsaLib curl freetype gtk3 libGL libX11 libXext libXinerama webkitgtk ];
-+
-+  postPatch = ''
-+    patchShebangs src/tunefish4/generate-lv2-ttl.py
-+  '';
-+
-+  makeFlags = [
-+    "-C" "src/tunefish4/Builds/LinuxMakefile"
-+    "CONFIG=Release"
-+  ];
-+
-+  installPhase = ''
-+    mkdir -p $out/lib/lv2
-+    cp -r src/tunefish4/Builds/LinuxMakefile/build/Tunefish4.lv2 $out/lib/lv2
-+  '';
-+
-+  enableParallelBuilding = true;
-+
-+  meta = with stdenv.lib; {
-+    homepage = "https://tunefish-synth.com/";
-+    description = "Virtual analog synthesizer LV2 plugin";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ orivej ];
-+    platforms = [ "x86_64-linux" ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 41e9af14a375..c1d0ad0934fb 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23340,6 +23340,10 @@ in
- 
-   tudu = callPackage ../applications/office/tudu { };
- 
-+  tunefish = callPackage ../applications/audio/tunefish {
-+    stdenv = clangStdenv; # https://github.com/jpcima/tunefish/issues/4
-+  };
-+
-   tut = callPackage ../applications/misc/tut { };
- 
-   tuxguitar = callPackage ../applications/editors/music/tuxguitar { };
+If we're doing this we may as well do `sbin` and `lib`.
