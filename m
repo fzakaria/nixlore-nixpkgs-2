@@ -1,27 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "chiroptical" <chiroptical@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 9.5.3 -> 9.5.4
-Date: Fri, 28 Aug 2020 19:54:22 +0000
-Message-ID: <96436.r477989805@nixpkgs.nixlore.dev>
-In-Reply-To: <96436@nixpkgs.nixlore.dev>
-References: <96436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.jupyterhub-tmpauthenticator: init at 0.6
+Date: Fri, 28 Aug 2020 20:05:16 +0000
+Message-ID: <96475.rc479510866@nixpkgs.nixlore.dev>
+In-Reply-To: <96475.rc479502430@nixpkgs.nixlore.dev>
+References: <96475@nixpkgs.nixlore.dev> <96475.rc479502430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96436#pullrequestreview-477989805
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96475#discussion_r479510866
+X-GitHub-Login: chiroptical
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/jupyterhub-tmpauthenticator/default.nix b/pkgs/development/python-modules/jupyterhub-tmpauthenticator/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "064x1ypxwx1l270ic97p8czbzb7swl9758v40k3w2gaqf9762f0l";
+> +  };
+> +
+> +  propagatedBuildInputs = [ jupyterhub ];
+> +
+> +  doCheck = false;
 
-diff LGTM
-gui launches fine
-tests pass
-
-```
-https://github.com/NixOS/nixpkgs/pull/96436
-1 package built:
-torbrowser
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+The package doesn't actually provide any tests so I figured there is no reason to run the check phase. I'll add a comment to the file.
