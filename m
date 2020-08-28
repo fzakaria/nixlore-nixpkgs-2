@@ -1,15 +1,17 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apparmor: add apparmor_parser config file
-Date: Fri, 28 Aug 2020 08:08:26 +0000
-Message-ID: <96034.merged.1598602106@nixpkgs.nixlore.dev>
-In-Reply-To: <96034@nixpkgs.nixlore.dev>
-References: <96034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matrix-appservice-irc: init at 0.20.1
+Date: Fri, 28 Aug 2020 09:26:48 +0000
+Message-ID: <95854.c682426295@nixpkgs.nixlore.dev>
+In-Reply-To: <95854@nixpkgs.nixlore.dev>
+References: <95854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96034
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95854#issuecomment-682426295
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18c52dadfe12468a2ce166dce6ab145ac5175c5c.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/276
