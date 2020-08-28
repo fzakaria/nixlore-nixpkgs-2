@@ -1,28 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tensorflow: update to 2.3.0
-Date: Fri, 28 Aug 2020 05:20:49 +0000
-Message-ID: <95824.c682331062@nixpkgs.nixlore.dev>
-In-Reply-To: <95824@nixpkgs.nixlore.dev>
-References: <95824@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocaml-ng.ocamlPackages=5F4=5F11.ocaml:_4.11.0+?= =?utf-8?q?=CE=B23_=E2=86=92_4.11.0?=
+Date: Fri, 28 Aug 2020 05:31:40 +0000
+Message-ID: <95892.merged.1598592700@nixpkgs.nixlore.dev>
+In-Reply-To: <95892@nixpkgs.nixlore.dev>
+References: <95892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95824#issuecomment-682331062
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95892
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> not sure what is or isn't noise:
-
-Seems like all of these are misfires because nixpkgs-review believes that the `tensorflow` attribute is also affected by this PR? It seems like we are not really using Tensorflow 2 anywhere yet:
-
-```
-❯ git grep tensorflow_2
-pkgs/top-level/python-packages.nix:  tensorflow_2 = self.tensorflow-build_2;
-❯ git grep tensorflow-build_2
-pkgs/servers/home-assistant/parse-requirements.py:    "tensorflow-build_2": "tensorflow",
-pkgs/top-level/python-packages.nix:  tensorflow-build_2 = callPackage ../development/python-modules/tensorflow/2 {
-pkgs/top-level/python-packages.nix:  tensorflow_2 = self.tensorflow-build_2;
-```
-
-(Unless I missed something)
+Merged into master as e3061fa9f99cc918b4c461762f421395ff5980dd.
