@@ -1,32 +1,36 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.jupyterhub-ldapauthenticator: 1.3.1 -> 1.3.2, fix build
-Date: Fri, 28 Aug 2020 19:52:23 +0000
-Message-ID: <96561@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.jupyterhub-ldapauthenticator: 1.3.1 -> 1.3.2, fix build
+Date: Fri, 28 Aug 2020 19:52:24 +0000
+Message-ID: <96561.patch.92ad78e4352d@nixpkgs.nixlore.dev>
+In-Reply-To: <96561@nixpkgs.nixlore.dev>
+References: <96561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96561/commits/92ad78e4352dac87b4ea3f01d8f6826e06bf879f
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-noticed it was broken
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96561
-base-commit: 082fbfd29858e58bccc793769e074ec4fe8135c9
+ .../python-modules/jupyterhub-ldapauthenticator/default.nix   | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/jupyterhub-ldapauthenticator/default.nix b/pkgs/development/python-modules/jupyterhub-ldapauthenticator/default.nix
+index 38fac27ad43e..cfb89e7f34fd 100644
+--- a/pkgs/development/python-modules/jupyterhub-ldapauthenticator/default.nix
++++ b/pkgs/development/python-modules/jupyterhub-ldapauthenticator/default.nix
+@@ -7,11 +7,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "jupyterhub-ldapauthenticator";
+-  version = "1.3.1";
++  version = "1.3.2";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "913cc67a1e8c50e7e301a16f25a4125ffd020a7c5dd22ccfb3f7707af2ee9157";
++    sha256 = "12xby5j7wmi6qsbb2fjd5qbckkcg5fmdij8qpc9n7ci8vfxq303m";
+   };
+ 
+   # No tests implemented
