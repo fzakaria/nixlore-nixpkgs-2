@@ -1,19 +1,29 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] firefox: 79.0 -> 80.0, firefox-esr-78: 78.1.0esr -> 78.2.0esr, firefox-esr-68: 68.11.0esr -> 68.12.0esr
-Date: Fri, 28 Aug 2020 17:13:35 +0000
-Message-ID: <96454.c682947066@nixpkgs.nixlore.dev>
-In-Reply-To: <96454@nixpkgs.nixlore.dev>
-References: <96454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.reportlab: 3.5.47 -> 3.5.48
+Date: Fri, 28 Aug 2020 17:13:59 +0000
+Message-ID: <96526.r477897256@nixpkgs.nixlore.dev>
+In-Reply-To: <96526@nixpkgs.nixlore.dev>
+References: <96526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96454#issuecomment-682947066
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96526#pullrequestreview-477897256
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The change to `nspr` will trigger a mass rebuild, this should be avoided imho. I'm not very familiar with building firefox, so any help is welcome. :)
+Approved.
 
-Currently looking into:
-   - disabling `--with-system-nspr`
-   - patching in an other path to the nspr includes
+LGTM
+
+failures are broken on target branch
+```
+https://github.com/NixOS/nixpkgs/pull/96526
+1 package failed to build:
+ocrmypdf
+
+22 packages built:
+actdiag asciidoc-full-with-plugins hocr-tools hplip hplipWithPlugin hplipWithPlugin_3_16_11 hplipWithPlugin_3_18_5 hplip_3_16_11 hplip_3_18_5 python27Packages.hocr-tools python27Packages.reportlab python27Packages.xhtml2pdf python37Packages.actdiag python37Packages.cnvkit python37Packages.hocr-tools python37Packages.reportlab python37Packages.svglib python37Packages.xhtml2pdf python38Packages.cnvkit python38Packages.reportlab python38Packages.svglib python38Packages.xhtml2pdf
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
