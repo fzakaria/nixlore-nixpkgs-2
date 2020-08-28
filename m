@@ -1,38 +1,40 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "zopieux" <zopieux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.azure-mgmt-hdinsight: 1.6.0 -> 1.7.0
-Date: Fri, 28 Aug 2020 00:12:06 +0000
-Message-ID: <96510.patch.24b7322c3ba1@nixpkgs.nixlore.dev>
-In-Reply-To: <96510@nixpkgs.nixlore.dev>
-References: <96510@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Add rtl_433 Prometheus exporter
+Date: Fri, 28 Aug 2020 00:24:41 +0000
+Message-ID: <96511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96510/commits/24b7322c3ba1eedab43ccd5bae7f599b461c5a6f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96511
+X-GitHub-Login: zopieux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/azure-mgmt-hdinsight/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-hdinsight/default.nix b/pkgs/development/python-modules/azure-mgmt-hdinsight/default.nix
-index ded4531b48a3..b6f0dadf225c 100644
---- a/pkgs/development/python-modules/azure-mgmt-hdinsight/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-hdinsight/default.nix
-@@ -5,13 +5,13 @@
- }:
+NixOS already packages rtl_433, an SDR receiver that among other things can decode metrics broadcast by 433MHz appliances such as thermometers.
+
+This PR adds a lightweight Prometheus exporter written in Go for rtl_433 metrics.
+
+I had to add further pkgs/modules (see first commits) to make that work seamlessly:
+1. upstream rtl-sdr (0.6.0) is using a very permissive udev ruleset that makes devices o+rw, which is not okay, so I backport a commit from their master branch to make it more locked-down
+1. because of 1. I had to make sure the "plugdev" group exists, so I introduce a small hardware.rtl-sdr module that enables said udev rules and ensures the group exists
+1. finally, I add the rtl_433_prometheus package and exporter module
  
- buildPythonPackage rec {
--  version = "1.6.0";
-+  version = "1.7.0";
-   pname = "azure-mgmt-hdinsight";
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "b1d06279307c41da5e0a5c9722aa6b36ce3b2c212534a54767210639451b9800";
-+    sha256 = "9d1120bd9760687d87594ec5ce9257b7335504afbe55b3cda79462c1e07a095b";
-     extension = "zip";
-   };
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96511
+base-commit: ffdeb02eb4762e709282aadd9d790734212faf24
