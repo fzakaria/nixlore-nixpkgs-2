@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-unstable is blocked because of failing luks-format1 test
-Date: Fri, 28 Aug 2020 19:28:37 +0000
-Message-ID: <96479.c683103266@nixpkgs.nixlore.dev>
-In-Reply-To: <96479@nixpkgs.nixlore.dev>
-References: <96479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Update Haskell package set to LTS 16.11 (plus other fixes)
+Date: Fri, 28 Aug 2020 19:40:59 +0000
+Message-ID: <96272.c683112371@nixpkgs.nixlore.dev>
+In-Reply-To: <96272@nixpkgs.nixlore.dev>
+References: <96272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96479#issuecomment-683103266
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96272#issuecomment-683112371
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we always add `dm_crypt` into initrd, until we understand why `nixos-generate-config` doesn't add that line? I assume reverting the commti will be a bit tough, as it resulted in a lot of cleanups (and will be a world-rebuild, too)
+We'll merge https://github.com/NixOS/nixpkgs/pull/96560 next week.
