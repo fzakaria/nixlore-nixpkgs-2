@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kdesu: provide a script in bin and look for daemon first in /run/wrappers/bin
-Date: Thu, 27 Aug 2020 15:24:21 +0000
-Message-ID: <93306.c682018977@nixpkgs.nixlore.dev>
-In-Reply-To: <93306@nixpkgs.nixlore.dev>
-References: <93306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.pandoc-sidenote: 0.19.0.0 -> 0.20.0.0, remove broken
+Date: Fri, 28 Aug 2020 18:31:17 +0000
+Message-ID: <93421.c683053132@nixpkgs.nixlore.dev>
+In-Reply-To: <93421@nixpkgs.nixlore.dev>
+References: <93421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93306#issuecomment-682018977
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93421#issuecomment-683053132
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! :smiley:
+Are there any news about this endeavor? @minijackson, did you have any success convincing upstream to release a new version?
