@@ -1,70 +1,65 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] pythonPackages.asgi-csrf: init at 0.7
-Date: Fri, 28 Aug 2020 20:28:54 +0000
-Message-ID: <96565.patch.3d5d9d242cd2@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] pythonPackages.mergedeep: init at 1.3.0
+Date: Fri, 28 Aug 2020 20:28:55 +0000
+Message-ID: <96565.patch.0e7ca6016949@nixpkgs.nixlore.dev>
 In-Reply-To: <96565@nixpkgs.nixlore.dev>
 References: <96565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96565/commits/3d5d9d242cd2bb8a6e41974b49abbf327fa17fc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96565/commits/0e7ca6016949388fdd0171a0720d1b974e57beeb
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/asgi-csrf/default.nix      | 31 +++++++++++++++++++
+ .../python-modules/mergedeep/default.nix      | 26 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/asgi-csrf/default.nix
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mergedeep/default.nix
 
-diff --git a/pkgs/development/python-modules/asgi-csrf/default.nix b/pkgs/development/python-modules/asgi-csrf/default.nix
+diff --git a/pkgs/development/python-modules/mergedeep/default.nix b/pkgs/development/python-modules/mergedeep/default.nix
 new file mode 100644
-index 000000000000..12c94aee1573
+index 000000000000..3b5536ed6fbc
 --- /dev/null
-+++ b/pkgs/development/python-modules/asgi-csrf/default.nix
-@@ -0,0 +1,31 @@
-+{ stdenv, buildPythonPackage, isPy27, fetchFromGitHub, itsdangerous, python-multipart
-+, pytest, starlette, httpx, pytest-asyncio }:
++++ b/pkgs/development/python-modules/mergedeep/default.nix
+@@ -0,0 +1,26 @@
++{ stdenv, buildPythonPackage, isPy27, fetchFromGitHub, pytest }:
 +
 +buildPythonPackage rec {
-+  version = "0.7";
-+  pname = "asgi-csrf";
++  pname = "mergedeep";
++  version = "1.3.0";
 +  disabled = isPy27;
 +
 +  # PyPI tarball doesn't include tests directory
 +  src = fetchFromGitHub {
-+    owner = "simonw";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "1vf4lh007790836cp3hd6wf8wsgj045dcg0w1cm335p08zz6j4k7";
++    owner = "clarketm";
++    repo = "mergedeep";
++    rev = "v${version}";
++    sha256 = "1a0y26a04limiggjwqyyqpryxiylbqya74nq1bij75zhz42sa02b";
 +  };
 +
-+  propagatedBuildInputs = [ itsdangerous python-multipart ];
-+
-+  checkInputs = [ pytest starlette httpx pytest-asyncio ];
-+  checkPhase = ''
-+    pytest test_asgi_csrf.py
-+  '';
-+  pythonImportsCheck = [ "asgi_csrf" ];
++  checkInputs = [ pytest ];
++  checkPhase = "pytest";
++  pythonImportsCheck = [ "mergedeep" ];
 +
 +  meta = with stdenv.lib; {
-+    description = "ASGI middleware for protecting against CSRF attacks";
-+    license = licenses.asl20;
-+    homepage = "https://github.com/simonw/asgi-csrf";
-+    maintainers = [ maintainers.ris ];
++    homepage = "https://github.com/clarketm/mergedeep";
++    description = "A deep merge function for python";
++    license = licenses.mit;
++    maintainers = with maintainers; [ ris ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 26ba4face47e..d6b736cc027c 100644
+index d6b736cc027c..7b42376591d4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -377,6 +377,8 @@ in {
-   else
-     callPackage ../development/python-modules/ase { };
+@@ -3589,6 +3589,8 @@ in {
  
-+  asgi-csrf = callPackage ../development/python-modules/asgi-csrf { };
+   mercurial = disabledIf (!isPy3k) (toPythonModule (pkgs.mercurial.override { python3Packages = self; }));
+ 
++  mergedeep = callPackage ../development/python-modules/mergedeep { };
 +
-   asgiref = callPackage ../development/python-modules/asgiref { };
+   merkletools = callPackage ../development/python-modules/merkletools { };
  
-   asn1ate = callPackage ../development/python-modules/asn1ate { };
+   mesa = callPackage ../development/python-modules/mesa { };
