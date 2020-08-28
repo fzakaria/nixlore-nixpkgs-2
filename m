@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libsodium: feed c2hs dependency
-Date: Fri, 28 Aug 2020 18:29:55 +0000
-Message-ID: <96266.merged.1598639395@nixpkgs.nixlore.dev>
-In-Reply-To: <96266@nixpkgs.nixlore.dev>
-References: <96266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] expo-cli: init + implement overrideNodeAttrs
+Date: Fri, 28 Aug 2020 18:36:29 +0000
+Message-ID: <96509.c683060504@nixpkgs.nixlore.dev>
+In-Reply-To: <96509@nixpkgs.nixlore.dev>
+References: <96509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96266
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96509#issuecomment-683060504
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 23da09f7f02f4879619f996c475137e799fad94d.
+Thanks, I was trying to find the PR but did not realize it was closed. I agree with you but in the meantime I would like a working, if only temporary solution.
+
+What do you think about gating it on explicit acknowledgement that the function can be dropped at any time?
