@@ -1,47 +1,27 @@
-From: "Pierre Bourdon" <delroth@gmail.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mesa: use the default patchelf now that it is up to date
-Date: Fri, 28 Aug 2020 00:42:58 +0000
-Message-ID: <96513.patch.0b11b757ede3@nixpkgs.nixlore.dev>
-In-Reply-To: <96513@nixpkgs.nixlore.dev>
-References: <96513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add rtl_433 Prometheus exporter
+Date: Fri, 28 Aug 2020 00:47:22 +0000
+Message-ID: <96511.rc478770535@nixpkgs.nixlore.dev>
+In-Reply-To: <96511.patch.af28dac3ac66@nixpkgs.nixlore.dev>
+References: <96511@nixpkgs.nixlore.dev> <96511.patch.af28dac3ac66@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96513/commits/0b11b757ede3b8aa1a74ff487e17222cad21858e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96511#discussion_r478770535
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/mesa/default.nix | 11 -----------
- 1 file changed, 11 deletions(-)
+> diff --git a/pkgs/servers/monitoring/prometheus/rtl_433-exporter.nix b/pkgs/servers/monitoring/prometheus/rtl_433-exporter.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +    sha256 = "0yz0jv5h9iwc2s136mph8wf056w4zr9vscpzcj21pnd1q6f7wpwf";
+> +  };
+> +
+> +  postPatch = "substituteInPlace rtl_433_prometheus.go --replace /bin/bash ${pkgs.bash}/bin/bash";
+> +
+> +  vendorSha256 = "03mnmzq72844hzyw7iq5g4gm1ihpqkg4i9dgj2yln1ghwk843hq6";
+> +
+> +  doCheck = false;
 
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index 3b0be5429764..43f207fede7c 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -4,7 +4,6 @@
- , llvmPackages, libffi, libomxil-bellagio, libva-minimal
- , libelf, libvdpau, python3Packages
- , libglvnd
--, patchelf, autoreconfHook, fetchFromGitHub
- , enableRadv ? true
- , galliumDrivers ? ["auto"]
- , driDrivers ? ["auto"]
-@@ -148,16 +147,6 @@ stdenv.mkDerivation {
-   depsBuildBuild = [ pkgconfig ];
- 
-   nativeBuildInputs = [
--    (patchelf.overrideAttrs (pa: {
--      src = fetchFromGitHub {
--        owner = "NixOS";
--        repo = "patchelf";
--        rev = "61bc10176"; # current master; what matters is merge of #225
--        sha256 = "0cy77mn77w3mn64ggp20f4ygnbxfjmddhjjhfwkva53lsirg6w93";
--      };
--      nativeBuildInputs = pa.nativeBuildInputs or [] ++ [ autoreconfHook ];
--    }))
--  ] ++ [
-     pkgconfig meson ninja
-     intltool bison flex file
-     python3Packages.python python3Packages.Mako
+Could you add a comment explaining why the tests are disabled? (or enable them)
