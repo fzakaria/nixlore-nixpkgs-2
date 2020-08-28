@@ -1,33 +1,47 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_ocamlPackages.ocp-index:_1.2_=E2=86=92_1.2.1?=
-Date: Fri, 28 Aug 2020 06:01:52 +0000
-Message-ID: <96522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocamlPackages.re: disable tests with OCaml < 4.04
+Date: Fri, 28 Aug 2020 06:01:53 +0000
+Message-ID: <96522.patch.787f1e1c8b73@nixpkgs.nixlore.dev>
+In-Reply-To: <96522@nixpkgs.nixlore.dev>
+References: <96522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96522/commits/787f1e1c8b7302dad7c0aef93dc59c2e96de9f10
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Support for OCaml 4.11
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96522
-base-commit: 0885b9da4807c00f7a26ebc030505921866e4fa0
+ pkgs/development/ocaml-modules/re/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/re/default.nix b/pkgs/development/ocaml-modules/re/default.nix
+index 2031c469b29c..8881821490ab 100644
+--- a/pkgs/development/ocaml-modules/re/default.nix
++++ b/pkgs/development/ocaml-modules/re/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchzip, buildDunePackage, ounit, seq }:
++{ lib, fetchzip, buildDunePackage, ocaml, ounit, seq }:
+ 
+ buildDunePackage rec {
+   pname = "re";
+@@ -11,14 +11,14 @@ buildDunePackage rec {
+     sha256 = "07ycb103mr4mrkxfd63cwlsn023xvcjp0ra0k7n2gwrg0mwxmfss";
+   };
+ 
+-  buildInputs = [ ounit ];
++  buildInputs = lib.optional doCheck ounit;
+   propagatedBuildInputs = [ seq ];
+-  doCheck = true;
++  doCheck = lib.versionAtLeast ocaml.version "4.04";
+ 
+   meta = {
+     homepage = "https://github.com/ocaml/ocaml-re";
+     description = "Pure OCaml regular expressions, with support for Perl and POSIX-style strings";
+-    license = stdenv.lib.licenses.lgpl2;
+-    maintainers = with stdenv.lib.maintainers; [ vbgl ];
++    license = lib.licenses.lgpl2;
++    maintainers = with lib.maintainers; [ vbgl ];
+   };
+ }
