@@ -1,29 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.swspotify: init at 1.2.1, swaglyrics: init at 1.2.2
-Date: Fri, 28 Aug 2020 16:05:56 +0000
-Message-ID: <96051.rc479398764@nixpkgs.nixlore.dev>
-In-Reply-To: <96051.patch.05acbd367214@nixpkgs.nixlore.dev>
-References: <96051@nixpkgs.nixlore.dev> <96051.patch.05acbd367214@nixpkgs.nixlore.dev>
+Date: Fri, 28 Aug 2020 16:52:32 +0000
+Message-ID: <96051.c682883244@nixpkgs.nixlore.dev>
+In-Reply-To: <96051@nixpkgs.nixlore.dev>
+References: <96051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96051#discussion_r479398764
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96051#issuecomment-682883244
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/swspotify/default.nix b/pkgs/development/python-modules/swspotify/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  ];
-> +  
-> +  preConfigure = ''
-> +    substituteInPlace setup.py \
-> +      --replace 'requests>=2.24.0' 'requests~=2.23'
-> +  '';
-> +
-> +  checkInputs = [ pytest ];
-
-```suggestion
-  checkInputs = [ pytestCheckHook ];
-```
+@GrahamcOfBorg build swaglyrics
