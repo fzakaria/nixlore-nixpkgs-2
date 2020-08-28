@@ -1,53 +1,70 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] pythonPackages.starlette: 0.13.6 -> 0.13.8
-Date: Fri, 28 Aug 2020 20:28:53 +0000
-Message-ID: <96565.patch.127277ebd35b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] pythonPackages.asgi-csrf: init at 0.7
+Date: Fri, 28 Aug 2020 20:28:54 +0000
+Message-ID: <96565.patch.3d5d9d242cd2@nixpkgs.nixlore.dev>
 In-Reply-To: <96565@nixpkgs.nixlore.dev>
 References: <96565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96565/commits/127277ebd35b62e4db78723fe944b0b1954edd7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96565/commits/3d5d9d242cd2bb8a6e41974b49abbf327fa17fc7
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-remove outdated comment
 ---
- pkgs/development/python-modules/starlette/default.nix | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+ .../python-modules/asgi-csrf/default.nix      | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/asgi-csrf/default.nix
 
-diff --git a/pkgs/development/python-modules/starlette/default.nix b/pkgs/development/python-modules/starlette/default.nix
-index 130a098a23f8..ff8a93d335ea 100644
---- a/pkgs/development/python-modules/starlette/default.nix
-+++ b/pkgs/development/python-modules/starlette/default.nix
-@@ -21,19 +21,14 @@
- buildPythonPackage rec {
-   pname = "starlette";
+diff --git a/pkgs/development/python-modules/asgi-csrf/default.nix b/pkgs/development/python-modules/asgi-csrf/default.nix
+new file mode 100644
+index 000000000000..12c94aee1573
+--- /dev/null
++++ b/pkgs/development/python-modules/asgi-csrf/default.nix
+@@ -0,0 +1,31 @@
++{ stdenv, buildPythonPackage, isPy27, fetchFromGitHub, itsdangerous, python-multipart
++, pytest, starlette, httpx, pytest-asyncio }:
++
++buildPythonPackage rec {
++  version = "0.7";
++  pname = "asgi-csrf";
++  disabled = isPy27;
++
++  # PyPI tarball doesn't include tests directory
++  src = fetchFromGitHub {
++    owner = "simonw";
++    repo = pname;
++    rev = version;
++    sha256 = "1vf4lh007790836cp3hd6wf8wsgj045dcg0w1cm335p08zz6j4k7";
++  };
++
++  propagatedBuildInputs = [ itsdangerous python-multipart ];
++
++  checkInputs = [ pytest starlette httpx pytest-asyncio ];
++  checkPhase = ''
++    pytest test_asgi_csrf.py
++  '';
++  pythonImportsCheck = [ "asgi_csrf" ];
++
++  meta = with stdenv.lib; {
++    description = "ASGI middleware for protecting against CSRF attacks";
++    license = licenses.asl20;
++    homepage = "https://github.com/simonw/asgi-csrf";
++    maintainers = [ maintainers.ris ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 26ba4face47e..d6b736cc027c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -377,6 +377,8 @@ in {
+   else
+     callPackage ../development/python-modules/ase { };
  
--  # This is not the latest version of Starlette, however, later
--  # versions of Starlette break FastAPI due to
--  # https://github.com/tiangolo/fastapi/issues/683. Please update when
--  # possible. FastAPI is currently Starlette's only dependent.
--
--  version = "0.13.6";
-+  version = "0.13.8";
-   disabled = isPy27;
++  asgi-csrf = callPackage ../development/python-modules/asgi-csrf { };
++
+   asgiref = callPackage ../development/python-modules/asgiref { };
  
-   src = fetchFromGitHub {
-     owner = "encode";
-     repo = pname;
-     rev = version;
--    sha256 = "08d1d4qdwhi1xxag4am5ijingdyn0mbyqajs9ql5shxnybyjv321";
-+    sha256 = "11i0yd8cqwscixajl734g11vf8pghki11c81chzfh8ifmj6mf9jk";
-   };
- 
-   propagatedBuildInputs = [
-@@ -57,6 +52,7 @@ buildPythonPackage rec {
-   checkPhase = ''
-     pytest --ignore=tests/test_graphql.py
-   '';
-+  pythonImportsCheck = [ "starlette" ];
- 
-   meta = with lib; {
-     homepage = "https://www.starlette.io/";
+   asn1ate = callPackage ../development/python-modules/asn1ate { };
