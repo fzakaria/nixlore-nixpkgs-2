@@ -1,32 +1,55 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnvim: add librsvg
-Date: Fri, 28 Aug 2020 16:27:45 +0000
-Message-ID: <96552@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnvim: fix pixbuf issues
+Date: Fri, 28 Aug 2020 16:27:46 +0000
+Message-ID: <96552.patch.963d12f3aeca@nixpkgs.nixlore.dev>
+In-Reply-To: <96552@nixpkgs.nixlore.dev>
+References: <96552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96552/commits/963d12f3aecab7a1533cc093be6bf81e1137b29c
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-closes: #96340
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96552
-base-commit: 64ad3efd1abd93ceedfadd87ead1c9f601194df3
+ pkgs/applications/editors/neovim/gnvim/wrapper.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/neovim/gnvim/wrapper.nix b/pkgs/applications/editors/neovim/gnvim/wrapper.nix
+index e16fe8a8adc7..d56d86f75d29 100644
+--- a/pkgs/applications/editors/neovim/gnvim/wrapper.nix
++++ b/pkgs/applications/editors/neovim/gnvim/wrapper.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, gnvim-unwrapped, neovim, makeWrapper }:
++{ stdenv, gnvim-unwrapped, neovim, makeWrapper, wrapGAppsHook, librsvg, gdk_pixbuf }:
+ 
+ stdenv.mkDerivation {
+   pname = "gnvim";
+@@ -12,9 +12,11 @@ stdenv.mkDerivation {
+       --prefix PATH : "${neovim}/bin" \
+       --set GNVIM_RUNTIME_PATH "${gnvim-unwrapped}/share/gnvim/runtime"
+   '' else ''
++
+     makeWrapper '${gnvim-unwrapped}/bin/gnvim' "$out/bin/gnvim" \
+       --prefix PATH : "${neovim}/bin" \
+-      --set GNVIM_RUNTIME_PATH "${gnvim-unwrapped}/share/gnvim/runtime"
++      --set GNVIM_RUNTIME_PATH "${gnvim-unwrapped}/share/gnvim/runtime" \
++      ''${gappsWrapperArgs[@]}
+ 
+     mkdir -p "$out/share"
+     ln -s '${gnvim-unwrapped}/share/icons' "$out/share/icons"
+@@ -30,8 +32,13 @@ stdenv.mkDerivation {
+ 
+   preferLocalBuild = true;
+ 
++  # prevent double wrapping
++  dontWrapGApps = true;
++  # With strictDeps, wrapGAppsHook & co. do not pick up the dependencies correctly.
++  strictDeps = false;
+   nativeBuildInputs = [
+     makeWrapper
++    wrapGAppsHook
+   ];
+ 
+   passthru.unwrapped = gnvim-unwrapped;
