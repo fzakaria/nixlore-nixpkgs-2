@@ -1,37 +1,17 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-synapse: 1.19.0 -> 1.19.1
-Date: Fri, 28 Aug 2020 13:21:36 +0000
-Message-ID: <96542.patch.42173099bfe6@nixpkgs.nixlore.dev>
-In-Reply-To: <96542@nixpkgs.nixlore.dev>
-References: <96542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linuxPackages.system76, system76-acpi, system76-io: init at 1.0.x
+Date: Fri, 28 Aug 2020 13:22:25 +0000
+Message-ID: <96514.c682567462@nixpkgs.nixlore.dev>
+In-Reply-To: <96514@nixpkgs.nixlore.dev>
+References: <96514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96542/commits/42173099bfe64531c204d758ed4cdcb7c798d1b6
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96514#issuecomment-682567462
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/matrix-org/synapse/releases/tag/v1.19.1
----
- pkgs/servers/matrix-synapse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Sorry to ping you again @stites, but we would like to add the System76 drivers to Nixpkgs instead. Can I ask for your okay on relicensing from BSD-3 to MIT please?
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index a321f609df89..f788057e386f 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -9,11 +9,11 @@ let
- in
- buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.19.0";
-+  version = "1.19.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1fl9p0cb442271hx7zjz8vp111xgvdpn4khk8bk3kl8z9hjs2l1p";
-+    sha256 = "0ddn3g3q0nkxpmw0xpjhnl0m1g3lrlp89abqbal9k6n689h6kfly";
-   };
- 
-   patches = [
+BSD-3 and MIT is compatible. We only need MIT/BSD-3 for nix expressions the patches itself can have a different license.
