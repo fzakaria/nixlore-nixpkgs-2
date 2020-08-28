@@ -1,15 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lib/test*: remove perl test driver
-Date: Fri, 28 Aug 2020 15:30:18 +0000
-Message-ID: <96396.merged.1598628618@nixpkgs.nixlore.dev>
-In-Reply-To: <96396@nixpkgs.nixlore.dev>
-References: <96396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] so: init at 0.4.2
+Date: Fri, 28 Aug 2020 15:31:54 +0000
+Message-ID: <96540.c682717851@nixpkgs.nixlore.dev>
+In-Reply-To: <96540@nixpkgs.nixlore.dev>
+References: <96540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96396
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96540#issuecomment-682717851
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2d0a68c21abc608997f4270ee1ae9a85a3496ab.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/210
