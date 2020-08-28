@@ -1,21 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ld doesn't find libevent
-Date: Fri, 28 Aug 2020 22:15:56 +0000
-Message-ID: <96356.c683169541@nixpkgs.nixlore.dev>
-In-Reply-To: <96356@nixpkgs.nixlore.dev>
-References: <96356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnvim: add librsvg
+Date: Fri, 28 Aug 2020 22:46:04 +0000
+Message-ID: <96552.c683177778@nixpkgs.nixlore.dev>
+In-Reply-To: <96552@nixpkgs.nixlore.dev>
+References: <96552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96356#issuecomment-683169541
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96552#issuecomment-683177778
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For just building?
-```
-nix-shell -p dep1 dep2 ...
-make
-```
-
-for installing, I would look at https://www.youtube.com/watch?v=LiEqN8r-BRw where I package a small c application locally
+Oh, you are overriding `buildCommand` so the generic builder is not used and setup hooks will not run. See also https://github.com/NixOS/nixpkgs/issues/84913
