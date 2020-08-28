@@ -1,27 +1,33 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Xtreme download manager (xdm)
-Date: Fri, 28 Aug 2020 19:20:30 +0000
-Message-ID: <96557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] enlightenment.terminology: use absolute path to edje_cc
+Date: Fri, 28 Aug 2020 19:29:40 +0000
+Message-ID: <96558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96557
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96558
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-****
-A java app for people with a low bandwidth and an instable/unreliable internet connection (like me). I'm not sure how it works but it makes it possible to download extra large (or not) files with almost 100% success (instead of the famous **HTTP error 200 (curl error: Transferred a partial file); retrying in 294 m**). It also has a browser extension (directly synchronized with the desktop app).
-**Metadata**
+###### Motivation for this change
 
-* homepage URL: https://subhra74.github.io/
-* source URL: https://github.com/subhra74/xdm
-* license: gpl2 (not sure if it's plus or only, I'd put gpl2Plus by default).
-* platforms: all, it's java.
+Indicate the absolute path to `edje_cc` instead of defaulting to the system one (assuming it can be found in `$PATH`).
 
-****
-I mostly package stuff myself but here I really don't know anything about java. The project seems to be packaged with maven (pom.xml are maven only?) so I guess you could use https://github.com/NixOS/mvn2nix-maven-plugin.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/96557
+GitHub: https://github.com/NixOS/nixpkgs/pull/96558
+base-commit: 082fbfd29858e58bccc793769e074ec4fe8135c9
