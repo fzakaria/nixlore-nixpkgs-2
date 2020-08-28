@@ -1,46 +1,32 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.deepdiff: fix by adding mmh3 dependency
-Date: Fri, 28 Aug 2020 16:25:01 +0000
-Message-ID: <96551.patch.9094006476f0@nixpkgs.nixlore.dev>
-In-Reply-To: <96551@nixpkgs.nixlore.dev>
-References: <96551@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnvim: add librsvg
+Date: Fri, 28 Aug 2020 16:27:45 +0000
+Message-ID: <96552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96551/commits/9094006476f0b370e0a92a45457e70073d773c61
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96552
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/deepdiff/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+###### Motivation for this change
+closes: #96340
 
-diff --git a/pkgs/development/python-modules/deepdiff/default.nix b/pkgs/development/python-modules/deepdiff/default.nix
-index 920fc68e1bbb..e8d2731eb559 100644
---- a/pkgs/development/python-modules/deepdiff/default.nix
-+++ b/pkgs/development/python-modules/deepdiff/default.nix
-@@ -3,6 +3,7 @@
- , fetchPypi
- , mock
- , jsonpickle
-+, mmh3
- , ordered-set
- , numpy
- , pytestCheckHook
-@@ -24,14 +25,9 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  disabledTests = [
--    # skipped tests require murmur module
--    "test_prep_str_murmur3_64bit"
--    "test_prep_str_murmur3_128bit"
--  ];
--
-   propagatedBuildInputs = [
-     jsonpickle
-+    mmh3
-     ordered-set
-   ];
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96552
+base-commit: 64ad3efd1abd93ceedfadd87ead1c9f601194df3
