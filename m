@@ -1,19 +1,33 @@
-From: "shadowrylander" <shadowrylander@users.noreply.github.com>
+From: "mredaelli" <mredaelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfsUnstable: 0.8.4 -> 2.0.0-rc1
-Date: Fri, 28 Aug 2020 13:14:45 +0000
-Message-ID: <96432.c682555289@nixpkgs.nixlore.dev>
-In-Reply-To: <96432@nixpkgs.nixlore.dev>
-References: <96432@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] so: init at 0.4.2
+Date: Fri, 28 Aug 2020 13:18:22 +0000
+Message-ID: <96540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96432#issuecomment-682555289
-X-GitHub-Login: shadowrylander
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96540
+X-GitHub-Login: mredaelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, so, two things:
-* I'm using it to create a new zpool, using a Gnome3 ISO I created with the module file
-* I just realized that, while I had included `zfs` in the supported filesystems (the lists of strings), I hadn't included `zfsUnstable`, which could be why my kmod value didn't change.
+###### Motivation for this change
 
-I'm trying to create the zpool again with a new ISO with the changes.
+New package
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96540
+base-commit: ddb59ca5ccfefd97920db682e165d0e3f226b2ec
