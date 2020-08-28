@@ -1,59 +1,21 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mathematica 12.1.1 is broken
-Date: Fri, 28 Aug 2020 10:12:40 +0000
-Message-ID: <96490.c682445680@nixpkgs.nixlore.dev>
-In-Reply-To: <96490@nixpkgs.nixlore.dev>
-References: <96490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] firefox: 79.0 -> 80.0, firefox-esr-78: 78.1.0esr -> 78.2.0esr, firefox-esr-68: 68.11.0esr -> 68.12.0esr
+Date: Fri, 28 Aug 2020 10:20:48 +0000
+Message-ID: <96454.c682448895@nixpkgs.nixlore.dev>
+In-Reply-To: <96454@nixpkgs.nixlore.dev>
+References: <96454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96490#issuecomment-682445680
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96454#issuecomment-682448895
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I played a bit around and tried to add `qtbase` to fix the missing library:
-```patch
-diff --git a/pkgs/applications/science/math/mathematica/default.nix b/pkgs/applications/science/math/mathematica/default.nix
-index 94d72eec6ae..7cccc5ed307 100644
---- a/pkgs/applications/science/math/mathematica/default.nix
-+++ b/pkgs/applications/science/math/mathematica/default.nix
-@@ -22,6 +22,7 @@
- , lang ? "en"
- , libGL
- , libGLU
-+, qtbase
- }:
- 
- let
-@@ -57,6 +58,7 @@ stdenv.mkDerivation rec {
-     zlib
-     libGL
-     libGLU
-+    qtbase
-   ] ++ (with xorg; [
-     libX11
-     libXext
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bcd653f6871..9ff78cc027b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25709,7 +25709,7 @@ in
-   magma = callPackage ../development/libraries/science/math/magma { };
-   clmagma = callPackage ../development/libraries/science/math/clmagma { };
- 
--  mathematica = callPackage ../applications/science/math/mathematica { };
-+  mathematica = libsForQt5.callPackage ../applications/science/math/mathematica { };
-   mathematica9 = callPackage ../applications/science/math/mathematica/9.nix { };
-   mathematica10 = callPackage ../applications/science/math/mathematica/10.nix { };
-   mathematica11 = callPackage ../applications/science/math/mathematica/11.nix { };
-
 ```
-
+/build/firefox-80.0/obj-x86_64-pc-linux-gnu/dist/include/mozilla/dom/IOUtils.h:17:10: fatal error: nspr/prio.h: No such file or directory
+   17 | #include "nspr/prio.h"
+      |          ^~~~~~~~~~~~~
+compilation terminated.
 ```
-$ ldd /nix/store/y7brvyw0ayaz76s1nrwdxxsa1v06ar6s-mathematica-12.1.1/libexec/Mathematica/SystemFiles/Libraries/Linux-x86-64/Qt/lib/libQt5Gui.so.5 
-        linux-vdso.so.1 (0x00007ffc86d11000)
-        libQt5Core.so.5 => /nix/store/7lcyzi4vxm5gijj8b2mhcbccklcdjz5x-qtbase-5.14.2/lib/libQt5Core.so.5 (0x00007f89e1799000)
-        ...
-```
-However, Mathematica still crashes with the same error.  I've also tried `wrapQtAppsHook` which didn't do anything as far as I can tell and `autoPatchelfHook` which threw an error that `libfluidsynth.so` cannot be found.  For now I gave up because this takes about half an hour to rebuild every time I make a change.
+We have `${nspr.dev}/include/prio.h`... actually I don't understand why nspr is using so "ambiguous" include paths like `<prio.h>` directly.
