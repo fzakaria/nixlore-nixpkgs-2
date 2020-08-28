@@ -1,39 +1,15 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] netdata: reference nixos tests
-Date: Fri, 28 Aug 2020 06:13:26 +0000
-Message-ID: <96523.patch.67d6ea03c9bb@nixpkgs.nixlore.dev>
-In-Reply-To: <96523@nixpkgs.nixlore.dev>
-References: <96523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.elpi: 1.11.2 -> 1.11.4
+Date: Fri, 28 Aug 2020 06:21:45 +0000
+Message-ID: <96463.c682349469@nixpkgs.nixlore.dev>
+In-Reply-To: <96463@nixpkgs.nixlore.dev>
+References: <96463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96523/commits/67d6ea03c9bb775039fbc4e8ee02851bfa456628
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96463#issuecomment-682349469
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/netdata/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
-index 7d4f1669b834..752721689baa 100644
---- a/pkgs/tools/system/netdata/default.nix
-+++ b/pkgs/tools/system/netdata/default.nix
-@@ -1,6 +1,7 @@
- { stdenv, callPackage, fetchFromGitHub, autoreconfHook, pkgconfig
- , CoreFoundation, IOKit, libossp_uuid
- , curl, libcap,  libuuid, lm_sensors, zlib, fetchpatch
-+, nixosTests
- , withCups ? false, cups
- , withDBengine ? true, libuv, lz4, judy
- , withIpmi ? (!stdenv.isDarwin), freeipmi
-@@ -71,6 +72,8 @@ in stdenv.mkDerivation rec {
-     rm -r $out/sbin
-   '';
- 
-+  passthru.tests.netdata = nixosTests.netdata;
-+
-   meta = {
-     description = "Real-time performance monitoring tool";
-     homepage = "https://my-netdata.io/";
+@GrahamcOfBorg build coqPackages_8_11.hierarchy-builder coqPackages_8_12.hierarchy-builder
