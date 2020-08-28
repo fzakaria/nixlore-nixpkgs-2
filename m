@@ -1,16 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aribb25: init at 0.2.7
-Date: Fri, 28 Aug 2020 16:37:13 +0000
-Message-ID: <96553.c682847170@nixpkgs.nixlore.dev>
-In-Reply-To: <96553@nixpkgs.nixlore.dev>
-References: <96553@nixpkgs.nixlore.dev>
+Subject: Re: discord: Frequent segmentation faults in libappindicator
+Date: Fri, 28 Aug 2020 16:37:35 +0000
+Message-ID: <96063.c682848350@nixpkgs.nixlore.dev>
+In-Reply-To: <96063@nixpkgs.nixlore.dev>
+References: <96063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96553#issuecomment-682847170
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96063#issuecomment-682848350
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+@goffrie does it work with the above command I gave?
