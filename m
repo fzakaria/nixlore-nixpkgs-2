@@ -1,15 +1,32 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnvim: add librsvg
-Date: Fri, 28 Aug 2020 16:32:12 +0000
-Message-ID: <96552.c682839555@nixpkgs.nixlore.dev>
-In-Reply-To: <96552@nixpkgs.nixlore.dev>
-References: <96552@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] aribb25: init at 0.2.7
+Date: Fri, 28 Aug 2020 16:36:20 +0000
+Message-ID: <96553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96552#issuecomment-682839555
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96553
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this might not be right, I don't see `librsvg` being included in the ELF, may have to `patchelf --set-rpath`
+###### Motivation for this change
+Add aribb25, a sample implementation of the ARIB STD-B25 standard.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96553
+base-commit: cbf2b8880b6fbe764cf40df7c0078536929e6cb6
