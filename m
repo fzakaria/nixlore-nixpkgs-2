@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocaml-ng.ocamlPackages=5F4=5F11.ocaml:_4.11.0+?= =?utf-8?q?=CE=B23_=E2=86=92_4.11.0?=
-Date: Fri, 28 Aug 2020 05:31:40 +0000
-Message-ID: <95892.merged.1598592700@nixpkgs.nixlore.dev>
-In-Reply-To: <95892@nixpkgs.nixlore.dev>
-References: <95892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tensorflow: update to 2.3.0
+Date: Fri, 28 Aug 2020 05:34:57 +0000
+Message-ID: <95824.c682334887@nixpkgs.nixlore.dev>
+In-Reply-To: <95824@nixpkgs.nixlore.dev>
+References: <95824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95892
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95824#issuecomment-682334887
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e3061fa9f99cc918b4c461762f421395ff5980dd.
+> (Unless I missed something)
+
+There's 16 commits. `h5py`, gets changed as well, and tensorflow_1 has a dependency on it through keras
