@@ -1,17 +1,27 @@
-From: "scolobb" <scolobb@users.noreply.github.com>
+From: "zopieux" <zopieux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] oh-my-zsh: cleanups, don't require perl in pygmalion theme anymore
-Date: Fri, 28 Aug 2020 21:11:03 +0000
-Message-ID: <96532.r478028014@nixpkgs.nixlore.dev>
-In-Reply-To: <96532@nixpkgs.nixlore.dev>
-References: <96532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add rtl_433 Prometheus exporter
+Date: Fri, 28 Aug 2020 21:11:19 +0000
+Message-ID: <96511.rc479536347@nixpkgs.nixlore.dev>
+In-Reply-To: <96511.rc479355637@nixpkgs.nixlore.dev>
+References: <96511@nixpkgs.nixlore.dev> <96511.rc479355637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96532#pullrequestreview-478028014
-X-GitHub-Login: scolobb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96511#discussion_r479536347
+X-GitHub-Login: zopieux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/rtl_433.nix b/nixos/modules/services/monitoring/prometheus/exporters/rtl_433.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +  in
+> +  {
+> +    rtl433Flags = lib.mkOption {
+> +      type = lib.types.str;
+> +      default = "";
+> +      example = "-R 19";
+> +      description = ''
+> +        Flags passed verbatim to rtl_433_prometheus binary.
 
-Add a TODO comment reminding to remove the patch application once the change is merged upstream.
+Good catch, fixed.
