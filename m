@@ -1,16 +1,17 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] firefox: 79.0 -> 80.0, firefox-esr-78: 78.1.0esr -> 78.2.0esr, firefox-esr-68: 68.11.0esr -> 68.12.0esr
-Date: Fri, 28 Aug 2020 18:48:16 +0000
-Message-ID: <96454.c683073654@nixpkgs.nixlore.dev>
-In-Reply-To: <96454@nixpkgs.nixlore.dev>
-References: <96454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] _1password-gui: 0.8.2-1 -> 0.8.3-1
+Date: Fri, 28 Aug 2020 18:50:56 +0000
+Message-ID: <96301.c683074836@nixpkgs.nixlore.dev>
+In-Reply-To: <96301@nixpkgs.nixlore.dev>
+References: <96301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96454#issuecomment-683073654
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96301#issuecomment-683074836
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Exactly tested your last commit (just build it my self). That firefox works for me, and also the error is not there anymore. 
-So looks good to me now
+> Is there any chance to get this backported to 20.03?
+
+Not sure if it is worth it. 20.09 is branched soon and the release is probably in 1-2 months.
