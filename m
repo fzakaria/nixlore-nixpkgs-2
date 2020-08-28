@@ -1,38 +1,54 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] home-assistant: 0.114.3 -> 0.114.4, also: samsungtv and ipp integration init/update
-Date: Fri, 28 Aug 2020 22:28:28 +0000
-Message-ID: <96570@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] homeassistant: 0.114.3 -> 0.114.4
+Date: Fri, 28 Aug 2020 22:28:29 +0000
+Message-ID: <96570.patch.a3b32f4dc9c4@nixpkgs.nixlore.dev>
+In-Reply-To: <96570@nixpkgs.nixlore.dev>
+References: <96570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96570/commits/a3b32f4dc9c4be3f0f7f21af546c68f1af8e650c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-A few updates and inits to the home-assistant ecosystem.
-
-- New upstream release https://github.com/home-assistant/core/releases/tag/0.114.4
-- Add `samsungtv` integration support https://www.home-assistant.io/integrations/samsungtv/
-- Update `parse_requirements.py` to also find packages that define `extra_requires`, like `samsungctl[websocket]`, cc #62833
-- Update `pyipp` to fix dependency on bumped yarl (#96570)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96570
-base-commit: a8b95d8b0043683f29d1044d7aeefac9f2651d4d
+ pkgs/servers/home-assistant/component-packages.nix | 2 +-
+ pkgs/servers/home-assistant/default.nix            | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 922755db1fb8..1bf4c3bd9509 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2,7 +2,7 @@
+ # Do not edit!
+ 
+ {
+-  version = "0.114.3";
++  version = "0.114.4";
+   components = {
+     "abode" = ps: with ps; [ ]; # missing inputs: abodepy
+     "accuweather" = ps: with ps; [ ]; # missing inputs: accuweather
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 3301db1756f8..8f4d65066d06 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -75,7 +75,7 @@ let
+   extraBuildInputs = extraPackages py.pkgs;
+ 
+   # Don't forget to run parse-requirements.py after updating
+-  hassVersion = "0.114.3";
++  hassVersion = "0.114.4";
+ 
+ in with py.pkgs; buildPythonApplication rec {
+   pname = "homeassistant";
+@@ -94,7 +94,7 @@ in with py.pkgs; buildPythonApplication rec {
+     owner = "home-assistant";
+     repo = "core";
+     rev = version;
+-    sha256 = "1fn93vac9vi1wcbq8z9pc2cdvfdkkxpam2qhv5ni14wrmnjc4305";
++    sha256 = "0k9px4ny0b72d9ysr3x72idprgfgjab1z91ildr87629826bb4n7";
+   };
+ 
+   postPatch = ''
