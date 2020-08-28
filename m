@@ -1,15 +1,17 @@
-From: "mlen" <mlen@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] _1password-gui: 0.8.2-1 -> 0.8.3-1
-Date: Fri, 28 Aug 2020 18:37:41 +0000
-Message-ID: <96301.c683062004@nixpkgs.nixlore.dev>
-In-Reply-To: <96301@nixpkgs.nixlore.dev>
-References: <96301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] oh-my-zsh: cleanups, don't require perl in pygmalion theme anymore
+Date: Fri, 28 Aug 2020 18:37:44 +0000
+Message-ID: <96532.c683062069@nixpkgs.nixlore.dev>
+In-Reply-To: <96532@nixpkgs.nixlore.dev>
+References: <96532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96301#issuecomment-683062004
-X-GitHub-Login: mlen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96532#issuecomment-683062069
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there any chance to get this backported to 20.03?
+I pushed updated this PR with the proposed solution, if people want to tinker with it.
+
+@NeQuissimus I'll leave it on you to decide on whether to merge this before it's merged upstream, or wait what happens there.
