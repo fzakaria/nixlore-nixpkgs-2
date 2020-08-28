@@ -1,34 +1,33 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kigo: fix meta
-Date: Fri, 28 Aug 2020 07:26:10 +0000
-Message-ID: <96527@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kigo: fix meta
+Date: Fri, 28 Aug 2020 07:26:11 +0000
+Message-ID: <96527.patch.d7943ce2d83d@nixpkgs.nixlore.dev>
+In-Reply-To: <96527@nixpkgs.nixlore.dev>
+References: <96527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96527/commits/d7943ce2d83df59dc1f5b3baa0c549eca959d0ef
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixing a homepage url and a French description
-https://github.com/NixOS/nixpkgs/pull/93840#discussion_r478799478
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96527
-base-commit: 424fd11769eda3274cc7a9db6d022bb64d6f34da
+ pkgs/applications/kde/kigo.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/kde/kigo.nix b/pkgs/applications/kde/kigo.nix
+index 24ce5cfbb52d..6585f943f2a1 100644
+--- a/pkgs/applications/kde/kigo.nix
++++ b/pkgs/applications/kde/kigo.nix
+@@ -3,8 +3,8 @@
+ mkDerivation {
+   name = "kigo";
+   meta = with lib; {
+-    homepage = "https://kde.org/applications/en/games/org/kde.kigo";
+-    description = "Kigo est une implémentation libre du jeu de Go";
++    homepage = "https://kde.org/applications/en/games/org.kde.kigo";
++    description = "An open-source implementation of the popular Go game";
+     maintainers = with maintainers; [ freezeboy ];
+     license = licenses.gpl2Plus;
+     platforms = platforms.linux;
