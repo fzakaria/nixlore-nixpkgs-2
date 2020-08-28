@@ -1,21 +1,36 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] patchelf: 0.11 -> 0.12
-Date: Fri, 28 Aug 2020 06:54:04 +0000
-Message-ID: <96513.r477306730@nixpkgs.nixlore.dev>
-In-Reply-To: <96513@nixpkgs.nixlore.dev>
-References: <96513@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.catalogue: 2.0.0 -> 2.0.1
+Date: Fri, 28 Aug 2020 06:54:49 +0000
+Message-ID: <96525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96513#pullrequestreview-477306730
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96525
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Sounds good.
+Changelog:
+https://github.com/explosion/catalogue/releases/tag/v2.0.1
 
-I expect it can go directly to staging.  It's OK that this won't make it to 20.09, right?
+Also add meta.changelog.
 
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96525
+base-commit: 0a29f8c620194a9f980692aa3a8b5adcf10a5665
