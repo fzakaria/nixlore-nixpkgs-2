@@ -1,17 +1,27 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] kbounce: init 20.04.3
-Date: Fri, 28 Aug 2020 09:26:10 +0000
-Message-ID: <93840.c682426054@nixpkgs.nixlore.dev>
-In-Reply-To: <93840@nixpkgs.nixlore.dev>
-References: <93840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] k2pdfopt: 2.51a -> 2.53
+Date: Fri, 28 Aug 2020 20:01:13 +0000
+Message-ID: <93631.rc479509207@nixpkgs.nixlore.dev>
+In-Reply-To: <93631.patch.5f29d7e9a55a@nixpkgs.nixlore.dev>
+References: <93631@nixpkgs.nixlore.dev> <93631.patch.5f29d7e9a55a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93840#issuecomment-682426054
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93631#discussion_r479509207
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->   wrong copy paste I guess, I should start a new PR from staging ?
+> diff --git a/pkgs/applications/misc/k2pdfopt/default.nix b/pkgs/applications/misc/k2pdfopt/default.nix
+> @@ -11,44 +11,119 @@
+> [...]
+> +# of creating and applying these patches in this way is that minor updates
+> +# (esp. security fixes) might still allow these patches to apply successfully.
+> +#
+> +# The current approach creates these patches using nix. This has the benefit of
+> +# easier review and should hopefully be simpler to update in the future.
+> +
+> +let
+> +  # Create a patch against src based on changes applied in patchCommands
 
-Either that or just wait until it hits master and then do the PR - it isn't critical.
+That actually looks so useful that it might be nice to have in the standard library :)
