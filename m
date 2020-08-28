@@ -1,15 +1,26 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wxGTK*: Remove abandoned dependencies
-Date: Fri, 28 Aug 2020 07:04:26 +0000
-Message-ID: <96120.c682365363@nixpkgs.nixlore.dev>
-In-Reply-To: <96120@nixpkgs.nixlore.dev>
-References: <96120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-du: 0.3.1 -> 0.3.3
+Date: Fri, 28 Aug 2020 07:07:09 +0000
+Message-ID: <96496.r477335234@nixpkgs.nixlore.dev>
+In-Reply-To: <96496@nixpkgs.nixlore.dev>
+References: <96496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96120#issuecomment-682365363
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96496#pullrequestreview-477335234
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to build now, after removing a configure flag.
+Approved.
+
+LGTM
+
+Result of `nixpkgs-review pr 96496` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+- nix-du
+
+The binary works as expected.
+
+Reviewed-by: danieldk <danieldk@users.noreply.github.com>
