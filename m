@@ -1,15 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytorch: remove oneDNN dependency
-Date: Sat, 29 Aug 2020 13:53:40 +0000
-Message-ID: <96350.c683293272@nixpkgs.nixlore.dev>
-In-Reply-To: <96350@nixpkgs.nixlore.dev>
-References: <96350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dart: 2.7.2 -> 2.10.4 (stable) + 2.9.0-4.0.dev -> 2.12.0-223.0.dev (dev)
+Date: Sat, 29 Aug 2020 14:12:32 +0000
+Message-ID: <96174.c683296169@nixpkgs.nixlore.dev>
+In-Reply-To: <96174@nixpkgs.nixlore.dev>
+References: <96174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96350#issuecomment-683293272
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96174#issuecomment-683296169
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc: @alexarice @bhipple
+I'd rather bump in this PR :)
