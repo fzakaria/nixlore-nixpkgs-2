@@ -1,107 +1,87 @@
 From: "SCOTT-HAMILTON" <sgn.hamilton+github@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] oslo-config: init at 8.3.1
-Date: Sat, 29 Aug 2020 17:39:16 +0000
-Message-ID: <96624.patch.1bb591c445f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] oslo-i18n: init at 5.0.0
+Date: Sat, 29 Aug 2020 17:39:17 +0000
+Message-ID: <96624.patch.7a8a060de60d@nixpkgs.nixlore.dev>
 In-Reply-To: <96624@nixpkgs.nixlore.dev>
 References: <96624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96624/commits/1bb591c445f3ce50708ff6dfe2148b2e4f2cd0d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96624/commits/7a8a060de60dfa27ee7663df7429bdda49765f0b
 X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/oslo-config/default.nix    | 69 +++++++++++++++++++
+ .../python-modules/oslo-i18n/default.nix      | 49 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 71 insertions(+)
- create mode 100644 pkgs/development/python-modules/oslo-config/default.nix
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/oslo-i18n/default.nix
 
-diff --git a/pkgs/development/python-modules/oslo-config/default.nix b/pkgs/development/python-modules/oslo-config/default.nix
+diff --git a/pkgs/development/python-modules/oslo-i18n/default.nix b/pkgs/development/python-modules/oslo-i18n/default.nix
 new file mode 100644
-index 000000000000..1472efe9d02d
+index 000000000000..95d56587b8a0
 --- /dev/null
-+++ b/pkgs/development/python-modules/oslo-config/default.nix
-@@ -0,0 +1,69 @@
++++ b/pkgs/development/python-modules/oslo-i18n/default.nix
+@@ -0,0 +1,49 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, fetchurl
-+, debtcollector
-+, importlib-metadata
-+, netaddr
-+, oslo-i18n
 +, pbr
-+, pyyaml
-+, requests
-+, rfc3986
-+, stevedore
++, six
 +
-+, doc8
-+, fixtures
-+, tox
++, bandit
 +}:
-+
++let
++  bandit_1_5_1 = bandit.overrideAttrs (old: {
++    version = "1.5.1";
++    name = "bandit-1.5.1";
++    src = fetchPypi {
++      pname = "bandit";
++      version = "1.5.1";
++      sha256 = "0k5sd4xgd6lp2ap1vd8nk5fabcdyw62cf9fmj791n7nyx77zl4wl";
++    };
++  });
++in
 +buildPythonPackage rec {
-+  pname = "oslo-config";
-+  version = "8.3.1";
-+
-+  upper-constraints = fetchurl {
-+    url = "https://opendev.org/openstack/requirements/raw/branch/master/upper-constraints.txt";
-+    sha256 = "0l46zy9vrkgycyfc0s9lqscvcaad07bl2lzw3gnq99i61brx4wg0";
-+  };
++  pname = "oslo-i18n";
++  version = "5.0.0";
 +
 +  src = fetchPypi {
-+    pname = "oslo.config";
++    pname = "oslo.i18n";
 +    inherit version;
-+    sha256 = "1z47kszi1m9gvw4m7xnfy9knln0p5wjnffbgp7wdv1jcbgf87fyz";
++    sha256 = "11v8zkqk8v19b8jj8ij0xmz2dp2369jyc1zlz1qsqx1sqwzaww9f";
 +  };
 +
 +  patches = [ ./tox-pass-system-pythonpath.patch ];
 +
 +  propagatedBuildInputs = [
-+    debtcollector
-+    importlib-metadata
-+    netaddr
-+    oslo-i18n
 +    pbr
-+    pyyaml
-+    requests
-+    rfc3986
-+    stevedore
++    six
 +  ];
 +  checkInputs = [
-+    doc8
-+    fixtures
-+    oslo-i18n
-+    tox
++    bandit_1_5_1
 +  ];
 +
-+  checkPhase = ''
-+    export UPPER_CONSTRAINTS_FILE="${upper-constraints}"
-+    tox; cat /build/oslo.config-8.3.1/.tox/py37/log/py37-1.log; return 1
-+  '';
-+
-+  # Circular dependencies on oslotest, see https://bugs.launchpad.net/oslo.config/+bug/1893978
++  # Circular dependencies on oslo-config, see https://bugs.launchpad.net/oslo.config/+bug/1893978
 +  doCheck = false;
 +
 +  meta = with lib; {
-+    description = "Oslo Configuration API";
++    description = "Openstack internationalization and translation library";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ shamilton ];
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5da33f9554a2..e078c0e6b654 100644
+index e078c0e6b654..d44342787b3a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4140,6 +4140,8 @@ in {
+@@ -4142,6 +4142,8 @@ in {
  
-   os-service-types = callPackage ../development/python-modules/os-service-types { };
+   oslo-config = callPackage ../development/python-modules/oslo-config { };
  
-+  oslo-config = callPackage ../development/python-modules/oslo-config { };
++  oslo-i18n = disabledIf (pythonOlder "3.6") (callPackage ../development/python-modules/oslo-i18n { });
 +
    osmnx = callPackage ../development/python-modules/osmnx { };
  
