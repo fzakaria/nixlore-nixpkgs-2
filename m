@@ -1,31 +1,33 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] electrum: fix build by requiring dnspython1 instead of dnspython
-Date: Sat, 29 Aug 2020 11:12:46 +0000
-Message-ID: <96596.patch.879f2e90e2bc@nixpkgs.nixlore.dev>
-In-Reply-To: <96596@nixpkgs.nixlore.dev>
-References: <96596@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] electron-cash: ease protobuf dependency
+Date: Sat, 29 Aug 2020 11:14:46 +0000
+Message-ID: <96597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96596/commits/879f2e90e2bc7ce05cf34f614dfb3aabf6c68455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96597
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/electrum/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/electrum/default.nix b/pkgs/applications/misc/electrum/default.nix
-index 4d078f392242..f41282db7a42 100644
---- a/pkgs/applications/misc/electrum/default.nix
-+++ b/pkgs/applications/misc/electrum/default.nix
-@@ -67,7 +67,7 @@ python3Packages.buildPythonApplication {
-     aiorpcx
-     attrs
-     bitstring
--    dnspython
-+    dnspython1
-     ecdsa
-     jsonrpclib-pelix
-     matplotlib
+We have protobuf 3.12 in the master so electron-cash is not building anymore. This change eases the dependency requirement and fixes the build.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96597
+base-commit: 43612e8e1abc4ea473b5e10efc10500c865d99e3
