@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/91] python3Packages.jq: 0.1.6 -> 0.1.8
-Date: Sat, 29 Aug 2020 12:49:35 +0000
-Message-ID: <96603.patch.6ec4a0be3656@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/91] python3Packages.junos-eznc: 2.5.1 -> 2.5.3
+Date: Sat, 29 Aug 2020 12:49:36 +0000
+Message-ID: <96603.patch.bbe97221aa34@nixpkgs.nixlore.dev>
 In-Reply-To: <96603@nixpkgs.nixlore.dev>
 References: <96603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/6ec4a0be3656c51801766d3c86eaa8a4d4304724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/bbe97221aa348a3a113cb5dc1c1996e101d89639
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/jq/default.nix | 4 ++--
+ pkgs/development/python-modules/junos-eznc/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jq/default.nix b/pkgs/development/python-modules/jq/default.nix
-index 3f1941b2a2bd..30efd75aa3a9 100644
---- a/pkgs/development/python-modules/jq/default.nix
-+++ b/pkgs/development/python-modules/jq/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/junos-eznc/default.nix b/pkgs/development/python-modules/junos-eznc/default.nix
+index 9215344c55d7..f351ea7a1c35 100644
+--- a/pkgs/development/python-modules/junos-eznc/default.nix
++++ b/pkgs/development/python-modules/junos-eznc/default.nix
+@@ -15,11 +15,11 @@
  
  buildPythonPackage rec {
-   pname = "jq";
--  version = "0.1.6";
-+  version = "0.1.8";
+   pname = "junos-eznc";
+-  version = "2.5.1";
++  version = "2.5.3";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "34bdf9f9e49e522e1790afc03f3584c6b57329215ea0567fb2157867d6d6f602";
-+    sha256 = "9b6bb376237133080185ab556ca2a724e8be5b31946eb2053d4a1f17ae9df9a8";
+-    sha256 = "0e3a1e74b9254b4832a6cdbf8e6f26f9a269f574cb8cf2dd292dc131e0f4b245";
++    sha256 = "521659fe94da796897abc16773c3d84fa44d3e1f5386c71fbaef44cb80159855";
    };
-   patches = [ ./jq-py-setup.patch ];
+ 
  
