@@ -1,38 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "deviant" <deviant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] seafile-client: 7.0.7 -> 7.0.9
-Date: Sat, 29 Aug 2020 07:53:58 +0000
-Message-ID: <96588.patch.9e61a58dbc2c@nixpkgs.nixlore.dev>
-In-Reply-To: <96588@nixpkgs.nixlore.dev>
-References: <96588@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] `nixos-rebuild edit` improvements
+Date: Sat, 29 Aug 2020 07:59:50 +0000
+Message-ID: <96589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96588/commits/9e61a58dbc2c25dc88175624a894c73f3a8a3f55
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96589
+X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/seafile-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Currently, having `$NIXOS_CONFIG` or `<nixos-config>` point to a directory will make `nixos-rebuild edit` try to open your `$EDITOR` on that directory, instead of on the `default.nix` within that it should. It also quotes `$EDITOR`, which is wrong, since that can contain important flags. This PR fixes both of the above.
 
-diff --git a/pkgs/applications/networking/seafile-client/default.nix b/pkgs/applications/networking/seafile-client/default.nix
-index 0893ee21a558..69b7b432b0a0 100644
---- a/pkgs/applications/networking/seafile-client/default.nix
-+++ b/pkgs/applications/networking/seafile-client/default.nix
-@@ -4,13 +4,13 @@
- 
- mkDerivation rec {
-   pname = "seafile-client";
--  version = "7.0.7";
-+  version = "7.0.9";
- 
-   src = fetchFromGitHub {
-     owner = "haiwen";
-     repo = "seafile-client";
-     rev = "v${version}";
--    sha256 = "0szdyprljyckmbrw5sypizs22j96q84ak6nyidyr2j6gf4grh9mg";
-+    sha256 = "0pcn6lfzma2hvpwsp9q0002wvym7zabpp8fvq29l101gzirn79m9";
-   };
- 
-   nativeBuildInputs = [ pkgconfig cmake ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96589
+base-commit: d1020bcb2e49eecbe8a36d13ef414e00bdb07151
