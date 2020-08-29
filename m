@@ -1,36 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/91] python3Packages.botocore: 1.17.43 -> 1.17.51
-Date: Sat, 29 Aug 2020 12:49:15 +0000
-Message-ID: <96603.patch.2e16ca5d02d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/91] python3Packages.catalogue: 2.0.0 -> 2.0.1
+Date: Sat, 29 Aug 2020 12:49:16 +0000
+Message-ID: <96603.patch.1f14a6604c38@nixpkgs.nixlore.dev>
 In-Reply-To: <96603@nixpkgs.nixlore.dev>
 References: <96603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/2e16ca5d02d729579bd4e53874ebedba394c82ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/1f14a6604c387e141af1ea28d0c11fe67f6b9d66
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/botocore/default.nix | 4 ++--
+ pkgs/development/python-modules/catalogue/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/botocore/default.nix b/pkgs/development/python-modules/botocore/default.nix
-index b5cbea8e7f93..0ad2816f55c8 100644
---- a/pkgs/development/python-modules/botocore/default.nix
-+++ b/pkgs/development/python-modules/botocore/default.nix
-@@ -12,11 +12,11 @@
+diff --git a/pkgs/development/python-modules/catalogue/default.nix b/pkgs/development/python-modules/catalogue/default.nix
+index eb1aec37c634..718d0e1d17cb 100644
+--- a/pkgs/development/python-modules/catalogue/default.nix
++++ b/pkgs/development/python-modules/catalogue/default.nix
+@@ -7,13 +7,13 @@
  
  buildPythonPackage rec {
-   pname = "botocore";
--  version = "1.17.43"; # N.B: if you change this, change boto3 and awscli to a matching version
-+  version = "1.17.51"; # N.B: if you change this, change boto3 and awscli to a matching version
+   pname = "catalogue";
+-  version = "2.0.0";
++  version = "2.0.1";
+ 
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "3fb144d2b5d705127f394f7483737ece6fa79577ca7c493e4f42047ac8636200";
-+    sha256 = "198a62d387eb64b4c1dde33a9c41e96b07884c68c1442dd7c7d38123592aae7c";
+-    sha256 = "34f8416ec5e7ed08e55c10414416e67c3f4d66edf83bc67320c3290775293816";
++    sha256 = "0d01077dbfca7aa53f3ef4adecccce636bce4f82e5b52237703ab2f56478e56e";
    };
  
-   propagatedBuildInputs = [
+   propagatedBuildInputs = [ importlib-metadata ];
