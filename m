@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 65/91] python3Packages.svglib: 1.0.0 -> 1.0.1
-Date: Sat, 29 Aug 2020 12:50:14 +0000
-Message-ID: <96603.patch.ceb43ecd3793@nixpkgs.nixlore.dev>
+Subject: [PATCH 66/91] python3Packages.tifffile: 2020.8.13 -> 2020.8.25
+Date: Sat, 29 Aug 2020 12:50:15 +0000
+Message-ID: <96603.patch.7c3ac9736817@nixpkgs.nixlore.dev>
 In-Reply-To: <96603@nixpkgs.nixlore.dev>
 References: <96603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/ceb43ecd37935270c4547fe29cc70eb0d05aa2d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/7c3ac973681789e4f5096c187b304e56077b02f5
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/svglib/default.nix | 4 ++--
+ pkgs/development/python-modules/tifffile/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/svglib/default.nix b/pkgs/development/python-modules/svglib/default.nix
-index c986b9108b03..acd8fcb7816e 100644
---- a/pkgs/development/python-modules/svglib/default.nix
-+++ b/pkgs/development/python-modules/svglib/default.nix
-@@ -12,11 +12,11 @@
+diff --git a/pkgs/development/python-modules/tifffile/default.nix b/pkgs/development/python-modules/tifffile/default.nix
+index d1be6f80be94..77187f42b5e4 100644
+--- a/pkgs/development/python-modules/tifffile/default.nix
++++ b/pkgs/development/python-modules/tifffile/default.nix
+@@ -13,11 +13,11 @@
  
  buildPythonPackage rec {
-   pname = "svglib";
--  version = "1.0.0";
-+  version = "1.0.1";
+   pname = "tifffile";
+-  version = "2020.8.13";
++  version = "2020.8.25";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "b17d4a6352f6c25ca3718d2b66a2f1ecfcdf558b1f6646c37f5c191b655979f1";
-+    sha256 = "ff01593e8c07ea462d3742e1f4141bfa261cbd4400ceb25dfb8fec3508ad0e50";
+-    sha256 = "60043e50adab5a1b9f13c3fb1a23992b9af00e1ada13d7ffe48c1ad7e0062cb8";
++    sha256 = "b51e496bd9ee9c6875170a018bdb7b6f67e3946c4ab57afdb95b18b2c6937783";
    };
  
-   disabled = !isPy3k;
+   patches = lib.optional isPy27 ./python2-regex-compat.patch;
