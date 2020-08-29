@@ -1,25 +1,27 @@
-From: "catern" <catern@users.noreply.github.com>
+From: "htr" <htr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] databricks-connect: init at 7.1.0
-Date: Sat, 29 Aug 2020 20:55:48 +0000
-Message-ID: <96638.rc479689384@nixpkgs.nixlore.dev>
-In-Reply-To: <96638.patch.2422a8d76383@nixpkgs.nixlore.dev>
-References: <96638@nixpkgs.nixlore.dev> <96638.patch.2422a8d76383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffuf: init at 1.1.0
+Date: Sat, 29 Aug 2020 20:55:56 +0000
+Message-ID: <96636.rc479689390@nixpkgs.nixlore.dev>
+In-Reply-To: <96636.rc479688928@nixpkgs.nixlore.dev>
+References: <96636@nixpkgs.nixlore.dev> <96636.rc479688928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96638#discussion_r479689384
-X-GitHub-Login: catern
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96636#discussion_r479689390
+X-GitHub-Login: htr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/licenses.nix b/lib/licenses.nix
-> @@ -436,6 +436,12 @@ lib.mapAttrs (n: v: v // { shortName = n; }) {
->    };
->  
->    # Proprietary binaries; free to redistribute without modification.
-> +  databricks = {
-> +    fullName = "Databricks Proprietary License";
-> +    url = "https://pypi.org/project/databricks-connect";
+> diff --git a/pkgs/tools/security/ffuf/default.nix b/pkgs/tools/security/ffuf/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    repo = "ffuf";
+> +    rev = "v${version}";
+> +    sha256 = "1jb2x0ybcb9zkqm7flpmr0hd3171xvnn6kxmfcgds4x8l9fbmxnr";
+> +  };
 > +
+> +  vendorSha256 = "0sjjj9z1dhilhpc8pq4154czrb79z9cm044jvn75kxcjv6v5l2m5";
+> +
+> +  doCheck = false;
 
-Shouldn't you mark free = false here?
+ok, there are test failures after all. Investigating.
