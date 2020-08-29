@@ -1,35 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sagittarius-scheme: 0.9.6 -> 0.9.7
-Date: Sat, 29 Aug 2020 14:45:00 +0000
-Message-ID: <96615.patch.1680f2f77a4c@nixpkgs.nixlore.dev>
-In-Reply-To: <96615@nixpkgs.nixlore.dev>
-References: <96615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustscan: init at 1.8.0
+Date: Sat, 29 Aug 2020 14:52:15 +0000
+Message-ID: <96576.rc479657017@nixpkgs.nixlore.dev>
+In-Reply-To: <96576.rc479614215@nixpkgs.nixlore.dev>
+References: <96576@nixpkgs.nixlore.dev> <96576.rc479614215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96615/commits/1680f2f77a4c81b1efbe765deff384e7eacb606e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96576#discussion_r479657017
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/sagittarius-scheme/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/security/rustscan/default.nix b/pkgs/tools/security/rustscan/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +  cargoSha256 = "0mj214f2md7kjknmcayc5dcfmlk2b8mqkn7kxzdis8qv9a5xcbk8";
+> +
+> +  nativeBuildInputs = [ makeWrapper ];
+> +
+> +  fixupPhase = ''
+> +    wrapProgram $out/bin/rustscan --prefix PATH ":" ${nmap}/bin ;
+> +  '';
 
-diff --git a/pkgs/development/compilers/sagittarius-scheme/default.nix b/pkgs/development/compilers/sagittarius-scheme/default.nix
-index 4b1358b72472..dcc3457fe112 100644
---- a/pkgs/development/compilers/sagittarius-scheme/default.nix
-+++ b/pkgs/development/compilers/sagittarius-scheme/default.nix
-@@ -16,10 +16,10 @@ let platformLdLibraryPath = if stdenv.isDarwin then "DYLD_FALLBACK_LIBRARY_PATH"
- in
- stdenv.mkDerivation rec {
-   pname = "sagittarius-scheme";
--  version = "0.9.6";
-+  version = "0.9.7";
-   src = fetchurl {
-     url = "https://bitbucket.org/ktakashi/${pname}/downloads/sagittarius-${version}.tar.gz";
--    sha256 = "03nvvvfd4gdlvq244zpnikxxajp6w8jj3ymw4bcq83x7zilb2imr";
-+    sha256 = "18pjj6f5qvixv5hbl1k4d3jqfcmi9qyx0gz0cjwrzpxa8brpwld8";
-   };
-   preBuild = ''
-            # since we lack rpath during build, need to explicitly add build path
+Took me a few tries but I got it working. Thanks!
