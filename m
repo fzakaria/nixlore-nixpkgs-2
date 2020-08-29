@@ -1,33 +1,65 @@
-From: "bcc32" <bcc32@users.noreply.github.com>
+From: "Aaron L. Zeng" <me@bcc32.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.webbrowser: init at 0.6.1
-Date: Sat, 29 Aug 2020 16:20:12 +0000
-Message-ID: <96620@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.webbrowser: init at 0.6.1
+Date: Sat, 29 Aug 2020 16:20:13 +0000
+Message-ID: <96620.patch.8931901236a3@nixpkgs.nixlore.dev>
+In-Reply-To: <96620@nixpkgs.nixlore.dev>
+References: <96620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96620/commits/8931901236a31373813b440a16d923d53b39b0af
 X-GitHub-Login: bcc32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add dbuenzli's webbrowser package, a library for opening and reloading URIs in web browsers from OCaml.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96620
-base-commit: e4dfce385a2becb44f6220e788ff5c7b4f523d06
+ .../ocaml-modules/webbrowser/default.nix      | 26 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/webbrowser/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/webbrowser/default.nix b/pkgs/development/ocaml-modules/webbrowser/default.nix
+new file mode 100644
+index 000000000000..463bfbc79f9d
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/webbrowser/default.nix
+@@ -0,0 +1,26 @@
++{ stdenv, fetchurl, ocaml, findlib, ocamlbuild, topkg
++, astring, bos, cmdliner, rresult
++}:
++
++stdenv.mkDerivation rec {
++	name = "ocaml${ocaml.version}-webbrowser-${version}";
++	version = "0.6.1";
++	src = fetchurl {
++		url = "https://erratique.ch/software/webbrowser/releases/webbrowser-${version}.tbz";
++		sha256 = "137a948bx7b71zfv4za3hhznrn5lzbbrgzjy0das83zms508isx3";
++	};
++
++	nativeBuildInputs = [ ocaml findlib ocamlbuild topkg ];
++	buildInputs = [];
++	propagatedBuildInputs = [ astring bos cmdliner rresult ];
++
++	inherit (topkg) buildPhase installPhase;
++
++	meta = {
++		description = "Open and reload URIs in browsers from OCaml";
++		homepage = "https://erratique.ch/software/webbrowser";
++		license = stdenv.lib.licenses.isc;
++		maintainers = [ stdenv.lib.maintainers.vbgl ];
++		inherit (ocaml.meta) platforms;
++	};
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index ba02c3bb5246..2ebfc3fff9f4 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -955,6 +955,8 @@ let
+ 
+     wasm = callPackage ../development/ocaml-modules/wasm { };
+ 
++    webbrowser = callPackage ../development/ocaml-modules/webbrowser { };
++
+     webmachine = callPackage ../development/ocaml-modules/webmachine { };
+ 
+     wtf8 = callPackage ../development/ocaml-modules/wtf8 { };
