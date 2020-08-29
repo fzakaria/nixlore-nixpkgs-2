@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/91] python3Packages.mutagen: 1.43.0 -> 1.43.1
-Date: Sat, 29 Aug 2020 12:49:44 +0000
-Message-ID: <96603.patch.70111669b08b@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/91] python3Packages.nbclient: 0.4.1 -> 0.4.3
+Date: Sat, 29 Aug 2020 12:49:45 +0000
+Message-ID: <96603.patch.9a6b8ffa2de5@nixpkgs.nixlore.dev>
 In-Reply-To: <96603@nixpkgs.nixlore.dev>
 References: <96603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/70111669b08bb8152a6bcbae4fd7ca3f5593aa06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/9a6b8ffa2de5669fb709bb842e1ca3e3611c2548
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mutagen/1.43.nix | 4 ++--
+ pkgs/development/python-modules/nbclient/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mutagen/1.43.nix b/pkgs/development/python-modules/mutagen/1.43.nix
-index 3947dc05fa47..a7a7c7c66049 100644
---- a/pkgs/development/python-modules/mutagen/1.43.nix
-+++ b/pkgs/development/python-modules/mutagen/1.43.nix
-@@ -12,11 +12,11 @@
+diff --git a/pkgs/development/python-modules/nbclient/default.nix b/pkgs/development/python-modules/nbclient/default.nix
+index 990854b10988..f6009bf5003d 100644
+--- a/pkgs/development/python-modules/nbclient/default.nix
++++ b/pkgs/development/python-modules/nbclient/default.nix
+@@ -5,12 +5,12 @@
  
  buildPythonPackage rec {
-   pname = "mutagen";
--  version = "1.43.0";
-+  version = "1.43.1";
+   pname = "nbclient";
+-  version = "0.4.1";
++  version = "0.4.3";
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "125m0pkiw5lsffc0236xdlxfhwpr8csvxpmg6855405qy4wjv61s";
-+    sha256 = "d873baeb7815311d3420aab0a1d83f050f628228cbc2d6045a14a16460411bc9";
+-    sha256 = "31fdb4bd45ebcd98eeda01e2c38fb391eae8a8480bdddbebb6cfd088486948a7";
++    sha256 = "311e14e463a300239c558a95023f6d1007c3f69f589bd51a76b1b6b3f19a7f4b";
    };
  
-   propagatedBuildInputs = [ setuptools ];
+   checkInputs = [ pytest xmltodict nbconvert ipywidgets ];
