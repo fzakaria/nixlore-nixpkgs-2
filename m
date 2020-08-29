@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dnspython: reintroduce version 1.16.0, fix electrum build
-Date: Sat, 29 Aug 2020 11:24:28 +0000
-Message-ID: <96596.c683277252@nixpkgs.nixlore.dev>
-In-Reply-To: <96596@nixpkgs.nixlore.dev>
-References: <96596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python2.pkgs.ujson: use compatible version
+Date: Sat, 29 Aug 2020 11:27:31 +0000
+Message-ID: <96598.c683277575@nixpkgs.nixlore.dev>
+In-Reply-To: <96598@nixpkgs.nixlore.dev>
+References: <96598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96596#issuecomment-683277252
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96598#issuecomment-683277575
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Most probably there are other packages broken by the version bump. I prefer this way so we can fix them quickly and not monkey-patch them one by one.
+pushed 80dfc6dc3cc5991ca82668f20028b1f823f43ea7
