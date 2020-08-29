@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/91] python3Packages.codecov: 2.1.8 -> 2.1.9
-Date: Sat, 29 Aug 2020 12:49:19 +0000
-Message-ID: <96603.patch.85ed37fc66fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/91] python3Packages.datashader: 0.11.0 -> 0.11.1
+Date: Sat, 29 Aug 2020 12:49:20 +0000
+Message-ID: <96603.patch.1e28ed481f3f@nixpkgs.nixlore.dev>
 In-Reply-To: <96603@nixpkgs.nixlore.dev>
 References: <96603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/85ed37fc66fbf8c4d6c599093e70569b0393ae99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/1e28ed481f3fbc4459936444480c00e94cd69f23
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/codecov/default.nix | 4 ++--
+ pkgs/development/python-modules/datashader/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/codecov/default.nix b/pkgs/development/python-modules/codecov/default.nix
-index ad753c18942c..8424a560d260 100644
---- a/pkgs/development/python-modules/codecov/default.nix
-+++ b/pkgs/development/python-modules/codecov/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/datashader/default.nix b/pkgs/development/python-modules/datashader/default.nix
+index b5ae4a4c437f..d1e2eb3b24a5 100644
+--- a/pkgs/development/python-modules/datashader/default.nix
++++ b/pkgs/development/python-modules/datashader/default.nix
+@@ -30,11 +30,11 @@
  
  buildPythonPackage rec {
-   pname = "codecov";
--  version = "2.1.8";
-+  version = "2.1.9";
+   pname = "datashader";
+-  version = "0.11.0";
++  version = "0.11.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0be9cd6358cc6a3c01a1586134b0fb524dfa65ccbec3a40e9f28d5f976676ba2";
-+    sha256 = "355fc7e0c0b8a133045f0d6089bde351c845e7b52b99fec5903b4ea3ab5f6aab";
+-    sha256 = "05p81aff7x70yj8llclclgz6klvfzqixwxfng6awn3y5scv18w40";
++    sha256 = "b1f80415f72f92ccb660aaea7b2881ddd35d07254f7c44101709d42e819d6be6";
    };
  
-   checkInputs = [ unittest2 ]; # Tests only
+   propagatedBuildInputs = [
