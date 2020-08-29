@@ -1,15 +1,15 @@
-From: "ericdallo" <ericdallo@users.noreply.github.com>
+From: "baracoder" <baracoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dart: 2.7.2 -> 2.10.4 (stable) + 2.9.0-4.0.dev -> 2.12.0-223.0.dev (dev)
-Date: Sat, 29 Aug 2020 14:12:32 +0000
-Message-ID: <96174.c683296169@nixpkgs.nixlore.dev>
-In-Reply-To: <96174@nixpkgs.nixlore.dev>
-References: <96174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openhantek6022: 3.1.1 -> 3.1.2
+Date: Sat, 29 Aug 2020 14:15:25 +0000
+Message-ID: <96100.c683296575@nixpkgs.nixlore.dev>
+In-Reply-To: <96100@nixpkgs.nixlore.dev>
+References: <96100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96174#issuecomment-683296169
-X-GitHub-Login: ericdallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96100#issuecomment-683296575
+X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd rather bump in this PR :)
+I am currently having problems both with the new version as well as the old one crashing. I think it is something fontconfig related. I did not have time yet to look into it
