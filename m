@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/91] python3Packages.datashader: 0.11.0 -> 0.11.1
-Date: Sat, 29 Aug 2020 12:49:20 +0000
-Message-ID: <96603.patch.1e28ed481f3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/91] python3Packages.django-dynamic-preferences: 1.10 -> 1.10.1
+Date: Sat, 29 Aug 2020 12:49:21 +0000
+Message-ID: <96603.patch.98ca65826bf5@nixpkgs.nixlore.dev>
 In-Reply-To: <96603@nixpkgs.nixlore.dev>
 References: <96603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/1e28ed481f3fbc4459936444480c00e94cd69f23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/98ca65826bf5ad98773dbb4eaf58b9c42492a4e3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/datashader/default.nix | 4 ++--
+ .../python-modules/django-dynamic-preferences/default.nix     | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/datashader/default.nix b/pkgs/development/python-modules/datashader/default.nix
-index b5ae4a4c437f..d1e2eb3b24a5 100644
---- a/pkgs/development/python-modules/datashader/default.nix
-+++ b/pkgs/development/python-modules/datashader/default.nix
-@@ -30,11 +30,11 @@
+diff --git a/pkgs/development/python-modules/django-dynamic-preferences/default.nix b/pkgs/development/python-modules/django-dynamic-preferences/default.nix
+index 34fb7a1d7b58..de3424c9fec5 100644
+--- a/pkgs/development/python-modules/django-dynamic-preferences/default.nix
++++ b/pkgs/development/python-modules/django-dynamic-preferences/default.nix
+@@ -4,11 +4,11 @@
  
  buildPythonPackage rec {
-   pname = "datashader";
--  version = "0.11.0";
-+  version = "0.11.1";
+   pname = "django-dynamic-preferences";
+-  version = "1.10";
++  version = "1.10.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "05p81aff7x70yj8llclclgz6klvfzqixwxfng6awn3y5scv18w40";
-+    sha256 = "b1f80415f72f92ccb660aaea7b2881ddd35d07254f7c44101709d42e819d6be6";
+-    sha256 = "2310291c7f40606be045938d65e117383549aa8a979c6c4b700464c6a6204a34";
++    sha256 = "e4b2bb7b2563c5064ba56dd76441c77e06b850ff1466a386a1cd308909a6c7de";
    };
  
-   propagatedBuildInputs = [
+   propagatedBuildInputs = [ six django persisting-theory ];
