@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/91] python3Packages.globus-sdk: 1.9.0 -> 1.9.1
-Date: Sat, 29 Aug 2020 12:49:29 +0000
-Message-ID: <96603.patch.226ec5b2589e@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/91] python3Packages.google-cloud-kms: 2.0.0 -> 2.0.1
+Date: Sat, 29 Aug 2020 12:49:30 +0000
+Message-ID: <96603.patch.f620dc8de46c@nixpkgs.nixlore.dev>
 In-Reply-To: <96603@nixpkgs.nixlore.dev>
 References: <96603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/226ec5b2589e9b8965440325874bd3e0e0e7d3fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/f620dc8de46c9f0dac414a8f1105cffd691f3b54
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/globus-sdk/default.nix | 4 ++--
+ pkgs/development/python-modules/google_cloud_kms/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/globus-sdk/default.nix b/pkgs/development/python-modules/globus-sdk/default.nix
-index ead4b297b8bd..7956a31492c0 100644
---- a/pkgs/development/python-modules/globus-sdk/default.nix
-+++ b/pkgs/development/python-modules/globus-sdk/default.nix
+diff --git a/pkgs/development/python-modules/google_cloud_kms/default.nix b/pkgs/development/python-modules/google_cloud_kms/default.nix
+index 0cc5b76f7db1..79fe4bcc80f2 100644
+--- a/pkgs/development/python-modules/google_cloud_kms/default.nix
++++ b/pkgs/development/python-modules/google_cloud_kms/default.nix
 @@ -10,11 +10,11 @@
  
  buildPythonPackage rec {
-   pname = "globus-sdk";
--  version = "1.9.0";
-+  version = "1.9.1";
+   pname = "google-cloud-kms";
+-  version = "2.0.0";
++  version = "2.0.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1fm0iqfbzd13m1lkd4h3ss4y9isp5cadd2w2k0qr3yqwfmrqqba2";
-+    sha256 = "883a862ddd17b0f4868ec55d6697a64c13d91c41b9fa5103198d2140053abac2";
+-    sha256 = "5af43d30adbb19023f9fec9d481b1d2d35be690d2a8dcdf9d6abc2c1d302cc17";
++    sha256 = "c590a8ab12a3f776ab35e570d21c0881f9d73c444bd509e54321a4c715233372";
    };
  
-   checkPhase = ''
+   checkInputs = [ pytest mock ];
