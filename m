@@ -1,12 +1,12 @@
 From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sd-mux-ctrl: init at 2020-02-17
-Date: Sat, 29 Aug 2020 00:11:51 +0000
-Message-ID: <94416.rc479581020@nixpkgs.nixlore.dev>
+Date: Sat, 29 Aug 2020 00:22:24 +0000
+Message-ID: <94416.rc479582584@nixpkgs.nixlore.dev>
 In-Reply-To: <94416.patch.ba57562afe77@nixpkgs.nixlore.dev>
 References: <94416@nixpkgs.nixlore.dev> <94416.patch.ba57562afe77@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94416#discussion_r479581020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94416#discussion_r479582584
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,17 +18,9 @@ Content-Transfer-Encoding: 8bit
 > +
 > +stdenv.mkDerivation rec {
 > +  pname = "sd-mux-ctrl";
-> +  version = "2020-02-17";
-> +
-> +  src = fetchgit {
-> +    url = "https://git.tizen.org/cgit/tools/testlab/sd-mux.git";
 
-It looks like they might have had a change in their cgit or git hosting config...
+From the manual, [18.2. Package naming](https://nixos.org/manual/nixpkgs/unstable/#sec-package-naming)
 
-```suggestion
-    url = "https://git.tizen.org/cgit/tools/testlab/sd-mux";
-```
+> If a package is not a release but a commit from a repository, then the version part of the name must be the date of that (fetched) commit. The date must be in "YYYY-MM-DD" format. Also append "unstable" to the name - e.g., "pkgname-unstable-2014-09-23".
 
-```
-fatal: repository 'https://git.tizen.org/cgit/tools/testlab/sd-mux.git/' not found                                                     
-```
+The `pname` should thus be `"sd-mux-ctrl-unstable"`.
