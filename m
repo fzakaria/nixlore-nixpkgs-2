@@ -1,31 +1,88 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.django_3: init at 3
-Date: Sat, 29 Aug 2020 12:58:25 +0000
-Message-ID: <96604@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.django_3: init at 3.1
+Date: Sat, 29 Aug 2020 12:58:26 +0000
+Message-ID: <96604.patch.0c73960f9229@nixpkgs.nixlore.dev>
+In-Reply-To: <96604@nixpkgs.nixlore.dev>
+References: <96604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96604/commits/0c73960f922959d524e772594d6b93c78790960c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96604
-base-commit: d7cfc33fb8e3f1ad958e2937cb2540857cddb836
+ pkgs/development/python-modules/django/3.nix | 49 ++++++++++++++++++++
+ pkgs/top-level/python-packages.nix           |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django/3.nix
+
+diff --git a/pkgs/development/python-modules/django/3.nix b/pkgs/development/python-modules/django/3.nix
+new file mode 100644
+index 000000000000..9597fddf1363
+--- /dev/null
++++ b/pkgs/development/python-modules/django/3.nix
+@@ -0,0 +1,49 @@
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++, substituteAll
++, geos
++, gdal
++, asgiref
++, pytz
++, sqlparse
++, pythonOlder
++, withGdal ? false
++}:
++
++buildPythonPackage rec {
++  pname = "Django";
++  version = "3.1";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "2d390268a13c655c97e0e2ede9d117007996db692c1bb93eabebd4fb7ea7012b";
++  };
++
++  patches = stdenv.lib.optional withGdal
++    (substituteAll {
++      src = ./1.10-gis-libs.template.patch;
++      geos = geos;
++      gdal = gdal;
++      extension = stdenv.hostPlatform.extensions.sharedLibrary;
++    })
++  ;
++
++  propagatedBuildInputs = [
++    asgiref
++    pytz
++    sqlparse
++  ];
++
++  # too complicated to setup
++  doCheck = false;
++
++  meta = with stdenv.lib; {
++    description = "A high-level Python Web framework";
++    homepage = "https://www.djangoproject.com/";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ georgewhewell lsix ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3a2ac3d52d15..4e4522692473 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3756,6 +3756,8 @@ in {
+ 
+   django_2_2 = callPackage ../development/python-modules/django/2_2.nix { };
+ 
++  django_3 = callPackage ../development/python-modules/django/3.nix { };
++
+   django-allauth = callPackage ../development/python-modules/django-allauth { };
+ 
+   django-anymail = callPackage ../development/python-modules/django-anymail {};
