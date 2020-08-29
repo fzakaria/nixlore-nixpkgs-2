@@ -1,66 +1,42 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pure-eval: init at 0.1.0
-Date: Sat, 29 Aug 2020 14:42:34 +0000
-Message-ID: <96614.patch.c9bc95d613f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.sentry-sdk: fix build
+Date: Sat, 29 Aug 2020 14:42:35 +0000
+Message-ID: <96614.patch.55e8fa4db71e@nixpkgs.nixlore.dev>
 In-Reply-To: <96614@nixpkgs.nixlore.dev>
 References: <96614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96614/commits/c9bc95d613f39e48d5cb2d6942d3c2d679b96285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96614/commits/55e8fa4db71ec655a81b9a155c3c4bfa455ab4f1
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pure-eval/default.nix      | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/pure-eval/default.nix
+ pkgs/development/python-modules/sentry-sdk/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pure-eval/default.nix b/pkgs/development/python-modules/pure-eval/default.nix
-new file mode 100644
-index 000000000000..d7e92f09784b
---- /dev/null
-+++ b/pkgs/development/python-modules/pure-eval/default.nix
-@@ -0,0 +1,27 @@
-+{ lib, buildPythonPackage, fetchFromGitHub, setuptools_scm, toml, pytest }:
-+
-+buildPythonPackage rec {
-+  pname = "pure_eval";
-+  version = "0.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "alexmojaki";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1d3gpc9mrmwdk6l87x7ll23vwv6l8l2iqvi63r86j7bj5s8m2ci8";
-+  };
-+
-+  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+
-+  buildInputs = [ setuptools_scm ];
-+  propagatedBuildInputs = [ toml ];
-+
-+  checkInputs = [ pytest ];
-+
-+  meta = with lib; {
-+    description = "Safely evaluate AST nodes without side effects";
-+    homepage = "http://github.com/alexmojaki/pure_eval";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ gebner ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3a2ac3d52d15..d0c1fdf8fd89 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1164,6 +1164,8 @@ in {
+diff --git a/pkgs/development/python-modules/sentry-sdk/default.nix b/pkgs/development/python-modules/sentry-sdk/default.nix
+index f99527d070ac..8aa61748af86 100644
+--- a/pkgs/development/python-modules/sentry-sdk/default.nix
++++ b/pkgs/development/python-modules/sentry-sdk/default.nix
+@@ -19,6 +19,9 @@
+ , urllib3
+ , trytond
+ , werkzeug
++, executing
++, pure-eval
++, asttokens
+ }:
  
-   pure-python-adb-homeassistant = callPackage ../development/python-modules/pure-python-adb-homeassistant { };
+ buildPythonPackage rec {
+@@ -30,7 +33,8 @@ buildPythonPackage rec {
+     sha256 = "e12eb1c2c01cd9e9cfe70608dbda4ef451f37ef0b7cbb92e5d43f87c341d6334";
+   };
  
-+  pure-eval = callPackage ../development/python-modules/pure-eval {};
-+
-   purl = callPackage ../development/python-modules/purl { };
+-  checkInputs = [ django flask tornado bottle rq falcon sqlalchemy werkzeug trytond ]
++  checkInputs = [ django flask tornado bottle rq falcon sqlalchemy werkzeug trytond
++    executing pure-eval asttokens ]
+   ++ stdenv.lib.optionals isPy3k [ celery pyramid sanic aiohttp ];
  
-   pyclipper = callPackage ../development/python-modules/pyclipper { };
+   propagatedBuildInputs = [ urllib3 certifi ];
