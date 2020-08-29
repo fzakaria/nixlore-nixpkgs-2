@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/91] python3Packages.ipyvuetify: 1.5.0 -> 1.5.1
-Date: Sat, 29 Aug 2020 12:49:34 +0000
-Message-ID: <96603.patch.4bde956f5160@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/91] python3Packages.jq: 0.1.6 -> 0.1.8
+Date: Sat, 29 Aug 2020 12:49:35 +0000
+Message-ID: <96603.patch.6ec4a0be3656@nixpkgs.nixlore.dev>
 In-Reply-To: <96603@nixpkgs.nixlore.dev>
 References: <96603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/4bde956f51601d1e721989a54df078f19cba6235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/6ec4a0be3656c51801766d3c86eaa8a4d4304724
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ipyvuetify/default.nix | 4 ++--
+ pkgs/development/python-modules/jq/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ipyvuetify/default.nix b/pkgs/development/python-modules/ipyvuetify/default.nix
-index b3874c506177..c63cee791232 100644
---- a/pkgs/development/python-modules/ipyvuetify/default.nix
-+++ b/pkgs/development/python-modules/ipyvuetify/default.nix
-@@ -7,12 +7,12 @@
+diff --git a/pkgs/development/python-modules/jq/default.nix b/pkgs/development/python-modules/jq/default.nix
+index 3f1941b2a2bd..30efd75aa3a9 100644
+--- a/pkgs/development/python-modules/jq/default.nix
++++ b/pkgs/development/python-modules/jq/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "ipyvuetify";
--  version = "1.5.0";
-+  version = "1.5.1";
+   pname = "jq";
+-  version = "0.1.6";
++  version = "0.1.8";
  
-   # GitHub version tries to run npm (Node JS)
    src = fetchPypi {
      inherit pname version;
--    sha256 = "5c311308d3ec9c92e48ab6ca021b5b51295e9e39de640f69827e30d5f03a244b";
-+    sha256 = "593f5d6761e304cbb78bca967030485d8835e8d310ef7d83ac1b0e6a13e4911c";
+-    sha256 = "34bdf9f9e49e522e1790afc03f3584c6b57329215ea0567fb2157867d6d6f602";
++    sha256 = "9b6bb376237133080185ab556ca2a724e8be5b31946eb2053d4a1f17ae9df9a8";
    };
+   patches = [ ./jq-py-setup.patch ];
  
-   propagatedBuildInputs = [ ipyvue ];
