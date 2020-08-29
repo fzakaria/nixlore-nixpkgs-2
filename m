@@ -1,33 +1,78 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] electrum: use dnspython 1.x
-Date: Sat, 29 Aug 2020 17:46:33 +0000
-Message-ID: <96625@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] electrum: use dnspython 1.x
+Date: Sat, 29 Aug 2020 17:46:34 +0000
+Message-ID: <96625.patch.5a98b0370934@nixpkgs.nixlore.dev>
+In-Reply-To: <96625@nixpkgs.nixlore.dev>
+References: <96625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96625/commits/5a98b037093403746daccf84e783192c5b27711a
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix #96477
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96625
-base-commit: 7a29b4331155f9db0eda97e43e52134121b9c0d5
+ pkgs/applications/misc/electrum/default.nix | 21 +++++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/electrum/default.nix b/pkgs/applications/misc/electrum/default.nix
+index 4d078f392242..ac296c1224ac 100644
+--- a/pkgs/applications/misc/electrum/default.nix
++++ b/pkgs/applications/misc/electrum/default.nix
+@@ -3,7 +3,6 @@
+ , fetchFromGitHub
+ , wrapQtAppsHook
+ , python3
+-, python3Packages
+ , zbar
+ , secp256k1
+ , enableQt ? true
+@@ -22,6 +21,20 @@
+ let
+   version = "4.0.2";
+ 
++  # electrum is not compatible with dnspython 2.0.0 yet
++  # use the latest 1.x release instead
++  py = python3.override {
++    packageOverrides = self: super: {
++      dnspython = super.dnspython.overridePythonAttrs (oldAttrs: rec {
++        version = "1.16.0";
++        src = oldAttrs.src.override {
++          inherit version;
++          sha256 = "36c5e8e38d4369a08b6780b7f27d790a292b2b08eea01607865bf0936c558e01";
++        };
++      });
++    };
++  };
++
+   libsecp256k1_name =
+     if stdenv.isLinux then "libsecp256k1.so.0"
+     else if stdenv.isDarwin then "libsecp256k1.0.dylib"
+@@ -45,7 +58,7 @@ let
+   };
+ in
+ 
+-python3Packages.buildPythonApplication {
++py.pkgs.buildPythonApplication {
+   pname = "electrum";
+   inherit version;
+ 
+@@ -61,7 +74,7 @@ python3Packages.buildPythonApplication {
+ 
+   nativeBuildInputs = stdenv.lib.optionals enableQt [ wrapQtAppsHook ];
+ 
+-  propagatedBuildInputs = with python3Packages; [
++  propagatedBuildInputs = with py.pkgs; [
+     aiohttp
+     aiohttp-socks
+     aiorpcx
+@@ -116,7 +129,7 @@ python3Packages.buildPythonApplication {
+     wrapQtApp $out/bin/electrum
+   '';
+ 
+-  checkInputs = with python3Packages; [ pytest ];
++  checkInputs = with py.pkgs; [ pytest ];
+ 
+   checkPhase = ''
+     py.test electrum/tests
