@@ -1,17 +1,15 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytorch: remove oneDNN dependency
-Date: Sat, 29 Aug 2020 15:09:01 +0000
-Message-ID: <96350.r478134209@nixpkgs.nixlore.dev>
-In-Reply-To: <96350@nixpkgs.nixlore.dev>
-References: <96350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfsUnstable: 0.8.4 -> 2.0.0-rc1
+Date: Sat, 29 Aug 2020 15:24:13 +0000
+Message-ID: <96432.c683304776@nixpkgs.nixlore.dev>
+In-Reply-To: <96432@nixpkgs.nixlore.dev>
+References: <96432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96350#pullrequestreview-478134209
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96432#issuecomment-683304776
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bhipple <bhipple@users.noreply.github.com>
+Using `zstd-3` fine on my end. You probably need to upgrade the pool before using it.
