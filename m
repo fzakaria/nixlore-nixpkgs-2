@@ -1,85 +1,35 @@
-From: "kfollesdal" <kristoffer.follesdal@bkk.no>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pythonPackages.databricks-connect: init at 7.1.0
-Date: Sat, 29 Aug 2020 20:22:24 +0000
-Message-ID: <96638.patch.2422a8d76383@nixpkgs.nixlore.dev>
-In-Reply-To: <96638@nixpkgs.nixlore.dev>
-References: <96638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/availableKernelModules: add microsoft hid
+Date: Sat, 29 Aug 2020 20:31:53 +0000
+Message-ID: <96639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96638/commits/2422a8d76383d0f6d13c3f05487fed65be0316a3
-X-GitHub-Login: kfollesdal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96639
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/licenses.nix                              |  2 +-
- .../databricks-connect/default.nix            | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 3 files changed, 35 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/python-modules/databricks-connect/default.nix
+This adds support for Microsoft USB keyboards at boot.
 
-diff --git a/lib/licenses.nix b/lib/licenses.nix
-index 407ad9b7359f..ee11966b0d53 100644
---- a/lib/licenses.nix
-+++ b/lib/licenses.nix
-@@ -439,7 +439,7 @@ lib.mapAttrs (n: v: v // { shortName = n; }) {
-   databricks = {
-     fullName = "Databricks Proprietary License";
-     url = "https://pypi.org/project/databricks-connect";
--
-+    free = false;
-   };
- 
-   issl = {
-diff --git a/pkgs/development/python-modules/databricks-connect/default.nix b/pkgs/development/python-modules/databricks-connect/default.nix
-new file mode 100644
-index 000000000000..59ebd4ef1142
---- /dev/null
-+++ b/pkgs/development/python-modules/databricks-connect/default.nix
-@@ -0,0 +1,32 @@
-+{ lib, jdk, buildPythonPackage, fetchPypi, six, py4j }:
-+
-+buildPythonPackage rec {
-+  pname = "databricks-connect";
-+  version = "7.1.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "996a9d0f271f6c7edbd2d85b2efb6ff4e58d15222e80f87ca17fdbf224e17056";
-+  };
-+
-+  sourceRoot = ".";
-+
-+  propagatedBuildInputs = [ py4j six jdk ];
-+
-+  # requires network access
-+  doCheck = false;
-+
-+  preFixup = ''
-+      substituteInPlace "$out/bin/find-spark-home" \
-+      --replace find_spark_home.py .find_spark_home.py-wrapped
-+  '';
-+
-+  pythonImportsCheck = [ "pyspark" "six" "py4j" ];
-+
-+  meta = with lib; {
-+    description = "Client for connecting to remote Databricks clusters";
-+    homepage = "https://pypi.org/project/databricks-connect";
-+    license = licenses.databricks;
-+    maintainers = with maintainers; [ kfollesdal ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8654a230391f..d6ce5710f8ab 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1412,6 +1412,8 @@ in {
- 
-   databricks-cli = callPackage ../development/python-modules/databricks-cli { };
- 
-+  databricks-connect = callPackage ../development/python-modules/databricks-connect { inherit (pkgs) jdk; };
-+
-   dataclasses = callPackage ../development/python-modules/dataclasses { };
- 
-   dataclasses-json = callPackage ../development/python-modules/dataclasses-json { };
+###### Motivation for this change
+
+I'm using Microsoft Natural Ergonomic Keyboard 4000 (a wired USB keyboard) and without loading this module the kernel is unable to accept keyboard input during boot. `nixos-generate-config` doesn't load the right module (when seeing this keyboard it adds `usbhid` onto the module list), and from I can tell it's non-trivial to fix that.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96639
+base-commit: b12ca077c011122a0303a856944ea746f719df1d
