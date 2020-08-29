@@ -1,33 +1,40 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 82/91] python3Packages.validators: disable <python3.5
-Date: Sat, 29 Aug 2020 12:50:31 +0000
-Message-ID: <96603.patch.1df01342cfec@nixpkgs.nixlore.dev>
+Subject: [PATCH 83/91] python3Packages.zarr: disable <python3.5
+Date: Sat, 29 Aug 2020 12:50:32 +0000
+Message-ID: <96603.patch.fb6d6a518cfc@nixpkgs.nixlore.dev>
 In-Reply-To: <96603@nixpkgs.nixlore.dev>
 References: <96603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/1df01342cfec804137626671aab62ecc7744568c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/fb6d6a518cfc3780c85ef17f182bf77ccd1d6a7f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ```
-  Processing ./validators-0.17.1-py2-none-any.whl
-  ERROR: Package 'validators' requires a different Python: 2.7.18 not in '>=3.4'
+  Processing ./zarr-2.4.0-py2-none-any.whl
+  ERROR: Package 'zarr' requires a different Python: 2.7.18 not in '>=3.5'
 ```
 ---
- pkgs/development/python-modules/validators/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/python-modules/zarr/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/validators/default.nix b/pkgs/development/python-modules/validators/default.nix
-index c6297fd13fe3..6ec8db340681 100644
---- a/pkgs/development/python-modules/validators/default.nix
-+++ b/pkgs/development/python-modules/validators/default.nix
-@@ -12,6 +12,7 @@
+diff --git a/pkgs/development/python-modules/zarr/default.nix b/pkgs/development/python-modules/zarr/default.nix
+index d7d1df5993b7..c51694c6306f 100644
+--- a/pkgs/development/python-modules/zarr/default.nix
++++ b/pkgs/development/python-modules/zarr/default.nix
+@@ -1,5 +1,6 @@
+ { lib
+ , buildPythonPackage
++, isPy27
+ , fetchPypi
+ , setuptools_scm
+ , asciitree
+@@ -12,6 +13,7 @@
  buildPythonPackage rec {
-   pname = "validators";
-   version = "0.17.1";
+   pname = "zarr";
+   version = "2.4.0";
 +  disabled = isPy27;
  
    src = fetchPypi {
