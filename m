@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.19.0 -> 1.19.1
-Date: Sat, 29 Aug 2020 08:15:06 +0000
-Message-ID: <96542.c683255625@nixpkgs.nixlore.dev>
-In-Reply-To: <96542@nixpkgs.nixlore.dev>
-References: <96542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] firefox: 79.0 -> 80.0, firefox-esr-78: 78.1.0esr -> 78.2.0esr, firefox-esr-68: 68.11.0esr -> 68.12.0esr
+Date: Sat, 29 Aug 2020 08:32:36 +0000
+Message-ID: <96454.c683257641@nixpkgs.nixlore.dev>
+In-Reply-To: <96454@nixpkgs.nixlore.dev>
+References: <96454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96542#issuecomment-683255625
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96454#issuecomment-683257641
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backportd as f9c449328840fe949c035f275b6c6d8fec077280.
+Anyone tested the Firefox esr updates?
