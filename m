@@ -1,33 +1,35 @@
-From: "zopieux" <zopieux@users.noreply.github.com>
+From: "Alexandre Macabies" <web+oss@zopieux.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Improut
-Date: Sat, 29 Aug 2020 19:25:26 +0000
-Message-ID: <96632@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add zopieux
+Date: Sat, 29 Aug 2020 19:25:27 +0000
+Message-ID: <96632.patch.b43ad651a991@nixpkgs.nixlore.dev>
+In-Reply-To: <96632@nixpkgs.nixlore.dev>
+References: <96632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96632/commits/b43ad651a991caa7cd8f520452aff6f33ba484c5
 X-GitHub-Login: zopieux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[improut](https://github.com/zopieux/improut) is a lightweight image upload service. This adds the package and corresponding module with sane defaults.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96632
-base-commit: b12ca077c011122a0303a856944ea746f719df1d
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a8d69b9075d0..5a9b9bbbd49e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9344,6 +9344,12 @@
+     githubId = 1069303;
+     name = "Kim Simmons";
+   };
++  zopieux = {
++    email = "zopieux@gmail.com";
++    github = "zopieux";
++    githubId = 81353;
++    name = "Alexandre Macabies";
++  };
+   zowoq = {
+     email = "59103226+zowoq@users.noreply.github.com";
+     github = "zowoq";
