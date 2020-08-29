@@ -1,35 +1,67 @@
-From: "fooker" <fooker@users.noreply.github.com>
+From: "Dustin Frisch" <fooker@lab.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] concourse-bin: init at 6.5.1
-Date: Sat, 29 Aug 2020 20:06:38 +0000
-Message-ID: <96637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] concourse-bin: init at 6.5.1
+Date: Sat, 29 Aug 2020 20:06:39 +0000
+Message-ID: <96637.patch.fdd13b18bfc2@nixpkgs.nixlore.dev>
+In-Reply-To: <96637@nixpkgs.nixlore.dev>
+References: <96637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96637/commits/fdd13b18bfc2fa78d3ffb5e8a155e2938ba5e4b7
 X-GitHub-Login: fooker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://concourse-ci.org/
-
-The package is hard to build on nix (See https://github.com/concourse/concourse/issues/5613). Therefore this is a binary package using the GitHub releases.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96637
-base-commit: 2102fbfc3a0dfc576d8a02919c464303acaa1604
+ .../concourse-bin/default.nix                 | 28 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/tools/continuous-integration/concourse-bin/default.nix
+
+diff --git a/pkgs/development/tools/continuous-integration/concourse-bin/default.nix b/pkgs/development/tools/continuous-integration/concourse-bin/default.nix
+new file mode 100644
+index 000000000000..f2bc418e6596
+--- /dev/null
++++ b/pkgs/development/tools/continuous-integration/concourse-bin/default.nix
+@@ -0,0 +1,28 @@
++{ stdenv, lib
++, fetchurl, autoPatchelfHook }:
++
++stdenv.mkDerivation rec {
++  pname = "concourse-bin";
++  version = "6.5.1";
++
++  src = fetchurl {
++    url = "https://github.com/concourse/concourse/releases/download/v${version}/concourse-${version}-linux-amd64.tgz";
++    sha256 = "ec0ed4a68a7221edea8ded0f569655298419ef4de8f9193b59dcd5098a4a360c";
++  };
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++  ];
++
++  installPhase = ''
++    install -m755 -D bin/concourse $out/bin/concourse
++  '';
++
++  meta = with lib; {
++    description = "Concourse is a pipeline-based continuous thing-doer.";
++    homepage = "https://concourse-ci.org/docs.html";
++    license = licenses.asl20;
++    platforms = [ "x86_64-linux" ];
++    maintainers = with maintainers; [ fooker ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1a8d0d94a105..07645732295a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10725,6 +10725,8 @@ in
+ 
+   cli11 = callPackage ../development/tools/misc/cli11 { };
+ 
++  concourse-bin = callPackage ../development/tools/continuous-integration/concourse-bin { };
++
+   dcadec = callPackage ../development/tools/dcadec { };
+ 
+   dejagnu = callPackage ../development/tools/misc/dejagnu { };
