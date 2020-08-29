@@ -1,27 +1,27 @@
-From: "htr" <htr@users.noreply.github.com>
+From: "catern" <catern@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffuf: init at 1.1.0
-Date: Sat, 29 Aug 2020 20:52:28 +0000
-Message-ID: <96636.rc479689103@nixpkgs.nixlore.dev>
-In-Reply-To: <96636.rc479688928@nixpkgs.nixlore.dev>
-References: <96636@nixpkgs.nixlore.dev> <96636.rc479688928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] concourse-bin: init at 6.5.1
+Date: Sat, 29 Aug 2020 20:53:36 +0000
+Message-ID: <96637.rc479689182@nixpkgs.nixlore.dev>
+In-Reply-To: <96637.patch.fdd13b18bfc2@nixpkgs.nixlore.dev>
+References: <96637@nixpkgs.nixlore.dev> <96637.patch.fdd13b18bfc2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96636#discussion_r479689103
-X-GitHub-Login: htr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96637#discussion_r479689182
+X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/ffuf/default.nix b/pkgs/tools/security/ffuf/default.nix
-> @@ -0,0 +1,27 @@
+> diff --git a/pkgs/development/tools/continuous-integration/concourse-bin/default.nix b/pkgs/development/tools/continuous-integration/concourse-bin/default.nix
+> @@ -0,0 +1,30 @@
 > [...]
-> +    repo = "ffuf";
-> +    rev = "v${version}";
-> +    sha256 = "1jb2x0ybcb9zkqm7flpmr0hd3171xvnn6kxmfcgds4x8l9fbmxnr";
+> +  version = "6.5.1";
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/concourse/concourse/releases/download/v${version}/concourse-${version}-linux-amd64.tgz";
+> +    sha256 = "ec0ed4a68a7221edea8ded0f569655298419ef4de8f9193b59dcd5098a4a360c";
 > +  };
 > +
-> +  vendorSha256 = "0sjjj9z1dhilhpc8pq4154czrb79z9cm044jvn75kxcjv6v5l2m5";
-> +
-> +  doCheck = false;
+> +  phases = [ "unpackPhase" "installPhase" "fixupPhase" ];
 
-oh, copy-paste fail. there are no tests, there are no failures.
+I don't think you need to explicitly list the phases like this - I'm guessing you're intending to exclude buildPhase? Is there a Makefile in this release tarball? If there's no Makefile then the buildPhase won't do anything
