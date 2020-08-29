@@ -1,13 +1,13 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pytorch: remove oneDNN dependency
-Date: Sat, 29 Aug 2020 15:38:29 +0000
-Message-ID: <96350.rc479661207@nixpkgs.nixlore.dev>
+Date: Sat, 29 Aug 2020 15:55:48 +0000
+Message-ID: <96350.rc479662817@nixpkgs.nixlore.dev>
 In-Reply-To: <96350.rc479658428@nixpkgs.nixlore.dev>
 References: <96350@nixpkgs.nixlore.dev> <96350.rc479658428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96350#discussion_r479661207
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96350#discussion_r479662817
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # it by default. PyTorch currently uses its own vendored version
 > +  # of oneDNN through Intel iDeep.
 
-It would be really nice if you could contribute a patch upstream to support non-vendored distribution deps, but in the meantime this PR seems OK as it at least faithfully represents the status quo.
+I will do that if I find some time. First some more BLAS implementation fights, erm, I mean benchmarks. Intel has removed `MKL_DEBUG_CPU_TYPE` since MKL 2020 release 1, so Ryzen performance is abysmal. There is a workaround, but not too happy with it ;).
