@@ -1,40 +1,34 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 87/91] python3Packages.sphinxcontrib-openapi: fix build
-Date: Sat, 29 Aug 2020 12:50:36 +0000
-Message-ID: <96603.patch.75291e223f37@nixpkgs.nixlore.dev>
+Subject: [PATCH 88/91] python3Packages.cirq: fix build
+Date: Sat, 29 Aug 2020 12:50:37 +0000
+Message-ID: <96603.patch.6d565c8b698c@nixpkgs.nixlore.dev>
 In-Reply-To: <96603@nixpkgs.nixlore.dev>
 References: <96603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/75291e223f37be3d0841e120272f4d1daa5cd496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/6d565c8b698c30571c02041b5d12113a806427d3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sphinxcontrib-openapi/default.nix          | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/cirq/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/sphinxcontrib-openapi/default.nix b/pkgs/development/python-modules/sphinxcontrib-openapi/default.nix
-index 7c5c95d6ad42..d3e9f30f50a8 100644
---- a/pkgs/development/python-modules/sphinxcontrib-openapi/default.nix
-+++ b/pkgs/development/python-modules/sphinxcontrib-openapi/default.nix
-@@ -2,6 +2,7 @@
- , buildPythonPackage
- , fetchPypi
- , setuptools_scm
-+, m2r
- , pyyaml
- , jsonschema
- , sphinxcontrib_httpdomain
-@@ -16,7 +17,8 @@ buildPythonPackage rec {
-     sha256 = "1c1bd10d7653912c59a42f727c62cbb7b75f7905ddd9ccc477ebfd1bc69f0cf3";
-   };
+diff --git a/pkgs/development/python-modules/cirq/default.nix b/pkgs/development/python-modules/cirq/default.nix
+index 83fc0d371c1d..72a2edeab12a 100644
+--- a/pkgs/development/python-modules/cirq/default.nix
++++ b/pkgs/development/python-modules/cirq/default.nix
+@@ -48,6 +48,11 @@ buildPythonPackage rec {
+     })
+   ];
  
--  propagatedBuildInputs = [setuptools_scm pyyaml jsonschema sphinxcontrib_httpdomain];
-+  nativeBuildInputs = [ setuptools_scm ];
-+  propagatedBuildInputs = [ pyyaml jsonschema m2r sphinxcontrib_httpdomain ];
- 
-   doCheck = false;
- 
++  postPatch = ''
++    substituteInPlace requirements.txt \
++      --replace "protobuf~=3.12.0" "protobuf~=3.12"
++  '';
++
+   propagatedBuildInputs = [
+     freezegun
+     google_api_core
