@@ -1,38 +1,34 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 81/91] python3Packages.transip: disable <python3.5
-Date: Sat, 29 Aug 2020 12:50:30 +0000
-Message-ID: <96603.patch.bfb5d918a7e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 82/91] python3Packages.validators: disable <python3.5
+Date: Sat, 29 Aug 2020 12:50:31 +0000
+Message-ID: <96603.patch.1df01342cfec@nixpkgs.nixlore.dev>
 In-Reply-To: <96603@nixpkgs.nixlore.dev>
 References: <96603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/bfb5d918a7e2864437330330e1e5f0fd4f56433f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/1df01342cfec804137626671aab62ecc7744568c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+```
+  Processing ./validators-0.17.1-py2-none-any.whl
+  ERROR: Package 'validators' requires a different Python: 2.7.18 not in '>=3.4'
+```
 ---
- pkgs/development/python-modules/transip/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/validators/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/transip/default.nix b/pkgs/development/python-modules/transip/default.nix
-index e71660d5b88e..8ea70a19ead4 100644
---- a/pkgs/development/python-modules/transip/default.nix
-+++ b/pkgs/development/python-modules/transip/default.nix
-@@ -1,6 +1,7 @@
- { stdenv
- , buildPythonPackage
- , fetchFromGitHub
-+, isPy27
- , requests
- , cryptography
- , suds-jurko
-@@ -10,6 +11,7 @@
+diff --git a/pkgs/development/python-modules/validators/default.nix b/pkgs/development/python-modules/validators/default.nix
+index c6297fd13fe3..6ec8db340681 100644
+--- a/pkgs/development/python-modules/validators/default.nix
++++ b/pkgs/development/python-modules/validators/default.nix
+@@ -12,6 +12,7 @@
  buildPythonPackage rec {
-   pname = "transip-api";
-   version = "2.0.0";
+   pname = "validators";
+   version = "0.17.1";
 +  disabled = isPy27;
  
-   src = fetchFromGitHub {
-     owner = "benkonrath";
+   src = fetchPypi {
+     inherit pname version;
