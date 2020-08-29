@@ -1,31 +1,35 @@
-From: "deviant" <deviant@users.noreply.github.com>
+From: "V" <v@anomalous.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] `nixos-rebuild edit` improvements
-Date: Sat, 29 Aug 2020 07:59:50 +0000
-Message-ID: <96589@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos-rebuild: make 'edit' work with directories
+Date: Sat, 29 Aug 2020 07:59:51 +0000
+Message-ID: <96589.patch.be193a20572a@nixpkgs.nixlore.dev>
+In-Reply-To: <96589@nixpkgs.nixlore.dev>
+References: <96589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96589/commits/be193a20572a72a15ffb569aba8eb56fe881c842
 X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, having `$NIXOS_CONFIG` or `<nixos-config>` point to a directory will make `nixos-rebuild edit` try to open your `$EDITOR` on that directory, instead of on the `default.nix` within that it should. It also quotes `$EDITOR`, which is wrong, since that can contain important flags. This PR fixes both of the above.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+$NIXOS_CONFIG can be set to a directory, in which case the file used
+is $NIXOS_CONFIG/default.nix. This updates 'nixos-rebuild edit' to
+handle that case correctly.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96589
-base-commit: d1020bcb2e49eecbe8a36d13ef414e00bdb07151
+ nixos/modules/installer/tools/nixos-rebuild.sh | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/nixos/modules/installer/tools/nixos-rebuild.sh b/nixos/modules/installer/tools/nixos-rebuild.sh
+index 437199bae1d1..e79cc5e24fb5 100644
+--- a/nixos/modules/installer/tools/nixos-rebuild.sh
++++ b/nixos/modules/installer/tools/nixos-rebuild.sh
+@@ -288,6 +288,9 @@ fi
+ if [ "$action" = edit ]; then
+     if [[ -z $flake ]]; then
+         NIXOS_CONFIG=${NIXOS_CONFIG:-$(nix-instantiate --find-file nixos-config)}
++        if [[ -d $NIXOS_CONFIG ]]; then
++            NIXOS_CONFIG=$NIXOS_CONFIG/default.nix
++        fi
+         exec "${EDITOR:-nano}" "$NIXOS_CONFIG"
+     else
+         exec nix edit "${lockFlags[@]}" -- "$flake#$flakeAttr"
