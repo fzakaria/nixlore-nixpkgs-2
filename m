@@ -1,30 +1,31 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "kfollesdal" <kfollesdal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] somafm-cli: set platforms to platforms.all
-Date: Sat, 29 Aug 2020 23:04:37 +0000
-Message-ID: <96643.patch.36e45ce1abaf@nixpkgs.nixlore.dev>
-In-Reply-To: <96643@nixpkgs.nixlore.dev>
-References: <96643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] databricks-connect: init at 7.1.0
+Date: Sat, 29 Aug 2020 23:14:13 +0000
+Message-ID: <96638.rc479699240@nixpkgs.nixlore.dev>
+In-Reply-To: <96638.rc479689420@nixpkgs.nixlore.dev>
+References: <96638@nixpkgs.nixlore.dev> <96638.rc479689420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96643/commits/36e45ce1abafae75aa29dd180d2d06d7effe1db5
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96638#discussion_r479699240
+X-GitHub-Login: kfollesdal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/somafm-cli/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/development/python-modules/databricks-connect/default.nix b/pkgs/development/python-modules/databricks-connect/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +
+> +  src = fetchPypi { inherit pname version sha256; };
+> +
+> +  sourceRoot = ".";
+> +
+> +  propagatedBuildInputs = [ py4j six pkgs.jdk ];
+> +
+> +  doCheck = false;
 
-diff --git a/pkgs/tools/misc/somafm-cli/default.nix b/pkgs/tools/misc/somafm-cli/default.nix
-index 312b402ae66d..3ce3f62a9e2b 100644
---- a/pkgs/tools/misc/somafm-cli/default.nix
-+++ b/pkgs/tools/misc/somafm-cli/default.nix
-@@ -28,6 +28,7 @@ stdenv.mkDerivation rec {
-     description = "Listen to SomaFM in your terminal via pure bash";
-     homepage = "https://github.com/rockymadden/somafm-cli";
-     license = licenses.mit;
-+    platforms = platforms.all;
-     maintainers = with maintainers; [ SuperSandro2000 ];
-   };
- }
+Have no take a close look. There are no automatic tests in the package that I can find. 
+
+But after package is installed there is test command `databricks-connect test`, for it to work you have to configure connection to a databricks cluster with `databricks-connect configure`. So user have to run test manually after install. 
+
+Have added a comment about this in nix expression.
