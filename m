@@ -1,17 +1,15 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] firefox: 79.0 -> 80.0, firefox-esr-78: 78.1.0esr -> 78.2.0esr, firefox-esr-68: 68.11.0esr -> 68.12.0esr
-Date: Sat, 29 Aug 2020 09:55:29 +0000
-Message-ID: <96454.r478115416@nixpkgs.nixlore.dev>
-In-Reply-To: <96454@nixpkgs.nixlore.dev>
-References: <96454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvidia_x11_beta: 450.66 -> 440.66.14
+Date: Sat, 29 Aug 2020 10:04:54 +0000
+Message-ID: <96057.c683268360@nixpkgs.nixlore.dev>
+In-Reply-To: <96057@nixpkgs.nixlore.dev>
+References: <96057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96454#pullrequestreview-478115416
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96057#issuecomment-683268360
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kloenk <kloenk@users.noreply.github.com>
+Actually, I shouldn't have closed this, 440.66 has extensions which 450.66 lacks such as VK_KHR_ray_tracing so it's not strictly a downgrade.
