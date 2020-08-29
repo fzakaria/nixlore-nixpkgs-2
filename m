@@ -1,25 +1,33 @@
-From: "kfollesdal" <kfollesdal@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] databricks-connect: init at 7.1.0
-Date: Sat, 29 Aug 2020 23:39:48 +0000
-Message-ID: <96638.c683354261@nixpkgs.nixlore.dev>
-In-Reply-To: <96638@nixpkgs.nixlore.dev>
-References: <96638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] puddletag: 1.2.0 -> 2.0.1
+Date: Sat, 29 Aug 2020 23:50:26 +0000
+Message-ID: <96645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96638#issuecomment-683354261
-X-GitHub-Login: kfollesdal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96645
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You use it as a python package. But have some applications for setup.
+###### Motivation for this change
 
-Normal user case is: 
-1. `$ databricks-connect configure` configure connection to databricks cluster
-2. ` $ databricks-connect test` test environment and connection to cluster
-3.  Then you use it as a package in your python script. But with the name `pyspark`.
-```
-from pyspark.sql import SparkSession
+Double whammy - py2 -> py3 *AND* qt4 -> qt5
 
-spark = SparkSession.builder.getOrCreate()
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96645
+base-commit: 5cfd8275a64da9fd38d061441dbce74ccb5c1ddd
