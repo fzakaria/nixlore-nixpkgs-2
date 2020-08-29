@@ -1,37 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/91] python3Packages.nunavut: 0.3.4 -> 0.3.6
-Date: Sat, 29 Aug 2020 12:49:52 +0000
-Message-ID: <96603.patch.d8ed224af534@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/91] python3Packages.openpyxl: 3.0.4 -> 3.0.5
+Date: Sat, 29 Aug 2020 12:49:53 +0000
+Message-ID: <96603.patch.dc7159cd61e7@nixpkgs.nixlore.dev>
 In-Reply-To: <96603@nixpkgs.nixlore.dev>
 References: <96603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/d8ed224af534154b266675993c21a4568f86ec1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/dc7159cd61e72fc44e1b5dbcbf2248f4b49253dc
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nunavut/default.nix | 4 ++--
+ pkgs/development/python-modules/openpyxl/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nunavut/default.nix b/pkgs/development/python-modules/nunavut/default.nix
-index da0b106b7cea..4905a8da7a38 100644
---- a/pkgs/development/python-modules/nunavut/default.nix
-+++ b/pkgs/development/python-modules/nunavut/default.nix
-@@ -2,12 +2,12 @@
+diff --git a/pkgs/development/python-modules/openpyxl/default.nix b/pkgs/development/python-modules/openpyxl/default.nix
+index 72205f8727fe..5a7d2a6425b0 100644
+--- a/pkgs/development/python-modules/openpyxl/default.nix
++++ b/pkgs/development/python-modules/openpyxl/default.nix
+@@ -10,12 +10,12 @@
  
-  buildPythonPackage rec {
-   pname = "nunavut";
--  version = "0.3.4";
-+  version = "0.3.6";
-   disabled = pythonOlder "3.5"; # only python>=3.5 is supported
+ buildPythonPackage rec {
+   pname = "openpyxl";
+-  version = "3.0.4";
++  version = "3.0.5";
+   disabled = isPy27; # 2.6.4 was final python2 release
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "5455946d069ac8cfd86e93d3977c1bd31ee7d68d22accdf130addb038e73564a";
-+    sha256 = "434edabdc431b9af719896e0de4bd0deead657777d1d8aa4e3cd0dcdff6298bc";
+-    sha256 = "d88dd1480668019684c66cfff3e52a5de4ed41e9df5dd52e008cbf27af0dbf87";
++    sha256 = "18e11f9a650128a12580a58e3daba14e00a11d9e907c554a17ea016bf1a2c71b";
    };
  
-   propagatedBuildInputs = [
+   checkInputs = [ pytest ];
