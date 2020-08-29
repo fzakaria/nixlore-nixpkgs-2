@@ -1,33 +1,17 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bzip2: 1.0.6 -> 1.0.8
-Date: Sat, 29 Aug 2020 15:39:31 +0000
-Message-ID: <94969.rc479661287@nixpkgs.nixlore.dev>
-In-Reply-To: <94969.rc479659234@nixpkgs.nixlore.dev>
-References: <94969@nixpkgs.nixlore.dev> <94969.rc479659234@nixpkgs.nixlore.dev>
+Date: Sat, 29 Aug 2020 15:43:01 +0000
+Message-ID: <94969.c683306960@nixpkgs.nixlore.dev>
+In-Reply-To: <94969@nixpkgs.nixlore.dev>
+References: <94969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94969#discussion_r479661287
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94969#issuecomment-683306960
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/compression/bzip2/default.nix b/pkgs/tools/compression/bzip2/default.nix
-> @@ -10,37 +9,41 @@
-> [...]
-> -    stdenv.lib.optionals linkStatic [ "--enable-static" "--disable-shared" ];
-> +  installFlags = [ "PREFIX=$(out)" ];
-> +
-> +  postInstall = let
-> +      ext = stdenv.hostPlatform.extensions.sharedLibrary;
-> +    in ''
-> +    moveToOutput bin $bin
-> +    ln -s libbz2${ext}.1.0 libbz2${ext}.1
+at this point, I'm fine with just leaving darwin with 1.0.6, and just focusing on linux. It doesn't make sense for me to throw darts on a platform I can't locally test and verify.
 
-this used to be the case, but either works fine
-
-```
--r-xr-xr-x 1 root nixbld 77168 Jan  1  1970 libbz2.1.dylib
-lrwxr-xr-x 1 root nixbld    14 Jan  1  1970 libbz2.dylib -> libbz2.1.dylib
--r-xr-xr-x 1 root nixbld   944 Jan  1  1970 libbz2.la
-```
+EDIT: Also my darwin-specific knowledge is very small, as I don't use that platform.
