@@ -1,19 +1,15 @@
-From: "mat8913" <mat8913@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x265: dont build high bit-depths for 32bit systems
-Date: Sat, 29 Aug 2020 11:47:38 +0000
-Message-ID: <96260.r478122590@nixpkgs.nixlore.dev>
-In-Reply-To: <96260@nixpkgs.nixlore.dev>
-References: <96260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Init cargo-embed and cargo-flash at 0.8.0
+Date: Sat, 29 Aug 2020 11:51:07 +0000
+Message-ID: <96164.merged.1598701867@nixpkgs.nixlore.dev>
+In-Reply-To: <96164@nixpkgs.nixlore.dev>
+References: <96164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96260#pullrequestreview-478122590
-X-GitHub-Login: mat8913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96164
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks. I needed this to build wine.
-
-Reviewed-by: mat8913 <mat8913@users.noreply.github.com>
+Merged into master as e021b8eea9a3fc87baa3f150753c3226436b67b9.
