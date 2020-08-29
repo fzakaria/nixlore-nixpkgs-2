@@ -1,32 +1,33 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zabbix: 4.0.20 -> 4.0.24, 5.0.2 -> 5.0.3
-Date: Sat, 29 Aug 2020 13:10:34 +0000
-Message-ID: <96605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zabbix: 4.0.20 -> 4.0.24
+Date: Sat, 29 Aug 2020 13:10:35 +0000
+Message-ID: <96605.patch.0d1b4120fdd3@nixpkgs.nixlore.dev>
+In-Reply-To: <96605@nixpkgs.nixlore.dev>
+References: <96605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96605/commits/0d1b4120fdd30dc5b2e0a4364f7fa5abd7257190
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version bump.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96605
-base-commit: c4eb5ed6b0e1d0a2e4752f52f928e42f974297d5
+ pkgs/servers/monitoring/zabbix/versions.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/zabbix/versions.nix b/pkgs/servers/monitoring/zabbix/versions.nix
+index f867c819d07f..9fe0b496b263 100644
+--- a/pkgs/servers/monitoring/zabbix/versions.nix
++++ b/pkgs/servers/monitoring/zabbix/versions.nix
+@@ -5,8 +5,8 @@ generic: {
+   };
+ 
+   v40 = generic {
+-    version = "4.0.20";
+-    sha256 = "0h6qx4imrf5inmmczxir81a9xhra8a1dxxv538mqhxhbpqn1yh3w";
++    version = "4.0.24";
++    sha256 = "01nm0pqsb168qawm1j7b3lixbwkz6hi8hd2052q6dlzqm7s2mi2s";
+   };
+ 
+   v30 = generic {
