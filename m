@@ -1,12 +1,12 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] WIP: pythonPackages: normalize attribute names, fixes #49691
-Date: Sat, 29 Aug 2020 07:29:51 +0000
-Message-ID: <96586.rc479619944@nixpkgs.nixlore.dev>
+Date: Sat, 29 Aug 2020 07:44:07 +0000
+Message-ID: <96586.rc479622057@nixpkgs.nixlore.dev>
 In-Reply-To: <96586.rc479619823@nixpkgs.nixlore.dev>
 References: <96586@nixpkgs.nixlore.dev> <96586.rc479619823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96586#discussion_r479619944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96586#discussion_r479622057
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +#isNormalised = name: (builtins.match "^([A-Z0-9]|[A-Z0-9][A-Z0-9]*[A-Z0-9])$") name == null;
 > +isNormalised = name: name == requiredName name;
 
-Note evaluation is lazy, so you only get the throw when explicitly requesting a `pytest_6`. Still, it is a problem.
+One could partially work-around this issue by requiring overriding the Python package set to use one of these variants. At least that works for applications. And libraries should not be able to use multiple variants anyway. The limitation is test dependencies, there you may be able to use different versions.
