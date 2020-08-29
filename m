@@ -1,26 +1,17 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "jpdoyle" <jpdoyle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add rtl_433 Prometheus exporter
-Date: Sat, 29 Aug 2020 01:19:04 +0000
-Message-ID: <96511.rc479589680@nixpkgs.nixlore.dev>
-In-Reply-To: <96511.patch.b9750a9b5769@nixpkgs.nixlore.dev>
-References: <96511@nixpkgs.nixlore.dev> <96511.patch.b9750a9b5769@nixpkgs.nixlore.dev>
+Subject: Re: nixos-unstable is blocked because of failing luks-format1 test
+Date: Sat, 29 Aug 2020 01:45:05 +0000
+Message-ID: <96479.c683216279@nixpkgs.nixlore.dev>
+In-Reply-To: <96479@nixpkgs.nixlore.dev>
+References: <96479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96511#discussion_r479589680
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96479#issuecomment-683216279
+X-GitHub-Login: jpdoyle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/rtl-sdr.nix b/nixos/modules/hardware/rtl-sdr.nix
-> @@ -0,0 +1,22 @@
-> +{ config, lib, pkgs, ... }:
-> +
-> +let
-> +  cfg = config.hardware.rtl-sdr;
-> +
-> +in {
-> +  options.hardware.rtl-sdr = {
-> +    enable = lib.mkEnableOption {
+https://github.com/NixOS/nixpkgs/blob/b843475bdd3087066eacc5e1c2d055afcd12c566/nixos/modules/installer/tools/nixos-generate-config.pl#L466 appears to be the snippet that generates that bit of config.
 
-This should be lib.mkEnableOption '' ... ''; (it doesn't take an attrset)
+I'm not familiar with how that part of sysfs enumerates, but it seems like something that might be different when luks doesn't have udev
