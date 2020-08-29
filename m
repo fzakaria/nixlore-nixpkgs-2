@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/91] python3Packages.atlassian-python-api: 1.16.0 -> 1.16.1
-Date: Sat, 29 Aug 2020 12:49:12 +0000
-Message-ID: <96603.patch.e88aa94aed72@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/91] python3Packages.awkward1: 0.2.33 -> 0.2.35
+Date: Sat, 29 Aug 2020 12:49:13 +0000
+Message-ID: <96603.patch.3796d6fe3a51@nixpkgs.nixlore.dev>
 In-Reply-To: <96603@nixpkgs.nixlore.dev>
 References: <96603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/e88aa94aed7265ac273e815818d2e928ed038e76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/3796d6fe3a51580b517c40f250e1841e6142c3bc
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/atlassian-python-api/default.nix           | 4 ++--
+ pkgs/development/python-modules/awkward1/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/atlassian-python-api/default.nix b/pkgs/development/python-modules/atlassian-python-api/default.nix
-index 37cd2211833c..077a85589642 100755
---- a/pkgs/development/python-modules/atlassian-python-api/default.nix
-+++ b/pkgs/development/python-modules/atlassian-python-api/default.nix
-@@ -16,11 +16,11 @@
+diff --git a/pkgs/development/python-modules/awkward1/default.nix b/pkgs/development/python-modules/awkward1/default.nix
+index 1e4958f37e60..927d620948ca 100644
+--- a/pkgs/development/python-modules/awkward1/default.nix
++++ b/pkgs/development/python-modules/awkward1/default.nix
+@@ -10,11 +10,11 @@
  
  buildPythonPackage rec {
-   pname = "atlassian-python-api";
--  version = "1.16.0";
-+  version = "1.16.1";
+   pname = "awkward1";
+-  version = "0.2.33";
++  version = "0.2.35";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1sp036192vdl5nqifcswg2j838vf8i9k8bfd0w4qh1vz4f0pjz7y";
-+    sha256 = "b672131be7cc5e239c465909454542623c0aeb0a4d3b05e6a25ee9459959c11d";
+-    sha256 = "bf3de210d0a88fb14a97c296f54ed2d5b686a785bb5fd7a31277f22b8daa9513";
++    sha256 = "563868f0f2d0cb398ce3616ee3f9734cc68cee9a612d35cab830ec5c728f1474";
    };
  
-   checkInputs = [ pytestrunner pytest ];
+   nativeBuildInputs = [ cmake ];
