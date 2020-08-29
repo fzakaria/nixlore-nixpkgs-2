@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/91] python3Packages.papermill: 2.1.2 -> 2.1.3
-Date: Sat, 29 Aug 2020 12:49:55 +0000
-Message-ID: <96603.patch.e9bb0b5e4100@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/91] python3Packages.parfive: 1.1.0 -> 1.1.1
+Date: Sat, 29 Aug 2020 12:49:56 +0000
+Message-ID: <96603.patch.4ef9d81c9388@nixpkgs.nixlore.dev>
 In-Reply-To: <96603@nixpkgs.nixlore.dev>
 References: <96603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/e9bb0b5e41004d64139fcff6afb30bee1f618fca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/4ef9d81c9388b7a3782e7f55e30596084a1e3b37
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/papermill/default.nix | 4 ++--
+ pkgs/development/python-modules/parfive/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/papermill/default.nix b/pkgs/development/python-modules/papermill/default.nix
-index 43c13c2606ac..0e5c62277af2 100644
---- a/pkgs/development/python-modules/papermill/default.nix
-+++ b/pkgs/development/python-modules/papermill/default.nix
-@@ -25,11 +25,11 @@
+diff --git a/pkgs/development/python-modules/parfive/default.nix b/pkgs/development/python-modules/parfive/default.nix
+index 7ce02fb96ab4..a6dacf0402ee 100644
+--- a/pkgs/development/python-modules/parfive/default.nix
++++ b/pkgs/development/python-modules/parfive/default.nix
+@@ -13,11 +13,11 @@
  
  buildPythonPackage rec {
-   pname = "papermill";
--  version = "2.1.2";
-+  version = "2.1.3";
+   pname = "parfive";
+-  version = "1.1.0";
++  version = "1.1.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "aadc23f0ae2eaa75868e4359f1ea7d75ff46bc8cb1988651f3f3fd5d4ec44679";
-+    sha256 = "ecd4cafa9179693b0eedc3b6f4560f9ee47826a6e366e42bfa3cc20f7931b3f8";
+-    sha256 = "faa60c34dfbd080f011c1af0587f932874dcdf602d0336227d540899dbc41b50";
++    sha256 = "5793fdf9859a9a9fc93f033db9dc067a89626910355a14bbe425feb3956df6db";
    };
  
-   propagatedBuildInputs = [
+   buildInputs = [
