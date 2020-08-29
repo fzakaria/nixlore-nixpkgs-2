@@ -1,17 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3.pkgs.pyexcel: init at 0.6.4
-Date: Sat, 29 Aug 2020 00:43:02 +0000
-Message-ID: <96483.r478082619@nixpkgs.nixlore.dev>
-In-Reply-To: <96483@nixpkgs.nixlore.dev>
-References: <96483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/workflows: re-add editorconfig
+Date: Sat, 29 Aug 2020 01:04:41 +0000
+Message-ID: <96238.c683209012@nixpkgs.nixlore.dev>
+In-Reply-To: <96238@nixpkgs.nixlore.dev>
+References: <96238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96483#pullrequestreview-478082619
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96238#issuecomment-683209012
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for packages that can't run tests, do you mind adding `pythonImportsCheck`?
-
-If tests are not available, then please use `pythonImportsCheck` to import the most important modules. This isn't as good as unit tests, but will usually give a good indication of run-time errors. Please see [pythonImportsCheck documentation](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#using-pythonimportscheck) for more information.
+The "Wait for ofborg" actions don't seem to have caused any problems.
