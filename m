@@ -1,31 +1,37 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/91] pythonPackages: patch updates
-Date: Sat, 29 Aug 2020 12:49:09 +0000
-Message-ID: <96603@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/91] python3Packages.aioftp: 0.17.1 -> 0.17.2
+Date: Sat, 29 Aug 2020 12:49:10 +0000
+Message-ID: <96603.patch.88527da95465@nixpkgs.nixlore.dev>
+In-Reply-To: <96603@nixpkgs.nixlore.dev>
+References: <96603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/88527da954652856af06f201eb29fd62b5cede15
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96603
-base-commit: 2248a7422f498cf796b1c52518066ca835504b21
+ pkgs/development/python-modules/aioftp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aioftp/default.nix b/pkgs/development/python-modules/aioftp/default.nix
+index 6dca5bf906de..181c0be37061 100644
+--- a/pkgs/development/python-modules/aioftp/default.nix
++++ b/pkgs/development/python-modules/aioftp/default.nix
+@@ -11,12 +11,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "aioftp";
+-  version = "0.17.1";
++  version = "0.17.2";
+   disabled = isPy27;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "87869958fa98c4691acad0815840a94c1b50c6925d037d4dbb51331ddf4911f3";
++    sha256 = "8433ff21317e71ef1f4d8cb8f7fe58365c04b5174142d9643e22343cfb35da1b";
+   };
+ 
+   checkInputs = [
