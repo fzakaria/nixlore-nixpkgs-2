@@ -1,25 +1,30 @@
-From: "kfollesdal" <kfollesdal@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] databricks-connect: init at 7.1.0
-Date: Sat, 29 Aug 2020 22:18:53 +0000
-Message-ID: <96638.rc479695475@nixpkgs.nixlore.dev>
-In-Reply-To: <96638.rc479689384@nixpkgs.nixlore.dev>
-References: <96638@nixpkgs.nixlore.dev> <96638.rc479689384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gonic: init at 0.11.0
+Date: Sat, 29 Aug 2020 22:43:55 +0000
+Message-ID: <96569.rc479697161@nixpkgs.nixlore.dev>
+In-Reply-To: <96569.patch.9ff28ce74325@nixpkgs.nixlore.dev>
+References: <96569@nixpkgs.nixlore.dev> <96569.patch.9ff28ce74325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96638#discussion_r479695475
-X-GitHub-Login: kfollesdal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96569#discussion_r479697161
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/licenses.nix b/lib/licenses.nix
-> @@ -436,6 +436,12 @@ lib.mapAttrs (n: v: v // { shortName = n; }) {
->    };
->  
->    # Proprietary binaries; free to redistribute without modification.
-> +  databricks = {
-> +    fullName = "Databricks Proprietary License";
-> +    url = "https://pypi.org/project/databricks-connect";
+> diff --git a/pkgs/servers/gonic/default.nix b/pkgs/servers/gonic/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +    owner = "sentriz";
+> +    repo = "gonic";
+> +    inherit rev sha256;
+> +  };
 > +
+> +in
+> +buildGoPackage {
+> +  pname = "gonic-${version}";
 
-Was difficult to figure it out in the license. Have now set license to free = false to be on the safe side. At an later point I will try to figure it out.
+```
+$ nix-instantiate --eval --strict -A gonic.name
+"gonic-0.11.0-0.11.0"
+```
