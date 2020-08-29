@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/91] python3Packages.nipype: 1.5.0 -> 1.5.1
-Date: Sat, 29 Aug 2020 12:49:47 +0000
-Message-ID: <96603.patch.481c8de7bd09@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/91] python3Packages.nodeenv: 1.3.3 -> 1.3.5
+Date: Sat, 29 Aug 2020 12:49:48 +0000
+Message-ID: <96603.patch.d3bd2848c605@nixpkgs.nixlore.dev>
 In-Reply-To: <96603@nixpkgs.nixlore.dev>
 References: <96603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/481c8de7bd095a8c8064ac0f9c393c751f760f04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/d3bd2848c60515a33f3d1649417f79c1aabd3c80
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nipype/default.nix | 4 ++--
+ pkgs/development/python-modules/nodeenv/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nipype/default.nix b/pkgs/development/python-modules/nipype/default.nix
-index 4e47a4a9314a..80ee7691a1a5 100644
---- a/pkgs/development/python-modules/nipype/default.nix
-+++ b/pkgs/development/python-modules/nipype/default.nix
-@@ -50,11 +50,11 @@ in
+diff --git a/pkgs/development/python-modules/nodeenv/default.nix b/pkgs/development/python-modules/nodeenv/default.nix
+index 14a67fe54ae5..b4acefaeb6a0 100644
+--- a/pkgs/development/python-modules/nodeenv/default.nix
++++ b/pkgs/development/python-modules/nodeenv/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "nipype";
--  version = "1.5.0";
-+  version = "1.5.1";
+   pname = "nodeenv";
+-  version = "1.3.3";
++  version = "1.3.5";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "8c837eafdaa68e85d911aca20c8a2cd9210e4fffabbcbc5bd2eb6e26f8553da9";
-+    sha256 = "3d6aa37186e1d2f90917dfdf1faf5aeff469912554990e5d182ffe8435f250d5";
+-    sha256 = "ad8259494cf1c9034539f6cced78a1da4840a4b157e23640bc4a0c0546b0cb7a";
++    sha256 = "7389d06a7ea50c80ca51eda1b185db7b9ec38af1304d12d8b8299d6218486e91";
    };
  
-   postPatch = ''
+   propagatedBuildInputs = [
