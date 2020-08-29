@@ -1,10 +1,12 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bzip2_1_1: init at 2020-08-11
-Date: Sat, 29 Aug 2020 16:22:40 +0000
-Message-ID: <96621@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bzip2_1_1: init at 2020-08-11
+Date: Sat, 29 Aug 2020 16:22:41 +0000
+Message-ID: <96621.patch.8c1e353e40ca@nixpkgs.nixlore.dev>
+In-Reply-To: <96621@nixpkgs.nixlore.dev>
+References: <96621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96621/commits/8c1e353e40caf155e3d8ff3fa95a39270c33a9b3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,23 +24,73 @@ future we may want to use this one instead of the older and patched
 Related:
 - https://github.com/NixOS/nixpkgs/pull/65029
 - https://github.com/NixOS/nixpkgs/pull/94969
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96621
-base-commit: e4dfce385a2becb44f6220e788ff5c7b4f523d06
+ pkgs/tools/compression/bzip2/1_1.nix | 45 ++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 ++
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/tools/compression/bzip2/1_1.nix
+
+diff --git a/pkgs/tools/compression/bzip2/1_1.nix b/pkgs/tools/compression/bzip2/1_1.nix
+new file mode 100644
+index 000000000000..3f6105ca507b
+--- /dev/null
++++ b/pkgs/tools/compression/bzip2/1_1.nix
+@@ -0,0 +1,45 @@
++{ stdenv
++, fetchFromGitLab
++, meson
++, python3
++, ninja
++}:
++
++stdenv.mkDerivation rec {
++  pname = "bzip2-unstable";
++  version = "2020-08-11";
++
++  src = fetchFromGitLab {
++    owner = "federicomenaquintero";
++    repo = "bzip2";
++    rev = "15255b553e7c095fb7a26d4dc5819a11352ebba1";
++    sha256 = "sha256-BAyz35D62LWi47B/gNcCSKpdaECHBGSpt21vtnk3fKs=";
++  };
++
++  postPatch = ''
++    patchShebangs install_links.py
++  '';
++
++  nativeBuildInputs = [
++    meson
++    python3
++    ninja
++  ];
++
++  outputs = [ "bin" "dev" "out" "man" ];
++
++  mesonFlags = [
++    "-Ddocs=disabled"
++  ];
++
++  strictDeps = true;
++
++  enableParallelBuilding = true;
++
++  meta = with stdenv.lib; {
++    description = "High-quality data compression program";
++    license = licenses.bsdOriginal;
++    platforms = platforms.all;
++    maintainers = [];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cc3d9f8fa6f2..096e44485ee4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2573,6 +2573,8 @@ in
+ 
+   bzip2 = callPackage ../tools/compression/bzip2 { };
+ 
++  bzip2_1_1 = callPackage ../tools/compression/bzip2/1_1.nix { };
++
+   cabextract = callPackage ../tools/archivers/cabextract { };
+ 
+   cadaver = callPackage ../tools/networking/cadaver {
