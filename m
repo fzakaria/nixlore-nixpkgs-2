@@ -1,15 +1,25 @@
 From: "catern" <catern@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] concourse-bin: init at 6.5.1
-Date: Sat, 29 Aug 2020 20:54:44 +0000
-Message-ID: <96637.c683340934@nixpkgs.nixlore.dev>
-In-Reply-To: <96637@nixpkgs.nixlore.dev>
-References: <96637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] databricks-connect: init at 7.1.0
+Date: Sat, 29 Aug 2020 20:55:48 +0000
+Message-ID: <96638.rc479689384@nixpkgs.nixlore.dev>
+In-Reply-To: <96638.patch.2422a8d76383@nixpkgs.nixlore.dev>
+References: <96638@nixpkgs.nixlore.dev> <96638.patch.2422a8d76383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96637#issuecomment-683340934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96638#discussion_r479689384
 X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm guessing from your last comment that you never dived into the complexities of getting Elm packaging working? That's fine by me, but did the Go part all work fine in the end?
+> diff --git a/lib/licenses.nix b/lib/licenses.nix
+> @@ -436,6 +436,12 @@ lib.mapAttrs (n: v: v // { shortName = n; }) {
+>    };
+>  
+>    # Proprietary binaries; free to redistribute without modification.
+> +  databricks = {
+> +    fullName = "Databricks Proprietary License";
+> +    url = "https://pypi.org/project/databricks-connect";
+> +
+
+Shouldn't you mark free = false here?
