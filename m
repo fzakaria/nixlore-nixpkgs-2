@@ -1,18 +1,33 @@
-From: "jpdoyle" <jpdoyle@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "systemd: build with cryptsetup and cryptsetup-generators"
-Date: Sat, 29 Aug 2020 04:09:27 +0000
-Message-ID: <96575.c683232928@nixpkgs.nixlore.dev>
-In-Reply-To: <96575@nixpkgs.nixlore.dev>
-References: <96575@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.piqi-ocaml:_0.7.5_=E2=86=92_0.7.7?=
+Date: Sat, 29 Aug 2020 04:40:25 +0000
+Message-ID: <96581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96575#issuecomment-683232928
-X-GitHub-Login: jpdoyle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96581
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ nix-build -I "nixpkgs=$(pwd)" nixos/tests/installer.nix -A 'luksroot'
-```
-^ This succeeded, so I'm willing to say that this revert fixes the issue.
+###### Motivation for this change
+
+Drop the dependency on camlp4
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96581
+base-commit: 5cf4bb811f1411ba3a09e6036d8de776cee9a2b7
