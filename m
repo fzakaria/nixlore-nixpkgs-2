@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/91] python3Packages.pandas: 1.1.0 -> 1.1.1
-Date: Sat, 29 Aug 2020 12:49:54 +0000
-Message-ID: <96603.patch.8211f56941da@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/91] python3Packages.papermill: 2.1.2 -> 2.1.3
+Date: Sat, 29 Aug 2020 12:49:55 +0000
+Message-ID: <96603.patch.e9bb0b5e4100@nixpkgs.nixlore.dev>
 In-Reply-To: <96603@nixpkgs.nixlore.dev>
 References: <96603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/8211f56941da4a5361c08297e25702286235fb27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/e9bb0b5e41004d64139fcff6afb30bee1f618fca
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pandas/default.nix | 4 ++--
+ pkgs/development/python-modules/papermill/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pandas/default.nix b/pkgs/development/python-modules/pandas/default.nix
-index 7b246a38cb90..d4c9706fe654 100644
---- a/pkgs/development/python-modules/pandas/default.nix
-+++ b/pkgs/development/python-modules/pandas/default.nix
-@@ -31,11 +31,11 @@ let
+diff --git a/pkgs/development/python-modules/papermill/default.nix b/pkgs/development/python-modules/papermill/default.nix
+index 43c13c2606ac..0e5c62277af2 100644
+--- a/pkgs/development/python-modules/papermill/default.nix
++++ b/pkgs/development/python-modules/papermill/default.nix
+@@ -25,11 +25,11 @@
  
- in buildPythonPackage rec {
-   pname = "pandas";
--  version = "1.1.0";
-+  version = "1.1.1";
+ buildPythonPackage rec {
+   pname = "papermill";
+-  version = "2.1.2";
++  version = "2.1.3";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "b39508562ad0bb3f384b0db24da7d68a2608b9ddc85b1d931ccaaa92d5e45273";
-+    sha256 = "53328284a7bb046e2e885fd1b8c078bd896d7fc4575b915d4936f54984a2ba67";
+-    sha256 = "aadc23f0ae2eaa75868e4359f1ea7d75ff46bc8cb1988651f3f3fd5d4ec44679";
++    sha256 = "ecd4cafa9179693b0eedc3b6f4560f9ee47826a6e366e42bfa3cc20f7931b3f8";
    };
  
-   checkInputs = [ pytest glibcLocales moto hypothesis ];
+   propagatedBuildInputs = [
