@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/91] python3Packages.mozhttpd: 0.7 -> 0.7.1
-Date: Sat, 29 Aug 2020 12:49:43 +0000
-Message-ID: <96603.patch.5532b439cd43@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/91] python3Packages.mutagen: 1.43.0 -> 1.43.1
+Date: Sat, 29 Aug 2020 12:49:44 +0000
+Message-ID: <96603.patch.70111669b08b@nixpkgs.nixlore.dev>
 In-Reply-To: <96603@nixpkgs.nixlore.dev>
 References: <96603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/5532b439cd43ad88321b6ac56bbf2d11d398968d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/70111669b08bb8152a6bcbae4fd7ca3f5593aa06
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/marionette-harness/mozhttpd.nix            | 4 ++--
+ pkgs/development/python-modules/mutagen/1.43.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/marionette-harness/mozhttpd.nix b/pkgs/development/python-modules/marionette-harness/mozhttpd.nix
-index 9f5a77549dab..a7cbb7ece08c 100644
---- a/pkgs/development/python-modules/marionette-harness/mozhttpd.nix
-+++ b/pkgs/development/python-modules/marionette-harness/mozhttpd.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/development/python-modules/mutagen/1.43.nix b/pkgs/development/python-modules/mutagen/1.43.nix
+index 3947dc05fa47..a7a7c7c66049 100644
+--- a/pkgs/development/python-modules/mutagen/1.43.nix
++++ b/pkgs/development/python-modules/mutagen/1.43.nix
+@@ -12,11 +12,11 @@
  
  buildPythonPackage rec {
-   pname = "mozhttpd";
--  version = "0.7";
-+  version = "0.7.1";
+   pname = "mutagen";
+-  version = "1.43.0";
++  version = "1.43.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "10y1cr933ajx9ni701ayb7r361pak9wrzr7pdpyx81kkbjddq7qa";
-+    sha256 = "3e2a9b4d6c007a1a9fb729d6e95b5404d138914727747e10155426492dced975";
+-    sha256 = "125m0pkiw5lsffc0236xdlxfhwpr8csvxpmg6855405qy4wjv61s";
++    sha256 = "d873baeb7815311d3420aab0a1d83f050f628228cbc2d6045a14a16460411bc9";
    };
  
-   propagatedBuildInputs = [ moznetwork ];
+   propagatedBuildInputs = [ setuptools ];
