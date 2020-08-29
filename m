@@ -1,32 +1,17 @@
-From: "Konrad Borowski" <konrad@borowski.pw>
+From: "rendeko" <rendeko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/availableKernelModules: add microsoft hid
-Date: Sat, 29 Aug 2020 20:31:54 +0000
-Message-ID: <96639.patch.bcc93f02d20c@nixpkgs.nixlore.dev>
-In-Reply-To: <96639@nixpkgs.nixlore.dev>
-References: <96639@nixpkgs.nixlore.dev>
+Subject: Re: Packaging Request: Hydrus Network
+Date: Sat, 29 Aug 2020 20:37:08 +0000
+Message-ID: <96572.c683339358@nixpkgs.nixlore.dev>
+In-Reply-To: <96572@nixpkgs.nixlore.dev>
+References: <96572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96639/commits/bcc93f02d20cf0885bbcc69984b0319b50ab2c02
-X-GitHub-Login: sugar700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96572#issuecomment-683339358
+X-GitHub-Login: rendeko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds support for Microsoft USB keyboards at boot.
----
- nixos/modules/system/boot/kernel.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Glad someone else is interested! I managed to get a decent nix-shell going by just installing every package with pip3 in postShellHook, but Qt was struggling to find libraries and the method to wrap Qt apps for packages just makes no sense to me.
 
-diff --git a/nixos/modules/system/boot/kernel.nix b/nixos/modules/system/boot/kernel.nix
-index 43871f439f7f..ed7226331d70 100644
---- a/nixos/modules/system/boot/kernel.nix
-+++ b/nixos/modules/system/boot/kernel.nix
-@@ -227,7 +227,7 @@ in
-             "xhci_pci"
-             "usbhid"
-             "hid_generic" "hid_lenovo" "hid_apple" "hid_roccat"
--            "hid_logitech_hidpp" "hid_logitech_dj"
-+            "hid_logitech_hidpp" "hid_logitech_dj" "hid_microsoft"
- 
-           ] ++ optionals (pkgs.stdenv.isi686 || pkgs.stdenv.isx86_64) [
-             # Misc. x86 keyboard stuff.
+Any method of it working would be amazing as its current use is in my Windows VM.
