@@ -1,21 +1,26 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] PULL_REQUEST_TEMPLATE: Encourage maintainers to test cross-building
-Date: Sat, 29 Aug 2020 10:16:50 +0000
-Message-ID: <96568.c683269760@nixpkgs.nixlore.dev>
-In-Reply-To: <96568@nixpkgs.nixlore.dev>
-References: <96568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP: pythonPackages: normalize attribute names, fixes #49691
+Date: Sat, 29 Aug 2020 10:19:32 +0000
+Message-ID: <96586.rc479634584@nixpkgs.nixlore.dev>
+In-Reply-To: <96586.rc479619823@nixpkgs.nixlore.dev>
+References: <96586@nixpkgs.nixlore.dev> <96586.rc479619823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96568#issuecomment-683269760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96586#discussion_r479634584
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We don't need to have an air-tight solution here to remove a lot of issues from the current state of things.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -7856,4 +7856,13 @@ in {
+>  
+>  });
+>  
+> -in fix' (extends overrides packages)
+> +# Require normalized attribute names as these are predictable.
+> +# https://www.python.org/dev/peps/pep-0503/#normalized-names
+> +#isNormalised = name: (builtins.match "^([A-Z0-9]|[A-Z0-9][A-Z0-9]*[A-Z0-9])$") name == null;
+> +isNormalised = name: name == requiredName name;
 
-That I agree with.
-
-> The issue I encounter the most when dealing with cross-build issues is that dependencies are not correctly defined, eg. using buildInputs instead of nativeBuildInputs 
-
-Here using `strictDeps = true;` throughout would help a lot. Basically one large PR setting `strictDeps = true;` for all packages that we can cross-compile already would probably go a long way for keeping them working. Maybe we should ask authors to set that attribute?
+@jonringer there is now a `toVariant` function for declaring when a derivation is a variant that can have a `_suffix`.
