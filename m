@@ -1,15 +1,17 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add j0hax
-Date: Sat, 29 Aug 2020 17:01:01 +0000
-Message-ID: <96397.c683316181@nixpkgs.nixlore.dev>
-In-Reply-To: <96397@nixpkgs.nixlore.dev>
-References: <96397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next
+Date: Sat, 29 Aug 2020 17:09:55 +0000
+Message-ID: <96437.c683317195@nixpkgs.nixlore.dev>
+In-Reply-To: <96437@nixpkgs.nixlore.dev>
+References: <96437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96397#issuecomment-683316181
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96437#issuecomment-683317195
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Usually people add themselves to the maintainer list in the same PR where they start maintaining a package.  So please submit/update/test octoprint plugins!
+went from a staging -> master every 2 weeks to a staging -> master twice in a week.
+
+Guess this is somewhat normal before a release :stuck_out_tongue_winking_eye:
