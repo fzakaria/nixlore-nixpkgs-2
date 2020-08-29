@@ -1,39 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/91] python3Packages.numba: 0.51.0 -> 0.51.1
-Date: Sat, 29 Aug 2020 12:49:50 +0000
-Message-ID: <96603.patch.45786bb8d368@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/91] python3Packages.numpy: 1.16.5 -> 1.16.6
+Date: Sat, 29 Aug 2020 12:49:51 +0000
+Message-ID: <96603.patch.de3e467a47c2@nixpkgs.nixlore.dev>
 In-Reply-To: <96603@nixpkgs.nixlore.dev>
 References: <96603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/45786bb8d368caa1dcef5b0ea35c7aa47e760ee0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/de3e467a47c22cbd294253a5db2d5f0833e4cb60
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/numba/default.nix | 4 ++--
+ pkgs/development/python-modules/numpy/1.16.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/numba/default.nix b/pkgs/development/python-modules/numba/default.nix
-index c46bd4a2f18e..c3a6484adbc6 100644
---- a/pkgs/development/python-modules/numba/default.nix
-+++ b/pkgs/development/python-modules/numba/default.nix
-@@ -13,14 +13,14 @@
- }:
- 
- buildPythonPackage rec {
--  version = "0.51.0";
-+  version = "0.51.1";
-   pname = "numba";
-   # uses f-strings
-   disabled = pythonOlder "3.6";
+diff --git a/pkgs/development/python-modules/numpy/1.16.nix b/pkgs/development/python-modules/numpy/1.16.nix
+index af419c5e0a41..bde667900bc7 100644
+--- a/pkgs/development/python-modules/numpy/1.16.nix
++++ b/pkgs/development/python-modules/numpy/1.16.nix
+@@ -35,13 +35,13 @@ let
+   };
+ in buildPythonPackage rec {
+   pname = "numpy";
+-  version = "1.16.5";
++  version = "1.16.6";
+   format = "pyproject.toml";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "da57ef00bc814bf54446fb3f8c0374557a7476e40279ceabefd9f12b05cc3c0c";
-+    sha256 = "1e765b1a41535684bf3b0465c1d0a24dcbbff6af325270c8f4dad924c0940160";
+     extension = "zip";
+-    sha256 = "8bb452d94e964b312205b0de1238dd7209da452343653ab214b5d681780e7a0c";
++    sha256 = "e5cf3fdf13401885e8eea8170624ec96225e2174eb0c611c6f26dd33b489e3ff";
    };
  
-   NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.isDarwin "-I${libcxx}/include/c++/v1";
+   nativeBuildInputs = [ gfortran pytest cython setuptoolsBuildHook ];
