@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/91] python3Packages.apache-libcloud: 2.8.2 -> 2.8.3
-Date: Sat, 29 Aug 2020 12:49:42 +0000
-Message-ID: <96603.patch.715029c0bd2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/91] python3Packages.mozhttpd: 0.7 -> 0.7.1
+Date: Sat, 29 Aug 2020 12:49:43 +0000
+Message-ID: <96603.patch.5532b439cd43@nixpkgs.nixlore.dev>
 In-Reply-To: <96603@nixpkgs.nixlore.dev>
 References: <96603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/715029c0bd2c91c524531bb1d00efeca72ed2dbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/5532b439cd43ad88321b6ac56bbf2d11d398968d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/libcloud/2.nix | 4 ++--
+ .../python-modules/marionette-harness/mozhttpd.nix            | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/libcloud/2.nix b/pkgs/development/python-modules/libcloud/2.nix
-index e680e45391fc..52c1cf9a9d7f 100644
---- a/pkgs/development/python-modules/libcloud/2.nix
-+++ b/pkgs/development/python-modules/libcloud/2.nix
-@@ -14,11 +14,11 @@
+diff --git a/pkgs/development/python-modules/marionette-harness/mozhttpd.nix b/pkgs/development/python-modules/marionette-harness/mozhttpd.nix
+index 9f5a77549dab..a7cbb7ece08c 100644
+--- a/pkgs/development/python-modules/marionette-harness/mozhttpd.nix
++++ b/pkgs/development/python-modules/marionette-harness/mozhttpd.nix
+@@ -6,11 +6,11 @@
  
  buildPythonPackage rec {
-   pname = "apache-libcloud";
--  version = "2.8.2";
-+  version = "2.8.3";
+   pname = "mozhttpd";
+-  version = "0.7";
++  version = "0.7.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1wvm8vixhcapkfv5k6xaf8c8w647kx2rdifarg6j0s34r4jzblfg";
-+    sha256 = "70096690b24a7832cc5abdfda1954b49fddc1c09a348a1e6caa781ac867ed4c6";
+-    sha256 = "10y1cr933ajx9ni701ayb7r361pak9wrzr7pdpyx81kkbjddq7qa";
++    sha256 = "3e2a9b4d6c007a1a9fb729d6e95b5404d138914727747e10155426492dced975";
    };
  
-   checkInputs = [ mock pytest pytestrunner requests-mock ];
+   propagatedBuildInputs = [ moznetwork ];
