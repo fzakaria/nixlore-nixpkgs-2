@@ -1,19 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Sorixelle" <Sorixelle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] firefox: 79.0 -> 80.0, firefox-esr-78: 78.1.0esr -> 78.2.0esr, firefox-esr-68: 68.11.0esr -> 68.12.0esr
-Date: Sat, 29 Aug 2020 06:58:44 +0000
-Message-ID: <96454.r478104543@nixpkgs.nixlore.dev>
-In-Reply-To: <96454@nixpkgs.nixlore.dev>
-References: <96454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dart: 2.7.2 -> 2.10.4 (stable) + 2.9.0-4.0.dev -> 2.12.0-223.0.dev (dev)
+Date: Sat, 29 Aug 2020 07:29:50 +0000
+Message-ID: <96174.c683250642@nixpkgs.nixlore.dev>
+In-Reply-To: <96174@nixpkgs.nixlore.dev>
+References: <96174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96454#pullrequestreview-478104543
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96174#issuecomment-683250642
+X-GitHub-Login: Sorixelle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I expect it will be OK as usual.  I used each for at least a few minutes.  I can't see anything risky for us in announcements.
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+Dart got a 2.9.2 update, should I do that in this PR or make a new one once this is merged?
