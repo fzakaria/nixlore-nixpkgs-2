@@ -1,17 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] matrix-synapse: 1.19.0 -> 1.19.1
-Date: Sat, 29 Aug 2020 00:02:26 +0000
-Message-ID: <96542.r478077035@nixpkgs.nixlore.dev>
+Date: Sat, 29 Aug 2020 00:02:36 +0000
+Message-ID: <96542.merged.1598659356@nixpkgs.nixlore.dev>
 In-Reply-To: <96542@nixpkgs.nixlore.dev>
 References: <96542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96542#pullrequestreview-478077035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96542
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+Merged into master as fd4c43e2a3006eaaf2983150cb73ec2c8a3d2710.
