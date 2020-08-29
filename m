@@ -1,36 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/91] python3Packages.Faker: 4.1.1 -> 4.1.2
-Date: Sat, 29 Aug 2020 12:49:26 +0000
-Message-ID: <96603.patch.12c074831443@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/91] python3Packages.flufl.bounce: 3.0 -> 3.0.1
+Date: Sat, 29 Aug 2020 12:49:27 +0000
+Message-ID: <96603.patch.500bd4aad711@nixpkgs.nixlore.dev>
 In-Reply-To: <96603@nixpkgs.nixlore.dev>
 References: <96603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/12c0748314436be70581ce9801bd7e6fdfbd8609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/500bd4aad7114c61522ce14d72ddf48b2beee9e2
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/faker/default.nix | 4 ++--
+ pkgs/development/python-modules/flufl/bounce.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/faker/default.nix b/pkgs/development/python-modules/faker/default.nix
-index ced4744d93f7..102f506b6a69 100644
---- a/pkgs/development/python-modules/faker/default.nix
-+++ b/pkgs/development/python-modules/faker/default.nix
-@@ -17,11 +17,11 @@ assert pythonOlder "3.3" -> ipaddress != null;
+diff --git a/pkgs/development/python-modules/flufl/bounce.nix b/pkgs/development/python-modules/flufl/bounce.nix
+index 0a2e8dff1b73..deb92ea9ce85 100644
+--- a/pkgs/development/python-modules/flufl/bounce.nix
++++ b/pkgs/development/python-modules/flufl/bounce.nix
+@@ -2,13 +2,13 @@
  
  buildPythonPackage rec {
-   pname = "Faker";
--  version = "4.1.1";
-+  version = "4.1.2";
+   pname = "flufl.bounce";
+-  version = "3.0";
++  version = "3.0.1";
+ 
+   buildInputs = [ nose2 ];
+   propagatedBuildInputs = [ atpublic zope_interface ];
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "c006b3664c270a2cfd4785c5e41ff263d48101c4e920b5961cf9c237131d8418";
-+    sha256 = "ff188c416864e3f7d8becd8f9ee683a4b4101a2a2d2bcdcb3e84bb1bdd06eaae";
+-    sha256 = "0k5kjqa3x6gvwwxyzb2vwi1g1i6asm1zw5fivylxz3d583y4kid2";
++    sha256 = "e432fa1ca25ddbf23e2716b177d4d1c6ab6c078e357df56b0106b92bc10a8f06";
    };
- 
-   nativeBuildInputs = [ pytestrunner ];
+ }
