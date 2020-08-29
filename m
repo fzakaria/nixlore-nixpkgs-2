@@ -1,36 +1,52 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 72/91] awscli: 1.18.120: 1.18.128
-Date: Sat, 29 Aug 2020 12:50:21 +0000
-Message-ID: <96603.patch.c9cfb52835c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 73/91] python3Packages.paramiko: fix build with cryptography>=3.1
+Date: Sat, 29 Aug 2020 12:50:22 +0000
+Message-ID: <96603.patch.f0c9d18a6bc1@nixpkgs.nixlore.dev>
 In-Reply-To: <96603@nixpkgs.nixlore.dev>
 References: <96603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/c9cfb52835c285c18b8567ff797eae9205a440da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/f0c9d18a6bc13fa9566169341eb6c490cb31e9d1
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/awscli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/paramiko/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/tools/admin/awscli/default.nix b/pkgs/tools/admin/awscli/default.nix
-index 991f099a1ca7..4045ab110a8c 100644
---- a/pkgs/tools/admin/awscli/default.nix
-+++ b/pkgs/tools/admin/awscli/default.nix
-@@ -19,11 +19,11 @@ let
- 
- in with py.pkgs; buildPythonApplication rec {
-   pname = "awscli";
--  version = "1.18.120"; # N.B: if you change this, change botocore to a matching version too
-+  version = "1.18.128"; # N.B: if you change this, change botocore to a matching version too
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "3d21dcb0a17b8b623e7b7fd3528ede7d445c485fa4ca6cacfbaf4910a1d17944";
-+    sha256 = "c146c1634edbedc32564c536afcaaaeedc3ecc5aa9db3cf64fe5870c1c1a2a32";
+diff --git a/pkgs/development/python-modules/paramiko/default.nix b/pkgs/development/python-modules/paramiko/default.nix
+index 6c490cb344b1..41951f1d8932 100644
+--- a/pkgs/development/python-modules/paramiko/default.nix
++++ b/pkgs/development/python-modules/paramiko/default.nix
+@@ -1,6 +1,7 @@
+ { pkgs
+ , buildPythonPackage
+ , fetchPypi
++, fetchpatch
+ , cryptography
+ , bcrypt
+ , invoke
+@@ -20,6 +21,13 @@ buildPythonPackage rec {
+     sha256 = "920492895db8013f6cc0179293147f830b8c7b21fdfc839b6bad760c27459d9f";
    };
  
-   postPatch = ''
++  patches = [
++    # fix RSA key loading with cryptography 3.1, remove >2.7.1
++    (fetchpatch {
++      url = "https://github.com/paramiko/paramiko/commit/81064206bf3cec2ca4372257ff138481e1227b91.patch";
++      sha256 = "01b87ffgyvd6rilp1w1kf7lk29z706ch39nwl21ifklqpjhmazww";
++    })
++  ];
+   checkInputs = [ invoke pytest mock pytest-relaxed ];
+   propagatedBuildInputs = [ bcrypt cryptography pynacl pyasn1 ];
+ 
+@@ -27,6 +35,7 @@ buildPythonPackage rec {
+ 
+   # 2 sftp tests fail (skip for now)
+   # test_config relies on artifacts to be to downloaded
++  # RSA tests don't have valid keys
+   checkPhase = ''
+     pytest tests \
+       --ignore=tests/test_sftp.py \
