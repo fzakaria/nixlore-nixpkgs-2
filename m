@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/91] python3Packages.openpyxl: 3.0.4 -> 3.0.5
-Date: Sat, 29 Aug 2020 12:49:53 +0000
-Message-ID: <96603.patch.dc7159cd61e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/91] python3Packages.pandas: 1.1.0 -> 1.1.1
+Date: Sat, 29 Aug 2020 12:49:54 +0000
+Message-ID: <96603.patch.8211f56941da@nixpkgs.nixlore.dev>
 In-Reply-To: <96603@nixpkgs.nixlore.dev>
 References: <96603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/dc7159cd61e72fc44e1b5dbcbf2248f4b49253dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/8211f56941da4a5361c08297e25702286235fb27
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/openpyxl/default.nix | 4 ++--
+ pkgs/development/python-modules/pandas/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/openpyxl/default.nix b/pkgs/development/python-modules/openpyxl/default.nix
-index 72205f8727fe..5a7d2a6425b0 100644
---- a/pkgs/development/python-modules/openpyxl/default.nix
-+++ b/pkgs/development/python-modules/openpyxl/default.nix
-@@ -10,12 +10,12 @@
+diff --git a/pkgs/development/python-modules/pandas/default.nix b/pkgs/development/python-modules/pandas/default.nix
+index 7b246a38cb90..d4c9706fe654 100644
+--- a/pkgs/development/python-modules/pandas/default.nix
++++ b/pkgs/development/python-modules/pandas/default.nix
+@@ -31,11 +31,11 @@ let
  
- buildPythonPackage rec {
-   pname = "openpyxl";
--  version = "3.0.4";
-+  version = "3.0.5";
-   disabled = isPy27; # 2.6.4 was final python2 release
+ in buildPythonPackage rec {
+   pname = "pandas";
+-  version = "1.1.0";
++  version = "1.1.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "d88dd1480668019684c66cfff3e52a5de4ed41e9df5dd52e008cbf27af0dbf87";
-+    sha256 = "18e11f9a650128a12580a58e3daba14e00a11d9e907c554a17ea016bf1a2c71b";
+-    sha256 = "b39508562ad0bb3f384b0db24da7d68a2608b9ddc85b1d931ccaaa92d5e45273";
++    sha256 = "53328284a7bb046e2e885fd1b8c078bd896d7fc4575b915d4936f54984a2ba67";
    };
  
-   checkInputs = [ pytest ];
+   checkInputs = [ pytest glibcLocales moto hypothesis ];
