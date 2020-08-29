@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/91] python3Packages.cmd2: 1.3.3 -> 1.3.8
-Date: Sat, 29 Aug 2020 12:49:18 +0000
-Message-ID: <96603.patch.dba87c8e394e@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/91] python3Packages.codecov: 2.1.8 -> 2.1.9
+Date: Sat, 29 Aug 2020 12:49:19 +0000
+Message-ID: <96603.patch.85ed37fc66fb@nixpkgs.nixlore.dev>
 In-Reply-To: <96603@nixpkgs.nixlore.dev>
 References: <96603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/dba87c8e394e6f37a8c207c2b176be1a021f21ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/85ed37fc66fbf8c4d6c599093e70569b0393ae99
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cmd2/default.nix | 4 ++--
+ pkgs/development/python-modules/codecov/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cmd2/default.nix b/pkgs/development/python-modules/cmd2/default.nix
-index d00c87af704e..f6055ae01449 100644
---- a/pkgs/development/python-modules/cmd2/default.nix
-+++ b/pkgs/development/python-modules/cmd2/default.nix
-@@ -6,11 +6,11 @@
- }:
+diff --git a/pkgs/development/python-modules/codecov/default.nix b/pkgs/development/python-modules/codecov/default.nix
+index ad753c18942c..8424a560d260 100644
+--- a/pkgs/development/python-modules/codecov/default.nix
++++ b/pkgs/development/python-modules/codecov/default.nix
+@@ -2,11 +2,11 @@
+ 
  buildPythonPackage rec {
-   pname = "cmd2";
--  version = "1.3.3";
-+  version = "1.3.8";
+   pname = "codecov";
+-  version = "2.1.8";
++  version = "2.1.9";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "38015008ff4639edfd66591063a0e9bb75a62dccb14ee3ec7bf3a6cb130de5cf";
-+    sha256 = "b6f6254def8ba479088702f97bca1b999c12e0c38ac5d82dc50a44db93c7108c";
+-    sha256 = "0be9cd6358cc6a3c01a1586134b0fb524dfa65ccbec3a40e9f28d5f976676ba2";
++    sha256 = "355fc7e0c0b8a133045f0d6089bde351c845e7b52b99fec5903b4ea3ab5f6aab";
    };
  
-   LC_ALL="en_US.UTF-8";
+   checkInputs = [ unittest2 ]; # Tests only
