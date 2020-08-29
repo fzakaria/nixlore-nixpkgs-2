@@ -1,38 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/91] python3Packages.Django: 2.2.14 -> 2.2.15
-Date: Sat, 29 Aug 2020 12:49:22 +0000
-Message-ID: <96603.patch.6eaaf2e5a0e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/91] python3Packages.django-nose: 1.4.6 -> 1.4.7
+Date: Sat, 29 Aug 2020 12:49:23 +0000
+Message-ID: <96603.patch.42c7f56dc17b@nixpkgs.nixlore.dev>
 In-Reply-To: <96603@nixpkgs.nixlore.dev>
 References: <96603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/6eaaf2e5a0e13e01aac71c4adc85aa0b75014848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/42c7f56dc17b2e3c86f2b9c1961b22e6f68be4b8
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/django/2_2.nix | 4 ++--
+ pkgs/development/python-modules/django_nose/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django/2_2.nix b/pkgs/development/python-modules/django/2_2.nix
-index fa5be71095b7..99f71b9d8621 100644
---- a/pkgs/development/python-modules/django/2_2.nix
-+++ b/pkgs/development/python-modules/django/2_2.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/development/python-modules/django_nose/default.nix b/pkgs/development/python-modules/django_nose/default.nix
+index 5d3522c5b47f..66a4ad7857b9 100644
+--- a/pkgs/development/python-modules/django_nose/default.nix
++++ b/pkgs/development/python-modules/django_nose/default.nix
+@@ -7,11 +7,11 @@
  
  buildPythonPackage rec {
-   pname = "Django";
--  version = "2.2.14";
-+  version = "2.2.15";
- 
-   disabled = !isPy3k;
+   pname = "django-nose";
+-  version = "1.4.6";
++  version = "1.4.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "14b1w00hrf4n7hla6d6nf2p5r4k6jh3fcmv7bd1v04vpcpvfrw7d";
-+    sha256 = "3e2f5d172215862abf2bac3138d8a04229d34dbd2d0dab42c6bf33876cc22323";
+-    sha256 = "01wah0ci5xdpiikash68x6lprxlvnkxg72ly9kjrc9lklq34m4sq";
++    sha256 = "a4885cd002d65fd2de96e2bb2563ef477c3fbe207009360c015fca5c3b5561b7";
    };
  
-   patches = stdenv.lib.optional withGdal
+   # vast dependency list
