@@ -1,60 +1,33 @@
-From: "Thomas Tuegel" <ttuegel@mailbox.org>
+From: "bcc32" <bcc32@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] Revert "python.pkgs.pyqt5: 5.14.2 -> 5.15.0"
-Date: Sat, 29 Aug 2020 16:17:14 +0000
-Message-ID: <96619.patch.2c84bb563c00@nixpkgs.nixlore.dev>
-In-Reply-To: <96619@nixpkgs.nixlore.dev>
-References: <96619@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.webbrowser: init at 0.6.1
+Date: Sat, 29 Aug 2020 16:20:12 +0000
+Message-ID: <96620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96619/commits/2c84bb563c00b1d240a8cd1708c36591e89c337c
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96620
+X-GitHub-Login: bcc32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit cf4dc05956a27a92b794eace1848c6532b478611.
----
- pkgs/development/python-modules/pyqt/5.x.nix    | 4 ++--
- pkgs/development/python-modules/sip/default.nix | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pyqt/5.x.nix b/pkgs/development/python-modules/pyqt/5.x.nix
-index 2af28bef0c95..ece9ad5b4a3f 100644
---- a/pkgs/development/python-modules/pyqt/5.x.nix
-+++ b/pkgs/development/python-modules/pyqt/5.x.nix
-@@ -30,12 +30,12 @@ let
- 
- in buildPythonPackage rec {
-   pname = "PyQt5";
--  version = "5.15.0";
-+  version = "5.14.2";
-   format = "other";
- 
-   src = pythonPackages.fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-xvdUiP/VNlpliTvGTqgqaVfbEm+/4zZUvNQ64cMMUvk=";
-+    sha256 = "1c4y4qi1l540gd125ikj0al00k5pg65kmqaixcfbzslrsrphq8xx";
-   };
- 
-   outputs = [ "out" "dev" ];
-diff --git a/pkgs/development/python-modules/sip/default.nix b/pkgs/development/python-modules/sip/default.nix
-index 760c5bca9ee1..2bc8b70e4ca5 100644
---- a/pkgs/development/python-modules/sip/default.nix
-+++ b/pkgs/development/python-modules/sip/default.nix
-@@ -2,14 +2,14 @@
- 
- buildPythonPackage rec {
-   pname = sip-module;
--  version = "4.19.23";
-+  version = "4.19.22";
-   format = "other";
- 
-   disabled = isPyPy;
- 
-   src = fetchurl {
-     url = "https://www.riverbankcomputing.com/static/Downloads/sip/${version}/sip-${version}.tar.gz";
--    sha256 = "sha256-IsqbzsU4gRTkDUqv18zQxP4HIpe2KNDFzfovAQwLx+c=";
-+    sha256 = "0idywc326l8v1m3maprg1aq2gph67mmnnsskvlwfx8n19s16idz1";
-   };
- 
-   configurePhase = ''
+Add dbuenzli's webbrowser package, a library for opening and reloading URIs in web browsers from OCaml.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96620
+base-commit: e4dfce385a2becb44f6220e788ff5c7b4f523d06
