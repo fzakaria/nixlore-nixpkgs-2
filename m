@@ -1,26 +1,31 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: pythonPackages: normalize attribute names, fixes #49691
-Date: Sat, 29 Aug 2020 07:44:07 +0000
-Message-ID: <96586.rc479622057@nixpkgs.nixlore.dev>
-In-Reply-To: <96586.rc479619823@nixpkgs.nixlore.dev>
-References: <96586@nixpkgs.nixlore.dev> <96586.rc479619823@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3.pkgs.flit: use current pytest
+Date: Sat, 29 Aug 2020 07:52:19 +0000
+Message-ID: <96587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96586#discussion_r479622057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96587
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -7856,4 +7856,13 @@ in {
->  
->  });
->  
-> -in fix' (extends overrides packages)
-> +# Require normalized attribute names as these are predictable.
-> +# https://www.python.org/dev/peps/pep-0503/#normalized-names
-> +#isNormalised = name: (builtins.match "^([A-Z0-9]|[A-Z0-9][A-Z0-9]*[A-Z0-9])$") name == null;
-> +isNormalised = name: name == requiredName name;
+###### Motivation for this change
 
-One could partially work-around this issue by requiring overriding the Python package set to use one of these variants. At least that works for applications. And libraries should not be able to use multiple variants anyway. The limitation is test dependencies, there you may be able to use different versions.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96587
+base-commit: d1020bcb2e49eecbe8a36d13ef414e00bdb07151
