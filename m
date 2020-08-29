@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/91] python3Packages.google-cloud-kms: 2.0.0 -> 2.0.1
-Date: Sat, 29 Aug 2020 12:49:30 +0000
-Message-ID: <96603.patch.f620dc8de46c@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/91] python3Packages.howdoi: 2.0.3 -> 2.0.5
+Date: Sat, 29 Aug 2020 12:49:31 +0000
+Message-ID: <96603.patch.a54a1054443c@nixpkgs.nixlore.dev>
 In-Reply-To: <96603@nixpkgs.nixlore.dev>
 References: <96603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/f620dc8de46c9f0dac414a8f1105cffd691f3b54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603/commits/a54a1054443ca7b722dfc9538688f531485529a1
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/google_cloud_kms/default.nix | 4 ++--
+ pkgs/development/python-modules/howdoi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google_cloud_kms/default.nix b/pkgs/development/python-modules/google_cloud_kms/default.nix
-index 0cc5b76f7db1..79fe4bcc80f2 100644
---- a/pkgs/development/python-modules/google_cloud_kms/default.nix
-+++ b/pkgs/development/python-modules/google_cloud_kms/default.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/development/python-modules/howdoi/default.nix b/pkgs/development/python-modules/howdoi/default.nix
+index 93db5f48e40b..90114db277e2 100644
+--- a/pkgs/development/python-modules/howdoi/default.nix
++++ b/pkgs/development/python-modules/howdoi/default.nix
+@@ -11,11 +11,11 @@
  
  buildPythonPackage rec {
-   pname = "google-cloud-kms";
--  version = "2.0.0";
-+  version = "2.0.1";
+   pname = "howdoi";
+-  version = "2.0.3";
++  version = "2.0.5";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "5af43d30adbb19023f9fec9d481b1d2d35be690d2a8dcdf9d6abc2c1d302cc17";
-+    sha256 = "c590a8ab12a3f776ab35e570d21c0881f9d73c444bd509e54321a4c715233372";
+-    sha256 = "ed8acb75779f598a831224f33fa991c51764872574a128e9b2f11b83fcace010";
++    sha256 = "8e4d048ae7ca6182d648f62a66d07360cca2504fe46649c32748b6ef2735f7f4";
    };
  
-   checkInputs = [ pytest mock ];
+   propagatedBuildInputs = [ six requests-cache pygments pyquery cachelib appdirs ];
