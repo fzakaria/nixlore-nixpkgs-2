@@ -1,20 +1,32 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/workflows/pending-set.yml: failed -> pending
-Date: Sun, 30 Aug 2020 23:55:46 +0000
-Message-ID: <96707.c683488222@nixpkgs.nixlore.dev>
-In-Reply-To: <96707@nixpkgs.nixlore.dev>
-References: <96707@nixpkgs.nixlore.dev>
+Subject: Firefox "restart required"; "Sorry. We just need to do one small thing to keep going."
+Date: Sun, 30 Aug 2020 23:58:54 +0000
+Message-ID: <96708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96707#issuecomment-683488222
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96708
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> do pending tasks block merge
+When I try to load file:/// and any subpath I get the following:
+![image](https://user-images.githubusercontent.com/47436522/91672226-79ef4100-eb2d-11ea-94c0-6b2d725ed2b0.png)
 
-No, but the reason it is set to failed is:
 
-> https://github.com/NixOS/nixpkgs/pull/96056#discussion_r475936609
-> currently ofborg only sends `check_suite` at the end of eval so a PR that fails early will stay as pending
+Other pages work normally.
+
+For search engines, here is thet text:
+```
+Sorry. We just need to do one small thing to keep going.
+
+Firefox has just been updated in the background. Click Restart Firefox to complete the update.
+
+We will restore all your pages, windows and tabs afterwards, so you can be on your way quickly.
+```
+Restart required is the page title.
+
+This is especially odd because firefox can't and won't autoupdate on NixOS.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/96708
