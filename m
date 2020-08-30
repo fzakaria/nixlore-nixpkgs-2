@@ -1,29 +1,21 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "spiderbit" <spiderbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] home-assistant: 0.114.3 -> 0.114.4, also: samsungtv and ipp integration init/update
-Date: Sun, 30 Aug 2020 00:37:55 +0000
-Message-ID: <96570.r478162835@nixpkgs.nixlore.dev>
-In-Reply-To: <96570@nixpkgs.nixlore.dev>
-References: <96570@nixpkgs.nixlore.dev>
+Subject: kodi-pdfreader 2.01
+Date: Sun, 30 Aug 2020 02:23:04 +0000
+Message-ID: <96647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96570#pullrequestreview-478162835
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96647
+X-GitHub-Login: spiderbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+It seems to me that pdfreader 1.02 in nixos doesn't work with nixos 20.03 kodi version. It apears as disabled and I can't enable it.
 
-LGTM
+When I install version 2.01 over zip file, it's visible but when I try to start it it crashes because no PIL support in python.
 
-Result of nixpkgs-review pr 96570 [1](https://github.com/Mic92/nixpkgs-review)  8 packages built:
-- home-assistant
-- python27Packages.samsungctl
-- python37Packages.pyipp
-- python37Packages.samsungctl
-- python37Packages.samsungtvws
-- python38Packages.pyipp
-- python38Packages.samsungctl
-- python38Packages.samsungtvws
+When I then add:
+python37Packages.pillow   to my systempackages, it doesn't change anything. I can't also "from PIL import Image" the paths are probably not correctly set.
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/96647
