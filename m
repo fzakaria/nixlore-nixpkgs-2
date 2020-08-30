@@ -1,23 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonata: fix gsettings schemas
-Date: Sun, 30 Aug 2020 20:00:14 +0000
-Message-ID: <96622.rc479809576@nixpkgs.nixlore.dev>
-In-Reply-To: <96622.rc479739734@nixpkgs.nixlore.dev>
-References: <96622@nixpkgs.nixlore.dev> <96622.rc479739734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fractal: add gtk support to gstreamer
+Date: Sun, 30 Aug 2020 20:14:23 +0000
+Message-ID: <96627.r478231083@nixpkgs.nixlore.dev>
+In-Reply-To: <96627@nixpkgs.nixlore.dev>
+References: <96627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96622#discussion_r479809576
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96627#pullrequestreview-478231083
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/sonata/default.nix b/pkgs/applications/audio/sonata/default.nix
-> @@ -16,7 +16,7 @@ in buildPythonApplication rec {
->  
->    disabled = !isPy3k;
->  
-> -  nativeBuildInputs = [ pkgconfig gettext ];
-> +  nativeBuildInputs = [ pkgconfig gettext glib ];
+Approved.
 
-@gebner That issue was for `gobject-introspection` setup-hook not being run with strictDeps. This probably worked because `gtk3` propagates `glib`. I fixed up the things I noticed in 6de4b96228e97082803ec385af140ed8a859e48c
+I can reproduce the issue and check that this fixes the issue.
+
+Reviewed-by: symphorien <symphorien@users.noreply.github.com>
