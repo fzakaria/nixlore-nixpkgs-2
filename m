@@ -1,33 +1,38 @@
-From: "jmininger" <jmininger@users.noreply.github.com>
+From: "Jacquin Mininger" <jacquin.mininger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] adobe-reader: add gkd-pixbuf-xlib based on issue: #96683
-Date: Sun, 30 Aug 2020 20:00:05 +0000
-Message-ID: <96693@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] adobe-reader: add gkd-pixbuf-xlib based on issue: #96683
+Date: Sun, 30 Aug 2020 20:00:06 +0000
+Message-ID: <96693.patch.6a6f02a25c8d@nixpkgs.nixlore.dev>
+In-Reply-To: <96693@nixpkgs.nixlore.dev>
+References: <96693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96693/commits/6a6f02a25c8d471578d5e8401f1aadbc67242fd5
 X-GitHub-Login: jmininger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-acroreader failed to run, see  #96683
-
-###### Things done
-Added gdk-pixbuf-xlib to the lib path
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96693
-base-commit: 6de4b96228e97082803ec385af140ed8a859e48c
+ pkgs/applications/misc/adobe-reader/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/adobe-reader/default.nix b/pkgs/applications/misc/adobe-reader/default.nix
+index b67e514ce54d..31e950186df2 100644
+--- a/pkgs/applications/misc/adobe-reader/default.nix
++++ b/pkgs/applications/misc/adobe-reader/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, libX11, cups, zlib, libxml2, pango, atk, gtk2, glib
+-, gdk-pixbuf }:
++, gdk-pixbuf, gdk-pixbuf-xlib }:
+ 
+ assert stdenv.hostPlatform.system == "i686-linux";
+ 
+@@ -20,7 +20,7 @@ stdenv.mkDerivation {
+   # versions.
+ 
+   libPath = stdenv.lib.makeLibraryPath
+-    [ stdenv.cc.cc libX11 zlib libxml2 cups pango atk gtk2 glib gdk-pixbuf ];
++    [ stdenv.cc.cc libX11 zlib libxml2 cups pango atk gtk2 glib gdk-pixbuf gdk-pixbuf-xlib ];
+ 
+   passthru.mozillaPlugin = "/libexec/adobe-reader/Browser/intellinux";
+ 
