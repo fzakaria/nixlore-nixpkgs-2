@@ -1,15 +1,15 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/50] systemd: 245.6 -> 246
-Date: Sun, 30 Aug 2020 09:49:09 +0000
-Message-ID: <94354.c683399743@nixpkgs.nixlore.dev>
-In-Reply-To: <94354@nixpkgs.nixlore.dev>
-References: <94354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.jpylyzer: 1.18.0 -> 2.0.0
+Date: Sun, 30 Aug 2020 10:44:57 +0000
+Message-ID: <94098.c683404737@nixpkgs.nixlore.dev>
+In-Reply-To: <94098@nixpkgs.nixlore.dev>
+References: <94098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94354#issuecomment-683399743
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94098#issuecomment-683404737
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke fwupd: #96663.
+Rebased against newer staging.
