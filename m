@@ -1,31 +1,47 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] update some LV2 plugins
-Date: Sun, 30 Aug 2020 16:54:55 +0000
-Message-ID: <96684@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] geonkick: 2.3.3 -> 2.3.7
+Date: Sun, 30 Aug 2020 16:54:56 +0000
+Message-ID: <96684.patch.1795859debe1@nixpkgs.nixlore.dev>
+In-Reply-To: <96684@nixpkgs.nixlore.dev>
+References: <96684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96684/commits/1795859debe103ebd035f7da0a454c5a9e6468b3
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96684
-base-commit: 4aa5466cbc741097218a1c494a7b832a17d1967d
+ pkgs/applications/audio/geonkick/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/audio/geonkick/default.nix b/pkgs/applications/audio/geonkick/default.nix
+index c2dc39fe610f..dcfb54260343 100644
+--- a/pkgs/applications/audio/geonkick/default.nix
++++ b/pkgs/applications/audio/geonkick/default.nix
+@@ -2,20 +2,21 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "geonkick";
+-  version = "2.3.3";
++  version = "2.3.7";
+ 
+   src = fetchFromGitLab {
+     owner = "iurie-sw";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0h1abb6q2bmi01a3v37adkc4zc03j47jpvffz8p2lpp33xhljghs";
++    sha256 = "1wdcbwiyy6i5agq5lffkyilyc8mv1cc4mp9h0nybn240vb2flqc2";
+   };
+ 
+   nativeBuildInputs = [ cmake pkg-config ];
+ 
+   buildInputs = [ redkite libsndfile rapidjson libjack2 lv2 libX11 cairo ];
+ 
+-  cmakeFlags = [ "-DGKICK_REDKITE_SDK_PATH=${redkite}" ];
++  # https://github.com/iurie-sw/geonkick/issues/120
++  cmakeFlags = [ "-DGKICK_REDKITE_SDK_PATH=${redkite}" "-DCMAKE_INSTALL_LIBDIR=lib" ];
+ 
+   meta = {
+     homepage = "https://gitlab.com/iurie-sw/geonkick";
