@@ -1,23 +1,29 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] neovim-qt: Add homepage.
-Date: Sun, 30 Aug 2020 17:50:57 +0000
-Message-ID: <96678.r478222237@nixpkgs.nixlore.dev>
-In-Reply-To: <96678@nixpkgs.nixlore.dev>
-References: <96678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mackerel-agent: init at 0.69.3
+Date: Sun, 30 Aug 2020 17:51:30 +0000
+Message-ID: <96679.rc479797383@nixpkgs.nixlore.dev>
+In-Reply-To: <96679.patch.2c99a203c7b7@nixpkgs.nixlore.dev>
+References: <96679@nixpkgs.nixlore.dev> <96679.patch.2c99a203c7b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96678#pullrequestreview-478222237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96679#discussion_r479797383
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please follow [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md) and [manual#submitting-changes-making-patches ](https://nixos.org/nixpkgs/manual/#submitting-changes-making-patches) and squash the fix-up commits.
+> diff --git a/pkgs/servers/monitoring/mackerel-agent/default.nix b/pkgs/servers/monitoring/mackerel-agent/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    ++ lib.optional (doCheck && !stdenv.isDarwin) nettools;
+> +  buildInputs = binPath;
+> +  binPath = lib.optional (!stdenv.isDarwin) iproute;
+> +
+> +  vendorSha256 = "0ahhz2dgg4ywnr8sbl52am8j40dg1vayxkd7v2njfrc0sz0npdsn";
+> +
+> +  subPackages = [ "." ];
+> +
 
-This can be done with:
-```
-git reset HEAD~1                    # move fix-up commits into unstaged
-git add -- pkgs/                    # move changes into staged
-git commit --amend --no-edit        # add changes to previous commit
-git push ... ... --force            # modify current PR branch
+default
+```suggestion
 ```
