@@ -1,21 +1,44 @@
-From: "Noir-" <Noir-@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Jellyfin fails to transcode due to dependency error in libpng16
-Date: Sun, 30 Aug 2020 21:33:41 +0000
-Message-ID: <96321.c683473435@nixpkgs.nixlore.dev>
-In-Reply-To: <96321@nixpkgs.nixlore.dev>
-References: <96321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/test-driver: use pythons logging module
+Date: Sun, 30 Aug 2020 21:55:09 +0000
+Message-ID: <96254.rc479820645@nixpkgs.nixlore.dev>
+In-Reply-To: <96254.patch.87214dbd10be@nixpkgs.nixlore.dev>
+References: <96254@nixpkgs.nixlore.dev> <96254.patch.87214dbd10be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96321#issuecomment-683473435
-X-GitHub-Login: Noir-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96254#discussion_r479820645
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm that this is the same on my system:
+> diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
+> @@ -292,14 +228,6 @@ def create_startcommand(args: Dict[str, str]) -> str:
+> [...]
+>  
+> -    def log(self, msg: str) -> None:
+> -        self.logger.log(msg, {"machine": self.name})
+> -
+> -    def nested(self, msg: str, attrs: Dict[str, str] = {}) -> _GeneratorContextManager:
+> -        my_attrs = {"machine": self.name}
+> -        my_attrs.update(attrs)
+> -        return self.logger.nested(msg, my_attrs)
+
+Removing `Machine.nested` has broken a number of tests that used it, including the channel-blocking chromium test:
+
+```console
+$ git grep '\.nested' nixos/tests
+nixos/tests/chromium.nix:        with machine.nested("Creating a new Chromium window"):
+nixos/tests/chromium.nix:        with machine.nested("Waiting for new Chromium window to appear"):
+nixos/tests/chromium.nix:        with machine.nested(description):
+nixos/tests/dhparams.nix:      with machine.nested("switch to generation ${toString gen}"):
+nixos/tests/dhparams.nix:        with machine.nested(f"check bit size of {path}"):
+nixos/tests/initrd-network-ssh/default.nix:    with client.nested("waiting for SSH server to come up"):
+nixos/tests/taskserver.nix:            with client.nested(f"initialize client for user {user}"):
+nixos/tests/taskserver.nix:                with client.nested("importing taskwarrior configuration"):
+nixos/tests/taskserver.nix:        with server.nested("(re-)add imperative user bar"):
+nixos/tests/virtualbox.nix:      with machine.nested("Checking for privilege escalation"):
+nixos/tests/virtualbox.nix:    with machine.nested("Checking for privilege escalation"):
 ```
-#! /nix/store/6737cq9nvp4k5r70qcgf61004r0l2g3v-bash-4.4-p23/bin/bash -e
-export LD_LIBRARY_PATH='/nix/store/f7lws879jarjs40qznw95pwz4ngc7ib0-sqlite-3.32.3/lib:/nix/store/n9n570xdj4gnza8yp1vkgqlidadcwkbj-fontconfig-2.13.92-lib/lib:/nix/store/6nlkl2jqywpyxwk7c8il8kr5d3fkplpz-freetype-2.10.2/lib:/nix/store/v589pqjhvxrj73g3r0xb41yr84z5pwb7-gcc-9.3.0-lib/lib:/nix/store/q2wwkkllkcn8pzai29z10m4m18gklmyn-jellyfin-10.6.3/opt/jellyfin/runtimes/linux-x64/native/'${LD_LIBRARY_PATH:+':'}$LD_LIBRARY_PATH
-exec "/nix/store/3d12d60dixhlx29vqqb38y29abb77ii6-aspnetcore-runtime-3.1.5/bin/dotnet"  /nix/store/q2wwkkllkcn8pzai29z10m4m18gklmyn-jellyfin-10.6.3/opt/jellyfin/jellyfin.dll --ffmpeg /nix/store/1xhddl3lgy36hycz7ch2xs2jkkrw06zz-ffmpeg-4.3.1-bin/bin/ffmpeg "$@"
-```
-Weird stuff. My guess is that the application config overwrites the command line flag. I never touched this value until now. Feels a bit counter intuitive because it should be the other way around. On the other hand I also can't imagine that this behavior worked well with NixOS in the past, unless it was introduced in a recent change. I'll have a look at the source.
+
+#96699
