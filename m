@@ -1,27 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos-install: add support for flakes
-Date: Sun, 30 Aug 2020 20:30:40 +0000
-Message-ID: <95194.rc479812408@nixpkgs.nixlore.dev>
-In-Reply-To: <95194.patch.b03c5061789a@nixpkgs.nixlore.dev>
-References: <95194@nixpkgs.nixlore.dev> <95194.patch.b03c5061789a@nixpkgs.nixlore.dev>
+Date: Sun, 30 Aug 2020 20:33:37 +0000
+Message-ID: <95194.c683467349@nixpkgs.nixlore.dev>
+In-Reply-To: <95194@nixpkgs.nixlore.dev>
+References: <95194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95194#discussion_r479812408
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95194#issuecomment-683467349
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
-> @@ -92,7 +108,20 @@ if [[ ${NIXOS_CONFIG:0:1} != / ]]; then
-> [...]
->  
-> -if [[ ! -e $NIXOS_CONFIG && -z $system ]]; then
-> +if [[ -n $flake ]]; then
-> +    if [[ $flake =~ ^(.*)\#([^\#\"]*)$ ]]; then
-> +       flake="${BASH_REMATCH[1]}"
-> +       flakeAttr="${BASH_REMATCH[2]}"
-> +    fi
-> +    flakeAttr="nixosConfigurations.\"$flakeAttr\""
+> @worldofpeace are you sure? my installer iso built from unstable does not have it by default, and I only see it scoped to `nixos-rebuild` in `tools.nix`
 
-What about the error handling if `$flakeAttr` is not set here?
+Ooh, I thought you meant for the wrapped PATH for `nixos-install`, but actually you mean as a utility available in nixos by default. I think that's excessive, and we certainly wouldn't want to undo the wrapping for the tools as that would make them non-hermetic. So I would consider adding `jq` out of scope for this particular change as `jq` isn't really a necessary utility outside of these programs that need them.
