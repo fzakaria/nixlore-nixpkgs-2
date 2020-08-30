@@ -1,15 +1,25 @@
-From: "jmininger" <jmininger@users.noreply.github.com>
+From: "nixy" <nixy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: adobe-reader (acroreader) fails with `libgdk_pixbuf_xlib-2.0.so.0: cannot open shared object file`
-Date: Sun, 30 Aug 2020 18:34:22 +0000
-Message-ID: <96683.c683454531@nixpkgs.nixlore.dev>
-In-Reply-To: <96683@nixpkgs.nixlore.dev>
-References: <96683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor: Add option to tor service for package
+Date: Sun, 30 Aug 2020 18:36:33 +0000
+Message-ID: <96686.rc479801874@nixpkgs.nixlore.dev>
+In-Reply-To: <96686.rc479799921@nixpkgs.nixlore.dev>
+References: <96686@nixpkgs.nixlore.dev> <96686.rc479799921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96683#issuecomment-683454531
-X-GitHub-Login: jmininger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96686#discussion_r479801874
+X-GitHub-Login: nixy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great! Thank you, I'll mess around with it
+> diff --git a/nixos/modules/services/security/tor.nix b/nixos/modules/services/security/tor.nix
+> @@ -123,6 +123,16 @@ in
+>          '';
+>        };
+>  
+> +      package = mkOption {
+> +        type = types.package;
+> +        default = pkgs.tor;
+> +        defaultText = "pkgx.tor";
+
+Whoopsie, thanks for taking a look
