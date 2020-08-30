@@ -1,19 +1,29 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] .github/workflows/pending-set.yml: failed -> pending
-Date: Sun, 30 Aug 2020 23:43:11 +0000
-Message-ID: <96707@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] .github/workflows/pending-set.yml: failed -> pending
+Date: Sun, 30 Aug 2020 23:43:12 +0000
+Message-ID: <96707.patch.6a3226ff44cd@nixpkgs.nixlore.dev>
+In-Reply-To: <96707@nixpkgs.nixlore.dev>
+References: <96707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96707/commits/6a3226ff44cdb03c280c89af3dc7c9c61bebaf61
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Blocked by https://github.com/NixOS/ofborg/pull/527, it needs to be merged and deployed first.
-
-Closes https://github.com/NixOS/nixpkgs/issues/96695
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96707
-base-commit: dd9f73e7d34486b09b966738ace161e621a0480b
+ .github/workflows/pending-set.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/.github/workflows/pending-set.yml b/.github/workflows/pending-set.yml
+index f59ac9439eac..944d1deefb9f 100644
+--- a/.github/workflows/pending-set.yml
++++ b/.github/workflows/pending-set.yml
+@@ -16,5 +16,5 @@ jobs:
+           -X POST \
+           -H "Accept: application/vnd.github.v3+json" \
+           -H "Authorization: token $GITHUB_TOKEN" \
+-          -d '{"state": "failure", "target_url": " ", "description": "This failed status will be cleared when ofborg finishes eval.", "context": "Wait for ofborg"}' \
++          -d '{"state": "pending", "target_url": " ", "description": "This pending status will be cleared when ofborg starts eval.", "context": "Wait for ofborg"}' \
+           "https://api.github.com/repos/NixOS/nixpkgs/statuses/${{ github.event.pull_request.head.sha }}"
