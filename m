@@ -1,24 +1,31 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonata: fix gsettings schemas
-Date: Sun, 30 Aug 2020 08:33:23 +0000
-Message-ID: <96622.rc479740193@nixpkgs.nixlore.dev>
-In-Reply-To: <96622.rc479739734@nixpkgs.nixlore.dev>
-References: <96622@nixpkgs.nixlore.dev> <96622.rc479739734@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab: 13.0.12 -> 13.0.14
+Date: Sun, 30 Aug 2020 08:54:34 +0000
+Message-ID: <96660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96622#discussion_r479740193
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96660
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/sonata/default.nix b/pkgs/applications/audio/sonata/default.nix
-> @@ -16,7 +16,7 @@ in buildPythonApplication rec {
->  
->    disabled = !isPy3k;
->  
-> -  nativeBuildInputs = [ pkgconfig gettext ];
-> +  nativeBuildInputs = [ pkgconfig gettext glib ];
+###### Motivation for this change
 
-actually, the dependencies in here are very strange. `gobject-introspection` is propagated, but that  isn't a python dependency. `gobject-introspection` should be native  and `gtk3` should be build.
-It also uses `pythonPath` and `propagatedBuildInputs`, and for a python package I don't see why we couldn't just use `pythonPath`. Also note that gobject-introspection's setup-hook isn't working correctly here https://github.com/NixOS/nixpkgs/issues/56943, so you need to set `strictDeps = false`. Also reference the issue in a comment above that line.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96660
+base-commit: e487caa3a7998fc780f461dc36b585ca0fad74b2
