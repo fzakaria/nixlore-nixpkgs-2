@@ -1,29 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mackerel-agent: init at 0.69.3
-Date: Sun, 30 Aug 2020 17:54:11 +0000
-Message-ID: <96679.rc479797602@nixpkgs.nixlore.dev>
-In-Reply-To: <96679.patch.2c99a203c7b7@nixpkgs.nixlore.dev>
-References: <96679@nixpkgs.nixlore.dev> <96679.patch.2c99a203c7b7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] neovim-qt: Add homepage.
+Date: Sun, 30 Aug 2020 17:55:32 +0000
+Message-ID: <96678.c683450279@nixpkgs.nixlore.dev>
+In-Reply-To: <96678@nixpkgs.nixlore.dev>
+References: <96678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96679#discussion_r479797602
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96678#issuecomment-683450279
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/mackerel-agent/default.nix b/pkgs/servers/monitoring/mackerel-agent/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    -ldflags=
-> +    -X=main.version=${version}
-> +    -X=main.gitcommit=v${version}
-> +  '';
-> +
-> +  postInstall = ''
-> +    wrapProgram $out/bin/mackerel-agent \
-> +      --prefix PATH : "${lib.makeBinPath binPath}"
+> squash the fix-up commits
 
-```suggestion
-      --prefix PATH : "${lib.makeBinPath buildInputs}"
-```
+I will squash before merging.
