@@ -1,117 +1,113 @@
 From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] linux-rt: add update script
-Date: Sun, 30 Aug 2020 22:46:41 +0000
-Message-ID: <96702.patch.9d0d3a025fdb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] linux-rt_5_4: init at 5.4.61-rt37
+Date: Sun, 30 Aug 2020 22:46:42 +0000
+Message-ID: <96702.patch.f623e0fbf882@nixpkgs.nixlore.dev>
 In-Reply-To: <96702@nixpkgs.nixlore.dev>
 References: <96702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96702/commits/9d0d3a025fdb09b08a70f5678dda8ea6781dbb83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96702/commits/f623e0fbf8829430a978f9246b4a6bfb269a0c10
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/update-rt.sh | 77 ++++++++++++++++++++++
- pkgs/os-specific/linux/kernel/update.sh    |  3 +
- 2 files changed, 80 insertions(+)
- create mode 100755 pkgs/os-specific/linux/kernel/update-rt.sh
+ .../os-specific/linux/kernel/linux-rt-5.4.nix | 41 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               | 16 +++++++-
+ 2 files changed, 55 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/os-specific/linux/kernel/linux-rt-5.4.nix
 
-diff --git a/pkgs/os-specific/linux/kernel/update-rt.sh b/pkgs/os-specific/linux/kernel/update-rt.sh
-new file mode 100755
-index 000000000000..bcfa494d7e7a
+diff --git a/pkgs/os-specific/linux/kernel/linux-rt-5.4.nix b/pkgs/os-specific/linux/kernel/linux-rt-5.4.nix
+new file mode 100644
+index 000000000000..b59a367c4ad3
 --- /dev/null
-+++ b/pkgs/os-specific/linux/kernel/update-rt.sh
-@@ -0,0 +1,77 @@
-+#!/usr/bin/env bash
-+set -euo pipefail
++++ b/pkgs/os-specific/linux/kernel/linux-rt-5.4.nix
+@@ -0,0 +1,41 @@
++{ lib, buildLinux, fetchurl
++, kernelPatches ? [ ]
++, structuredExtraConfig ? {}
++, extraMeta ? {}
++, argsOverride ? {}
++, ... } @ args:
 +
-+# To update all rt kernels run: ./update-rt.sh
++let
++  version = "5.4.61-rt37"; # updated by ./update-rt.sh
++  branch = lib.versions.majorMinor version;
++  kversion = builtins.elemAt (lib.splitString "-" version) 0;
++in buildLinux (args // {
++  inherit version;
 +
-+# To update just one ./linux-rt-5.X.nix run: ./update-rt.sh ./linux-rt-5.X.nix
++  src = fetchurl {
++    url = "mirror://kernel/linux/kernel/v5.x/linux-${kversion}.tar.xz";
++    sha256 = "197y2yb60m1k8i7mig4pa9wsrklfxq81ba3zfahwb2b31w2kvwc6";
++  };
 +
-+# To add a new kernel branch 5.Y run: ./update-rt.sh ./linux-rt-5.Y.nix
-+# (with nonexistent .nix file) and update all-packages.nix.
++  kernelPatches = let rt-patch = {
++    name = "rt";
++    patch = fetchurl {
++      url = "mirror://kernel/linux/kernel/projects/rt/${branch}/older/patch-${version}.patch.xz";
++      sha256 = "1qgd55x62pczgmxcxbigkg6f622ma5a6mz4gi55a8mlbxzh2pddj";
++    };
++  }; in [ rt-patch ] ++ lib.remove rt-patch kernelPatches;
 +
-+# To commit run with: env COMMIT=1
++  structuredExtraConfig = with lib.kernel; {
++    PREEMPT_RT = yes;
++    # Fix error: unused option: PREEMPT_RT.
++    EXPERT = yes; # PREEMPT_RT depends on it (in kernel/Kconfig.preempt)
++    # Fix error: option not set correctly: PREEMPT_VOLUNTARY (wanted 'y', got 'n').
++    PREEMPT_VOLUNTARY = lib.mkForce no; # PREEMPT_RT deselects it.
++    # Fix error: unused option: RT_GROUP_SCHED.
++    RT_GROUP_SCHED = lib.mkForce (option no); # Removed by sched-disable-rt-group-sched-on-rt.patch.
++  } // structuredExtraConfig;
 +
-+mirror=https://kernel.org/pub/linux/kernel
-+
-+main() {
-+    if [ $# -ge 1 ]; then
-+        update-if-needed "$1"
-+    else
-+        update-all-if-needed
-+    fi
-+}
-+
-+update-all-if-needed() {
-+    for f in "$(dirname "$0")"/linux-rt-*.nix; do
-+        update-if-needed "$f"
-+    done
-+}
-+
-+file-version() {
-+    file="$1" # e.g. ./linux-rt-5.4.nix
-+    if [ -e "$file" ]; then
-+        grep ' version = ' "$file" | grep -o '[0-9].[^"]*'
-+    fi
-+}
-+
-+latest-rt-version() {
-+    branch="$1" # e.g. 5.4
-+    curl -sL "$mirror/projects/rt/$branch/sha256sums.asc" |
-+        sed -ne '/.patch.xz/ { s/.*patch-\(.*\).patch.xz/\1/; p; q }'
-+}
-+
-+update-if-needed() {
-+    file="$1" # e.g. ./linux-rt-5.4.nix (created if does not exist)
-+    branch=$(basename "$file" .nix) # e.g. linux-rt-5.4
-+    branch=${branch#linux-rt-} # e.g. 5.4
-+    cur=$(file-version "$file") # e.g. 5.4.59-rt36 or empty
-+    new=$(latest-rt-version "$branch") # e.g. 5.4.61-rt37
-+    kversion=${new%-*} # e.g. 5.4.61
-+    major=${branch%.*} # e.g 5
-+    nixattr="linux-rt_${branch/./_}"
-+    if [ "$new" = "$cur" ]; then
-+        echo "$nixattr: $cur (up-to-date)"
-+        return
-+    fi
-+    khash=$(nix-prefetch-url "$mirror/v${major}.x/linux-${kversion}.tar.xz")
-+    phash=$(nix-prefetch-url "$mirror/projects/rt/${branch}/older/patch-${new}.patch.xz")
-+    if [ "$cur" ]; then
-+        msg="$nixattr: $cur -> $new"
-+    else
-+        msg="$nixattr: init at $new"
-+        prev=$(ls "$(dirname "$0")"/linux-rt-*.nix | tail -1)
-+        cp "$prev" "$file"
-+        cur=$(file-version "$file")
-+    fi
-+    echo "$msg"
-+    sed -i "$file" \
-+        -e "s/$cur/$new/" \
-+        -e "s|kernel/v[0-9]*|kernel/v$major|" \
-+        -e "1,/.patch.xz/ s/sha256 = .*/sha256 = \"$khash\";/" \
-+        -e "1,/.patch.xz/! s/sha256 = .*/sha256 = \"$phash\";/"
-+    if [ "${COMMIT:-}" ]; then
-+        git add "$file"
-+        git commit -m "$msg"
-+    fi
-+}
-+
-+return 2>/dev/null || main "$@"
-diff --git a/pkgs/os-specific/linux/kernel/update.sh b/pkgs/os-specific/linux/kernel/update.sh
-index 55fdce06c973..560edced36ea 100755
---- a/pkgs/os-specific/linux/kernel/update.sh
-+++ b/pkgs/os-specific/linux/kernel/update.sh
-@@ -58,6 +58,9 @@ ls $NIXPKGS/pkgs/os-specific/linux/kernel | while read FILE; do
-   echo "Updated $OLDVER -> $V"
- done
++  extraMeta = extraMeta // {
++    inherit branch;
++  };
++} // argsOverride)
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d95f1216e687..9dcef5fded44 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17582,6 +17582,14 @@ in
+     ];
+   };
  
-+# Update linux-rt
-+COMMIT=1 $NIXPKGS/pkgs/os-specific/linux/kernel/update-rt.sh
++  linux-rt_5_4 = callPackage ../os-specific/linux/kernel/linux-rt-5.4.nix {
++    kernelPatches = [
++      kernelPatches.bridge_stp_helper
++      kernelPatches.request_key_helper
++      kernelPatches.export_kernel_fpu_functions."5.3"
++    ];
++  };
 +
- # Update linux-libre
- COMMIT=1 $NIXPKGS/pkgs/os-specific/linux/kernel/update-libre.sh
+   linux_5_7 = callPackage ../os-specific/linux/kernel/linux-5.7.nix {
+     kernelPatches = [
+       kernelPatches.bridge_stp_helper
+@@ -17824,12 +17832,16 @@ in
+   linuxPackages_latest = linuxPackages_5_8;
+   linux_latest = linuxPackages_latest.kernel;
+ 
+-  # Build the kernel modules for the some of the kernels.
++  # Realtime kernel packages.
++  linuxPackages-rt_5_4 = linuxPackagesFor pkgs.linux-rt_5_4;
++  linuxPackages-rt = linuxPackages-rt_5_4;
++  linux-rt = linuxPackages-rt.kernel;
+   linuxPackages_mptcp = linuxPackagesFor pkgs.linux_mptcp;
+   linuxPackages_rpi1 = linuxPackagesFor pkgs.linux_rpi1;
+   linuxPackages_rpi2 = linuxPackagesFor pkgs.linux_rpi2;
+   linuxPackages_rpi3 = linuxPackagesFor pkgs.linux_rpi3;
+   linuxPackages_rpi4 = linuxPackagesFor pkgs.linux_rpi4;
++  # Build kernel modules for some of the kernels.
+   linuxPackages_4_4 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_4_4);
+   linuxPackages_4_9 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_4_9);
+   linuxPackages_4_14 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_4_14);
+@@ -17838,7 +17850,7 @@ in
+   linuxPackages_5_7 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_5_7);
+   linuxPackages_5_8 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_5_8);
+ 
+-  # When adding to this list:
++  # When adding to the list above:
+   # - Update linuxPackages_latest to the latest version
+   # - Update the rev in ../os-specific/linux/kernel/linux-libre.nix to the latest one.
  
