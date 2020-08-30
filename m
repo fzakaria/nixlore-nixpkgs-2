@@ -1,19 +1,15 @@
-From: "jmininger" <jmininger@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: adobe-reader (acroreader) fails with `libgdk_pixbuf_xlib-2.0.so.0: cannot open shared object file`
-Date: Sun, 30 Aug 2020 18:24:44 +0000
-Message-ID: <96683.c683453502@nixpkgs.nixlore.dev>
-In-Reply-To: <96683@nixpkgs.nixlore.dev>
-References: <96683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidStudioPackages.{dev,canary}: 4.2.0.7 -> 4.2.0.8
+Date: Sun, 30 Aug 2020 18:29:09 +0000
+Message-ID: <96573.merged.1598812149@nixpkgs.nixlore.dev>
+In-Reply-To: <96573@nixpkgs.nixlore.dev>
+References: <96573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96683#issuecomment-683453502
-X-GitHub-Login: jmininger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96573
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`pkgs.adobe-reader.override { gdk-pixbuf = pkgs.gdk-pixbuf-xlib; }` results in:
-```
-result/libexec/adobe-reader/bin/acroread 
-/nix/store/pbg8n91ysx5ancdvfvi4g2dgrg5gc5w9-adobe-reader-9.5.5-1/libexec/adobe-reader/Reader/intellinux/bin/acroread: error while loading shared libraries: libgdk_pixbuf_xlib-2.0.so.0: wrong ELF class: ELFCLASS64
-```
+Merged into master as 4d851ae78ff50645c73dc54f339562c039d0cccd.
