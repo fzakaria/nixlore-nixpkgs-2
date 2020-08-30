@@ -1,17 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] matrix-appservice-irc: init at 0.20.1
-Date: Sun, 30 Aug 2020 11:50:23 +0000
-Message-ID: <95854.c683410984@nixpkgs.nixlore.dev>
-In-Reply-To: <95854@nixpkgs.nixlore.dev>
-References: <95854@nixpkgs.nixlore.dev>
+Date: Sun, 30 Aug 2020 11:55:57 +0000
+Message-ID: <95854.rc479760669@nixpkgs.nixlore.dev>
+In-Reply-To: <95854.rc479757151@nixpkgs.nixlore.dev>
+References: <95854@nixpkgs.nixlore.dev> <95854.rc479757151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95854#issuecomment-683410984
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95854#discussion_r479760669
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I guess we need an exception like 
+> diff --git a/nixos/tests/matrix-appservice-irc.nix b/nixos/tests/matrix-appservice-irc.nix
+> @@ -0,0 +1,155 @@
+> [...]
+> +            i_sock.send(b"USER bob bob bob :bob\n")
+> +            i_sock.send(b"NICK bob\n")
+> +
+> +            m_room = m_client.join_room("#irc_#test:homeserver")
+> +            i_sock.send(b"JOIN #test\n")
+> +
+> +            # plenty of time for the joins to happen
+> +            sleep(10)
 
-Done: https://github.com/NixOS/nixpkgs/commit/4b00ca047bc6c6eca2c6fea4a66f1b92ae7bf78e
+This is fine for now if it's not racy.
