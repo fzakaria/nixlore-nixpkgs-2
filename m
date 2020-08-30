@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sonata: fix gsettings schemas
-Date: Sun, 30 Aug 2020 08:29:41 +0000
-Message-ID: <96622.rc479739819@nixpkgs.nixlore.dev>
+Date: Sun, 30 Aug 2020 08:33:23 +0000
+Message-ID: <96622.rc479740193@nixpkgs.nixlore.dev>
 In-Reply-To: <96622.rc479739734@nixpkgs.nixlore.dev>
 References: <96622@nixpkgs.nixlore.dev> <96622.rc479739734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96622#discussion_r479739819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96622#discussion_r479740193
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,5 @@ Content-Transfer-Encoding: 8bit
 > -  nativeBuildInputs = [ pkgconfig gettext ];
 > +  nativeBuildInputs = [ pkgconfig gettext glib ];
 
-more details https://nixos.org/manual/nixpkgs/stable/#sec-language-gnome
+actually, the dependencies in here are very strange. `gobject-introspection` is propagated, but that  isn't a python dependency. `gobject-introspection` should be native  and `gtk3` should be build.
+It also uses `pythonPath` and `propagatedBuildInputs`, and for a python package I don't see why we couldn't just use `pythonPath`. Also note that gobject-introspection's setup-hook isn't working correctly here https://github.com/NixOS/nixpkgs/issues/56943, so you need to set `strictDeps = false`. Also reference the issue in a comment above that line.
