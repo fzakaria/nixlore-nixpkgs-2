@@ -1,19 +1,17 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdesu: update patch to use qCWarning
-Date: Sun, 30 Aug 2020 11:34:09 +0000
-Message-ID: <96670.r478195053@nixpkgs.nixlore.dev>
-In-Reply-To: <96670@nixpkgs.nixlore.dev>
-References: <96670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.blis: add missing dependency numpy
+Date: Sun, 30 Aug 2020 11:34:15 +0000
+Message-ID: <96664.r478195063@nixpkgs.nixlore.dev>
+In-Reply-To: <96664@nixpkgs.nixlore.dev>
+References: <96664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96670#pullrequestreview-478195053
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96664#pullrequestreview-478195063
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Works for me :+1:
-
-Reviewed-by: bkchr <bkchr@users.noreply.github.com>
+Reviewed-by: danieldk <danieldk@users.noreply.github.com>
