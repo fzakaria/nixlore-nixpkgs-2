@@ -1,38 +1,33 @@
-From: "kfollesdal" <kfollesdal@users.noreply.github.com>
+From: "jmininger" <jmininger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] databricks-connect: init at 7.1.0
-Date: Sun, 30 Aug 2020 19:58:02 +0000
-Message-ID: <96638.c683463413@nixpkgs.nixlore.dev>
-In-Reply-To: <96638@nixpkgs.nixlore.dev>
-References: <96638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] adobe-reader: add gkd-pixbuf-xlib based on issue: #96683
+Date: Sun, 30 Aug 2020 20:00:05 +0000
+Message-ID: <96693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96638#issuecomment-683463413
-X-GitHub-Login: kfollesdal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96693
+X-GitHub-Login: jmininger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer thanks for feedback and help so fare. I have one problem/question left. 
+##### Motivation for this change
+acroreader failed to run, see  #96683
 
-If I make a nix-shell with the following script:
-```
-with import ./nixpkgs { };
+###### Things done
+Added gdk-pixbuf-xlib to the lib path
 
-pkgs.mkShell rec {
-  buildInputs = [
-    python37Packages.databricks-connect
-  ];
-}
-```
-then using the python package `pyspark` and running the cli cmd `pyspark` works fine.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-But if I install an environment with `nix-env -if` and the file:
-```
-with import ./nixpkgs {};
-
-python37.withPackages (ps: with ps; [ databricks-connect  ])
-
-```
-Then I have to manually set the environment variable `JAVA_HOME` to get `pyspark` python package and `pyspark` cli command to work.
-
-Do you have any clue what the problem can be? I think it can be something with the wrapping.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96693
+base-commit: 6de4b96228e97082803ec385af140ed8a859e48c
