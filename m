@@ -1,27 +1,15 @@
-From: "kfollesdal" <kfollesdal@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] databricks-connect: init at 7.1.0
-Date: Sun, 30 Aug 2020 15:29:41 +0000
-Message-ID: <96638.rc479783337@nixpkgs.nixlore.dev>
-In-Reply-To: <96638.rc479689534@nixpkgs.nixlore.dev>
-References: <96638@nixpkgs.nixlore.dev> <96638.rc479689534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin: remove from nixpkgs
+Date: Sun, 30 Aug 2020 15:34:12 +0000
+Message-ID: <96610.c683434754@nixpkgs.nixlore.dev>
+In-Reply-To: <96610@nixpkgs.nixlore.dev>
+References: <96610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96638#discussion_r479783337
-X-GitHub-Login: kfollesdal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96610#issuecomment-683434754
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/databricks-connect/default.nix b/pkgs/development/python-modules/databricks-connect/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  version = "7.1.0";
-> +  sha256 = "996a9d0f271f6c7edbd2d85b2efb6ff4e58d15222e80f87ca17fdbf224e17056";
-> +
-> +  disabled = !isPy37;
-> +
-> +  src = fetchPypi { inherit pname version sha256; };
-> +
-> +  sourceRoot = ".";
-
-Unpacking makes multiple directories. So have to set sourceRoot = "." to tell nix build that we are inside src folder.
+Merge conflicts.
