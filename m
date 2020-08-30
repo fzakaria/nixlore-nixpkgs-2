@@ -1,27 +1,22 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor: Add option to tor service for package
-Date: Sun, 30 Aug 2020 18:16:35 +0000
-Message-ID: <96686.rc479799921@nixpkgs.nixlore.dev>
-In-Reply-To: <96686.patch.168a9c8d3810@nixpkgs.nixlore.dev>
-References: <96686@nixpkgs.nixlore.dev> <96686.patch.168a9c8d3810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 1.3.1 -> 1.3.2
+Date: Sun, 30 Aug 2020 18:23:08 +0000
+Message-ID: <96665.r478224363@nixpkgs.nixlore.dev>
+In-Reply-To: <96665@nixpkgs.nixlore.dev>
+References: <96665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96686#discussion_r479799921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96665#pullrequestreview-478224363
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/tor.nix b/nixos/modules/services/security/tor.nix
-> @@ -123,6 +123,16 @@ in
->          '';
->        };
->  
-> +      package = mkOption {
-> +        type = types.package;
-> +        default = pkgs.tor;
-> +        defaultText = "pkgx.tor";
+Approved.
 
-```suggestion
-        defaultText = "pkgs.tor";
-```
+LGTM
+
+Result of nixpkgs-review pr 96665 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+- deno
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
