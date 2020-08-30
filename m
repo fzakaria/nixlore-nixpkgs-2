@@ -1,21 +1,21 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/18]_noto-fonts-emoji:_unstable-2019-10-22_?= =?utf-8?q?=E2=86=92_unstable-2020-08-20;_twitter-color-emoji:_12.1.5_?= =?utf-8?q?=E2=86=92_13.0.1?=
-Date: Sun, 30 Aug 2020 17:17:16 +0000
-Message-ID: <96315.r478220112@nixpkgs.nixlore.dev>
-In-Reply-To: <96315@nixpkgs.nixlore.dev>
-References: <96315@nixpkgs.nixlore.dev>
+Subject: Re: nixos-unstable is blocked because of failing luks-format1 test
+Date: Sun, 30 Aug 2020 17:34:08 +0000
+Message-ID: <96479.c683448049@nixpkgs.nixlore.dev>
+In-Reply-To: <96479@nixpkgs.nixlore.dev>
+References: <96479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96315#pullrequestreview-478220112
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96479#issuecomment-683448049
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I don't follow. So far it doesn't seem that the circularity is really related to the problem we have here.
 
-diff LGTM
+It's likely that you shouldn't listen to me. But, I got the slightest impression from the bisect that if lvm2 is not built with udev, it doesn't detect the encrypted devices as before.
 
-built the first ~500 or so of the packages, and the failures don't look related to python package bumps
+>  And I have no idea what you mean by "address it the same way".
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+The idea I had in mind was no good, now I realise - we can't get a binary release of systemd and bootstrap it from there.
