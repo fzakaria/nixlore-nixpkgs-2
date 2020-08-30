@@ -1,30 +1,21 @@
-From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
+From: "notpeelz" <notpeelz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/transmission: remove SystemCallErrorNumber= to raise errors
-Date: Sun, 30 Aug 2020 04:47:43 +0000
-Message-ID: <96655.patch.90877765d34c@nixpkgs.nixlore.dev>
-In-Reply-To: <96655@nixpkgs.nixlore.dev>
-References: <96655@nixpkgs.nixlore.dev>
+Subject: Re: Strange undefined symbol error under unknown circumstances
+Date: Sun, 30 Aug 2020 05:00:29 +0000
+Message-ID: <96654.c683376570@nixpkgs.nixlore.dev>
+In-Reply-To: <96654@nixpkgs.nixlore.dev>
+References: <96654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96655/commits/90877765d34cef78609ba82eae59818d69bcaea6
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96654#issuecomment-683376570
+X-GitHub-Login: notpeelz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/torrent/transmission.nix | 1 -
- 1 file changed, 1 deletion(-)
+The culprit seems to be the strip hook that is included by default through stdenv: https://github.com/NixOS/nixpkgs/blob/18c8866f7740c717b66558649a44c9e40816c38a/pkgs/build-support/setup-hooks/strip.sh
 
-diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
-index 61e8cfe44f64..d5c62550ecef 100644
---- a/nixos/modules/services/torrent/transmission.nix
-+++ b/nixos/modules/services/torrent/transmission.nix
-@@ -348,7 +348,6 @@ in
-           "quotactl"
-         ];
-         SystemCallArchitectures = "native";
--        SystemCallErrorNumber = "EPERM";
-       };
-     };
- 
+Setting `dontStrip = 1` fixes this issue.
+
+Not sure why stripping symbols would cause ld to go haywire.
+
+Note that the issue crops up after patchelf runs on the stripped binary.
