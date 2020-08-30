@@ -1,17 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkDerivation: Introduce .inputDerivation for shell.nix build convenience
-Date: Sun, 30 Aug 2020 18:18:36 +0000
-Message-ID: <95536.c683452830@nixpkgs.nixlore.dev>
-In-Reply-To: <95536@nixpkgs.nixlore.dev>
-References: <95536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.Nikola: fix tests
+Date: Sun, 30 Aug 2020 18:44:53 +0000
+Message-ID: <95549.c683455590@nixpkgs.nixlore.dev>
+In-Reply-To: <95549@nixpkgs.nixlore.dev>
+References: <95549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95536#issuecomment-683452830
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95549#issuecomment-683455590
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd say let's merge this for now, as it will be pretty useful for many people, and it's a very simple addition. Any objections @Mic92 or anybody else?
-
-no.
+you can also just force push to this branch
