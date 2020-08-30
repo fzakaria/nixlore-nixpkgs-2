@@ -1,15 +1,33 @@
-From: "zaninime" <zaninime@users.noreply.github.com>
+From: "ahdyt" <ahdyt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sane doesn't see sane-airscan
-Date: Sun, 30 Aug 2020 12:06:40 +0000
-Message-ID: <96635.c683412483@nixpkgs.nixlore.dev>
-In-Reply-To: <96635@nixpkgs.nixlore.dev>
-References: <96635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Make slstatus able to patch from diff
+Date: Sun, 30 Aug 2020 12:12:44 +0000
+Message-ID: <96675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96635#issuecomment-683412483
-X-GitHub-Login: zaninime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96675
+X-GitHub-Login: ahdyt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tex, did you logout/login after switching the config? Sane relies on `LD_LIBRARY_PATH`, which will be updated next time you initialize your session (inaccurate explanation, but it's too keep it simple)
+Make slstatus able to patch from diff
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96675
+base-commit: b317137894f6569fe3d5285fcede2f654021114e
