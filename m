@@ -1,16 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ft2-clone: add a test
-Date: Sat, 29 Aug 2020 16:07:38 +0000
-Message-ID: <94187.c683309783@nixpkgs.nixlore.dev>
-In-Reply-To: <94187@nixpkgs.nixlore.dev>
-References: <94187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gtk-layer-shell: 0.1.0 -> 0.2.0
+Date: Sun, 30 Aug 2020 08:44:33 +0000
+Message-ID: <94272.merged.1598777073@nixpkgs.nixlore.dev>
+In-Reply-To: <94272@nixpkgs.nixlore.dev>
+References: <94272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94187#issuecomment-683309783
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94272
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is a merge conflict
-/status awaiting_changes
+Merged into master as e487caa3a7998fc780f461dc36b585ca0fad74b2.
