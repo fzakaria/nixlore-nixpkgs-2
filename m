@@ -1,15 +1,15 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lsd: 0.17.0 -> 0.18.0
-Date: Sun, 30 Aug 2020 06:50:06 +0000
-Message-ID: <96651.merged.1598770206@nixpkgs.nixlore.dev>
-In-Reply-To: <96651@nixpkgs.nixlore.dev>
-References: <96651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37: 3.7.8 -> 3.7.9
+Date: Sun, 30 Aug 2020 07:00:04 +0000
+Message-ID: <96640.c683384627@nixpkgs.nixlore.dev>
+In-Reply-To: <96640@nixpkgs.nixlore.dev>
+References: <96640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96651
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96640#issuecomment-683384627
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ddb59ca5ccfefd97920db682e165d0e3f226b2ec.
+They were real quick with another patch release!
