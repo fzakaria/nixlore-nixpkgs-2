@@ -1,25 +1,32 @@
-From: "kfollesdal" <kfollesdal@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] databricks-connect: init at 7.1.0
-Date: Sun, 30 Aug 2020 14:37:01 +0000
-Message-ID: <96638.rc479777716@nixpkgs.nixlore.dev>
-In-Reply-To: <96638.rc479703773@nixpkgs.nixlore.dev>
-References: <96638@nixpkgs.nixlore.dev> <96638.rc479703773@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] xorg: convert type1 fonts and mark packages as unfree
+Date: Sun, 30 Aug 2020 14:39:11 +0000
+Message-ID: <96680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96638#discussion_r479777716
-X-GitHub-Login: kfollesdal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96680
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -653,6 +653,8 @@ in {
->  
->    databricks-cli = callPackage ../development/python-modules/databricks-cli { };
->  
-> +  databricks-connect = callPackage ../development/python-modules/databricks-connect { };
+###### Motivation for this change
+See this [comment](https://github.com/NixOS/nixpkgs/issues/75160#issuecomment-683400304)
 
-What is the reason for this change?
+###### Things done
 
-I have added your suggestion (see commit 44e9626), but had to edit databricks-connect/default.nix to avoid the following build error:
-`error: anonymous function at /home/kristoffer/Desktop/tmp/nixpkgs/pkgs/development/python-modules/databricks-connect/default.nix:1:1 called with unexpected argument 'jdk', at /home/kristoffer/Desktop/tmp/nixpkgs/lib/customisation.nix:69:16`
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96680
+base-commit: dc6e00eed4711b67ac31285d5684c7af1015e34b
