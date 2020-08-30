@@ -1,31 +1,29 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pint: add missing dependencies
-Date: Sun, 30 Aug 2020 00:37:53 +0000
-Message-ID: <96628.rc479704792@nixpkgs.nixlore.dev>
-In-Reply-To: <96628.patch.3fecd2e64bef@nixpkgs.nixlore.dev>
-References: <96628@nixpkgs.nixlore.dev> <96628.patch.3fecd2e64bef@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] home-assistant: 0.114.3 -> 0.114.4, also: samsungtv and ipp integration init/update
+Date: Sun, 30 Aug 2020 00:37:55 +0000
+Message-ID: <96570.r478162835@nixpkgs.nixlore.dev>
+In-Reply-To: <96570@nixpkgs.nixlore.dev>
+References: <96570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96628#discussion_r479704792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96570#pullrequestreview-478162835
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pint/default.nix b/pkgs/development/python-modules/pint/default.nix
-> @@ -25,8 +25,10 @@ buildPythonPackage rec {
->    disabled = pythonOlder "3.6";
->  
->    propagatedBuildInputs = [
-> +    importlib-metadata
-> +    packaging
->      setuptools_scm
+Approved.
 
-should be:
-```suggestion
-  nativeBuildInputs = [ setuptools_scm ];
-  
-  propagatedBuildInputs = [ packaging ]
-    ++ lib.optionals (pythonOlder "3.8") [ importlib-metadata ];
-```
-if that doesn't work, then upstream has mispackaged this.
+LGTM
+
+Result of nixpkgs-review pr 96570 [1](https://github.com/Mic92/nixpkgs-review)  8 packages built:
+- home-assistant
+- python27Packages.samsungctl
+- python37Packages.pyipp
+- python37Packages.samsungctl
+- python37Packages.samsungtvws
+- python38Packages.pyipp
+- python38Packages.samsungctl
+- python38Packages.samsungtvws
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
