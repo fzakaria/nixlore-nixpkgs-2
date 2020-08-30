@@ -1,21 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "wangkev" <wangkev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor: Add option to tor service for package
-Date: Sun, 30 Aug 2020 18:42:26 +0000
-Message-ID: <96686.r478225565@nixpkgs.nixlore.dev>
-In-Reply-To: <96686@nixpkgs.nixlore.dev>
-References: <96686@nixpkgs.nixlore.dev>
+Subject: Brave Browser Extensions
+Date: Sun, 30 Aug 2020 18:44:11 +0000
+Message-ID: <96687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96686#pullrequestreview-478225565
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96687
+X-GitHub-Login: wangkev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
+Similar to [chrome](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/programs/chromium.nix#L25), can [brave browser](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/browsers/brave/default.nix) also support installation of extensions declaratively?
 
-diff LGTM
-
-cc @Infinisil
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/96687
