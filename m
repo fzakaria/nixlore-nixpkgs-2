@@ -1,19 +1,25 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fwupd fails to build since systemd 246 upgrade
-Date: Sun, 30 Aug 2020 16:09:36 +0000
-Message-ID: <96663.c683438899@nixpkgs.nixlore.dev>
-In-Reply-To: <96663@nixpkgs.nixlore.dev>
-References: <96663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pint: add missing dependencies
+Date: Sun, 30 Aug 2020 16:22:36 +0000
+Message-ID: <96628.r478216495@nixpkgs.nixlore.dev>
+In-Reply-To: <96628@nixpkgs.nixlore.dev>
+References: <96628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96663#issuecomment-683438899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96628#pullrequestreview-478216495
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sigh. I wish our CI would complain loudly if we break things that depend on other thing inside PRs...
+Approved.
 
-I think i ran `nixpkgs-review` off the PR, and it's around 17k rebuilds. 
+LGTM
 
-The other issue is that there's 1000's of already failing packages, it's very difficult to know what failed as a result of your change.
+Result of nixpkgs-review pr 96628 [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
+- datasette (python38Packages.datasette)
+- python37Packages.datasette
+- python37Packages.pint
+- python38Packages.pint
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
