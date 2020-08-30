@@ -1,37 +1,36 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] nixos/doc: document fonts.enableFontDir changes
-Date: Sun, 30 Aug 2020 21:05:04 +0000
-Message-ID: <96697.patch.9f8aad2ca6e8@nixpkgs.nixlore.dev>
-In-Reply-To: <96697@nixpkgs.nixlore.dev>
-References: <96697@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] snooze: init at 0.4
+Date: Sun, 30 Aug 2020 22:09:56 +0000
+Message-ID: <96698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96697/commits/9f8aad2ca6e8fe683448172625db5a47c88ff5f0
-X-GitHub-Login: EmilioPeJu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96698
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2103.xml | 8 ++++++++
- 1 file changed, 8 insertions(+)
+###### Things done
 
-diff --git a/nixos/doc/manual/release-notes/rl-2103.xml b/nixos/doc/manual/release-notes/rl-2103.xml
-index df39c6f64509..1d00c8976756 100644
---- a/nixos/doc/manual/release-notes/rl-2103.xml
-+++ b/nixos/doc/manual/release-notes/rl-2103.xml
-@@ -63,6 +63,14 @@
-         <literal>systemd-journal2gelf</literal> no longer parses json and expects the receiving system to handle it. How to achieve this with Graylog is described in this <link xlink:href="https://github.com/parse-nl/SystemdJournal2Gelf/issues/10">GitHub issue</link>.
-       </para>
-    </listitem>
-+   <listitem>
-+    <para>
-+      The option <option>fonts.enableFontDir</option> has been renamed to
-+      <xref linkend="opt-fonts.fontDir.enable"/>. The path of font directory
-+      has also been changed to <literal>/run/current-system/sw/share/X11/fonts</literal>,
-+      for consistency with other X11 resources.
-+    </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
- 
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+
+````
+$ nix-build . -A snooze
+$ nix path-info -S ./result
+/nix/store/sg3lv6j0bmbfdya48qbbgy80mw43dy6v-snooze-0.4    32991032
+````
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96698
+base-commit: fd2995dfcbf0f21a79543ac6e455d45d8c1baf46
