@@ -1,25 +1,15 @@
-From: "nixy" <nixy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor: Add option to tor service for package
-Date: Sun, 30 Aug 2020 18:36:33 +0000
-Message-ID: <96686.rc479801874@nixpkgs.nixlore.dev>
-In-Reply-To: <96686.rc479799921@nixpkgs.nixlore.dev>
-References: <96686@nixpkgs.nixlore.dev> <96686.rc479799921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] somafm-cli: set platforms to platforms.all
+Date: Sun, 30 Aug 2020 18:36:41 +0000
+Message-ID: <96643.c683454763@nixpkgs.nixlore.dev>
+In-Reply-To: <96643@nixpkgs.nixlore.dev>
+References: <96643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96686#discussion_r479801874
-X-GitHub-Login: nixy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96643#issuecomment-683454763
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/tor.nix b/nixos/modules/services/security/tor.nix
-> @@ -123,6 +123,16 @@ in
->          '';
->        };
->  
-> +      package = mkOption {
-> +        type = types.package;
-> +        default = pkgs.tor;
-> +        defaultText = "pkgx.tor";
-
-Whoopsie, thanks for taking a look
+Closing this because this is the default and the discussion ended with that we don't do this anymore.
