@@ -1,50 +1,70 @@
-From: "nixy" <nixy@users.noreply.github.com>
+From: "Andrew R. M" <nixy@nixy.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tor: Add option to tor service for package
-Date: Sun, 30 Aug 2020 17:53:24 +0000
-Message-ID: <96686@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Add option to tor service for package
+Date: Sun, 30 Aug 2020 17:53:25 +0000
+Message-ID: <96686.patch.168a9c8d3810@nixpkgs.nixlore.dev>
+In-Reply-To: <96686@nixpkgs.nixlore.dev>
+References: <96686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96686/commits/168a9c8d3810a274e7c56c5eb3704766a5ced47e
 X-GitHub-Login: nixy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Currently the nixos module for running tor uses pkgs.tor to run the service. As a user I would like to be able to run the latest version of tor for my relay. I was able to accomplish this by overriding tor in nixpkgs like so:
-
-```
-  nixpkgs.config = {
-    packageOverrides = pkgs: let self = pkgs; in with self; rec {
-      tor = unstable.pkgs.tor;
-    };
-  };
-```
-
-But I would like to be able to not overwrite tor in this way and simply tell the service which package I want it to use. This is something many other modules allow. I could then replace the above with:
-
-```
-   services.tor = {
-     enable = true;
-     package = unstable.pkgs.tor;
-   };
-```
-###### Things done
-
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96686
-base-commit: 4d851ae78ff50645c73dc54f339562c039d0cccd
+ nixos/modules/services/security/tor.nix | 20 +++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/modules/services/security/tor.nix b/nixos/modules/services/security/tor.nix
+index b33e905c67de..b4bc2f694e4d 100644
+--- a/nixos/modules/services/security/tor.nix
++++ b/nixos/modules/services/security/tor.nix
+@@ -34,8 +34,8 @@ let
+     User tor
+     DataDirectory ${torDirectory}
+     ${optionalString cfg.enableGeoIP ''
+-      GeoIPFile ${pkgs.tor.geoip}/share/tor/geoip
+-      GeoIPv6File ${pkgs.tor.geoip}/share/tor/geoip6
++      GeoIPFile ${cfg.package.geoip}/share/tor/geoip
++      GeoIPv6File ${cfg.package.geoip}/share/tor/geoip6
+     ''}
+ 
+     ${optint "ControlPort" cfg.controlPort}
+@@ -123,6 +123,16 @@ in
+         '';
+       };
+ 
++      package = mkOption {
++        type = types.package;
++        default = pkgs.tor;
++        defaultText = "pkgs.tor";
++        example = literalExample "pkgs.tor";
++        description = ''
++          Tor package to use
++        '';
++      };
++
+       enableGeoIP = mkOption {
+         type = types.bool;
+         default = true;
+@@ -749,8 +759,8 @@ in
+         serviceConfig =
+           { Type         = "simple";
+             # Translated from the upstream contrib/dist/tor.service.in
+-            ExecStartPre = "${pkgs.tor}/bin/tor -f ${torRcFile} --verify-config";
+-            ExecStart    = "${pkgs.tor}/bin/tor -f ${torRcFile}";
++            ExecStartPre = "${cfg.package}/bin/tor -f ${torRcFile} --verify-config";
++            ExecStart    = "${cfg.package}/bin/tor -f ${torRcFile}";
+             ExecReload   = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
+             KillSignal   = "SIGINT";
+             TimeoutSec   = 30;
+@@ -773,7 +783,7 @@ in
+           };
+       };
+ 
+-    environment.systemPackages = [ pkgs.tor ];
++    environment.systemPackages = [ cfg.package ];
+ 
+     services.privoxy = mkIf (cfg.client.enable && cfg.client.privoxy.enable) {
+       enable = true;
