@@ -1,33 +1,37 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fwupd: Add upstream patch to fix build with systemd 246
-Date: Sun, 30 Aug 2020 20:55:44 +0000
-Message-ID: <96696@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fwupd: Add upstream patch to fix build with systemd 246
+Date: Sun, 30 Aug 2020 20:55:45 +0000
+Message-ID: <96696.patch.51632d53100a@nixpkgs.nixlore.dev>
+In-Reply-To: <96696@nixpkgs.nixlore.dev>
+References: <96696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96696/commits/51632d53100a4c77078932fb9ab46e7831b65da8
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Fixes #96663.
 
-Fixes build failure with systemd 246 (#96663).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96696
-base-commit: cf2314ff9a73bfa5c4df814418185ee7fb274067
+ pkgs/os-specific/linux/firmware/fwupd/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/firmware/fwupd/default.nix b/pkgs/os-specific/linux/firmware/fwupd/default.nix
+index 0783fb792969..66edb34d2444 100644
+--- a/pkgs/os-specific/linux/firmware/fwupd/default.nix
++++ b/pkgs/os-specific/linux/firmware/fwupd/default.nix
+@@ -167,6 +167,11 @@ let
+         # Needs a different set of modules than po/make-images.
+         inherit installedTestsPython;
+       })
++
++      (fetchpatch {
++        url = "https://github.com/fwupd/fwupd/commit/3e82beeddac31292c50229e59e2404865edee5ad.patch";
++        sha256 = "17p9r8qddqkrnhy9bvp9207afh5fcl1whn79nqcp57b4q4c17zgk";
++      })
+     ];
+ 
+     postPatch = ''
