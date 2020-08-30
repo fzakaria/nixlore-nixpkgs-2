@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "JJJollyjim" <JJJollyjim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-x11: add disable32Bit arg to not include 32-bit nvidia
-Date: Sun, 30 Aug 2020 03:09:58 +0000
-Message-ID: <95864.merged.1598756998@nixpkgs.nixlore.dev>
-In-Reply-To: <95864@nixpkgs.nixlore.dev>
-References: <95864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matrix-appservice-irc: init at 0.20.1
+Date: Sun, 30 Aug 2020 05:11:10 +0000
+Message-ID: <95854.c683377292@nixpkgs.nixlore.dev>
+In-Reply-To: <95854@nixpkgs.nixlore.dev>
+References: <95854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95864
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95854#issuecomment-683377292
+X-GitHub-Login: JJJollyjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10ee14442dc94c1db1bb250fb8ca2ee9afa17201.
+cc @jonringer -- sorry to add to your workload, but I'm really itching to see this in 20.09 -- any chance you could look at merging?
