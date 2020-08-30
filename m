@@ -1,17 +1,18 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Jellyfin fails to transcode due to dependency error in libpng16
-Date: Sun, 30 Aug 2020 09:38:31 +0000
-Message-ID: <96321.c683398780@nixpkgs.nixlore.dev>
-In-Reply-To: <96321@nixpkgs.nixlore.dev>
-References: <96321@nixpkgs.nixlore.dev>
+Subject: Re: nixos-unstable is blocked because of failing luks-format1 test
+Date: Sun, 30 Aug 2020 10:40:11 +0000
+Message-ID: <96479.c683404359@nixpkgs.nixlore.dev>
+In-Reply-To: <96479@nixpkgs.nixlore.dev>
+References: <96479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96321#issuecomment-683398780
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96479#issuecomment-683404359
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, do you have any particular transcoding options?
+>     There's a circular dependency to systemd via cryptsetup and lvm2
+>     (systemd -> cryptsetup -> lvm2 -> udev=systemd).
 
-[Here](https://user-images.githubusercontent.com/1200507/91655983-3ce76800-eab5-11ea-85f2-28005596b418.png) are the options that I have on a fresh Jellyfin 10.6.3 install.
+There are many other circular dependencies in NixOS (known issue for all distros, see [discussion](https://discourse.nixos.org/t/guix-reduces-bootstrap-seed-by-50/4304)). Perhaps would it be possible to address it the same way we address `autoconf` dependency in `autoconf` and alike?
