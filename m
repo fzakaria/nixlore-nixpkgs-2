@@ -1,27 +1,29 @@
-From: "catern" <catern@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] databricks-connect: init at 7.1.0
-Date: Sun, 30 Aug 2020 00:10:15 +0000
-Message-ID: <96638.rc479703022@nixpkgs.nixlore.dev>
-In-Reply-To: <96638.rc479689420@nixpkgs.nixlore.dev>
-References: <96638@nixpkgs.nixlore.dev> <96638.rc479689420@nixpkgs.nixlore.dev>
+Date: Sun, 30 Aug 2020 00:16:18 +0000
+Message-ID: <96638.rc479703418@nixpkgs.nixlore.dev>
+In-Reply-To: <96638.patch.2422a8d76383@nixpkgs.nixlore.dev>
+References: <96638@nixpkgs.nixlore.dev> <96638.patch.2422a8d76383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96638#discussion_r479703022
-X-GitHub-Login: catern
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96638#discussion_r479703418
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/databricks-connect/default.nix b/pkgs/development/python-modules/databricks-connect/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +
-> +  src = fetchPypi { inherit pname version sha256; };
-> +
-> +  sourceRoot = ".";
-> +
-> +  propagatedBuildInputs = [ py4j six pkgs.jdk ];
-> +
-> +  doCheck = false;
+> diff --git a/lib/licenses.nix b/lib/licenses.nix
+> @@ -436,6 +436,12 @@ lib.mapAttrs (n: v: v // { shortName = n; }) {
+>    };
+>  
+>    # Proprietary binaries; free to redistribute without modification.
+> +  databricks = {
+> +    fullName = "Databricks Proprietary License";
+> +    url = "https://pypi.org/project/databricks-connect";
+> +    free = false;
+> +  };
 
-I noticed it complaining about a missing SPARK_HOME in that console output, do you need to add a dependency on Java Spark?
+this should be a separate commit:
+```
+  licenses: add databricks
+```
