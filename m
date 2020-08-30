@@ -1,15 +1,35 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/91] pythonPackages: patch updates
-Date: Sun, 30 Aug 2020 07:11:47 +0000
-Message-ID: <96603.merged.1598771507@nixpkgs.nixlore.dev>
-In-Reply-To: <96603@nixpkgs.nixlore.dev>
-References: <96603@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luaPackages.lua-resty-openidc: init at 1.7.2-1
+Date: Sun, 30 Aug 2020 07:14:43 +0000
+Message-ID: <96657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96603
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96657
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4fb1055b12a61eea3648b0881227a004ccb5c88b.
+###### Motivation for this change
+
+I want to use `lua-resty-openidc` with openresty and keycloak to auth users with openid connect.
+
+###### Things done
+
+I did some basic test with openresty. The module seems to run. I didn't test any auth yet.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96657
+base-commit: ddb59ca5ccfefd97920db682e165d0e3f226b2ec
