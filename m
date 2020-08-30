@@ -1,35 +1,46 @@
 From: "Johannes Arnold" <johannes.arnold@stud.uni-hannover.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add j0hax
-Date: Sun, 30 Aug 2020 18:46:02 +0000
-Message-ID: <96688.patch.e6f4f3a388bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] octoprint.python.pkgs.displaylayerprogress: init at 1.23.2
+Date: Sun, 30 Aug 2020 18:46:03 +0000
+Message-ID: <96688.patch.452e5b934846@nixpkgs.nixlore.dev>
 In-Reply-To: <96688@nixpkgs.nixlore.dev>
 References: <96688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96688/commits/e6f4f3a388bfee6b1554e056834ba477f7704c59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96688/commits/452e5b934846dc1b5607341df9ee0a2a249570bd
 X-GitHub-Login: j0hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/applications/misc/octoprint/plugins.nix | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 2507b7f20baf..c185837e30a2 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3623,6 +3623,12 @@
-     githubId = 26877687;
-     name = "Yurii Izorkin";
+diff --git a/pkgs/applications/misc/octoprint/plugins.nix b/pkgs/applications/misc/octoprint/plugins.nix
+index b5d52f5e5f89..a4b32d280c8f 100644
+--- a/pkgs/applications/misc/octoprint/plugins.nix
++++ b/pkgs/applications/misc/octoprint/plugins.nix
+@@ -252,4 +252,23 @@ in {
+       maintainers = with maintainers; [ WhittlesJr ];
+     };
    };
-+  j0hax = {
-+    name = "Johannes Arnold";
-+    email = "johannes.arnold@stud.uni-hannover.de";
-+    github = "j0hax";
-+    githubId = 3802620;
++
++  displaylayerprogress = buildPlugin rec {
++    pname = "OctoPrint-DisplayLayerProgress";
++    version = "1.23.2";
++
++    src = fetchFromGitHub {
++      owner = "OllisGit";
++      repo = pname;
++      rev = version;
++      sha256 = "0yv8gy5dq0rl7zxkvqa98az391aiixl8wbzkyvbmpjar9r6whdzm";
++    };
++
++    meta = with stdenv.lib; {
++      description = "OctoPrint-Plugin that sends the current progress of a print via M117 command";
++      homepage = "https://github.com/OllisGit/OctoPrint-DisplayLayerProgress";
++      license = licenses.agpl3;
++      maintainers = with maintainers; [ j0hax ];
++    };
 +  };
-   jacg = {
-     name = "Jacek Generowicz";
-     email = "jacg@my-post-office.net";
+ }
