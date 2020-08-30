@@ -1,57 +1,75 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] xorg.fontbitstreamtype1: generate .otf fonts
-Date: Sun, 30 Aug 2020 14:39:12 +0000
-Message-ID: <96680.patch.8cadf94a4d3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] xorg: mark fonts with proprietary licences as unfree
+Date: Sun, 30 Aug 2020 14:39:13 +0000
+Message-ID: <96680.patch.c45160366b82@nixpkgs.nixlore.dev>
 In-Reply-To: <96680@nixpkgs.nixlore.dev>
 References: <96680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96680/commits/8cadf94a4d3c521be5bda588ffcdb0b925395389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96680/commits/c45160366b824a2d7a70c14b9ef1f797718fdd45
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/x11/xorg/overrides.nix | 23 ++++++++++++++++++++++-
- 1 file changed, 22 insertions(+), 1 deletion(-)
+ pkgs/servers/x11/xorg/overrides.nix | 42 ++++++++++++++++++++++++++---
+ 1 file changed, 38 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 092764a3d9d8..a822ad989acb 100644
+index a822ad989acb..80112755e6df 100644
 --- a/pkgs/servers/x11/xorg/overrides.nix
 +++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -1,7 +1,7 @@
- { abiCompat ? null,
-   stdenv, makeWrapper, fetchurl, fetchpatch, fetchFromGitLab, buildPackages,
-   automake, autoconf, gettext, libiconv, libtool, intltool,
--  freetype, tradcpp, fontconfig, meson, ninja, ed,
-+  freetype, tradcpp, fontconfig, meson, ninja, ed, fontforge,
-   libGL, spice-protocol, zlib, libGLU, dbus, libunwind, libdrm,
-   mesa, udev, bootstrap_cmds, bison, flex, clangStdenv, autoreconfHook,
-   mcpp, epoxy, openssl, pkgconfig, llvm_6, python3,
-@@ -848,4 +848,25 @@ self: super:
-         --set XAPPLRESDIR ${placeholder "out"}/share/X11/app-defaults
-     '';
+@@ -50,10 +50,6 @@ self: super:
+     hardeningDisable = [ "format" ];
    });
-+
-+  # convert Type1 vector fonts to OpenType fonts
-+  fontbitstreamtype1 = super.fontbitstreamtype1.overrideAttrs (attrs: {
-+    nativeBuildInputs = attrs.nativeBuildInputs ++ [ fontforge ];
-+
-+    postBuild = ''
-+      # convert Postscript (Type 1) font to otf
-+      for i in $(find -type f -name '*.pfa' -o -name '*.pfb'); do
-+          name=$(basename $i | cut -d. -f1)
-+          fontforge -lang=ff -c "Open(\"$i\"); Generate(\"$name.otf\")"
-+      done
-+    '';
-+
-+    postInstall = ''
-+      # install the otf fonts
-+      fontDir="$out/lib/X11/fonts/misc/"
-+      install -D -m 644 -t "$fontDir" *.otf
-+      mkfontscale "$fontDir"
-+    '';
-+  });
-+
+ 
+-  fontbhttf = super.fontbhttf.overrideAttrs (attrs: {
+-    meta = attrs.meta // { license = lib.licenses.unfreeRedistributable; };
+-  });
+-
+   fontmiscmisc = super.fontmiscmisc.overrideAttrs (attrs: {
+     postInstall =
+       ''
+@@ -870,3 +866,41 @@ self: super:
+   });
+ 
  }
++
++# mark some packages as unfree
++// (
++  let
++    # unfree but redistributable
++    redist = [
++      "fontadobeutopiatype1"
++      "fontadobeutopia100dpi"
++      "fontadobeutopia75dpi"
++      "fontbhtype1"
++      "fontibmtype1"
++      "fontbhttf"
++      "fontbh100dpi"
++      "fontbh75dpi"
++    ];
++
++    # unfree, possibly not redistributable
++    unfree = [
++      # no license, just a copyright notice
++      "fontbhlucidatypewriter100dpi"
++      "fontbhlucidatypewriter75dpi"
++      "fontdaewoomisc"
++
++      # unclear license, "permission to use"?
++      "fontjismisc"
++    ];
++
++    setLicense = license: name:
++      super.${name}.overrideAttrs (attrs: {
++        meta = attrs.meta // { inherit license; };
++      });
++    mapNamesToAttrs = f: names: with lib;
++      listToAttrs (zipListsWith nameValuePair names (map f names));
++
++  in
++    mapNamesToAttrs (setLicense lib.licenses.unfreeRedistributable) redist //
++    mapNamesToAttrs (setLicense lib.licenses.unfree) unfree
++)
