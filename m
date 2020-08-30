@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fwupd fails to build since systemd 246 upgrade
-Date: Sun, 30 Aug 2020 09:59:26 +0000
-Message-ID: <96663.c683400665@nixpkgs.nixlore.dev>
-In-Reply-To: <96663@nixpkgs.nixlore.dev>
-References: <96663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] qt5: 5.14.2 -> 5.15.0
+Date: Sun, 30 Aug 2020 10:03:23 +0000
+Message-ID: <96619.c683401050@nixpkgs.nixlore.dev>
+In-Reply-To: <96619@nixpkgs.nixlore.dev>
+References: <96619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96663#issuecomment-683400665
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96619#issuecomment-683401050
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sigh. I wish our CI would complain loudly if we break things that depend on other thing inside PRs...
+I've rebased it to staging.
