@@ -1,77 +1,117 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dep2nix: regenerate deps.nix
-Date: Sun, 30 Aug 2020 23:17:20 +0000
-Message-ID: <96704.patch.fe2ed6a67340@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] leaps: regenerate deps.nix
+Date: Sun, 30 Aug 2020 23:17:21 +0000
+Message-ID: <96704.patch.bcfbf63018b9@nixpkgs.nixlore.dev>
 In-Reply-To: <96704@nixpkgs.nixlore.dev>
 References: <96704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96704/commits/fe2ed6a673403b40fdc3058aa81e7cbd9b4727af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96704/commits/bcfbf63018b92ab65591556504b594f4d051f663
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/dep2nix/deps.nix | 272 +++++++++++-------------
- 1 file changed, 128 insertions(+), 144 deletions(-)
+ pkgs/development/tools/leaps/deps.nix | 350 ++++++++++++--------------
+ 1 file changed, 165 insertions(+), 185 deletions(-)
 
-diff --git a/pkgs/development/tools/dep2nix/deps.nix b/pkgs/development/tools/dep2nix/deps.nix
-index fc9280e9df5b..ceedc50fc887 100644
---- a/pkgs/development/tools/dep2nix/deps.nix
-+++ b/pkgs/development/tools/dep2nix/deps.nix
-@@ -1,145 +1,129 @@
+diff --git a/pkgs/development/tools/leaps/deps.nix b/pkgs/development/tools/leaps/deps.nix
+index afaf42779b3e..ee06659c72ec 100644
+--- a/pkgs/development/tools/leaps/deps.nix
++++ b/pkgs/development/tools/leaps/deps.nix
+@@ -1,185 +1,165 @@
 -
 -  # file automatically generated from Gopkg.lock with https://github.com/nixcloud/dep2nix (golang dep)
 -  [
 -  
 -    {
--      goPackagePath  = "github.com/Masterminds/semver";
+-      goPackagePath  = "github.com/Azure/go-autorest";
 -      fetch = {
 -        type = "git";
--        url = "https://github.com/Masterminds/semver";
--        rev =  "a93e51b5a57ef416dac8bb02d11407b6f55d8929";
--        sha256 = "1rd3p135r7iw0lvaa6vk7afxna87chq61a7a0wqnxd3xgpnpa9ik";
+-        url = "https://github.com/Azure/go-autorest";
+-        rev =  "fc3b03a2d2d1f43fad3007038bd16f044f870722";
+-        sha256 = "1j6aqbizlpiqcywdsj4dy4i76g8fbqc7d61c22ppc9knw0968h4r";
 -      };
 -    }
 -    
 -    {
--      goPackagePath  = "github.com/Masterminds/vcs";
+-      goPackagePath  = "github.com/Jeffail/gabs";
 -      fetch = {
 -        type = "git";
--        url = "https://github.com/Masterminds/vcs";
--        rev =  "6f1c6d150500e452704e9863f68c2559f58616bf";
--        sha256 = "02bpyzccazw9lwqchcz349al4vlxnz4m5gzwigk02zg2qpa1j53j";
+-        url = "https://github.com/Jeffail/gabs";
+-        rev =  "2a3aa15961d5fee6047b8151b67ac2f08ba2c48c";
+-        sha256 = "1fx6fyl5x037viwlj319f3gsq749an17q5l6n2zvf3ny5wq0iqxr";
 -      };
 -    }
 -    
 -    {
--      goPackagePath  = "github.com/armon/go-radix";
+-      goPackagePath  = "github.com/amir/raidman";
 -      fetch = {
 -        type = "git";
--        url = "https://github.com/armon/go-radix";
--        rev =  "1fca145dffbcaa8fe914309b1ec0cfc67500fe61";
--        sha256 = "19jws9ngncpbhghzcy7biyb4r8jh14mzknyk67cvq6ln7kh1qyic";
+-        url = "https://github.com/amir/raidman";
+-        rev =  "1ccc43bfb9c93cb401a4025e49c64ba71e5e668b";
+-        sha256 = "074ckbyslrwn23q4x01hn3j7c3xngagn36lbli2g51n9j3x14jxr";
 -      };
 -    }
 -    
 -    {
--      goPackagePath  = "github.com/boltdb/bolt";
+-      goPackagePath  = "github.com/azure/azure-sdk-for-go";
 -      fetch = {
 -        type = "git";
--        url = "https://github.com/boltdb/bolt";
--        rev =  "2f1ce7a837dcb8da3ec595b1dac9d0632f0f99e8";
--        sha256 = "0z7j06lijfi4y30ggf2znak2zf2srv2m6c68ar712wd2ys44qb3r";
+-        url = "https://github.com/azure/azure-sdk-for-go";
+-        rev =  "21b68149ccf7c16b3f028bb4c7fd0ab458fe308f";
+-        sha256 = "0zlhrh3n9mc5w7r0sdaqmpqfm2d290b50an0k1bvrr892m4cnxaq";
 -      };
 -    }
 -    
 -    {
--      goPackagePath  = "github.com/golang/dep";
+-      goPackagePath  = "github.com/cenkalti/backoff";
 -      fetch = {
 -        type = "git";
--        url = "https://github.com/CrushedPixel/dep";
--        rev =  "fa9f32339c8855ebe7e7bc66e549036a7e06d37a";
--        sha256 = "1knaxs1ji1b0b68393f24r8qzvahxz9x7rqwc8jsjlshvpz0hlm6";
+-        url = "https://github.com/cenkalti/backoff";
+-        rev =  "61153c768f31ee5f130071d08fc82b85208528de";
+-        sha256 = "08x77mgb9zsj047n74rx6c16jjx985lmy4s6fl58mdgxgxjv54y5";
+-      };
+-    }
+-    
+-    {
+-      goPackagePath  = "github.com/dgrijalva/jwt-go";
+-      fetch = {
+-        type = "git";
+-        url = "https://github.com/dgrijalva/jwt-go";
+-        rev =  "dbeaa9332f19a944acb5736b4456cfcc02140e29";
+-        sha256 = "0zk6l6kzsjdijfn7c4h0aywdjx5j2hjwi67vy1k6wr46hc8ks2hs";
+-      };
+-    }
+-    
+-    {
+-      goPackagePath  = "github.com/elazarl/go-bindata-assetfs";
+-      fetch = {
+-        type = "git";
+-        url = "https://github.com/elazarl/go-bindata-assetfs";
+-        rev =  "30f82fa23fd844bd5bb1e5f216db87fd77b5eb43";
+-        sha256 = "1swfb37g6sga3awvcmxf49ngbpvjv7ih5an9f8ixjqcfcwnb7nzp";
+-      };
+-    }
+-    
+-    {
+-      goPackagePath  = "github.com/garyburd/redigo";
+-      fetch = {
+-        type = "git";
+-        url = "https://github.com/garyburd/redigo";
+-        rev =  "d1ed5c67e5794de818ea85e6b522fda02623a484";
+-        sha256 = "0gw18k9kg93hvdks93hckrdqppg1bav82sp2c98q6z36dkvaih24";
+-      };
+-    }
+-    
+-    {
+-      goPackagePath  = "github.com/go-sql-driver/mysql";
+-      fetch = {
+-        type = "git";
+-        url = "https://github.com/go-sql-driver/mysql";
+-        rev =  "a0583e0143b1624142adab07e0e97fe106d99561";
+-        sha256 = "1rw1m91dpm23s6nn6jc4zi6rq2mgl7zx07gyadrdn0sh7cj8c89d";
 -      };
 -    }
 -    
@@ -80,58 +120,58 @@ index fc9280e9df5b..ceedc50fc887 100644
 -      fetch = {
 -        type = "git";
 -        url = "https://github.com/golang/protobuf";
--        rev =  "bbd03ef6da3a115852eaf24c8a1c46aeb39aa175";
--        sha256 = "1pyli3dcagi7jzpiazph4fhkz7a3z4bhd25nwbb7g0iy69b8z1g4";
+-        rev =  "925541529c1fa6821df4e44ce2723319eb2be768";
+-        sha256 = "1d3zjvhl115l23xakj0014qpjchivlg098h10v5nfirkk1i9f9sa";
 -      };
 -    }
 -    
 -    {
--      goPackagePath  = "github.com/jmank88/nuts";
+-      goPackagePath  = "github.com/gorilla/websocket";
 -      fetch = {
 -        type = "git";
--        url = "https://github.com/jmank88/nuts";
--        rev =  "8b28145dffc87104e66d074f62ea8080edfad7c8";
--        sha256 = "1d0xj1dj1lfalq3pg15h0c645n84lf122xx3zkm7hawq9zri6n5k";
+-        url = "https://github.com/gorilla/websocket";
+-        rev =  "ea4d1f681babbce9545c9c5f3d5194a789c89f5b";
+-        sha256 = "1bhgs2542qs49p1dafybqxfs2qc072xv41w5nswyrknwyjxxs2a1";
 -      };
 -    }
 -    
 -    {
--      goPackagePath  = "github.com/nightlyone/lockfile";
+-      goPackagePath  = "github.com/kardianos/osext";
 -      fetch = {
 -        type = "git";
--        url = "https://github.com/nightlyone/lockfile";
--        rev =  "6a197d5ea61168f2ac821de2b7f011b250904900";
--        sha256 = "03znnf6rzyyi4h4qj81py1xpfs3pnfm39j4bfc9qzakz5j9y1gdl";
+-        url = "https://github.com/kardianos/osext";
+-        rev =  "ae77be60afb1dcacde03767a8c37337fad28ac14";
+-        sha256 = "056dkgxrqjj5r18bnc3knlpgdz5p3yvp12y4y978hnsfhwaqvbjz";
 -      };
 -    }
 -    
 -    {
--      goPackagePath  = "github.com/pelletier/go-toml";
+-      goPackagePath  = "github.com/lib/pq";
 -      fetch = {
 -        type = "git";
--        url = "https://github.com/pelletier/go-toml";
--        rev =  "acdc4509485b587f5e675510c4f2c63e90ff68a8";
--        sha256 = "1y5m9pngxhsfzcnxh8ma5nsllx74wn0jr47p2n6i3inrjqxr12xh";
+-        url = "https://github.com/lib/pq";
+-        rev =  "88edab0803230a3898347e77b474f8c1820a1f20";
+-        sha256 = "02y7c8xy33x5q4167x2drzrys41nfi7wxxp9hy4vpazfws88al9p";
 -      };
 -    }
 -    
 -    {
--      goPackagePath  = "github.com/pkg/errors";
+-      goPackagePath  = "github.com/marstr/guid";
 -      fetch = {
 -        type = "git";
--        url = "https://github.com/pkg/errors";
--        rev =  "645ef00459ed84a119197bfb8d8205042c6df63d";
--        sha256 = "001i6n71ghp2l6kdl3qq1v2vmghcz3kicv9a5wgcihrzigm75pp5";
+-        url = "https://github.com/marstr/guid";
+-        rev =  "8bdf7d1a087ccc975cf37dd6507da50698fd19ca";
+-        sha256 = "1mxcigzfc1bbh5b616hm89bp06allhwcsas9v9lks235h0acgn4x";
 -      };
 -    }
 -    
 -    {
--      goPackagePath  = "github.com/sdboyer/constext";
+-      goPackagePath  = "github.com/satori/go.uuid";
 -      fetch = {
 -        type = "git";
--        url = "https://github.com/sdboyer/constext";
--        rev =  "836a144573533ea4da4e6929c235fd348aed1c80";
--        sha256 = "0055yw73di4spa1wwpa2pyb708wmh9r3xd8dcv8pn81dba94if1w";
+-        url = "https://github.com/satori/go.uuid";
+-        rev =  "f58768cc1a7a7e77a3bd49e98cdd21419399b6a3";
+-        sha256 = "1j4s5pfg2ldm35y8ls8jah4dya2grfnx2drb4jcbjsyrp4cm5yfb";
 -      };
 -    }
 -    
@@ -140,76 +180,114 @@ index fc9280e9df5b..ceedc50fc887 100644
 -      fetch = {
 -        type = "git";
 -        url = "https://go.googlesource.com/net";
--        rev =  "dc948dff8834a7fe1ca525f8d04e261c2b56e70d";
--        sha256 = "0gkw1am63agb1rgpxr2qhns9npr99mzwrxg7px88qq8h93zzd4kg";
+-        rev =  "cbe0f9307d0156177f9dd5dc85da1a31abc5f2fb";
+-        sha256 = "1hmpqkxh97ayyy0xcdvf1bwirwja4wyin3sh0fzjlh93aqmqgylf";
 -      };
 -    }
 -    
 -    {
--      goPackagePath  = "golang.org/x/sync";
+-      goPackagePath  = "gopkg.in/alexcesaro/statsd.v2";
 -      fetch = {
 -        type = "git";
--        url = "https://go.googlesource.com/sync";
--        rev =  "fd80eb99c8f653c847d294a001bdf2a3a6f768f5";
--        sha256 = "12lzldlj1cqc1babp1hkkn76fglzn5abkqvmbpr4f2j95mf9x836";
+-        url = "https://gopkg.in/alexcesaro/statsd.v2";
+-        rev =  "7fea3f0d2fab1ad973e641e51dba45443a311a90";
+-        sha256 = "02jdx68vicwsgabrnwgg1rvc45rinyh8ikinqgbqc56c5hkx3brj";
 -      };
 -    }
 -    
 -    {
--      goPackagePath  = "golang.org/x/sys";
+-      goPackagePath  = "gopkg.in/yaml.v2";
 -      fetch = {
 -        type = "git";
--        url = "https://go.googlesource.com/sys";
--        rev =  "37707fdb30a5b38865cfb95e5aab41707daec7fd";
--        sha256 = "1abrr2507a737hdqv4q7pw7hv6ls9pdiq9crhdi52r3gcz6hvizg";
+-        url = "https://gopkg.in/yaml.v2";
+-        rev =  "d670f9405373e636a5a2765eea47fac0c9bc91a4";
+-        sha256 = "1w1xid51n8v1mydn2m3vgggw8qgpd5a5sr62snsc77d99fpjsrs0";
 -      };
 -    }
 -    
+-]
+\ No newline at end of file
 +# file generated from Gopkg.lock using dep2nix (https://github.com/nixcloud/dep2nix)
 +[
 +  {
-+    goPackagePath  = "github.com/Masterminds/semver";
++    goPackagePath  = "github.com/Azure/go-autorest";
 +    fetch = {
 +      type = "git";
-+      url = "https://github.com/carolynvs/semver.git";
-+      rev =  "a93e51b5a57ef416dac8bb02d11407b6f55d8929";
-+      sha256 = "1rd3p135r7iw0lvaa6vk7afxna87chq61a7a0wqnxd3xgpnpa9ik";
++      url = "https://github.com/Azure/go-autorest";
++      rev =  "fc3b03a2d2d1f43fad3007038bd16f044f870722";
++      sha256 = "1j6aqbizlpiqcywdsj4dy4i76g8fbqc7d61c22ppc9knw0968h4r";
 +    };
 +  }
 +  {
-+    goPackagePath  = "github.com/Masterminds/vcs";
++    goPackagePath  = "github.com/Jeffail/gabs";
 +    fetch = {
 +      type = "git";
-+      url = "https://github.com/Masterminds/vcs";
-+      rev =  "6f1c6d150500e452704e9863f68c2559f58616bf";
-+      sha256 = "02bpyzccazw9lwqchcz349al4vlxnz4m5gzwigk02zg2qpa1j53j";
++      url = "https://github.com/Jeffail/gabs";
++      rev =  "2a3aa15961d5fee6047b8151b67ac2f08ba2c48c";
++      sha256 = "1fx6fyl5x037viwlj319f3gsq749an17q5l6n2zvf3ny5wq0iqxr";
 +    };
 +  }
 +  {
-+    goPackagePath  = "github.com/armon/go-radix";
++    goPackagePath  = "github.com/amir/raidman";
 +    fetch = {
 +      type = "git";
-+      url = "https://github.com/armon/go-radix";
-+      rev =  "1fca145dffbcaa8fe914309b1ec0cfc67500fe61";
-+      sha256 = "19jws9ngncpbhghzcy7biyb4r8jh14mzknyk67cvq6ln7kh1qyic";
++      url = "https://github.com/amir/raidman";
++      rev =  "1ccc43bfb9c93cb401a4025e49c64ba71e5e668b";
++      sha256 = "074ckbyslrwn23q4x01hn3j7c3xngagn36lbli2g51n9j3x14jxr";
 +    };
 +  }
 +  {
-+    goPackagePath  = "github.com/boltdb/bolt";
++    goPackagePath  = "github.com/azure/azure-sdk-for-go";
 +    fetch = {
 +      type = "git";
-+      url = "https://github.com/boltdb/bolt";
-+      rev =  "2f1ce7a837dcb8da3ec595b1dac9d0632f0f99e8";
-+      sha256 = "0z7j06lijfi4y30ggf2znak2zf2srv2m6c68ar712wd2ys44qb3r";
++      url = "https://github.com/azure/azure-sdk-for-go";
++      rev =  "21b68149ccf7c16b3f028bb4c7fd0ab458fe308f";
++      sha256 = "0zlhrh3n9mc5w7r0sdaqmpqfm2d290b50an0k1bvrr892m4cnxaq";
 +    };
 +  }
 +  {
-+    goPackagePath  = "github.com/golang/dep";
++    goPackagePath  = "github.com/cenkalti/backoff";
 +    fetch = {
 +      type = "git";
-+      url = "https://github.com/CrushedPixel/dep";
-+      rev =  "fa9f32339c8855ebe7e7bc66e549036a7e06d37a";
-+      sha256 = "1knaxs1ji1b0b68393f24r8qzvahxz9x7rqwc8jsjlshvpz0hlm6";
++      url = "https://github.com/cenkalti/backoff";
++      rev =  "61153c768f31ee5f130071d08fc82b85208528de";
++      sha256 = "08x77mgb9zsj047n74rx6c16jjx985lmy4s6fl58mdgxgxjv54y5";
++    };
++  }
++  {
++    goPackagePath  = "github.com/dgrijalva/jwt-go";
++    fetch = {
++      type = "git";
++      url = "https://github.com/dgrijalva/jwt-go";
++      rev =  "dbeaa9332f19a944acb5736b4456cfcc02140e29";
++      sha256 = "0zk6l6kzsjdijfn7c4h0aywdjx5j2hjwi67vy1k6wr46hc8ks2hs";
++    };
++  }
++  {
++    goPackagePath  = "github.com/elazarl/go-bindata-assetfs";
++    fetch = {
++      type = "git";
++      url = "https://github.com/elazarl/go-bindata-assetfs";
++      rev =  "30f82fa23fd844bd5bb1e5f216db87fd77b5eb43";
++      sha256 = "1swfb37g6sga3awvcmxf49ngbpvjv7ih5an9f8ixjqcfcwnb7nzp";
++    };
++  }
++  {
++    goPackagePath  = "github.com/garyburd/redigo";
++    fetch = {
++      type = "git";
++      url = "https://github.com/garyburd/redigo";
++      rev =  "d1ed5c67e5794de818ea85e6b522fda02623a484";
++      sha256 = "0gw18k9kg93hvdks93hckrdqppg1bav82sp2c98q6z36dkvaih24";
++    };
++  }
++  {
++    goPackagePath  = "github.com/go-sql-driver/mysql";
++    fetch = {
++      type = "git";
++      url = "https://github.com/go-sql-driver/mysql";
++      rev =  "a0583e0143b1624142adab07e0e97fe106d99561";
++      sha256 = "1rw1m91dpm23s6nn6jc4zi6rq2mgl7zx07gyadrdn0sh7cj8c89d";
 +    };
 +  }
 +  {
@@ -217,53 +295,53 @@ index fc9280e9df5b..ceedc50fc887 100644
 +    fetch = {
 +      type = "git";
 +      url = "https://github.com/golang/protobuf";
-+      rev =  "bbd03ef6da3a115852eaf24c8a1c46aeb39aa175";
-+      sha256 = "1pyli3dcagi7jzpiazph4fhkz7a3z4bhd25nwbb7g0iy69b8z1g4";
++      rev =  "925541529c1fa6821df4e44ce2723319eb2be768";
++      sha256 = "1d3zjvhl115l23xakj0014qpjchivlg098h10v5nfirkk1i9f9sa";
 +    };
 +  }
 +  {
-+    goPackagePath  = "github.com/jmank88/nuts";
++    goPackagePath  = "github.com/gorilla/websocket";
 +    fetch = {
 +      type = "git";
-+      url = "https://github.com/jmank88/nuts";
-+      rev =  "8b28145dffc87104e66d074f62ea8080edfad7c8";
-+      sha256 = "1d0xj1dj1lfalq3pg15h0c645n84lf122xx3zkm7hawq9zri6n5k";
++      url = "https://github.com/gorilla/websocket";
++      rev =  "ea4d1f681babbce9545c9c5f3d5194a789c89f5b";
++      sha256 = "1bhgs2542qs49p1dafybqxfs2qc072xv41w5nswyrknwyjxxs2a1";
 +    };
 +  }
 +  {
-+    goPackagePath  = "github.com/nightlyone/lockfile";
++    goPackagePath  = "github.com/kardianos/osext";
 +    fetch = {
 +      type = "git";
-+      url = "https://github.com/nightlyone/lockfile";
-+      rev =  "6a197d5ea61168f2ac821de2b7f011b250904900";
-+      sha256 = "03znnf6rzyyi4h4qj81py1xpfs3pnfm39j4bfc9qzakz5j9y1gdl";
++      url = "https://github.com/kardianos/osext";
++      rev =  "ae77be60afb1dcacde03767a8c37337fad28ac14";
++      sha256 = "056dkgxrqjj5r18bnc3knlpgdz5p3yvp12y4y978hnsfhwaqvbjz";
 +    };
 +  }
 +  {
-+    goPackagePath  = "github.com/pelletier/go-toml";
++    goPackagePath  = "github.com/lib/pq";
 +    fetch = {
 +      type = "git";
-+      url = "https://github.com/pelletier/go-toml";
-+      rev =  "acdc4509485b587f5e675510c4f2c63e90ff68a8";
-+      sha256 = "1y5m9pngxhsfzcnxh8ma5nsllx74wn0jr47p2n6i3inrjqxr12xh";
++      url = "https://github.com/lib/pq";
++      rev =  "88edab0803230a3898347e77b474f8c1820a1f20";
++      sha256 = "02y7c8xy33x5q4167x2drzrys41nfi7wxxp9hy4vpazfws88al9p";
 +    };
 +  }
 +  {
-+    goPackagePath  = "github.com/pkg/errors";
++    goPackagePath  = "github.com/marstr/guid";
 +    fetch = {
 +      type = "git";
-+      url = "https://github.com/pkg/errors";
-+      rev =  "645ef00459ed84a119197bfb8d8205042c6df63d";
-+      sha256 = "001i6n71ghp2l6kdl3qq1v2vmghcz3kicv9a5wgcihrzigm75pp5";
++      url = "https://github.com/marstr/guid";
++      rev =  "8bdf7d1a087ccc975cf37dd6507da50698fd19ca";
++      sha256 = "1mxcigzfc1bbh5b616hm89bp06allhwcsas9v9lks235h0acgn4x";
 +    };
 +  }
 +  {
-+    goPackagePath  = "github.com/sdboyer/constext";
++    goPackagePath  = "github.com/satori/go.uuid";
 +    fetch = {
 +      type = "git";
-+      url = "https://github.com/sdboyer/constext";
-+      rev =  "836a144573533ea4da4e6929c235fd348aed1c80";
-+      sha256 = "0055yw73di4spa1wwpa2pyb708wmh9r3xd8dcv8pn81dba94if1w";
++      url = "https://github.com/satori/go.uuid";
++      rev =  "f58768cc1a7a7e77a3bd49e98cdd21419399b6a3";
++      sha256 = "1j4s5pfg2ldm35y8ls8jah4dya2grfnx2drb4jcbjsyrp4cm5yfb";
 +    };
 +  }
 +  {
@@ -271,26 +349,26 @@ index fc9280e9df5b..ceedc50fc887 100644
 +    fetch = {
 +      type = "git";
 +      url = "https://go.googlesource.com/net";
-+      rev =  "dc948dff8834a7fe1ca525f8d04e261c2b56e70d";
-+      sha256 = "0gkw1am63agb1rgpxr2qhns9npr99mzwrxg7px88qq8h93zzd4kg";
++      rev =  "cbe0f9307d0156177f9dd5dc85da1a31abc5f2fb";
++      sha256 = "1hmpqkxh97ayyy0xcdvf1bwirwja4wyin3sh0fzjlh93aqmqgylf";
 +    };
 +  }
 +  {
-+    goPackagePath  = "golang.org/x/sync";
++    goPackagePath  = "gopkg.in/alexcesaro/statsd.v2";
 +    fetch = {
 +      type = "git";
-+      url = "https://go.googlesource.com/sync";
-+      rev =  "fd80eb99c8f653c847d294a001bdf2a3a6f768f5";
-+      sha256 = "12lzldlj1cqc1babp1hkkn76fglzn5abkqvmbpr4f2j95mf9x836";
++      url = "https://github.com/alexcesaro/statsd";
++      rev =  "7fea3f0d2fab1ad973e641e51dba45443a311a90";
++      sha256 = "02jdx68vicwsgabrnwgg1rvc45rinyh8ikinqgbqc56c5hkx3brj";
 +    };
 +  }
 +  {
-+    goPackagePath  = "golang.org/x/sys";
++    goPackagePath  = "gopkg.in/yaml.v2";
 +    fetch = {
 +      type = "git";
-+      url = "https://go.googlesource.com/sys";
-+      rev =  "37707fdb30a5b38865cfb95e5aab41707daec7fd";
-+      sha256 = "1abrr2507a737hdqv4q7pw7hv6ls9pdiq9crhdi52r3gcz6hvizg";
++      url = "https://github.com/go-yaml/yaml";
++      rev =  "d670f9405373e636a5a2765eea47fac0c9bc91a4";
++      sha256 = "1w1xid51n8v1mydn2m3vgggw8qgpd5a5sr62snsc77d99fpjsrs0";
 +    };
 +  }
- ]
++]
