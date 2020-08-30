@@ -1,22 +1,17 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: =?utf-8?q?F=C3=A9lix_Baylac-Jacqu=C3=A9?= <felix@alternativebit.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.systemd-networkd: fix test flakiness
-Date: Sun, 30 Aug 2020 19:10:13 +0000
-Message-ID: <96690@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.systemd-networkd: fix test flakiness
+Date: Sun, 30 Aug 2020 19:10:14 +0000
+Message-ID: <96690.patch.f63c842f1ef7@nixpkgs.nixlore.dev>
+In-Reply-To: <96690@nixpkgs.nixlore.dev>
+References: <96690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96690/commits/f63c842f1ef7b58eaae49b1f9e7d57e450769741
 X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes #96642
-
-###### Things done
-
-```
 The original idea for this test was, on top of providing a networkd
 test, to provide newcomers with a sample configuration they could use
 to get started with networkd.
@@ -41,24 +36,33 @@ We're removing this tmp file in favor of pointing networkd directly to
 the Nix store. This is clearly something that shouldn't be done in the
 real world for a private file: the store is world-readable. However,
 this is the only way I found to fix this test flakiness for now.
-```
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-@GrahamcOfBorg test systemd-networkd
-
-CC @JJJollyjim @Ma27
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96690
-base-commit: 071b49b38081a5c1115181d75d22dfce4d9a737c
+ nixos/tests/systemd-networkd.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/tests/systemd-networkd.nix b/nixos/tests/systemd-networkd.nix
+index 162970e67537..d5fb2431dbad 100644
+--- a/nixos/tests/systemd-networkd.nix
++++ b/nixos/tests/systemd-networkd.nix
+@@ -7,16 +7,17 @@ let generateNodeConf = { lib, pkgs, config, privk, pubk, peerId, nodeId, ...}: {
+       virtualisation.vlans = [ 1 ];
+       environment.systemPackages = with pkgs; [ wireguard-tools ];
+       boot.extraModulePackages = [ config.boot.kernelPackages.wireguard ];
+-      systemd.tmpfiles.rules = [
+-        "f /run/wg_priv 0640 root systemd-network - ${privk}"
+-      ];
+       systemd.network = {
+         enable = true;
+         netdevs = {
+           "90-wg0" = {
+             netdevConfig = { Kind = "wireguard"; Name = "wg0"; };
+             wireguardConfig = {
+-              PrivateKeyFile = "/run/wg_priv";
++              # NOTE: we're storing the wireguard private key in the
++              #       store for this test. Do not do this in the real
++              #       world. Keep in mind the nix store is
++              #       world-readable.
++              PrivateKeyFile = pkgs.writeText "wg0-priv" privk;
+               ListenPort = 51820;
+               FirewallMark = 42;
+             };
