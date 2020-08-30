@@ -1,75 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "catern" <catern@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xorg: mark fonts with proprietary licences as unfree
-Date: Sun, 30 Aug 2020 14:39:13 +0000
-Message-ID: <96680.patch.c45160366b82@nixpkgs.nixlore.dev>
-In-Reply-To: <96680@nixpkgs.nixlore.dev>
-References: <96680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] databricks-connect: init at 7.1.0
+Date: Sun, 30 Aug 2020 14:50:55 +0000
+Message-ID: <96638.rc479779396@nixpkgs.nixlore.dev>
+In-Reply-To: <96638.rc479689534@nixpkgs.nixlore.dev>
+References: <96638@nixpkgs.nixlore.dev> <96638.rc479689534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96680/commits/c45160366b824a2d7a70c14b9ef1f797718fdd45
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96638#discussion_r479779396
+X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/x11/xorg/overrides.nix | 42 ++++++++++++++++++++++++++---
- 1 file changed, 38 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/development/python-modules/databricks-connect/default.nix b/pkgs/development/python-modules/databricks-connect/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  version = "7.1.0";
+> +  sha256 = "996a9d0f271f6c7edbd2d85b2efb6ff4e58d15222e80f87ca17fdbf224e17056";
+> +
+> +  disabled = !isPy37;
+> +
+> +  src = fetchPypi { inherit pname version sha256; };
+> +
+> +  sourceRoot = ".";
 
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index a822ad989acb..80112755e6df 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -50,10 +50,6 @@ self: super:
-     hardeningDisable = [ "format" ];
-   });
- 
--  fontbhttf = super.fontbhttf.overrideAttrs (attrs: {
--    meta = attrs.meta // { license = lib.licenses.unfreeRedistributable; };
--  });
--
-   fontmiscmisc = super.fontmiscmisc.overrideAttrs (attrs: {
-     postInstall =
-       ''
-@@ -870,3 +866,41 @@ self: super:
-   });
- 
- }
-+
-+# mark some packages as unfree
-+// (
-+  let
-+    # unfree but redistributable
-+    redist = [
-+      "fontadobeutopiatype1"
-+      "fontadobeutopia100dpi"
-+      "fontadobeutopia75dpi"
-+      "fontbhtype1"
-+      "fontibmtype1"
-+      "fontbhttf"
-+      "fontbh100dpi"
-+      "fontbh75dpi"
-+    ];
-+
-+    # unfree, possibly not redistributable
-+    unfree = [
-+      # no license, just a copyright notice
-+      "fontbhlucidatypewriter100dpi"
-+      "fontbhlucidatypewriter75dpi"
-+      "fontdaewoomisc"
-+
-+      # unclear license, "permission to use"?
-+      "fontjismisc"
-+    ];
-+
-+    setLicense = license: name:
-+      super.${name}.overrideAttrs (attrs: {
-+        meta = attrs.meta // { inherit license; };
-+      });
-+    mapNamesToAttrs = f: names: with lib;
-+      listToAttrs (zipListsWith nameValuePair names (map f names));
-+
-+  in
-+    mapNamesToAttrs (setLicense lib.licenses.unfreeRedistributable) redist //
-+    mapNamesToAttrs (setLicense lib.licenses.unfree) unfree
-+)
+I mean the sourceRoot = "."
