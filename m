@@ -1,38 +1,35 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] droopy: use python 3.7 for macpath
-Date: Sun, 30 Aug 2020 11:07:16 +0000
-Message-ID: <96671@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] droopy: use python 3.7 for macpath
+Date: Sun, 30 Aug 2020 11:07:17 +0000
+Message-ID: <96671.patch.1e89f9fd88b1@nixpkgs.nixlore.dev>
+In-Reply-To: <96671@nixpkgs.nixlore.dev>
+References: <96671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96671/commits/1e89f9fd88b11dcdea87ccdf322930d8953635be
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-The `macpath` module droopy uses got removed in python 3.8. Use Python 2.7 for droopy, since droopy originally targets that version.
-
-cc @Profpatsch
-
-[Upstream issue](https://github.com/stackp/Droopy/issues/27), main problem is that `droopy` is unmaintained.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+droopy uses the macpath module which got removed in python 3.8. Pinning
+the python version to 3.7 fixes the ensuing runtime failure (for now).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96671
-base-commit: 6716867eb3e763818000eab04f378b86cadc2894
+ pkgs/top-level/all-packages.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f421922b0e9a..d3fe8dbaeddc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19890,9 +19890,7 @@ in
+     buildServerGui = false;
+   };
+ 
+-  droopy = callPackage ../applications/networking/droopy {
+-    inherit (python3Packages) wrapPython;
+-  };
++  droopy = python37Packages.callPackage ../applications/networking/droopy { };
+ 
+   drumgizmo = callPackage ../applications/audio/drumgizmo { };
+ 
