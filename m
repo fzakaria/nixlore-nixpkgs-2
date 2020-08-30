@@ -1,31 +1,30 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "Kevin Cox" <kevincox@kevincox.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] neovim-qt: Add homepage.
-Date: Sun, 30 Aug 2020 13:44:02 +0000
-Message-ID: <96678@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] neovim-qt: Add homepage.
+Date: Sun, 30 Aug 2020 13:44:03 +0000
+Message-ID: <96678.patch.028173ca51ef@nixpkgs.nixlore.dev>
+In-Reply-To: <96678@nixpkgs.nixlore.dev>
+References: <96678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96678/commits/028173ca51eff1bcf25bbb84fed68991aadb1611
 X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96678
-base-commit: f1d233e5be8be745f36254bec63fd45e97f6a25c
+ pkgs/applications/editors/neovim/qt.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/editors/neovim/qt.nix b/pkgs/applications/editors/neovim/qt.nix
+index 8fe93d37c7e8..90ffb96dcb57 100644
+--- a/pkgs/applications/editors/neovim/qt.nix
++++ b/pkgs/applications/editors/neovim/qt.nix
+@@ -38,6 +38,7 @@ let
+ 
+     meta = with stdenv.lib; {
+       description = "Neovim client library and GUI, in Qt5";
++      homepage = https://github.com/equalsraf/neovim-qt; 
+       license     = licenses.isc;
+       maintainers = with maintainers; [ peterhoeg ];
+       inherit (neovim.meta) platforms;
