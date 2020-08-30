@@ -1,33 +1,66 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.fdkaac: init at 0.3.2
-Date: Sun, 30 Aug 2020 05:39:37 +0000
-Message-ID: <96656@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.fdkaac: init at 0.3.2
+Date: Sun, 30 Aug 2020 05:39:38 +0000
+Message-ID: <96656.patch.c5ca4a744906@nixpkgs.nixlore.dev>
+In-Reply-To: <96656@nixpkgs.nixlore.dev>
+References: <96656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96656/commits/c5ca4a744906a9e34e7eb9c60c2fc7f9bb3b4dfb
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Dependency of recent liquidsoap.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96656
-base-commit: b3beb74d7c1d2d1ca65d6e4beb55524d9c454a2e
+ .../ocaml-modules/fdkaac/default.nix          | 27 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/fdkaac/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/fdkaac/default.nix b/pkgs/development/ocaml-modules/fdkaac/default.nix
+new file mode 100644
+index 000000000000..d3915b65935e
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/fdkaac/default.nix
+@@ -0,0 +1,27 @@
++{ lib, fetchFromGitHub, buildDunePackage, dune-configurator
++, fdk_aac
++}:
++
++buildDunePackage rec {
++  pname = "fdkaac";
++  version = "0.3.2";
++  src = fetchFromGitHub {
++    owner = "savonet";
++    repo = "ocaml-fdkaac";
++    rev = version;
++    sha256 = "10i6hsjkrpw7zgx99zvvka3sapd7zy53k7z4b6khj9rdrbrgznv8";
++  };
++
++  useDune2 = true;
++
++  buildInputs = [ dune-configurator ];
++  propagatedBuildInputs = [ fdk_aac ];
++
++  meta = {
++    description = "OCaml binding for the fdk-aac library";
++    inherit (src.meta) homepage;
++    license = lib.licenses.gpl2Only;
++    maintainers = [ lib.maintainers.vbgl ];
++  };
++
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index ba02c3bb5246..2deda94ebd42 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -284,6 +284,8 @@ let
+ 
+     farfadet = callPackage ../development/ocaml-modules/farfadet { };
+ 
++    fdkaac = callPackage ../development/ocaml-modules/fdkaac { };
++
+     fiat-p256 = callPackage ../development/ocaml-modules/fiat-p256 { };
+ 
+     fieldslib_p4 = callPackage ../development/ocaml-modules/fieldslib { };
