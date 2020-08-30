@@ -1,15 +1,15 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.pandoc-sidenote: 0.19.0.0 -> 0.20.0.0, remove broken
-Date: Sat, 29 Aug 2020 12:15:34 +0000
-Message-ID: <93421.c683282647@nixpkgs.nixlore.dev>
-In-Reply-To: <93421@nixpkgs.nixlore.dev>
-References: <93421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix make-ext4-fs.nix to work with empty files folder
+Date: Sun, 30 Aug 2020 13:08:15 +0000
+Message-ID: <93175.c683418799@nixpkgs.nixlore.dev>
+In-Reply-To: <93175@nixpkgs.nixlore.dev>
+References: <93175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93421#issuecomment-683282647
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93175#issuecomment-683418799
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti I think you have as much information as I have, I haven't been contacting the maintainer of pandoc-sidenote, and I haven't seen a response in the aforementioned issue upstream
+@maxhbr I think this can be closed as https://github.com/NixOS/nixpkgs/pull/93824 got merged. Still thanks for (the same but quicker) fix.
