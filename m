@@ -1,50 +1,36 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iconpack-obsidian: 4.12 -> 4.13
-Date: Sun, 30 Aug 2020 19:18:49 +0000
-Message-ID: <96691.patch.e59a14c3ec76@nixpkgs.nixlore.dev>
-In-Reply-To: <96691@nixpkgs.nixlore.dev>
-References: <96691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] webkitgtk: don't use clang stdenv
+Date: Sun, 30 Aug 2020 19:24:58 +0000
+Message-ID: <96692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96691/commits/e59a14c3ec7634b0099e5a48871789f419d5701f
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96692
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also add mint-x-icons as a dependency, as Mint-X is a parent theme of
-Obsidian.
----
- pkgs/data/icons/iconpack-obsidian/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Ughhhh this was terrible but it seems to now be fixed by [0].
+Though it doesn't seem the issue is entirely resolved- https://github.com/NixOS/nixpkgs/issues/36947.
 
-diff --git a/pkgs/data/icons/iconpack-obsidian/default.nix b/pkgs/data/icons/iconpack-obsidian/default.nix
-index 01443578057e..8fe21aabe36f 100644
---- a/pkgs/data/icons/iconpack-obsidian/default.nix
-+++ b/pkgs/data/icons/iconpack-obsidian/default.nix
-@@ -1,20 +1,20 @@
--{ stdenv, fetchFromGitHub, gtk3, gnome-icon-theme, hicolor-icon-theme }:
-+{ stdenv, fetchFromGitHub, gtk3, gnome-icon-theme, mint-x-icons, hicolor-icon-theme }:
- 
- stdenv.mkDerivation rec {
-   pname = "iconpack-obsidian";
--  version = "4.12";
-+  version = "4.13";
- 
-   src = fetchFromGitHub {
-     owner = "madmaxms";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0139ps707mh1zkypaxsqzy58mmsm5whdxxx2nbsmqfswb7qisz2b";
-+    sha256 = "1hh0hnd2d08l4n5r73fkngv08f8230pp94k9qq8xgmchvjfg6j8y";
-   };
- 
-   nativeBuildInputs = [ gtk3 ];
- 
--  propagatedBuildInputs = [ gnome-icon-theme hicolor-icon-theme ];
--  # still missing parent themes: Ambiant-MATE, Mint-X, Faenza-Dark, KFaenza
-+  propagatedBuildInputs = [ gnome-icon-theme mint-x-icons hicolor-icon-theme ];
-+  # still missing parent themes: Ambiant-MATE, Faenza-Dark, KFaenza
- 
-   dontDropIconThemeCache = true;
- 
+[0]: https://github.com/NixOS/nixpkgs/pull/91293
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96692
+base-commit: 071b49b38081a5c1115181d75d22dfce4d9a737c
