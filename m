@@ -1,16 +1,16 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mackerel-agent: init at 0.69.3
-Date: Sun, 30 Aug 2020 14:25:17 +0000
-Message-ID: <96679.c683426992@nixpkgs.nixlore.dev>
+Date: Sun, 30 Aug 2020 14:25:19 +0000
+Message-ID: <96679.c683426996@nixpkgs.nixlore.dev>
 In-Reply-To: <96679@nixpkgs.nixlore.dev>
 References: <96679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96679#issuecomment-683426992
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96679#issuecomment-683426996
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/marvin opt-in
-/status needs_reviewer
+
+Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
