@@ -1,15 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Removal of Machine.nested from test-driver broke several tests (chromium, dhparams, initrd-network-ssh, taskserver, virtualbox)
-Date: Sun, 30 Aug 2020 23:08:10 +0000
-Message-ID: <96699.closed.1598828890@nixpkgs.nixlore.dev>
-In-Reply-To: <96699@nixpkgs.nixlore.dev>
-References: <96699@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_Revert_=E2=80=9Cnixos/test-driver:_use_pythons_?= =?utf-8?q?logging_module=E2=80=9D_(#96254)?=
+Date: Sun, 30 Aug 2020 23:08:52 +0000
+Message-ID: <96703.c683482607@nixpkgs.nixlore.dev>
+In-Reply-To: <96703@nixpkgs.nixlore.dev>
+References: <96703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96703#issuecomment-683482607
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thanks. Hopefully @Mic92 can re-pr reverting this and fixing those test cases etc.
