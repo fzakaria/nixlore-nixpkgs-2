@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sonata: fix gsettings schemas
-Date: Sun, 30 Aug 2020 08:28:56 +0000
-Message-ID: <96622.rc479739734@nixpkgs.nixlore.dev>
-In-Reply-To: <96622.patch.d4799959c364@nixpkgs.nixlore.dev>
-References: <96622@nixpkgs.nixlore.dev> <96622.patch.d4799959c364@nixpkgs.nixlore.dev>
+Date: Sun, 30 Aug 2020 08:29:41 +0000
+Message-ID: <96622.rc479739819@nixpkgs.nixlore.dev>
+In-Reply-To: <96622.rc479739734@nixpkgs.nixlore.dev>
+References: <96622@nixpkgs.nixlore.dev> <96622.rc479739734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96622#discussion_r479739734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96622#discussion_r479739819
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  nativeBuildInputs = [ pkgconfig gettext ];
 > +  nativeBuildInputs = [ pkgconfig gettext glib ];
 
-this should be a `buildInputs` and a setup hook `wrapGAppsHook` should never be in `buildInputs`, but rather `nativeBuildInputs`.
+more details https://nixos.org/manual/nixpkgs/stable/#sec-language-gnome
