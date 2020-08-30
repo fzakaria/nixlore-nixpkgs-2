@@ -1,28 +1,28 @@
 From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] linux-rt_5_4: init at 5.4.61-rt37
-Date: Sun, 30 Aug 2020 22:46:42 +0000
-Message-ID: <96702.patch.f623e0fbf882@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] linux-rt_5_6: init at 5.6.19-rt12
+Date: Sun, 30 Aug 2020 22:46:43 +0000
+Message-ID: <96702.patch.713b1622e725@nixpkgs.nixlore.dev>
 In-Reply-To: <96702@nixpkgs.nixlore.dev>
 References: <96702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96702/commits/f623e0fbf8829430a978f9246b4a6bfb269a0c10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96702/commits/713b1622e725fc821f9e137712c7efb07933076e
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../os-specific/linux/kernel/linux-rt-5.4.nix | 41 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               | 16 +++++++-
- 2 files changed, 55 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/os-specific/linux/kernel/linux-rt-5.4.nix
+ .../os-specific/linux/kernel/linux-rt-5.6.nix | 41 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               | 12 ++++++
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/kernel/linux-rt-5.6.nix
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-rt-5.4.nix b/pkgs/os-specific/linux/kernel/linux-rt-5.4.nix
+diff --git a/pkgs/os-specific/linux/kernel/linux-rt-5.6.nix b/pkgs/os-specific/linux/kernel/linux-rt-5.6.nix
 new file mode 100644
-index 000000000000..b59a367c4ad3
+index 000000000000..7c77454040d5
 --- /dev/null
-+++ b/pkgs/os-specific/linux/kernel/linux-rt-5.4.nix
++++ b/pkgs/os-specific/linux/kernel/linux-rt-5.6.nix
 @@ -0,0 +1,41 @@
 +{ lib, buildLinux, fetchurl
 +, kernelPatches ? [ ]
@@ -32,7 +32,7 @@ index 000000000000..b59a367c4ad3
 +, ... } @ args:
 +
 +let
-+  version = "5.4.61-rt37"; # updated by ./update-rt.sh
++  version = "5.6.19-rt12"; # updated by ./update-rt.sh
 +  branch = lib.versions.majorMinor version;
 +  kversion = builtins.elemAt (lib.splitString "-" version) 0;
 +in buildLinux (args // {
@@ -40,14 +40,14 @@ index 000000000000..b59a367c4ad3
 +
 +  src = fetchurl {
 +    url = "mirror://kernel/linux/kernel/v5.x/linux-${kversion}.tar.xz";
-+    sha256 = "197y2yb60m1k8i7mig4pa9wsrklfxq81ba3zfahwb2b31w2kvwc6";
++    sha256 = "1s0yc1138sglbm4vyizl4r7hnc1l7nykdjp4063ad67yayr2ylv2";
 +  };
 +
 +  kernelPatches = let rt-patch = {
 +    name = "rt";
 +    patch = fetchurl {
 +      url = "mirror://kernel/linux/kernel/projects/rt/${branch}/older/patch-${version}.patch.xz";
-+      sha256 = "1qgd55x62pczgmxcxbigkg6f622ma5a6mz4gi55a8mlbxzh2pddj";
++      sha256 = "0ia8rx0615x0z2s4ppw1244crg7c5ak07c9n3wbnz7y8bk8hyxws";
 +    };
 +  }; in [ rt-patch ] ++ lib.remove rt-patch kernelPatches;
 +
@@ -66,14 +66,14 @@ index 000000000000..b59a367c4ad3
 +  };
 +} // argsOverride)
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d95f1216e687..9dcef5fded44 100644
+index 9dcef5fded44..85a8dadf4d99 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -17582,6 +17582,14 @@ in
+@@ -17590,6 +17590,14 @@ in
      ];
    };
  
-+  linux-rt_5_4 = callPackage ../os-specific/linux/kernel/linux-rt-5.4.nix {
++  linux-rt_5_6 = callPackage ../os-specific/linux/kernel/linux-rt-5.6.nix {
 +    kernelPatches = [
 +      kernelPatches.bridge_stp_helper
 +      kernelPatches.request_key_helper
@@ -84,30 +84,14 @@ index d95f1216e687..9dcef5fded44 100644
    linux_5_7 = callPackage ../os-specific/linux/kernel/linux-5.7.nix {
      kernelPatches = [
        kernelPatches.bridge_stp_helper
-@@ -17824,12 +17832,16 @@ in
-   linuxPackages_latest = linuxPackages_5_8;
-   linux_latest = linuxPackages_latest.kernel;
- 
--  # Build the kernel modules for the some of the kernels.
-+  # Realtime kernel packages.
-+  linuxPackages-rt_5_4 = linuxPackagesFor pkgs.linux-rt_5_4;
-+  linuxPackages-rt = linuxPackages-rt_5_4;
-+  linux-rt = linuxPackages-rt.kernel;
+@@ -17836,6 +17844,10 @@ in
+   linuxPackages-rt_5_4 = linuxPackagesFor pkgs.linux-rt_5_4;
+   linuxPackages-rt = linuxPackages-rt_5_4;
+   linux-rt = linuxPackages-rt.kernel;
++  linuxPackages-rt_5_6 = linuxPackagesFor pkgs.linux-rt_5_6;
++  linuxPackages-rt_latest = linuxPackages-rt_5_6;
++  linux-rt_latest = linuxPackages-rt_latest.kernel;
++
    linuxPackages_mptcp = linuxPackagesFor pkgs.linux_mptcp;
    linuxPackages_rpi1 = linuxPackagesFor pkgs.linux_rpi1;
    linuxPackages_rpi2 = linuxPackagesFor pkgs.linux_rpi2;
-   linuxPackages_rpi3 = linuxPackagesFor pkgs.linux_rpi3;
-   linuxPackages_rpi4 = linuxPackagesFor pkgs.linux_rpi4;
-+  # Build kernel modules for some of the kernels.
-   linuxPackages_4_4 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_4_4);
-   linuxPackages_4_9 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_4_9);
-   linuxPackages_4_14 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_4_14);
-@@ -17838,7 +17850,7 @@ in
-   linuxPackages_5_7 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_5_7);
-   linuxPackages_5_8 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_5_8);
- 
--  # When adding to this list:
-+  # When adding to the list above:
-   # - Update linuxPackages_latest to the latest version
-   # - Update the rev in ../os-specific/linux/kernel/linux-libre.nix to the latest one.
- 
