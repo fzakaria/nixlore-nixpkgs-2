@@ -1,15 +1,34 @@
-From: "catern" <catern@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python-keystoneclient: Init at 4.1.0 (+ all openstack dependencies)
-Date: Mon, 31 Aug 2020 13:14:07 +0000
-Message-ID: <96624.r478601587@nixpkgs.nixlore.dev>
-In-Reply-To: <96624@nixpkgs.nixlore.dev>
-References: <96624@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qvim: drop it
+Date: Mon, 31 Aug 2020 13:15:22 +0000
+Message-ID: <96768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96624#pullrequestreview-478601587
-X-GitHub-Login: catern
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96768
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
+
+Upstream has moved development to neovim instead where this frontend is
+now based on Qt5.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96768
+base-commit: 73cff3d2c27c61804498bc697fe43cdbb4678b0c
