@@ -1,27 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mpdscheduler: init at 1.0.0, nixos/mpdscheduler: init
-Date: Mon, 31 Aug 2020 19:35:44 +0000
-Message-ID: <96838.rc480354979@nixpkgs.nixlore.dev>
-In-Reply-To: <96838.patch.9562047102fc@nixpkgs.nixlore.dev>
-References: <96838@nixpkgs.nixlore.dev> <96838.patch.9562047102fc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squid: 4.12 -> 4.13
+Date: Mon, 31 Aug 2020 19:37:11 +0000
+Message-ID: <96731.merged.1598902631@nixpkgs.nixlore.dev>
+In-Reply-To: <96731@nixpkgs.nixlore.dev>
+References: <96731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96838#discussion_r480354979
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96731
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/mpdscheduler.nix b/nixos/modules/services/audio/mpdscheduler.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +    host = mkOption {
-> +      type = types.str;
-> +      description = "the mpd host to connect to";
-> +      default = "localhost";
-> +      example = "mpdHost.local";
-> +    };
-> +    port = mkOption {
-> +      type = types.int;
-
-There is a `types.port`.
+Merged into master as c4364cdddc421dfdb4a60fda38ed955abce1603a.
