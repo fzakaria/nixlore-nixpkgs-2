@@ -1,54 +1,55 @@
 From: "RonanMacF" <macfhlar@tcd.ie>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] vimPlugins.vim-after-object: init at 2018-09-17
-Date: Mon, 31 Aug 2020 19:16:46 +0000
-Message-ID: <96862.patch.641de66a44ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] vimPlugins.vimspector: init at 2020-08-29
+Date: Mon, 31 Aug 2020 19:16:47 +0000
+Message-ID: <96862.patch.7992857792d8@nixpkgs.nixlore.dev>
 In-Reply-To: <96862@nixpkgs.nixlore.dev>
 References: <96862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96862/commits/641de66a44ec5ad50417f8483eee7673066e720a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96862/commits/7992857792d807e6b761d7d0c0dce9b672006ec3
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
+ pkgs/misc/vim-plugins/generated.nix    | 13 +++++++++++++
  pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+ 2 files changed, 14 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 09ee1b195a20..c80a54cb51a9 100644
+index c80a54cb51a9..dd37d777392f 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -4176,6 +4176,18 @@ let
-     meta.homepage = "https://github.com/MarcWeber/vim-addon-xdebug/";
+@@ -7466,6 +7466,19 @@ let
+     meta.homepage = "https://github.com/Shougo/vimshell.vim/";
    };
  
-+  vim-after-object = buildVimPluginFrom2Nix {
-+    pname = "vim-after-object";
-+    version = "2018-09-17";
++  vimspector = buildVimPluginFrom2Nix {
++    pname = "vimspector";
++    version = "2020-08-29";
 +    src = fetchFromGitHub {
-+      owner = "junegunn";
-+      repo = "vim-after-object";
-+      rev = "7f52106df8a05e9bc1c53960c31a55f77e303903";
-+      sha256 = "13726m0c73n5pw9gil4ahbg71ibklrwkw9yvbr6qxxvn6qyijpdy";
++      owner = "puremourning";
++      repo = "vimspector";
++      rev = "e634982d78573cf0d678b2981b9ac59cd99126cb";
++      sha256 = "09ifckx1rks7qdj6zq7vqw3acfx6bxqa6ylsls1rnckn0fnn6li4";
++      fetchSubmodules = true;
 +    };
-+    meta.homepage = "https://github.com/junegunn/vim-after-object/";
++    meta.homepage = "https://github.com/puremourning/vimspector/";
 +  };
 +
-   vim-airline = buildVimPluginFrom2Nix {
-     pname = "vim-airline";
-     version = "2020-08-25";
+   vimtex = buildVimPluginFrom2Nix {
+     pname = "vimtex";
+     version = "2020-08-21";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 1697d0fb12c4..30da24bf6eb8 100644
+index 30da24bf6eb8..6471485613f4 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -207,6 +207,7 @@ junegunn/gv.vim
- junegunn/limelight.vim
- junegunn/seoul256.vim
- junegunn/vader.vim
-+junegunn/vim-after-object
- junegunn/vim-easy-align
- junegunn/vim-github-dashboard
- junegunn/vim-peekaboo
+@@ -429,6 +429,7 @@ preservim/nerdcommenter
+ preservim/nerdtree
+ psliwka/vim-smoothie
+ ptzz/lf.vim
++puremourning/vimspector
+ purescript-contrib/purescript-vim
+ python-mode/python-mode
+ qnighy/lalrpop.vim
