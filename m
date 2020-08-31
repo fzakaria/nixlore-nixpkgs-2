@@ -1,20 +1,35 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update/android studio beta
-Date: Mon, 31 Aug 2020 22:19:30 +0000
-Message-ID: <96874.c684072469@nixpkgs.nixlore.dev>
-In-Reply-To: <96874@nixpkgs.nixlore.dev>
-References: <96874@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] sparkleshare: init at 3.28
+Date: Mon, 31 Aug 2020 22:58:57 +0000
+Message-ID: <96875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96874#issuecomment-684072469
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96875
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This replaces the beta package maintainer with me. As requested by galagora in #96573.
+Note: This change includes adding and fixing some dependencies in separate commits. If preferred I can submit them as separate PRs.
 
-Build was tested by building a small application and running in the emulator.
+###### Motivation for this change
 
-I used a base64 sha256 in this commit, because I am using nix flakes and that is what it outputs.
-I saw https://github.com/NixOS/nix/issues/3786 which refers to #89476, which if I interpret correctly allows base64 sha256 hashes in nixpkgs master now.
+Make sparkleshare available.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96875
+base-commit: 58bb6bf73a9177d2578f3856858aa2464338372a
