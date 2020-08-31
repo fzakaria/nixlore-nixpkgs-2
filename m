@@ -1,38 +1,25 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bqv" <bqv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tailscale: 1.0.3 -> 1.0.5
-Date: Mon, 31 Aug 2020 02:49:27 +0000
-Message-ID: <96719.patch.71f860dc713b@nixpkgs.nixlore.dev>
-In-Reply-To: <96719@nixpkgs.nixlore.dev>
-References: <96719@nixpkgs.nixlore.dev>
+Subject: haskellPackages.git: is not broken
+Date: Mon, 31 Aug 2020 02:50:46 +0000
+Message-ID: <96720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96719/commits/71f860dc713b2a29b41d12870c4b8f6affe30d2b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96720
+X-GitHub-Login: bqv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/tailscale/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This should no longer be marked as broken. It may also be smart to apply the following:
 
-diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
-index 863dc505032e..32c0c84dd087 100644
---- a/pkgs/servers/tailscale/default.nix
-+++ b/pkgs/servers/tailscale/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "tailscale";
--  version = "1.0.3";
-+  version = "1.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "tailscale";
-     repo = "tailscale";
-     rev = "v${version}";
--    sha256 = "1m3cfq4qyg2l0hpk8s7nr8cw2j7akiga7x8bwyhdjifnkwsyz6x7";
-+    sha256 = "0ib2s694kf5iz5hvrlzfs80z0931dhva7yir80crq0pji9y4rp7b";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+```nix
+(final.fetchpatch {
+    url = "https://github.com/oscoin/hs-git/commit/296fcbfb63b56fce50e266d304848cc192b05bca.diff";
+    sha256 = "vXi8dF7/q5IRfN1UOa24RlMbd6JjX8LGCjYYGR6neC0=";  
+}
+```
+
+This fixes vincenthz/hs-git#15
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/96720
