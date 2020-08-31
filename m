@@ -1,24 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_tracy:_0.7_=E2=86=92_0.7.1?=
-Date: Mon, 31 Aug 2020 18:46:21 +0000
-Message-ID: <96416.c683961030@nixpkgs.nixlore.dev>
-In-Reply-To: <96416@nixpkgs.nixlore.dev>
-References: <96416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfsUnstable: 0.8.4 -> 2.0.0-rc1
+Date: Mon, 31 Aug 2020 18:48:02 +0000
+Message-ID: <96432.c683961951@nixpkgs.nixlore.dev>
+In-Reply-To: <96432@nixpkgs.nixlore.dev>
+References: <96432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96416#issuecomment-683961030
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96432#issuecomment-683961951
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This at least builds on macos (10.14) for me now (previously didn't), but doesn't run:
+actually, looking at your command, `nix-build -A config.system.build.isoImage -I nixos-config=modules/installer/cd-dvd/installation-cd-graphical-gnome.nix default.nix` this will inherit the nixpkgs from your channels, which probably won't have the changes, you also need to set `nixpkgs` to somehting that includes the changes.
 
-```
-dyld: Library not loaded: libcapstone.4.dylib
-  Referenced from: /Users/xxx/.cache/nixpkgs-review/pr-96416/results/tracy/bin/Tracy
-  Reason: image not found
-Abort trap: 6
-```
-
-Guess it's an improvement though.
+please see https://github.com/NixOS/nixpkgs/pull/96432#issuecomment-683125581
