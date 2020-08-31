@@ -1,61 +1,94 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/27] teleconsole: use upstream vendor
-Date: Mon, 31 Aug 2020 06:22:01 +0000
-Message-ID: <96735.patch.c323a7fc7797@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/27] livepeer: 0.2.4 -> 0.5.10
+Date: Mon, 31 Aug 2020 06:22:02 +0000
+Message-ID: <96735.patch.7ffcf931be13@nixpkgs.nixlore.dev>
 In-Reply-To: <96735@nixpkgs.nixlore.dev>
 References: <96735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96735/commits/c323a7fc7797bc1843c023563bad51a2ec8834da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96735/commits/7ffcf931be1334e8504d55ad26b08278141df7e6
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/teleconsole/default.nix | 11 ++++++++++-
- pkgs/tools/misc/teleconsole/deps.nix    | 13 -------------
- 2 files changed, 10 insertions(+), 14 deletions(-)
- delete mode 100644 pkgs/tools/misc/teleconsole/deps.nix
+ pkgs/servers/livepeer/default.nix | 24 +++++++++++++-----------
+ pkgs/servers/livepeer/deps.nix    | 20 --------------------
+ 2 files changed, 13 insertions(+), 31 deletions(-)
+ delete mode 100644 pkgs/servers/livepeer/deps.nix
 
-diff --git a/pkgs/tools/misc/teleconsole/default.nix b/pkgs/tools/misc/teleconsole/default.nix
-index 374bf9b54b29..47a792a3f92b 100644
---- a/pkgs/tools/misc/teleconsole/default.nix
-+++ b/pkgs/tools/misc/teleconsole/default.nix
-@@ -13,7 +13,16 @@ buildGoPackage rec {
-     sha256 = "01552422n0bj1iaaw6pvg9l1qr66r69sdsngxbcdjn1xh3mj74sm";
+diff --git a/pkgs/servers/livepeer/default.nix b/pkgs/servers/livepeer/default.nix
+index 156c0f108ae8..60122d6b451d 100644
+--- a/pkgs/servers/livepeer/default.nix
++++ b/pkgs/servers/livepeer/default.nix
+@@ -1,30 +1,32 @@
+-{ stdenv, fetchFromGitHub, buildGoPackage
+-, pkgconfig, ffmpeg_3
++{ stdenv, fetchFromGitHub, buildGoModule
++, pkg-config, ffmpeg, gnutls
+ }:
+ 
+-buildGoPackage rec {
++buildGoModule rec {
+   pname = "livepeer";
+-  version = "0.2.4";
++  version = "0.5.10";
+ 
+-  goPackagePath = "github.com/livepeer/go-livepeer";
+-  goDeps = ./deps.nix;
++  runVend = true;
++  vendorSha256 = "0i5977skw4b209zvdvgvzfnhqb574067mmfk2gf9y590lgnr86f7";
+ 
+   src = fetchFromGitHub {
+     owner = "livepeer";
+     repo = "go-livepeer";
+-    rev = version;
+-    sha256 = "07vhw787wq5q4xm7zvswjdsmr20pwfa39wfkgamb7hkrffn3k2ia";
++    rev = "v${version}";
++    sha256 = "0qccvnk2yyly7ha9lkcpd6zj5n9xnhdjkl3nllb9xziidsq6p65h";
    };
  
--  goDeps = ./deps.nix;
-+  srcTeleport = fetchFromGitHub {
-+    owner = "gravitational";
-+    repo = "teleport";
-+    rev = "2cb40abd8ea8fb2915304ea4888b5b9f3e5bc223";
-+    sha256 = "1xw3bfnjbj88x465snwwzn4bmpmzmsrq9r0pkj388qwvfrclgnfk";
-+  };
-+
-+  preBuild = ''
-+    cp -r ${srcTeleport} ./go/src/github.com/gravitational/teleport
-+  '';
+-  nativeBuildInputs = [ pkgconfig ];
++  # livepeer_cli has a vendoring problem
++  subPackages = [ "cmd/livepeer" ];
  
-   CGO_ENABLED = 1;
-   buildFlags = [ "-ldflags" ];
-diff --git a/pkgs/tools/misc/teleconsole/deps.nix b/pkgs/tools/misc/teleconsole/deps.nix
+-  buildInputs = [ ffmpeg_3 ];
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ ffmpeg gnutls ];
+ 
+   meta = with stdenv.lib; {
+     description = "Official Go implementation of the Livepeer protocol";
+     homepage = "https://livepeer.org";
+     license = licenses.mit;
+-    platforms = platforms.linux;
+     maintainers = with maintainers; [ elitak ];
+   };
+ }
+diff --git a/pkgs/servers/livepeer/deps.nix b/pkgs/servers/livepeer/deps.nix
 deleted file mode 100644
-index f13529d4b25a..000000000000
---- a/pkgs/tools/misc/teleconsole/deps.nix
+index 297d0724a496..000000000000
+--- a/pkgs/servers/livepeer/deps.nix
 +++ /dev/null
-@@ -1,13 +0,0 @@
+@@ -1,20 +0,0 @@
 -[
--    # Teleport v2.0.0-alpha.4 required for build.
--    # See https://github.com/gravitational/teleconsole/blob/09591f227c2a8df4c68af8bc4adfadfc596f4ed2/Makefile#L8
--    {
--      goPackagePath = "github.com/gravitational/teleport";
--      fetch = {
--        type = "git";
--        url = "https://github.com/gravitational/teleport";
--        rev = "2cb40abd8ea8fb2915304ea4888b5b9f3e5bc223";
--        sha256 = "1xw3bfnjbj88x465snwwzn4bmpmzmsrq9r0pkj388qwvfrclgnfk";
--      };
--    }
+-  {
+-    goPackagePath = "github.com/golang/glog";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/golang/glog";
+-      rev = "23def4e6c14b4da8ac2ed8007337bc5eb5007998";
+-      sha256 = "0jb2834rw5sykfr937fxi8hxi2zy80sj2bdn9b3jb4b26ksqng30";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/ericxtang/m3u8";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/ericxtang/m3u8";
+-      rev = "575aeb9f754a5dabcc03d4aa0ed05ecaee26499e";
+-      sha256 = "08811y4kg6rgj40v80cwjcwhy094qrfigdwjsgr8d6bn64cf9fz2";
+-    };
+-  }
 -]
