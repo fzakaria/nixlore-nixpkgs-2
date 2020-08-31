@@ -1,22 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/containers: add oci-seccomp-bpf-hook
-Date: Mon, 31 Aug 2020 12:45:34 +0000
-Message-ID: <96761.rc480105319@nixpkgs.nixlore.dev>
-In-Reply-To: <96761.patch.7e7b68f99e91@nixpkgs.nixlore.dev>
-References: <96761@nixpkgs.nixlore.dev> <96761.patch.7e7b68f99e91@nixpkgs.nixlore.dev>
+Date: Mon, 31 Aug 2020 12:45:41 +0000
+Message-ID: <96761.c683755566@nixpkgs.nixlore.dev>
+In-Reply-To: <96761@nixpkgs.nixlore.dev>
+References: <96761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96761#discussion_r480105319
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96761#issuecomment-683755566
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
-> @@ -112,10 +112,16 @@ in
->  
->    config = lib.mkIf cfg.enable {
->  
-> +    environment.systemPackages = [ pkgs.oci-seccomp-bpf-hook ];
+> The 20.09 branch off is very soon, I'd like to leave this until after. We can backport it if we do go ahead with it.
 
-Does this need to be added to `systemPackages` or can it go in the wrapper?
+Sounds good. Do we wanna make it optional? 
+
+I'm still not sure if we need something like `programs.bcc.enable = true;`, but I tested it in `nixos-shell` and the current patch worked there.
