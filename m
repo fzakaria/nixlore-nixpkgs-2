@@ -1,32 +1,40 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc/python: mention sorting attribute names
-Date: Mon, 31 Aug 2020 23:32:22 +0000
-Message-ID: <96877@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc/python: reword sorting gaurentee to be stronger
+Date: Mon, 31 Aug 2020 23:32:23 +0000
+Message-ID: <96877.patch.d28aec9010bf@nixpkgs.nixlore.dev>
+In-Reply-To: <96877@nixpkgs.nixlore.dev>
+References: <96877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96877/commits/d28aec9010bf4f7ded4a5991f93313eef2cc4206
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-to continue the groundwork of #96850 and make it more official
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96877
-base-commit: fe4928cafde71a48fe8156f6b5faa6b26bbeda0e
+ doc/languages-frameworks/python.section.md | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+index f36f5cf0cbb9..46491a785a7a 100644
+--- a/doc/languages-frameworks/python.section.md
++++ b/doc/languages-frameworks/python.section.md
+@@ -1554,9 +1554,9 @@ Following rules are desired to be respected:
+ 
+ * Python libraries are called from `python-packages.nix` and packaged with
+   `buildPythonPackage`. The expression of a library should be in
+-  `pkgs/development/python-modules/<name>/default.nix`. Libraries in
+-  `pkgs/top-level/python-packages.nix` are sorted quasi-alphabetically to avoid
+-  merge conflicts.
++  `pkgs/development/python-modules/<name>/default.nix`.
++* Libraries in `pkgs/top-level/python-packages.nix` are sorted
++  alphanumerically to avoid merge conflicts and ease locating attributes.
+ * Python applications live outside of `python-packages.nix` and are packaged
+   with `buildPythonApplication`.
+ * Make sure libraries build for all Python interpreters.
+@@ -1570,3 +1570,4 @@ Following rules are desired to be respected:
+   [PEP 0503](https://www.python.org/dev/peps/pep-0503/#normalized-names). This
+   means that characters should be converted to lowercase and `.` and `_` should
+   be replaced by a single `-` (foo-bar-baz instead of Foo__Bar.baz )
++* Attribute names in `python-packages.nix` should be sorted alphanumerically.
