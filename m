@@ -1,27 +1,43 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exiv2: 0.27.2 -> 0.27.3
-Date: Mon, 31 Aug 2020 00:11:37 +0000
-Message-ID: <96648.rc479834306@nixpkgs.nixlore.dev>
-In-Reply-To: <96648.rc479834221@nixpkgs.nixlore.dev>
-References: <96648@nixpkgs.nixlore.dev> <96648.rc479834221@nixpkgs.nixlore.dev>
+Subject: nixosTests.networking.networkd.macvlan fails nondeterministically
+Date: Mon, 31 Aug 2020 00:12:47 +0000
+Message-ID: <96709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96648#discussion_r479834306
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96709
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/exiv2/default.nix b/pkgs/development/libraries/exiv2/default.nix
-> @@ -15,35 +15,35 @@
-> [...]
->      # (setting it to an absolute path causes include files to go to $out/$out/include,
->      #  because the absolute path is interpreted with root at $out).
-> +    # Can probably be removed once https://github.com/Exiv2/exiv2/pull/1263 is merged.
->      "-DCMAKE_INSTALL_INCLUDEDIR=include"
->      "-DCMAKE_INSTALL_LIBDIR=lib"
->    ];
->  
-> +  patches = [
+**Describe the bug**
+The last several Hydra trunk-combined runs have been blocked by (among other problems) a [failing nixos.tests.networking.networkd.macvlan.x86_64-linux](https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.networking.networkd.macvlan.x86_64-linux/all), which was recently added back(?) to release-combined in 656f88a59c7d144edc26cd55c9356cd4bdfc70bb (#86486). When I run the test locally it sometimes succeeds and sometimes hangs forever.
 
-Hmm, though it does not seem to work here. Maybe we also need to apply https://github.com/Exiv2/exiv2/commit/dd2d181755a6e642c0a8e3225ef5407fff49eb3a
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `nix build --no-link -Lf . nixosTests.networking.networkd.macvlan`
+2. If it succeeded, clear the result with `nix-store --delete "$(nix eval --raw '(toString (import ./. {}).nixosTests.networking.networkd.macvlan)')"` (is there a better way to do that?) and try again.
+
+**Notify maintainers**
+@flokli @Ma27 @charvp 
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.7.16, NixOS, 20.09pre239318.c59ea8b8a0e (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(root): `"nixos-20.09pre239318.c59ea8b8a0e"`
+ - channels(anders): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: [nixosTests.networking.networkd.macvlan]
+# a list of nixos modules affected by the problem
+module: []
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/96709
