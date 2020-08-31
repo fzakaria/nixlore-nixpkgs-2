@@ -1,15 +1,29 @@
-From: "mjlbach" <mjlbach@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: p11-kit fails to build locally on non-NixOS systems (single-user install) due to failing tests on master
-Date: Mon, 31 Aug 2020 17:08:23 +0000
-Message-ID: <96715.c683909299@nixpkgs.nixlore.dev>
-In-Reply-To: <96715@nixpkgs.nixlore.dev>
-References: <96715@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vmware-horizon-client: init at 2006
+Date: Mon, 31 Aug 2020 17:09:04 +0000
+Message-ID: <96849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96715#issuecomment-683909299
-X-GitHub-Login: mjlbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96849
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One issue is that in order to use multi-user installs on redhat based linux distributions, it seems you have to disable SELinux
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96849
+base-commit: 8aeaba64d757e5cc626ac525f7504308de83741f
