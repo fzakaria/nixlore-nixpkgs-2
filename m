@@ -1,51 +1,53 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nss: add option to use p11-kit
-Date: Mon, 31 Aug 2020 12:50:37 +0000
-Message-ID: <96763@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nss: add option to use p11-kit
+Date: Mon, 31 Aug 2020 12:50:38 +0000
+Message-ID: <96763.patch.b9bb98cf49c2@nixpkgs.nixlore.dev>
+In-Reply-To: <96763@nixpkgs.nixlore.dev>
+References: <96763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96763/commits/b9bb98cf49c24b94a66d38630661b3249ac8ae19
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+This commit adds an option to replace libnssckbi with the
+p11-kit-trust[1] module. It makes all NSS application (like Firefox,
+Chromium, etc.) use the system trust store (/etc/ssl/certs/ in NixOS)
+and other PKCS#11 modules without ad-hoc configuration.
 
-The original motivation is https://github.com/NixOS/nixpkgs/issues/8247
-
-After multiple attempts it seems I have finally understood how to use p11-kit-trust.
-So far I've only built nss and tested the system trust store is used by qtwebengine.
-Firefox and other Mozilla programs should be tested as well.
-
-
-This commit adds an option to replace libnssckbi with the p11-kit-trust[1] module. It makes all NSS application (like Firefox, Chromium, etc.) use the system trust store (/etc/ssl/certs/ in NixOS) and other PKCS#11 modules without ad-hoc configuration. Enabling the option will additionally generate a p11-kit compatible
-module of the Mozilla CA bundle.
-
-This approach was first implemented in Fedora[2] and other distributions like Arch Linux, later. The certdata2pem.py script is in fact taken, and some of the build code adapted, from the ca-certificates Fedora package[3].
-
+This approach was first implemented in Fedora[2] and other distributions
+like Arch Linux, later.
 [1]: https://p11-glue.github.io/p11-glue/p11-kit/manual/trust-nss.html
 
 [2]: https://fedoraproject.org/wiki/Features/SharedSystemCertificates
-
-[3]: https://src.fedoraproject.org/rpms/ca-certificates/tree/master
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS
-   - [x] firefox
-   - [x] chromium
-- [ ] Tested compilation of all pkgs that depend on this change (mass rebuild!)
-- [x] Tested execution of all binary files (none)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96763
-base-commit: 5d637e001675a776c664c90a772df5c2196e1fd5
+ pkgs/development/libraries/nss/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
+index 8c98d7ae9bbd..aa691092f85c 100644
+--- a/pkgs/development/libraries/nss/default.nix
++++ b/pkgs/development/libraries/nss/default.nix
+@@ -1,4 +1,7 @@
+-{ lib, stdenv, fetchurl, nspr, perl, zlib, sqlite, darwin, fixDarwinDylibNames, buildPackages, ninja
++{ lib, stdenv, fetchurl, nspr, perl, zlib
++, sqlite, ninja
++, darwin, fixDarwinDylibNames, buildPackages
++, useP11kit ? true, p11-kit
+ , # allow FIPS mode. Note that this makes the output non-reproducible.
+   # https://developer.mozilla.org/en-US/docs/Mozilla/Projects/NSS/NSS_Tech_Notes/nss_tech_note6
+   enableFIPS ? false
+@@ -139,6 +142,11 @@ in stdenv.mkDerivation rec {
+     chmod 0755 $out/bin/nss-config
+   '';
+ 
++  postInstall = stdenv.lib.optionalString useP11kit ''
++    # Replace built-in trust with p11-kit connection
++    ln -sf ${p11-kit}/lib/pkcs11/p11-kit-trust.so $out/lib/libnssckbi.so
++  '';
++
+   postFixup = let
+     isCross = stdenv.hostPlatform != stdenv.buildPlatform;
+     nss = if isCross then buildPackages.nss.tools else "$out";
