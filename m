@@ -1,21 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "lovek323" <lovek323@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Home assistant plugins: pysqueezebox and yeelight
-Date: Mon, 31 Aug 2020 04:22:15 +0000
-Message-ID: <96689.rc479880340@nixpkgs.nixlore.dev>
-In-Reply-To: <96689.patch.334cb5fb9a62@nixpkgs.nixlore.dev>
-References: <96689@nixpkgs.nixlore.dev> <96689.patch.334cb5fb9a62@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] goreplay: init at 1.1.0
+Date: Mon, 31 Aug 2020 04:29:51 +0000
+Message-ID: <96728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96689#discussion_r479880340
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96728
+X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pysqueezebox/default.nix b/pkgs/development/python-modules/pysqueezebox/default.nix
-> @@ -0,0 +1,20 @@
-> +{ stdenv, fetchPypi, buildPythonPackage }:
+###### Motivation for this change
 
-```suggestion
-{ stdenv, fetchPypi, buildPythonPackage, pythonOlder }:
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96728
+base-commit: 55e8cbd26304ca0d82fd1ae2a53731dc9e1723fe
