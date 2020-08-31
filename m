@@ -1,15 +1,15 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gensio: 2.1.3 -> 2.1.4
-Date: Mon, 31 Aug 2020 21:28:36 +0000
-Message-ID: <96299.merged.1598909316@nixpkgs.nixlore.dev>
-In-Reply-To: <96299@nixpkgs.nixlore.dev>
-References: <96299@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_tracy:_0.7_=E2=86=92_0.7.1?=
+Date: Mon, 31 Aug 2020 21:30:45 +0000
+Message-ID: <96416.c684052182@nixpkgs.nixlore.dev>
+In-Reply-To: <96416@nixpkgs.nixlore.dev>
+References: <96416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96416#issuecomment-684052182
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 707bed528c3c8df388175656d441b672fac68942.
+Ah right - of course the alternative fix would be to `fetchpatch` `https://github.com/wolfpld/tracy/pull/56.patch`
