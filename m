@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] solr: 8.5.2 -> 8.6.1
-Date: Mon, 31 Aug 2020 00:43:37 +0000
-Message-ID: <96711.patch.563b73d8803d@nixpkgs.nixlore.dev>
-In-Reply-To: <96711@nixpkgs.nixlore.dev>
-References: <96711@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixosTests: Disable networking.networkd.macvlan
+Date: Mon, 31 Aug 2020 00:45:26 +0000
+Message-ID: <96712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96711/commits/563b73d8803d81c8cbe4999680155b4330b6edb5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96712
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/search/solr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/search/solr/default.nix b/pkgs/servers/search/solr/default.nix
-index 88a84dd61912..b5390d1537d2 100644
---- a/pkgs/servers/search/solr/default.nix
-+++ b/pkgs/servers/search/solr/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "solr";
--  version = "8.5.2";
-+  version = "8.6.1";
- 
-   src = fetchurl {
-     url = "mirror://apache/lucene/${pname}/${version}/${pname}-${version}.tgz";
--    sha256 = "1kvd0vfic9h3glhz8dz5c1n8mmb9yv339pz1878wlh9j4k3xcmy4";
-+    sha256 = "0ds6zjsnwgpcmivzi7d6yqdmyn2mhf3k8g7xp26yfpm7f12gpq4g";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+This test is failing nondeterministically. Fixes #96709.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96712
+base-commit: 322f0bd565a747e9127798773605766ad3678b40
