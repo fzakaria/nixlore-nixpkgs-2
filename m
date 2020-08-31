@@ -1,33 +1,31 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.unicodedata2: add description
-Date: Mon, 31 Aug 2020 20:11:37 +0000
-Message-ID: <96870@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.unicodedata2: add description
+Date: Mon, 31 Aug 2020 20:11:38 +0000
+Message-ID: <96870.patch.9878e0c10cb5@nixpkgs.nixlore.dev>
+In-Reply-To: <96870@nixpkgs.nixlore.dev>
+References: <96870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96870/commits/9878e0c10cb5411884cc7f693c2d44e30a237c7d
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-add missing description
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96870
-base-commit: bf7403695247dedc05e6c6a4138d980f0cd56728
+ pkgs/development/python-modules/unicodedata2/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/unicodedata2/default.nix b/pkgs/development/python-modules/unicodedata2/default.nix
+index e36f0f7b03cb..09b75e0c7776 100644
+--- a/pkgs/development/python-modules/unicodedata2/default.nix
++++ b/pkgs/development/python-modules/unicodedata2/default.nix
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
+   checkPhase = "pytest tests";
+ 
+   meta = with lib; {
+-    description = "";
++    description = "Backport and updates for the unicodedata module";
+     homepage = "http://github.com/mikekap/unicodedata2";
+     license = licenses.asl20;
+     maintainers = [ maintainers.sternenseemann ];
