@@ -1,27 +1,35 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python-keystoneclient: Init at 4.1.0 (+ all openstack dependencies)
-Date: Mon, 31 Aug 2020 13:11:01 +0000
-Message-ID: <96624.rc480119303@nixpkgs.nixlore.dev>
-In-Reply-To: <96624.rc479690262@nixpkgs.nixlore.dev>
-References: <96624@nixpkgs.nixlore.dev> <96624.rc479690262@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox: increase build timeout
+Date: Mon, 31 Aug 2020 13:11:19 +0000
+Message-ID: <96767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96624#discussion_r480119303
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96767
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/debtcollector/default.nix b/pkgs/development/python-modules/debtcollector/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  src = fetchPypi {
-> +    pname = "debtcollector";
-> +    inherit version;
-> +    sha256 = "0ab8ic9bk644i8134z044kpcf6pvawqf4rq4xgv1p11msbs82ybq";
-> +  };
-> +  
-> +  buildInputs = pyModuleDeps;
-> +  propagatedBuildInputs = pyModuleDeps;
+##### Motivation for this change
 
-Fixed.
+Firefox aarch64 builds are timing-out: https://hydra.nixos.org/job/nixos/unstable-aarch64/nixpkgs.firefox-unwrapped.aarch64-linux
+
+###### Things done
+
+Increase `meta.timeout`.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96767
+base-commit: db79e3ee10498216cd93ffcd6aa71656b4ec0852
