@@ -1,32 +1,17 @@
-From: "Kevin Cox" <kevincox@kevincox.ca>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libgnomeui: Update patch URL.
-Date: Mon, 31 Aug 2020 00:57:06 +0000
-Message-ID: <96714.patch.1990bcad07ce@nixpkgs.nixlore.dev>
-In-Reply-To: <96714@nixpkgs.nixlore.dev>
-References: <96714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-template: init at 0.1.0
+Date: Mon, 31 Aug 2020 00:57:47 +0000
+Message-ID: <96713.c683498227@nixpkgs.nixlore.dev>
+In-Reply-To: <96713@nixpkgs.nixlore.dev>
+References: <96713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96714/commits/1990bcad07ce5a0cdbd121bfa1b377746138e928
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96713#issuecomment-683498227
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The GitHub repo has been removed but the commit is available on the GNOME GitLab.
----
- pkgs/desktops/gnome-2/platform/libgnomeui/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/desktops/gnome-2/platform/libgnomeui/default.nix b/pkgs/desktops/gnome-2/platform/libgnomeui/default.nix
-index d248ad37d02c..20cc3877efb7 100644
---- a/pkgs/desktops/gnome-2/platform/libgnomeui/default.nix
-+++ b/pkgs/desktops/gnome-2/platform/libgnomeui/default.nix
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-   patches = [
-     (fetchpatch {
-       name = "0001-gnome-scores.h-Convert-to-UTF-8.patch";
--      url = "https://github.com/GNOME/libgnomeui/commit/30334c28794ef85d8973f4ed0779b5ceed6594f2.diff";
-+      url = "https://gitlab.gnome.org/Archive/libgnomeui/-/commit/30334c28794ef85d8973f4ed0779b5ceed6594f2.diff";
-       sha256 = "1sn8j8dkam14wfkpw8nga3gk63wniff243mzv3jp0fvv52q8sqhk";
-     })
-   ];
+https://discourse.nixos.org/t/nix-template-at-v0-1-0/8820/1
