@@ -1,33 +1,36 @@
-From: "alevy" <alevy@users.noreply.github.com>
+From: "Amit Aryeh Levy" <amit@amitlevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] zoom-us: 5.1 -> 5.2
-Date: Mon, 31 Aug 2020 19:45:28 +0000
-Message-ID: <96867@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] zoom-us: 5.1.422789.0705 -> 5.2.446620.0816
+Date: Mon, 31 Aug 2020 19:45:29 +0000
+Message-ID: <96867.patch.71ac9f191a9b@nixpkgs.nixlore.dev>
+In-Reply-To: <96867@nixpkgs.nixlore.dev>
+References: <96867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96867/commits/71ac9f191a9bfdf249421c9dafe1f4dbc6449e83
 X-GitHub-Login: alevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New release of Zoom for Linux ([August 17th](https://support.zoom.us/hc/en-us/articles/205759689)) , just on time for the fall semester.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96867
-base-commit: a092c1ece7469ff24ea5686306f4cb9adf76284b
+ .../networking/instant-messengers/zoom-us/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
+index fde318c99aec..8defa7d0b43f 100644
+--- a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
++++ b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
+@@ -15,11 +15,11 @@ assert pulseaudioSupport -> libpulseaudio != null;
+ let
+   inherit (stdenv.lib) concatStringsSep makeBinPath optional;
+ 
+-  version = "5.1.422789.0705";
++  version = "5.2.446620.0816";
+   srcs = {
+     x86_64-linux = fetchurl {
+       url = "https://zoom.us/client/${version}/zoom_x86_64.tar.xz";
+-      sha256 = "1sc454xadxsbxxyb68qi7ac20yq0vymzzw1i07z19c9idfpjy75f";
++      sha256 = "0d7x4ji5l0rpanh0md75lywa8l9v6pd8bba5dba2xbfp7x9c3c4q";
+     };
+   };
+ 
