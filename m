@@ -1,27 +1,32 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "urlordjames" <urlordjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mpdscheduler: init at 1.0.0, nixos/mpdscheduler: init
-Date: Mon, 31 Aug 2020 19:35:17 +0000
-Message-ID: <96838.rc480354770@nixpkgs.nixlore.dev>
-In-Reply-To: <96838.patch.9562047102fc@nixpkgs.nixlore.dev>
-References: <96838@nixpkgs.nixlore.dev> <96838.patch.9562047102fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.django-user-agents: init at 0.4.0
+Date: Mon, 31 Aug 2020 19:35:33 +0000
+Message-ID: <96866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96838#discussion_r480354770
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96866
+X-GitHub-Login: urlordjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/mpdscheduler.nix b/nixos/modules/services/audio/mpdscheduler.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +      wantedBy = [ "multi-user.target" ];
-> +      environment = {
-> +        MPD_HOST = "${cfg.host}";
-> +        MPD_PORT = "${toString cfg.port}";
-> +        MPDSCHEDULER_FADE_TIME = "${toString cfg.fadeTime}";
-> +        MPDSCHEDULER_MAX_VOLUME = "${toString cfg.maxVolume}";
-> +      };
-> +      after = mkIf cfg.waitForMpd [ "mpd.service" ];
+###### Motivation for this change
+Add django-user-agents.
 
-Personally I like `after = mkIf (cfg.host == "localhost") [ "mpd.service" ];` more.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96866
+base-commit: 9b9a97596923be691ce4266585676a6ba54acc76
