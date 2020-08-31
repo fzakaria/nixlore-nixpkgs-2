@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustup: add zlib as runtime dependency
-Date: Mon, 31 Aug 2020 17:55:24 +0000
-Message-ID: <96855.c683933727@nixpkgs.nixlore.dev>
-In-Reply-To: <96855@nixpkgs.nixlore.dev>
-References: <96855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mob: init at v0.0.25
+Date: Mon, 31 Aug 2020 17:55:28 +0000
+Message-ID: <96854.c683933757@nixpkgs.nixlore.dev>
+In-Reply-To: <96854@nixpkgs.nixlore.dev>
+References: <96854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96855#issuecomment-683933727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96854#issuecomment-683933757
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
