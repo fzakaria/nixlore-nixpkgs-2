@@ -1,12 +1,12 @@
 From: "RonanMacF" <macfhlar@tcd.ie>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] vimPlugins.devdocs-vim: init at 2018-08-27
-Date: Mon, 31 Aug 2020 19:16:44 +0000
-Message-ID: <96862.patch.c3b544b43d95@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] vimPlugins.sideways-vim: init at 2020-08-24
+Date: Mon, 31 Aug 2020 19:16:45 +0000
+Message-ID: <96862.patch.9bd2b09aa680@nixpkgs.nixlore.dev>
 In-Reply-To: <96862@nixpkgs.nixlore.dev>
 References: <96862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96862/commits/c3b544b43d95ef1a8572f5ee702400c715daf59e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96862/commits/9bd2b09aa680c3472bda42bb8215372b8e1194f1
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +18,37 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index e8a6255ed525..a373100a757e 100644
+index a373100a757e..09ee1b195a20 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -1386,6 +1386,18 @@ let
-     meta.homepage = "https://github.com/Shougo/deoplete.nvim/";
+@@ -3406,6 +3406,18 @@ let
+     meta.homepage = "https://github.com/vim-scripts/ShowMultiBase/";
    };
  
-+  devdocs-vim = buildVimPluginFrom2Nix {
-+    pname = "devdocs-vim";
-+    version = "2018-08-27";
++  sideways-vim = buildVimPluginFrom2Nix {
++    pname = "sideways-vim";
++    version = "2020-08-24";
 +    src = fetchFromGitHub {
-+      owner = "rhysd";
-+      repo = "devdocs.vim";
-+      rev = "1c91c619874f11f2062f80e6ca4b49456f21ae91";
-+      sha256 = "1nxww2mjabl2g2wchxc4h3a58j64acls24zb5jmfi71b8sai8a9b";
++      owner = "AndrewRadev";
++      repo = "sideways.vim";
++      rev = "b6e819e5d54efc3d160695499769cedca98b4f29";
++      sha256 = "1ma4fin1dhxgz6bs4b6fk9gbdmnl89smpsdb2akj23pg2rslfysv";
 +    };
-+    meta.homepage = "https://github.com/rhysd/devdocs.vim/";
++    meta.homepage = "https://github.com/AndrewRadev/sideways.vim/";
 +  };
 +
-   dhall-vim = buildVimPluginFrom2Nix {
-     pname = "dhall-vim";
-     version = "2020-08-19";
+   SimpylFold = buildVimPluginFrom2Nix {
+     pname = "SimpylFold";
+     version = "2017-06-13";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 132e003db5ae..dc76ef20f306 100644
+index dc76ef20f306..1697d0fb12c4 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -443,6 +443,7 @@ rbgrouleff/bclose.vim
- reedes/vim-pencil
- reedes/vim-wordy
- rhysd/committia.vim
-+rhysd/devdocs.vim
- rhysd/git-messenger.vim
- rhysd/vim-clang-format
- rhysd/vim-grammarous
+@@ -11,6 +11,7 @@ alx741/vim-stylishask
+ amiorin/ctrlp-z
+ andrep/vimacs
+ andreshazard/vim-logreview
++AndrewRadev/sideways.vim
+ AndrewRadev/splitjoin.vim
+ andsild/peskcolor.vim
+ andviro/flake8-vim
