@@ -1,35 +1,32 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "Kevin Cox" <kevincox@kevincox.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] sparkleshare: init at 3.28
-Date: Mon, 31 Aug 2020 22:58:57 +0000
-Message-ID: <96875@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] libgnomeui: Update patch URL.
+Date: Mon, 31 Aug 2020 22:58:58 +0000
+Message-ID: <96875.patch.1990bcad07ce@nixpkgs.nixlore.dev>
+In-Reply-To: <96875@nixpkgs.nixlore.dev>
+References: <96875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96875/commits/1990bcad07ce5a0cdbd121bfa1b377746138e928
 X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: This change includes adding and fixing some dependencies in separate commits. If preferred I can submit them as separate PRs.
-
-###### Motivation for this change
-
-Make sparkleshare available.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The GitHub repo has been removed but the commit is available on the GNOME GitLab.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96875
-base-commit: 58bb6bf73a9177d2578f3856858aa2464338372a
+ pkgs/desktops/gnome-2/platform/libgnomeui/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/desktops/gnome-2/platform/libgnomeui/default.nix b/pkgs/desktops/gnome-2/platform/libgnomeui/default.nix
+index d248ad37d02c..20cc3877efb7 100644
+--- a/pkgs/desktops/gnome-2/platform/libgnomeui/default.nix
++++ b/pkgs/desktops/gnome-2/platform/libgnomeui/default.nix
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+   patches = [
+     (fetchpatch {
+       name = "0001-gnome-scores.h-Convert-to-UTF-8.patch";
+-      url = "https://github.com/GNOME/libgnomeui/commit/30334c28794ef85d8973f4ed0779b5ceed6594f2.diff";
++      url = "https://gitlab.gnome.org/Archive/libgnomeui/-/commit/30334c28794ef85d8973f4ed0779b5ceed6594f2.diff";
+       sha256 = "1sn8j8dkam14wfkpw8nga3gk63wniff243mzv3jp0fvv52q8sqhk";
+     })
+   ];
