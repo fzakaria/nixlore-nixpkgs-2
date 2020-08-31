@@ -1,31 +1,15 @@
-From: "Sascha Grunert" <sgrunert@suse.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/cri-o: unset hooks dir to avoid dir creation on startup
-Date: Mon, 31 Aug 2020 13:58:19 +0000
-Message-ID: <96837.patch.6380eb072d8f@nixpkgs.nixlore.dev>
-In-Reply-To: <96837@nixpkgs.nixlore.dev>
-References: <96837@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 92: fuse-3.9.4: 1 advisory [6.5]
+Date: Mon, 31 Aug 2020 14:09:28 +0000
+Message-ID: <96771.c683802469@nixpkgs.nixlore.dev>
+In-Reply-To: <96771@nixpkgs.nixlore.dev>
+References: <96771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96837/commits/6380eb072d8f0df30299d78c1b436d4d4f60fc07
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96771#issuecomment-683802469
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sascha Grunert <sgrunert@suse.com>
----
- nixos/modules/virtualisation/cri-o.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/virtualisation/cri-o.nix b/nixos/modules/virtualisation/cri-o.nix
-index 9c818eee73b6..aa2fb73533ac 100644
---- a/nixos/modules/virtualisation/cri-o.nix
-+++ b/nixos/modules/virtualisation/cri-o.nix
-@@ -101,6 +101,7 @@ in
-       log_level = "${cfg.logLevel}"
-       manage_ns_lifecycle = true
-       pinns_path = "${cfg.package}/bin/pinns"
-+      hooks_dir = []
- 
-       ${optionalString (cfg.runtime != null) ''
-       default_runtime = "${cfg.runtime}"
+False positive, this is for [Red Hat Fuse](https://en.wikipedia.org/wiki/Fuse_ESB).
