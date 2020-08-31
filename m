@@ -1,15 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "EmilioPeJu" <EmilioPeJu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-packages.nix: sort
-Date: Mon, 31 Aug 2020 18:09:56 +0000
-Message-ID: <96850.c683941309@nixpkgs.nixlore.dev>
-In-Reply-To: <96850@nixpkgs.nixlore.dev>
-References: <96850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] fontdir: Consider scalable fonts in index fonts.dir
+Date: Mon, 31 Aug 2020 18:19:43 +0000
+Message-ID: <96697.rc480305031@nixpkgs.nixlore.dev>
+In-Reply-To: <96697.rc480258668@nixpkgs.nixlore.dev>
+References: <96697@nixpkgs.nixlore.dev> <96697.rc480258668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96850#issuecomment-683941309
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96697#discussion_r480305031
+X-GitHub-Login: EmilioPeJu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Had to run the ofborg eval locally to find other other missing packages. I guess `nix-env --json` doesn't deeply evaluate anything.
+> diff --git a/nixos/modules/config/fonts/fontdir.nix b/nixos/modules/config/fonts/fontdir.nix
+> @@ -5,14 +5,16 @@ with lib;
+> [...]
+>  
+>    x11Fonts = pkgs.runCommand "X11-fonts" { preferLocalBuild = true; } ''
+> +    font_formats=('ttf' 'otf' 'pcf' 'pfa' 'pfb' 'bdf')
+>      mkdir -p "$out/share/X11-fonts"
+> -    find ${toString config.fonts.fonts} \
+> -      \( -name fonts.dir -o -name '*.ttf' -o -name '*.otf' \) \
+> -      -exec ln -sf -t "$out/share/X11-fonts" '{}' \;
+> +    for fmt in "''${font_formats[@]}"; do
+
+I amended the commit to simplify a bit more
