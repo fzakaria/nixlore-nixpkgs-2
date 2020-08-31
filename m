@@ -1,38 +1,37 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rakudo: 2020.08.1 -> 2020.08.2
-Date: Mon, 31 Aug 2020 09:04:08 +0000
-Message-ID: <96744@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nqp: 2020.08.1 -> 2020.08.2
+Date: Mon, 31 Aug 2020 09:04:09 +0000
+Message-ID: <96744.patch.cc2769b744f1@nixpkgs.nixlore.dev>
+In-Reply-To: <96744@nixpkgs.nixlore.dev>
+References: <96744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96744/commits/cc2769b744f1fe63fbbbf1eac16a1c56d1bff388
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/rakudo/rakudo/blob/2020.08.2/docs/ChangeLog
-
-rakudo: 2020.08.1 -> 2020.08.2
-
-dependencies:
-nqp: 2020.08.1 -> 2020.08.2
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96744
-base-commit: 54e64ac035a1e52031e084565844ad1c56ea9e6c
+ pkgs/development/interpreters/rakudo/nqp.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/interpreters/rakudo/nqp.nix b/pkgs/development/interpreters/rakudo/nqp.nix
+index 93b42d2b8e1d..3f5f7afcfed4 100644
+--- a/pkgs/development/interpreters/rakudo/nqp.nix
++++ b/pkgs/development/interpreters/rakudo/nqp.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "nqp";
+-  version = "2020.08.1";
++  version = "2020.08.2";
+ 
+   src = fetchurl {
+-    url    = "https://github.com/perl6/nqp/releases/download/${version}/nqp-${version}.tar.gz";
+-    sha256 = "0pxmg22dx6rhfgrxq4gbwqf6d2nahw6iprjvrg8brkbcbyj3ryhd";
++    url    = "https://github.com/raku/nqp/releases/download/${version}/nqp-${version}.tar.gz";
++    sha256 = "14zr1swprxl284k0h1w72pcypj24sga15170ylaqjb8wxy8h1mqw";
+   };
+ 
+   buildInputs = [ perl ];
