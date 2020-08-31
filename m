@@ -1,17 +1,15 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libseccomp: move gpref from buildInputs to nativeBuildInputs
-Date: Mon, 31 Aug 2020 15:34:57 +0000
-Message-ID: <96745.c683854895@nixpkgs.nixlore.dev>
-In-Reply-To: <96745@nixpkgs.nixlore.dev>
-References: <96745@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 92: thunderbird-68.11.0: 7 advisories [8.8]
+Date: Mon, 31 Aug 2020 15:36:09 +0000
+Message-ID: <96832.c683855647@nixpkgs.nixlore.dev>
+In-Reply-To: <96832@nixpkgs.nixlore.dev>
+References: <96832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96745#issuecomment-683854895
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96832#issuecomment-683855647
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> makeWrapper should be removed as it is unused (otherwise it would have had to be moved as well)
-
-Done
+We now have the latest thunderbird versions on both master and release-20.03 (branches, not channels yet).  PR: https://github.com/NixOS/nixpkgs/pull/96360
