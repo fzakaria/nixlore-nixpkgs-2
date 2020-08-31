@@ -1,25 +1,22 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 92: radare2-4.5.0: 2 advisories [7.5]
+Subject: Vulnerability roundup 92: mujs-1.0.6: 1 advisory [7.8]
 Date: Mon, 31 Aug 2020 13:30:30 +0000
-Message-ID: <96815@nixpkgs.nixlore.dev>
+Message-ID: <96816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96816
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=radare2&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=radare2+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=mujs&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=mujs+in%3Apath&type=Code)
 
-* [ ] [CVE-2020-17487](https://nvd.nist.gov/vuln/detail/CVE-2020-17487) CVSSv3=7.5 (nixos-20.03, nixos-unstable)
-* [ ] [CVE-2020-16269](https://nvd.nist.gov/vuln/detail/CVE-2020-16269) CVSSv3=5.5 (nixos-20.03, nixos-unstable)
+* [ ] [CVE-2020-24343](https://nvd.nist.gov/vuln/detail/CVE-2020-24343) CVSSv3=7.8 (nixos-20.03)
 
-Scanned versions: nixos-20.03: 925ae0dee63; nixos-unstable: c59ea8b8a0e.
+Scanned versions: nixos-20.03: 925ae0dee63.
 
-Cc @7c6f434c
-Cc @makefu
-Cc @mic92
+Cc @pSub
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/96815
+GitHub: https://github.com/NixOS/nixpkgs/issues/96816
