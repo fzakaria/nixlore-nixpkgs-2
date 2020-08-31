@@ -1,27 +1,15 @@
-From: "paperdigits" <paperdigits@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exiv2: 0.27.2 -> 0.27.3
-Date: Mon, 31 Aug 2020 04:49:52 +0000
-Message-ID: <96648.rc479886089@nixpkgs.nixlore.dev>
-In-Reply-To: <96648.rc479834221@nixpkgs.nixlore.dev>
-References: <96648@nixpkgs.nixlore.dev> <96648.rc479834221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typora: 0.9.89 -> 0.9.95
+Date: Mon, 31 Aug 2020 04:57:48 +0000
+Message-ID: <96727.c683548770@nixpkgs.nixlore.dev>
+In-Reply-To: <96727@nixpkgs.nixlore.dev>
+References: <96727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96648#discussion_r479886089
-X-GitHub-Login: paperdigits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96727#issuecomment-683548770
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/exiv2/default.nix b/pkgs/development/libraries/exiv2/default.nix
-> @@ -15,35 +15,35 @@
-> [...]
->      # (setting it to an absolute path causes include files to go to $out/$out/include,
->      #  because the absolute path is interpreted with root at $out).
-> +    # Can probably be removed once https://github.com/Exiv2/exiv2/pull/1263 is merged.
->      "-DCMAKE_INSTALL_INCLUDEDIR=include"
->      "-DCMAKE_INSTALL_LIBDIR=lib"
->    ];
->  
-> +  patches = [
-
-Patch https://github.com/Exiv2/exiv2/commit/dd2d181755a6e642c0a8e3225ef5407fff49eb3a doesn't apply cleanly.
+Starts, but gives an error/warning about the wrong NODE_MODULE_VERSION (76 vs 80).
