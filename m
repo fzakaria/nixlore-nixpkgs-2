@@ -1,17 +1,15 @@
-From: "nagisa" <nagisa@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_tracy:_0.7_=E2=86=92_0.7.1?=
-Date: Mon, 31 Aug 2020 21:19:35 +0000
-Message-ID: <96416.c684046465@nixpkgs.nixlore.dev>
-In-Reply-To: <96416@nixpkgs.nixlore.dev>
-References: <96416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] update qcad to 3.25.0.0
+Date: Mon, 31 Aug 2020 21:20:59 +0000
+Message-ID: <96310.c684047160@nixpkgs.nixlore.dev>
+In-Reply-To: <96310@nixpkgs.nixlore.dev>
+References: <96310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96416#issuecomment-684046465
-X-GitHub-Login: nagisa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96310#issuecomment-684047160
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah the macos build was fixed in https://github.com/wolfpld/tracy/pull/56.
-
-I added the `fixupPhase` invocation for macOS.
+Bumps should have commit messages of the form `packagename: oldver -> newver`.
