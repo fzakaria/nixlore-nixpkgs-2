@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdcv: 0.5.2 -> 0.5.3
-Date: Mon, 31 Aug 2020 23:51:29 +0000
-Message-ID: <96591.r479084721@nixpkgs.nixlore.dev>
-In-Reply-To: <96591@nixpkgs.nixlore.dev>
-References: <96591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seafile-client: 7.0.7 -> 7.0.9
+Date: Mon, 31 Aug 2020 23:55:39 +0000
+Message-ID: <96588.r479093298@nixpkgs.nixlore.dev>
+In-Reply-To: <96588@nixpkgs.nixlore.dev>
+References: <96588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96591#pullrequestreview-479084721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96588#pullrequestreview-479093298
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,7 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 96591 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- sdcv
+Result of nixpkgs-review pr 96588 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+- seafile-client
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
