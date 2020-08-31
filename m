@@ -1,22 +1,22 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 92: routinator-0.6.4: 1 advisory [6.8]
+Subject: Vulnerability roundup 92: qemu-4.2.0: 1 advisory [7.5]
 Date: Mon, 31 Aug 2020 13:30:30 +0000
-Message-ID: <96819@nixpkgs.nixlore.dev>
+Message-ID: <96820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96820
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=routinator&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=routinator+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=qemu&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=qemu+in%3Apath&type=Code)
 
-* [ ] [CVE-2020-17366](https://nvd.nist.gov/vuln/detail/CVE-2020-17366) CVSSv3=6.8 (nixos-20.03)
+* [ ] [CVE-2020-16092](https://nvd.nist.gov/vuln/detail/CVE-2020-16092) CVSSv3=7.5 (nixos-20.03)
 
 Scanned versions: nixos-20.03: 925ae0dee63.
 
-Cc @0x4A6F
+Cc @edolstra
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/96819
+GitHub: https://github.com/NixOS/nixpkgs/issues/96820
