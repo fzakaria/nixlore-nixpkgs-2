@@ -1,53 +1,27 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mcfly: hash mismatch in fixed-output derivation
-Date: Mon, 31 Aug 2020 16:50:29 +0000
-Message-ID: <96846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] fontdir: Consider scalable fonts in index fonts.dir
+Date: Mon, 31 Aug 2020 16:53:27 +0000
+Message-ID: <96697.rc480258668@nixpkgs.nixlore.dev>
+In-Reply-To: <96697.patch.52f028f2d9f3@nixpkgs.nixlore.dev>
+References: <96697@nixpkgs.nixlore.dev> <96697.patch.52f028f2d9f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96846
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96697#discussion_r480258668
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-```
-installing
-hash mismatch in fixed-output derivation '/nix/store/mczhz828q733skd0qh37cccwn3xrjl7j-mcfly-0.5.0-vendor.tar.gz':
-  wanted: sha256:1jfk5a33f01g2a68igdkwxnc9rkhz7mfg3zg25r6agib7scjbgj3
-  got:    sha256:0y6sjbzg5qqqip9sc9ajyd5ra3n2wwvarj6nhpzjhh05kqz3qja4
-cannot build derivation '/nix/store/2mp8nab6bnk9q9b8q3rx5ymizg4vrc2a-mcfly-0.5.0.drv': 1 dependencies couldn't be built
-```
-**To Reproduce**
-1. `nix-build -A mcfly`
+> diff --git a/nixos/modules/config/fonts/fontdir.nix b/nixos/modules/config/fonts/fontdir.nix
+> @@ -5,14 +5,16 @@ with lib;
+> [...]
+>  
+>    x11Fonts = pkgs.runCommand "X11-fonts" { preferLocalBuild = true; } ''
+> +    font_formats=('ttf' 'otf' 'pcf' 'pfa' 'pfb' 'bdf')
+>      mkdir -p "$out/share/X11-fonts"
+> -    find ${toString config.fonts.fonts} \
+> -      \( -name fonts.dir -o -name '*.ttf' -o -name '*.otf' \) \
+> -      -exec ln -sf -t "$out/share/X11-fonts" '{}' \;
+> +    for fmt in "''${font_formats[@]}"; do
 
-**Expected behavior**
-
-**Screenshots**
-
-**Additional context**
-
-**Notify maintainers**
-
-@melkor333 @marsam
-
-**Metadata**
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.7.10-zen1, NixOS, 20.09pre-git (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.7`
- - channels(root): `"nixos-20.09pre237686.96069f7d890"`
- - nixpkgs: `/run/current-system/nixpkgs`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/96846
+I think you should be able to use `-regex` to avoid calling `find` multiple times and the `-o`.
