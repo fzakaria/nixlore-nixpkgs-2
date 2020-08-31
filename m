@@ -1,25 +1,35 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] p11-kit: Add libtasn1 to nativeBuildInputs
-Date: Mon, 31 Aug 2020 20:08:56 +0000
-Message-ID: <96868.c684010492@nixpkgs.nixlore.dev>
-In-Reply-To: <96868@nixpkgs.nixlore.dev>
-References: <96868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flarum, nixos/flarum: init at 0.1.0-beta.13
+Date: Mon, 31 Aug 2020 20:10:20 +0000
+Message-ID: <96869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96868#issuecomment-684010492
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96869
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-do you mind rebasing on top of the latest master? You checked out a commit in the 10mins in which I accidentally broke it :(
+###### Motivation for this change
 
-specifically:
-```
-error: while querying the derivation named 'check-esxi-hardware-20181001':
-while evaluating the attribute 'out.outPath' at /home/jon/.cache/nixpkgs-review/pr-96868/nixpkgs/lib/customisation.nix:156:13:
-while evaluating the attribute 'propagatedBuildInputs' of the derivation 'check-esxi-hardware-20181001' at /home/jon/.cache/nixpkgs-review/pr-96868/nixpkgs/pkgs/development/interpreters/python/mk-python-derivation.nix:108:5:
-while evaluating 'getOutput' at /home/jon/.cache/nixpkgs-review/pr-96868/nixpkgs/lib/attrsets.nix:464:23, called from undefined position:
-while evaluating anonymous function at /home/jon/.cache/nixpkgs-review/pr-96868/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:157:17, called from undefined position:
-undefined variable 'pywbem' at /home/jon/.cache/nixpkgs-review/pr-96868/nixpkgs/pkgs/servers/monitoring/plugins/esxi.nix:30:51
-```
+Adds Flarum discussion platform web application. Includes NixOS module.
+
+The `dependencies` subpackage is output from [composer2nix](https://github.com/svanderburg/composer2nix).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96869
+base-commit: c1b1af0ded74506502db0a4e6bf1f9d9fad427b2
