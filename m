@@ -1,26 +1,33 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "alevy" <alevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mpdscheduler: init at 1.0.0, nixos/mpdscheduler: init
-Date: Mon, 31 Aug 2020 19:45:13 +0000
-Message-ID: <96838.rc480359562@nixpkgs.nixlore.dev>
-In-Reply-To: <96838.patch.9562047102fc@nixpkgs.nixlore.dev>
-References: <96838@nixpkgs.nixlore.dev> <96838.patch.9562047102fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] zoom-us: 5.1 -> 5.2
+Date: Mon, 31 Aug 2020 19:45:28 +0000
+Message-ID: <96867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96838#discussion_r480359562
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96867
+X-GitHub-Login: alevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/mpdscheduler.nix b/nixos/modules/services/audio/mpdscheduler.nix
-> @@ -0,0 +1,59 @@
-> +{ config, lib, pkgs, ... }:
-> +with lib;
-> +let 
-> +  cfg = config.services.mpdscheduler;
-> +in {
-> +  options.services.mpdscheduler = {
-> +    enable = mkEnableOption "mpdscheduler service";
-> +    host = mkOption {
+###### Motivation for this change
 
-For non localhost values is a password required?
+New release of Zoom for Linux ([August 17th](https://support.zoom.us/hc/en-us/articles/205759689)) , just on time for the fall semester.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96867
+base-commit: a092c1ece7469ff24ea5686306f4cb9adf76284b
