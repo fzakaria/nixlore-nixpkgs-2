@@ -1,34 +1,75 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.howdoi: 2.0.3 -> 2.0.4, fix build, init pythonPackages.keep @ 2.9
-Date: Mon, 31 Aug 2020 14:41:13 +0000
-Message-ID: <96839@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.keep: init at 2.9
+Date: Mon, 31 Aug 2020 14:41:14 +0000
+Message-ID: <96839.patch.c3c25d8ca32e@nixpkgs.nixlore.dev>
+In-Reply-To: <96839@nixpkgs.nixlore.dev>
+References: <96839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96839/commits/c3c25d8ca32e28ed005aae37dda64da7979da77d
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Multiple things were stopping `howdoi` building following its recent bump. It had a new missing dependency `keep`, and its tests were broken.
-
-So I've added `keep`, and tweaked some overly-strict requirements, but eventually had to disable `howdoi`'s tests as it looks like the author has not included the useful `page_cache` directory in the release tarball. The contents of this directory allow the tests to run without external network access. And the github repo isn't clearly tagged with release versions, so I didn't want to go that route. I did turn on `pythonImportsCheck` though, which is better than nothing.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96839
-base-commit: 784e32ec1af8093664ebf8f9428e59a88a7ec8e8
+ .../python-modules/keep/default.nix           | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/keep/default.nix
+
+diff --git a/pkgs/development/python-modules/keep/default.nix b/pkgs/development/python-modules/keep/default.nix
+new file mode 100644
+index 000000000000..6108ea506892
+--- /dev/null
++++ b/pkgs/development/python-modules/keep/default.nix
+@@ -0,0 +1,36 @@
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++, PyGithub
++, terminaltables
++, click
++, requests
++}:
++
++buildPythonPackage rec {
++  pname = "keep";
++  version = "2.9";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0902kcvhbmy5q5n0ai1df29ybf87qaljz306c5ssl8j9xdjipcq2";
++  };
++
++  propagatedBuildInputs = [
++    click
++    requests
++    terminaltables
++    PyGithub
++  ];
++
++  # no tests
++  pythonImportsCheck = [ "keep" ];
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/orkohunter/keep";
++    description = "A Meta CLI toolkit: Personal shell command keeper and snippets manager";
++    platforms = platforms.all;
++    license = licenses.mit;
++    maintainers = with maintainers; [ ris ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index db0ef635e9a5..8654a230391f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3104,6 +3104,8 @@ in {
+ 
+   kconfiglib = callPackage ../development/python-modules/kconfiglib { };
+ 
++  keep = callPackage ../development/python-modules/keep { };
++
+   keepalive = callPackage ../development/python-modules/keepalive { };
+ 
+   keepkey_agent = callPackage ../development/python-modules/keepkey_agent { };
