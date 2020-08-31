@@ -1,37 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "paperdigits" <paperdigits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sshguard: 2.4.0 -> 2.4.1
-Date: Mon, 31 Aug 2020 04:49:16 +0000
-Message-ID: <96729.patch.ce358290066f@nixpkgs.nixlore.dev>
-In-Reply-To: <96729@nixpkgs.nixlore.dev>
-References: <96729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exiv2: 0.27.2 -> 0.27.3
+Date: Mon, 31 Aug 2020 04:49:52 +0000
+Message-ID: <96648.rc479886089@nixpkgs.nixlore.dev>
+In-Reply-To: <96648.rc479834221@nixpkgs.nixlore.dev>
+References: <96648@nixpkgs.nixlore.dev> <96648.rc479834221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96729/commits/ce358290066f8d63dd779a2b7951a5d58a9686fa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96648#discussion_r479886089
+X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/sshguard/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/exiv2/default.nix b/pkgs/development/libraries/exiv2/default.nix
+> @@ -15,35 +15,35 @@
+> [...]
+>      # (setting it to an absolute path causes include files to go to $out/$out/include,
+>      #  because the absolute path is interpreted with root at $out).
+> +    # Can probably be removed once https://github.com/Exiv2/exiv2/pull/1263 is merged.
+>      "-DCMAKE_INSTALL_INCLUDEDIR=include"
+>      "-DCMAKE_INSTALL_LIBDIR=lib"
+>    ];
+>  
+> +  patches = [
 
-diff --git a/pkgs/tools/security/sshguard/default.nix b/pkgs/tools/security/sshguard/default.nix
-index bad1c9fd16d5..6c2298f6729f 100644
---- a/pkgs/tools/security/sshguard/default.nix
-+++ b/pkgs/tools/security/sshguard/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, autoreconfHook, yacc, flex}:
- 
- stdenv.mkDerivation rec {
--  version = "2.4.0";
-+  version = "2.4.1";
-   pname = "sshguard";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/sshguard/${pname}-${version}.tar.gz";
--    sha256 = "1h6n2xyh58bshplbdqlr9rbnf3lz7nydnq5m2hkq15is3c4s8p06";
-+    sha256 = "0rrwmx91ifvc61wkld8gjkmfsq0ixxmf7m8fg4addkkxwvk04pc7";
-   };
- 
-   doCheck = true;
+Patch https://github.com/Exiv2/exiv2/commit/dd2d181755a6e642c0a8e3225ef5407fff49eb3a doesn't apply cleanly.
