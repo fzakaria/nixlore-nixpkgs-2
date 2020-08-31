@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antimicroX: 3.0 -> 3.0.1
-Date: Mon, 31 Aug 2020 17:55:07 +0000
-Message-ID: <96853.c683933579@nixpkgs.nixlore.dev>
-In-Reply-To: <96853@nixpkgs.nixlore.dev>
-References: <96853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustup: add zlib as runtime dependency
+Date: Mon, 31 Aug 2020 17:55:24 +0000
+Message-ID: <96855.c683933727@nixpkgs.nixlore.dev>
+In-Reply-To: <96855@nixpkgs.nixlore.dev>
+References: <96855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96853#issuecomment-683933579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96855#issuecomment-683933727
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
