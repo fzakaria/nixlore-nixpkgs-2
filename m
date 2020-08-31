@@ -1,142 +1,149 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/27] systrayhelper: use upstream vendor
-Date: Mon, 31 Aug 2020 06:21:52 +0000
-Message-ID: <96735.patch.093b90a8fbf1@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/27] hologram: use upstream vendor
+Date: Mon, 31 Aug 2020 06:21:53 +0000
+Message-ID: <96735.patch.9e853690cfe8@nixpkgs.nixlore.dev>
 In-Reply-To: <96735@nixpkgs.nixlore.dev>
 References: <96735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96735/commits/093b90a8fbf11b45d8f562be15e8bd94d4257662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96735/commits/9e853690cfe80bdea7bf9ee1e42b5d749f969cbe
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/systrayhelper/default.nix |   2 -
- pkgs/tools/misc/systrayhelper/deps.nix    | 102 ----------------------
- 2 files changed, 104 deletions(-)
- delete mode 100644 pkgs/tools/misc/systrayhelper/deps.nix
+ pkgs/tools/security/hologram/default.nix |   2 -
+ pkgs/tools/security/hologram/deps.nix    | 110 -----------------------
+ 2 files changed, 112 deletions(-)
+ delete mode 100644 pkgs/tools/security/hologram/deps.nix
 
-diff --git a/pkgs/tools/misc/systrayhelper/default.nix b/pkgs/tools/misc/systrayhelper/default.nix
-index a8376356e86d..8433866928a0 100644
---- a/pkgs/tools/misc/systrayhelper/default.nix
-+++ b/pkgs/tools/misc/systrayhelper/default.nix
-@@ -14,8 +14,6 @@ buildGoPackage rec {
-     sha256 = "1iq643brha5q6w2v1hz5l3d1z0pqzqr43gpwih4cnx3m5br0wg2k";
-   };
+diff --git a/pkgs/tools/security/hologram/default.nix b/pkgs/tools/security/hologram/default.nix
+index f829d56d6fda..7c5a2d5a4c11 100644
+--- a/pkgs/tools/security/hologram/default.nix
++++ b/pkgs/tools/security/hologram/default.nix
+@@ -13,8 +13,6 @@ buildGoPackage rec {
+ 
+   goPackagePath = "github.com/AdRoll/hologram";
  
 -  goDeps = ./deps.nix;
 -
-   # re date: https://github.com/NixOS/nixpkgs/pull/45997#issuecomment-418186178
-   # > .. keep the derivation deterministic. Otherwise, we would have to rebuild it every time.
-   buildFlagsArray = [ ''-ldflags=
-diff --git a/pkgs/tools/misc/systrayhelper/deps.nix b/pkgs/tools/misc/systrayhelper/deps.nix
+   preConfigure = ''
+     sed -i 's|cacheTimeout != 3600|cacheTimeout != 0|' cmd/hologram-server/main.go
+   '';
+diff --git a/pkgs/tools/security/hologram/deps.nix b/pkgs/tools/security/hologram/deps.nix
 deleted file mode 100644
-index 93c984337e6b..000000000000
---- a/pkgs/tools/misc/systrayhelper/deps.nix
+index a9b66da2a9c0..000000000000
+--- a/pkgs/tools/security/hologram/deps.nix
 +++ /dev/null
-@@ -1,102 +0,0 @@
--# file generated from Gopkg.lock using dep2nix (https://github.com/nixcloud/dep2nix)
+@@ -1,110 +0,0 @@
 -[
 -  {
--    goPackagePath  = "github.com/getlantern/context";
+-    goPackagePath = "golang.org/x/crypto";
 -    fetch = {
 -      type = "git";
--      url = "https://github.com/getlantern/context";
--      rev =  "624d99b1798d7c5375ea1d3ca4c5b04d58f7c775";
--      sha256 = "09yf9x6478a5z01hybr98zwa8ax3fx7l6wwsvdkxp3fdg9dqm13b";
+-      url = "https://go.googlesource.com/crypto";
+-      rev = "575fdbe86e5dd89229707ebec0575ce7d088a4a6";
+-      sha256 = "1kgv1mkw9y404pk3lcwbs0vgl133mwyp294i18jg9hp10s5d56xa";
 -    };
 -  }
 -  {
--    goPackagePath  = "github.com/getlantern/errors";
+-    goPackagePath = "github.com/golang/protobuf";
 -    fetch = {
 -      type = "git";
--      url = "https://github.com/getlantern/errors";
--      rev =  "e24b7f4ff7c70be59bbefca6b7695d68cda8b399";
--      sha256 = "1wshagslgl3r07gniq0g55cqgi1j1gk0yrri5ywjz7wm8da42qcr";
+-      url = "https://github.com/golang/protobuf";
+-      rev = "59b73b37c1e45995477aae817e4a653c89a858db";
+-      sha256 = "1dx22jvhvj34ivpr7gw01fncg9yyx35mbpal4mpgnqka7ajmgjsa";
 -    };
 -  }
 -  {
--    goPackagePath  = "github.com/getlantern/golog";
+-    goPackagePath = "github.com/howeyc/gopass";
 -    fetch = {
 -      type = "git";
--      url = "https://github.com/getlantern/golog";
--      rev =  "cca714f7feb5df8e455f409b549d384441ac4578";
--      sha256 = "0gnf30n38zkx356cqc6jdv1kbzy59ddqhqndwrxsm2n2zc3b5p7q";
+-      url = "https://github.com/howeyc/gopass";
+-      rev = "2c70fa70727c953c51695f800f25d6b44abb368e";
+-      sha256 = "152lrkfxk205rlxiign0w5wb0fmfh910yz4jhlv4f4l1qr1h2lx8";
 -    };
 -  }
 -  {
--    goPackagePath  = "github.com/getlantern/hex";
+-    goPackagePath = "github.com/aybabtme/rgbterm";
 -    fetch = {
 -      type = "git";
--      url = "https://github.com/getlantern/hex";
--      rev =  "083fba3033ad473db3dd31c9bb368473d37581a7";
--      sha256 = "18q6rypmcqmcwlfzrrdcz08nff0a289saplvd9y3ifnfcqdw3j77";
+-      url = "https://github.com/aybabtme/rgbterm";
+-      rev = "c07e2f009ed2311e9c35bca12ec00b38ccd48283";
+-      sha256 = "1qph7drds44jzx1whqlrh1hs58k0wv0v58zyq2a81hmm72gsgzam";
 -    };
 -  }
 -  {
--    goPackagePath  = "github.com/getlantern/hidden";
+-    goPackagePath = "github.com/vaughan0/go-ini";
 -    fetch = {
 -      type = "git";
--      url = "https://github.com/getlantern/hidden";
--      rev =  "d52a649ab33af200943bb599898dbdcfdbc94cb7";
--      sha256 = "0133qmp4sjq8da5di3459vc5g5nqbpqra0f558zd95js3fdmkmsi";
+-      url = "https://github.com/vaughan0/go-ini";
+-      rev = "a98ad7ee00ec53921f08832bc06ecf7fd600e6a1";
+-      sha256 = "1l1isi3czis009d9k5awsj4xdxgbxn4n9yqjc1ac7f724x6jacfa";
 -    };
 -  }
 -  {
--    goPackagePath  = "github.com/getlantern/ops";
+-    goPackagePath = "github.com/mitchellh/go-homedir";
 -    fetch = {
 -      type = "git";
--      url = "https://github.com/getlantern/ops";
--      rev =  "37353306c90844c8e0591956f56611f46299d202";
--      sha256 = "0q8j2963jqf3p7fcnsfinkvz71mfylrkk2xjar775zjx5a23sa5i";
+-      url = "https://github.com/mitchellh/go-homedir";
+-      rev = "1f6da4a72e57d4e7edd4a7295a585e0a3999a2d4";
+-      sha256 = "1l5lrsjrnwxn299mhvyxvz8hd0spkx0d31gszm4cyx21bg1xsiy9";
 -    };
 -  }
 -  {
--    goPackagePath  = "github.com/getlantern/systray";
+-    goPackagePath = "github.com/goamz/goamz";
 -    fetch = {
 -      type = "git";
--      url = "https://github.com/getlantern/systray";
--      rev =  "e31397f8c6928d98a8a9a7e80087aebcf0090beb";
--      sha256 = "0ahb6qjd2c43nbbg0ssm76ilbzs9dq43a89f7fj6c029nympjmqn";
+-      url = "https://github.com/goamz/goamz";
+-      rev = "2a8fed5e89ab9e16210fc337d1aac780e8c7bbb7";
+-      sha256 = "0rlinp0cvgw66qjndg4padr5s0wd3n7kjfggkx6czqj9bqaxcz4b";
 -    };
 -  }
 -  {
--    goPackagePath  = "github.com/go-stack/stack";
+-    goPackagePath = "github.com/nmcclain/asn1-ber";
 -    fetch = {
 -      type = "git";
--      url = "https://github.com/go-stack/stack";
--      rev =  "2fee6af1a9795aafbe0253a0cfbdf668e1fb8a9a";
--      sha256 = "0wk25751ryyvxclyp8jdk5c3ar0cmfr8lrjb66qbg4808x66b96v";
+-      url = "https://github.com/go-asn1-ber/asn1-ber";
+-      rev = "f4b6f4a84f5cde443d1925b5ec185ee93c2bdc72";
+-      sha256 = "0qdyax6yw3hvplzqc2ykpihi3m5y4nii581ay0mxy9c54bzs2nk9";
 -    };
 -  }
 -  {
--    goPackagePath  = "github.com/oxtoacart/bpool";
+-    goPackagePath = "gopkg.in/asn1-ber.v1";
 -    fetch = {
 -      type = "git";
--      url = "https://github.com/oxtoacart/bpool";
--      rev =  "4e1c5567d7c2dd59fa4c7c83d34c2f3528b025d6";
--      sha256 = "01kk6dhkz96yhp3p5v2rjwq8mbrwrdsn6glqw7jp4h7g5za7yi95";
+-      url = "https://github.com/go-asn1-ber/asn1-ber";
+-      rev = "f4b6f4a84f5cde443d1925b5ec185ee93c2bdc72";
+-      sha256 = "0qdyax6yw3hvplzqc2ykpihi3m5y4nii581ay0mxy9c54bzs2nk9";
 -    };
 -  }
 -  {
--    goPackagePath  = "github.com/pkg/errors";
+-    goPackagePath = "github.com/peterbourgon/g2s";
 -    fetch = {
 -      type = "git";
--      url = "https://github.com/pkg/errors";
--      rev =  "645ef00459ed84a119197bfb8d8205042c6df63d";
--      sha256 = "001i6n71ghp2l6kdl3qq1v2vmghcz3kicv9a5wgcihrzigm75pp5";
+-      url = "https://github.com/peterbourgon/g2s";
+-      rev = "ec76db4c1ac16400ac0e17ca9c4840e1d23da5dc";
+-      sha256 = "1p4p8755v2nrn54rik7yifpg9szyg44y5rpp0kryx4ycl72307rj";
 -    };
 -  }
 -  {
--    goPackagePath  = "golang.org/x/sys";
+-    goPackagePath = "github.com/nmcclain/ldap";
 -    fetch = {
 -      type = "git";
--      url = "https://go.googlesource.com/sys";
--      rev =  "8e24a49d80f82323e1c4db1b5da3e0f31171a151";
--      sha256 = "0zsdnyb8dy98jw6f9yn6g5gdhaqwk39hqridr0mh4dhwvwvlj724";
+-      url = "https://github.com/go-ldap/ldap";
+-      rev = "83e65426fd1c06626e88aa8a085e5bfed0208e29";
+-      sha256 = "179lwaf0hvczl8g4xzkpcpzq25p1b23f7399bx5zl55iin62d8yz";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/aws/aws-sdk-go";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/aws/aws-sdk-go";
+-      rev = "3f8f870ec9939e32b3372abf74d24e468bcd285d";
+-      sha256 = "0a4hycs3d87s50z4prf5h6918r0fa2rvrrwlbffs430ilc4y8ghv";
 -    };
 -  }
 -]
-\ No newline at end of file
