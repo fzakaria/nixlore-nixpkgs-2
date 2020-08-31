@@ -1,37 +1,36 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.boost: restore
-Date: Mon, 31 Aug 2020 17:31:13 +0000
-Message-ID: <96852@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.boost: restore
+Date: Mon, 31 Aug 2020 17:31:14 +0000
+Message-ID: <96852.patch.69e898ac4b76@nixpkgs.nixlore.dev>
+In-Reply-To: <96852@nixpkgs.nixlore.dev>
+References: <96852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96852/commits/69e898ac4b768ff62733adde6abec856e19481f8
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-accidental victim of #96850
-```
-while evaluating 'getOutput' at /home/jon/.cache/nixpkgs-review/pr-96850-4/nixpkgs/lib/attrsets.nix:464:23, called from undefined position:
-while evaluating anonymous function at /home/jon/.cache/nixpkgs-review/pr-96850-4/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:143:17, called from undefined position:
-while evaluating the attribute 'pkgs.boost' at /home/jon/.cache/nixpkgs-review/pr-96850-4/nixpkgs/pkgs/development/interpreters/python/default.nix:38:9:
-attribute 'boost' missing, at /home/jon/.cache/nixpkgs-review/pr-96850-4/nixpkgs/pkgs/applications/graphics/antimony/default.nix:31:22
-```
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96852
-base-commit: 6b23dc8f965652ad7d246ae01d95c1d77eac904d
+ pkgs/top-level/python-packages.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 54bbb192cce8..d0dab3dcfdf2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -876,6 +876,13 @@ in {
+ 
+   boolean-py = callPackage ../development/python-modules/boolean-py { };
+ 
++  # Build boost for this specific Python version
++  # TODO: use separate output for libboost_python.so
++  boost = toPythonModule (pkgs.boost.override {
++    inherit (self) python numpy;
++    enablePython = true;
++  });
++
+   boto3 = callPackage ../development/python-modules/boto3 { };
+ 
+   boto = callPackage ../development/python-modules/boto { };
