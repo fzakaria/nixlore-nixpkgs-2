@@ -1,21 +1,20 @@
-From: "mjlbach" <mjlbach@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: p11-kit fails to build locally on non-NixOS systems (single-user install) due to failing tests on master
-Date: Mon, 31 Aug 2020 02:15:10 +0000
-Message-ID: <96715.c683514988@nixpkgs.nixlore.dev>
+Date: Mon, 31 Aug 2020 02:17:48 +0000
+Message-ID: <96715.c683515514@nixpkgs.nixlore.dev>
 In-Reply-To: <96715@nixpkgs.nixlore.dev>
 References: <96715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96715#issuecomment-683514988
-X-GitHub-Login: mjlbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96715#issuecomment-683515514
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One option would be to have an "allowlist" for tests. Something like (not sure if this is the right platform name)
-
+My `hostPlatform.system` on NixOS is
+```console
+$ nix eval -f '<nixpkgs>' hostPlatform.system
+"x86_64-linux"
 ```
-doCheck = hostPlatform.system == "x86_64-nixos"
-```
-
-Although i'm curious why exactly it fails on non-nixos systems.
+which I assume is the same as non-NixOS.
