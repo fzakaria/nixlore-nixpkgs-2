@@ -1,35 +1,30 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firefox: increase build timeout
-Date: Mon, 31 Aug 2020 13:11:19 +0000
-Message-ID: <96767@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefox: set build timeout at eight hours
+Date: Mon, 31 Aug 2020 13:11:20 +0000
+Message-ID: <96767.patch.c57fedb14b27@nixpkgs.nixlore.dev>
+In-Reply-To: <96767@nixpkgs.nixlore.dev>
+References: <96767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96767/commits/c57fedb14b27292f6433287740e2eec303363ec3
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-Firefox aarch64 builds are timing-out: https://hydra.nixos.org/job/nixos/unstable-aarch64/nixpkgs.firefox-unwrapped.aarch64-linux
-
-###### Things done
-
-Increase `meta.timeout`.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96767
-base-commit: db79e3ee10498216cd93ffcd6aa71656b4ec0852
+ pkgs/applications/networking/browsers/firefox/packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index ce9365f72fe5..7544c11be48d 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -26,6 +26,7 @@ rec {
+       broken = stdenv.buildPlatform.is32bit; # since Firefox 60, build on 32-bit platforms fails with "out of memory".
+                                              # not in `badPlatforms` because cross-compilation on 64-bit machine might work.
+       license = lib.licenses.mpl20;
++      timeout = 28800; # eight hours
+     };
+     updateScript = callPackage ./update.nix {
+       attrPath = "firefox-unwrapped";
