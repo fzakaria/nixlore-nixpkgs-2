@@ -1,16 +1,23 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nginx + systemd confinement broken recently
-Date: Mon, 31 Aug 2020 15:08:21 +0000
-Message-ID: <96840.c683839018@nixpkgs.nixlore.dev>
-In-Reply-To: <96840@nixpkgs.nixlore.dev>
-References: <96840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.django_3: init at 3
+Date: Mon, 31 Aug 2020 15:08:32 +0000
+Message-ID: <96604.rc480194391@nixpkgs.nixlore.dev>
+In-Reply-To: <96604.rc479647716@nixpkgs.nixlore.dev>
+References: <96604@nixpkgs.nixlore.dev> <96604.rc479647716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96840#issuecomment-683839018
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96604#discussion_r480194391
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To be confirmed, but I guess that the case where `ExecReload=` is a list is not handled by `systemd-confinement.nix`:
-https://github.com/NixOS/nixpkgs/blob/73cff3d2c27c61804498bc697fe43cdbb4678b0c/nixos/modules/security/systemd-confinement.nix#L138
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -3750,12 +3750,14 @@ in {
+>  
+>    crayons = callPackage ../development/python-modules/crayons{ };
+>  
+> -  django = self.django_lts;
+> +  django = self.django_3_1;
+
+Updated this PR.
