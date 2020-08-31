@@ -1,20 +1,19 @@
-From: "Gerschtli" <Gerschtli@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nightly rustc needs `libz.so.1` to run
-Date: Mon, 31 Aug 2020 16:51:28 +0000
-Message-ID: <92946.c683900220@nixpkgs.nixlore.dev>
-In-Reply-To: <92946@nixpkgs.nixlore.dev>
-References: <92946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: Evolution with plugins
+Date: Mon, 31 Aug 2020 16:53:40 +0000
+Message-ID: <92775.c683901388@nixpkgs.nixlore.dev>
+In-Reply-To: <92775@nixpkgs.nixlore.dev>
+References: <92775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92946#issuecomment-683900220
-X-GitHub-Login: Gerschtli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92775#issuecomment-683901388
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you, that solved it for me. Maybe I get it fixed, will look into it.
+So I got it to work by also changing the module as well 92eda380bb3a61fe66ffd924ba84b708849c0fad . It's very hacky, I think the API of the module must be changed.
 
-For a more robust version of your workaround, see here:
-```
-export LD_LIBRARY_PATH="$(nix eval --raw nixpkgs.zlib)/lib${LD_LIBRARY_PATH:+:}${LD_LIBRARY_PATH}"
-```
+But you have to be very careful to not have anything depending on an old version of evolution-data-server in the system (I had installed gnome-calendar with home-manager) otherwise for a reason I cannot fathom, dbus starts the old (unwrapped) version of the evolution-data-server helpers.
+
+So if it does not work for you, check with htop and lsof that the right helpers are launched.
