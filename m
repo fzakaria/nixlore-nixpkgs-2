@@ -1,29 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: Implement a packages option for tmpfiles
-Date: Mon, 31 Aug 2020 13:14:19 +0000
-Message-ID: <93073.rc480121137@nixpkgs.nixlore.dev>
-In-Reply-To: <93073.rc468475818@nixpkgs.nixlore.dev>
-References: <93073@nixpkgs.nixlore.dev> <93073.rc468475818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tixati: 2.73 -> 2.74
+Date: Mon, 31 Aug 2020 14:54:48 +0000
+Message-ID: <93160.merged.1598885688@nixpkgs.nixlore.dev>
+In-Reply-To: <93160@nixpkgs.nixlore.dev>
+References: <93160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93073#discussion_r480121137
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93160
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-> @@ -992,24 +1011,18 @@ in
-> [...]
-> -      "tmpfiles.d/static-nodes-permissions.conf".source = "${systemd}/example/tmpfiles.d/static-nodes-permissions.conf";
-> -      "tmpfiles.d/systemd.conf".source = "${systemd}/example/tmpfiles.d/systemd.conf";
-> -      "tmpfiles.d/systemd-nologin.conf".source = "${systemd}/example/tmpfiles.d/systemd-nologin.conf";
-> -      "tmpfiles.d/systemd-nspawn.conf".source = "${systemd}/example/tmpfiles.d/systemd-nspawn.conf";
-> -      "tmpfiles.d/systemd-tmp.conf".source = "${systemd}/example/tmpfiles.d/systemd-tmp.conf";
-> -      "tmpfiles.d/tmp.conf".source = "${systemd}/example/tmpfiles.d/tmp.conf";
-> -      "tmpfiles.d/var.conf".source = "${systemd}/example/tmpfiles.d/var.conf";
-> -      "tmpfiles.d/x11.conf".source = "${systemd}/example/tmpfiles.d/x11.conf";
-
-@flokli See #96766, I'm using `environment.etc` as the exclusion list.
-
-`buildEnv` seems incompatible with mutable `/etc` and the way `environment.etc` is implemented.
+Merged into master as 18146948e0a873767d55368b76386df9272b0dee.
