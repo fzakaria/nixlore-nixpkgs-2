@@ -1,17 +1,41 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "rople380" <rople380@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtorch-bin: init at 1.6.0
-Date: Mon, 31 Aug 2020 14:37:00 +0000
-Message-ID: <96488.c683819322@nixpkgs.nixlore.dev>
-In-Reply-To: <96488@nixpkgs.nixlore.dev>
-References: <96488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] godu: init at 1.3.0
+Date: Mon, 31 Aug 2020 15:57:37 +0000
+Message-ID: <96282.c683869008@nixpkgs.nixlore.dev>
+In-Reply-To: <96282@nixpkgs.nixlore.dev>
+References: <96282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96488#issuecomment-683819322
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96282#issuecomment-683869008
+X-GitHub-Login: rople380
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+First pass refactor to buildGoModule has some issues on build:
 
-https://discourse.nixos.org/t/improving-nixos-data-science-infrastructure-ci-for-mkl-cuda/5074/44
+```
+nix-build -A godu
+   these derivations will be built:
+  /nix/store/z1bv6zv4x7vdpm4f5h3jchpgz76y6z4w-godu-1.3.0.drv
+building '/nix/store/z1bv6zv4x7vdpm4f5h3jchpgz76y6z4w-godu-1.3.0.drv'...
+unpacking sources
+unpacking source archive /nix/store/2z4g0z26rrcj5y87w0bgi098jw6j4fag-source
+source root is source
+patching sources
+configuring
+building
+Building subPackage .
+godu.go:13:2: cannot find package "." in:
+        /build/source/vendor/github.com/gdamore/tcell
+state_presenter.go:7:2: cannot find package "." in:
+        /build/source/vendor/github.com/gdamore/tcell/views
+godu.go:14:2: cannot find package "." in:
+        /build/source/vendor/github.com/gosuri/uilive
+builder for '/nix/store/z1bv6zv4x7vdpm4f5h3jchpgz76y6z4w-godu-1.3.0.drv' failed with exit code 1
+error: build of '/nix/store/z1bv6zv4x7vdpm4f5h3jchpgz76y6z4w-godu-1.3.0.drv' failed
+```
+
+Seems related to: https://github.com/NixOS/nixpkgs/issues/91374 and https://github.com/NixOS/nixpkgs/pull/88909.
+
+Not too sure how buildGoModule works, but believe has something to do with vendoring of dependencies and sub package setup.
