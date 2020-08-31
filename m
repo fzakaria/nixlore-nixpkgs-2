@@ -1,16 +1,17 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mbuffer: Use objdump from environment when cross-building
-Date: Mon, 31 Aug 2020 08:52:24 +0000
-Message-ID: <96743.c683654023@nixpkgs.nixlore.dev>
-In-Reply-To: <96743@nixpkgs.nixlore.dev>
-References: <96743@nixpkgs.nixlore.dev>
+Subject: Re: p11-kit fails to build locally on non-NixOS systems (single-user install) due to failing tests on master
+Date: Mon, 31 Aug 2020 09:02:07 +0000
+Message-ID: <96715.c683658590@nixpkgs.nixlore.dev>
+In-Reply-To: <96715@nixpkgs.nixlore.dev>
+References: <96715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96743#issuecomment-683654023
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96715#issuecomment-683658590
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build mbuffer
-@GrahamcOfBorg build pkgsCross.raspberryPi.mbuffer
+> This doesn't block a channel, right?
+
+Yep, I forgot to unlabel it.
