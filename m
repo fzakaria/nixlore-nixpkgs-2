@@ -1,23 +1,20 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 92: samba-4.12.5: 2 advisories [8.8]
+Subject: Vulnerability roundup 92: qt-3.3.8: 1 advisory [5.3]
 Date: Mon, 31 Aug 2020 13:30:30 +0000
-Message-ID: <96826@nixpkgs.nixlore.dev>
+Message-ID: <96827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96827
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=samba&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=samba+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=qt&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=qt+in%3Apath&type=Code)
 
-* [ ] [CVE-2018-1057](https://nvd.nist.gov/vuln/detail/CVE-2018-1057) CVSSv3=8.8 (nixos-unstable)
-* [ ] [CVE-2018-1050](https://nvd.nist.gov/vuln/detail/CVE-2018-1050) CVSSv3=3.1 (nixos-unstable)
+* [ ] [CVE-2020-17507](https://nvd.nist.gov/vuln/detail/CVE-2020-17507) CVSSv3=5.3 (nixos-20.03, nixos-unstable)
 
-Scanned versions: nixos-unstable: c59ea8b8a0e.
-
-Cc @aneeshusa
+Scanned versions: nixos-20.03: 925ae0dee63; nixos-unstable: c59ea8b8a0e.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/96826
+GitHub: https://github.com/NixOS/nixpkgs/issues/96827
