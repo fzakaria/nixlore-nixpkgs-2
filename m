@@ -1,82 +1,88 @@
 From: "Kevin Cox" <kevincox@kevincox.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] appindicator-sharp: init at master
-Date: Mon, 31 Aug 2020 22:59:00 +0000
-Message-ID: <96875.patch.e588a46686dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] webkit2-sharp: init at master
+Date: Mon, 31 Aug 2020 22:59:01 +0000
+Message-ID: <96875.patch.c523dd65f0b6@nixpkgs.nixlore.dev>
 In-Reply-To: <96875@nixpkgs.nixlore.dev>
 References: <96875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96875/commits/e588a46686dcfb3a23fa467fe6ad8689a6e02c16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96875/commits/c523dd65f0b618c37721c79d137d0615a1f2edd1
 X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/appindicator-sharp/default.nix  | 43 +++++++++++++++++++
+ .../libraries/webkit2-sharp/default.nix       | 49 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/libraries/appindicator-sharp/default.nix
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/libraries/webkit2-sharp/default.nix
 
-diff --git a/pkgs/development/libraries/appindicator-sharp/default.nix b/pkgs/development/libraries/appindicator-sharp/default.nix
+diff --git a/pkgs/development/libraries/webkit2-sharp/default.nix b/pkgs/development/libraries/webkit2-sharp/default.nix
 new file mode 100644
-index 000000000000..9eff4e3895ba
+index 000000000000..b8a476b3b332
 --- /dev/null
-+++ b/pkgs/development/libraries/appindicator-sharp/default.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/development/libraries/webkit2-sharp/default.nix
+@@ -0,0 +1,49 @@
 +{
++  stdenv,
 +  autoreconfHook,
 +  fetchFromGitHub,
-+  lib,
-+  libappindicator,
-+  mono,
 +  gtk-sharp-3_0,
++  lib,
++  libxslt,
++  mono,
 +  pkg-config,
-+  stdenv,
++  webkitgtk,
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "appindicator-sharp";
-+  version = "5a79cde93da6d68a4b1373f1ce5796c3c5fe1b37";
++  pname = "webkit2-sharp";
++  version = "a59fd76dd730432c76b12ee6347ea66567107ab9";
 +
 +  src = fetchFromGitHub {
-+    owner = "stsundermann";
-+    repo = "appindicator-sharp";
++    owner = "hbons";
++    repo = "webkit2-sharp";
 +    rev = version;
-+    sha256 = "sha256:1i0vqbp05l29f5v9ygp7flm4s05pcnn5ivl578mxmhb51s7ncw6l";
++    sha256 = "sha256:0a7vx81zvzn2wq4q2mqrxvlps1mqk28lm1gpfndqryxm4iiw28vc";
 +  };
 +
 +  nativeBuildInputs = [
 +    autoreconfHook
++    libxslt
 +    mono
 +    pkg-config
 +  ];
 +
 +  buildInputs = [
 +    gtk-sharp-3_0
-+    libappindicator
++    webkitgtk
 +  ];
 +
-+  ac_cv_path_MDOC = "no";
++  ac_cv_path_MONODOCER = "no";
 +  installFlagsArray = ["GAPIXMLDIR=/tmp/gapixml"];
 +
++  passthru = {
++    inherit webkitgtk;
++  };
++
 +  meta = {
-+    description = "Bindings for appindicator using gobject-introspection";
-+    homepage = "https://github.com/stsundermann/appindicator-sharp";
-+    license = lib.licenses.lgpl3Only;
++    description = "C# bindings for WebKit 2 with GTK+ 3";
++    homepage = "https://github.com/hbons/webkit2-sharp";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ kevincox ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5b2df97843b8..c4044a85e9f0 100644
+index c4044a85e9f0..c6f3d7bf0dca 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -123,6 +123,8 @@ in
+@@ -27275,6 +27275,8 @@ in
  
-   appimageTools = callPackage ../build-support/appimage { };
+   webfs = callPackage ../servers/http/webfs { };
  
-+  appindicator-sharp = callPackage ../development/libraries/appindicator-sharp { };
++  webkit2-sharp = callPackage ../development/libraries/webkit2-sharp {  };
 +
-   ensureNewerSourcesHook = { year }: makeSetupHook {}
-     (writeScript "ensure-newer-sources-hook.sh" ''
-       postUnpackHooks+=(_ensureNewerSources)
+   websocketd = callPackage ../applications/networking/websocketd { };
+ 
+   wikicurses = callPackage ../applications/misc/wikicurses {
