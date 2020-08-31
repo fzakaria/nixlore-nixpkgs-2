@@ -1,68 +1,23 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.howdoi: 2.0.3 -> 2.0.4, fix build
-Date: Mon, 31 Aug 2020 14:41:15 +0000
-Message-ID: <96839.patch.ac68b871d553@nixpkgs.nixlore.dev>
-In-Reply-To: <96839@nixpkgs.nixlore.dev>
-References: <96839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] PULL_REQUEST_TEMPLATE: Encourage maintainers to test cross-building
+Date: Mon, 31 Aug 2020 14:43:54 +0000
+Message-ID: <96568.c683823943@nixpkgs.nixlore.dev>
+In-Reply-To: <96568@nixpkgs.nixlore.dev>
+References: <96568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96839/commits/ac68b871d553bfb686827af3a1c0480ccc650efc
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96568#issuecomment-683823943
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-had to disable the tests (hopefully temporarily) because of missing
-page_cache directory in release tarball.
+> I am always for being more strict / precise when defining dependencies, but I would estimate that this roughly breaks a shitload of builds with not always obvious solutions, so I doubt a lot of maintainers are willing to go the extra mile if they don't have to.
 
-removed no-longer-needed requests-cache dependency
----
- .../python-modules/howdoi/default.nix          | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+Setting it in the `stdenv`, probably, but setting it for packages that currently cross-compile, clearly no. Obviously that is an effort.
 
-diff --git a/pkgs/development/python-modules/howdoi/default.nix b/pkgs/development/python-modules/howdoi/default.nix
-index 93db5f48e40b..83f340fc8d81 100644
---- a/pkgs/development/python-modules/howdoi/default.nix
-+++ b/pkgs/development/python-modules/howdoi/default.nix
-@@ -2,27 +2,37 @@
- , buildPythonPackage
- , fetchPypi
- , six
--, requests-cache
- , pygments
- , pyquery
- , cachelib
- , appdirs
-+, keep
- }:
- 
- buildPythonPackage rec {
-   pname = "howdoi";
--  version = "2.0.3";
-+  version = "2.0.4";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "ed8acb75779f598a831224f33fa991c51764872574a128e9b2f11b83fcace010";
-+    sha256 = "0hq5biy0mpycbji2mikfbflw4r39prylr47iqhlz234kvwdy0jsg";
-   };
- 
--  propagatedBuildInputs = [ six requests-cache pygments pyquery cachelib appdirs ];
-+  postPatch = ''
-+    substituteInPlace setup.py --replace 'cachelib==0.1' 'cachelib'
-+  '';
-+
-+  propagatedBuildInputs = [ six pygments pyquery cachelib appdirs keep ];
- 
-+  # author hasn't included page_cache directory (which allows tests to run without
-+  # external requests) in pypi tarball. github repo doesn't have release revisions
-+  # clearly tagged. re-enable tests when either is sorted.
-+  doCheck = false;
-   preCheck = ''
-+    mv howdoi _howdoi
-     export HOME=$(mktemp -d)
-   '';
-+  pythonImportsCheck = [ "howdoi" ];
- 
-   meta = with lib; {
-     description = "Instant coding answers via the command line";
+> Maybe it would be good if maintainers regularly checked for that when reviewing merge requests?
+
+This is just shifting work to others.
+
+I am closing this PR.
