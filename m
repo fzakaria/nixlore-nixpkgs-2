@@ -1,19 +1,21 @@
 From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ubootPinebookPro: init at 2020.07
-Date: Mon, 31 Aug 2020 20:24:57 +0000
-Message-ID: <96851.c684018303@nixpkgs.nixlore.dev>
+Date: Mon, 31 Aug 2020 20:29:16 +0000
+Message-ID: <96851.r478931625@nixpkgs.nixlore.dev>
 In-Reply-To: <96851@nixpkgs.nixlore.dev>
 References: <96851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96851#issuecomment-684018303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96851#pullrequestreview-478931625
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Most patches are already being upstreamed, really the bunch that isn't is the bunch that configures the custom boot menu :).
+Approved.
 
-I'm not sure about the LED patch, but IIRC *in its current state* it can't be. Though I think, or maybe I imagined, that there is work for "default triggers" with LEDs, just like the kernel supports, which would be the actual mechanism used by U-Boot to configure the LED.
+Verified it built. I have a strong enough confidence in U-Boot's build system, and our harness around it to know that if it built, it's going to be fine. Coupled with the contributor's testing, and my testing of it out of repository.
 
-As for the kernel, try 5.9-rc*, it should have better support for the basics (still haven't got around to testing it). Though HDMI output IIRC still requires patches to work.
+I did *not* boot it as I currently have another U-Boot on SPI, and it's a pain to remove to try this, considering it's 99.999% safe :).
+
+Reviewed-by: samueldr <samueldr@users.noreply.github.com>
