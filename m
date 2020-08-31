@@ -1,37 +1,41 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "Christian Kampka" <christian@kampka.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] p11-kit: Add libtasn1 to nativeBuildInputs
-Date: Mon, 31 Aug 2020 19:58:17 +0000
-Message-ID: <96868@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] p11-kit: Add libtasn1 to nativeBuildInputs
+Date: Mon, 31 Aug 2020 19:58:18 +0000
+Message-ID: <96868.patch.ca48f0cfa4d9@nixpkgs.nixlore.dev>
+In-Reply-To: <96868@nixpkgs.nixlore.dev>
+References: <96868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96868/commits/ca48f0cfa4d9438ba776e99d73da8b4e4b9c0b5b
 X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-For cross platform builds of p11-kit, libtasn1 in nativeBuildInputs
+For cross platform builds, p11-kit, libtasn1 in nativeBuildInputs
 provides the asn1Parser binary on the hostPlatform needed for building.
 At the same time, libtasn1 in buildInputs provides the libasn1 library
 to link against for the target platform.
 Hence, libtasn1 is required in both native and build inputs.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96868
-base-commit: f02984aacead395952af21db1ca5c12dc4876744
+ pkgs/development/libraries/p11-kit/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/p11-kit/default.nix b/pkgs/development/libraries/p11-kit/default.nix
+index 3c82944baabe..46f520e41e4a 100644
+--- a/pkgs/development/libraries/p11-kit/default.nix
++++ b/pkgs/development/libraries/p11-kit/default.nix
+@@ -16,7 +16,12 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "dev"];
+   outputBin = "dev";
+ 
+-  nativeBuildInputs = [ autoreconfHook pkgconfig which ];
++  # for cross platform builds of p11-kit, libtasn1 in nativeBuildInputs
++  # provides the asn1Parser binary on the hostPlatform needed for building.
++  # at the same time, libtasn1 in buildInputs provides the libasn1 library
++  # to link against for the target platform.
++  # hence, libtasn1 is required in both native and build inputs.
++  nativeBuildInputs = [ autoreconfHook pkgconfig which libtasn1 ];
+   buildInputs = [ gettext libffi libiconv libtasn1 ];
+ 
+   autoreconfPhase = ''
