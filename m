@@ -1,30 +1,46 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 92: go-1.14.6: 1 advisory [7.5]
+Subject: Vulnerability roundup 92: ghostscript-9.50: 25 advisories [7.8]
 Date: Mon, 31 Aug 2020 13:27:49 +0000
-Message-ID: <96791@nixpkgs.nixlore.dev>
+Message-ID: <96792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96792
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=go&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=go+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=ghostscript&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=ghostscript+in%3Apath&type=Code)
 
-* [ ] [CVE-2020-16845](https://nvd.nist.gov/vuln/detail/CVE-2020-16845) CVSSv3=7.5 (nixos-unstable)
+* [ ] [CVE-2020-16302](https://nvd.nist.gov/vuln/detail/CVE-2020-16302) CVSSv3=7.8 (nixos-20.03)
+* [ ] [CVE-2020-16303](https://nvd.nist.gov/vuln/detail/CVE-2020-16303) CVSSv3=7.8 (nixos-20.03)
+* [ ] [CVE-2020-16304](https://nvd.nist.gov/vuln/detail/CVE-2020-16304) CVSSv3=7.8 (nixos-20.03)
+* [ ] [CVE-2020-16287](https://nvd.nist.gov/vuln/detail/CVE-2020-16287) CVSSv3=5.5 (nixos-20.03)
+* [ ] [CVE-2020-16288](https://nvd.nist.gov/vuln/detail/CVE-2020-16288) CVSSv3=5.5 (nixos-20.03)
+* [ ] [CVE-2020-16289](https://nvd.nist.gov/vuln/detail/CVE-2020-16289) CVSSv3=5.5 (nixos-20.03)
+* [ ] [CVE-2020-16290](https://nvd.nist.gov/vuln/detail/CVE-2020-16290) CVSSv3=5.5 (nixos-20.03)
+* [ ] [CVE-2020-16291](https://nvd.nist.gov/vuln/detail/CVE-2020-16291) CVSSv3=5.5 (nixos-20.03)
+* [ ] [CVE-2020-16292](https://nvd.nist.gov/vuln/detail/CVE-2020-16292) CVSSv3=5.5 (nixos-20.03)
+* [ ] [CVE-2020-16293](https://nvd.nist.gov/vuln/detail/CVE-2020-16293) CVSSv3=5.5 (nixos-20.03)
+* [ ] [CVE-2020-16294](https://nvd.nist.gov/vuln/detail/CVE-2020-16294) CVSSv3=5.5 (nixos-20.03)
+* [ ] [CVE-2020-16295](https://nvd.nist.gov/vuln/detail/CVE-2020-16295) CVSSv3=5.5 (nixos-20.03)
+* [ ] [CVE-2020-16296](https://nvd.nist.gov/vuln/detail/CVE-2020-16296) CVSSv3=5.5 (nixos-20.03)
+* [ ] [CVE-2020-16297](https://nvd.nist.gov/vuln/detail/CVE-2020-16297) CVSSv3=5.5 (nixos-20.03)
+* [ ] [CVE-2020-16298](https://nvd.nist.gov/vuln/detail/CVE-2020-16298) CVSSv3=5.5 (nixos-20.03)
+* [ ] [CVE-2020-16299](https://nvd.nist.gov/vuln/detail/CVE-2020-16299) CVSSv3=5.5 (nixos-20.03)
+* [ ] [CVE-2020-16300](https://nvd.nist.gov/vuln/detail/CVE-2020-16300) CVSSv3=5.5 (nixos-20.03)
+* [ ] [CVE-2020-16301](https://nvd.nist.gov/vuln/detail/CVE-2020-16301) CVSSv3=5.5 (nixos-20.03)
+* [ ] [CVE-2020-16305](https://nvd.nist.gov/vuln/detail/CVE-2020-16305) CVSSv3=5.5 (nixos-20.03)
+* [ ] [CVE-2020-16306](https://nvd.nist.gov/vuln/detail/CVE-2020-16306) CVSSv3=5.5 (nixos-20.03)
+* [ ] [CVE-2020-16307](https://nvd.nist.gov/vuln/detail/CVE-2020-16307) CVSSv3=5.5 (nixos-20.03)
+* [ ] [CVE-2020-16308](https://nvd.nist.gov/vuln/detail/CVE-2020-16308) CVSSv3=5.5 (nixos-20.03)
+* [ ] [CVE-2020-16309](https://nvd.nist.gov/vuln/detail/CVE-2020-16309) CVSSv3=5.5 (nixos-20.03)
+* [ ] [CVE-2020-16310](https://nvd.nist.gov/vuln/detail/CVE-2020-16310) CVSSv3=5.5 (nixos-20.03)
+* [ ] [CVE-2020-17538](https://nvd.nist.gov/vuln/detail/CVE-2020-17538) CVSSv3=5.5 (nixos-20.03)
 
-Scanned versions: nixos-unstable: c59ea8b8a0e.
+Scanned versions: nixos-20.03: 925ae0dee63.
 
-Cc @Frostman
-Cc @c00w
-Cc @cstrahan
-Cc @kalbasit
-Cc @mdlayher
-Cc @mic92
-Cc @orivej
-Cc @rvolosatovs
-Cc @zowoq
+Cc @viric
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/96791
+GitHub: https://github.com/NixOS/nixpkgs/issues/96792
