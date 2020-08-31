@@ -1,33 +1,36 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.mirage-stack:_2.0.1_=E2=86=92_2.1.0?=
-Date: Mon, 31 Aug 2020 10:17:20 +0000
-Message-ID: <96749@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.mirage-stack:_2.0.1_=E2=86=92_2.1.0?=
+Date: Mon, 31 Aug 2020 10:17:21 +0000
+Message-ID: <96749.patch.3853e1bafb2e@nixpkgs.nixlore.dev>
+In-Reply-To: <96749@nixpkgs.nixlore.dev>
+References: <96749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96749/commits/3853e1bafb2ef143c18a819aba4aafdc30b1ba2c
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds new IPv6 module.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96749
-base-commit: 1dbe47ced51bff93d2994b79b1a0e0380c7843c3
+ pkgs/development/ocaml-modules/mirage-stack/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/mirage-stack/default.nix b/pkgs/development/ocaml-modules/mirage-stack/default.nix
+index 64168716399d..528ea68d9851 100644
+--- a/pkgs/development/ocaml-modules/mirage-stack/default.nix
++++ b/pkgs/development/ocaml-modules/mirage-stack/default.nix
+@@ -2,11 +2,11 @@
+ 
+ buildDunePackage rec {
+   pname = "mirage-stack";
+-  version = "2.0.1";
++  version = "2.1.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/mirage/mirage-stack/releases/download/v${version}/mirage-stack-v${version}.tbz";
+-    sha256 = "1xdy59bxnki1r0jwm3s8fwarhhbxr0lsqqiag5b1j41hciiqp9jq";
++    sha256 = "1y110i4kjr03b0ji3q5h0bi3n3q8mdkfflb3fyq5rvpi5l45vvdb";
+   };
+ 
+   propagatedBuildInputs = [ mirage-protocols ];
