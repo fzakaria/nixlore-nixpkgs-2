@@ -1,33 +1,39 @@
-From: "WhittlesJr" <WhittlesJr@users.noreply.github.com>
+From: "Alex Whitt" <alex.joseph.whitt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] robotframework: Add unit tests and optional dependencies
-Date: Mon, 31 Aug 2020 21:10:26 +0000
-Message-ID: <96873@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] robot-framework: Add optional dependencies
+Date: Mon, 31 Aug 2020 21:10:27 +0000
+Message-ID: <96873.patch.b7bf2d51bef6@nixpkgs.nixlore.dev>
+In-Reply-To: <96873@nixpkgs.nixlore.dev>
+References: <96873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96873/commits/b7bf2d51bef60a1e9d8d8eb6ed81adba837c18fd
 X-GitHub-Login: WhittlesJr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The `robot` executable was failing to run my tests, because it needed a dependency called "tkinter." Simply adding it here fixed the issue.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96873
-base-commit: 15f88843905ba344fac89cac17f9d9e5fda63731
+ pkgs/development/python-modules/robotframework/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/robotframework/default.nix b/pkgs/development/python-modules/robotframework/default.nix
+index 449af6d08905..ddbef5136e2c 100644
+--- a/pkgs/development/python-modules/robotframework/default.nix
++++ b/pkgs/development/python-modules/robotframework/default.nix
+@@ -1,4 +1,6 @@
+-{ lib, fetchFromGitHub, buildPythonPackage, jsonschema }:
++{ lib, fetchFromGitHub, buildPythonPackage,
++  tkinter, xmlschema, docutils, pygments, pyyaml, enum34, enum-compat, pillow, lxml, jsonschema,
++  python }:
+ 
+ buildPythonPackage rec {
+   pname = "robotframework";
+@@ -11,6 +13,8 @@ buildPythonPackage rec {
+     sha256 = "1wqz7szbq2g3kkm7frwik4jb5m7517306sz8nxx8hxaw4n6y1i5d";
+   };
+ 
++  propagatedBuildInputs = [ tkinter xmlschema docutils pygments pyyaml enum34 enum-compat pillow lxml ];
++
+   checkInputs = [ jsonschema ];
+ 
+   checkPhase = ''
