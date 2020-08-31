@@ -1,26 +1,33 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "tfmoraes" <tfmoraes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.howdoi: 2.0.3 -> 2.0.4, fix build, init pythonPackages.keep @ 2.9
-Date: Mon, 31 Aug 2020 18:44:50 +0000
-Message-ID: <96839.r478855051@nixpkgs.nixlore.dev>
-In-Reply-To: <96839@nixpkgs.nixlore.dev>
-References: <96839@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vollkorn: init at 4.105
+Date: Mon, 31 Aug 2020 18:49:12 +0000
+Message-ID: <96860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96839#pullrequestreview-478855051
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96860
+X-GitHub-Login: tfmoraes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-LGTM
+Add Vollkorn typeface in NixOS.
 
-Result of nixpkgs-review pr 96839 [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
+###### Things done
 
-- python37Packages.howdoi
-- python37Packages.keep
-- python38Packages.howdoi
-- python38Packages.keep
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96860
+base-commit: 236ebce3445ce4e7d70d619d8485eb40e3eb0f5f
