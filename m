@@ -1,70 +1,38 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] tdesktop: 2.1.0 -> 2.1.1
-Date: Mon, 31 Aug 2020 15:53:12 +0000
-Message-ID: <96843.patch.b7276091ec9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] tdesktop: 2.1.1 -> 2.1.2
+Date: Mon, 31 Aug 2020 15:53:13 +0000
+Message-ID: <96843.patch.e7b56c5c075d@nixpkgs.nixlore.dev>
 In-Reply-To: <96843@nixpkgs.nixlore.dev>
 References: <96843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96843/commits/b7276091ec9c8c39621ddadd6850730cdfea1b5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96843/commits/e7b56c5c075d0e9a8c80781b4c640f7a9e76eb43
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regarding microsoft_gsl: The CMake scripts from Telegram-Desktop did not
-find it anymore (I didn't investigate this) and Arch already made this
-change during the last update. It's probably best to do the same here
-especially since Telegram-Desktop is currently based on GSL 3.0.1 while
-our version is still at 2.1.0.
-
-(cherry picked from commit e9e2f81590b1f1d306af328d03e6ab209ccb2a89)
+(cherry picked from commit 69dc7e64ad9fbe0a6ee928f4f033350110c39cd9)
 ---
- .../instant-messengers/telegram/tdesktop/default.nix     | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ .../instant-messengers/telegram/tdesktop/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
-index 6f4099c1d8d5..319f400d95db 100644
+index 319f400d95db..59e2fefb455a 100644
 --- a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
-@@ -2,7 +2,7 @@
- , pkgconfig, cmake, ninja, python3, wrapGAppsHook, wrapQtAppsHook
- , qtbase, qtimageformats, gtk3, libsForQt5, enchant2, lz4, xxHash
- , dee, ffmpeg_4, openalSoft, minizip, libopus, alsaLib, libpulseaudio, range-v3
--, tl-expected, microsoft_gsl, hunspell
-+, tl-expected, hunspell
- # TODO: Shouldn't be required:
- , pcre, xorg, utillinux, libselinux, libsepol, epoxy, at-spi2-core, libXtst
- , xdg_utils
 @@ -19,12 +19,12 @@ with lib;
  
  mkDerivation rec {
    pname = "telegram-desktop";
--  version = "2.1.0";
-+  version = "2.1.1";
+-  version = "2.1.1";
++  version = "2.1.2";
  
    # Telegram-Desktop with submodules
    src = fetchurl {
      url = "https://github.com/telegramdesktop/tdesktop/releases/download/v${version}/tdesktop-${version}-full.tar.gz";
--    sha256 = "0l5917w90z9pg1al1hzcycb4yxv03vc88jg958ifl9nlvz1arll6";
-+    sha256 = "0032csgzwfby5a8q8w9iks7ggv1dcqli3qyhksbzly2xzxmfzqaj";
+-    sha256 = "0032csgzwfby5a8q8w9iks7ggv1dcqli3qyhksbzly2xzxmfzqaj";
++    sha256 = "0n387scs5kmc5jrypyxkc9cj4c7nb5761bdb8qxw8j342sm5ai24";
    };
  
    postPatch = ''
-@@ -43,7 +43,7 @@ mkDerivation rec {
-   buildInputs = [
-     qtbase qtimageformats gtk3 libsForQt5.libdbusmenu enchant2 lz4 xxHash
-     dee ffmpeg_4 openalSoft minizip libopus alsaLib libpulseaudio range-v3
--    tl-expected microsoft_gsl hunspell
-+    tl-expected hunspell
-     # TODO: Shouldn't be required:
-     pcre xorg.libpthreadstubs xorg.libXdmcp utillinux libselinux libsepol epoxy at-spi2-core libXtst
-   ];
-@@ -57,6 +57,7 @@ mkDerivation rec {
-     "-DTDESKTOP_API_TEST=ON"
-     "-DDESKTOP_APP_USE_PACKAGED_RLOTTIE=OFF"
-     "-DDESKTOP_APP_USE_PACKAGED_VARIANT=OFF"
-+    "-DDESKTOP_APP_USE_PACKAGED_GSL=OFF"
-     "-DTDESKTOP_DISABLE_REGISTER_CUSTOM_SCHEME=ON"
-     "-DTDESKTOP_USE_PACKAGED_TGVOIP=OFF"
-     #"-DDESKTOP_APP_SPECIAL_TARGET=\"\"" # TODO: Error when set to "": Bad special target '""'
