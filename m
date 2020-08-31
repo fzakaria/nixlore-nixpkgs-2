@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tixati: 2.73 -> 2.74
-Date: Mon, 31 Aug 2020 14:54:48 +0000
-Message-ID: <93160.merged.1598885688@nixpkgs.nixlore.dev>
-In-Reply-To: <93160@nixpkgs.nixlore.dev>
-References: <93160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/opendkim: systemd sandbox
+Date: Mon, 31 Aug 2020 19:08:23 +0000
+Message-ID: <93314.c683973778@nixpkgs.nixlore.dev>
+In-Reply-To: <93314@nixpkgs.nixlore.dev>
+References: <93314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93160
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93314#issuecomment-683973778
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18146948e0a873767d55368b76386df9272b0dee.
+> These PRs probably deserve (succinct) release notes.
+
+Yep, @tnias could you please add a sentence saying opendkim is now sanboxed in the section "Other Notable Changes" of the 20.09 release notes?
