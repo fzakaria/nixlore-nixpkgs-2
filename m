@@ -1,37 +1,70 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] [20.03] Backport telegram-desktop to fix CVE-2020-17448
-Date: Mon, 31 Aug 2020 15:53:11 +0000
-Message-ID: <96843@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] tdesktop: 2.1.0 -> 2.1.1
+Date: Mon, 31 Aug 2020 15:53:12 +0000
+Message-ID: <96843.patch.b7276091ec9c@nixpkgs.nixlore.dev>
+In-Reply-To: <96843@nixpkgs.nixlore.dev>
+References: <96843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96843/commits/b7276091ec9c8c39621ddadd6850730cdfea1b5d
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Regarding microsoft_gsl: The CMake scripts from Telegram-Desktop did not
+find it anymore (I didn't investigate this) and Arch already made this
+change during the last update. It's probably best to do the same here
+especially since Telegram-Desktop is currently based on GSL 3.0.1 while
+our version is still at 2.1.0.
 
-**Warning:** I only verified that this builds, I didn't test if everything still works.
-
-Merging this PR would fix #96823. But for what it's worth Debian isn't fixing this or previous CVEs for Buster:
-https://security-tracker.debian.org/tracker/source-package/telegram-desktop
-Details are [here](https://github.com/VijayT007/Vulnerability-Database/blob/master/Telegram-CVE-2020-17448).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit e9e2f81590b1f1d306af328d03e6ab209ccb2a89)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96843
-base-commit: ff6a070b4efdb7c4a37efef42d24a226565342d4
+ .../instant-messengers/telegram/tdesktop/default.nix     | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
+index 6f4099c1d8d5..319f400d95db 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
+@@ -2,7 +2,7 @@
+ , pkgconfig, cmake, ninja, python3, wrapGAppsHook, wrapQtAppsHook
+ , qtbase, qtimageformats, gtk3, libsForQt5, enchant2, lz4, xxHash
+ , dee, ffmpeg_4, openalSoft, minizip, libopus, alsaLib, libpulseaudio, range-v3
+-, tl-expected, microsoft_gsl, hunspell
++, tl-expected, hunspell
+ # TODO: Shouldn't be required:
+ , pcre, xorg, utillinux, libselinux, libsepol, epoxy, at-spi2-core, libXtst
+ , xdg_utils
+@@ -19,12 +19,12 @@ with lib;
+ 
+ mkDerivation rec {
+   pname = "telegram-desktop";
+-  version = "2.1.0";
++  version = "2.1.1";
+ 
+   # Telegram-Desktop with submodules
+   src = fetchurl {
+     url = "https://github.com/telegramdesktop/tdesktop/releases/download/v${version}/tdesktop-${version}-full.tar.gz";
+-    sha256 = "0l5917w90z9pg1al1hzcycb4yxv03vc88jg958ifl9nlvz1arll6";
++    sha256 = "0032csgzwfby5a8q8w9iks7ggv1dcqli3qyhksbzly2xzxmfzqaj";
+   };
+ 
+   postPatch = ''
+@@ -43,7 +43,7 @@ mkDerivation rec {
+   buildInputs = [
+     qtbase qtimageformats gtk3 libsForQt5.libdbusmenu enchant2 lz4 xxHash
+     dee ffmpeg_4 openalSoft minizip libopus alsaLib libpulseaudio range-v3
+-    tl-expected microsoft_gsl hunspell
++    tl-expected hunspell
+     # TODO: Shouldn't be required:
+     pcre xorg.libpthreadstubs xorg.libXdmcp utillinux libselinux libsepol epoxy at-spi2-core libXtst
+   ];
+@@ -57,6 +57,7 @@ mkDerivation rec {
+     "-DTDESKTOP_API_TEST=ON"
+     "-DDESKTOP_APP_USE_PACKAGED_RLOTTIE=OFF"
+     "-DDESKTOP_APP_USE_PACKAGED_VARIANT=OFF"
++    "-DDESKTOP_APP_USE_PACKAGED_GSL=OFF"
+     "-DTDESKTOP_DISABLE_REGISTER_CUSTOM_SCHEME=ON"
+     "-DTDESKTOP_USE_PACKAGED_TGVOIP=OFF"
+     #"-DDESKTOP_APP_SPECIAL_TARGET=\"\"" # TODO: Error when set to "": Bad special target '""'
