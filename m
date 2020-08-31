@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] victoriametrics: 1.37.4 -> 1.40.0
-Date: Mon, 31 Aug 2020 17:32:41 +0000
-Message-ID: <96747.merged.1598895161@nixpkgs.nixlore.dev>
-In-Reply-To: <96747@nixpkgs.nixlore.dev>
-References: <96747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qvim: drop it
+Date: Mon, 31 Aug 2020 17:33:07 +0000
+Message-ID: <96768.merged.1598895187@nixpkgs.nixlore.dev>
+In-Reply-To: <96768@nixpkgs.nixlore.dev>
+References: <96768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96747
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96768
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dcf1e860a943e2c3457024e723ddaa7a896f76b9.
+Merged into master as c9e9013863c8321f3c926079d3a97474188316cd.
