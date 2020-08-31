@@ -1,32 +1,54 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "RonanMacF" <macfhlar@tcd.ie>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] vimplugins: add many
-Date: Mon, 31 Aug 2020 19:16:40 +0000
-Message-ID: <96862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] vimPlugins.vim-markbar: init at 2020-05-10
+Date: Mon, 31 Aug 2020 19:16:41 +0000
+Message-ID: <96862.patch.52bdafc5de3f@nixpkgs.nixlore.dev>
+In-Reply-To: <96862@nixpkgs.nixlore.dev>
+References: <96862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96862/commits/52bdafc5de3f79ead489ee4c2538ac972b71fe2e
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-closes #96044
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96862
-base-commit: f2e3b79750033fa2e87e3925d10a46f2ff091302
+ pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 2 files changed, 13 insertions(+)
+
+diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+index f555e25dca25..786be6ead6f9 100644
+--- a/pkgs/misc/vim-plugins/generated.nix
++++ b/pkgs/misc/vim-plugins/generated.nix
+@@ -5713,6 +5713,18 @@ let
+     meta.homepage = "https://github.com/lambdalisue/vim-manpager/";
+   };
+ 
++  vim-markbar = buildVimPluginFrom2Nix {
++    pname = "vim-markbar";
++    version = "2020-05-10";
++    src = fetchFromGitHub {
++      owner = "Yilin-Yang";
++      repo = "vim-markbar";
++      rev = "39953e36f6b6f6711e7ae3b1c65053ee23a1d8dc";
++      sha256 = "1m1785chpik023nf4zcckr5vanzh7dcn5l7rc58hiqhdii7xamna";
++    };
++    meta.homepage = "https://github.com/Yilin-Yang/vim-markbar/";
++  };
++
+   vim-markdown = buildVimPluginFrom2Nix {
+     pname = "vim-markdown";
+     version = "2020-07-14";
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index c8b3f9cfa90a..e08dabc6c952 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -631,6 +631,7 @@ xolox/vim-misc
+ xuhdev/vim-latex-live-preview
+ ycm-core/YouCompleteMe
+ Yggdroot/indentLine
++Yilin-Yang/vim-markbar
+ yuki-ycino/ncm2-dictionary
+ zah/nim.vim
+ ziglang/zig.vim
