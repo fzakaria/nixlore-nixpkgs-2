@@ -1,15 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rakudo: 2020.08.1 -> 2020.08.2
-Date: Mon, 31 Aug 2020 11:27:03 +0000
-Message-ID: <96744.merged.1598873223@nixpkgs.nixlore.dev>
-In-Reply-To: <96744@nixpkgs.nixlore.dev>
-References: <96744@nixpkgs.nixlore.dev>
+Subject: Re: Overriding files in /etc/tmpfiles.d is now more difficult
+Date: Mon, 31 Aug 2020 11:30:13 +0000
+Message-ID: <96755.c683723130@nixpkgs.nixlore.dev>
+In-Reply-To: <96755@nixpkgs.nixlore.dev>
+References: <96755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96744
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96755#issuecomment-683723130
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd26a7799d35c7846b73a5f1e6dd51822a2fd13f.
+I have made a fix, will open a PR when I'll figure out the commit message :)
