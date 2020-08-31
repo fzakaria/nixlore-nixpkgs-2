@@ -1,73 +1,35 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] vimPlugins: resolve github repository redirects
-Date: Mon, 31 Aug 2020 19:16:49 +0000
-Message-ID: <96862.patch.32bfbdd68c57@nixpkgs.nixlore.dev>
-In-Reply-To: <96862@nixpkgs.nixlore.dev>
-References: <96862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zigbee2mqtt: 1.14.2 -> 1.14.3
+Date: Mon, 31 Aug 2020 19:18:59 +0000
+Message-ID: <96863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96862/commits/32bfbdd68c5776fa9a5d6c361437184de40acd96
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96863
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/deprecated.json  | 4 ++++
- pkgs/misc/vim-plugins/generated.nix    | 8 ++++----
- pkgs/misc/vim-plugins/vim-plugin-names | 2 +-
- 3 files changed, 9 insertions(+), 5 deletions(-)
+##### Motivation for this change
 
-diff --git a/pkgs/misc/vim-plugins/deprecated.json b/pkgs/misc/vim-plugins/deprecated.json
-index 218a1ab622fd..b95e91a19b2c 100644
---- a/pkgs/misc/vim-plugins/deprecated.json
-+++ b/pkgs/misc/vim-plugins/deprecated.json
-@@ -3,6 +3,10 @@
-         "date": "2020-03-27",
-         "new": "vim-gist"
-     },
-+    "nvim-lsp": {
-+        "date": "2020-08-31",
-+        "new": "nvim-lspconfig"
-+    },
-     "vim-jade": {
-         "date": "2020-03-27",
-         "new": "vim-pug"
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index e3218ef657fd..77b1777ab634 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -2878,16 +2878,16 @@ let
-     meta.homepage = "https://github.com/neovimhaskell/nvim-hs.vim/";
-   };
- 
--  nvim-lsp = buildVimPluginFrom2Nix {
--    pname = "nvim-lsp";
-+  nvim-lspconfig = buildVimPluginFrom2Nix {
-+    pname = "nvim-lspconfig";
-     version = "2020-08-30";
-     src = fetchFromGitHub {
-       owner = "neovim";
--      repo = "nvim-lsp";
-+      repo = "nvim-lspconfig";
-       rev = "b7b311e22a0b071dfb43aa6a9ccc0ed92e5eab3d";
-       sha256 = "1q9z5hryjm6j2bb6iy57bwadm45m402k2bq1w0dkn1bgsnfkbsg3";
-     };
--    meta.homepage = "https://github.com/neovim/nvim-lsp/";
-+    meta.homepage = "https://github.com/neovim/nvim-lspconfig/";
-   };
- 
-   nvim-terminal-lua = buildVimPluginFrom2Nix {
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 6471485613f4..0b367bd4bb17 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -384,7 +384,7 @@ neoclide/denite-extra
- neoclide/denite-git
- neoclide/vim-easygit
- neomake/neomake
--neovim/nvim-lsp
-+neovim/nvim-lspconfig
- neovim/nvimdev.nvim
- neovimhaskell/haskell-vim
- neovimhaskell/nvim-hs.vim
+Issues with Zigbee pairing. Let's see if the new version fixes that.
+
+https://github.com/Koenkk/zigbee2mqtt/releases/tag/1.14.3
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96863
+base-commit: f2e3b79750033fa2e87e3925d10a46f2ff091302
