@@ -1,12 +1,12 @@
 From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] electron_8: 8.3.1 -> 8.5.1
-Date: Mon, 31 Aug 2020 20:18:45 +0000
-Message-ID: <96871.patch.4599eb459549@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] electron_7: 7.3.1 -> 7.3.3
+Date: Mon, 31 Aug 2020 20:18:46 +0000
+Message-ID: <96871.patch.6954f778452e@nixpkgs.nixlore.dev>
 In-Reply-To: <96871@nixpkgs.nixlore.dev>
 References: <96871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96871/commits/4599eb4595491ecd36e9197a604113afab1bb91e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96871/commits/6954f778452e5a05224eec396626893b02d6a6e7
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,25 +17,25 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/tools/electron/default.nix b/pkgs/development/tools/electron/default.nix
-index 440ee882d8a5..e06f15ab1005 100644
+index e06f15ab1005..560cd878d797 100644
 --- a/pkgs/development/tools/electron/default.nix
 +++ b/pkgs/development/tools/electron/default.nix
-@@ -44,12 +44,12 @@ in
-     aarch64-linux = "f32376ca85c9017b7ab399e58fa176d882baacb048dd69d816831f8dde9054bb";
+@@ -36,12 +36,12 @@ in
+     aarch64-linux = "4ae23b75be821044f7e5878fe8e56ab3109cbd403ecd88221effa6abf850260b";
    };
  
--  electron_8 = mkElectron "8.3.1" {
--    x86_64-linux = "d5ad2bd32f7bf88f869a401017b35be0ea71e6fc7798fe2397b21602573e2639";
--    x86_64-darwin = "abe864d9e6327d499120f328e699f4819110d4245bce2f92b84e19d8cdc1c771";
--    i686-linux = "e75692c062b15c7f664cf3ff30832a526f3f66080469f7f93befaa4e0860c011";
--    armv7l-linux = "cfa0a14225b617492a311c21ad973f24708bc4013a992271368006cdb12ed488";
--    aarch64-linux = "1b9cd3ed7eb53ed914ac04c82d736c2677af807e553c87f0698890c2a3dcfd57";
-+  electron_8 = mkElectron "8.5.1" {
-+    x86_64-linux = "e58bf26ba52e43de77115b6e6844eba8a8cec2ac8aae500cf48fe862014202d9";
-+    x86_64-darwin = "cf0d42ecde7ca374ddf1b440aaaf441e16a02890112fcbffc03f37f8ec3b1958";
-+    i686-linux = "4c7ff6225b1ac4b710c454072d9fb8c04a66bb0353e7d6cffb89bcf6d4458d81";
-+    armv7l-linux = "13afd8b2e36eb8d1582687e16fac5394d6d3b9734d73f94d0d6ef843ba14cec2";
-+    aarch64-linux = "ff39e5e0e644cbf4ff1d29fc25e94b9eced7ea45d787d1b86fa4e50513336b7b";
+-  electron_7 = mkElectron "7.3.1" {
+-    x86_64-linux = "66f37aadf65c0274cc6e46b09e52c38b2c8c5b2d6bbf1cd8196cd69b9f9ab737";
+-    x86_64-darwin = "351b30cab32539752ce5f9b53d2345352df922d57a152643c4eeb636a8941d23";
+-    i686-linux = "f80b8a684da13736d7614ca4ad5704812d12537111cb45010e5f42e7e4403554";
+-    armv7l-linux = "ef054696f4138e261b1310522d57bbdc5336e34488b3e273a8a794f8c26509c7";
+-    aarch64-linux = "f32376ca85c9017b7ab399e58fa176d882baacb048dd69d816831f8dde9054bb";
++  electron_7 = mkElectron "7.3.3" {
++    x86_64-linux = "a947228a859149bec5bd937f9f3c03eb0aa4d78cfe4dfa9aead60d3646a357f9";
++    x86_64-darwin = "e081436abef52212065f560ea6add1c0cd13d287a1b3cc76b28d2762f7651a4e";
++    i686-linux = "5fb756900af43a9daa6c63ccd0ac4752f5a479b8c6ae576323fd925dbe5ecbf5";
++    armv7l-linux = "830678f6db27fa4852cf456d8b2828a3e4e3c63fe2bced6b358eae88d1063793";
++    aarch64-linux = "03d06120464c353068e2ac6c40f89eedffd6b5b3c4c96efdb406c96a6136a066";
    };
  
-   electron_9 = mkElectron "9.3.0" {
+   electron_8 = mkElectron "8.5.1" {
