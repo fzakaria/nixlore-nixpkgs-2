@@ -1,32 +1,27 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Firefox "restart required"; "Sorry. We just need to do one small thing to keep going."
-Date: Sun, 30 Aug 2020 23:58:54 +0000
-Message-ID: <96708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exiv2: 0.27.2 -> 0.27.3
+Date: Mon, 31 Aug 2020 00:10:49 +0000
+Message-ID: <96648.rc479834221@nixpkgs.nixlore.dev>
+In-Reply-To: <96648.patch.b181edb32282@nixpkgs.nixlore.dev>
+References: <96648@nixpkgs.nixlore.dev> <96648.patch.b181edb32282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96708
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96648#discussion_r479834221
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When I try to load file:/// and any subpath I get the following:
-![image](https://user-images.githubusercontent.com/47436522/91672226-79ef4100-eb2d-11ea-94c0-6b2d725ed2b0.png)
+> diff --git a/pkgs/development/libraries/exiv2/default.nix b/pkgs/development/libraries/exiv2/default.nix
+> @@ -15,35 +15,35 @@
+> [...]
+>      # (setting it to an absolute path causes include files to go to $out/$out/include,
+>      #  because the absolute path is interpreted with root at $out).
+> +    # Can probably be removed once https://github.com/Exiv2/exiv2/pull/1263 is merged.
+>      "-DCMAKE_INSTALL_INCLUDEDIR=include"
+>      "-DCMAKE_INSTALL_LIBDIR=lib"
+>    ];
+>  
+> +  patches = [
 
-
-Other pages work normally.
-
-For search engines, here is thet text:
-```
-Sorry. We just need to do one small thing to keep going.
-
-Firefox has just been updated in the background. Click Restart Firefox to complete the update.
-
-We will restore all your pages, windows and tabs afterwards, so you can be on your way quickly.
-```
-Restart required is the page title.
-
-This is especially odd because firefox can't and won't autoupdate on NixOS.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/96708
+Could you keep this just below src, see https://discourse.nixos.org/t/document-attribute-ordering-in-package-expressions/4887.
