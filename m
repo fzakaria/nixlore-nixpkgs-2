@@ -1,25 +1,31 @@
-From: "bqv" <bqv@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: haskellPackages.git: is not broken
-Date: Mon, 31 Aug 2020 02:50:46 +0000
-Message-ID: <96720@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vault: 1.5.2 -> 1.5.3
+Date: Mon, 31 Aug 2020 03:08:39 +0000
+Message-ID: <96721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96720
-X-GitHub-Login: bqv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96721
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should no longer be marked as broken. It may also be smart to apply the following:
+###### Motivation for this change
 
-```nix
-(final.fetchpatch {
-    url = "https://github.com/oscoin/hs-git/commit/296fcbfb63b56fce50e266d304848cc192b05bca.diff";
-    sha256 = "vXi8dF7/q5IRfN1UOa24RlMbd6JjX8LGCjYYGR6neC0=";  
-}
-```
+###### Things done
 
-This fixes vincenthz/hs-git#15
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/96720
+GitHub: https://github.com/NixOS/nixpkgs/pull/96721
+base-commit: 19688e1df8cbf527582cb603d0184890f57a3aad
