@@ -1,31 +1,38 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] itk: 5.1.0 -> 5.1.1
-Date: Mon, 31 Aug 2020 23:37:50 +0000
-Message-ID: <96878@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] itk: 5.1.0 -> 5.1.1
+Date: Mon, 31 Aug 2020 23:37:51 +0000
+Message-ID: <96878.patch.fcf08a93fc2a@nixpkgs.nixlore.dev>
+In-Reply-To: <96878@nixpkgs.nixlore.dev>
+References: <96878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96878/commits/fcf08a93fc2a57dd81249bf8395deefa18f06f10
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [NA] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96878
-base-commit: c5911744de78e8dd104320fde177dfe2b7b49d85
+ pkgs/development/libraries/itk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/itk/default.nix b/pkgs/development/libraries/itk/default.nix
+index 84dedfa0b3b6..1288242faf2c 100644
+--- a/pkgs/development/libraries/itk/default.nix
++++ b/pkgs/development/libraries/itk/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "itk";
+-  version = "5.1.0";
++  version = "5.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "InsightSoftwareConsortium";
+     repo = "ITK";
+     rev = "v${version}";
+-    sha256 = "0rvkp00xj1js60021jv2ydyl74wvbyb205gm9d7hf8gy2q456hgl";
++    sha256 = "1z7rmqrhgl7hfb3d0077kvp8vpi05r2zk3qyqzmv7bzbal5sqqhv";
+   };
+ 
+   cmakeFlags = [
