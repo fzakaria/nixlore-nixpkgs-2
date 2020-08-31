@@ -1,15 +1,27 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tunefish: init at unstable 2020-08-13
-Date: Sun, 30 Aug 2020 23:31:27 +0000
-Message-ID: <96539.c683485370@nixpkgs.nixlore.dev>
-In-Reply-To: <96539@nixpkgs.nixlore.dev>
-References: <96539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Update Haskell package set to LTS 16.11 (plus other fixes)
+Date: Mon, 31 Aug 2020 00:18:57 +0000
+Message-ID: <96272.rc479835159@nixpkgs.nixlore.dev>
+In-Reply-To: <96272@nixpkgs.nixlore.dev>
+References: <96272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96539#issuecomment-683485370
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96272#discussion_r479835159
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am using a custom tool [gh](https://github.com/orivej/gh) (that I did not mean to publish and hence named it with the shortest unused name) that checks out a PR with just `gh edit 96539`.
+> diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
+> @@ -106,11 +106,28 @@ in rec {
+> [...]
+>          (onFullSupported "nixos.tests.networking.scripted.vlan")
+> +        (onFullSupported "nixos.tests.networking.networkd.bond")
+> +        (onFullSupported "nixos.tests.networking.networkd.bridge")
+> +        (onFullSupported "nixos.tests.networking.networkd.dhcpOneIf")
+> +        (onFullSupported "nixos.tests.networking.networkd.dhcpSimple")
+> +        (onFullSupported "nixos.tests.networking.networkd.link")
+> +        (onFullSupported "nixos.tests.networking.networkd.loopback")
+> +        (onFullSupported "nixos.tests.networking.networkd.macvlan")
+
+Did you mean to include this commit in a Haskell package set update? The `networkd.macvlan` test seems to fail most of the time (#96709).
