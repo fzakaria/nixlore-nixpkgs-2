@@ -1,50 +1,27 @@
-From: "buffet" <buffet@users.noreply.github.com>
+From: "WhittlesJr" <WhittlesJr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: rclone: fusermount not in PATH
-Date: Tue, 01 Sep 2020 21:19:22 +0000
-Message-ID: <96928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] robotframework: Add unit tests and optional dependencies
+Date: Tue, 01 Sep 2020 21:26:30 +0000
+Message-ID: <96873.rc481441467@nixpkgs.nixlore.dev>
+In-Reply-To: <96873.rc481315416@nixpkgs.nixlore.dev>
+References: <96873@nixpkgs.nixlore.dev> <96873.rc481315416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96928
-X-GitHub-Login: buffet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96873#discussion_r481441467
+X-GitHub-Login: WhittlesJr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+> diff --git a/pkgs/development/python-modules/robotframework/default.nix b/pkgs/development/python-modules/robotframework/default.nix
+> @@ -1,15 +1,23 @@
+> [...]
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "0drsw2jm6qlx9j15lj71l5bwgmsqa36pcqq61rk02xy6zvsp68dd";
+>    };
+>  
+> +  propagatedBuildInputs = [ tkinter ];
+> +
+> +  checkPhase = ''
 
-`rclone mount` fails as fusermount isn't in the PATH (in pure nix-shells, or when directly using `${pkgs.rclone}/bin/rclone`).
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix-shell -p rclone`
-2. `rclone mount remote:path /some/path`
-3. You should get `failed to mount FUSE fs: fusermount: exec: "fusermount": executable file not found in $PATH`.
-
-**Expected behavior**
-A clear and concise description of what you expected to happen.
-
-I expect rclone mount to just work the way it's supposed to.
-
-**Notify maintainers**
-
-@danielfullmer
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.58, NixOS, 20.03post-git (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.6`
- - nixpkgs: `/nix/store/96pn32ivdpxaz8d8cq765jhllvb334xl-source`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: rclone
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/96928
+Unfortunately, neither had any effect... I suppose I could skip these tests?
