@@ -1,25 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Electron updates
-Date: Tue, 01 Sep 2020 15:17:09 +0000
-Message-ID: <96871.rc481223329@nixpkgs.nixlore.dev>
-In-Reply-To: <96871.rc480429925@nixpkgs.nixlore.dev>
-References: <96871@nixpkgs.nixlore.dev> <96871.rc480429925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Document conventions around adding new maintainers
+Date: Tue, 01 Sep 2020 15:19:54 +0000
+Message-ID: <96666.c684933114@nixpkgs.nixlore.dev>
+In-Reply-To: <96666@nixpkgs.nixlore.dev>
+References: <96666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96871#discussion_r481223329
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96666#issuecomment-684933114
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -10401,8 +10401,8 @@ in
->    aws-adfs = with python3Packages; toPythonApplication aws-adfs;
->  
->    inherit (callPackages ../development/tools/electron { })
-> -    electron_3 electron_4 electron_5 electron_6 electron_7 electron_8 electron_9;
-> -  electron = electron_9;
-> +    electron_3 electron_4 electron_5 electron_6 electron_7 electron_8 electron_9 electron_10;
-> +  electron = electron_10;
+> Might also want to strip the stdenv prefix, I don't see much of a point in using it when packages usually have lib in their arguments anyways.
 
-Thank you!
+Makes sense, esp. since this is the section on stdenv anyway.
