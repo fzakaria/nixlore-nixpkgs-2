@@ -1,52 +1,19 @@
-From: "Christian Kampka" <christian@kampka.net>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hspell: fix cross-platform build issues
-Date: Tue, 01 Sep 2020 09:46:33 +0000
-Message-ID: <96896.patch.67f0a216e5c8@nixpkgs.nixlore.dev>
-In-Reply-To: <96896@nixpkgs.nixlore.dev>
-References: <96896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/containers: add oci-seccomp-bpf-hook
+Date: Tue, 01 Sep 2020 09:54:06 +0000
+Message-ID: <96761.c684693163@nixpkgs.nixlore.dev>
+In-Reply-To: <96761@nixpkgs.nixlore.dev>
+References: <96761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96896/commits/67f0a216e5c8cec5a1d1787c57dbf8b4fb56ccf9
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96761#issuecomment-684693163
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hspell uses a couple of binaries it generates during it's own build.
-These will cause the build to fail later in cross-platform builds as
-these binaries have the wrong executable format.
-Using a hspell to bootstrap it's own build natively resolves this issue.
----
- pkgs/development/libraries/hspell/default.nix | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+Sorry, I focused on the `programs.bcc` part and didn't comment on this:
 
-diff --git a/pkgs/development/libraries/hspell/default.nix b/pkgs/development/libraries/hspell/default.nix
-index 8501bf88b6d4..813bbef26b7d 100644
---- a/pkgs/development/libraries/hspell/default.nix
-+++ b/pkgs/development/libraries/hspell/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, perl, zlib }:
-+{ stdenv, fetchurl, perl, zlib, buildPackages }:
- 
- stdenv.mkDerivation rec {
-   name = "${passthru.pname}-${passthru.version}";
-@@ -16,7 +16,18 @@ stdenv.mkDerivation rec {
-   };
- 
-   patchPhase = ''patchShebangs .'';
--  buildInputs = [ perl zlib ];
-+  preBuild = stdenv.lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
-+    make CC=${buildPackages.stdenv.cc}/bin/cc find_sizes
-+    mv find_sizes find_sizes_build
-+    make clean
-+
-+    substituteInPlace Makefile --replace "./find_sizes" "./find_sizes_build"
-+    substituteInPlace Makefile --replace "ar cr" "${stdenv.lib.getBin stdenv.cc.bintools.bintools}/bin/${stdenv.cc.targetPrefix}ar cr"
-+    substituteInPlace Makefile --replace "ranlib" "${stdenv.lib.getBin stdenv.cc.bintools.bintools}/bin/${stdenv.cc.targetPrefix}ranlib"
-+    substituteInPlace Makefile --replace "STRIP=strip" "STRIP=${stdenv.lib.getBin stdenv.cc.bintools.bintools}/bin/${stdenv.cc.targetPrefix}strip"
-+  '';
-+  nativeBuildInputs = [ perl zlib ];
-+#  buildInputs = [ zlib ];
- 
-   meta = with stdenv.lib; {
-     description = "Hebrew spell checker";
+>  Do we wanna make it optional?
+
+I'd be in favour of making it optional.
