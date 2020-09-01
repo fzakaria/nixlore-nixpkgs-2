@@ -1,15 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] fontdir: Consider scalable fonts in index fonts.dir
-Date: Tue, 01 Sep 2020 12:22:57 +0000
-Message-ID: <96697.c684812994@nixpkgs.nixlore.dev>
-In-Reply-To: <96697@nixpkgs.nixlore.dev>
-References: <96697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kakoune: 2020.08.04 -> 2020.09.01
+Date: Tue, 01 Sep 2020 12:23:23 +0000
+Message-ID: <96899.r479684877@nixpkgs.nixlore.dev>
+In-Reply-To: <96899@nixpkgs.nixlore.dev>
+References: <96899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96697#issuecomment-684812994
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96899#pullrequestreview-479684877
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately I don't use Xwayland so I can't really help.
+Approved.
+
+Reviewed-by: kevincox <kevincox@users.noreply.github.com>
