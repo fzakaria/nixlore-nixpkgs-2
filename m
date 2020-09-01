@@ -1,15 +1,29 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/beanstalkd: add openFirewall option
-Date: Tue, 01 Sep 2020 14:09:52 +0000
-Message-ID: <96909.c684882806@nixpkgs.nixlore.dev>
-In-Reply-To: <96909@nixpkgs.nixlore.dev>
-References: <96909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Xtreme-Download-Manager: init at 7.2.11
+Date: Tue, 01 Sep 2020 14:26:42 +0000
+Message-ID: <96861.rc481178747@nixpkgs.nixlore.dev>
+In-Reply-To: <96861.patch.b0ec1de8f647@nixpkgs.nixlore.dev>
+References: <96861@nixpkgs.nixlore.dev> <96861.patch.b0ec1de8f647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96909#issuecomment-684882806
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96861#discussion_r481178747
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test beanstalkd
+> diff --git a/pkgs/applications/networking/xtreme-download-manager/default.nix b/pkgs/applications/networking/xtreme-download-manager/default.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +  mavenRepository =
+> +   mvn2nix.buildMavenRepositoryFromLockFile { file = ./mvn2nix-lock.json; };
+> +  source = fetchFromGitHub {
+> +    owner = "subhra74";
+> +    repo = "xdm";
+> +    rev = "7.2.11";
+> +    sha256 = "1p2mzaaig7fxk3gsk7r5shl1hijfz6bjlhmkqxgipywr1q1f67fb"; 
+> +  };
+
+See the suggestion about `src`.
+```suggestion
+```
