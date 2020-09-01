@@ -1,16 +1,29 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: completely remove types.loaOf
-Date: Tue, 01 Sep 2020 13:10:05 +0000
-Message-ID: <96042.c684840822@nixpkgs.nixlore.dev>
-In-Reply-To: <96042@nixpkgs.nixlore.dev>
-References: <96042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtwebengine: fix build for darwin
+Date: Tue, 01 Sep 2020 13:46:27 +0000
+Message-ID: <95826.c684865681@nixpkgs.nixlore.dev>
+In-Reply-To: <95826@nixpkgs.nixlore.dev>
+References: <95826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96042#issuecomment-684840822
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95826#issuecomment-684865681
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, I think I get it. It's because `loaOf` uses `<name?>` as a placeholder.
-Yes, it seems no other type does this and the manual builds, so it should be safe to remove.
+Build failed for me with:
+```
+$ nix-build -A qt5.qtwebengine
+...
+Using Xcode version , but at least version 8.3.3 is required to build Qt WebEngine.
+QtWebEngine will not be built.
+...
+```
+But I have Xcode 10.1:
+```
+$ xcodebuild -version
+Xcode 10.1
+Build version 10B61
+```
+What is going wrong?
