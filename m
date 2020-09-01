@@ -1,21 +1,35 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] fontdir: Consider scalable fonts in index fonts.dir
-Date: Tue, 01 Sep 2020 12:57:04 +0000
-Message-ID: <96697.c684832444@nixpkgs.nixlore.dev>
-In-Reply-To: <96697@nixpkgs.nixlore.dev>
-References: <96697@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] _1password-gui: 0.8.3-1 -> 0.8.4
+Date: Tue, 01 Sep 2020 13:06:48 +0000
+Message-ID: <96904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96697#issuecomment-684832444
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96904
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uhm, it's not very clean but if it's the only way I would add another option, off by default because it can be quite expensive if there are a lot of fonts installed.
+###### Motivation for this change
 
-If we are adding more options to this module we may also have to rename 
-```
-fonts.enableFontdir → fonts.fontDir.enable
-fonts.fontDir.decompressFonts
-```
+Changes:
+
+https://discussions.agilebits.com/discussion/115508/1password-development-preview-0-8-4
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96904
+base-commit: 50f068654a3277f15095937b7b51d3e2a2968b41
