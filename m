@@ -1,34 +1,46 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "mohe2015" <Moritz.Hedtke@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/httpd: respect hostName when provisioning certificates
-Date: Tue, 01 Sep 2020 20:25:38 +0000
-Message-ID: <96923@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/httpd: respect hostName when provisioning certificates
+Date: Tue, 01 Sep 2020 20:25:39 +0000
+Message-ID: <96923.patch.d2d883bfd9d9@nixpkgs.nixlore.dev>
+In-Reply-To: <96923@nixpkgs.nixlore.dev>
+References: <96923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96923/commits/d2d883bfd9d94c6745a1f54a5c2e456d533762ad
 X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-This fixes an inconsistency when the attribute name doesn't match the hostName.
-See https://github.com/NixOS/nixpkgs/pull/96910#discussion_r481358226
-@aanderse
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96923
-base-commit: 31008a8f1578e7f937c3fd827e58818a45a92c89
+ .../web-servers/apache-httpd/default.nix        | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
+
+diff --git a/nixos/modules/services/web-servers/apache-httpd/default.nix b/nixos/modules/services/web-servers/apache-httpd/default.nix
+index fc4c2945394c..493d51ebabeb 100644
+--- a/nixos/modules/services/web-servers/apache-httpd/default.nix
++++ b/nixos/modules/services/web-servers/apache-httpd/default.nix
+@@ -647,14 +647,15 @@ in
+       wwwrun.gid = config.ids.gids.wwwrun;
+     };
+ 
+-    security.acme.certs = mapAttrs (name: hostOpts: {
+-      user = cfg.user;
+-      group = mkDefault cfg.group;
+-      email = if hostOpts.adminAddr != null then hostOpts.adminAddr else cfg.adminAddr;
+-      webroot = hostOpts.acmeRoot;
+-      extraDomains = genAttrs hostOpts.serverAliases (alias: null);
+-      postRun = "systemctl reload httpd.service";
+-    }) (filterAttrs (name: hostOpts: hostOpts.enableACME) cfg.virtualHosts);
++    security.acme.certs = mapAttrs' (name: hostOpts: (
++      nameValuePair hostOpts.hostName {
++        user = cfg.user;
++        group = mkDefault cfg.group;
++        email = if hostOpts.adminAddr != null then hostOpts.adminAddr else cfg.adminAddr;
++        webroot = hostOpts.acmeRoot;
++        extraDomains = genAttrs hostOpts.serverAliases (alias: null);
++        postRun = "systemctl reload httpd.service";
++      })) (filterAttrs (name: hostOpts: hostOpts.enableACME) cfg.virtualHosts);
+ 
+     environment.systemPackages = [
+       apachectl
