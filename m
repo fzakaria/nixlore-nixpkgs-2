@@ -1,24 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfilezilla: 0.23.0 -> 0.24.0
-Date: Tue, 01 Sep 2020 00:30:10 +0000
-Message-ID: <96354.r479167982@nixpkgs.nixlore.dev>
-In-Reply-To: <96354@nixpkgs.nixlore.dev>
-References: <96354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minder: 1.9.1 -> 1.9.2
+Date: Tue, 01 Sep 2020 00:33:47 +0000
+Message-ID: <96064.merged.1598920427@nixpkgs.nixlore.dev>
+In-Reply-To: <96064@nixpkgs.nixlore.dev>
+References: <96064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96354#pullrequestreview-479167982
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96064
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 96354 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- filezilla
-- libfilezilla
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as 561e6aba1e757dd5e1129beb9233f49c005453b7.
