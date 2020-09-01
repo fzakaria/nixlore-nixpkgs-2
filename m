@@ -1,15 +1,16 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.age: init at 0.2.0
-Date: Tue, 01 Sep 2020 06:53:41 +0000
-Message-ID: <96025.merged.1598943221@nixpkgs.nixlore.dev>
-In-Reply-To: <96025@nixpkgs.nixlore.dev>
-References: <96025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-utils: add missing dependencies
+Date: Tue, 01 Sep 2020 07:38:37 +0000
+Message-ID: <95675.c684519021@nixpkgs.nixlore.dev>
+In-Reply-To: <95675@nixpkgs.nixlore.dev>
+References: <95675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96025
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95675#issuecomment-684519021
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09d1aa9622ff6a8da333199fa754c48a551e8482.
+/marvin opt-in
+/status needs_reviewer
