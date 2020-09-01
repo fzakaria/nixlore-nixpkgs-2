@@ -1,33 +1,43 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ncspot: 0.2.1 -> 0.2.2
-Date: Tue, 01 Sep 2020 13:33:57 +0000
-Message-ID: <96905@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ncspot: 0.2.1 -> 0.2.2
+Date: Tue, 01 Sep 2020 13:33:58 +0000
+Message-ID: <96905.patch.1111bd259be8@nixpkgs.nixlore.dev>
+In-Reply-To: <96905@nixpkgs.nixlore.dev>
+References: <96905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96905/commits/1111bd259be819abe393fa9bdd8508bc6918f6cd
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 https://github.com/hrkfdn/ncspot/releases/tag/v0.2.2
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96905
-base-commit: 4b5a5b58fe17024adb1125f07766bc50fdbb8376
+ pkgs/applications/audio/ncspot/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/audio/ncspot/default.nix b/pkgs/applications/audio/ncspot/default.nix
+index 90dc4e6db330..2fcbf82107d6 100644
+--- a/pkgs/applications/audio/ncspot/default.nix
++++ b/pkgs/applications/audio/ncspot/default.nix
+@@ -14,16 +14,16 @@ let
+ in
+ rustPlatform.buildRustPackage rec {
+   pname = "ncspot";
+-  version = "0.2.1";
++  version = "0.2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "hrkfdn";
+     repo = "ncspot";
+     rev = "v${version}";
+-    sha256 = "1yx0fc24bgh1x6fdwznc1hqvjq0j7i0zvws3bsyijzs7q48jm0z7";
++    sha256 = "1i17pidw2hylijwfn96f2bnswfxxwdln2ydsq8b1q4hfzfbxlfk2";
+   };
+ 
+-  cargoSha256 = "0bh2shg80xbs2cw10dabrdxkvhf2csk5h9wmmk5z87q6w25paz1f";
++  cargoSha256 = "1cpy4wrj9dz2crva4p18f8hzym73x4m2mcfds4ppri4ir7qg29dr";
+ 
+   cargoBuildFlags = [ "--no-default-features" "--features" "${lib.concatStringsSep "," features}" ];
+ 
