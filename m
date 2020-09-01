@@ -1,21 +1,17 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/containers: add oci-seccomp-bpf-hook
-Date: Tue, 01 Sep 2020 10:51:21 +0000
-Message-ID: <96761.c684764775@nixpkgs.nixlore.dev>
-In-Reply-To: <96761@nixpkgs.nixlore.dev>
-References: <96761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] p11-kit: Add libtasn1 to nativeBuildInputs
+Date: Tue, 01 Sep 2020 11:02:56 +0000
+Message-ID: <96868.r479631780@nixpkgs.nixlore.dev>
+In-Reply-To: <96868@nixpkgs.nixlore.dev>
+References: <96868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96761#issuecomment-684764775
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96868#pullrequestreview-479631780
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sorry, I focused on the `programs.bcc` part and didn't comment on this:
-> 
-> > Do we wanna make it optional?
-> 
-> I'd be in favour of making it optional.
+Approved.
 
-Sounds good, changed the implementation to only modify the config if the hook is enabled.
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
