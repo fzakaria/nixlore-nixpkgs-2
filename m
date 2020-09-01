@@ -1,15 +1,32 @@
-From: "Kazimazi" <Kazimazi@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Chromium and Discord doesn't use xdg-open correctly when using sway
-Date: Tue, 01 Sep 2020 21:12:52 +0000
-Message-ID: <96897.c685135405@nixpkgs.nixlore.dev>
-In-Reply-To: <96897@nixpkgs.nixlore.dev>
-References: <96897@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.hypothesis: 5.11.0 -> 5.30.0
+Date: Tue, 01 Sep 2020 21:15:23 +0000
+Message-ID: <96927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96897#issuecomment-685135405
-X-GitHub-Login: Kazimazi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96927
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-that's gonna take like 6 hours
+###### Motivation for this change
+trying to get python39 builds to work, hypothesis also needs to be bumped.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96927
+base-commit: ef55e4b525e4038419026476dfc9df36df2c821f
