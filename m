@@ -1,19 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging] python3Packages.pywbem: restore
-Date: Tue, 01 Sep 2020 21:36:36 +0000
-Message-ID: <96929.c685147277@nixpkgs.nixlore.dev>
-In-Reply-To: <96929@nixpkgs.nixlore.dev>
-References: <96929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etcd: 3.3.22 -> 3.3.25
+Date: Tue, 01 Sep 2020 21:37:32 +0000
+Message-ID: <96880.merged.1598996252@nixpkgs.nixlore.dev>
+In-Reply-To: <96880@nixpkgs.nixlore.dev>
+References: <96880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96929#issuecomment-685147277
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96880
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ofborg will consistently fail, since these are missing on the target branch, was able to verify that they work locally by doing:
-```
-$ curl -o outpaths.nix https://raw.githubusercontent.com/NixOS/ofborg/released/ofborg/src/outpaths.nix
-$ GC_INITIAL_HEAP_SIZE=4g nix-env -f ./outpaths.nix -qaP --no-name --out-path --arg checkMeta true > out-paths
-```
+Merged into master as 7042fefef12a15181483ad38388abadee64bf68e.
