@@ -1,27 +1,24 @@
 From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hasura: 1.2.1 -> 1.3.1-beta.1
-Date: Tue, 01 Sep 2020 15:18:25 +0000
-Message-ID: <95369.c684932132@nixpkgs.nixlore.dev>
-In-Reply-To: <95369@nixpkgs.nixlore.dev>
-References: <95369@nixpkgs.nixlore.dev>
+Date: Tue, 01 Sep 2020 15:21:42 +0000
+Message-ID: <95369.rc481226501@nixpkgs.nixlore.dev>
+In-Reply-To: <95369.rc477571907@nixpkgs.nixlore.dev>
+References: <95369@nixpkgs.nixlore.dev> <95369.rc477571907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95369#issuecomment-684932132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95369#discussion_r481226501
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build haskellPackages.HTF
-@GrahamcOfBorg build haskellPackages.monoidal-containers
-@GrahamcOfBorg build haskellPackages.insert-ordered-containers
-@GrahamcOfBorg build haskellPackages.list-t
-@GrahamcOfBorg build haskellPackages.superbuffer
-@GrahamcOfBorg build haskellPackages.stm-containers
-@GrahamcOfBorg build haskellPackages.Spock-core
-@GrahamcOfBorg build haskellPackages.graphql-engine
-@GrahamcOfBorg build haskellPackages.graphql-parser
-@GrahamcOfBorg build haskellPackages.ci-info
-@GrahamcOfBorg build haskellPackages.pg-client
-@GrahamcOfBorg build hasura-graphql-engine
-@GrahamcOfBorg build hasura-cli
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1236,10 +1235,11 @@ self: super: {
+>  
+>    # Upstream PR: https://github.com/bgamari/monoidal-containers/pull/62
+>    # Bump these version bound
+> -  monoidal-containers = appendPatch super.monoidal-containers (pkgs.fetchpatch {
+> +  # For GHC 8.10 base constraint also needs relaxing.
+> +  monoidal-containers = doJailbreak (appendPatch super.monoidal-containers (pkgs.fetchpatch {
+
+Strange, I'm gonna investigate that.
