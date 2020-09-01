@@ -1,32 +1,56 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "Roman Volosatovs" <rvolosatovs@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ioquake3: 2019-05-29 -> 2020-08-29
-Date: Tue, 01 Sep 2020 22:33:33 +0000
-Message-ID: <96935@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ioquake3: 2019-05-29 -> 2020-12-26
+Date: Tue, 01 Sep 2020 22:33:34 +0000
+Message-ID: <96935.patch.d6d9eb5593f4@nixpkgs.nixlore.dev>
+In-Reply-To: <96935@nixpkgs.nixlore.dev>
+References: <96935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96935/commits/d6d9eb5593f468fecdb1689ab85d51baac96f945
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upstream update
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96935
-base-commit: f274df0cda32c94d9987251ef5d896138ce1e26c
+ pkgs/games/quake3/ioquake/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/games/quake3/ioquake/default.nix b/pkgs/games/quake3/ioquake/default.nix
+index 285fb7e68840..133e679b460c 100644
+--- a/pkgs/games/quake3/ioquake/default.nix
++++ b/pkgs/games/quake3/ioquake/default.nix
+@@ -1,19 +1,19 @@
+-{ stdenv, fetchFromGitHub, which, pkgconfig, SDL2, libGL, openalSoft
++{ stdenv, fetchFromGitHub, which, pkg-config, SDL2, libGL, openalSoft
+ , curl, speex, opusfile, libogg, libvorbis, libopus, libjpeg, mumble, freetype
+ }:
+ 
+ stdenv.mkDerivation {
+   pname = "ioquake3-git";
+-  version = "2019-05-29";
++  version = "2020-12-26";
+ 
+   src = fetchFromGitHub {
+     owner = "ioquake";
+     repo = "ioq3";
+-    rev = "350b8f9c7c88c002dccea4f0350f1919b86d3b4e";
+-    sha256 = "17qkqi22f2fyh6bnfcf1zz2lycgv08d6aw52sf0hqw7r3qq86d08";
++    rev = "05180e32dcfb9a4552e1b9652b56127248a9950c";
++    sha256 = "0hcxxa1ambpdwhg7nb5hvb32g49rl5p9dcflpzcv5cax9drn166i";
+   };
+ 
+-  nativeBuildInputs = [ which pkgconfig ];
++  nativeBuildInputs = [ which pkg-config ];
+   buildInputs = [
+     SDL2 libGL openalSoft curl speex opusfile libogg libvorbis libopus libjpeg
+     freetype mumble
+@@ -34,7 +34,7 @@ stdenv.mkDerivation {
+   meta = with stdenv.lib; {
+     homepage = "https://ioquake3.org/";
+     description = "First person shooter engine based on the Quake 3: Arena and Quake 3: Team Arena";
+-    license = licenses.gpl2;
++    license = licenses.gpl2Only;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ rvolosatovs eelco abbradar ];
+   };
