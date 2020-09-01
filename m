@@ -1,15 +1,15 @@
-From: "EmilioPeJu" <EmilioPeJu@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] fontdir: Consider scalable fonts in index fonts.dir
-Date: Tue, 01 Sep 2020 12:24:44 +0000
-Message-ID: <96697.c684813957@nixpkgs.nixlore.dev>
-In-Reply-To: <96697@nixpkgs.nixlore.dev>
-References: <96697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hspell: fix cross-platform build issues
+Date: Tue, 01 Sep 2020 12:26:56 +0000
+Message-ID: <96896.c684815186@nixpkgs.nixlore.dev>
+In-Reply-To: <96896@nixpkgs.nixlore.dev>
+References: <96896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96697#issuecomment-684813957
-X-GitHub-Login: EmilioPeJu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96896#issuecomment-684815186
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What do you think about uncompressing fonts in the X11-fonts script? it would solve an issue for Xwayland users
+I notice that this doesn't have a maintainer listed. Would you be interested in taking it over?
