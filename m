@@ -1,32 +1,33 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [staging] python3Packages.pywbem: restore
-Date: Tue, 01 Sep 2020 21:27:39 +0000
-Message-ID: <96929@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pywbem: restore
+Date: Tue, 01 Sep 2020 21:27:40 +0000
+Message-ID: <96929.patch.a5e0f831d2d4@nixpkgs.nixlore.dev>
+In-Reply-To: <96929@nixpkgs.nixlore.dev>
+References: <96929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96929/commits/a5e0f831d2d49725e1f65d05573b255f94df86cc
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fix ofborg on staging
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 2c0f6e554c60da6c2d2ef17f7e3be3f3754e774c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96929
-base-commit: eccb4f23b602c5a79ad29f3ece4e5aad6d585a05
+ pkgs/top-level/python-packages.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 611717b60f5c..6e5fef139612 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5815,6 +5815,9 @@ in {
+ 
+   pywavelets = callPackage ../development/python-modules/pywavelets { };
+ 
++  # We need "normal" libxml2 and not the python package by the same name.
++  pywbem = callPackage ../development/python-modules/pywbem { libxml2 = pkgs.libxml2; };
++
+   PyWebDAV = callPackage ../development/python-modules/pywebdav { };
+ 
+   pywebpush = callPackage ../development/python-modules/pywebpush { };
