@@ -1,37 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] solr: 8.5.0 -> 8.5.1
-Date: Tue, 01 Sep 2020 00:25:45 +0000
-Message-ID: <96881.patch.dc6333cfa6d6@nixpkgs.nixlore.dev>
-In-Reply-To: <96881@nixpkgs.nixlore.dev>
-References: <96881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] radicale: 3.0.3 -> 3.0.5
+Date: Tue, 01 Sep 2020 00:25:46 +0000
+Message-ID: <96858.r479159588@nixpkgs.nixlore.dev>
+In-Reply-To: <96858@nixpkgs.nixlore.dev>
+References: <96858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96881/commits/dc6333cfa6d610531edd17ab5d985c8da06e47af
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96858#pullrequestreview-479159588
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f82006b9afd64c09fa04ed210e9dfd28d9df0709)
----
- pkgs/servers/search/solr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+breaks etesync-dav
 
-diff --git a/pkgs/servers/search/solr/default.nix b/pkgs/servers/search/solr/default.nix
-index 0da61861207c..73aa349a517b 100644
---- a/pkgs/servers/search/solr/default.nix
-+++ b/pkgs/servers/search/solr/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "solr";
--  version = "8.5.0";
-+  version = "8.5.1";
- 
-   src = fetchurl {
-     url = "mirror://apache/lucene/${pname}/${version}/${pname}-${version}.tgz";
--    sha256 = "1pb1vja9spybkp2qw150kymy47njy06b5pic7mrfjq5as0d72m4y";
-+    sha256 = "02sa0sldsfajryyfndv587qw69q8y8igfpimg98w1g3vndrq1dj7";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+```
+builder for '/nix/store/fiz5962i7izaqmz4xly8b7d06ribpkg1-etesync-dav-0.20.0.drv' failed with exit code 1; last 10 log lines:
+  adding 'etesync_dav-0.20.0.dist-info/top_level.txt'
+  adding 'etesync_dav-0.20.0.dist-info/RECORD'
+  removing build/bdist.linux-x86_64/wheel
+  Finished executing setuptoolsBuildPhase
+  installing
+  Executing pipInstallPhase
+  /build/etesync-dav-0.20.0/dist /build/etesync-dav-0.20.0
+  Processing ./etesync_dav-0.20.0-py3-none-any.whl
+  ERROR: Could not find a version that satisfies the requirement Radicale==3.0.3 (from etesync-dav==0.20.0) (from versions: none)
+  ERROR: No matching distribution found for Radicale==3.0.3 (from etesync-dav==0.20.0)
+cannot build derivation '/nix/store/kx57adwj6j3gpfnq1l02ayyh9mmc1xdz-env.drv': 1 dependencies couldn't be built
+[2 built (1 failed), 9 copied (2.1 MiB), 0.4 MiB DL]
+error: build of '/nix/store/kx57adwj6j3gpfnq1l02ayyh9mmc1xdz-env.drv' failed
+https://github.com/NixOS/nixpkgs/pull/96858
+1 package failed to build:
+etesync-dav
+```
