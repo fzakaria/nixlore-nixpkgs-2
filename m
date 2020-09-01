@@ -1,39 +1,46 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "mohe2015" <Moritz.Hedtke@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Wordpress improvements
-Date: Tue, 01 Sep 2020 14:50:55 +0000
-Message-ID: <96910@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] wordpress: Add update script
+Date: Tue, 01 Sep 2020 14:50:56 +0000
+Message-ID: <96910.patch.8ce3255e76b9@nixpkgs.nixlore.dev>
+In-Reply-To: <96910@nixpkgs.nixlore.dev>
+References: <96910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96910/commits/8ce3255e76b9e9c323a73eb7898e8f6fca401037
 X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#####  Motivation for this change
-Improve the wordpress service:
-* Add separate package that removes built-in themes and plugins as these can't be updated independently and also can't be removed otherwise.
-* Package auto-update script
-* Separate databases to allow multiple wordpress installations on one host by default
-* Add option for mutable wp-content
-
-(edit: updated)
-
-###### Things done
-
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96910
-base-commit: 57b6c8c5b280ac06e1005ba92592b5a213d96695
+ pkgs/servers/web-apps/wordpress/default.nix | 2 ++
+ pkgs/servers/web-apps/wordpress/update.sh   | 7 +++++++
+ 2 files changed, 9 insertions(+)
+ create mode 100755 pkgs/servers/web-apps/wordpress/update.sh
+
+diff --git a/pkgs/servers/web-apps/wordpress/default.nix b/pkgs/servers/web-apps/wordpress/default.nix
+index 7dbf4054ef27..583ae1c3a94a 100644
+--- a/pkgs/servers/web-apps/wordpress/default.nix
++++ b/pkgs/servers/web-apps/wordpress/default.nix
+@@ -18,6 +18,8 @@ stdenv.mkDerivation rec {
+     inherit (nixosTests) wordpress;
+   };
+ 
++  passthru.updateScript = ./update.sh;
++
+   meta = with lib; {
+     homepage = "https://wordpress.org";
+     description = "WordPress is open source software you can use to create a beautiful website, blog, or app";
+diff --git a/pkgs/servers/web-apps/wordpress/update.sh b/pkgs/servers/web-apps/wordpress/update.sh
+new file mode 100755
+index 000000000000..8b867741ad88
+--- /dev/null
++++ b/pkgs/servers/web-apps/wordpress/update.sh
+@@ -0,0 +1,7 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p common-updater-scripts jq
++
++set -eu -o pipefail
++
++version=$(curl --globoff "https://api.wordpress.org/core/version-check/1.7/" | jq -r '.offers[0].version')
++update-source-version wordpress $version
