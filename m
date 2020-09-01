@@ -1,40 +1,50 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "buffet" <buffet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.hypothesis: 5.11.0 -> 5.30.0
-Date: Tue, 01 Sep 2020 21:15:24 +0000
-Message-ID: <96927.patch.4fa0e09bd4be@nixpkgs.nixlore.dev>
-In-Reply-To: <96927@nixpkgs.nixlore.dev>
-References: <96927@nixpkgs.nixlore.dev>
+Subject: rclone: fusermount not in PATH
+Date: Tue, 01 Sep 2020 21:19:22 +0000
+Message-ID: <96928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96927/commits/4fa0e09bd4be5b2825b5969d03eaf219cbb863b1
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96928
+X-GitHub-Login: buffet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hypothesis/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+A clear and concise description of what the bug is.
 
-diff --git a/pkgs/development/python-modules/hypothesis/default.nix b/pkgs/development/python-modules/hypothesis/default.nix
-index f79fe028203e..dac4ca43fc91 100644
---- a/pkgs/development/python-modules/hypothesis/default.nix
-+++ b/pkgs/development/python-modules/hypothesis/default.nix
-@@ -10,7 +10,7 @@ buildPythonPackage rec {
-   # pytz fake_factory django numpy pytest
-   # If you need these, you can just add them to your environment.
- 
--  version = "5.11.0";
-+  version = "5.30.0";
-   pname = "hypothesis";
- 
-   # Use github tarballs that includes tests
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "HypothesisWorks";
-     repo = "hypothesis-python";
-     rev = "hypothesis-python-${version}";
--    sha256 = "1ca2dwih65s4r8vazwqm963ywngdr3v854ldnfyny7bvx1v28m8k";
-+    sha256 = "0fmc4jfaksr285fjhp18ibj2rr8cxmbd0pwx370r5wf8jnhm6jb3";
-   };
- 
-   postUnpack = "sourceRoot=$sourceRoot/hypothesis-python";
+`rclone mount` fails as fusermount isn't in the PATH (in pure nix-shells, or when directly using `${pkgs.rclone}/bin/rclone`).
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `nix-shell -p rclone`
+2. `rclone mount remote:path /some/path`
+3. You should get `failed to mount FUSE fs: fusermount: exec: "fusermount": executable file not found in $PATH`.
+
+**Expected behavior**
+A clear and concise description of what you expected to happen.
+
+I expect rclone mount to just work the way it's supposed to.
+
+**Notify maintainers**
+
+@danielfullmer
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.58, NixOS, 20.03post-git (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.6`
+ - nixpkgs: `/nix/store/96pn32ivdpxaz8d8cq765jhllvb334xl-source`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: rclone
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/96928
