@@ -1,26 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "rople380" <rople380@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-cbindgen: 0.14.3 -> 0.14.4
-Date: Tue, 01 Sep 2020 01:09:06 +0000
-Message-ID: <96144.r479250865@nixpkgs.nixlore.dev>
-In-Reply-To: <96144@nixpkgs.nixlore.dev>
-References: <96144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] godu: init at 1.3.0
+Date: Tue, 01 Sep 2020 01:31:31 +0000
+Message-ID: <96282.c684137766@nixpkgs.nixlore.dev>
+In-Reply-To: <96282@nixpkgs.nixlore.dev>
+References: <96282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96144#pullrequestreview-479250865
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96282#issuecomment-684137766
+X-GitHub-Login: rople380
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Since the sources do not contain a vendor directory, you need to set a hash for vendorSha256:
 
-diff LGTM
+Confused as to how you got this hash, can you show me the workflow?
 
-```
-[13 built, 28 copied (2800.2 MiB), 1515.9 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/96144
-8 packages built:
-adoptopenjdk-icedtea-web firefox-esr-68-unwrapped firefox-esr-78-unwrapped xulrunner rust-cbindgen slimerjs thunderbird thunderbird-78
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Added the patch and vendoring deltas, can squash for final pull in if required.
