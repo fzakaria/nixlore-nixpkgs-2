@@ -1,38 +1,38 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] deepin: register removal in release notes, aliases and module list
-Date: Tue, 01 Sep 2020 00:13:29 +0000
-Message-ID: <96879@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] deepin: add throws related to the removal of deepin
+Date: Tue, 01 Sep 2020 00:13:30 +0000
+Message-ID: <96879.patch.6bab4b0f46f4@nixpkgs.nixlore.dev>
+In-Reply-To: <96879@nixpkgs.nixlore.dev>
+References: <96879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96879/commits/6bab4b0f46f465953d38ece5a3758c52ccd7ba06
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Deepin has been removed in PR #96610 without using
-- `mkRemovedOptionModule`
-- a throw
-- a release note with the motivation
-
-This PR adds these information.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96879
-base-commit: a092c1ece7469ff24ea5686306f4cb9adf76284b
+ pkgs/top-level/aliases.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index da3d3bdfc6d1..4a8dee6f4477 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -104,6 +104,7 @@ mapAliases ({
+   deadbeef-mpris2-plugin = deadbeefPlugins.mpris2; # added 2018-02-23
+   deadpixi-sam = deadpixi-sam-unstable;
+   debian_devscripts = debian-devscripts; # added 2016-03-23
++  deepin = throw "deepin was a work in progress and it has been canceled and removed https://github.com/NixOS/nixpkgs/issues/94870"; # added 2020-08-31
+   desktop_file_utils = desktop-file-utils; # added 2018-02-25
+   devicemapper = lvm2; # added 2018-04-25
+   digikam5 = digikam; # added 2017-02-18
+@@ -326,6 +327,7 @@ mapAliases ({
+   nagiosPluginsOfficial = monitoring-plugins;
+   ncat = nmap;  # added 2016-01-26
+   netcat-openbsd = libressl.nc; # added 2018-04-25
++  netease-cloud-music = throw "netease-cloud-music has been removed together with deepin"; # added 2020-08-31
+   networkmanager_fortisslvpn = networkmanager-fortisslvpn; # added 2018-02-25
+   networkmanager_iodine = networkmanager-iodine; # added 2018-02-25
+   networkmanager_l2tp = networkmanager-l2tp; # added 2018-02-25
