@@ -1,27 +1,32 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] unifi-poller: add service and prometheus-exporter
-Date: Tue, 01 Sep 2020 11:21:17 +0000
-Message-ID: <96830.rc481063996@nixpkgs.nixlore.dev>
-In-Reply-To: <96830.patch.b381aacbba16@nixpkgs.nixlore.dev>
-References: <96830@nixpkgs.nixlore.dev> <96830.patch.b381aacbba16@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kakoune: 2020.08.04 -> 2020.09.01
+Date: Tue, 01 Sep 2020 11:30:14 +0000
+Message-ID: <96899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96830#discussion_r481063996
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96899
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/unifi-poller.nix b/nixos/modules/services/monitoring/unifi-poller.nix
-> @@ -0,0 +1,227 @@
-> [...]
-> +        default = "unifi";
-> +        description = ''
-> +          Database name. Database should exist.
-> +        '';
-> +      };
-> +      verify_ssl = mkOption {
-> +        type = types.bool;
-> +        default = false;
+###### Motivation for this change
+https://github.com/mawww/kakoune/releases/tag/v2020.09.01
 
-This seems like a bad default.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96899
+base-commit: 592adc791568457b02cb2335379b34ce04d24a87
