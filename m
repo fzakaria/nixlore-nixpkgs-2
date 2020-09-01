@@ -1,27 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sequoia: 0.18.0 -> 0.19.0
-Date: Tue, 01 Sep 2020 06:36:35 +0000
-Message-ID: <96180.rc480877362@nixpkgs.nixlore.dev>
-In-Reply-To: <96180.rc480109882@nixpkgs.nixlore.dev>
-References: <96180@nixpkgs.nixlore.dev> <96180.rc480109882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tldextract: fix build
+Date: Tue, 01 Sep 2020 06:51:58 +0000
+Message-ID: <96547.c684481943@nixpkgs.nixlore.dev>
+In-Reply-To: <96547@nixpkgs.nixlore.dev>
+References: <96547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96180#discussion_r480877362
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96547#issuecomment-684481943
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/sequoia/default.nix b/pkgs/tools/security/sequoia/default.nix
-> @@ -54,27 +70,24 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> +  # Sometimes, tests fail on CI (ofborg) & hydra without this
-> +  CARGO_TEST_ARGS = "--exclude sequoia-store";
->  
-> +  # Without this, the examples won't build
->    postPatch = ''
-> -    # otherwise, the check fails because we delete the `.git` in the unpack phase
-> -    substituteInPlace openpgp-ffi/Makefile \
-> -      --replace 'git grep' 'grep -R'
-
-Unless it is essential for it to build I'd recommend removing `leaveDotGit`: https://github.com/NixOS/nixpkgs/issues/8567
+Closing, seems that there was a newer PR #96607 merged that also fixes this.
