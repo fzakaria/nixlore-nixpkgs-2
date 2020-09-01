@@ -1,26 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] goffice: 0.10.47 -> 0.10.48
-Date: Tue, 01 Sep 2020 00:15:10 +0000
-Message-ID: <96332.r479138550@nixpkgs.nixlore.dev>
-In-Reply-To: <96332@nixpkgs.nixlore.dev>
-References: <96332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform: 0.13.0 -> 0.13.1
+Date: Tue, 01 Sep 2020 00:16:48 +0000
+Message-ID: <96518.c684115120@nixpkgs.nixlore.dev>
+In-Reply-To: <96518@nixpkgs.nixlore.dev>
+References: <96518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96332#pullrequestreview-479138550
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96518#issuecomment-684115120
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 96332 [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
-
-- abiword
-- gnumeric
-- goffice
-- nip2
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+addressed by https://github.com/NixOS/nixpkgs/pull/96472
