@@ -1,17 +1,27 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Xtreme-Download-Manager: init at 7.2.11
-Date: Tue, 01 Sep 2020 14:30:28 +0000
-Message-ID: <96861.r479747793@nixpkgs.nixlore.dev>
-In-Reply-To: <96861@nixpkgs.nixlore.dev>
-References: <96861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] deepin: register removal in release notes, aliases and module list
+Date: Tue, 01 Sep 2020 14:42:20 +0000
+Message-ID: <96879.rc481190644@nixpkgs.nixlore.dev>
+In-Reply-To: <96879.rc480704865@nixpkgs.nixlore.dev>
+References: <96879@nixpkgs.nixlore.dev> <96879.rc480704865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96861#pullrequestreview-479747793
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96879#discussion_r481190644
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+> @@ -997,6 +997,19 @@ services.transmission.settings.rpc-bind-address = "0.0.0.0";
+> [...]
+> +   <listitem>
+> +    <para>
+> +      The <literal>deepin</literal> package set has been removed from
+> +      nixpkgs. This work was still in progress to package the
+> +      <link xlink:href="https://www.deepin.org/en/dde/">Deepin Desktop Environment (DDE)</link>,
+> +      including libraries, tools and applications, but still missing a
+> +      service to lauch the desktop environment. It has shown to be a
+> +      difficult task to complete, as discussed in
 
-Aside from these comments, I'm p sure the whole `mvn2nix = import …` thing won't fly in Nixpkgs? Though I don't know what's the best way to solve this as I have no insight at all into the Java side of Nixpkgs.
+Done.
