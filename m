@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wcslib: 7.3 -> 7.3.1
-Date: Tue, 01 Sep 2020 00:22:57 +0000
-Message-ID: <96736.merged.1598919777@nixpkgs.nixlore.dev>
-In-Reply-To: <96736@nixpkgs.nixlore.dev>
-References: <96736@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 92: solr-8.5.2: 1 advisory [8.8]
+Date: Tue, 01 Sep 2020 00:24:40 +0000
+Message-ID: <96824.closed.1598919880@nixpkgs.nixlore.dev>
+In-Reply-To: <96824@nixpkgs.nixlore.dev>
+References: <96824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96736
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96824
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 242139916da59b19ce69b120ffbce95f6b0a9278.
+Closed.
