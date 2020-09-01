@@ -1,27 +1,33 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-slicer: init at 2.2.53.1
-Date: Tue, 01 Sep 2020 13:33:34 +0000
-Message-ID: <96882.rc481140495@nixpkgs.nixlore.dev>
-In-Reply-To: <96882.patch.041bf6e6ba37@nixpkgs.nixlore.dev>
-References: <96882@nixpkgs.nixlore.dev> <96882.patch.041bf6e6ba37@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ncspot: 0.2.1 -> 0.2.2
+Date: Tue, 01 Sep 2020 13:33:57 +0000
+Message-ID: <96905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96882#discussion_r481140495
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96905
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/prusa-slicer/super-slicer.nix b/pkgs/applications/misc/prusa-slicer/super-slicer.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +
-> +    # See https://github.com/supermerill/SuperSlicer/issues/432
-> +    cmakeFlags = super.cmakeFlags ++ [
-> +      "-DSLIC3R_BUILD_TESTS=0"
-> +    ];
-> +
-> +    postInstall = ''
-> +    mkdir -p "$out/share/pixmaps/"
 
-I would indent this section two spaces more
+###### Motivation for this change
+https://github.com/hrkfdn/ncspot/releases/tag/v0.2.2
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96905
+base-commit: 4b5a5b58fe17024adb1125f07766bc50fdbb8376
