@@ -1,26 +1,25 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] unifi-poller: add service and prometheus-exporter
-Date: Tue, 01 Sep 2020 11:15:19 +0000
-Message-ID: <96830.rc481060992@nixpkgs.nixlore.dev>
-In-Reply-To: <96830.patch.b381aacbba16@nixpkgs.nixlore.dev>
-References: <96830@nixpkgs.nixlore.dev> <96830.patch.b381aacbba16@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Electron updates
+Date: Tue, 01 Sep 2020 11:18:15 +0000
+Message-ID: <96871.rc481062443@nixpkgs.nixlore.dev>
+In-Reply-To: <96871.rc480429925@nixpkgs.nixlore.dev>
+References: <96871@nixpkgs.nixlore.dev> <96871.rc480429925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96830#discussion_r481060992
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96871#discussion_r481062443
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/unifi-poller.nix b/nixos/modules/services/monitoring/unifi-poller.nix
-> @@ -0,0 +1,227 @@
-> +{ config, lib, ... }:
-> +
-> +with lib;
-> +
-> +let
-> +  cfg = config.services.unifi-poller;
-> +
-> +  configFile = pkgs.writeText "up.json" (generators.toJSON {} {
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -10401,8 +10401,8 @@ in
+>    aws-adfs = with python3Packages; toPythonApplication aws-adfs;
+>  
+>    inherit (callPackages ../development/tools/electron { })
+> -    electron_3 electron_4 electron_5 electron_6 electron_7 electron_8 electron_9;
+> -  electron = electron_9;
+> +    electron_3 electron_4 electron_5 electron_6 electron_7 electron_8 electron_9 electron_10;
+> +  electron = electron_10;
 
-Is `up.json` the conventional name for this file? If not, I'd suggest a more descriptive name like `unifi-poller.json` which makes the purpose of the file more obvious when looking at the store path.
+Not sure what exactly do you mean, can you please advise with a diff? Moreover I don't have time to figure this out right now unfortunately.
