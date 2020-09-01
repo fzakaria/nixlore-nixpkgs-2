@@ -1,20 +1,16 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to use anbox in Nixos?
-Date: Tue, 01 Sep 2020 13:48:00 +0000
-Message-ID: <96888.c684866755@nixpkgs.nixlore.dev>
-In-Reply-To: <96888@nixpkgs.nixlore.dev>
-References: <96888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gts: Fix cross compilation
+Date: Tue, 01 Sep 2020 13:48:06 +0000
+Message-ID: <96906.c684866829@nixpkgs.nixlore.dev>
+In-Reply-To: <96906@nixpkgs.nixlore.dev>
+References: <96906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96888#issuecomment-684866755
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96906#issuecomment-684866829
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't used it recently but Anbox requires some tweaking to the system in order to work (installing a kernel modules, enabling LXC containers, setting up NAT, etc.). There is a NixOS that does that for you, you only have to set `virtualisation.anbox.enable = true`. Then it should just work, for example try
-```
-anbox launch --package=org.anbox.appmgr --component=org.anbox.appmgr.AppViewActivity
-```
-
-Unfortunately there is an issue with recent kernels (https://github.com/NixOS/nixpkgs/issues/91367), so you must use an older kernel until this is fixed.
+@GrahamcOfBorg build gts
+@GrahamcOfBorg build pkgsCross.aarch64-multiplatform.gts
