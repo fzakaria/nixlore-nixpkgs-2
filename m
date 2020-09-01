@@ -1,15 +1,19 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix: build wkhtmltopdf with patched Qt4
-Date: Tue, 01 Sep 2020 01:59:52 +0000
-Message-ID: <96379.c684145929@nixpkgs.nixlore.dev>
-In-Reply-To: <96379@nixpkgs.nixlore.dev>
-References: <96379@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_satysfi:_0.0.4_=E2=86=92_0.0.5?=
+Date: Tue, 01 Sep 2020 03:45:23 +0000
+Message-ID: <96434.r479380062@nixpkgs.nixlore.dev>
+In-Reply-To: <96434@nixpkgs.nixlore.dev>
+References: <96434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96379#issuecomment-684145929
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96434#pullrequestreview-479380062
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have added a commit that fixes the build on master. It was failing due to gcc9 update. gstreamer turned out to be unnecessary.
+Approved.
+
+Thanks!
+
+Reviewed-by: marsam <marsam@users.noreply.github.com>
