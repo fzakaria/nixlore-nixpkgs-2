@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thin-provisioning-tools: 0.7.6 -> 0.9.0
-Date: Tue, 01 Sep 2020 09:31:42 +0000
-Message-ID: <96010.merged.1598952702@nixpkgs.nixlore.dev>
-In-Reply-To: <96010@nixpkgs.nixlore.dev>
-References: <96010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpwquality: fixup static build
+Date: Tue, 01 Sep 2020 09:55:20 +0000
+Message-ID: <96023.closed.1598954120@nixpkgs.nixlore.dev>
+In-Reply-To: <96023@nixpkgs.nixlore.dev>
+References: <96023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96023
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db919693e451031a91c92276e175b8e794de2d64.
+Closed without merging.
