@@ -1,15 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fossil: install man page and bash shell completions, use system sqlite
-Date: Tue, 01 Sep 2020 06:53:11 +0000
-Message-ID: <96339.merged.1598943191@nixpkgs.nixlore.dev>
-In-Reply-To: <96339@nixpkgs.nixlore.dev>
-References: <96339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.dpdgraph: init at 0.6.8 for Coq 8.12
+Date: Tue, 01 Sep 2020 06:53:20 +0000
+Message-ID: <96239.merged.1598943200@nixpkgs.nixlore.dev>
+In-Reply-To: <96239@nixpkgs.nixlore.dev>
+References: <96239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96339
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96239
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 8ec5187cb43bf67f385735b48ad163ec7b358a18.
+Merged into master as 60d0746a846bb498b4fd0422905a1bc116e895d3.
