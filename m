@@ -1,35 +1,33 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Electron updates
-Date: Tue, 01 Sep 2020 18:03:40 +0000
-Message-ID: <96871.rc481332960@nixpkgs.nixlore.dev>
-In-Reply-To: <96871.patch.1c10ce66c5a1@nixpkgs.nixlore.dev>
-References: <96871@nixpkgs.nixlore.dev> <96871.patch.1c10ce66c5a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pgformatter: 4.3 -> 4.4
+Date: Tue, 01 Sep 2020 18:32:06 +0000
+Message-ID: <96920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96871#discussion_r481332960
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96920
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/1password-gui/default.nix b/pkgs/tools/security/1password-gui/default.nix
-> @@ -2,10 +2,15 @@
->  , fetchurl
->  , appimageTools
->  , makeWrapper
-> -, electron
-> +, electron_9
+###### Motivation for this change
 
-I have a (weak) objection to this. This makes it harder to override packages. It is easier for a user to use
+https://github.com/darold/pgFormatter/releases/tag/v4.4
 
-```
-_1password-gui.override { electron = myOwnElectronFork; }
-```
+###### Things done
 
-than
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
-_1password-gui.override { electron_9 = myOwnElectronFork; }
-```
-
-Also, it isn't stable, because the arguments of the derivation change with each major electron version update. (To me the arguments are not a dependency list, but an API.)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96920
+base-commit: f5d9a1d2b1c4244db0c0fb04b3435f2216084d54
