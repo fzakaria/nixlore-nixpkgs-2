@@ -1,80 +1,97 @@
 From: "mohe2015" <Moritz.Hedtke@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] nixos/wordpress: Use separate database for each wordpress instance
-Date: Tue, 01 Sep 2020 14:50:59 +0000
-Message-ID: <96910.patch.28afe07a9294@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] nixos/wordpress: Add option to allow mutable wp-content directory
+Date: Tue, 01 Sep 2020 14:51:00 +0000
+Message-ID: <96910.patch.512f643fac5d@nixpkgs.nixlore.dev>
 In-Reply-To: <96910@nixpkgs.nixlore.dev>
 References: <96910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96910/commits/28afe07a9294c314b489dd742a9eb3680d95c96c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96910/commits/512f643fac5dd5ed41577bfc0dbf65f0d247d510
 X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../from_md/release-notes/rl-2111.section.xml       | 13 +++++++++++++
- nixos/doc/manual/release-notes/rl-2111.section.md   |  3 +++
- nixos/modules/services/web-apps/wordpress.nix       |  4 ++--
- 3 files changed, 18 insertions(+), 2 deletions(-)
+ nixos/modules/services/web-apps/wordpress.nix | 32 ++++++++++++++++++-
+ 1 file changed, 31 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-index 20c64f2a6710..1517718f95b7 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-@@ -727,6 +727,19 @@
-           <literal>linuxPackages_5_10_hardened</literal>.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          <literal>services.wordpress.$name.database.name</literal>
-+          default value has changed from <literal>wordpress</literal> to
-+          <literal>wordpress-${name}</literal> on NixOS installations
-+          where <literal>system.stateVersion</literal> is
-+          <literal>21.11</literal> or higher. This will break existing
-+          installations if you don’t manually set
-+          <literal>services.wordpress.$name.database.name</literal> back
-+          to <literal>wordpress</literal> or rename the database
-+          manually to the new name.
-+        </para>
-+      </listitem>
-     </itemizedlist>
-   </section>
-   <section xml:id="sec-release-21.11-notable-changes">
-diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
-index 87747e0fc1ba..040516019153 100644
---- a/nixos/doc/manual/release-notes/rl-2111.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2111.section.md
-@@ -188,6 +188,9 @@ To be able to access the web UI this port needs to be opened in the firewall.
-   a hardened kernel, please pin it explicitly with a versioned attribute such as
-   `linuxPackages_5_10_hardened`.
- 
-+- `services.wordpress.$name.database.name` default value has changed from `wordpress` to `wordpress-${name}` on NixOS installations where `system.stateVersion` is `21.11` or higher.
-+  This will break existing installations if you don't manually set `services.wordpress.$name.database.name` back to `wordpress` or rename the database manually to the new name.
-+
- ## Other Notable Changes {#sec-release-21.11-notable-changes}
- 
- - The setting [`services.openssh.logLevel`](options.html#opt-services.openssh.logLevel) `"VERBOSE"` `"INFO"`. This brings NixOS in line with upstream and other Linux distributions, and reduces log spam on servers due to bruteforcing botnets.
 diff --git a/nixos/modules/services/web-apps/wordpress.nix b/nixos/modules/services/web-apps/wordpress.nix
-index b7691b5fef16..a69f8ce6da66 100644
+index a69f8ce6da66..93d4e5381eb2 100644
 --- a/nixos/modules/services/web-apps/wordpress.nix
 +++ b/nixos/modules/services/web-apps/wordpress.nix
-@@ -169,7 +169,7 @@ let
+@@ -26,8 +26,16 @@ let
  
-           name = mkOption {
-             type = types.str;
--            default = "wordpress";
-+            default = if lib.versionAtLeast config.system.stateVersion "21.11" then "wordpress-${name}" else "wordpress";
-             description = "Database name.";
-           };
+       # symlink the wordpress config
+       ln -s ${wpConfig hostName cfg} $out/share/wordpress/wp-config.php
++
++      ${optionalString (!cfg.mutableWpContent) ''
+       # symlink uploads directory
+       ln -s ${cfg.uploadsDir} $out/share/wordpress/wp-content/uploads
++      ''}
++
++      ${optionalString cfg.mutableWpContent ''
++      rm -Rf $out/share/wordpress/wp-content
++      ln -s ${stateDir hostName} $out/share/wordpress/wp-content
++      ''}
  
-@@ -315,7 +315,7 @@ in
-       ensureDatabases = mapAttrsToList (hostName: cfg: cfg.database.name) eachSite;
-       ensureUsers = mapAttrsToList (hostName: cfg:
-         { name = cfg.database.user;
--          ensurePermissions = { "${cfg.database.name}.*" = "ALL PRIVILEGES"; };
-+          ensurePermissions = { "`${cfg.database.name}`.*" = "ALL PRIVILEGES"; };
-         }
-       ) eachSite;
-     };
+       # https://github.com/NixOS/nixpkgs/pull/53399
+       #
+@@ -36,9 +44,11 @@ let
+       # requests that look like: https://example.com/wp-content//nix/store/...plugin/path/some-file.js
+       # Since hard linking directories is not allowed, copying is the next best thing.
+ 
++      ${optionalString (!cfg.mutableWpContent) ''
+       # copy additional plugin(s) and theme(s)
+       ${concatMapStringsSep "\n" (theme: "cp -r ${theme} $out/share/wordpress/wp-content/themes/${theme.name}") cfg.themes}
+       ${concatMapStringsSep "\n" (plugin: "cp -r ${plugin} $out/share/wordpress/wp-content/plugins/${plugin.name}") cfg.plugins}
++      ''}
+     '';
+   };
+ 
+@@ -53,9 +63,15 @@ let
+ 
+       require_once('${stateDir hostName}/secret-keys.php');
+ 
++      ${optionalString (!cfg.mutableWpContent) ''
+       # wordpress is installed onto a read-only file system
+       define('DISALLOW_FILE_EDIT', true);
+       define('AUTOMATIC_UPDATER_DISABLED', true);
++      ''}
++
++      ${optionalString cfg.mutableWpContent ''
++      define('FS_METHOD','direct');
++      ''}
+ 
+       ${cfg.extraConfig}
+ 
+@@ -100,6 +116,12 @@ let
+           '';
+         };
+ 
++        mutableWpContent = mkOption {
++          type = types.bool;
++          default = false;
++          description = "Allow any modification in the wp-content directory. This usually means adding, removing and updating plugins and themes in the web interface. This is helpful for testing which themes and plugins to use. It should only be used on a test server as migrating between mutable and readonly is not easily possible.";
++        };
++
+         plugins = mkOption {
+           type = types.listOf types.path;
+           default = [];
+@@ -376,7 +398,15 @@ in
+       "d '${stateDir hostName}' 0750 ${user} ${webserver.group} - -"
+       "d '${cfg.uploadsDir}' 0750 ${user} ${webserver.group} - -"
+       "Z '${cfg.uploadsDir}' 0750 ${user} ${webserver.group} - -"
+-    ]) eachSite);
++      ]
++      ++
++      (if cfg.mutableWpContent then [
++      "d '${stateDir hostName}/themes' 0750 ${user} ${webserver.group} - -"
++      "Z '${stateDir hostName}/themes' 0750 ${user} ${webserver.group} - -"
++      "d '${stateDir hostName}/plugins' 0750 ${user} ${webserver.group} - -"
++      "Z '${stateDir hostName}/plugins' 0750 ${user} ${webserver.group} - -"
++      ] else [])
++    ) eachSite);
+ 
+     systemd.services = mkMerge [
+       (mapAttrs' (hostName: cfg: (
