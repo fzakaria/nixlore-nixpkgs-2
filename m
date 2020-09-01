@@ -1,23 +1,19 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkDerivation: Introduce .inputDerivation for shell.nix build convenience
-Date: Mon, 31 Aug 2020 15:56:48 +0000
-Message-ID: <95536.c683868479@nixpkgs.nixlore.dev>
-In-Reply-To: <95536@nixpkgs.nixlore.dev>
-References: <95536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hasura: 1.2.1 -> 1.3.1-beta.1
+Date: Tue, 01 Sep 2020 15:13:09 +0000
+Message-ID: <95369.c684927788@nixpkgs.nixlore.dev>
+In-Reply-To: <95369@nixpkgs.nixlore.dev>
+References: <95369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95536#issuecomment-683868479
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95369#issuecomment-684927788
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also happy to contribute to documentation for the new attribute unless the plan is to make progress on something more concrete. 
+@ingenieroariel contacted me via irc, regarding merging this PR before branch-off. I really think we can and should do this.
 
-Should `mkShell` default to building the inputDerivation?
-That would alleviate the "hidden" aspect of it. 
+Provided #96560 will get merged before branch-off. I am not sure about that. If not I think once we have this merged, backporting shortly after branch-off shouldn‘t be a problem, seeing that this is a fix, that has not really a danger of breaking anything (if it evaluates).
 
-A really clean user experience would be to allow the following and have it return a dummy output maybe. 
-```
-nix-build shell.nix
-```
+I think the main concerns at this point are about code maintainability. I will do one last review and run some tests, but I think a merge until friday should be completely doable.
