@@ -1,40 +1,34 @@
-From: "Benjamin Asbach" <asbachb@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbeans: 12.0 -> 12.1
-Date: Tue, 01 Sep 2020 21:45:00 +0000
-Message-ID: <96931.patch.69027b0c95f1@nixpkgs.nixlore.dev>
-In-Reply-To: <96931@nixpkgs.nixlore.dev>
-References: <96931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibmm: Add glib to nativeBuildInputs
+Date: Tue, 01 Sep 2020 21:45:27 +0000
+Message-ID: <96911.rc481449884@nixpkgs.nixlore.dev>
+In-Reply-To: <96911.patch.7332051e27ae@nixpkgs.nixlore.dev>
+References: <96911@nixpkgs.nixlore.dev> <96911.patch.7332051e27ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96931/commits/69027b0c95f1c6573171e96acfee14bd1e9a46e1
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96911#discussion_r481449884
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/netbeans/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/glibmm/default.nix b/pkgs/development/libraries/glibmm/default.nix
+> @@ -11,7 +11,10 @@ stdenv.mkDerivation rec {
+>  
+>    outputs = [ "out" "dev" ];
+>  
+> -  nativeBuildInputs = [ pkgconfig gnum4 ];
+> +
+> +  #  While compiling, glibmm tries to execute glib-compile-schemas, which
+> +  #  requires glib to be in the nativeBuildInputs for cross-platform builds.
+> +  nativeBuildInputs = [ pkgconfig gnum4 glib ];
 
-diff --git a/pkgs/applications/editors/netbeans/default.nix b/pkgs/applications/editors/netbeans/default.nix
-index 7a5630bb9ba8..718b1b8dcb61 100644
---- a/pkgs/applications/editors/netbeans/default.nix
-+++ b/pkgs/applications/editors/netbeans/default.nix
-@@ -3,7 +3,7 @@
- }:
- 
- let
--  version = "12.0";
-+  version = "12.1";
-   desktopItem = makeDesktopItem {
-     name = "netbeans";
-     exec = "netbeans";
-@@ -19,7 +19,7 @@ stdenv.mkDerivation {
-   inherit version;
-   src = fetchurl {
-     url = "mirror://apache/netbeans/netbeans/${version}/netbeans-${version}-bin.zip";
--    sha512 = "91030c9628a08acd85f1a58a7f71eec2e57dc85841c1c475cc6311335b5d8cdc10c1198274b9668b7f61a28d04b07661247dc1c3e36b8e29214aec3748e499e4";
-+    sha512 = "ad4bb5b191c784ed144b0b4831a8b95e0707c362917833c279d3f6fad11d7b3fb1f004f30121a941b694fc2ce323974b15072aa31cb5449111bc5d33d0d77103";
-   };
- 
-   buildCommand = ''
+This is too verbose and non-local for my taste, something like this would be better IMO:
+
+```suggestion
+  nativeBuildInputs = [
+    pkgconfig
+    gnum4
+    glib #  for glib-compile-schemas
+  ];
+```
