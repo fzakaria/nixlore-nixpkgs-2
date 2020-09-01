@@ -1,27 +1,36 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Electron updates
-Date: Tue, 01 Sep 2020 19:37:51 +0000
-Message-ID: <96871.rc481385704@nixpkgs.nixlore.dev>
-In-Reply-To: <96871.rc481332960@nixpkgs.nixlore.dev>
-References: <96871@nixpkgs.nixlore.dev> <96871.rc481332960@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium: Prefix $PATH with xdg_utils
+Date: Tue, 01 Sep 2020 20:05:30 +0000
+Message-ID: <96922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96871#discussion_r481385704
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96922
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/1password-gui/default.nix b/pkgs/tools/security/1password-gui/default.nix
-> @@ -2,10 +2,15 @@
->  , fetchurl
->  , appimageTools
->  , makeWrapper
-> -, electron
-> +, electron_9
+This is required for certain URIs that require launching external
+programs (e.g. mailto:, magnet:, or irc:) or setting the default browser
+via xdg-settings.
+Fix #96897 and fix #92751.
 
-I would argue that it's important to keep the major version of Electron the same when you override the package, otherwise things tend to break in very weird and non-obvious ways. Doing things "my way" make it more obvious that you are doing something you shouldn't (changing the major version).
+###### Motivation for this change
 
-Another reason is that we would need to use overrides for almost all packages requiring Electron which polutes `all-packages.nix` (because hardly any package needs Electron 10, but rather some older version).
+###### Things done
 
-Lastly, I did the similar change treewide in 4d6411288c29adc48f16851fd83524c0944073d8 and I prefer to keep things consistent.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96922
+base-commit: ebd2e632d613b1e42a3ca35c9dd495693f93e706
