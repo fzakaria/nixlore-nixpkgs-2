@@ -1,34 +1,46 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "chkno" <chkno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibmm: Add glib to nativeBuildInputs
-Date: Tue, 01 Sep 2020 21:45:27 +0000
-Message-ID: <96911.rc481449884@nixpkgs.nixlore.dev>
-In-Reply-To: <96911.patch.7332051e27ae@nixpkgs.nixlore.dev>
-References: <96911@nixpkgs.nixlore.dev> <96911.patch.7332051e27ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gtg: Run tests
+Date: Tue, 01 Sep 2020 21:47:51 +0000
+Message-ID: <96932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96911#discussion_r481449884
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96932
+X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glibmm/default.nix b/pkgs/development/libraries/glibmm/default.nix
-> @@ -11,7 +11,10 @@ stdenv.mkDerivation rec {
->  
->    outputs = [ "out" "dev" ];
->  
-> -  nativeBuildInputs = [ pkgconfig gnum4 ];
-> +
-> +  #  While compiling, glibmm tries to execute glib-compile-schemas, which
-> +  #  requires glib to be in the nativeBuildInputs for cross-platform builds.
-> +  nativeBuildInputs = [ pkgconfig gnum4 glib ];
+###### Motivation for this change
+This package comes with tests.  Run them.
 
-This is too verbose and non-local for my taste, something like this would be better IMO:
+* Running tests helps identify causes when things break in the public tree.
+* Running tests helps me more quickly detect problems in my local patched builds.
 
-```suggestion
-  nativeBuildInputs = [
-    pkgconfig
-    gnum4
-    glib #  for glib-compile-schemas
-  ];
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+    No change: 993270144 → 993270144
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+This adds
+
+    Running install tests
+    ....................................................................................................
+    ----------------------------------------------------------------------
+    Ran 100 tests in 0.125s
+
+    OK
+to the build output.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96932
+base-commit: fa50d74be3e86a25a7da9598bd6a65d000cb4f3b
