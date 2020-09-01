@@ -1,35 +1,27 @@
-From: "ingenieroariel" <ingenieroariel@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hasura: 1.2.1 -> 1.3.1-beta.1
-Date: Tue, 01 Sep 2020 16:08:36 +0000
-Message-ID: <95369.c684966601@nixpkgs.nixlore.dev>
-In-Reply-To: <95369@nixpkgs.nixlore.dev>
-References: <95369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.Nikola: fix tests
+Date: Tue, 01 Sep 2020 18:25:49 +0000
+Message-ID: <95549.rc481344999@nixpkgs.nixlore.dev>
+In-Reply-To: <95549.rc471062288@nixpkgs.nixlore.dev>
+References: <95549@nixpkgs.nixlore.dev> <95549.rc471062288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95369#issuecomment-684966601
-X-GitHub-Login: ingenieroariel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95549#discussion_r481344999
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, this is really interesting, it seems my work only applies to the executable, but the libraries I touched do not build on their own neither in ghc88 or ghc810 (for different reasons):
+> diff --git a/pkgs/development/python-modules/Nikola/fix_markdown_test.patch b/pkgs/development/python-modules/Nikola/fix_markdown_test.patch
+> @@ -0,0 +1,25 @@
+> [...]
+> +@@ -31,8 +31,8 @@
+> + <table class="codehilitetable"><tr><td class="linenos">\
+> + <pre>1</pre>\
+> + </td><td class="code"><pre class="code literal-block">\
+> +-from this
+> +-</pre>
+> ++`from this
+> ++`</pre>
 
-`nix-build -A haskell.packages.ghc8101graphql-engine`
-gives
-```
-[169 of 187] Compiling Hasura.GraphQL.Execute.LiveQuery.Poll ( src-lib/Hasura/GraphQL/Execute/LiveQuery/Poll.hs, dist/build/Hasura/GraphQL/Execute/LiveQuery/Poll.p_o )
-
-src-lib/Hasura/GraphQL/Execute/LiveQuery/Poll.hs:57:1: error:
-    Could not find module ‘GHC.AssertNF’
-    Perhaps you haven't installed the profiling libraries for package ‘ghc-heap-view-0.6.2’?
-    Use -v (or `:set -v` in ghci) to see a list of the files searched for.
-   |
-57 | import           GHC.AssertNF
-   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-```
-but
-`nix-build -A hasura-graphql-engine`
-gives
-```
-/nix/store/wrc35jvllm3d4lpc6djzrvwif0q4lvy0-graphql-engine-1.3.1-beta1
-```
+Seconded - change this to a `fetchpatch` of the relevant upstream commit (for a github commit you can usually just add `.patch` to the end of the url) and I'll review this.
