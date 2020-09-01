@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] adobe-reader: add knownVulnerabilities
-Date: Tue, 01 Sep 2020 13:19:34 +0000
-Message-ID: <96893.c684847345@nixpkgs.nixlore.dev>
-In-Reply-To: <96893@nixpkgs.nixlore.dev>
-References: <96893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] numworks: init udev rules and module
+Date: Tue, 01 Sep 2020 13:25:43 +0000
+Message-ID: <96831.rc481135220@nixpkgs.nixlore.dev>
+In-Reply-To: <96831.rc480871226@nixpkgs.nixlore.dev>
+References: <96831@nixpkgs.nixlore.dev> <96831.rc480871226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96893#issuecomment-684847345
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96831#discussion_r481135220
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should probably indicate that Adobe is not maintaing the Linux version of the Reader anymore and that this is the last version. Therefore no fixes can be expected.
+> diff --git a/pkgs/os-specific/linux/numworks-udev-rules/default.nix b/pkgs/os-specific/linux/numworks-udev-rules/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  installPhase = ''
+> +    install -Dm 644 "${udevRules}" "$out/lib/udev/rules.d/50-numworks-calculator.rules"
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Udev rules for Numworks calculators";
+> +    homepage = "https://numworks.com";
+> +    license = licenses.gpl3;
+
+Wrote that as default. I've been contacting numworks to ask them under which license this file is protected. Waiting for there answer...
