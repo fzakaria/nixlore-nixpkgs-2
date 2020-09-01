@@ -1,21 +1,52 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] fontdir: Consider scalable fonts in index fonts.dir
-Date: Tue, 01 Sep 2020 17:10:44 +0000
-Message-ID: <96697.c685007379@nixpkgs.nixlore.dev>
-In-Reply-To: <96697@nixpkgs.nixlore.dev>
-References: <96697@nixpkgs.nixlore.dev>
+Subject: nixos-container: Unknown option: I
+Date: Tue, 01 Sep 2020 17:14:11 +0000
+Message-ID: <96916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96697#issuecomment-685007379
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96916
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> They are ignoring FontPath because their goal is to not need a configuration file
+**Describe the bug**
 
-So it's not reading /etc/X11/xorg.conf at all?
+I can create a VM with:
 
-> This parameter would be passed to the xwayland derivation as an argument with a default value of empty string.
+`nixos-rebuild build-vm -I nixpkgs=~/code/nixpkgs/ -I nixos-config='/home/davidak/root'`
 
-Works but would still happen by overriding the package using an overlay.  Being a configure flag it would force a rebuild every time. We could use `/run/current-system/sw/share/X11/fonts` to reduce the number of rebuilds to only one, though it won't be deterministic.
+i was not able to connect to the VM via network, so i tried to use container:
+
+`sudo nixos-container create test --config-file ~/root -I nixpkgs=~/code/nixpkgs/`
+
+but got this error
+
+`Unknown option: I`
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. see above
+
+**Expected behavior**
+vm and container should have consistent commands
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.7.19, NixOS, 20.03.2868.ff6a070b4ef (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.6`
+ - channels(root): `"home-manager-20.03, nixos-20.03.2868.ff6a070b4ef, nixos-hardware, nixos-unstable-20.09pre239318.c59ea8b8a0e"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/96916
