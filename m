@@ -1,33 +1,38 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "Wael Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pgformatter: 4.3 -> 4.4
-Date: Tue, 01 Sep 2020 18:32:06 +0000
-Message-ID: <96920@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pgformatter: 4.3 -> 4.4
+Date: Tue, 01 Sep 2020 18:32:07 +0000
+Message-ID: <96920.patch.d934d5402903@nixpkgs.nixlore.dev>
+In-Reply-To: <96920@nixpkgs.nixlore.dev>
+References: <96920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96920/commits/d934d5402903b916dfb45fdd93196fbe5f1f0d30
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/darold/pgFormatter/releases/tag/v4.4
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96920
-base-commit: f5d9a1d2b1c4244db0c0fb04b3435f2216084d54
+ pkgs/development/tools/pgformatter/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/pgformatter/default.nix b/pkgs/development/tools/pgformatter/default.nix
+index c1cb8cea8a65..1cd9f9ea17ba 100644
+--- a/pkgs/development/tools/pgformatter/default.nix
++++ b/pkgs/development/tools/pgformatter/default.nix
+@@ -2,13 +2,13 @@
+ 
+ perlPackages.buildPerlPackage rec {
+   pname = "pgformatter";
+-  version = "4.3";
++  version = "4.4";
+ 
+   src = fetchFromGitHub {
+     owner = "darold";
+     repo = "pgFormatter";
+     rev = "v${version}";
+-    sha256 = "0n8ydj01nmnkd8glzjb0yrsyax1pmdfvaxb5xj4pkb2mf6zm94qy";
++    sha256 = "1sqjw6q005lws7qhkd26jqyb1xqmpcklzw5hk8paxxi8mzyjn0jp";
+   };
+ 
+   outputs = [ "out" ];
