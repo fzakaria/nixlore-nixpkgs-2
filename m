@@ -1,21 +1,33 @@
-From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
+From: "juliendehos" <juliendehos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sparkleshare: init at 3.28
-Date: Tue, 01 Sep 2020 16:05:29 +0000
-Message-ID: <96875.r479902529@nixpkgs.nixlore.dev>
-In-Reply-To: <96875@nixpkgs.nixlore.dev>
-References: <96875@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lingot: add jackSupport option
+Date: Tue, 01 Sep 2020 16:08:48 +0000
+Message-ID: <96915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96875#pullrequestreview-479902529
-X-GitHub-Login: OmnipotentEntity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96915
+X-GitHub-Login: juliendehos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Builds and runs.  Diff looks good.  I was a little sus on the direct hash revision for appindicator-sharp and webkit2-sharp.  However, both of these repos do not have tags.
+Add a jackSupport option to lingot. Currently lingot does not work using the jack audio server. See also #10362.
 
-Thanks for fixing notify-sharp and libgnomeui as well.  The github links no longer seem to exist.
+###### Things done
 
-Reviewed-by: OmnipotentEntity <OmnipotentEntity@users.noreply.github.com>
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96915
+base-commit: 0a64ff8152b46d691a0a087598a489c49752d142
