@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zoom-us: 5.1 -> 5.2
-Date: Tue, 01 Sep 2020 04:01:15 +0000
-Message-ID: <96867.c684183945@nixpkgs.nixlore.dev>
-In-Reply-To: <96867@nixpkgs.nixlore.dev>
-References: <96867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vmware-horizon-client: init at 2006
+Date: Tue, 01 Sep 2020 05:06:15 +0000
+Message-ID: <96849.c684258117@nixpkgs.nixlore.dev>
+In-Reply-To: <96849@nixpkgs.nixlore.dev>
+References: <96849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96867#issuecomment-684183945
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96849#issuecomment-684258117
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit message should be just like the PR title, only with accurate versions near the `->`. Other then that LGTM, but I haven't tested it.
+Even after I make firefox happy, and horizon launches firefox successfully, horizon still crashes after. Not sure why at this point.
