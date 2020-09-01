@@ -1,15 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "prehonor" <prehonor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] deepin: register removal in release notes, aliases and module list
-Date: Tue, 01 Sep 2020 16:21:20 +0000
-Message-ID: <96879.c684976238@nixpkgs.nixlore.dev>
-In-Reply-To: <96879@nixpkgs.nixlore.dev>
-References: <96879@nixpkgs.nixlore.dev>
+Subject: Re: How to use anbox in Nixos?
+Date: Tue, 01 Sep 2020 16:22:29 +0000
+Message-ID: <96888.c684976837@nixpkgs.nixlore.dev>
+In-Reply-To: <96888@nixpkgs.nixlore.dev>
+References: <96888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96879#issuecomment-684976238
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96888#issuecomment-684976837
+X-GitHub-Login: prehonor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:crying_cat_face:  wah the release notes always conflict.
+> It should just work; the Anbox package supports the aarch64 platform and hydra builds it successfully.
+
+Support arm64 and x86 ， x86_64 ?
