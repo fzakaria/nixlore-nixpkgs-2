@@ -1,30 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sparsehash: 2.0.3 -> 2.0.4
-Date: Tue, 01 Sep 2020 02:47:45 +0000
-Message-ID: <96606.r479364141@nixpkgs.nixlore.dev>
-In-Reply-To: <96606@nixpkgs.nixlore.dev>
-References: <96606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] buildGoPackage: check/delete vendor
+Date: Tue, 01 Sep 2020 02:56:56 +0000
+Message-ID: <96735.rc480657474@nixpkgs.nixlore.dev>
+In-Reply-To: <96735.patch.7ffcf931be13@nixpkgs.nixlore.dev>
+References: <96735@nixpkgs.nixlore.dev> <96735.patch.7ffcf931be13@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96606#pullrequestreview-479364141
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96735#discussion_r480657474
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/livepeer/default.nix b/pkgs/servers/livepeer/default.nix
+> @@ -1,30 +1,32 @@
+> [...]
+> -    rev = version;
+> -    sha256 = "07vhw787wq5q4xm7zvswjdsmr20pwfa39wfkgamb7hkrffn3k2ia";
+> +    rev = "v${version}";
+> +    sha256 = "0qccvnk2yyly7ha9lkcpd6zj5n9xnhdjkl3nllb9xziidsq6p65h";
+>    };
+>  
+> -  nativeBuildInputs = [ pkgconfig ];
+> +  # livepeer_cli has a vendoring problem
 
-LGTM
+Out of ~390 `buildGoPackage`s this seems to be the only one that breaks and it's non-trivial to fix.
 
-Result of nixpkgs-review pr 96606 [1](https://github.com/Mic92/nixpkgs-review)  8 packages built:
+(The previous version also has issues.)
 
-- clementine
-- clementineUnfree
-- clickhouse
-- heaptrack
-- python27Packages.graph-tool
-- python37Packages.graph-tool
-- python38Packages.graph-tool
-- sparsehash
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I'll come back to it after this PR is merged.
