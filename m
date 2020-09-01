@@ -1,15 +1,27 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "mjlbach" <mjlbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/biboumi: init
-Date: Mon, 31 Aug 2020 22:18:26 +0000
-Message-ID: <94917.c684072039@nixpkgs.nixlore.dev>
-In-Reply-To: <94917@nixpkgs.nixlore.dev>
-References: <94917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] emacs: Make gccemacs build on darwin
+Date: Tue, 01 Sep 2020 00:10:26 +0000
+Message-ID: <94637.rc480484900@nixpkgs.nixlore.dev>
+In-Reply-To: <94637.rc479659523@nixpkgs.nixlore.dev>
+References: <94637@nixpkgs.nixlore.dev> <94637.rc479659523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94917#issuecomment-684072039
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94637#discussion_r480484900
+X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NinjaTrappeur Thanks for the review, I've moved the [RFC0042](https://github.com/Infinisil/rfcs/blob/config-option/rfcs/0042-config-option.md) `settings` from `types.attrs` to [freeformType](https://github.com/NixOS/nixpkgs/pull/82743).
+> diff --git a/pkgs/applications/editors/emacs/generic.nix b/pkgs/applications/editors/emacs/generic.nix
+> @@ -67,18 +67,18 @@ in stdenv.mkDerivation {
+> [...]
+>      (lib.optionalString nativeComp (let
+> -      libPath = lib.concatStringsSep ":" [
+> -        "${lib.getLib libgccjit}/lib/gcc/${targetPlatform.config}/${libgccjit.version}"
+> -        "${lib.getLib stdenv.cc.cc}/lib"
+> -        "${lib.getLib stdenv.glibc}/lib"
+> -      ];
+> +      libPath = (lib.concatStringsSep " "
+> +        (builtins.map (x: ''\"-L${x}\"'') [
+
+Ok, just confirmed that on linux building with the -B option is necessary for straight.el to compile packages outside of nix else it segfaults.
