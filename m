@@ -1,19 +1,27 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "AberDerBart" <AberDerBart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cri-o: unset hooks dir to avoid dir creation on startup
-Date: Tue, 01 Sep 2020 07:06:56 +0000
-Message-ID: <96837.c684502497@nixpkgs.nixlore.dev>
-In-Reply-To: <96837@nixpkgs.nixlore.dev>
-References: <96837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mpdscheduler: init at 1.0.0, nixos/mpdscheduler: init
+Date: Tue, 01 Sep 2020 07:07:56 +0000
+Message-ID: <96838.rc480901400@nixpkgs.nixlore.dev>
+In-Reply-To: <96838.rc480354979@nixpkgs.nixlore.dev>
+References: <96838@nixpkgs.nixlore.dev> <96838.rc480354979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96837#issuecomment-684502497
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96838#discussion_r480901400
+X-GitHub-Login: AberDerBart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Nit: [for nixos modules/tests the commit message should be prefixed](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes), e.g. `nixos/cri-o: ...`
-> 
-> Otherwise lgtm.
+> diff --git a/nixos/modules/services/audio/mpdscheduler.nix b/nixos/modules/services/audio/mpdscheduler.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +    host = mkOption {
+> +      type = types.str;
+> +      description = "the mpd host to connect to";
+> +      default = "localhost";
+> +      example = "mpdHost.local";
+> +    };
+> +    port = mkOption {
+> +      type = types.int;
 
-Fixed. :+1:
+Nice, thanks. I pushed an update.
