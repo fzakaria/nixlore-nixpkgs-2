@@ -1,22 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "KyleOndy" <KyleOndy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-install: add support for flakes
-Date: Wed, 02 Sep 2020 12:42:15 +0000
-Message-ID: <95194.rc482037174@nixpkgs.nixlore.dev>
-In-Reply-To: <95194.patch.b03c5061789a@nixpkgs.nixlore.dev>
-References: <95194@nixpkgs.nixlore.dev> <95194.patch.b03c5061789a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tmuxPlugins.tmux-fzf: init at unstable-2020-11-12
+Date: Wed, 02 Sep 2020 13:00:07 +0000
+Message-ID: <95275.c685719230@nixpkgs.nixlore.dev>
+In-Reply-To: <95275@nixpkgs.nixlore.dev>
+References: <95275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95194#discussion_r482037174
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95275#issuecomment-685719230
+X-GitHub-Login: KyleOndy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
-> @@ -21,6 +21,7 @@ let
->      src = ./nixos-install.sh;
->      nix = config.nix.package.out;
->      path = makeBinPath [ nixos-enter ];
-> +    nixFlakes = pkgs.nixFlakes + "/bin/nix";
-
-We can replace `nixFlakes` by `nixUnstable` now.
+@Ericson2314, just bumping this. Is there anything additional I need to do, or I can help with to get this merged? Thanks.
