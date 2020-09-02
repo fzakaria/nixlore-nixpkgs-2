@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "servalcatty" <servalcatty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bs1770gain: 0.5.2 -> 0.7.0
-Date: Tue, 01 Sep 2020 10:28:15 +0000
-Message-ID: <90504.c684745892@nixpkgs.nixlore.dev>
-In-Reply-To: <90504@nixpkgs.nixlore.dev>
-References: <90504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/v2ray: init
+Date: Wed, 02 Sep 2020 14:23:30 +0000
+Message-ID: <90178.c685770794@nixpkgs.nixlore.dev>
+In-Reply-To: <90178@nixpkgs.nixlore.dev>
+References: <90178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90504#issuecomment-684745892
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90178#issuecomment-685770794
+X-GitHub-Login: servalcatty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed. I opened an issue upstream: https://github.com/beetbox/beets/issues/3740
+Merged into #96958
