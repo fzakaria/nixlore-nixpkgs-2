@@ -1,13 +1,13 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vokosscreenNG: Init at 3.0.5
-Date: Wed, 02 Sep 2020 17:50:34 +0000
-Message-ID: <96297.rc482256638@nixpkgs.nixlore.dev>
+Date: Wed, 02 Sep 2020 17:58:04 +0000
+Message-ID: <96297.rc482260972@nixpkgs.nixlore.dev>
 In-Reply-To: <96297.rc481835698@nixpkgs.nixlore.dev>
 References: <96297@nixpkgs.nixlore.dev> <96297.rc481835698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96297#discussion_r482256638
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96297#discussion_r482260972
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  vokoscreen-ng = libsForQt5.callPackage ../applications/video/vokoscreen-ng {
 
-Fixed.
+Awesome :+1:.
