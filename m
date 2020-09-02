@@ -1,24 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cirq: unbreak
-Date: Wed, 02 Sep 2020 16:08:44 +0000
-Message-ID: <96883.r480978885@nixpkgs.nixlore.dev>
-In-Reply-To: <96883@nixpkgs.nixlore.dev>
-References: <96883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timewarrior: 1.3.0 -> 1.4.2
+Date: Wed, 02 Sep 2020 16:12:04 +0000
+Message-ID: <96962.r480981697@nixpkgs.nixlore.dev>
+In-Reply-To: <96962@nixpkgs.nixlore.dev>
+References: <96962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96883#pullrequestreview-480978885
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96962#pullrequestreview-480981697
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 96883 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- python37Packages.cirq
-- python38Packages.cirq
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+diff LGTM
