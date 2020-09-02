@@ -1,22 +1,33 @@
-From: "EmilioPeJu" <EmilioPeJu@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] fontdir: Consider scalable fonts in index fonts.dir
-Date: Wed, 02 Sep 2020 12:16:33 +0000
-Message-ID: <96697.rc482022342@nixpkgs.nixlore.dev>
-In-Reply-To: <96697.rc482005945@nixpkgs.nixlore.dev>
-References: <96697@nixpkgs.nixlore.dev> <96697.rc482005945@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.pandoc-crossref: mark unbroken
+Date: Wed, 02 Sep 2020 12:16:36 +0000
+Message-ID: <96956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96697#discussion_r482022342
-X-GitHub-Login: EmilioPeJu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96956
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/x11/xorg/xwayland.nix b/pkgs/servers/x11/xorg/xwayland.nix
-> @@ -1,4 +1,6 @@
-> -{ stdenv, wayland, wayland-protocols, xorgserver, xkbcomp, xkeyboard_config, epoxy, libxslt, libunwind, makeWrapper, egl-wayland }:
-> +{ stdenv, wayland, wayland-protocols, xorgserver, xkbcomp, xkeyboard_config
-> +, epoxy, libxslt, libunwind, makeWrapper, egl-wayland
-> +, useGlobalFontPath ? false }:
+###### Motivation for this change
 
-done, I renamed it to `defaultFontPath`
+Remove broken status for a working package.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96956
+base-commit: 2a45bc29fcfa12662945e5b52861042c3e737582
