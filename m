@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "rissson" <rissson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.django_3: init at 3
-Date: Wed, 02 Sep 2020 16:02:33 +0000
-Message-ID: <96604.c685834331@nixpkgs.nixlore.dev>
-In-Reply-To: <96604@nixpkgs.nixlore.dev>
-References: <96604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/unbound: add couple of options
+Date: Wed, 02 Sep 2020 16:03:42 +0000
+Message-ID: <96631.r480974598@nixpkgs.nixlore.dev>
+In-Reply-To: <96631@nixpkgs.nixlore.dev>
+References: <96631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96604#issuecomment-685834331
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96631#pullrequestreview-480974598
+X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please rebase on the latest master. I sorted `python-packages.nix`
+Hey! I like this very much, but I think it won't be of much use once #89572 is merged.
