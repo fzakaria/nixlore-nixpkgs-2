@@ -1,41 +1,41 @@
 From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.matrix-nio: 0.14.1 -> 0.15.1
-Date: Wed, 02 Sep 2020 16:17:22 +0000
-Message-ID: <96964.patch.64e207d85579@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pantalaimon: 0.6.5 -> 0.7.0
+Date: Wed, 02 Sep 2020 16:17:23 +0000
+Message-ID: <96964.patch.c6f8569ae123@nixpkgs.nixlore.dev>
 In-Reply-To: <96964@nixpkgs.nixlore.dev>
 References: <96964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96964/commits/64e207d855794758d653c3b746410aa60b996ca0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96964/commits/c6f8569ae12382f204b018e5696564e85a91a947
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/poljar/matrix-nio/blob/master/CHANGELOG.md
-
-no obvious compatibility issue
+changelog: https://github.com/matrix-org/pantalaimon/blob/0.7.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/matrix-nio/default.nix | 4 ++--
+ .../networking/instant-messengers/pantalaimon/default.nix     | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/matrix-nio/default.nix b/pkgs/development/python-modules/matrix-nio/default.nix
-index 890518658a2b..59c3f47d2ca7 100644
---- a/pkgs/development/python-modules/matrix-nio/default.nix
-+++ b/pkgs/development/python-modules/matrix-nio/default.nix
-@@ -20,13 +20,13 @@
+diff --git a/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix b/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix
+index d58688565fdf..a751501376ff 100644
+--- a/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix
++++ b/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix
+@@ -10,7 +10,7 @@
  
- buildPythonPackage rec {
-   pname = "matrix-nio";
--  version = "0.14.1";
-+  version = "0.15.1";
+ buildPythonApplication rec {
+   pname = "pantalaimon";
+-  version = "0.6.5";
++  version = "0.7.0";
  
-   src = fetchFromGitHub {
-     owner = "poljar";
-     repo = "matrix-nio";
+   disabled = pythonOlder "3.6";
+ 
+@@ -19,7 +19,7 @@ buildPythonApplication rec {
+     owner = "matrix-org";
+     repo = pname;
      rev = version;
--    sha256 = "0mgb9m3298jvw3wa051zn7vp1m8qriys3ps0qn3sq54fndljgg5k";
-+    sha256 = "127n4sqdcip1ld42w9wz49pxkpvi765qzvivvwl26720n11zq5cd";
+-    sha256 = "1pjrq71fkpvsc79nwhxhwjkqvqhj5wsnnwvsgslghaajdaw3n6wd";
++    sha256 = "0cx8sqajf5lh8w61yy1l6ry67rv1b45xp264zkw3s7ip80i4ylb2";
    };
  
-   nativeBuildInputs = [
+   propagatedBuildInputs = [
