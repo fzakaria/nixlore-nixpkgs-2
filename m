@@ -1,24 +1,25 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging request: pyglossary
-Date: Wed, 02 Sep 2020 18:11:10 +0000
-Message-ID: <96968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwig-studio3: 3.2.6 -> 3.2.7
+Date: Wed, 02 Sep 2020 18:14:59 +0000
+Message-ID: <96952.r481143434@nixpkgs.nixlore.dev>
+In-Reply-To: <96952@nixpkgs.nixlore.dev>
+References: <96952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96968
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96952#pullrequestreview-481143434
+X-GitHub-Login: mrVanDalo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-A tool for converting dictionary files aka glossaries with various formats for different dictionary applications.
+Approved.
 
-**Metadata**
+Tested using nix-review.
 
-* homepage URL: https://github.com/ilius/pyglossary
-* source URL: https://github.com/ilius/pyglossary
-* license: gpl3Plus
-* platforms: unix
+* load project
+* save project
+* play project
+* add instrument
+* render track
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/96968
+Reviewed-by: mrVanDalo <mrVanDalo@users.noreply.github.com>
