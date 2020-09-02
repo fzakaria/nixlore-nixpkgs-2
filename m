@@ -1,13 +1,13 @@
-From: "antifuchs" <antifuchs@users.noreply.github.com>
+From: "mjlbach" <mjlbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] emacs: Make gccemacs build on darwin
-Date: Wed, 02 Sep 2020 02:24:10 +0000
-Message-ID: <94637.rc481562848@nixpkgs.nixlore.dev>
+Date: Wed, 02 Sep 2020 02:41:01 +0000
+Message-ID: <94637.rc481573658@nixpkgs.nixlore.dev>
 In-Reply-To: <94637.rc480777976@nixpkgs.nixlore.dev>
 References: <94637@nixpkgs.nixlore.dev> <94637.rc480777976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94637#discussion_r481562848
-X-GitHub-Login: antifuchs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94637#discussion_r481573658
+X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,11 @@ Content-Transfer-Encoding: 8bit
 > +          "${lib.getLib libgccjit}/lib/gcc/${targetPlatform.config}/${libgccjit.version}"
 > +          "${lib.getLib stdenv.cc.cc}/lib"
 
-Welp, I did a (not so quick) test run just now, and it seems we do need that specific directory - but we do not need the targetPlatform/version games. The others, on the other hand - can mostly go.
+Yes, you seem to be right -- I don't think we need the machine version/target platform based on the manual: 
+
+```
+-Bprefix
+This option specifies where to find the executables, libraries, include files, and data files of the compiler itself.
+
+The compiler driver program runs one or more of the subprograms cpp, cc1, as and ld. *It tries prefix as a prefix for each program it tries to run, both with and without ‘machine/version/’ for the corresponding target machine and compiler version.*
+```
