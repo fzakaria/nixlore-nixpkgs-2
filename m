@@ -1,32 +1,47 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] gst_all_1.gst-validate: use correct gstreamer
-Date: Wed, 02 Sep 2020 00:26:28 +0000
-Message-ID: <96939.patch.4c82b0ce33f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] googleearth: do not use legacy gst
+Date: Wed, 02 Sep 2020 00:26:29 +0000
+Message-ID: <96939.patch.9fb67a25924a@nixpkgs.nixlore.dev>
 In-Reply-To: <96939@nixpkgs.nixlore.dev>
 References: <96939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96939/commits/4c82b0ce33f095f9d02bc6f44d9ed6916298ef8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96939/commits/9fb67a25924a54a59dea5a2226181927f1ca5710
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-previously it was using the legacy one
 ---
- pkgs/development/libraries/gstreamer/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/misc/googleearth/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/default.nix b/pkgs/development/libraries/gstreamer/default.nix
-index 94d71760a7f8..e7e11db61298 100644
---- a/pkgs/development/libraries/gstreamer/default.nix
-+++ b/pkgs/development/libraries/gstreamer/default.nix
-@@ -23,7 +23,7 @@ rec {
-     inherit gst-plugins-base gstreamer gst-plugins-bad;
-   };
+diff --git a/pkgs/applications/misc/googleearth/default.nix b/pkgs/applications/misc/googleearth/default.nix
+index dff69130c18a..db3881063454 100644
+--- a/pkgs/applications/misc/googleearth/default.nix
++++ b/pkgs/applications/misc/googleearth/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchurl, glibc, libGLU, libGL, freetype, glib, libSM, libICE, libXi, libXv
+ , libXrender, libXrandr, libXfixes, libXcursor, libXinerama, libXext, libX11
+-, zlib, fontconfig, dpkg, libproxy, libxml2, gstreamer, gst_all_1, dbus }:
++, zlib, fontconfig, dpkg, libproxy, libxml2, gst_all_1, dbus }:
  
--  gst-validate = callPackage ./validate { inherit gst-plugins-base; };
-+  gst-validate = callPackage ./validate { inherit gstreamer gst-plugins-base; };
- 
-   # note: gst-python is in ./python/default.nix - called under pythonPackages
- }
+ let
+   arch =
+@@ -33,7 +33,6 @@ let
+     fontconfig
+     libproxy
+     libxml2
+-    gstreamer
+     dbus
+     gst_all_1.gstreamer
+     gst_all_1.gst-plugins-base
+@@ -80,7 +79,7 @@ stdenv.mkDerivation rec {
+     for a in $out/opt/google/earth/free/*.so* ; do
+       patchelf --set-rpath "${fullPath}:\$ORIGIN" $a
+     done
+-    
++
+     # Add desktop config file and icons
+     mkdir -p $out/share/{applications,icons/hicolor/{16x16,22x22,24x24,32x32,48x48,64x64,128x128,256x256}/apps,pixmaps}
+     ln -s $out/opt/google/earth/free/google-earth.desktop $out/share/applications/google-earth.desktop
