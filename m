@@ -1,26 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] radicale: 3.0.3 -> 3.0.5
-Date: Wed, 02 Sep 2020 16:03:55 +0000
-Message-ID: <96858.r480974788@nixpkgs.nixlore.dev>
-In-Reply-To: <96858@nixpkgs.nixlore.dev>
-References: <96858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limesurvey: 3.17.12+190823 -> 3.23.0+200813
+Date: Wed, 02 Sep 2020 16:04:30 +0000
+Message-ID: <96926.c685835504@nixpkgs.nixlore.dev>
+In-Reply-To: <96926@nixpkgs.nixlore.dev>
+References: <96926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96858#pullrequestreview-480974788
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96926#issuecomment-685835504
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-shows usage
-
-```
-https://github.com/NixOS/nixpkgs/pull/96858
-2 packages built:
-etesync-dav radicale
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+@aanderse thanks. i was not sure if you have merge permission
