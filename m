@@ -1,15 +1,25 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] buildGoPackage: check/delete vendor
-Date: Wed, 02 Sep 2020 21:54:55 +0000
-Message-ID: <96735.c686049526@nixpkgs.nixlore.dev>
-In-Reply-To: <96735@nixpkgs.nixlore.dev>
-References: <96735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pythonPackages.(datasette, mergedeep, asgi-csrf, starlette, httpx, httpcore): upgrades & new additions
+Date: Wed, 02 Sep 2020 22:06:59 +0000
+Message-ID: <96565.r481334369@nixpkgs.nixlore.dev>
+In-Reply-To: <96565@nixpkgs.nixlore.dev>
+References: <96565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96735#issuecomment-686049526
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96565#pullrequestreview-481334369
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll merge after the branch off.
+Approved.
+
+diff LGTM
+
+```
+https://github.com/NixOS/nixpkgs/pull/96565
+17 packages built:
+datasette google-music-scripts python37Packages.asgi-csrf python37Packages.datasette python37Packages.fastapi python37Packages.google-music python37Packages.httpcore python37Packages.httpx python37Packages.mergedeep python37Packages.starlette python38Packages.asgi-csrf python38Packages.fastapi python38Packages.google-music python38Packages.httpcore python38Packages.httpx python38Packages.mergedeep python38Packages.starlette
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
