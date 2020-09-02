@@ -1,19 +1,16 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] f3d: init at 1.0.1
-Date: Wed, 02 Sep 2020 15:51:04 +0000
-Message-ID: <96934.rc482178920@nixpkgs.nixlore.dev>
-In-Reply-To: <96934.rc481964779@nixpkgs.nixlore.dev>
-References: <96934@nixpkgs.nixlore.dev> <96934.rc481964779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intltool: fix cross-platform build
+Date: Wed, 02 Sep 2020 15:51:13 +0000
+Message-ID: <96959.c685827294@nixpkgs.nixlore.dev>
+In-Reply-To: <96959@nixpkgs.nixlore.dev>
+References: <96959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96934#discussion_r482178920
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96959#issuecomment-685827294
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/f3d/default.nix b/pkgs/applications/graphics/f3d/default.nix
-> @@ -0,0 +1,26 @@
-> +{ stdenv, fetchgit, cmake, vtk_9, libX11, libGL, Cocoa, OpenGL }:
-
-Changed, thanks.
+@GrahamcOfBorg build intltool
+@GrahamcOfBorg build pkgsCross.aarch64-multiplatform.intltool
