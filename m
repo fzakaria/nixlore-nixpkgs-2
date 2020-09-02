@@ -1,34 +1,33 @@
-From: "victorluft" <victorluft@users.noreply.github.com>
+From: "Victor Luft" <victor@luft.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sublime-merge: 2020 -> 2033; sublime-merge-dev: 2022 -> 2031
-Date: Wed, 02 Sep 2020 13:52:44 +0000
-Message-ID: <96957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sublime-merge-dev: 2022 -> 2031
+Date: Wed, 02 Sep 2020 13:52:45 +0000
+Message-ID: <96957.patch.e6c97f5c0cba@nixpkgs.nixlore.dev>
+In-Reply-To: <96957@nixpkgs.nixlore.dev>
+References: <96957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96957/commits/e6c97f5c0cba85f1d33c75dc8308f52f84e95664
 X-GitHub-Login: victorluft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upstream changelogs:
-[stable](https://www.sublimemerge.com/download)
-[dev](https://www.sublimemerge.com/dev)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96957
-base-commit: f3bf0f173ec9b302c2613dfb6d76dc49b889f321
+ .../applications/version-management/sublime-merge/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/sublime-merge/default.nix b/pkgs/applications/version-management/sublime-merge/default.nix
+index 7a0c0d1f1edd..3895de33ee56 100644
+--- a/pkgs/applications/version-management/sublime-merge/default.nix
++++ b/pkgs/applications/version-management/sublime-merge/default.nix
+@@ -9,8 +9,8 @@ in {
+   } {};
+ 
+   sublime-merge-dev = common {
+-    buildVersion = "2022";
+-    sha256 = "0fhxz6nx24wbspn7vfli3pvfv6fdbd591m619pvivig3scpidj61";
++    buildVersion = "2031";
++    sha256 = "1vv3qcggicy5fb4nm2k5a6nw1f20cwxgrmn3xv2dvgx7mpzbhknp";
+     dev = true;
+   } {};
+ }
