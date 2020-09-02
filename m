@@ -1,17 +1,15 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] update qcad to 3.25.0.0
-Date: Wed, 02 Sep 2020 21:46:45 +0000
-Message-ID: <96310.c686046423@nixpkgs.nixlore.dev>
+Date: Wed, 02 Sep 2020 21:46:58 +0000
+Message-ID: <96310.merged.1599083218@nixpkgs.nixlore.dev>
 In-Reply-To: <96310@nixpkgs.nixlore.dev>
 References: <96310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96310#issuecomment-686046423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96310
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works for me, linux x86_64 - I was trying to find a fix for it on macos too, but that's being a pain so I'll just merge this anyway and leave that for another time.
-
-Note to anyone else wanting to pick this up: add `qt5.qtmacextras`, but the install/fixup process still needs to be sorted out.
+Merged into master as 0d820de3177d78ca1630cc72177a05f095aae76d.
