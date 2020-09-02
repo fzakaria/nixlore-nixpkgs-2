@@ -1,33 +1,22 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "AberDerBart" <AberDerBart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coqPackages.coqprime: init at 8.12 for Coq 8.12
-Date: Wed, 02 Sep 2020 07:43:57 +0000
-Message-ID: <96954.patch.a4c9ddc532d2@nixpkgs.nixlore.dev>
-In-Reply-To: <96954@nixpkgs.nixlore.dev>
-References: <96954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mpdscheduler: init at 1.0.0, nixos/mpdscheduler: init
+Date: Wed, 02 Sep 2020 08:07:49 +0000
+Message-ID: <96838.rc481864516@nixpkgs.nixlore.dev>
+In-Reply-To: <96838.rc480359294@nixpkgs.nixlore.dev>
+References: <96838@nixpkgs.nixlore.dev> <96838.rc480359294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96954/commits/a4c9ddc532d2e863a9adc085ae267a26faac4e39
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96838#discussion_r481864516
+X-GitHub-Login: AberDerBart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/coq-modules/coqprime/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -110,6 +110,12 @@
+>      githubId = 1174810;
+>      name = "Nikolay Amiantov";
+>    };
+> +  aberDerBart = {
 
-diff --git a/pkgs/development/coq-modules/coqprime/default.nix b/pkgs/development/coq-modules/coqprime/default.nix
-index 0ead97ffbf0f..f16341ddbd1b 100644
---- a/pkgs/development/coq-modules/coqprime/default.nix
-+++ b/pkgs/development/coq-modules/coqprime/default.nix
-@@ -20,6 +20,10 @@ let
-         "8.9" = v_8_8;
-         "8.10" = v_8_10;
-         "8.11" = v_8_10;
-+	"8.12" = {
-+	  version = "8.12";
-+          sha256 = "1slka4w0pya15js4drx9frj7lxyp3k2lzib8v23givzpnxs8ijdj";
-+	};
-       };
-   param = params.${coq.coq-version};
- in
+okay, i went with `maintainers/aberDerBart: init`, it seemed consistent to the other message templates.
