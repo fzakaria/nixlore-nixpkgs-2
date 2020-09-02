@@ -1,52 +1,17 @@
-From: "David Arnold" <dar@xoe.solutions>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_git-town:_7.3.0_=E2=86=92_7.4.0?=
-Date: Wed, 02 Sep 2020 02:37:48 +0000
-Message-ID: <96944.patch.c66477beacdd@nixpkgs.nixlore.dev>
-In-Reply-To: <96944@nixpkgs.nixlore.dev>
-References: <96944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtkcord3: init at 0.0.4
+Date: Wed, 02 Sep 2020 02:40:28 +0000
+Message-ID: <96941.c685251601@nixpkgs.nixlore.dev>
+In-Reply-To: <96941@nixpkgs.nixlore.dev>
+References: <96941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96944/commits/c66477beacdd86b9710237a94412466797221ff9
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96941#issuecomment-685251601
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/git-town/default.nix | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+> See also #91738
 
-diff --git a/pkgs/tools/misc/git-town/default.nix b/pkgs/tools/misc/git-town/default.nix
-index 7a8b16c55e0d..34548abd818b 100644
---- a/pkgs/tools/misc/git-town/default.nix
-+++ b/pkgs/tools/misc/git-town/default.nix
-@@ -2,23 +2,22 @@
- 
- buildGoPackage rec {
-   pname = "git-town";
--  version = "7.3.0";
--
--  goPackagePath = "github.com/Originate/git-town";
-+  version = "7.4.0";
- 
-+  goPackagePath = "github.com/git-town/git-town";
-   src = fetchFromGitHub {
--    owner = "Originate";
-+    owner = "git-town";
-     repo = "git-town";
-     rev = "v${version}";
--    sha256 = "166g9i79hqga8k5wvs0b84q6rqniizzsd39v37s9w16axgdrm6nb";
-+    sha256 = "05s2hp4xn0bs3y6rgqkpgz0k8q8yfpwkw5m8vwim95hk6n41ps18";
-   };
- 
--  buildFlagsArray = [ "-ldflags=-X github.com/Originate/git-town/src/cmd.version=v${version} -X github.com/Originate/git-town/src/cmd.buildDate=nix" ];
-+  buildFlagsArray = [ "-ldflags=-X github.com/git-town/git-town/src/cmd.version=v${version} -X github.com/git-town/git-town/src/cmd.buildDate=nix" ];
- 
-   meta = with stdenv.lib; {
-     description = "Generic, high-level git support for git-flow workflows";
-     homepage = "http://www.git-town.com/";
--    maintainers = [ maintainers.allonsy ];
-+    maintainers = [ maintainers.allonsy maintainers.blaggacao ];
-     license = licenses.mit;
-   };
- }
+.... there's been ~5000 PRs since late june >.>
