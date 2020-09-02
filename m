@@ -1,22 +1,15 @@
 From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vokosscreenNG: Init at 3.0.5
-Date: Wed, 02 Sep 2020 07:56:03 +0000
-Message-ID: <96297.rc481854224@nixpkgs.nixlore.dev>
-In-Reply-To: <96297.rc481835698@nixpkgs.nixlore.dev>
-References: <96297@nixpkgs.nixlore.dev> <96297.rc481835698@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.ocp-index:_1.2_=E2=86=92_1.2.1?=
+Date: Wed, 02 Sep 2020 08:30:35 +0000
+Message-ID: <96522.merged.1599035435@nixpkgs.nixlore.dev>
+In-Reply-To: <96522@nixpkgs.nixlore.dev>
+References: <96522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96297#discussion_r481854224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96522
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -27215,6 +27215,10 @@ in
->  
->    vokoscreen = libsForQt5.callPackage ../applications/video/vokoscreen { };
->  
-> +  vokoscreen-ng = libsForQt5.callPackage ../applications/video/vokoscreen-ng {
-
-What about the dash?
+Merged into master as 910ac8645fb75a4482be59cb6d68d7e61b7a1c3c.
