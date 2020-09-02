@@ -1,71 +1,38 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] python3Packages.azure-mgmt-synapse: init at 0.3.0
-Date: Wed, 02 Sep 2020 20:57:50 +0000
-Message-ID: <96974.patch.af8e6277ff9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] python3Packages.azure-multiapi-storage: 0.3.5 -> 0.4.1
+Date: Wed, 02 Sep 2020 20:57:51 +0000
+Message-ID: <96974.patch.8b598d32be4f@nixpkgs.nixlore.dev>
 In-Reply-To: <96974@nixpkgs.nixlore.dev>
 References: <96974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96974/commits/af8e6277ff9d70ed22bab4ebd6861ed1529b7e72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96974/commits/8b598d32be4f8151cd8bf9515fbb3f5fd858c7a6
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../azure-mgmt-synapse/default.nix            | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/azure-mgmt-synapse/default.nix
+ .../python-modules/azure-multiapi-storage/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-synapse/default.nix b/pkgs/development/python-modules/azure-mgmt-synapse/default.nix
-new file mode 100644
-index 000000000000..ffdb6eb53788
---- /dev/null
-+++ b/pkgs/development/python-modules/azure-mgmt-synapse/default.nix
-@@ -0,0 +1,32 @@
-+{ lib, buildPythonPackage, fetchPypi, pythonOlder
-+, azure-common
-+, msrest
-+, msrestazure
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "azure-mgmt-synapse";
-+  version = "0.3.0";
-+  disabled = pythonOlder "3";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0sa12s5af9xl1wnblilswxc6ydr2anm9an000iz3ks54pydby2vy";
-+    extension = "zip";
-+  };
-+
-+  propagatedBuildInputs = [
-+    azure-common
-+    msrest
-+    msrestazure
-+  ];
-+
-+  pythonImportsCheck = [ "azure.mgmt.synapse" ];
-+
-+  meta = with lib; {
-+    description = "Azure python SDK";
-+    homepage = "https://github.com/Azure/azure-sdk-for-python/";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ jonringer ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d6ce5710f8ab..daa8ba137237 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -675,6 +675,8 @@ in {
+diff --git a/pkgs/development/python-modules/azure-multiapi-storage/default.nix b/pkgs/development/python-modules/azure-multiapi-storage/default.nix
+index 2d1ff4c29164..18e4a12d3b36 100644
+--- a/pkgs/development/python-modules/azure-multiapi-storage/default.nix
++++ b/pkgs/development/python-modules/azure-multiapi-storage/default.nix
+@@ -8,13 +8,13 @@
+ }:
  
-   azure-mgmt-subscription = callPackage ../development/python-modules/azure-mgmt-subscription { };
+ buildPythonPackage rec {
+-  version = "0.3.5";
++  version = "0.4.1";
+   pname = "azure-multiapi-storage";
+   disabled = isPy27;
  
-+  azure-mgmt-synapse = callPackage ../development/python-modules/azure-mgmt-synapse { };
-+
-   azure-mgmt-trafficmanager = callPackage ../development/python-modules/azure-mgmt-trafficmanager { };
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "71c238c785786a159b3ffd587a5e7fa1d9a517b66b592ae277fed73a9fbfa2b0";
++    sha256 = "0h7bzaqwyl3j9xqzjbnwxp59kmg6shxk76pml9kvvqbwsq9w6fx3";
+   };
  
-   azure-mgmt-web = callPackage ../development/python-modules/azure-mgmt-web { };
+   propagatedBuildInputs = [
