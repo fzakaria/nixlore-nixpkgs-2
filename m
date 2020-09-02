@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbeaver: 7.1.5 -> 7.2.0
-Date: Wed, 02 Sep 2020 15:15:40 +0000
-Message-ID: <96738.merged.1599059740@nixpkgs.nixlore.dev>
-In-Reply-To: <96738@nixpkgs.nixlore.dev>
-References: <96738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hspell: fix cross-platform build issues
+Date: Wed, 02 Sep 2020 15:34:28 +0000
+Message-ID: <96896.c685816896@nixpkgs.nixlore.dev>
+In-Reply-To: <96896@nixpkgs.nixlore.dev>
+References: <96896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96738
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96896#issuecomment-685816896
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d3123d2f47418fd488b765499a8bddf100c4c47.
+Is there any way to contribute patches upstream or is this project pure cathedral style?
