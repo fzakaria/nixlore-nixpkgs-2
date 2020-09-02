@@ -1,15 +1,15 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_14: 1.14.7 -> 1.14.8
-Date: Wed, 02 Sep 2020 21:54:10 +0000
-Message-ID: <96930.merged.1599083650@nixpkgs.nixlore.dev>
-In-Reply-To: <96930@nixpkgs.nixlore.dev>
-References: <96930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] buildGoPackage: check/delete vendor
+Date: Wed, 02 Sep 2020 21:54:55 +0000
+Message-ID: <96735.c686049526@nixpkgs.nixlore.dev>
+In-Reply-To: <96735@nixpkgs.nixlore.dev>
+References: <96735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96735#issuecomment-686049526
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eef56567c4808729d918384ff671a88c8dba0630.
+I'll merge after the branch off.
