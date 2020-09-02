@@ -1,13 +1,13 @@
-From: "mjlbach" <mjlbach@users.noreply.github.com>
+From: "antifuchs" <antifuchs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] emacs: Make gccemacs build on darwin
-Date: Wed, 02 Sep 2020 02:43:06 +0000
-Message-ID: <94637.rc481574972@nixpkgs.nixlore.dev>
+Date: Wed, 02 Sep 2020 02:52:49 +0000
+Message-ID: <94637.rc481581259@nixpkgs.nixlore.dev>
 In-Reply-To: <94637.rc480777976@nixpkgs.nixlore.dev>
 References: <94637@nixpkgs.nixlore.dev> <94637.rc480777976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94637#discussion_r481574972
-X-GitHub-Login: mjlbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94637#discussion_r481581259
+X-GitHub-Login: antifuchs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          "${lib.getLib libgccjit}/lib/gcc/${targetPlatform.config}/${libgccjit.version}"
 > +          "${lib.getLib stdenv.cc.cc}/lib"
 
-I think we still need three directories: 
-
-```
- "${lib.getLib libgccjit}/lib"
- "${lib.getLib libgccjit}/lib/gcc"
- "${lib.getLib stdenv.cc.libc}/lib"
-```
+Yup - that's the ones I have now, plus the bin dirs from the platform cc & bintools. I just got that working with an unwrapped emacs binary, so I think that change I just pushed should be it.
