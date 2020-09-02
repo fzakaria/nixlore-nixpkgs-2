@@ -1,40 +1,16 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ibm-plex: 5.1.0 -> 5.1.3
-Date: Wed, 02 Sep 2020 01:35:27 +0000
-Message-ID: <96943.patch.de5d2d6a61db@nixpkgs.nixlore.dev>
-In-Reply-To: <96943@nixpkgs.nixlore.dev>
-References: <96943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtkcord3: init at 0.0.4
+Date: Wed, 02 Sep 2020 01:48:44 +0000
+Message-ID: <96941.c685233082@nixpkgs.nixlore.dev>
+In-Reply-To: <96941@nixpkgs.nixlore.dev>
+References: <96941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96943/commits/de5d2d6a61dbba0f7f3c211767b1110f3c074e4b
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96941#issuecomment-685233082
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/ibm-plex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/data/fonts/ibm-plex/default.nix b/pkgs/data/fonts/ibm-plex/default.nix
-index 4e1001adb693..cd33a834acc5 100644
---- a/pkgs/data/fonts/ibm-plex/default.nix
-+++ b/pkgs/data/fonts/ibm-plex/default.nix
-@@ -1,7 +1,7 @@
- { lib, fetchzip }:
- 
- let
--  version = "5.1.0";
-+  version = "5.1.3";
- 
- in fetchzip {
-   name = "ibm-plex-${version}";
-@@ -13,7 +13,7 @@ in fetchzip {
-     unzip -j $downloadedFile "OpenType/*/*.otf" -d $out/share/fonts/opentype
-   '';
- 
--  sha256 = "1lcbj6zkpnsq38s2xkx3z4d7bd43k630lmzmgdcv1w05gjij0pw5";
-+  sha256 = "0w07fkhav2lqdyki7ipnkpji5ngwarlhsyliy0ip7cd29x24ys5h";
- 
-   meta = with lib; {
-     description = "IBM Plex Typeface";
+It works, marking as ready. Gtkcord3 running on Pinebook Pro:
+![screenshot-1599011245](https://user-images.githubusercontent.com/327028/91922775-9ef5c800-ec83-11ea-8037-d247a96c16f3.png)
