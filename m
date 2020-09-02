@@ -1,21 +1,34 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "victorluft" <victorluft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cirq: unbreak
-Date: Wed, 02 Sep 2020 13:50:30 +0000
-Message-ID: <96883.c685750724@nixpkgs.nixlore.dev>
-In-Reply-To: <96883@nixpkgs.nixlore.dev>
-References: <96883@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sublime-merge: 2020 -> 2033; sublime-merge-dev: 2022 -> 2031
+Date: Wed, 02 Sep 2020 13:52:44 +0000
+Message-ID: <96957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96883#issuecomment-685750724
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96957
+X-GitHub-Login: victorluft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The actual test failing is here: 
->   FAILED cirq/ion/convert_to_ion_gates_test.py::test_convert_to_ion_gates - ass...
+###### Motivation for this change
+Upstream changelogs:
+[stable](https://www.sublimemerge.com/download)
+[dev](https://www.sublimemerge.com/dev)
 
-Which is not a benchmark, and is sort of relevant to my use case for this package, which is why I'm hesitant to disable it entirely.
-https://github.com/quantumlib/Cirq/blob/62ef7f7a26cf6e4c5a64359f5bbe47c0cb2765e8/cirq/ion/convert_to_ion_gates_test.py#L39
+###### Things done
 
-Disabling benchmarks cuts about 30 seconds off the build time, so I'll do that (but separate from above).
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96957
+base-commit: f3bf0f173ec9b302c2613dfb6d76dc49b889f321
