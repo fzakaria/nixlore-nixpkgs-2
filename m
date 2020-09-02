@@ -1,15 +1,27 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox "restart required"; "Sorry. We just need to do one small thing to keep going."
-Date: Wed, 02 Sep 2020 19:17:31 +0000
-Message-ID: <96708.c685944121@nixpkgs.nixlore.dev>
-In-Reply-To: <96708@nixpkgs.nixlore.dev>
-References: <96708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-network-displays: init at 0.90.4
+Date: Wed, 02 Sep 2020 19:22:57 +0000
+Message-ID: <96951.rc482332252@nixpkgs.nixlore.dev>
+In-Reply-To: <96951.rc481865227@nixpkgs.nixlore.dev>
+References: <96951@nixpkgs.nixlore.dev> <96951.rc481865227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96708#issuecomment-685944121
-X-GitHub-Login: sugar700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96951#discussion_r482332252
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Restart required is a crash message that occurs when a process doesn't send a notification about build IDs matching (which likely occurs after opening X display). This can be seen in Firefox's source code.
+> diff --git a/pkgs/desktops/gnome-3/apps/gnome-network-displays/default.nix b/pkgs/desktops/gnome-3/apps/gnome-network-displays/default.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +    gst_all_1.gst-rtsp-server
+> +    networkmanager
+> +    libpulseaudio
+> +  ];
+> +
+> +  # It needs this but it doesn't search for it during meson's config and without
+> +  # this the build fails
+> +  NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/gio-unix-2.0";
+
+Yeah, the workaround is fine, but it would be nicer to open issue upstream so we can eventually get rid of it.
