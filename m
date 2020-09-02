@@ -1,39 +1,38 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] webcamoid: drop legacy gst
-Date: Wed, 02 Sep 2020 00:26:30 +0000
-Message-ID: <96939.patch.8bc01e4029cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] tiscamera: drop legacy gst
+Date: Wed, 02 Sep 2020 00:26:31 +0000
+Message-ID: <96939.patch.cc4f18ec47f6@nixpkgs.nixlore.dev>
 In-Reply-To: <96939@nixpkgs.nixlore.dev>
 References: <96939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96939/commits/8bc01e4029cf9e2fccd2d3028e86104a590aaf13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96939/commits/cc4f18ec47f68624f924ca1edee5e70dbab160e5
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/webcamoid/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/tiscamera/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/applications/video/webcamoid/default.nix b/pkgs/applications/video/webcamoid/default.nix
-index 41304c21ac30..aa559215fe89 100644
---- a/pkgs/applications/video/webcamoid/default.nix
-+++ b/pkgs/applications/video/webcamoid/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchFromGitHub, pkgconfig, libxcb, mkDerivation, qmake
- , qtbase, qtdeclarative, qtquickcontrols, qtquickcontrols2
--, ffmpeg-full, gstreamer, gst_all_1, libpulseaudio, alsaLib, jack2
-+, ffmpeg-full, gst_all_1, libpulseaudio, alsaLib, jack2
- , v4l-utils }:
- mkDerivation rec {
-   pname = "webcamoid";
-@@ -17,7 +17,7 @@ mkDerivation rec {
-     libxcb
-     qtbase qtdeclarative qtquickcontrols qtquickcontrols2
-     ffmpeg-full
--    gstreamer gst_all_1.gst-plugins-base
-+    gst_all_1.gstreamer gst_all_1.gst-plugins-base
-     alsaLib libpulseaudio jack2
-     v4l-utils
-   ];
+diff --git a/pkgs/os-specific/linux/tiscamera/default.nix b/pkgs/os-specific/linux/tiscamera/default.nix
+index fb2773b4d3ad..07fbdb606cef 100644
+--- a/pkgs/os-specific/linux/tiscamera/default.nix
++++ b/pkgs/os-specific/linux/tiscamera/default.nix
+@@ -12,7 +12,6 @@
+ , gst_all_1
+ , libwebcam
+ , libunwind
+-, gstreamer
+ , elfutils
+ , orc
+ , python3
+@@ -46,7 +45,6 @@ stdenv.mkDerivation rec {
+     gst_all_1.gst-plugins-base
+     libwebcam
+     libunwind
+-    gstreamer
+     elfutils
+     orc
+     python3
