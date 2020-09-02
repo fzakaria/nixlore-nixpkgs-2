@@ -1,15 +1,26 @@
-From: "rissson" <rissson@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/unbound: add couple of options
-Date: Wed, 02 Sep 2020 16:03:42 +0000
-Message-ID: <96631.r480974598@nixpkgs.nixlore.dev>
-In-Reply-To: <96631@nixpkgs.nixlore.dev>
-References: <96631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] radicale: 3.0.3 -> 3.0.5
+Date: Wed, 02 Sep 2020 16:03:55 +0000
+Message-ID: <96858.r480974788@nixpkgs.nixlore.dev>
+In-Reply-To: <96858@nixpkgs.nixlore.dev>
+References: <96858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96631#pullrequestreview-480974598
-X-GitHub-Login: rissson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96858#pullrequestreview-480974788
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey! I like this very much, but I think it won't be of much use once #89572 is merged.
+Approved.
+
+LGTM
+shows usage
+
+```
+https://github.com/NixOS/nixpkgs/pull/96858
+2 packages built:
+etesync-dav radicale
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
