@@ -1,21 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cordless: init at 2020-08-30
-Date: Wed, 02 Sep 2020 21:51:19 +0000
-Message-ID: <96940.r481326420@nixpkgs.nixlore.dev>
-In-Reply-To: <96940@nixpkgs.nixlore.dev>
-References: <96940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_14: 1.14.7 -> 1.14.8
+Date: Wed, 02 Sep 2020 21:54:10 +0000
+Message-ID: <96930.merged.1599083650@nixpkgs.nixlore.dev>
+In-Reply-To: <96930@nixpkgs.nixlore.dev>
+References: <96930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96940#pullrequestreview-481326420
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96930
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-otherwise LGTM
-
-```
-https://github.com/NixOS/nixpkgs/pull/96940
-1 package built:
-cordless
-```
+Merged into master as eef56567c4808729d918384ff671a88c8dba0630.
