@@ -1,15 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] limesurvey: 3.17.12+190823 -> 3.23.0+200813
-Date: Wed, 02 Sep 2020 15:50:38 +0000
-Message-ID: <96926.c685826957@nixpkgs.nixlore.dev>
-In-Reply-To: <96926@nixpkgs.nixlore.dev>
-References: <96926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] f3d: init at 1.0.1
+Date: Wed, 02 Sep 2020 15:51:04 +0000
+Message-ID: <96934.rc482178920@nixpkgs.nixlore.dev>
+In-Reply-To: <96934.rc481964779@nixpkgs.nixlore.dev>
+References: <96934@nixpkgs.nixlore.dev> <96934.rc481964779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96926#issuecomment-685826957
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96934#discussion_r482178920
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry I was late to the party :tada:
+> diff --git a/pkgs/applications/graphics/f3d/default.nix b/pkgs/applications/graphics/f3d/default.nix
+> @@ -0,0 +1,26 @@
+> +{ stdenv, fetchgit, cmake, vtk_9, libX11, libGL, Cocoa, OpenGL }:
+
+Changed, thanks.
