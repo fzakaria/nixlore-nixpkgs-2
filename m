@@ -1,15 +1,24 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] numworks: init udev rules and module
-Date: Wed, 02 Sep 2020 18:03:03 +0000
-Message-ID: <96831.merged.1599069783@nixpkgs.nixlore.dev>
-In-Reply-To: <96831@nixpkgs.nixlore.dev>
-References: <96831@nixpkgs.nixlore.dev>
+Subject: Packaging request: pyglossary
+Date: Wed, 02 Sep 2020 18:11:10 +0000
+Message-ID: <96968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96831
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96968
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f14522334077f0dcc98bb9c80353f3cb1b6f1e48.
+**Project description**
+A tool for converting dictionary files aka glossaries with various formats for different dictionary applications.
+
+**Metadata**
+
+* homepage URL: https://github.com/ilius/pyglossary
+* source URL: https://github.com/ilius/pyglossary
+* license: gpl3Plus
+* platforms: unix
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/96968
