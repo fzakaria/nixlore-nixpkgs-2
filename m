@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocaml-ng.ocamlPackages_4_11.ocaml: 4.11.0 -> 4.11.1
-Date: Wed, 02 Sep 2020 07:30:21 +0000
-Message-ID: <96942.merged.1599031821@nixpkgs.nixlore.dev>
-In-Reply-To: <96942@nixpkgs.nixlore.dev>
-References: <96942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oci-seccomp-bpf-hook: move to linuxPackages
+Date: Wed, 02 Sep 2020 07:31:02 +0000
+Message-ID: <96892.c685410734@nixpkgs.nixlore.dev>
+In-Reply-To: <96892@nixpkgs.nixlore.dev>
+References: <96892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96942
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96892#issuecomment-685410734
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df8eed0ccf69b52cce2e5c1cd634941d9740ba1b.
+> @saschagrunert Does this have a minimum kernel version that we need to set?
+
+I think so, but I'm not sure which one exactly. For sake of security we could go with the current NixOS 20.03 default. This one should at least work.
