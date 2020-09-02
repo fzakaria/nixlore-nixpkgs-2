@@ -1,19 +1,27 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_git-town:_7.3.0_=E2=86=92_7.4.0?=
-Date: Wed, 02 Sep 2020 06:02:54 +0000
-Message-ID: <96944.c685321474@nixpkgs.nixlore.dev>
-In-Reply-To: <96944@nixpkgs.nixlore.dev>
-References: <96944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] fontdir: Consider scalable fonts in index fonts.dir
+Date: Wed, 02 Sep 2020 06:06:42 +0000
+Message-ID: <96697.rc481761271@nixpkgs.nixlore.dev>
+In-Reply-To: <96697@nixpkgs.nixlore.dev>
+References: <96697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96944#issuecomment-685321474
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96697#discussion_r481761271
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@danieldk
+> diff --git a/nixos/modules/services/x11/xwayland.nix b/nixos/modules/services/x11/xwayland.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  cfg = config.services.xwayland;
+> +
+> +in
+> +
+> +{
+> +  options.services.xwayland = {
+> +
+> +    enable = mkEnableOption "Xwayland";
 
-Tested binary: ✔️
-
-Did you do that manually in the report or is it a new version of nixpkgs-review?
+Add a (short) description of what it is/does. You can take a look at similar options from `man configuration.nix`.
