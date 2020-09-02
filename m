@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libraw: 0.19.5 -> 0.20.0
-Date: Tue, 01 Sep 2020 21:43:03 +0000
-Message-ID: <93802.merged.1598996583@nixpkgs.nixlore.dev>
-In-Reply-To: <93802@nixpkgs.nixlore.dev>
-References: <93802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] k2pdfopt: 2.51a -> 2.53
+Date: Wed, 02 Sep 2020 15:55:41 +0000
+Message-ID: <93631.c685830062@nixpkgs.nixlore.dev>
+In-Reply-To: <93631@nixpkgs.nixlore.dev>
+References: <93631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93802
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93631#issuecomment-685830062
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa50d74be3e86a25a7da9598bd6a65d000cb4f3b.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/213
