@@ -1,23 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "EmilioPeJu" <EmilioPeJu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustup: add zlib as runtime dependency
-Date: Wed, 02 Sep 2020 17:57:34 +0000
-Message-ID: <96855.r481104671@nixpkgs.nixlore.dev>
-In-Reply-To: <96855@nixpkgs.nixlore.dev>
-References: <96855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] fontdir: Consider scalable fonts in index fonts.dir
+Date: Wed, 02 Sep 2020 17:59:40 +0000
+Message-ID: <96697.rc482261925@nixpkgs.nixlore.dev>
+In-Reply-To: <96697.rc482198746@nixpkgs.nixlore.dev>
+References: <96697@nixpkgs.nixlore.dev> <96697.rc482198746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96855#pullrequestreview-481104671
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96697#discussion_r482261925
+X-GitHub-Login: EmilioPeJu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/x11/xwayland.nix b/nixos/modules/services/x11/xwayland.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +      Xwayland X server allows running X programs on a Wayland compositor.
+> +    '';
+> +
+> +    defaultFontPath = mkOption {
+> +      type = types.str;
+> +      default = "";
+> +      description = ''
+> +        Default font path.
 
-LGTM
-
-Result of nixpkgs-review pr 96855 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- rustup
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Done
