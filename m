@@ -1,29 +1,34 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] robotframework: Add unit tests and optional dependencies
-Date: Wed, 02 Sep 2020 00:22:26 +0000
-Message-ID: <96873.rc481503277@nixpkgs.nixlore.dev>
-In-Reply-To: <96873.rc481315416@nixpkgs.nixlore.dev>
-References: <96873@nixpkgs.nixlore.dev> <96873.rc481315416@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] gstreamer: remove legacy version
+Date: Wed, 02 Sep 2020 00:26:24 +0000
+Message-ID: <96939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96873#discussion_r481503277
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96939
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/robotframework/default.nix b/pkgs/development/python-modules/robotframework/default.nix
-> @@ -1,15 +1,23 @@
-> [...]
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "0drsw2jm6qlx9j15lj71l5bwgmsqa36pcqq61rk02xy6zvsp68dd";
->    };
->  
-> +  propagatedBuildInputs = [ tkinter ];
-> +
-> +  checkPhase = ''
+###### Motivation for this change
+It has been abandoned and insecure for ages. Now it has finally broke so no one should complain.
 
-skipping tests which dont work within a sandbox is fine.
+Fixes: https://github.com/NixOS/nixpkgs/issues/39975
 
-not sure what you can do in this situation, but pytest allows you to skip on a test name basis
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96939
+base-commit: 54eacc77f7e8fd20db467f1363fee937ca8f5fa1
