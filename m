@@ -1,32 +1,36 @@
-From: "tasmo" <tasmo@users.noreply.github.com>
+From: "Thomas Friese" <tasmo@tasmo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bitwig-studio3: 3.2.6 -> 3.2.7
-Date: Wed, 02 Sep 2020 06:47:39 +0000
-Message-ID: <96952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bitwig-studio3: 3.2.6 -> 3.2.7
+Date: Wed, 02 Sep 2020 06:47:40 +0000
+Message-ID: <96952.patch.ba11f710fbcf@nixpkgs.nixlore.dev>
+In-Reply-To: <96952@nixpkgs.nixlore.dev>
+References: <96952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96952/commits/ba11f710fbcfecfdbc3a3ff5ba3a742fd6418118
 X-GitHub-Login: tasmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Updates Bitwig Studio 3.2.x
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96952
-base-commit: 765d0371a85b99a7e20a2c7c6a1f7cb7107d0bc3
+ pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix b/pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix
+index ee060602c820..7e5099f3c318 100644
+--- a/pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix
++++ b/pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix
+@@ -2,11 +2,11 @@
+ 
+ bitwig-studio1.overrideAttrs (oldAttrs: rec {
+   name = "bitwig-studio-${version}";
+-  version = "3.2.6";
++  version = "3.2.7";
+ 
+   src = fetchurl {
+     url = "https://downloads.bitwig.com/stable/${version}/bitwig-studio-${version}.deb";
+-    sha256 = "00hrbgnjns3s8lbjbabwwqvbwz4dlrg33cs3d1qlpzgi3y72h3nn";
++    sha256 = "1mj9kii4bnk5w2p18hypwy8swkpzkaqw98q5fsjq362x4qm0b3py";
+   };
+ 
+   buildInputs = oldAttrs.buildInputs ++ [ xorg.libXtst ];
