@@ -1,30 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "EmilioPeJu" <EmilioPeJu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.pandoc-crossref: mark unbroken
-Date: Wed, 02 Sep 2020 12:16:37 +0000
-Message-ID: <96956.patch.d9cd2ca21dcb@nixpkgs.nixlore.dev>
-In-Reply-To: <96956@nixpkgs.nixlore.dev>
-References: <96956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] fontdir: Consider scalable fonts in index fonts.dir
+Date: Wed, 02 Sep 2020 12:16:56 +0000
+Message-ID: <96697.rc482022570@nixpkgs.nixlore.dev>
+In-Reply-To: <96697.rc482006247@nixpkgs.nixlore.dev>
+References: <96697@nixpkgs.nixlore.dev> <96697.rc482006247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96956/commits/d9cd2ca21dcb10589b0a780558e553ca23fd06be
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96697#discussion_r482022570
+X-GitHub-Login: EmilioPeJu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/nixos/modules/services/x11/xwayland.nix b/nixos/modules/services/x11/xwayland.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +{
+> +  options.programs.xwayland = {
+> +
+> +    enable = mkEnableOption ''
+> +      Xwayland X server allows running X programs on a Wayland compositor.
+> +    '';
+> +
+> +    globalFontPath = mkOption {
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 93e6579f4fce..6a538e281d09 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -8335,7 +8335,6 @@ broken-packages:
-   - pam
-   - pan-os-syslog
-   - panda
--  - pandoc-crossref
-   - pandoc-emphasize-code
-   - pandoc-filter-graphviz
-   - pandoc-include
+Done and renamed to `defaultFontPath`
