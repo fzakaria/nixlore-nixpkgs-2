@@ -1,38 +1,70 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] python3Packages.azure-mgmt-storage: 11.1.0 -> 11.2.0
-Date: Wed, 02 Sep 2020 20:57:55 +0000
-Message-ID: <96974.patch.5ce19a85af3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] python3Packages.azure-synapse-accesscontrol: init at 0.2.0
+Date: Wed, 02 Sep 2020 20:57:56 +0000
+Message-ID: <96974.patch.4fe1ceabcdb3@nixpkgs.nixlore.dev>
 In-Reply-To: <96974@nixpkgs.nixlore.dev>
 References: <96974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96974/commits/5ce19a85af3bf6b3cd8332568974a27f12c77a6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96974/commits/4fe1ceabcdb3da67e02b66af6e17d6e903d5de56
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/azure-mgmt-storage/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../azure-synapse-accesscontrol/default.nix   | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/azure-synapse-accesscontrol/default.nix
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-storage/default.nix b/pkgs/development/python-modules/azure-mgmt-storage/default.nix
-index 8e101ef051ac..b6cd9ca5c8ad 100644
---- a/pkgs/development/python-modules/azure-mgmt-storage/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-storage/default.nix
-@@ -7,13 +7,13 @@
- }:
+diff --git a/pkgs/development/python-modules/azure-synapse-accesscontrol/default.nix b/pkgs/development/python-modules/azure-synapse-accesscontrol/default.nix
+new file mode 100644
+index 000000000000..d9d0941abde0
+--- /dev/null
++++ b/pkgs/development/python-modules/azure-synapse-accesscontrol/default.nix
+@@ -0,0 +1,31 @@
++{ lib, buildPythonPackage, fetchPypi
++, azure-common
++, azure-core
++, msrest
++}:
++
++buildPythonPackage rec {
++  pname = "azure-synapse-accesscontrol";
++  version = "0.2.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1rsdqrhrgy09kbw6c7krb4hlaxs1ldb6lilwrbxgp3zqybxxnh5b";
++    extension = "zip";
++  };
++
++  propagatedBuildInputs = [
++    azure-common
++    azure-core
++    msrest
++  ];
++
++  pythonImportsCheck = [ "azure.synapse.accesscontrol" ];
++
++  meta = with lib; {
++    description = "Azure python SDK";
++    homepage = "https://github.com/Azure/azure-sdk-for-python/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ jonringer ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index daa8ba137237..caf6f198504c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -705,6 +705,8 @@ in {
  
- buildPythonPackage rec {
--  version = "11.1.0";
-+  version = "11.2.0";
-   pname = "azure-mgmt-storage";
+   azure-storage-queue = callPackage ../development/python-modules/azure-storage-queue { };
  
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    sha256 = "ef23587c1b6dc0866ebf0e91e83ba05d7f7e4fea7951b704781b9cd9f5f27f1c";
-+    sha256 = "fc8e3cbf3c58cab98d9b2218c774dae2cc90b693f5ab5a24a7a959febe6c0528";
-   };
++  azure-synapse-accesscontrol = callPackage ../development/python-modules/azure-synapse-accesscontrol { };
++
+   Babel = callPackage ../development/python-modules/Babel { };
  
-   propagatedBuildInputs = [ azure-mgmt-common ];
+   babelfish = callPackage ../development/python-modules/babelfish { };
