@@ -1,15 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] black-macchiato: init at 1.3.0
-Date: Wed, 02 Sep 2020 22:24:07 +0000
-Message-ID: <96976.c686060284@nixpkgs.nixlore.dev>
-In-Reply-To: <96976@nixpkgs.nixlore.dev>
-References: <96976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] firejail: add patches to fix CVE-2020-17367 and CVE-2020-17368
+Date: Wed, 02 Sep 2020 22:26:39 +0000
+Message-ID: <96884.r481356892@nixpkgs.nixlore.dev>
+In-Reply-To: <96884@nixpkgs.nixlore.dev>
+References: <96884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96976#issuecomment-686060284
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96884#pullrequestreview-481356892
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jperras thanks for opening your first PR against nixpkgs :)
+Approved.
+
+WFM, non-nixos linux x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
