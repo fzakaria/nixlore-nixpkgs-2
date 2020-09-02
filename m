@@ -1,24 +1,26 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos-install: add support for flakes
-Date: Wed, 02 Sep 2020 12:21:56 +0000
-Message-ID: <95194.rc482025190@nixpkgs.nixlore.dev>
-In-Reply-To: <95194.rc479812154@nixpkgs.nixlore.dev>
-References: <95194@nixpkgs.nixlore.dev> <95194.rc479812154@nixpkgs.nixlore.dev>
+Date: Wed, 02 Sep 2020 12:41:25 +0000
+Message-ID: <95194.rc482036430@nixpkgs.nixlore.dev>
+In-Reply-To: <95194.patch.c6a3a0f4f59b@nixpkgs.nixlore.dev>
+References: <95194@nixpkgs.nixlore.dev> <95194.patch.c6a3a0f4f59b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95194#discussion_r482025190
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95194#discussion_r482036430
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
-> @@ -34,6 +34,22 @@ while [ "$#" -gt 0 ]; do
->          --system|--closure)
->              system="$1"; shift 1
->              ;;
-> +        --flake)
+> diff --git a/nixos/doc/manual/man-nixos-rebuild.xml b/nixos/doc/manual/man-nixos-rebuild.xml
+> @@ -521,7 +521,7 @@
+> 
+>     <varlistentry>
+>      <term>
+> -     <option>--flake</option> <replaceable>flake-uri</replaceable>[<replaceable>name</replaceable>]
+> +     <option>--flake</option> <replaceable>flake-uri</replaceable>#<replaceable>name</replaceable>
 
-I have the an alias named `nixos-release-build` in my shell cfg that is `nix build -L -f nixos/release.nix --arg supportedSystems '[ builtins.currentSystem ]' --builders ''`.
-
-With that you can test it in your `nixpkgs` checkout with `nixos-release-build manual` (and also e.g. tests with `nixos-release-build tests.foobar`).
+```suggestion
+     <option>--flake</option> <replaceable>flake-uri</replaceable>[#<replaceable>name</replaceable>]
+```
+The attribute is optional (it defaults to `nixosConfigurations.<hostname>`).
