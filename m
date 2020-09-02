@@ -1,27 +1,15 @@
 From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Xtreme-Download-Manager: init at 7.2.11
-Date: Wed, 02 Sep 2020 10:41:39 +0000
-Message-ID: <96861.rc481972902@nixpkgs.nixlore.dev>
-In-Reply-To: <96861.rc481178747@nixpkgs.nixlore.dev>
-References: <96861@nixpkgs.nixlore.dev> <96861.rc481178747@nixpkgs.nixlore.dev>
+Date: Wed, 02 Sep 2020 10:42:00 +0000
+Message-ID: <96861.c685596604@nixpkgs.nixlore.dev>
+In-Reply-To: <96861@nixpkgs.nixlore.dev>
+References: <96861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96861#discussion_r481972902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96861#issuecomment-685596604
 X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/xtreme-download-manager/default.nix b/pkgs/applications/networking/xtreme-download-manager/default.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +  mavenRepository =
-> +   mvn2nix.buildMavenRepositoryFromLockFile { file = ./mvn2nix-lock.json; };
-> +  source = fetchFromGitHub {
-> +    owner = "subhra74";
-> +    repo = "xdm";
-> +    rev = "7.2.11";
-> +    sha256 = "1p2mzaaig7fxk3gsk7r5shl1hijfz6bjlhmkqxgipywr1q1f67fb"; 
-> +  };
-
-Fixed.
+Moved the import to top-level/all-packages.nix. Is that fine?
