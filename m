@@ -1,31 +1,40 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ibm-plex: 5.1.0 -> 5.1.3
-Date: Wed, 02 Sep 2020 01:35:26 +0000
-Message-ID: <96943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ibm-plex: 5.1.0 -> 5.1.3
+Date: Wed, 02 Sep 2020 01:35:27 +0000
+Message-ID: <96943.patch.de5d2d6a61db@nixpkgs.nixlore.dev>
+In-Reply-To: <96943@nixpkgs.nixlore.dev>
+References: <96943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96943/commits/de5d2d6a61dbba0f7f3c211767b1110f3c074e4b
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96943
-base-commit: 54eacc77f7e8fd20db467f1363fee937ca8f5fa1
+ pkgs/data/fonts/ibm-plex/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/fonts/ibm-plex/default.nix b/pkgs/data/fonts/ibm-plex/default.nix
+index 4e1001adb693..cd33a834acc5 100644
+--- a/pkgs/data/fonts/ibm-plex/default.nix
++++ b/pkgs/data/fonts/ibm-plex/default.nix
+@@ -1,7 +1,7 @@
+ { lib, fetchzip }:
+ 
+ let
+-  version = "5.1.0";
++  version = "5.1.3";
+ 
+ in fetchzip {
+   name = "ibm-plex-${version}";
+@@ -13,7 +13,7 @@ in fetchzip {
+     unzip -j $downloadedFile "OpenType/*/*.otf" -d $out/share/fonts/opentype
+   '';
+ 
+-  sha256 = "1lcbj6zkpnsq38s2xkx3z4d7bd43k630lmzmgdcv1w05gjij0pw5";
++  sha256 = "0w07fkhav2lqdyki7ipnkpji5ngwarlhsyliy0ip7cd29x24ys5h";
+ 
+   meta = with lib; {
+     description = "IBM Plex Typeface";
