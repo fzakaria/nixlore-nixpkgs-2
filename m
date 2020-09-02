@@ -1,49 +1,17 @@
-From: "graham33" <graham33@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: suitesparse: issue with dylib paths on Darwin
-Date: Wed, 02 Sep 2020 22:54:00 +0000
-Message-ID: <96981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noto-fonts: use poetry2nix for python build dependencies
+Date: Wed, 02 Sep 2020 22:55:11 +0000
+Message-ID: <96706.c686070052@nixpkgs.nixlore.dev>
+In-Reply-To: <96706@nixpkgs.nixlore.dev>
+References: <96706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96981
-X-GitHub-Login: graham33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96706#issuecomment-686070052
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-When building octave on Darwin, I found that dylib paths to suitesparse libraries embedded in the octave binary were just unqualified relative filenames, not absolute store paths, causing loading errors.
+Well, the deed is done already, so not much point in reverting all the work. Bumping these mostly trivial packages won't be too much effort presumably. 
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Build `octaveFull` on Darwin with nixpkgs master
-2. Inspect the resulting `octave-gui` binary using `otool -L /nix/store/.../libexec/octave/5.2.0/exec/x86_64-apple-darwin19.5.0/octave-gui`
-3. Observe unqualified paths to various suitesparse libraries
-
-**Expected behavior**
-I believe this issue should be fixed by https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/setup-hooks/fix-darwin-dylib-names.sh, which is referenced by suitesparse already.  However there is a fix in place for a more specific issue (I believe dylib paths referencing the build dir) which seems to be shadowing the normal `fixDarwinDylibNames` function: https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/science/math/suitesparse/default.nix#L62-L81.  I worked round this by simply renaming the function (will make a PR), but it's possible there's a better fix.
-
-**Notify maintainers**
-
-@ttuegel
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```
- - system: `"x86_64-darwin"`
- - host os: `Darwin 19.5.0, macOS `
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3.6`
- - channels(...): `"nixpkgs-20.09pre239985.a332da8588a"`
- - nixpkgs: `/Users/.../.nix-defexpr/channels/nixpkgs`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/96981
+Also with `poetry2nix` we lose the test suites of the dependencies which are pretty extensive and thus a blessing when packaging python packages for nix.
