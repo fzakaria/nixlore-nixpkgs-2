@@ -1,21 +1,24 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] numworks: init udev rules and module
-Date: Wed, 02 Sep 2020 16:08:25 +0000
-Message-ID: <96831.c685837860@nixpkgs.nixlore.dev>
-In-Reply-To: <96831@nixpkgs.nixlore.dev>
-References: <96831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cirq: unbreak
+Date: Wed, 02 Sep 2020 16:08:44 +0000
+Message-ID: <96883.r480978885@nixpkgs.nixlore.dev>
+In-Reply-To: <96883@nixpkgs.nixlore.dev>
+References: <96883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96831#issuecomment-685837860
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96883#pullrequestreview-480978885
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`50-numworks-calculator.rules` is missing, maybe you could also change the commit message to:
+Approved.
 
-```
-numworks-udev-rules: init udev rules and module
-```
+LGTM
 
-(Since the first part should be the attribute name.)
+Result of nixpkgs-review pr 96883 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- python37Packages.cirq
+- python38Packages.cirq
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
