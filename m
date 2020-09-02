@@ -1,26 +1,22 @@
 From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos-install: add support for flakes
-Date: Wed, 02 Sep 2020 12:41:25 +0000
-Message-ID: <95194.rc482036430@nixpkgs.nixlore.dev>
-In-Reply-To: <95194.patch.c6a3a0f4f59b@nixpkgs.nixlore.dev>
-References: <95194@nixpkgs.nixlore.dev> <95194.patch.c6a3a0f4f59b@nixpkgs.nixlore.dev>
+Date: Wed, 02 Sep 2020 12:42:15 +0000
+Message-ID: <95194.rc482037174@nixpkgs.nixlore.dev>
+In-Reply-To: <95194.patch.b03c5061789a@nixpkgs.nixlore.dev>
+References: <95194@nixpkgs.nixlore.dev> <95194.patch.b03c5061789a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95194#discussion_r482036430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95194#discussion_r482037174
 X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/man-nixos-rebuild.xml b/nixos/doc/manual/man-nixos-rebuild.xml
-> @@ -521,7 +521,7 @@
-> 
->     <varlistentry>
->      <term>
-> -     <option>--flake</option> <replaceable>flake-uri</replaceable>[<replaceable>name</replaceable>]
-> +     <option>--flake</option> <replaceable>flake-uri</replaceable>#<replaceable>name</replaceable>
+> diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
+> @@ -21,6 +21,7 @@ let
+>      src = ./nixos-install.sh;
+>      nix = config.nix.package.out;
+>      path = makeBinPath [ nixos-enter ];
+> +    nixFlakes = pkgs.nixFlakes + "/bin/nix";
 
-```suggestion
-     <option>--flake</option> <replaceable>flake-uri</replaceable>[#<replaceable>name</replaceable>]
-```
-The attribute is optional (it defaults to `nixosConfigurations.<hostname>`).
+We can replace `nixFlakes` by `nixUnstable` now.
