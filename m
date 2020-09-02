@@ -1,44 +1,26 @@
-From: "yoctocell" <attocell.name@protonmail.com>
+From: "Gerschtli" <Gerschtli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitAndTools.gita: 0.10.9 -> 0.10.10
-Date: Wed, 02 Sep 2020 16:56:52 +0000
-Message-ID: <96965.patch.6069338575ef@nixpkgs.nixlore.dev>
-In-Reply-To: <96965@nixpkgs.nixlore.dev>
-References: <96965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustup: add zlib as runtime dependency
+Date: Wed, 02 Sep 2020 17:03:18 +0000
+Message-ID: <96855.rc482225415@nixpkgs.nixlore.dev>
+In-Reply-To: <96855.rc482182574@nixpkgs.nixlore.dev>
+References: <96855@nixpkgs.nixlore.dev> <96855.rc482182574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96965/commits/6069338575efe42fbe1726e1e97f92f2a5e7ac86
-X-GitHub-Login: yoctocell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96855#discussion_r482225415
+X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/gita/default.nix        | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/rust/rustup/default.nix b/pkgs/development/tools/rust/rustup/default.nix
+> @@ -53,6 +53,8 @@ rustPlatform.buildRustPackage rec {
+>      done
+>      popd
+>  
+> +    wrapProgram $out/bin/rustup --prefix "LD_LIBRARY_PATH" : "${libPath}"
 
-diff --git a/pkgs/applications/version-management/git-and-tools/gita/default.nix b/pkgs/applications/version-management/git-and-tools/gita/default.nix
-index 5fe6b34fd3b5..3e07a93458b7 100644
---- a/pkgs/applications/version-management/git-and-tools/gita/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/gita/default.nix
-@@ -9,11 +9,11 @@
- }:
- 
- buildPythonApplication rec {
--  version = "0.10.9";
-+  version = "0.10.10";
-   pname = "gita";
- 
-   src = fetchFromGitHub {
--    sha256 = "0wilyf4nnn2jyxrfqs8krya3zvhj6x36szsp9xhb6h08g1ihzp5i";
-+    sha256 = "0k7hicncbrqvhmpq1w3v1309bqij6izw31xs8xcb8is85dvi754h";
-     rev = "v${version}";
-     repo = "gita";
-     owner = "nosarthur";
-@@ -45,6 +45,7 @@ buildPythonApplication rec {
- 
-   postInstall = ''
-     installShellCompletion --bash --name gita ${src}/.gita-completion.bash
-+    installShellCompletion --zsh --name gita ${src}/.gita-completion.zsh
-   '';
- 
-   meta = with lib; {
+Unfortunately this does not solve the issue:
+```
+$> ./result/bin/rustc             
+/home/tobias/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/bin/rustc: error while loading shared libraries: libz.so.1: cannot open shared object file: No such file or directory
+```
