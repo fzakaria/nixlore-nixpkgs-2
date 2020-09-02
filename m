@@ -1,47 +1,39 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] googleearth: do not use legacy gst
-Date: Wed, 02 Sep 2020 00:26:29 +0000
-Message-ID: <96939.patch.9fb67a25924a@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] webcamoid: drop legacy gst
+Date: Wed, 02 Sep 2020 00:26:30 +0000
+Message-ID: <96939.patch.8bc01e4029cf@nixpkgs.nixlore.dev>
 In-Reply-To: <96939@nixpkgs.nixlore.dev>
 References: <96939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96939/commits/9fb67a25924a54a59dea5a2226181927f1ca5710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96939/commits/8bc01e4029cf9e2fccd2d3028e86104a590aaf13
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/googleearth/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/applications/video/webcamoid/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/googleearth/default.nix b/pkgs/applications/misc/googleearth/default.nix
-index dff69130c18a..db3881063454 100644
---- a/pkgs/applications/misc/googleearth/default.nix
-+++ b/pkgs/applications/misc/googleearth/default.nix
+diff --git a/pkgs/applications/video/webcamoid/default.nix b/pkgs/applications/video/webcamoid/default.nix
+index 41304c21ac30..aa559215fe89 100644
+--- a/pkgs/applications/video/webcamoid/default.nix
++++ b/pkgs/applications/video/webcamoid/default.nix
 @@ -1,6 +1,6 @@
- { stdenv, fetchurl, glibc, libGLU, libGL, freetype, glib, libSM, libICE, libXi, libXv
- , libXrender, libXrandr, libXfixes, libXcursor, libXinerama, libXext, libX11
--, zlib, fontconfig, dpkg, libproxy, libxml2, gstreamer, gst_all_1, dbus }:
-+, zlib, fontconfig, dpkg, libproxy, libxml2, gst_all_1, dbus }:
- 
- let
-   arch =
-@@ -33,7 +33,6 @@ let
-     fontconfig
-     libproxy
-     libxml2
--    gstreamer
-     dbus
-     gst_all_1.gstreamer
-     gst_all_1.gst-plugins-base
-@@ -80,7 +79,7 @@ stdenv.mkDerivation rec {
-     for a in $out/opt/google/earth/free/*.so* ; do
-       patchelf --set-rpath "${fullPath}:\$ORIGIN" $a
-     done
--    
-+
-     # Add desktop config file and icons
-     mkdir -p $out/share/{applications,icons/hicolor/{16x16,22x22,24x24,32x32,48x48,64x64,128x128,256x256}/apps,pixmaps}
-     ln -s $out/opt/google/earth/free/google-earth.desktop $out/share/applications/google-earth.desktop
+ { stdenv, fetchFromGitHub, pkgconfig, libxcb, mkDerivation, qmake
+ , qtbase, qtdeclarative, qtquickcontrols, qtquickcontrols2
+-, ffmpeg-full, gstreamer, gst_all_1, libpulseaudio, alsaLib, jack2
++, ffmpeg-full, gst_all_1, libpulseaudio, alsaLib, jack2
+ , v4l-utils }:
+ mkDerivation rec {
+   pname = "webcamoid";
+@@ -17,7 +17,7 @@ mkDerivation rec {
+     libxcb
+     qtbase qtdeclarative qtquickcontrols qtquickcontrols2
+     ffmpeg-full
+-    gstreamer gst_all_1.gst-plugins-base
++    gst_all_1.gstreamer gst_all_1.gst-plugins-base
+     alsaLib libpulseaudio jack2
+     v4l-utils
+   ];
