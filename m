@@ -1,16 +1,15 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liberation_ttf: Fix cross-compiling
-Date: Wed, 02 Sep 2020 17:29:09 +0000
-Message-ID: <96966.c685886304@nixpkgs.nixlore.dev>
-In-Reply-To: <96966@nixpkgs.nixlore.dev>
-References: <96966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibmm: Add glib to nativeBuildInputs
+Date: Wed, 02 Sep 2020 17:34:28 +0000
+Message-ID: <96911.merged.1599068068@nixpkgs.nixlore.dev>
+In-Reply-To: <96911@nixpkgs.nixlore.dev>
+References: <96911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96966#issuecomment-685886304
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96911
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build liberation_ttf
-@GrahamcOfBorg build pkgsCross.aarch64-multiplatform.liberation_ttf
+Merged into staging as 0d83d01dfeec097ab9ddfbab5acaf1225f96c44f.
