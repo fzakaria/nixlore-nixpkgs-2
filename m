@@ -1,20 +1,29 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptsetup, lvm2, systemd: Break cyclic dependency at a different point
-Date: Thu, 03 Sep 2020 21:01:35 +0000
-Message-ID: <97008.c686762823@nixpkgs.nixlore.dev>
-In-Reply-To: <97008@nixpkgs.nixlore.dev>
-References: <97008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netpbm: Fix cross platform build
+Date: Thu, 03 Sep 2020 21:02:24 +0000
+Message-ID: <97009.rc483252323@nixpkgs.nixlore.dev>
+In-Reply-To: <97009.rc483243622@nixpkgs.nixlore.dev>
+References: <97009@nixpkgs.nixlore.dev> <97009.rc483243622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97008#issuecomment-686762823
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97009#discussion_r483252323
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-test script finished in 335.86s
-cleaning up
-(0.00 seconds)
-/nix/store/7h4m56523m97b1qqcn59v0qfxsf7wc9y-vm-test-run-installer-luksroot-format1
-```
+> diff --git a/pkgs/tools/graphics/netpbm/default.nix b/pkgs/tools/graphics/netpbm/default.nix
+> @@ -27,16 +28,43 @@ stdenv.mkDerivation {
+> [...]
+> +
+> +      substituteInPlace buildtools/install.sh \
+> +          --replace 'STRIPPROG-strip' 'STRIPPROG:-${stdenv.lib.getBin stdenv.cc.bintools.bintools}/bin/${stdenv.cc.targetPrefix}strip'
+> +    '');
+> +
+> +  preBuild = ''
+> +    pushd buildtools
+> +    make CC=${buildPackages.stdenv.cc}/bin/${buildPackages.stdenv.cc.targetPrefix}cc
+
+Oh, looks like during cross-compilation there are only the prefixed binaries.
+
+Though using `CC` environment variable might work.
