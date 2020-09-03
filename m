@@ -1,25 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vokosscreenNG: Init at 3.0.5
-Date: Thu, 03 Sep 2020 18:25:46 +0000
-Message-ID: <96297.r482096084@nixpkgs.nixlore.dev>
-In-Reply-To: <96297@nixpkgs.nixlore.dev>
-References: <96297@nixpkgs.nixlore.dev>
+Subject: Re: nixos-unstable is blocked because of failing luks-format1 test
+Date: Thu, 03 Sep 2020 18:58:24 +0000
+Message-ID: <96479.c686696247@nixpkgs.nixlore.dev>
+In-Reply-To: <96479@nixpkgs.nixlore.dev>
+References: <96479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96297#pullrequestreview-482096084
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96479#issuecomment-686696247
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-```
-https://github.com/NixOS/nixpkgs/pull/96297
-1 package built:
-vokoscreen-ng
-```
-
-Can't test functionality as I'm not using X11, but the gui seems to be OK.
-
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+@vcunat I believe I’ve now addressed that issue by simply reverting f6286dea8881e446f33a9b2faca8db43ec55aa45; see my [explanation](https://github.com/NixOS/nixpkgs/pull/97008#issuecomment-686691514_) in #97008.
