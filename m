@@ -1,29 +1,32 @@
-From: "jperras" <jperras@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] black-macchiato: init at 1.3.0
-Date: Thu, 03 Sep 2020 16:09:45 +0000
-Message-ID: <96976.rc483095093@nixpkgs.nixlore.dev>
-In-Reply-To: <96976.rc483066011@nixpkgs.nixlore.dev>
-References: <96976@nixpkgs.nixlore.dev> <96976.rc483066011@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] arc_unpacker: init at b9843a1
+Date: Thu, 03 Sep 2020 16:17:07 +0000
+Message-ID: <97028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96976#discussion_r483095093
-X-GitHub-Login: jperras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97028
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/black-macchiato/default.nix b/pkgs/development/python-modules/black-macchiato/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner  = "wbolster";
-> +    repo   = pname;
-> +    rev    = version;
-> +    sha256 = "0lc9w50nlbmlzj44krk7kxcia202fhybbnwfh77xixlc7vb4rayl";
-> +  };
-> +
-> +  checkInputs = [ pytestCheckHook black ];
+###### Motivation for this change
+arc_unpacker is a tool to extract files from visual novel archives.
 
-Interesting - I previously did have a `propagatedBuildInputs = [ black ];`, and subsequently verified that the binary worked by running `echo "    if True: print('hi')" | ./result/bin/black-macchiato`, which yielded the expected result.
+###### Things done
 
-That line must have been mistakenly removed during one of my changes and I then didn't run the resulting binary. My apologies. Fixing.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97028
+base-commit: d67b00e8f0b378b1700e12f5b8e68c0706839c9a
