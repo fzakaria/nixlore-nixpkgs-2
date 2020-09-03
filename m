@@ -1,32 +1,55 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] freeswitch: 1.10.3 -> 1.10.5
-Date: Thu, 03 Sep 2020 02:24:35 +0000
-Message-ID: <96987@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] sofia-sip: 1.12.11 -> 1.13.2
+Date: Thu, 03 Sep 2020 02:24:36 +0000
+Message-ID: <96987.patch.9d39bd3e003f@nixpkgs.nixlore.dev>
+In-Reply-To: <96987@nixpkgs.nixlore.dev>
+References: <96987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96987/commits/9d39bd3e003f85e26570253fd9849bb721f0db18
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upstream release.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+this last release on sourceforge is from 2011-03-11
+freeswitch seems to be using this and working on it, so we're switching
+to their repo
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96987
-base-commit: 01816a4bf1fced485bff638fbbb1e96e22ac805f
+ .../development/libraries/sofia-sip/default.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/libraries/sofia-sip/default.nix b/pkgs/development/libraries/sofia-sip/default.nix
+index 6758bf7a459f..f8b1c1028520 100644
+--- a/pkgs/development/libraries/sofia-sip/default.nix
++++ b/pkgs/development/libraries/sofia-sip/default.nix
+@@ -1,19 +1,22 @@
+-{ stdenv, fetchurl, glib, openssl, pkgconfig }:
++{ stdenv, fetchFromGitHub, glib, openssl, pkgconfig, autoreconfHook }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "sofia-sip-1.12.11";
++  pname = "sofia-sip";
++  version = "1.13.2";
+ 
+-  src = fetchurl {
+-    url = "mirror://sourceforge/sofia-sip/${name}.tar.gz";
+-    sha256 = "10bwsdfijpbk9ahlfpk94kzdapxiahl9mljpgwghvq1630pbq09b";
++  src = fetchFromGitHub {
++    owner = "freeswitch";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "01xj30hhm1ji76igkqkn63rw42vvzq3azkr9qz6fy83iwqaybgyn";
+   };
+ 
+   buildInputs = [ glib openssl ];
+-  nativeBuildInputs = [ pkgconfig ];
++  nativeBuildInputs = [ autoreconfHook pkgconfig ];
+ 
+   meta = with stdenv.lib; {
+     description = "Open-source SIP User-Agent library, compliant with the IETF RFC3261 specification";
+-    homepage = "http://sofia-sip.sourceforge.net/";
++    homepage = "https://github.com/freeswitch/sofia-sip";
+     platforms = platforms.linux;
+     license = licenses.lgpl2;
+   };
