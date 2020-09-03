@@ -1,27 +1,25 @@
-From: "ingenieroariel" <ingenieroariel@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hasura: 1.2.1 -> 1.3.1-beta.1
-Date: Thu, 03 Sep 2020 17:31:17 +0000
-Message-ID: <95369.rc483143697@nixpkgs.nixlore.dev>
-In-Reply-To: <95369.rc476197514@nixpkgs.nixlore.dev>
-References: <95369@nixpkgs.nixlore.dev> <95369.rc476197514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add btcpayserver
+Date: Thu, 03 Sep 2020 18:19:50 +0000
+Message-ID: <95104.r482091348@nixpkgs.nixlore.dev>
+In-Reply-To: <95104@nixpkgs.nixlore.dev>
+References: <95104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95369#discussion_r483143697
-X-GitHub-Login: ingenieroariel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95104#pullrequestreview-482091348
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1414,6 +1414,42 @@ self: super: {
-> [...]
-> +
-> +  # Hasura 1.3.1
-> +  graphql-engine = (super.graphql-engine.override {
-> +     immortal = self.immortal_0_2_2_1;
-> +     dependent-map = self.dependent-map_0_2_4_0;
-> +     dependent-sum = self.dependent-sum_0_4;
-> +     witherable = self.witherable_0_3_2;
-> +  }).overrideDerivation(d: rec {
+Changes requested.
 
-Done
+Please add the following changes: https://github.com/erikarvstedt/nixpkgs/commits/add-btcpayserver
+See the individual commit messages for details. Highlights:
+- the script can now update the pkgs to the lastest release
+- ~10x faster pkg build time
+- decreased pkg output size : 830M -> 6.6M (nbxplorer), 1.5G -> 77M (btcpayserver)
+- much faster `deps.nix` generation
+
+Here's the squashed branch including these changes: https://github.com/erikarvstedt/nixpkgs/commits/add-btcpayserver-squashed
+Note the updated version in the nbxplorer commit message.
