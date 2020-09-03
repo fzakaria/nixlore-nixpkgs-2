@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-slicer: init at 2.2.53.1
-Date: Thu, 03 Sep 2020 10:12:15 +0000
-Message-ID: <96882.c686391669@nixpkgs.nixlore.dev>
-In-Reply-To: <96882@nixpkgs.nixlore.dev>
-References: <96882@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_cryptsetup:_Build_with_an_lvm2_that=E2=80=99s_b?= =?utf-8?q?uilt_with_udev?=
+Date: Thu, 03 Sep 2020 10:42:45 +0000
+Message-ID: <97002.r481715135@nixpkgs.nixlore.dev>
+In-Reply-To: <97002@nixpkgs.nixlore.dev>
+References: <97002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96882#issuecomment-686391669
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97002#pullrequestreview-481715135
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/290
+Reviewed-by: lheckemann <lheckemann@users.noreply.github.com>
