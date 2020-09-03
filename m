@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-unstable is blocked because of failing luks-format1 test
-Date: Thu, 03 Sep 2020 12:05:54 +0000
-Message-ID: <96479.c686443675@nixpkgs.nixlore.dev>
-In-Reply-To: <96479@nixpkgs.nixlore.dev>
-References: <96479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/workflows: re-add editorconfig
+Date: Thu, 03 Sep 2020 12:59:23 +0000
+Message-ID: <96238.c686471920@nixpkgs.nixlore.dev>
+In-Reply-To: <96238@nixpkgs.nixlore.dev>
+References: <96238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96479#issuecomment-686443675
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96238#issuecomment-686471920
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference, any cycle-breaking should also watch the issue addressed by f6286dea88, as that solution isn't really "foolproof", i.e. such changes might again lead to breakages that happen based on non-determinstic issues (based on filesystem ordering).
+Would it be possible to only mark this check as a failure when it has passed before? I don't like that I have to make unrelated formatting changes whenever I'm touching some non-conforming file now.
