@@ -1,36 +1,32 @@
-From: "Daniel Frank" <git@danielfrank.net>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnupg: 2.2.21 -> 2.2.23 [security]
-Date: Thu, 03 Sep 2020 20:24:24 +0000
-Message-ID: <97044.patch.3531d22b0b5b@nixpkgs.nixlore.dev>
-In-Reply-To: <97044@nixpkgs.nixlore.dev>
-References: <97044@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/5]_netpbm:_10.89.1_=E2=86=92_10.91.2?=
+Date: Thu, 03 Sep 2020 20:25:10 +0000
+Message-ID: <97045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97044/commits/3531d22b0b5bc52348f2ae1e552a6b9317e2e059
-X-GitHub-Login: tokudan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97045
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/gnupg/22.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Tried updating if it makes cross compilation better.
 
-diff --git a/pkgs/tools/security/gnupg/22.nix b/pkgs/tools/security/gnupg/22.nix
-index 3a99c8eb3f29..48271a2f5bcb 100644
---- a/pkgs/tools/security/gnupg/22.nix
-+++ b/pkgs/tools/security/gnupg/22.nix
-@@ -16,11 +16,11 @@ assert guiSupport -> pinentry != null && enableMinimal == false;
- stdenv.mkDerivation rec {
-   pname = "gnupg";
- 
--  version = "2.2.21";
-+  version = "2.2.23";
- 
-   src = fetchurl {
-     url = "mirror://gnupg/gnupg/${pname}-${version}.tar.bz2";
--    sha256 = "1v3nirp9m7yxjkkcdixibckl379pdyr3mdx8b1k379szzdw35s31";
-+    sha256 = "0p6ss4f3vlkf91pmp27bmvfr5bdxxi0pb3dmxpqljglbsx4mxd8h";
-   };
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97045
+base-commit: 8626701b2d337b2439f40fbf6234e6ca83889ea9
