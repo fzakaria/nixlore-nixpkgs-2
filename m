@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] black-macchiato: init at 1.3.0
-Date: Thu, 03 Sep 2020 15:27:28 +0000
-Message-ID: <96976.rc483066011@nixpkgs.nixlore.dev>
-In-Reply-To: <96976.patch.4d7a17f844ce@nixpkgs.nixlore.dev>
-References: <96976@nixpkgs.nixlore.dev> <96976.patch.4d7a17f844ce@nixpkgs.nixlore.dev>
+Date: Thu, 03 Sep 2020 15:28:00 +0000
+Message-ID: <96976.rc483066380@nixpkgs.nixlore.dev>
+In-Reply-To: <96976.rc483066011@nixpkgs.nixlore.dev>
+References: <96976@nixpkgs.nixlore.dev> <96976.rc483066011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96976#discussion_r483066011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96976#discussion_r483066380
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,19 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  checkInputs = [ pytestCheckHook black ];
 
-```suggestion
-  propagatedBuildInputs = [ black ];
+a `pythonImportsCheck` would have also caught this, do you mind adding one?
 
-  checkInputs = [ pytestCheckHook ];
-```
-```
-[nix-shell:/home/jon/.cache/nixpkgs-review/pr-96976-1]$ nix-shell --pure -p "with import ./nixpkgs { }; black-macchiato"
-
-[nix-shell:/home/jon/.cache/nixpkgs-review/pr-96976-1]$ black-macchiato --help
-Traceback (most recent call last):
-  File "/nix/store/33fap5zfxiawb8kmpyy6harfidkdqmig-python3.8-black-macchiato-1.3.0/bin/.black-macchiato-wrapped", line 6, in <module>
-    from macchiato import main
-  File "/nix/store/33fap5zfxiawb8kmpyy6harfidkdqmig-python3.8-black-macchiato-1.3.0/lib/python3.8/site-packages/macchiato.py", line 8, in <module>
-    import black
-ModuleNotFoundError: No module named 'black'
-```
+Please use `pythonImportsCheck` to import the most important modules. This isn't as good as unit tests, but will usually give a good indication of run-time errors. Please see [pythonImportsCheck documentation](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#using-pythonimportscheck) for more information.
