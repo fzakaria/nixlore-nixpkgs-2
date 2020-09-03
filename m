@@ -1,16 +1,15 @@
-From: "CajuM" <CajuM@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Update Vulkan, SPIR-V, glslang and shaderc
-Date: Thu, 03 Sep 2020 14:28:21 +0000
-Message-ID: <94049.c686530693@nixpkgs.nixlore.dev>
-In-Reply-To: <94049@nixpkgs.nixlore.dev>
-References: <94049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] k2pdfopt: 2.51a -> 2.53
+Date: Thu, 03 Sep 2020 19:46:48 +0000
+Message-ID: <93631.merged.1599162408@nixpkgs.nixlore.dev>
+In-Reply-To: <93631@nixpkgs.nixlore.dev>
+References: <93631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94049#issuecomment-686530693
-X-GitHub-Login: CajuM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93631
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made one more patch, on top of this PR, but I'm not sure if it's ok because I removed the custom versions for glslang, everything works now. I also updated vulkan tooling to newer versions, except shaderc which requires an unreleased version of glslang. I also had some problems with vkd3d and vkquake, but managed to fix them. Also about glslang, there are several workarounds available made by openSUSE, Fedora and Gentoo. Gentoo patched shaderc to support the older version of glslang. Fedora and openSUSE used unreleased versions in rawhide and factory
-https://gist.github.com/CajuM/86b867aa73eb85ab997cca73c8b9416b
+Merged into master as 6b043b105e72c0ac928a0dc5483b07bead737e48.
