@@ -1,15 +1,33 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python-keystoneclient: Init at 4.1.0 (+ all openstack dependencies)
-Date: Thu, 03 Sep 2020 13:11:50 +0000
-Message-ID: <96624.c686479999@nixpkgs.nixlore.dev>
-In-Reply-To: <96624@nixpkgs.nixlore.dev>
-References: <96624@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] marwaita: 7.5.1 -> 7.6.1
+Date: Thu, 03 Sep 2020 13:13:48 +0000
+Message-ID: <97016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96624#issuecomment-686479999
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97016
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've resolved checkInputs for all packages until reaching one of the packages of the circular dependency issue. So for now none of them have doCheck = true for this reason. Merging can be done, I'll PR an update when openstack solves this issue.
+###### Motivation for this change
+
+Update to version [7.6.1](https://github.com/darkomarko42/Marwaita/releases)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97016
+base-commit: 8cf4c193b9959c117cfbd5e91025cead50e9735f
