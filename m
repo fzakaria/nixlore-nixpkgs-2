@@ -1,17 +1,19 @@
-From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
+From: "HugoReeves" <HugoReeves@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bloop: 1.4.3 -> 1.4.4
-Date: Thu, 03 Sep 2020 20:23:01 +0000
-Message-ID: <96953.c686735604@nixpkgs.nixlore.dev>
-In-Reply-To: <96953@nixpkgs.nixlore.dev>
-References: <96953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] croc: 8.0.13 -> 8.3.0
+Date: Thu, 03 Sep 2020 20:23:28 +0000
+Message-ID: <96994.r482176868@nixpkgs.nixlore.dev>
+In-Reply-To: <96994@nixpkgs.nixlore.dev>
+References: <96994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96953#issuecomment-686735604
-X-GitHub-Login: JesusMtnez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96994#pullrequestreview-482176868
+X-GitHub-Login: HugoReeves
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I have finally found the problem. I was doing the hash for `out/bloop` instead of the hole `out` directory.
+Approved.
 
-Using `nix-hash --type sha256 --base32 out/` calculated the proper hash. I do not have an OSX machine to test though.
+LGTM, builds and executes on Darwin
+
+Reviewed-by: HugoReeves <HugoReeves@users.noreply.github.com>
