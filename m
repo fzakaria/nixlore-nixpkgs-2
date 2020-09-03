@@ -1,30 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkDerivation: Introduce .inputDerivation for shell.nix build convenience
-Date: Thu, 03 Sep 2020 03:45:46 +0000
-Message-ID: <95536.c686233430@nixpkgs.nixlore.dev>
-In-Reply-To: <95536@nixpkgs.nixlore.dev>
-References: <95536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fontconfig: Stop using versioned config dirs
+Date: Thu, 03 Sep 2020 06:54:05 +0000
+Message-ID: <95358.c686293944@nixpkgs.nixlore.dev>
+In-Reply-To: <95358@nixpkgs.nixlore.dev>
+References: <95358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95536#issuecomment-686233430
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95358#issuecomment-686293944
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> By the way, how does this differ from the derivation built by `nix develop`? E.g.
-> 
-> ```
-> $ nix develop --profile ./profile -c 'true'
-> $ head ./profile
-> declare -x ACLOCAL_PATH="/nix/store/9004si374yl96j6jyfgjydqh7l6frjfz-bison-3.5.1/share/aclocal:...
-> declare -x AR="ar"
-> declare -x AS="as"
-> ...
-> ```
-> 
-> This derivation is constructed from the original derivation here: [NixOS/nix@`94a043f`/src/nix/develop.cc#L111-L143](https://github.com/NixOS/nix/blob/94a043ff3b0e9de92bdb62372f9a82186d8e871c/src/nix/develop.cc#L111-L143)
-> 
-> You can subsequently enter a saved shell by doing `nix develop ./profile` BTW.
+The versioned config was introduced in https://github.com/NixOS/nixpkgs/commit/0927405a371292e9abddb2365540e46e2f1cc2c7 and https://github.com/NixOS/nixpkgs/commit/c0e2aceef46033e43ab8b4f6aa0b36b25ba35f3d (https://github.com/NixOS/nixpkgs/pull/4410) to resolve https://github.com/NixOS/nixpkgs/issues/2050, there were also some issues with `xml:space` https://github.com/NixOS/nixpkgs/commit/b16994f7ce49ac1793837879f8e3ddc63c976a5f
 
-Is this safe to use? I don't see a garbage collection root created for `--profile`, which is what I fixed in [direnv-nix](https://github.com/nix-community/nix-direnv) in my `use flake` implementation. Apart from that one could do `cachix push ./profile` afterwards to achieve the same as `.inputDerivation`. The other remaining issue is that it is not easy to integrate in let's say hydra.
+Looking at the changes in https://github.com/NixOS/nixpkgs/pull/4410#issuecomment-58927000 it was really just minor relaxation of the schema. The unknown elements would already be skipped with a warning and the patch I sent upstream changes the unknown attributes severity to warning as well (and they were already ignored previously). For that reason backwards compatibility should not be an issue – the configs will continue to be parsed unless they change the format drastically, which is pretty unlikely with the upstream development pace. Forwards compatibility should not be an issue for the same reason.
+
+Outside of NixOS, we would use the unversioned config in either case so nothing changes there.
