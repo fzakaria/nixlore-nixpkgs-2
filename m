@@ -1,15 +1,28 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtkcord3: init at 0.0.4
-Date: Thu, 03 Sep 2020 19:04:49 +0000
-Message-ID: <96941.c686699383@nixpkgs.nixlore.dev>
-In-Reply-To: <96941@nixpkgs.nixlore.dev>
-References: <96941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vimPlugins: Refactor coc-* plugins and fix coc-go
+Date: Thu, 03 Sep 2020 19:06:11 +0000
+Message-ID: <96993.r482125550@nixpkgs.nixlore.dev>
+In-Reply-To: <96993@nixpkgs.nixlore.dev>
+References: <96993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96941#issuecomment-686699383
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96993#pullrequestreview-482125550
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@OPNA2608 thanks again! cchat-gtk looks very promising! https://media.discordapp.net/attachments/741347063077535874/751153593628753990/screenshot-1599159331.png#w=976;h=805
+Approved.
+
+diff LGTM
+gets rid of a bunch of boilerplate
+
+```
+https://github.com/NixOS/nixpkgs/pull/96993
+25 packages built:
+vimPlugins.clang_complete vimPlugins.coc-explorer vimPlugins.coc-go vimPlugins.coc-markdownlint vimPlugins.completion-nvim vimPlugins.csv-vim vimPlugins.denite-nvim vimPlugins.deol-nvim vimPlugins.nvim-lspconfig vimPlugins.nvim-treesitter vimPlugins.tagbar vimPlugins.vim-clap vimPlugins.vim-dirvish vimPlugins.vim-floaterm vimPlugins.vim-flutter vimPlugins.vim-html-template-literals vimPlugins.vim-lsp vimPlugins.vim-monokai vimPlugins.vim-polyglot vimPlugins.vim-sneak vimPlugins.vim-test vimPlugins.vim-vsnip vimPlugins.vimspector vimPlugins.vimtex vimPlugins.zenburn
+```
+
+still would like to hear from @timokau @evanjs
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
