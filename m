@@ -1,51 +1,33 @@
-From: "bratorange" <bratorange@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: unpack-bootstrap-tools.sh fails with exit code 127 because of dos line endings
-Date: Thu, 03 Sep 2020 19:12:13 +0000
-Message-ID: <97040@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hydrogen: 0.9.7 -> 1.0.1
+Date: Thu, 03 Sep 2020 19:16:09 +0000
+Message-ID: <97041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97040
-X-GitHub-Login: bratorange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97041
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-For some reason the script unpack-bootstrap-tools.sh has dos-line endings, which leads to an error durring the execution:
+Keep 0.9.7 as hydrogen_0 because 1.0.1 does not offer smooth transition for projects using the old default GMKit.
 
-```
-building '/nix/store/fivgcnmgkdpvkr61dncgfdk75867q1n5-bootstrap-tools.drv'...
-Unpacking the bootstrap tools...
-: not found7jsza0rlsp22fvjwybz13i89f1h0n2q9-unpack-bootstrap-tools.sh: line 5:
-builder for '/nix/store/fivgcnmgkdpvkr61dncgfdk75867q1n5-bootstrap-tools.drv' failed with exit code 127
-cannot build derivation '/nix/store/x054k67b58dyv6hsxpy5czlxl03b0fn8-acl-2.2.53.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/inji7vfc41l5s0scihc748cb81mxa10c-attr-2.4.48.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/1jcghvb4kwp330nkdb5swmxwjpfs2vjk-bash-4.4-p23.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/1jcghvb4kwp330nkdb5swmxwjpfs2vjk-bash-4.4-p23.drv', '/nix/store/qzfkz6ivplvr1kgidgkn0vl0fiangfsa-bash-interactive-4.4-p23.drv', '/nix/store/yn81f81c40zgximgnvl9yszwr7xvzwbs-stdenv-linux.drv' failed
-```
+###### Things done
 
-**To Reproduce**
-Im not sure, whether I will be able to provide reconstruction information. The things which reliable leads to this error on my system are the following:
-1. clone nixpkgs from github
-2. try to install a package with the repo as nixpkgs source:
-`nix-shell -I nixpkgs=/path/to/nixpkgs -p bash`
-
-**Expected behavior**
-The installation not failing.
-
-**Additional context**
-I think it has something to do with my system state. I encountered a similar problem with fetchGit, which would checkout dos line endings. After setting `git config --global core.autocrlf input` this Problem did not exist anymore.
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.7.15, NixOS, 20.03.2819.f0924dbf552 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.6`
- - channels(root): `"nixos-20.03.2819.f0924dbf552, unstable-20.09pre239164.b78e08e981a"`
- - channels(voidless): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/97040
+GitHub: https://github.com/NixOS/nixpkgs/pull/97041
+base-commit: 17d334e05c6a02a5f6aa1ac04332fa28931d64f6
