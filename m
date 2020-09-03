@@ -1,15 +1,15 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_cryptsetup:_Build_with_an_lvm2_that=E2=80=99s_b?= =?utf-8?q?uilt_with_udev?=
-Date: Thu, 03 Sep 2020 12:26:18 +0000
-Message-ID: <97002.closed.1599135978@nixpkgs.nixlore.dev>
-In-Reply-To: <97002@nixpkgs.nixlore.dev>
-References: <97002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinnwand: 1.2.1 -> 1.2.2
+Date: Thu, 03 Sep 2020 12:31:28 +0000
+Message-ID: <96595.c686456291@nixpkgs.nixlore.dev>
+In-Reply-To: <96595@nixpkgs.nixlore.dev>
+References: <96595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97002
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96595#issuecomment-686456291
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Their tests are fine, our tests are fine. Tested interactively. WFM.
