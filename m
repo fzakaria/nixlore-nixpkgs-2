@@ -1,20 +1,35 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "pstn" <pstn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptsetup, lvm2, systemd: Break cyclic dependency at a different point
-Date: Thu, 03 Sep 2020 17:38:15 +0000
-Message-ID: <97008.c686645169@nixpkgs.nixlore.dev>
-In-Reply-To: <97008@nixpkgs.nixlore.dev>
-References: <97008@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jellyfin: 10.6.3 -> 10.6.4
+Date: Thu, 03 Sep 2020 17:57:01 +0000
+Message-ID: <97033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97008#issuecomment-686645169
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97033
+X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh does this break the luks scenario, or just the tests?
+###### Motivation for this change
 
-If the luks scenario still works, I think we should go forward with the branchoff, I would rather not delay ZHF work for any one particular scenario. We could do a staging-20.09 cycle to integrate the changes after the branchoff.
+The old sources got depublished again, so please merge asap.
 
-EDIT:
-Also, a change from last year is that the "beta" period will be a week after ZHF starts (or more accurately, ZHF was pushed forward a week). So there will still be some time to iterate on this.
+As a more long term solution, I asked the devs to look into not depublishing their sources any more, otherwise we need to either build the combined package ourselves or need to mirror the tarball.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97033
+base-commit: 17d334e05c6a02a5f6aa1ac04332fa28931d64f6
