@@ -1,15 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptsetup, lvm2, systemd: Break cyclic dependency at a different point
-Date: Thu, 03 Sep 2020 13:38:24 +0000
-Message-ID: <97008.c686498179@nixpkgs.nixlore.dev>
-In-Reply-To: <97008@nixpkgs.nixlore.dev>
-References: <97008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fpc: 3.0.4 -> 3.2.0, add support for aarch64-linux
+Date: Thu, 03 Sep 2020 13:39:03 +0000
+Message-ID: <97006.rc482984613@nixpkgs.nixlore.dev>
+In-Reply-To: <97006.rc482960599@nixpkgs.nixlore.dev>
+References: <97006@nixpkgs.nixlore.dev> <97006.rc482960599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97008#issuecomment-686498179
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97006#discussion_r482984613
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This probably means that a change like in f6286dea8881e446f33a9b2faca8db43ec55aa45 needs to be made again as well.
+> diff --git a/pkgs/tools/system/ddrescueview/default.nix b/pkgs/tools/system/ddrescueview/default.nix
+> @@ -1,20 +1,24 @@
+> [...]
+>  
+> -stdenv.mkDerivation rec {
+> -  name = "ddrescueview-0.4alpha3";
+> +let
+> +  versionBase = "0.4";
+> +  versionSuffix = "alpha4";
+> +in stdenv.mkDerivation rec {
+> +  pname = "ddrescueview";
+
+Ah, a race condition in our GitHub use, I guess.
