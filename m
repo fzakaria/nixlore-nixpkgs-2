@@ -1,50 +1,25 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Calibre doesn't build anymore
-Date: Thu, 03 Sep 2020 15:08:30 +0000
-Message-ID: <97025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/python: mention sorting attribute names
+Date: Thu, 03 Sep 2020 15:10:22 +0000
+Message-ID: <96877.c686558974@nixpkgs.nixlore.dev>
+In-Reply-To: <96877@nixpkgs.nixlore.dev>
+References: <96877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97025
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96877#issuecomment-686558974
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+> Is there any practical reason behind this?
 
-Calibre requires on Python2 and dnspython. nixpkgs recently updated dnspython to version 2 (a7b5b18ab92f4f4b303d3d3526b91a28f627c68c) which requires Python3 (fe23db1fdd2d1edfdf009404bac01cd7d3e84706).
+From the perspective of the nix-cli? no
+From the perspective of a human? yes. 
+There's now just one location that "it should be located". Previously I would look at several locations to see which one was "most appropriate", now I can just type the package name until I find no results, and delete a character to find the package which contains the most similar prefix characters
 
-This is similar to https://github.com/NixOS/nixpkgs/pull/96625.
+> We should probably enforce some sort of pre commit hook to make sure it's sorted? 
 
-**To Reproduce**
+This may be hard since we would have to "sort on paragraphs, while filtering out comments". It's likely to be do-able, but some of the expressions when I was initially sorting them were hard to handle.
 
-```
-nix-build -A calibre
-```
-
-**Notify maintainers**
-
-/cc @domenkozar @pSub @AndersonTorres 
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.0-10-amd64, Debian GNU/Linux, 10 (buster)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.7`
- - channels(root): `"nixpkgs-20.09pre240426.f9567594d5a"`
- - channels(cassou): `"home-manager, nixpkgs-20.09pre240426.f9567594d5a"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/97025
+I also thought of including this my `nix-template` cli tool https://github.com/jonringer/nix-template/issues/5
