@@ -1,27 +1,15 @@
-From: "elseym" <elseym@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] unifi-poller: add service and prometheus-exporter
-Date: Thu, 03 Sep 2020 18:03:32 +0000
-Message-ID: <96830.rc483161026@nixpkgs.nixlore.dev>
-In-Reply-To: <96830.rc481060378@nixpkgs.nixlore.dev>
-References: <96830@nixpkgs.nixlore.dev> <96830.rc481060378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dash: Fix cross build
+Date: Thu, 03 Sep 2020 18:10:16 +0000
+Message-ID: <96970.merged.1599156616@nixpkgs.nixlore.dev>
+In-Reply-To: <96970@nixpkgs.nixlore.dev>
+References: <96970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96830#discussion_r483161026
-X-GitHub-Login: elseym
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96970
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/unifi-poller.nix b/nixos/modules/services/monitoring/prometheus/exporters/unifi-poller.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    };
-> +  });
-> +
-> +in {
-> +  port = 9130;
-> +
-> +  extraOpts = options.services.unifi-poller.unifi // {
-> +    debug = mkEnableOption "debugging output, also error reporting via prometheus.";
-
-...but i think the description is a bit off. 😄 i'll try and find a better one
+Merged into master as bd3583fc712142fc77c333c202c7e81819b39da7.
