@@ -1,15 +1,15 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-unstable is blocked because of failing luks-format1 test
-Date: Thu, 03 Sep 2020 18:58:24 +0000
-Message-ID: <96479.c686696247@nixpkgs.nixlore.dev>
-In-Reply-To: <96479@nixpkgs.nixlore.dev>
-References: <96479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] netdata: 1.23.2 -> 1.24.0
+Date: Thu, 03 Sep 2020 19:55:49 +0000
+Message-ID: <96523.merged.1599162949@nixpkgs.nixlore.dev>
+In-Reply-To: <96523@nixpkgs.nixlore.dev>
+References: <96523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96479#issuecomment-686696247
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96523
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat I believe I’ve now addressed that issue by simply reverting f6286dea8881e446f33a9b2faca8db43ec55aa45; see my [explanation](https://github.com/NixOS/nixpkgs/pull/97008#issuecomment-686691514_) in #97008.
+Merged into master as 3a6cea9ea63fe65a27b492a74bc950b054f3b46b.
