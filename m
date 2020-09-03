@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] adobe-reader: add knownVulnerabilities
-Date: Thu, 03 Sep 2020 04:43:04 +0000
-Message-ID: <96893.c686248839@nixpkgs.nixlore.dev>
-In-Reply-To: <96893@nixpkgs.nixlore.dev>
-References: <96893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/installer: enable sshd by default
+Date: Thu, 03 Sep 2020 04:46:05 +0000
+Message-ID: <96991.c686249583@nixpkgs.nixlore.dev>
+In-Reply-To: <96991@nixpkgs.nixlore.dev>
+References: <96991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96893#issuecomment-686248839
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96991#issuecomment-686249583
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's not wait anymore.  Merging doesn't prevent further improvements to the message, etc. (first in master, though)
+@Mic92 This does seem easier. I believe there's also documentation in the nixos manual, could you also update that?
