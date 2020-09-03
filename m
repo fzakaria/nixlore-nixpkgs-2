@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "thoreinstein" <thoreinstein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bambootracker: 0.4.3 -> 0.4.4
-Date: Thu, 03 Sep 2020 08:49:37 +0000
-Message-ID: <95983.c686349322@nixpkgs.nixlore.dev>
-In-Reply-To: <95983@nixpkgs.nixlore.dev>
-References: <95983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add vscode-json-languageserver-bin node package
+Date: Thu, 03 Sep 2020 12:03:03 +0000
+Message-ID: <95760.c686442339@nixpkgs.nixlore.dev>
+In-Reply-To: <95760@nixpkgs.nixlore.dev>
+References: <95760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95983#issuecomment-686349322
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95760#issuecomment-686442339
+X-GitHub-Login: thoreinstein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/289
+@roberth Done
