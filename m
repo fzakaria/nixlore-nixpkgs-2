@@ -1,23 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst_all_1.gst-rtsp-server: fix pkgconfig includedir and libdir
-Date: Thu, 03 Sep 2020 09:17:48 +0000
-Message-ID: <97003.rc482832492@nixpkgs.nixlore.dev>
-In-Reply-To: <97003.patch.f000c8a88433@nixpkgs.nixlore.dev>
-References: <97003@nixpkgs.nixlore.dev> <97003.patch.f000c8a88433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: nodejs: Update override example to use overlays
+Date: Thu, 03 Sep 2020 09:22:07 +0000
+Message-ID: <96963.rc482835362@nixpkgs.nixlore.dev>
+In-Reply-To: <96963.rc482807083@nixpkgs.nixlore.dev>
+References: <96963@nixpkgs.nixlore.dev> <96963.rc482807083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97003#discussion_r482832492
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96963#discussion_r482835362
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gstreamer/rtsp-server/default.nix b/pkgs/development/libraries/gstreamer/rtsp-server/default.nix
-> @@ -20,6 +20,12 @@ stdenv.mkDerivation rec {
+> diff --git a/doc/languages-frameworks/node.section.md b/doc/languages-frameworks/node.section.md
+> @@ -25,12 +25,13 @@ build system it uses. Here are some examples:
+> [...]
+> -requires `node-gyp-build`, so we override its expression in `default.nix`:
+> +requires `node-gyp-build`, so [we override](https://github.com/NixOS/nixpkgs/blob/32f5e5da4a1b3f0595527f5195ac3a91451e9b56/pkgs/development/node-packages/default.nix#L37-L40) its expression in [`default.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/node-packages/default.nix):
 >  
->    outputs = [ "out" "dev" ];
->  
-> +  # To use split outputs, we need this so double prefix won't be used in the
-> +  # pkg-config files
+>  ```nix
+> -dat = nodePackages.dat.override (oldAttrs: {
+> -  buildInputs = oldAttrs.buildInputs ++ [ nodePackages.node-gyp-build ];
+> -});
+> +    dat = super.dat.override {
 
-Could you move this just before the patch. And also add a link to the merge request so we can track when this will become unnecessary.
+Apparently no. You can see all other overrides (using `override`) at https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/node-packages/default.nix .
