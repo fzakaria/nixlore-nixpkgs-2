@@ -1,15 +1,25 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "tijolao" <tijolao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.beetle-psx: 0-unstable-2026-11-27 -> 0-unstable-2026-12-11
-Date: Mon, 14 Dec 2026 02:06:45 +0000
-Message-ID: <601579.c7685207299@nixpkgs.nixlore.dev>
-In-Reply-To: <601579@nixpkgs.nixlore.dev>
-References: <601579@nixpkgs.nixlore.dev>
+Subject: PlaidML
+Date: Thu, 03 Sep 2020 23:21:06 +0000
+Message-ID: <97056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601579#issuecomment-7685207299
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97056
+X-GitHub-Login: tijolao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+**Project description**
+
+PlaidML is a framework for making deep learning work everywhere. It works as Keras backend with support to OpenCL, Metal, Vulkan and CUDA.
+
+**Metadata**
+
+* homepage URL: https://github.com/plaidml/plaidml
+* source URL: https://github.com/plaidml/plaidml
+* license: apache v2
+* platforms: unix, linux, darwin, ...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/97056
