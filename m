@@ -1,29 +1,33 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] freeswitch: 1.10.3 -> 1.10.5
-Date: Thu, 03 Sep 2020 07:23:47 +0000
-Message-ID: <96987.rc482762169@nixpkgs.nixlore.dev>
-In-Reply-To: <96987.patch.9d39bd3e003f@nixpkgs.nixlore.dev>
-References: <96987@nixpkgs.nixlore.dev> <96987.patch.9d39bd3e003f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coqPackages.paramcoq: init at 1.1.2 for Coq 8.12
+Date: Thu, 03 Sep 2020 07:30:28 +0000
+Message-ID: <97001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96987#discussion_r482762169
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97001
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/sofia-sip/default.nix b/pkgs/development/libraries/sofia-sip/default.nix
-> @@ -1,19 +1,22 @@
-> [...]
-> -  nativeBuildInputs = [ pkgconfig ];
-> +  nativeBuildInputs = [ autoreconfHook pkgconfig ];
->  
->    meta = with stdenv.lib; {
->      description = "Open-source SIP User-Agent library, compliant with the IETF RFC3261 specification";
-> -    homepage = "http://sofia-sip.sourceforge.net/";
-> +    homepage = "https://github.com/freeswitch/sofia-sip";
->      platforms = platforms.linux;
+###### Motivation for this change
 
-```suggestion
-    platforms = platforms.unix;
-```
+Support for Coq 8.12
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97001
+base-commit: 02a2649220887363e7730cfb2f0dcc3c4cf17f06
