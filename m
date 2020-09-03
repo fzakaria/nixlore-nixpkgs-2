@@ -1,27 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mympd: init at 6.8.1
-Date: Thu, 03 Sep 2020 08:28:36 +0000
-Message-ID: <96673.rc482801209@nixpkgs.nixlore.dev>
-In-Reply-To: <96673.rc482263385@nixpkgs.nixlore.dev>
-References: <96673@nixpkgs.nixlore.dev> <96673.rc482263385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: nodejs: Update override example to use overlays
+Date: Thu, 03 Sep 2020 08:38:18 +0000
+Message-ID: <96963.rc482807083@nixpkgs.nixlore.dev>
+In-Reply-To: <96963.patch.c67bcd23d487@nixpkgs.nixlore.dev>
+References: <96963@nixpkgs.nixlore.dev> <96963.patch.c67bcd23d487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96673#discussion_r482801209
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96963#discussion_r482807083
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/mympd/default.nix b/pkgs/applications/audio/mympd/default.nix
-> @@ -0,0 +1,54 @@
+> diff --git a/doc/languages-frameworks/node.section.md b/doc/languages-frameworks/node.section.md
+> @@ -25,12 +25,13 @@ build system it uses. Here are some examples:
 > [...]
-> +  hardeningDisable = [ "strictoverflow" ];
-> +
-> +  meta = {
-> +    homepage = "https://jcorporation.github.io/myMPD/";
-> +    description = "A standalone and mobile friendly web mpd client with a tiny footprint and advanced features";
-> +    maintainers = [ stdenv.lib.maintainers.doronbehar ];
-> +    platforms = stdenv.lib.platforms.unix;
-> +    license = stdenv.lib.licenses.gpl2;
+> -requires `node-gyp-build`, so we override its expression in `default.nix`:
+> +requires `node-gyp-build`, so [we override](https://github.com/NixOS/nixpkgs/blob/32f5e5da4a1b3f0595527f5195ac3a91451e9b56/pkgs/development/node-packages/default.nix#L37-L40) its expression in [`default.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/node-packages/default.nix):
+>  
+>  ```nix
+> -dat = nodePackages.dat.override (oldAttrs: {
+> -  buildInputs = oldAttrs.buildInputs ++ [ nodePackages.node-gyp-build ];
+> -});
+> +    dat = super.dat.override {
 
-Thanks :).
+Shouldn't this be an `overrideAttrs`?
