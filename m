@@ -1,33 +1,23 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] nixos/packetbeat: Add basic module for packetbeat
-Date: Thu, 03 Sep 2020 16:06:03 +0000
-Message-ID: <94862.c686594866@nixpkgs.nixlore.dev>
-In-Reply-To: <94862@nixpkgs.nixlore.dev>
-References: <94862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meshlab: 2020.03 -> 2020.07
+Date: Thu, 03 Sep 2020 19:58:40 +0000
+Message-ID: <94579.rc483220839@nixpkgs.nixlore.dev>
+In-Reply-To: <94579.patch.48b902dcd788@nixpkgs.nixlore.dev>
+References: <94579@nixpkgs.nixlore.dev> <94579.patch.48b902dcd788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94862#issuecomment-686594866
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94579#discussion_r483220839
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`freeformType` shouldn't be within the option definitions, so do this to fix it:
-```patch
-diff --git a/nixos/modules/services/logging/packetbeat.nix b/nixos/modules/services/logging/packetbeat.nix
-index 97f4c03944f..4a32cc27213 100644
---- a/nixos/modules/services/logging/packetbeat.nix
-+++ b/nixos/modules/services/logging/packetbeat.nix
-@@ -35,8 +35,8 @@ in
- 
-       settings = mkOption {
-         type = types.submodule {
-+          freeformType = format.type;
-           options = {
--            freeformType = format.type;
-             name = mkOption {
-               type = types.str;
-               default = "packetbeat";
-```
+> diff --git a/pkgs/applications/graphics/meshlab/default.nix b/pkgs/applications/graphics/meshlab/default.nix
+> @@ -17,7 +17,7 @@
+>  
+>  mkDerivation rec {
+>    pname = "meshlab";
+> -  version = "2020.03";
+> +  version = "2020.07";
 
-You also need to rebase your PR on master again, because in the current version `freeformType` isn't implemented yet
+Hold on - you've changed the `version`, but you haven't changed anything about the `fetchFromGitHub` call below. So it's still building the old code.
