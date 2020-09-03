@@ -1,33 +1,65 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dune_2: 2.7.0 -> 2.7.1
-Date: Thu, 03 Sep 2020 05:53:57 +0000
-Message-ID: <96995@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocamlPackages.csexp: init at 1.3.1
+Date: Thu, 03 Sep 2020 05:53:58 +0000
+Message-ID: <96995.patch.a1938775c3c9@nixpkgs.nixlore.dev>
+In-Reply-To: <96995@nixpkgs.nixlore.dev>
+References: <96995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96995/commits/a1938775c3c90d5d12d15fa5ab1846c865628ffd
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-https://github.com/ocaml/dune/releases/tag/2.7.1
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96995
-base-commit: fd457ecb6cc57d4d22f97328587cb7cd4150c75b
+ .../ocaml-modules/csexp/default.nix           | 26 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/csexp/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/csexp/default.nix b/pkgs/development/ocaml-modules/csexp/default.nix
+new file mode 100644
+index 000000000000..512748907003
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/csexp/default.nix
+@@ -0,0 +1,26 @@
++{ lib, fetchurl, buildDunePackage }:
++
++buildDunePackage rec {
++  pname = "csexp";
++  version = "1.3.1";
++
++  useDune2 = true;
++
++  minimumOCamlVersion = "4.08";
++
++  src = fetchurl {
++    url = "https://github.com/ocaml-dune/csexp/releases/download/${version}/csexp-${version}.tbz";
++    sha256 = "0maihbqbqq9bwr0r1cv51r3m4hrkx9cf5wnxcz7rjgn13lcc9s49";
++  };
++
++  postPatch = ''
++    substituteInPlace src/csexp.ml --replace Result.result Result.t
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/ocaml-dune/csexp";
++    description = "Minimal support for Canonical S-expressions";
++    license = licenses.mit;
++    maintainers = [ maintainers.marsam ];
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 32bb7d337860..d0dc0bf1e918 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -173,6 +173,8 @@ let
+ 
+     cryptokit = callPackage ../development/ocaml-modules/cryptokit { };
+ 
++    csexp = callPackage ../development/ocaml-modules/csexp { };
++
+     cstruct =
+       if lib.versionAtLeast ocaml.version "4.2"
+       then callPackage ../development/ocaml-modules/cstruct {}
