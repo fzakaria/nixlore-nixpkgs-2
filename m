@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.piqi-ocaml:_0.7.5_=E2=86=92_0.7.7?=
-Date: Thu, 03 Sep 2020 13:27:30 +0000
-Message-ID: <96581.merged.1599139650@nixpkgs.nixlore.dev>
-In-Reply-To: <96581@nixpkgs.nixlore.dev>
-References: <96581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/python: mention sorting attribute names
+Date: Thu, 03 Sep 2020 13:28:34 +0000
+Message-ID: <96877.c686491121@nixpkgs.nixlore.dev>
+In-Reply-To: <96877@nixpkgs.nixlore.dev>
+References: <96877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96581
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96877#issuecomment-686491121
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 53bce4da36f7a789929c983d29aebbaf873c7bef.
+We should probably enforce some sort of pre commit hook to make sure it's sorted? Along with maybe a CI check.
