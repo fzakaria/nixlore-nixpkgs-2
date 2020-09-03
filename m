@@ -1,34 +1,34 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "Damien Cassou" <damien@cassou.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs: Add missing patches to the Emacs derivations
-Date: Thu, 03 Sep 2020 15:13:46 +0000
-Message-ID: <97026@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs: Add missing patches to the Emacs derivations
+Date: Thu, 03 Sep 2020 15:13:47 +0000
+Message-ID: <97026.patch.556b29dd3efe@nixpkgs.nixlore.dev>
+In-Reply-To: <97026@nixpkgs.nixlore.dev>
+References: <97026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97026/commits/556b29dd3efe7a064d2eee8af635bcb23d21bda5
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+patches were removed by a recent refactoring of Emacs packages:
 
-###### Motivation for this change
-
-A recent change (967259e6b495c19aa367d598e8d20d73475d2cfc) to how Emacs derivations are written introduced a bug: patches are not taken into consideration during the builds anymore.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+  967259e6b49 * emacs: Factor out expression to a generic build
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97026
-base-commit: 9fd106a33cb26bc9d6c4fcd329dd3cba5b63e914
+ pkgs/applications/editors/emacs/generic.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/emacs/generic.nix b/pkgs/applications/editors/emacs/generic.nix
+index 69bb51e10f20..2067d6c77789 100644
+--- a/pkgs/applications/editors/emacs/generic.nix
++++ b/pkgs/applications/editors/emacs/generic.nix
+@@ -42,7 +42,7 @@ assert withXwidgets -> withGTK3 && webkitgtk != null;
+ let
+ 
+ in stdenv.mkDerivation {
+-  inherit pname version;
++  inherit pname version patches;
+ 
+   src = fetchurl {
+     url = "mirror://gnu/emacs/${name}.tar.xz";
