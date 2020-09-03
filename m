@@ -1,27 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dune_2: 2.7.0 -> 2.7.1
-Date: Thu, 03 Sep 2020 07:41:50 +0000
-Message-ID: <96995.rc482772698@nixpkgs.nixlore.dev>
-In-Reply-To: <96995.patch.e26842108d16@nixpkgs.nixlore.dev>
-References: <96995@nixpkgs.nixlore.dev> <96995.patch.e26842108d16@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-network-displays: init at 0.90.4
+Date: Thu, 03 Sep 2020 07:58:04 +0000
+Message-ID: <96951.rc482782677@nixpkgs.nixlore.dev>
+In-Reply-To: <96951.rc481864774@nixpkgs.nixlore.dev>
+References: <96951@nixpkgs.nixlore.dev> <96951.rc481864774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96995#discussion_r482772698
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96951#discussion_r482782677
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ocaml/dune/2.nix b/pkgs/development/tools/ocaml/dune/2.nix
-> @@ -1,22 +1,30 @@
+> diff --git a/pkgs/desktops/gnome-3/apps/gnome-network-displays/default.nix b/pkgs/desktops/gnome-3/apps/gnome-network-displays/default.nix
+> @@ -0,0 +1,73 @@
 > [...]
-> +    sha256 = "0lnfmc06yhbdiv6mmp0aksnnvzz4aw4zabrdg89p5msyzir3qrvn";
->    };
->  
->    buildInputs = [ ocaml findlib ];
->  
->    buildFlags = "release";
->  
-> +  patches = [
+> +    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+> +    sha256 = "04snnfz5jxxpjkrwa7dchc2h4shszi8mq9g3ihvsvipgzjw3d498";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    meson
+> +    ninja
+> +    cmake
 
-This attribute should be inherited in dune-build-info…
+LOL. I wish I could give two stars to that repo :).
