@@ -1,15 +1,17 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.swspotify: init at 1.2.1, swaglyrics: init at 1.2.2
-Date: Thu, 03 Sep 2020 12:21:39 +0000
-Message-ID: <96051.c686451111@nixpkgs.nixlore.dev>
-In-Reply-To: <96051@nixpkgs.nixlore.dev>
-References: <96051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/unifi-poller: add unifi-poller service
+Date: Thu, 03 Sep 2020 15:01:46 +0000
+Message-ID: <95994.c686553276@nixpkgs.nixlore.dev>
+In-Reply-To: <95994@nixpkgs.nixlore.dev>
+References: <95994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96051#issuecomment-686451111
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95994#issuecomment-686553276
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently stale. I suggest merging without checks for now.
+Thanks for this!
+
+I think I prefer the JSON-based approach in #96830 — it uses existing structured-data mechanisms and is less susceptible to escaping issues than generating shell script, as well as providing integration with the prometheus exporter structure and a test, albeit simple. Does this cover any use cases I may have missed which #96830 doesn't?
