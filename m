@@ -1,64 +1,68 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] jbigkit: fix cross-compilation
-Date: Thu, 03 Sep 2020 20:25:13 +0000
-Message-ID: <97045.patch.d509c583fc21@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] netpbm: Fix cross-compilation
+Date: Thu, 03 Sep 2020 20:25:14 +0000
+Message-ID: <97045.patch.43ea7e011d08@nixpkgs.nixlore.dev>
 In-Reply-To: <97045@nixpkgs.nixlore.dev>
 References: <97045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97045/commits/d509c583fc217ea24b3bf41be757f287854a8f23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97045/commits/43ea7e011d0866a54f8bf23928ed47c0defac335
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-Authored-By: Christian Kampka <christian@kampka.net>
 ---
- pkgs/development/libraries/jbigkit/default.nix | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+ pkgs/tools/graphics/netpbm/default.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-diff --git a/pkgs/development/libraries/jbigkit/default.nix b/pkgs/development/libraries/jbigkit/default.nix
-index dbf728e7d828..c21d51bc5a7c 100644
---- a/pkgs/development/libraries/jbigkit/default.nix
-+++ b/pkgs/development/libraries/jbigkit/default.nix
-@@ -8,15 +8,23 @@ stdenv.mkDerivation rec {
-     sha256 = "0cnrcdr1dwp7h7m0a56qw09bv08krb37mpf7cml5sjdgpyv0cwfy";
-   };
+diff --git a/pkgs/tools/graphics/netpbm/default.nix b/pkgs/tools/graphics/netpbm/default.nix
+index 75decbf06fde..2f9188b483e6 100644
+--- a/pkgs/tools/graphics/netpbm/default.nix
++++ b/pkgs/tools/graphics/netpbm/default.nix
+@@ -13,6 +13,7 @@
+ , libtiff
+ , enableX11 ? false
+ , libX11
++, buildPackages
+ }:
  
-+  makeFlags = [
-+    "CC=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc"
-+    "AR=${stdenv.lib.getBin stdenv.cc.bintools.bintools}/bin/${stdenv.cc.targetPrefix}ar"
-+    "RANLIB=${stdenv.lib.getBin stdenv.cc.bintools.bintools}/bin/${stdenv.cc.targetPrefix}ranlib"
-+  ];
+ stdenv.mkDerivation {
+@@ -44,12 +45,22 @@ stdenv.mkDerivation {
+     jbigkit
+   ] ++ lib.optional enableX11 libX11;
+ 
++
++  strictDeps = true;
++
+   enableParallelBuilding = true;
+ 
++  # Environment variables
++  STRIPPROG = "${stdenv.lib.getBin stdenv.cc.bintools.bintools}/bin/${stdenv.cc.targetPrefix}strip";
 +
    postPatch = ''
-     sed -i 's/^\(CFLAGS.*\)$/\1 -fPIC/' Makefile
--  '' + stdenv.lib.optionalString stdenv.cc.isClang ''
+     # Install libnetpbm.so symlink to correct destination
+     substituteInPlace lib/Makefile \
+       --replace '/sharedlink' '/lib'
 +
-     for f in Makefile libjbig/Makefile pbmtools/Makefile; do
--        substituteInPlace $f --replace "CC = gcc" "CC = clang"
-+        sed -i -E 's/\bar /$(AR) /g;s/\branlib /$(RANLIB) /g' "$f"
-     done
++    # TODO: move to config.mk in 10.91.4
++    substituteInPlace GNUmakefile \
++        --replace 'pkg-config' '${buildPackages.pkgconfig}/bin/${buildPackages.pkgconfig.targetPrefix}pkg-config'
    '';
  
-   installPhase = ''
-+    runHook preInstall
-+
-     install -D -m644 libjbig/libjbig.a $out/lib/libjbig.a
-     install -D -m644 libjbig/libjbig85.a $out/lib/libjbig85.a
-     install -D -m644 libjbig/jbig.h $out/include/jbig.h
-@@ -30,12 +38,14 @@ stdenv.mkDerivation rec {
-     install -D -m755 pbmtools/pbmtojbg $out/bin/pbmtojbg
-     install -D -m755 pbmtools/jbgtopbm85 $out/bin/jbgtopbm85
-     install -D -m755 pbmtools/pbmtojbg85 $out/bin/pbmtojbg85
-+
-+    runHook postInstall
-   '';
+   configurePhase = ''
+@@ -60,6 +71,13 @@ stdenv.mkDerivation {
+     # Disable building static library
+     echo "STATICLIB_TOO = N" >> config.mk
  
-   meta = with stdenv.lib; {
-     homepage = "http://www.cl.cam.ac.uk/~mgk25/jbigkit/";
-     description = "A software implementation of the JBIG1 data compression standard";
--    license = licenses.gpl2;
-+    license = licenses.gpl2Plus;
-     platforms = platforms.all;
-   };
- }
++    # Enable cross-compilation
++    echo 'AR = ${stdenv.lib.getBin stdenv.cc.bintools.bintools}/bin/${stdenv.cc.targetPrefix}ar' >> config.mk
++    echo 'CC = ${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc' >> config.mk
++    echo 'CC_FOR_BUILD = ${buildPackages.stdenv.cc}/bin/${buildPackages.stdenv.cc.targetPrefix}cc' >> config.mk
++    echo 'LD_FOR_BUILD = $(CC_FOR_BUILD)' >> config.mk
++    echo 'RANLIB = ${stdenv.lib.getBin stdenv.cc.bintools.bintools}/bin/${stdenv.cc.targetPrefix}ranlib' >> config.mk
++
+     # Use libraries from Nixpkgs
+     echo "TIFFLIB = libtiff.so" >> config.mk
+     echo "TIFFLIB_NEEDS_JPEG = N" >> config.mk
