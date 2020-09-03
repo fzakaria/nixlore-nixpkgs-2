@@ -1,17 +1,27 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] Update Haskell package set to LTS 16.12 (plus other fixes)
-Date: Thu, 03 Sep 2020 07:39:21 +0000
-Message-ID: <96560.c686314540@nixpkgs.nixlore.dev>
-In-Reply-To: <96560@nixpkgs.nixlore.dev>
-References: <96560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dune_2: 2.7.0 -> 2.7.1
+Date: Thu, 03 Sep 2020 07:41:50 +0000
+Message-ID: <96995.rc482772698@nixpkgs.nixlore.dev>
+In-Reply-To: <96995.patch.e26842108d16@nixpkgs.nixlore.dev>
+References: <96995@nixpkgs.nixlore.dev> <96995.patch.e26842108d16@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96560#issuecomment-686314540
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96995#discussion_r482772698
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Question: When I understand it correctly friday is the date of branch off. Will we do this merge before branch off or will we backport it?
+> diff --git a/pkgs/development/tools/ocaml/dune/2.nix b/pkgs/development/tools/ocaml/dune/2.nix
+> @@ -1,22 +1,30 @@
+> [...]
+> +    sha256 = "0lnfmc06yhbdiv6mmp0aksnnvzz4aw4zabrdg89p5msyzir3qrvn";
+>    };
+>  
+>    buildInputs = [ ocaml findlib ];
+>  
+>    buildFlags = "release";
+>  
+> +  patches = [
 
-I believe that back-porting important fixes into the release branch is the way to go.
+This attribute should be inherited in dune-build-info…
