@@ -1,31 +1,47 @@
-From: =?utf-8?q?Samuel_Gr=C3=A4fenstein?= <git@samuelgrf.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kwin-tiling: fix typo
-Date: Thu, 03 Sep 2020 14:19:36 +0000
-Message-ID: <97022.patch.31cb1dc75526@nixpkgs.nixlore.dev>
-In-Reply-To: <97022@nixpkgs.nixlore.dev>
-References: <97022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dune_2: 2.7.0 -> 2.7.1
+Date: Thu, 03 Sep 2020 14:19:47 +0000
+Message-ID: <96995.c686524862@nixpkgs.nixlore.dev>
+In-Reply-To: <96995@nixpkgs.nixlore.dev>
+References: <96995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97022/commits/31cb1dc7552621a7cba2e6a7bc8785c535a9b8a9
-X-GitHub-Login: samuelgrf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96995#issuecomment-686524862
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/plasma-5/kwin/scripts/tiling.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+There is an easy patch to csexp:
 
-diff --git a/pkgs/desktops/plasma-5/kwin/scripts/tiling.nix b/pkgs/desktops/plasma-5/kwin/scripts/tiling.nix
-index da424d04da90..8a455cb88826 100644
---- a/pkgs/desktops/plasma-5/kwin/scripts/tiling.nix
-+++ b/pkgs/desktops/plasma-5/kwin/scripts/tiling.nix
-@@ -31,7 +31,7 @@ mkDerivation rec {
-     plasmapkg2 --type kwinscript --install ${src} --packageroot $out/share/kwin/scripts
-     install -Dm644 ${src}/metadata.desktop $out/share/kservices5/kwin-script-tiling.desktop
+~~~
+diff --git a/pkgs/development/ocaml-modules/csexp/default.nix b/pkgs/development/ocaml-modules/csexp/default.nix
+index 826372ef196..51274890700 100644
+--- a/pkgs/development/ocaml-modules/csexp/default.nix
++++ b/pkgs/development/ocaml-modules/csexp/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, fetchurl, buildDunePackage, result }:
++{ lib, fetchurl, buildDunePackage }:
  
--    runHook postInstalll
-+    runHook postInstall
-   '';
+ buildDunePackage rec {
+   pname = "csexp";
+@@ -6,14 +6,16 @@ buildDunePackage rec {
+ 
+   useDune2 = true;
+ 
+-  minimumOCamlVersion = "4.02.3";
++  minimumOCamlVersion = "4.08";
+ 
+   src = fetchurl {
+     url = "https://github.com/ocaml-dune/csexp/releases/download/${version}/csexp-${version}.tbz";
+     sha256 = "0maihbqbqq9bwr0r1cv51r3m4hrkx9cf5wnxcz7rjgn13lcc9s49";
+   };
+ 
+-  propagatedBuildInputs = [ result ];
++  postPatch = ''
++    substituteInPlace src/csexp.ml --replace Result.result Result.t
++  '';
  
    meta = with lib; {
+     homepage = "https://github.com/ocaml-dune/csexp";
+~~~
