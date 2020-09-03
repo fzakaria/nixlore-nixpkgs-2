@@ -1,17 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fpc: 3.0.4 -> 3.2.0, add support for aarch64-linux
-Date: Thu, 03 Sep 2020 13:42:02 +0000
-Message-ID: <97006.c686500611@nixpkgs.nixlore.dev>
-In-Reply-To: <97006@nixpkgs.nixlore.dev>
-References: <97006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptsetup, lvm2, systemd: Break cyclic dependency at a different point
+Date: Thu, 03 Sep 2020 13:42:30 +0000
+Message-ID: <97008.c686500922@nixpkgs.nixlore.dev>
+In-Reply-To: <97008@nixpkgs.nixlore.dev>
+References: <97008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97006#issuecomment-686500611
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97008#issuecomment-686500922
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, the patch is of course likely to fail in a slightly more obvious way but sooner…
+I dont fully understand what was done there and why; but I think @flokli has more context.
 
-But the state after the PR looks OK
+The test suite passed by the way
