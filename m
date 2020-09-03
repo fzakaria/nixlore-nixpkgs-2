@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 92: luajit-2.0.5: 1 advisory [7.5]
-Date: Thu, 03 Sep 2020 12:19:20 +0000
-Message-ID: <96828.c686450014@nixpkgs.nixlore.dev>
-In-Reply-To: <96828@nixpkgs.nixlore.dev>
-References: <96828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptsetup, lvm2, systemd: Break cyclic dependency at a different point
+Date: Thu, 03 Sep 2020 12:19:51 +0000
+Message-ID: <97008.c686450247@nixpkgs.nixlore.dev>
+In-Reply-To: <97008@nixpkgs.nixlore.dev>
+References: <97008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96828#issuecomment-686450014
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97008#issuecomment-686450247
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yes, vulnix considers _2.0.5-2020-08-05_ > _2.0.5_
+I'm building this PR locally to test it out; but it's taking a while.  This looks better than https://github.com/NixOS/nixpkgs/pull/97002 to me though. So feel free to close that one already
