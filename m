@@ -1,15 +1,21 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "sweber83" <sweber83@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptsetup, lvm2, systemd: Break cyclic dependency at a different point
-Date: Thu, 03 Sep 2020 19:35:43 +0000
-Message-ID: <97008.c686713721@nixpkgs.nixlore.dev>
-In-Reply-To: <97008@nixpkgs.nixlore.dev>
-References: <97008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zigbee2mqtt: 1.14.2 -> 1.14.3
+Date: Thu, 03 Sep 2020 19:36:25 +0000
+Message-ID: <96863.r482144684@nixpkgs.nixlore.dev>
+In-Reply-To: <96863@nixpkgs.nixlore.dev>
+References: <96863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97008#issuecomment-686713721
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96863#pullrequestreview-482144684
+X-GitHub-Login: sweber83
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd say two commits that only work together qualifies as a "logical unit".
+Approved.
+
+@mweinelt 
+Looks good to me.
+I deployed this version on a pi and everything is working, so far!
+
+Reviewed-by: sweber83 <sweber83@users.noreply.github.com>
