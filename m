@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gocryptfs: 1.7.1 -> 1.8.0
-Date: Thu, 03 Sep 2020 20:03:16 +0000
-Message-ID: <96567.merged.1599163396@nixpkgs.nixlore.dev>
-In-Reply-To: <96567@nixpkgs.nixlore.dev>
-References: <96567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] unifi-poller: add service and prometheus-exporter
+Date: Thu, 03 Sep 2020 20:06:05 +0000
+Message-ID: <96830.rc483224344@nixpkgs.nixlore.dev>
+In-Reply-To: <96830.rc481063996@nixpkgs.nixlore.dev>
+References: <96830@nixpkgs.nixlore.dev> <96830.rc481063996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96567
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96830#discussion_r483224344
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 328e886df05f3f1ca9609df1b7bc93b59ea13178.
+> diff --git a/nixos/modules/services/monitoring/unifi-poller.nix b/nixos/modules/services/monitoring/unifi-poller.nix
+> @@ -0,0 +1,227 @@
+> [...]
+> +        default = "unifi";
+> +        description = ''
+> +          Database name. Database should exist.
+> +        '';
+> +      };
+> +      verify_ssl = mkOption {
+> +        type = types.bool;
+> +        default = false;
+
+This is for the influxdb connection, not the unifi one
