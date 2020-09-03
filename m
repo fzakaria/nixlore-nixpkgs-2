@@ -1,15 +1,19 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/installer: enable sshd by default
-Date: Thu, 03 Sep 2020 18:58:08 +0000
-Message-ID: <96991.c686696117@nixpkgs.nixlore.dev>
-In-Reply-To: <96991@nixpkgs.nixlore.dev>
-References: <96991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gocryptfs: 1.7.1 -> 1.8.0
+Date: Thu, 03 Sep 2020 18:59:39 +0000
+Message-ID: <96567.r482121067@nixpkgs.nixlore.dev>
+In-Reply-To: <96567@nixpkgs.nixlore.dev>
+References: <96567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96991#issuecomment-686696117
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96567#pullrequestreview-482121067
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we also have it spit out it's current IP to TTY after auto-login? Just so we don't have to nmap our own network or boot up our router mgmt software just to check leases?
+Approved.
+
+Tested, works
+
+Reviewed-by: prusnak <prusnak@users.noreply.github.com>
