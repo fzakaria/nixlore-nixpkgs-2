@@ -1,27 +1,33 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cordless: init at 2020-08-30
-Date: Thu, 03 Sep 2020 21:58:35 +0000
-Message-ID: <96940.rc483276056@nixpkgs.nixlore.dev>
-In-Reply-To: <96940.rc483270935@nixpkgs.nixlore.dev>
-References: <96940@nixpkgs.nixlore.dev> <96940.rc483270935@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] systemd: build libudev.so "separately"
+Date: Thu, 03 Sep 2020 22:00:34 +0000
+Message-ID: <97051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96940#discussion_r483276056
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97051
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/cordless/default.nix b/pkgs/applications/networking/instant-messengers/cordless/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +
-> +  subPackages = [ "." ];
-> +
-> +  vendorSha256 = "sha256-01I7GrZkaskuz20kVK2YwqvP7ViPMlQ3BFaoLHwgvOE=";
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = "https://github.com/Bios-Marcel/cordless";
-> +    description = "The Discord terminal client you never knew you wanted.";
+###### Motivation for this change
+- breaking a problematic dependency cycle: https://github.com/NixOS/nixpkgs/issues/96479
+- perhaps even closure savings
 
-haha, I thought about changing it. For the record that is their GitHub repo tag line and not my editorializing :P. I'll switch it.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97051
+base-commit: e5ec35b07d665a2af90512d5647185da9b1043dc
