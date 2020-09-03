@@ -1,16 +1,21 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svls: init at 0.1.17
-Date: Thu, 03 Sep 2020 14:09:03 +0000
-Message-ID: <97021.c686517996@nixpkgs.nixlore.dev>
-In-Reply-To: <97021@nixpkgs.nixlore.dev>
-References: <97021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dune_2: 2.7.0 -> 2.7.1
+Date: Thu, 03 Sep 2020 14:09:37 +0000
+Message-ID: <96995.c686518375@nixpkgs.nixlore.dev>
+In-Reply-To: <96995@nixpkgs.nixlore.dev>
+References: <96995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97021#issuecomment-686517996
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96995#issuecomment-686518375
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Updating `result` breaks `irmin_1`:
 
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+> File "src/irmin/type.ml", line 1123, characters 21-24:
+1123 |   let rec t: type a. a t -> a decode = function
+                            ^^^
+Error: The type constructor t expects 2 argument(s),
+       but is here applied to 1 argument(s)
