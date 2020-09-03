@@ -1,17 +1,18 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.swspotify: init at 1.2.1, swaglyrics: init at 1.2.2
-Date: Thu, 03 Sep 2020 15:29:45 +0000
-Message-ID: <96051.c686571422@nixpkgs.nixlore.dev>
-In-Reply-To: <96051@nixpkgs.nixlore.dev>
-References: <96051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add vscode-json-languageserver-bin node package
+Date: Thu, 03 Sep 2020 15:46:07 +0000
+Message-ID: <95760.c686581826@nixpkgs.nixlore.dev>
+In-Reply-To: <95760@nixpkgs.nixlore.dev>
+References: <95760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96051#issuecomment-686571422
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95760#issuecomment-686581826
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Currently stale. I suggest merging without checks for now.
+Thank you!
 
-No, i sorted `python-packages.nix`. This just needs to be rebased on the latest master.
+- [x] reproduced the generated file
+- [x] built the package.
