@@ -1,25 +1,34 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/python: mention sorting attribute names
-Date: Thu, 03 Sep 2020 15:10:22 +0000
-Message-ID: <96877.c686558974@nixpkgs.nixlore.dev>
-In-Reply-To: <96877@nixpkgs.nixlore.dev>
-References: <96877@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacs: Add missing patches to the Emacs derivations
+Date: Thu, 03 Sep 2020 15:13:46 +0000
+Message-ID: <97026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96877#issuecomment-686558974
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97026
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there any practical reason behind this?
 
-From the perspective of the nix-cli? no
-From the perspective of a human? yes. 
-There's now just one location that "it should be located". Previously I would look at several locations to see which one was "most appropriate", now I can just type the package name until I find no results, and delete a character to find the package which contains the most similar prefix characters
+###### Motivation for this change
 
-> We should probably enforce some sort of pre commit hook to make sure it's sorted? 
+A recent change (967259e6b495c19aa367d598e8d20d73475d2cfc) to how Emacs derivations are written introduced a bug: patches are not taken into consideration during the builds anymore.
 
-This may be hard since we would have to "sort on paragraphs, while filtering out comments". It's likely to be do-able, but some of the expressions when I was initially sorting them were hard to handle.
+###### Things done
 
-I also thought of including this my `nix-template` cli tool https://github.com/jonringer/nix-template/issues/5
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97026
+base-commit: 9fd106a33cb26bc9d6c4fcd329dd3cba5b63e914
