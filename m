@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform: 0.13.1 -> 0.13.2
-Date: Thu, 03 Sep 2020 00:24:24 +0000
-Message-ID: <96971.merged.1599092664@nixpkgs.nixlore.dev>
-In-Reply-To: <96971@nixpkgs.nixlore.dev>
-References: <96971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goreplay: init at 1.1.0
+Date: Thu, 03 Sep 2020 00:25:10 +0000
+Message-ID: <96728.c686156396@nixpkgs.nixlore.dev>
+In-Reply-To: <96728@nixpkgs.nixlore.dev>
+References: <96728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96971
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96728#issuecomment-686156396
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8761381344a56a2e05229e2cbbf8b580d206ceed.
+Please follow [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md)! commit message, description
