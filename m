@@ -1,33 +1,64 @@
-From: "trepetti" <trepetti@users.noreply.github.com>
+From: "Tom Repetti" <trepetti@cs.columbia.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] svlint: init at 0.4.7
-Date: Thu, 03 Sep 2020 01:38:36 +0000
-Message-ID: <96986@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] svlint: init at 0.4.7
+Date: Thu, 03 Sep 2020 01:38:37 +0000
+Message-ID: <96986.patch.56c378d602fd@nixpkgs.nixlore.dev>
+In-Reply-To: <96986@nixpkgs.nixlore.dev>
+References: <96986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96986/commits/56c378d602fddd32dd5b5ce5e389657097c94267
 X-GitHub-Login: trepetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add a SystemVerilog linter to Nix.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/96986
-base-commit: 8272eff97ae2a874800ba7bbe730e0924cbaca1c
+ .../tools/analysis/svlint/default.nix         | 25 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/tools/analysis/svlint/default.nix
+
+diff --git a/pkgs/development/tools/analysis/svlint/default.nix b/pkgs/development/tools/analysis/svlint/default.nix
+new file mode 100644
+index 000000000000..adf17dabecee
+--- /dev/null
++++ b/pkgs/development/tools/analysis/svlint/default.nix
+@@ -0,0 +1,25 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "svlint";
++  version = "0.4.7";
++
++  src = fetchFromGitHub {
++    owner = "dalance";
++    repo = "svlint";
++    rev = "v${version}";
++    sha256 = "0gn68achvhyxljvhw5rwraxjcgdwrl1bwbsn596ka15nrk4lwb34";
++  };
++
++  cargoSha256 = "0v94zsh4jhzjnqbkgwn8rjbs72i5cw2nmkwn7xhdbbwxh17a88x4";
++
++  meta = with lib; {
++    description = "SystemVerilog linter";
++    homepage = "https://github.com/dalance/svlint";
++    license = licenses.mit;
++    maintainers = with maintainers; [ trepetti ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4ea6814f75e4..36110904d5b0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11501,6 +11501,8 @@ in
+ 
+   summon = callPackage ../development/tools/summon { };
+ 
++  svlint = callPackage ../development/tools/analysis/svlint { };
++
+   swarm = callPackage ../development/tools/analysis/swarm { };
+ 
+   swiftformat = callPackage ../development/tools/swiftformat { };
