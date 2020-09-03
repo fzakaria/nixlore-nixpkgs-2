@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "equirosa" <equirosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svlint: init at 0.4.7
-Date: Thu, 03 Sep 2020 19:21:03 +0000
-Message-ID: <96986.c686706960@nixpkgs.nixlore.dev>
-In-Reply-To: <96986@nixpkgs.nixlore.dev>
-References: <96986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] croc: 8.0.13 -> 8.3.0
+Date: Thu, 03 Sep 2020 19:21:30 +0000
+Message-ID: <96994.c686707160@nixpkgs.nixlore.dev>
+In-Reply-To: <96994@nixpkgs.nixlore.dev>
+References: <96994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96986#issuecomment-686706960
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96994#issuecomment-686707160
+X-GitHub-Login: equirosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/291
+New release today: https://github.com/schollz/croc/releases/tag/v8.2.1
