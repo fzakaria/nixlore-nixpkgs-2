@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liberation_ttf: Fix cross-compiling
-Date: Thu, 03 Sep 2020 12:58:09 +0000
-Message-ID: <96966.merged.1599137889@nixpkgs.nixlore.dev>
-In-Reply-To: <96966@nixpkgs.nixlore.dev>
-References: <96966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fpc: 3.0.4 -> 3.2.0, add support for aarch64-linux
+Date: Thu, 03 Sep 2020 13:02:50 +0000
+Message-ID: <97006.c686474075@nixpkgs.nixlore.dev>
+In-Reply-To: <97006@nixpkgs.nixlore.dev>
+References: <97006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96966
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97006#issuecomment-686474075
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ccde657295161f248053ec5e204f31f7f63fd17d.
+I have run `nix-review` and fixed all regressions. This should be good to go.
