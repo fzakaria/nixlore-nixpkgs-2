@@ -1,27 +1,42 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "ChrisOboe" <ChrisOboe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] freeswitch: 1.10.3 -> 1.10.5
-Date: Thu, 03 Sep 2020 06:54:04 +0000
-Message-ID: <96987.rc482744659@nixpkgs.nixlore.dev>
-In-Reply-To: <96987.patch.e184cede9210@nixpkgs.nixlore.dev>
-References: <96987@nixpkgs.nixlore.dev> <96987.patch.e184cede9210@nixpkgs.nixlore.dev>
+Subject: xrandrHeads: only horizontal monitor setup is possible
+Date: Thu, 03 Sep 2020 07:18:42 +0000
+Message-ID: <96999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96987#discussion_r482744659
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96999
+X-GitHub-Login: ChrisOboe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/spandsp/default.nix b/pkgs/development/libraries/spandsp/default.nix
-> @@ -1,23 +1,24 @@
-> [...]
-> +    sha256 = "03w0s99y3zibi5fnvn8lk92dggfgrr0mz5255745jfbz28b2d5y7";
->    };
->  
->    outputs = [ "out" "dev" ];
->  
-> -  propagatedBuildInputs = [audiofile libtiff];
-> +  nativeBuildInputs = [ autoreconfHook ];
-> +  propagatedBuildInputs = [ audiofile libtiff ];
 
-Why not the `buildInputs`?
+**Describe the bug**
+When you configure multiple Monitors, via services.xserver.xrandrHeads, there is no possibility to configure that they are above each other.
+
+**To Reproduce**
+```
+  services.xserver = {
+    xrandrHeads = [
+      { output = "DP-1"; primary=true;}
+      { output = "HDMI-1"; monitorConfig = "Option \"Above\" \"multihead1\"";}
+    ];
+  };
+```
+
+results in the following xorg.conf:
+
+```
+Section "Monitor"
+  Identifier "multihead2"
+  
+  Option "RightOf" "multihead1"
+
+  Option "Above" "multihead1"
+EndSection
+```
+
+Xorg ignores the "Above", since it already has a "RightOf".
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/96999
