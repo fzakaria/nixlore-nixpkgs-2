@@ -1,27 +1,34 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fpc: 3.0.4 -> 3.2.0, add support for aarch64-linux
-Date: Thu, 03 Sep 2020 13:39:03 +0000
-Message-ID: <97006.rc482984613@nixpkgs.nixlore.dev>
-In-Reply-To: <97006.rc482960599@nixpkgs.nixlore.dev>
-References: <97006@nixpkgs.nixlore.dev> <97006.rc482960599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] fontdir: Consider scalable fonts in index fonts.dir
+Date: Thu, 03 Sep 2020 13:39:27 +0000
+Message-ID: <96697.rc482984911@nixpkgs.nixlore.dev>
+In-Reply-To: <96697.patch.52f028f2d9f3@nixpkgs.nixlore.dev>
+References: <96697@nixpkgs.nixlore.dev> <96697.patch.52f028f2d9f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97006#discussion_r482984613
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96697#discussion_r482984911
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/ddrescueview/default.nix b/pkgs/tools/system/ddrescueview/default.nix
-> @@ -1,20 +1,24 @@
+> diff --git a/nixos/modules/config/fonts/fontdir.nix b/nixos/modules/config/fonts/fontdir.nix
+> @@ -21,27 +25,42 @@ in
 > [...]
->  
-> -stdenv.mkDerivation rec {
-> -  name = "ddrescueview-0.4alpha3";
-> +let
-> +  versionBase = "0.4";
-> +  versionSuffix = "alpha4";
-> +in stdenv.mkDerivation rec {
-> +  pname = "ddrescueview";
+> +          <filename>/run/current-system/sw/share/X11/fonts</filename>.
+>          '';
+>        };
+> 
+> -    };
+> +      decompressFonts = mkOption {
+> +        type = types.bool;
+> +        default = false;
 
-Ah, a race condition in our GitHub use, I guess.
+```
+    fonts.fontDir.decompressFonts = mkIf config.programs.xwayland.enable true;
+```
+
+This definition will easily cause a conflict. You could use `mkDefault` but It's better to simply do
+```suggestion
+        default = config.programs.xwayland.enable;
+```
