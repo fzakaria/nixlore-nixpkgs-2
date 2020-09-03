@@ -1,39 +1,15 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hydra-unstable: 2020-08-04 -> 2020-09-02
-Date: Thu, 03 Sep 2020 20:39:03 +0000
-Message-ID: <97046.patch.1c55613cd76f@nixpkgs.nixlore.dev>
-In-Reply-To: <97046@nixpkgs.nixlore.dev>
-References: <97046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Show sub options of freeform types
+Date: Thu, 03 Sep 2020 20:39:07 +0000
+Message-ID: <97042.r482186458@nixpkgs.nixlore.dev>
+In-Reply-To: <97042@nixpkgs.nixlore.dev>
+References: <97042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97046/commits/1c55613cd76fae83b674bb201296c3d7e7d6cdeb
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97042#pullrequestreview-482186458
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed to fix Hydra with latest `nixUnstable`.
----
- pkgs/development/tools/misc/hydra/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/misc/hydra/default.nix b/pkgs/development/tools/misc/hydra/default.nix
-index 716a30587852..a6b0383d54f7 100644
---- a/pkgs/development/tools/misc/hydra/default.nix
-+++ b/pkgs/development/tools/misc/hydra/default.nix
-@@ -24,12 +24,12 @@
-   # so when having an older version, `pkgs.hydra-migration` should be deployed first.
- 
-   hydra-unstable = callPackage ./common.nix {
--    version = "2020-08-04";
-+    version = "2020-09-02";
-     src = fetchFromGitHub {
-       owner = "NixOS";
-       repo = "hydra";
--      rev = "77c33c1d71a8c303f53ccad577eb0a3799e87bda";
--      sha256 = "10pwiww96dbbszzvnj7abn851h89n30ziahjj2zm3liyzyvbylyf";
-+      rev = "e707990e2d6afab203c7ef1d769d49c564eff151";
-+      sha256 = "0iilf953f6s58szzyd1hzc9b2b2yw8lhbsb8xrb08szpfz7ifwqa";
-     };
-     nix = nixFlakes;
- 
+Suggestion and it would be nice to have a simple test case for this.
