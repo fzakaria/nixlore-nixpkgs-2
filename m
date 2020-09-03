@@ -1,35 +1,38 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "Philipp" <philipp+dev@xndr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jellyfin: 10.6.3 -> 10.6.4
-Date: Thu, 03 Sep 2020 17:57:01 +0000
-Message-ID: <97033@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jellyfin: 10.6.3 -> 10.6.4
+Date: Thu, 03 Sep 2020 17:57:02 +0000
+Message-ID: <97033.patch.222751ce925d@nixpkgs.nixlore.dev>
+In-Reply-To: <97033@nixpkgs.nixlore.dev>
+References: <97033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97033/commits/222751ce925d28e9fc501a424039588bc7fb7acc
 X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The old sources got depublished again, so please merge asap.
-
-As a more long term solution, I asked the devs to look into not depublishing their sources any more, otherwise we need to either build the combined package ourselves or need to mirror the tarball.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97033
-base-commit: 17d334e05c6a02a5f6aa1ac04332fa28931d64f6
+ pkgs/servers/jellyfin/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/jellyfin/default.nix b/pkgs/servers/jellyfin/default.nix
+index 3e0533fc9bd2..afa5375c9fdc 100644
+--- a/pkgs/servers/jellyfin/default.nix
++++ b/pkgs/servers/jellyfin/default.nix
+@@ -18,12 +18,12 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "jellyfin";
+-  version = "10.6.3";
++  version = "10.6.4";
+ 
+   # Impossible to build anything offline with dotnet
+   src = fetchurl {
+-    url = "https://repo.jellyfin.org/releases/server/portable/stable/combined/jellyfin_${version}.tar.gz";
+-    sha256 = "bqGIXS+T82jGMObMPMyYSjzQ+qZnACW4Q7WpV948crc=";
++    url = "https://repo.jellyfin.org/releases/server/portable/versions/stable/combined/${version}/jellyfin_${version}.tar.gz";
++    sha256 = "OqN070aUKPk0dXAy8R/lKUnSWen+si/AJ6tkYh5ibqo=";
+   };
+ 
+   buildInputs = [
