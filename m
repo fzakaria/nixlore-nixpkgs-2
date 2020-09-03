@@ -1,15 +1,33 @@
-From: "Magicloud" <Magicloud@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: 6.1.10 -> 6.1.12
-Date: Thu, 03 Sep 2020 05:54:54 +0000
-Message-ID: <94594.c686271082@nixpkgs.nixlore.dev>
-In-Reply-To: <94594@nixpkgs.nixlore.dev>
-References: <94594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] nixos/packetbeat: Add basic module for packetbeat
+Date: Thu, 03 Sep 2020 16:06:03 +0000
+Message-ID: <94862.c686594866@nixpkgs.nixlore.dev>
+In-Reply-To: <94862@nixpkgs.nixlore.dev>
+References: <94862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94594#issuecomment-686271082
-X-GitHub-Login: Magicloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94862#issuecomment-686594866
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, not sure if there is something else I need to do. I cannot build this on my minimal NixOS. `VBOX_WITH_CLOUD_NET` led to building CloudGateway.cpp which does not exist.
+`freeformType` shouldn't be within the option definitions, so do this to fix it:
+```patch
+diff --git a/nixos/modules/services/logging/packetbeat.nix b/nixos/modules/services/logging/packetbeat.nix
+index 97f4c03944f..4a32cc27213 100644
+--- a/nixos/modules/services/logging/packetbeat.nix
++++ b/nixos/modules/services/logging/packetbeat.nix
+@@ -35,8 +35,8 @@ in
+ 
+       settings = mkOption {
+         type = types.submodule {
++          freeformType = format.type;
+           options = {
+-            freeformType = format.type;
+             name = mkOption {
+               type = types.str;
+               default = "packetbeat";
+```
+
+You also need to rebase your PR on master again, because in the current version `freeformType` isn't implemented yet
