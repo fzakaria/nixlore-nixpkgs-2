@@ -1,27 +1,34 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/installer: enable sshd by default
-Date: Thu, 03 Sep 2020 20:35:46 +0000
-Message-ID: <96991.rc483239833@nixpkgs.nixlore.dev>
-In-Reply-To: <96991.rc483237167@nixpkgs.nixlore.dev>
-References: <96991@nixpkgs.nixlore.dev> <96991.rc483237167@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hydra-unstable: 2020-08-04 -> 2020-09-02
+Date: Thu, 03 Sep 2020 20:39:02 +0000
+Message-ID: <97046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96991#discussion_r483239833
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97046
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/profiles/installation-device.nix b/nixos/modules/profiles/installation-device.nix
-> @@ -51,22 +51,23 @@ with lib;
-> [...]
->        The "nixos" and "root" accounts have empty passwords.
->  
-> -      Type `sudo systemctl start sshd` to start the SSH daemon.
-> -      You then must set a password for either "root" or "nixos"
-> -      with `passwd` to be able to login.
-> +      An ssh daemon is running. You then must set a password
-> +      for either "root" or "nixos" with `passwd` or add an ssh key
-> +      to /root/.ssh/authorized_keys be able to login.
 
-I can change it.
+###### Motivation for this change
+
+Needed to fix Hydra with latest `nixUnstable`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97046
+base-commit: f6c94e70729f3addef65ed2a0853f2f15973351f
