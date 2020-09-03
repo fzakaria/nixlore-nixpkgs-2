@@ -1,17 +1,23 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_cryptsetup:_Build_with_an_lvm2_that=E2=80=99s_b?= =?utf-8?q?uilt_with_udev?=
-Date: Thu, 03 Sep 2020 09:16:55 +0000
-Message-ID: <97002.c686363704@nixpkgs.nixlore.dev>
-In-Reply-To: <97002@nixpkgs.nixlore.dev>
-References: <97002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gst_all_1.gst-rtsp-server: fix pkgconfig includedir and libdir
+Date: Thu, 03 Sep 2020 09:17:48 +0000
+Message-ID: <97003.rc482832492@nixpkgs.nixlore.dev>
+In-Reply-To: <97003.patch.f000c8a88433@nixpkgs.nixlore.dev>
+References: <97003@nixpkgs.nixlore.dev> <97003.patch.f000c8a88433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97002#issuecomment-686363704
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97003#discussion_r482832492
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test installer.luksroot
+> diff --git a/pkgs/development/libraries/gstreamer/rtsp-server/default.nix b/pkgs/development/libraries/gstreamer/rtsp-server/default.nix
+> @@ -20,6 +20,12 @@ stdenv.mkDerivation rec {
+>  
+>    outputs = [ "out" "dev" ];
+>  
+> +  # To use split outputs, we need this so double prefix won't be used in the
+> +  # pkg-config files
 
-(Again; nix-build threw some internal error)
+Could you move this just before the patch. And also add a link to the merge request so we can track when this will become unnecessary.
