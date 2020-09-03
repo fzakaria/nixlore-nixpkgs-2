@@ -1,27 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] apple-color-emoji: init at unstable-2020-04-13
-Date: Thu, 03 Sep 2020 15:55:24 +0000
-Message-ID: <94125.rc483085009@nixpkgs.nixlore.dev>
-In-Reply-To: <94125.rc475267326@nixpkgs.nixlore.dev>
-References: <94125@nixpkgs.nixlore.dev> <94125.rc475267326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wine: 5.0.0 -> 5.0.1, wine{Unstable,Staging}: 5.12 -> 5.13
+Date: Thu, 03 Sep 2020 20:10:37 +0000
+Message-ID: <94137.c686729018@nixpkgs.nixlore.dev>
+In-Reply-To: <94137@nixpkgs.nixlore.dev>
+References: <94137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94125#discussion_r483085009
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94137#issuecomment-686729018
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/apple-color-emoji/default.nix b/pkgs/data/fonts/apple-color-emoji/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  dontConfigure = true;
-> +
-> +  nativeBuildInputs = [ python zopfli pngquant imagemagick which ];
-> +
-> +  enableParallelBuilding = true;
-> +
-> +  patchPhase = ''
-> +    substituteInPlace Makefile --replace 'HOME/.local/' 'out/'
-
-PR is merged :)
+Is this outdated now?
