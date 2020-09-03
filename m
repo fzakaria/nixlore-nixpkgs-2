@@ -1,15 +1,15 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcerf: 1.13 -> 2.0
-Date: Thu, 03 Sep 2020 21:51:27 +0000
-Message-ID: <94768.c686782424@nixpkgs.nixlore.dev>
-In-Reply-To: <94768@nixpkgs.nixlore.dev>
-References: <94768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meshlab: 2020.03 -> 2020.07
+Date: Thu, 03 Sep 2020 22:15:09 +0000
+Message-ID: <94579.c686791419@nixpkgs.nixlore.dev>
+In-Reply-To: <94579@nixpkgs.nixlore.dev>
+References: <94579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94768#issuecomment-686782424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94579#issuecomment-686791419
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested macos 10.14, only rebuild failures are pre-existing (octave, gama).
+Are you not able to source this patch from somewhere on the web with `fetchpatch`? These days we try our utmost to keep patches out of the `nixpkgs` tree.
