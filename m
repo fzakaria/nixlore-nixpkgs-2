@@ -1,47 +1,33 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "aquair" <aquair@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_cryptsetup:_Build_with_an_lvm2_that=E2=80=99s_b?= =?utf-8?q?uilt_with_udev?=
-Date: Thu, 03 Sep 2020 11:35:39 +0000
-Message-ID: <97002.c686429133@nixpkgs.nixlore.dev>
-In-Reply-To: <97002@nixpkgs.nixlore.dev>
-References: <97002@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] collectd: added interval option to collectd
+Date: Thu, 03 Sep 2020 11:39:59 +0000
+Message-ID: <97007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97002#issuecomment-686429133
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97007
+X-GitHub-Login: aquair
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This slightly less convoluted alternative patch, which breaks the cycle at the same inner point but builds one fewer outer `lvm2`, also passes `installer.luksformat`. It’s reasonably fast to test if you’ve already built the first patch, since its `systemd` and `cryptsetup` are the same.
+###### Motivation for this change
+Standard interval is 10 in collectd, and it's not possible to change with the current option extraConfig, since interval must be declared before plugins, and extraConfig is applied at the bottom at the configuration file.
 
-```diff
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17234,11 +17234,7 @@ in
- 
-   criu = callPackage ../os-specific/linux/criu { };
- 
--  cryptsetup = callPackage ../os-specific/linux/cryptsetup {
--    # cryptsetup only really needs the devmapper component of cryptsetup
--    # but itself is used as a library in systemd (=udev)
--    lvm2 = lvm2.override { udev = null; };
--  };
-+  cryptsetup = callPackage ../os-specific/linux/cryptsetup { };
- 
-   cramfsprogs = callPackage ../os-specific/linux/cramfsprogs { };
- 
-@@ -17994,7 +17990,12 @@ in
- 
-   lsscsi = callPackage ../os-specific/linux/lsscsi { };
- 
--  lvm2 = callPackage ../os-specific/linux/lvm2 { };
-+  lvm2 = callPackage ../os-specific/linux/lvm2 {
-+    # udev is the same package as systemd which depends on cryptsetup
-+    # which depends on lvm2 again.  But we only need the libudev part
-+    # which does not depend on cryptsetup.
-+    udev = udev.override { cryptsetup = null; };
-+  };
-   lvm2_dmeventd = callPackage ../os-specific/linux/lvm2 {
-     enableDmeventd = true;
-     enableCmdlib = true;
-```
+###### Things done
+Added option interval to configuration.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97007
+base-commit: 72c1d14d767dabc402f50bb38f283ee14bc5f449
