@@ -1,35 +1,37 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libpfm: 4.10.1 -> 4.11.0
-Date: Thu, 03 Sep 2020 09:59:47 +0000
-Message-ID: <97005@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libpfm: 4.10.1 -> 4.11.0
+Date: Thu, 03 Sep 2020 09:59:48 +0000
+Message-ID: <97005.patch.d7687827fe08@nixpkgs.nixlore.dev>
+In-Reply-To: <97005@nixpkgs.nixlore.dev>
+References: <97005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97005/commits/d7687827fe087b8f5fc8ae004433c2193ea3a27a
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://sourceforge.net/projects/perfmon2/
-
-No idea why, but sorceforge notified me of this update.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97005
-base-commit: 7a0a9a59d37f4593042eb1fc7547cb1ae35f1297
+ pkgs/development/libraries/libpfm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libpfm/default.nix b/pkgs/development/libraries/libpfm/default.nix
+index 3398d3feb94f..b29aeb2930a7 100644
+--- a/pkgs/development/libraries/libpfm/default.nix
++++ b/pkgs/development/libraries/libpfm/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, enableShared ? true }:
+ 
+ stdenv.mkDerivation (rec {
+-  version = "4.10.1";
++  version = "4.11.0";
+   pname = "libpfm";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/perfmon2/libpfm4/${pname}-${version}.tar.gz";
+-    sha256 = "0jabhjx77yppr7x38bkfww6n2a480gj62rw0qp7prhdmg19mf766";
++    sha256 = "1k7yp6xfsglp2b6271r622sjinlbys0dk24n9iiv656y5f3zi9ax";
+   };
+ 
+   makeFlags = [
