@@ -1,25 +1,33 @@
-From: "tijolao" <tijolao@users.noreply.github.com>
+From: "ianmjones" <ianmjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: PlaidML
-Date: Thu, 03 Sep 2020 23:21:06 +0000
-Message-ID: <97056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] snippetpixie: 1.3.3 -> 1.4.1
+Date: Thu, 03 Sep 2020 23:57:56 +0000
+Message-ID: <97057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97056
-X-GitHub-Login: tijolao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97057
+X-GitHub-Login: ianmjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+###### Motivation for this change
 
-PlaidML is a framework for making deep learning work everywhere. It works as Keras backend with support to OpenCL, Metal, Vulkan and CUDA.
+Update Snippet Pixie to version 1.4.1.
 
-**Metadata**
+###### Things done
 
-* homepage URL: https://github.com/plaidml/plaidml
-* source URL: https://github.com/plaidml/plaidml
-* license: apache v2
-* platforms: unix, linux, darwin, ...
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/97056
+GitHub: https://github.com/NixOS/nixpkgs/pull/97057
+base-commit: 8f43f32af93b41bac06a5c5df28d3b4e11d829db
