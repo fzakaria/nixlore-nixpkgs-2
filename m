@@ -1,19 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] transmission: use freeformType on settings and various fixes
-Date: Thu, 03 Sep 2020 15:20:59 +0000
-Message-ID: <96655.rc483061075@nixpkgs.nixlore.dev>
-In-Reply-To: <96655.patch.90877765d34c@nixpkgs.nixlore.dev>
-References: <96655@nixpkgs.nixlore.dev> <96655.patch.90877765d34c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] direnv: 2.21.3 -> 2.22.0
+Date: Thu, 03 Sep 2020 15:24:46 +0000
+Message-ID: <97011.merged.1599146686@nixpkgs.nixlore.dev>
+In-Reply-To: <97011@nixpkgs.nixlore.dev>
+References: <97011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96655#discussion_r483061075
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97011
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
-> @@ -27,45 +32,140 @@ in
->          Torrents are downloaded to ${homeDir}/${downloadsDir} by default and are
-
-Something I just noticed: This should be `\${cfg.homeDir}/${downloadsDir}` instead, and the `homeDir` defined in the `let in` above can be removed
+Merged into master as 6592980b19c44a7802322c00467fc48c7aedea5d.
