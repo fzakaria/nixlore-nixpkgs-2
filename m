@@ -1,15 +1,17 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tunefish: init at unstable 2020-08-13
-Date: Wed, 02 Sep 2020 23:22:38 +0000
-Message-ID: <96539.c686088708@nixpkgs.nixlore.dev>
-In-Reply-To: <96539@nixpkgs.nixlore.dev>
-References: <96539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.phonopy: fix build and tests
+Date: Thu, 03 Sep 2020 00:32:58 +0000
+Message-ID: <96501.c686158526@nixpkgs.nixlore.dev>
+In-Reply-To: <96501@nixpkgs.nixlore.dev>
+References: <96501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96539#issuecomment-686088708
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96501#issuecomment-686158526
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for not testing, thanks for the package!
+Better now.
+
+Builds on macos 10.14 too - reverse dependency `sumo` still doesn't, but a step in the right direction.
