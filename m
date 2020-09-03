@@ -1,75 +1,32 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rclone: 1.52.3 -> 1.53.0
-Date: Thu, 03 Sep 2020 02:48:41 +0000
-Message-ID: <96989.patch.36782235f608@nixpkgs.nixlore.dev>
-In-Reply-To: <96989@nixpkgs.nixlore.dev>
-References: <96989@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] recursive: 1.062 -> 1.064
+Date: Thu, 03 Sep 2020 02:55:16 +0000
+Message-ID: <96990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96989/commits/36782235f608e2d9218a09323f534487ce978e3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96990
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/sync/rclone/default.nix        | 26 ++++++++++---------
- 1 file changed, 14 insertions(+), 12 deletions(-)
+###### Motivation for this change
+https://github.com/arrowtype/recursive/releases/tag/1.064
 
-diff --git a/pkgs/applications/networking/sync/rclone/default.nix b/pkgs/applications/networking/sync/rclone/default.nix
-index db05056e7e1c..35315b729c1e 100644
---- a/pkgs/applications/networking/sync/rclone/default.nix
-+++ b/pkgs/applications/networking/sync/rclone/default.nix
-@@ -1,17 +1,17 @@
--{ stdenv, buildGoPackage, fetchFromGitHub, buildPackages, installShellFiles }:
-+{ stdenv, buildGoModule, fetchFromGitHub, buildPackages, installShellFiles }:
- 
--buildGoPackage rec {
-+buildGoModule rec {
-   pname = "rclone";
--  version = "1.52.3";
-+  version = "1.53.0";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1bf3rhs4dcb8vkzs4a6pk5xrhnkhqsrbf4xrhcqf407r668gdav1";
-+    sha256 = "1736np95di9ksy6i8glzmvzc7qp4d06354gvrnxbzimgf0mm11wn";
-   };
- 
--  goPackagePath = "github.com/rclone/rclone";
-+  vendorSha256 = "1l4iz31k1pylvf0zrp4nhxna70s1ma4981x6q1s3dhszjxil5c88";
- 
-   subPackages = [ "." ];
- 
-@@ -19,6 +19,8 @@ buildGoPackage rec {
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
-+  buildFlagsArray = [ "-ldflags=-s -w -X github.com/rclone/rclone/fs.Version=${version}" ];
-+
-   postInstall =
-     let
-       rcloneBin =
-@@ -26,13 +28,13 @@ buildGoPackage rec {
-         then "$out"
-         else stdenv.lib.getBin buildPackages.rclone;
-     in
--      ''
--        installManPage $src/rclone.1
--        for shell in bash zsh fish; do
--          ${rcloneBin}/bin/rclone genautocomplete $shell rclone.$shell
--          installShellCompletion rclone.$shell
--        done
--      '';
-+    ''
-+      installManPage rclone.1
-+      for shell in bash zsh fish; do
-+        ${rcloneBin}/bin/rclone genautocomplete $shell rclone.$shell
-+        installShellCompletion rclone.$shell
-+      done
-+    '';
- 
-   meta = with stdenv.lib; {
-     description = "Command line program to sync files and directories to and from major cloud storage";
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96990
+base-commit: 2eacb60353575d49a9a4da29fb382aeea75711a3
