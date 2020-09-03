@@ -1,67 +1,32 @@
-From: "Daniel Olsen" <daniel.olsen99@gmail.com>
+From: "tiagolobocastro" <tiagolobocastro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vcsi: init at 7.0.12
-Date: Thu, 03 Sep 2020 23:04:47 +0000
-Message-ID: <97054.patch.fdefec4f3dd7@nixpkgs.nixlore.dev>
-In-Reply-To: <97054@nixpkgs.nixlore.dev>
-References: <97054@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] p3x-onenote: init at 2020.10.111
+Date: Thu, 03 Sep 2020 23:05:37 +0000
+Message-ID: <97055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97054/commits/fdefec4f3dd7624ec5d93ad070f329bae178f901
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97055
+X-GitHub-Login: tiagolobocastro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/video/vcsi/default.nix | 28 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/tools/video/vcsi/default.nix
+###### Motivation for this change
+Add package for p3x-onenote - A Linux compatible version of OneNote
 
-diff --git a/pkgs/tools/video/vcsi/default.nix b/pkgs/tools/video/vcsi/default.nix
-new file mode 100644
-index 000000000000..84e6c2e6d41d
---- /dev/null
-+++ b/pkgs/tools/video/vcsi/default.nix
-@@ -0,0 +1,28 @@
-+{ lib, python3Packages, ffmpeg }:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "vcsi";
-+  version = "7.0.12";
-+
-+  src = python3Packages.fetchPypi {
-+    inherit pname version;
-+    sha256 = "0dks0yr2a0cpr32vrwhdrhsb4qyj7rz1yv44fjbr8z8j8p84yjx5";
-+  };
-+
-+  propagatedBuildInputs = with python3Packages; [
-+    numpy
-+    pillow
-+    jinja2
-+    texttable
-+    parsedatetime
-+  ];
-+
-+  makeWrapperArgs = [ "--prefix PATH : ${lib.makeBinPath [ ffmpeg ]}" ];
-+
-+  meta = with lib; {
-+    description = "Create video contact sheets";
-+    homepage = "https://github.com/amietn/vcsi";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ dandellion ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 043cd123261c..b348ffccfc84 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7619,6 +7619,8 @@ in
- 
-   vbetool = callPackage ../tools/system/vbetool { };
- 
-+  vcsi = callPackage ../tools/video/vcsi { };
-+
-   vde2 = callPackage ../tools/networking/vde2 { };
- 
-   vboot_reference = callPackage ../tools/system/vboot_reference {};
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97055
+base-commit: 03c2ba6d06dbd8343ac64f05f110fe5b5f724cb7
