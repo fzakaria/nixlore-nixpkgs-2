@@ -1,34 +1,69 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "IvarWithoutBones" <ivar.scholten@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] crcpp: init at 1.0.1.0
-Date: Thu, 03 Sep 2020 18:51:27 +0000
-Message-ID: <97037@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] crcpp: init at 1.0.1.0
+Date: Thu, 03 Sep 2020 18:51:28 +0000
+Message-ID: <97037.patch.10abcfb717ba@nixpkgs.nixlore.dev>
+In-Reply-To: <97037@nixpkgs.nixlore.dev>
+References: <97037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97037/commits/10abcfb717babaf186fda5ddbc68a8aeba6cfd15
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Noticed this wasn't in nixpkgs. Note that this is a header only library, so I've just copied those over to `$out/include`.
-
-https://github.com/d-bahr/CRCpp
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97037
-base-commit: 17d334e05c6a02a5f6aa1ac04332fa28931d64f6
+ pkgs/development/libraries/crcpp/default.nix | 30 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/libraries/crcpp/default.nix
+
+diff --git a/pkgs/development/libraries/crcpp/default.nix b/pkgs/development/libraries/crcpp/default.nix
+new file mode 100644
+index 000000000000..c26578804baf
+--- /dev/null
++++ b/pkgs/development/libraries/crcpp/default.nix
+@@ -0,0 +1,30 @@
++{ stdenv
++, fetchFromGitHub
++}:
++
++stdenv.mkDerivation rec {
++  pname = "crcpp";
++  version = "1.0.1.0";
++
++  src = fetchFromGitHub {
++    owner = "d-bahr";
++    repo = "CRCpp";
++    rev = "release-${version}";
++    sha256 = "138w97kfxnv8rcnvggba6fcxgbgq8amikkmy3jhqfn6xzy6zaimh";
++  };
++
++  dontBuild = true;
++
++  installPhase = ''
++    mkdir -p $out/include
++    cp inc/CRC.h $out/include
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/d-bahr/CRCpp";
++    description = "Easy to use and fast C++ CRC library";
++    platforms = platforms.all;
++    maintainers = [ maintainers.ivar ];
++    license = licenses.bsd3;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1c0846b90fc6..42c4b1e65881 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -962,6 +962,8 @@ in
+ 
+   crc32c = callPackage ../development/libraries/crc32c { };
+ 
++  crcpp = callPackage ../development/libraries/crcpp { };
++
+   cudd = callPackage ../development/libraries/cudd { };
+ 
+   cue = callPackage ../development/tools/cue { };
