@@ -1,38 +1,30 @@
-From: "ingenieroariel" <ingenieroariel@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hasura: 1.2.1 -> 1.3.1-beta.1
-Date: Wed, 02 Sep 2020 20:26:04 +0000
-Message-ID: <95369.c685977470@nixpkgs.nixlore.dev>
-In-Reply-To: <95369@nixpkgs.nixlore.dev>
-References: <95369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkDerivation: Introduce .inputDerivation for shell.nix build convenience
+Date: Thu, 03 Sep 2020 03:45:46 +0000
+Message-ID: <95536.c686233430@nixpkgs.nixlore.dev>
+In-Reply-To: <95536@nixpkgs.nixlore.dev>
+References: <95536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95369#issuecomment-685977470
-X-GitHub-Login: ingenieroariel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95536#issuecomment-686233430
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Things I tested locally:
-```
-nix-build -A haskell.packages.ghc884.graphql-engine:
-Fails with -> Module ‘System.IO.Error’ does not export ‘isResourceVanishedError’.
+> By the way, how does this differ from the derivation built by `nix develop`? E.g.
+> 
+> ```
+> $ nix develop --profile ./profile -c 'true'
+> $ head ./profile
+> declare -x ACLOCAL_PATH="/nix/store/9004si374yl96j6jyfgjydqh7l6frjfz-bison-3.5.1/share/aclocal:...
+> declare -x AR="ar"
+> declare -x AS="as"
+> ...
+> ```
+> 
+> This derivation is constructed from the original derivation here: [NixOS/nix@`94a043f`/src/nix/develop.cc#L111-L143](https://github.com/NixOS/nix/blob/94a043ff3b0e9de92bdb62372f9a82186d8e871c/src/nix/develop.cc#L111-L143)
+> 
+> You can subsequently enter a saved shell by doing `nix develop ./profile` BTW.
 
-I tried making base = self.base-compat; but it did not work: https://hackage.haskell.org/package/base-compat-0.11.1/docs/System-IO-Error-Compat.html
-```
-```
-nix-build -A haskellPackages.cachix
--> /nix/store/a1mjx07gni83n011b2max5hfq3qbaxff-cachix-0.3.8
-```
-```
-nix-build -A haskellPackages.hercules-ci-agent
-/nix/store/haqfir8haqwl6kx6423ib2grjf8cmjhz-hercules-ci-agent-0.7.4
-```
-```
-nix-build -A haskell.packages.ghc8101.graphql-engine
-/nix/store/jdvdaayc73fimvqy8d0545z2kmxirc9s-graphql-engine-1.3.1-beta1
-```
-```
-nix-build -A haskellPackages.HFT
-gives -> <no location info>: error:
-    `cc' failed in phase `C Compiler'. (Exit code: 1)
-```
+Is this safe to use? I don't see a garbage collection root created for `--profile`, which is what I fixed in [direnv-nix](https://github.com/nix-community/nix-direnv) in my `use flake` implementation. Apart from that one could do `cachix push ./profile` afterwards to achieve the same as `.inputDerivation`. The other remaining issue is that it is not easy to integrate in let's say hydra.
