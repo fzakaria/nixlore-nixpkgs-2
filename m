@@ -1,50 +1,49 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/5]_netpbm:_10.89.1_=E2=86=92_10.91.3?=
-Date: Thu, 03 Sep 2020 20:25:11 +0000
-Message-ID: <97045.patch.8a9fa4782f5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] netpbm: Do not use vendored dependencies
+Date: Thu, 03 Sep 2020 20:25:12 +0000
+Message-ID: <97045.patch.3f3fe38c7adc@nixpkgs.nixlore.dev>
 In-Reply-To: <97045@nixpkgs.nixlore.dev>
 References: <97045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97045/commits/8a9fa4782f5f3774d31f7f49e7ce8510423e1fa3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97045/commits/3f3fe38c7adc9d92afcc8d64183e7dd6aafe4f7e
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also fix accidentally not running postConfigure
+Especially since Jasper is unmaintained and insecure
 ---
- pkgs/tools/graphics/netpbm/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/graphics/netpbm/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/tools/graphics/netpbm/default.nix b/pkgs/tools/graphics/netpbm/default.nix
-index 4507c4fed853..f6f2b22fdeb4 100644
+index f6f2b22fdeb4..75decbf06fde 100644
 --- a/pkgs/tools/graphics/netpbm/default.nix
 +++ b/pkgs/tools/graphics/netpbm/default.nix
-@@ -17,14 +17,14 @@
- stdenv.mkDerivation {
-   # Determine version and revision from:
-   # https://sourceforge.net/p/netpbm/code/HEAD/log/?path=/advanced
--  name = "netpbm-10.89.1";
-+  name = "netpbm-10.91.3";
+@@ -4,6 +4,7 @@
+ , pkg-config
+ , libjpeg
+ , libpng
++, jbigkit
+ , flex
+ , zlib
+ , perl
+@@ -40,6 +41,7 @@ stdenv.mkDerivation {
+     libjpeg
+     libxml2
+     libtiff
++    jbigkit
+   ] ++ lib.optional enableX11 libX11;
  
-   outputs = [ "bin" "out" "dev" ];
+   enableParallelBuilding = true;
+@@ -63,6 +65,9 @@ stdenv.mkDerivation {
+     echo "TIFFLIB_NEEDS_JPEG = N" >> config.mk
+     echo "TIFFLIB_NEEDS_Z = N" >> config.mk
+     echo "JPEGLIB = libjpeg.so" >> config.mk
++    echo "JBIGLIB = libjbig.a" >> config.mk
++    # Insecure
++    echo "JASPERLIB = NONE" >> config.mk
  
-   src = fetchsvn {
-     url = "https://svn.code.sf.net/p/netpbm/code/advanced";
--    rev = "3735";
--    sha256 = "1m7ks6k53gsjsdazgf22g16dfgj3pqvqy9mhxzlwszv5808sj5w5";
-+    rev = "3940";
-+    sha256 = "DLpby9vZ1fZd1Cb5GbNcfKWkWh27jwoog5W+p2FM7IM=";
-   };
- 
-   nativeBuildInputs = [
-@@ -70,7 +70,7 @@ stdenv.mkDerivation {
-     echo "LDSHLIB=-dynamiclib -install_name $out/lib/libnetpbm.\$(MAJ).dylib" >> config.mk
-     echo "NETPBMLIBTYPE = dylib" >> config.mk
-     echo "NETPBMLIBSUFFIX = dylib" >> config.mk
--
-+  '' + ''
-     runHook postConfigure
-   '';
- 
+     # Fix path to rgb.txt
+     echo "RGB_DB_PATH = $out/share/netpbm/misc/rgb.txt" >> config.mk
