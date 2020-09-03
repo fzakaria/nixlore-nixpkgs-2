@@ -1,36 +1,25 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] octave: use qt-5 mkDerivation for wrapQtAppsHook
-Date: Thu, 03 Sep 2020 09:31:16 +0000
-Message-ID: <96985.c686371201@nixpkgs.nixlore.dev>
-In-Reply-To: <96985@nixpkgs.nixlore.dev>
-References: <96985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gst_all_1.gst-rtsp-server: fix pkgconfig includedir and libdir
+Date: Thu, 03 Sep 2020 09:38:45 +0000
+Message-ID: <97003.rc482846438@nixpkgs.nixlore.dev>
+In-Reply-To: <97003.rc482832492@nixpkgs.nixlore.dev>
+References: <97003@nixpkgs.nixlore.dev> <97003.rc482832492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96985#issuecomment-686371201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97003#discussion_r482846438
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> wrapQtAppsHook exists to do this for us. If you change the deriver from stdenv.mkDerivation to mkDerivation it will add the hook automatically. Also note, while those seem to be named exactly the same, mkDerivation will come from the qt5 attribute set because of the callPackage function (that I believe) this package should be using. You should also condition it's adding on optionals enableQt.
+> diff --git a/pkgs/development/libraries/gstreamer/rtsp-server/default.nix b/pkgs/development/libraries/gstreamer/rtsp-server/default.nix
+> @@ -20,6 +20,12 @@ stdenv.mkDerivation rec {
+>  
+>    outputs = [ "out" "dev" ];
+>  
+> +  # To use split outputs, we need this so double prefix won't be used in the
+> +  # pkg-config files
 
-Correct. But, since octave is an interpreter, and it's build is so heavy, I'd argue we need an external wrapper derivation, so we would also be able to have a `octave.withPackages` interface, see https://github.com/NixOS/nixpkgs/issues/65398 and [this comment](https://github.com/NixOS/nixpkgs/issues/86284#issuecomment-622353703).
+I didn't submit _my_ patch upstream, if that's what you meant. But I did move the comment right above the patch and I mentioned that 1 year old merge request that upstream haven't merged.
 
-I thought I would be able to postpone this until the 6.0.0 release, which I can't wait to get a hold on for a long time now.
-
-Something modeled after `wrapNeovim` and `wrapMpv` could be done (see https://github.com/NixOS/nixpkgs/pull/88620/files). This change should also start with this:
-
-```diff
-diff --git i/pkgs/development/interpreters/octave/default.nix w/pkgs/development/interpreters/octave/default.nix
-index 06d69ed8117..e4b527eaa6e 100644
---- i/pkgs/development/interpreters/octave/default.nix
-+++ w/pkgs/development/interpreters/octave/default.nix
-@@ -148,6 +148,7 @@ stdenv.mkDerivation rec {
-   passthru = {
-     inherit version;
-     sitePath = "share/octave/${version}/site";
-+    inherit enableQt enableJIT enableJava enableReadline;
-   };
- 
-   meta = {
-```
+I got the impression that we don't suggest upstream such fixes for gst's plugins, as nearly every gst derivation has a `./fix-pkgconfig-includedir.patch` patch and non mention an upstream url for this patch.
