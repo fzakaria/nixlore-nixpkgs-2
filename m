@@ -1,40 +1,61 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] recursive: 1.062 -> 1.064
-Date: Thu, 03 Sep 2020 02:55:17 +0000
-Message-ID: <96990.patch.4adac63234d5@nixpkgs.nixlore.dev>
-In-Reply-To: <96990@nixpkgs.nixlore.dev>
-References: <96990@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/installer: enable sshd by default
+Date: Thu, 03 Sep 2020 03:18:44 +0000
+Message-ID: <96991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96990/commits/4adac63234d55ae6e6f153fed391ab529668d7d1
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96991
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/recursive/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Right now the UX for installing NixOS on a headless system is very bad.
+To enable sshd without physical steps users have to have either physical
+access or need to be very knowledge-able to figure out how to modify the
+installation image by hand to put an `sshd.service` symlink in the
+right directory in /nix/store. This is in particular a problem on ARM
+SBCs (single board computer) but also other hardware where network is
+the only meaningful way to access the hardware.
 
-diff --git a/pkgs/data/fonts/recursive/default.nix b/pkgs/data/fonts/recursive/default.nix
-index 9fc4b46c9522..39d63e7dd990 100644
---- a/pkgs/data/fonts/recursive/default.nix
-+++ b/pkgs/data/fonts/recursive/default.nix
-@@ -1,7 +1,7 @@
- { lib, fetchzip }:
- 
- let
--  version = "1.062";
-+  version = "1.064";
- in
- fetchzip {
-   name = "recursive-${version}";
-@@ -15,7 +15,7 @@ fetchzip {
-     unzip -j $downloadedFile \*.woff2 -d $out/share/fonts/woff2
-   '';
- 
--  sha256 = "06qilfa0c897shh7m7rpwia02nay8cjwnizzzba27ylzy5pwd96r";
-+  sha256 = "1pbrqk848nkaambvsz0n8f88xdm8hyib83in27rmal739qh9d1z6";
- 
-   meta = with lib; {
-     homepage = "https://recursive.design/";
+This commit enables sshd by default. This does not give anyone access to
+the NixOS installer since by default. There is no user with a non-empty
+password or key. It makes it easy however to add ssh keys to the
+installation image (usb stick, sd-card on arm boards) by simply mounting
+it and adding a keys to `/root/.ssh/authorized_keys`.
+Importantly this should not require nix/nixos on the machine that
+prepare the installation device and even feasible on non-linux systems
+by using ext4 third party drivers.
+
+Potential new threats: Since this enables sshd by default a
+potential bug in openssh could lead to remote code execution. Openssh
+has a very good track-record over the last 20 years, which makes it
+far more likely that Linux itself would have a remote code execution
+vulnerability. It is trusted by millions of servers on many operating
+systems to be exposed to the internet by default.
+
+###### Motivation for this change
+
+###### Todo
+
+- [x] update installation manual docs
+
+- [x] add changelog entry
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96991
+base-commit: 24e513bcf06e5693ccb7eca3e4701d93c2796777
