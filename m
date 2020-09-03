@@ -1,26 +1,18 @@
-From: "elseym" <elseym@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] unifi-poller: add service and prometheus-exporter
-Date: Thu, 03 Sep 2020 17:21:56 +0000
-Message-ID: <96830.rc483138394@nixpkgs.nixlore.dev>
-In-Reply-To: <96830.rc481060992@nixpkgs.nixlore.dev>
-References: <96830@nixpkgs.nixlore.dev> <96830.rc481060992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptsetup, lvm2, systemd: Break cyclic dependency at a different point
+Date: Thu, 03 Sep 2020 17:23:02 +0000
+Message-ID: <97008.c686637641@nixpkgs.nixlore.dev>
+In-Reply-To: <97008@nixpkgs.nixlore.dev>
+References: <97008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96830#discussion_r483138394
-X-GitHub-Login: elseym
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97008#issuecomment-686637641
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/unifi-poller.nix b/nixos/modules/services/monitoring/unifi-poller.nix
-> @@ -0,0 +1,227 @@
-> +{ config, lib, ... }:
-> +
-> +with lib;
-> +
-> +let
-> +  cfg = config.services.unifi-poller;
-> +
-> +  configFile = pkgs.writeText "up.json" (generators.toJSON {} {
+I think we should go ahead with this. That way we can have a branch-off. The fix for this we require for release and can be cherry-picked then to the release branch. cc @jonringer 
 
-i agree, thought about it and forgot to change it 😄 thanks!
+edit:
+in retrospect I think we can have a branch-off even with this issue unresolved. Nonetheless, if this can unblock a channel its probably good.
