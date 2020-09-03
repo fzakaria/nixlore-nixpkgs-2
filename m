@@ -1,26 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bambootracker: 0.4.3 -> 0.4.4
-Date: Thu, 03 Sep 2020 21:39:57 +0000
-Message-ID: <95983.r482221731@nixpkgs.nixlore.dev>
-In-Reply-To: <95983@nixpkgs.nixlore.dev>
-References: <95983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perlPackages.LaTeXML: use host perl and reenable tests except for epub
+Date: Thu, 03 Sep 2020 22:48:51 +0000
+Message-ID: <95812.r482252085@nixpkgs.nixlore.dev>
+In-Reply-To: <95812@nixpkgs.nixlore.dev>
+References: <95812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95983#pullrequestreview-482221731
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95812#pullrequestreview-482252085
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-diff LGTM
-gui launches fine
+Looks good to me
 
-```
-https://github.com/NixOS/nixpkgs/pull/95983
-1 package built:
-bambootracker
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
