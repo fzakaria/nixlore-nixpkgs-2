@@ -1,27 +1,19 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vokosscreenNG: Init at 3.0.5
-Date: Thu, 03 Sep 2020 10:10:03 +0000
-Message-ID: <96297.rc482865357@nixpkgs.nixlore.dev>
-In-Reply-To: <96297.rc482806945@nixpkgs.nixlore.dev>
-References: <96297@nixpkgs.nixlore.dev> <96297.rc482806945@nixpkgs.nixlore.dev>
+Subject: Re: nixos-unstable is blocked because of failing luks-format1 test
+Date: Thu, 03 Sep 2020 10:22:32 +0000
+Message-ID: <96479.c686396325@nixpkgs.nixlore.dev>
+In-Reply-To: <96479@nixpkgs.nixlore.dev>
+References: <96479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96297#discussion_r482865357
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96479#issuecomment-686396325
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/vokoscreen-ng/default.nix b/pkgs/applications/video/vokoscreen-ng/default.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +      sha256 = "1iibimv8xfxxfk44kkbrkay37ibdndjvs9g53mxr8x8vrsp917bz";
-> +    })
-> +  ];
-> +
-> +  qmakeFlags = [ "src/vokoscreenNG.pro" ];
-> +
-> +  nativeBuildInputs = [ qttools pkg-config qmake ];
-> +  buildInputs = [
+Other distro's have been running into the exact same issue:
 
-Fixed.
+https://www.openembedded.org/pipermail/openembedded-devel/2018-February/116976.html
+https://patchwork.openembedded.org/patch/139216/
+https://github.com/distr1/distri/issues/16
