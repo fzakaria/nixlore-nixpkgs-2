@@ -1,15 +1,34 @@
 From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fpc: 3.0.4 -> 3.2.0, add support for aarch64-linux
-Date: Thu, 03 Sep 2020 16:44:17 +0000
-Message-ID: <97006.merged.1599151457@nixpkgs.nixlore.dev>
-In-Reply-To: <97006@nixpkgs.nixlore.dev>
-References: <97006@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hedgewars: fix build on aarch64
+Date: Thu, 03 Sep 2020 16:48:14 +0000
+Message-ID: <97031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97031
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c25a7cd8468eeeed82d7444855c10552ab3452ba.
+###### Motivation for this change
+
+Possible now that fpc works on aarch64 (#97006). For some reason hedgewars
+requires llvm when building on that platform.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97031
+base-commit: c25a7cd8468eeeed82d7444855c10552ab3452ba
