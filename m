@@ -1,15 +1,17 @@
-From: "trepetti" <trepetti@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] octoprint.python.pkgs.octoprint-dashboard: init at 1.13.0
-Date: Thu, 03 Sep 2020 22:37:41 +0000
-Message-ID: <96688.r482245908@nixpkgs.nixlore.dev>
-In-Reply-To: <96688@nixpkgs.nixlore.dev>
-References: <96688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydra-unstable: 2020-08-04 -> 2020-09-02
+Date: Thu, 03 Sep 2020 22:49:14 +0000
+Message-ID: <97046.r482252230@nixpkgs.nixlore.dev>
+In-Reply-To: <97046@nixpkgs.nixlore.dev>
+References: <97046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96688#pullrequestreview-482245908
-X-GitHub-Login: trepetti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97046#pullrequestreview-482252230
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Overall looks good, but it should be split into three commits with rebase/force-push. I realize this is a pain, but I think it will make it easier to get merged since they take the commit log seriously (for good reason).
+Approved.
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
