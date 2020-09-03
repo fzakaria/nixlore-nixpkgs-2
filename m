@@ -1,15 +1,15 @@
-From: "elseym" <elseym@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] unifi-poller: add service and prometheus-exporter
-Date: Thu, 03 Sep 2020 18:15:23 +0000
-Message-ID: <96830.c686664237@nixpkgs.nixlore.dev>
-In-Reply-To: <96830@nixpkgs.nixlore.dev>
-References: <96830@nixpkgs.nixlore.dev>
+Subject: Re: TBB uses @rpath on macOS
+Date: Thu, 03 Sep 2020 18:21:18 +0000
+Message-ID: <97014.c686667195@nixpkgs.nixlore.dev>
+In-Reply-To: <97014@nixpkgs.nixlore.dev>
+References: <97014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96830#issuecomment-686664237
-X-GitHub-Login: elseym
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97014#issuecomment-686667195
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lheckemann thanks for the pointers. 🙂 i'll update the pr tomorrow.
+Does adding `fixDarwinDylibNames` to `nativeBuildInputs` of TBB fix this?
