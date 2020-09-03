@@ -1,16 +1,17 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] highlight: fix cross-platform build
-Date: Thu, 03 Sep 2020 09:30:52 +0000
-Message-ID: <97004.c686371001@nixpkgs.nixlore.dev>
-In-Reply-To: <97004@nixpkgs.nixlore.dev>
-References: <97004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: nodejs: Update override example to use overlays
+Date: Thu, 03 Sep 2020 09:31:03 +0000
+Message-ID: <96963.r481663535@nixpkgs.nixlore.dev>
+In-Reply-To: <96963@nixpkgs.nixlore.dev>
+References: <96963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97004#issuecomment-686371001
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96963#pullrequestreview-481663535
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build highlight
-@GrahamcOfBorg build pkgsCross.aarch64-multiplatform.highlight
+Approved.
+
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
