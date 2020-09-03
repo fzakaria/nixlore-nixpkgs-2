@@ -1,15 +1,22 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netpbm: Fix cross platform build
-Date: Thu, 03 Sep 2020 20:30:06 +0000
-Message-ID: <97009.c686746680@nixpkgs.nixlore.dev>
-In-Reply-To: <97009@nixpkgs.nixlore.dev>
-References: <97009@nixpkgs.nixlore.dev>
+Subject: Re: openmw-tes3mp: Move CoreScripts to writeable directory
+Date: Thu, 03 Sep 2020 20:34:31 +0000
+Message-ID: <97039.c686751109@nixpkgs.nixlore.dev>
+In-Reply-To: <97039@nixpkgs.nixlore.dev>
+References: <97039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97009#issuecomment-686746680
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97039#issuecomment-686751109
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried updating the package (#97045) if it makes any difference but unfortunately not will e-mail the maintainer.
+@rendeko 
+That's already resolved
+See https://github.com/NixOS/nixpkgs/blob/master/pkgs/games/openmw/tes3mp.nix#L79
+After you first run `tes3mp-server` it copies CoreScripts folder from nix store to `~/.config/openmw/CoreScripts` and points to it via
+```
+$ cat ~/.config/openmw/tes3mp-server.cfg
+[Plugins] home = /home/dukzcry/.config/openmw/CoreScripts
+```
