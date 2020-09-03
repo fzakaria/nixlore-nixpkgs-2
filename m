@@ -1,27 +1,86 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "jbaum98" <jbaum98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] freeswitch: 1.10.3 -> 1.10.5
-Date: Thu, 03 Sep 2020 05:16:00 +0000
-Message-ID: <96987.rc482709169@nixpkgs.nixlore.dev>
-In-Reply-To: <96987.patch.9d39bd3e003f@nixpkgs.nixlore.dev>
-References: <96987@nixpkgs.nixlore.dev> <96987.patch.9d39bd3e003f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] vimPlugins: Refactor coc-* plugins and fix coc-go
+Date: Thu, 03 Sep 2020 05:21:37 +0000
+Message-ID: <96993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96987#discussion_r482709169
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96993
+X-GitHub-Login: jbaum98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/sofia-sip/default.nix b/pkgs/development/libraries/sofia-sip/default.nix
-> @@ -1,19 +1,22 @@
-> [...]
->  
-> -  src = fetchurl {
-> -    url = "mirror://sourceforge/sofia-sip/${name}.tar.gz";
-> -    sha256 = "10bwsdfijpbk9ahlfpk94kzdapxiahl9mljpgwghvq1630pbq09b";
-> +  src = fetchFromGitHub {
-> +    owner = "freeswitch";
-> +    repo = pname;
-> +    rev = "f6f29b483e9c31ce8d3e87419ec3deea8679312d"; # upstream does not seem to believe in tags
+###### Motivation for this change
 
-Maybe add a comment with the date of the commit so it is easier to check it is in a real upstream branch?
+I had an issue getting `coc-go` to work.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Result of `nixpkgs-review` [1](https://github.com/Mic92/nixpkgs-review)
+
+  25 packages built:
+- vimPlugins.Tagbar (vimPlugins.tagbar)
+
+- vimPlugins.clang_complete
+
+- vimPlugins.coc-explorer
+
+- vimPlugins.coc-go
+
+- vimPlugins.coc-markdownlint
+
+- vimPlugins.completion-nvim
+
+- vimPlugins.csv (vimPlugins.csv-vim)
+
+- vimPlugins.denite (vimPlugins.denite-nvim)
+
+- vimPlugins.deol-nvim
+
+- vimPlugins.nvim-lspconfig
+
+- vimPlugins.nvim-treesitter
+
+- vimPlugins.polyglot (vimPlugins.vim-polyglot)
+
+- vimPlugins.vim-clap
+
+- vimPlugins.vim-dirvish
+
+- vimPlugins.vim-floaterm
+
+- vimPlugins.vim-flutter
+
+- vimPlugins.vim-html-template-literals
+
+- vimPlugins.vim-lsp
+
+- vimPlugins.vim-monokai
+
+- vimPlugins.vim-sneak
+
+- vimPlugins.vim-test
+
+- vimPlugins.vim-vsnip
+
+- vimPlugins.vimspector
+
+- vimPlugins.vimtex
+
+- vimPlugins.zenburn
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/96993
+base-commit: d46e488795913c822d97628b4137da6727742e86
