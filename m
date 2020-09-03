@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svlint: init at 0.4.7
-Date: Thu, 03 Sep 2020 21:32:24 +0000
-Message-ID: <96986.c686775426@nixpkgs.nixlore.dev>
-In-Reply-To: <96986@nixpkgs.nixlore.dev>
-References: <96986@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_netpbm:_10.89.1_=E2=86=92_10.91.2?=
+Date: Thu, 03 Sep 2020 21:33:25 +0000
+Message-ID: <97045.c686775815@nixpkgs.nixlore.dev>
+In-Reply-To: <97045@nixpkgs.nixlore.dev>
+References: <97045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96986#issuecomment-686775426
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97045#issuecomment-686775815
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-going to wait for ofborg to finish
+While reading the build system sources, I noticed it also uses vendored Jasper. We might want to use the [Fedora patch](https://src.fedoraproject.org/rpms/netpbm/blob/master/f/netpbm-jasper.patch) to unbundle it or better find a way to disable it since Jasper is full of security holes.
