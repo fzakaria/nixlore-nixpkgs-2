@@ -1,15 +1,16 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swig4: 4.0.1 -> 4.0.2
-Date: Mon, 31 Aug 2020 15:10:49 +0000
-Message-ID: <92607.merged.1598886649@nixpkgs.nixlore.dev>
-In-Reply-To: <92607@nixpkgs.nixlore.dev>
-References: <92607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/47] deepin: update packages and add desktop module
+Date: Thu, 03 Sep 2020 12:44:01 +0000
+Message-ID: <92625.c686463215@nixpkgs.nixlore.dev>
+In-Reply-To: <92625@nixpkgs.nixlore.dev>
+References: <92625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92607
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92625#issuecomment-686463215
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c47cb6797f6eedb83df87c6c2ca548b48da2307.
+Packaging of the Deepin Desktop Environment has been cancelled (https://github.com/NixOS/nixpkgs/issues/94870).
+Closing.
