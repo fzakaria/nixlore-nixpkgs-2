@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add vscode-json-languageserver-bin node package
-Date: Thu, 03 Sep 2020 15:46:12 +0000
-Message-ID: <95760.merged.1599147972@nixpkgs.nixlore.dev>
-In-Reply-To: <95760@nixpkgs.nixlore.dev>
-References: <95760@nixpkgs.nixlore.dev>
+Subject: Re: mkRenamedOptionModule doesn't work in submodules
+Date: Thu, 03 Sep 2020 15:52:28 +0000
+Message-ID: <96006.c686585762@nixpkgs.nixlore.dev>
+In-Reply-To: <96006@nixpkgs.nixlore.dev>
+References: <96006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95760
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96006#issuecomment-686585762
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c643d583498157128e5722898265ab81f76b0a6e.
+See PR above ^ :)
