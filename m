@@ -1,48 +1,67 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] fpc: 3.0.4 -> 3.2.0, add support for aarch64-linux
-Date: Thu, 03 Sep 2020 11:31:01 +0000
-Message-ID: <97006@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] ddrescueview: 0.4alpha3 -> 0.4alpha4
+Date: Thu, 03 Sep 2020 11:31:02 +0000
+Message-ID: <97006.patch.31772af506a1@nixpkgs.nixlore.dev>
+In-Reply-To: <97006@nixpkgs.nixlore.dev>
+References: <97006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97006/commits/31772af506a18a58cd837b798bf8b959d582cf91
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I want to play hedgewars on my raspberry pi. For that I need fpc on aarch64, which required an fpc update.
-
-There was no 3.1 for some reason. The old sed-based path patching was
-broken and resulted in syntax errors since it was a bit over-eager.
-Instead of fixing it, I decided to replace it with a patch file which is
-easier to inspect and will fail in a more obvious way next time.
-
-The patch is now applied unconditionally, since it actually applies to
-all linux platforms. The changes are localized to linux-specific code,
-so it does not hurt to apply it on non-linux platforms as well.
-
-CC @7c6f434c
-
-Also updates `ddrescueview` and `ultrastardx` since those were broken by the `fpc` update.
-
-Unfortunately `hedgewars` still doesn't quite build on aarch64, but that is an unrelated issue.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Update required for compatibility with fpc 3.2.0.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97006
-base-commit: f806b3c81b99ea402cad8d641323e61215a855b3
+ pkgs/tools/system/ddrescueview/default.nix | 23 ++++++++++++----------
+ 1 file changed, 13 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/tools/system/ddrescueview/default.nix b/pkgs/tools/system/ddrescueview/default.nix
+index 838873b7557f..6c8e9c56cdc9 100644
+--- a/pkgs/tools/system/ddrescueview/default.nix
++++ b/pkgs/tools/system/ddrescueview/default.nix
+@@ -1,20 +1,24 @@
+ { stdenv, lib, fetchurl, fpc, lazarus, atk, cairo, gdk-pixbuf, glib, gtk2, libX11, pango }:
+ 
+-stdenv.mkDerivation rec {
+-  name = "ddrescueview-0.4alpha3";
++let
++  versionBase = "0.4";
++  versionSuffix = "alpha4";
++in stdenv.mkDerivation rec {
++  pname = "ddrescueview";
++  version = "${versionBase}${versionSuffix}";
++  name = "ddrescueview-0.4alpha4";
+ 
+   src = fetchurl {
+-    name = "${name}.tar.xz";
+-    url = "mirror://sourceforge/ddrescueview/ddrescueview-source-0.4%7Ealpha3.tar.xz";
+-    sha256 = "0603jisxkswfyh93s3i20f8ns4yf83dmgmy0lg5001rvaw9mkw9j";
++    name = "ddrescueview-${versionBase}${versionSuffix}.tar.xz";
++    url = "mirror://sourceforge/ddrescueview/ddrescueview-source-${versionBase}~${versionSuffix}.tar.xz";
++    sha256 = "0v159nlc0lrqznbbwi7zda619is5h2rjk55gz6cl807j0kd19ycc";
+   };
++  sourceRoot = "ddrescueview-source-${versionBase}~${versionSuffix}/source";
+ 
+   nativeBuildInputs = [ fpc lazarus ];
+ 
+   buildInputs = [ atk cairo gdk-pixbuf glib gtk2 libX11 pango ];
+ 
+-  sourceRoot = "source";
+-
+   NIX_LDFLAGS = "--as-needed -rpath ${lib.makeLibraryPath buildInputs}";
+ 
+   buildPhase = ''
+@@ -24,9 +28,8 @@ stdenv.mkDerivation rec {
+   installPhase = ''
+     install -Dt $out/bin ddrescueview
+     cd ../resources/linux
+-    install -Dt $out/share/applications ddrescueview.desktop
+-    install -Dt $out/share/icons/hicolor/32x32/apps ddrescueview.xpm
+-    install -Dt $out/share/man/man1 ddrescueview.1
++    mkdir -p "$out/share"
++    cp -ar applications icons man $out/share
+   '';
+ 
+   meta = with lib; {
