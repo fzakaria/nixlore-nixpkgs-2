@@ -1,27 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fpc: 3.0.4 -> 3.2.0, add support for aarch64-linux
-Date: Thu, 03 Sep 2020 13:03:34 +0000
-Message-ID: <97006.rc482960599@nixpkgs.nixlore.dev>
-In-Reply-To: <97006.patch.31772af506a1@nixpkgs.nixlore.dev>
-References: <97006@nixpkgs.nixlore.dev> <97006.patch.31772af506a1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python-keystoneclient: Init at 4.1.0 (+ all openstack dependencies)
+Date: Thu, 03 Sep 2020 13:09:41 +0000
+Message-ID: <96624.rc482964487@nixpkgs.nixlore.dev>
+In-Reply-To: <96624.rc479690137@nixpkgs.nixlore.dev>
+References: <96624@nixpkgs.nixlore.dev> <96624.rc479690137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97006#discussion_r482960599
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96624#discussion_r482964487
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/ddrescueview/default.nix b/pkgs/tools/system/ddrescueview/default.nix
-> @@ -1,20 +1,24 @@
+> diff --git a/pkgs/development/python-modules/debtcollector/default.nix b/pkgs/development/python-modules/debtcollector/default.nix
+> @@ -0,0 +1,47 @@
 > [...]
->  
-> -stdenv.mkDerivation rec {
-> -  name = "ddrescueview-0.4alpha3";
-> +let
-> +  versionBase = "0.4";
-> +  versionSuffix = "alpha4";
-> +in stdenv.mkDerivation rec {
-> +  pname = "ddrescueview";
+> +    sha256 = "0ab8ic9bk644i8134z044kpcf6pvawqf4rq4xgv1p11msbs82ybq";
+> +  };
+> +  
+> +  buildInputs = pyModuleDeps;
+> +  propagatedBuildInputs = pyModuleDeps;
+> +  
+> +  # Needs internet connection
+> +  doCheck = false;
 
-Wrong branch?
+Yep, as said below, there is a circular dependency on openstack's test suite.
