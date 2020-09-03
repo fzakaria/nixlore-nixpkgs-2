@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/tests/sssd-ldap: init
-Date: Thu, 03 Sep 2020 04:01:53 +0000
-Message-ID: <96885.rc482689699@nixpkgs.nixlore.dev>
-In-Reply-To: <96885.rc482689653@nixpkgs.nixlore.dev>
-References: <96885@nixpkgs.nixlore.dev> <96885.rc482689653@nixpkgs.nixlore.dev>
+Date: Thu, 03 Sep 2020 04:04:03 +0000
+Message-ID: <96885.rc482690184@nixpkgs.nixlore.dev>
+In-Reply-To: <96885.patch.64ce52713ce1@nixpkgs.nixlore.dev>
+References: <96885@nixpkgs.nixlore.dev> <96885.patch.64ce52713ce1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96885#discussion_r482689699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96885#discussion_r482690184
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/tests/sssd-ldap.nix b/nixos/tests/sssd-ldap.nix
 > @@ -0,0 +1,93 @@
 > [...]
-> +          networking.firewall.allowedTCPPorts = [ 389 ];
+> +              gidNumber: 1234
+> +              cn: ""
+> +              sn: ""
+> +            '';
+> +          };
+> +        };
 > +
-> +          services.openldap = {
-> +            enable = true;
-> +            rootdn = "cn=${ldapRootUser},${dbSuffix}";
-> +            rootpw = ldapRootPassword;
-> +            suffix = dbSuffix;
-> +            declarativeContents = ''
+> +      client =
 
-But not a big deal.
+For simplicity/speed do you think is needed to have two VMs running?
