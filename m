@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc: nodejs: Update override example to use overlays
-Date: Thu, 03 Sep 2020 09:22:07 +0000
-Message-ID: <96963.rc482835362@nixpkgs.nixlore.dev>
+Date: Thu, 03 Sep 2020 09:29:41 +0000
+Message-ID: <96963.rc482840335@nixpkgs.nixlore.dev>
 In-Reply-To: <96963.rc482807083@nixpkgs.nixlore.dev>
 References: <96963@nixpkgs.nixlore.dev> <96963.rc482807083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96963#discussion_r482835362
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96963#discussion_r482840335
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -});
 > +    dat = super.dat.override {
 
-Apparently no. You can see all other overrides (using `override`) at https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/node-packages/default.nix .
+They really take `buildInputs` as arguments, interesting. I guess is `nodePackages`-specific.
