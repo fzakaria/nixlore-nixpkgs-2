@@ -1,15 +1,34 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hedgewars: fix build on aarch64
-Date: Thu, 03 Sep 2020 18:36:41 +0000
-Message-ID: <97031.merged.1599158201@nixpkgs.nixlore.dev>
-In-Reply-To: <97031@nixpkgs.nixlore.dev>
-References: <97031@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libzra: init at unstable-2020-08-10
+Date: Thu, 03 Sep 2020 18:39:56 +0000
+Message-ID: <97036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97031
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97036
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96ea00a5ce84e8b4e598970d06e6a160654d2a36.
+###### Motivation for this change
+Wanted to check out [this library](https://github.com/zraorg/ZRA) implementing ZSTD Random Access.
+
+Unfortunately upstream does not support pkg-config (needs `zstd` and `crcpp`), so I've enabled submodule fetching.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97036
+base-commit: 17d334e05c6a02a5f6aa1ac04332fa28931d64f6
