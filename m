@@ -1,17 +1,34 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lowdown: Split out "bin" and "man" outputs
-Date: Fri, 04 Sep 2020 14:03:23 +0000
-Message-ID: <97070.c687165449@nixpkgs.nixlore.dev>
-In-Reply-To: <97070@nixpkgs.nixlore.dev>
-References: <97070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kde applications: 20.08.0 -> 20.08.1
+Date: Fri, 04 Sep 2020 14:03:52 +0000
+Message-ID: <97121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97070#issuecomment-687165449
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97121
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We [discussed this originally](https://github.com/NixOS/nixpkgs/pull/94225#discussion_r462955750).
+###### Motivation for this change
 
-The decision was in the end to keep the man pages in the `bin` and `dev`/`lib` outputs respectively, since the man pages don't take up a lot of space and it's more convenient this way. Also a package with 5 outputs which lowdown would become then would be kinda confusing I suppose…
+nix-review confirms all is good (virt-manager-qt  and kontact-zenshin
+were broken before)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97121
+base-commit: a1b634bd7e1d3ab8106e9d569808855eff302130
