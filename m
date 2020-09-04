@@ -1,30 +1,31 @@
-From: "d4g" <d4g@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: using mesa iris I get the error "kernel to old"
-Date: Fri, 04 Sep 2020 14:35:41 +0000
-Message-ID: <97103.c687184721@nixpkgs.nixlore.dev>
-In-Reply-To: <97103@nixpkgs.nixlore.dev>
-References: <97103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mesa: 20.1.6 -> 20.1.7
+Date: Fri, 04 Sep 2020 14:36:05 +0000
+Message-ID: <97126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97103#issuecomment-687184721
-X-GitHub-Login: d4g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97126
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am running unstable.
-Should I try to retrieve the error message then? 
-How do I see if I am using iris?
+###### Motivation for this change
 
-In lsmod I just see the i915 driver
-```
-i915                 2494464  24
-cec                    49152  1 i915
-drm_kms_helper        188416  2 i915,nouveau
-drm                   503808  15 drm_kms_helper,i915,ttm,nouveau
-intel_gtt              24576  1 i915
-i2c_algo_bit           16384  2 i915,nouveau
-i2c_core               77824  10 i2c_designware_platform,videodev,i2c_hid,i2c_designware_core,drm_kms_helper,i2c_algo_bit,i2c_i801,i915,nouveau,drm
-video                  49152  3 asus_wmi,i915,nouveau
-backlight              20480  5 video,asus_wmi,i915,nouveau,drm
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97126
+base-commit: 27b1dd93c97e6cee4a93cecf1c6477493efbf310
