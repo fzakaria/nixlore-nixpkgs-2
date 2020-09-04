@@ -1,38 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ft2-clone: 1.28 -> 1.31
-Date: Fri, 04 Sep 2020 15:46:34 +0000
-Message-ID: <97130.patch.982f1708eaa6@nixpkgs.nixlore.dev>
-In-Reply-To: <97130@nixpkgs.nixlore.dev>
-References: <97130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 20.1.6 -> 20.1.7
+Date: Fri, 04 Sep 2020 15:52:43 +0000
+Message-ID: <97126.c687234829@nixpkgs.nixlore.dev>
+In-Reply-To: <97126@nixpkgs.nixlore.dev>
+References: <97126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97130/commits/982f1708eaa6a71cc33570d256c957d1150c34f2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97126#issuecomment-687234829
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/ft2-clone/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/audio/ft2-clone/default.nix b/pkgs/applications/audio/ft2-clone/default.nix
-index 1db5644fc322..aa4f12268916 100644
---- a/pkgs/applications/audio/ft2-clone/default.nix
-+++ b/pkgs/applications/audio/ft2-clone/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ft2-clone";
--  version = "1.28";
-+  version = "1.31";
- 
-   src = fetchFromGitHub {
-     owner = "8bitbubsy";
-     repo = "ft2-clone";
-     rev = "v${version}";
--    sha256 = "1hbcl89cpx9bsafxrjyfx6vrbs4h3lnzmqm12smcvdg8ksfgzj0d";
-+    sha256 = "02j876d4xmbdmqairrs5190dzdm3k4s5hi3g9wvx62cxnnw7igha";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+bug fix release
