@@ -1,31 +1,40 @@
-From: "bratorange" <bratorange@users.noreply.github.com>
+From: "voidless" <juliusjedermann@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] geogebra6: 6-0-598-0 -> 6-0-600-0
-Date: Fri, 04 Sep 2020 09:51:14 +0000
-Message-ID: <97100@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] geogebra6: 6-0-598-0 -> 6-0-600-0
+Date: Fri, 04 Sep 2020 09:51:15 +0000
+Message-ID: <97100.patch.721da4b5e257@nixpkgs.nixlore.dev>
+In-Reply-To: <97100@nixpkgs.nixlore.dev>
+References: <97100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97100/commits/721da4b5e257c1772bac56230fc19e157894707a
 X-GitHub-Login: bratorange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97100
-base-commit: f3bf0f173ec9b302c2613dfb6d76dc49b889f321
+ pkgs/applications/science/math/geogebra/geogebra6.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/science/math/geogebra/geogebra6.nix b/pkgs/applications/science/math/geogebra/geogebra6.nix
+index c068225bb6bc..65caff82ead1 100644
+--- a/pkgs/applications/science/math/geogebra/geogebra6.nix
++++ b/pkgs/applications/science/math/geogebra/geogebra6.nix
+@@ -2,14 +2,14 @@
+ stdenv.mkDerivation rec{
+ 
+   name = "geogebra-${version}";
+-  version = "6-0-598-0";
++  version = "6-0-600-0";
+ 
+   src = fetchurl {
+     urls = [
+         "https://download.geogebra.org/installers/6.0/GeoGebra-Linux64-Portable-${version}.zip"
+-        "https://web.archive.org/web/20200815132422/https://download.geogebra.org/installers/6.0/GeoGebra-Linux64-Portable-${version}.zip"
++        "https://web.archive.org/web/20200904093945/https://download.geogebra.org/installers/6.0/GeoGebra-Linux64-Portable-${version}.zip"
+       ];
+-    sha256 = "1klazsgrpmfd6vjzpdcfl5x8qhhbh6vx2g6id4vg16ac4sjdrb0c";
++    sha256 = "1l49rvfkil2cz6r7sa2mi0p6hvb6p66jv3x6xj8hjqls4l3sfhkm";
+   };
+ 
+   dontConfigure = true;
