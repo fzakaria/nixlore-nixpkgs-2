@@ -1,23 +1,33 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] Backport rustup fix from master
-Date: Fri, 04 Sep 2020 21:07:56 +0000
-Message-ID: <97143.r482939754@nixpkgs.nixlore.dev>
-In-Reply-To: <97143@nixpkgs.nixlore.dev>
-References: <97143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitAndTools.delta: 0.4.1 -> 0.4.3
+Date: Fri, 04 Sep 2020 21:45:04 +0000
+Message-ID: <97156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97143#pullrequestreview-482939754
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97156
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://github.com/dandavison/delta/releases/tag/0.4.3
 
-LGTM
+###### Motivation for this change
 
-Result of nixpkgs-review pr 97143 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+###### Things done
 
-- rustup
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97156
+base-commit: 2b575c5f1f287293a5dbfab3e9963519e713fd3b
