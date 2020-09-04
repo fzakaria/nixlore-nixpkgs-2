@@ -1,15 +1,29 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "elseym" <elseym@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: pyglossary
-Date: Fri, 04 Sep 2020 10:38:40 +0000
-Message-ID: <96968.c687067959@nixpkgs.nixlore.dev>
-In-Reply-To: <96968@nixpkgs.nixlore.dev>
-References: <96968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] unifi-poller: add service and prometheus-exporter
+Date: Fri, 04 Sep 2020 10:42:52 +0000
+Message-ID: <96830.rc483538074@nixpkgs.nixlore.dev>
+In-Reply-To: <96830.rc481063996@nixpkgs.nixlore.dev>
+References: <96830@nixpkgs.nixlore.dev> <96830.rc481063996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96968#issuecomment-687067959
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96830#discussion_r483538074
+X-GitHub-Login: elseym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-have you looked into poetry2nix ? python ecosystem is huge and while I packaged a few python libraries for nix, I've started using poetry and it seems like a nice solution.
+> diff --git a/nixos/modules/services/monitoring/unifi-poller.nix b/nixos/modules/services/monitoring/unifi-poller.nix
+> @@ -0,0 +1,227 @@
+> [...]
+> +        default = "unifi";
+> +        description = ''
+> +          Database name. Database should exist.
+> +        '';
+> +      };
+> +      verify_ssl = mkOption {
+> +        type = types.bool;
+> +        default = false;
+
+🤦 my bad.
+
+(same question though)
