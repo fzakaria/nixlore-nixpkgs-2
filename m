@@ -1,75 +1,243 @@
 From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] lib/types: Introduce types.anything
-Date: Fri, 04 Sep 2020 13:33:13 +0000
-Message-ID: <97119.patch.67551f46fbc2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] lib/tests: Add tests for types.anything
+Date: Fri, 04 Sep 2020 13:33:14 +0000
+Message-ID: <97119.patch.6a7d250007ba@nixpkgs.nixlore.dev>
 In-Reply-To: <97119@nixpkgs.nixlore.dev>
 References: <97119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97119/commits/67551f46fbc20b3b96ff27503b659a8f3fedb421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97119/commits/6a7d250007baedeb4de34e8ce490d49160cb63a8
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This new type has unsurprising merge behavior: Only attribute sets are
-merged together (recursively), and only if they don't conflict.
-
-This is in contrast to the existing types:
-- types.attrs is problematic because later definitions completely
-  override attributes of earlier definitions, and it doesn't support
-  mkIf and co.
-- types.unspecified is very similar to types.attrs, but it has smart
-  merging behavior that often doesn't make sense, and it doesn't support
-  all types
 ---
- lib/types.nix | 36 ++++++++++++++++++++++++++++++++++++
- 1 file changed, 36 insertions(+)
+ lib/tests/modules.sh                          | 29 ++++++++++++
+ .../types-anything/attrs-coercible.nix        | 12 +++++
+ .../modules/types-anything/equal-atoms.nix    | 26 +++++++++++
+ .../modules/types-anything/functions.nix      | 17 +++++++
+ lib/tests/modules/types-anything/lists.nix    | 16 +++++++
+ lib/tests/modules/types-anything/mk-mods.nix  | 44 +++++++++++++++++++
+ .../modules/types-anything/nested-attrs.nix   | 22 ++++++++++
+ 7 files changed, 166 insertions(+)
+ create mode 100644 lib/tests/modules/types-anything/attrs-coercible.nix
+ create mode 100644 lib/tests/modules/types-anything/equal-atoms.nix
+ create mode 100644 lib/tests/modules/types-anything/functions.nix
+ create mode 100644 lib/tests/modules/types-anything/lists.nix
+ create mode 100644 lib/tests/modules/types-anything/mk-mods.nix
+ create mode 100644 lib/tests/modules/types-anything/nested-attrs.nix
 
-diff --git a/lib/types.nix b/lib/types.nix
-index 17e7a939fe3d..a5f4d87e3efd 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -101,6 +101,42 @@ rec {
-   # When adding new types don't forget to document them in
-   # nixos/doc/manual/development/option-types.xml!
-   types = rec {
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+index 943deebe3c09..cfe474d4ded2 100755
+--- a/lib/tests/modules.sh
++++ b/lib/tests/modules.sh
+@@ -233,6 +233,35 @@ checkConfigError 'infinite recursion encountered' config.foo ./freeform-attrsOf.
+ checkConfigError 'The option .* is used but not defined' config.foo ./freeform-lazyAttrsOf.nix ./freeform-unstr-dep-str.nix
+ checkConfigOutput 24 config.foo ./freeform-lazyAttrsOf.nix ./freeform-unstr-dep-str.nix ./define-value-string.nix
+ 
++## types.anything
++# Check that attribute sets are merged recursively
++checkConfigOutput null config.value.foo ./types-anything/nested-attrs.nix
++checkConfigOutput null config.value.l1.foo ./types-anything/nested-attrs.nix
++checkConfigOutput null config.value.l1.l2.foo ./types-anything/nested-attrs.nix
++checkConfigOutput null config.value.l1.l2.l3.foo ./types-anything/nested-attrs.nix
++# Attribute sets that are coercible to strings shouldn't be recursed into
++checkConfigOutput foo config.value.outPath ./types-anything/attrs-coercible.nix
++# Multiple lists aren't concatenated together
++checkConfigError 'The option .* has conflicting definitions' config.value ./types-anything/lists.nix
++# Check that all equalizable atoms can be used as long as all definitions are equal
++checkConfigOutput 0 config.value.int ./types-anything/equal-atoms.nix
++checkConfigOutput false config.value.bool ./types-anything/equal-atoms.nix
++checkConfigOutput '""' config.value.string ./types-anything/equal-atoms.nix
++checkConfigOutput / config.value.path ./types-anything/equal-atoms.nix
++checkConfigOutput null config.value.null ./types-anything/equal-atoms.nix
++checkConfigOutput 0.1 config.value.float ./types-anything/equal-atoms.nix
++# Functions can't be merged together
++checkConfigError "The option .* has conflicting definitions" config.value.multiple-lambdas ./types-anything/functions.nix
++checkConfigOutput '<LAMBDA>' config.value.single-lambda ./types-anything/functions.nix
++# Check that all mk* modifiers are applied
++checkConfigError 'attribute .* not found' config.value.mkiffalse ./types-anything/mk-mods.nix
++checkConfigOutput '{ }' config.value.mkiftrue ./types-anything/mk-mods.nix
++checkConfigOutput 1 config.value.mkdefault ./types-anything/mk-mods.nix
++checkConfigOutput '{ }' config.value.mkmerge ./types-anything/mk-mods.nix
++checkConfigOutput true config.value.mkbefore ./types-anything/mk-mods.nix
++checkConfigOutput 1 config.value.nested.foo ./types-anything/mk-mods.nix
++checkConfigOutput baz config.value.nested.bar.baz ./types-anything/mk-mods.nix
 +
-+    anything = mkOptionType {
-+      name = "anything";
-+      description = "anything";
-+      check = value: true;
-+      merge = loc: defs:
-+        let
-+          getType = value:
-+            if isAttrs value && isCoercibleToString value
-+            then "stringCoercibleSet"
-+            else builtins.typeOf value;
+ cat <<EOF
+ ====== module tests ======
+ $pass Pass
+diff --git a/lib/tests/modules/types-anything/attrs-coercible.nix b/lib/tests/modules/types-anything/attrs-coercible.nix
+new file mode 100644
+index 000000000000..085cbd638f17
+--- /dev/null
++++ b/lib/tests/modules/types-anything/attrs-coercible.nix
+@@ -0,0 +1,12 @@
++{ lib, ... }: {
 +
-+          # Returns the common type of all definitions, throws an error if they
-+          # don't have the same type
-+          commonType = foldl' (type: def:
-+            if getType def.value == type
-+            then type
-+            else throw "The option `${showOption loc}' has conflicting option types in ${showFiles (getFiles defs)}"
-+          ) (getType (head defs).value) defs;
++  options.value = lib.mkOption {
++    type = lib.types.anything;
++  };
 +
-+          mergeFunction = {
-+            # Recursively merge attribute sets
-+            set = (attrsOf anything).merge;
-+            # Safe and deterministic behavior for lists is to only accept one definition
-+            # listOf only used to apply mkIf and co.
-+            list =
-+              if length defs > 1
-+              then throw "The option `${showOption loc}' has conflicting definitions, in ${showFiles (getFiles defs)}."
-+              else (listOf anything).merge;
-+            # This is the type of packages, only accept a single definition
-+            stringCoercibleSet = mergeOneOption;
-+            # Otherwise fall back to only allowing all equal definitions
-+          }.${commonType} or mergeEqualOption;
-+        in mergeFunction loc defs;
-+    };
++  config.value = {
++    outPath = "foo";
++    err = throw "err";
++  };
 +
-     unspecified = mkOptionType {
-       name = "unspecified";
-     };
++}
+diff --git a/lib/tests/modules/types-anything/equal-atoms.nix b/lib/tests/modules/types-anything/equal-atoms.nix
+new file mode 100644
+index 000000000000..972711201a09
+--- /dev/null
++++ b/lib/tests/modules/types-anything/equal-atoms.nix
+@@ -0,0 +1,26 @@
++{ lib, ... }: {
++
++  options.value = lib.mkOption {
++    type = lib.types.anything;
++  };
++
++  config = lib.mkMerge [
++    {
++      value.int = 0;
++      value.bool = false;
++      value.string = "";
++      value.path = /.;
++      value.null = null;
++      value.float = 0.1;
++    }
++    {
++      value.int = 0;
++      value.bool = false;
++      value.string = "";
++      value.path = /.;
++      value.null = null;
++      value.float = 0.1;
++    }
++  ];
++
++}
+diff --git a/lib/tests/modules/types-anything/functions.nix b/lib/tests/modules/types-anything/functions.nix
+new file mode 100644
+index 000000000000..079518913918
+--- /dev/null
++++ b/lib/tests/modules/types-anything/functions.nix
+@@ -0,0 +1,17 @@
++{ lib, ... }: {
++
++  options.value = lib.mkOption {
++    type = lib.types.anything;
++  };
++
++  config = lib.mkMerge [
++    {
++      value.single-lambda = x: x;
++      value.multiple-lambdas = x: x;
++    }
++    {
++      value.multiple-lambdas = x: x;
++    }
++  ];
++
++}
+diff --git a/lib/tests/modules/types-anything/lists.nix b/lib/tests/modules/types-anything/lists.nix
+new file mode 100644
+index 000000000000..bd846afd3d18
+--- /dev/null
++++ b/lib/tests/modules/types-anything/lists.nix
+@@ -0,0 +1,16 @@
++{ lib, ... }: {
++
++  options.value = lib.mkOption {
++    type = lib.types.anything;
++  };
++
++  config = lib.mkMerge [
++    {
++      value = [ null ];
++    }
++    {
++      value = [ null ];
++    }
++  ];
++
++}
+diff --git a/lib/tests/modules/types-anything/mk-mods.nix b/lib/tests/modules/types-anything/mk-mods.nix
+new file mode 100644
+index 000000000000..f84ad01df017
+--- /dev/null
++++ b/lib/tests/modules/types-anything/mk-mods.nix
+@@ -0,0 +1,44 @@
++{ lib, ... }: {
++
++  options.value = lib.mkOption {
++    type = lib.types.anything;
++  };
++
++  config = lib.mkMerge [
++    {
++      value.mkiffalse = lib.mkIf false {};
++    }
++    {
++      value.mkiftrue = lib.mkIf true {};
++    }
++    {
++      value.mkdefault = lib.mkDefault 0;
++    }
++    {
++      value.mkdefault = 1;
++    }
++    {
++      value.mkmerge = lib.mkMerge [
++        {}
++      ];
++    }
++    {
++      value.mkbefore = lib.mkBefore true;
++    }
++    {
++      value.nested = lib.mkMerge [
++        {
++          foo = lib.mkDefault 0;
++          bar = lib.mkIf false 0;
++        }
++        (lib.mkIf true {
++          foo = lib.mkIf true (lib.mkForce 1);
++          bar = {
++            baz = lib.mkDefault "baz";
++          };
++        })
++      ];
++    }
++  ];
++
++}
+diff --git a/lib/tests/modules/types-anything/nested-attrs.nix b/lib/tests/modules/types-anything/nested-attrs.nix
+new file mode 100644
+index 000000000000..e57d33ef8717
+--- /dev/null
++++ b/lib/tests/modules/types-anything/nested-attrs.nix
+@@ -0,0 +1,22 @@
++{ lib, ... }: {
++
++  options.value = lib.mkOption {
++    type = lib.types.anything;
++  };
++
++  config = lib.mkMerge [
++    {
++      value.foo = null;
++    }
++    {
++      value.l1.foo = null;
++    }
++    {
++      value.l1.l2.foo = null;
++    }
++    {
++      value.l1.l2.l3.foo = null;
++    }
++  ];
++
++}
