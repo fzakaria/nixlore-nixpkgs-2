@@ -1,23 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaru-theme: 20.10.1 -> 20.10.2
-Date: Fri, 04 Sep 2020 15:55:58 +0000
-Message-ID: <96760.r482771464@nixpkgs.nixlore.dev>
-In-Reply-To: <96760@nixpkgs.nixlore.dev>
-References: <96760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] systemd: build libudev.so "separately"
+Date: Fri, 04 Sep 2020 15:57:39 +0000
+Message-ID: <97051.rc483712036@nixpkgs.nixlore.dev>
+In-Reply-To: <97051.patch.9a876638e33a@nixpkgs.nixlore.dev>
+References: <97051@nixpkgs.nixlore.dev> <97051.patch.9a876638e33a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96760#pullrequestreview-482771464
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97051#discussion_r483712036
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -19,7 +19,34 @@
+> [...]
+> +      [ linuxHeaders libcap curl.dev kmod xz pam acl
+> +        libuuid glib libgcrypt libgpgerror libidn2
+> +        pcre2 ] ++
+> +        stdenv.lib.optional withKexectools kexectools ++
+> +        stdenv.lib.optional withLibseccomp libseccomp ++
+> +      [ libffi audit lz4 bzip2 libapparmor
+> +        iptables gnu-efi
+> +      ] ++ stdenv.lib.optional withSelinux libselinux;
 
-LGTM
-
-Result of nixpkgs-review pr 96760 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- yaru-theme
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Most of these probably are not dependencies of just libudev, are they?
