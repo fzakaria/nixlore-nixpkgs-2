@@ -1,44 +1,52 @@
 From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] makeInitrd: make uinitrd behaviour optional
-Date: Fri, 04 Sep 2020 17:44:25 +0000
-Message-ID: <97145.patch.a343ff7e1433@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] makeInitrd: don't assume uImage => arm
+Date: Fri, 04 Sep 2020 17:44:26 +0000
+Message-ID: <97145.patch.85e0ae78276b@nixpkgs.nixlore.dev>
 In-Reply-To: <97145@nixpkgs.nixlore.dev>
 References: <97145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97145/commits/a343ff7e1433130ac293e96bb04ea5dbe363fff1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97145/commits/85e0ae78276bf7259d75888df89386f4a04214b3
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+mips for example might use uImages too
 ---
- pkgs/build-support/kernel/make-initrd.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/build-support/kernel/make-initrd.nix | 3 ++-
+ pkgs/build-support/kernel/make-initrd.sh  | 2 +-
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/build-support/kernel/make-initrd.nix b/pkgs/build-support/kernel/make-initrd.nix
-index ed5dbdaee171..3915335b8da8 100644
+index 3915335b8da8..f0a61d3476e8 100644
 --- a/pkgs/build-support/kernel/make-initrd.nix
 +++ b/pkgs/build-support/kernel/make-initrd.nix
-@@ -17,6 +17,7 @@
- , compressor ? "gzip -9n"
+@@ -18,6 +18,7 @@
  , prepend ? []
  , lib
-+, makeUInitrd ? stdenvNoCC.hostPlatform.platform.kernelTarget == "uImage"
+ , makeUInitrd ? stdenvNoCC.hostPlatform.platform.kernelTarget == "uImage"
++, uInitrdArch ? stdenvNoCC.hostPlatform.parsed.cpu.family
  }:
  let
    # !!! Move this into a public lib function, it is probably useful for others
-@@ -24,12 +25,10 @@ let
+@@ -25,7 +26,7 @@ let
      lib.concatStringsSep "-" (filter (x: !(isList x)) (split "[^a-zA-Z0-9_=.?-]+" x));
  
  in stdenvNoCC.mkDerivation rec {
--  inherit name;
-+  inherit name makeUInitrd;
+-  inherit name makeUInitrd;
++  inherit name makeUInitrd uInitrdArch;
  
    builder = ./make-initrd.sh;
  
--  makeUInitrd = stdenvNoCC.hostPlatform.platform.kernelTarget == "uImage";
--
-   nativeBuildInputs = [ perl cpio ]
-     ++ stdenvNoCC.lib.optional makeUInitrd ubootTools;
+diff --git a/pkgs/build-support/kernel/make-initrd.sh b/pkgs/build-support/kernel/make-initrd.sh
+index 0aeaedeb3724..822883a681f0 100644
+--- a/pkgs/build-support/kernel/make-initrd.sh
++++ b/pkgs/build-support/kernel/make-initrd.sh
+@@ -44,5 +44,5 @@ done
  
+ if [ -n "$makeUInitrd" ]; then
+     mv $out/initrd $out/initrd.gz
+-    mkimage -A arm -O linux -T ramdisk -C gzip -d $out/initrd.gz $out/initrd
++    mkimage -A $uInitrdArch -O linux -T ramdisk -C gzip -d $out/initrd.gz $out/initrd
+ fi
