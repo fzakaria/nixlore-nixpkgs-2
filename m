@@ -1,20 +1,26 @@
-From: "nova-nowiz" <nova-nowiz@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Updating Pharo to the latest version
-Date: Fri, 04 Sep 2020 16:50:34 +0000
-Message-ID: <97138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsproxy: 0.31.0 -> 0.32.0
+Date: Fri, 04 Sep 2020 16:51:00 +0000
+Message-ID: <97109.r482812704@nixpkgs.nixlore.dev>
+In-Reply-To: <97109@nixpkgs.nixlore.dev>
+References: <97109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97138
-X-GitHub-Login: nova-nowiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97109#pullrequestreview-482812704
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Pharo is unmaintained at the moment.
-I don't have the technical knowledge to upgrade the package myself.
-@lukego, could you update the package?
-If you don't want to be the maintainer anymore, do you think this is a good first package for a beginner or is it a tricky first one?
+Approved.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/97138
+LGTM
+shows usage
+
+```
+https://github.com/NixOS/nixpkgs/pull/97109
+1 package built:
+dnsproxy
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
