@@ -1,17 +1,28 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "elseym" <elseym@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] suitesparse: rename fixDarwinDylibNames override
-Date: Fri, 04 Sep 2020 15:21:06 +0000
-Message-ID: <96982.r482740954@nixpkgs.nixlore.dev>
-In-Reply-To: <96982@nixpkgs.nixlore.dev>
-References: <96982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] unifi-poller: add service and prometheus-exporter
+Date: Fri, 04 Sep 2020 15:21:27 +0000
+Message-ID: <96830.rc483685876@nixpkgs.nixlore.dev>
+In-Reply-To: <96830.rc483323958@nixpkgs.nixlore.dev>
+References: <96830@nixpkgs.nixlore.dev> <96830.rc483323958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96982#pullrequestreview-482740954
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96830#discussion_r483685876
+X-GitHub-Login: elseym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/monitoring/unifi-poller.nix b/nixos/modules/services/monitoring/unifi-poller.nix
+> @@ -0,0 +1,227 @@
+> [...]
+> +          '';
+> +        };
+> +        pass = mkOption {
+> +          type = types.str;
+> +          default = "unifi";
+> +          description = ''
+> +            Unifi service user password.
+> +            If prefixed with "file://" the password will be read from the given file.
 
-Reviewed-by: ttuegel <ttuegel@users.noreply.github.com>
+added the warnings. thanks for the hint!
+what do you think about the updated description?
