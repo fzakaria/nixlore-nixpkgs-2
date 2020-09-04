@@ -1,37 +1,34 @@
 From: "Andreas Fuchs" <asf@boinkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] gcc: Fix building libgccjit on darwin, using strip -x
-Date: Fri, 04 Sep 2020 18:23:11 +0000
-Message-ID: <97146.patch.038e86ffbb76@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] emacs: Use stdenv.libc instead of .glibc
+Date: Fri, 04 Sep 2020 18:23:12 +0000
+Message-ID: <97146.patch.0d15ea950066@nixpkgs.nixlore.dev>
 In-Reply-To: <97146@nixpkgs.nixlore.dev>
 References: <97146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97146/commits/038e86ffbb76bd54b922e68f5514102e36bec96b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97146/commits/0d15ea9500664a3b4e98dc1c837a809b61785b77
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The default `strip` invocation tries to strip global symbols from the
-library, and refuses because those are indirect symbol table
-references.
+The latter doesn't exist on Darwin (and, presumably, other targets as
+well). This change allows emacsGcc from emacs-overlay to attempt to
+build where previously, the derivation would error out.
 ---
- pkgs/development/compilers/gcc/common/pre-configure.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/applications/editors/emacs/generic.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/gcc/common/pre-configure.nix b/pkgs/development/compilers/gcc/common/pre-configure.nix
-index fff490148007..e4a7cfb4287c 100644
---- a/pkgs/development/compilers/gcc/common/pre-configure.nix
-+++ b/pkgs/development/compilers/gcc/common/pre-configure.nix
-@@ -49,3 +49,11 @@ lib.optionalString (hostPlatform.isSunOS && hostPlatform.is64bit) ''
- + lib.optionalString (hostPlatform.isDarwin) ''
-   export ac_cv_func_aligned_alloc=no
- ''
-+
-+# In order to properly install on macOS Catalina, strip(1) upon
-+# installation must not remove external symbols, otherwise the install
-+# step errors with "symbols referenced by indirect symbol table
-+# entries that can't be stripped".
-++ lib.optionalString (hostPlatform.isDarwin) ''
-+  export STRIP='strip -x'
-+''
+diff --git a/pkgs/applications/editors/emacs/generic.nix b/pkgs/applications/editors/emacs/generic.nix
+index 69bb51e10f20..0d7c31b8d86d 100644
+--- a/pkgs/applications/editors/emacs/generic.nix
++++ b/pkgs/applications/editors/emacs/generic.nix
+@@ -70,7 +70,7 @@ in stdenv.mkDerivation {
+       libPath = lib.concatStringsSep ":" [
+         "${lib.getLib libgccjit}/lib/gcc/${targetPlatform.config}/${libgccjit.version}"
+         "${lib.getLib stdenv.cc.cc}/lib"
+-        "${lib.getLib stdenv.glibc}/lib"
++        "${lib.getLib stdenv.libc}/lib"
+       ];
+     in ''
+       substituteInPlace lisp/emacs-lisp/comp.el --replace \
