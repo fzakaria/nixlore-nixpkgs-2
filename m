@@ -1,24 +1,22 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pythonPackages.aioitertools: init at 0.7.0
-Date: Fri, 04 Sep 2020 14:55:07 +0000
-Message-ID: <95828.rc483670898@nixpkgs.nixlore.dev>
-In-Reply-To: <95828.patch.3f5fe0c8733f@nixpkgs.nixlore.dev>
-References: <95828@nixpkgs.nixlore.dev> <95828.patch.3f5fe0c8733f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/awesome: add wrapped awesome to systemPackages
+Date: Fri, 04 Sep 2020 15:46:46 +0000
+Message-ID: <95750.rc483706171@nixpkgs.nixlore.dev>
+In-Reply-To: <95750.rc481053388@nixpkgs.nixlore.dev>
+References: <95750@nixpkgs.nixlore.dev> <95750.rc481053388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95828#discussion_r483670898
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95750#discussion_r483706171
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aioitertools/default.nix b/pkgs/development/python-modules/aioitertools/default.nix
-> @@ -0,0 +1,32 @@
-> +{ buildPythonPackage
-> +, fetchPypi
-> +, pythonOlder
+> diff --git a/nixos/modules/services/x11/window-managers/awesome.nix b/nixos/modules/services/x11/window-managers/awesome.nix
+> @@ -11,6 +11,9 @@ let
+>      " --search " + (getLuaPath path "share") +
+>      " --search " + (getLuaPath path "lib")
+>    );
+> +  awesomeWrapped = (writeScriptBin ".awesome-wrapped" ''
 
-```suggestion
-, pythonOlder
-, pythonAtLeast
-```
+The Idea was to not break anything. On closer inspection, I wouldn't know what could break though. Your reasoning sounds perfectly reasonable to me, so I will adjust accordingly.
