@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] systemd: build libudev.so "separately"
-Date: Fri, 04 Sep 2020 07:53:55 +0000
-Message-ID: <97051.c686982560@nixpkgs.nixlore.dev>
+Date: Fri, 04 Sep 2020 07:55:08 +0000
+Message-ID: <97051.c686983143@nixpkgs.nixlore.dev>
 In-Reply-To: <97051@nixpkgs.nixlore.dev>
 References: <97051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97051#issuecomment-686982560
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97051#issuecomment-686983143
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you explain why?
+Libudev seems to not depend on libsystemd.
