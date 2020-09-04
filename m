@@ -1,42 +1,41 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-migrate: 4.11.0 -> 4.12.2
-Date: Fri, 04 Sep 2020 23:01:26 +0000
-Message-ID: <97160.patch.7a2b1554faa9@nixpkgs.nixlore.dev>
-In-Reply-To: <97160@nixpkgs.nixlore.dev>
-References: <97160@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exiv2: clean up
+Date: Fri, 04 Sep 2020 23:30:48 +0000
+Message-ID: <97161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97160/commits/7a2b1554faa96a1def7a4be9688bb889a28a3883
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97161
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/go-migrate/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+- EXIV2_BUILD_PO has been replaced by EXIV2_ENABLE_NLS
+  https://github.com/Exiv2/exiv2/commit/076585d1476283bc7cffcf08e9006fc64ffbfa10
+  Confusingly, the former still appears in the flag summary.
+- Remove enableParallelBuilding since it is on by default with CMake
+- Reorder the expression
+- Apply upstream GNUInstallDirs patch (https://github.com/Exiv2/exiv2/pull/1275)
+- Build stuff in build phase, not in install phase
+- Add maintainers field (empty at the moment)
 
-diff --git a/pkgs/development/tools/go-migrate/default.nix b/pkgs/development/tools/go-migrate/default.nix
-index 2864308c14d8..ee942beb92cc 100644
---- a/pkgs/development/tools/go-migrate/default.nix
-+++ b/pkgs/development/tools/go-migrate/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "go-migrate";
--  version = "4.11.0";
-+  version = "4.12.2";
- 
-   src = fetchFromGitHub {
-     owner = "golang-migrate";
-     repo = "migrate";
-     rev = "v${version}";
--    sha256 = "Dw+TiuksgOfFBCzNc9rsxyQCoXES+fpr4wTrZfqohGM=";
-+    sha256 = "0vrc9y90aamj618sfipq2sgzllhdr4hmicj4yvl147klwb1rxlz6";
-   };
- 
--  vendorSha256 = "CezVFRZ/cknvK4t/MjyP46zJACGkzj4CZ5JVQ502Ihw=";
-+  vendorSha256 = "0jpz5xvwsw4l7nmi7s1grvbfy4xjp50hrjycwicgv2ll719gz5v0";
- 
-   subPackages = [ "cmd/migrate" ];
- 
+cc @paperdigits
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97161
+base-commit: 87ec0fb5f37f6ef3b5676bee733a0dd0351e4186
