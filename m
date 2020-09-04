@@ -1,54 +1,36 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] python3Packages.cryptography: 3.0 -> 3.1
-Date: Fri, 04 Sep 2020 18:23:30 +0000
-Message-ID: <97146.patch.16ecb025bd74@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] gnupg: 2.2.21 -> 2.2.22
+Date: Fri, 04 Sep 2020 18:23:31 +0000
+Message-ID: <97146.patch.2131a1df3926@nixpkgs.nixlore.dev>
 In-Reply-To: <97146@nixpkgs.nixlore.dev>
 References: <97146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97146/commits/16ecb025bd7472c54fb062f5162a60d20debec26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97146/commits/2131a1df3926f670717a7d4f8c82e5fbd392de87
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backwards incompatible changes:
-- Removed support for idna based U-label parsing in various X.509
-  classes. This support was originally deprecated in version 2.1 and
-  moved to an extra in 2.5.
 ---
- pkgs/development/python-modules/cryptography/default.nix | 4 ++--
- pkgs/development/python-modules/cryptography/vectors.nix | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/security/gnupg/22.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
-index 9f7bb3f1adb9..d122c42e846d 100644
---- a/pkgs/development/python-modules/cryptography/default.nix
-+++ b/pkgs/development/python-modules/cryptography/default.nix
-@@ -22,11 +22,11 @@
+diff --git a/pkgs/tools/security/gnupg/22.nix b/pkgs/tools/security/gnupg/22.nix
+index 3a99c8eb3f29..c4ab66a5a52a 100644
+--- a/pkgs/tools/security/gnupg/22.nix
++++ b/pkgs/tools/security/gnupg/22.nix
+@@ -16,11 +16,11 @@ assert guiSupport -> pinentry != null && enableMinimal == false;
+ stdenv.mkDerivation rec {
+   pname = "gnupg";
  
- buildPythonPackage rec {
-   pname = "cryptography";
--  version = "3.0"; # Also update the hash in vectors.nix
-+  version = "3.1"; # Also update the hash in vectors.nix
+-  version = "2.2.21";
++  version = "2.2.22";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0lr06a9317n2iwfqwz9mpalqm99acqwk1478arvyj1jj0ay4v4lf";
-+    sha256 = "021yccbqr446zh1c9l8yj79h9bgbd1cwv0ppj168w9y67i3rlh16";
+   src = fetchurl {
+     url = "mirror://gnupg/gnupg/${pname}-${version}.tar.bz2";
+-    sha256 = "1v3nirp9m7yxjkkcdixibckl379pdyr3mdx8b1k379szzdw35s31";
++    sha256 = "0nw5iprr3mq3b2nsp4dvqwp0dailvswmgyz0qkcbj40rbrb704vw";
    };
  
-   outputs = [ "out" "dev" ];
-diff --git a/pkgs/development/python-modules/cryptography/vectors.nix b/pkgs/development/python-modules/cryptography/vectors.nix
-index 02a3f44bb098..99f3b6f8974f 100644
---- a/pkgs/development/python-modules/cryptography/vectors.nix
-+++ b/pkgs/development/python-modules/cryptography/vectors.nix
-@@ -7,7 +7,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0fa26ggksyhknb43cja1g0jwp35qkdbavivdq6yynj1igd2z1vsj";
-+    sha256 = "10hixzqf2ppw8j61f6p04rgnq8ra6pjml68330s5af8df8xbqq16";
-   };
- 
-   # No tests included
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
