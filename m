@@ -1,38 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] duckdb: 0.1.8 -> 0.2.1
-Date: Fri, 04 Sep 2020 11:59:58 +0000
-Message-ID: <97113.patch.939211bfafa9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.duckdb: patch out attempted use of git
+Date: Fri, 04 Sep 2020 11:59:59 +0000
+Message-ID: <97113.patch.48ae44b3a2e1@nixpkgs.nixlore.dev>
 In-Reply-To: <97113@nixpkgs.nixlore.dev>
 References: <97113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97113/commits/939211bfafa9c7baf1ba701e259e35d603e6794c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97113/commits/48ae44b3a2e1ef160fa9e8dbf8c5ce6195d0d29e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+replace with `false` as its use here is pointless anyway.
 ---
- pkgs/development/libraries/duckdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/duckdb/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/libraries/duckdb/default.nix b/pkgs/development/libraries/duckdb/default.nix
-index 05961bce89cf..dde0806add4a 100644
---- a/pkgs/development/libraries/duckdb/default.nix
-+++ b/pkgs/development/libraries/duckdb/default.nix
-@@ -5,13 +5,13 @@
- 
- stdenv.mkDerivation rec {
+diff --git a/pkgs/development/python-modules/duckdb/default.nix b/pkgs/development/python-modules/duckdb/default.nix
+index c839dea3d1a6..ea6dfe32fda9 100644
+--- a/pkgs/development/python-modules/duckdb/default.nix
++++ b/pkgs/development/python-modules/duckdb/default.nix
+@@ -13,6 +13,13 @@ buildPythonPackage rec {
    pname = "duckdb";
--  version = "0.1.8";
-+  version = "0.2.1";
+   inherit (duckdb) version src;
  
-   src = fetchFromGitHub {
-     owner = "cwida";
-     repo = "duckdb";
-     rev = "v${version}";
--    sha256 = "15qn967q9v23l0sgb2jqb77z4qdkyn1zwdpj4b0rd9zk5h3fzj55";
-+    sha256 = "18l4qdzfm8k9ggn49r3h99cbcmmq01byzkxps3pvmq8q246hb55x";
-   };
- 
-   nativeBuildInputs = [ cmake ];
++  # build attempts to use git to figure out its own version. don't want to add
++  # the dependency for something pointless.
++  postPatch = ''
++    substituteInPlace scripts/package_build.py --replace \
++      "'git'" "'false'"
++  '';
++
+   postConfigure = ''
+     cd tools/pythonpkg
+     export SETUPTOOLS_SCM_PRETEND_VERSION=${version}
