@@ -1,15 +1,27 @@
-From: "orivej-nixos" <orivej-nixos@users.noreply.github.com>
+From: "paperdigits" <paperdigits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydrogen: 0.9.7 -> 1.0.1
-Date: Fri, 04 Sep 2020 21:56:57 +0000
-Message-ID: <97041.merged.1599256617@nixpkgs.nixlore.dev>
-In-Reply-To: <97041@nixpkgs.nixlore.dev>
-References: <97041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exiv2: 0.27.2 -> 0.27.3
+Date: Fri, 04 Sep 2020 21:57:09 +0000
+Message-ID: <96648.rc483860624@nixpkgs.nixlore.dev>
+In-Reply-To: <96648.rc483851221@nixpkgs.nixlore.dev>
+References: <96648@nixpkgs.nixlore.dev> <96648.rc483851221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97041
-X-GitHub-Login: orivej-nixos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96648#discussion_r483860624
+X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d35049c70740bc9d46a928c630f545054f9c5dad.
+> diff --git a/pkgs/development/libraries/exiv2/default.nix b/pkgs/development/libraries/exiv2/default.nix
+> @@ -15,22 +15,21 @@
+> [...]
+> -    sha256 = "0n8il52yzbmvbkryrl8waz7hd9a2fdkw8zsrmhyh63jlvmmc31gf";
+> +    sha256 = "0d294yhcdw8ziybyd4rp5hzwknzik2sm0cz60ff7fljacv75bjpy";
+>    };
+>  
+>    patches = [
+> -    # included in next release
+> +    # Fix aarch64 build
+>      (fetchpatch {
+
+Done
