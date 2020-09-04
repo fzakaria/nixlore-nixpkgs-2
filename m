@@ -1,38 +1,36 @@
-From: "Bruno Bigras" <bigras.bruno@gmail.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kopia: 0.6.2 -> 0.6.4
-Date: Fri, 04 Sep 2020 04:28:35 +0000
-Message-ID: <97077.patch.4374811fd2f6@nixpkgs.nixlore.dev>
-In-Reply-To: <97077@nixpkgs.nixlore.dev>
-References: <97077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openresty: 1.15.8.3 -> 1.17.8.2
+Date: Fri, 04 Sep 2020 04:44:42 +0000
+Message-ID: <97078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97077/commits/4374811fd2f6377873323fcbc6552a2565e8aec0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97078
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/backup/kopia/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/backup/kopia/default.nix b/pkgs/tools/backup/kopia/default.nix
-index 4c338eed4b05..889598b07989 100644
---- a/pkgs/tools/backup/kopia/default.nix
-+++ b/pkgs/tools/backup/kopia/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "kopia";
--  version = "0.6.2";
-+  version = "0.6.4";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1wz4sqjcih1m4bjxxdrsggai931q72zz8ikf2rwkp4alz12wr355";
-+    sha256 = "1mq3vx8vrvvh3jrdqhrkbnnfkjsjw5ipw15d0602i1x05fxah4v4";
-   };
- 
-   vendorSha256 = "1npxr7gp59xv38zdx1diilfxij6lb0cmvsnzvjx6n8g0326gf2ii";
+close #90936
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+/nix/store/x2xb13a6k18sld2a1kxlk2gl89dnsdpy-openresty-1.15.8.3   471.8M
+/nix/store/vwim8acwff2fn2dprv8bxkww0f2ycj8g-openresty-1.17.8.2   471.7M
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97078
+base-commit: 01ed700247e159db0ed8c5e2cff1fed9af582946
