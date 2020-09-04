@@ -1,35 +1,103 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] blis: init at 0.7.0
-Date: Fri, 04 Sep 2020 16:46:07 +0000
-Message-ID: <97137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] blis: init at 0.7.0
+Date: Fri, 04 Sep 2020 16:46:08 +0000
+Message-ID: <97137.patch.863724b3f3a4@nixpkgs.nixlore.dev>
+In-Reply-To: <97137@nixpkgs.nixlore.dev>
+References: <97137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97137/commits/863724b3f3a4727c2c9109ce6a29f6e7846089ca
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add the BLIS linear algebra library, which also implements the (C)BLAS interface. This is an alternative to the `amd-blis` derivation and also has (working) kernels for Intel CPUs.
-
-Tested by building PyTorch with BLIS. Performance of a large transformer network is on-par with Intel MKL.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97137
-base-commit: a24cac67bd87ba3a0a104ec519edeb1edb617b30
+ .../libraries/science/math/blis/default.nix   | 64 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 66 insertions(+)
+ create mode 100644 pkgs/development/libraries/science/math/blis/default.nix
+
+diff --git a/pkgs/development/libraries/science/math/blis/default.nix b/pkgs/development/libraries/science/math/blis/default.nix
+new file mode 100644
+index 000000000000..42ba4f25204e
+--- /dev/null
++++ b/pkgs/development/libraries/science/math/blis/default.nix
+@@ -0,0 +1,64 @@
++{ stdenv
++, fetchFromGitHub
++, perl
++, python3
++
++# Enable BLAS interface with 64-bit integer width.
++, blas64 ? false
++
++# Target architecture. x86_64 builds Intel and AMD kernels.
++, withArchitecture ? "x86_64"
++
++# Enable OpenMP-based threading.
++, withOpenMP ? true
++}:
++
++let
++  blasIntSize = if blas64 then "64" else "32";
++in stdenv.mkDerivation rec {
++  pname = "blis";
++  version = "0.7.0";
++
++  src = fetchFromGitHub {
++    owner = "flame";
++    repo = "blis";
++    rev = version;
++    sha256 = "13g9kg7x8j9icg4frdq3wpl2cmp0jnh93mw48daa7ym399w17423";
++  };
++
++  inherit blas64;
++
++  nativeBuildInputs = [
++    perl
++    python3
++  ];
++
++  doCheck = true;
++
++  enableParallelBuilding = true;
++
++  configureFlags = [
++    "--enable-cblas"
++    "--blas-int-size=${blasIntSize}"
++  ] ++ stdenv.lib.optionals withOpenMP [ "--enable-threading=openmp" ]
++    ++ [ withArchitecture ];
++
++  postPatch = ''
++    patchShebangs configure build/flatten-headers.py
++  '';
++
++  postInstall = ''
++    ln -s $out/lib/libblis.so.3 $out/lib/libblas.so.3
++    ln -s $out/lib/libblis.so.3 $out/lib/libcblas.so.3
++    ln -s $out/lib/libblas.so.3 $out/lib/libblas.so
++    ln -s $out/lib/libcblas.so.3 $out/lib/libcblas.so
++  '';
++
++  meta = with stdenv.lib; {
++    description = "BLAS-compatible linear algebra library";
++    homepage = "https://github.com/flame/blis";
++    license = licenses.bsd3;
++    maintainers = [ maintainers.danieldk ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dffd32e9bc3a..9f883fba3c58 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1385,6 +1385,8 @@ in
+ 
+   blink1-tool = callPackage ../tools/misc/blink1-tool { };
+ 
++  blis = callPackage ../development/libraries/science/math/blis { };
++
+   bliss = callPackage ../applications/science/math/bliss { };
+ 
+   blobfuse = callPackage ../tools/filesystems/blobfuse { };
