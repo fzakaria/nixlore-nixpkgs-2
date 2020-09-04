@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "graham33" <graham33@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] systemd: build libudev.so "separately"
-Date: Fri, 04 Sep 2020 16:01:45 +0000
-Message-ID: <97051.c687239516@nixpkgs.nixlore.dev>
-In-Reply-To: <97051@nixpkgs.nixlore.dev>
-References: <97051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] suitesparse: rename fixDarwinDylibNames override
+Date: Fri, 04 Sep 2020 16:01:50 +0000
+Message-ID: <96982.c687239556@nixpkgs.nixlore.dev>
+In-Reply-To: <96982@nixpkgs.nixlore.dev>
+References: <96982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97051#issuecomment-687239516
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96982#issuecomment-687239556
+X-GitHub-Login: graham33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While doing so, we should also remove the `udev = systemd;` "alias", which would exercise the derivation we built a bit (for example for libfido2)
+Yes I think this works, just rebuilding to test. Thanks.
