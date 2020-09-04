@@ -1,31 +1,34 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python.pkgs.catalogue: Remove dubplicate argument pytestCheckHook
-Date: Fri, 04 Sep 2020 04:24:32 +0000
-Message-ID: <97076.patch.8527af3716c2@nixpkgs.nixlore.dev>
-In-Reply-To: <97076@nixpkgs.nixlore.dev>
-References: <97076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kopia: 0.6.2 -> 0.6.4
+Date: Fri, 04 Sep 2020 04:28:34 +0000
+Message-ID: <97077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97076/commits/8527af3716c294af50926aebfb9154f9a73b04e1
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97077
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes staging evaluation.
----
- pkgs/development/python-modules/catalogue/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/catalogue/default.nix b/pkgs/development/python-modules/catalogue/default.nix
-index 99c3bcfd70be..1624cbcf36ce 100644
---- a/pkgs/development/python-modules/catalogue/default.nix
-+++ b/pkgs/development/python-modules/catalogue/default.nix
-@@ -2,7 +2,6 @@
- , buildPythonPackage
- , fetchPypi
- , pythonOlder
--, pytestCheckHook
- , importlib-metadata
- , pytestCheckHook
- }:
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+/nix/store/qz62r723lgw0k2xcv2lh5nk3z08y3hhm-kopia-0.6.2   59.9M
+/nix/store/lgm45j3y78l1r2si7rash3j56zyl9h9h-kopia-0.6.4   59.9M
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97077
+base-commit: 14b70e8fc8a3f09dfacb183c366be9ef0dab7c9c
