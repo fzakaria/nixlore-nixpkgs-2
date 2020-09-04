@@ -1,34 +1,38 @@
 From: "Andreas Fuchs" <asf@boinkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] emacs: Use stdenv.libc instead of .glibc
-Date: Fri, 04 Sep 2020 18:23:12 +0000
-Message-ID: <97146.patch.0d15ea950066@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] gcc: On darwin, adjust IDs of installed .so files also
+Date: Fri, 04 Sep 2020 18:23:13 +0000
+Message-ID: <97146.patch.175995986337@nixpkgs.nixlore.dev>
 In-Reply-To: <97146@nixpkgs.nixlore.dev>
 References: <97146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97146/commits/0d15ea9500664a3b4e98dc1c837a809b61785b77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97146/commits/175995986337e58e8ceec72d09515332fe363d3a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The latter doesn't exist on Darwin (and, presumably, other targets as
-well). This change allows emacsGcc from emacs-overlay to attempt to
-build where previously, the derivation would error out.
+Turns out that libgccjit gets installed as a .so file, which the gcc
+builder.sh didn't change: It only touched .dylib files; that means
+that anything linking in libgccjit.so would receive an "Image not
+found" error at load time.
+
+With this change, we invoke `install_name_tool` on .so files too,
+adjusting their dynamic linker ID, so that they too can be found.
 ---
- pkgs/applications/editors/emacs/generic.nix | 2 +-
+ pkgs/development/compilers/gcc/builder.sh | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/editors/emacs/generic.nix b/pkgs/applications/editors/emacs/generic.nix
-index 69bb51e10f20..0d7c31b8d86d 100644
---- a/pkgs/applications/editors/emacs/generic.nix
-+++ b/pkgs/applications/editors/emacs/generic.nix
-@@ -70,7 +70,7 @@ in stdenv.mkDerivation {
-       libPath = lib.concatStringsSep ":" [
-         "${lib.getLib libgccjit}/lib/gcc/${targetPlatform.config}/${libgccjit.version}"
-         "${lib.getLib stdenv.cc.cc}/lib"
--        "${lib.getLib stdenv.glibc}/lib"
-+        "${lib.getLib stdenv.libc}/lib"
-       ];
-     in ''
-       substituteInPlace lisp/emacs-lisp/comp.el --replace \
+diff --git a/pkgs/development/compilers/gcc/builder.sh b/pkgs/development/compilers/gcc/builder.sh
+index 455870208448..80e07c7f93f6 100644
+--- a/pkgs/development/compilers/gcc/builder.sh
++++ b/pkgs/development/compilers/gcc/builder.sh
+@@ -251,7 +251,7 @@ postInstall() {
+     fi
+ 
+     if type "install_name_tool"; then
+-        for i in "${!outputLib}"/lib/*.*.dylib; do
++        for i in "${!outputLib}"/lib/*.*.dylib "${!outputLib}"/lib/*.so.[0-9]; do
+             install_name_tool -id "$i" "$i" || true
+             for old_path in $(otool -L "$i" | grep "$out" | awk '{print $1}'); do
+               new_path=`echo "$old_path" | sed "s,$out,${!outputLib},"`
