@@ -1,17 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Better type deprecation messages
-Date: Fri, 04 Sep 2020 13:37:01 +0000
-Message-ID: <97114.r482657974@nixpkgs.nixlore.dev>
-In-Reply-To: <97114@nixpkgs.nixlore.dev>
-References: <97114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hotspot: 1.2.0 -> 1.3.0
+Date: Fri, 04 Sep 2020 13:41:36 +0000
+Message-ID: <97084.c687153066@nixpkgs.nixlore.dev>
+In-Reply-To: <97084@nixpkgs.nixlore.dev>
+References: <97084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97114#pullrequestreview-482657974
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97084#issuecomment-687153066
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks, GUI is working fine for me.
 
-Reviewed-by: roberth <roberth@users.noreply.github.com>
+Changelog at https://github.com/KDAB/hotspot/releases/tag/v1.3.0 looks good.
