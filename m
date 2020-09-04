@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clevis: 13 -> 14
-Date: Fri, 04 Sep 2020 08:09:02 +0000
-Message-ID: <97090.patch.145ebb7be90d@nixpkgs.nixlore.dev>
-In-Reply-To: <97090@nixpkgs.nixlore.dev>
-References: <97090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] radare2: 4.5.0 -> 4.5.1
+Date: Fri, 04 Sep 2020 08:17:46 +0000
+Message-ID: <97091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97090/commits/145ebb7be90deb82b8566c562858b74cfc18698f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97091
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/clevis/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/security/clevis/default.nix b/pkgs/tools/security/clevis/default.nix
-index daeb5e0d39c1..878e4fc9febf 100644
---- a/pkgs/tools/security/clevis/default.nix
-+++ b/pkgs/tools/security/clevis/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "clevis";
--  version = "13";
-+  version = "14";
- 
-   src = fetchFromGitHub {
-     owner = "latchset";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1p522jjksxmdwjjxa32z2ij1g81ygpkmcx998d07g8pb6rfnknjy";
-+    sha256 = "1j8id67jk3ikim2xh7vjg7j2ayrpm1a4n8v3n8r8pnr4rhqy76fd";
-   };
- 
-   nativeBuildInputs = [ meson ninja pkgconfig asciidoc ];
+fixes  CVE-2020-17487, CVE-2020-16269
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97091
+base-commit: f3bf0f173ec9b302c2613dfb6d76dc49b889f321
