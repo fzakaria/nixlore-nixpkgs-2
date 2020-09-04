@@ -1,17 +1,15 @@
-From: "falkTX" <falkTX@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libjack2 doesn't cross-compile
-Date: Fri, 04 Sep 2020 17:16:18 +0000
-Message-ID: <96548.c687277839@nixpkgs.nixlore.dev>
-In-Reply-To: <96548@nixpkgs.nixlore.dev>
-References: <96548@nixpkgs.nixlore.dev>
+Subject: Re: nixos-unstable is blocked because of failing luks-format1 test
+Date: Fri, 04 Sep 2020 17:19:24 +0000
+Message-ID: <96479.c687279386@nixpkgs.nixlore.dev>
+In-Reply-To: <96479@nixpkgs.nixlore.dev>
+References: <96479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96548#issuecomment-687277839
-X-GitHub-Login: falkTX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96479#issuecomment-687279386
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I dont think waf follows the usual conventions. patches welcome.
-
-There was an effort to convert the build to meson, but ends up being very verbose. Considered WIP.
+Lets close this; and open a new issue on breaking the cycle in a less closure-size-bloating way (e.g. by separating libudev)
