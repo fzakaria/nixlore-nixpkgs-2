@@ -1,21 +1,15 @@
-From: "antifuchs" <antifuchs@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mosh-client interactions not completely hermetic
-Date: Fri, 04 Sep 2020 00:59:58 +0000
-Message-ID: <97061.c686838883@nixpkgs.nixlore.dev>
-In-Reply-To: <97061@nixpkgs.nixlore.dev>
-References: <97061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Pantheon updates Sep 2020
+Date: Fri, 04 Sep 2020 01:14:30 +0000
+Message-ID: <97060.c686842958@nixpkgs.nixlore.dev>
+In-Reply-To: <97060@nixpkgs.nixlore.dev>
+References: <97060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97061#issuecomment-686838883
-X-GitHub-Login: antifuchs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97060#issuecomment-686842958
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a workaround, I currently run mosh like this in iTerm:
-
-```
-env PATH=/run/current-system/sw/bin/:/usr/local/bin:/bin:/usr/bin mosh $$HOST$$
-```
-
-That seems not ideal, but it works for now (:
+I had to update appstream to make appcenter build. Make a PR to update the constraint in appcenter https://github.com/elementary/appcenter/pull/1402
