@@ -1,26 +1,20 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nova-nowiz" <nova-nowiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dcrd: 1.5.1 -> 1.5.2
-Date: Fri, 04 Sep 2020 16:50:33 +0000
-Message-ID: <97108.r482812424@nixpkgs.nixlore.dev>
-In-Reply-To: <97108@nixpkgs.nixlore.dev>
-References: <97108@nixpkgs.nixlore.dev>
+Subject: Updating Pharo to the latest version
+Date: Fri, 04 Sep 2020 16:50:34 +0000
+Message-ID: <97138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97108#pullrequestreview-482812424
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97138
+X-GitHub-Login: nova-nowiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Issue description
+Pharo is unmaintained at the moment.
+I don't have the technical knowledge to upgrade the package myself.
+@lukego, could you update the package?
+If you don't want to be the maintainer anymore, do you think this is a good first package for a beginner or is it a tricky first one?
 
-LGTM
-shows usage
-
-```
-https://github.com/NixOS/nixpkgs/pull/97108
-1 package built:
-dcrd
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/97138
