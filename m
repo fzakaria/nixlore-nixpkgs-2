@@ -1,26 +1,37 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] AusweisApp2: 1.20.1 -> 1.20.2
-Date: Fri, 04 Sep 2020 16:20:08 +0000
-Message-ID: <97066.r482787069@nixpkgs.nixlore.dev>
-In-Reply-To: <97066@nixpkgs.nixlore.dev>
-References: <97066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.sqlalchemy-citext: fix tests
+Date: Fri, 04 Sep 2020 16:20:48 +0000
+Message-ID: <97132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97066#pullrequestreview-482787069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97132
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+noticed it was broken #97079
 
-diff LGTM
-gui launches fine
+###### Things done
 
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 ```
-https://github.com/NixOS/nixpkgs/pull/97066
-1 package built:
-AusweisApp2
+https://github.com/NixOS/nixpkgs/pull/97132
+8 packages built:
+apache-airflow buku python27Packages.flask-admin python27Packages.sqlalchemy-citext python37Packages.flask-admin python37Packages.sqlalchemy-citext python38Packages.flask-admin python38Packages.sqlalchemy-citext
 ```
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97132
+base-commit: 8646c473f07a73209ee6d56d21467132490f1632
