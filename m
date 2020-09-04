@@ -1,31 +1,40 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Staging next
-Date: Fri, 04 Sep 2020 18:22:42 +0000
-Message-ID: <97146@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] libusb1: drop unneeded workaround
+Date: Fri, 04 Sep 2020 18:22:43 +0000
+Message-ID: <97146.patch.4158201cd7c1@nixpkgs.nixlore.dev>
+In-Reply-To: <97146@nixpkgs.nixlore.dev>
+References: <97146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97146/commits/4158201cd7c11304865cbb2076265de5df89e5fb
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97146
-base-commit: 2dd41576fb97201451f535f658f13d0341ca18b6
+ pkgs/development/libraries/libusb1/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/libusb1/default.nix b/pkgs/development/libraries/libusb1/default.nix
+index 5d6a20b13a4d..a3323c8e026b 100644
+--- a/pkgs/development/libraries/libusb1/default.nix
++++ b/pkgs/development/libraries/libusb1/default.nix
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+     sha256 = "0mxbpg01kgbk5nh6524b0m4xk7ywkyzmc3yhi5asqcsd3rbhjj98";
+   };
+ 
+-  outputs = [ "out" "dev" ]; # get rid of propagating systemd closure
++  outputs = [ "out" "dev" ];
+ 
+   nativeBuildInputs = [ pkgconfig autoreconfHook ];
+   propagatedBuildInputs =
+@@ -31,8 +31,6 @@ stdenv.mkDerivation rec {
+ 
+   dontDisableStatic = withStatic;
+ 
+-  NIX_LDFLAGS = stdenv.lib.optionalString stdenv.isLinux "-lgcc_s";
+-
+   configureFlags = stdenv.lib.optional (!enableSystemd) "--disable-udev";
+ 
+   preFixup = stdenv.lib.optionalString enableSystemd ''
