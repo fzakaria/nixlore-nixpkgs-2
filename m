@@ -1,33 +1,30 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] coqPackages.{paco,InfSeqExt,Cheerios,Verdi}: enable for Coq 8.12
-Date: Fri, 04 Sep 2020 07:13:47 +0000
-Message-ID: <97087@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] coqPackages.paco: enable for Coq 8.12
+Date: Fri, 04 Sep 2020 07:13:48 +0000
+Message-ID: <97087.patch.b846f5ec9f1d@nixpkgs.nixlore.dev>
+In-Reply-To: <97087@nixpkgs.nixlore.dev>
+References: <97087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97087/commits/b846f5ec9f1da84bca86efcf927d1a266cd25e36
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Compatibility with Coq 8.12
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97087
-base-commit: 4906881a959d9ab2d772163abcf842cf1cb7f3d7
+ pkgs/development/coq-modules/paco/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/coq-modules/paco/default.nix b/pkgs/development/coq-modules/paco/default.nix
+index 9d8a7a315a55..e8958fa1ada5 100644
+--- a/pkgs/development/coq-modules/paco/default.nix
++++ b/pkgs/development/coq-modules/paco/default.nix
+@@ -21,6 +21,7 @@ let
+     "8.9" = versions.post_8_6;
+     "8.10" = versions.post_8_6;
+     "8.11" = versions.post_8_6;
++    "8.12" = versions.post_8_6;
+   };
+   param = params.${coq.coq-version};
+ in
