@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] netpbm: Fix cross platform build
-Date: Fri, 04 Sep 2020 08:54:49 +0000
-Message-ID: <97009.rc483483496@nixpkgs.nixlore.dev>
-In-Reply-To: <97009.rc483242107@nixpkgs.nixlore.dev>
-References: <97009@nixpkgs.nixlore.dev> <97009.rc483242107@nixpkgs.nixlore.dev>
+Date: Fri, 04 Sep 2020 08:58:52 +0000
+Message-ID: <97009.rc483485869@nixpkgs.nixlore.dev>
+In-Reply-To: <97009.rc483243622@nixpkgs.nixlore.dev>
+References: <97009@nixpkgs.nixlore.dev> <97009.rc483243622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97009#discussion_r483483496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97009#discussion_r483485869
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,14 @@ Content-Transfer-Encoding: 8bit
 > @@ -27,16 +28,43 @@ stdenv.mkDerivation {
 > [...]
 > +
-> +      substituteInPlace GNUmakefile \
-> +          --replace 'pkg-config' '${buildPackages.pkgconfig}/bin/${buildPackages.pkgconfig.targetPrefix}pkg-config'
+> +      substituteInPlace buildtools/install.sh \
+> +          --replace 'STRIPPROG-strip' 'STRIPPROG:-${stdenv.lib.getBin stdenv.cc.bintools.bintools}/bin/${stdenv.cc.targetPrefix}strip'
+> +    '');
 > +
-> +      substituteInPlace config.mk.in \
-> +          --replace 'AR = ar' 'AR = ${stdenv.lib.getBin stdenv.cc.bintools.bintools}/bin/${stdenv.cc.targetPrefix}ar'
-> +      substituteInPlace config.mk.in \
-> +          --replace 'RANLIB = ranlib' 'RANLIB = ${stdenv.lib.getBin stdenv.cc.bintools.bintools}/bin/${stdenv.cc.targetPrefix}ranlib'
+> +  preBuild = ''
+> +    pushd buildtools
+> +    make CC=${buildPackages.stdenv.cc}/bin/${buildPackages.stdenv.cc.targetPrefix}cc
 
-The resulting file just gets included into Makefile, so later definitions should override the previous ones.
+Right, I did not notice the directory change.
+
+Actually, it looks like the build tools makefile uses `CC_FOR_BUILD` variable (defaulting to `$(CC)`) so setting it in `config.mk` should remove the necessity to invoke `make` manually.
