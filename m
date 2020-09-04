@@ -1,39 +1,36 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] keycloak: 10.0.2 -> 11.0.2
-Date: Fri, 04 Sep 2020 04:18:43 +0000
-Message-ID: <97075@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] keycloak: 10.0.2 -> 11.0.2
+Date: Fri, 04 Sep 2020 04:18:44 +0000
+Message-ID: <97075.patch.489a130885a4@nixpkgs.nixlore.dev>
+In-Reply-To: <97075@nixpkgs.nixlore.dev>
+References: <97075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97075/commits/489a130885a40e5e5f74aacc1928d4c0d3e7fd72
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-close #94608
-close #92036
-
-###### Things done
-
-I didn't figure out yet how to set the data directory so I wasn't able to test it with a browser. Maybe @ngerstle can help test.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-/nix/store/2xljrwvs1j4f8bv0kic9klfmhyzn4i6a-keycloak-10.0.2      782.8M
-/nix/store/2d3iqs1b3pm11l6rav8kkw2sd5kd6md1-keycloak-11.0.2      774.3M
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97075
-base-commit: 14b70e8fc8a3f09dfacb183c366be9ef0dab7c9c
+ pkgs/servers/keycloak/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/keycloak/default.nix b/pkgs/servers/keycloak/default.nix
+index 10b74f6b791c..614eb2a46798 100644
+--- a/pkgs/servers/keycloak/default.nix
++++ b/pkgs/servers/keycloak/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname   = "keycloak";
+-  version = "10.0.2";
++  version = "11.0.2";
+ 
+   src = fetchzip {
+     url    = "https://downloads.jboss.org/keycloak/${version}/keycloak-${version}.zip";
+-    sha256 = "1fn8yd02m0bnvwkbrfxrdnxfab30s0wzm3zxpy63wf3vak7nacma";
++    sha256 = "0ayg6cl6mff64qs36djnfs3is4x0pzhk7zwb27cbln77q3icc0j0";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
