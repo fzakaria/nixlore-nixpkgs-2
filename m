@@ -1,15 +1,39 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argo: 2.10.0 -> 2.10.1
-Date: Fri, 04 Sep 2020 04:10:18 +0000
-Message-ID: <97069.merged.1599192618@nixpkgs.nixlore.dev>
-In-Reply-To: <97069@nixpkgs.nixlore.dev>
-References: <97069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] keycloak: 10.0.2 -> 11.0.2
+Date: Fri, 04 Sep 2020 04:18:43 +0000
+Message-ID: <97075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97069
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97075
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d4146073ec24ab355a026b5d13f016d6896fe92.
+###### Motivation for this change
+
+close #94608
+close #92036
+
+###### Things done
+
+I didn't figure out yet how to set the data directory so I wasn't able to test it with a browser. Maybe @ngerstle can help test.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+/nix/store/2xljrwvs1j4f8bv0kic9klfmhyzn4i6a-keycloak-10.0.2      782.8M
+/nix/store/2d3iqs1b3pm11l6rav8kkw2sd5kd6md1-keycloak-11.0.2      774.3M
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97075
+base-commit: 14b70e8fc8a3f09dfacb183c366be9ef0dab7c9c
