@@ -1,43 +1,62 @@
 From: "Daniel Kuehn" <daniel@kuehn.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/packetbeat: Add link to master page of all configuration options for packetbeat and hardened the service to not require to be run as root
-Date: Fri, 04 Sep 2020 19:43:07 +0000
-Message-ID: <97152.patch.422705794366@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixos/packetbeat: Nixified the YAML in strings
+Date: Fri, 04 Sep 2020 19:43:08 +0000
+Message-ID: <97152.patch.e4fd8ffa5444@nixpkgs.nixlore.dev>
 In-Reply-To: <97152@nixpkgs.nixlore.dev>
 References: <97152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97152/commits/4227057943661ceff1fc83a977bbeaad0e1e880c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97152/commits/e4fd8ffa5444cab4fc67f0500744ff409d546f8a
 X-GitHub-Login: lejonet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/logging/packetbeat.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ nixos/modules/services/logging/packetbeat.nix | 33 +++++++++++++------
+ 1 file changed, 23 insertions(+), 10 deletions(-)
 
 diff --git a/nixos/modules/services/logging/packetbeat.nix b/nixos/modules/services/logging/packetbeat.nix
-index 6c13bc12bef1..cfe84ddc1922 100644
+index cfe84ddc1922..f711046dbbd8 100644
 --- a/nixos/modules/services/logging/packetbeat.nix
 +++ b/nixos/modules/services/logging/packetbeat.nix
-@@ -115,6 +115,8 @@ in
-         default = {};
-         description = ''
-           Any other configuration options you want to add.
-+          See <link xlink:href='https://www.elastic.co/guide/en/beats/packetbeat/current/configuring-howto-packetbeat.html'/>
-+          for all the configuration options available for packetbeat.
-         '';
-         example = ''
-           output = {
-@@ -251,6 +253,11 @@ in
- 
-       serviceConfig = mkMerge [
-         {
-+          DynamicUser = "yes";
-+          AmbientCapabilities = [
-+            "CAP_NET_RAW"
-+            "CAP_NET_ADMIN"
+@@ -234,16 +234,29 @@ in
+         };
+       };
+       processors = mkDefault [
+-        ''
+-          if.contains.tags: forwarded
+-          then:
+-            - drop_fields:
+-              fields: [host]
+-          else:
+-            - add_host_metadata: ~
+-        ''
+-        "add_cloud_metadata: ~"
+-        "add_docker_metadata: ~"
++        {
++          "if.contains.tags" = "forwarded";
++          "then" = [
++            {
++              drop_fields = {
++                fields = [
++                  "host"
++                ];
++              };
++            }
 +          ];
-           ExecStart = ''
-             ${cfg.package}/bin/packetbeat \
-               -c ${format.generate "packetbeat.yml" cfg.settings} \
++          "else" = [
++            {
++              add_host_metadata = null;
++            }
++          ];
++        }
++        {
++          add_cloud_metadata = null;
++        }
++        {
++          add_docker_metadata = null;
++        }
+       ];
+     };
+ 
