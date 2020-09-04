@@ -1,20 +1,17 @@
 From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] systemd: build libudev.so "separately"
-Date: Fri, 04 Sep 2020 12:29:49 +0000
-Message-ID: <97051.c687113122@nixpkgs.nixlore.dev>
-In-Reply-To: <97051@nixpkgs.nixlore.dev>
-References: <97051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptsetup, lvm2, systemd: Break cyclic dependency at a different point
+Date: Fri, 04 Sep 2020 12:33:47 +0000
+Message-ID: <97008.c687114967@nixpkgs.nixlore.dev>
+In-Reply-To: <97008@nixpkgs.nixlore.dev>
+References: <97008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97051#issuecomment-687113122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97008#issuecomment-687114967
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ignore my ramblings. I thought it was because of udev linking to libsystemd dynamically.
+I'm ok to merge.
 
-
-For an initial effort; I wouldn't do too much fancy things; and just keep libudev statically linked to `libsystemd`. Though I admit it's a bit strange. We could ask upstream why they do this.
-
-If we're building just the `libudev` target; how large is the output size?     Is it significantly smaller than systemd as a whole?  Because of not; then this is basically the same as the current PR no? It will come down to still having systemd in the closure twice.
+@vcunat  I personally don't see how splitting up systemd in  libudev and not libudev solves the core problem. We'd still have to have two udevs (one with and one without cryptsetup). It's just that the closure size is potentially a bit smaller, but it doesn't solve the actual cycle as far as I can see?
