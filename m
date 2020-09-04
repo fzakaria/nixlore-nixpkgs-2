@@ -1,32 +1,36 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] fossil: use system sqlite
-Date: Fri, 04 Sep 2020 18:23:16 +0000
-Message-ID: <97146.patch.1efda79b1bc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] mpg123: 1.26.2 -> 1.26.3
+Date: Fri, 04 Sep 2020 18:23:17 +0000
+Message-ID: <97146.patch.62284ce372ea@nixpkgs.nixlore.dev>
 In-Reply-To: <97146@nixpkgs.nixlore.dev>
 References: <97146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97146/commits/1efda79b1bc492b1793562a19df64b19bfc34337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97146/commits/62284ce372ea9abb865b97c0200fff1e574dcc95
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/version-management/fossil/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/applications/audio/mpg123/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/fossil/default.nix b/pkgs/applications/version-management/fossil/default.nix
-index 4135964d76ed..bd14cd244b96 100644
---- a/pkgs/applications/version-management/fossil/default.nix
-+++ b/pkgs/applications/version-management/fossil/default.nix
-@@ -33,7 +33,8 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/audio/mpg123/default.nix b/pkgs/applications/audio/mpg123/default.nix
+index 5260cb85a27b..21dffa8d509e 100644
+--- a/pkgs/applications/audio/mpg123/default.nix
++++ b/pkgs/applications/audio/mpg123/default.nix
+@@ -3,11 +3,11 @@
+ }:
  
-   doCheck = stdenv.hostPlatform == stdenv.buildPlatform;
+ stdenv.mkDerivation rec {
+-  name = "mpg123-1.26.2";
++  name = "mpg123-1.26.3";
  
--  configureFlags = stdenv.lib.optional withJson "--json";
-+  configureFlags = [ "--disable-internal-sqlite" ]
-+    ++ stdenv.lib.optional withJson "--json";
+   src = fetchurl {
+     url = "mirror://sourceforge/mpg123/${name}.tar.bz2";
+-    sha256 = "1wrgds46wj6xsnqa6bi8kkh3wd29i2nxclbps34w5kjglrzbzxq0";
++    sha256 = "0vkcfdx0mqq6lmpczsmpa2jsb0s6dryx3i7gvr32i3w9b9w9ij9h";
+   };
  
-   preCheck = ''
-     export TCLLIBPATH="${tcllib}/lib/tcllib${tcllib.version}"
+   buildInputs = stdenv.lib.optional (!stdenv.isDarwin) alsaLib;
