@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "falkTX" <falkTX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-unstable is blocked because of failing luks-format1 test
-Date: Fri, 04 Sep 2020 17:13:48 +0000
-Message-ID: <96479.c687276769@nixpkgs.nixlore.dev>
-In-Reply-To: <96479@nixpkgs.nixlore.dev>
-References: <96479@nixpkgs.nixlore.dev>
+Subject: Re: libjack2 doesn't cross-compile
+Date: Fri, 04 Sep 2020 17:16:18 +0000
+Message-ID: <96548.c687277839@nixpkgs.nixlore.dev>
+In-Reply-To: <96548@nixpkgs.nixlore.dev>
+References: <96548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96479#issuecomment-687276769
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96548#issuecomment-687277839
+X-GitHub-Login: falkTX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/97008 has been merged, cc @FRidh so it can trickle through the next staging round.
+I dont think waf follows the usual conventions. patches welcome.
+
+There was an effort to convert the build to meson, but ends up being very verbose. Considered WIP.
