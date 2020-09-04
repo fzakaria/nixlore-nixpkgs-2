@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpfm: 4.10.1 -> 4.11.0
-Date: Fri, 04 Sep 2020 18:04:49 +0000
-Message-ID: <97005.merged.1599242689@nixpkgs.nixlore.dev>
-In-Reply-To: <97005@nixpkgs.nixlore.dev>
-References: <97005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnupg: 2.2.21 -> 2.2.23 [security]
+Date: Fri, 04 Sep 2020 18:07:16 +0000
+Message-ID: <97044.c687301765@nixpkgs.nixlore.dev>
+In-Reply-To: <97044@nixpkgs.nixlore.dev>
+References: <97044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97005
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97044#issuecomment-687301765
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as fbaa330937afdb64caf85779ad67f136f5827261.
+Superceded by https://github.com/NixOS/nixpkgs/pull/97034; closing.
