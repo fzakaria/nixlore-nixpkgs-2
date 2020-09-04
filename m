@@ -1,12 +1,12 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] kturtle: init at 20.04.3
-Date: Fri, 04 Sep 2020 18:22:54 +0000
-Message-ID: <97146.patch.71830f462cba@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] kapman: init at 20.04.3
+Date: Fri, 04 Sep 2020 18:22:55 +0000
+Message-ID: <97146.patch.48c5f496e59f@nixpkgs.nixlore.dev>
 In-Reply-To: <97146@nixpkgs.nixlore.dev>
 References: <97146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97146/commits/71830f462cba405befd028ca909739b36c0399df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97146/commits/48c5f496e59f8424138d4c674a4d0e275f029fa5
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,36 +14,36 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/applications/kde/default.nix |  1 +
- pkgs/applications/kde/kturtle.nix | 21 +++++++++++++++++++++
+ pkgs/applications/kde/kapman.nix  | 21 +++++++++++++++++++++
  pkgs/top-level/all-packages.nix   |  2 +-
  3 files changed, 23 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/applications/kde/kturtle.nix
+ create mode 100644 pkgs/applications/kde/kapman.nix
 
 diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
-index 40c77ab89b3b..84798a2f5cdf 100644
+index 84798a2f5cdf..b9c3a4d50e9b 100644
 --- a/pkgs/applications/kde/default.nix
 +++ b/pkgs/applications/kde/default.nix
-@@ -167,6 +167,7 @@ let
-       ksystemlog = callPackage ./ksystemlog.nix {};
-       ktnef = callPackage ./ktnef.nix {};
-       ktouch = callPackage ./ktouch.nix {};
-+      kturtle = callPackage ./kturtle.nix {};
-       kwalletmanager = callPackage ./kwalletmanager.nix {};
-       kwave = callPackage ./kwave.nix {};
-       libgravatar = callPackage ./libgravatar.nix {};
-diff --git a/pkgs/applications/kde/kturtle.nix b/pkgs/applications/kde/kturtle.nix
+@@ -93,6 +93,7 @@ let
+       kalarm = callPackage ./kalarm.nix {};
+       kalarmcal = callPackage ./kalarmcal.nix {};
+       kalzium = callPackage ./kalzium.nix {};
++      kapman = callPackage ./kapman.nix {};
+       kapptemplate = callPackage ./kapptemplate.nix { };
+       kate = callPackage ./kate.nix {};
+       katomic = callPackage ./katomic.nix {};
+diff --git a/pkgs/applications/kde/kapman.nix b/pkgs/applications/kde/kapman.nix
 new file mode 100644
-index 000000000000..e16c86dc1362
+index 000000000000..68af796dda4b
 --- /dev/null
-+++ b/pkgs/applications/kde/kturtle.nix
++++ b/pkgs/applications/kde/kapman.nix
 @@ -0,0 +1,21 @@
-+{ mkDerivation, lib, extra-cmake-modules, kdoctools, ki18n, kio, knewstuff }:
++{ mkDerivation, lib, extra-cmake-modules, kdoctools, ki18n, kio, libkdegames }:
 +
 +mkDerivation {
-+  name = "kturtle";
++  name = "kapman";
 +  meta = with lib; {
-+    homepage = "https://kde.org/applications/en/utilities/org.kde.kturtle";
-+    description = "KTurtle is an educational programming environment for learning how to program";
++    homepage = "https://kde.org/applications/en/games/org.kde.kapman";
++    description = "Kapman is a clone of the well known game Pac-Man";
 +    maintainers = with maintainers; [ freezeboy ];
 +    license = licenses.gpl2Plus;
 +    platforms = platforms.linux;
@@ -52,22 +52,22 @@ index 000000000000..e16c86dc1362
 +    extra-cmake-modules
 +  ];
 +  buildInputs = [
++    libkdegames
 +    kdoctools
 +    ki18n
 +    kio
-+    knewstuff
 +  ];
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 76c0bc55a746..b507a0cdda0c 100644
+index b507a0cdda0c..bb227e821ee3 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -21054,7 +21054,7 @@ in
-     akonadi akregator ark bomber bovo dolphin dragon elisa ffmpegthumbs filelight granatier gwenview k3b
-     kaddressbook kalzium kapptemplate kate katomic kbounce kcachegrind kcalc kcharselect kcolorchooser kdenlive kdf kdialog
-     keditbookmarks kfind kfloppy kget kgpg khelpcenter kig kigo kleopatra klettres klines kmag kmail kmines kmix kmplot knetwalk kolourpaint kompare konsole yakuake
--    kpkpass kitinerary kontact korganizer krdc krfb ksquares ksystemlog ktouch kwalletmanager kwave marble minuet okular picmi spectacle;
-+    kpkpass kitinerary kontact korganizer krdc krfb ksquares ksystemlog ktouch kturtle kwalletmanager kwave marble minuet okular picmi spectacle;
+@@ -21052,7 +21052,7 @@ in
  
-   okteta = libsForQt5.callPackage ../applications/editors/okteta { };
+   inherit (kdeApplications)
+     akonadi akregator ark bomber bovo dolphin dragon elisa ffmpegthumbs filelight granatier gwenview k3b
+-    kaddressbook kalzium kapptemplate kate katomic kbounce kcachegrind kcalc kcharselect kcolorchooser kdenlive kdf kdialog
++    kaddressbook kalzium kapptemplate kapman kate katomic kbounce kcachegrind kcalc kcharselect kcolorchooser kdenlive kdf kdialog
+     keditbookmarks kfind kfloppy kget kgpg khelpcenter kig kigo kleopatra klettres klines kmag kmail kmines kmix kmplot knetwalk kolourpaint kompare konsole yakuake
+     kpkpass kitinerary kontact korganizer krdc krfb ksquares ksystemlog ktouch kturtle kwalletmanager kwave marble minuet okular picmi spectacle;
  
