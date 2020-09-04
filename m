@@ -1,32 +1,63 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cudatext: init at 1.111.0
-Date: Fri, 04 Sep 2020 01:32:04 +0000
-Message-ID: <97063@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libqt5pas: init at 2.0.8
+Date: Fri, 04 Sep 2020 01:32:05 +0000
+Message-ID: <97063.patch.21c1a3759b7f@nixpkgs.nixlore.dev>
+In-Reply-To: <97063@nixpkgs.nixlore.dev>
+References: <97063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97063/commits/21c1a3759b7fcd2602b0c5cce6d66e0970085196
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-**[CudaText](http://uvviewsoft.com/cudatext)** is a cross-platform text editor, written in Lazarus.
-Resolves #56339.
-
-###### Things done
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97063
-base-commit: ef4e81d756b044ed0d8c6cf54595664a90578511
+ pkgs/development/compilers/fpc/libqt5pas.nix | 24 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/compilers/fpc/libqt5pas.nix
+
+diff --git a/pkgs/development/compilers/fpc/libqt5pas.nix b/pkgs/development/compilers/fpc/libqt5pas.nix
+new file mode 100644
+index 000000000000..82cdd394e780
+--- /dev/null
++++ b/pkgs/development/compilers/fpc/libqt5pas.nix
+@@ -0,0 +1,24 @@
++{ stdenv, lazarus, qt5 }:
++
++stdenv.mkDerivation {
++  pname = "libqt5pas";
++  inherit (lazarus) version src;
++
++  sourceRoot = "lazarus/lcl/interfaces/qt5/cbindings";
++
++  postPatch = ''
++    substituteInPlace Qt5Pas.pro \
++      --replace "target.path = \$\$[QT_INSTALL_LIBS]" "target.path = $out/lib"
++  '';
++
++  nativeBuildInputs = with qt5; [ qmake ];
++
++  buildInputs = with qt5; [ qtbase qtx11extras ];
++
++  meta = with stdenv.lib; {
++    description = "Free Pascal Qt5 binding library";
++    homepage = "https://wiki.freepascal.org/Qt5_Interface#libqt5pas";
++    maintainers = with maintainers; [ sikmir ];
++    inherit (lazarus.meta) license platforms;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dac8be261614..615a53d0c21f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13932,6 +13932,8 @@ in
+ 
+   libqalculate = callPackage ../development/libraries/libqalculate { };
+ 
++  libqt5pas = callPackage ../development/compilers/fpc/libqt5pas.nix { };
++
+   libroxml = callPackage ../development/libraries/libroxml { };
+ 
+   librsvg = callPackage ../development/libraries/librsvg { };
