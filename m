@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] firejail: add patches to fix CVE-2020-17367 and CVE-2020-17368
-Date: Fri, 04 Sep 2020 05:23:53 +0000
-Message-ID: <96884.merged.1599197033@nixpkgs.nixlore.dev>
-In-Reply-To: <96884@nixpkgs.nixlore.dev>
-References: <96884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] systemd: build libudev.so "separately"
+Date: Fri, 04 Sep 2020 05:38:13 +0000
+Message-ID: <97051.c686920419@nixpkgs.nixlore.dev>
+In-Reply-To: <97051@nixpkgs.nixlore.dev>
+References: <97051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96884
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97051#issuecomment-686920419
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.03 as 5607e74b1dd2c9bf19fcb35ddf5ee68b3228f67c.
+I think it would be easier to build libudev/libsystemd with ninja and than re-use those libraries when building systemd (replacing it with a symlink in postInstall?). Here is an example where I do it for `systemd-networkd`: https://github.com/Mic92/dotfiles/blob/711f8d5e20fb543267ed0620b9ee0c139675ef27/nixos/modules/networkd.nix#L11
