@@ -1,27 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Home assistant plugins: pysqueezebox and yeelight
-Date: Fri, 04 Sep 2020 00:43:05 +0000
-Message-ID: <96689.rc483324974@nixpkgs.nixlore.dev>
-In-Reply-To: <96689.rc479879465@nixpkgs.nixlore.dev>
-References: <96689@nixpkgs.nixlore.dev> <96689.rc479879465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.ghcide: Fix build
+Date: Fri, 04 Sep 2020 00:51:44 +0000
+Message-ID: <97052.r482290056@nixpkgs.nixlore.dev>
+In-Reply-To: <97052@nixpkgs.nixlore.dev>
+References: <97052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96689#discussion_r483324974
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97052#pullrequestreview-482290056
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pysqueezebox/default.nix b/pkgs/development/python-modules/pysqueezebox/default.nix
-> @@ -0,0 +1,20 @@
-> [...]
-> +  version = "0.4.0";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "02d73e98314a63a38c314d40942a0b098fb59d2f08ac39b2627cfa73f785cf0d";
-> +  };
-> +
-> +  doCheck = false;
+Approved.
 
-Have you tried pulling the package from GitHub then? Having the tests would be much better in the long run.
+It would be nice to get a comment on why the `fetchpatch` is needed, but other than that this LGTM
+
+Reviewed-by: cdepillabout <cdepillabout@users.noreply.github.com>
