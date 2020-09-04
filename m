@@ -1,89 +1,132 @@
-From: "Nikolay Korotkiy" <sikmir@gmail.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] cmake: fix CMAKE_FIND_FRAMEWORK
-Date: Fri, 04 Sep 2020 18:23:32 +0000
-Message-ID: <97146.patch.3106c309038d@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] Revert "fontconfig: Only read versioned config dirs"
+Date: Fri, 04 Sep 2020 18:23:33 +0000
+Message-ID: <97146.patch.89401d986c52@nixpkgs.nixlore.dev>
 In-Reply-To: <97146@nixpkgs.nixlore.dev>
 References: <97146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97146/commits/3106c309038de3503e655073b0be376b9ba57e82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97146/commits/89401d986c520d28bf4f0f57448b0e6f158c7172
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/gis/openorienteering-mapper/default.nix | 2 --
- pkgs/applications/networking/irc/weechat/default.nix      | 2 +-
- pkgs/applications/office/ledger/default.nix               | 4 ----
- pkgs/development/compilers/mozart/default.nix             | 2 +-
- pkgs/development/tools/build-managers/cmake/setup-hook.sh | 2 +-
- 5 files changed, 3 insertions(+), 9 deletions(-)
+This reverts commit edf2541f02c6b24ea791710d5cadeae36f9b1a3a.
 
-diff --git a/pkgs/applications/gis/openorienteering-mapper/default.nix b/pkgs/applications/gis/openorienteering-mapper/default.nix
-index 39f8694dd177..540fa2718975 100644
---- a/pkgs/applications/gis/openorienteering-mapper/default.nix
-+++ b/pkgs/applications/gis/openorienteering-mapper/default.nix
-@@ -56,8 +56,6 @@ mkDerivation rec {
-     "-DLICENSING_PROVIDER:BOOL=OFF"
-     "-DMapper_MANUAL_QTHELP:BOOL=OFF"
-   ] ++ stdenv.lib.optionals stdenv.isDarwin [
--    # Usually enabled on Darwin
--    "-DCMAKE_FIND_FRAMEWORK=never"
-     # FindGDAL is broken and always finds /Library/Framework unless this is
-     # specified
-     "-DGDAL_INCLUDE_DIR=${gdal}/include"
-diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
-index 69c9aeaf8915..ea00669006bd 100644
---- a/pkgs/applications/networking/irc/weechat/default.nix
-+++ b/pkgs/applications/networking/irc/weechat/default.nix
-@@ -44,7 +44,7 @@ let
-         "-DENABLE_JAVASCRIPT=OFF"  # Requires v8 <= 3.24.3, https://github.com/weechat/weechat/issues/360
-         "-DENABLE_PHP=OFF"
-       ]
--        ++ optionals stdenv.isDarwin ["-DICONV_LIBRARY=${libiconv}/lib/libiconv.dylib" "-DCMAKE_FIND_FRAMEWORK=LAST"]
-+        ++ optionals stdenv.isDarwin ["-DICONV_LIBRARY=${libiconv}/lib/libiconv.dylib"]
-         ++ map (p: "-D${p.cmakeFlag}=" + (if p.enabled then "ON" else "OFF")) plugins
-         ;
+Turns out lot of software (including Chromium) use bundled fontconfig
+so we either need to wrap every one of those, or re-introduce the global
+unversioned config. The latter is easier but weakens hermetic configs.
+
+But perhaps those are not really worth the effort. Given that programs
+linked against fc 2.12.6 on fc 2.13.92 system seem to at least display text,
+even while printing tons of errors (as long as you generate fc cache manually),
+and same thing the other way around, hopefully it will not be an issue in the future.
+
+We give up on the hermetic configs in exchange for getting rid of lot of complexity.
+---
+ .../libraries/fontconfig/config-compat.patch  | 28 +++++++------------
+ .../libraries/fontconfig/default.nix          | 14 ++--------
+ .../libraries/fontconfig/make-fonts-conf.xsl  |  3 --
+ 3 files changed, 12 insertions(+), 33 deletions(-)
+
+diff --git a/pkgs/development/libraries/fontconfig/config-compat.patch b/pkgs/development/libraries/fontconfig/config-compat.patch
+index ddf7bc78180c..e86f08fb553c 100644
+--- a/pkgs/development/libraries/fontconfig/config-compat.patch
++++ b/pkgs/development/libraries/fontconfig/config-compat.patch
+@@ -1,22 +1,17 @@
+-From 2ff9b53ce755be183ef9274f7dd3f9ac537173f6 Mon Sep 17 00:00:00 2001
+-From: =?UTF-8?q?Vladim=C3=ADr=20=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+-Date: Tue, 4 Nov 2014 12:24:25 +0100
+-Subject: [PATCH] add check for /etc/fonts/@configVersion@/fonts.conf
++commit 05c6adf8104b4321d3a3716a7b9feb6bf223ed0c (HEAD, nixpkgs)
++Author: Vladimír Čunát <vcunat@gmail.com>
++Date:   Tue Nov 4 12:24:25 2014 +0100
  
-diff --git a/pkgs/applications/office/ledger/default.nix b/pkgs/applications/office/ledger/default.nix
-index a0a558f5ed8e..543545de2631 100644
---- a/pkgs/applications/office/ledger/default.nix
-+++ b/pkgs/applications/office/ledger/default.nix
-@@ -27,10 +27,6 @@ stdenv.mkDerivation rec {
-     "-DCMAKE_INSTALL_LIBDIR=lib"
-     "-DBUILD_DOCS:BOOL=ON"
-     (lib.optionalString usePython "-DUSE_PYTHON=true")
--  ] ++ lib.optionals (usePython && stdenv.isDarwin) [
--    # Fix python lookup on Darwin. Not necessary after
--    # https://github.com/NixOS/nixpkgs/pull/94090 lands in master
--    "-DPython_ROOT_DIR=${python}"
-   ];
+-It's checked between FONTCONFIG_FILE and the in-package etc/fonts/fonts.conf.
+-The latter is used so that on non-NixOS distributions, fontconfig works at least
+-with upstream defaults, even when the global config is incompatible.
+-
+-Co-Authored-By: Jan Tojnar <jtojnar@gmail.com>
+----
+- src/fccfg.c | 7 ++++++-
+- 1 file changed, 6 insertions(+), 1 deletion(-)
++    add check for /etc/fonts/@configVersion@/fonts.conf
++    
++    It's checked between FONTCONFIG_FILE and the usual /etc/fonts/fonts.conf.
++    Also, hardcode /etc/fonts/fonts.conf to prevent accidental override.
  
-   # by default, it will query the python interpreter for it's sitepackages location
-diff --git a/pkgs/development/compilers/mozart/default.nix b/pkgs/development/compilers/mozart/default.nix
-index d2c2d98e4115..025652c74927 100644
---- a/pkgs/development/compilers/mozart/default.nix
-+++ b/pkgs/development/compilers/mozart/default.nix
-@@ -60,7 +60,7 @@ in stdenv.mkDerivation rec {
-     # gcc together as compilers and we need clang for the sources generation.
-     # However, clang emits tons of warnings about gcc's atomic-base library.
-     "-DCMAKE_CXX_FLAGS=-Wno-braced-scalar-init"
--  ] ++ lib.optional stdenv.isDarwin "-DCMAKE_FIND_FRAMEWORK=LAST";
-+  ];
+ diff --git a/src/fccfg.c b/src/fccfg.c
+-index 342c996..98a1324 100644
++index 6377fd7..e9eb10a 100644
+ --- a/src/fccfg.c
+ +++ b/src/fccfg.c
+-@@ -2391,8 +2391,13 @@ FcConfigGetFilename (FcConfig      *config,
++@@ -2070,8 +2070,13 @@ FcConfigFilename (const FcChar8 *url)
+      if (!url || !*url)
+      {
+  	url = (FcChar8 *) getenv ("FONTCONFIG_FILE");
+@@ -27,10 +22,7 @@ index 342c996..98a1324 100644
+ +	}
+  	if (!url)
+ -	    url = (FcChar8 *) FONTCONFIG_FILE;
+-+	    url = (FcChar8 *) FONTCONFIG_PATH "/" FONTCONFIG_FILE;
+++	    url = (FcChar8 *) "/etc/fonts/fonts.conf";
+      }
+      file = 0;
+  
+--- 
+-2.26.2
+-
+diff --git a/pkgs/development/libraries/fontconfig/default.nix b/pkgs/development/libraries/fontconfig/default.nix
+index 29d9e3289c1b..ab7340be559c 100644
+--- a/pkgs/development/libraries/fontconfig/default.nix
++++ b/pkgs/development/libraries/fontconfig/default.nix
+@@ -13,10 +13,9 @@
  
-   fixupPhase = ''
-     wrapProgram $out/bin/oz --set OZEMACS ${emacs}/bin/emacs
-diff --git a/pkgs/development/tools/build-managers/cmake/setup-hook.sh b/pkgs/development/tools/build-managers/cmake/setup-hook.sh
-index 6ae560c56453..0bb695615fce 100755
---- a/pkgs/development/tools/build-managers/cmake/setup-hook.sh
-+++ b/pkgs/development/tools/build-managers/cmake/setup-hook.sh
-@@ -48,7 +48,7 @@ cmakeConfigurePhase() {
+ /** Font configuration scheme
+  - ./config-compat.patch makes fontconfig try the following root configs, in order:
+-    $FONTCONFIG_FILE, /etc/fonts/${configVersion}/fonts.conf, ${fontconfig.out}/etc/fonts/fonts.conf
++    $FONTCONFIG_FILE, /etc/fonts/${configVersion}/fonts.conf, /etc/fonts/fonts.conf
+     This is done not to override config of pre-2.11 versions (which just blow up)
+-    and still use *global* font configuration at NixOS,
+-    falling back to upstream defaults on non-NixOS.
++    and still use *global* font configuration at both NixOS or non-NixOS.
+  - NixOS creates /etc/fonts/${configVersion}/fonts.conf link to $out/etc/fonts/fonts.conf,
+     and other modifications should go to /etc/fonts/${configVersion}/conf.d
+  - See ./make-fonts-conf.xsl for config details.
+@@ -112,20 +111,11 @@ stdenv.mkDerivation rec {
+   postInstall = ''
+     cd "$out/etc/fonts"
+     xsltproc --stringparam fontDirectories "${dejavu_fonts.minimal}" \
+-      --stringparam fontconfig "$out" \
+       --stringparam fontconfigConfigVersion "${configVersion}" \
+       --path $out/share/xml/fontconfig \
+       ${./make-fonts-conf.xsl} $out/etc/fonts/fonts.conf \
+       > fonts.conf.tmp
+     mv fonts.conf.tmp $out/etc/fonts/fonts.conf
+-
+-    # Make it easier to remove user config in NixOS module.
+-    mkdir -p $out/etc/fonts/conf.d.bak
+-    mv $out/etc/fonts/conf.d/50-user.conf $out/etc/fonts/conf.d.bak
+-
+-    # update latest 51-local.conf path to look at the latest local.conf
+-    substituteInPlace $out/etc/fonts/conf.d/51-local.conf \
+-      --replace local.conf /etc/fonts/${configVersion}/local.conf
+   '';
  
-     # on macOS we want to prefer Unix-style headers to Frameworks
-     # because we usually do not package the framework
--    cmakeFlags="-DCMAKE_FIND_FRAMEWORK=last $cmakeFlags"
-+    cmakeFlags="-DCMAKE_FIND_FRAMEWORK=LAST $cmakeFlags"
+   passthru = {
+diff --git a/pkgs/development/libraries/fontconfig/make-fonts-conf.xsl b/pkgs/development/libraries/fontconfig/make-fonts-conf.xsl
+index 6ec2e7ab5153..74abb9cffaf9 100644
+--- a/pkgs/development/libraries/fontconfig/make-fonts-conf.xsl
++++ b/pkgs/development/libraries/fontconfig/make-fonts-conf.xsl
+@@ -31,9 +31,6 @@
+       <!-- versioned system-wide config -->
+       <include ignore_missing="yes">/etc/fonts/<xsl:value-of select="$fontconfigConfigVersion" />/conf.d</include>
  
-     # on macOS i686 was only relevant for 10.5 or earlier.
-     cmakeFlags="-DCMAKE_OSX_ARCHITECTURES=x86_64 $cmakeFlags"
+-      <!-- upstream config -->
+-      <include><xsl:value-of select="$fontconfig" />/etc/fonts/conf.d</include>
+-
+       <dir prefix="xdg">fonts</dir>
+       <xsl:for-each select="str:tokenize($fontDirectories)">
+         <dir><xsl:value-of select="." /></dir>
