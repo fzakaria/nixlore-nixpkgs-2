@@ -1,29 +1,26 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vsci: init at 7.0.12
-Date: Fri, 04 Sep 2020 19:07:47 +0000
-Message-ID: <97054.rc483801626@nixpkgs.nixlore.dev>
-In-Reply-To: <97054.patch.fdefec4f3dd7@nixpkgs.nixlore.dev>
-References: <97054@nixpkgs.nixlore.dev> <97054.patch.fdefec4f3dd7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svls: init at 0.1.17
+Date: Fri, 04 Sep 2020 19:10:09 +0000
+Message-ID: <97021.r482887875@nixpkgs.nixlore.dev>
+In-Reply-To: <97021@nixpkgs.nixlore.dev>
+References: <97021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97054#discussion_r483801626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97021#pullrequestreview-482887875
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/video/vcsi/default.nix b/pkgs/tools/video/vcsi/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  ];
-> +
-> +  postInstall = with stdenv.lib; ''
-> +    wrapProgram $out/bin/vcsi \
-> +      --prefix PATH : ${makeBinPath [ ffmpeg ]}
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
+Approved.
 
-```suggestion
-  meta = with lib; {
+LGTM
+shows usage
+
 ```
+https://github.com/NixOS/nixpkgs/pull/97021
+1 package built:
+svls
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
