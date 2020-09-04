@@ -1,39 +1,90 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_jackline:_2020-04-24_=E2=86=92_2020-09-03?=
-Date: Fri, 04 Sep 2020 14:10:55 +0000
-Message-ID: <97122@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_jackline:_2020-04-24_=E2=86=92_2020-09-03?=
+Date: Fri, 04 Sep 2020 14:10:56 +0000
+Message-ID: <97122.patch.4f3310dd3c50@nixpkgs.nixlore.dev>
+In-Reply-To: <97122@nixpkgs.nixlore.dev>
+References: <97122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97122/commits/4f3310dd3c50aeed432f7c3964a1a3df48b4a300
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-* Build package with dune
-* Minor UI fixes
-* IPv6 support
-
-I also now use the required packages as inputs instead of the whole `ocamlPackages` set.
-
-@vbgl How do you feel about using `ocamlPackages.callPackage` outside of `ocamlPackages`? If it's a problem, I can easily revert the change.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Port package to dune
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97122
-base-commit: a31736120c5de6e632f5a0ba1ed34e53fc1c1b00
+ .../instant-messengers/jackline/default.nix   | 52 +++++++++++++------
+ 1 file changed, 36 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/jackline/default.nix b/pkgs/applications/networking/instant-messengers/jackline/default.nix
+index f2b026e79dac..4c067e384f95 100644
+--- a/pkgs/applications/networking/instant-messengers/jackline/default.nix
++++ b/pkgs/applications/networking/instant-messengers/jackline/default.nix
+@@ -1,30 +1,50 @@
+-{ stdenv, fetchFromGitHub, ocamlPackages }:
++{ lib, fetchFromGitHub, ocamlPackages }:
+ 
+-assert stdenv.lib.versionAtLeast ocamlPackages.ocaml.version "4.07";
++with ocamlPackages;
+ 
+-stdenv.mkDerivation {
++buildDunePackage rec {
+   pname = "jackline";
+-  version = "unstable-2020-04-24";
++  version = "unstable-2020-09-03";
++
++  minimumOCamlVersion = "4.08";
++
++  useDune2 = true;
+ 
+   src = fetchFromGitHub {
+     owner  = "hannesm";
+     repo   = "jackline";
+-    rev    = "885b97b90d565f5f7c2b5f66f5edf14a82251b87";
+-    sha256 = "1mdn413ya2g0a1mrdbh1b65gnygrxb08k99z5lmidhh34kd1llsj";
++    rev    = "dd5f19636c9b99b72c348f0f639452d87b7c017c";
++    sha256 = "076smdgig4nwvqsqxa6gsl0c3daq5agwgzp4n2y8xxm3qiq91y89";
+   };
+ 
+-  buildInputs = with ocamlPackages; [
+-                  ocaml ocamlbuild findlib topkg ppx_sexp_conv ppx_deriving
+-                  erm_xmpp tls mirage-crypto mirage-crypto-pk x509 domain-name
+-                  ocaml_lwt otr astring ptime notty sexplib hex uutf
+-                  dns-client base64
+-                ];
+-
+-  buildPhase = "${ocamlPackages.topkg.run} build --pinned true";
++  nativeBuildInpts = [
++    ppx_sexp_conv
++    ppx_deriving
++  ];
+ 
+-  inherit (ocamlPackages.topkg) installPhase;
++  buildInputs = [
++    erm_xmpp
++    tls
++    mirage-crypto-pk
++    x509
++    domain-name
++    ocaml_lwt
++    otr
++    astring
++    ptime
++    notty
++    sexplib
++    hex
++    uutf
++    uchar
++    uuseg
++    uucp
++    dns-client
++    cstruct
++    base64
++  ];
+ 
+-  meta = with stdenv.lib; {
++  meta = with lib; {
+     homepage = "https://github.com/hannesm/jackline";
+     description = "minimalistic secure XMPP client in OCaml";
+     license = licenses.bsd2;
