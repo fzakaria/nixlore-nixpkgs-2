@@ -1,37 +1,37 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.duckdb: patch out attempted use of git
-Date: Fri, 04 Sep 2020 11:59:59 +0000
-Message-ID: <97113.patch.48ae44b3a2e1@nixpkgs.nixlore.dev>
-In-Reply-To: <97113@nixpkgs.nixlore.dev>
-References: <97113@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Better type deprecation messages
+Date: Fri, 04 Sep 2020 12:11:52 +0000
+Message-ID: <97114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97113/commits/48ae44b3a2e1ef160fa9e8dbf8c5ce6195d0d29e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97114
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-replace with `false` as its use here is pointless anyway.
----
- pkgs/development/python-modules/duckdb/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+###### Motivation for this change
+We want to deprecate option types over time, but how it's currently done, it's very hard to figure out which options actually use these deprecated types. This PR improves on this by allowing types to set a `deprecationMessage`, which when set, is displayed along the option that uses the type.
 
-diff --git a/pkgs/development/python-modules/duckdb/default.nix b/pkgs/development/python-modules/duckdb/default.nix
-index c839dea3d1a6..ea6dfe32fda9 100644
---- a/pkgs/development/python-modules/duckdb/default.nix
-+++ b/pkgs/development/python-modules/duckdb/default.nix
-@@ -13,6 +13,13 @@ buildPythonPackage rec {
-   pname = "duckdb";
-   inherit (duckdb) version src;
- 
-+  # build attempts to use git to figure out its own version. don't want to add
-+  # the dependency for something pointless.
-+  postPatch = ''
-+    substituteInPlace scripts/package_build.py --replace \
-+      "'git'" "'false'"
-+  '';
-+
-   postConfigure = ''
-     cd tools/pythonpkg
-     export SETUPTOOLS_SCM_PRETEND_VERSION=${version}
+So with an option using `types.loaOf`, you now get
+```
+trace: warning: The type `types.loaOf' of option `foo.bar' defined in
+  `/home/infinisil/src/nixpkgs/config.nix' is deprecated. Mixing lists with
+  attribute values is no longer possible; please use `types.attrsOf` instead. See
+  https://github.com/NixOS/nixpkgs/issues/1800 for the motivation.
+```
+
+Similar for `types.string` and `types.optionSet`. I also removed `types.list` completely because it's been deprecated for 7 years.
+
+Previous PR's/commits that deprecated option types: https://github.com/NixOS/nixpkgs/commit/fd803fce606a007403ba6d05f09ed2e6a3371830, https://github.com/NixOS/nixpkgs/pull/54637, https://github.com/NixOS/nixpkgs/pull/66346 (https://github.com/NixOS/nixpkgs/issues/16750), https://github.com/NixOS/nixpkgs/pull/96042 (https://github.com/NixOS/nixpkgs/issues/1800, https://github.com/NixOS/nixpkgs/pull/63103, https://github.com/NixOS/nixpkgs/issues/77189)
+
+I also plan to deprecate more types in the future.
+
+Ping @roberth @rycee @Profpatsch @danbst @rnhmjoj @worldofpeace @cole-h 
+
+###### Things done
+- [x] Checked that all the deprecated types are usable and display the deprecation message
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97114
+base-commit: d3b47f15561ce11f589fdea3ddb8e7839ef825f8
