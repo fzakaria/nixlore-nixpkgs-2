@@ -1,41 +1,34 @@
-From: =?utf-8?q?Victor_B=C3=BCttner?= <victor@0x23.dk>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.asyncomplete-vim: init at 2020-08-09
-Date: Fri, 04 Sep 2020 15:13:29 +0000
-Message-ID: <97128.patch.27d00fc9b394@nixpkgs.nixlore.dev>
-In-Reply-To: <97128@nixpkgs.nixlore.dev>
-References: <97128@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sweethome3d: 6.3 -> 6.4.2
+Date: Fri, 04 Sep 2020 15:28:41 +0000
+Message-ID: <97129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97128/commits/27d00fc9b394459cef85db1118baabf88255ef8c
-X-GitHub-Login: vdot0x23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97129
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+Tested with: `nix-shell -p sweethome3d.application` and then
+`MESA_GL_VERSION_OVERRIDE=2.1 sweethome3d` (just like I need to do for 6.3)
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 77b1777ab634..e537d8647a78 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -135,6 +135,18 @@ let
-     meta.homepage = "https://github.com/vim-scripts/argtextobj.vim/";
-   };
- 
-+  asyncomplete-vim = buildVimPluginFrom2Nix {
-+    pname = "asyncomplete-vim";
-+    version = "2020-08-09";
-+    src = fetchFromGitHub {
-+      owner = "prabirshrestha";
-+      repo = "asyncomplete.vim";
-+      rev = "0d4ec1805d50fd39b8b41626e0761736feb307d0";
-+      sha256 = "0lcqdh51fd8lx1g02dcwrfnnx3zfm71g57nv2pmin5ap7qgh8kir";
-+    };
-+    meta.homepage = "https://github.com/prabirshrestha/asyncomplete.vim/";
-+  };
-+
-   ats-vim = buildVimPluginFrom2Nix {
-     pname = "ats-vim";
-     version = "2020-03-24";
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97129
+base-commit: 9b5f49e2f79d9f5ace0c5674aaa33e631b129876
