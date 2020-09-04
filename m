@@ -1,31 +1,15 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gotestsum: add subPackages
-Date: Fri, 04 Sep 2020 23:38:28 +0000
-Message-ID: <97162.patch.d98de3f82e33@nixpkgs.nixlore.dev>
-In-Reply-To: <97162@nixpkgs.nixlore.dev>
-References: <97162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lowdown: Split out "bin" and "man" outputs
+Date: Fri, 04 Sep 2020 23:47:43 +0000
+Message-ID: <97070.c687475973@nixpkgs.nixlore.dev>
+In-Reply-To: <97070@nixpkgs.nixlore.dev>
+References: <97070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97162/commits/d98de3f82e33413f5bd38e3a27f61e4967ff8ba9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97070#issuecomment-687475973
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/gotestsum/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/tools/gotestsum/default.nix b/pkgs/development/tools/gotestsum/default.nix
-index dc1826de05fe..71bccc74ce65 100644
---- a/pkgs/development/tools/gotestsum/default.nix
-+++ b/pkgs/development/tools/gotestsum/default.nix
-@@ -17,6 +17,8 @@ buildGoModule rec {
- 
-   buildFlagsArray = [ "-ldflags=-s -w -X main.version=${version}" ];
- 
-+  subPackages = [ "." ];
-+
-   meta = with stdenv.lib; {
-     homepage = "https://github.com/gotestyourself/gotestsum";
-     description = "A human friendly `go test` runner";
+@sternenseemann you are saying `.so` are in `dev`? or just `.a`?  I see. Well that definitely is unidiomatic, shared objects should always be in `out` or `lib`. That does mean my PR needs more work, however.
