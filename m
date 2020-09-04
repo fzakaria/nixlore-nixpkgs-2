@@ -1,17 +1,21 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python-keystoneclient: Init at 4.1.0 (+ all openstack dependencies)
-Date: Fri, 04 Sep 2020 18:41:25 +0000
-Message-ID: <96624.c687317199@nixpkgs.nixlore.dev>
-In-Reply-To: <96624@nixpkgs.nixlore.dev>
-References: <96624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] unifi-poller: add service and prometheus-exporter
+Date: Fri, 04 Sep 2020 18:43:38 +0000
+Message-ID: <96830.r482874388@nixpkgs.nixlore.dev>
+In-Reply-To: <96830@nixpkgs.nixlore.dev>
+References: <96830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96624#issuecomment-687317199
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96830#pullrequestreview-482874388
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think having these packages in Nixpkgs is a good idea. We've had them in the past, and they were problematic because of incompatible dependencies. As commented by @jonringer, the same applies to this PR.
+Approved.
 
-Check e.g. `git log oslo` and `git log keystoneclient`.
+While a little refactoring on the prometheus exporters side wouldn't be amiss (in order to allow the warnings to apply to prometheus-exporter use, not just standalone use of the poller), I think blocking this addition on said refactoring wouldn't make much sense.
+
+I'm happy with how the other points have been addressed, so I'd be all for merging it — @aanderse is that alright with you?
+
+Reviewed-by: lheckemann <lheckemann@users.noreply.github.com>
