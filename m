@@ -1,15 +1,15 @@
-From: "paperdigits" <paperdigits@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exiv2: 0.27.2 -> 0.27.3
-Date: Fri, 04 Sep 2020 18:11:00 +0000
-Message-ID: <96648.c687303492@nixpkgs.nixlore.dev>
-In-Reply-To: <96648@nixpkgs.nixlore.dev>
-References: <96648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hypothesis: 5.11.0 -> 5.30.0
+Date: Fri, 04 Sep 2020 18:21:16 +0000
+Message-ID: <96927.merged.1599243676@nixpkgs.nixlore.dev>
+In-Reply-To: <96927@nixpkgs.nixlore.dev>
+References: <96927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96648#issuecomment-687303492
-X-GitHub-Login: paperdigits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96927
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat I think this can be merged! Should take care of the security advisory.
+Merged into staging as 3157bf1db7c24d9592feb47cbc1ef585af69c3bd.
