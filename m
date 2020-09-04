@@ -1,19 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ibus-bamboo: init at 0.6.6
-Date: Wed, 02 Sep 2020 06:34:07 +0000
-Message-ID: <89176.r480520499@nixpkgs.nixlore.dev>
-In-Reply-To: <89176@nixpkgs.nixlore.dev>
-References: <89176@nixpkgs.nixlore.dev>
+Subject: Re: ktouch graphical glitches
+Date: Fri, 04 Sep 2020 13:45:35 +0000
+Message-ID: <89430.c687155360@nixpkgs.nixlore.dev>
+In-Reply-To: <89430@nixpkgs.nixlore.dev>
+References: <89430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89176#pullrequestreview-480520499
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89430#issuecomment-687155360
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> this might be a case of QtQuick impurities having slipped in again
 
-LGTM. Can you squash the update commit into the init commit?
+Unfortunately, it's not "slipping in", Qt is impure by design. There's nothing I can do to make it "pure" in the Nix sense without breaking the core functionality.
 
-Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
+@schmittlauch If you can't reproduce it on Plasma, I suspect it is a missing dependency, which happens to be installed under Plasma.
