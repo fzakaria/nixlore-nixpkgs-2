@@ -1,40 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codeql: 2.2.4 -> 2.2.5
-Date: Fri, 04 Sep 2020 09:16:41 +0000
-Message-ID: <97097.patch.71c908191064@nixpkgs.nixlore.dev>
-In-Reply-To: <97097@nixpkgs.nixlore.dev>
-References: <97097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.haskell-language-server: 0.3.0 -> 0.4.0
+Date: Fri, 04 Sep 2020 09:18:53 +0000
+Message-ID: <97062.merged.1599211133@nixpkgs.nixlore.dev>
+In-Reply-To: <97062@nixpkgs.nixlore.dev>
+References: <97062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97097/commits/71c908191064644a0048b8cca1cc0e4e87f1a7f4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97062
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/codeql/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/analysis/codeql/default.nix b/pkgs/development/tools/analysis/codeql/default.nix
-index cc73e1469092..e450bbefe242 100644
---- a/pkgs/development/tools/analysis/codeql/default.nix
-+++ b/pkgs/development/tools/analysis/codeql/default.nix
-@@ -12,7 +12,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "codeql";
--  version = "2.2.4";
-+  version = "2.2.5";
- 
-   dontConfigure = true;
-   dontBuild = true;
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchzip {
-     url = "https://github.com/github/codeql-cli-binaries/releases/download/v${version}/codeql.zip";
--    sha256 = "0vrl9q7rm8bjxbb5076qx2cbva1wp1gp6z0pjwpg70z90gp49n2p";
-+    sha256 = "1x9crby4idkvfy6i5l0r00ixnx3ij68zjh1l5n92hyzlf0snv28d";
-   };
- 
-   nativeBuildInputs = [
+Merged into haskell-updates as 121527d0da86cf2366d45051236db5273633febc.
