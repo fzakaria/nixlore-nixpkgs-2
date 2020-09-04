@@ -1,39 +1,41 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] pantheon.appcenter: 3.4.1 -> 3.4.2
-Date: Fri, 04 Sep 2020 00:47:57 +0000
-Message-ID: <97060.patch.3acebf21658c@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] pantheon.elementary-calendar: 5.0.6 -> 5.1.6
+Date: Fri, 04 Sep 2020 00:47:58 +0000
+Message-ID: <97060.patch.7dea5d2735b9@nixpkgs.nixlore.dev>
 In-Reply-To: <97060@nixpkgs.nixlore.dev>
 References: <97060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97060/commits/3acebf21658c6c140b6bf796ed9522a24cd4dc13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97060/commits/7dea5d2735b9a3ce8a622b079207eae57e7a26b9
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/appcenter/releases/tag/3.4.2
+https://github.com/elementary/calendar/releases/tag/5.1.0
 ---
- pkgs/desktops/pantheon/apps/appcenter/default.nix | 4 ++--
+ pkgs/desktops/pantheon/apps/elementary-calendar/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/appcenter/default.nix b/pkgs/desktops/pantheon/apps/appcenter/default.nix
-index 243238938386..18ee7bdd844a 100644
---- a/pkgs/desktops/pantheon/apps/appcenter/default.nix
-+++ b/pkgs/desktops/pantheon/apps/appcenter/default.nix
-@@ -31,13 +31,13 @@
+diff --git a/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix b/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix
+index cdb5e860650c..e8f0e37620e5 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix
+@@ -26,7 +26,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "appcenter";
--  version = "3.4.1";
-+  version = "3.4.2";
+   pname = "elementary-calendar";
+-  version = "5.0.6";
++  version = "5.1.0";
  
-   src = fetchFromGitHub {
+   repoName = "calendar";
+ 
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
      owner = "elementary";
-     repo = pname;
+     repo = repoName;
      rev = version;
--    sha256 = "1bwkjxl4k49hvy88llif82hdancda9692vjwkw4bxy2cbz8444zx";
-+    sha256 = "sha256-8r0DlmG8xlCQ1uFHZQjXG2ls4VBrsRzrVY8Ey3/OYAU=";
+-    sha256 = "0lmadk4yzf1kiiqshwqcxzcyia1haq1avv6pyzvsaywxhqwdsini";
++    sha256 = "sha256-b72BmChl/Ql0ljLRcPMNbJcOV4cVqz5D2j+5BGUi4Go=";
    };
  
    passthru = {
