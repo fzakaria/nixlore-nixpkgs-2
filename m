@@ -1,38 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bratorange" <bratorange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crawl: 0.25.0 -> 0.25.1
-Date: Fri, 04 Sep 2020 09:44:52 +0000
-Message-ID: <97099.patch.bc134692c5e7@nixpkgs.nixlore.dev>
-In-Reply-To: <97099@nixpkgs.nixlore.dev>
-References: <97099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] geogebra6: 6-0-598-0 -> 6-0-600-0
+Date: Fri, 04 Sep 2020 09:51:14 +0000
+Message-ID: <97100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97099/commits/bc134692c5e7dd5640529c17cd0a0d0f314f7737
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97100
+X-GitHub-Login: bratorange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/crawl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/games/crawl/default.nix b/pkgs/games/crawl/default.nix
-index eeb8bd7f9db2..20e31c979e6f 100644
---- a/pkgs/games/crawl/default.nix
-+++ b/pkgs/games/crawl/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "crawl-${version}${lib.optionalString tileMode "-tiles"}";
--  version = "0.25.0";
-+  version = "0.25.1";
- 
-   src = fetchFromGitHub {
-     owner = "crawl";
-     repo = "crawl";
-     rev = version;
--    sha256 = "0swcl8cxz64yw8dl9macz8ar1ccwrkwz89j7s1f60inb5jlxifqm";
-+    sha256 = "0i1cvwzwmcb07ynz1nk2svprfhsgcqmagvj5jfzayvcb1a2ww23b";
-   };
- 
-   # Patch hard-coded paths and remove force library builds
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97100
+base-commit: f3bf0f173ec9b302c2613dfb6d76dc49b889f321
