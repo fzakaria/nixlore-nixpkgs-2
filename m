@@ -1,59 +1,83 @@
 From: "fricklerhandwerk" <valentin@fricklerhandwerk.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] wxmac: 3.0.4 -> 3.0.5.1
-Date: Fri, 04 Sep 2020 09:53:02 +0000
-Message-ID: <97101.patch.27830c70b1e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.wxpython_4_0: fix darwin build
+Date: Fri, 04 Sep 2020 09:53:03 +0000
+Message-ID: <97101.patch.a0c29488618f@nixpkgs.nixlore.dev>
 In-Reply-To: <97101@nixpkgs.nixlore.dev>
 References: <97101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97101/commits/27830c70b1e2a5bfb7d95313807e396fc2c1a6ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97101/commits/a0c29488618fbffaab5779e49551ce9c279fcb9e
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/wxwidgets/3.0/mac.nix | 6 +++---
- pkgs/top-level/all-packages.nix                  | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ .../python-modules/wxPython/4.0.nix           | 24 +++++++++++++++----
+ pkgs/top-level/python-packages.nix            |  1 +
+ 2 files changed, 21 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/wxwidgets/3.0/mac.nix b/pkgs/development/libraries/wxwidgets/3.0/mac.nix
-index 1b4c67024515..a6973f53de8f 100644
---- a/pkgs/development/libraries/wxwidgets/3.0/mac.nix
-+++ b/pkgs/development/libraries/wxwidgets/3.0/mac.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchzip, expat, libiconv, libjpeg, libpng, libtiff, zlib
- # darwin only attributes
- , derez, rez, setfile
--, AGL, Cocoa, Kernel
-+, AGL, Cocoa, Kernel, WebKit
+diff --git a/pkgs/development/python-modules/wxPython/4.0.nix b/pkgs/development/python-modules/wxPython/4.0.nix
+index 406493362c46..a1cee317e345 100644
+--- a/pkgs/development/python-modules/wxPython/4.0.nix
++++ b/pkgs/development/python-modules/wxPython/4.0.nix
+@@ -9,10 +9,18 @@
+ , python
+ , doxygen
+ , ncurses
+-, wxGTK
++, libintl
+ , numpy
+ , pillow
+ , six
++, wxGTK
++, wxmac
++, IOKit
++, Carbon
++, Cocoa
++, AudioToolbox
++, OpenGL
++, CoreFoundation
  }:
  
- stdenv.mkDerivation rec {
--  version = "3.0.4";
-+  version = "3.0.5.1";
-   pname = "wxmac";
+ buildPythonPackage rec {
+@@ -26,8 +34,16 @@ buildPythonPackage rec {
  
-   src = fetchzip {
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     expat libiconv libjpeg libpng libtiff zlib
-     derez rez setfile
--    AGL Cocoa Kernel
-+    AGL Cocoa Kernel WebKit
-   ];
+   doCheck = false;
  
-   postPatch = ''
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c565f77f3dde..c0aab40bbd6b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16883,7 +16883,7 @@ in
-   };
+-  nativeBuildInputs = [ pkgconfig which doxygen wxGTK ];
+-  buildInputs = [ ncurses wxGTK.gtk ];
++  nativeBuildInputs = [ pkgconfig which doxygen ]
++  ++ (if stdenv.isDarwin then [ wxmac ] else [ wxGTK ]);
++
++  buildInputs = [ ncurses libintl ]
++  ++ (if stdenv.isDarwin
++  then
++    [ AudioToolbox Carbon Cocoa CoreFoundation IOKit OpenGL ]
++  else
++    [ wxGTK.gtk ]
++  );
  
-   wxmac = callPackage ../development/libraries/wxwidgets/3.0/mac.nix {
--    inherit (darwin.apple_sdk.frameworks) AGL Cocoa Kernel;
-+    inherit (darwin.apple_sdk.frameworks) AGL Cocoa Kernel WebKit;
-     inherit (darwin.stubs) setfile rez derez;
-   };
+   DOXYGEN = "${doxygen}/bin/doxygen";
  
+@@ -50,7 +66,7 @@ buildPythonPackage rec {
+     ${python.interpreter} setup.py install --skip-build --prefix=$out
+   '';
+ 
+-  passthru = { inherit wxGTK; };
++  passthru = { wxWidgets = if stdenv.isDarwin then wxmac else wxGTK; };
+ 
+ 
+   meta = {
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4fc535f60f4f..e6fdcace9517 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8121,6 +8121,7 @@ in {
+ 
+   wxPython_4_0 = callPackage ../development/python-modules/wxPython/4.0.nix {
+     inherit (pkgs) pkgconfig;
++    inherit (pkgs.darwin.apple_sdk.frameworks) AudioToolbox Carbon Cocoa CoreFoundation IOKit OpenGL;
+     wxGTK = pkgs.wxGTK30.override {
+       withGtk2 = false;
+       withWebKit = true;
