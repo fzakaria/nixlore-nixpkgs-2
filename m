@@ -1,15 +1,15 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snes9x-gtk: fix GSettings crash when opening file picker
-Date: Thu, 03 Sep 2020 19:14:47 +0000
-Message-ID: <92364.closed.1599160487@nixpkgs.nixlore.dev>
-In-Reply-To: <92364@nixpkgs.nixlore.dev>
-References: <92364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python2Packages: don't recurseIntoAttrs
+Date: Fri, 04 Sep 2020 18:21:08 +0000
+Message-ID: <92099.c687308045@nixpkgs.nixlore.dev>
+In-Reply-To: <92099@nixpkgs.nixlore.dev>
+References: <92099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92364
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92099#issuecomment-687308045
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@FRidh maybe we do this after 20.09 branch off?
