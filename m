@@ -1,33 +1,33 @@
 From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] makeInitrd: include dotfiles at root
-Date: Fri, 04 Sep 2020 17:44:27 +0000
-Message-ID: <97145.patch.3a3c9c95481c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] lib/systems: fix kernelArch for x86_64
+Date: Fri, 04 Sep 2020 17:44:28 +0000
+Message-ID: <97145.patch.2ee35e1fcecd@nixpkgs.nixlore.dev>
 In-Reply-To: <97145@nixpkgs.nixlore.dev>
 References: <97145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97145/commits/3a3c9c95481c5382ab7b7ede24ffd2f38651d2df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97145/commits/2ee35e1fcecdae598651fd9b1452f451ac221384
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+IA64 (Itanium) is something completely different and certainly not
+what we want! x86_64 code lives in arch/x86 just like "classic" x86.
 ---
- pkgs/build-support/kernel/make-initrd.sh | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ lib/systems/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/kernel/make-initrd.sh b/pkgs/build-support/kernel/make-initrd.sh
-index 822883a681f0..8243736ba467 100644
---- a/pkgs/build-support/kernel/make-initrd.sh
-+++ b/pkgs/build-support/kernel/make-initrd.sh
-@@ -39,8 +39,8 @@ mkdir -p $out
- for PREP in $prepend; do
-   cat $PREP >> $out/initrd
- done
--(cd root && find * -print0 | xargs -0r touch -h -d '@1')
--(cd root && find * -print0 | sort -z | cpio -o -H newc -R +0:+0 --reproducible --null | $compressor >> $out/initrd)
-+(cd root && find * .[^.*] -exec touch -h -d '@1' '{}' +)
-+(cd root && find * .[^.*] -print0 | sort -z | cpio -o -H newc -R +0:+0 --reproducible --null | $compressor >> $out/initrd)
+diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+index f6832945a23d..e31a8e65f2a0 100644
+--- a/lib/systems/default.nix
++++ b/lib/systems/default.nix
+@@ -83,7 +83,7 @@ rec {
+         if final.isAarch32 then "arm"
+         else if final.isAarch64 then "arm64"
+         else if final.isx86_32 then "x86"
+-        else if final.isx86_64 then "ia64"
++        else if final.isx86_64 then "x86"
+         else if final.isMips then "mips"
+         else final.parsed.cpu.name;
  
- if [ -n "$makeUInitrd" ]; then
-     mv $out/initrd $out/initrd.gz
