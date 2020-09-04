@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "gvolpe" <gvolpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Home assistant plugins: pysqueezebox and yeelight
-Date: Fri, 04 Sep 2020 09:56:24 +0000
-Message-ID: <96689.c687049027@nixpkgs.nixlore.dev>
-In-Reply-To: <96689@nixpkgs.nixlore.dev>
-References: <96689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vimPlugins: Refactor coc-* plugins and fix coc-go
+Date: Fri, 04 Sep 2020 10:02:49 +0000
+Message-ID: <96993.c687052206@nixpkgs.nixlore.dev>
+In-Reply-To: <96993@nixpkgs.nixlore.dev>
+References: <96993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96689#issuecomment-687049027
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96993#issuecomment-687052206
+X-GitHub-Login: gvolpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, please aim for a clean history.
+@jbaum98 Right now CoC plugins can be accessed via `pkgs.vimPlugins.coc-*`. Would it remain the same after these changes or how would it be?
