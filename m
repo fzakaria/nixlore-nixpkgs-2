@@ -1,38 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exoscale-cli: 1.16.1 -> 1.17.0
-Date: Fri, 04 Sep 2020 12:48:04 +0000
-Message-ID: <97118.patch.aea19ce3999c@nixpkgs.nixlore.dev>
-In-Reply-To: <97118@nixpkgs.nixlore.dev>
-References: <97118@nixpkgs.nixlore.dev>
+Subject: Re: using mesa iris I get the error "kernel to old"
+Date: Fri, 04 Sep 2020 12:49:08 +0000
+Message-ID: <97103.c687122871@nixpkgs.nixlore.dev>
+In-Reply-To: <97103@nixpkgs.nixlore.dev>
+References: <97103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97118/commits/aea19ce3999c0c3485f6aa55b56e1d8f4ef11bc6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97103#issuecomment-687122871
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/exoscale-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I configured my system according to:
+https://nixos.wiki/wiki/Intel_Graphics
+to use iris.
 
-diff --git a/pkgs/tools/admin/exoscale-cli/default.nix b/pkgs/tools/admin/exoscale-cli/default.nix
-index bdde2b8f24c1..41fc026092db 100644
---- a/pkgs/tools/admin/exoscale-cli/default.nix
-+++ b/pkgs/tools/admin/exoscale-cli/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoPackage rec {
-   pname = "exoscale-cli";
--  version = "1.16.1";
-+  version = "1.17.0";
- 
-   src = fetchFromGitHub {
-     owner  = "exoscale";
-     repo   = "cli";
-     rev    = "v${version}";
--    sha256 = "0616nvqrcvn2xdmnkr5sjf1r5qg30b24ry87hhiqi4kz9a92qdx5";
-+    sha256 = "01bll978dis8pqvgrbigzgszkx3kjm6acrw44z6j7algw3an352r";
-   };
- 
-   goPackagePath = "github.com/exoscale/cli";
+Are you on 20.03? The config changes are only required for 20.03. I've gone ahead and removed that part from the wiki as 20.09 will be released "soon".
+
+> I get the error message, that my kernel is too old and I should use at least kernel 4.16. I am running 5.7/5.8-zen.
+
+That error message is missing in your report. It would be helpful to know the exact message.
