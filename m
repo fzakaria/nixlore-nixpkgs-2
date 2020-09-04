@@ -1,28 +1,15 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netpbm: Fix cross platform build
-Date: Fri, 04 Sep 2020 06:56:12 +0000
-Message-ID: <97009.rc483424452@nixpkgs.nixlore.dev>
-In-Reply-To: <97009.rc483243622@nixpkgs.nixlore.dev>
-References: <97009@nixpkgs.nixlore.dev> <97009.rc483243622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dune_2: 2.7.0 -> 2.7.1
+Date: Fri, 04 Sep 2020 07:09:28 +0000
+Message-ID: <96995.c686960388@nixpkgs.nixlore.dev>
+In-Reply-To: <96995@nixpkgs.nixlore.dev>
+References: <96995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97009#discussion_r483424452
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96995#issuecomment-686960388
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/netpbm/default.nix b/pkgs/tools/graphics/netpbm/default.nix
-> @@ -27,16 +28,43 @@ stdenv.mkDerivation {
-> [...]
-> +
-> +      substituteInPlace buildtools/install.sh \
-> +          --replace 'STRIPPROG-strip' 'STRIPPROG:-${stdenv.lib.getBin stdenv.cc.bintools.bintools}/bin/${stdenv.cc.targetPrefix}strip'
-> +    '');
-> +
-> +  preBuild = ''
-> +    pushd buildtools
-> +    make CC=${buildPackages.stdenv.cc}/bin/${buildPackages.stdenv.cc.targetPrefix}cc
-
-During cross-platform build, the buildtools subpackage needs to be built with the local native compiler as those tools will be run during build, while the rest of the package will need to be built using the target platform compiler.
-That is why I am building them separately like this.
+IMHO, updating `result`, removing `irmin_1`, and updating `dune_2` are three independent issues. Testing an update of dune is painful enough. Please let’s focus on `dune_2` in this PR.
