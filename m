@@ -1,40 +1,74 @@
-From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] libusb1: drop unneeded workaround
-Date: Fri, 04 Sep 2020 18:22:43 +0000
-Message-ID: <97146.patch.4158201cd7c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] kbounce: init at 20.04.3
+Date: Fri, 04 Sep 2020 18:22:44 +0000
+Message-ID: <97146.patch.a9a64375ae32@nixpkgs.nixlore.dev>
 In-Reply-To: <97146@nixpkgs.nixlore.dev>
 References: <97146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97146/commits/4158201cd7c11304865cbb2076265de5df89e5fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97146/commits/a9a64375ae32bd7fd08bff9b5bd2af52281188e9
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libusb1/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/applications/kde/default.nix |  1 +
+ pkgs/applications/kde/kbounce.nix | 22 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 +-
+ 3 files changed, 24 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/applications/kde/kbounce.nix
 
-diff --git a/pkgs/development/libraries/libusb1/default.nix b/pkgs/development/libraries/libusb1/default.nix
-index 5d6a20b13a4d..a3323c8e026b 100644
---- a/pkgs/development/libraries/libusb1/default.nix
-+++ b/pkgs/development/libraries/libusb1/default.nix
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
-     sha256 = "0mxbpg01kgbk5nh6524b0m4xk7ywkyzmc3yhi5asqcsd3rbhjj98";
-   };
+diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
+index ea2e37224194..24ff40e947b9 100644
+--- a/pkgs/applications/kde/default.nix
++++ b/pkgs/applications/kde/default.nix
+@@ -94,6 +94,7 @@ let
+       kalarmcal = callPackage ./kalarmcal.nix {};
+       kapptemplate = callPackage ./kapptemplate.nix { };
+       kate = callPackage ./kate.nix {};
++      kbounce = callPackage ./kbounce.nix {};
+       kbreakout = callPackage ./kbreakout.nix {};
+       kcachegrind = callPackage ./kcachegrind.nix {};
+       kcalc = callPackage ./kcalc.nix {};
+diff --git a/pkgs/applications/kde/kbounce.nix b/pkgs/applications/kde/kbounce.nix
+new file mode 100644
+index 000000000000..a24d21551807
+--- /dev/null
++++ b/pkgs/applications/kde/kbounce.nix
+@@ -0,0 +1,22 @@
++{ mkDerivation, lib, extra-cmake-modules, libkdegames, kconfig, kcrash, kio, ki18n }:
++
++mkDerivation {
++  name = "kbounce";
++  meta = with lib; {
++    homepage = "https://kde.org/applications/en/games/org.kde.kbounce";
++    description = "KBounce is a single player arcade game with the elements of puzzle";
++    maintainers = with maintainers; [ freezeboy ];
++    license = licenses.gpl2Plus;
++    platforms = platforms.linux;
++  };
++  nativeBuildInputs = [
++    extra-cmake-modules
++  ];
++  buildInputs = [
++    libkdegames
++    kconfig
++    kcrash
++    kio
++    ki18n
++  ];
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9380fa235d9a..592b0fa3cec7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21052,7 +21052,7 @@ in
  
--  outputs = [ "out" "dev" ]; # get rid of propagating systemd closure
-+  outputs = [ "out" "dev" ];
+   inherit (kdeApplications)
+     akonadi akregator ark bomber bovo dolphin dragon elisa ffmpegthumbs filelight granatier gwenview k3b
+-    kaddressbook kapptemplate kate kcachegrind kcalc kcharselect kcolorchooser kdenlive kdf kdialog
++    kaddressbook kapptemplate kate kbounce kcachegrind kcalc kcharselect kcolorchooser kdenlive kdf kdialog
+     keditbookmarks kfind kfloppy kget kgpg khelpcenter kig kleopatra kmail kmix kmplot kolourpaint kompare konsole yakuake
+     kpkpass kitinerary kontact korganizer krdc krfb ksquares ksystemlog ktouch kwalletmanager marble minuet okular picmi spectacle;
  
-   nativeBuildInputs = [ pkgconfig autoreconfHook ];
-   propagatedBuildInputs =
-@@ -31,8 +31,6 @@ stdenv.mkDerivation rec {
- 
-   dontDisableStatic = withStatic;
- 
--  NIX_LDFLAGS = stdenv.lib.optionalString stdenv.isLinux "-lgcc_s";
--
-   configureFlags = stdenv.lib.optional (!enableSystemd) "--disable-udev";
- 
-   preFixup = stdenv.lib.optionalString enableSystemd ''
