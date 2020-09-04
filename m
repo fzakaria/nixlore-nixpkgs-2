@@ -1,38 +1,32 @@
-From: "Bruno Bigras" <bigras.bruno@gmail.com>
+From: "mjlbach" <mjlbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openresty: 1.15.8.3 -> 1.17.8.2
-Date: Fri, 04 Sep 2020 04:44:43 +0000
-Message-ID: <97078.patch.aca8ce740bb5@nixpkgs.nixlore.dev>
-In-Reply-To: <97078@nixpkgs.nixlore.dev>
-References: <97078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.apsw: 3.32.2-r1 -> 3.33.0-r1
+Date: Fri, 04 Sep 2020 05:07:13 +0000
+Message-ID: <97079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97078/commits/aca8ce740bb5930a51376876b02a6d0f462ec0c6
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97079
+X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/openresty/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+New release and fixes failure on Darwin, see: https://github.com/rogerbinns/apsw/issues/277
 
-diff --git a/pkgs/servers/http/openresty/default.nix b/pkgs/servers/http/openresty/default.nix
-index d845d92ec8a5..734dfb041403 100644
---- a/pkgs/servers/http/openresty/default.nix
-+++ b/pkgs/servers/http/openresty/default.nix
-@@ -8,12 +8,12 @@
- 
- callPackage ../nginx/generic.nix args rec {
-   pname = "openresty";
--  nginxVersion = "1.15.8";
--  version = "${nginxVersion}.3";
-+  nginxVersion = "1.17.8";
-+  version = "${nginxVersion}.2";
- 
-   src = fetchurl {
-     url = "https://openresty.org/download/openresty-${version}.tar.gz";
--    sha256 = "1a1la7vszv1parsnhphydblz64ffhycazncn3ividnvqg2mg735n";
-+    sha256 = "1813w33hjm1hcqvl3b3f67qgi5zfjiqg6s01hiy12a5j3jqilcig";
-   };
- 
-   fixPatch = patch: let name = patch.name or (builtins.baseNameOf patch); in
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97079
+base-commit: 01ed700247e159db0ed8c5e2cff1fed9af582946
