@@ -1,75 +1,37 @@
 From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] nixos/tests: Add test for initrd secrets
-Date: Fri, 04 Sep 2020 17:44:31 +0000
-Message-ID: <97145.patch.3136e49b8ef0@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] nixos/initrd: docbookise "compressor" description
+Date: Fri, 04 Sep 2020 17:44:32 +0000
+Message-ID: <97145.patch.834cc5d5fa42@nixpkgs.nixlore.dev>
 In-Reply-To: <97145@nixpkgs.nixlore.dev>
 References: <97145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97145/commits/3136e49b8ef0c40f33f618ee56f1c8959e6cbf88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97145/commits/834cc5d5fa42cc6fd2825696370b9cb5572a134c
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lz4 compression is excluded because it doesn't work for a reason which
-remains unclear to me.
 ---
- nixos/tests/all-tests.nix      |  1 +
- nixos/tests/initrd-secrets.nix | 35 ++++++++++++++++++++++++++++++++++
- 2 files changed, 36 insertions(+)
- create mode 100644 nixos/tests/initrd-secrets.nix
+ nixos/modules/system/boot/stage-1.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 0c06e3f44249..8cbac702308f 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -168,6 +168,7 @@ in
-   initrd-network-openvpn = handleTest ./initrd-network-openvpn {};
-   initrd-network-ssh = handleTest ./initrd-network-ssh {};
-   initrdNetwork = handleTest ./initrd-network.nix {};
-+  initrd-secrets = handleTest ./initrd-secrets.nix {};
-   installer = handleTest ./installer.nix {};
-   iodine = handleTest ./iodine.nix {};
-   ipfs = handleTest ./ipfs.nix {};
-diff --git a/nixos/tests/initrd-secrets.nix b/nixos/tests/initrd-secrets.nix
-new file mode 100644
-index 000000000000..10dd908502d5
---- /dev/null
-+++ b/nixos/tests/initrd-secrets.nix
-@@ -0,0 +1,35 @@
-+{ system ? builtins.currentSystem
-+, config ? {}
-+, pkgs ? import ../.. { inherit system config; }
-+, lib ? pkgs.lib
-+, testing ? import ../lib/testing-python.nix { inherit system pkgs; }
-+}:
-+let
-+  secretInStore = pkgs.writeText "topsecret" "iamasecret";
-+  testWithCompressor = compressor: testing.makeTest {
-+    name = "initrd-secrets-${compressor}";
-+
-+    meta.maintainers = [ lib.maintainers.lheckemann ];
-+
-+    machine = { ... }: {
-+      virtualisation.useBootLoader = true;
-+      boot.initrd.secrets."/test" = secretInStore;
-+      boot.initrd.postMountCommands = ''
-+        cp /test /mnt-root/secret-from-initramfs
-+      '';
-+      boot.initrd.compressor = compressor;
-+      # zstd compression is only supported from 5.9 onwards. Remove when 5.10 becomes default.
-+      boot.kernelPackages = pkgs.linuxPackages_latest;
-+    };
-+
-+    testScript = ''
-+      start_all()
-+      machine.wait_for_unit("multi-user.target")
-+      machine.succeed(
-+          "cmp ${secretInStore} /secret-from-initramfs"
-+      )
-+    '';
-+  };
-+in lib.flip lib.genAttrs testWithCompressor [
-+  "cat" "gzip" "bzip2" "xz" "lzma" "lzop" "pigz" "pixz" "zstd"
-+]
+diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
+index 3af80ed20cc5..86bfde6349c3 100644
+--- a/nixos/modules/system/boot/stage-1.nix
++++ b/nixos/modules/system/boot/stage-1.nix
+@@ -518,9 +518,11 @@ in
+       description = ''
+         The compressor to use on the initrd image. May be any of:
+ 
+-         - A string representing a command available in stdenv, e.g. "xz";
+-         - A function which, given the nixpkgs package set, returns the path to a compressor tool, e.g. pkgs: "''${pkgs.pigz}/bin/pigz"
+-         - (not recommended, because it does not work when cross-compiling) the full path to a compressor tool, e.g. "''${pkgs.pigz}/bin/pigz"
++        <itemizedlist>
++         <listitem><para>The name of one of the predefined compressors, see <filename>pkgs/build-support/kernel/initrd-compressor-meta.nix</filename> for the definitions.</para></listitem>
++         <listitem><para>A function which, given the nixpkgs package set, returns the path to a compressor tool, e.g. <literal>pkgs: "''${pkgs.pigz}/bin/pigz"</literal></para></listitem>
++         <listitem><para>(not recommended, because it does not work when cross-compiling) the full path to a compressor tool, e.g. <literal>"''${pkgs.pigz}/bin/pigz"</literal></para></listitem>
++        </itemizedlist>
+ 
+         The given program should read data from stdin and write it to stdout compressed.
+       '';
