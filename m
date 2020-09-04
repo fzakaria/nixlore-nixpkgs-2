@@ -1,49 +1,49 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] kblocks: init at 20.04.3
-Date: Fri, 04 Sep 2020 18:22:56 +0000
-Message-ID: <97146.patch.214647d544f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] killbots: init at 20.04.3
+Date: Fri, 04 Sep 2020 18:22:57 +0000
+Message-ID: <97146.patch.05ec46b114f7@nixpkgs.nixlore.dev>
 In-Reply-To: <97146@nixpkgs.nixlore.dev>
 References: <97146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97146/commits/214647d544f82380a5db7c5f357fcf1f3a2f0ffb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97146/commits/05ec46b114f789500feb8b730246fc44a9ef44e1
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/default.nix |  1 +
- pkgs/applications/kde/kblocks.nix | 21 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 +-
+ pkgs/applications/kde/default.nix  |  1 +
+ pkgs/applications/kde/killbots.nix | 21 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  2 +-
  3 files changed, 23 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/applications/kde/kblocks.nix
+ create mode 100644 pkgs/applications/kde/killbots.nix
 
 diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
-index b9c3a4d50e9b..b36acede6d0f 100644
+index b36acede6d0f..ddb1f2f33a80 100644
 --- a/pkgs/applications/kde/default.nix
 +++ b/pkgs/applications/kde/default.nix
-@@ -97,6 +97,7 @@ let
-       kapptemplate = callPackage ./kapptemplate.nix { };
-       kate = callPackage ./kate.nix {};
-       katomic = callPackage ./katomic.nix {};
-+      kblocks = callPackage ./kblocks.nix {};
-       kbounce = callPackage ./kbounce.nix {};
-       kbreakout = callPackage ./kbreakout.nix {};
-       kcachegrind = callPackage ./kcachegrind.nix {};
-diff --git a/pkgs/applications/kde/kblocks.nix b/pkgs/applications/kde/kblocks.nix
+@@ -126,6 +126,7 @@ let
+       kidentitymanagement = callPackage ./kidentitymanagement.nix {};
+       kig = callPackage ./kig.nix {};
+       kigo = callPackage ./kigo.nix {};
++      killbots = callPackage ./killbots.nix {};
+       kimap = callPackage ./kimap.nix {};
+       kipi-plugins = callPackage ./kipi-plugins.nix {};
+       kitinerary = callPackage ./kitinerary.nix {};
+diff --git a/pkgs/applications/kde/killbots.nix b/pkgs/applications/kde/killbots.nix
 new file mode 100644
-index 000000000000..1dedabb2a082
+index 000000000000..ec9b6de82c90
 --- /dev/null
-+++ b/pkgs/applications/kde/kblocks.nix
++++ b/pkgs/applications/kde/killbots.nix
 @@ -0,0 +1,21 @@
 +{ mkDerivation, lib, extra-cmake-modules, kdoctools, ki18n, kio, libkdegames }:
 +
 +mkDerivation {
-+  name = "kblocks";
++  name = "killbots";
 +  meta = with lib; {
-+    homepage = "https://kde.org/applications/en/games/org.kde.kblocks";
-+    description = "KBlocks is the classic falling blocks game";
++    homepage = "https://kde.org/applications/en/games/org.kde.killbots";
++    description = "A game where you avoid robots";
 +    maintainers = with maintainers; [ freezeboy ];
 +    license = licenses.gpl2Plus;
 +    platforms = platforms.linux;
@@ -59,15 +59,15 @@ index 000000000000..1dedabb2a082
 +  ];
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bb227e821ee3..6e60f9594c39 100644
+index 6e60f9594c39..49348eb144a6 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -21052,7 +21052,7 @@ in
- 
+@@ -21053,7 +21053,7 @@ in
    inherit (kdeApplications)
      akonadi akregator ark bomber bovo dolphin dragon elisa ffmpegthumbs filelight granatier gwenview k3b
--    kaddressbook kalzium kapptemplate kapman kate katomic kbounce kcachegrind kcalc kcharselect kcolorchooser kdenlive kdf kdialog
-+    kaddressbook kalzium kapptemplate kapman kate katomic kblocks kbounce kcachegrind kcalc kcharselect kcolorchooser kdenlive kdf kdialog
-     keditbookmarks kfind kfloppy kget kgpg khelpcenter kig kigo kleopatra klettres klines kmag kmail kmines kmix kmplot knetwalk kolourpaint kompare konsole yakuake
+     kaddressbook kalzium kapptemplate kapman kate katomic kblocks kbounce kcachegrind kcalc kcharselect kcolorchooser kdenlive kdf kdialog
+-    keditbookmarks kfind kfloppy kget kgpg khelpcenter kig kigo kleopatra klettres klines kmag kmail kmines kmix kmplot knetwalk kolourpaint kompare konsole yakuake
++    keditbookmarks kfind kfloppy kget kgpg khelpcenter kig kigo killbots kleopatra klettres klines kmag kmail kmines kmix kmplot knetwalk kolourpaint kompare konsole yakuake
      kpkpass kitinerary kontact korganizer krdc krfb ksquares ksystemlog ktouch kturtle kwalletmanager kwave marble minuet okular picmi spectacle;
  
+   okteta = libsForQt5.callPackage ../applications/editors/okteta { };
