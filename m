@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mangohud: init at 0.4.1
-Date: Fri, 04 Sep 2020 22:12:18 +0000
-Message-ID: <95225.c687422003@nixpkgs.nixlore.dev>
-In-Reply-To: <95225@nixpkgs.nixlore.dev>
-References: <95225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fontconfig: Stop using versioned config dirs
+Date: Fri, 04 Sep 2020 22:19:33 +0000
+Message-ID: <95358.c687426813@nixpkgs.nixlore.dev>
+In-Reply-To: <95358@nixpkgs.nixlore.dev>
+References: <95358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95225#issuecomment-687422003
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95358#issuecomment-687426813
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/294
+Merging after IRC discussion with RM.
