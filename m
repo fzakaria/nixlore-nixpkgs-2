@@ -1,15 +1,15 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: py-multihash requires base58 which no longer supports python2
-Date: Fri, 04 Sep 2020 05:41:06 +0000
-Message-ID: <95731.c686921413@nixpkgs.nixlore.dev>
-In-Reply-To: <95731@nixpkgs.nixlore.dev>
-References: <95731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/zfs: Fix boot.zfs.forceImportAll
+Date: Fri, 04 Sep 2020 05:59:06 +0000
+Message-ID: <95751.c686928632@nixpkgs.nixlore.dev>
+In-Reply-To: <95751@nixpkgs.nixlore.dev>
+References: <95751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95731#issuecomment-686921413
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95751#issuecomment-686928632
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still waiting on upstream merge...
+@asdf8dfafjk Looks like it's enabled by default for backwards compatibility reasons? Shouldn't be a huge deal, I don't think.
