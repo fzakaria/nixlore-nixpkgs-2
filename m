@@ -1,22 +1,24 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/awesome: add wrapped awesome to systemPackages
-Date: Fri, 04 Sep 2020 15:46:46 +0000
-Message-ID: <95750.rc483706171@nixpkgs.nixlore.dev>
-In-Reply-To: <95750.rc481053388@nixpkgs.nixlore.dev>
-References: <95750@nixpkgs.nixlore.dev> <95750.rc481053388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] initrd: cross compile fix
+Date: Fri, 04 Sep 2020 16:58:19 +0000
+Message-ID: <96005.rc483747409@nixpkgs.nixlore.dev>
+In-Reply-To: <96005.patch.c7510d4c9d44@nixpkgs.nixlore.dev>
+References: <96005@nixpkgs.nixlore.dev> <96005.patch.c7510d4c9d44@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95750#discussion_r483706171
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96005#discussion_r483747409
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/window-managers/awesome.nix b/nixos/modules/services/x11/window-managers/awesome.nix
-> @@ -11,6 +11,9 @@ let
->      " --search " + (getLuaPath path "share") +
->      " --search " + (getLuaPath path "lib")
->    );
-> +  awesomeWrapped = (writeScriptBin ".awesome-wrapped" ''
+> diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+> @@ -743,6 +743,11 @@ CREATE ROLE postgres LOGIN SUPERUSER;
+>       See <link xlink:href="https://github.com/NixOS/nixpkgs/pull/82743#issuecomment-674520472">the PR that changed this</link> for more info.
+>      </para>
+>     </listitem>
+> +   <listitem>
+> +    <para>
+> +     The <literal>makeInitrd</literal> helper package now seperates the <literal>compressor</literal> parameter from the arguments passed to the <literal>compressor</literal> (which will be properly escaped). So if you previously used e.g. <programlisting>makeInitrd { compressor = "xz --check=crc32 --lzma2=dict=512KiB"; }</programlisting>, replace this by: <programlisting>makeInitrd { compressor = "xz"; compressorArgs = [ "--check=crc32" "--lzma2=dict=512KiB" ]; }</programlisting> Similar changes were made to the compressor option of the <literal>boot.initrd</literal> module, which is no longer marked as internal.
 
-The Idea was to not break anything. On closer inspection, I wouldn't know what could break though. Your reasoning sounds perfectly reasonable to me, so I will adjust accordingly.
+nit: separates
