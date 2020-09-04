@@ -1,41 +1,45 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] Improve `generators.toPretty`
-Date: Fri, 04 Sep 2020 16:24:23 +0000
-Message-ID: <97133@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] lib/generators.toPretty: Only quote attribute names if necessary
+Date: Fri, 04 Sep 2020 16:24:24 +0000
+Message-ID: <97133.patch.0f6231702fc1@nixpkgs.nixlore.dev>
+In-Reply-To: <97133@nixpkgs.nixlore.dev>
+References: <97133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97133/commits/0f6231702fc1ccde0130bcbf297ff415d17b06d8
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-For big Nix expressions, `toPretty` can be very hard to read, as it doesn't output any newlines. This PR implements the `multiline` option for `toPretty`, enabled by default, which makes it output newlines with proper indentation. Example output:
-```nix
-{
-  foo = {
-    bar = 10;
-    baz = [
-      "baz"
-    ];
-  };
-}
-```
-
-In addition, I made some other improvements:
-- Don't quote attribute names if they don't need to be quoted by using `escapeNixIdentifier`, introduced in https://github.com/NixOS/nixpkgs/pull/82461/commits/f9eb3d158a47dccb1e4762f3ed91f224fc96dc7e
-- Switch away from the δ and λ symbols for derivations and functions respectively
-- Multiline strings are printed correctly now
-
-Ping @Profpatsch @rycee 
-
-Best reviewed commit-by-commit. Specifically there's one commit in there that just refactors the function without changing its behavior.
-
-###### Things done
-
-- [x] Added a new test case for all functionality
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97133
-base-commit: 2a14d21224f1eae5c4580a17ccac9d5158e31a9a
+ lib/generators.nix | 2 +-
+ lib/tests/misc.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/lib/generators.nix b/lib/generators.nix
+index abd237eb7d37..800ef5be4fcd 100644
+--- a/lib/generators.nix
++++ b/lib/generators.nix
+@@ -227,7 +227,7 @@ rec {
+       else "{ "
+           + libStr.concatStringsSep " " (libAttr.mapAttrsToList
+               (name: value:
+-                "${toPretty args name} = ${toPretty args value};") v)
++                "${libStr.escapeNixIdentifier name} = ${toPretty args value};") v)
+         + " }"
+     else if isFunction v then
+       let fna = lib.functionArgs v;
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index b066f577f323..7d7380e8b74b 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -469,7 +469,7 @@ runTests {
+       function = "<λ>";
+       functionArgs = "<λ:{(arg),foo}>";
+       list = "[ 3 4 ${function} [ false ] ]";
+-      attrs = "{ \"foo\" = null; \"foo bar\" = \"baz\"; }";
++      attrs = "{ foo = null; \"foo bar\" = \"baz\"; }";
+       drv = "<δ:test>";
+     };
+   };
