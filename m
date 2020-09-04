@@ -1,32 +1,49 @@
-From: "Chili-Man" <Chili-Man@users.noreply.github.com>
+From: "Diego Rodriguez" <diego@noteable.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubernetes-helm: 3.3.0 -> 3.3.1
-Date: Fri, 04 Sep 2020 18:33:27 +0000
-Message-ID: <97147@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubernetes-helm: 3.2.1 -> 3.3.1
+Date: Fri, 04 Sep 2020 18:33:28 +0000
+Message-ID: <97147.patch.0c724252b696@nixpkgs.nixlore.dev>
+In-Reply-To: <97147@nixpkgs.nixlore.dev>
+References: <97147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97147/commits/0c724252b696776087d3b51f3ff1d881ef94b2a2
 X-GitHub-Login: Chili-Man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update Helm to latest version available: https://github.com/helm/helm/releases/tag/v3.3.1
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97147
-base-commit: d32c43763939a777bfcde097a283fb0e5b8c1c34
+ pkgs/applications/networking/cluster/helm/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
+index bb76ad698821..3e24a3d06087 100644
+--- a/pkgs/applications/networking/cluster/helm/default.nix
++++ b/pkgs/applications/networking/cluster/helm/default.nix
+@@ -2,15 +2,15 @@
+ 
+ buildGoModule rec {
+   pname = "helm";
+-  version = "3.3.0";
++  version = "3.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "helm";
+     repo = "helm";
+     rev = "v${version}";
+-    sha256 = "0bp2yscrvdm46w2nxas5zs9mcvdn2yp05k0wmcjl7gh42fs6hmcs";
++    sha256 = "0y3ilvafzwizd9zqvp8jijkkd1c2yy7zyl5xfma1zv2x96p7xgqh";
+   };
+-  vendorSha256 = "0lccglh5qpm5kp8xp1pn7y4cfxjpax83gyzjmnhh9h5y9zwgqp03";
++  vendorSha256 = "0f8a0psvic923rh13f5041p7hr6w8dy9qxdw3l195yky5cf3fj6w";
+ 
+   doCheck = false;
+ 
+@@ -28,6 +28,6 @@ buildGoModule rec {
+     homepage = "https://github.com/kubernetes/helm";
+     description = "A package manager for kubernetes";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ rlupton20 edude03 saschagrunert Frostman ];
++    maintainers = with maintainers; [ rlupton20 edude03 saschagrunert Frostman Chili-Man ];
+   };
+ }
