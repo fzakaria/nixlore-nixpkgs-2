@@ -1,49 +1,49 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] kalzium: init at 20.04.3
-Date: Fri, 04 Sep 2020 18:22:50 +0000
-Message-ID: <97146.patch.ef279759b6fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] klettres: init at 20.04.3
+Date: Fri, 04 Sep 2020 18:22:51 +0000
+Message-ID: <97146.patch.547625170c51@nixpkgs.nixlore.dev>
 In-Reply-To: <97146@nixpkgs.nixlore.dev>
 References: <97146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97146/commits/ef279759b6fc2c139bbe65c8d7925afd58485198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97146/commits/547625170c5100edb90d2134efcf5cb4cdd970ea
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/default.nix |  1 +
- pkgs/applications/kde/kalzium.nix | 26 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 +-
- 3 files changed, 28 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/applications/kde/kalzium.nix
+ pkgs/applications/kde/default.nix  |  1 +
+ pkgs/applications/kde/klettres.nix | 22 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  2 +-
+ 3 files changed, 24 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/applications/kde/klettres.nix
 
 diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
-index 3be43f0cbef4..89bb96901ea8 100644
+index 89bb96901ea8..4aee77b47311 100644
 --- a/pkgs/applications/kde/default.nix
 +++ b/pkgs/applications/kde/default.nix
-@@ -92,6 +92,7 @@ let
-       kaddressbook = callPackage ./kaddressbook.nix {};
-       kalarm = callPackage ./kalarm.nix {};
-       kalarmcal = callPackage ./kalarmcal.nix {};
-+      kalzium = callPackage ./kalzium.nix {};
-       kapptemplate = callPackage ./kapptemplate.nix { };
-       kate = callPackage ./kate.nix {};
-       katomic = callPackage ./katomic.nix {};
-diff --git a/pkgs/applications/kde/kalzium.nix b/pkgs/applications/kde/kalzium.nix
+@@ -130,6 +130,7 @@ let
+       kio-extras = callPackage ./kio-extras.nix {};
+       kldap = callPackage ./kldap.nix {};
+       kleopatra = callPackage ./kleopatra.nix {};
++      klettres = callPackage ./klettres.nix {};
+       kmag = callPackage ./kmag.nix {};
+       kmahjongg = callPackage ./kmahjongg.nix {};
+       kmail = callPackage ./kmail.nix {};
+diff --git a/pkgs/applications/kde/klettres.nix b/pkgs/applications/kde/klettres.nix
 new file mode 100644
-index 000000000000..5bb51a6b4e1d
+index 000000000000..e8e0a0aa59ab
 --- /dev/null
-+++ b/pkgs/applications/kde/kalzium.nix
-@@ -0,0 +1,26 @@
-+{ mkDerivation, lib, extra-cmake-modules, kdoctools, ki18n, kio, openbabel, avogadro, qtscript, kparts, kplotting, kunitconversion }:
++++ b/pkgs/applications/kde/klettres.nix
+@@ -0,0 +1,22 @@
++{ mkDerivation, lib, extra-cmake-modules, kdoctools, ki18n, kio, phonon, knewstuff }:
 +
 +mkDerivation {
-+  name = "kalzium";
++  name = "klettres";
 +  meta = with lib; {
-+    homepage = "https://kde.org/applications/en/utilities/org.kde.kalzium";
-+    description = "Kalzium is a program that shows you the Periodic Table of Elements";
++    homepage = "https://kde.org/applications/en/utilities/org.kde.klettres";
++    description = "KLettres is an application specially designed to help the user to learn an alphabet";
 +    maintainers = with maintainers; [ freezeboy ];
 +    license = licenses.gpl2Plus;
 +    platforms = platforms.linux;
@@ -52,27 +52,23 @@ index 000000000000..5bb51a6b4e1d
 +    extra-cmake-modules
 +  ];
 +  buildInputs = [
-+    qtscript
-+    #avogadro
++    phonon
++    knewstuff
 +    kdoctools
 +    ki18n
 +    kio
-+    openbabel
-+    kparts
-+    kplotting
-+    kunitconversion
 +  ];
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5f627c2d7eab..7f64e002fbe7 100644
+index 7f64e002fbe7..28cb8cfe2b80 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -21052,7 +21052,7 @@ in
- 
+@@ -21053,7 +21053,7 @@ in
    inherit (kdeApplications)
      akonadi akregator ark bomber bovo dolphin dragon elisa ffmpegthumbs filelight granatier gwenview k3b
--    kaddressbook kapptemplate kate katomic kbounce kcachegrind kcalc kcharselect kcolorchooser kdenlive kdf kdialog
-+    kaddressbook kalzium kapptemplate kate katomic kbounce kcachegrind kcalc kcharselect kcolorchooser kdenlive kdf kdialog
-     keditbookmarks kfind kfloppy kget kgpg khelpcenter kig kigo kleopatra kmag kmail kmines kmix kmplot kolourpaint kompare konsole yakuake
+     kaddressbook kalzium kapptemplate kate katomic kbounce kcachegrind kcalc kcharselect kcolorchooser kdenlive kdf kdialog
+-    keditbookmarks kfind kfloppy kget kgpg khelpcenter kig kigo kleopatra kmag kmail kmines kmix kmplot kolourpaint kompare konsole yakuake
++    keditbookmarks kfind kfloppy kget kgpg khelpcenter kig kigo kleopatra klettres kmag kmail kmines kmix kmplot kolourpaint kompare konsole yakuake
      kpkpass kitinerary kontact korganizer krdc krfb ksquares ksystemlog ktouch kwalletmanager kwave marble minuet okular picmi spectacle;
  
+   okteta = libsForQt5.callPackage ../applications/editors/okteta { };
