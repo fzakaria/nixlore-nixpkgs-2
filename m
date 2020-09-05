@@ -1,15 +1,36 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "StephenWithPH" <StephenWithPH@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pandoc job fails on release
-Date: Sat, 05 Sep 2020 23:10:12 +0000
-Message-ID: <97170.c687674412@nixpkgs.nixlore.dev>
-In-Reply-To: <97170@nixpkgs.nixlore.dev>
-References: <97170@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] duplicity: 0.8.13 -> 0.8.15
+Date: Sat, 05 Sep 2020 23:46:31 +0000
+Message-ID: <97268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97170#issuecomment-687674412
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97268
+X-GitHub-Login: StephenWithPH
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@maralorn My first guess is we need to do some post processing https://github.com/NixOS/cabal2nix/blob/107370041adfa96e891576852b5c4cc7e5bbd225/src/Distribution/Nixpkgs/Haskell/FromCabal/PostProcess.hs#L153
+###### Motivation for this change
+Updates [duplicity](http://duplicity.nongnu.org/) to current stable 0.8 release 0.8.15, released July 27, 2020.
+
+cc @peti
+
+Note that the patch change corresponds to https://gitlab.com/duplicity/duplicity/-/commit/6b7a2b06694725fa5d780701413878366de14546
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97268
+base-commit: f29a7c66d1de627e6906b18ff850fcba8c7bee44
