@@ -1,27 +1,25 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "evanjs" <evanjs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] nixos/cinnamon: init
-Date: Sat, 05 Sep 2020 19:55:32 +0000
-Message-ID: <97256.rc483982731@nixpkgs.nixlore.dev>
-In-Reply-To: <97256.rc483981660@nixpkgs.nixlore.dev>
-References: <97256@nixpkgs.nixlore.dev> <97256.rc483981660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitkraken: 7.2.0 -> 7.3.0
+Date: Sat, 05 Sep 2020 19:55:48 +0000
+Message-ID: <97257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97256#discussion_r483982731
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97257
+X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/desktop-managers/cinnamon.nix b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-> @@ -0,0 +1,155 @@
-> [...]
-> +
-> +      # utils needed by some scripts
-> +      pkgs.killall
-> +
-> +      # session requirements
-> +      cinnamon-screensaver
-> +      # nemo-autostart: provided by nemo
-> +      pkgs.gnome3.networkmanagerapplet
+###### Motivation for this change
+GitKraken version [7.3.0](https://support.gitkraken.com/release-notes/current/#version-730) has been released.
 
-It was saying something about needing that or smth. Don't remember exactly but if nm-applet gets the job done than that works too
+___
+
+GitKraken now depends on `libdrm` and `libgbm`
+
+- Add `libdrm` to `libPath`
+- Add `mesa` (`libgbm`) to `libPath`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97257
+base-commit: b4c262f044063e057cbca45d09d3b8f244b0c960
