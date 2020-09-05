@@ -1,33 +1,31 @@
 From: "Thomas Tuegel" <thomas.tuegel@runtimeverification.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/59] solarus: synchronize Qt version with solarus-quest-editor
-Date: Sat, 05 Sep 2020 16:50:20 +0000
-Message-ID: <97242.patch.eb174d1f4b1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/59] vlc: pin to Qt 5.14
+Date: Sat, 05 Sep 2020 16:50:21 +0000
+Message-ID: <97242.patch.5d01b6cb1789@nixpkgs.nixlore.dev>
 In-Reply-To: <97242@nixpkgs.nixlore.dev>
 References: <97242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97242/commits/eb174d1f4b1f0e66cdc2ae9231213e8dbfc8274c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97242/commits/5d01b6cb1789128a1125f74f2b29cb47a10f3ddb
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 49b4dec866a0..24750fba0271 100644
+index 24750fba0271..99966a87145f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -25099,8 +25099,8 @@ in
-     lua = lua5_1;
-   };
+@@ -23653,7 +23653,7 @@ in
  
--  solarus = libsForQt5.callPackage ../games/solarus { };
--
-+  # solarus and solarus-quest-editor must use the same version of Qt.
-+  solarus = libsForQt514.callPackage ../games/solarus { };
-   solarus-quest-editor = libsForQt514.callPackage ../development/tools/solarus-quest-editor { };
+   vkeybd = callPackage ../applications/audio/vkeybd {};
  
-   # You still can override by passing more arguments.
+-  vlc = libsForQt5.vlc;
++  vlc = libsForQt514.vlc;
+ 
+   vlc_qt5 = vlc;
+ 
