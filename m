@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-bin: 80.0 -> 80.0.1
-Date: Sat, 05 Sep 2020 20:24:14 +0000
-Message-ID: <97105.c687658768@nixpkgs.nixlore.dev>
-In-Reply-To: <97105@nixpkgs.nixlore.dev>
-References: <97105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitkraken: 7.2.0 -> 7.3.0
+Date: Sat, 05 Sep 2020 20:27:35 +0000
+Message-ID: <97257.r483077129@nixpkgs.nixlore.dev>
+In-Reply-To: <97257@nixpkgs.nixlore.dev>
+References: <97257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97105#issuecomment-687658768
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97257#pullrequestreview-483077129
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/216
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
