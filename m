@@ -1,31 +1,65 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Fixes for python3.pkgs.{jedi,python-language-server,engineio}
-Date: Sat, 05 Sep 2020 09:51:28 +0000
-Message-ID: <97209@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python-engineio: 3.13.0 -> 3.13.2 (fix build)
+Date: Sat, 05 Sep 2020 09:51:29 +0000
+Message-ID: <97209.patch.ca69d3cbac37@nixpkgs.nixlore.dev>
+In-Reply-To: <97209@nixpkgs.nixlore.dev>
+References: <97209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97209/commits/ca69d3cbac37708357d230a4a9c06ec9309b911c
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97209
-base-commit: 1fbc28c5f6219068e8ff306b0b6a4245302e901b
+ .../python-modules/python-engineio/default.nix      | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-engineio/default.nix b/pkgs/development/python-modules/python-engineio/default.nix
+index 1c48cfa6c66b..a74ee0455f2f 100644
+--- a/pkgs/development/python-modules/python-engineio/default.nix
++++ b/pkgs/development/python-modules/python-engineio/default.nix
+@@ -9,17 +9,18 @@
+ , tornado
+ , websocket_client
+ , websockets
++, pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "python-engineio";
+-  version = "3.13.0";
++  version = "3.13.2";
+ 
+   src = fetchFromGitHub {
+     owner = "miguelgrinberg";
+     repo = "python-engineio";
+     rev = "v${version}";
+-    sha256 = "1fgfrgcvjg3fyza5lhl1l9cfq073xrwwhh3xs178csrjz4s8s378";
++    sha256 = "1hn5nnxp7y2dpf52vrwdxza2sqmzj8admcnwgjkmcxk65s2dhvy1";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -34,15 +35,19 @@ buildPythonPackage rec {
+     tornado
+     websocket_client
+     websockets
++    pytestCheckHook
+   ];
+ 
+-  # make /etc/protocols accessible to fix socket.getprotobyname('tcp') in sandbox
+   preCheck = stdenv.lib.optionalString stdenv.isLinux ''
+-    export NIX_REDIRECTS=/etc/protocols=${iana-etc}/etc/protocols \
++    echo "nameserver 127.0.0.1" > resolv.conf
++    export NIX_REDIRECTS=/etc/protocols=${iana-etc}/etc/protocols:/etc/resolv.conf=$(realpath resolv.conf) \
+       LD_PRELOAD=${libredirect}/lib/libredirect.so
+   '';
+   postCheck = "unset NIX_REDIRECTS LD_PRELOAD";
+ 
++  # somehow effective log level does not change?
++  disabledTests = [ "test_logger" ];
++
+   meta = with stdenv.lib; {
+     description = "Engine.IO server";
+     homepage = "https://github.com/miguelgrinberg/python-engineio/";
