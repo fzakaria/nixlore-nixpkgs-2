@@ -1,10 +1,12 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "texinfo: patch cross-build in non-interactive build mode"
-Date: Sat, 05 Sep 2020 12:18:38 +0000
-Message-ID: <97218@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "texinfo: patch cross-build in non-interactive build mode"
+Date: Sat, 05 Sep 2020 12:18:39 +0000
+Message-ID: <97218.patch.36cf2373a012@nixpkgs.nixlore.dev>
+In-Reply-To: <97218@nixpkgs.nixlore.dev>
+References: <97218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97218/commits/36cf2373a012691aa72108e3e361049dd908530b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,23 +15,20 @@ Content-Transfer-Encoding: 8bit
 Non-interactive mode is needed for bootstrapping of darwin stdenv.
 
 This reverts commit 765d3e12bc8167dd97dc266c36d809145bfa7584.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97218
-base-commit: b89f1226cc5e39d5ec49018d94e2f84a402fae75
+ pkgs/development/tools/misc/texinfo/common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/misc/texinfo/common.nix b/pkgs/development/tools/misc/texinfo/common.nix
+index f0f4c269fae7..b96bebf37ee3 100644
+--- a/pkgs/development/tools/misc/texinfo/common.nix
++++ b/pkgs/development/tools/misc/texinfo/common.nix
+@@ -12,7 +12,7 @@
+ # files.
+ 
+ let
+-  crossBuildTools = stdenv.hostPlatform != stdenv.buildPlatform;
++  crossBuildTools = interactive && stdenv.hostPlatform != stdenv.buildPlatform;
+ in
+ 
+ with stdenv.lib;
