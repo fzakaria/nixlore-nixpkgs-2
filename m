@@ -1,31 +1,29 @@
 From: "Thomas Tuegel" <thomas.tuegel@runtimeverification.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/59] saga: depends on libsForQt514
-Date: Sat, 05 Sep 2020 16:50:43 +0000
-Message-ID: <97242.patch.dafc1cea57a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/59] vlc: mark broken with Qt 5.15
+Date: Sat, 05 Sep 2020 16:50:44 +0000
+Message-ID: <97242.patch.63cf375edc0c@nixpkgs.nixlore.dev>
 In-Reply-To: <97242@nixpkgs.nixlore.dev>
 References: <97242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97242/commits/dafc1cea57a727fe41c5fbd28b9e29ea14306dcb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97242/commits/63cf375edc0c05de5ab9bb5fb4e99a8438020727
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/video/vlc/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 13668e82a633..93b09daf2776 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25046,7 +25046,7 @@ in
- 
-   rrootage = callPackage ../games/rrootage { };
- 
--  saga = callPackage ../applications/gis/saga {
-+  saga = libsForQt514.callPackage ../applications/gis/saga {
-     inherit (darwin.apple_sdk.frameworks) Cocoa;
+diff --git a/pkgs/applications/video/vlc/default.nix b/pkgs/applications/video/vlc/default.nix
+index e655e0fbff46..365eb8cd991d 100644
+--- a/pkgs/applications/video/vlc/default.nix
++++ b/pkgs/applications/video/vlc/default.nix
+@@ -99,5 +99,6 @@ stdenv.mkDerivation rec {
+     homepage = "http://www.videolan.org/vlc/";
+     license = licenses.lgpl21Plus;
+     platforms = platforms.linux;
++    broken = versionAtLeast qtbase.version "5.15";
    };
- 
+ }
