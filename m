@@ -1,34 +1,38 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] tiledb: 1.7.7 -> 2.0.7, pythonPackages.tiledb: 0.5.6 -> 0.6.6, enable for darwin along with libpqxx
-Date: Sat, 05 Sep 2020 19:01:06 +0000
-Message-ID: <97253@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] tiledb: 1.7.7 -> 2.0.7
+Date: Sat, 05 Sep 2020 19:01:07 +0000
+Message-ID: <97253.patch.33b860eca1cc@nixpkgs.nixlore.dev>
+In-Reply-To: <97253@nixpkgs.nixlore.dev>
+References: <97253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97253/commits/33b860eca1cc293fb91f17af904e8b9620fca77a
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This supersedes #94330. The `tiledb` bump also requires a corresponding bump to the python package.
-
-At the same time I fixed/enabled it for non-x86 linux and darwin (tested macos 10.14). The latter first required enabling `libpqxx` for darwin, which turns out to work just fine.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97253
-base-commit: 4b4ba51af81436d0d70e9567e9cb61a4937c79a3
+ pkgs/development/libraries/tiledb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/tiledb/default.nix b/pkgs/development/libraries/tiledb/default.nix
+index 3ebfd4ea919b..c332ba15c572 100644
+--- a/pkgs/development/libraries/tiledb/default.nix
++++ b/pkgs/development/libraries/tiledb/default.nix
+@@ -20,13 +20,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "tiledb";
+-  version = "1.7.7";
++  version = "2.0.7";
+ 
+   src = fetchFromGitHub {
+     owner = "TileDB-Inc";
+     repo = "TileDB";
+     rev = version;
+-    sha256 = "0vpbyxi8k29c7sjpk86y5w3yyp5fn62q5xvbw061wgp7vrprf8bm";
++    sha256 = "00g8ibsbnl4wjfx3qg4qy6s7z6dsj898j0yqfhw1gjr1pb5dsapb";
+   };
+ 
+   nativeBuildInputs = [
