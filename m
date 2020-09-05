@@ -1,65 +1,45 @@
 From: "Thomas Tuegel" <thomas.tuegel@runtimeverification.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/59] roboschool: pin to qt514
-Date: Sat, 05 Sep 2020 16:50:30 +0000
-Message-ID: <97242.patch.a811e37d1c7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/59] qtikz: proper Qt dependencies
+Date: Sat, 05 Sep 2020 16:50:31 +0000
+Message-ID: <97242.patch.0368d93a9e97@nixpkgs.nixlore.dev>
 In-Reply-To: <97242@nixpkgs.nixlore.dev>
 References: <97242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97242/commits/a811e37d1c7bc6e0b68e7bf391fadd371db22850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97242/commits/0368d93a9e978b90ba844d83b292178e3a8c7574
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/roboschool/default.nix | 6 +++---
- pkgs/top-level/python-packages.nix                     | 5 +++--
- 2 files changed, 6 insertions(+), 5 deletions(-)
+ pkgs/applications/graphics/ktikz/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/roboschool/default.nix b/pkgs/development/python-modules/roboschool/default.nix
-index 53b909844ac9..9387f3775beb 100644
---- a/pkgs/development/python-modules/roboschool/default.nix
-+++ b/pkgs/development/python-modules/roboschool/default.nix
-@@ -4,7 +4,7 @@
- , python
- , fetchFromGitHub
- , fetchpatch
--, qt5
-+, qtbase
- , boost
- , assimp
- , gym
-@@ -33,14 +33,14 @@ buildPythonPackage rec {
+diff --git a/pkgs/applications/graphics/ktikz/default.nix b/pkgs/applications/graphics/ktikz/default.nix
+index 4ddc2074f2f4..f817a3321606 100644
+--- a/pkgs/applications/graphics/ktikz/default.nix
++++ b/pkgs/applications/graphics/ktikz/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv, fetchFromGitHub, fetchpatch
+ , pkgconfig, wrapQtAppsHook
+-, poppler, qt5, gnuplot
++, poppler, gnuplot
++, qmake, qtbase, qttools
+ }:
  
-   nativeBuildInputs = [
-     pkgconfig
--    qt5.qtbase # needs the `moc` tool
-+    qtbase # needs the `moc` tool
-     which
+ # This package only builds ktikz without KDE integration because KDE4 is
+@@ -36,10 +37,10 @@ stdenv.mkDerivation rec {
+     })
    ];
  
-   buildInputs = [
-     bullet-roboschool
-     assimp
--    qt5.qtbase
-+    qtbase
-     boost
-   ];
+-  nativeBuildInputs = [ pkgconfig qt5.qttools qt5.qmake wrapQtAppsHook ];
+-  QT_PLUGIN_PATH = "${qt5.qtbase}/${qt5.qtbase.qtPluginPrefix}";
++  nativeBuildInputs = [ pkgconfig qttools qmake wrapQtAppsHook ];
++  QT_PLUGIN_PATH = "${qtbase}/${qtbase.qtPluginPrefix}";
  
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4702a2ad0630..d7c614b9f707 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6086,8 +6086,9 @@ in {
-   robomachine = callPackage ../development/python-modules/robomachine { };
+-  buildInputs = [ qt5.qtbase poppler ];
++  buildInputs = [ qtbase poppler ];
+   enableParallelBuilding = true;
  
-   roboschool = callPackage ../development/python-modules/roboschool {
--    inherit (pkgs) pkgconfig;
--  }; # use normal pkgconfig, not the python package
-+    inherit (pkgs) pkgconfig; # use normal pkgconfig, not the python package
-+    inherit (qt5) qtbase;
-+  };
- 
-   robot-detection = callPackage ../development/python-modules/robot-detection { };
- 
+   qmakeFlags = [
