@@ -1,45 +1,71 @@
 From: "Thomas Tuegel" <thomas.tuegel@runtimeverification.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/59] qtikz: proper Qt dependencies
-Date: Sat, 05 Sep 2020 16:50:31 +0000
-Message-ID: <97242.patch.0368d93a9e97@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/59] pivy: pin to qt514
+Date: Sat, 05 Sep 2020 16:50:32 +0000
+Message-ID: <97242.patch.e865c6ffccb8@nixpkgs.nixlore.dev>
 In-Reply-To: <97242@nixpkgs.nixlore.dev>
 References: <97242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97242/commits/0368d93a9e978b90ba844d83b292178e3a8c7574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97242/commits/e865c6ffccb80452f6353bb4bd0695c3199374cb
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/ktikz/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/pivy/default.nix | 14 +++++++-------
+ pkgs/top-level/python-packages.nix               |  4 +++-
+ 2 files changed, 10 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/graphics/ktikz/default.nix b/pkgs/applications/graphics/ktikz/default.nix
-index 4ddc2074f2f4..f817a3321606 100644
---- a/pkgs/applications/graphics/ktikz/default.nix
-+++ b/pkgs/applications/graphics/ktikz/default.nix
-@@ -1,6 +1,7 @@
- { stdenv, fetchFromGitHub, fetchpatch
- , pkgconfig, wrapQtAppsHook
--, poppler, qt5, gnuplot
-+, poppler, gnuplot
-+, qmake, qtbase, qttools
- }:
+diff --git a/pkgs/development/python-modules/pivy/default.nix b/pkgs/development/python-modules/pivy/default.nix
+index 36427f995859..de75a7d390c3 100644
+--- a/pkgs/development/python-modules/pivy/default.nix
++++ b/pkgs/development/python-modules/pivy/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, buildPythonPackage, fetchFromGitHub, pkgs }:
++{ stdenv, buildPythonPackage, fetchFromGitHub, pkgs, qtbase, qmake }:
  
- # This package only builds ktikz without KDE integration because KDE4 is
-@@ -36,10 +37,10 @@ stdenv.mkDerivation rec {
-     })
+ buildPythonPackage rec {
+   pname = "pivy";
+@@ -12,20 +12,20 @@ buildPythonPackage rec {
+   };
+ 
+   nativeBuildInputs = with pkgs; [
+-    swig qt5.qmake cmake
++    swig qmake cmake
    ];
  
--  nativeBuildInputs = [ pkgconfig qt5.qttools qt5.qmake wrapQtAppsHook ];
--  QT_PLUGIN_PATH = "${qt5.qtbase}/${qt5.qtbase.qtPluginPrefix}";
-+  nativeBuildInputs = [ pkgconfig qttools qmake wrapQtAppsHook ];
-+  QT_PLUGIN_PATH = "${qtbase}/${qtbase.qtPluginPrefix}";
+   buildInputs = with pkgs; with xorg; [
+-    coin3d soqt qt5.qtbase
++    coin3d soqt qtbase
+     libGLU libGL
+     libXi libXext libSM libICE libX11
+   ];
  
--  buildInputs = [ qt5.qtbase poppler ];
-+  buildInputs = [ qtbase poppler ];
-   enableParallelBuilding = true;
+   NIX_CFLAGS_COMPILE = toString [
+-    "-I${pkgs.qt5.qtbase.dev}/include/QtCore"
+-    "-I${pkgs.qt5.qtbase.dev}/include/QtGui"
+-    "-I${pkgs.qt5.qtbase.dev}/include/QtOpenGL"
+-    "-I${pkgs.qt5.qtbase.dev}/include/QtWidgets"
++    "-I${qtbase.dev}/include/QtCore"
++    "-I${qtbase.dev}/include/QtGui"
++    "-I${qtbase.dev}/include/QtOpenGL"
++    "-I${qtbase.dev}/include/QtWidgets"
+   ];
  
-   qmakeFlags = [
+   dontUseQmakeConfigure = true;
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d7c614b9f707..67d96f10d745 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4417,7 +4417,9 @@ in {
+ 
+   pipx = callPackage ../development/python-modules/pipx { };
+ 
+-  pivy = callPackage ../development/python-modules/pivy { };
++  pivy = callPackage ../development/python-modules/pivy {
++    inherit (qt5) qtbase qmake;
++  };
+ 
+   pkgconfig = callPackage ../development/python-modules/pkgconfig { inherit (pkgs) pkgconfig; };
+ 
