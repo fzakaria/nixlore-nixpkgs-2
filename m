@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos-install: add support for flakes
-Date: Sat, 05 Sep 2020 19:24:53 +0000
-Message-ID: <95194.rc483980200@nixpkgs.nixlore.dev>
-In-Reply-To: <95194.patch.b03c5061789a@nixpkgs.nixlore.dev>
-References: <95194@nixpkgs.nixlore.dev> <95194.patch.b03c5061789a@nixpkgs.nixlore.dev>
+Date: Sat, 05 Sep 2020 19:30:44 +0000
+Message-ID: <95194.rc483980680@nixpkgs.nixlore.dev>
+In-Reply-To: <95194.rc483980200@nixpkgs.nixlore.dev>
+References: <95194@nixpkgs.nixlore.dev> <95194.rc483980200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95194#discussion_r483980200
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95194#discussion_r483980680
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +tmpdir="$(mktemp -d -p "$mountPoint")"
 > +trap 'rm -rf $tmpdir' EXIT
 
-won't this hardquoting make it literally `$tmpdir`?
+The second argument to `trap` is evaluated as a shell command, so it will expand the value of `tmpdir` that's in scope when the trap runs (and submit it to word splitting and globbing, for lack of double quotes).
+The correct quoting would be
 ```suggestion
-trap "rm -rf $tmpdir" EXIT
+trap 'rm -rf "$tmpdir"' EXIT
 ```
