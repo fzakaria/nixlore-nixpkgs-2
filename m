@@ -1,38 +1,31 @@
 From: "Thomas Tuegel" <thomas.tuegel@runtimeverification.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 51/59] kotatogram-desktop: properly depend on libdbusmenu
-Date: Sat, 05 Sep 2020 16:50:46 +0000
-Message-ID: <97242.patch.1c58417138f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 52/59] flent: pin to qt514
+Date: Sat, 05 Sep 2020 16:50:47 +0000
+Message-ID: <97242.patch.844da6b94879@nixpkgs.nixlore.dev>
 In-Reply-To: <97242@nixpkgs.nixlore.dev>
 References: <97242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97242/commits/1c58417138f38ba9d87d259d616ad834afba8874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97242/commits/844da6b948792e95101e0576739d262e4851b973
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../telegram/kotatogram-desktop/default.nix                   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
-index cfb41fa9fc52..190e05158969 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
-@@ -1,5 +1,5 @@
- { mkDerivation, lib, fetchFromGitHub, pkg-config, python3, cmake, ninja
--, qtbase, qtimageformats, libsForQt5, hunspell, xdg_utils, ffmpeg_3, openalSoft
-+, qtbase, qtimageformats, libdbusmenu, hunspell, xdg_utils, ffmpeg_3, openalSoft
- , lzma, lz4, xxHash, zlib, minizip, openssl, libtgvoip, microsoft_gsl, tl-expected
- , range-v3
- }:
-@@ -21,7 +21,7 @@ mkDerivation rec {
-   nativeBuildInputs = [ pkg-config python3 cmake ninja ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 93b09daf2776..885109fb14aa 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3658,7 +3658,7 @@ in
  
-   buildInputs = [
--    qtbase qtimageformats ffmpeg_3 openalSoft lzma lz4 xxHash libsForQt5.libdbusmenu
-+    qtbase qtimageformats ffmpeg_3 openalSoft lzma lz4 xxHash libdbusmenu
-     zlib minizip openssl hunspell libtgvoip microsoft_gsl tl-expected range-v3
-   ];
+   flashrom = callPackage ../tools/misc/flashrom { };
+ 
+-  flent = python3Packages.callPackage ../applications/networking/flent { };
++  flent = python3Packages.callPackage ../applications/networking/flent { qt5 = qt514; };
+ 
+   flpsed = callPackage ../applications/editors/flpsed { };
  
