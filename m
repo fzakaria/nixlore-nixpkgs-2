@@ -1,27 +1,15 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "seppeljordan" <seppeljordan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] why3: 1.3.1 -> 1.3.2
-Date: Sat, 05 Sep 2020 20:58:15 +0000
-Message-ID: <97241.rc483989372@nixpkgs.nixlore.dev>
-In-Reply-To: <97241.patch.0f2071a063ae@nixpkgs.nixlore.dev>
-References: <97241@nixpkgs.nixlore.dev> <97241.patch.0f2071a063ae@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_pythonPackages.fontparts:_0.9.2_=E2=86=92_0.9.6?=
+Date: Sat, 05 Sep 2020 21:00:01 +0000
+Message-ID: <97211.c687662600@nixpkgs.nixlore.dev>
+In-Reply-To: <97211@nixpkgs.nixlore.dev>
+References: <97211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97241#discussion_r483989372
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97211#issuecomment-687662600
+X-GitHub-Login: seppeljordan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/why3/default.nix b/pkgs/applications/science/logic/why3/default.nix
-> @@ -3,11 +3,11 @@
-> [...]
->    pname = "why3";
-> -  version = "1.3.1";
-> +  version = "1.3.2";
->  
->    src = fetchurl {
-> -    url = "https://gforge.inria.fr/frs/download.php/file/38291/why3-1.3.1.tar.gz";
-> -    sha256 = "16zcrc60zz2j3gd3ww93z2z9x2jkxb3kr57y8i5rcgmacy7mw3bv";
-> +    url = "https://gforge.inria.fr/frs/download.php/file/38366/why3-1.3.2.tar.gz";
-
-Suggestion: switch to using ``fetchgit`` with the official Inria GitLab: https://gitlab.inria.fr/why3/why3
+Executed `nix build .#python3Packages.fontparts` with flake support enabled on this PR and the package built just fine.
