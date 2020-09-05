@@ -1,17 +1,17 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "sephii" <sephii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-install: add support for flakes
-Date: Sat, 05 Sep 2020 07:02:59 +0000
-Message-ID: <95194.c687563408@nixpkgs.nixlore.dev>
-In-Reply-To: <95194@nixpkgs.nixlore.dev>
-References: <95194@nixpkgs.nixlore.dev>
+Subject: Re: 20.09 Blocker Project
+Date: Sat, 05 Sep 2020 10:25:08 +0000
+Message-ID: <95269.c687586041@nixpkgs.nixlore.dev>
+In-Reply-To: <95269@nixpkgs.nixlore.dev>
+References: <95269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95194#issuecomment-687563408
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95269#issuecomment-687586041
+X-GitHub-Login: sephii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test installer.simple
+I'd love to see #92992 fixed (which should be fixed by #97217). Also the docs for caddy v1 are [buried in the documentation page](https://caddyserver.com/docs/) and they're hardly usable at all. I'm currently working on the PR at the moment, since the original author doesn't seem reachable, and I hope I'll be able to submit it over the weekend.
 
-(Feel free to check additional installer tests, but I believe this is the simplest (heh) of the bunch that tests `nixos-install`.)
+Edit: the PR has been merged, so problem solved. ^^
