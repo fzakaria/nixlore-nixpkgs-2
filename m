@@ -1,77 +1,95 @@
 From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/25] mint-artwork: init at 1.4.3
-Date: Sat, 05 Sep 2020 19:25:30 +0000
-Message-ID: <97256.patch.4da4af45f718@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/25] cinnamon.cinnamon-gsettings-overrides: init
+Date: Sat, 05 Sep 2020 19:25:31 +0000
+Message-ID: <97256.patch.c08e45ff3b5d@nixpkgs.nixlore.dev>
 In-Reply-To: <97256@nixpkgs.nixlore.dev>
 References: <97256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97256/commits/4da4af45f718568d8144c2f8bdda5aabca82c72c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97256/commits/c08e45ff3b5d78b4fdf30159ac29b0ed4c2f4594
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
+ .../cinnamon-gsettings-overrides/default.nix  | 57 +++++++++++++++++++
  pkgs/desktops/cinnamon/default.nix            |  1 +
- .../cinnamon/mint-artwork/default.nix         | 39 +++++++++++++++++++
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/desktops/cinnamon/mint-artwork/default.nix
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/desktops/cinnamon/cinnamon-gsettings-overrides/default.nix
 
-diff --git a/pkgs/desktops/cinnamon/default.nix b/pkgs/desktops/cinnamon/default.nix
-index 7e1866c7df96..cc7489597675 100644
---- a/pkgs/desktops/cinnamon/default.nix
-+++ b/pkgs/desktops/cinnamon/default.nix
-@@ -22,6 +22,7 @@ lib.makeScope pkgs.newScope (self: with self; {
-   cinnamon-settings-daemon = callPackage ./cinnamon-settings-daemon { };
-   cjs = callPackage ./cjs { };
-   nemo = callPackage ./nemo { };
-+  mint-artwork = callPackage ./mint-artwork { };
-   mint-themes = callPackage ./mint-themes { };
-   mint-x-icons = callPackage ./mint-x-icons { };
-   mint-y-icons = callPackage ./mint-y-icons { };
-diff --git a/pkgs/desktops/cinnamon/mint-artwork/default.nix b/pkgs/desktops/cinnamon/mint-artwork/default.nix
+diff --git a/pkgs/desktops/cinnamon/cinnamon-gsettings-overrides/default.nix b/pkgs/desktops/cinnamon/cinnamon-gsettings-overrides/default.nix
 new file mode 100644
-index 000000000000..b3a542e513e8
+index 000000000000..7f2e260e5df3
 --- /dev/null
-+++ b/pkgs/desktops/cinnamon/mint-artwork/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/desktops/cinnamon/cinnamon-gsettings-overrides/default.nix
+@@ -0,0 +1,57 @@
 +{ stdenv
-+, fetchurl
-+, glib
++, runCommand
 +, nixos-artwork
++, glib
++, gtk3
++, gsettings-desktop-schemas
++, extraGSettingsOverrides ? ""
++, extraGSettingsOverridePackages ? []
++, mint-artwork
++
++, muffin
++, nemo
++, xapps
++, cinnamon-desktop
++, cinnamon-session
++, cinnamon-settings-daemon
++, cinnamon-common
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "mint-artwork";
-+  version = "1.4.3";
++let
 +
-+  src = fetchurl {
-+    url = "http://packages.linuxmint.com/pool/main/m/mint-artwork/mint-artwork_${version}.tar.xz";
-+    sha256 = "126asxpg722qfg2wkwcr7bhsplchq3jn6bkdwf1scpc5za8dd62j";
-+  };
++  gsettingsOverridePackages = [
++    # from
++    mint-artwork
 +
-+  nativeBuildInputs = [
-+    glib
-+  ];
++    # on
++    muffin
++    nemo
++    xapps
++    cinnamon-desktop
++    cinnamon-session
++    cinnamon-settings-daemon
++    cinnamon-common
++    gtk3
++  ] ++ extraGSettingsOverridePackages;
 +
-+  installPhase = ''
-+    mkdir $out
++in
 +
-+    # note: we fuck up a bunch of stuff but idc
-+    find . -type f -exec sed -i \
-+      -e s,/usr/share/backgrounds/linuxmint/default_background.jpg,${nixos-artwork.wallpapers.simple-dark-gray}/share/artwork/gnome/nix-wallpaper-simple-dark-gray.png,g \
-+      -e s,/usr/share,$out/share,g \
-+      -e s,DMZ-White,Vanilla-DMZ,g \
-+      -e s,DMZ-Black,Vanilla-DMZ-AA,g \
-+      -e s,linuxmint-logo-5,cinnamon-symbolic,g \
-+      -e s,^theme-name=Mint-X$,theme-name=Mint-X-Dark,g \
-+      {} +
++with stdenv.lib;
 +
-+    # fixup broken symlink
-+    ln -sf ./sele_ring.jpg usr/share/backgrounds/linuxmint/default_background.jpg
++# TODO: Having https://github.com/NixOS/nixpkgs/issues/54150 would supersede this
++runCommand "cinnamon-gsettings-overrides" {}
++  ''
++     schema_dir=$out/share/gsettings-schemas/nixos-gsettings-overrides/glib-2.0/schemas
 +
-+    mv etc $out/etc
-+    mv usr/share $out/share
-+  '';
-+}
++     mkdir -p $schema_dir
++
++     ${concatMapStrings (pkg: "cp -rf ${glib.getSchemaPath pkg}/*.xml ${glib.getSchemaPath pkg}/*.gschema.override $schema_dir\n") gsettingsOverridePackages}
++
++     chmod -R a+w $out/share/gsettings-schemas/nixos-gsettings-overrides
++
++     cat - > $schema_dir/nixos-defaults.gschema.override <<- EOF
++     ${extraGSettingsOverrides}
++     EOF
++
++     ${glib.dev}/bin/glib-compile-schemas $schema_dir
++  ''
+diff --git a/pkgs/desktops/cinnamon/default.nix b/pkgs/desktops/cinnamon/default.nix
+index cc7489597675..e406da2b8e56 100644
+--- a/pkgs/desktops/cinnamon/default.nix
++++ b/pkgs/desktops/cinnamon/default.nix
+@@ -15,6 +15,7 @@ lib.makeScope pkgs.newScope (self: with self; {
+   cinnamon-common = callPackage ./cinnamon-common { };
+   cinnamon-control-center = callPackage ./cinnamon-control-center { };
+   cinnamon-desktop = callPackage ./cinnamon-desktop { };
++  cinnamon-gsettings-overrides = callPackage ./cinnamon-gsettings-overrides { };
+   cinnamon-menus = callPackage ./cinnamon-menus { };
+   cinnamon-translations = callPackage ./cinnamon-translations { };
+   cinnamon-screensaver = callPackage ./cinnamon-screensaver { };
