@@ -1,24 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "j0hax" <j0hax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] p3x-onenote: init at 2020.10.111
-Date: Sat, 05 Sep 2020 19:49:45 +0000
-Message-ID: <97055.c687654812@nixpkgs.nixlore.dev>
-In-Reply-To: <97055@nixpkgs.nixlore.dev>
-References: <97055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] octoprint.python.pkgs.octoprint-dashboard: init at 1.13.0
+Date: Sat, 05 Sep 2020 19:56:42 +0000
+Message-ID: <96688.c687655743@nixpkgs.nixlore.dev>
+In-Reply-To: <96688@nixpkgs.nixlore.dev>
+References: <96688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97055#issuecomment-687654812
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96688#issuecomment-687655743
+X-GitHub-Login: j0hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 97055` [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-- p3x-onenote
-
-WOMM.
-
-Not sure why ofBorg can't eval, might be unrelated.
-
-Small nit: https://github.com/tiagolobocastro/nixpkgs/pull/1
+Strange, must have been a one-time error.
