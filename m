@@ -1,38 +1,65 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3.pkgs.python-language-server: 0.33.1 -> 0.34.1
-Date: Sat, 05 Sep 2020 09:51:30 +0000
-Message-ID: <97209.patch.3b8542392fab@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3.pkgs.jedi: fix compatibility with parso
+Date: Sat, 05 Sep 2020 09:51:31 +0000
+Message-ID: <97209.patch.e74936adeedb@nixpkgs.nixlore.dev>
 In-Reply-To: <97209@nixpkgs.nixlore.dev>
 References: <97209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97209/commits/3b8542392fabeb9d34a5d487772d8a0687fd3570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97209/commits/e74936adeedb5d03e7005e367883c75aeb3b311f
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/python-language-server/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The current version is fundamentally broken as tested with
+python-language-server because parso now uses Path instead of str
+in many instances.
 
-diff --git a/pkgs/development/python-modules/python-language-server/default.nix b/pkgs/development/python-modules/python-language-server/default.nix
-index c223ccb89b8c..173d6f2a3d5e 100644
---- a/pkgs/development/python-modules/python-language-server/default.nix
-+++ b/pkgs/development/python-modules/python-language-server/default.nix
-@@ -21,13 +21,13 @@ in
+Backporting of the fixes is not trivial and likely breaks more stuff
+than it fixes due to other refactorings in jedi, hence using a recent
+commit in master seems more reasonably.
+---
+ .../python-modules/jedi/default.nix           | 23 +++++++++----------
+ 1 file changed, 11 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/jedi/default.nix b/pkgs/development/python-modules/jedi/default.nix
+index 9ee4ae26622f..ab8f72ea9f18 100644
+--- a/pkgs/development/python-modules/jedi/default.nix
++++ b/pkgs/development/python-modules/jedi/default.nix
+@@ -1,24 +1,23 @@
+-{ stdenv, buildPythonPackage, fetchPypi, pytest, glibcLocales, tox, pytestcov, parso }:
++{ stdenv, buildPythonPackage, fetchFromGitHub, fetchPypi, pytest, glibcLocales, tox, pytestcov, parso }:
  
  buildPythonPackage rec {
-   pname = "python-language-server";
--  version = "0.33.1";
-+  version = "0.34.1";
- 
-   src = fetchFromGitHub {
-     owner = "palantir";
-     repo = "python-language-server";
-     rev = version;
--    sha256 = "064ck4ikrrrhq8wjpbs5k6hzkrjvfg91pd6351471xpsij0kj16f";
-+    sha256 = "sha256-/tVzaoyUO6+7DSvnf3JxpcTY0rU+hHBu5qlru/ZTpxU=";
+   pname = "jedi";
+-  version = "0.17.2";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "86ed7d9b750603e4ba582ea8edc678657fb4007894a12bcf6f4bb97892f31d20";
++  # switch back to stable version on the next release.
++  # current stable is incompatible with parso
++  version = "2020-08-06";
++
++  src = fetchFromGitHub {
++    owner = "davidhalter";
++    repo = "jedi";
++    rev = "216f976fd5cab7a460e5d287e853d11759251e52";
++    sha256 = "1kb2ajzigadl95pnwglg8fxz9cvpg9hx30hqqj91jkgrc7djdldj";
++    fetchSubmodules = true;
    };
  
-   postPatch = ''
+   checkInputs = [ pytest glibcLocales tox pytestcov ];
+ 
+   propagatedBuildInputs = [ parso ];
+ 
+-  # remove next bump, >=0.17.2, already fixed in master
+-  prePatch = ''
+-    substituteInPlace requirements.txt \
+-      --replace "parso>=0.7.0,<0.8.0" "parso"
+-  '';
+-
+   checkPhase = ''
+     LC_ALL="en_US.UTF-8" py.test test
+   '';
