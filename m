@@ -1,19 +1,17 @@
-From: "trepetti" <trepetti@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] octoprint.python.pkgs.octoprint-dashboard: init at 1.13.0
-Date: Sat, 05 Sep 2020 20:17:24 +0000
-Message-ID: <96688.r483076720@nixpkgs.nixlore.dev>
+Date: Sat, 05 Sep 2020 20:22:11 +0000
+Message-ID: <96688.c687658569@nixpkgs.nixlore.dev>
 In-Reply-To: <96688@nixpkgs.nixlore.dev>
 References: <96688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96688#pullrequestreview-483076720
-X-GitHub-Login: trepetti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96688#issuecomment-687658569
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-LGTM
-
-Reviewed-by: trepetti <trepetti@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/215
