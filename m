@@ -1,27 +1,27 @@
-From: "Ninlives" <Ninlives@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: KeepassXC failed to build on Darwin
-Date: Sat, 05 Sep 2020 06:30:16 +0000
-Message-ID: <97194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blis: init at 0.7.0
+Date: Sat, 05 Sep 2020 06:33:00 +0000
+Message-ID: <97137.rc483918199@nixpkgs.nixlore.dev>
+In-Reply-To: <97137.rc483836115@nixpkgs.nixlore.dev>
+References: <97137@nixpkgs.nixlore.dev> <97137.rc483836115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97194
-X-GitHub-Login: Ninlives
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97137#discussion_r483918199
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Tried both nixpkgs-unstable and nixpkgs-20.03-darwin, both failed with "Segment fault: 11"
+> diff --git a/pkgs/development/libraries/science/math/blis/default.nix b/pkgs/development/libraries/science/math/blis/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +
+> +  enableParallelBuilding = true;
+> +
+> +  configureFlags = [
+> +    "--enable-cblas"
+> +    "--blas-int-size=${blasIntSize}"
+> +  ] ++ stdenv.lib.optionals withOpenMP [ "--enable-threading=openmp" ]
+> +    ++ [ withArchitecture ];
 
-**Metadata**
- - system: `"x86_64-darwin"`
- - host os: `Darwin 19.6.0, macOS 10.15.6`
- - multi-user?: `yes`
- - sandbox: `relaxed`
- - version: `nix-env (Nix) 2.3.7`
- - channels(root): `"nixpkgs-20.09pre241765.7bc3a08d3a4"`
- - channels(mlatus): `"home-manager, nixpkgs-20.09pre241765.7bc3a08d3a4"`
- - nixpkgs: `/Users/mlatus/.nix-defexpr/channels/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/97194
+That's correct. The target architecture is a mandatory argument, not an `--` option.
