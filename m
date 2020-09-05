@@ -1,40 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana-loki: 1.6.0 -> 1.6.1
-Date: Fri, 04 Sep 2020 23:58:20 +0000
-Message-ID: <97164.patch.82b62367560f@nixpkgs.nixlore.dev>
-In-Reply-To: <97164@nixpkgs.nixlore.dev>
-References: <97164@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tealdeer: 1.3.0 -> 1.4.1
+Date: Sat, 05 Sep 2020 00:03:45 +0000
+Message-ID: <97165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97164/commits/82b62367560f5d1ccdc55d48bf76ea54ded6e8c1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97165
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/loki/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/monitoring/loki/default.nix b/pkgs/servers/monitoring/loki/default.nix
-index 4e5c74c2a606..ec9d56f2cbb7 100644
---- a/pkgs/servers/monitoring/loki/default.nix
-+++ b/pkgs/servers/monitoring/loki/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, lib, buildGoPackage, fetchFromGitHub, makeWrapper, systemd }:
- 
- buildGoPackage rec {
--  version = "1.6.0";
-+  version = "1.6.1";
-   pname = "grafana-loki";
-   goPackagePath = "github.com/grafana/loki";
- 
-@@ -11,7 +11,7 @@ buildGoPackage rec {
-     rev = "v${version}";
-     owner = "grafana";
-     repo = "loki";
--    sha256 = "0i1m9aaqbq5p99fysrnhl1vxj97cq59gbdkcwkq4hkylqxlaxkyk";
-+    sha256 = "0bakskzizazc5cd6km3n6facc5val5567zinnxg3yjy29xdi64ww";
-   };
- 
-   postPatch = ''
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97165
+base-commit: 32a898bb15408a944d0fd7d0071f3a52f54864d9
