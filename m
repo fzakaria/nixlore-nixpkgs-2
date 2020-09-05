@@ -1,12 +1,12 @@
 From: "Thomas Tuegel" <thomas.tuegel@runtimeverification.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 54/59] opentoonz: pin to qt514
-Date: Sat, 05 Sep 2020 16:50:49 +0000
-Message-ID: <97242.patch.8d52422167d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/59] python-qt: pin to qt514
+Date: Sat, 05 Sep 2020 16:50:50 +0000
+Message-ID: <97242.patch.23bed3659d3e@nixpkgs.nixlore.dev>
 In-Reply-To: <97242@nixpkgs.nixlore.dev>
 References: <97242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97242/commits/8d52422167d000102c590435d48b6ec5ef423fcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97242/commits/23bed3659d3eb978a0927feb68aaa19c79c7d20f
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6dfe1e265570..b05d604daa95 100644
+index b05d604daa95..29e8a7685b23 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -22292,7 +22292,7 @@ in
+@@ -14755,7 +14755,7 @@ in
  
-   opentimestamps-client = python3Packages.callPackage ../tools/misc/opentimestamps-client {};
+   python-qt = callPackage ../development/libraries/python-qt {
+     python = python27;
+-    inherit (qt5) qmake qttools qtwebengine qtxmlpatterns;
++    inherit (qt514) qmake qttools qtwebengine qtxmlpatterns;
+   };
  
--  opentoonz = (qt5.overrideScope' (_: _: {
-+  opentoonz = (qt514.overrideScope' (_: _: {
-     libtiff = callPackage ../applications/graphics/opentoonz/libtiff.nix { };
-   })).callPackage ../applications/graphics/opentoonz { };
- 
+   pyotherside = libsForQt5.callPackage ../development/libraries/pyotherside {};
