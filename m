@@ -1,15 +1,21 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] ghostscript: add patch for CVE-2020-15900
-Date: Sat, 05 Sep 2020 11:36:56 +0000
-Message-ID: <96196.merged.1599305816@nixpkgs.nixlore.dev>
-In-Reply-To: <96196@nixpkgs.nixlore.dev>
-References: <96196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rabbitmq-server: 3.8.5 -> 3.8.7
+Date: Sat, 05 Sep 2020 11:38:36 +0000
+Message-ID: <96476.r483049924@nixpkgs.nixlore.dev>
+In-Reply-To: <96476@nixpkgs.nixlore.dev>
+References: <96476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96476#pullrequestreview-483049924
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.03 as 9fd2ed5e62a2b4a19906f69d0ce718253bcd3079.
+Approved.
+
+Builds & runs, macos 10.14.
+
+Builds & nixos test passes, linux x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
