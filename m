@@ -1,38 +1,47 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] idsk: 0.19 -> 0.20
-Date: Sat, 05 Sep 2020 01:59:28 +0000
-Message-ID: <97174.patch.b479027c6baf@nixpkgs.nixlore.dev>
-In-Reply-To: <97174@nixpkgs.nixlore.dev>
-References: <97174@nixpkgs.nixlore.dev>
+Subject: Re: Pandoc job fails on release
+Date: Sat, 05 Sep 2020 02:00:29 +0000
+Message-ID: <97170.c687519884@nixpkgs.nixlore.dev>
+In-Reply-To: <97170@nixpkgs.nixlore.dev>
+References: <97170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97174/commits/b479027c6baf05ce7e47ff827f1dbc8afb671e22
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97170#issuecomment-687519884
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/idsk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This could be quickly fixed with a change like the following:
 
-diff --git a/pkgs/tools/filesystems/idsk/default.nix b/pkgs/tools/filesystems/idsk/default.nix
-index 72ed4f0ee1b4..6de0d586ad94 100644
---- a/pkgs/tools/filesystems/idsk/default.nix
-+++ b/pkgs/tools/filesystems/idsk/default.nix
-@@ -3,13 +3,13 @@
- stdenv.mkDerivation rec {
+I'm testing on `master` on commit 32a898bb1, and this could be fixed by a quick change like the following:
+
+```diff
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 3c1f3ef5647..513ef0fc21c 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -189559,7 +189559,6 @@ self: {
+        '';
+        description = "Conversion between markup formats";
+        license = stdenv.lib.licenses.gpl2Plus;
+-       hydraPlatforms = stdenv.lib.platforms.none;
+        maintainers = with stdenv.lib.maintainers; [ peti ];
+      }) {};
  
-   pname = "idsk";
--  version = "0.19";
-+  version = "0.20";
- 
-   src = fetchFromGitHub {
-     repo = "idsk";
-     owner = "cpcsdk";
-     rev = "v${version}";
--    sha256 = "0b4my5cz5kbzh4n65jr721piha6zixaxmfiss2zidip978k9rb6f";
-+    sha256 = "05zbdkb9s6sfkni6k927795w2fqdhnf3i7kgl27715sdmmdab05d";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+```
+
+This removes the `hydraPlatforms = none` line in `haskellPackages.pandoc_2_10_1`.
+
+This at least lets the following command succeed:
+
+```console
+$ nix-build pkgs/top-level/release.nix -A pandoc.x86_64-linux --show-trace
+/nix/store/9jf59c1ickkq572jl8ykq6d01h7mnfvd-pandoc-2.10.1
+```
+
+I think the above command (`nix-build pkgs/top-level/release.nix -A unstable`) should also succeed.
+
+However, `hackage-packages.nix` is an auto-generated file, so it is possible this change will be reverted next time the file is auto-generated.  However, if the plan is to fix this problem, and then immediately branch off for 20.09, then maybe this is fine for now, since in general `hackage-packages.nix` doesn't get regenerated on the release branches.
+
+I've seen the `hackage2nix` tool set `hydraPlatforms = none` for various reasons before, but I'm not sure what could be going on here.  Maybe @maralorn or @peti would know?
