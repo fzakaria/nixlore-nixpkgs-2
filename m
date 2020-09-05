@@ -1,59 +1,40 @@
-From: "Timothy DeHerrera" <tim.deh@pm.me>
+From: =?utf-8?q?Milan_P=C3=A4ssler?= <me@pbb.lc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/59] python.pkgs.pyqt5: 5.14.2 -> 5.15.0
-Date: Sat, 05 Sep 2020 16:49:58 +0000
-Message-ID: <97242.patch.f299399edb95@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/59] tipp10: 3.2.0 -> unstable-20200616
+Date: Sat, 05 Sep 2020 16:49:59 +0000
+Message-ID: <97242.patch.4c0c44c9359d@nixpkgs.nixlore.dev>
 In-Reply-To: <97242@nixpkgs.nixlore.dev>
 References: <97242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97242/commits/f299399edb954836e52fa83626dc23b7f52af4d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97242/commits/4c0c44c9359d497d88618beb29c46875062ee29c
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyqt/5.x.nix    | 4 ++--
- pkgs/development/python-modules/sip/default.nix | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/misc/tipp10/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyqt/5.x.nix b/pkgs/development/python-modules/pyqt/5.x.nix
-index ece9ad5b4a3f..2af28bef0c95 100644
---- a/pkgs/development/python-modules/pyqt/5.x.nix
-+++ b/pkgs/development/python-modules/pyqt/5.x.nix
-@@ -30,12 +30,12 @@ let
+diff --git a/pkgs/applications/misc/tipp10/default.nix b/pkgs/applications/misc/tipp10/default.nix
+index 4782b90b4a1f..689c5aa3a9ef 100644
+--- a/pkgs/applications/misc/tipp10/default.nix
++++ b/pkgs/applications/misc/tipp10/default.nix
+@@ -3,13 +3,13 @@
  
- in buildPythonPackage rec {
-   pname = "PyQt5";
--  version = "5.14.2";
-+  version = "5.15.0";
-   format = "other";
+ mkDerivation rec {
+   pname = "tipp10";
+-  version = "3.2.0";
++  version = "unstable-20200616";
  
-   src = pythonPackages.fetchPypi {
-     inherit pname version;
--    sha256 = "1c4y4qi1l540gd125ikj0al00k5pg65kmqaixcfbzslrsrphq8xx";
-+    sha256 = "sha256-xvdUiP/VNlpliTvGTqgqaVfbEm+/4zZUvNQ64cMMUvk=";
+   src = fetchFromGitLab {
+     owner = "tipp10";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "0fav5jlw6lw78iqrj7a65b8vd50hhyyaqyzmfrvyxirpsqhjk1v7";
++    repo = "tipp10";
++    rev = "2dd6d45c8a91cff7075675d8875721456cdd5f1b";
++    sha256 = "16x51rv4r6cz5vsmrfbakqzbfxy456h82ibzacknp35f41cjdqq4";
    };
  
-   outputs = [ "out" "dev" ];
-diff --git a/pkgs/development/python-modules/sip/default.nix b/pkgs/development/python-modules/sip/default.nix
-index 2bc8b70e4ca5..760c5bca9ee1 100644
---- a/pkgs/development/python-modules/sip/default.nix
-+++ b/pkgs/development/python-modules/sip/default.nix
-@@ -2,14 +2,14 @@
- 
- buildPythonPackage rec {
-   pname = sip-module;
--  version = "4.19.22";
-+  version = "4.19.23";
-   format = "other";
- 
-   disabled = isPyPy;
- 
-   src = fetchurl {
-     url = "https://www.riverbankcomputing.com/static/Downloads/sip/${version}/sip-${version}.tar.gz";
--    sha256 = "0idywc326l8v1m3maprg1aq2gph67mmnnsskvlwfx8n19s16idz1";
-+    sha256 = "sha256-IsqbzsU4gRTkDUqv18zQxP4HIpe2KNDFzfovAQwLx+c=";
-   };
- 
-   configurePhase = ''
+   nativeBuildInputs = [ cmake qttools ];
