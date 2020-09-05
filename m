@@ -1,34 +1,31 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nushell: enable for aarch64
-Date: Sat, 05 Sep 2020 21:07:11 +0000
-Message-ID: <97262@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nushell: enable for aarch64
+Date: Sat, 05 Sep 2020 21:07:12 +0000
+Message-ID: <97262.patch.6668937f5705@nixpkgs.nixlore.dev>
+In-Reply-To: <97262@nixpkgs.nixlore.dev>
+References: <97262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97262/commits/6668937f5705e1f65db7e31e7ecd962b9640b9f4
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-Bump nushell to latest.
-Enable for aarch64, since it seemed to just work on the community builder.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97262
-base-commit: 8bbf96d7f9d7997f30b0d8c166c05f2399a0d0e8
+ pkgs/shells/nushell/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/shells/nushell/default.nix b/pkgs/shells/nushell/default.nix
+index dd7b462af358..09d2f6aac1a5 100644
+--- a/pkgs/shells/nushell/default.nix
++++ b/pkgs/shells/nushell/default.nix
+@@ -51,7 +51,7 @@ rustPlatform.buildRustPackage rec {
+     homepage = "https://www.nushell.sh/";
+     license = licenses.mit;
+     maintainers = with maintainers; [ filalex77 johntitor marsam ];
+-    platforms = [ "x86_64-linux" "i686-linux" "x86_64-darwin" ];
++    platforms = [ "x86_64-linux" "i686-linux" "x86_64-darwin" "aarch64-linux" ];
+   };
+ 
+   passthru = {
