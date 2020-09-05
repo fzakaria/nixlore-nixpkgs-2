@@ -1,43 +1,38 @@
-From: "Luke Granger-Brown" <git@lukegb.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sumorobot-manager: fix compilation
-Date: Sat, 05 Sep 2020 19:07:17 +0000
-Message-ID: <97254.patch.ebf371726d47@nixpkgs.nixlore.dev>
-In-Reply-To: <97254@nixpkgs.nixlore.dev>
-References: <97254@nixpkgs.nixlore.dev>
+Subject: specialisation + flakes results in infinite recursion
+Date: Sat, 05 Sep 2020 19:09:31 +0000
+Message-ID: <97255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97254/commits/ebf371726d47a0cd434ba2b6a8ec606f97efed83
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97255
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/robotics/sumorobot-manager/default.nix           | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+**Describe the bug**
+Example config
+```
+specialisation.gnome3 = {
+  inheritParentConfig = true;
+  configuration = {
+    services.xserver.desktopManager = {
+      pantheon.enable = lib.mkForce false;
+      gnome3.enable = true;
+    };
+  };
+};
+```
 
-diff --git a/pkgs/applications/science/robotics/sumorobot-manager/default.nix b/pkgs/applications/science/robotics/sumorobot-manager/default.nix
-index bfc74e72649d..c0f619b9592c 100644
---- a/pkgs/applications/science/robotics/sumorobot-manager/default.nix
-+++ b/pkgs/applications/science/robotics/sumorobot-manager/default.nix
-@@ -13,10 +13,10 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ python3 ];
-   pythonPath = [
--    pyqt5 pyserial
-+    pyqt5.dev pyserial
-   ];
- 
--  nativeBuildInputs = [ wrapPython qt5.wrapQtAppsHook ];
-+  nativeBuildInputs = [ wrapPython qt5.wrapQtAppsHook dos2unix ];
- 
-   buildPhase = "true";
- 
-@@ -25,6 +25,7 @@ stdenv.mkDerivation rec {
-     cp -r main.py lib res $out/opt/sumorobot-manager
-     chmod -R 644 $out/opt/sumorobot-manager/lib/*
-     mkdir $out/bin
-+    dos2unix $out/opt/sumorobot-manager/main.py
-     makeQtWrapper $out/opt/sumorobot-manager/main.py $out/bin/sumorobot-manager \
-       --run "cd $out/opt/sumorobot-manager"
-   '';
+gives me this [full traceback](https://gist.github.com/worldofpeace/2fdb54b73cd1b7bfebf899433f2c4332).
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Use `specialisation` your nixos-config while using nix flakes 
+2. infinite recursion
+
+**Additional context**
+Code in nixos https://github.com/NixOS/nixpkgs/blob/f439dc71011a95d527ba115ea5a7b9764616b42b/nixos/modules/system/activation/top-level.nix#L151
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/97255
