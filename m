@@ -1,33 +1,42 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deno: 1.3.2 -> 1.3.3
-Date: Sat, 05 Sep 2020 13:06:34 +0000
-Message-ID: <97223@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deno: 1.3.2 -> 1.3.3
+Date: Sat, 05 Sep 2020 13:06:35 +0000
+Message-ID: <97223.patch.0cf63fde2143@nixpkgs.nixlore.dev>
+In-Reply-To: <97223@nixpkgs.nixlore.dev>
+References: <97223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97223/commits/0cf63fde21433bcb46a8f9ae3ec6af89bd546e77
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump `deno` to `1.3.3`
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS (x86_64)
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97223
-base-commit: f588116f3e3138bc33b9d0ecb907f6a16b96901c
+ pkgs/development/web/deno/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
+index 9430ebd2ef11..45606151e28d 100644
+--- a/pkgs/development/web/deno/default.nix
++++ b/pkgs/development/web/deno/default.nix
+@@ -18,16 +18,16 @@ let
+ in
+ rustPlatform.buildRustPackage rec {
+   pname = "deno";
+-  version = "1.3.2";
++  version = "1.3.3";
+ 
+   src = fetchFromGitHub {
+     owner = "denoland";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0vdz3irhc2pxn5zh0c6frbz7pb8vr06kldxa204xwyl7fl770w3g";
++    sha256 = "0jbnx23f1323sh1rfx8rza2pzr4li4199wblrl4vw4zp5hj4qnkm";
+     fetchSubmodules = true;
+   };
+-  cargoSha256 = "1ch7vxnhs69paykrglim0ixaw73lzlmrglqhjp8f4xafvdk7n2ks";
++  cargoSha256 = "08zi3ynbi44rdgid9qalgsb5g8dcwclr6ynwxvhi8r0v5i7swwrx";
+ 
+   # Install completions post-install
+   nativeBuildInputs = [ installShellFiles ];
