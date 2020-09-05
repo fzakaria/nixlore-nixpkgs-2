@@ -1,15 +1,15 @@
-From: "seppeljordan" <seppeljordan@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_pythonPackages.fontparts:_0.9.2_=E2=86=92_0.9.6?=
-Date: Sat, 05 Sep 2020 21:00:01 +0000
-Message-ID: <97211.c687662600@nixpkgs.nixlore.dev>
-In-Reply-To: <97211@nixpkgs.nixlore.dev>
-References: <97211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tiledb: 1.7.7 -> 2.0.7, pythonPackages.tiledb: 0.5.6 -> 0.6.6, enable for darwin along with libpqxx
+Date: Sat, 05 Sep 2020 21:02:01 +0000
+Message-ID: <97253.c687662814@nixpkgs.nixlore.dev>
+In-Reply-To: <97253@nixpkgs.nixlore.dev>
+References: <97253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97211#issuecomment-687662600
-X-GitHub-Login: seppeljordan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97253#issuecomment-687662814
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Executed `nix build .#python3Packages.fontparts` with flake support enabled on this PR and the package built just fine.
+@ofborg build tiledb python37Packages.tiledb cloudcompare pdal
