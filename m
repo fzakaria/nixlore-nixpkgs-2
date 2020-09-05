@@ -1,15 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitkraken: 7.2.0 -> 7.3.0
-Date: Sat, 05 Sep 2020 20:27:40 +0000
-Message-ID: <97257.merged.1599337660@nixpkgs.nixlore.dev>
-In-Reply-To: <97257@nixpkgs.nixlore.dev>
-References: <97257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildSupport.rust: fix typo in verifyCargoDeps message
+Date: Sat, 05 Sep 2020 20:29:19 +0000
+Message-ID: <97058.c687659208@nixpkgs.nixlore.dev>
+In-Reply-To: <97058@nixpkgs.nixlore.dev>
+References: <97058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97058#issuecomment-687659208
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba597cd2e5584c5cd9ba896d161a7500f17a4c5f.
+@evanjs Um, usually 501+ is a good place for staging. But since these are rust builds, it takes a long time and cpu. So I believe staging could be better.
