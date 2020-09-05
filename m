@@ -1,31 +1,27 @@
-From: "Jake Waksbaum" <jake.waksbaum@gmail.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins: Inherit meta from node plugins
-Date: Sat, 05 Sep 2020 22:24:13 +0000
-Message-ID: <97267.patch.f885a3a70b94@nixpkgs.nixlore.dev>
-In-Reply-To: <97267@nixpkgs.nixlore.dev>
-References: <97267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] nixos/cinnamon: init
+Date: Sat, 05 Sep 2020 22:26:02 +0000
+Message-ID: <97256.rc483995620@nixpkgs.nixlore.dev>
+In-Reply-To: <97256.patch.04ea3a0ff68d@nixpkgs.nixlore.dev>
+References: <97256@nixpkgs.nixlore.dev> <97256.patch.04ea3a0ff68d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97267/commits/f885a3a70b94dbf41f35e896def2e714ca478a18
-X-GitHub-Login: jbaum98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97256#discussion_r483995620
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/overrides.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/x11/desktop-managers/cinnamon.nix b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
+> @@ -0,0 +1,148 @@
+> [...]
+> +      # cinnamon-killer-daemon: provided by cinnamon-common
+> +
+> +      # packages
+> +      nemo
+> +      cinnamon-control-center
+> +      cinnamon-settings-daemon
+> +      gnome3.libgnomekbd
+> +      # TODO: these are optional, but part of "the cinnamon experience" - add via option like gnome? (also not packaged yet)
 
-diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-index 525fb34cefbe..18515293655b 100644
---- a/pkgs/misc/vim-plugins/overrides.nix
-+++ b/pkgs/misc/vim-plugins/overrides.nix
-@@ -633,7 +633,7 @@ self: super: {
-     ];
-     nodePackage2VimPackage = name: buildVimPluginFrom2Nix {
-       pname = name;
--      inherit (nodePackages.${name}) version;
-+      inherit (nodePackages.${name}) version meta;
-       src = "${nodePackages.${name}}/lib/node_modules/${name}";
-     };
-   in
+need an opinion on this
