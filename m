@@ -1,47 +1,90 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "davidak" <git@davidak.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/config: add defaultPackages option
-Date: Sat, 05 Sep 2020 00:57:21 +0000
-Message-ID: <97171@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/config: add defaultPackages option
+Date: Sat, 05 Sep 2020 00:57:22 +0000
+Message-ID: <97171.patch.74b3d66baf2f@nixpkgs.nixlore.dev>
+In-Reply-To: <97171@nixpkgs.nixlore.dev>
+References: <97171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97171/commits/74b3d66baf2f3effb4702832fc45828291a358d8
 X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
+readd perl (used in shell scripts), rsync (needed for NixOps) and strace (common debugging tool)
 
-The option makes it possible to remove default packages to have a more minimal system, by setting it to an empty list.
+they where previously removed in https://github.com/NixOS/nixpkgs/pull/91213
 
-I suggested that in https://github.com/NixOS/nixpkgs/issues/32405#issuecomment-678659550.
-
-This PR also readds perl, rsync (needed for NixOps) and strace (common debugging tool) which where removed in  https://github.com/NixOS/nixpkgs/pull/91213.
-
-We can add more packages in next release.
-
-Manual:
-
-![Screenshot from 2020-09-06 18-30-10](https://user-images.githubusercontent.com/91113/92330436-08ece380-f06f-11ea-8f40-f0a37985ad84.png)
-
-###### Things done
-
-I built a VM and made sure perl, rsync and strace are present. Also tested to set it to empty list.
-
-`nixos-rebuild build-vm -I nixpkgs=~/code/nixpkgs/ -I nixos-config='/home/davidak/root'`
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Co-authored-by: Timo Kaufmann <timokau@zoho.com>
+Co-authored-by: 8573 <8573@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97171
-base-commit: d4f6c94d34dcd146fcb470b4b10c697a3e10cf77
+ nixos/doc/manual/release-notes/rl-2009.xml |  6 +++++-
+ nixos/modules/config/system-path.nix       | 23 +++++++++++++++++++++-
+ 2 files changed, 27 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+index ce78bda85051..3b5cb470df01 100644
+--- a/nixos/doc/manual/release-notes/rl-2009.xml
++++ b/nixos/doc/manual/release-notes/rl-2009.xml
+@@ -1016,7 +1016,11 @@ services.transmission.settings.rpc-bind-address = "0.0.0.0";
+     <para>
+      Nginx module <literal>nginxModules.fastcgi-cache-purge</literal> renamed to official name <literal>nginxModules.cache-purge</literal>.
+      Nginx module <literal>nginxModules.ngx_aws_auth</literal> renamed to official name <literal>nginxModules.aws-auth</literal>.
+-      The packages <package>perl</package>, <package>rsync</package> and <package>strace</package> were removed from <option>systemPackages</option>. If you need them, install them again with <code><xref linkend="opt-environment.systemPackages"/> = with pkgs; [ perl rsync strace ];</code> in your <filename>configuration.nix</filename>.
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++      The option <option>defaultPackages</option> was added. It installs the packages <package>perl</package>, <package>rsync</package> and <package>strace</package> for now. They were added unconditionally to <option>systemPackages</option> before, but are not strictly necessary for a minimal NixOS install. You can set it to an empty list to have a more minimal system. Be aware that some functionality might still have an impure dependency on those packages, so things might break.
+     </para>
+    </listitem>
+    <listitem>
+diff --git a/nixos/modules/config/system-path.nix b/nixos/modules/config/system-path.nix
+index b3c5c6f93f36..67305e8499cb 100644
+--- a/nixos/modules/config/system-path.nix
++++ b/nixos/modules/config/system-path.nix
+@@ -41,6 +41,12 @@ let
+       pkgs.zstd
+     ];
+ 
++    defaultPackages = map (pkg: setPrio ((pkg.meta.priority or 5) + 3) pkg)
++      [ pkgs.perl
++        pkgs.rsync
++        pkgs.strace
++      ];
++
+ in
+ 
+ {
+@@ -63,6 +69,21 @@ in
+         '';
+       };
+ 
++      defaultPackages = mkOption {
++        type = types.listOf types.package;
++        default = defaultPackages;
++        example = literalExample "[]";
++        description = ''
++          Set of packages users expect from a minimal linux istall.
++          Like systemPackages, they appear in
++          /run/current-system/sw.  These packages are
++          automatically available to all users, and are
++          automatically updated every time you rebuild the system
++          configuration.
++          If you want a more minimal system, set it to an empty list.
++        '';
++      };
++
+       pathsToLink = mkOption {
+         type = types.listOf types.str;
+         # Note: We need `/lib' to be among `pathsToLink' for NSS modules
+@@ -102,7 +123,7 @@ in
+ 
+   config = {
+ 
+-    environment.systemPackages = requiredPackages;
++    environment.systemPackages = requiredPackages ++ config.environment.defaultPackages;
+ 
+     environment.pathsToLink =
+       [ "/bin"
