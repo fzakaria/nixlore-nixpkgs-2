@@ -1,17 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] qt5: 5.14.2 -> 5.15.0
-Date: Sat, 05 Sep 2020 01:30:39 +0000
-Message-ID: <96619.c687510777@nixpkgs.nixlore.dev>
-In-Reply-To: <96619@nixpkgs.nixlore.dev>
-References: <96619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xonsh: 0.9.20 -> 0.9.21
+Date: Sat, 05 Sep 2020 03:02:31 +0000
+Message-ID: <96988.merged.1599274951@nixpkgs.nixlore.dev>
+In-Reply-To: <96988@nixpkgs.nixlore.dev>
+References: <96988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96619#issuecomment-687510777
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96988
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So we have to use a version of qt in stable for plasma that won't be supported (at some tiny point before 21.03)?
-
-@worldofpeace We actually need to revert to Qt 5.12 in stable. Plasma 5.18 doesn't support Qt 5.14, and Plasma 5.19 is only supported until October (and isn't merged anyway).
+Merged into master as f87374dc693e0a13cf71c98d635bc14f3ecda601.
