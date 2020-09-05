@@ -1,31 +1,35 @@
-From: "akamaus" <akamaus@users.noreply.github.com>
+From: "Dmitry Vyal" <dmitryvyal@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.tensorboardx: fix build after upgrade to PyTorch 1.6
-Date: Sat, 05 Sep 2020 20:54:36 +0000
-Message-ID: <97261@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.tensorboardx: fix build after upgrade to PyTorch 1.6
+Date: Sat, 05 Sep 2020 20:54:37 +0000
+Message-ID: <97261.patch.0223525336ac@nixpkgs.nixlore.dev>
+In-Reply-To: <97261@nixpkgs.nixlore.dev>
+References: <97261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97261/commits/0223525336ac027e79c305ae28dc1fcb14926910
 X-GitHub-Login: akamaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Torch ONNX api changed a bit in 1.6 version. TensorboardX build fails now.
-
-###### Things done
-Tweaked code a bit so test works again.
-
-
-- Built on platform(s)
-   - [X ] NixOS
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97261
-base-commit: af9b245c6e9edd3acb34f1d8447b8224b638ce89
+ pkgs/development/python-modules/tensorboardx/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/python-modules/tensorboardx/default.nix b/pkgs/development/python-modules/tensorboardx/default.nix
+index d2532777d006..a95f8e029285 100644
+--- a/pkgs/development/python-modules/tensorboardx/default.nix
++++ b/pkgs/development/python-modules/tensorboardx/default.nix
+@@ -19,6 +19,12 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [ numpy protobuf six ];
+ 
++  # apparently torch API changed a bit at 1.6
++  postPatch = ''
++    substituteInPlace tensorboardX/pytorch_graph.py --replace "torch.onnx.set_training(model, False)" "torch.onnx.select_model_mode_for_export(model, torch.onnx.TrainingMode.EVAL)"
++  '';
++
++
+   disabledTests = [ "test_TorchVis"  "test_onnx_graph" ];
+ 
+   meta = with lib; {
