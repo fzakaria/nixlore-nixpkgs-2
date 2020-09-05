@@ -1,37 +1,102 @@
-From: "sephii" <sephii@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] nixos/caddy: add support for caddy v2 (take 2)
-Date: Sat, 05 Sep 2020 12:18:28 +0000
-Message-ID: <97217@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] nixos/caddy: add support for v2
+Date: Sat, 05 Sep 2020 12:18:29 +0000
+Message-ID: <97217.patch.8cc592abfa34@nixpkgs.nixlore.dev>
+In-Reply-To: <97217@nixpkgs.nixlore.dev>
+References: <97217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97217/commits/8cc592abfa34e9e45a506b679099419a336313fc
 X-GitHub-Login: sephii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#### Motivation for this change
-
-The `caddy` module allows you to use Caddy 2 but it's broken (https://github.com/NixOS/nixpkgs/issues/92992). This PR is a new take at https://github.com/NixOS/nixpkgs/pull/86686, which has been dormant for a few weeks now. Since I'd really like to get Caddy 2 support in 20.09 I'm opening a new PR with the requested changes.
-
-~~The tests pass when running the tests interactively (`nix-build caddy.nix -A driver` and then `start_all()` followed by `test_script()`), but they fail when running them non-interactively (`nix-build caddy.nix`) because the test directory created in the test cannot be found. Since I can't figure out why, any help is appreciated.~~ (fixed!)
-
-~~I would also like to bump the version to 2.1.1 instead of 2.0, but doing it gives me some go errors I don't know how to fix (eg. `gopkg.in/yaml.v2@v2.3.0: is explicitly required in go.mod, but not marked as explicit in vendor/modules.txt`), so if someone knows how to make it work, it would be nice.~~ (fixed!)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97217
-base-commit: 9b3bc6b46e921fd5eefcdef544dfa37a04a858a8
+ nixos/modules/services/web-servers/caddy.nix | 43 ++++++++++++++++++--
+ 1 file changed, 40 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/web-servers/caddy.nix b/nixos/modules/services/web-servers/caddy.nix
+index 0e6e10a5f47d..4c024985dae5 100644
+--- a/nixos/modules/services/web-servers/caddy.nix
++++ b/nixos/modules/services/web-servers/caddy.nix
+@@ -5,12 +5,30 @@ with lib;
+ let
+   cfg = config.services.caddy;
+   configFile = pkgs.writeText "Caddyfile" cfg.config;
++
++  # v2-specific options
++  isCaddy2 = versionAtLeast cfg.package.version "2.0";
++  tlsConfig = {
++    apps.tls.automation.policies = [{
++      issuer = {
++        inherit (cfg) ca email;
++        module = "acme";
++      };
++    }];
++  };
++  adaptedConfig = importJSON (pkgs.runCommand "caddy-config-adapted.json" { } ''
++    ${cfg.package}/bin/caddy adapt \
++      --config ${configFile} --adapter ${cfg.adapter} > $out
++  '');
++  configJSON = pkgs.writeText "caddy-config.json" (builtins.toJSON
++    (recursiveUpdate adaptedConfig tlsConfig));
+ in {
+   options.services.caddy = {
+     enable = mkEnableOption "Caddy web server";
+ 
+     config = mkOption {
+       default = "";
++      # TODO: update example text on v2.0 release
+       example = ''
+         example.com {
+         gzip
+@@ -24,6 +42,17 @@ in {
+       description = "Verbatim Caddyfile to use";
+     };
+ 
++    adapter = mkOption {
++      default = "caddyfile";
++      example = "nginx";
++      type = types.str;
++      description = ''
++        Name of the config adapter to use.
++
++        See https://caddyserver.com/docs/config-adapters for the full list.
++      '';
++    };
++
+     ca = mkOption {
+       default = "https://acme-v02.api.letsencrypt.org/directory";
+       example = "https://acme-staging-v02.api.letsencrypt.org/directory";
+@@ -56,8 +85,14 @@ in {
+     package = mkOption {
+       default = pkgs.caddy;
+       defaultText = "pkgs.caddy";
++      example = "pkgs.caddy2";
+       type = types.package;
+-      description = "Caddy package to use.";
++      description = ''
++        Caddy package to use.
++
++        Note: to use Caddy v2, set this to <option>pkgs.caddy2</option>.
++        v2 will become the default after it is released.
++      '';
+     };
+   };
+ 
+@@ -68,10 +103,12 @@ in {
+       after = [ "network-online.target" ];
+       wants = [ "network-online.target" ]; # systemd-networkd-wait-online.service
+       wantedBy = [ "multi-user.target" ];
+-      environment = mkIf (versionAtLeast config.system.stateVersion "17.09")
++      environment = mkIf (versionAtLeast config.system.stateVersion "17.09" && !isCaddy2)
+         { CADDYPATH = cfg.dataDir; };
+       serviceConfig = {
+-        ExecStart = ''
++        ExecStart = if isCaddy2 then ''
++          ${cfg.package}/bin/caddy run --config ${configJSON}
++        '' else ''
+           ${cfg.package}/bin/caddy -log stdout -log-timestamps=false \
+             -root=/var/tmp -conf=${configFile} \
+             -ca=${cfg.ca} -email=${cfg.email} ${optionalString cfg.agree "-agree"}
