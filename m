@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 85: limesurvey-3.17.12+190823: 17 advisories [9.8]
-Date: Wed, 02 Sep 2020 15:50:12 +0000
-Message-ID: <90870.closed.1599061812@nixpkgs.nixlore.dev>
-In-Reply-To: <90870@nixpkgs.nixlore.dev>
-References: <90870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.flask-basicauth: init at 0.2.0
+Date: Sat, 05 Sep 2020 22:27:43 +0000
+Message-ID: <90762.c687670941@nixpkgs.nixlore.dev>
+In-Reply-To: <90762@nixpkgs.nixlore.dev>
+References: <90762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90870
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90762#issuecomment-687670941
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I know use poetry2nix for these kinds of low usage packages.
