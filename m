@@ -1,15 +1,18 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "evanjs" <evanjs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osu-lazer: 2020.820.0 -> 2020.903.0
-Date: Sat, 05 Sep 2020 20:03:28 +0000
-Message-ID: <97224.merged.1599336208@nixpkgs.nixlore.dev>
-In-Reply-To: <97224@nixpkgs.nixlore.dev>
-References: <97224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postman: 7.30.1 -> 7.31.1
+Date: Sat, 05 Sep 2020 20:07:11 +0000
+Message-ID: <97259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97224
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97259
+X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b25c6a293ebacdc9c9e6e3138abc422164b97441.
+###### Motivation for this change
+Postman version [7.31.1](https://www.postman.com/downloads/release-notes/#changelog-linux-app-7.31.1) has been released.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97259
+base-commit: 964606d40f2db6fde24da4637a44991211b2e6a4
