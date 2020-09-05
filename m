@@ -1,17 +1,30 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qemu: libiscsi support
-Date: Sat, 05 Sep 2020 18:41:49 +0000
-Message-ID: <95274.r483072143@nixpkgs.nixlore.dev>
-In-Reply-To: <95274@nixpkgs.nixlore.dev>
-References: <95274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-install: add support for flakes
+Date: Sat, 05 Sep 2020 19:24:53 +0000
+Message-ID: <95194.rc483980200@nixpkgs.nixlore.dev>
+In-Reply-To: <95194.patch.b03c5061789a@nixpkgs.nixlore.dev>
+References: <95194@nixpkgs.nixlore.dev> <95194.patch.b03c5061789a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95274#pullrequestreview-483072143
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95194#discussion_r483980200
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
+> @@ -92,14 +110,32 @@ if [[ ${NIXOS_CONFIG:0:1} != / ]]; then
+> [...]
+>      exit 1
+>  fi
+>  
+>  # A place to drop temporary stuff.
+> -tmpdir="$(mktemp -d -p $mountPoint)"
+> -trap "rm -rf $tmpdir" EXIT
+> +tmpdir="$(mktemp -d -p "$mountPoint")"
+> +trap 'rm -rf $tmpdir' EXIT
 
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+won't this hardquoting make it literally `$tmpdir`?
+```suggestion
+trap "rm -rf $tmpdir" EXIT
+```
