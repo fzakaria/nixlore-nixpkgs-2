@@ -1,33 +1,63 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "midchildan" <git@midchildan.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sd-local: init at 1.0.5
-Date: Sat, 05 Sep 2020 15:18:53 +0000
-Message-ID: <97237@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sd-local: init at 1.0.5
+Date: Sat, 05 Sep 2020 15:18:54 +0000
+Message-ID: <97237.patch.5219f8e76b04@nixpkgs.nixlore.dev>
+In-Reply-To: <97237@nixpkgs.nixlore.dev>
+References: <97237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97237/commits/5219f8e76b0469bf825652f14c2b665e216257e1
 X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-sd-local is a command line tool to run screwdriver.cd CI jobs on local development machines.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97237
-base-commit: 6150ee8590ebc603248f5672da44e26d1ab23f69
+ pkgs/development/tools/sd-local/default.nix | 24 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/tools/sd-local/default.nix
+
+diff --git a/pkgs/development/tools/sd-local/default.nix b/pkgs/development/tools/sd-local/default.nix
+new file mode 100644
+index 000000000000..06f6c08feefa
+--- /dev/null
++++ b/pkgs/development/tools/sd-local/default.nix
+@@ -0,0 +1,24 @@
++{ lib, fetchFromGitHub, buildGoModule }:
++
++buildGoModule rec {
++  pname = "sd-local";
++  version = "1.0.5";
++
++  src = fetchFromGitHub {
++    owner = "screwdriver-cd";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "09j1wcx66sz2b0pps0bgbay5x06lc0d2awxjvd5zi8wqnbsrdq60";
++  };
++
++  vendorSha256 = "1qy51jx181rwim2v53ysgf7rys0nmxsbawvsbh3z1ihh3dlgw5bc";
++
++  subPackages = [ "." ];
++
++  meta = with lib; {
++    description = "screwdriver.cd local mode";
++    homepage = "https://github.com/screwdriver-cd/sd-local";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ midchildan ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7a5414477e9d..d60ef9c62255 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11402,6 +11402,8 @@ in
+ 
+   scaff = callPackage ../development/tools/scaff { };
+ 
++  sd-local = callPackage ../development/tools/sd-local { };
++
+   selenium-server-standalone = callPackage ../development/tools/selenium/server { };
+ 
+   selendroid = callPackage ../development/tools/selenium/selendroid { };
