@@ -1,33 +1,38 @@
-From: "hannesweisbach" <hannesweisbach@users.noreply.github.com>
+From: "Hannes Weisbach" <hannes.weisbach@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tbb: fix library install name on macOS
-Date: Sat, 05 Sep 2020 15:43:09 +0000
-Message-ID: <97238@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tbb: fix library install name on macOS
+Date: Sat, 05 Sep 2020 15:43:10 +0000
+Message-ID: <97238.patch.1488e7d1c491@nixpkgs.nixlore.dev>
+In-Reply-To: <97238@nixpkgs.nixlore.dev>
+References: <97238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97238/commits/1488e7d1c4919372dfc45f85ee741a598b224c5e
 X-GitHub-Login: hannesweisbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This fixes issue #97014, by adding fixDarwinDylibNames to nativeBuildInputs.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+by adding fixDarwinDylibNames to nativeBuildInputs
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97238
-base-commit: 193a6a2307b7b29aa11bee309d4aa41840686ab0
+ pkgs/development/libraries/tbb/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/tbb/default.nix b/pkgs/development/libraries/tbb/default.nix
+index 18f9e541acd4..8f045802d3af 100644
+--- a/pkgs/development/libraries/tbb/default.nix
++++ b/pkgs/development/libraries/tbb/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, compiler ? if stdenv.cc.isClang then "clang" else null, stdver ? null }:
++{ stdenv, fetchFromGitHub, fixDarwinDylibNames, compiler ? if stdenv.cc.isClang then "clang" else null, stdver ? null }:
+ 
+ with stdenv.lib; stdenv.mkDerivation rec {
+   pname = "tbb";
+@@ -11,6 +11,8 @@ with stdenv.lib; stdenv.mkDerivation rec {
+     sha256 = "1a39nflw7b2n51jfp3fdprnkpgzaspzww1dckfvaigflfli9s8rj";
+   };
+ 
++  nativeBuildInputs = optional stdenv.isDarwin fixDarwinDylibNames;
++
+   makeFlags = optional (compiler != null) "compiler=${compiler}"
+     ++ optional (stdver != null) "stdver=${stdver}";
+ 
