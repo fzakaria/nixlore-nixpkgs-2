@@ -1,38 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Parasrah" <Parasrah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rssguard: 3.7.0 -> 3.7.2
-Date: Sat, 05 Sep 2020 17:10:35 +0000
-Message-ID: <97244.patch.bfa4aa15a211@nixpkgs.nixlore.dev>
-In-Reply-To: <97244@nixpkgs.nixlore.dev>
-References: <97244@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elixir-ls: init at 0.5.0
+Date: Sat, 05 Sep 2020 17:36:57 +0000
+Message-ID: <97245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97244/commits/bfa4aa15a2115f2a1771988c6ac1df65c1c23f69
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97245
+X-GitHub-Login: Parasrah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/feedreaders/rssguard/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/feedreaders/rssguard/default.nix b/pkgs/applications/networking/feedreaders/rssguard/default.nix
-index 93356dfb4f8d..40b67484360b 100644
---- a/pkgs/applications/networking/feedreaders/rssguard/default.nix
-+++ b/pkgs/applications/networking/feedreaders/rssguard/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rssguard";
--  version = "3.7.0";
-+  version = "3.7.2";
- 
-   src = fetchFromGitHub {
-     owner = "martinrotter";
-     repo = pname;
-     rev = version;
--    sha256 = "1maiazjsnjalx09rq1l84kd86s48cvljnwynv4rj6cln1h0al030";
-+    sha256 = "1l2ra06am6bgwb4q200lhi64sz3np1dzf2vpjh10znxbx0mahbq6";
-   };
- 
-   buildInputs =  [ qtwebengine qttools ];
+close #73231, provide the elixir language server development tool
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notes
+
+Didn't attempt to build from source given the current state of elixir support in `nixpkgs` (no reliable way to fetch elixir dependencies). I renamed the executable scripts to prevent naming conflicts, removed the scripts targeting windows and tested the language server using `kak-lsp` to ensure it functions properly.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97245
+base-commit: 3bbe737da05098bf8651221902d1938287754963
