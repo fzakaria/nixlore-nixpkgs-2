@@ -1,46 +1,35 @@
-From: "Sylvain Fankhauser" <sylvain.fankhauser@liip.ch>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] caddy: 2.0.0 -> 2.1.1
-Date: Sat, 05 Sep 2020 12:18:35 +0000
-Message-ID: <97217.patch.94ed8606c685@nixpkgs.nixlore.dev>
-In-Reply-To: <97217@nixpkgs.nixlore.dev>
-References: <97217@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "texinfo: patch cross-build in non-interactive build mode"
+Date: Sat, 05 Sep 2020 12:18:38 +0000
+Message-ID: <97218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97217/commits/94ed8606c6851e326d91dde1b79774c157b2681f
-X-GitHub-Login: sephii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97218
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/caddy/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+Non-interactive mode is needed for bootstrapping of darwin stdenv.
 
-diff --git a/pkgs/servers/caddy/default.nix b/pkgs/servers/caddy/default.nix
-index 5a7ac8f086f9..1ed6fcd2d525 100644
---- a/pkgs/servers/caddy/default.nix
-+++ b/pkgs/servers/caddy/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "caddy";
--  version = "2.0.0";
-+  version = "2.1.1";
- 
-   subPackages = [ "cmd/caddy" ];
- 
-@@ -10,12 +10,10 @@ buildGoModule rec {
-     owner = "caddyserver";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1c1frfx0qkprhf4var70cncvrw8s9gjag2hygndbd9055hb52bvv";
-+    sha256 = "0c682zrivkawsxlps5hlx8js5zp4ddahg0zi5cr0861gnllbdll0";
-   };
- 
--  vendorSha256 = "09vnci9pp8zp7bvn8zj68wslz2nc54nhcd0ll31sqfjbp00215mj";
--
--  modSha256 = "19sxyvfq1bpg85w8cd1yk2s6rd8759cf2zqs5b6wyny4cak2bl83";
-+  vendorSha256 = "0jzx00c2b8y7zwl73r2fh1826spcd15y39nfzr53s5lay3fvkybc";
- 
-   meta = with stdenv.lib; {
-     homepage = "https://caddyserver.com";
+This reverts commit 765d3e12bc8167dd97dc266c36d809145bfa7584.
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97218
+base-commit: b89f1226cc5e39d5ec49018d94e2f84a402fae75
