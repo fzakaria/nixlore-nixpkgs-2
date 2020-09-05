@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "hannesweisbach" <hannesweisbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Removal of Machine.nested from test-driver broke several tests (chromium, dhparams, initrd-network-ssh, taskserver, virtualbox)
-Date: Sat, 05 Sep 2020 13:10:00 +0000
-Message-ID: <96699.c687609176@nixpkgs.nixlore.dev>
-In-Reply-To: <96699@nixpkgs.nixlore.dev>
-References: <96699@nixpkgs.nixlore.dev>
+Subject: Re: TBB uses @rpath on macOS
+Date: Sat, 05 Sep 2020 15:40:37 +0000
+Message-ID: <97014.c687627135@nixpkgs.nixlore.dev>
+In-Reply-To: <97014@nixpkgs.nixlore.dev>
+References: <97014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96699#issuecomment-687609176
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97014#issuecomment-687627135
+X-GitHub-Login: hannesweisbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aszlig could you add a PR adding this back in?
+Ok, I can confirm that this fixes my issue and results in a working version of KiCad using OCE with TBB for me.
