@@ -1,95 +1,79 @@
 From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/25] cinnamon.cinnamon-gsettings-overrides: init
-Date: Sat, 05 Sep 2020 19:25:31 +0000
-Message-ID: <97256.patch.c08e45ff3b5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/25] vanilla-dmz: 0.4.4 -> 0.4.5 (+license fix)
+Date: Sat, 05 Sep 2020 19:25:32 +0000
+Message-ID: <97256.patch.b5839daf69e3@nixpkgs.nixlore.dev>
 In-Reply-To: <97256@nixpkgs.nixlore.dev>
 References: <97256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97256/commits/c08e45ff3b5d78b4fdf30159ac29b0ed4c2f4594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97256/commits/b5839daf69e3cdff68200cf357fdcf2f74257c4e
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The package debian/copyright states Attribution-ShareAlike 3.0 Unported
+(CC BY-SA 3.0) which is cc-by-sa-30, was wrongly cc-by-nc-sa-30 which is
+unfree
 ---
- .../cinnamon-gsettings-overrides/default.nix  | 57 +++++++++++++++++++
- pkgs/desktops/cinnamon/default.nix            |  1 +
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/desktops/cinnamon/cinnamon-gsettings-overrides/default.nix
+ pkgs/data/icons/vanilla-dmz/default.nix | 26 +++++++++++++++++++------
+ 1 file changed, 20 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/desktops/cinnamon/cinnamon-gsettings-overrides/default.nix b/pkgs/desktops/cinnamon/cinnamon-gsettings-overrides/default.nix
-new file mode 100644
-index 000000000000..7f2e260e5df3
---- /dev/null
-+++ b/pkgs/desktops/cinnamon/cinnamon-gsettings-overrides/default.nix
-@@ -0,0 +1,57 @@
+diff --git a/pkgs/data/icons/vanilla-dmz/default.nix b/pkgs/data/icons/vanilla-dmz/default.nix
+index c92a80527000..55ba320bc988 100644
+--- a/pkgs/data/icons/vanilla-dmz/default.nix
++++ b/pkgs/data/icons/vanilla-dmz/default.nix
+@@ -1,21 +1,34 @@
+-{ stdenv, lib, fetchzip, xorg, hicolor-icon-theme }:
 +{ stdenv
-+, runCommand
-+, nixos-artwork
-+, glib
-+, gtk3
-+, gsettings-desktop-schemas
-+, extraGSettingsOverrides ? ""
-+, extraGSettingsOverridePackages ? []
-+, mint-artwork
-+
-+, muffin
-+, nemo
-+, xapps
-+, cinnamon-desktop
-+, cinnamon-session
-+, cinnamon-settings-daemon
-+, cinnamon-common
++, lib
++, fetchzip
++, xorg
++, hicolor-icon-theme
 +}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "vanilla-dmz";
+-  version = "0.4.4";
++  version = "0.4.5";
 +
-+let
+   src = fetchzip {
+-    url = "http://ftp.de.debian.org/debian/pool/main/d/dmz-cursor-theme/dmz-cursor-theme_${version}.tar.gz";
+-    sha256 = "1l0c0svk7dy0d7icg7j2181wdn3fvks5gmyqnvjk749ppy5ks8mj";
++    url = "mirror://debian/pool/main/d/dmz-cursor-theme/dmz-cursor-theme_${version}.tar.xz";
++    sha256 = "14r8fri4byyzavzdifpga6118hxqjwpzd11xxj28s16zxcanq16m";
+   };
+-  buildInputs = [ xorg.xcursorgen ];
 +
-+  gsettingsOverridePackages = [
-+    # from
-+    mint-artwork
++  buildInputs = [
++    xorg.xcursorgen
++  ];
 +
-+    # on
-+    muffin
-+    nemo
-+    xapps
-+    cinnamon-desktop
-+    cinnamon-session
-+    cinnamon-settings-daemon
-+    cinnamon-common
-+    gtk3
-+  ] ++ extraGSettingsOverridePackages;
+   propagatedBuildInputs = [
+     hicolor-icon-theme
+   ];
 +
-+in
+   dontDropIconThemeCache = true;
 +
-+with stdenv.lib;
+   buildPhase = ''
+     cd DMZ-White/pngs; ./make.sh; cd -
+     cd DMZ-Black/pngs; ./make.sh; cd -
+   '';
 +
-+# TODO: Having https://github.com/NixOS/nixpkgs/issues/54150 would supersede this
-+runCommand "cinnamon-gsettings-overrides" {}
-+  ''
-+     schema_dir=$out/share/gsettings-schemas/nixos-gsettings-overrides/glib-2.0/schemas
+   installPhase = ''
+     install -d $out/share/icons/Vanilla-DMZ/cursors
+     cp -a DMZ-White/xcursors/* $out/share/icons/Vanilla-DMZ/cursors
+@@ -25,11 +38,12 @@ stdenv.mkDerivation rec {
+     cp -a DMZ-Black/xcursors/* $out/share/icons/Vanilla-DMZ-AA/cursors
+     install -Dm644 DMZ-Black/index.theme $out/share/icons/Vanilla-DMZ-AA/index.theme
+   '';
 +
-+     mkdir -p $schema_dir
-+
-+     ${concatMapStrings (pkg: "cp -rf ${glib.getSchemaPath pkg}/*.xml ${glib.getSchemaPath pkg}/*.gschema.override $schema_dir\n") gsettingsOverridePackages}
-+
-+     chmod -R a+w $out/share/gsettings-schemas/nixos-gsettings-overrides
-+
-+     cat - > $schema_dir/nixos-defaults.gschema.override <<- EOF
-+     ${extraGSettingsOverrides}
-+     EOF
-+
-+     ${glib.dev}/bin/glib-compile-schemas $schema_dir
-+  ''
-diff --git a/pkgs/desktops/cinnamon/default.nix b/pkgs/desktops/cinnamon/default.nix
-index cc7489597675..e406da2b8e56 100644
---- a/pkgs/desktops/cinnamon/default.nix
-+++ b/pkgs/desktops/cinnamon/default.nix
-@@ -15,6 +15,7 @@ lib.makeScope pkgs.newScope (self: with self; {
-   cinnamon-common = callPackage ./cinnamon-common { };
-   cinnamon-control-center = callPackage ./cinnamon-control-center { };
-   cinnamon-desktop = callPackage ./cinnamon-desktop { };
-+  cinnamon-gsettings-overrides = callPackage ./cinnamon-gsettings-overrides { };
-   cinnamon-menus = callPackage ./cinnamon-menus { };
-   cinnamon-translations = callPackage ./cinnamon-translations { };
-   cinnamon-screensaver = callPackage ./cinnamon-screensaver { };
+   meta = with lib; {
+     homepage = "http://jimmac.musichall.cz";
+     description = "A style neutral scalable cursor theme";
+     platforms = platforms.all;
+-    license = licenses.cc-by-nc-sa-30;
++    license = licenses.cc-by-sa-30;
+     maintainers = with maintainers; [ cstrahan ];
+   };
+ }
