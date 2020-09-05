@@ -1,40 +1,38 @@
 From: "Thomas Tuegel" <thomas.tuegel@runtimeverification.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/59] pyqt5: Use Qt 5.14
-Date: Sat, 05 Sep 2020 16:50:16 +0000
-Message-ID: <97242.patch.65b0805f8f38@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/59] plasma5: mark broken with Qt >= 5.15
+Date: Sat, 05 Sep 2020 16:50:17 +0000
+Message-ID: <97242.patch.575b3a053aac@nixpkgs.nixlore.dev>
 In-Reply-To: <97242@nixpkgs.nixlore.dev>
 References: <97242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97242/commits/65b0805f8f38b3d2a6585f4217f026c011cd2cbf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97242/commits/575b3a053aacd5630b44cc73c4e5505baebfe6d5
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/plasma-5/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e17ccce7f27f..2ef6bdebe862 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5187,7 +5187,7 @@ in {
+diff --git a/pkgs/desktops/plasma-5/default.nix b/pkgs/desktops/plasma-5/default.nix
+index 265c22b55655..8ab4b60156c6 100644
+--- a/pkgs/desktops/plasma-5/default.nix
++++ b/pkgs/desktops/plasma-5/default.nix
+@@ -36,6 +36,7 @@ let
+   };
  
-   pyqt4 = callPackage ../development/python-modules/pyqt/4.x.nix { inherit (pkgs) pkgconfig; };
+   mkDerivation = libsForQt5.callPackage ({ mkDerivation }: mkDerivation) {};
++  qtbase = libsForQt5.callPackage ({ qtbase }: qtbase) {};
  
--  pyqt5 = pkgs.libsForQt5.callPackage ../development/python-modules/pyqt/5.x.nix { pythonPackages = self; };
-+  pyqt5 = pkgs.libsForQt514.callPackage ../development/python-modules/pyqt/5.x.nix { pythonPackages = self; };
+   packages = self: with self;
+     let
+@@ -82,6 +83,7 @@ let
+             setupHook = args.setupHook or defaultSetupHook;
  
-   pyqt5_with_qtmultimedia = self.pyqt5.override { withMultimedia = true; };
- 
-@@ -5200,7 +5200,7 @@ in {
- 
-   pyqtgraph = callPackage ../development/python-modules/pyqtgraph { };
- 
--  pyqtwebengine = pkgs.libsForQt5.callPackage ../development/python-modules/pyqtwebengine { pythonPackages = self; };
-+  pyqtwebengine = pkgs.libsForQt514.callPackage ../development/python-modules/pyqtwebengine { pythonPackages = self; };
- 
-   pyquery = callPackage ../development/python-modules/pyquery { };
- 
+             meta = {
++              broken = lib.versionAtLeast qtbase.version "5.15";
+               license = with lib.licenses; [
+                 lgpl21Plus lgpl3Plus bsd2 mit gpl2Plus gpl3Plus fdl12
+               ];
