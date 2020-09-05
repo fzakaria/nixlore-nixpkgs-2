@@ -1,34 +1,101 @@
-From: "Church-" <Church-@users.noreply.github.com>
+From: "Noah Hendrickson" <nhendrickson@backtrace.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/step-ca: Adding module for step-ca
-Date: Sat, 05 Sep 2020 13:20:23 +0000
-Message-ID: <97225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/step-ca: Adding module for step-ca.
+Date: Sat, 05 Sep 2020 13:20:24 +0000
+Message-ID: <97225.patch.b9fc56839041@nixpkgs.nixlore.dev>
+In-Reply-To: <97225@nixpkgs.nixlore.dev>
+References: <97225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97225/commits/b9fc5683904127b343a45af8495a2d3a1db7c402
 X-GitHub-Login: Church-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixos: Adding module for step-ca, set up by default to allow for both regular x.509 certs and SSH certs as well.
-
-###### Motivation for this change
-There wasn't already a module, and having an easily set up root CA is something I've found to be fairly useful.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97225
-base-commit: 9d60354faee3ec42fccd724fa795ac2f64bef82d
+ nixos/modules/services/security/step-ca.nix | 76 +++++++++++++++++++++
+ 1 file changed, 76 insertions(+)
+ create mode 100644 nixos/modules/services/security/step-ca.nix
+
+diff --git a/nixos/modules/services/security/step-ca.nix b/nixos/modules/services/security/step-ca.nix
+new file mode 100644
+index 000000000000..22cc78251f40
+--- /dev/null
++++ b/nixos/modules/services/security/step-ca.nix
+@@ -0,0 +1,76 @@
++{ config, lib, pkgs, ... }:
++
++let cfg = config.services.step-ca;
++
++in {
++  options = {
++    services.step-ca = {
++      enable = lib.mkEnableOption "Step CA PKI Server.";
++      dataDir = lib.mkOption {
++        type = lib.types.path;
++        default = "/var/lib/step-ca";
++        description = "Directory to store Step CA Service data";
++      };
++      name = lib.mkOption {
++        type = lib.types.str;
++        default = "SmallStep CA";
++        description = "Name of your CA.";
++      };
++      hostname = lib.mkOption {
++        type = lib.types.str;
++        default = "localhost";
++        description = "Hostname/FQDN of your CA.";
++
++      };
++      address = lib.mkOption {
++        type = lib.types.str;
++        default = "";
++        description = "Address to listen at, defaults to all interfaces.";
++      };
++      port = lib.mkOption {
++        type = lib.types.int;
++        default = 9075;
++        description = "Port to listen on.";
++      };
++      passwordFile = lib.mkOption {
++        type = lib.types.str;
++        default = "";
++        description =
++          "Path to file containing password of your first provisioner.";
++      };
++      user = lib.mkOption {
++        type = lib.types.str;
++        default = "admin";
++        description = "";
++      };
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    systemd.services.step-ca = {
++      wantedBy = [ "multi-user.target" ];
++      after = [ "network.target" ];
++      path = [ pkgs.coreutils pkgs.step-ca pkgs.step-cli ];
++      environment = { STEPPATH = "${cfg.dataDir}"; };
++      script = ''
++        mkdir -p ${cfg.dataDir}
++        if [ ! -f "${cfg.dataDir}/ca-is-init" ]; then
++          step ca init --ssh --name ${cfg.name} --dns ${cfg.hostname} \
++            --address ${cfg.address}:${
++              toString cfg.port
++            } --provisioner ${cfg.user}\
++               --password-file ${cfg.passwordFile}
++          touch ${cfg.dataDir}/ca-is-init
++        fi
++        step-ca $(step path)/config/ca.json --password-file ${cfg.passwordFile}
++      '';
++      serviceConfig = {
++        Type = "simple";
++        ExecReload = "/run/current-system/sw/bin/kill -HUP $MAINPID";
++        PIDFile = "step-ca.pid";
++        Restart = "on-failure";
++        WorkingDirectory = cfg.dataDir;
++      };
++    };
++  };
++}
