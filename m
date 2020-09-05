@@ -1,55 +1,49 @@
 From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/25] cinnamon.muffin: 4.4.2 -> 4.6.3
-Date: Sat, 05 Sep 2020 19:25:23 +0000
-Message-ID: <97256.patch.9e13c3be9cb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/25] cinnamon.nemo: 4.4.1 -> 4.6.5
+Date: Sat, 05 Sep 2020 19:25:24 +0000
+Message-ID: <97256.patch.0a7e5e4d0139@nixpkgs.nixlore.dev>
 In-Reply-To: <97256@nixpkgs.nixlore.dev>
 References: <97256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97256/commits/9e13c3be9cb16676bba367ab8857b08adc47b252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97256/commits/0a7e5e4d0139c8d9115847e0b129d815901ca3d9
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/cinnamon/muffin/default.nix | 19 ++-----------------
- 1 file changed, 2 insertions(+), 17 deletions(-)
+ pkgs/desktops/cinnamon/nemo/default.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/desktops/cinnamon/muffin/default.nix b/pkgs/desktops/cinnamon/muffin/default.nix
-index 2913d4761ff8..0ec606195029 100644
---- a/pkgs/desktops/cinnamon/muffin/default.nix
-+++ b/pkgs/desktops/cinnamon/muffin/default.nix
-@@ -35,30 +35,15 @@
+diff --git a/pkgs/desktops/cinnamon/nemo/default.nix b/pkgs/desktops/cinnamon/nemo/default.nix
+index 419aaf249f70..8faaf6bf34c0 100644
+--- a/pkgs/desktops/cinnamon/nemo/default.nix
++++ b/pkgs/desktops/cinnamon/nemo/default.nix
+@@ -20,7 +20,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "muffin";
--  version = "4.4.2";
-+  version = "4.6.3";
+   pname = "nemo";
+-  version = "4.4.1";
++  version = "4.6.5";
  
-   src = fetchFromGitHub {
+   # TODO: add plugins support (see https://github.com/NixOS/nixpkgs/issues/78327)
+ 
+@@ -28,16 +28,9 @@ stdenv.mkDerivation rec {
      owner = "linuxmint";
      repo = pname;
      rev = version;
--    sha256 = "1kzjw4a5p69j8x55vpbpn6gy8pkbbyii6kzw2nzbypmipgnnijw8";
-+    sha256 = "1p8irzf20wari1id5rfx5sypywih1jsrmn0f83zlyhc5fxg02r5p";
+-    sha256 = "0sskq0rssxvna937md446x1489hkhxys1zq03hvl8asjqa259w2q";
++    sha256 = "04rgdph9pxdj5wzzv2i0pgyhg3s74nh9jf1ry9z6v5bvv222ili4";
    };
  
 -  patches = [
--    # backport patch that disables wayland components via build flags
--    # https://github.com/linuxmint/muffin/pull/548#issuecomment-578316820
--    (fetchpatch {
--      url = "https://github.com/linuxmint/muffin/commit/f78bf5b309b3d306848f47cc241b31e9399999a7.patch";
--      sha256 = "1c79aa9w2v23xlz86x3l42pavwrqx5d6nmfd9nms29hjsk8mpf4i";
--    })
--    # mute some warnings that caused build failures
--    # https://github.com/linuxmint/muffin/issues/535#issuecomment-536917143
--    (fetchpatch {
--      url = "https://src.fedoraproject.org/rpms/muffin/raw/6b0af3a22173e374804371a1cca74e23d696dd37/f/0001-fix-warnings-when-compiling.patch";
--      sha256 = "15wdbn3afn3103v7rq1icp8n0vqqwrrya03h0g2rzqlrsc7wrvzw";
+-    (fetchpatch { # details see https://github.com/linuxmint/nemo/pull/2303
+-      url = "https://github.com/linuxmint/nemo/pull/2303/commits/9c1ec7812abe712419317df07d6b64623e8f639d.patch";
+-      sha256 = "09dz7lq3i47rbvycawrxwgjmd9g1mhb76ibx2vq85wck6r08arml";
 -    })
 -  ];
 -
+   outputs = [ "out" "dev" ];
+ 
    buildInputs = [
-     gtk3
-     glib
