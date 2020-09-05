@@ -1,31 +1,29 @@
 From: "LouisDK1" <LouisDK1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] appmenu-gtk-module: init at 0.7.6
-Date: Sat, 05 Sep 2020 21:07:34 +0000
-Message-ID: <95412.c687663339@nixpkgs.nixlore.dev>
-In-Reply-To: <95412@nixpkgs.nixlore.dev>
-References: <95412@nixpkgs.nixlore.dev>
+Date: Sat, 05 Sep 2020 21:14:03 +0000
+Message-ID: <95412.rc483990466@nixpkgs.nixlore.dev>
+In-Reply-To: <95412.rc483937020@nixpkgs.nixlore.dev>
+References: <95412@nixpkgs.nixlore.dev> <95412.rc483937020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95412#issuecomment-687663339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95412#discussion_r483990466
 X-GitHub-Login: LouisDK1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace 
+> diff --git a/pkgs/development/libraries/appmenu-gtk-module/default.nix b/pkgs/development/libraries/appmenu-gtk-module/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    owner = "vala-panel-project";
+> +    repo = "vala-panel-appmenu";
+> +    rev = "$version";
+> +    sha256 = "sha256:0j6jm34gp1slxvqhwk3r9zngrf73w4vp5s7jv0bj5xh0ns49x81d";
+> +  };
+> +#  sourceRoot = "source/subprojects/appmenu-gtk-module";
+> +  nativeBuildInputs = [ meson cmake pkg-config systemd gtk-doc docbook-xsl-nons ninja ];
+> +  buildInputs = [ glib gtk2 gtk3 ];
 
-I've tried this command:
-> grep -R 'GTK_MODULES' ~/nixpkgs
-- but it does not seem like any packages has 'GTK_MODULES' manually configured.
+@worldofpeace Good idea. Will look into that.
 
-I've also looked in /nix/store but have yet to find if 'GTK_MODULES' is loaded in the source code for eg. mate-terminal.
-
-In Arch Linux appmenu is also present in both a gtk 2 and 3 version but only the gtk 3 version gets loaded with gtk 3 apps.
-
-When looking at this:
-> ~/nixpkgs/nixos/modules/programs/environment.nix: GTK_PATH = [ "/lib/gtk-2.0" "/lib/gtk-3.0" ];
-- and the the error output while starting mate-terminal: 
-> (mate-terminal:4179): Gtk-WARNING **: 20:34:49.300: GTK+ module /run/current-system/sw/lib/gtk-2.0/modules/libappmenu-gtk-module.so cannot be loaded.
-- it seems to me that there's a bug in nix where it first tries to load gtk-2.0 with gtk 3 apps.
-
-Could this be because GTK_PATH is exported system wide in NixOS whereas in Arch is just set automatically at run time?
+The comment below was written before I saw your reply.
