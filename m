@@ -1,38 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "davidtwco" <davidtwco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oppai-ng: 3.2.3 -> 3.3.0
-Date: Sat, 05 Sep 2020 12:30:26 +0000
-Message-ID: <97220.patch.717d3779d930@nixpkgs.nixlore.dev>
-In-Reply-To: <97220@nixpkgs.nixlore.dev>
-References: <97220@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mdcat: 0.20.0 -> 0.21.1
+Date: Sat, 05 Sep 2020 12:32:17 +0000
+Message-ID: <97221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97220/commits/717d3779d930b588f50e6931adafb7600b38a148
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97221
+X-GitHub-Login: davidtwco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/oppai-ng/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update to most recent version of mdcat.
 
-diff --git a/pkgs/tools/misc/oppai-ng/default.nix b/pkgs/tools/misc/oppai-ng/default.nix
-index 46b2fd444ec4..e44999d1c348 100644
---- a/pkgs/tools/misc/oppai-ng/default.nix
-+++ b/pkgs/tools/misc/oppai-ng/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "oppai-ng";
--  version = "3.2.3";
-+  version = "3.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "Francesco149";
-     repo = pname;
-     rev = version;
--    sha256 = "1wrnpnx1yl0pdzmla4knlpcwy7baamy2wpdypnbdqxrn0zkw7kzk";
-+    sha256 = "0ymprwyv92pr58851wzryymhfznnpwcbg4m1yri0c9cyzvabwmfk";
-   };
- 
-   buildPhase = ''
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97221
+base-commit: dc5c37e5a2f659b4d21f32f49e577398443d8728
