@@ -1,31 +1,18 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos-install: add support for flakes
-Date: Sat, 05 Sep 2020 19:30:44 +0000
-Message-ID: <95194.rc483980680@nixpkgs.nixlore.dev>
-In-Reply-To: <95194.rc483980200@nixpkgs.nixlore.dev>
-References: <95194@nixpkgs.nixlore.dev> <95194.rc483980200@nixpkgs.nixlore.dev>
+Date: Sat, 05 Sep 2020 19:30:50 +0000
+Message-ID: <95194.c687652719@nixpkgs.nixlore.dev>
+In-Reply-To: <95194@nixpkgs.nixlore.dev>
+References: <95194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95194#discussion_r483980680
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95194#issuecomment-687652719
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
-> @@ -92,14 +110,32 @@ if [[ ${NIXOS_CONFIG:0:1} != / ]]; then
-> [...]
->      exit 1
->  fi
->  
->  # A place to drop temporary stuff.
-> -tmpdir="$(mktemp -d -p $mountPoint)"
-> -trap "rm -rf $tmpdir" EXIT
-> +tmpdir="$(mktemp -d -p "$mountPoint")"
-> +trap 'rm -rf $tmpdir' EXIT
-
-The second argument to `trap` is evaluated as a shell command, so it will expand the value of `tmpdir` that's in scope when the trap runs (and submit it to word splitting and globbing, for lack of double quotes).
-The correct quoting would be
-```suggestion
-trap 'rm -rf "$tmpdir"' EXIT
+So @cole-h cleared up on IRC that my reading skills aren't that great today :rofl: 
+```
+worldofpeace: btw we went over that yesterday -- in a trap, single quotes don't prevent expansion unless the variable is single-quoted inside those single-quotes (iirc)
 ```
