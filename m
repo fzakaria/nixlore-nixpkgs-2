@@ -1,19 +1,35 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gotify's HTTP framework is in debug mode
-Date: Sat, 05 Sep 2020 14:06:36 +0000
-Message-ID: <97210.c687616137@nixpkgs.nixlore.dev>
-In-Reply-To: <97210@nixpkgs.nixlore.dev>
-References: <97210@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/testing: remove remaining coverage-data logic
+Date: Sat, 05 Sep 2020 14:08:56 +0000
+Message-ID: <97231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97210#issuecomment-687616137
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97231
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But we do build it in production mode, ([upstream docs](https://gotify.net/docs/build)) according to this:
+This isn't used anymore as per
+https://github.com/NixOS/nixpkgs/pull/72354#discussion_r451031449.
 
-https://github.com/NixOS/nixpkgs/blob/f3bf0f173ec9b302c2613dfb6d76dc49b889f321/pkgs/servers/gotify/default.nix#L52
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/issues/72828
 
-I tried also setting `GIN_MODE=release` during build and during run and it did not help. Maybe consult upstream?
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97231
+base-commit: 4b7401bb5b32d20f7f94e3a61daec9b12d700f32
