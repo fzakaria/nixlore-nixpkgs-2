@@ -1,65 +1,38 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python-engineio: 3.13.0 -> 3.13.2 (fix build)
-Date: Sat, 05 Sep 2020 09:51:29 +0000
-Message-ID: <97209.patch.ca69d3cbac37@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3.pkgs.python-language-server: 0.33.1 -> 0.34.1
+Date: Sat, 05 Sep 2020 09:51:30 +0000
+Message-ID: <97209.patch.3b8542392fab@nixpkgs.nixlore.dev>
 In-Reply-To: <97209@nixpkgs.nixlore.dev>
 References: <97209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97209/commits/ca69d3cbac37708357d230a4a9c06ec9309b911c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97209/commits/3b8542392fabeb9d34a5d487772d8a0687fd3570
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-engineio/default.nix      | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ .../python-modules/python-language-server/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-engineio/default.nix b/pkgs/development/python-modules/python-engineio/default.nix
-index 1c48cfa6c66b..a74ee0455f2f 100644
---- a/pkgs/development/python-modules/python-engineio/default.nix
-+++ b/pkgs/development/python-modules/python-engineio/default.nix
-@@ -9,17 +9,18 @@
- , tornado
- , websocket_client
- , websockets
-+, pytestCheckHook
- }:
+diff --git a/pkgs/development/python-modules/python-language-server/default.nix b/pkgs/development/python-modules/python-language-server/default.nix
+index c223ccb89b8c..173d6f2a3d5e 100644
+--- a/pkgs/development/python-modules/python-language-server/default.nix
++++ b/pkgs/development/python-modules/python-language-server/default.nix
+@@ -21,13 +21,13 @@ in
  
  buildPythonPackage rec {
-   pname = "python-engineio";
--  version = "3.13.0";
-+  version = "3.13.2";
+   pname = "python-language-server";
+-  version = "0.33.1";
++  version = "0.34.1";
  
    src = fetchFromGitHub {
-     owner = "miguelgrinberg";
-     repo = "python-engineio";
-     rev = "v${version}";
--    sha256 = "1fgfrgcvjg3fyza5lhl1l9cfq073xrwwhh3xs178csrjz4s8s378";
-+    sha256 = "1hn5nnxp7y2dpf52vrwdxza2sqmzj8admcnwgjkmcxk65s2dhvy1";
+     owner = "palantir";
+     repo = "python-language-server";
+     rev = version;
+-    sha256 = "064ck4ikrrrhq8wjpbs5k6hzkrjvfg91pd6351471xpsij0kj16f";
++    sha256 = "sha256-/tVzaoyUO6+7DSvnf3JxpcTY0rU+hHBu5qlru/ZTpxU=";
    };
  
-   propagatedBuildInputs = [
-@@ -34,15 +35,19 @@ buildPythonPackage rec {
-     tornado
-     websocket_client
-     websockets
-+    pytestCheckHook
-   ];
- 
--  # make /etc/protocols accessible to fix socket.getprotobyname('tcp') in sandbox
-   preCheck = stdenv.lib.optionalString stdenv.isLinux ''
--    export NIX_REDIRECTS=/etc/protocols=${iana-etc}/etc/protocols \
-+    echo "nameserver 127.0.0.1" > resolv.conf
-+    export NIX_REDIRECTS=/etc/protocols=${iana-etc}/etc/protocols:/etc/resolv.conf=$(realpath resolv.conf) \
-       LD_PRELOAD=${libredirect}/lib/libredirect.so
-   '';
-   postCheck = "unset NIX_REDIRECTS LD_PRELOAD";
- 
-+  # somehow effective log level does not change?
-+  disabledTests = [ "test_logger" ];
-+
-   meta = with stdenv.lib; {
-     description = "Engine.IO server";
-     homepage = "https://github.com/miguelgrinberg/python-engineio/";
+   postPatch = ''
