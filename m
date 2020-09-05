@@ -1,26 +1,25 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/displayManager: add XDG_SESSION_ID to systemd user environment
-Date: Sat, 05 Sep 2020 13:36:20 +0000
-Message-ID: <93764.rc483951838@nixpkgs.nixlore.dev>
-In-Reply-To: <93764.patch.660882d88301@nixpkgs.nixlore.dev>
-References: <93764@nixpkgs.nixlore.dev> <93764.patch.660882d88301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mitmproxy: convert to python3Packages
+Date: Sat, 05 Sep 2020 14:14:43 +0000
+Message-ID: <93701.c687617096@nixpkgs.nixlore.dev>
+In-Reply-To: <93701@nixpkgs.nixlore.dev>
+References: <93701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93764#discussion_r483951838
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93701#issuecomment-687617096
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/display-managers/default.nix b/nixos/modules/services/x11/display-managers/default.nix
-> @@ -70,6 +63,12 @@ let
->            ${xorg.xrdb}/bin/xrdb -merge ~/.Xdefaults
->        fi
->  
-> +      # Import environment variables into the systemd user environment.
-> +      ${optionalString (cfg.displayManager.importedVariables != []) (
-> +        "${config.systemd.package}/bin/systemctl --user import-environment "
+> Due to how python can only import one version of a module, introducing many versions of a given dependency is not feasible
 
-This should be ` /run/current-system/systemd/bin/systemctl` - we always want to signal systemctl from the currently running systemd, not whatever systemd the (now switched-to) configuration should be running with.
+@jonringer I've been thinking about the fundamental "why?"s of this lately, because I realized that it's not as if even c allows you to "import" (link to) more than one version of a library at once. And we don't have this "one version" stipulation with `pkgs/development/libraries/`. I think the difference really is that with python we expect to be able to compose an arbitrary collection of python packages together into an env and for it to "just work", a common python pattern that doesn't have a straight equivalent in the world of c libraries.
 
-Also see https://github.com/NixOS/nixpkgs/pull/88492 which originally introduced it like that.
+Anyway as far as I'm concerned, this is something that you've removed from my todo list, @veehaitch.
+
+Though I think you might have got the patch's hash wrong (I get `1z5r8izg5nvay01ywl3xc6in1vjfi9f144j057p3k5rzfliv49gg`). And it's always nice to give `fetchpatch` patches a name, e.g. `name = "urwid-lt-2.1.0.patch";`
+
+And this'll need a rebase so that it survives the big `python-packages.nix` sort of 2020.
+
+Otherwise WFM macos 10.14. :+1:
