@@ -1,15 +1,33 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "TethysSvensson" <TethysSvensson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plasma-workspace: plasmashell not working properly after recent upgrade
-Date: Sat, 05 Sep 2020 20:12:07 +0000
-Message-ID: <97157.c687657478@nixpkgs.nixlore.dev>
-In-Reply-To: <97157@nixpkgs.nixlore.dev>
-References: <97157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emulsion: init at 5.0
+Date: Sat, 05 Sep 2020 20:16:27 +0000
+Message-ID: <97260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97157#issuecomment-687657478
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97260
+X-GitHub-Login: TethysSvensson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Thra11 But `plasmashell --version` utters `5.17.5` on generations with this problem. Or is it because some programs actually make use of the v5.18.5 `plasma-workspace`?
+###### Motivation for this change
+
+###### Things done
+
+Add [emulsion](https://github.com/ArturKovacs/emulsion), a fast and  minimalistic image viewer written in rust.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97260
+base-commit: 964606d40f2db6fde24da4637a44991211b2e6a4
