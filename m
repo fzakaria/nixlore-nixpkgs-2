@@ -1,42 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qbec: 0.12.1 -> 0.12.2
-Date: Sat, 05 Sep 2020 15:11:53 +0000
-Message-ID: <97236.patch.86b85c079cbc@nixpkgs.nixlore.dev>
-In-Reply-To: <97236@nixpkgs.nixlore.dev>
-References: <97236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sd-local: init at 1.0.5
+Date: Sat, 05 Sep 2020 15:18:53 +0000
+Message-ID: <97237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97236/commits/86b85c079cbcba504927f75199842a64ca1e9cf1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97237
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/qbec/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cluster/qbec/default.nix b/pkgs/applications/networking/cluster/qbec/default.nix
-index 508e0b656d6f..18a753ca3cae 100644
---- a/pkgs/applications/networking/cluster/qbec/default.nix
-+++ b/pkgs/applications/networking/cluster/qbec/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "qbec";
--  version = "0.12.1";
-+  version = "0.12.2";
- 
-   src = fetchFromGitHub {
-     owner = "splunk";
-     repo = "qbec";
-     rev = "v${version}";
--    sha256 = "1g90z155nhcblr48qypw8qw3l8g4dz33iflv4cg4xrhwjp8dfbv9";
-+    sha256 = "10bf9ja44n1gzhb5znqbmr1xjc87akrsdyxfvrz4f5bd3p1fh6j0";
-   };
- 
--  vendorSha256 = "15hbjghi2ifylg7nr85qlk0alsy97h9zj6hf5w84m76dla2bcjf3";
-+  vendorSha256 = "0xkmccm6cyw1p5mah7psbpfsfaw8f09r1a2k4iksfggrn9mimaam";
- 
-   doCheck = false;
- 
+sd-local is a command line tool to run screwdriver.cd CI jobs on local development machines.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97237
+base-commit: 6150ee8590ebc603248f5672da44e26d1ab23f69
