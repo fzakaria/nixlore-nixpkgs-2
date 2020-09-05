@@ -1,35 +1,36 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "khumba" <khumba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] slackcat: init at 1.6
-Date: Fri, 04 Sep 2020 23:55:28 +0000
-Message-ID: <96222.c687478863@nixpkgs.nixlore.dev>
-In-Reply-To: <96222@nixpkgs.nixlore.dev>
-References: <96222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linuxPackages.system76, system76-acpi, system76-io: init at 1.0.x
+Date: Sat, 05 Sep 2020 00:56:43 +0000
+Message-ID: <96514.c687499604@nixpkgs.nixlore.dev>
+In-Reply-To: <96514@nixpkgs.nixlore.dev>
+References: <96514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96222#issuecomment-687478863
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96514#issuecomment-687499604
+X-GitHub-Login: khumba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @dali99 Thanks for your review. Do I need to add myself as a maintainer or the package developer themself?
+> According to `nix-review` some older kernels don't built with this kernel module:
+> 
+> ```
+> ...
+> 
+> 4 packages failed to build:
+> linuxPackages_4_4.system76 linuxPackages_4_4.system76-acpi linuxPackages_4_9.system76 linuxPackages_4_9.system76-acpi
+> 
+> ...
+> ```
+> 
+> I would add something like to each affected package
+> 
+> ```
+> broken = versionOlder kernel.version "4.9" || stdenv.isAarch64;
+> ```
+> 
+> (assuming that this driver does not make sense on aarch64 anyway).
 
-You add yourself
+Good point.  I've blacklisted them for versions below 4.14, since that's the lowest version in Nixpkgs that builds.  After remembering to remove `allowBroken = true;` from my `~/.config/nixpkgs/config.nix`, nixpkgs-review is still trying to build these targets, although I can confirm that evaluating e.g. `linuxPackages_4_4.system76.meta.broken` in `nix repl` shows true.  I'm not sure why I don't see "N packages marked as broken and skipped:" myself.
 
-For more information you can read
-https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md and the linked guides in it :smiley: 
-
-In your case you should have two commits
-One adding you to the maintainers list
-```
-maintainers: add nasadorian
-```
-With the relevant information to `maintainers/maintainer-list.nix `
-
-The other commit should be
-```
-slackcat: init at 1.6
-```
-adding the package itself.
-
-There should be no more commits (so you need to force push your branch)
+Is the aarch64 check necessary?  I've only listed i686 and x86_64 as supported platforms.
