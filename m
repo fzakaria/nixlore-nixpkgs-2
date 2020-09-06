@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/qemu-vm: Fix and update system.requiredKernelConfig entries
-Date: Sun, 06 Sep 2020 10:39:52 +0000
-Message-ID: <96912.c687752710@nixpkgs.nixlore.dev>
-In-Reply-To: <96912@nixpkgs.nixlore.dev>
-References: <96912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beets: Fix wavpack mediafile test
+Date: Sun, 06 Sep 2020 10:46:01 +0000
+Message-ID: <96886.merged.1599389161@nixpkgs.nixlore.dev>
+In-Reply-To: <96886@nixpkgs.nixlore.dev>
+References: <96886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96912#issuecomment-687752710
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96886
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-might interest you https://github.com/NixOS/nixpkgs/pull/69013
+Merged into master as 91ad566e18b28cc52bf7ed1ea13390929b2ec103.
