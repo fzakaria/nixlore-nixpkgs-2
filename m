@@ -1,62 +1,25 @@
-From: =?utf-8?q?James_=E2=80=98Twey=E2=80=99_Kay?= <twey@twey.co.uk>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imgsize: init at 2.1
-Date: Sun, 06 Sep 2020 03:27:16 +0000
-Message-ID: <97273.patch.ce9dfda90659@nixpkgs.nixlore.dev>
-In-Reply-To: <97273@nixpkgs.nixlore.dev>
-References: <97273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushell: enable for aarch64
+Date: Sun, 06 Sep 2020 03:31:24 +0000
+Message-ID: <97262.rc484015974@nixpkgs.nixlore.dev>
+In-Reply-To: <97262.patch.6668937f5705@nixpkgs.nixlore.dev>
+References: <97262@nixpkgs.nixlore.dev> <97262.patch.6668937f5705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97273/commits/ce9dfda90659e5d65ae904ce79c6243cee699764
-X-GitHub-Login: Twey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97262#discussion_r484015974
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/imgsize/default.nix        | 23 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/python-modules/imgsize/default.nix
+> diff --git a/pkgs/shells/nushell/default.nix b/pkgs/shells/nushell/default.nix
+> @@ -51,7 +51,7 @@ rustPlatform.buildRustPackage rec {
+>      homepage = "https://www.nushell.sh/";
+>      license = licenses.mit;
+>      maintainers = with maintainers; [ filalex77 johntitor marsam ];
+> -    platforms = [ "x86_64-linux" "i686-linux" "x86_64-darwin" ];
+> +    platforms = [ "x86_64-linux" "i686-linux" "x86_64-darwin" "aarch64-linux" ];
 
-diff --git a/pkgs/development/python-modules/imgsize/default.nix b/pkgs/development/python-modules/imgsize/default.nix
-new file mode 100644
-index 000000000000..d4f066b8b0b2
---- /dev/null
-+++ b/pkgs/development/python-modules/imgsize/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv
-+, buildPythonPackage
-+, fetchFromGitHub
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "imgsize";
-+  version = "2.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "ojii";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "0k24qj4i996fz7lpjrs36il6lp51rh13b0j2wip87cy5v9109m2d";
-+  };
-+
-+  meta = with stdenv.lib; {
-+    description = "Pure Python image size library";
-+    homepage = "https://github.com/ojii/imgsize";
-+    license = with licenses; [ bsd3 ];
-+    maintainers = with maintainers; [ twey ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d6ce5710f8ab..c0a201973016 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2794,6 +2794,8 @@ in {
- 
-   imgaug = callPackage ../development/python-modules/imgaug { };
- 
-+  imgsize = callPackage ../development/python-modules/imgsize { };
-+
-   immutables = callPackage ../development/python-modules/immutables { };
- 
-   impacket = callPackage ../development/python-modules/impacket { };
+I think we can assume it builds on all platforms
+```suggestion
+```
