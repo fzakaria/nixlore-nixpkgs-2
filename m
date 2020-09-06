@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: 3.1.1929.45-1 -> 3.2.1967.47-1
-Date: Sun, 06 Sep 2020 04:55:07 +0000
-Message-ID: <96842.c687700836@nixpkgs.nixlore.dev>
-In-Reply-To: <96842@nixpkgs.nixlore.dev>
-References: <96842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/syncthing: add ignoreDelete folder option
+Date: Sun, 06 Sep 2020 05:02:27 +0000
+Message-ID: <96659.c687701453@nixpkgs.nixlore.dev>
+In-Reply-To: <96659@nixpkgs.nixlore.dev>
+References: <96659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96842#issuecomment-687700836
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96659#issuecomment-687701453
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-builds runs and functions as expected on NixOS.
+Thanks!
