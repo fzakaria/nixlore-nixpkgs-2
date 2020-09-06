@@ -1,15 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] initrd: cross compile fix
-Date: Sat, 05 Sep 2020 19:43:34 +0000
-Message-ID: <96005.c687654238@nixpkgs.nixlore.dev>
-In-Reply-To: <96005@nixpkgs.nixlore.dev>
-References: <96005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.swspotify: init at 1.2.1, swaglyrics: init at 1.2.2
+Date: Sun, 06 Sep 2020 12:12:45 +0000
+Message-ID: <96051.c687773452@nixpkgs.nixlore.dev>
+In-Reply-To: <96051@nixpkgs.nixlore.dev>
+References: <96051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96005#issuecomment-687654238
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96051#issuecomment-687773452
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On second thought the `custom compressor from outside nixpkgs` can actually be made to work with `cross` by inspecting the platform from `pkgs.stdenv`. So I guess my point above is moot.
+Ok, rebased on latest master. Enabling tests still causes the build to fail, though.
