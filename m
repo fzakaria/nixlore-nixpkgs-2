@@ -1,25 +1,19 @@
-From: "TethysSvensson" <TethysSvensson@users.noreply.github.com>
+From: "ciil" <ciil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] busybox: Fix 404 error
-Date: Sun, 06 Sep 2020 14:52:18 +0000
-Message-ID: <97286.c687810673@nixpkgs.nixlore.dev>
-In-Reply-To: <97286@nixpkgs.nixlore.dev>
-References: <97286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlassian-jira: 8.10.0 -> 8.12.0
+Date: Sun, 06 Sep 2020 14:59:14 +0000
+Message-ID: <97279.r483150448@nixpkgs.nixlore.dev>
+In-Reply-To: <97279@nixpkgs.nixlore.dev>
+References: <97279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97286#issuecomment-687810673
-X-GitHub-Login: TethysSvensson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97279#pullrequestreview-483150448
+X-GitHub-Login: ciil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think having the version bump would be more appropriate:
-> 
-> ```
-> busybox: 1.30.1-5 -> 1.30.1-6, fix 404
-> ```
-> 
-> otherwise LGTM
+Approved.
 
-It's not a version bump for the entire busybox package, just for the debian package we are using to get a single script for udhcpc.
+built and tested
 
-The current version for busybox itself is 1.31.1.
+Reviewed-by: ciil <ciil@users.noreply.github.com>
