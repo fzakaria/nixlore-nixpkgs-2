@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hcloud: 1.17.0 -> 1.19.1
-Date: Sun, 06 Sep 2020 02:09:27 +0000
-Message-ID: <97168.merged.1599358167@nixpkgs.nixlore.dev>
-In-Reply-To: <97168@nixpkgs.nixlore.dev>
-References: <97168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sickgear: 0.21.36 -> 0.21.42
+Date: Sun, 06 Sep 2020 02:10:44 +0000
+Message-ID: <97248.c687687861@nixpkgs.nixlore.dev>
+In-Reply-To: <97248@nixpkgs.nixlore.dev>
+References: <97248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97168
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97248#issuecomment-687687861
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 12d10868fcac6d3c361408ae6929447c291d6e9e.
+@ofborg eval
