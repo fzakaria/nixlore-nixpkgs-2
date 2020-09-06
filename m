@@ -1,19 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ktouch graphical glitches
-Date: Fri, 04 Sep 2020 13:45:35 +0000
-Message-ID: <89430.c687155360@nixpkgs.nixlore.dev>
-In-Reply-To: <89430@nixpkgs.nixlore.dev>
-References: <89430@nixpkgs.nixlore.dev>
+Subject: Re: nixos/modules/security/acme: Issuing multiple certificates fails due to wrong file permissions
+Date: Sun, 06 Sep 2020 16:26:23 +0000
+Message-ID: <89502.closed.1599409583@nixpkgs.nixlore.dev>
+In-Reply-To: <89502@nixpkgs.nixlore.dev>
+References: <89502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89430#issuecomment-687155360
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89502
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> this might be a case of QtQuick impurities having slipped in again
-
-Unfortunately, it's not "slipping in", Qt is impure by design. There's nothing I can do to make it "pure" in the Nix sense without breaking the core functionality.
-
-@schmittlauch If you can't reproduce it on Plasma, I suspect it is a missing dependency, which happens to be installed under Plasma.
+Closed.
