@@ -1,25 +1,20 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] nixos/cinnamon: init
-Date: Sun, 06 Sep 2020 16:45:05 +0000
-Message-ID: <97256.rc484090884@nixpkgs.nixlore.dev>
-In-Reply-To: <97256.rc484087831@nixpkgs.nixlore.dev>
-References: <97256@nixpkgs.nixlore.dev> <97256.rc484087831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plujain-ramp: init at v1.1.3
+Date: Sun, 06 Sep 2020 16:50:10 +0000
+Message-ID: <97140.rc484091341@nixpkgs.nixlore.dev>
+In-Reply-To: <97140.patch.0e5bad71c805@nixpkgs.nixlore.dev>
+References: <97140@nixpkgs.nixlore.dev> <97140.patch.0e5bad71c805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97256#discussion_r484090884
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97140#discussion_r484091341
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/cinnamon/cinnamon-screensaver/default.nix b/pkgs/desktops/cinnamon/cinnamon-screensaver/default.nix
-> @@ -82,9 +84,7 @@ stdenv.mkDerivation rec {
->    NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/gio-unix-2.0"; # TODO: https://github.com/NixOS/nixpkgs/issues/36468
->  
->    postPatch = ''
-> -    patchShebangs autogen.sh
-> -
-> -    sed ${stdenv.lib.escapeShellArg "s&DBUS_SESSION_SERVICE_DIR=.*&DBUS_SESSION_SERVICE_DIR=`$PKG_CONFIG --variable session_bus_services_dir dbus-1 | sed -e 's,/usr/share,\${datarootdir},g' | sed 's|^|$out|'`&g"} -i configure.ac
-> +    sed ${stdenv.lib.escapeShellArg "s|dbus_services_dir = .*|dbus_services_dir = 'share/dbus-1/services'|g"} -i meson.build
+> diff --git a/pkgs/applications/audio/plujain-ramp/default.nix b/pkgs/applications/audio/plujain-ramp/default.nix
+> @@ -0,0 +1,27 @@
+> +{ stdenv, fetchFromGitHub, pkgs  }:
 
-this is because they're doing `define_variable` on `prefix` when it should be `datadir`
+Thanks for the PR!
+I didn't know about this LV2, so thanks for that too.
