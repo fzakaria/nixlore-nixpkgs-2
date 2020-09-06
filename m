@@ -1,27 +1,20 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] django-picklefield: Source from Github, fix test and build
-Date: Sun, 06 Sep 2020 19:09:18 +0000
-Message-ID: <97300.rc484104009@nixpkgs.nixlore.dev>
-In-Reply-To: <97300.rc484094165@nixpkgs.nixlore.dev>
-References: <97300@nixpkgs.nixlore.dev> <97300.rc484094165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/59] Qt 5.15.0
+Date: Sun, 06 Sep 2020 19:15:18 +0000
+Message-ID: <97242.c687874613@nixpkgs.nixlore.dev>
+In-Reply-To: <97242@nixpkgs.nixlore.dev>
+References: <97242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97300#discussion_r484104009
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97242#issuecomment-687874613
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django-picklefield/default.nix b/pkgs/development/python-modules/django-picklefield/default.nix
-> @@ -1,16 +1,25 @@
-> [...]
->  
->    propagatedBuildInputs = [ django ];
->  
-> +  dontUseSetuptoolsCheck = true;
-> +
-> +  # Taken from project's tox.ini
-> +  checkPhase = ''
-> +    python3 -m django test -v3 --settings=tests.settings
+@ttuegel can you build the current state?
 
-Do I also need to add an import for this?
+I tried merging your pr into master and get the following error:
+```
+error: attribute 'qtbase' missing, at /home/bastian/projects/nixos/nixos-config/nixpkgs/pkgs/desktops/plasma-5/default.nix:85:43
+```
