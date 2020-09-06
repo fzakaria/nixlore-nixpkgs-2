@@ -1,15 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: 80.0 -> 80.0.1
-Date: Sun, 06 Sep 2020 13:27:13 +0000
-Message-ID: <97106.merged.1599398833@nixpkgs.nixlore.dev>
-In-Reply-To: <97106@nixpkgs.nixlore.dev>
-References: <97106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] calibre: build with py3 by default
+Date: Sun, 06 Sep 2020 13:37:09 +0000
+Message-ID: <97270.c687791585@nixpkgs.nixlore.dev>
+In-Reply-To: <97270@nixpkgs.nixlore.dev>
+References: <97270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97106
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97270#issuecomment-687791585
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8cf4c193b9959c117cfbd5e91025cead50e9735f.
+We probably want this in 20.09 @jonringer due to the py2 -> py3 move.
