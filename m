@@ -1,39 +1,46 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "oxalica" <oxalicc@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux: remove dependency to utillinuxMinimal
-Date: Sun, 06 Sep 2020 15:25:35 +0000
-Message-ID: <97294@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux: remove dependency to utillinuxMinimal
+Date: Sun, 06 Sep 2020 15:25:36 +0000
+Message-ID: <97294.patch.b5212f8bf0a1@nixpkgs.nixlore.dev>
+In-Reply-To: <97294@nixpkgs.nixlore.dev>
+References: <97294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97294/commits/b5212f8bf0a1d3a864b5798df0e061109276b639
 X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Try to fix #65363
-
-[Kernel docs](https://www.kernel.org/doc/html/v5.2/process/changes.html) listed `utillinux` under section `System utilities` instead of `Kernel compilation`. So `utillinux` (or `utillinuxMinimal`) should not be a build dependency of kernel image.
-
-Current `linux` (5.4.59) can be built successfully without `utillinuxMinimal`. The output bzImage has exact the same size as before (4,786,560 B), but with some bytes differs. Not sure why it changes.
-
-@flokli Does PR trigger build tests over all dependent paths? It's such a mass build for myself.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-    - `linux`
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97294
-base-commit: 126197c1d4ebd65b2b9bdaf549710581c1872ebf
+ pkgs/os-specific/linux/kernel/manual-config.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+index 3a2682b2cfe8..92dc334135ad 100644
+--- a/pkgs/os-specific/linux/kernel/manual-config.nix
++++ b/pkgs/os-specific/linux/kernel/manual-config.nix
+@@ -1,6 +1,5 @@
+ { buildPackages, runCommand, nettools, bc, bison, flex, perl, rsync, gmp, libmpc, mpfr, openssl
+ , libelf, cpio, elfutils
+-, utillinuxMinimal
+ , writeTextFile
+ }:
+ 
+@@ -281,7 +280,6 @@ let
+ in
+ 
+ assert (stdenv.lib.versionAtLeast version "4.14" && stdenv.lib.versionOlder version "5.8") -> libelf != null;
+-assert stdenv.lib.versionAtLeast version "4.15" -> utillinuxMinimal != null;
+ assert stdenv.lib.versionAtLeast version "5.8" -> elfutils != null;
+ 
+ stdenv.mkDerivation ((drvAttrs config stdenv.hostPlatform.platform kernelPatches configfile) // {
+@@ -294,7 +292,7 @@ stdenv.mkDerivation ((drvAttrs config stdenv.hostPlatform.platform kernelPatches
+   nativeBuildInputs = [ perl bc nettools openssl rsync gmp libmpc mpfr ]
+       ++ optional  (stdenv.hostPlatform.platform.kernelTarget == "uImage") buildPackages.ubootTools
+       ++ optional  (stdenv.lib.versionAtLeast version "4.14" && stdenv.lib.versionOlder version "5.8") libelf
+-      ++ optional  (stdenv.lib.versionAtLeast version "4.15") utillinuxMinimal
++      # Removed utillinuxMinimal since it should not be a dependency.
+       ++ optionals (stdenv.lib.versionAtLeast version "4.16") [ bison flex ]
+       ++ optional  (stdenv.lib.versionAtLeast version "5.2")  cpio
+       ++ optional  (stdenv.lib.versionAtLeast version "5.8")  elfutils
