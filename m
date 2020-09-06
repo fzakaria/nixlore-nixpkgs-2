@@ -1,15 +1,22 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] utils.bash: revert #93560 for darwin, unblocks channels
-Date: Sun, 06 Sep 2020 16:14:09 +0000
-Message-ID: <97296.merged.1599408849@nixpkgs.nixlore.dev>
-In-Reply-To: <97296@nixpkgs.nixlore.dev>
-References: <97296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] nixos/cinnamon: init
+Date: Sun, 06 Sep 2020 16:15:33 +0000
+Message-ID: <97256.rc484088038@nixpkgs.nixlore.dev>
+In-Reply-To: <97256.rc484087501@nixpkgs.nixlore.dev>
+References: <97256@nixpkgs.nixlore.dev> <97256.rc484087501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97296
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97256#discussion_r484088038
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 08eb704bc3b2cce416140e77973dbe53b6fcb17c.
+> diff --git a/pkgs/data/themes/arc/default.nix b/pkgs/data/themes/arc/default.nix
+> @@ -43,8 +44,8 @@ stdenv.mkDerivation rec {
+>    '';
+>  
+>    configureFlags = [
+> +    "--with-cinnamon=${cinnamon.cinnamon-common.version}"
+
+Unsure, how much problems does this actually cause?
