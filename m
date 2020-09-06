@@ -1,33 +1,52 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zola: 0.11.0 -> 0.12.0
-Date: Sun, 06 Sep 2020 01:50:57 +0000
-Message-ID: <97269@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zola: 0.11.0 -> 0.12.0
+Date: Sun, 06 Sep 2020 01:50:58 +0000
+Message-ID: <97269.patch.b0208c2ef3aa@nixpkgs.nixlore.dev>
+In-Reply-To: <97269@nixpkgs.nixlore.dev>
+References: <97269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97269/commits/b0208c2ef3aa48c6c6f2e1c3e8da4eb005ffc754
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/getzola/zola/releases/tag/v0.12.0
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97269
-base-commit: 92e990a8d6bc35f1089c76dd8ba68b78da90da59
+ pkgs/applications/misc/zola/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/misc/zola/default.nix b/pkgs/applications/misc/zola/default.nix
+index 710d824df11f..5c4df9880d9f 100644
+--- a/pkgs/applications/misc/zola/default.nix
++++ b/pkgs/applications/misc/zola/default.nix
+@@ -1,22 +1,24 @@
+-{ stdenv, fetchFromGitHub, rustPlatform, cmake, pkg-config, openssl, CoreServices }:
++{ stdenv, fetchFromGitHub, rustPlatform, cmake, pkg-config, openssl, oniguruma, CoreServices }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "zola";
+-  version = "0.11.0";
++  version = "0.12.0";
+ 
+   src = fetchFromGitHub {
+     owner = "getzola";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "137ak9gzcn3689fmcb90wa4szw43rh2m51mf26l77a5gksn5y6cn";
++    sha256 = "119ikgall6bv1r6h1pqcmc6nxkxld2lch04gk860zzk54jragbrp";
+   };
+ 
+-  cargoSha256 = "0v40bcqh48dlhdc0kz7wm3q9r3i1m6j9s74bfiv237dqx5dymmsg";
++  cargoSha256 = "1jx5bgfmbv0wljps1yv6yir2pjlb0vwzzba4i2sv32awv9y0q3v6";
+ 
+   nativeBuildInputs = [ cmake pkg-config ];
+-  buildInputs = [ openssl ]
++  buildInputs = [ openssl oniguruma ]
+     ++ stdenv.lib.optional stdenv.isDarwin CoreServices;
+ 
++  RUSTONIG_SYSTEM_LIBONIG = true;
++
+   postInstall = ''
+     install -D -m 444 completions/zola.bash \
+       -t $out/share/bash-completion/completions
