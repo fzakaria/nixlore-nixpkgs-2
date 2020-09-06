@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iconpack-obsidian: 4.12 -> 4.13
-Date: Sun, 06 Sep 2020 13:36:16 +0000
-Message-ID: <96691.merged.1599399376@nixpkgs.nixlore.dev>
-In-Reply-To: <96691@nixpkgs.nixlore.dev>
-References: <96691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/phpfpm: always restart service on failure
+Date: Sun, 06 Sep 2020 13:41:34 +0000
+Message-ID: <96769.c687792551@nixpkgs.nixlore.dev>
+In-Reply-To: <96769@nixpkgs.nixlore.dev>
+References: <96769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96691
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96769#issuecomment-687792551
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96542ebb1960ec6caf6909d88d92d0e3116bb6cf.
+We absolutely can do more to make this more robust but as this is a super straight-forward change and I want this in for 20.09, I'll go ahead and merge this.
