@@ -1,21 +1,15 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "basilgood" <basilgood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] slackcat: init at 1.6
-Date: Sat, 05 Sep 2020 17:24:31 +0000
-Message-ID: <96222.r483068162@nixpkgs.nixlore.dev>
-In-Reply-To: <96222@nixpkgs.nixlore.dev>
-References: <96222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlassian-jira: 8.10.0 -> 8.11.1
+Date: Sun, 06 Sep 2020 06:14:53 +0000
+Message-ID: <96362.closed.1599372893@nixpkgs.nixlore.dev>
+In-Reply-To: <96362@nixpkgs.nixlore.dev>
+References: <96362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96222#pullrequestreview-483068162
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96362
+X-GitHub-Login: basilgood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Built sucessfully!
-
-:tada:
-
-Reviewed-by: D4ndellion <D4ndellion@users.noreply.github.com>
+Closed without merging.
