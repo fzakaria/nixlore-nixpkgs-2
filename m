@@ -1,26 +1,17 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beets: add flask with enableZero
-Date: Sun, 06 Sep 2020 10:52:30 +0000
-Message-ID: <91187.c687755301@nixpkgs.nixlore.dev>
-In-Reply-To: <91187@nixpkgs.nixlore.dev>
-References: <91187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Restructure acme module
+Date: Sun, 06 Sep 2020 13:16:49 +0000
+Message-ID: <91121.r483142545@nixpkgs.nixlore.dev>
+In-Reply-To: <91121@nixpkgs.nixlore.dev>
+References: <91121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91187#issuecomment-687755301
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91121#pullrequestreview-483142545
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds fine after merging master.
+Approved.
 
-@lovesegfault How do you know that the zero plugin depends on flask?  I don't see any references in the source code:
-```
-$ rg flask -il
-beetsplug/web/__init__.py
-tox.ini
-docs/changelog.rst
-docs/plugins/web.rst
-setup.py
-beets/util/confit.py
-```
+Reviewed-by: flokli <flokli@users.noreply.github.com>
