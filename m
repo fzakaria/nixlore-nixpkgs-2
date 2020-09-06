@@ -1,15 +1,17 @@
 From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cawbird: 1.1.0 -> 1.2.1
-Date: Sun, 06 Sep 2020 04:19:20 +0000
-Message-ID: <97230.c687697798@nixpkgs.nixlore.dev>
-In-Reply-To: <97230@nixpkgs.nixlore.dev>
-References: <97230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolt: 0.18.3 -> 0.19.0
+Date: Sun, 06 Sep 2020 04:21:58 +0000
+Message-ID: <97111.r483110161@nixpkgs.nixlore.dev>
+In-Reply-To: <97111@nixpkgs.nixlore.dev>
+References: <97111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97230#issuecomment-687697798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97111#pullrequestreview-483110161
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-builds and runs on NixOS. did not test functionality. Version bump and additional dependency.
+Approved.
+
+Reviewed-by: tomberek <tomberek@users.noreply.github.com>
