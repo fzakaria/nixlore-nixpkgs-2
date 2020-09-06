@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/sssd-ldap: init
-Date: Sun, 06 Sep 2020 19:29:37 +0000
-Message-ID: <96885.merged.1599420577@nixpkgs.nixlore.dev>
-In-Reply-To: <96885@nixpkgs.nixlore.dev>
-References: <96885@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 92: routinator-0.7.1: 1 advisory [6.8]
+Date: Sun, 06 Sep 2020 19:40:07 +0000
+Message-ID: <96825.c687881310@nixpkgs.nixlore.dev>
+In-Reply-To: <96825@nixpkgs.nixlore.dev>
+References: <96825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96885
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96825#issuecomment-687881310
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9ccdd860c887a74350ab3f469cb3f02a90079a9.
+Still waiting for 0.8, which should fix this security issue.
