@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linuxPackages.system76, system76-acpi, system76-io: init at 1.0.x
-Date: Sun, 06 Sep 2020 18:41:30 +0000
-Message-ID: <96514.c687866442@nixpkgs.nixlore.dev>
-In-Reply-To: <96514@nixpkgs.nixlore.dev>
-References: <96514@nixpkgs.nixlore.dev>
+Subject: Re: nixos-unstable is blocked because of failing luks-format1 test
+Date: Sun, 06 Sep 2020 22:01:07 +0000
+Message-ID: <96479.c687913375@nixpkgs.nixlore.dev>
+In-Reply-To: <96479@nixpkgs.nixlore.dev>
+References: <96479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96514#issuecomment-687866442
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96479#issuecomment-687913375
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/new-merge-policy-for-an-always-green-hydra/8889/34
