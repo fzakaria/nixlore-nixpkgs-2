@@ -1,15 +1,15 @@
-From: "graham33" <graham33@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octave: Fix libtool framework link failure on Darwin
-Date: Sun, 06 Sep 2020 19:25:17 +0000
-Message-ID: <96979.c687877559@nixpkgs.nixlore.dev>
-In-Reply-To: <96979@nixpkgs.nixlore.dev>
-References: <96979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/sssd-ldap: init
+Date: Sun, 06 Sep 2020 19:29:37 +0000
+Message-ID: <96885.merged.1599420577@nixpkgs.nixlore.dev>
+In-Reply-To: <96885@nixpkgs.nixlore.dev>
+References: <96885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96979#issuecomment-687877559
-X-GitHub-Login: graham33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96885
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased on staging.
+Merged into master as d9ccdd860c887a74350ab3f469cb3f02a90079a9.
