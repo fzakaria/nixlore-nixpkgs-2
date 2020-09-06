@@ -1,23 +1,19 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: Get rid of `cc.gcc`
-Date: Sun, 06 Sep 2020 19:06:04 +0000
-Message-ID: <91293.c687872255@nixpkgs.nixlore.dev>
-In-Reply-To: <91293@nixpkgs.nixlore.dev>
-References: <91293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beets: add flask with enableZero
+Date: Sun, 06 Sep 2020 19:54:09 +0000
+Message-ID: <91187.c687884481@nixpkgs.nixlore.dev>
+In-Reply-To: <91187@nixpkgs.nixlore.dev>
+References: <91187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91293#issuecomment-687872255
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91187#issuecomment-687884481
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 
+> > beets is currently broken
+> 
+> @lovesegfault does this help: #96886 ?
 
-When I use without `-p` I get the following error:
-```
-nix-build pkgsCross.aarch64-android-prebuilt.hello 
-error: getting status of '/home/bastian/projects/nixos/nixos-config/nixpkgs/pkgsCross.aarch64-android-prebuilt.hello': No such file or directory
-```
-
-But you can also use `nix-shell -p pkgsCross.aarch64-android-prebuilt.hello`, in the end it just needs to compile this package.
+It was fixed in another PR a while ago
