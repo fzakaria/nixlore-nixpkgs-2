@@ -1,19 +1,33 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radare2: 4.5.0 -> 4.5.1
-Date: Sun, 06 Sep 2020 04:33:58 +0000
-Message-ID: <97091.r483110542@nixpkgs.nixlore.dev>
-In-Reply-To: <97091@nixpkgs.nixlore.dev>
-References: <97091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildah: 1.15.2 -> 1.16.0
+Date: Sun, 06 Sep 2020 04:38:19 +0000
+Message-ID: <97276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97091#pullrequestreview-483110542
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97276
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://github.com/containers/buildah/releases/tag/V1.16.0
 
-Builds and runs on NixOS. Minimal functionality tested.
+###### Motivation for this change
 
-Reviewed-by: tomberek <tomberek@users.noreply.github.com>
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97276
+base-commit: be4fa3cc756d2dd33fed15a259fdc8f611eaaf03
