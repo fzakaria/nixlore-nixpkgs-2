@@ -1,15 +1,27 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgformatter: 4.3 -> 4.4
-Date: Sun, 06 Sep 2020 16:32:54 +0000
-Message-ID: <96920.merged.1599409974@nixpkgs.nixlore.dev>
-In-Reply-To: <96920@nixpkgs.nixlore.dev>
-References: <96920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/installer: enable sshd by default
+Date: Sun, 06 Sep 2020 16:46:00 +0000
+Message-ID: <96991.rc484090956@nixpkgs.nixlore.dev>
+In-Reply-To: <96991.rc483237167@nixpkgs.nixlore.dev>
+References: <96991@nixpkgs.nixlore.dev> <96991.rc483237167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96920
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96991#discussion_r484090956
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92cff610d01c4adcf92986897534008ccdd31332.
+> diff --git a/nixos/modules/profiles/installation-device.nix b/nixos/modules/profiles/installation-device.nix
+> @@ -51,22 +51,23 @@ with lib;
+> [...]
+>        The "nixos" and "root" accounts have empty passwords.
+>  
+> -      Type `sudo systemctl start sshd` to start the SSH daemon.
+> -      You then must set a password for either "root" or "nixos"
+> -      with `passwd` to be able to login.
+> +      An ssh daemon is running. You then must set a password
+> +      for either "root" or "nixos" with `passwd` or add an ssh key
+> +      to /root/.ssh/authorized_keys be able to login.
+
+Fixed.
