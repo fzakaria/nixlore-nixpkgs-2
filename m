@@ -1,13 +1,13 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] p3x-onenote: init at 2020.10.111
-Date: Sun, 06 Sep 2020 14:42:34 +0000
-Message-ID: <97055.rc484078512@nixpkgs.nixlore.dev>
-In-Reply-To: <97055.patch.6f2086a2fd14@nixpkgs.nixlore.dev>
-References: <97055@nixpkgs.nixlore.dev> <97055.patch.6f2086a2fd14@nixpkgs.nixlore.dev>
+Date: Sun, 06 Sep 2020 15:03:21 +0000
+Message-ID: <97055.rc484080550@nixpkgs.nixlore.dev>
+In-Reply-To: <97055.rc484078512@nixpkgs.nixlore.dev>
+References: <97055@nixpkgs.nixlore.dev> <97055.rc484078512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97055#discussion_r484078512
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97055#discussion_r484080550
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,15 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    cp ${appimageContents}/p3x-onenote.desktop $out
 > +    cp ${appimageContents}/LICENSE.electron.txt $out/share/licenses/${name}/LICENSE
 
-would also be nice to have a more stable command name, currently it's of the shame `${pname}-${version}`
+That's my bad, I didn't know it'd change the name of the binary to `name`. I honestly didn't expect it to really, that seems odd. Do you know the reasoning behind it?
 
-```
-$ tree ./results/p3x-onenote/bin/
-./results/p3x-onenote/bin/
-└── p3x-onenote-2020.10.111
-```
-
-```suggestion
-    cp ${appimageContents}/LICENSE.electron.txt $out/share/licenses/${name}/LICENSE
-    ln $out/bin/${name} $out/bin/p3x-onenote
-```
+In any case, we should probably make wrapType2 able to handle pname and version so that this issue can be avoided entirely.
