@@ -1,33 +1,39 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] marwaita-manjaro: 2020-08-29 -> 1.5
-Date: Sun, 06 Sep 2020 16:11:56 +0000
-Message-ID: <97297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] marwaita-manjaro: 2020-08-29 -> 1.5
+Date: Sun, 06 Sep 2020 16:11:57 +0000
+Message-ID: <97297.patch.bc067235a072@nixpkgs.nixlore.dev>
+In-Reply-To: <97297@nixpkgs.nixlore.dev>
+References: <97297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97297/commits/bc067235a072906edd614e3934ce1a01899518f8
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [1.5](https://github.com/darkomarko42/Marwaita-manjaro/releases)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97297
-base-commit: 2dd41576fb97201451f535f658f13d0341ca18b6
+ pkgs/data/themes/marwaita-manjaro/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/data/themes/marwaita-manjaro/default.nix b/pkgs/data/themes/marwaita-manjaro/default.nix
+index 3217175ebd71..539d1a937bf5 100644
+--- a/pkgs/data/themes/marwaita-manjaro/default.nix
++++ b/pkgs/data/themes/marwaita-manjaro/default.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "marwaita-manjaro";
+-  version = "2020-08-29";
++  version = "1.5";
+ 
+   src = fetchFromGitHub {
+     owner = "darkomarko42";
+     repo = pname;
+-    rev = "d97e852931732ae5134784d11b332eadd71b6bbf";
+-    sha256 = "1qa2mlc6k82i4fkgbkahjz3fhghcf8rx1ayxw0r4xl21mkna7bfy";
++    rev = version;
++    sha256 = "0gd6dk7bfhnzmdsmdafc6f0kspnvzpvcmlb8h6q36ifvv0yg3jw4";
+   };
+ 
+   buildInputs = [
