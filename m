@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appimageTools: use buildFHSUserEnvBubblewrap
-Date: Sun, 06 Sep 2020 19:32:43 +0000
-Message-ID: <97264.merged.1599420763@nixpkgs.nixlore.dev>
-In-Reply-To: <97264@nixpkgs.nixlore.dev>
-References: <97264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/config: add defaultPackages option
+Date: Sun, 06 Sep 2020 20:12:49 +0000
+Message-ID: <97171.c687889001@nixpkgs.nixlore.dev>
+In-Reply-To: <97171@nixpkgs.nixlore.dev>
+References: <97171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97264
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97171#issuecomment-687889001
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86b973e780c306f72b9f30fe9d9a9dde73d69697.
+Tested again. Everything works.
