@@ -1,17 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nginx + systemd confinement broken recently
-Date: Sun, 06 Sep 2020 12:43:17 +0000
-Message-ID: <96840.c687780056@nixpkgs.nixlore.dev>
-In-Reply-To: <96840@nixpkgs.nixlore.dev>
-References: <96840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vsci: init at 7.0.12
+Date: Sun, 06 Sep 2020 12:49:04 +0000
+Message-ID: <97054.merged.1599396544@nixpkgs.nixlore.dev>
+In-Reply-To: <97054@nixpkgs.nixlore.dev>
+References: <97054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96840#issuecomment-687780056
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97054
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Has this been fixed in the meantime, or a PR filed?
-
-I'd assume this will break peoples setups when using the `systemd-confinement` module - having multiple `ExecStarts` etc. seems pretty common.
+Merged into master as 18bfc49f53aa38e4190b6a57d87c08a8d3b0075b.
