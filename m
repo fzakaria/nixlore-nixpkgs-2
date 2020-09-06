@@ -1,15 +1,35 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "Twey" <Twey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] computecpp: 1.3.0 -> 2.2.1
-Date: Sun, 06 Sep 2020 03:12:19 +0000
-Message-ID: <97222.c687692601@nixpkgs.nixlore.dev>
-In-Reply-To: <97222@nixpkgs.nixlore.dev>
-References: <97222@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rainloop service: init
+Date: Sun, 06 Sep 2020 03:13:50 +0000
+Message-ID: <97272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97222#issuecomment-687692601
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97272
+X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds and runs on NixOS, but i don't have enough context to comment on function. Seems like a simple version bump.
+This pull request introduces a service for running (multiple instances of) the `rainloop` webmail client.
+
+It sits atop #97271.
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97272
+base-commit: a39ad857267091e3f75016f09589405a6a41e658
