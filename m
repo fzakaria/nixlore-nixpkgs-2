@@ -1,17 +1,15 @@
-From: "basilgood" <basilgood@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atlassian-jira: 8.10.0 -> 8.11.1
-Date: Sun, 06 Sep 2020 09:09:43 +0000
-Message-ID: <96362.c687733826@nixpkgs.nixlore.dev>
-In-Reply-To: <96362@nixpkgs.nixlore.dev>
-References: <96362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: fix CMAKE_FIND_FRAMEWORK
+Date: Sun, 06 Sep 2020 09:37:20 +0000
+Message-ID: <96517.c687739740@nixpkgs.nixlore.dev>
+In-Reply-To: <96517@nixpkgs.nixlore.dev>
+References: <96517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96362#issuecomment-687733826
-X-GitHub-Login: basilgood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96517#issuecomment-687739740
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @ajs124 I think it _just_ came out, I was too slow with reviewing again, @basilgood could you update your PR?
-
-https://github.com/NixOS/nixpkgs/pull/97279
+Cross-ref: https://github.com/NixOS/nixpkgs/commit/3106c309038de3503e655073b0be376b9ba57e82#commitcomment-42069399
