@@ -1,17 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navi: 2.9.0 -> 2.10.0
-Date: Sun, 06 Sep 2020 05:06:28 +0000
-Message-ID: <96694.r483111749@nixpkgs.nixlore.dev>
-In-Reply-To: <96694@nixpkgs.nixlore.dev>
-References: <96694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfcpu: 0.3.4 -> 0.3.5
+Date: Sun, 06 Sep 2020 05:21:45 +0000
+Message-ID: <96967.c687703225@nixpkgs.nixlore.dev>
+In-Reply-To: <96967@nixpkgs.nixlore.dev>
+References: <96967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96694#pullrequestreview-483111749
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96967#issuecomment-687703225
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: tomberek <tomberek@users.noreply.github.com>
+Weird, from some reason I saw it _was_ needed to remove the `subPackages` attr. Now the build passes for me, let's see what ofborg will say.
