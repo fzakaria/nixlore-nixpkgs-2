@@ -1,48 +1,27 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ubuntu-themes: 19.04 -> 20.10
-Date: Sun, 06 Sep 2020 18:56:09 +0000
-Message-ID: <97308.patch.8ec4d97e9ca2@nixpkgs.nixlore.dev>
-In-Reply-To: <97308@nixpkgs.nixlore.dev>
-References: <97308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] django-picklefield: Source from Github, fix test and build
+Date: Sun, 06 Sep 2020 19:05:06 +0000
+Message-ID: <97300.rc484103706@nixpkgs.nixlore.dev>
+In-Reply-To: <97300.rc484094278@nixpkgs.nixlore.dev>
+References: <97300@nixpkgs.nixlore.dev> <97300.rc484094278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97308/commits/8ec4d97e9ca2abfbeb68a2ddd9514967cf7c4ad3
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97300#discussion_r484103706
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/ubuntu-themes/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/development/python-modules/django-picklefield/default.nix b/pkgs/development/python-modules/django-picklefield/default.nix
+> @@ -1,16 +1,25 @@
+> [...]
+>  
+> -  src = fetchPypi {
+> -    inherit pname version;
+> -    sha256 = "15ccba592ca953b9edf9532e64640329cd47b136b7f8f10f2939caa5f9ce4287";
+> +  src = fetchFromGitHub {
+> +    owner = "gintas";
+> +    repo = "django-picklefield";
+> +    rev = "4d5e3b2995df6597d45ad59d92ead38abc5c34af";
 
-diff --git a/pkgs/data/themes/ubuntu-themes/default.nix b/pkgs/data/themes/ubuntu-themes/default.nix
-index 6be3ce1d80bd..14779e8d7a38 100644
---- a/pkgs/data/themes/ubuntu-themes/default.nix
-+++ b/pkgs/data/themes/ubuntu-themes/default.nix
-@@ -7,21 +7,21 @@
- , gtk3
- , hicolor-icon-theme
- , humanity-icon-theme
--, python2Packages
-+, python3Packages
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "ubuntu-themes";
--  version = "19.04";
-+  version = "20.10";
- 
-   src = fetchurl {
-     url = "https://launchpad.net/ubuntu/+archive/primary/+files/${pname}_${version}.orig.tar.gz";
--    sha256 = "1dy2dmiq2dj80nl2y4mf4ks0c7qmmnpk25wzv2rynwa3s2gkxgih";
-+    sha256 = "00frn2dd4kjhlmwkasrx4a820fwrg8f8hmiwh51m63bpj00vwn0r";
-   };
- 
-   nativeBuildInputs = [
-     gtk3
--    python2Packages.python
-+    python3Packages.python
-   ];
- 
-   propagatedBuildInputs = [
+Oh, I didn't realize I could batch suggestions. I've incorporated both in now.
