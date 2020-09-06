@@ -1,33 +1,37 @@
-From: "placeybordeaux" <placeybordeaux@users.noreply.github.com>
+From: "Peter Lacey-Bordeaux" <placeybordeaux@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] joplin-desktop: 1.0.233 -> 1.0.241
-Date: Sun, 06 Sep 2020 19:23:43 +0000
-Message-ID: <97309@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] joplin-desktop: 1.0.233 -> 1.0.241
+Date: Sun, 06 Sep 2020 19:23:44 +0000
+Message-ID: <97309.patch.a634d700f15a@nixpkgs.nixlore.dev>
+In-Reply-To: <97309@nixpkgs.nixlore.dev>
+References: <97309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97309/commits/a634d700f15ad4c3f3412a1682179b891315e215
 X-GitHub-Login: placeybordeaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update joplin-desktop to latest version
-
-###### Things done
-Update version number & sha256
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97309
-base-commit: c623040a6280b9350c854a5c61495afca3326726
+ pkgs/applications/misc/joplin-desktop/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/joplin-desktop/default.nix b/pkgs/applications/misc/joplin-desktop/default.nix
+index 656cc6f69b95..f3a0d4ae9ae5 100644
+--- a/pkgs/applications/misc/joplin-desktop/default.nix
++++ b/pkgs/applications/misc/joplin-desktop/default.nix
+@@ -2,12 +2,12 @@
+ 
+ let
+   pname = "joplin-desktop";
+-  version = "1.0.233";
++  version = "1.0.241";
+   name = "${pname}-${version}";
+ 
+   src = fetchurl {
+     url = "https://github.com/laurent22/joplin/releases/download/v${version}/Joplin-${version}.AppImage";
+-    sha256 = "1fmk56b9b70ly1r471mhppr8fz1wm2gpxji1v760ynha8fqy7qg1";
++    sha256 = "0q0vwjch6m0n461x4llhidkqvy492dqnk8q1al8gnfz2grav6537";
+   };
+ 
+   appimageContents = appimageTools.extractType2 {
