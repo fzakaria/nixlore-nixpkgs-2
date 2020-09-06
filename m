@@ -1,23 +1,26 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Restructure acme module
-Date: Sat, 05 Sep 2020 21:53:31 +0000
-Message-ID: <91121.rc483993248@nixpkgs.nixlore.dev>
-In-Reply-To: <91121.rc483974453@nixpkgs.nixlore.dev>
-References: <91121@nixpkgs.nixlore.dev> <91121.rc483974453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beets: add flask with enableZero
+Date: Sun, 06 Sep 2020 10:52:30 +0000
+Message-ID: <91187.c687755301@nixpkgs.nixlore.dev>
+In-Reply-To: <91187@nixpkgs.nixlore.dev>
+References: <91187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91121#discussion_r483993248
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91187#issuecomment-687755301
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/acme.nix b/nixos/tests/acme.nix
-> @@ -60,7 +60,7 @@ in import ./make-test-python.nix ({ lib, ... }: {
->        networking.firewall.allowedTCPPorts = [ 80 443 ];
->  
->        # OpenSSL will be used for more thorough certificate validation
-> -      environment.systemPackages = [ pkgs.openssl ];
-> +      environment.systemPackages = [ pkgs.openssl pkgs.coreutils ];
+Builds fine after merging master.
 
-Huh! Yeah that worked. Will remove.
+@lovesegfault How do you know that the zero plugin depends on flask?  I don't see any references in the source code:
+```
+$ rg flask -il
+beetsplug/web/__init__.py
+tox.ini
+docs/changelog.rst
+docs/plugins/web.rst
+setup.py
+beets/util/confit.py
+```
