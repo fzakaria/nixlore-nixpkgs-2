@@ -1,33 +1,65 @@
-From: "Twey" <Twey@users.noreply.github.com>
+From: =?utf-8?q?James_=E2=80=98Twey=E2=80=99_Kay?= <twey@twey.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rainloop: allow multiple instances to use the same package
-Date: Sun, 06 Sep 2020 03:07:37 +0000
-Message-ID: <97271@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rainloop: allow multiple instances to use the same package
+Date: Sun, 06 Sep 2020 03:07:38 +0000
+Message-ID: <97271.patch.a9def8ddbc71@nixpkgs.nixlore.dev>
+In-Reply-To: <97271@nixpkgs.nixlore.dev>
+References: <97271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97271/commits/a9def8ddbc71033476fe68c358d81524b820d7f0
 X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request allows the `rainloop` data directory to be overridden with an environment variable at runtime, thereby allowing the package to be used to serve multiple instances without having to override the data directory and build a new package.  If the `RAINLOOP_DATA_DIR` environment variable is not set, the package behaves as it previously did.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97271
-base-commit: 6748689238b0714003d9247898867d7df981e728
+ pkgs/servers/rainloop/default.nix | 25 ++++++++++++++-----------
+ 1 file changed, 14 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/servers/rainloop/default.nix b/pkgs/servers/rainloop/default.nix
+index bff5d2ea3062..42c68d5608ed 100644
+--- a/pkgs/servers/rainloop/default.nix
++++ b/pkgs/servers/rainloop/default.nix
+@@ -24,7 +24,8 @@
+          */
+         function __get_custom_data_full_path()
+         {
+-          return '${dataPath}'; // custom data folder path
++          $v = getenv('RAINLOOP_DATA_DIR', TRUE);
++          return $v === FALSE ? '${dataPath}' : $v;
+         }
+       '';
+ 
+@@ -33,6 +34,8 @@
+         cp -r rainloop/* $out
+         rm -rf $out/data
+         cp ${includeScript} $out/include.php
++        mkdir $out/data
++        chmod 700 $out/data
+       '';
+ 
+       meta = with stdenv.lib; {
+@@ -44,13 +47,13 @@
+         maintainers = with maintainers; [ das_j ];
+       };
+     });
+-  in {
+-    rainloop-community = common {
+-      edition = "community";
+-      sha256 = "0a8qafm4khwj8cnaiaxvjb9073w6fr63vk1b89nks4hmfv10jn6y";
+-    };
+-    rainloop-standard = common {
+-      edition = "";
+-      sha256 = "0961g4mci080f7y98zx9r4qw620l4z3na1ivvlyhhr1v4dywqvch";
+-    };
+-  }
++in {
++  rainloop-community = common {
++    edition = "community";
++    sha256 = "0a8qafm4khwj8cnaiaxvjb9073w6fr63vk1b89nks4hmfv10jn6y";
++  };
++  rainloop-standard = common {
++    edition = "";
++    sha256 = "0961g4mci080f7y98zx9r4qw620l4z3na1ivvlyhhr1v4dywqvch";
++  };
++}
