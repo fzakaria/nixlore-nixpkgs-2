@@ -1,39 +1,24 @@
-From: "berbiche" <berbiche@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Newly introduced YAML formatter does not allow hexadecimal escapes (or other escapes) in strings
-Date: Sun, 06 Sep 2020 20:22:22 +0000
-Message-ID: <97310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: remove dependency to utillinuxMinimal
+Date: Sun, 06 Sep 2020 20:24:13 +0000
+Message-ID: <97294.c687892014@nixpkgs.nixlore.dev>
+In-Reply-To: <97294@nixpkgs.nixlore.dev>
+References: <97294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97310
-X-GitHub-Login: berbiche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97294#issuecomment-687892014
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-YAML allows for hexadecimal escapes in strings and other escapes. The current `pkgs.formats.yaml` does not allow representing such escapes with its `generate` function.
+This was d7046947e5f775070b4b44f60c17c6e878e3af8e with your commit cherry-picked.
 
-Every escaped slash is doubled in a string which makes it impossible to represent `"\x0A"` (a valid hexadecimal escape sequence in YAML).
+I just checked the build logs - it seems I ran into some "No space left on device" situations - maybe due too much parallelism while building all kernels at once :laughing: 
 
-**To Reproduce**
-``` nix
-nix-repl> builtins.readFile "${(pkgs.formats.yaml { }).generate "test" "\\x0A"}" == "\"\\x0A\""
-false
+I kicked another build, this time building the remaining kernels not in parallel and was successfully able to build all of
 ```
-**Expected behavior**
-
-I would expect the formatter to apply the same logic as home-manager's alacritty module does
-``` nix
-nix-repl> builtins.replaceStrings ["\\\\"] ["\\"] (builtins.toJSON "\\x0A")
-"\"\\x0A\""
+nix-build -A linux_4_4 -A linux_4_9 -A linux_4_14 -A linux_4_19 -A linux_5_4 -A linux_5_7 -A linux_5_8 --keep-going
 ```
-**Notify maintainers**
 
-@rycee @Infinisil
-
-**Additional context**
-
-I am currently converting modules definitions in home-manager to use the appropriate `pkgs.formats.{json,yaml,ini}` and I encountered this issue when converting home-manager's alacritty definition to use `pkgs.formats.yaml`'s `generate` function.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/97310
+So this seems to be indeed fine :tada:
