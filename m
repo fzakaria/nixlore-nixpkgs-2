@@ -1,27 +1,29 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] p3x-onenote: init at 2020.10.111
-Date: Sun, 06 Sep 2020 17:27:55 +0000
-Message-ID: <97055.rc484094899@nixpkgs.nixlore.dev>
-In-Reply-To: <97055.rc484078512@nixpkgs.nixlore.dev>
-References: <97055@nixpkgs.nixlore.dev> <97055.rc484078512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/installer: enable sshd by default
+Date: Sun, 06 Sep 2020 18:09:59 +0000
+Message-ID: <96991.rc484098712@nixpkgs.nixlore.dev>
+In-Reply-To: <96991.patch.0e7f6a884b93@nixpkgs.nixlore.dev>
+References: <96991@nixpkgs.nixlore.dev> <96991.patch.0e7f6a884b93@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97055#discussion_r484094899
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96991#discussion_r484098712
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/p3x-onenote/default.nix b/pkgs/applications/office/p3x-onenote/default.nix
-> @@ -0,0 +1,57 @@
+> diff --git a/nixos/doc/manual/installation/installing.xml b/nixos/doc/manual/installation/installing.xml
+> @@ -70,9 +70,12 @@
 > [...]
-> +appimageTools.wrapType2 rec {
-> +  inherit name src;
-> +
-> +  extraInstallCommands = ''
-> +    mkdir -p $out/share/pixmaps $out/share/licenses/${name}
-> +    cp ${appimageContents}/p3x-onenote.png $out/share/pixmaps/
-> +    cp ${appimageContents}/p3x-onenote.desktop $out
-> +    cp ${appimageContents}/LICENSE.electron.txt $out/share/licenses/${name}/LICENSE
+>     <para>
+>      If you would like to continue the installation from a different machine you
+> -    need to activate the SSH daemon via <command>systemctl start
+> -    sshd</command>. You then must set a password for either <literal>root</literal> or
+> -    <literal>nixos</literal> with <command>passwd</command> to be able to login.
+> +    can use activated SSH daemon. You need to copy your ssh key to either
+> +    <literal>/home/nixos/.ssh/authorized_keys</literal> or
+> +    <literal>/root/.ssh/authorized_keys</literal> (Tipp: For headless machines, this
 
-it's most likely how the appimage tools works, and changing it at the wrapType level will probably affect many more packages.
+```suggestion
+    <literal>/root/.ssh/authorized_keys</literal> (Tip: For headless machines, this
+```
