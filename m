@@ -1,40 +1,47 @@
 From: "Christian Kampka" <christian@kampka.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] texinfo: Depend on gettext on Darwin
-Date: Sun, 06 Sep 2020 14:09:12 +0000
-Message-ID: <97289.patch.1ef0e0d70d67@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Revert "texinfo: revert to version 6.5 on Darwin"
+Date: Sun, 06 Sep 2020 14:09:13 +0000
+Message-ID: <97289.patch.f75fd43a1d82@nixpkgs.nixlore.dev>
 In-Reply-To: <97289@nixpkgs.nixlore.dev>
 References: <97289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97289/commits/1ef0e0d70d67946480cb6fb0e25843f5e963c4b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97289/commits/f75fd43a1d8243cf54f55dd8cd430f03068507c7
 X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-texinfo version 6.7 requires libintl.h which on Linux is provided
-by the libc. On Darwin, this lib is provided by gettext instead.
+This reverts commit b23940e51467515d96c226b292d13aa21cf8ae71.
 ---
- pkgs/development/tools/misc/texinfo/common.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/tools/misc/texinfo/6.5.nix | 4 ----
+ pkgs/top-level/all-packages.nix             | 4 +---
+ 2 files changed, 1 insertion(+), 7 deletions(-)
+ delete mode 100644 pkgs/development/tools/misc/texinfo/6.5.nix
 
-diff --git a/pkgs/development/tools/misc/texinfo/common.nix b/pkgs/development/tools/misc/texinfo/common.nix
-index f0f4c269fae7..057e52615ac7 100644
---- a/pkgs/development/tools/misc/texinfo/common.nix
-+++ b/pkgs/development/tools/misc/texinfo/common.nix
-@@ -1,6 +1,6 @@
- { version, sha256 }:
- 
--{ stdenv, buildPackages, fetchurl, perl, xz
-+{ stdenv, buildPackages, fetchurl, perl, xz, gettext
- 
- # we are a dependency of gcc, this simplifies bootstraping
- , interactive ? false, ncurses, procps
-@@ -39,6 +39,7 @@ stdenv.mkDerivation {
- 
-   buildInputs = [ xz.bin ]
-     ++ optionals stdenv.isSunOS [ libiconv gawk ]
-+    ++ optionals stdenv.isDarwin [ gettext ]
-     ++ optional interactive ncurses;
- 
-   configureFlags = [ "PERL=${buildPackages.perl}/bin/perl" ]
+diff --git a/pkgs/development/tools/misc/texinfo/6.5.nix b/pkgs/development/tools/misc/texinfo/6.5.nix
+deleted file mode 100644
+index 34596f306581..000000000000
+--- a/pkgs/development/tools/misc/texinfo/6.5.nix
++++ /dev/null
+@@ -1,4 +0,0 @@
+-import ./common.nix {
+-  version = "6.5";
+-  sha256 = "0qjzvbvnv9003xdrcpi3jp7y68j4hq2ciw9frh2hghh698zlnxvp";
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e8de40a13e73..2206f1a765f8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11555,10 +11555,8 @@ in
+   texinfo413 = callPackage ../development/tools/misc/texinfo/4.13a.nix { };
+   texinfo4 = texinfo413;
+   texinfo5 = callPackage ../development/tools/misc/texinfo/5.2.nix { };
+-  texinfo6_5 = callPackage ../development/tools/misc/texinfo/6.5.nix { };
+   texinfo6 = callPackage ../development/tools/misc/texinfo/6.7.nix { };
+-  # Temporarily use older version on Darwin until it works.
+-  texinfo = if stdenv.isDarwin then texinfo6_5 else texinfo6;
++  texinfo = texinfo6;
+   texinfoInteractive = appendToName "interactive" (
+     texinfo.override { interactive = true; }
+   );
