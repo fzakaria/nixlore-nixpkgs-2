@@ -1,32 +1,39 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "Felix Tenley" <dev@felschr.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] filebot: init at 4.9.1
-Date: Sun, 06 Sep 2020 16:26:50 +0000
-Message-ID: <97298@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add felschr
+Date: Sun, 06 Sep 2020 16:26:51 +0000
+Message-ID: <97298.patch.70399cc1ce0e@nixpkgs.nixlore.dev>
+In-Reply-To: <97298@nixpkgs.nixlore.dev>
+References: <97298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97298/commits/70399cc1ce0e182a96e823ebfb0521f5f45d5901
 X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This continues the work from https://github.com/NixOS/nixpkgs/pull/67849, implementing some of the suggested changes and updating to the most recent version.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97298
-base-commit: db645087797f49dafccdd08babbbfd015bf8b8b6
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index d41318293143..c6c14b438eb3 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2805,6 +2805,16 @@
+     githubId = 541748;
+     name = "Felipe Espinoza";
+   };
++  felschr = {
++    email = "dev@felschr.com";
++    github = "felschr";
++    githubId = 3314323;
++    name = "Felix Tenley";
++    keys = [{
++      longkeyid = "ed25519/0x910ACB9F6BD26F58";
++      fingerprint = "6AB3 7A28 5420 9A41 82D9  0068 910A CB9F 6BD2 6F58";
++    }];
++  };
+   ffinkdevs = {
+     email = "fink@h0st.space";
+     github = "ffinkdevs";
