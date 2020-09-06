@@ -1,34 +1,36 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] elasticmq-server: 0.14.6 -> 1.2.0, add passthru.tests
-Date: Sun, 06 Sep 2020 16:36:31 +0000
-Message-ID: <97299@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] elasticmq-server-bin: 0.14.6 -> 0.15.7
+Date: Sun, 06 Sep 2020 16:36:32 +0000
+Message-ID: <97299.patch.3c0cf469a128@nixpkgs.nixlore.dev>
+In-Reply-To: <97299@nixpkgs.nixlore.dev>
+References: <97299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97299/commits/3c0cf469a12814b361f03ebcfafa96da43b6e50a
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Added quite a simple test to check basic operation of the queue.
-
-Still, it's the first `passthru.tests` I've written, and I don't know whether e.g. detaching a process here is considered "ok". It feels a little less wrong than doing it in `checkPhase`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97299
-base-commit: dc47a7bef8848c4e52440b45bc4c0c388b010a16
+ pkgs/servers/elasticmq-server-bin/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/elasticmq-server-bin/default.nix b/pkgs/servers/elasticmq-server-bin/default.nix
+index c10ea7dd1806..9688fa729b74 100644
+--- a/pkgs/servers/elasticmq-server-bin/default.nix
++++ b/pkgs/servers/elasticmq-server-bin/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "elasticmq-server";
+-  version = "0.14.6";
++  version = "0.15.7";
+ 
+   src = fetchurl {
+     url = "https://s3-eu-west-1.amazonaws.com/softwaremill-public/${pname}-${version}.jar";
+-    sha256 = "1cp2pmkc6gx7gr6109jlcphlky5rr6s1wj528r6hyhzdc01sjhhz";
++    sha256 = "01jmb6rwh570f2y30b2if5fhcbpdnb2vkxylp9xa09c0x7a2vv4q";
+   };
+ 
+   # don't do anything?
