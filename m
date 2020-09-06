@@ -1,28 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] nixos/cinnamon: init
-Date: Sun, 06 Sep 2020 15:17:12 +0000
-Message-ID: <97256.rc484082005@nixpkgs.nixlore.dev>
-In-Reply-To: <97256.patch.04ea3a0ff68d@nixpkgs.nixlore.dev>
-References: <97256@nixpkgs.nixlore.dev> <97256.patch.04ea3a0ff68d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidStudioPackages.{dev,canary}: 4.2.0.8 -> 4.2.0.9
+Date: Sun, 06 Sep 2020 15:17:33 +0000
+Message-ID: <97292.c687817101@nixpkgs.nixlore.dev>
+In-Reply-To: <97292@nixpkgs.nixlore.dev>
+References: <97292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97256#discussion_r484082005
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97292#issuecomment-687817101
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/desktop-managers/cinnamon.nix b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-> @@ -0,0 +1,260 @@
-> [...]
-> +
-> +        ubuntu_font_family # required for default theme
-> +      ];
-> +
-> +      /* fonts.fontconfig.defaultFonts = {
-> +        monospace = [ "Roboto Mono" ];
-> +        sansSerif = [ "Open Sans" ];
-> +      }; */
-
-```suggestion
-```
+Tested building a big application, and running in the emulator.
