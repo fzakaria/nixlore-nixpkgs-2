@@ -1,33 +1,39 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] cura: 4.6.1 -> 4.7.1
-Date: Sun, 06 Sep 2020 11:33:20 +0000
-Message-ID: <97285@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python3Packages.libarcus: 4.6.1 -> 4.7.1
+Date: Sun, 06 Sep 2020 11:33:21 +0000
+Message-ID: <97285.patch.e60ff5a3d063@nixpkgs.nixlore.dev>
+In-Reply-To: <97285@nixpkgs.nixlore.dev>
+References: <97285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97285/commits/e60ff5a3d063036f3fd6043d8433f0c297a8552a
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New upstream release.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97285
-base-commit: 91ad566e18b28cc52bf7ed1ea13390929b2ec103
+ pkgs/development/python-modules/libarcus/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/libarcus/default.nix b/pkgs/development/python-modules/libarcus/default.nix
+index cd5f0aef648c..5b68695f832e 100644
+--- a/pkgs/development/python-modules/libarcus/default.nix
++++ b/pkgs/development/python-modules/libarcus/default.nix
+@@ -3,14 +3,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "libarcus";
+-  version = "4.6.1";
++  version = "4.7.1";
+   format = "other";
+ 
+   src = fetchFromGitHub {
+     owner = "Ultimaker";
+     repo = "libArcus";
+     rev = version;
+-    sha256 = "1sfy8skvgw6hiihs9jmfn7a13yappqwffir98pahyg7cim7p55kr";
++    sha256 = "0wmrcvw7k34ib93shhmjzh6kpndgqr37kyr377sril5clmac0z1f";
+   };
+ 
+   disabled = pythonOlder "3.4.0";
