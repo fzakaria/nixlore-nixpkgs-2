@@ -1,13 +1,13 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] handbrake: fix Darwin build
-Date: Sat, 05 Sep 2020 21:12:59 +0000
-Message-ID: <89674.rc483990413@nixpkgs.nixlore.dev>
+Date: Sun, 06 Sep 2020 06:51:19 +0000
+Message-ID: <89674.rc484030500@nixpkgs.nixlore.dev>
 In-Reply-To: <89674.rc481163710@nixpkgs.nixlore.dev>
 References: <89674@nixpkgs.nixlore.dev> <89674.rc481163710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89674#discussion_r483990413
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89674#discussion_r484030500
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,7 @@ Content-Transfer-Encoding: 8bit
 >  
 > +    # On Darwin, use the Nix-provided libxml2 instead of the patched version
 
-Agreed, it's my fault, sorry. This was the first thing I did for nixpkgs and I split handbrake into the component packages because I thought it was cleaner. In reality many of those libraries are abandoned and applying the handbrake patches might not necessarily be a good idea.
+Since Handbrake does a lot of package patching.
+And since we can not impose those patches on the Nixpkgs, but they are expected in Handbrake.
+
+It seems the solution is for Handbrake to have an overlay/override set for its dependencies. But that does not relate to this PR.
