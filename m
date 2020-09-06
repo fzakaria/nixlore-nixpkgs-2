@@ -1,15 +1,27 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/installer: enable sshd by default
-Date: Sun, 06 Sep 2020 17:10:00 +0000
-Message-ID: <96991.c687844399@nixpkgs.nixlore.dev>
-In-Reply-To: <96991@nixpkgs.nixlore.dev>
-References: <96991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] p3x-onenote: init at 2020.10.111
+Date: Sun, 06 Sep 2020 17:27:55 +0000
+Message-ID: <97055.rc484094899@nixpkgs.nixlore.dev>
+In-Reply-To: <97055.rc484078512@nixpkgs.nixlore.dev>
+References: <97055@nixpkgs.nixlore.dev> <97055.rc484078512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96991#issuecomment-687844399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97055#discussion_r484094899
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm fine with having it on by default, but I would like to make sure that the default configuration.nix reflects it, so that people who don't want it on by default aren't surprised
+> diff --git a/pkgs/applications/office/p3x-onenote/default.nix b/pkgs/applications/office/p3x-onenote/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +appimageTools.wrapType2 rec {
+> +  inherit name src;
+> +
+> +  extraInstallCommands = ''
+> +    mkdir -p $out/share/pixmaps $out/share/licenses/${name}
+> +    cp ${appimageContents}/p3x-onenote.png $out/share/pixmaps/
+> +    cp ${appimageContents}/p3x-onenote.desktop $out
+> +    cp ${appimageContents}/LICENSE.electron.txt $out/share/licenses/${name}/LICENSE
+
+it's most likely how the appimage tools works, and changing it at the wrapType level will probably affect many more packages.
