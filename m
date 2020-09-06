@@ -1,38 +1,17 @@
-From: "seppeljordan" <seppeljordan@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix paperless and other Python pkgs
-Date: Sun, 06 Sep 2020 22:26:05 +0000
-Message-ID: <97283.c687918842@nixpkgs.nixlore.dev>
-In-Reply-To: <97283@nixpkgs.nixlore.dev>
-References: <97283@nixpkgs.nixlore.dev>
+Subject: Re: Newly introduced YAML formatter does not allow hexadecimal escapes (or other escapes) in strings
+Date: Sun, 06 Sep 2020 22:28:57 +0000
+Message-ID: <97310.c687919449@nixpkgs.nixlore.dev>
+In-Reply-To: <97310@nixpkgs.nixlore.dev>
+References: <97310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97283#issuecomment-687918842
-X-GitHub-Login: seppeljordan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97310#issuecomment-687919449
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 97283` [1](https://github.com/Mic92/nixpkgs-review)
+`lib.hexByte` would work anywhere in Nix, independent of the generator.
 
-  11 packages built:
-- mailman-web (python38Packages.mailman-web)
-
-- paperless
-
-- python37Packages.django-picklefield
-
-- python37Packages.django-q
-
-- python37Packages.django_extensions
-
-- python37Packages.hyperkitty
-
-- python37Packages.mailman-web
-
-- python38Packages.django-picklefield
-
-- python38Packages.django-q
-
-- python38Packages.django_extensions
-
-- python38Packages.hyperkitty
+Nix also doesn't have a way to escape unicode with some `\u`, so you can again just insert the unicode character literally.
