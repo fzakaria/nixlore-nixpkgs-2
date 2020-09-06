@@ -1,17 +1,16 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "elseym" <elseym@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nginx + systemd confinement broken recently
-Date: Sun, 06 Sep 2020 15:48:29 +0000
-Message-ID: <96840.c687824699@nixpkgs.nixlore.dev>
-In-Reply-To: <96840@nixpkgs.nixlore.dev>
-References: <96840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] unifi-poller: add service and prometheus-exporter
+Date: Sun, 06 Sep 2020 16:06:05 +0000
+Message-ID: <96830.c687828987@nixpkgs.nixlore.dev>
+In-Reply-To: <96830@nixpkgs.nixlore.dev>
+References: <96830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96840#issuecomment-687824699
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96830#issuecomment-687828987
+X-GitHub-Login: elseym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the reminder, hadn't taken time -- doing this now.
-
-FWIW I'm not sure how many people actually use confinement ? But might as well fix for 20.09 :)
+thanks for all your help.
+the modules now only allow password files and provide the default passwords via writeText. i chose not to use the option name `passwordFile` but rather keep `pass` to minimise juggling with the generated json data and keep the modules more maintainable. the provided descriptions and option types should make the usage clear enough.
