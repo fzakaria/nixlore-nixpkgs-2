@@ -1,36 +1,38 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "Lucas Savva" <lucas@m1cr0man.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] django-extensions: 2.2.8 -> 3.0.8
-Date: Sun, 06 Sep 2020 16:41:50 +0000
-Message-ID: <97301@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] django-extensions: 2.2.8 -> 3.0.8
+Date: Sun, 06 Sep 2020 16:41:51 +0000
+Message-ID: <97301.patch.506a36a64d21@nixpkgs.nixlore.dev>
+In-Reply-To: <97301@nixpkgs.nixlore.dev>
+References: <97301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97301/commits/506a36a64d21376ff0a7a2aba0696ce0eb276d3c
 X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This package is required by mailman, and was failing to build, possibly since django 1_11 was [dropped](https://github.com/NixOS/nixpkgs/commit/54568a1bea064634759e89e46b54c15854188015).
-
-
-###### Things done
-
-Updated source and built into an environment using python3.withPackages.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97301
-base-commit: 1876163f16f67b6c603b818dde1a9cdffd4406db
+ pkgs/development/python-modules/django-extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django-extensions/default.nix b/pkgs/development/python-modules/django-extensions/default.nix
+index 08b2460b1bbc..ecf400b21d86 100644
+--- a/pkgs/development/python-modules/django-extensions/default.nix
++++ b/pkgs/development/python-modules/django-extensions/default.nix
+@@ -18,13 +18,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "django-extensions";
+-  version = "2.2.8";
++  version = "3.0.8";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = version;
+-    sha256 = "1gd3nykwzh3azq1p9cvgkc3l5dwrv7y86sfjxd9llbyj8ky71iaj";
++    sha256 = "1z2si9wpc8irqhi5i2wp4wr05dqxyw4mn2vj3amp0rvsvydws92c";
+   };
+ 
+   LC_ALL = "en_US.UTF-8";
