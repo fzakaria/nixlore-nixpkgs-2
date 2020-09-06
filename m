@@ -1,35 +1,124 @@
-From: "Twey" <Twey@users.noreply.github.com>
+From: =?utf-8?q?James_=E2=80=98Twey=E2=80=99_Kay?= <twey@twey.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mailpile: 1.0.0rc2 -> 1.0.0rc6
-Date: Sun, 06 Sep 2020 03:34:13 +0000
-Message-ID: <97274@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mailpile: 1.0.0rc2 -> 1.0.0rc6
+Date: Sun, 06 Sep 2020 03:34:14 +0000
+Message-ID: <97274.patch.f335cbd40e54@nixpkgs.nixlore.dev>
+In-Reply-To: <97274@nixpkgs.nixlore.dev>
+References: <97274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97274/commits/f335cbd40e5490b6e3f356db5d85b1f1c57c0d4e
 X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR also removes the `meta.knownVulnerabilities` metadata from the package.  The referenced discussion thread talks about 0.5.x versions of Mailpile; 1.0.0rc* are stated to be ready for packaging.
-
-Atop #97273.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97274
-base-commit: 56708c3bf301e548a44d20791171ee0997b4b3e1
+ .../mailreaders/mailpile/default.nix          | 32 +++++++++++++------
+ .../mailreaders/mailpile/underscores.patch    | 29 +++++++++++++++++
+ 2 files changed, 52 insertions(+), 9 deletions(-)
+ create mode 100644 pkgs/applications/networking/mailreaders/mailpile/underscores.patch
+
+diff --git a/pkgs/applications/networking/mailreaders/mailpile/default.nix b/pkgs/applications/networking/mailreaders/mailpile/default.nix
+index 6bd0995623db..c471543ac4ec 100644
+--- a/pkgs/applications/networking/mailreaders/mailpile/default.nix
++++ b/pkgs/applications/networking/mailreaders/mailpile/default.nix
+@@ -1,14 +1,21 @@
+-{ stdenv, fetchFromGitHub, python2Packages, gnupg1orig, openssl, git }:
++{ stdenv
++, fetchFromGitHub
++, python2Packages
++, gnupg
++, openssl
++, git
++, tor
++}:
+ 
+ python2Packages.buildPythonApplication rec {
+   pname = "mailpile";
+-  version = "1.0.0rc2";
++  version = "1.0.0rc6";
+ 
+   src = fetchFromGitHub {
+     owner = "mailpile";
+     repo = "Mailpile";
+     rev = version;
+-    sha256 = "1z5psh00fjr8gnl4yjcl4m9ywfj24y1ffa2rfb5q8hq4ksjblbdj";
++    sha256 = "13pj494dx5gjf6x4bazh586vqmaqq8ycvw2k65280md1yc79b6l1";
+   };
+ 
+   postPatch = ''
+@@ -22,17 +29,27 @@ python2Packages.buildPythonApplication rec {
+     appdirs
+     cryptography
+     fasteners
+-    gnupg1orig
++    gnupg
+     jinja2
+     pgpdump
+     pillow
+-    python2Packages.lxml
++    lxml
+     spambayes
++    stem
++    pysocks
++    icalendar
++    imgsize
+   ];
+ 
++  patches = [ ./underscores.patch ];
++
+   postInstall = ''
+     wrapProgram $out/bin/mailpile \
+-      --prefix PATH ":" "${stdenv.lib.makeBinPath [ gnupg1orig openssl ]}" \
++      --set-default MAILPILE_GNUPG "${gnupg}/bin/gpg" \
++      --set-default MAILPILE_GNUPG_GA "${gnupg}/bin/gpg-agent" \
++      --set-default MAILPILE_GNUPG_DM "${gnupg}/bin/dirmngr" \
++      --set-default MAILPILE_OPENSSL "${openssl}/bin/openssl" \
++      --set-default MAILPILE_TOR "${tor}/bin/tor" \
+       --set-default MAILPILE_SHARED "$out/share/mailpile"
+   '';
+ 
+@@ -45,8 +62,5 @@ python2Packages.buildPythonApplication rec {
+     license = [ licenses.asl20 licenses.agpl3 ];
+     platforms = platforms.linux;
+     maintainers = [ maintainers.domenkozar ];
+-    knownVulnerabilities = [
+-      "Numerous and uncounted, upstream has requested we not package it. See more: https://github.com/NixOS/nixpkgs/pull/23058#issuecomment-283515104"
+-    ];
+   };
+ }
+diff --git a/pkgs/applications/networking/mailreaders/mailpile/underscores.patch b/pkgs/applications/networking/mailreaders/mailpile/underscores.patch
+new file mode 100644
+index 000000000000..99ecc137686e
+--- /dev/null
++++ b/pkgs/applications/networking/mailreaders/mailpile/underscores.patch
+@@ -0,0 +1,29 @@
++diff --git a/mailpile/crypto/gpgi.py b/mailpile/crypto/gpgi.py
++index fbe061ef..c5ed12a0 100644
++--- a/mailpile/crypto/gpgi.py
+++++ b/mailpile/crypto/gpgi.py
++@@ -640,8 +640,8 @@ class GnuPG:
++ 
++         if version > (2, 1, 11):
++             binaries = mailpile.platforms.DetectBinaries()
++-            for which, setting in (('GnuPG/dm', 'dirmngr-program'),
++-                                   ('GnuPG/ga', 'agent-program')):
+++            for which, setting in (('GnuPG_dm', 'dirmngr-program'),
+++                                   ('GnuPG_ga', 'agent-program')):
++                 if which in binaries:
++                     args.insert(1, "--%s=%s" % (setting, binaries[which]))
++                 else:
++diff --git a/mailpile/platforms.py b/mailpile/platforms.py
++index b1e73d79..eff87fb1 100644
++--- a/mailpile/platforms.py
+++++ b/mailpile/platforms.py
++@@ -17,8 +17,8 @@ BINARIES = {}
++ # they are available/working.
++ BINARIES_WANTED = {
++     'GnuPG':    ['gpg', '--version'],
++-    'GnuPG/dm': ['dirmngr', '--version'],
++-    'GnuPG/ga': ['gpg-agent', '--version'],
+++    'GnuPG_dm': ['dirmngr', '--version'],
+++    'GnuPG_ga': ['gpg-agent', '--version'],
++     'OpenSSL':  ['openssl', 'version'],
++     'Tor':      ['tor', '--version']}
