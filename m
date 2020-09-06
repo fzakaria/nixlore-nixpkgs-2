@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.flask-basicauth: init at 0.2.0
-Date: Sat, 05 Sep 2020 22:27:43 +0000
-Message-ID: <90762.closed.1599344863@nixpkgs.nixlore.dev>
-In-Reply-To: <90762@nixpkgs.nixlore.dev>
-References: <90762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] test-driver.py: delete VM state directory after test run
+Date: Sun, 06 Sep 2020 12:45:30 +0000
+Message-ID: <91046.c687780506@nixpkgs.nixlore.dev>
+In-Reply-To: <91046@nixpkgs.nixlore.dev>
+References: <91046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90762
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91046#issuecomment-687780506
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@NinjaTrappeur did you get a chance to PR the fix in the meantime?
