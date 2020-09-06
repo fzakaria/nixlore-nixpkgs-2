@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sickgear: 0.21.36 -> 0.21.42
-Date: Sun, 06 Sep 2020 02:10:44 +0000
-Message-ID: <97248.c687687861@nixpkgs.nixlore.dev>
-In-Reply-To: <97248@nixpkgs.nixlore.dev>
-References: <97248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-migrate: 4.11.0 -> 4.12.2
+Date: Sun, 06 Sep 2020 02:10:46 +0000
+Message-ID: <97160.merged.1599358246@nixpkgs.nixlore.dev>
+In-Reply-To: <97160@nixpkgs.nixlore.dev>
+References: <97160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97248#issuecomment-687687861
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97160
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Merged into master as 328062d0d77e0c541b809800845432d3e4eadcd6.
