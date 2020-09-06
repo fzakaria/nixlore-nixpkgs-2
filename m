@@ -1,33 +1,48 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ubuntu-themes: 19.04 -> 20.10
-Date: Sun, 06 Sep 2020 18:56:08 +0000
-Message-ID: <97308@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ubuntu-themes: 19.04 -> 20.10
+Date: Sun, 06 Sep 2020 18:56:09 +0000
+Message-ID: <97308.patch.8ec4d97e9ca2@nixpkgs.nixlore.dev>
+In-Reply-To: <97308@nixpkgs.nixlore.dev>
+References: <97308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97308/commits/8ec4d97e9ca2abfbeb68a2ddd9514967cf7c4ad3
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version 20.10.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97308
-base-commit: e6cbcc2ac1f042e13d36a5c8f5c89777dad128b5
+ pkgs/data/themes/ubuntu-themes/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/data/themes/ubuntu-themes/default.nix b/pkgs/data/themes/ubuntu-themes/default.nix
+index 6be3ce1d80bd..14779e8d7a38 100644
+--- a/pkgs/data/themes/ubuntu-themes/default.nix
++++ b/pkgs/data/themes/ubuntu-themes/default.nix
+@@ -7,21 +7,21 @@
+ , gtk3
+ , hicolor-icon-theme
+ , humanity-icon-theme
+-, python2Packages
++, python3Packages
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "ubuntu-themes";
+-  version = "19.04";
++  version = "20.10";
+ 
+   src = fetchurl {
+     url = "https://launchpad.net/ubuntu/+archive/primary/+files/${pname}_${version}.orig.tar.gz";
+-    sha256 = "1dy2dmiq2dj80nl2y4mf4ks0c7qmmnpk25wzv2rynwa3s2gkxgih";
++    sha256 = "00frn2dd4kjhlmwkasrx4a820fwrg8f8hmiwh51m63bpj00vwn0r";
+   };
+ 
+   nativeBuildInputs = [
+     gtk3
+-    python2Packages.python
++    python3Packages.python
+   ];
+ 
+   propagatedBuildInputs = [
