@@ -1,35 +1,38 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "davidak" <git@davidak.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] limesurvey: 3.23.0+200813 -> 4.3.13+200824
-Date: Sun, 06 Sep 2020 23:03:15 +0000
-Message-ID: <97313@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] limesurvey: 3.23.0+200813 -> 4.3.13+200824
+Date: Sun, 06 Sep 2020 23:03:16 +0000
+Message-ID: <97313.patch.0e66e71009c1@nixpkgs.nixlore.dev>
+In-Reply-To: <97313@nixpkgs.nixlore.dev>
+References: <97313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97313/commits/0e66e71009c12b8489b2f0709f0b9fd4cd8431d2
 X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to new major version
-
-Does not work yet
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97313
-base-commit: ce6bc4dbc7821bc271e6ae5d25b57075c4ce877f
+ pkgs/servers/limesurvey/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/limesurvey/default.nix b/pkgs/servers/limesurvey/default.nix
+index 5f5db310bf3f..2c4bd5afb12b 100644
+--- a/pkgs/servers/limesurvey/default.nix
++++ b/pkgs/servers/limesurvey/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "limesurvey";
+-  version = "3.23.0+200813";
++  version = "4.3.13+200824";
+ 
+   src = fetchFromGitHub {
+     owner = "LimeSurvey";
+     repo = "LimeSurvey";
+     rev = version;
+-    sha256 = "0r260z40g6b2bsfzxgfwdffbs17bl784xsc67n7q8222rs601hxf";
++    sha256 = "012j83fn4ccafvm5ihj3d4cqqx5y9a17v6c90sn87w4s9cqz2ax9";
+   };
+ 
+   phpConfig = writeText "config.php" ''
