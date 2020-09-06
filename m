@@ -1,15 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] utils.bash: revert #93560 for darwin, unblocks channels
-Date: Sun, 06 Sep 2020 16:17:50 +0000
-Message-ID: <97296.c687831746@nixpkgs.nixlore.dev>
-In-Reply-To: <97296@nixpkgs.nixlore.dev>
-References: <97296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] nixos/cinnamon: init
+Date: Sun, 06 Sep 2020 16:20:51 +0000
+Message-ID: <97256.rc484088577@nixpkgs.nixlore.dev>
+In-Reply-To: <97256.patch.04ea3a0ff68d@nixpkgs.nixlore.dev>
+References: <97256@nixpkgs.nixlore.dev> <97256.patch.04ea3a0ff68d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97296#issuecomment-687831746
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97256#discussion_r484088577
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Revert of this along with the faulty commit is in staging as e560459c5b06ce1351ae5eb8988f8ce87602058a. We should not forget to backport that to 20.09.
+> diff --git a/nixos/modules/services/x11/desktop-managers/cinnamon.nix b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
+> @@ -0,0 +1,225 @@
+> [...]
+> +      services.gnome3.at-spi2-core.enable = true;
+> +
+> +      # Fix lockscreen
+> +      security.pam.services = {
+> +        cinnamon-screensaver = {};
+> +      };
+> +
+> +      environment.systemPackages = with pkgs.cinnamon // pkgs; pkgs.gnome3.removePackagesByName [
+
+you shouldn't be using removePackagesByName on this set because you'll allow someone to break the session
