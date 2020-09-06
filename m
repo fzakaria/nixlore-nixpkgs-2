@@ -1,21 +1,33 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: Inherit meta from node plugins
-Date: Sun, 06 Sep 2020 01:24:24 +0000
-Message-ID: <97267.r483103848@nixpkgs.nixlore.dev>
-In-Reply-To: <97267@nixpkgs.nixlore.dev>
-References: <97267@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zola: 0.11.0 -> 0.12.0
+Date: Sun, 06 Sep 2020 01:50:57 +0000
+Message-ID: <97269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97267#pullrequestreview-483103848
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97269
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-LGTM
+https://github.com/getzola/zola/releases/tag/v0.12.0
 
-Result of nixpkgs-review pr 97267 [1](https://github.com/Mic92/nixpkgs-review)
+###### Things done
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97269
+base-commit: 92e990a8d6bc35f1089c76dd8ba68b78da90da59
