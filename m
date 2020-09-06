@@ -1,25 +1,27 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/config: add defaultPackages option
-Date: Sun, 06 Sep 2020 16:06:57 +0000
-Message-ID: <97171.rc484087160@nixpkgs.nixlore.dev>
-In-Reply-To: <97171.rc483935487@nixpkgs.nixlore.dev>
-References: <97171@nixpkgs.nixlore.dev> <97171.rc483935487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] nixos/cinnamon: init
+Date: Sun, 06 Sep 2020 16:07:53 +0000
+Message-ID: <97256.rc484087253@nixpkgs.nixlore.dev>
+In-Reply-To: <97256.rc484081274@nixpkgs.nixlore.dev>
+References: <97256@nixpkgs.nixlore.dev> <97256.rc484081274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97171#discussion_r484087160
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97256#discussion_r484087253
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/system-path.nix b/nixos/modules/config/system-path.nix
-> @@ -41,6 +41,11 @@ let
->        pkgs.zstd
->      ];
->  
-> +    defaultPackages = map (pkg: setPrio ((pkg.meta.priority or 5) + 3) pkg)
-> +      [ pkgs.rsync
-> +        pkgs.strace
-> +      ];
+> diff --git a/nixos/modules/services/x11/desktop-managers/cinnamon.nix b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
+> @@ -0,0 +1,260 @@
+> [...]
+> +    };
+> +
+> +  };
+> +
+> +
+> +  config = mkMerge [
+> +    (mkIf (cfg.enable && config.services.xserver.displayManager.lightdm.enable && config.services.xserver.displayManager.lightdm.greeters.gtk.enable) {
+> +      services.xserver.displayManager.lightdm.greeters.gtk.extraConfig = mkDefault (builtins.readFile "${pkgs.cinnamon.mint-artwork}/etc/lightdm/lightdm-gtk-greeter.conf.d/99_linuxmint.conf");
 
-@davidak `perl` is widely used in shell scripts, and is in most Linux distributions base package set. I do not think removing it from `systemPackages` so close to 20.09 is a good idea.
+Ah, I see.
