@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Home assistant plugins: pysqueezebox and yeelight
-Date: Sun, 06 Sep 2020 00:20:44 +0000
-Message-ID: <97151.merged.1599351644@nixpkgs.nixlore.dev>
-In-Reply-To: <97151@nixpkgs.nixlore.dev>
-References: <97151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nlohmann_json: 3.7.3 -> 3.9.1
+Date: Sun, 06 Sep 2020 00:44:50 +0000
+Message-ID: <97266.c687681571@nixpkgs.nixlore.dev>
+In-Reply-To: <97266@nixpkgs.nixlore.dev>
+References: <97266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97151
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97266#issuecomment-687681571
+X-GitHub-Login: OmnipotentEntity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf72d1bc7dab60cef8f4348ae88d41edaafe95d3.
+I'm pretty familiar with this particular library.  So feel free to hit me up as a resource if needed.
