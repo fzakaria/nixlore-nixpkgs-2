@@ -1,15 +1,15 @@
-From: "purcell" <purcell@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin: 10.6.3 -> 10.6.4
-Date: Sun, 06 Sep 2020 05:33:33 +0000
-Message-ID: <97033.c687704335@nixpkgs.nixlore.dev>
-In-Reply-To: <97033@nixpkgs.nixlore.dev>
-References: <97033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.srt: init at 0.1.1
+Date: Sun, 06 Sep 2020 05:44:22 +0000
+Message-ID: <96730.merged.1599371062@nixpkgs.nixlore.dev>
+In-Reply-To: <96730@nixpkgs.nixlore.dev>
+References: <96730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97033#issuecomment-687704335
-X-GitHub-Login: purcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96730
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @marsam
+Merged into master as 82eb3cd4db34d820f7f7c1b3901445fd8c9b425f.
