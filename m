@@ -1,50 +1,35 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scc: 2.12.0 -> 2.13.0
-Date: Mon, 07 Sep 2020 05:20:57 +0000
-Message-ID: <97324.patch.02e6ed4b627a@nixpkgs.nixlore.dev>
-In-Reply-To: <97324@nixpkgs.nixlore.dev>
-References: <97324@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/mailhog: run with DynamicUser
+Date: Mon, 07 Sep 2020 05:21:59 +0000
+Message-ID: <97325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97324/commits/02e6ed4b627a805c1a51cacdf5afdb8af8cb0496
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97325
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/boyter/scc/releases/tag/v2.13.0
----
- pkgs/development/tools/misc/scc/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/misc/scc/default.nix b/pkgs/development/tools/misc/scc/default.nix
-index 47596789de7a..8a6a1471d0a4 100644
---- a/pkgs/development/tools/misc/scc/default.nix
-+++ b/pkgs/development/tools/misc/scc/default.nix
-@@ -1,20 +1,20 @@
--{ stdenv, buildGoPackage, fetchFromGitHub }:
-+{ stdenv, buildGoModule, fetchFromGitHub }:
- 
--buildGoPackage rec {
-+buildGoModule rec {
-   pname = "scc";
--  version = "2.12.0";
-+  version = "2.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "boyter";
-     repo = "scc";
-     rev = "v${version}";
--    sha256 = "0hbcq5qn97kr9d4q9m2p1mj3ijn8zmwycrs5bgf1kfiwr09wg2yh";
-+    sha256 = "16p5g20n5jsbisbgikk9xny94xx6c0dxf19saa686ghh31jr2hh3";
-   };
- 
--  goPackagePath = "github.com/boyter/scc";
-+  vendorSha256 = null;
- 
-   # scc has a scripts/ sub-package that's for testing.
--  subPackages = [ "./" ];
-+  excludedPackages = [ "scripts" ];
- 
-   meta = with stdenv.lib; {
-     homepage = "https://github.com/boyter/scc";
+Instead of precreating a user, just run with `DynamicUser = true;` instead. Also add a few knobs for the ports to listen to.
+
+Cc: @disassembler
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97325
+base-commit: d3b47f15561ce11f589fdea3ddb8e7839ef825f8
