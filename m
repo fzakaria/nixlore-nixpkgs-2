@@ -1,40 +1,38 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ell: 0.32 -> 0.33
-Date: Mon, 07 Sep 2020 19:56:16 +0000
-Message-ID: <97393.patch.f3ea9452fbd6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] iwd: 1.8 -> 1.9
+Date: Mon, 07 Sep 2020 19:56:17 +0000
+Message-ID: <97393.patch.a59a88cf3e9b@nixpkgs.nixlore.dev>
 In-Reply-To: <97393@nixpkgs.nixlore.dev>
 References: <97393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97393/commits/f3ea9452fbd6583f94f2e91b6c6224f29ac20e22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97393/commits/a59a88cf3e9b947627031a3d388b75bc4db39d05
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://git.kernel.org/pub/scm/libs/ell/ell.git/tree/ChangeLog?h=0.33
+https://git.kernel.org/pub/scm/network/wireless/iwd.git/tree/ChangeLog?h=1.9
 ---
- pkgs/os-specific/linux/ell/default.nix | 4 ++--
+ pkgs/os-specific/linux/iwd/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/ell/default.nix b/pkgs/os-specific/linux/ell/default.nix
-index a83e02ae6be7..9faeb831b4b2 100644
---- a/pkgs/os-specific/linux/ell/default.nix
-+++ b/pkgs/os-specific/linux/ell/default.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/os-specific/linux/iwd/default.nix b/pkgs/os-specific/linux/iwd/default.nix
+index fd34440f6036..adf37a1b71b6 100644
+--- a/pkgs/os-specific/linux/iwd/default.nix
++++ b/pkgs/os-specific/linux/iwd/default.nix
+@@ -13,12 +13,12 @@
  
  stdenv.mkDerivation rec {
-   pname = "ell";
--  version = "0.32";
-+  version = "0.33";
- 
-   outputs = [ "out" "dev" ];
+   pname = "iwd";
+-  version = "1.8";
++  version = "1.9";
  
    src = fetchgit {
-      url = "https://git.kernel.org/pub/scm/libs/${pname}/${pname}.git";
-      rev = version;
--     sha256 = "07hm9lrhhb5y53l13yja2kr3xmjgs0azk3x7w2si99cplwkgxak2";
-+     sha256 = "0li788l57m2ic1i33fag4nnblqghbwqjyqkgppi8s2sifcvswfbw";
+     url = "https://git.kernel.org/pub/scm/network/wireless/iwd.git";
+     rev = version;
+-    sha256 = "0ds8nhbnkhxzhnnsi7vj3y2v8wq0nxqbmidhiac7mpxgjkc684gf";
++    sha256 = "193wa13i2prfz1zr7nvwbgrxgacms57zj1n7x28yy5hmm3nnwbrd";
    };
  
-   patches = [
+   outputs = [ "out" "man" ];
