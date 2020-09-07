@@ -1,15 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidian: 0.8.2 -> 0.8.12
-Date: Mon, 07 Sep 2020 14:52:53 +0000
-Message-ID: <93930.c688374649@nixpkgs.nixlore.dev>
-In-Reply-To: <93930@nixpkgs.nixlore.dev>
-References: <93930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Purity checking should accept $TMP and not just /tmp
+Date: Mon, 07 Sep 2020 17:06:33 +0000
+Message-ID: <93560.c688440559@nixpkgs.nixlore.dev>
+In-Reply-To: <93560@nixpkgs.nixlore.dev>
+References: <93560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93930#issuecomment-688374649
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93560#issuecomment-688440559
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yeah, rebase it on master and pingback when it's working
+This has some unpleasant consequences (in addition to breaking Darwin stdenv).  In usual sandboxed builds we have `TMP=/build`, i.e. this check started firing by this PR.  Various configure-like scripts want to detect stuff by compiling temporary files and they started now getting errors like `impure path '/build/foo' used in link`.  Previously we "only" had checks that `/build` is not referenced _in the final output_, which really fit the use cases much better.
+
+So far I don't know how frequent the Linux regressions are; most of them should be [among this list](https://hydra.nixos.org/eval/1611935?filter=&compare=1611889&full=#tabs-now-fail); I just worked around the `libbpf` regression and I glimpsed e.g. `dmd`.  @worldofpeace: I'd probably prefer not to have this PR at all in 20.09 (which is about to start stabilization now), as it will be adding even more stuff to fix before the approaching release (and ATM I'm not yet really convinced that the PR is a good idea).
