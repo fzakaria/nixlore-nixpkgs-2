@@ -1,82 +1,27 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "udf" <udf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sd-image-raspberrypi4: remove from stable channel
-Date: Mon, 07 Sep 2020 21:23:49 +0000
-Message-ID: <97399.patch.1a675534b658@nixpkgs.nixlore.dev>
-In-Reply-To: <97399@nixpkgs.nixlore.dev>
-References: <97399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python38Packages.telethon: Patch find_library call for libssl
+Date: Mon, 07 Sep 2020 21:26:06 +0000
+Message-ID: <97349.c688515123@nixpkgs.nixlore.dev>
+In-Reply-To: <97349@nixpkgs.nixlore.dev>
+References: <97349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97399/commits/1a675534b658317436542866331314b93370245a
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97349#issuecomment-688515123
+X-GitHub-Login: udf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As described at the moment this was introduced, this is not intended to
-be a stable product for NixOS.
----
- .../cd-dvd/sd-image-raspberrypi4.nix          | 38 -------------------
- nixos/release.nix                             |  5 ---
- 2 files changed, 43 deletions(-)
- delete mode 100644 nixos/modules/installer/cd-dvd/sd-image-raspberrypi4.nix
+Okay, it should work now.
 
-diff --git a/nixos/modules/installer/cd-dvd/sd-image-raspberrypi4.nix b/nixos/modules/installer/cd-dvd/sd-image-raspberrypi4.nix
-deleted file mode 100644
-index 87545e842030..000000000000
---- a/nixos/modules/installer/cd-dvd/sd-image-raspberrypi4.nix
-+++ /dev/null
-@@ -1,38 +0,0 @@
--# To build, use:
--# nix-build nixos -I nixos-config=nixos/modules/installer/cd-dvd/sd-image-raspberrypi4.nix -A config.system.build.sdImage
--{ config, lib, pkgs, ... }:
--
--{
--  imports = [
--    ../../profiles/base.nix
--    ../../profiles/installation-device.nix
--    ./sd-image.nix
--  ];
--
--  boot.loader.grub.enable = false;
--  boot.loader.raspberryPi.enable = true;
--  boot.loader.raspberryPi.version = 4;
--  boot.kernelPackages = pkgs.linuxPackages_rpi4;
--
--  boot.consoleLogLevel = lib.mkDefault 7;
--
--  sdImage = {
--    firmwareSize = 128;
--    firmwarePartitionName = "NIXOS_BOOT";
--    # This is a hack to avoid replicating config.txt from boot.loader.raspberryPi
--    populateFirmwareCommands =
--      "${config.system.build.installBootLoader} ${config.system.build.toplevel} -d ./firmware";
--    # As the boot process is done entirely in the firmware partition.
--    populateRootCommands = "";
--  };
--
--  fileSystems."/boot/firmware" = {
--    # This effectively "renames" the attrsOf entry set in sd-image.nix
--    mountPoint = "/boot";
--    neededForBoot = true;
--  };
--
--  # the installation media is also the installation target,
--  # so we don't want to provide the installation configuration.nix.
--  installer.cloneConfig = false;
--}
-diff --git a/nixos/release.nix b/nixos/release.nix
-index c329c740b619..602aad8018c9 100644
---- a/nixos/release.nix
-+++ b/nixos/release.nix
-@@ -186,11 +186,6 @@ in rec {
-     inherit system;
-   });
- 
--  sd_image_raspberrypi4 = forMatchingSystems [ "aarch64-linux" ] (system: makeSdImage {
--    module = ./modules/installer/cd-dvd/sd-image-raspberrypi4.nix;
--    inherit system;
--  });
--
-   # A bootable VirtualBox virtual appliance as an OVA file (i.e. packaged OVF).
-   ova = forMatchingSystems [ "x86_64-linux" ] (system:
- 
+Tested with:
+```
+[nix-shell:~/github/nixpkgs]$ python
+Python 3.8.5 (default, Jul 20 2020, 13:26:22) 
+[GCC 9.3.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import telethon
+>>> telethon.crypto.libssl._find_ssl_lib()
+<CDLL '/nix/store/ljh2y54hgm198ng3y0wk857rcf5l9dfi-openssl-1.1.1g/lib/libssl.so', handle 1182710 at 0x7fca057a21f0>
+>>> 
+```
