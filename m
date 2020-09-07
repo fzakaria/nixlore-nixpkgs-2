@@ -1,17 +1,20 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/59] Qt 5.15.0
-Date: Mon, 07 Sep 2020 16:28:16 +0000
-Message-ID: <97242.c688423854@nixpkgs.nixlore.dev>
-In-Reply-To: <97242@nixpkgs.nixlore.dev>
-References: <97242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs-mac: json support
+Date: Mon, 07 Sep 2020 16:32:13 +0000
+Message-ID: <97343.rc484515897@nixpkgs.nixlore.dev>
+In-Reply-To: <97343.patch.300df2e2f59d@nixpkgs.nixlore.dev>
+References: <97343@nixpkgs.nixlore.dev> <97343.patch.300df2e2f59d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97242#issuecomment-688423854
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97343#discussion_r484515897
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @bkchr Thanks. I marked it broken, but it gets built as a library with every Qt version.
+> diff --git a/pkgs/applications/editors/emacs/macport.nix b/pkgs/applications/editors/emacs/macport.nix
+> @@ -1,4 +1,4 @@
+> -{ stdenv, fetchurl, ncurses, pkgconfig, texinfo, libxml2, gnutls, gettext, autoconf, automake
+> +{ stdenv, fetchurl, ncurses, pkgconfig, texinfo, libxml2, gnutls, gettext, autoconf, automake, jansson
 
-But if it is marked as broken, shouldn't there be an error before actually building the library?
+jansson should go in buildInputs
