@@ -1,34 +1,43 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: =?utf-8?q?Christian_K=C3=B6gler?= <christian.koegler@esg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] redo-c: 0.2 -> 20200906
-Date: Mon, 07 Sep 2020 21:33:21 +0000
-Message-ID: <97403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] redo-c: Add patch which fixes implicit job lease detection
+Date: Mon, 07 Sep 2020 21:33:22 +0000
+Message-ID: <97403.patch.da382f565704@nixpkgs.nixlore.dev>
+In-Reply-To: <97403@nixpkgs.nixlore.dev>
+References: <97403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97403/commits/da382f565704b32baf271340cda7a1c11525625a
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Includes fixes on job control
-
-###### Motivation for this change
-Update redo-c to latest version which fixes a problem in job control.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97403
-base-commit: 698e506cd62bc1f516c6773863a756277d0117e4
+ .../tools/build-managers/redo-c/default.nix            | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/build-managers/redo-c/default.nix b/pkgs/development/tools/build-managers/redo-c/default.nix
+index 1480f32a50f3..631d53de3b55 100644
+--- a/pkgs/development/tools/build-managers/redo-c/default.nix
++++ b/pkgs/development/tools/build-managers/redo-c/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub }:
++{ stdenv, fetchFromGitHub, fetchpatch }:
+ stdenv.mkDerivation rec {
+   pname = "redo-c";
+   version = "0.2";
+@@ -10,6 +10,14 @@ stdenv.mkDerivation rec {
+     sha256 = "11wc2sgw1ssdm83cjdc6ndnp1bv5mzhbw7njw47mk7ri1ic1x51b";
+   };
+ 
++  patches = [
++    # Fix non implicit job lease detection. Remove with the next release.
++    (fetchpatch {
++      url = "https://github.com/leahneukirchen/redo-c/commit/3a3f0056f357b4fa2b9f725725806d370395ff39.patch";
++      sha256 = "039hnlwr9gmngsfjvc5fz3zclq32656j8g0njsvl9r3bfxq3ydj5";
++    })
++  ];
++
+   postPatch = ''
+     cp '${./Makefile}' Makefile
+   '';
