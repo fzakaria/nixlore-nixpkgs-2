@@ -1,34 +1,27 @@
-From: "voobscout" <voobscout@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ActivityWatch
-Date: Mon, 07 Sep 2020 17:28:24 +0000
-Message-ID: <97379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python38Packages.telethon: Patch find_library call for libssl
+Date: Mon, 07 Sep 2020 17:28:56 +0000
+Message-ID: <97349.r483674249@nixpkgs.nixlore.dev>
+In-Reply-To: <97349@nixpkgs.nixlore.dev>
+References: <97349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97379
-X-GitHub-Login: voobscout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97349#pullrequestreview-483674249
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+please add `openssl` to the inputs. And think in `python-packages.nix` please do:
+```
+  telethon = callPackages ..... {
+     inherit (pkgs) openssl;
+  };
+```
+to avoid importing the "openssl" python package
 
-ActivityWatch is an app that automatically tracks how you spend time on your devices.
-
-It is open source, privacy-first, cross-platform, and a great alternative to services like RescueTime, ManicTime, and WakaTime.
-
-It can be used to keep track of your productivity, time spent on different projects, bad screen habits, or just to understand how you spend your time.
-
-**Metadata**
-
-* homepage URL: https://activitywatch.net
-* source URL: https://github.com/ActivityWatch/activitywatch
-* license: MPL-2.0
-* platforms: linux, darwin, windows, android
-
-**Screenshots**
-
-https://activitywatch.net/screenshot-v0.8.0b9-today.png
-https://activitywatch.net/screenshot-v0.8.0b9-timeline.png
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/97379
+```
+while evaluating 'callPackageWith' at /home/jon/.cache/nixpkgs-review/pr-97349/nixpkgs/lib/customisation.nix:117:35, called from /home/jon/.cache/nixpkgs-review/pr-97349/nixpkgs/pkgs/top-level/python-packages.nix:6800:14:
+while evaluating 'makeOverridable' at /home/jon/.cache/nixpkgs-review/pr-97349/nixpkgs/lib/customisation.nix:67:24, called from /home/jon/.cache/nixpkgs-review/pr-97349/nixpkgs/lib/customisation.nix:121:8:
+undefined variable 'openssl' at /home/jon/.cache/nixpkgs-review/pr-97349/nixpkgs/pkgs/development/python-modules/telethon/default.nix:15:45
+```
