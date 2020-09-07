@@ -1,20 +1,21 @@
-From: "nagisa" <nagisa@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Loading the i915 module hangs the linuxPackages_5_7.kernel on Haswell era hardware
-Date: Mon, 07 Sep 2020 11:59:30 +0000
-Message-ID: <97167.c688278908@nixpkgs.nixlore.dev>
-In-Reply-To: <97167@nixpkgs.nixlore.dev>
-References: <97167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openblas: re-enable AVX512 support
+Date: Mon, 07 Sep 2020 12:02:34 +0000
+Message-ID: <97306.c688280449@nixpkgs.nixlore.dev>
+In-Reply-To: <97306@nixpkgs.nixlore.dev>
+References: <97306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97167#issuecomment-688278908
-X-GitHub-Login: nagisa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97306#issuecomment-688280449
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related reports elsewhere:
+> OK, I see. The Xeon Gold 6138 has FMA/AVX512 units but the a lot of smaller models only have a single unit (which were the ones that had a worse performance than just using only AVX2). AVX512 is really a mixed bag. I'll try to run a test in the next days on a Xeon Silver to see how it behaves there.
 
-https://bbs.archlinux.org/viewtopic.php?id=258530
-https://bbs.archlinux.org/viewtopic.php?id=256520
+I will also try benchmarking my MacBook Air, which only has a single unit.
+ 
+> Is it possible to turn off at run-time?
 
-Seems like another requirement might be booting into kernel with an EFI framebuffer.
+Seems like not on a per-feature bases, but it can be done on a core type basis with the `OPENBLAS_CORETYPE` environment variable, e.g. `OPENBLAS_CORETYPE=Haswell`.
