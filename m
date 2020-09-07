@@ -1,15 +1,46 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "oxalica" <oxalicc@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/19] Merge pull request #97193 from r-ryantm/auto-update/libwacom
-Date: Mon, 07 Sep 2020 18:28:05 +0000
-Message-ID: <97385.patch.126197c1d4eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/19] linux: remove dependency to utillinuxMinimal
+Date: Mon, 07 Sep 2020 18:28:06 +0000
+Message-ID: <97385.patch.b5212f8bf0a1@nixpkgs.nixlore.dev>
 In-Reply-To: <97385@nixpkgs.nixlore.dev>
 References: <97385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97385/commits/126197c1d4ebd65b2b9bdaf549710581c1872ebf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97385/commits/b5212f8bf0a1d3a864b5798df0e061109276b639
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 126197c1d4ebd65b2b9bdaf549710581c1872ebf is a merge and has no patch of its own.]
+---
+ pkgs/os-specific/linux/kernel/manual-config.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+index 3a2682b2cfe8..92dc334135ad 100644
+--- a/pkgs/os-specific/linux/kernel/manual-config.nix
++++ b/pkgs/os-specific/linux/kernel/manual-config.nix
+@@ -1,6 +1,5 @@
+ { buildPackages, runCommand, nettools, bc, bison, flex, perl, rsync, gmp, libmpc, mpfr, openssl
+ , libelf, cpio, elfutils
+-, utillinuxMinimal
+ , writeTextFile
+ }:
+ 
+@@ -281,7 +280,6 @@ let
+ in
+ 
+ assert (stdenv.lib.versionAtLeast version "4.14" && stdenv.lib.versionOlder version "5.8") -> libelf != null;
+-assert stdenv.lib.versionAtLeast version "4.15" -> utillinuxMinimal != null;
+ assert stdenv.lib.versionAtLeast version "5.8" -> elfutils != null;
+ 
+ stdenv.mkDerivation ((drvAttrs config stdenv.hostPlatform.platform kernelPatches configfile) // {
+@@ -294,7 +292,7 @@ stdenv.mkDerivation ((drvAttrs config stdenv.hostPlatform.platform kernelPatches
+   nativeBuildInputs = [ perl bc nettools openssl rsync gmp libmpc mpfr ]
+       ++ optional  (stdenv.hostPlatform.platform.kernelTarget == "uImage") buildPackages.ubootTools
+       ++ optional  (stdenv.lib.versionAtLeast version "4.14" && stdenv.lib.versionOlder version "5.8") libelf
+-      ++ optional  (stdenv.lib.versionAtLeast version "4.15") utillinuxMinimal
++      # Removed utillinuxMinimal since it should not be a dependency.
+       ++ optionals (stdenv.lib.versionAtLeast version "4.16") [ bison flex ]
+       ++ optional  (stdenv.lib.versionAtLeast version "5.2")  cpio
+       ++ optional  (stdenv.lib.versionAtLeast version "5.8")  elfutils
