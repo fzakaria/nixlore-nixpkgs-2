@@ -1,17 +1,23 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hspell: fix cross-platform build issues
-Date: Mon, 07 Sep 2020 07:37:19 +0000
-Message-ID: <96896.c688108089@nixpkgs.nixlore.dev>
-In-Reply-To: <96896@nixpkgs.nixlore.dev>
-References: <96896@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_netpbm:_10.89.1_=E2=86=92_10.91.2?=
+Date: Mon, 07 Sep 2020 09:05:40 +0000
+Message-ID: <97045.c688182854@nixpkgs.nixlore.dev>
+In-Reply-To: <97045@nixpkgs.nixlore.dev>
+References: <97045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96896#issuecomment-688108089
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97045#issuecomment-688182854
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am neither familiar with the term `cathedral style` nor the project, really.
+Cross-building works for the most part, but I found some iregularitues with shebangs, eg.
 
-Cathedral style means software that is open source, but largely or entirely directed by one person or group. It’s less about whether they accept outside patches, but more about whether outsiders can be part of changing how the program works or coming up with its overall direction. The term comes from a famous essay about open source software development called <cite>The Cathedral and the Bazaar</cite>.
+```
+$ nix-build . -A pkgsCross.aarch64-multiplatform.netpbm
+$ head result-bin/bin/ppmquant                                                               
+#! /nix/store/j206pskg2yzyla1cnfrb9kb5n5bfvjgm-bash-4.4-p23/bin/bash -e
+```
+
+Otherwise, nicely done :+1:
