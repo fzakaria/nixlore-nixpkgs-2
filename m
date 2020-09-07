@@ -1,12 +1,12 @@
 From: "kolaente" <k@knt.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] Update jetbrains.clion 2020.2 -> 2020.2.1
-Date: Mon, 07 Sep 2020 13:34:37 +0000
-Message-ID: <97359.patch.487ea9d055cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] Update jetbrains.datagrip 2020.2 -> 2020.2.2
+Date: Mon, 07 Sep 2020 13:34:38 +0000
+Message-ID: <97359.patch.977620b0292c@nixpkgs.nixlore.dev>
 In-Reply-To: <97359@nixpkgs.nixlore.dev>
 References: <97359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97359/commits/487ea9d055cb75f5179c2fa00bec981d7fe89172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97359/commits/977620b0292ca8c04cd33fab4a0dfbc744956f68
 X-GitHub-Login: kolaente
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,21 +17,21 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index fa382cc88362..d9212c16f84f 100644
+index d9212c16f84f..9766b073f94c 100644
 --- a/pkgs/applications/editors/jetbrains/default.nix
 +++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -268,12 +268,12 @@ in
+@@ -281,12 +281,12 @@ in
  
-   clion = buildClion rec {
-     name = "clion-${version}";
+   datagrip = buildDataGrip rec {
+     name = "datagrip-${version}";
 -    version = "2020.2"; /* updated by script */
-+    version = "2020.2.1"; /* updated by script */
-     description  = "C/C++ IDE. New. Intelligent. Cross-platform";
++    version = "2020.2.2"; /* updated by script */
+     description = "Your Swiss Army Knife for Databases and SQL";
      license = stdenv.lib.licenses.unfree;
      src = fetchurl {
-       url = "https://download.jetbrains.com/cpp/CLion-${version}.tar.gz";
--      sha256 = "1j80k6r4nbr8abwkpx78sy3jzq3jsywn2k6g4mjx6h0adwxswymm"; /* updated by script */
-+      sha256 = "1sma3ay02lajg6q1g3k05gi7jdja7cf9rxb9v0w62s6z87l719bv"; /* updated by script */
+       url = "https://download.jetbrains.com/datagrip/${name}.tar.gz";
+-      sha256 = "0d0m6v4lr6qhi79csdpcyiyd2hnhlsan9lpnjmhkdxd84i1dl15a"; /* updated by script */
++      sha256 = "1bk6z6mirrykypb4j2wa4744v0m9y1n7973qgj6z3dsifrq9q7zc"; /* updated by script */
      };
-     wmClass = "jetbrains-clion";
-     update-channel = "CLion RELEASE"; # channel's id as in http://www.jetbrains.com/updates/updates.xml
+     wmClass = "jetbrains-datagrip";
+     update-channel = "DataGrip RELEASE";
