@@ -1,55 +1,34 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cantata: dynamic playlists broken due to removal of perl from default system packages
-Date: Mon, 07 Sep 2020 21:32:19 +0000
-Message-ID: <97402@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] redo-c: 0.2 -> 20200906
+Date: Mon, 07 Sep 2020 21:33:21 +0000
+Message-ID: <97403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97402
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97403
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-When trying to start a dynamic playlist, the user is greeted by an error banner stating the following: `You need to install "perl" on your system in order for Cantata's dynamic mode to function.`
+Includes fixes on job control
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Open Cantata
-2. Create dynamic playlist
-3. Attempt to play dynamic playlist
+###### Motivation for this change
+Update redo-c to latest version which fixes a problem in job control.
 
-**Expected behavior**
-I expected Cantata to start the dynamic playlist.
+###### Things done
 
-**Screenshots**
-![image](https://user-images.githubusercontent.com/28582702/92417333-77d14780-f116-11ea-818f-c5cb9b264ffe.png)
-
-
-**Additional context**
-This is likely fallout from perl's removal in https://github.com/NixOS/nixpkgs/pull/91213. However, this exposed something impure about Cantata's packaging, so it's a good thing! I tried simply patching the shebang to point to `${perl}/bin/perl` (as well as changing this `if` condition to never return true: https://github.com/CDrummond/cantata/blob/b8645d135817ba893beb8a384f1ae330e1db3019/playlists/dynamicplaylists.cpp#L214), but to no avail.
-
-**EDIT**: Even adding `perl` to my `environment.systemPackages` does nothing -- when I click on the play button by the dynamic playlist, it turns to the red stop button, and then back to the play button without ever playing or queuing any songs. Seems like this might need more work.
-
-**Notify maintainers**
-@peterhoeg 
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.7.9-zen1, NixOS, 20.09.20200906.bcce737-cosmere (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 3.0pre20200903_8a945d6`
- - channels(root): `""`
- - nixpkgs: `/home/vin/.config/nixpkgs/compat`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: cantata
-# a list of nixos modules affected by the problem
-module:
-```
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/97402
+GitHub: https://github.com/NixOS/nixpkgs/pull/97403
+base-commit: 698e506cd62bc1f516c6773863a756277d0117e4
