@@ -1,19 +1,32 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_jackline:_2020-04-24_=E2=86=92_2020-09-03?=
-Date: Mon, 07 Sep 2020 04:44:07 +0000
-Message-ID: <97122.c688030520@nixpkgs.nixlore.dev>
-In-Reply-To: <97122@nixpkgs.nixlore.dev>
-References: <97122@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dune_2: fix hash
+Date: Mon, 07 Sep 2020 04:45:19 +0000
+Message-ID: <97322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97122#issuecomment-688030520
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97322
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regarding camlp4, it might be more valuable to rewrite the parser for SASL without the stream-parser notation of camlp4…
+###### Motivation for this change
+dune 2.7.1 was re-released
 
-Regarding jackline in nixpkgs, I prefer without the last change. Indeed, it would allow to write: `jackline.override { inherit (ocamlPackages) tls; }`. Such a nonsense is much harder to write when the package expects a single argument for a consistent set of OCaml libraries.
+###### Things done
 
-But you are the maintainer.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97322
+base-commit: 90ee9e6315a4d31507d2daf2247cfd5b7abf482b
