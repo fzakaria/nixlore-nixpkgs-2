@@ -1,27 +1,27 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python38Packages.telethon: Patch find_library call for libssl
-Date: Mon, 07 Sep 2020 17:28:56 +0000
-Message-ID: <97349.r483674249@nixpkgs.nixlore.dev>
-In-Reply-To: <97349@nixpkgs.nixlore.dev>
-References: <97349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blis: init at 0.7.0
+Date: Mon, 07 Sep 2020 17:29:57 +0000
+Message-ID: <97137.rc484530220@nixpkgs.nixlore.dev>
+In-Reply-To: <97137.rc483836115@nixpkgs.nixlore.dev>
+References: <97137@nixpkgs.nixlore.dev> <97137.rc483836115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97349#pullrequestreview-483674249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97137#discussion_r484530220
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please add `openssl` to the inputs. And think in `python-packages.nix` please do:
-```
-  telethon = callPackages ..... {
-     inherit (pkgs) openssl;
-  };
-```
-to avoid importing the "openssl" python package
+> diff --git a/pkgs/development/libraries/science/math/blis/default.nix b/pkgs/development/libraries/science/math/blis/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +
+> +  enableParallelBuilding = true;
+> +
+> +  configureFlags = [
+> +    "--enable-cblas"
+> +    "--blas-int-size=${blasIntSize}"
+> +  ] ++ stdenv.lib.optionals withOpenMP [ "--enable-threading=openmp" ]
+> +    ++ [ withArchitecture ];
 
-```
-while evaluating 'callPackageWith' at /home/jon/.cache/nixpkgs-review/pr-97349/nixpkgs/lib/customisation.nix:117:35, called from /home/jon/.cache/nixpkgs-review/pr-97349/nixpkgs/pkgs/top-level/python-packages.nix:6800:14:
-while evaluating 'makeOverridable' at /home/jon/.cache/nixpkgs-review/pr-97349/nixpkgs/lib/customisation.nix:67:24, called from /home/jon/.cache/nixpkgs-review/pr-97349/nixpkgs/lib/customisation.nix:121:8:
-undefined variable 'openssl' at /home/jon/.cache/nixpkgs-review/pr-97349/nixpkgs/pkgs/development/python-modules/telethon/default.nix:15:45
-```
+okay
