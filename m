@@ -1,85 +1,56 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "leungbk" <leungbk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] marwaita-peppermint: init at 0.3
-Date: Mon, 07 Sep 2020 00:43:45 +0000
-Message-ID: <97316.patch.dfae3421e57e@nixpkgs.nixlore.dev>
-In-Reply-To: <97316@nixpkgs.nixlore.dev>
-References: <97316@nixpkgs.nixlore.dev>
+Subject: emacsPackages.libgit does not work
+Date: Mon, 07 Sep 2020 00:52:55 +0000
+Message-ID: <97317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97316/commits/dfae3421e57ef26919bfecdd23448615be1cbfc0
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97317
+X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../themes/marwaita-peppermint/default.nix    | 46 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/data/themes/marwaita-peppermint/default.nix
+**Describe the bug**
+The Emacs package `libgit` is not properly installed at byte-compilation time, nor can it be easily installed during a live Emacs session.
 
-diff --git a/pkgs/data/themes/marwaita-peppermint/default.nix b/pkgs/data/themes/marwaita-peppermint/default.nix
-new file mode 100644
-index 000000000000..1822c36f0770
---- /dev/null
-+++ b/pkgs/data/themes/marwaita-peppermint/default.nix
-@@ -0,0 +1,46 @@
-+{ stdenv
-+, fetchFromGitHub
-+, gdk-pixbuf
-+, gtk-engine-murrine
-+, gtk_engines
-+, librsvg
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "marwaita-peppermint";
-+  version = "0.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "darkomarko42";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "0g1n84px69wjjxclw76d59v8ccs4bkml71kzkvh12s9jcjw4zkc6";
-+  };
-+
-+  buildInputs = [
-+    gdk-pixbuf
-+    gtk_engines
-+    librsvg
-+  ];
-+
-+  propagatedUserEnvPkgs = [
-+    gtk-engine-murrine
-+  ];
-+
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/share/themes
-+    cp -a Marwaita* $out/share/themes
-+    runHook postInstall
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Marwaita GTK theme with Peppermint Os Linux style";
-+    homepage = "https://www.pling.com/p/1399569/";
-+    license = licenses.gpl3;
-+    platforms = platforms.unix;
-+    maintainers = [ maintainers.romildo ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 535a2da50d40..2036a02ce06f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18922,6 +18922,8 @@ in
- 
-   marwaita-manjaro = callPackage ../data/themes/marwaita-manjaro { };
- 
-+  marwaita-peppermint = callPackage ../data/themes/marwaita-peppermint { };
-+
-   matcha-gtk-theme = callPackage ../data/themes/matcha { };
- 
-   materia-theme = callPackage ../data/themes/materia-theme { };
+**To Reproduce**
+Using Nix, install the Melpa package `libgit` alongside Emacs. Try to `(require 'libgit)` during an Emacs session.
+
+**Expected behavior**
+Either a prebuilt `libgit` wrapper should get loaded, or we should be able to build it during an Emacs session.
+
+**Additional context**
+We presently can't build it live since the Nix store is read-only. Here's the backtrace:
+
+``` elisp
+Debugger entered--Lisp error: (file-error "Creating directory" "Read-only file system" "/nix/store/snpix0z801kdld67rcvvfvmcbxxgc7np-emacs-...")
+  (signal file-error ("Creating directory" "Read-only file system" "/nix/store/snpix0z801kdld67rcvvfvmcbxxgc7np-emacs-..."))
+  (files--ensure-directory "/nix/store/snpix0z801kdld67rcvvfvmcbxxgc7np-emacs-...")
+  (make-directory "/nix/store/snpix0z801kdld67rcvvfvmcbxxgc7np-emacs-..." parents)
+  (libgit--configure)
+  (libgit-load)
+  (byte-code "\300 \210\301\302!\207" [libgit-load provide libgit] 2)
+  (require libgit)
+  (eval (require 'libgit) t)
+  (eval-expression (require 'libgit) nil nil 127)
+  (funcall-interactively eval-expression (require 'libgit) nil nil 127)
+  (call-interactively eval-expression nil nil)
+  (command-execute eval-expression)
+```
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.7.16-gnu, NixOS, 20.09pre239318.c59ea8b8a0e (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20200721_ff314f1`
+ - channels(brian): `"nixos-20.09pre225673.8ba41a1e149"`
+ - channels(root): `"nixos-20.09pre239318.c59ea8b8a0e"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/97317
