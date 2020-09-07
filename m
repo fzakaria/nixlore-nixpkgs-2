@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains: update
-Date: Mon, 07 Sep 2020 13:39:02 +0000
-Message-ID: <96449.closed.1599485942@nixpkgs.nixlore.dev>
-In-Reply-To: <96449@nixpkgs.nixlore.dev>
-References: <96449@nixpkgs.nixlore.dev>
+Subject: Re: nixos-unstable is blocked because of failing luks-format1 test
+Date: Mon, 07 Sep 2020 13:44:15 +0000
+Message-ID: <96479.closed.1599486255@nixpkgs.nixlore.dev>
+In-Reply-To: <96479@nixpkgs.nixlore.dev>
+References: <96479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96449
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96479
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
