@@ -1,19 +1,19 @@
-From: "VanCoding" <VanCoding@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam does not run anymore
-Date: Mon, 07 Sep 2020 22:18:38 +0000
-Message-ID: <97234.c688526394@nixpkgs.nixlore.dev>
-In-Reply-To: <97234@nixpkgs.nixlore.dev>
-References: <97234@nixpkgs.nixlore.dev>
+Subject: ghc won't bootstrap on aarch64-linux anymore
+Date: Mon, 07 Sep 2020 22:21:55 +0000
+Message-ID: <97407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97234#issuecomment-688526394
-X-GitHub-Login: VanCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97407
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Atemu It was created when I started using NixOS in version 19.03 over a year ago and worked flawlessly until that commit. I'm not sure if it has something to do with the files in my homedir. As a test, I moved ~/.steam to ~/_.steam and ~/.local/share/Steam to ~/.local/share/_Steam but got the same result. And as soon as I boot to my old generation, steam works fine again.
+[GHC boostrap on aarch64](https://hydra.nixos.org/build/126391821) is broken.  I can't see any relevant change (introduced somewhere within #97146), and I can reproduce the segfault on [the shared box](https://github.com/nix-community/aarch64-build-box).   Note that also the newly branched-off 20.09 is affected.
 
-Can you maybe tell me how I build a VM from my current config?
-**edit**
-Found it out. Investigating now...
+_I'm a bit sorry about letting such a big regression (in terms of package count) to master, but we also wanted to quickly fix the `nixos-unstable` channel and unblock the 20.09 process._
+Maintainers: @MarcWeber, @kosmikus, @peti
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/97407
