@@ -1,27 +1,33 @@
-From: "udf" <udf@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python38Packages.telethon: Patch find_library call for libssl
-Date: Mon, 07 Sep 2020 21:26:06 +0000
-Message-ID: <97349.c688515123@nixpkgs.nixlore.dev>
-In-Reply-To: <97349@nixpkgs.nixlore.dev>
-References: <97349@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vdr-epgsearch: 2.4.0 -> 20191202
+Date: Mon, 07 Sep 2020 21:26:48 +0000
+Message-ID: <97400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97349#issuecomment-688515123
-X-GitHub-Login: udf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97400
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, it should work now.
+###### Motivation for this change
+Update plugin vdr-epsearch to latest version which fixes runtime problems with current compile/glibc.
+Plugin crashes during start.
 
-Tested with:
-```
-[nix-shell:~/github/nixpkgs]$ python
-Python 3.8.5 (default, Jul 20 2020, 13:26:22) 
-[GCC 9.3.0] on linux
-Type "help", "copyright", "credits" or "license" for more information.
->>> import telethon
->>> telethon.crypto.libssl._find_ssl_lib()
-<CDLL '/nix/store/ljh2y54hgm198ng3y0wk857rcf5l9dfi-openssl-1.1.1g/lib/libssl.so', handle 1182710 at 0x7fca057a21f0>
->>> 
-```
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97400
+base-commit: e8e8d7c5552973bf3a17c89a87d5c4f19818c4c7
