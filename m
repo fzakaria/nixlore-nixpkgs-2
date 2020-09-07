@@ -1,36 +1,20 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "kfollesdal" <kfollesdal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] at-spi2-core: 2.36.0 -> 2.36.1
-Date: Mon, 07 Sep 2020 09:17:14 +0000
-Message-ID: <97340.patch.4c0c8e8807a5@nixpkgs.nixlore.dev>
-In-Reply-To: <97340@nixpkgs.nixlore.dev>
-References: <97340@nixpkgs.nixlore.dev>
+Subject: Python package databricks-connect not showing up in search
+Date: Mon, 07 Sep 2020 09:18:56 +0000
+Message-ID: <97341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97340/commits/4c0c8e8807a51f170371d2e0d404ebaec080ba5d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97341
+X-GitHub-Login: kfollesdal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/at-spi2-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The python package `databricks-connect` is not showing up when searching after it on nixos.org. It is added on the master branch for nixpkgs for a week ago. 
 
-diff --git a/pkgs/development/libraries/at-spi2-core/default.nix b/pkgs/development/libraries/at-spi2-core/default.nix
-index 32667bf66e0f..2c959434f01d 100644
---- a/pkgs/development/libraries/at-spi2-core/default.nix
-+++ b/pkgs/development/libraries/at-spi2-core/default.nix
-@@ -20,11 +20,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "at-spi2-core";
--  version = "2.36.0";
-+  version = "2.36.1";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0nn0lnf07ayysq8c8irmvc91c2dszn04m5qs6jy60g3y1bg5gnl8";
-+    sha256 = "0m3crrdbc9vdn9dr4lssdwrjmm8z5wxs2qhhnbkh1w5vkn87nhcp";
-   };
- 
-   outputs = [ "out" "dev" ];
+Can it be because the license is unfree? But that is probably not the reason since we can search and get another python package with unfree license, `amazon_kclpy`
+
+https://github.com/NixOS/nixpkgs/search?q=databricks-connect&unscoped_q=databricks-connect
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/97341
