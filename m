@@ -1,17 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv/adapters.nix: add isStatic when static stdenv adapter is used
-Date: Mon, 07 Sep 2020 11:54:44 +0000
-Message-ID: <97047.c688276678@nixpkgs.nixlore.dev>
-In-Reply-To: <97047@nixpkgs.nixlore.dev>
-References: <97047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nfsd: run rpc-statd as a normal user
+Date: Mon, 07 Sep 2020 12:03:10 +0000
+Message-ID: <96844.rc484389299@nixpkgs.nixlore.dev>
+In-Reply-To: <96844.rc484073303@nixpkgs.nixlore.dev>
+References: <96844@nixpkgs.nixlore.dev> <96844.rc484073303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97047#issuecomment-688276678
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96844#discussion_r484389299
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Generally the meaning of `isStatic` seems to have some unclear edge cases.  If everything is static or everything is dynamic, it's clear, but for example, using this adapter on per-package basis may give unexpected problems &ndash; though perhaps we don't really care for such edge cases (yet)?
+> diff --git a/nixos/modules/services/network-filesystems/nfsd.nix b/nixos/modules/services/network-filesystems/nfsd.nix
+> @@ -140,36 +142,37 @@ in
+> [...]
+> +      '';
+> +    };
+>  
+> +    # rpc-statd will drop privileges by changing user from root to the owner of
+> +    # /var/lib/nfs
+> +    systemd.tmpfiles.rules = [
+> +      "d /var/lib/nfs          0700 ${rpcUser} ${rpcUser} - -"
+> +      "d /var/lib/nfs/recovery 0755 root root             - -"
 
-I converted some `isMusl` cases to `isStatic`, and even in that small sample I think there were multiple cases: some because the package itself was producing static libs, some because of a dependency being (only) a static lib.
+https://github.com/systemd/systemd/issues/13052#issuecomment-511742908
