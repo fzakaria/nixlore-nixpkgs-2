@@ -1,15 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/build-support/writers: allow passing ghc arguments in writeHaskell
-Date: Mon, 07 Sep 2020 17:51:57 +0000
-Message-ID: <97380.c688456456@nixpkgs.nixlore.dev>
-In-Reply-To: <97380@nixpkgs.nixlore.dev>
-References: <97380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next
+Date: Mon, 07 Sep 2020 17:52:55 +0000
+Message-ID: <97146.c688456787@nixpkgs.nixlore.dev>
+In-Reply-To: <97146@nixpkgs.nixlore.dev>
+References: <97146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97380#issuecomment-688456456
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97146#issuecomment-688456787
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Side remark: `hub pull-request` should really be taught to deal better with interrupts..
+The tested job [succeeded on Hydra](https://hydra.nixos.org/build/126594337)  :tada:  Thanks to everyone who's helped; this staging iteration wasn't easy at all.
