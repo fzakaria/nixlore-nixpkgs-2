@@ -1,39 +1,37 @@
-From: "kolaente" <kolaente@users.noreply.github.com>
+From: "kolaente" <k@knt.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] Update/jetbrains
-Date: Mon, 07 Sep 2020 13:34:36 +0000
-Message-ID: <97359@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] Update jetbrains.clion 2020.2 -> 2020.2.1
+Date: Mon, 07 Sep 2020 13:34:37 +0000
+Message-ID: <97359.patch.487ea9d055cb@nixpkgs.nixlore.dev>
+In-Reply-To: <97359@nixpkgs.nixlore.dev>
+References: <97359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97359/commits/487ea9d055cb75f5179c2fa00bec981d7fe89172
 X-GitHub-Login: kolaente
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Updates various jetbrains IDEs by running the `update.pl` script.
-
-I tested the execution of `idea-community`, `goland` and `phpstorm`. Each of these failed with a segfault but I'm pretty sure this is not a fault of nix or this update since I had this occasionally with the current versions and execution worked in #96449
-To make sure they work though it would be a good idea if someone reviewing this could also try to build + run them.
-I also contacted jetbrains about the segfaults because again, I suspect my particular setup at fault here.
-
-This PR is partially identical with  #96449 but contains a few more updates (like phpstorm) which were probably not available at the time of the other PR. Both should be mergable without conflicting each other.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97359
-base-commit: 5aea56aa45ecf43d1a8452575f409809e2628a92
+ pkgs/applications/editors/jetbrains/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
+index fa382cc88362..d9212c16f84f 100644
+--- a/pkgs/applications/editors/jetbrains/default.nix
++++ b/pkgs/applications/editors/jetbrains/default.nix
+@@ -268,12 +268,12 @@ in
+ 
+   clion = buildClion rec {
+     name = "clion-${version}";
+-    version = "2020.2"; /* updated by script */
++    version = "2020.2.1"; /* updated by script */
+     description  = "C/C++ IDE. New. Intelligent. Cross-platform";
+     license = stdenv.lib.licenses.unfree;
+     src = fetchurl {
+       url = "https://download.jetbrains.com/cpp/CLion-${version}.tar.gz";
+-      sha256 = "1j80k6r4nbr8abwkpx78sy3jzq3jsywn2k6g4mjx6h0adwxswymm"; /* updated by script */
++      sha256 = "1sma3ay02lajg6q1g3k05gi7jdja7cf9rxb9v0w62s6z87l719bv"; /* updated by script */
+     };
+     wmClass = "jetbrains-clion";
+     update-channel = "CLion RELEASE"; # channel's id as in http://www.jetbrains.com/updates/updates.xml
