@@ -1,32 +1,34 @@
 From: "John Ericson" <git@JohnEricson.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] deployAndroidPackage: Use `pname` and `version`
-Date: Mon, 07 Sep 2020 19:09:18 +0000
-Message-ID: <97387.patch.4c489b5f5dda@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] androidndkPkgs: Take version from underlying package
+Date: Mon, 07 Sep 2020 19:09:19 +0000
+Message-ID: <97387.patch.7cac79b3adc2@nixpkgs.nixlore.dev>
 In-Reply-To: <97387@nixpkgs.nixlore.dev>
 References: <97387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97387/commits/4c489b5f5dda57883dad634bb5a6455b66c1fd36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97387/commits/7cac79b3adc20cbf4e94bec35d7f8f9e6535de96
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+We can now do this, so let's.
 ---
- pkgs/development/mobile/androidenv/deploy-androidpackage.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/androidndk-pkgs/androidndk-pkgs.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/mobile/androidenv/deploy-androidpackage.nix b/pkgs/development/mobile/androidenv/deploy-androidpackage.nix
-index 839a14f7033c..4f9db98c0062 100644
---- a/pkgs/development/mobile/androidenv/deploy-androidpackage.nix
-+++ b/pkgs/development/mobile/androidenv/deploy-androidpackage.nix
-@@ -5,7 +5,8 @@ let
-   extraParams = removeAttrs args [ "package" "os" "buildInputs" "patchInstructions" ];
- in
- stdenv.mkDerivation ({
--  name = package.name + "-" + package.revision;
-+  pname = package.name;
-+  version = package.revision;
-   src = if os != null && builtins.hasAttr os package.archives then package.archives.${os} else package.archives.all;
-   buildInputs = [ unzip ] ++ buildInputs;
-   preferLocalBuild = true;
+diff --git a/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix b/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
+index 04420370ff1c..995789b8c1ba 100644
+--- a/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
++++ b/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
+@@ -53,7 +53,9 @@ in
+ 
+ rec {
+   # Misc tools
+-  binaries = runCommand "ndk-gcc-binutils" {
++  binaries = runCommand "ndk-toolchain-binutils" {
++    pname = "ndk-toolchain-binutils";
++    inherit (androidndk) version;
+     isClang = true; # clang based cc, but bintools ld
+     nativeBuildInputs = [ makeWrapper ];
+     propagatedBuildInputs = [ androidndk ];
