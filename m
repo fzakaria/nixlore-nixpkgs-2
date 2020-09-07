@@ -1,27 +1,35 @@
-From: "Twey" <Twey@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailpile: 1.0.0rc2 -> 1.0.0rc6
-Date: Mon, 07 Sep 2020 10:10:18 +0000
-Message-ID: <97274.rc484334058@nixpkgs.nixlore.dev>
-In-Reply-To: <97274.rc484089344@nixpkgs.nixlore.dev>
-References: <97274@nixpkgs.nixlore.dev> <97274.rc484089344@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mcpp: add patch for CVE-2019-14274
+Date: Mon, 07 Sep 2020 10:19:35 +0000
+Message-ID: <97345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97274#discussion_r484334058
-X-GitHub-Login: Twey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97345
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/imgsize/default.nix b/pkgs/development/python-modules/imgsize/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +, fetchPypi
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "imgsize";
-> +  version = "2.1";
-> +
-> +  format = "wheel";
+Fixes #67197
 
-Done.  Is there a general policy against wheels?  What's wrong with them?
+###### Motivation for this change
+
+Patch CVE-2019-14274. In fact, I'd prefer to see mcpp removed altogether. If anyone feels inclined to do that, please step up. :-) See #68571 for discussion on how to remove mcpp (Xorg dependency).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97345
+base-commit: 91032af924b51fe13f4a05a14939110d239a2bef
