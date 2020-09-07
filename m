@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dune_2: fix hash
-Date: Mon, 07 Sep 2020 04:45:42 +0000
-Message-ID: <97322.c688031010@nixpkgs.nixlore.dev>
-In-Reply-To: <97322@nixpkgs.nixlore.dev>
-References: <97322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] calibre: build with py3 by default
+Date: Mon, 07 Sep 2020 04:49:44 +0000
+Message-ID: <97270.rc484181178@nixpkgs.nixlore.dev>
+In-Reply-To: <97270.rc484077909@nixpkgs.nixlore.dev>
+References: <97270@nixpkgs.nixlore.dev> <97270.rc484077909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97322#issuecomment-688031010
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97270#discussion_r484181178
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build flow beluga fstar satysfi ocamlformat
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -19691,7 +19691,11 @@ in
+> [...]
+>    calculix = callPackage ../applications/science/math/calculix {};
+>  
+> -  calibre = libsForQt5.callPackage ../applications/misc/calibre { };
+> +  calibre-py2 = libsForQt5.callPackage ../applications/misc/calibre { pythonPackages = python2Packages; };
+> +
+> +  calibre-py3 = libsForQt5.callPackage ../applications/misc/calibre { pythonPackages = python3Packages; };
+> +
+> +  calibre = calibre-py3;
+
+I'll take your word for it. Fixed! Bumped the version while at it. Works here.
