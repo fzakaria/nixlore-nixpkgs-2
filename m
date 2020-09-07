@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miller: 5.9.0 -> 5.9.1
-Date: Sun, 06 Sep 2020 23:57:04 +0000
-Message-ID: <97202.merged.1599436624@nixpkgs.nixlore.dev>
-In-Reply-To: <97202@nixpkgs.nixlore.dev>
-References: <97202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lesspipe: 1.84 -> 1.85
+Date: Mon, 07 Sep 2020 00:00:14 +0000
+Message-ID: <97184.merged.1599436814@nixpkgs.nixlore.dev>
+In-Reply-To: <97184@nixpkgs.nixlore.dev>
+References: <97184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97184
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef0e695c9df112def7b744b620bbe1843fdf5630.
+Merged into master as 21ce4b059b0fdcd9dc1f7a59e7d7be9d0aa33f4e.
