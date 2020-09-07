@@ -1,15 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Better type deprecation messages
-Date: Mon, 07 Sep 2020 11:18:59 +0000
-Message-ID: <97114.c688259231@nixpkgs.nixlore.dev>
-In-Reply-To: <97114@nixpkgs.nixlore.dev>
-References: <97114@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_liferea:_1.12.6_=E2=86=92_1.12.9?=
+Date: Mon, 07 Sep 2020 11:22:17 +0000
+Message-ID: <97189.r483478516@nixpkgs.nixlore.dev>
+In-Reply-To: <97189@nixpkgs.nixlore.dev>
+References: <97189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97114#issuecomment-688259231
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97189#pullrequestreview-483478516
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated it to also print the files where the option is defined.
+Approved.
+
+LGTM. Tested locally.
+
+Reviewed-by: romildo <romildo@users.noreply.github.com>
