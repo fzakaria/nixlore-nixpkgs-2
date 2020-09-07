@@ -1,27 +1,15 @@
 From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nfsd: run rpc-statd as a normal user
-Date: Mon, 07 Sep 2020 10:16:08 +0000
-Message-ID: <96844.rc484337175@nixpkgs.nixlore.dev>
-In-Reply-To: <96844.rc484073303@nixpkgs.nixlore.dev>
-References: <96844@nixpkgs.nixlore.dev> <96844.rc484073303@nixpkgs.nixlore.dev>
+Date: Mon, 07 Sep 2020 10:18:51 +0000
+Message-ID: <96844.c688227180@nixpkgs.nixlore.dev>
+In-Reply-To: <96844@nixpkgs.nixlore.dev>
+References: <96844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96844#discussion_r484337175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96844#issuecomment-688227180
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/network-filesystems/nfsd.nix b/nixos/modules/services/network-filesystems/nfsd.nix
-> @@ -140,36 +142,37 @@ in
-> [...]
-> +      '';
-> +    };
->  
-> +    # rpc-statd will drop privileges by changing user from root to the owner of
-> +    # /var/lib/nfs
-> +    systemd.tmpfiles.rules = [
-> +      "d /var/lib/nfs          0700 ${rpcUser} ${rpcUser} - -"
-> +      "d /var/lib/nfs/recovery 0755 root root             - -"
-
-Why would it do that?
+Found another `mkdir` invocation which is now gone.
