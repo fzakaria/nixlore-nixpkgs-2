@@ -1,27 +1,29 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] blis: init at 0.7.0
-Date: Mon, 07 Sep 2020 17:29:57 +0000
-Message-ID: <97137.rc484530220@nixpkgs.nixlore.dev>
-In-Reply-To: <97137.rc483836115@nixpkgs.nixlore.dev>
-References: <97137@nixpkgs.nixlore.dev> <97137.rc483836115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Uptade pytest-timeout and x265 derivations
+Date: Mon, 07 Sep 2020 17:30:59 +0000
+Message-ID: <97344.rc484530433@nixpkgs.nixlore.dev>
+In-Reply-To: <97344.patch.64b54561ad75@nixpkgs.nixlore.dev>
+References: <97344@nixpkgs.nixlore.dev> <97344.patch.64b54561ad75@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97137#discussion_r484530220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97344#discussion_r484530433
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/blis/default.nix b/pkgs/development/libraries/science/math/blis/default.nix
-> @@ -0,0 +1,64 @@
+> diff --git a/pkgs/development/libraries/x265/default.nix b/pkgs/development/libraries/x265/default.nix
+> @@ -23,27 +23,18 @@ let
 > [...]
-> +
-> +  enableParallelBuilding = true;
-> +
-> +  configureFlags = [
-> +    "--enable-cblas"
-> +    "--blas-int-size=${blasIntSize}"
-> +  ] ++ stdenv.lib.optionals withOpenMP [ "--enable-threading=openmp" ]
-> +    ++ [ withArchitecture ];
+> -      "https://get.videolan.org/x265/x265_${version}.tar.gz"
+> -      "ftp://ftp.videolan.org/pub/videolan/x265/x265_${version}.tar.gz"
+> -    ];
+> -    sha256 = "0fqkhfhr22gzavxn60cpnj3agwdf5afivszxf3haj5k1sny7jk9n";
+> +  src = fetchFromGitHub {
+> +    owner  = "videolan";
+> +    repo   = "x265";
+> +    rev    = "${version}";
 
-okay
+```suggestion
+    rev    = version;
+```
