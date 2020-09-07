@@ -1,42 +1,33 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] castor, gitAndTools.git-interactive-rebase-tool, the-way: disable checks
-Date: Mon, 07 Sep 2020 10:38:50 +0000
-Message-ID: <97347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] castor: disable check
+Date: Mon, 07 Sep 2020 10:38:51 +0000
+Message-ID: <97347.patch.1fc6ab518bfa@nixpkgs.nixlore.dev>
+In-Reply-To: <97347@nixpkgs.nixlore.dev>
+References: <97347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97347/commits/1fc6ab518bfac9d8186ebdeaa9b7bf5c632d3143
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-These three have been broken since https://github.com/NixOS/nixpkgs/pull/95622 as we can't pass `test-threads` twice.
-
-Just disabling the checks for now as 20.09 branch off is close and a proper fix will probably cause a rust rebuild.
-```
-Running cargo test --release --target x86_64-unknown-linux-gnu --frozen --  --test-threads=1
-   Compiling git-interactive-rebase-tool v1.2.1 (/build/source)
-    Finished release [optimized] target(s) in 6.78s
-     Running target/x86_64-unknown-linux-gnu/release/deps/interactive_rebase_tool-2ed5e41c7143da47
-error: Option 'test-threads' given more than once
-error: test failed, to rerun pass '--bin interactive-rebase-tool'
-```
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+disable until buildRustPackage supports setting test-threads in packages
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97347
-base-commit: 03c2ba6d06dbd8343ac64f05f110fe5b5f724cb7
+ pkgs/applications/networking/browsers/castor/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/browsers/castor/default.nix b/pkgs/applications/networking/browsers/castor/default.nix
+index 2da44bd4ed96..dd8ddd2dccb8 100644
+--- a/pkgs/applications/networking/browsers/castor/default.nix
++++ b/pkgs/applications/networking/browsers/castor/default.nix
+@@ -39,7 +39,8 @@ rustPlatform.buildRustPackage rec {
+   postInstall = "make PREFIX=$out copy-data";
+ 
+   # Sometimes tests fail when run in parallel
+-  checkFlags = [ "--test-threads=1" ];
++  #checkFlags = [ "--test-threads=1" ];
++  doCheck = false;
+ 
+   meta = with stdenv.lib; {
+     description = "A graphical client for plain-text protocols written in Rust with GTK. It currently supports the Gemini, Gopher and Finger protocols";
