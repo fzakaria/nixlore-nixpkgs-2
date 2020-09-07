@@ -1,22 +1,15 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arc_unpacker: init at b9843a1
-Date: Mon, 07 Sep 2020 00:08:08 +0000
-Message-ID: <97028.r483185671@nixpkgs.nixlore.dev>
-In-Reply-To: <97028@nixpkgs.nixlore.dev>
-References: <97028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netpbm: Fix cross platform build
+Date: Mon, 07 Sep 2020 01:35:30 +0000
+Message-ID: <97009.c687969151@nixpkgs.nixlore.dev>
+In-Reply-To: <97009@nixpkgs.nixlore.dev>
+References: <97009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97028#pullrequestreview-483185671
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97009#issuecomment-687969151
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 97028` [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-- arc_unpacker
-
-Reviewed-by: IvarWithoutBones <IvarWithoutBones@users.noreply.github.com>
+Managed to get it building mostly using config.mk in #97045
