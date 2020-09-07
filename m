@@ -1,46 +1,15 @@
-From: "Andreas Wiese" <aw-nixos@meterriblecrew.net>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bpytop: 1.0.21 -> 1.0.25
-Date: Mon, 07 Sep 2020 09:24:58 +0000
-Message-ID: <97342.patch.5200ee8cc061@nixpkgs.nixlore.dev>
-In-Reply-To: <97342@nixpkgs.nixlore.dev>
-References: <97342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vale: 2.3.3 -> 2.3.4
+Date: Mon, 07 Sep 2020 09:34:11 +0000
+Message-ID: <97327.c688200761@nixpkgs.nixlore.dev>
+In-Reply-To: <97327@nixpkgs.nixlore.dev>
+References: <97327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97342/commits/5200ee8cc06155860f9e5e9e97cdec2feaff12ff
-X-GitHub-Login: herrwiese
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97327#issuecomment-688200761
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/bpytop/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/system/bpytop/default.nix b/pkgs/tools/system/bpytop/default.nix
-index a408f44ec10c..a4505360b5b1 100644
---- a/pkgs/tools/system/bpytop/default.nix
-+++ b/pkgs/tools/system/bpytop/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bpytop";
--  version = "1.0.21";
-+  version = "1.0.25";
- 
-   src = fetchFromGitHub {
-     owner = "aristocratos";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "10cygn4srmzk1b279hrlp4rjbldkzq7354fhm0jbmd3rp15b454p";
-+    sha256 = "0sxwrckv2j1283h888pyyxply2g93x6jn6cghqh207igmcg4iaj3";
-   };
- 
-   buildInputs = [ makeWrapper ];
-@@ -19,6 +19,7 @@ stdenv.mkDerivation rec {
-   postPatch = ''
-     sed -i -e "s#/usr/\[local/\]#$out/#g" \
-            -e "s#/usr/{td}#$out/#g" \
-+           -e "s#THEME_DIR: str = \"\"#THEME_DIR: str = \"$out/share/bpytop/themes\"#" \
-       ./bpytop.py
-   '';
- 
+@GrahamcOfBorg eval
