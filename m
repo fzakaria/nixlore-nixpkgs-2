@@ -1,36 +1,48 @@
-From: "jpgu-epam" <jpgu-epam@users.noreply.github.com>
+From: "Juan Pablo Gomez Uribe" <juan_pablo_gomez@epam.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Uptade pytest-timeout and x265 derivations
-Date: Mon, 07 Sep 2020 10:01:33 +0000
-Message-ID: <97344@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python: pytest-timeout 1.3.3 -> 1.4.2
+Date: Mon, 07 Sep 2020 10:01:34 +0000
+Message-ID: <97344.patch.949f6c03376f@nixpkgs.nixlore.dev>
+In-Reply-To: <97344@nixpkgs.nixlore.dev>
+References: <97344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97344/commits/949f6c03376fe57814edfaf94988abdef49a1b57
 X-GitHub-Login: jpgu-epam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update the following derivations and remove old patches on those:
-
-- pytest-timeout: 1.3.3 -> 1.4.2
-- x265: 3.2 -> 3.4
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97344
-base-commit: d3b47f15561ce11f589fdea3ddb8e7839ef825f8
+ .../python-modules/pytest-timeout/default.nix         | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytest-timeout/default.nix b/pkgs/development/python-modules/pytest-timeout/default.nix
+index 30bd93e433dc..d5ff66920132 100644
+--- a/pkgs/development/python-modules/pytest-timeout/default.nix
++++ b/pkgs/development/python-modules/pytest-timeout/default.nix
+@@ -8,22 +8,17 @@
+ 
+ buildPythonPackage rec {
+   pname = "pytest-timeout";
+-  version = "1.3.3";
++  version = "1.4.2";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1cczcjhw4xx5sjkhxlhc5c1bkr7x6fcyx12wrnvwfckshdvblc2a";
+-  };
+-
+-  patches = fetchpatch {
+-    url = "https://bitbucket.org/pytest-dev/pytest-timeout/commits/36998c891573d8ec1db1acd4f9438cb3cf2aee2e/raw";
+-    sha256 = "05zc2w7mjgv8rm8i1cbxp7k09vlscmay5iy78jlzgjqkrx3wkf46";
++    sha256 = "0xnsigs0kmpq1za0d4i522sp3f71x5bgpdh3ski0rs74yqy13cr0";
+   };
+ 
+   checkInputs = [ pytest pexpect ];
+   checkPhase = ''
+     # test_suppresses_timeout_when_pdb_is_entered fails under heavy load
+-    pytest -ra -k 'not test_suppresses_timeout_when_pdb_is_entered'
++    pytest -ra -k 'not test_suppresses_timeout_when_debugger_is_entered and not test_cov'
+   '';
+ 
+   meta = with lib;{
