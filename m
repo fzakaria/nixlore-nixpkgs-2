@@ -1,15 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to use xrdp with pantheon desktop?
-Date: Mon, 07 Sep 2020 15:48:50 +0000
-Message-ID: <97358.c688404307@nixpkgs.nixlore.dev>
-In-Reply-To: <97358@nixpkgs.nixlore.dev>
-References: <97358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] calibre: build with py3 by default
+Date: Mon, 07 Sep 2020 15:54:03 +0000
+Message-ID: <97270.rc484503388@nixpkgs.nixlore.dev>
+In-Reply-To: <97270.rc484077909@nixpkgs.nixlore.dev>
+References: <97270@nixpkgs.nixlore.dev> <97270.rc484077909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97358#issuecomment-688404307
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97270#discussion_r484503388
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And I think plasma should be using pipewire at this point also.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -19691,7 +19691,11 @@ in
+> [...]
+>    calculix = callPackage ../applications/science/math/calculix {};
+>  
+> -  calibre = libsForQt5.callPackage ../applications/misc/calibre { };
+> +  calibre-py2 = libsForQt5.callPackage ../applications/misc/calibre { pythonPackages = python2Packages; };
+> +
+> +  calibre-py3 = libsForQt5.callPackage ../applications/misc/calibre { pythonPackages = python3Packages; };
+> +
+> +  calibre = calibre-py3;
+
+interesting, not what I was expecting, as this works in python packages.
