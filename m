@@ -1,15 +1,27 @@
-From: "VanCoding" <VanCoding@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam does not run anymore
-Date: Mon, 07 Sep 2020 22:50:29 +0000
-Message-ID: <97234.c688532345@nixpkgs.nixlore.dev>
-In-Reply-To: <97234@nixpkgs.nixlore.dev>
-References: <97234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] nixos/cinnamon: init
+Date: Mon, 07 Sep 2020 22:52:38 +0000
+Message-ID: <97256.rc484580840@nixpkgs.nixlore.dev>
+In-Reply-To: <97256.rc484580249@nixpkgs.nixlore.dev>
+References: <97256@nixpkgs.nixlore.dev> <97256.rc484580249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97234#issuecomment-688532345
-X-GitHub-Login: VanCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97256#discussion_r484580840
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using `nix-build '<nixpkgs/nixos>' -A vm -I nixos-config=./configuration.nix` I was able to start Steam (or at least the updater, which then crashed because of too less storage space).  But I had to do some tweaks to the configuration to make it work, most notably swithing to xfce and lightdm from gnome and gdm and using modesetting instead of the nvidia driver. Otherwise, it wouldn't have started.
+> diff --git a/nixos/modules/services/x11/desktop-managers/cinnamon.nix b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
+> @@ -0,0 +1,226 @@
+> [...]
+> +      ];
+> +      services.cinnamon.apps.enable = mkDefault true;
+> +      services.gnome3.evolution-data-server.enable = true;
+> +      services.gnome3.glib-networking.enable = true;
+> +      services.gnome3.gnome-keyring.enable = true;
+> +      services.gvfs.enable = true;
+> +      services.udisks2.enable = true;
+> +      services.upower.enable = mkDefault true; # config.powerManagement.enable;
+
+which one should I pick, based on config.powerManagment or enable by default
