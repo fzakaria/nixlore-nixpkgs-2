@@ -1,44 +1,52 @@
-From: "Christian Kauhaus" <kc@flyingcircus.io>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mccp: add patch for CVE-2019-14274
-Date: Mon, 07 Sep 2020 10:19:36 +0000
-Message-ID: <97345.patch.c60cafa719ba@nixpkgs.nixlore.dev>
-In-Reply-To: <97345@nixpkgs.nixlore.dev>
-References: <97345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] test-driver.py: fix VM state directory deletion
+Date: Mon, 07 Sep 2020 10:32:07 +0000
+Message-ID: <97346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97345/commits/c60cafa719ba22772114f4c35df14fb18f66a66f
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97346
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #67197
----
- pkgs/development/compilers/mcpp/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/mcpp/default.nix b/pkgs/development/compilers/mcpp/default.nix
-index bf0db4c1f6cd..023bae48b3e9 100644
---- a/pkgs/development/compilers/mcpp/default.nix
-+++ b/pkgs/development/compilers/mcpp/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl }:
-+{ stdenv, fetchurl, fetchpatch }:
- 
- stdenv.mkDerivation rec {
-   pname = "mcpp";
-@@ -11,6 +11,14 @@ stdenv.mkDerivation rec {
- 
-   configureFlags = [ "--enable-mcpplib" ];
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2019-14274.patch";
-+      url = "https://github.com/h8liu/mcpp/commit/ea453aca2742be6ac43ba4ce0da6f938a7e5a5d8.patch";
-+      sha256 = "0svkdr3w9b45v6scgzvggw9nsh6a3k7g19fqk0w3vlckwmk5ydzr";
-+    })
-+  ];
-+
-   meta = with stdenv.lib; {
-     homepage = "http://mcpp.sourceforge.net/";
-     description = "A portable c preprocessor";
+The previous version of the code would only kick in if the state
+directory path pointed at a *file*, which never occurs.
+
+Making that
+codepath actually work reveals an ordering bug, which this patch fixes
+as well.
+
+Bug report:
+https://github.com/NixOS/nixpkgs/pull/91046#issuecomment-685568750
+
+###### Things done
+
+Fix this bug.
+
+It also replaces the confusing, imperative case log message "delete VM
+state directory" with "deleting VM state directory".
+
+Finally, we hint the user about how to prevent this deletion. IE. by
+passing the --keep-vm-state flag.
+
+Credit goes to Edef for the rebase on top of a recent nixpkgs commit
+and for writing most of this commit message.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97346
+base-commit: d3b47f15561ce11f589fdea3ddb8e7839ef825f8
