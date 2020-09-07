@@ -1,35 +1,44 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "Christian Kauhaus" <kc@flyingcircus.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mcpp: add patch for CVE-2019-14274
-Date: Mon, 07 Sep 2020 10:19:35 +0000
-Message-ID: <97345@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mccp: add patch for CVE-2019-14274
+Date: Mon, 07 Sep 2020 10:19:36 +0000
+Message-ID: <97345.patch.c60cafa719ba@nixpkgs.nixlore.dev>
+In-Reply-To: <97345@nixpkgs.nixlore.dev>
+References: <97345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97345/commits/c60cafa719ba22772114f4c35df14fb18f66a66f
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes #67197
-
-###### Motivation for this change
-
-Patch CVE-2019-14274. In fact, I'd prefer to see mcpp removed altogether. If anyone feels inclined to do that, please step up. :-) See #68571 for discussion on how to remove mcpp (Xorg dependency).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97345
-base-commit: 91032af924b51fe13f4a05a14939110d239a2bef
+ pkgs/development/compilers/mcpp/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/mcpp/default.nix b/pkgs/development/compilers/mcpp/default.nix
+index bf0db4c1f6cd..023bae48b3e9 100644
+--- a/pkgs/development/compilers/mcpp/default.nix
++++ b/pkgs/development/compilers/mcpp/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl }:
++{ stdenv, fetchurl, fetchpatch }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "mcpp";
+@@ -11,6 +11,14 @@ stdenv.mkDerivation rec {
+ 
+   configureFlags = [ "--enable-mcpplib" ];
+ 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2019-14274.patch";
++      url = "https://github.com/h8liu/mcpp/commit/ea453aca2742be6ac43ba4ce0da6f938a7e5a5d8.patch";
++      sha256 = "0svkdr3w9b45v6scgzvggw9nsh6a3k7g19fqk0w3vlckwmk5ydzr";
++    })
++  ];
++
+   meta = with stdenv.lib; {
+     homepage = "http://mcpp.sourceforge.net/";
+     description = "A portable c preprocessor";
