@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Better type deprecation messages
-Date: Mon, 07 Sep 2020 17:33:20 +0000
-Message-ID: <97114.merged.1599500000@nixpkgs.nixlore.dev>
-In-Reply-To: <97114@nixpkgs.nixlore.dev>
-References: <97114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Uptade pytest-timeout and x265 derivations
+Date: Mon, 07 Sep 2020 17:33:28 +0000
+Message-ID: <97344.r483674674@nixpkgs.nixlore.dev>
+In-Reply-To: <97344@nixpkgs.nixlore.dev>
+References: <97344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97114
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97344#pullrequestreview-483674674
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed5a07c0ef18921ede46813ea15dea98ece6f718.
+I notice that your branch name mentions nixos-20.03. Unless it's a security update, this likely won't get backported (due to potential breakages)
