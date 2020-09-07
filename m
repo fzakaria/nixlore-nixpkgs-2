@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "EmilioPeJu" <EmilioPeJu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] v2ray: 4.26.0 -> 4.27.5 and add tests
-Date: Mon, 07 Sep 2020 20:29:52 +0000
-Message-ID: <96958.merged.1599510592@nixpkgs.nixlore.dev>
-In-Reply-To: <96958@nixpkgs.nixlore.dev>
-References: <96958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] fontdir: Consider scalable fonts in index fonts.dir
+Date: Mon, 07 Sep 2020 22:38:11 +0000
+Message-ID: <96697.c688530097@nixpkgs.nixlore.dev>
+In-Reply-To: <96697@nixpkgs.nixlore.dev>
+References: <96697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96958
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96697#issuecomment-688530097
+X-GitHub-Login: EmilioPeJu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61525137fd1002f6f2a5eb0ea27d480713362cd5.
+Hi @erikarvstedt and thanks for reviewing, I rebased one more time to have those changes in its related commit
