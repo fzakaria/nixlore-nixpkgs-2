@@ -1,38 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yder: 1.4.11 -> 1.4.12
-Date: Mon, 07 Sep 2020 06:42:23 +0000
-Message-ID: <97331.patch.bbde0265f82a@nixpkgs.nixlore.dev>
-In-Reply-To: <97331@nixpkgs.nixlore.dev>
-References: <97331@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] timescale-prometheus: 0.1.0-beta.2 -> 0.1.0-beta.4
+Date: Mon, 07 Sep 2020 06:45:27 +0000
+Message-ID: <97332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97331/commits/bbde0265f82a713d65ecf02eddac98a33c66f8c1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97332
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/yder/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Upgrade timescale-prometheus to [0.1.0-beta.4](https://github.com/timescale/timescale-prometheus/releases/tag/0.1.0-beta.4)
 
-diff --git a/pkgs/development/libraries/yder/default.nix b/pkgs/development/libraries/yder/default.nix
-index b6f60ede98c2..df36f48648d4 100644
---- a/pkgs/development/libraries/yder/default.nix
-+++ b/pkgs/development/libraries/yder/default.nix
-@@ -4,13 +4,13 @@
- assert withSystemd -> systemd != null;
- stdenv.mkDerivation rec {
-   pname = "yder";
--  version = "1.4.11";
-+  version = "1.4.12";
- 
-   src = fetchFromGitHub {
-     owner = "babelouest";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0gm6l9y4jkxbq6vskdv1ivlq795ic28nhiyq21mzk3mx6j8klwip";
-+    sha256 = "1cmla7rpwvsj1b3jhp9q8y3ni5n8rsqxib87yhh07b7xnlhy0gcj";
-   };
- 
-   patches = [
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97332
+base-commit: b1d61eb5778835a56706aa72866523087c7d9104
