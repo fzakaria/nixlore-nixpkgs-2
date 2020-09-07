@@ -1,35 +1,47 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] dnscontrol: 3.2.0 -> 3.3.0, add me as maintainer
-Date: Mon, 07 Sep 2020 20:10:11 +0000
-Message-ID: <97394@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] dnscontrol: 3.2.0 -> 3.3.0
+Date: Mon, 07 Sep 2020 20:10:12 +0000
+Message-ID: <97394.patch.8263d6e68bad@nixpkgs.nixlore.dev>
+In-Reply-To: <97394@nixpkgs.nixlore.dev>
+References: <97394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97394/commits/8263d6e68bad2069973932d8283abe41fcf47f99
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I need a feature which is only in 3.3.0.
-
-The ``deps.nix`` is generated using https://github.com/nix-community/vgo2nix/pull/42 because the master version fails with newer go.mods and the vendor dir got removed between 3.2.0 and 3.3.0. This should help updating other go modules in the future.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97394
-base-commit: 3df04beafcadefb4c129bd6ddbe7729538c06439
+ pkgs/applications/networking/dnscontrol/default.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/networking/dnscontrol/default.nix b/pkgs/applications/networking/dnscontrol/default.nix
+index 70e107c063fb..0beba63597f4 100644
+--- a/pkgs/applications/networking/dnscontrol/default.nix
++++ b/pkgs/applications/networking/dnscontrol/default.nix
+@@ -1,19 +1,17 @@
+-{ stdenv, fetchFromGitHub, buildGoPackage}:
++{ stdenv, fetchFromGitHub, buildGoModule }:
+ 
+-buildGoPackage rec {
++buildGoModule rec {
+   pname = "dnscontrol";
+-  version = "3.2.0";
+-
+-  goPackagePath = "github.com/StackExchange/dnscontrol";
++  version = "3.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "StackExchange";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1lrn1whmx9zkyvs505zxrsmnr5s6kpj3kjkr6rblfwdlnadkgfj7";
++    sha256 = "0lldkx906imwm8mxcfafpanbgaqh0sdm3zdkwkn7j0nmngyncx9p";
+   };
+ 
+-  subPackages = [ "." ];
++  vendorSha256 = "16cc6hb2iwh1zwrrnb7s4dqxqhaj67gq3gfr5xvh5kqafd685hvx";
+ 
+   meta = with stdenv.lib; {
+     description = "Synchronize your DNS to multiple providers from a simple DSL";
