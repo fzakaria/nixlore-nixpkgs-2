@@ -1,15 +1,17 @@
-From: "kcalvinalvin" <kcalvinalvin@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add btcpayserver
-Date: Mon, 07 Sep 2020 06:56:32 +0000
-Message-ID: <95104.c688079753@nixpkgs.nixlore.dev>
+Date: Mon, 07 Sep 2020 07:52:58 +0000
+Message-ID: <95104.c688119738@nixpkgs.nixlore.dev>
 In-Reply-To: <95104@nixpkgs.nixlore.dev>
 References: <95104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95104#issuecomment-688079753
-X-GitHub-Login: kcalvinalvin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95104#issuecomment-688119738
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@erikarvstedt I'll just cherry-pick your squashed commits [here](https://github.com/erikarvstedt/nixpkgs/commits/add-btcpayserver-squashed) if that's ok
+@kcalvinalvin, sure, that's what I had prepared the squashed branch for :cat:
+
+Could you also add the latest changes? Just pull in the squashed branch again.
