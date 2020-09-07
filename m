@@ -1,58 +1,32 @@
-From: "WilliButz" <wbutz@cyberfnord.de>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/bitwarden_rs: add environmentFile option
-Date: Mon, 07 Sep 2020 15:59:27 +0000
-Message-ID: <97371.patch.76362dd7eb26@nixpkgs.nixlore.dev>
-In-Reply-To: <97371@nixpkgs.nixlore.dev>
-References: <97371@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/promscale: init
+Date: Mon, 07 Sep 2020 16:02:19 +0000
+Message-ID: <97372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97371/commits/76362dd7eb2622f7809961b400f357f360de537f
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97372
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add the option `environmentFile` to allow passing secrets to the service
-without adding them to the Nix store, while keeping the current
-configuration via the existing environment file intact.
----
- .../security/bitwarden_rs/default.nix         | 19 ++++++++++++++++++-
- 1 file changed, 18 insertions(+), 1 deletion(-)
+###### Motivation for this change
+Enable service for [timescale-prometheus](https://github.com/timescale/timescale-prometheus).
 
-diff --git a/nixos/modules/services/security/bitwarden_rs/default.nix b/nixos/modules/services/security/bitwarden_rs/default.nix
-index 903a53270377..a04bc883bf0f 100644
---- a/nixos/modules/services/security/bitwarden_rs/default.nix
-+++ b/nixos/modules/services/security/bitwarden_rs/default.nix
-@@ -81,6 +81,23 @@ in {
-         <link xlink:href="https://github.com/dani-garcia/bitwarden_rs/blob/${bitwarden_rs.version}/.env.template">the environment template file</link>.
-       '';
-     };
-+
-+    environmentFile = mkOption {
-+      type = with types; nullOr path;
-+      default = null;
-+      example = "/root/bitwarden_rs.env";
-+      description = ''
-+        Additional environment file as defined in <citerefentry>
-+        <refentrytitle>systemd.exec</refentrytitle><manvolnum>5</manvolnum>
-+        </citerefentry>.
-+
-+        Secrets like <envar>ADMIN_TOKEN</envar> and <envar>SMTP_PASSWORD</envar>
-+        may be passed to the service without adding them to the world-readable Nix store.
-+
-+        Note that this file needs to be available on the host on which
-+        <literal>bitwarden_rs</literal> is running.
-+      '';
-+    };
-   };
- 
-   config = mkIf cfg.enable {
-@@ -101,7 +118,7 @@ in {
-       serviceConfig = {
-         User = user;
-         Group = group;
--        EnvironmentFile = configFile;
-+        EnvironmentFile = [ configFile ] ++ optional (cfg.environmentFile != null) cfg.environmentFile;
-         ExecStart = "${bitwarden_rs}/bin/bitwarden_rs";
-         LimitNOFILE = "1048576";
-         LimitNPROC = "64";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97372
+base-commit: 9c56eb009a48d98efebc0dcc7400ee299ae3bfd5
