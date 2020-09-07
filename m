@@ -1,70 +1,69 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: services.codimd: Error: Please install sqlite3 package manually
-Date: Mon, 07 Sep 2020 17:25:48 +0000
-Message-ID: <97377@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Improved submodule `name` passing
+Date: Mon, 07 Sep 2020 17:27:49 +0000
+Message-ID: <97378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97377
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97378
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Using sqlite as backend yields the following error
-```
-Sep 07 19:05:22 fr-desktop codimd[6179]: Error: Please install sqlite3 package manually
-Sep 07 19:05:22 fr-desktop codimd[6179]:     at ConnectionManager._loadDialectModule (/nix/store/vxidbmisivc15x6ac431sm6ch0cm626k-codimd/node_modules/sequelize/lib/dialects/abstract/connection-manager.js:81:15)
-Sep 07 19:05:22 fr-desktop codimd[6179]:     at new ConnectionManager (/nix/store/vxidbmisivc15x6ac431sm6ch0cm626k-codimd/node_modules/sequelize/lib/dialects/sqlite/connection-manager.js:22:21)
-Sep 07 19:05:22 fr-desktop codimd[6179]:     at new SqliteDialect (/nix/store/vxidbmisivc15x6ac431sm6ch0cm626k-codimd/node_modules/sequelize/lib/dialects/sqlite/index.js:14:30)
-Sep 07 19:05:22 fr-desktop codimd[6179]:     at new Sequelize (/nix/store/vxidbmisivc15x6ac431sm6ch0cm626k-codimd/node_modules/sequelize/lib/sequelize.js:324:20)
-Sep 07 19:05:22 fr-desktop codimd[6179]:     at Object.<anonymous> (/nix/store/vxidbmisivc15x6ac431sm6ch0cm626k-codimd/lib/models/index.js:23:15)
-Sep 07 19:05:22 fr-desktop codimd[6179]:     at Module._compile (internal/modules/cjs/loader.js:778:30)
-Sep 07 19:05:22 fr-desktop codimd[6179]:     at Object.Module._extensions..js (internal/modules/cjs/loader.js:789:10)
-Sep 07 19:05:22 fr-desktop codimd[6179]:     at Module.load (internal/modules/cjs/loader.js:653:32)
-Sep 07 19:05:22 fr-desktop codimd[6179]:     at tryModuleLoad (internal/modules/cjs/loader.js:593:12)
-Sep 07 19:05:22 fr-desktop codimd[6179]:     at Function.Module._load (internal/modules/cjs/loader.js:585:3)
-Sep 07 19:05:22 fr-desktop codimd[6179]:     at Module.require (internal/modules/cjs/loader.js:692:17)
-Sep 07 19:05:22 fr-desktop codimd[6179]:     at require (internal/modules/cjs/helpers.js:25:18)
-Sep 07 19:05:22 fr-desktop codimd[6179]:     at Object.<anonymous> (/nix/store/vxidbmisivc15x6ac431sm6ch0cm626k-codimd/app.js:26:14)
-Sep 07 19:05:22 fr-desktop codimd[6179]:     at Module._compile (internal/modules/cjs/loader.js:778:30)
-Sep 07 19:05:22 fr-desktop codimd[6179]:     at Object.Module._extensions..js (internal/modules/cjs/loader.js:789:10)
-Sep 07 19:05:22 fr-desktop codimd[6179]:     at Module.load (internal/modules/cjs/loader.js:653:32)
-Sep 07 19:05:22 fr-desktop codimd[6179]:     at tryModuleLoad (internal/modules/cjs/loader.js:593:12)
-Sep 07 19:05:22 fr-desktop codimd[6179]:     at Function.Module._load (internal/modules/cjs/loader.js:585:3)
-Sep 07 19:05:22 fr-desktop codimd[6179]:     at Function.Module.runMain (internal/modules/cjs/loader.js:831:12)
-Sep 07 19:05:22 fr-desktop codimd[6179]:     at startup (internal/bootstrap/node.js:283:19)
-Sep 07 19:05:22 fr-desktop codimd[6179]:     at bootstrapNodeJSCore (internal/bootstrap/node.js:623:3)
-
-```
-How should sqlite be added? Should yarn be ran again?
-
-**To Reproduce**
-```
-  services.codimd = {
-    enable = true;
-    configuration.db = {
-      dialect = "sqlite";
-      storage = "/var/lib/codimd/db.codimd.sqlite";
-    };
+###### Motivation for this change
+Submodules receive the `name` argument which tells them which attribute they are defined under. E.g.
+```nix
+{ lib, ... }: {
+  options.foo = lib.mkOption {
+    type = lib.types.attrsOf (lib.types.submodule ({ name, ... }: {
+      options.name = lib.mkOption { default = name; };
+    }));
   };
+  config.foo.bar = {};
+}
+```
 
-```
-**Notify maintainers**
-@WilliButz
+This makes the `foo` option evaluate to `{ bar = { name = "bar"; }; }`
 
-**Metadata**
-```
-# nixos-version
-20.09.20200820.c59ea8b (Nightingale)
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module: `services.codimd`
-```
+However there are also some problems with this, namely (hah):
+1. If the submodule isn't defined under an `attrsOf`, the `name` isn't relevant at all. E.g.
+    ```nix
+    { lib, ... }: {
+      options.foo = lib.mkOption {
+        type = lib.types.submodule ({ name, ... }: {
+          options.name = lib.mkOption { default = name; };
+        });
+      };
+      config.foo = {};
+    }
+    ```
+
+    makes the `foo` option evaluate to `{ name = "foo"; }`. This isn't useful at all since the name is just the option name, which you can already know without this.
+2. If the submodule is defined under multiple `attrsOf`, the `name` only tells you about the latest one. E.g.
+    ```nix
+    { lib, ... }: {
+      options.foo = lib.mkOption {
+        type = lib.types.attrsOf (lib.types.attrsOf (lib.types.submodule ({ name, ... }: {
+          options.name = lib.mkOption { default = name; };
+        })));
+      };
+      config.foo.bar.baz = {};
+    }
+    ```
+    makes the `foo` option evaluate to `{ bar = { baz = { name = "baz"; }; }; }`. You can see that the submodule doesn't get the information that it's under the `bar` attribute.
+
+This changes fixes both of these problems by:
+- Pointing `name` to the _last_ relevant attribute the submodule is defined under, if any. For problem 1 this means that you now get an error that the `name` argument isn't passed. Or if the submodule was defined in a deeper attribute set, it would return the attribute name of it, instead of the option name. This is backwards incompatible for submodules that relied on the option name it's defined under to change its behavior, but I think that's fine, because that isn't the intended use of `name`.
+- Exposing _all_ attributes a submodule is defined under via the `names` argument, which contains them in _reverse_ order. For problem 2 this means that `names` gives you `[ "baz" "bar" ]`. This is in reverse such that a static list index can be used to access elements, since the list can be arbitrarily long depending on where the submodule is evaluated.
+
+Ping @roberth
+
+@rycee You'll be able to remove this workaround with this change: https://github.com/nix-community/home-manager/blob/249650a07ee2d949fa599f3177a8c234adbd1bee/modules/lib/types-dag.nix#L24-L28
+
+###### Things done
+
+- [x] Added a test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/97377
+GitHub: https://github.com/NixOS/nixpkgs/pull/97378
+base-commit: a95bf523fcaeba58e93fdf27c3ee7dc5911beb8b
