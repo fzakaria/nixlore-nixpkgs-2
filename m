@@ -1,83 +1,56 @@
 From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lib/types: Improved submodule `name` passing
-Date: Mon, 07 Sep 2020 17:27:50 +0000
-Message-ID: <97378.patch.47106ef129be@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lib/tests: Add test for submodule name/names arguments
+Date: Mon, 07 Sep 2020 17:27:51 +0000
+Message-ID: <97378.patch.dcc0b205c542@nixpkgs.nixlore.dev>
 In-Reply-To: <97378@nixpkgs.nixlore.dev>
 References: <97378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97378/commits/47106ef129be348bb05db76a0c368d3c3dd5a70e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97378/commits/dcc0b205c54298dfbe15c1866eab5905d1a5346f
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/types.nix | 37 ++++++++++++++++++++++++++++++++++---
- 1 file changed, 34 insertions(+), 3 deletions(-)
+ lib/tests/modules.sh                 |  5 +++++
+ lib/tests/modules/submodule-name.nix | 14 ++++++++++++++
+ 2 files changed, 19 insertions(+)
+ create mode 100644 lib/tests/modules/submodule-name.nix
 
-diff --git a/lib/types.nix b/lib/types.nix
-index aae45366b8fb..cf82d8a5998e 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -329,7 +329,11 @@ rec {
-       check = isAttrs;
-       merge = loc: defs:
-         mapAttrs (n: v: v.value) (filterAttrs (n: v: v ? value) (zipAttrsWith (name: defs:
--            (mergeDefinitions (loc ++ [name]) elemType defs).optionalValue
-+            # Add a loc option path entry that indicates that it didn't come
-+            # from an  option, but an arbitrary chosen attribute instead. This
-+            # is used by submodules to provide the name module argument
-+            let newLoc = loc ++ [{ type = "attrs"; inherit name; __toString = _: name; }]; in
-+            (mergeDefinitions newLoc elemType defs).optionalValue
-           )
-           # Push down position info.
-           (map (def: mapAttrs (n: v: { inherit (def) file; value = v; }) def.value) defs)));
-@@ -351,7 +355,12 @@ rec {
-       check = isAttrs;
-       merge = loc: defs:
-         zipAttrsWith (name: defs:
--          let merged = mergeDefinitions (loc ++ [name]) elemType defs;
-+          let
-+            # Add a loc option path entry that indicates that it didn't come
-+            # from an  option, but an arbitrary chosen attribute instead. This
-+            # is used by submodules to provide the name module argument
-+            newLoc = loc ++ [{ type = "attrs"; inherit name; __toString = _: name; }];
-+            merged = mergeDefinitions newLoc elemType defs;
-           # mergedValue will trigger an appropriate error when accessed
-           in merged.optionalValue.value or elemType.emptyValue.value or merged.mergedValue
-         )
-@@ -438,10 +447,32 @@ rec {
-         description = freeformType.description or name;
-         check = x: isAttrs x || isFunction x || path.check x;
-         merge = loc: defs:
-+          let
-+            # Every attrsOf-like option adds an entry to the loc list indicating
-+            # that its value isn't a defined option, but rather an arbitrary
-+            # name. We pass these to the submodule such that it can know its
-+            # context. We reverse this list such that static list indices can be
-+            # used to get a specific attrs context.
-+            # Example: For an option with a type like
-+            #   attrsOf (attrsOf (submodule ..))
-+            # and a definition of
-+            #   { foo.bar = {}; }
-+            # nameStack would be
-+            #   [ "bar" "foo" .. ]
-+            # where .. can be more entries depending on where the submodule
-+            # is evaluated
-+            nameStack = reverseList (map (l: l.name) (filter (l: l.type or "" == "attrs") loc));
-+          in
-           (evalModules {
-             modules = allModules defs;
-             inherit specialArgs;
--            args.name = last loc;
-+            args = {
-+              inherit nameStack;
-+            } // optionalAttrs (nameStack != []) {
-+              # For backwards compatibility, expose the most relevant name
-+              # directly
-+              name = head nameStack;
-+            };
-             prefix = loc;
-           }).config;
-         emptyValue = { value = {}; };
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+index cfe474d4ded2..1335573a83ce 100755
+--- a/lib/tests/modules.sh
++++ b/lib/tests/modules.sh
+@@ -262,6 +262,11 @@ checkConfigOutput true config.value.mkbefore ./types-anything/mk-mods.nix
+ checkConfigOutput 1 config.value.nested.foo ./types-anything/mk-mods.nix
+ checkConfigOutput baz config.value.nested.bar.baz ./types-anything/mk-mods.nix
+ 
++# Check that submodules receive the name and names arguments
++checkConfigOutput bar config.value.foo.bar.name ./submodule-name.nix
++checkConfigOutput bar config.value.foo.bar.nameStack.0 ./submodule-name.nix
++checkConfigOutput foo config.value.foo.bar.nameStack.1 ./submodule-name.nix
++
+ cat <<EOF
+ ====== module tests ======
+ $pass Pass
+diff --git a/lib/tests/modules/submodule-name.nix b/lib/tests/modules/submodule-name.nix
+new file mode 100644
+index 000000000000..24c7d069e6e4
+--- /dev/null
++++ b/lib/tests/modules/submodule-name.nix
+@@ -0,0 +1,14 @@
++{ lib, ... }:
++let inherit (lib) types;
++in {
++  options.value = lib.mkOption {
++    type = types.attrsOf (types.attrsOf (types.submodule ({ name, nameStack, ... }: {
++      options.name = lib.mkOption { default = name; };
++      options.nameStack = lib.mkOption { default = nameStack; };
++    })));
++  };
++
++  config.value = {
++    foo.bar = {};
++  };
++}
