@@ -1,17 +1,17 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-runner: 13.3.0 -> 13.3.1
-Date: Mon, 07 Sep 2020 20:47:07 +0000
-Message-ID: <97350.r483706662@nixpkgs.nixlore.dev>
-In-Reply-To: <97350@nixpkgs.nixlore.dev>
-References: <97350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.python-pam: remove duplicate package, fixes #97355
+Date: Mon, 07 Sep 2020 20:58:28 +0000
+Message-ID: <97384.r483708298@nixpkgs.nixlore.dev>
+In-Reply-To: <97384@nixpkgs.nixlore.dev>
+References: <97384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97350#pullrequestreview-483706662
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97384#pullrequestreview-483708298
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: bachp <bachp@users.noreply.github.com>
+Reviewed-by: mkg20001 <mkg20001@users.noreply.github.com>
