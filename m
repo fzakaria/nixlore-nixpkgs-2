@@ -1,17 +1,17 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatcam: init at 8.5
-Date: Mon, 07 Sep 2020 20:40:48 +0000
-Message-ID: <95734.r483705803@nixpkgs.nixlore.dev>
-In-Reply-To: <95734@nixpkgs.nixlore.dev>
-References: <95734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] initrd: cross compile fix
+Date: Tue, 08 Sep 2020 07:33:39 +0000
+Message-ID: <96005.c688679264@nixpkgs.nixlore.dev>
+In-Reply-To: <96005@nixpkgs.nixlore.dev>
+References: <96005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95734#pullrequestreview-483705803
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96005#issuecomment-688679264
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+>On second thought the custom compressor from outside nixpkgs can actually be made to work with cross by inspecting the platform from pkgs.stdenv. So I guess my point above is moot.
 
-Reviewed-by: symphorien <symphorien@users.noreply.github.com>
+Or by using `(pkgs: pkgs.callPackage ./my-custom-compressor.nix {})` :)
