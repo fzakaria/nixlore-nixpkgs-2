@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Thra11" <Thra11@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] .github/workflows/editorconfig.yml: remove
-Date: Tue, 08 Sep 2020 20:46:39 +0000
-Message-ID: <97428.c689127010@nixpkgs.nixlore.dev>
-In-Reply-To: <97428@nixpkgs.nixlore.dev>
-References: <97428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keysmith: replace hardcoded qt prefixes
+Date: Tue, 08 Sep 2020 20:47:18 +0000
+Message-ID: <97468.c689127339@nixpkgs.nixlore.dev>
+In-Reply-To: <97468@nixpkgs.nixlore.dev>
+References: <97468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97428#issuecomment-689127010
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97468#issuecomment-689127339
+X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see, that sounds fine then.
+Pinging maintainer @SCOTT-HAMILTON
