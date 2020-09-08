@@ -1,41 +1,56 @@
 From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/25] cinnamon.mint-y-icons: unstable -> 1.4.3
-Date: Tue, 08 Sep 2020 00:11:31 +0000
-Message-ID: <97408.patch.5973ece9f09d@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/25] cinnamon.muffin: 4.4.2 -> 4.6.3
+Date: Tue, 08 Sep 2020 00:11:32 +0000
+Message-ID: <97408.patch.f1c6a2bc78e8@nixpkgs.nixlore.dev>
 In-Reply-To: <97408@nixpkgs.nixlore.dev>
 References: <97408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97408/commits/5973ece9f09d756d113382aa9d63d107ef19ad18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97408/commits/f1c6a2bc78e81b0185b14792b1ae24c3fcf2cb94
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b4abc9ba35929a2d09da2ce7fdb0925756f5abe3)
+(cherry picked from commit 9e13c3be9cb16676bba367ab8857b08adc47b252)
 ---
- pkgs/desktops/cinnamon/mint-y-icons/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/desktops/cinnamon/muffin/default.nix | 19 ++-----------------
+ 1 file changed, 2 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/desktops/cinnamon/mint-y-icons/default.nix b/pkgs/desktops/cinnamon/mint-y-icons/default.nix
-index a7e22dc3d033..4b74a2db7b83 100644
---- a/pkgs/desktops/cinnamon/mint-y-icons/default.nix
-+++ b/pkgs/desktops/cinnamon/mint-y-icons/default.nix
-@@ -8,13 +8,14 @@
+diff --git a/pkgs/desktops/cinnamon/muffin/default.nix b/pkgs/desktops/cinnamon/muffin/default.nix
+index 2913d4761ff8..0ec606195029 100644
+--- a/pkgs/desktops/cinnamon/muffin/default.nix
++++ b/pkgs/desktops/cinnamon/muffin/default.nix
+@@ -35,30 +35,15 @@
  
  stdenv.mkDerivation rec {
-   pname = "mint-y-icons";
--  version = "unstable-2020-03-21";
-+  version = "1.4.3";
+   pname = "muffin";
+-  version = "4.4.2";
++  version = "4.6.3";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
      repo = pname;
--    rev = "f169a617bc344cb0b480b2b72f54cdd06af05255";
--    sha256 = "1c2a79ylk363i982czwwqcwc7cw6dyzlqphcypqm6nll7xlafq8s";
-+    # commit is named 1.4.3, tags=404
-+    rev = "c997af402d425889f2e4277966eebe473f7451f7";
-+    sha256 = "0yfas949xm85a28vgjqm9ym3bhhynrq256w9vfs8aiqq9nbm18mf";
+     rev = version;
+-    sha256 = "1kzjw4a5p69j8x55vpbpn6gy8pkbbyii6kzw2nzbypmipgnnijw8";
++    sha256 = "1p8irzf20wari1id5rfx5sypywih1jsrmn0f83zlyhc5fxg02r5p";
    };
  
-   propagatedBuildInputs = [
+-  patches = [
+-    # backport patch that disables wayland components via build flags
+-    # https://github.com/linuxmint/muffin/pull/548#issuecomment-578316820
+-    (fetchpatch {
+-      url = "https://github.com/linuxmint/muffin/commit/f78bf5b309b3d306848f47cc241b31e9399999a7.patch";
+-      sha256 = "1c79aa9w2v23xlz86x3l42pavwrqx5d6nmfd9nms29hjsk8mpf4i";
+-    })
+-    # mute some warnings that caused build failures
+-    # https://github.com/linuxmint/muffin/issues/535#issuecomment-536917143
+-    (fetchpatch {
+-      url = "https://src.fedoraproject.org/rpms/muffin/raw/6b0af3a22173e374804371a1cca74e23d696dd37/f/0001-fix-warnings-when-compiling.patch";
+-      sha256 = "15wdbn3afn3103v7rq1icp8n0vqqwrrya03h0g2rzqlrsc7wrvzw";
+-    })
+-  ];
+-
+   buildInputs = [
+     gtk3
+     glib
