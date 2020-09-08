@@ -1,33 +1,45 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] spdlog: test & build shared library
-Date: Tue, 08 Sep 2020 20:36:11 +0000
-Message-ID: <97470@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] spdlog: run tests
+Date: Tue, 08 Sep 2020 20:36:12 +0000
+Message-ID: <97470.patch.d7de691b1ba3@nixpkgs.nixlore.dev>
+In-Reply-To: <97470@nixpkgs.nixlore.dev>
+References: <97470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97470/commits/d7de691b1ba369e12936d7250d4269f2cb8c7a05
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/gabime/spdlog/releases/tag/v1.8.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Build & run tests built into spdlog.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97470
-base-commit: c2517d84f95d10c770357b9538e8505d18c5bd22
+ pkgs/development/libraries/spdlog/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/spdlog/default.nix b/pkgs/development/libraries/spdlog/default.nix
+index 9787c7e92da8..0638ec47c551 100644
+--- a/pkgs/development/libraries/spdlog/default.nix
++++ b/pkgs/development/libraries/spdlog/default.nix
+@@ -15,7 +15,11 @@ let
+ 
+       nativeBuildInputs = [ cmake ];
+ 
+-      cmakeFlags = [ "-DSPDLOG_BUILD_EXAMPLE=OFF" "-DSPDLOG_BUILD_BENCH=OFF" ];
++      cmakeFlags = [
++        "-DSPDLOG_BUILD_EXAMPLE=OFF"
++        "-DSPDLOG_BUILD_BENCH=OFF"
++        "-DSPDLOG_BUILD_TESTS=ON"
++      ];
+ 
+       outputs = [ "out" "doc" ];
+ 
+@@ -24,6 +28,8 @@ let
+         cp -rv ../example $out/share/doc/spdlog
+       '';
+ 
++      doCheck = true;
++
+       meta = with stdenv.lib; {
+         description    = "Very fast, header only, C++ logging library";
+         homepage       = "https://github.com/gabime/spdlog";
