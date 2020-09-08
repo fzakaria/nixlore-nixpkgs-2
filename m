@@ -1,15 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot coerce a list to a string when setting services.openvpn.servers.<name>.updateResolvConf = true;
-Date: Tue, 08 Sep 2020 10:06:52 +0000
-Message-ID: <97360.c688765722@nixpkgs.nixlore.dev>
-In-Reply-To: <97360@nixpkgs.nixlore.dev>
-References: <97360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.git-subtrac: 0.03 -> 0.04
+Date: Tue, 08 Sep 2020 10:10:16 +0000
+Message-ID: <97412.merged.1599559816@nixpkgs.nixlore.dev>
+In-Reply-To: <97412@nixpkgs.nixlore.dev>
+References: <97412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97360#issuecomment-688765722
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97412
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, that looks like a legit fix. Can you open a PR?
+Merged into master as 2649c85cb89cb10fcacedd12ec6b3f1495e00505.
