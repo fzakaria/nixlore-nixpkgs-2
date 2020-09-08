@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Purity checking should accept $TMP and not just /tmp
-Date: Mon, 07 Sep 2020 19:12:14 +0000
-Message-ID: <93560.c688479565@nixpkgs.nixlore.dev>
-In-Reply-To: <93560@nixpkgs.nixlore.dev>
-References: <93560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/displayManager: add XDG_SESSION_ID to systemd user environment
+Date: Tue, 08 Sep 2020 06:31:08 +0000
+Message-ID: <93764.c688647967@nixpkgs.nixlore.dev>
+In-Reply-To: <93764@nixpkgs.nixlore.dev>
+References: <93764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93560#issuecomment-688479565
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93764#issuecomment-688647967
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh right... I didn't realize; that script is _not_ using temporary dirs properly.  They should use `mktemp test_reallocarray_XXXXXXXX.c`.  EDIT: tested and [filed upstream](https://github.com/libbpf/libbpf/pull/201), regardless of how we resolve this PR generally.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/how-to-config-hybrid-sleep-after-idle-and-lock/8728/12
