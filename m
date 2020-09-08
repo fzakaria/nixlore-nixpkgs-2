@@ -1,21 +1,51 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Kazimazi" <Kazimazi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Improvement items for release process
-Date: Tue, 08 Sep 2020 02:43:19 +0000
-Message-ID: <97405.c688586357@nixpkgs.nixlore.dev>
-In-Reply-To: <97405@nixpkgs.nixlore.dev>
-References: <97405@nixpkgs.nixlore.dev>
+Subject: rstudio dies when clicking on dropdown on wayland
+Date: Tue, 08 Sep 2020 02:49:15 +0000
+Message-ID: <97414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97405#issuecomment-688586357
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97414
+X-GitHub-Login: Kazimazi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> should the changes to the release notes not be on the release branch (so we don't have to forward port them separately?)
+**Describe the bug**
+First of all this bug looks exactly like [this qutebrowser issue](https://github.com/qutebrowser/qutebrowser/issues/5302). Basically it's fixed in Qt 5.15.1. Could someone confirm it?
 
-Honestly, that sounds like a good idea to me -- as long as backporting it isn't forgotten :P
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Starts rstudio on wayland.
+2. Get in the global config menu.
+3. Click a dropdown menu.
+
+**Expected behavior**
+No crash.
+
+**Screenshots**
+[Video](https://streamable.com/fj2ukj)
+
+**Notify maintainers**
+Ping @ciil @changlinli @ehmry
+
+**Metadata**
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.7.19, NixOS, 20.03.2910.42674051d12 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.6`
+ - channels(root): `"nixos-20.03.2910.42674051d12, nixos-unstable-20.09pre242714.a31736120c5"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
 
 ---
-
-Also +1 on the inclusion of various scripts to ease the process -- maybe in `nixos/maintainers/scripts/release/*` (or `/release-managers/*`)?
+GitHub: https://github.com/NixOS/nixpkgs/issues/97414
