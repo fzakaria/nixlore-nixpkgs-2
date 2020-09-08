@@ -1,17 +1,31 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/59] Qt 5.15.0
-Date: Tue, 08 Sep 2020 13:53:50 +0000
-Message-ID: <97242.c688890947@nixpkgs.nixlore.dev>
-In-Reply-To: <97242@nixpkgs.nixlore.dev>
-References: <97242@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresqlPackages.timescaledb: 1.7.3 -> 1.7.4
+Date: Tue, 08 Sep 2020 13:54:56 +0000
+Message-ID: <97450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97242#issuecomment-688890947
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97450
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If you agree this should be updated, I can look into it and make a pull request.
+###### Motivation for this change
 
-Yes, it should be updated. I fully support updating anything that can be updated, I just didn't see any reason to block the Qt update because some things are (hopefully temporarily) broken.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97450
+base-commit: 61eb2b639b6a0d6ed141773fb641722c9206e0ad
