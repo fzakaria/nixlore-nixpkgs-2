@@ -1,15 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cinnamon: add warpinator & blueberry pkgs
-Date: Tue, 08 Sep 2020 16:55:08 +0000
-Message-ID: <97454.merged.1599584108@nixpkgs.nixlore.dev>
-In-Reply-To: <97454@nixpkgs.nixlore.dev>
-References: <97454@nixpkgs.nixlore.dev>
+Subject: Re: tilix doesn't build
+Date: Tue, 08 Sep 2020 16:55:39 +0000
+Message-ID: <97420.closed.1599584139@nixpkgs.nixlore.dev>
+In-Reply-To: <97420@nixpkgs.nixlore.dev>
+References: <97420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97420
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c4ee6102bba2d78916928e7ca0a1da63d0149b3.
+Closed.
