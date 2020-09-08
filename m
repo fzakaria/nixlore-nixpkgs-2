@@ -1,19 +1,15 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] virtualbox: 6.1.10 -> 6.1.14
-Date: Tue, 08 Sep 2020 19:34:37 +0000
-Message-ID: <97411.r484435747@nixpkgs.nixlore.dev>
-In-Reply-To: <97411@nixpkgs.nixlore.dev>
-References: <97411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codimd: build with nodejs-12_x instead of nodejs-10_x
+Date: Tue, 08 Sep 2020 19:50:26 +0000
+Message-ID: <97463.c689100233@nixpkgs.nixlore.dev>
+In-Reply-To: <97463@nixpkgs.nixlore.dev>
+References: <97463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97411#pullrequestreview-484435747
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97463#issuecomment-689100233
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Thanks for contribution @Magicloud.
-
-However, the commit message doesn't follow the guideline. please check example section in https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes . Can you please `git commit --amend` it?
+@Ma27 yes the test fails for sqlite, you should be able to verify it on the current master or release branch :)
