@@ -1,33 +1,39 @@
-From: "cohei" <cohei@users.noreply.github.com>
+From: "TANIGUCHI Kohei" <a.d.xvii.kal.mai@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] skktools: 1.3.3 -> 1.3.4
-Date: Tue, 08 Sep 2020 05:46:53 +0000
-Message-ID: <97424@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] skktools: refactor
+Date: Tue, 08 Sep 2020 05:46:54 +0000
+Message-ID: <97424.patch.9c5a72408d5f@nixpkgs.nixlore.dev>
+In-Reply-To: <97424@nixpkgs.nixlore.dev>
+References: <97424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97424/commits/9c5a72408d5f1a4ee5d6ce3887e111e29008e36e
 X-GitHub-Login: cohei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-To update skktools.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Specify tag name for revision
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97424
-base-commit: 5c84d57a592ad3a955a8c03240459c78568efe81
+ pkgs/tools/inputmethods/skk/skktools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/inputmethods/skk/skktools/default.nix b/pkgs/tools/inputmethods/skk/skktools/default.nix
+index 8a7423eea1f4..435f40be3c14 100644
+--- a/pkgs/tools/inputmethods/skk/skktools/default.nix
++++ b/pkgs/tools/inputmethods/skk/skktools/default.nix
+@@ -8,13 +8,13 @@
+ #   dependencies on a Ruby interpreter etc.
+ # - We for the moment do not package them to keep the dependencies slim.
+ #   Probably, shall package the newer tools as skktools-extra in the future.
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "skktools";
+   version = "1.3.3";
+   src = fetchFromGitHub {
+     owner = "skk-dev";
+     repo = "skktools";
+-    rev = "c8816fe720604d4fd79f3552e99e0430ca6f2769";
++    rev = "skktools-${stdenv.lib.replaceStrings ["."] ["_"] version}";
+     sha256 = "11v1i5gkxvfsipigc1w1m16ijzh85drpl694kg6ih4jfam1q4vdh";
+   };
+   # # See "12.2. Package naming"
