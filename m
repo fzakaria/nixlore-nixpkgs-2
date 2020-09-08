@@ -1,15 +1,26 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang: make `configureFlags` appending instead of overwriting
-Date: Tue, 08 Sep 2020 23:41:17 +0000
-Message-ID: <96668.merged.1599608477@nixpkgs.nixlore.dev>
-In-Reply-To: <96668@nixpkgs.nixlore.dev>
-References: <96668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] p3x-onenote: init at 2020.10.111
+Date: Tue, 08 Sep 2020 23:52:20 +0000
+Message-ID: <97055.r484567637@nixpkgs.nixlore.dev>
+In-Reply-To: <97055@nixpkgs.nixlore.dev>
+References: <97055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96668
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97055#pullrequestreview-484567637
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f764549bc80f1a0ed37d21d8e5367a8007d93914.
+Approved.
+
+diff LGTM
+gui launches fine
+
+```
+https://github.com/NixOS/nixpkgs/pull/97055
+1 package built:
+p3x-onenote
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
