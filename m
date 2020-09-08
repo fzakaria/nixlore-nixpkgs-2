@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "sephii" <sephii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 88: oauth2-proxy-5.1.1: 1 advisory [5.4]
-Date: Mon, 07 Sep 2020 13:37:53 +0000
-Message-ID: <92863.closed.1599485873@nixpkgs.nixlore.dev>
-In-Reply-To: <92863@nixpkgs.nixlore.dev>
-References: <92863@nixpkgs.nixlore.dev>
+Subject: Re: Caddy module doesn't work with caddy2 package
+Date: Tue, 08 Sep 2020 08:25:15 +0000
+Message-ID: <92992.c688707491@nixpkgs.nixlore.dev>
+In-Reply-To: <92992@nixpkgs.nixlore.dev>
+References: <92992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92863
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92992#issuecomment-688707491
+X-GitHub-Login: sephii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Fixed by https://github.com/NixOS/nixpkgs/pull/97217. :tada: Thanks @filalex77 !
