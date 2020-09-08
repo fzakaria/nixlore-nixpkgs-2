@@ -1,33 +1,36 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rofi: 1.5.4 -> 1.6.0
-Date: Tue, 08 Sep 2020 17:10:48 +0000
-Message-ID: <97460@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rofi: 1.5.4 -> 1.6.0
+Date: Tue, 08 Sep 2020 17:10:49 +0000
+Message-ID: <97460.patch.b30c1165b585@nixpkgs.nixlore.dev>
+In-Reply-To: <97460@nixpkgs.nixlore.dev>
+References: <97460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97460/commits/b30c1165b5854aa0841c865b367ad1689c7d9ead
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New release: https://github.com/davatorium/rofi/releases/tag/1.6.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97460
-base-commit: aeda8fef86aaab6fc2f2bcb6f675fffbddd59a0d
+ pkgs/applications/misc/rofi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/rofi/default.nix b/pkgs/applications/misc/rofi/default.nix
+index d8e600f60193..d565e1874cd1 100644
+--- a/pkgs/applications/misc/rofi/default.nix
++++ b/pkgs/applications/misc/rofi/default.nix
+@@ -6,11 +6,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "rofi-unwrapped";
+-  version = "1.5.4";
++  version = "1.6.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/davatorium/rofi/releases/download/${version}/rofi-${version}.tar.gz";
+-    sha256 = "1g1170zmh5v7slnm1sm2d08jgz6icikf8rm17apm1bjzzyw1lhk7";
++    sha256 = "sha256-BS/ypMS/MfaiUizWVov8yYgGJjgwMWvz0PiH3sYYn50=";
+   };
+ 
+   preConfigure = ''
