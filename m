@@ -1,48 +1,64 @@
-From: "Rouven Czerwinski" <rouven@czerwinskis.de>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/thermald: add adaptive mode
-Date: Tue, 08 Sep 2020 20:19:21 +0000
-Message-ID: <97469.patch.0aaa5addfb8a@nixpkgs.nixlore.dev>
-In-Reply-To: <97469@nixpkgs.nixlore.dev>
-References: <97469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.Coqtail : init at 2020-08-27
+Date: Tue, 08 Sep 2020 20:20:23 +0000
+Message-ID: <97163.r484464893@nixpkgs.nixlore.dev>
+In-Reply-To: <97163@nixpkgs.nixlore.dev>
+References: <97163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97469/commits/0aaa5addfb8ad428bc31c23da24fea8996f853ca
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97163#pullrequestreview-484464893
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thermald >=2.3 supports the adaptive DPTF mode, in conjunction with
-kernel 5.8.
----
- nixos/modules/services/hardware/thermald.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Approved.
 
-diff --git a/nixos/modules/services/hardware/thermald.nix b/nixos/modules/services/hardware/thermald.nix
-index ecb529e9bf01..b7be0e89d0c6 100644
---- a/nixos/modules/services/hardware/thermald.nix
-+++ b/nixos/modules/services/hardware/thermald.nix
-@@ -23,6 +23,15 @@ in {
-         default = null;
-         description = "the thermald manual configuration file.";
-       };
-+
-+      adaptive = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = ''
-+          Whether to enable adaptive mode, only working on kernel versions greater than 5.8.
-+          Thermald will detect this itself, safe to enable on kernel versions below 5.8.
-+        '';
-+      };
-     };
-   };
- 
-@@ -39,6 +48,7 @@ in {
-             --no-daemon \
-             ${optionalString cfg.debug "--loglevel=debug"} \
-             ${optionalString (cfg.configFile != null) "--config-file ${cfg.configFile}"} \
-+            ${optionalString cfg.adaptive "--adaptive"} \
-             --dbus-enable
-         '';
-       };
+LGTM
+
+Result of nixpkgs-review pr 97163 [1](https://github.com/Mic92/nixpkgs-review)  42 packages built:
+
+- vimPlugins.Coqtail
+- vimPlugins.ale
+- vimPlugins.ats-vim
+- vimPlugins.coc-explorer
+- vimPlugins.coc-fzf
+- vimPlugins.completion-nvim
+- vimPlugins.conjure
+- vimPlugins.defx-nvim
+- vimPlugins.fzf-vim
+- vimPlugins.indentLine
+- vimPlugins.julia-vim
+- vimPlugins.lh-vim-lib
+- vimPlugins.lightline-bufferline
+- vimPlugins.lightline-vim
+- vimPlugins.limelight-vim
+- vimPlugins.ncm2-neosnippet
+- vimPlugins.ncm2-ultisnips
+- vimPlugins.neosnippet-vim
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-treesitter
+- vimPlugins.palenight-vim
+- vimPlugins.rust-vim
+- vimPlugins.sideways-vim
+- vimPlugins.swift-vim
+- vimPlugins.ultisnips
+- vimPlugins.vim-airline
+- vimPlugins.vim-clap
+- vimPlugins.vim-devicons
+- vimPlugins.vim-dirvish
+- vimPlugins.vim-floaterm
+- vimPlugins.vim-gitgutter
+- vimPlugins.vim-go
+- vimPlugins.vim-graphql
+- vimPlugins.vim-matchup
+- vimPlugins.vim-monokai
+- vimPlugins.vim-plug
+- vimPlugins.vim-polyglot
+- vimPlugins.vim-rooter
+- vimPlugins.vim-snippets
+- vimPlugins.vim-twiggy
+- vimPlugins.vim-visual-multi
+- vimPlugins.vimspector
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
