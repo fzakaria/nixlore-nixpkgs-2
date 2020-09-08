@@ -1,44 +1,22 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "sareyko" <sareyko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncthing: 1.8.0 -> 1.9.0
-Date: Tue, 08 Sep 2020 14:02:48 +0000
-Message-ID: <97451.patch.d375a93eee6d@nixpkgs.nixlore.dev>
-In-Reply-To: <97451@nixpkgs.nixlore.dev>
-References: <97451@nixpkgs.nixlore.dev>
+Subject: Re: nixos/systemd-boot: Cannot run nixos-rebuild switch
+Date: Tue, 08 Sep 2020 14:04:40 +0000
+Message-ID: <97433.c688898444@nixpkgs.nixlore.dev>
+In-Reply-To: <97433@nixpkgs.nixlore.dev>
+References: <97433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97451/commits/d375a93eee6da926afb83885537dd47e41486b20
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97433#issuecomment-688898444
+X-GitHub-Login: sareyko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/syncthing/syncthing/releases/tag/v1.9.0
----
- pkgs/applications/networking/syncthing/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Did someone poke inside `bootctl` source/docs on when it does `exit 1`? I'd prefer understanding the exit code instead of just ignoring it…
 
-diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
-index aec44c1bfd8f..7baff125bac0 100644
---- a/pkgs/applications/networking/syncthing/default.nix
-+++ b/pkgs/applications/networking/syncthing/default.nix
-@@ -3,17 +3,17 @@
- let
-   common = { stname, target, postInstall ? "" }:
-     buildGoModule rec {
--      version = "1.8.0";
-+      version = "1.9.0";
-       name = "${stname}-${version}";
- 
-       src = fetchFromGitHub {
-         owner  = "syncthing";
-         repo   = "syncthing";
-         rev    = "v${version}";
--        sha256 = "047y2sy9zif19dlh098ihaski9f3b971q3mmqg97qgfzpa8z8fpr";
-+        sha256 = "1p5wmcmv72hbd3dap9hqv4ryarsj8ljn833x9mcfgh8ff4k25qwr";
-       };
- 
--      vendorSha256 = "0l08d96226l135cqbv1qqw0136f5nzw7likc0nmhcm6ynzv83kj2";
-+      vendorSha256 = "1mwjfv0l2n21srxsh8w18my2j8diim91jlg00ailiq9fwnvxxn8c";
- 
-       doCheck = false;
- 
+AFAICT the following two changes in combination changed `bootctl`s behavior to fail when it thinks booting into the "firmware" (BIOS/UEFI setup?) is not possible:
+
+- https://github.com/systemd/systemd/commit/8a96369e0b6e97729e784b04c2ddc176354759ab
+- https://github.com/systemd/systemd/commit/002914e6887571388e84a7753bd4deca925ab064
+
+I'm not sure this is intentional.
