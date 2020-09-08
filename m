@@ -1,17 +1,19 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cantata: dynamic playlists broken due to removal of perl from default system packages
-Date: Tue, 08 Sep 2020 18:27:26 +0000
-Message-ID: <97402.c689056491@nixpkgs.nixlore.dev>
-In-Reply-To: <97402@nixpkgs.nixlore.dev>
-References: <97402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fontconfig: Fix compatibility with unstable apps
+Date: Tue, 08 Sep 2020 18:37:51 +0000
+Message-ID: <97441.r484398804@nixpkgs.nixlore.dev>
+In-Reply-To: <97441@nixpkgs.nixlore.dev>
+References: <97441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97402#issuecomment-689056491
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97441#pullrequestreview-484398804
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the tip.
+Approved.
 
-It was slightly more involved than that, but fixed in this PR: https://github.com/NixOS/nixpkgs/pull/97464.
+Initially stumbled upon this yesterday. Can confirm that this patch fixes the issue.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
