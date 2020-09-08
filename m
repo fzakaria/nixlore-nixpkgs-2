@@ -1,40 +1,27 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.timescaledb: 1.7.3 -> 1.7.4
-Date: Tue, 08 Sep 2020 13:54:57 +0000
-Message-ID: <97450.patch.234c6e8a8949@nixpkgs.nixlore.dev>
-In-Reply-To: <97450@nixpkgs.nixlore.dev>
-References: <97450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] filebot: init at 4.9.1
+Date: Tue, 08 Sep 2020 13:55:49 +0000
+Message-ID: <97298.rc484940215@nixpkgs.nixlore.dev>
+In-Reply-To: <97298.patch.b1423ee641f1@nixpkgs.nixlore.dev>
+References: <97298@nixpkgs.nixlore.dev> <97298.patch.b1423ee641f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97450/commits/234c6e8a8949b309f73dbabfd7a657770035a766
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97298#discussion_r484940215
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/timescaledb.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/video/filebot/default.nix b/pkgs/applications/video/filebot/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +  installPhase = ''
+> +    mkdir -p $out/opt
+> +    # Since FileBot has depenencies on relative paths between files, all required files are copied to the same location as is.
+> +    cp -r filebot.sh lib/ jar/ $out/opt/
+> +    mkdir -p $out/bin
+> +    # Filebot writes to $APP_DATA, which fails due to read-only filesystem. Using current user .local directory instead.
+> +    substituteInPlace $out/opt/filebot.sh \
+> +      --replace 'APP_DATA="$FILEBOT_HOME/data/$USER"' 'APP_DATA=''${XDG_DATA_HOME:-$HOME/.local/share}/filebot/data' \
 
-diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb.nix b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-index 61564a69232c..76619b83c142 100644
---- a/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-+++ b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-@@ -8,7 +8,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "timescaledb";
--  version = "1.7.3";
-+  version = "1.7.4";
- 
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [ postgresql openssl ];
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
-     owner  = "timescale";
-     repo   = "timescaledb";
-     rev    = "refs/tags/${version}";
--    sha256 = "1y3w1ap1cxmi691wfz078r2h74pcwf38zs8lr985pfmb25w47q0l";
-+    sha256 = "0w0sl5izwic3j1k94xhky2y4wkd8l18m5hcknj5vqxq3ryhxaszc";
-   };
- 
-   cmakeFlags = [ "-DSEND_TELEMETRY_DEFAULT=OFF" "-DREGRESS_CHECKS=OFF" ];
+Would just using $XDG_DATA_HOME work? I'm honestly not sure what the section ``${XDG_DATA_HOME:-$HOME...}`` is supposed to do
