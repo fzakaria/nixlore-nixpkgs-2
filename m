@@ -1,15 +1,35 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] allegro: fix build, use texinfo6_5
-Date: Tue, 08 Sep 2020 10:51:03 +0000
-Message-ID: <97432.merged.1599562263@nixpkgs.nixlore.dev>
-In-Reply-To: <97432@nixpkgs.nixlore.dev>
-References: <97432@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pcsctools: use the local smartcard list
+Date: Tue, 08 Sep 2020 11:00:42 +0000
+Message-ID: <97440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97432
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97440
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b9e1737603eb492d6c880ad288fa4f0306dee41e.
+###### Motivation for this change
+
+Use the local file provided with pcsctools or alternatively look in /etc/pcsc.
+
+There is some noise from nixpkgs-fmt, so it's easier to read [like this](https://github.com/NixOS/nixpkgs/pull/97440/files?w=1)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97440
+base-commit: b15281279182d0512853f926d48970f65762f777
