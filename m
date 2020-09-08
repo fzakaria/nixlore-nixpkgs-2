@@ -1,37 +1,103 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] [20.09] nixos/caddy: add support for caddy v2
-Date: Tue, 08 Sep 2020 10:40:19 +0000
-Message-ID: <97439@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] nixos/caddy: add support for v2
+Date: Tue, 08 Sep 2020 10:40:20 +0000
+Message-ID: <97439.patch.e2b51af18a9a@nixpkgs.nixlore.dev>
+In-Reply-To: <97439@nixpkgs.nixlore.dev>
+References: <97439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97439/commits/e2b51af18a9a219dfa45f16fd8591bcc87fbf417
 X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 45d7f59da84623dae24841d858ae6c7f6c3c4545)
-
-###### Motivation for this change
-
-This backports #97217. I very much would prefer this change to be in 20.09 release.
-
-I'm not sure if I cherry-picked this correctly.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 8cc592abfa34e9e45a506b679099419a336313fc)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97439
-base-commit: f6b34a610d1a9a448d50234645da693b0320d1db
+ nixos/modules/services/web-servers/caddy.nix | 43 ++++++++++++++++++--
+ 1 file changed, 40 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/web-servers/caddy.nix b/nixos/modules/services/web-servers/caddy.nix
+index 0e6e10a5f47d..4c024985dae5 100644
+--- a/nixos/modules/services/web-servers/caddy.nix
++++ b/nixos/modules/services/web-servers/caddy.nix
+@@ -5,12 +5,30 @@ with lib;
+ let
+   cfg = config.services.caddy;
+   configFile = pkgs.writeText "Caddyfile" cfg.config;
++
++  # v2-specific options
++  isCaddy2 = versionAtLeast cfg.package.version "2.0";
++  tlsConfig = {
++    apps.tls.automation.policies = [{
++      issuer = {
++        inherit (cfg) ca email;
++        module = "acme";
++      };
++    }];
++  };
++  adaptedConfig = importJSON (pkgs.runCommand "caddy-config-adapted.json" { } ''
++    ${cfg.package}/bin/caddy adapt \
++      --config ${configFile} --adapter ${cfg.adapter} > $out
++  '');
++  configJSON = pkgs.writeText "caddy-config.json" (builtins.toJSON
++    (recursiveUpdate adaptedConfig tlsConfig));
+ in {
+   options.services.caddy = {
+     enable = mkEnableOption "Caddy web server";
+ 
+     config = mkOption {
+       default = "";
++      # TODO: update example text on v2.0 release
+       example = ''
+         example.com {
+         gzip
+@@ -24,6 +42,17 @@ in {
+       description = "Verbatim Caddyfile to use";
+     };
+ 
++    adapter = mkOption {
++      default = "caddyfile";
++      example = "nginx";
++      type = types.str;
++      description = ''
++        Name of the config adapter to use.
++
++        See https://caddyserver.com/docs/config-adapters for the full list.
++      '';
++    };
++
+     ca = mkOption {
+       default = "https://acme-v02.api.letsencrypt.org/directory";
+       example = "https://acme-staging-v02.api.letsencrypt.org/directory";
+@@ -56,8 +85,14 @@ in {
+     package = mkOption {
+       default = pkgs.caddy;
+       defaultText = "pkgs.caddy";
++      example = "pkgs.caddy2";
+       type = types.package;
+-      description = "Caddy package to use.";
++      description = ''
++        Caddy package to use.
++
++        Note: to use Caddy v2, set this to <option>pkgs.caddy2</option>.
++        v2 will become the default after it is released.
++      '';
+     };
+   };
+ 
+@@ -68,10 +103,12 @@ in {
+       after = [ "network-online.target" ];
+       wants = [ "network-online.target" ]; # systemd-networkd-wait-online.service
+       wantedBy = [ "multi-user.target" ];
+-      environment = mkIf (versionAtLeast config.system.stateVersion "17.09")
++      environment = mkIf (versionAtLeast config.system.stateVersion "17.09" && !isCaddy2)
+         { CADDYPATH = cfg.dataDir; };
+       serviceConfig = {
+-        ExecStart = ''
++        ExecStart = if isCaddy2 then ''
++          ${cfg.package}/bin/caddy run --config ${configJSON}
++        '' else ''
+           ${cfg.package}/bin/caddy -log stdout -log-timestamps=false \
+             -root=/var/tmp -conf=${configFile} \
+             -ca=${cfg.ca} -email=${cfg.email} ${optionalString cfg.agree "-agree"}
