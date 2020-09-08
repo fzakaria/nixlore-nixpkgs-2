@@ -1,15 +1,17 @@
-From: "golddranks" <golddranks@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dropbear: enable static build on musl
-Date: Tue, 08 Sep 2020 05:59:44 +0000
-Message-ID: <97376.c688636709@nixpkgs.nixlore.dev>
-In-Reply-To: <97376@nixpkgs.nixlore.dev>
-References: <97376@nixpkgs.nixlore.dev>
+Subject: Re: tilix doesn't build
+Date: Tue, 08 Sep 2020 06:03:28 +0000
+Message-ID: <97420.c688637979@nixpkgs.nixlore.dev>
+In-Reply-To: <97420@nixpkgs.nixlore.dev>
+References: <97420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97376#issuecomment-688636709
-X-GitHub-Login: golddranks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97420#issuecomment-688637979
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The second one seems to be caused by this: https://github.com/NixOS/nixpkgs/issues/83667
+This probably needs patching
+
+https://github.com/dlang/dmd/blob/0cc581abae5e0f729bb49b0ff900867e4836559d/test/compilable/issue19243.sh#L12
