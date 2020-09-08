@@ -1,17 +1,19 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lyrebird: init at 1.1.0
-Date: Tue, 08 Sep 2020 19:48:58 +0000
-Message-ID: <96895.c689099463@nixpkgs.nixlore.dev>
-In-Reply-To: <96895@nixpkgs.nixlore.dev>
-References: <96895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nfsd: run rpc-statd as a normal user
+Date: Tue, 08 Sep 2020 22:15:03 +0000
+Message-ID: <96844.r484527767@nixpkgs.nixlore.dev>
+In-Reply-To: <96844@nixpkgs.nixlore.dev>
+References: <96844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96895#issuecomment-689099463
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96844#pullrequestreview-484527767
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Those are normal, you'll need to put "Toggle Lyrebird" into the on position, then play around with the presets / pitch shift value while having something listening to the newly created "Lyrebird Virtual Input" device.
+Approved.
 
-Tested with Discord, device gets picked up and successfully applies the selected presets.
+Great, glad to hear this is fine. I can't recall the details of what `systemd` classifies as an unsafe transition but this is working so... LGTM :+1:
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
