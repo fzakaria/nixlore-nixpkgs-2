@@ -1,36 +1,33 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redo-c: 0.2 -> 20200906
-Date: Tue, 08 Sep 2020 09:59:19 +0000
-Message-ID: <97403.rc484799028@nixpkgs.nixlore.dev>
-In-Reply-To: <97403.patch.da382f565704@nixpkgs.nixlore.dev>
-References: <97403@nixpkgs.nixlore.dev> <97403.patch.da382f565704@nixpkgs.nixlore.dev>
+Subject: Re: Cannot coerce a list to a string when setting services.openvpn.servers.<name>.updateResolvConf = true;
+Date: Tue, 08 Sep 2020 10:03:32 +0000
+Message-ID: <97360.c688763660@nixpkgs.nixlore.dev>
+In-Reply-To: <97360@nixpkgs.nixlore.dev>
+References: <97360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97403#discussion_r484799028
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97360#issuecomment-688763660
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/redo-c/default.nix b/pkgs/development/tools/build-managers/redo-c/default.nix
-> @@ -1,13 +1,13 @@
-> [...]
-> +  version = "20200906";
->  
->    src = fetchFromGitHub {
->      owner = "leahneukirchen";
->      repo = pname;
-> -    rev = "v${version}";
-> -    sha256 = "11wc2sgw1ssdm83cjdc6ndnp1bv5mzhbw7njw47mk7ri1ic1x51b";
-> +    rev = "3a3f0056f357b4fa2b9f725725806d370395ff39";
+I'm seeing the same on my system and it looks to be related to #91092. The following diff fixes the evaluation for me:
 
-would you mind using `patches` instead?
+```diff
+diff --git a/nixos/modules/services/networking/openvpn.nix b/nixos/modules/services/networking/openvpn.nix
+index dcd7e9e5fa4..650f9c84ac7 100644
+--- a/nixos/modules/services/networking/openvpn.nix
++++ b/nixos/modules/services/networking/openvpn.nix
+@@ -11,7 +11,7 @@ let
+   makeOpenVPNJob = cfg: name:
+     let
+
+-      path = (getAttr "openvpn-${name}" config.systemd.services).path;
++      path = makeBinPath (getAttr "openvpn-${name}" config.systemd.services).path;
+
+       upScript = ''
+         #! /bin/sh
 ```
-patches = [
-  # Fix non implicit job lease detection. Remove with the next release.
-  (fetchpatch {
-    url = "https://github.com/leahneukirchen/redo-c/commit/3a3f0056f357b4fa2b9f725725806d370395ff39.patch";
-    sha256 = "...";
-  })
-];
-```
+
+/cc @dasJ
