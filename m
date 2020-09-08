@@ -1,62 +1,33 @@
-From: "agm65" <agm65@users.noreply.github.com>
+From: "cohei" <cohei@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: transgui error message with Transmission 3.0 server - Duplicate object member: "status"
-Date: Tue, 08 Sep 2020 07:40:05 +0000
-Message-ID: <97430@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] skk-dicts-unstable: enable to build on mac
+Date: Tue, 08 Sep 2020 07:40:07 +0000
+Message-ID: <97431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97430
-X-GitHub-Login: agm65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97431
+X-GitHub-Login: cohei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-transgui 5.18.0 error message - Duplicate object member: "status".
-![Screenshot from 2020-09-08 17-02-24](https://user-images.githubusercontent.com/31682425/92446950-f3f08b80-f1f9-11ea-9f55-cba76fa41f33.png)
+###### Motivation for this change
 
-**To Reproduce**
-Opening application and connecting to Transmission server remote RPC running version 3.00. i.e. Both client and server are current nixos-unstable.
+To enable to be built on macOS.
 
-**Expected behavior**
-Connect to server normally
+###### Things done
 
-**Additional context**
-
-Able to fix it with patch mentioned here https://gitmemory.com/issue/transmission-remote-gui/transgui/1325/670599265
-```
-  # Package Overrides
-  nixpkgs.config.packageOverrides = super: let self = super.pkgs; in
-  rec {
-    transgui = super.transgui.overrideAttrs (oldAttrs: rec {
-      patches =
-      [ (pkgs.fetchpatch {
-          url = "https://patch-diff.githubusercontent.com/raw/transmission-remote-gui/transgui/pull/1329.patch";
-          sha256 = "09709v8lyh6m5cagckyqw7ial0z6jxnwqz9x5l32ff1zcd3y441h";
-        })
-      ];
-    });
-  };
-```
-
-**Notify maintainers**
-@ramkromberg
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.8.6, NixOS, 20.09pre242714.a31736120c5 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.7`
- - channels(root): `"nixos-20.09pre242714.a31736120c5"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: transgui
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] ~~Tested execution of all binary files (usually in `./result/bin/`)~~ no bins
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/97430
+GitHub: https://github.com/NixOS/nixpkgs/pull/97431
+base-commit: 26f8b201a174b79bf254534a1dabd72453deb9e0
