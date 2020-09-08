@@ -1,39 +1,21 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] noti: 3.4.0 -> 3.5.0
-Date: Tue, 08 Sep 2020 01:58:27 +0000
-Message-ID: <97413.patch.746e63ddf88c@nixpkgs.nixlore.dev>
-In-Reply-To: <97413@nixpkgs.nixlore.dev>
-References: <97413@nixpkgs.nixlore.dev>
+Subject: Re: Improvement items for release process
+Date: Tue, 08 Sep 2020 02:43:19 +0000
+Message-ID: <97405.c688586357@nixpkgs.nixlore.dev>
+In-Reply-To: <97405@nixpkgs.nixlore.dev>
+References: <97405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97413/commits/746e63ddf88c6c708d7a8d43c4ead0ee2f79a021
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97405#issuecomment-688586357
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/variadico/noti/releases/tag/3.5.0
----
- pkgs/tools/misc/noti/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> should the changes to the release notes not be on the release branch (so we don't have to forward port them separately?)
 
-diff --git a/pkgs/tools/misc/noti/default.nix b/pkgs/tools/misc/noti/default.nix
-index 3a3a1a77037d..883e353b0b0b 100644
---- a/pkgs/tools/misc/noti/default.nix
-+++ b/pkgs/tools/misc/noti/default.nix
-@@ -3,13 +3,13 @@
- 
- buildGoPackage rec {
-   pname = "noti";
--  version = "3.4.0";
-+  version = "3.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "variadico";
-     repo = "noti";
-     rev = version;
--    sha256 = "0bcwfyd93fx0rzjc9jgg4pvvqbpxwizr044yqqa5rx70gaasz7qa";
-+    sha256 = "12r9wawwl6x0rfv1kahwkamfa0pjq24z60az9pn9nsi2z1rrlwkd";
-   };
- 
-   buildInputs = lib.optional stdenv.isDarwin Cocoa;
+Honestly, that sounds like a good idea to me -- as long as backporting it isn't forgotten :P
+
+---
+
+Also +1 on the inclusion of various scripts to ease the process -- maybe in `nixos/maintainers/scripts/release/*` (or `/release-managers/*`)?
