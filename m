@@ -1,33 +1,35 @@
-From: "Tom Hall" <tahall256@protonmail.ch>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keysmith: replace hardcoded qt prefixes
-Date: Tue, 08 Sep 2020 20:12:40 +0000
-Message-ID: <97468.patch.36e42116249d@nixpkgs.nixlore.dev>
-In-Reply-To: <97468@nixpkgs.nixlore.dev>
-References: <97468@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] thermald: 2.2 -> 2.3
+Date: Tue, 08 Sep 2020 20:19:19 +0000
+Message-ID: <97469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97468/commits/36e42116249d8e30a45eebba345b7caa486980c7
-X-GitHub-Login: Thra11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97469
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/keysmith/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/keysmith/default.nix b/pkgs/tools/security/keysmith/default.nix
-index b9ab7bb0b4aa..a2c51869d354 100644
---- a/pkgs/tools/security/keysmith/default.nix
-+++ b/pkgs/tools/security/keysmith/default.nix
-@@ -30,8 +30,8 @@ mkDerivation rec {
-   postInstall = ''
-     mv $out/bin/org.kde.keysmith $out/bin/.org.kde.keysmith-wrapped
-     makeWrapper $out/bin/.org.kde.keysmith-wrapped $out/bin/org.kde.keysmith \
--      --set QML2_IMPORT_PATH "${lib.getLib kirigami2}/lib/qt-5.12.7/qml:${lib.getBin qtquickcontrols2}/lib/qt-5.12.7/qml:${lib.getBin qtdeclarative}/lib/qt-5.12.7/qml:${qtgraphicaleffects}/lib/qt-5.12.7/qml" \
--      --set QT_PLUGIN_PATH "${lib.getBin qtbase}/lib/qt-5.12.7/plugins"
-+      --set QML2_IMPORT_PATH "${lib.getLib kirigami2}/${qtbase.qtQmlPrefix}:${lib.getBin qtquickcontrols2}/${qtbase.qtQmlPrefix}:${lib.getBin qtdeclarative}/${qtbase.qtQmlPrefix}:${qtgraphicaleffects}/${qtbase.qtQmlPrefix}" \
-+      --set QT_PLUGIN_PATH "${lib.getBin qtbase}/${qtbase.qtPluginPrefix}"
-     ln -s $out/bin/org.kde.keysmith $out/bin/keysmith
-   '';
- 
+###### Motivation for this change
+Supports DPTF, which works in conjunction with the patches in kernel 5.8.
+
+Also cleanup the derivation.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97469
+base-commit: b6b616bbe59dc4ad0afe521c874b0a8f0b019dd0
