@@ -1,45 +1,38 @@
 From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] spdlog: run tests
-Date: Tue, 08 Sep 2020 20:36:12 +0000
-Message-ID: <97470.patch.d7de691b1ba3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] spdlog: build shared library
+Date: Tue, 08 Sep 2020 20:36:13 +0000
+Message-ID: <97470.patch.c19f3623a245@nixpkgs.nixlore.dev>
 In-Reply-To: <97470@nixpkgs.nixlore.dev>
 References: <97470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97470/commits/d7de691b1ba369e12936d7250d4269f2cb8c7a05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97470/commits/c19f3623a2453a8a7c810a875e09dea08ef42f97
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build & run tests built into spdlog.
 ---
- pkgs/development/libraries/spdlog/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/spdlog/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/libraries/spdlog/default.nix b/pkgs/development/libraries/spdlog/default.nix
-index 9787c7e92da8..0638ec47c551 100644
+index 0638ec47c551..2022ec7caaa5 100644
 --- a/pkgs/development/libraries/spdlog/default.nix
 +++ b/pkgs/development/libraries/spdlog/default.nix
-@@ -15,7 +15,11 @@ let
- 
+@@ -16,6 +16,7 @@ let
        nativeBuildInputs = [ cmake ];
  
--      cmakeFlags = [ "-DSPDLOG_BUILD_EXAMPLE=OFF" "-DSPDLOG_BUILD_BENCH=OFF" ];
-+      cmakeFlags = [
-+        "-DSPDLOG_BUILD_EXAMPLE=OFF"
-+        "-DSPDLOG_BUILD_BENCH=OFF"
-+        "-DSPDLOG_BUILD_TESTS=ON"
-+      ];
- 
-       outputs = [ "out" "doc" ];
- 
-@@ -24,6 +28,8 @@ let
-         cp -rv ../example $out/share/doc/spdlog
+       cmakeFlags = [
++        "-DSPDLOG_BUILD_SHARED=ON"
+         "-DSPDLOG_BUILD_EXAMPLE=OFF"
+         "-DSPDLOG_BUILD_BENCH=OFF"
+         "-DSPDLOG_BUILD_TESTS=ON"
+@@ -29,6 +30,7 @@ let
        '';
  
-+      doCheck = true;
-+
+       doCheck = true;
++      preCheck = "export LD_LIBRARY_PATH=$(pwd):$LD_LIBRARY_PATH";
+ 
        meta = with stdenv.lib; {
          description    = "Very fast, header only, C++ logging library";
-         homepage       = "https://github.com/gabime/spdlog";
