@@ -1,15 +1,15 @@
 From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] littlegptracker: init at unstable-2019-04-14
-Date: Tue, 08 Sep 2020 13:31:59 +0000
-Message-ID: <91766.c688867936@nixpkgs.nixlore.dev>
+Date: Tue, 08 Sep 2020 13:33:44 +0000
+Message-ID: <91766.c688870842@nixpkgs.nixlore.dev>
 In-Reply-To: <91766@nixpkgs.nixlore.dev>
 References: <91766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91766#issuecomment-688867936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91766#issuecomment-688870842
 X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fgaz Ah I see. Ok, fine for me then.
+/status needs_merger
