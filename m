@@ -1,31 +1,31 @@
-From: "Thomas Tuegel" <thomas.tuegel@runtimeverification.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sddm: use Qt 5.14 to synchronize with Plasma
-Date: Tue, 08 Sep 2020 15:05:59 +0000
-Message-ID: <97456.patch.812b60b175f5@nixpkgs.nixlore.dev>
-In-Reply-To: <97456@nixpkgs.nixlore.dev>
-References: <97456@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cinnamon.warpinator: license fix
+Date: Tue, 08 Sep 2020 15:06:12 +0000
+Message-ID: <97457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97456/commits/812b60b175f5d02adc1310b52439b5bbb35dabc6
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97457
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9bce07e4f5f7..f26b2b66d7d1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23095,7 +23095,7 @@ in
- 
-   robustirc-bridge = callPackage ../servers/irc/robustirc-bridge { };
- 
--  sddm = libsForQt5.callPackage ../applications/display-managers/sddm { };
-+  sddm = libsForQt514.callPackage ../applications/display-managers/sddm { };
- 
-   skrooge = libsForQt514.callPackage ../applications/office/skrooge {};
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97457
+base-commit: 71d0f580fb5e09bc1d4d7f3085abb6b8094527eb
