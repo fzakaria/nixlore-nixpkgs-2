@@ -1,23 +1,36 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing: 1.8.0 -> 1.9.0
-Date: Tue, 08 Sep 2020 18:42:11 +0000
-Message-ID: <97451.c689064347@nixpkgs.nixlore.dev>
-In-Reply-To: <97451@nixpkgs.nixlore.dev>
-References: <97451@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] btrbk: Fix shebangs
+Date: Tue, 08 Sep 2020 18:43:36 +0000
+Message-ID: <97465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97451#issuecomment-689064347
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97465
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 97451` [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  5 packages built:
+This packages need bash in buildDeps in order to have it patched
+correctly by patchShebangs().
+In addition, wrapProgram generates the wrong shebang when cross-building
+which needs to be corrected manually.
 
-- qsyncthingtray
-- syncthing
-- syncthing-cli
-- syncthing-discovery
-- syncthing-relay
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97465
+base-commit: f3c1e795bb05bbbd05eefbf4e9c21a741785d8d7
