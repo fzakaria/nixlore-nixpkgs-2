@@ -1,17 +1,17 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] initrd: cross compile fix
-Date: Tue, 08 Sep 2020 07:33:39 +0000
-Message-ID: <96005.c688679264@nixpkgs.nixlore.dev>
-In-Reply-To: <96005@nixpkgs.nixlore.dev>
-References: <96005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hivelytracker: init at unstable-2020-02-10
+Date: Tue, 08 Sep 2020 11:04:44 +0000
+Message-ID: <95797.c688795175@nixpkgs.nixlore.dev>
+In-Reply-To: <95797@nixpkgs.nixlore.dev>
+References: <95797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96005#issuecomment-688679264
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95797#issuecomment-688795175
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->On second thought the custom compressor from outside nixpkgs can actually be made to work with cross by inspecting the platform from pkgs.stdenv. So I guess my point above is moot.
+Added hvl2wav and cleaned up some stuff. Like with lgpt, I propose to leave cflags as is (it did build iirc) for now and try to split them later when the builder comes back up
 
-Or by using `(pkgs: pkgs.callPackage ./my-custom-compressor.nix {})` :)
+edit: too late for the branch-off, but the builder isn't coming back, so...
