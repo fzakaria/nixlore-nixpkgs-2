@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-2.gnome_mime_data: Move intltool to nativeBuildInputs
-Date: Tue, 08 Sep 2020 16:58:29 +0000
-Message-ID: <97436.c689010725@nixpkgs.nixlore.dev>
-In-Reply-To: <97436@nixpkgs.nixlore.dev>
-References: <97436@nixpkgs.nixlore.dev>
+Subject: Re: tilix doesn't build
+Date: Tue, 08 Sep 2020 17:04:18 +0000
+Message-ID: <97420.c689013881@nixpkgs.nixlore.dev>
+In-Reply-To: <97420@nixpkgs.nixlore.dev>
+References: <97420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97436#issuecomment-689010725
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97420#issuecomment-689013881
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure what's up with ofborg but this should at most rebuild two things, like these packages are up for removal anyways.
+Thanks everyone
