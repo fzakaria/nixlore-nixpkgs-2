@@ -1,17 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos/raspberrypi-builder: fix cross using buildPackages"
-Date: Tue, 08 Sep 2020 21:29:50 +0000
-Message-ID: <97462.r484505992@nixpkgs.nixlore.dev>
-In-Reply-To: <97462@nixpkgs.nixlore.dev>
-References: <97462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fixes for python3.pkgs.{jedi,python-language-server,engineio}
+Date: Tue, 08 Sep 2020 21:29:53 +0000
+Message-ID: <97209.c689146383@nixpkgs.nixlore.dev>
+In-Reply-To: <97209@nixpkgs.nixlore.dev>
+References: <97209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97462#pullrequestreview-484505992
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97209#issuecomment-689146383
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matthewbauer <matthewbauer@users.noreply.github.com>
+@Mic92 not sure why some packages are winding up in "failed" when they are marked broken, in this case `ihaskell` got included erroneously
