@@ -1,85 +1,17 @@
-From: "stephenwithph" <stephenwithph@users.noreply.github.com>
+From: "StephenWithPH" <StephenWithPH@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pydrive2: init at 1.10.0
-Date: Tue, 08 Sep 2020 03:03:53 +0000
-Message-ID: <97415.patch.decb45313390@nixpkgs.nixlore.dev>
-In-Reply-To: <97415@nixpkgs.nixlore.dev>
-References: <97415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duplicity: 0.8.13 -> 0.8.15
+Date: Tue, 08 Sep 2020 03:06:57 +0000
+Message-ID: <97268.c688592058@nixpkgs.nixlore.dev>
+In-Reply-To: <97268@nixpkgs.nixlore.dev>
+References: <97268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97415/commits/decb45313390f19369ceeea3d34700add2c10700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97268#issuecomment-688592058
 X-GitHub-Login: StephenWithPH
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pydrive2/default.nix       | 46 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/pydrive2/default.nix
+> We might want to replace pydrive by pydrive2 but that is not packaged.
 
-diff --git a/pkgs/development/python-modules/pydrive2/default.nix b/pkgs/development/python-modules/pydrive2/default.nix
-new file mode 100644
-index 000000000000..23b6375c5607
---- /dev/null
-+++ b/pkgs/development/python-modules/pydrive2/default.nix
-@@ -0,0 +1,46 @@
-+{ buildPythonPackage
-+, lib
-+, fetchPypi
-+, google-api-python-client
-+, oauth2client
-+, pyopenssl
-+, pyyaml
-+, six
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pydrive2";
-+  version = "1.10.0";
-+
-+  src = fetchPypi {
-+    pname = "PyDrive2";
-+    inherit version;
-+    sha256 = "1av3fkbq8xvrvshy8yiq6ysllwll1mfcaspv4aww1xhyzys1kggp";
-+  };
-+
-+  propagatedBuildInputs = [
-+    google-api-python-client
-+    oauth2client
-+    pyopenssl
-+    pyyaml
-+    six
-+  ];
-+
-+  pythonImportsCheck = [
-+    "googleapiclient"
-+    "oauth2client"
-+    "OpenSSL"
-+    "yaml"
-+    "six"
-+  ];
-+
-+  # the tests require GCP credentials
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "Google Drive API Python wrapper library";
-+    homepage = "https://github.com/iterative/PyDrive2";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ stephenwithph ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index beb14495df4b..65735c70fbc3 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6671,6 +6671,8 @@ in {
- 
-   pydrive = callPackage ../development/python-modules/pydrive { };
- 
-+  pydrive2 = callPackage ../development/python-modules/pydrive2 { };
-+
-   pydroid-ipcam = callPackage ../development/python-modules/pydroid-ipcam  { };
- 
-   pydsdl = callPackage ../development/python-modules/pydsdl { };
+@jtojnar ... I'm taking a crack at that. Having some nix Python 2 vs 3 errors that are surprisingly hard (for me... so far) to find answers to in Nix docs or Discourse. I'll keep working at it for a bit.
