@@ -1,29 +1,19 @@
-From: "StephenWithPH" <StephenWithPH@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pydrive2: init at 1.10.0
-Date: Tue, 08 Sep 2020 19:02:46 +0000
-Message-ID: <97415.rc485134267@nixpkgs.nixlore.dev>
-In-Reply-To: <97415.rc485125236@nixpkgs.nixlore.dev>
-References: <97415@nixpkgs.nixlore.dev> <97415.rc485125236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] virtualbox: 6.1.10 -> 6.1.14
+Date: Tue, 08 Sep 2020 19:34:37 +0000
+Message-ID: <97411.r484435747@nixpkgs.nixlore.dev>
+In-Reply-To: <97411@nixpkgs.nixlore.dev>
+References: <97411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97415#discussion_r485134267
-X-GitHub-Login: StephenWithPH
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97411#pullrequestreview-484435747
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pydrive2/default.nix b/pkgs/development/python-modules/pydrive2/default.nix
-> @@ -0,0 +1,28 @@
-> +{ lib, python3 }:
-> +
-> +python3.pkgs.buildPythonPackage rec {
+Changes requested.
 
-Before trying to handle Python 2 vs 3, I received the error: `google-api-core-1.22.1 not supported for interpreter python2.7.` I'm reasonably confident this comes from...
+Thanks for contribution @Magicloud.
 
-https://github.com/NixOS/nixpkgs/blob/33402a812d5c0addb206d15e1426df007eea8b73/pkgs/development/python-modules/google_api_core/default.nix#L9
-
-... transitively due to `google_api_python_client`.
-
-I was unable to get incantations of `disabled = ! isPy3k` or `disabled = isPy27` to work... builds still gave me a Python 2 interpreter error. I ended up with a pattern that worked by cribbing from other PRs.
-
-What am I missing?
+However, the commit message doesn't follow the guideline. please check example section in https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes . Can you please `git commit --amend` it?
