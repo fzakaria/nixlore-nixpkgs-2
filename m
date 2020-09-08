@@ -1,32 +1,15 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] mpdscheduler: init at 1.0.0, nixos/mpdscheduler: init
-Date: Tue, 08 Sep 2020 22:32:01 +0000
-Message-ID: <96838.rc485230977@nixpkgs.nixlore.dev>
-In-Reply-To: <96838.patch.af672f2a27a7@nixpkgs.nixlore.dev>
-References: <96838@nixpkgs.nixlore.dev> <96838.patch.af672f2a27a7@nixpkgs.nixlore.dev>
+Date: Tue, 08 Sep 2020 22:33:57 +0000
+Message-ID: <96838.r484534731@nixpkgs.nixlore.dev>
+In-Reply-To: <96838@nixpkgs.nixlore.dev>
+References: <96838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96838#discussion_r485230977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96838#pullrequestreview-484534731
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/mpdscheduler.nix b/nixos/tests/mpdscheduler.nix
-> @@ -0,0 +1,138 @@
-> [...]
-> +            name "alsa"
-> +            mixer_type "null"
-> +          }
-> +
-> +          log_level "verbose"
-> +        '';
-> +      };
-> +      systemd.services.musicService = musicService {};
-
-You may be able to replace this with a single line, something more simple like...
-```
-systemd.tmpfiles.rules = [ "C /var/lib/music/Blue_Wave_Theory_-_04_-_Skyhawk_Beach.mp3 - - - - ${track}" ];
-```
-
-Untested, but should work.
+I'm really glad you decided to do a NixOS test! This looks good. I have a small suggestion, but haven't really used the testing framework much since it was ported to `python`. Maybe @tfc can review the test as they are right up on the latest and greatest trends in writing NixOS tests.
