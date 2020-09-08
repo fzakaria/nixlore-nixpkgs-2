@@ -1,27 +1,71 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/promscale: init
-Date: Tue, 08 Sep 2020 12:03:06 +0000
-Message-ID: <97372.rc484862778@nixpkgs.nixlore.dev>
-In-Reply-To: <97372@nixpkgs.nixlore.dev>
-References: <97372@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: BRL-CAD
+Date: Tue, 08 Sep 2020 12:08:21 +0000
+Message-ID: <97417.c688823942@nixpkgs.nixlore.dev>
+In-Reply-To: <97417@nixpkgs.nixlore.dev>
+References: <97417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97372#discussion_r484862778
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97417#issuecomment-688823942
+X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/timescale-prometheus.nix b/nixos/modules/services/monitoring/timescale-prometheus.nix
-> @@ -0,0 +1,262 @@
-> [...]
-> +        type = types.str;
-> +        default = "timescale";
-> +        description = ''
-> +          The TimescaleDB database [TS_PROM_DB_NAME] (default "timescale")
-> +        '';
-> +      };
-> +
-> +      db-password = mkOption {
+I have a draft created for this package.
+Since BRL-CAD produces more than 100 binaries (262 on my build), it will take a while for this to do the testing and I already spotted some binaries on my part.
 
-I'm not a fan of passwords in the nix store. We shouldn't do this. :-1:
+```nix
+{ clangStdenv,
+  cmake,
+  fetchsvn,
+  libGL,
+  libXi,
+  libXft,
+  ncurses
+}:
+
+# Reference for gathering info for compiling is at https://brlcad.org/wiki/Compiling.
+clangStdenv.mkDerivation rec {
+  pname = "brl-cad";
+  version = "7.30.10";
+ 
+  src = let
+    repo = "brlcad";
+    tag = builtins.replaceStrings ["."] ["-"] version;
+    revision = "77067";
+    in fetchsvn {
+      url = "svn://svn.code.sf.net/p/${repo}/code/${repo}/tags/rel-${tag}";
+      rev = revision;
+      sha256 = "1wmx1mr2a2zk20qx1inngsi0d4cfvfaqdzb9k84ijzrkil2zbs7d";
+  };
+
+  nativeBuildInputs = [ cmake ];
+
+  buildInputs = [
+    libGL
+    libXft
+    libXi
+    ncurses
+  ];
+
+  cmakeFlags = [
+    # Suppress the developer warnings.
+    "-Wno-dev"
+
+    # It is recommended to disable strict mode since the build will throw errors at trivial errors.
+    "-DBRLCAD_ENABLE_STRICT=OFF"
+    "-DBRLCAD_BUNDLED_LIBS=ON"
+    "-DCMAKE_BUILD_TYPE=Release"
+  ];
+
+  enableParallelBuilding = true;
+
+  meta = with clangStdenv.lib; {
+    description = "A free and open-source 3D solid modelling system";
+    homepage = "http://www.brlcad.org/";
+    license = licenses.free;
+    maintainers = with maintainers; [ foo-dogsquared ];
+  };
+}
+```
