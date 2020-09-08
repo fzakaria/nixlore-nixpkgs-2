@@ -1,27 +1,30 @@
-From: "Twey" <Twey@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailpile: 1.0.0rc2 -> 1.0.0rc6
-Date: Tue, 08 Sep 2020 14:14:06 +0000
-Message-ID: <97274.rc484953739@nixpkgs.nixlore.dev>
-In-Reply-To: <97274.rc484089344@nixpkgs.nixlore.dev>
-References: <97274@nixpkgs.nixlore.dev> <97274.rc484089344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] filebot: init at 4.9.1
+Date: Tue, 08 Sep 2020 14:16:27 +0000
+Message-ID: <97298.r484158509@nixpkgs.nixlore.dev>
+In-Reply-To: <97298@nixpkgs.nixlore.dev>
+References: <97298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97274#discussion_r484953739
-X-GitHub-Login: Twey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97298#pullrequestreview-484158509
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/imgsize/default.nix b/pkgs/development/python-modules/imgsize/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +, fetchPypi
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "imgsize";
-> +  version = "2.1";
-> +
-> +  format = "wheel";
+Changes requested.
 
-Thanks for the explanation!
+* [ ] Diff could use a few small improvements
+* [x] Maintainer commit needs broken out separately
+* [x] Build works as tested so far with ``nix-review``:
+
+```
+https://github.com/NixOS/nixpkgs/pull/97298
+1 package built:
+filebot
+```
+
+I do get the following warning when I run ``filebot -help`` (on Ubuntu via WSL)
+```
+/nix/store/...-filebot-4.9.1/opt/.filebot.sh-wrapped: line 36: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+```
