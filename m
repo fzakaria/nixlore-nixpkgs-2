@@ -1,15 +1,19 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tilix doesn't build
-Date: Tue, 08 Sep 2020 13:21:03 +0000
-Message-ID: <97420.c688861470@nixpkgs.nixlore.dev>
-In-Reply-To: <97420@nixpkgs.nixlore.dev>
-References: <97420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/build-support/writers: allow passing ghc arguments in writeHaskell
+Date: Tue, 08 Sep 2020 13:22:35 +0000
+Message-ID: <97380.c688862384@nixpkgs.nixlore.dev>
+In-Reply-To: <97380@nixpkgs.nixlore.dev>
+References: <97380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97420#issuecomment-688861470
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97380#issuecomment-688862384
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My mistake, the same error occurs in multiple tests, so fixing a single test won't do.
+> sounds cool. whats you usecase? do you have an example?
+
+* compiling with threaded runtime; unfortunately "-threaded" is still not the default, which can lead to problems with blocking ffi calls.
+* setting `-O` levels, e.g. for `xmonad` (default is no optimization, which is good for compile time, but bad otherwise)
+* setting `RTS` options and other experimental stuff
