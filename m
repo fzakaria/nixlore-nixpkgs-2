@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] .github/workflows/editorconfig.yml: remove
-Date: Tue, 08 Sep 2020 13:02:52 +0000
-Message-ID: <97428.c688850972@nixpkgs.nixlore.dev>
-In-Reply-To: <97428@nixpkgs.nixlore.dev>
-References: <97428@nixpkgs.nixlore.dev>
+Subject: Re: tilix doesn't build
+Date: Tue, 08 Sep 2020 13:21:03 +0000
+Message-ID: <97420.c688861470@nixpkgs.nixlore.dev>
+In-Reply-To: <97420@nixpkgs.nixlore.dev>
+References: <97420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97428#issuecomment-688850972
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97420#issuecomment-688861470
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zowoq Can you please explain why we have do this on release branches? I feel like that could get tiresome.
+My mistake, the same error occurs in multiple tests, so fixing a single test won't do.
