@@ -1,35 +1,33 @@
-From: "afreakk" <afreakk@users.noreply.github.com>
+From: "kolaente" <kolaente@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/systemd-boot: Cannot run nixos-rebuild switch
-Date: Tue, 08 Sep 2020 21:00:30 +0000
-Message-ID: <97433.c689133748@nixpkgs.nixlore.dev>
-In-Reply-To: <97433@nixpkgs.nixlore.dev>
-References: <97433@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] Backport/20.03 jetbrains
+Date: Tue, 08 Sep 2020 21:11:57 +0000
+Message-ID: <97474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97433#issuecomment-689133748
-X-GitHub-Login: afreakk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97474
+X-GitHub-Login: kolaente
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just tried updating my system (running unstable).
-and got this error:
-```
-building '/nix/store/8frj3fznlrh70k8gs6bgmrk2y23illbs-nixos-system-hogwarts-20.09pre242714.a31736120c5.drv'...
-updating systemd-boot from 245 to 246
-Skipping "/boot/EFI/systemd/systemd-bootx64.efi", since it's owned by another boot loader.
-Copied "/nix/store/kmlzasz1lbkigpirk4vwyg14g206wq18-systemd-246/lib/systemd/boot/efi/systemd-bootx64.efi" to "/boot/EFI/BOOT/BOOTX64.EFI".
-Traceback (most recent call last):
-  File "/nix/store/c98r56rf8iijhybmjwx8bl5gr95g27by-systemd-boot-builder.py", line 256, in <module>
-    main()
-  File "/nix/store/c98r56rf8iijhybmjwx8bl5gr95g27by-systemd-boot-builder.py", line 214, in main
-    subprocess.check_call(["/nix/store/kmlzasz1lbkigpirk4vwyg14g206wq18-systemd-246/bin/bootctl", "--path=/boot", "update"])
-  File "/nix/store/bs03sg8b0gq2zr4v252hh9psp780qj5q-python3-3.8.5/lib/python3.8/subprocess.py", line 364, in check_call
-    raise CalledProcessError(retcode, cmd)
-subprocess.CalledProcessError: Command '['/nix/store/kmlzasz1lbkigpirk4vwyg14g206wq18-systemd-246/bin/bootctl', '--path=/boot', 'update']' returned non-zero exit status 1.
-warning: error(s) occurred while switching to the new configuration
-```
-Not had this error before, seems related to this.
-Also I see no reason why `"/boot/EFI/systemd/systemd-bootx64.efi"` should be owned by another boot loader, I don't have any other OS'es on thes nixos disk.
+###### Motivation for this change
 
-Edit: After updating to `242769.61525137fd1` the switch works fine.
+Backport of #97359
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97474
+base-commit: 42674051d12540d4a996504990c6ea3619505953
