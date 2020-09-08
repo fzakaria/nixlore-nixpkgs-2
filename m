@@ -1,29 +1,15 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "vdot0x23" <vdot0x23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thermald: 2.2 -> 2.3
-Date: Tue, 08 Sep 2020 21:23:56 +0000
-Message-ID: <97469.rc485204151@nixpkgs.nixlore.dev>
-In-Reply-To: <97469.patch.5cae66cb841d@nixpkgs.nixlore.dev>
-References: <97469@nixpkgs.nixlore.dev> <97469.patch.5cae66cb841d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.asyncomplete-vim: init at 2020-08-09
+Date: Tue, 08 Sep 2020 21:24:19 +0000
+Message-ID: <97128.closed.1599600259@nixpkgs.nixlore.dev>
+In-Reply-To: <97128@nixpkgs.nixlore.dev>
+References: <97128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97469#discussion_r485204151
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97128
+X-GitHub-Login: vdot0x23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/thermald/default.nix b/pkgs/tools/system/thermald/default.nix
-> @@ -1,24 +1,47 @@
-> [...]
-> +    libxml2
-> +    autoconf-archive
-> +    lzma
-> +    upower
-> +    libevdev
-> +  ];
->  
->    preConfigure = ''
-
-```suggestion
-  preConfigure = "./autogen.sh";
-```
+Closed without merging.
