@@ -1,23 +1,42 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "lboklin" <lboklin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dmd: relax ld purity check for checkPhase
-Date: Tue, 08 Sep 2020 14:48:47 +0000
-Message-ID: <97453.rc484980261@nixpkgs.nixlore.dev>
-In-Reply-To: <97453.patch.5e8e75a0c6ff@nixpkgs.nixlore.dev>
-References: <97453@nixpkgs.nixlore.dev> <97453.patch.5e8e75a0c6ff@nixpkgs.nixlore.dev>
+Subject: Attempting to coerce a list to a string may fail with confusing error "cannot coerce a set/function to a string"
+Date: Tue, 08 Sep 2020 14:53:01 +0000
+Message-ID: <97455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97453#discussion_r484980261
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97455
+X-GitHub-Login: lboklin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dmd/default.nix b/pkgs/development/compilers/dmd/default.nix
-> @@ -117,11 +117,17 @@ stdenv.mkDerivation rec {
->  
->    checkPhase = ''
->      cd dmd
-> -    make -j$NIX_BUILD_CORES -C test -f Makefile PIC=1 CC=$CXX DMD=${pathToDmd} BUILD=release SHELL=$SHELL
-> +    NIX_ENFORCE_PURITY= \
+**Describe the bug**
 
-is it possible to just to an `unset` or an `export`?
+Attempting to call `toString` on a list containing a set will produce the very confusing error:
+> cannot coerce a set to a string
+
+or a list containing a function:
+> cannot coerce a function to a string
+
+This can take a long time to figure out the first time it happens, given that the error focuses on the list, rather than the element in question.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `nix eval --expr 'toString [ (x: x) ]'` or `nix eval --expr 'toString [ {} ]'`
+
+**Expected behavior**
+A more helpful error, such as 
+> cannot coerce a list to a string because of one of its elements: cannot coerce a set to a string
+
+**Metadata**
+- system: `"x86_64-linux"`
+- host os: `Linux 5.7.16, NixOS, 20.09.20200820.c59ea8b (Nightingale)`
+- multi-user?: `yes`
+- sandbox: `yes`
+- version: `nix-env (Nix) 2.4pre20200721_ff314f1`
+- channels(root): `"nixos-20.03.2806.cb1996818ed"`
+- channels(ludvig): `"home-manager, nixpkgs-20.09pre238994.078b9f8aa68, nixos-19.09-19.09.2284.bf7c0f0461e"`
+- nixpkgs: `/home/ludvig/.nix-defexpr/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/97455
