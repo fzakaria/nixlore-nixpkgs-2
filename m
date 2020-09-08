@@ -1,32 +1,48 @@
-From: "nullscm" <nullscm@users.noreply.github.com>
+From: "vldn-dev" <mail@vldn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] i3-resurrect: init at 1.4.3
-Date: Tue, 08 Sep 2020 22:53:19 +0000
-Message-ID: <97480@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] i3-resurrect: init at 1.4.3
+Date: Tue, 08 Sep 2020 22:53:20 +0000
+Message-ID: <97480.patch.34c180c16785@nixpkgs.nixlore.dev>
+In-Reply-To: <97480@nixpkgs.nixlore.dev>
+References: <97480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97480/commits/34c180c16785698e7add57a7b6197f99bea9c8f8
 X-GitHub-Login: nullscm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Missing Package i needed for my workflow
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97480
-base-commit: b99096b1f06c1658e0da837c02b82514d7f281ba
+ .../window-managers/i3/i3-resurrect.nix       | 23 +++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+ create mode 100644 pkgs/applications/window-managers/i3/i3-resurrect.nix
+
+diff --git a/pkgs/applications/window-managers/i3/i3-resurrect.nix b/pkgs/applications/window-managers/i3/i3-resurrect.nix
+new file mode 100644
+index 000000000000..8fe5e8be25a1
+--- /dev/null
++++ b/pkgs/applications/window-managers/i3/i3-resurrect.nix
+@@ -0,0 +1,23 @@
++{ lib, buildPythonApplication, click, i3ipc, psutil, natsort, fetchPypi, xprop, xdotool, importlib-metadata }:
++
++buildPythonApplication rec {
++  pname = "i3-resurrect";
++  version = "1.4.3";
++
++  src = fetchPypi {
++    inherit pname version;
++sha256 = "0h181frdwpqfj9agw43qgicdvzv1i7xwky0vs0ksd8h18qxqp4hr";
++  };
++
++  propagatedBuildInputs = [ click psutil xprop natsort i3ipc xdotool importlib-metadata ];
++  doCheck = false;
++
++  meta = with lib; {
++    homepage = "https://github.com/JonnyHaystack/i3-resurrect";
++    description = "A simple but flexible solution to saving and restoring i3 workspaces";
++    license = licenses.gpl3;
++    platforms= platforms.linux;
++    maintainers = with maintainers; [ vldn-dev ];
++  };
++}
++
