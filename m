@@ -1,15 +1,17 @@
-From: "Twey" <Twey@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailpile: 1.0.0rc2 -> 1.0.0rc6
-Date: Tue, 08 Sep 2020 18:51:02 +0000
-Message-ID: <97274.c689069143@nixpkgs.nixlore.dev>
-In-Reply-To: <97274@nixpkgs.nixlore.dev>
-References: <97274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codimd: build with nodejs-12_x instead of nodejs-10_x
+Date: Tue, 08 Sep 2020 18:53:37 +0000
+Message-ID: <97463.r484409237@nixpkgs.nixlore.dev>
+In-Reply-To: <97463@nixpkgs.nixlore.dev>
+References: <97463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97274#issuecomment-689069143
-X-GitHub-Login: Twey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97463#pullrequestreview-484409237
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have done — eval failure is due to `master`.
+LGTM.
+
+@WilliButz have you checked if the test actually caught the issue? If not we should probably improve it (not in this PR though, this would be out of scope IMHO).
