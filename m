@@ -1,29 +1,15 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] filebot: init at 4.9.1
-Date: Tue, 08 Sep 2020 13:49:59 +0000
-Message-ID: <97298.rc484935840@nixpkgs.nixlore.dev>
-In-Reply-To: <97298.patch.b1423ee641f1@nixpkgs.nixlore.dev>
-References: <97298@nixpkgs.nixlore.dev> <97298.patch.b1423ee641f1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinnamon.blueberry: init at 1.3.9
+Date: Tue, 08 Sep 2020 13:50:12 +0000
+Message-ID: <97446.c688888301@nixpkgs.nixlore.dev>
+In-Reply-To: <97446@nixpkgs.nixlore.dev>
+References: <97446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97298#discussion_r484935840
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97446#issuecomment-688888301
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/filebot/default.nix b/pkgs/applications/video/filebot/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +
-> +let
-> +  curlWithGnuTls = curl.override { gnutlsSupport = true; sslSupport = false; };
-> +
-> +in
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "${pname}-${version}";
-
-```suggestion
-```
-Redundant, automatically done in mkDerivation.
+Aleready packaged as blueberry
