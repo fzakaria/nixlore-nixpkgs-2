@@ -1,34 +1,37 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] allegro: fix build, use texinfo6_5
-Date: Tue, 08 Sep 2020 08:04:49 +0000
-Message-ID: <97432@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] allegro: fix build, use texinfo6_5
+Date: Tue, 08 Sep 2020 08:04:50 +0000
+Message-ID: <97432.patch.cceb63ff0a7f@nixpkgs.nixlore.dev>
+In-Reply-To: <97432@nixpkgs.nixlore.dev>
+References: <97432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97432/commits/cceb63ff0a7fb01d3b8dfc3a4a027c5cb97cfd29
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-partially closes: #97419
-
-at least the first error I ran into
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97432
-base-commit: ef4e81d756b044ed0d8c6cf54595664a90578511
+ pkgs/development/libraries/allegro/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/allegro/default.nix b/pkgs/development/libraries/allegro/default.nix
+index 6071f63255d9..66611026c092 100644
+--- a/pkgs/development/libraries/allegro/default.nix
++++ b/pkgs/development/libraries/allegro/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, texinfo, libXext, xorgproto, libX11
++{ stdenv, fetchurl, texinfo6_5, libXext, xorgproto, libX11
+ , libXpm, libXt, libXcursor, alsaLib, cmake, zlib, libpng, libvorbis
+ , libXxf86dga, libXxf86misc
+ , libXxf86vm, openal, libGLU, libGL }:
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs = [
+-    texinfo libXext xorgproto libX11 libXpm libXt libXcursor
++    texinfo6_5 libXext xorgproto libX11 libXpm libXt libXcursor
+     alsaLib cmake zlib libpng libvorbis libXxf86dga libXxf86misc
+     libXxf86vm openal libGLU libGL
+   ];
