@@ -1,37 +1,19 @@
-From: "TANIGUCHI Kohei" <a.d.xvii.kal.mai@gmail.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] skktools: 1.3.3 -> 1.3.4
-Date: Tue, 08 Sep 2020 05:46:55 +0000
-Message-ID: <97424.patch.8b435d9e6f5a@nixpkgs.nixlore.dev>
-In-Reply-To: <97424@nixpkgs.nixlore.dev>
-References: <97424@nixpkgs.nixlore.dev>
+Subject: Re: tilix doesn't build
+Date: Tue, 08 Sep 2020 05:48:20 +0000
+Message-ID: <97420.c688633087@nixpkgs.nixlore.dev>
+In-Reply-To: <97420@nixpkgs.nixlore.dev>
+References: <97420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97424/commits/8b435d9e6f5aaa151b9a564cd478aef22c967bbf
-X-GitHub-Login: cohei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97420#issuecomment-688633087
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/inputmethods/skk/skktools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```
+builder for '/nix/store/k2hm3krpvyb5rsdz9mibrwdzppzpihvn-dmd-2.091.1.drv' failed with exit code 2
+```
 
-diff --git a/pkgs/tools/inputmethods/skk/skktools/default.nix b/pkgs/tools/inputmethods/skk/skktools/default.nix
-index 435f40be3c14..b150521396c3 100644
---- a/pkgs/tools/inputmethods/skk/skktools/default.nix
-+++ b/pkgs/tools/inputmethods/skk/skktools/default.nix
-@@ -10,12 +10,12 @@
- #   Probably, shall package the newer tools as skktools-extra in the future.
- stdenv.mkDerivation rec {
-   pname = "skktools";
--  version = "1.3.3";
-+  version = "1.3.4";
-   src = fetchFromGitHub {
-     owner = "skk-dev";
-     repo = "skktools";
-     rev = "skktools-${stdenv.lib.replaceStrings ["."] ["_"] version}";
--    sha256 = "11v1i5gkxvfsipigc1w1m16ijzh85drpl694kg6ih4jfam1q4vdh";
-+    sha256 = "1zway8jsm18279xq8zlpr84iqiw373x3v0ysay74n9bjqxbl234a";
-   };
-   # # See "12.2. Package naming"
-   # name = "skktools-unstable-${version}";
+This looks like an issue with the `dmd` package.
