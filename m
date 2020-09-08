@@ -1,35 +1,49 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ott:_0.30_=E2=86=92_0.31?=
-Date: Tue, 08 Sep 2020 05:32:51 +0000
-Message-ID: <97423@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ott:_0.30_=E2=86=92_0.31?=
+Date: Tue, 08 Sep 2020 05:32:52 +0000
+Message-ID: <97423.patch.09228f812bc8@nixpkgs.nixlore.dev>
+In-Reply-To: <97423@nixpkgs.nixlore.dev>
+References: <97423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97423/commits/09228f812bc81c6d4833b5208c2ba3a6b7f07bb4
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes & improvements: https://github.com/ott-lang/ott/releases/tag/0.31
-
-Install everything, including the support library for Menhir.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97423
-base-commit: d8e5c6072a09b533a3c36326aae9ab53b8ac79f2
+ pkgs/applications/science/logic/ott/default.nix | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/ott/default.nix b/pkgs/applications/science/logic/ott/default.nix
+index 4f1b984b995f..ecc253a64d98 100644
+--- a/pkgs/applications/science/logic/ott/default.nix
++++ b/pkgs/applications/science/logic/ott/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, pkgconfig, ocaml }:
++{ stdenv, fetchFromGitHub, pkgconfig, ocaml, opaline }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "ott";
+@@ -11,17 +11,12 @@ stdenv.mkDerivation rec {
+     sha256 = "0l81126i2qkz11fs5yrjdgymnqgjcs5avb7f951h61yh1s68jpnn";
+   };
+ 
+-  nativeBuildInputs = [ pkgconfig ];
++  nativeBuildInputs = [ pkgconfig opaline ];
+   buildInputs = [ ocaml ];
+ 
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    cp src/ott.opt $out/bin
+-    ln -s $out/bin/ott.opt $out/bin/ott
++  installTargets = "ott.install";
+ 
+-    mkdir -p $out/share/emacs/site-lisp
+-    cp emacs/ott-mode.el $out/share/emacs/site-lisp
+-    '';
++  postInstall = "opaline -prefix $out";
+ 
+   meta = {
+     description = "Ott: tool for the working semanticist";
