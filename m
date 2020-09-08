@@ -1,13 +1,13 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] filebot: init at 4.9.1
-Date: Tue, 08 Sep 2020 21:48:14 +0000
-Message-ID: <97298.rc485214893@nixpkgs.nixlore.dev>
+Date: Tue, 08 Sep 2020 21:50:57 +0000
+Message-ID: <97298.rc485216040@nixpkgs.nixlore.dev>
 In-Reply-To: <97298.rc484937877@nixpkgs.nixlore.dev>
 References: <97298@nixpkgs.nixlore.dev> <97298.rc484937877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97298#discussion_r485214893
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97298#discussion_r485216040
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    '';
 > +    homepage = https://filebot.net;
 
-Would [this](https://www.filebot.net/forums/viewforum.php?f=7) be acceptable for `meta.changelog`?
+Seems reasonable, the closest that it has it seems. I'd probably prefer a permalink if it has one, but that's not the end of the world.
