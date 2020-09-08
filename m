@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitAndTools.gh: 0.11.1 -> 0.12.0
-Date: Tue, 08 Sep 2020 10:04:33 +0000
-Message-ID: <97434.merged.1599559473@nixpkgs.nixlore.dev>
-In-Reply-To: <97434@nixpkgs.nixlore.dev>
-References: <97434@nixpkgs.nixlore.dev>
+Subject: Re: Cannot coerce a list to a string when setting services.openvpn.servers.<name>.updateResolvConf = true;
+Date: Tue, 08 Sep 2020 10:06:52 +0000
+Message-ID: <97360.c688765722@nixpkgs.nixlore.dev>
+In-Reply-To: <97360@nixpkgs.nixlore.dev>
+References: <97360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97434
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97360#issuecomment-688765722
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec220866287265462c5217c9d1bc233e6da23f85.
+Yes, that looks like a legit fix. Can you open a PR?
