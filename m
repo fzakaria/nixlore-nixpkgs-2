@@ -1,33 +1,29 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "Christian Kampka" <christian@kampka.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome-2.gnome_mime_data: Move intltool to nativeBuildInputs
-Date: Tue, 08 Sep 2020 09:44:57 +0000
-Message-ID: <97436@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome-2.gnome_mime_data: Move intltool to nativeBuildInputs
+Date: Tue, 08 Sep 2020 09:44:58 +0000
+Message-ID: <97436.patch.e336f98d24d6@nixpkgs.nixlore.dev>
+In-Reply-To: <97436@nixpkgs.nixlore.dev>
+References: <97436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97436/commits/e336f98d24d63d2d2fc54bb69e53f247937cac13
 X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes issues with cross-compiling.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97436
-base-commit: 6805511b625b6eb0900c9c2670280267b1aad4d6
+ pkgs/desktops/gnome-2/platform/gnome-mime-data/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/desktops/gnome-2/platform/gnome-mime-data/default.nix b/pkgs/desktops/gnome-2/platform/gnome-mime-data/default.nix
+index e50ddeb94112..d5af0e362b43 100644
+--- a/pkgs/desktops/gnome-2/platform/gnome-mime-data/default.nix
++++ b/pkgs/desktops/gnome-2/platform/gnome-mime-data/default.nix
+@@ -6,5 +6,5 @@ stdenv.mkDerivation {
+     url = "mirror://gnome/sources/gnome-mime-data/2.18/gnome-mime-data-2.18.0.tar.bz2";
+     sha256 = "1mvg8glb2a40yilmyabmb7fkbzlqd3i3d31kbkabqnq86xdnn69p";
+   };
+-  buildInputs = [ intltool ];
++  nativeBuildInputs = [ intltool ];
+ }
