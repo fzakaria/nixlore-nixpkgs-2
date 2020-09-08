@@ -1,27 +1,26 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] why3: 1.3.1 -> 1.3.2
-Date: Tue, 08 Sep 2020 14:17:51 +0000
-Message-ID: <97241.rc484956407@nixpkgs.nixlore.dev>
-In-Reply-To: <97241.rc483989372@nixpkgs.nixlore.dev>
-References: <97241@nixpkgs.nixlore.dev> <97241.rc483989372@nixpkgs.nixlore.dev>
+Subject: Re: nixos/systemd-boot: Cannot run nixos-rebuild switch
+Date: Tue, 08 Sep 2020 14:18:01 +0000
+Message-ID: <97433.c688907752@nixpkgs.nixlore.dev>
+In-Reply-To: <97433@nixpkgs.nixlore.dev>
+References: <97433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97241#discussion_r484956407
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97433#issuecomment-688907752
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/why3/default.nix b/pkgs/applications/science/logic/why3/default.nix
-> @@ -3,11 +3,11 @@
-> [...]
->    pname = "why3";
-> -  version = "1.3.1";
-> +  version = "1.3.2";
->  
->    src = fetchurl {
-> -    url = "https://gforge.inria.fr/frs/download.php/file/38291/why3-1.3.1.tar.gz";
-> -    sha256 = "16zcrc60zz2j3gd3ww93z2z9x2jkxb3kr57y8i5rcgmacy7mw3bv";
-> +    url = "https://gforge.inria.fr/frs/download.php/file/38366/why3-1.3.2.tar.gz";
+> > Did someone poke inside `bootctl` source/docs on when it does `exit 1`? I'd prefer understanding the exit code instead of just ignoring it…
+> 
+> AFAICT the following two changes in combination changed `bootctl`s behavior to fail when it thinks booting into the "firmware" (BIOS/UEFI setup?) is not possible:
+> 
+>     * [systemd/systemd@8a96369](https://github.com/systemd/systemd/commit/8a96369e0b6e97729e784b04c2ddc176354759ab)
+> 
+>     * [systemd/systemd@002914e](https://github.com/systemd/systemd/commit/002914e6887571388e84a7753bd4deca925ab064)
+> 
+> 
+> I'm not sure this is intentional.
 
-Learned something new!
+I don't think this is responsible, `verb_status` from `bootctl`calls into `efi_get_reboot_to_firmware`, not `verb_reboot_to_firmware`. Also the output posted above still shows all the stuff after that point in the code.
