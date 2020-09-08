@@ -1,32 +1,48 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "midchildan" <git@midchildan.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dmd: relax ld purity check for checkPhase
-Date: Tue, 08 Sep 2020 14:39:25 +0000
-Message-ID: <97453@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dmd: relax ld purity check for checkPhase
+Date: Tue, 08 Sep 2020 14:39:26 +0000
+Message-ID: <97453.patch.5e8e75a0c6ff@nixpkgs.nixlore.dev>
+In-Reply-To: <97453@nixpkgs.nixlore.dev>
+References: <97453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97453/commits/5e8e75a0c6ff626a3dbff3d573695fdcb92bd348
 X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Fix #97420
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97453
-base-commit: 33402a812d5c0addb206d15e1426df007eea8b73
+ pkgs/development/compilers/dmd/default.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/dmd/default.nix b/pkgs/development/compilers/dmd/default.nix
+index a6d4f7e1e20a..4bfd6298c8f7 100644
+--- a/pkgs/development/compilers/dmd/default.nix
++++ b/pkgs/development/compilers/dmd/default.nix
+@@ -115,13 +115,21 @@ stdenv.mkDerivation rec {
+ 
+   doCheck = true;
+ 
++  # NOTE: Purity check is disabled for checkPhase because it doesn't fare well
++  # with the DMD linker. See https://github.com/NixOS/nixpkgs/issues/97420
+   checkPhase = ''
+     cd dmd
+-    make -j$NIX_BUILD_CORES -C test -f Makefile PIC=1 CC=$CXX DMD=${pathToDmd} BUILD=release SHELL=$SHELL
++    NIX_ENFORCE_PURITY= \
++      make -j$NIX_BUILD_CORES -C test -f Makefile PIC=1 CC=$CXX DMD=${pathToDmd} BUILD=release SHELL=$SHELL
++
+     cd ../druntime
+-    make -j$NIX_BUILD_CORES -f posix.mak unittest PIC=1 DMD=${pathToDmd} BUILD=release
++    NIX_ENFORCE_PURITY= \
++      make -j$NIX_BUILD_CORES -f posix.mak unittest PIC=1 DMD=${pathToDmd} BUILD=release
++
+     cd ../phobos
+-    make -j$NIX_BUILD_CORES -f posix.mak unittest BUILD=release ENABLE_RELEASE=1 PIC=1 DMD=${pathToDmd} DFLAGS="-version=TZDatabaseDir -version=LibcurlPath -J$(pwd)"
++    NIX_ENFORCE_PURITY= \
++      make -j$NIX_BUILD_CORES -f posix.mak unittest BUILD=release ENABLE_RELEASE=1 PIC=1 DMD=${pathToDmd} DFLAGS="-version=TZDatabaseDir -version=LibcurlPath -J$(pwd)"
++
+     cd ..
+   '';
+ 
