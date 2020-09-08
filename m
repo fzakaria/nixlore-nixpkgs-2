@@ -1,22 +1,27 @@
-From: "sareyko" <sareyko@users.noreply.github.com>
+From: "Twey" <Twey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/systemd-boot: Cannot run nixos-rebuild switch
-Date: Tue, 08 Sep 2020 14:04:40 +0000
-Message-ID: <97433.c688898444@nixpkgs.nixlore.dev>
-In-Reply-To: <97433@nixpkgs.nixlore.dev>
-References: <97433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailpile: 1.0.0rc2 -> 1.0.0rc6
+Date: Tue, 08 Sep 2020 14:14:06 +0000
+Message-ID: <97274.rc484953739@nixpkgs.nixlore.dev>
+In-Reply-To: <97274.rc484089344@nixpkgs.nixlore.dev>
+References: <97274@nixpkgs.nixlore.dev> <97274.rc484089344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97433#issuecomment-688898444
-X-GitHub-Login: sareyko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97274#discussion_r484953739
+X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Did someone poke inside `bootctl` source/docs on when it does `exit 1`? I'd prefer understanding the exit code instead of just ignoring it…
+> diff --git a/pkgs/development/python-modules/imgsize/default.nix b/pkgs/development/python-modules/imgsize/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +, fetchPypi
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "imgsize";
+> +  version = "2.1";
+> +
+> +  format = "wheel";
 
-AFAICT the following two changes in combination changed `bootctl`s behavior to fail when it thinks booting into the "firmware" (BIOS/UEFI setup?) is not possible:
-
-- https://github.com/systemd/systemd/commit/8a96369e0b6e97729e784b04c2ddc176354759ab
-- https://github.com/systemd/systemd/commit/002914e6887571388e84a7753bd4deca925ab064
-
-I'm not sure this is intentional.
+Thanks for the explanation!
