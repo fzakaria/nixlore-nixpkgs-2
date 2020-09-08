@@ -1,15 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/systemd-boot: Cannot run nixos-rebuild switch
-Date: Tue, 08 Sep 2020 13:26:21 +0000
-Message-ID: <97433.c688864643@nixpkgs.nixlore.dev>
-In-Reply-To: <97433@nixpkgs.nixlore.dev>
-References: <97433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-runner: 13.3.0 -> 13.3.1
+Date: Tue, 08 Sep 2020 13:27:09 +0000
+Message-ID: <97350.merged.1599571629@nixpkgs.nixlore.dev>
+In-Reply-To: <97350@nixpkgs.nixlore.dev>
+References: <97350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97433#issuecomment-688864643
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97350
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hmm perhaps the `builder` should just ignore the exit status and sanity check if `/EFI/systemd/` is nonempty instead (thats what `bootctl is-installed` does)..
+Merged into master as 61eb2b639b6a0d6ed141773fb641722c9206e0ad.
