@@ -1,25 +1,35 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Slightly confusing user management in the NixOS installation guide
-Date: Tue, 08 Sep 2020 05:26:17 +0000
-Message-ID: <97422@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ott:_0.30_=E2=86=92_0.31?=
+Date: Tue, 08 Sep 2020 05:32:51 +0000
+Message-ID: <97423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97422
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97423
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The [Installing section](https://nixos.org/manual/nixos/stable/index.html#sec-installation-installing) of the NixOS manual:
+###### Motivation for this change
 
-- It asks us to add user using `useradd`, while the generated config suggests creating the user declaratively.
-- If user was created declaratively but without a password (as the generated config suggests), and login manager was enabled, the user account will be preselected, even though it will not be possible to log in.
-- It asks us to change root password, even though we just set it through `nixos-install` in the previous step.
-- It asks us to login as root but SDDM (suggested in the config) does not allow root login.
-- It shows `$` prompts in the last step, even thought it probably means `#`.
-- But really, we probably should not permit root login by default, like other distros.
+Fixes & improvements: https://github.com/ott-lang/ott/releases/tag/0.31
 
-Mentioned by https://distrowatch.com/weekly.php?issue=20200907#nixos
+Install everything, including the support library for Menhir.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/97422
+GitHub: https://github.com/NixOS/nixpkgs/pull/97423
+base-commit: d8e5c6072a09b533a3c36326aae9ab53b8ac79f2
