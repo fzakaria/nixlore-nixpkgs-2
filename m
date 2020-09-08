@@ -1,17 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] iwd: 1.8 -> 1.9
-Date: Tue, 08 Sep 2020 17:54:16 +0000
-Message-ID: <97393.c689039844@nixpkgs.nixlore.dev>
-In-Reply-To: <97393@nixpkgs.nixlore.dev>
-References: <97393@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "nixos/raspberrypi-builder: fix cross using buildPackages"
+Date: Tue, 08 Sep 2020 18:04:35 +0000
+Message-ID: <97462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97393#issuecomment-689039844
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97462
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build iwd
+###### Motivation for this change
 
-Hmm, managed to build `iwd` now as `/nix/store/319bk8jvqyidbb2xbfmissdbhls935az-iwd-1.9` on the community builder and it doesn't fail anymore. Rebuilding here to see what's happening *now*.
+The reverted commit enforces buildPackages in the builder but neglects the fact that the builder is intended to run on the target system.  Because of that, the builder will fail when remotely building a  configuration eg. with nixops or nix-copy-closure.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97462
+base-commit: 61999845f8d67ca5534b0b262e7c82ff1cbf865b
