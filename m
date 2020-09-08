@@ -1,19 +1,23 @@
-From: "gdamjan" <gdamjan@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: uwsgi with php plugin doesn't compile
-Date: Tue, 08 Sep 2020 15:07:55 +0000
-Message-ID: <97352.c688941693@nixpkgs.nixlore.dev>
-In-Reply-To: <97352@nixpkgs.nixlore.dev>
-References: <97352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dmd: relax ld purity check for checkPhase
+Date: Tue, 08 Sep 2020 15:07:58 +0000
+Message-ID: <97453.rc484995706@nixpkgs.nixlore.dev>
+In-Reply-To: <97453.rc484980261@nixpkgs.nixlore.dev>
+References: <97453@nixpkgs.nixlore.dev> <97453.rc484980261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97352#issuecomment-688941693
-X-GitHub-Login: gdamjan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97453#discussion_r484995706
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-more success with these changes https://github.com/NixOS/nixpkgs/compare/master...gdamjan:fix-uwsgi-php-try2 now uwsgi compiles and links fine, but at runtime it fails with
+> diff --git a/pkgs/development/compilers/dmd/default.nix b/pkgs/development/compilers/dmd/default.nix
+> @@ -117,11 +117,17 @@ stdenv.mkDerivation rec {
+>  
+>    checkPhase = ''
+>      cd dmd
+> -    make -j$NIX_BUILD_CORES -C test -f Makefile PIC=1 CC=$CXX DMD=${pathToDmd} BUILD=release SHELL=$SHELL
+> +    NIX_ENFORCE_PURITY= \
 
-```
-!!! UNABLE to load uWSGI plugin: /nix/store/pd2031xdjprr1vlwphm1f9l41zkdyif1-uwsgi-2.0.19.1/lib/uwsgi/php_plugin.so: undefined symbol: php_session_create_id !!!
-```
+I thought it might be beneficial to keep the value of `NIX_ENFORCE_PURITY` unchanged for the succeeding phases.
