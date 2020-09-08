@@ -1,15 +1,19 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "TethysSvensson" <TethysSvensson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ghc won't bootstrap on aarch64-linux anymore
-Date: Tue, 08 Sep 2020 11:29:55 +0000
-Message-ID: <97407.c688807229@nixpkgs.nixlore.dev>
-In-Reply-To: <97407@nixpkgs.nixlore.dev>
-References: <97407@nixpkgs.nixlore.dev>
+Subject: Re: nixos/systemd-boot: Cannot run nixos-rebuild switch
+Date: Tue, 08 Sep 2020 11:34:29 +0000
+Message-ID: <97433.c688809298@nixpkgs.nixlore.dev>
+In-Reply-To: <97433@nixpkgs.nixlore.dev>
+References: <97433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97407#issuecomment-688807229
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97433#issuecomment-688809298
+X-GitHub-Login: TethysSvensson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we can try reverting b930b2df8aa208e90e999751a4a2cc2980925e5f
+@turboMaCk I think we should validate if this is really the same bug or just a related one.
+
+Could you provide the stack trace from `systemd-boot-builder.py` along with the output of the following command?
+
+```bootctl --path /boot status; echo $?```
