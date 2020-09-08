@@ -1,35 +1,94 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] beauties: init at 0.0.14
-Date: Tue, 08 Sep 2020 21:17:04 +0000
-Message-ID: <97476@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.socketio-client: init at 0.7.2
+Date: Tue, 08 Sep 2020 21:17:05 +0000
+Message-ID: <97476.patch.4093e742d7f2@nixpkgs.nixlore.dev>
+In-Reply-To: <97476@nixpkgs.nixlore.dev>
+References: <97476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97476/commits/4093e742d7f2d7860b8b69f304d0a038cab5d251
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-This open the way for a beauties NixOS service, which would enable a little nice web application for minimalist personal services.
-
-This is my first contribution, I'm not sure how to compute the `vendorSha256`, but will do ASAP if possible and will update what I tried.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97476
-base-commit: b13052a35a63e1ea9eba916ffe48886ab7af58ce
+ .../socketio-client/default.nix               | 42 +++++++++++++++++++
+ .../python-modules/socketio-client/update.sh  |  5 +++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/socketio-client/default.nix
+ create mode 100755 pkgs/development/python-modules/socketio-client/update.sh
+
+diff --git a/pkgs/development/python-modules/socketio-client/default.nix b/pkgs/development/python-modules/socketio-client/default.nix
+new file mode 100644
+index 000000000000..09bdf2e7be41
+--- /dev/null
++++ b/pkgs/development/python-modules/socketio-client/default.nix
+@@ -0,0 +1,42 @@
++{ lib
++, buildPythonPackage
++, requests
++, six
++, websocket-client
++, coverage
++, nose
++, fetchFromGitHub }:
++buildPythonPackage rec {
++  pname = "socketio-client";
++  version = "0.7.2";
++
++  src = fetchFromGitHub {
++    owner = "invisibleroads";
++    repo = "socketio-client";
++    rev = version;
++    sha256 = "sha256-71sjiGJDDYElPGUNCH1HaVdvgMt8KeD/kXVDpF615ho=";
++  };
++
++  propagatedBuildInputs = [
++    six
++    websocket-client
++    requests
++  ];
++
++  checkInputs = [
++    coverage
++    nose
++  ];
++
++  # Perform networking tests.
++  doCheck = false;
++
++  passthru.updateScript = ./update.sh;
++
++  meta = with lib; {
++    description = "A socket.io client library for protocol 1.x";
++    homepage = "https://github.com/invisibleroads/socketIO-client";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ raitobezarius ];
++  };
++}
+diff --git a/pkgs/development/python-modules/socketio-client/update.sh b/pkgs/development/python-modules/socketio-client/update.sh
+new file mode 100755
+index 000000000000..79851c802d11
+--- /dev/null
++++ b/pkgs/development/python-modules/socketio-client/update.sh
+@@ -0,0 +1,5 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p nix-update
++set -eu -o pipefail
++
++nix-update python3Packages.socketio-client
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3e8075885a75..1a31c10f039f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9013,6 +9013,8 @@ in {
+     usePython = true;
+   });
+ 
++  socketio-client = callPackage ../development/python-modules/socketio-client { };
++
+   socialscan = callPackage ../development/python-modules/socialscan { };
+ 
+   socid-extractor =  callPackage ../development/python-modules/socid-extractor { };
