@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package allegro fails to build on latest NixOS 20.09
-Date: Tue, 08 Sep 2020 17:26:32 +0000
-Message-ID: <97458.c689025861@nixpkgs.nixlore.dev>
-In-Reply-To: <97458@nixpkgs.nixlore.dev>
-References: <97458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs-mac: json support
+Date: Tue, 08 Sep 2020 17:36:40 +0000
+Message-ID: <97343.merged.1599586600@nixpkgs.nixlore.dev>
+In-Reply-To: <97343@nixpkgs.nixlore.dev>
+References: <97343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97458#issuecomment-689025861
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97343
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lutris now builds on release-20.09
+Merged into master as bbdc1d118b8cfcecce282ca266f6fc98a5d534c7.
