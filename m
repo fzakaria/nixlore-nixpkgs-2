@@ -1,15 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] nixos/cinnamon: init
-Date: Mon, 07 Sep 2020 23:48:20 +0000
-Message-ID: <97256.merged.1599522500@nixpkgs.nixlore.dev>
-In-Reply-To: <97256@nixpkgs.nixlore.dev>
-References: <97256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] consul: 1.8.0 -> 1.8.3
+Date: Tue, 08 Sep 2020 00:08:03 +0000
+Message-ID: <97363.r483730613@nixpkgs.nixlore.dev>
+In-Reply-To: <97363@nixpkgs.nixlore.dev>
+References: <97363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97256
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97363#pullrequestreview-483730613
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fcc395d7fc1bd5a6e562b22341ddd90e07d8b99c.
+Approved.
+
+Changelog looks good and tests pass.
+
+Reviewed-by: nh2 <nh2@users.noreply.github.com>
