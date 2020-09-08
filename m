@@ -1,17 +1,23 @@
-From: "AberDerBart" <AberDerBart@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mpdscheduler: init at 1.0.0, nixos/mpdscheduler: init
-Date: Tue, 08 Sep 2020 13:30:33 +0000
-Message-ID: <96838.c688867129@nixpkgs.nixlore.dev>
-In-Reply-To: <96838@nixpkgs.nixlore.dev>
-References: <96838@nixpkgs.nixlore.dev>
+Subject: Re: Mailcatcher Ruby gem with native extension broken on macOS
+Date: Tue, 08 Sep 2020 17:22:58 +0000
+Message-ID: <96908.c689023975@nixpkgs.nixlore.dev>
+In-Reply-To: <96908@nixpkgs.nixlore.dev>
+References: <96908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96838#issuecomment-688867129
-X-GitHub-Login: AberDerBart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96908#issuecomment-689023975
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse I added a test as you suggested (and found a bug on the way - `mpdscheduler` was trying to connect to another host before `network.target` was ready if it was not running on `localhost` (and thus waiting for `mpd`)).
+> @veprbl is this the information you are looking for?
 
-Would you mind to have a look at it (see fa8a642)?
+Yes, this is exactly what I wanted. Thank you.
+
+> Can you tell what is happening? Is my local toolchain so old that it still works (by accident) with the native eventmachine code?
+
+The original bug is caused by overlap between `bind` from BSD sockets API and `std::bind` from that standard library. Without looking closely, I can't tell why exactly it occurs. I can tell you that, generally, our toolchain does differ from the Apple one, ours is using the stock open-source clang, Apple one may contain some workarounds for compatibility with GCC.
+
+Regardless of the reasons for the issue, unless this is a common occurrence (which, to my best knowledge, it is not), we don't want to try to fix our toolchain, but patch mailcatcher to use a newer eventmachine or patch eventmachine before it is being build as a part of `mailcatcher` derivation.
