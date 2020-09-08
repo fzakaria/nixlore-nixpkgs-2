@@ -1,15 +1,33 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailpile: 1.0.0rc2 -> 1.0.0rc6
-Date: Tue, 08 Sep 2020 20:32:35 +0000
-Message-ID: <97274.c689119740@nixpkgs.nixlore.dev>
-In-Reply-To: <97274@nixpkgs.nixlore.dev>
-References: <97274@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] spdlog: test & build shared library
+Date: Tue, 08 Sep 2020 20:36:11 +0000
+Message-ID: <97470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97274#issuecomment-689119740
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97470
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there was fixup commit already pushed, do you mind rebasing again?
+###### Motivation for this change
+
+https://github.com/gabime/spdlog/releases/tag/v1.8.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97470
+base-commit: c2517d84f95d10c770357b9538e8505d18c5bd22
