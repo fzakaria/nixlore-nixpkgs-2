@@ -1,83 +1,115 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pcsclite: add policy kit support
-Date: Tue, 08 Sep 2020 11:00:44 +0000
-Message-ID: <97440.patch.26f149a3d9e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/pcscd: use unit files from upstream
+Date: Tue, 08 Sep 2020 11:00:45 +0000
+Message-ID: <97440.patch.39d77013c1ba@nixpkgs.nixlore.dev>
 In-Reply-To: <97440@nixpkgs.nixlore.dev>
 References: <97440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97440/commits/26f149a3d9e202c8272a712eaa6a2597b53e7594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97440/commits/39d77013c1bac0595cbcb6da380d1494032c949b
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/pcsclite/default.nix | 38 +++++++++++++++++++-----
- 1 file changed, 30 insertions(+), 8 deletions(-)
+ nixos/modules/services/hardware/pcscd.nix | 71 ++++++++++-------------
+ 1 file changed, 32 insertions(+), 39 deletions(-)
 
-diff --git a/pkgs/tools/security/pcsclite/default.nix b/pkgs/tools/security/pcsclite/default.nix
-index 2a75c409305e..71bd13c4a729 100644
---- a/pkgs/tools/security/pcsclite/default.nix
-+++ b/pkgs/tools/security/pcsclite/default.nix
-@@ -1,4 +1,15 @@
--{ lib, stdenv, fetchurl, pkg-config, udev, dbus, perl, python3, IOKit }:
-+{ stdenv
-+, lib
-+, fetchurl
-+, autoreconfHook
-+, pkg-config
-+, perl
-+, python3
-+, dbus
-+, polkit
-+, systemd
-+, IOKit
-+}:
+diff --git a/nixos/modules/services/hardware/pcscd.nix b/nixos/modules/services/hardware/pcscd.nix
+index f3fc4c3cc79e..54b6693f85a0 100644
+--- a/nixos/modules/services/hardware/pcscd.nix
++++ b/nixos/modules/services/hardware/pcscd.nix
+@@ -10,39 +10,37 @@ let
+     paths = map (p: "${p}/pcsc/drivers") config.services.pcscd.plugins;
+   };
  
- stdenv.mkDerivation rec {
-   pname = "pcsclite";
-@@ -13,14 +24,23 @@ stdenv.mkDerivation rec {
+-in {
++in
++{
  
-   patches = [ ./no-dropdir-literals.patch ];
+   ###### interface
  
-+  postPatch = ''
-+    sed -i configure.ac \
-+      -e "s@polkit_policy_dir=.*@polkit_policy_dir=$bin/share/polkit-1/actions@"
-+  '';
+-  options = {
++  options.services.pcscd = {
++    enable = mkEnableOption "PCSC-Lite daemon";
+ 
+-    services.pcscd = {
+-      enable = mkEnableOption "PCSC-Lite daemon";
+-
+-      plugins = mkOption {
+-        type = types.listOf types.package;
+-        default = [ pkgs.ccid ];
+-        defaultText = "[ pkgs.ccid ]";
+-        example = literalExample "[ pkgs.pcsc-cyberjack ]";
+-        description = "Plugin packages to be used for PCSC-Lite.";
+-      };
+-
+-      readerConfig = mkOption {
+-        type = types.lines;
+-        default = "";
+-        example = ''
+-          FRIENDLYNAME      "Some serial reader"
+-          DEVICENAME        /dev/ttyS0
+-          LIBPATH           /path/to/serial_reader.so
+-          CHANNELID         1
+-        '';
+-        description = ''
+-          Configuration for devices that aren't hotpluggable.
++    plugins = mkOption {
++      type = types.listOf types.package;
++      default = [ pkgs.ccid ];
++      defaultText = "[ pkgs.ccid ]";
++      example = literalExample "[ pkgs.pcsc-cyberjack ]";
++      description = "Plugin packages to be used for PCSC-Lite.";
++    };
+ 
+-          See <citerefentry><refentrytitle>reader.conf</refentrytitle>
+-          <manvolnum>5</manvolnum></citerefentry> for valid options.
+-        '';
+-      };
++    readerConfig = mkOption {
++      type = types.lines;
++      default = "";
++      example = ''
++        FRIENDLYNAME      "Some serial reader"
++        DEVICENAME        /dev/ttyS0
++        LIBPATH           /path/to/serial_reader.so
++        CHANNELID         1
++      '';
++      description = ''
++        Configuration for devices that aren't hotpluggable.
 +
-   configureFlags = [
-+    "--enable-confdir=/etc"
-     # The OS should care on preparing the drivers into this location
-     "--enable-usbdropdir=/var/lib/pcsc/drivers"
--    "--enable-confdir=/etc"
--  ] ++ lib.optional stdenv.isLinux
--    "--with-systemdsystemunitdir=\${out}/etc/systemd/system"
--  ++ lib.optional (!stdenv.isLinux)
--    "--disable-libsystemd";
-+  ]
-+  ++ (if stdenv.isLinux then [
-+    "--enable-ipcdir=/run/pcscd"
-+    "--enable-polkit"
-+    "--with-systemdsystemunitdir=${placeholder "bin"}/lib/systemd/system"
-+  ] else [
-+    "--disable-libsystemd"
-+  ]);
++        See <citerefentry><refentrytitle>reader.conf</refentrytitle>
++        <manvolnum>5</manvolnum></citerefentry> for valid options.
++      '';
+     };
+   };
  
-   postConfigure = ''
-     sed -i -re '/^#define *PCSCLITE_HP_DROPDIR */ {
-@@ -33,10 +53,12 @@ stdenv.mkDerivation rec {
-     moveToOutput bin/pcsc-spy "$dev"
-   '';
+@@ -50,20 +48,15 @@ in {
  
--  nativeBuildInputs = [ pkg-config perl ];
-+  enableParallelBuilding = true;
+   config = mkIf config.services.pcscd.enable {
+ 
+-    systemd.sockets.pcscd = {
+-      description = "PCSC-Lite Socket";
+-      wantedBy = [ "sockets.target" ];
+-      before = [ "multi-user.target" ];
+-      socketConfig.ListenStream = "/run/pcscd/pcscd.comm";
+-    };
++    environment.etc."reader.conf".source = cfgFile;
 +
-+  nativeBuildInputs = [ autoreconfHook pkg-config perl ];
++    systemd.packages = [ (getBin pkgs.pcsclite) ];
++
++    systemd.sockets.pcscd.wantedBy = [ "sockets.target" ];
  
-   buildInputs = [ python3 ]
--    ++ lib.optionals stdenv.isLinux [ udev dbus ]
-+    ++ lib.optionals stdenv.isLinux [ dbus polkit systemd ]
-     ++ lib.optionals stdenv.isDarwin [ IOKit ];
- 
-   meta = with lib; {
+     systemd.services.pcscd = {
+-      description = "PCSC-Lite daemon";
+       environment.PCSCLITE_HP_DROPDIR = pluginEnv;
+-      serviceConfig = {
+-        ExecStart = "${getBin pkgs.pcsclite}/sbin/pcscd -f -x -c ${cfgFile}";
+-        ExecReload = "${getBin pkgs.pcsclite}/sbin/pcscd -H";
+-      };
++      restartTriggers = [ "/etc/reader.conf" ];
+     };
+   };
+ }
