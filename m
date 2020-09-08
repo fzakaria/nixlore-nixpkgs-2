@@ -1,15 +1,19 @@
-From: "arapov" <arapov@users.noreply.github.com>
+From: "SuperBo" <SuperBo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nodePackages: follow up track/clean/fix broken packages after switch to 12.x and 14.x in #89184
-Date: Mon, 07 Sep 2020 17:06:26 +0000
-Message-ID: <89205.c688440524@nixpkgs.nixlore.dev>
-In-Reply-To: <89205@nixpkgs.nixlore.dev>
-References: <89205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ibus-bamboo: init at 0.6.6
+Date: Tue, 08 Sep 2020 01:25:53 +0000
+Message-ID: <89176.c688566580@nixpkgs.nixlore.dev>
+In-Reply-To: <89176@nixpkgs.nixlore.dev>
+References: <89176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89205#issuecomment-688440524
-X-GitHub-Login: arapov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89176#issuecomment-688566580
+X-GitHub-Login: SuperBo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@calbrecht, I am new to processes nixos/nixpkgs [might] have... Could you help me? Is there anything I can do in order to make node-red fixes progress further?
+> LGTM. Can you squash the update commit into the init commit?
+
+@worldofpeace: I squash two commits. Please have a review.
+
+Thank you
