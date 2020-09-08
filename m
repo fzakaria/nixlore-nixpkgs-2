@@ -1,22 +1,33 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] filebot: init at 4.9.1
-Date: Tue, 08 Sep 2020 22:16:24 +0000
-Message-ID: <97298.c689165167@nixpkgs.nixlore.dev>
-In-Reply-To: <97298@nixpkgs.nixlore.dev>
-References: <97298@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/shadowsocks: add test without plugin
+Date: Tue, 08 Sep 2020 22:17:19 +0000
+Message-ID: <97478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97298#issuecomment-689165167
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97478
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't get the setlocale warning on my NixOS setup.
-It comes from the original `filebot.sh` where it does the following:
-```sh
-# force JVM language and encoding settings
-export LANG="en_US.UTF-8"
-export LC_ALL="en_US.UTF-8"
-```
-I don't think we should touch that.
+###### Motivation for this change
+
+Fixes https://github.com/NixOS/nixpkgs/pull/96127#issuecomment-688849348
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97478
+base-commit: 8f6436a82585450cb283ea0d3d10f8d05e9d40ea
