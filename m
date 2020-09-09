@@ -1,34 +1,44 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <robert.scott@digital.cabinet-office.gov.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.03] terraform_0_12: add patch with fix for macos mojave when built with go 1.14
-Date: Wed, 09 Sep 2020 16:05:02 +0000
-Message-ID: <97557@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terraform_0_12: add patch with fix for macos mojave when built with go 1.14
+Date: Wed, 09 Sep 2020 16:05:03 +0000
+Message-ID: <97557.patch.6e9eedf268c9@nixpkgs.nixlore.dev>
+In-Reply-To: <97557@nixpkgs.nixlore.dev>
+References: <97557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97557/commits/6e9eedf268c9ac02f1887a1d76389a5dca6e8ade
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Otherwise we get a crash on startup, which is annoying.
-
-`master` seems ok.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+otherwise we get a crash on startup
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97557
-base-commit: 8658d6c4f2de3a89d6e8d18d39ab75cd6e020470
+ .../networking/cluster/terraform/default.nix             | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
+index 5c1319486497..0cde48fbc252 100644
+--- a/pkgs/applications/networking/cluster/terraform/default.nix
++++ b/pkgs/applications/networking/cluster/terraform/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, lib, buildEnv, buildGoPackage, fetchFromGitHub, makeWrapper
+-, runCommand, writeText, terraform-providers }:
++, runCommand, writeText, terraform-providers, fetchpatch }:
+ 
+ let
+   goPackagePath = "github.com/hashicorp/terraform";
+@@ -114,7 +114,12 @@ in rec {
+   terraform_0_12 = pluggable (generic {
+     version = "0.12.20";
+     sha256 = "1k94iwhdvp1ifg9w7y26cl89ihki2w9kxv8mz06pp9bnfwfw67x5";
+-    patches = [ ./provider-path.patch ];
++    patches = [ ./provider-path.patch ]
++      ++ lib.optional stdenv.isDarwin (fetchpatch {
++        name = "go1.14-mojave.patch";
++        url = "https://github.com/hashicorp/terraform/pull/24562.patch";
++        sha256 = "1k70kk4hli72x8gza6fy3vpckdm3sf881w61fmssrah3hgmfmbrs";
++      });
+     passthru = { inherit plugins; };
+   });
+ 
