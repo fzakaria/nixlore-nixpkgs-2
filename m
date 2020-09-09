@@ -1,15 +1,15 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "nathandao" <nathandao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Find stable urls for lxd container tests
-Date: Wed, 09 Sep 2020 06:01:56 +0000
-Message-ID: <97484.c689326498@nixpkgs.nixlore.dev>
-In-Reply-To: <97484@nixpkgs.nixlore.dev>
-References: <97484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/openvpn: path now requires conversion to a string
+Date: Wed, 09 Sep 2020 06:09:55 +0000
+Message-ID: <97438.c689329470@nixpkgs.nixlore.dev>
+In-Reply-To: <97438@nixpkgs.nixlore.dev>
+References: <97438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97484#issuecomment-689326498
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97438#issuecomment-689329470
+X-GitHub-Login: nathandao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for pinging - I will fix it later today :-)
+Would a kind soul give me instruction on how to apply this patch and test it locally too? - I'm still very new to nixos :D
