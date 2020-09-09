@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lxd: Download Alpine image instead of relying on external source
-Date: Wed, 09 Sep 2020 18:38:27 +0000
-Message-ID: <97550.c689743651@nixpkgs.nixlore.dev>
-In-Reply-To: <97550@nixpkgs.nixlore.dev>
-References: <97550@nixpkgs.nixlore.dev>
+Subject: Re: services.codimd: Error: Please install sqlite3 package manually
+Date: Wed, 09 Sep 2020 18:40:28 +0000
+Message-ID: <97377.c689744627@nixpkgs.nixlore.dev>
+In-Reply-To: <97377@nixpkgs.nixlore.dev>
+References: <97377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97550#issuecomment-689743651
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97377#issuecomment-689744627
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @Patryk27, could you also backport this to 20.09?
+Working well now, thanks!
