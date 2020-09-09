@@ -1,31 +1,31 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "Kevin Cox" <kevincox@kevincox.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chrony: Create state directory with correct owner.
-Date: Wed, 09 Sep 2020 19:50:02 +0000
-Message-ID: <97592@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chrony: Create state directory with correct owner.
+Date: Wed, 09 Sep 2020 19:50:03 +0000
+Message-ID: <97592.patch.57b9d5c14456@nixpkgs.nixlore.dev>
+In-Reply-To: <97592@nixpkgs.nixlore.dev>
+References: <97592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97592/commits/57b9d5c14456042f86b41ef13880886fbee6e857
 X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes https://github.com/NixOS/nixpkgs/issues/97546
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97592
-base-commit: 63e11623578aaaf13db496c3069460ea49901277
+ nixos/modules/services/networking/ntp/chrony.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/ntp/chrony.nix b/nixos/modules/services/networking/ntp/chrony.nix
+index b7e4c89a155c..78de50583f34 100644
+--- a/nixos/modules/services/networking/ntp/chrony.nix
++++ b/nixos/modules/services/networking/ntp/chrony.nix
+@@ -117,7 +117,6 @@ in
+             ProtectHome = "yes";
+             ProtectSystem = "full";
+             PrivateTmp = "yes";
+-            StateDirectory = "chrony";
+           };
+ 
+       };
