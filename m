@@ -1,35 +1,39 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_reason:_3.6.0_=E2=86=92_3.6.2?=
-Date: Wed, 09 Sep 2020 04:30:49 +0000
-Message-ID: <97502@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_reason:_3.6.0_=E2=86=92_3.6.2?=
+Date: Wed, 09 Sep 2020 04:30:50 +0000
+Message-ID: <97502.patch.8a14e9ee427d@nixpkgs.nixlore.dev>
+In-Reply-To: <97502@nixpkgs.nixlore.dev>
+References: <97502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97502/commits/8a14e9ee427d50668d8ef5c0ae331a8fb7af4a20
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Compatibility with OCaml 4.11
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc/ maintainer @volth
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97502
-base-commit: a38ffcc20ede65981c7b9e84fb796a2e1ebc5406
+ pkgs/development/compilers/reason/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/reason/default.nix b/pkgs/development/compilers/reason/default.nix
+index 5c452d692538..4c0e9c298519 100644
+--- a/pkgs/development/compilers/reason/default.nix
++++ b/pkgs/development/compilers/reason/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "ocaml${ocaml.version}-reason-${version}";
+-  version = "3.6.0";
++  version = "3.6.2";
+ 
+   src = fetchFromGitHub {
+     owner = "facebook";
+     repo = "reason";
+-    rev = "2860cc274b1b5b76a71d0e5190bf67a133d6f809";
+-    sha256 = "05wcg0gfln85spjfgsij818h2sp4y6s8bvdcwmzv0r8jblr8402b";
++    rev = "6017d6dd930f4989177c3f7c3c20cffbaabaa49a";
++    sha256 = "17wkcl3r0ckhlki9fk0mcwbnd7kpkqm1h0xjw2j2x1097n470df0";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
