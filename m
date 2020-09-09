@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cc-wrapper: Fix for prebuilt android
-Date: Wed, 09 Sep 2020 00:24:50 +0000
-Message-ID: <97387.merged.1599611090@nixpkgs.nixlore.dev>
-In-Reply-To: <97387@nixpkgs.nixlore.dev>
-References: <97387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nixos/raspberrypi-builder: fix cross using buildPackages"
+Date: Wed, 09 Sep 2020 00:25:24 +0000
+Message-ID: <97462.merged.1599611124@nixpkgs.nixlore.dev>
+In-Reply-To: <97462@nixpkgs.nixlore.dev>
+References: <97462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97387
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97462
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5fd27509cf4831f888e4785f0a6f13abac2cf48d.
+Merged into master as 58823ac10359a60c89e5058b95369601326767be.
