@@ -1,35 +1,39 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "IvarWithoutBones" <ivar.scholten@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [20.09] xwallpaper: remove libseccomp dependency
-Date: Wed, 09 Sep 2020 15:05:09 +0000
-Message-ID: <97547@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xwallpaper: remove libseccomp dependency
+Date: Wed, 09 Sep 2020 15:05:10 +0000
+Message-ID: <97547.patch.89c2e38e83c0@nixpkgs.nixlore.dev>
+In-Reply-To: <97547@nixpkgs.nixlore.dev>
+References: <97547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97547/commits/89c2e38e83c005afec52c5ce8b8b8c0b383799eb
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-Backport of #97364.
-
-cc @worldofpeace
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 4008f2c6ea6595c87c4c80ce57105a60ef5fdfea)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97547
-base-commit: 8ab01ebd34c60d0ea0394c871f2a3532fef443f7
+ pkgs/tools/X11/xwallpaper/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/X11/xwallpaper/default.nix b/pkgs/tools/X11/xwallpaper/default.nix
+index ad2995b4ca60..ff33055d41ef 100644
+--- a/pkgs/tools/X11/xwallpaper/default.nix
++++ b/pkgs/tools/X11/xwallpaper/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchFromGitHub, pkg-config, autoreconfHook, pixman, xcbutil, xcbutilimage
+-, libseccomp, libjpeg, libpng, libXpm }:
++, libjpeg, libpng, libXpm }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "xwallpaper";
+@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+   preConfigure = "./autogen.sh";
+ 
+   nativeBuildInputs = [ pkg-config autoreconfHook ];
+-  buildInputs = [ pixman xcbutilimage xcbutil libseccomp libjpeg libpng libXpm ];
++  buildInputs = [ pixman xcbutilimage xcbutil libjpeg libpng libXpm ];
+ 
+   meta = with stdenv.lib; {
+     homepage = "https://github.com/stoeckmann/xwallpaper";
