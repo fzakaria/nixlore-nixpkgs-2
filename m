@@ -1,23 +1,27 @@
-From: "TethysSvensson" <TethysSvensson@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/systemd-boot: Cannot run nixos-rebuild switch
-Date: Wed, 09 Sep 2020 20:14:27 +0000
-Message-ID: <97433.c689796869@nixpkgs.nixlore.dev>
-In-Reply-To: <97433@nixpkgs.nixlore.dev>
-References: <97433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/promscale: init
+Date: Wed, 09 Sep 2020 20:36:22 +0000
+Message-ID: <97372.rc485906909@nixpkgs.nixlore.dev>
+In-Reply-To: <97372.rc484862778@nixpkgs.nixlore.dev>
+References: <97372@nixpkgs.nixlore.dev> <97372.rc484862778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97433#issuecomment-689796869
-X-GitHub-Login: TethysSvensson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97372#discussion_r485906909
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > `nixos-rebuild build && sudo nix-env -p /nix/var/nix/profiles/system --set $(readlink -f ./result) && NIXOS_INSTALL_BOOTLOADER=1 sudo --preserve-env=NIXOS_INSTALL_BOOTLOADER ./result/bin/switch-to-configuration switch`
-> 
-> I’ve not tried that exact set of commands. But doing just the following seems to work fine for me:
-> 
-> ```
-> NIXOS_INSTALL_BOOTLOADER=1 sudo --preserve-env=NIXOS_INSTALL_BOOTLOADER nixos-rebuild switch
-> ```
+> diff --git a/nixos/modules/services/monitoring/timescale-prometheus.nix b/nixos/modules/services/monitoring/timescale-prometheus.nix
+> @@ -0,0 +1,262 @@
+> [...]
+> +        type = types.str;
+> +        default = "timescale";
+> +        description = ''
+> +          The TimescaleDB database [TS_PROM_DB_NAME] (default "timescale")
+> +        '';
+> +      };
+> +
+> +      db-password = mkOption {
 
-That does not work for me, possibly because I am using flakes?
+Neither am I. Is this implementation sufficient or have I missed something from passwordFile best practice?
