@@ -1,50 +1,36 @@
-From: "jeff-hykin" <jeff-hykin@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: OpenCV videoio Darwin/Mac issue/discussion
-Date: Wed, 09 Sep 2020 17:54:40 +0000
-Message-ID: <97575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mlton: fix build
+Date: Wed, 09 Sep 2020 17:56:31 +0000
+Message-ID: <97576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97575
-X-GitHub-Login: jeff-hykin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97576
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the issue**
-In the opencv build for mac, why is `videoio` off by default?
+###### Motivation for this change
 
-https://github.com/NixOS/nixpkgs/blob/193a6a2307b7b29aa11bee309d4aa41840686ab0/pkgs/development/libraries/opencv/4.x.nix#L258-L261
+Failed to build because `which` is missing.
+https://hydra.nixos.org/build/126588345/nixlog/1
 
-What needs to be done to enable it? (either development work, dependencies that aren't yet nixpkgs, or, if possible, how to manually override the argument and simply set to `=ON`)
+ZHF: #97479
 
-**To Reproduce**
-See above
+###### Things done
 
-**Expected behavior**
-There may be a good reason it's disabled, so I can't say that I'd expect videoio to be enabled by default.
-
-**Notify maintainers**
-@basvandijk
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```
- - system: `"x86_64-darwin"`
- - host os: `Darwin 16.7.0, macOS 10.12.6`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3.7`
- - channels(root): `"nixpkgs-20.09pre234801.1facbd61b17"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/97575
+GitHub: https://github.com/NixOS/nixpkgs/pull/97576
+base-commit: 3adf44128466a5f8fef31ce563e5620c7bc1beaa
