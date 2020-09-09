@@ -1,34 +1,15 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "PanAeon" <PanAeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exiv2: disable output splitting
-Date: Wed, 09 Sep 2020 12:25:29 +0000
-Message-ID: <97534.patch.f8f840f6643b@nixpkgs.nixlore.dev>
-In-Reply-To: <97534@nixpkgs.nixlore.dev>
-References: <97534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] noisetorch: 0.5.2-beta -> 0.8.2
+Date: Wed, 09 Sep 2020 12:25:46 +0000
+Message-ID: <97530.c689528406@nixpkgs.nixlore.dev>
+In-Reply-To: <97530@nixpkgs.nixlore.dev>
+References: <97530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97534/commits/f8f840f6643b6f3e189efce119141ccb9386c45d
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97530#issuecomment-689528406
+X-GitHub-Login: PanAeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a temporary workaround. See the linked comment.
----
- pkgs/development/libraries/exiv2/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/exiv2/default.nix b/pkgs/development/libraries/exiv2/default.nix
-index 24c39cb8cdcf..b79415894b3e 100644
---- a/pkgs/development/libraries/exiv2/default.nix
-+++ b/pkgs/development/libraries/exiv2/default.nix
-@@ -17,7 +17,9 @@ stdenv.mkDerivation rec {
-   pname = "exiv2";
-   version = "0.27.3";
- 
--  outputs = [ "out" "dev" "doc" "man" ];
-+  # Disabled since splitting the outputs leads to issues, see
-+  # https://github.com/NixOS/nixpkgs/pull/97161#issuecomment-689426419
-+  # outputs = [ "out" "dev" "doc" "man" ];
- 
-   src = fetchFromGitHub {
-     owner = "exiv2";
+@reedrw do you thing it is worth while to add this as a systemd service in nixos?
