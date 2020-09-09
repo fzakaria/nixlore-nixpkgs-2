@@ -1,16 +1,15 @@
-From: "arapov" <arapov@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] nodePackages.node-red: fix build
-Date: Wed, 09 Sep 2020 15:47:56 +0000
-Message-ID: <97506.c689650203@nixpkgs.nixlore.dev>
-In-Reply-To: <97506@nixpkgs.nixlore.dev>
-References: <97506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] nodePackages.node-red: fix build
+Date: Wed, 09 Sep 2020 15:48:12 +0000
+Message-ID: <97554.merged.1599666492@nixpkgs.nixlore.dev>
+In-Reply-To: <97554@nixpkgs.nixlore.dev>
+References: <97554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97506#issuecomment-689650203
-X-GitHub-Login: arapov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97554
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I believe we should backport to 20.09 too?
-sure, https://github.com/NixOS/nixpkgs/pull/97554
+Merged into release-20.09 as fe7ff327f306349a952ece572502996e0dc2232f.
