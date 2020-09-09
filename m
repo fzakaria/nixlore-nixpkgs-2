@@ -1,24 +1,26 @@
-From: "AmineChikhaoui" <AmineChikhaoui@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lxd: Download Alpine image instead of relying on external source
-Date: Wed, 09 Sep 2020 17:22:24 +0000
-Message-ID: <97550.c689705979@nixpkgs.nixlore.dev>
-In-Reply-To: <97550@nixpkgs.nixlore.dev>
-References: <97550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ejabberd: Fix tests
+Date: Wed, 09 Sep 2020 17:28:24 +0000
+Message-ID: <97526.r485245640@nixpkgs.nixlore.dev>
+In-Reply-To: <97526@nixpkgs.nixlore.dev>
+References: <97526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97550#issuecomment-689705979
-X-GitHub-Login: AmineChikhaoui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97526#pullrequestreview-485245640
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uploaded to the following urls:
-```
-$ nix-prefetch-url  http://tarballs.nixos.org/alpine/3.12/lxd.tar.xz
-path is '/nix/store/cafixfv42cfn63g8bbg592rxkrhnsmp9-lxd.tar.xz'
-1c5q9b0cmg04gc66djw51fh160bw3d9yrgv1gvm4nfk5xxl0mmyn
+Approved.
 
-$ nix-prefetch-url  http://tarballs.nixos.org/alpine/3.12/rootfs.tar.xz
-path is '/nix/store/z3inz6kkrwj5nzn7d46av7iyfp7j926h-rootfs.tar.xz'
-084h3ffl5lmzvkxgxcz0416rgjhcg6xbnfcf5m8cp20s5aqvvdjd
 ```
+test script finished in 35.24s
+cleaning up
+killing client (pid 31)
+killing server (pid 9)
+(0.00 seconds)
+/nix/store/8k1h5vv9gciwlsbi7s3qwh2ig16i0gjp-vm-test-run-ejabberd
+```
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>
