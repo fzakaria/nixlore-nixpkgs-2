@@ -1,31 +1,33 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nginxModules.aws-auth: fix warning message
-Date: Wed, 09 Sep 2020 08:42:27 +0000
-Message-ID: <97516.patch.79906c490803@nixpkgs.nixlore.dev>
-In-Reply-To: <97516@nixpkgs.nixlore.dev>
-References: <97516@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] csvkit: fix build
+Date: Wed, 09 Sep 2020 08:46:16 +0000
+Message-ID: <97517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97516/commits/79906c49080302272f713db2d1ff58299f5c3195
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97517
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/nginx/modules.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
-index 5d34bf80c642..ae658a7fdd4e 100644
---- a/pkgs/servers/http/nginx/modules.nix
-+++ b/pkgs/servers/http/nginx/modules.nix
-@@ -20,7 +20,7 @@ in
- 
- {
-   fastcgi-cache-purge = throw "fastcgi-cache-purge was renamed to cache-purge";
--  ngx_aws_auth = throw "fastcgi-cache-purge was renamed to aws-auth";
-+  ngx_aws_auth = throw "ngx_aws_auth was renamed to aws-auth";
- 
-   aws-auth = {
-     src = fetchFromGitHub {
+#97479 cc @NixOS/nixos-release-managers .
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97517
+base-commit: ce065c6251d8fc4855c17f94684a593e8892c556
