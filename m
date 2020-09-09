@@ -1,32 +1,38 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "makefu" <github@syntax-fehler.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] aresponses,pyhaversion: disable for py2
-Date: Wed, 09 Sep 2020 16:15:07 +0000
-Message-ID: <97560@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.aresponses: only py3k
+Date: Wed, 09 Sep 2020 16:15:08 +0000
+Message-ID: <97560.patch.467dcc5b7516@nixpkgs.nixlore.dev>
+In-Reply-To: <97560@nixpkgs.nixlore.dev>
+References: <97560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97560/commits/467dcc5b75165a8a62d84b932a44f6393275b6fc
 X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#### Motivation for this change
-#97479 , should be back-ported to 20.09
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97560
-base-commit: 5c84d57a592ad3a955a8c03240459c78568efe81
+ pkgs/development/python-modules/aresponses/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/python-modules/aresponses/default.nix b/pkgs/development/python-modules/aresponses/default.nix
+index c790f4804105..56093192d6c7 100644
+--- a/pkgs/development/python-modules/aresponses/default.nix
++++ b/pkgs/development/python-modules/aresponses/default.nix
+@@ -6,12 +6,15 @@
+ # buildInputs
+ , pytest
+ , pytest-asyncio
++, isPy3k
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "aresponses";
+   version = "2.0.0";
+ 
++  disabled = !isPy3k;
++
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "58693a6b715edfa830a20903ee1d1b2a791251923f311b3bebf113e8ff07bb35";
