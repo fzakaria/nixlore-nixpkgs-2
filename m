@@ -1,15 +1,15 @@
-From: "jnsaff" <jnsaff@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_testing_bcachefs: 5.3 -> 5.7
-Date: Wed, 09 Sep 2020 07:06:28 +0000
-Message-ID: <96251.c689354043@nixpkgs.nixlore.dev>
-In-Reply-To: <96251@nixpkgs.nixlore.dev>
-References: <96251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvidia_x11_beta: 450.66 -> 440.66.14
+Date: Wed, 09 Sep 2020 08:39:56 +0000
+Message-ID: <96057.c689418436@nixpkgs.nixlore.dev>
+In-Reply-To: <96057@nixpkgs.nixlore.dev>
+References: <96057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96251#issuecomment-689354043
-X-GitHub-Login: jnsaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96057#issuecomment-689418436
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@davidak @Chiiruno any chance of taking a look at this?
+Thanks for approving @baracoder. Is it possible to get this merged?
