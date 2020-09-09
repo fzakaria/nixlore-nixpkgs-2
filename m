@@ -1,19 +1,17 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-rebuild + flakes to support build-vm
-Date: Wed, 09 Sep 2020 00:20:52 +0000
-Message-ID: <97487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xdis: 4.2.4 -> 5.0.4, fix build
+Date: Wed, 09 Sep 2020 00:22:52 +0000
+Message-ID: <97486.r484577349@nixpkgs.nixlore.dev>
+In-Reply-To: <97486@nixpkgs.nixlore.dev>
+References: <97486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97486#pullrequestreview-484577349
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-It was left out being implemented in the initial PR https://github.com/NixOS/nixpkgs/pull/68897#discussion_r375983736, but it's a **very** useful feature for nixos development and endusers. I do understand it's nothing `nix build` can't do, but it's a useful wrapper.
+Approved.
 
-cc @edolstra
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/97487
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
