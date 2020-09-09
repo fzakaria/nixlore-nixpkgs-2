@@ -1,36 +1,15 @@
-From: =?utf-8?q?=D0=94=D0=B0=D0=BC=D1=98=D0=B0=D0=BD_=D0=93=D0=B5=D0=BE=D1=80?= =?utf-8?q?=D0=B3=D0=B8=D0=B5=D0=B2=D1=81=D0=BA=D0=B8?= <gdamjan@gmail.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] uwsgi: add passthru.tests.uwsgi to derivation
-Date: Wed, 09 Sep 2020 12:32:59 +0000
-Message-ID: <97536.patch.e189177c26a5@nixpkgs.nixlore.dev>
-In-Reply-To: <97536@nixpkgs.nixlore.dev>
-References: <97536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidStudioPackages.{dev,canary}: 4.2.0.9 -> 4.2.0.10
+Date: Wed, 09 Sep 2020 12:37:37 +0000
+Message-ID: <97532.merged.1599655057@nixpkgs.nixlore.dev>
+In-Reply-To: <97532@nixpkgs.nixlore.dev>
+References: <97532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97536/commits/e189177c26a5d9250db1d7cb10bc072a4cf174c3
-X-GitHub-Login: gdamjan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97532
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/uwsgi/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/servers/uwsgi/default.nix b/pkgs/servers/uwsgi/default.nix
-index cf69d76bd1a4..18f2846b47db 100644
---- a/pkgs/servers/uwsgi/default.nix
-+++ b/pkgs/servers/uwsgi/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchurl, pkgconfig, jansson, pcre
-+{ stdenv, nixosTests, lib, fetchurl, pkgconfig, jansson, pcre
- # plugins: list of strings, eg. [ "python2" "python3" ]
- , plugins ? []
- , pam, withPAM ? stdenv.isLinux
-@@ -120,4 +120,7 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ abbradar schneefux globin ];
-     platforms = platforms.unix;
-   };
-+
-+  passthru.tests.uwsgi = nixosTests.uwsgi;
-+
- }
+Merged into master as 793017e93ab42eb2a8e0b8a9897a64d6655617c9.
