@@ -1,15 +1,15 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btrbk: Fix shebangs
-Date: Wed, 09 Sep 2020 18:53:30 +0000
-Message-ID: <97465.c689751167@nixpkgs.nixlore.dev>
-In-Reply-To: <97465@nixpkgs.nixlore.dev>
-References: <97465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lxd: Download Alpine image instead of relying on external source
+Date: Wed, 09 Sep 2020 18:57:14 +0000
+Message-ID: <97550.c689753005@nixpkgs.nixlore.dev>
+In-Reply-To: <97550@nixpkgs.nixlore.dev>
+References: <97550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97465#issuecomment-689751167
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97550#issuecomment-689753005
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build btrbk
+@Patryk27 See https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#backporting-changes
