@@ -1,25 +1,21 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "Poetastrophe" <Poetastrophe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keysmith: replace hardcoded qt prefixes
-Date: Wed, 09 Sep 2020 08:22:22 +0000
-Message-ID: <97468.rc485427980@nixpkgs.nixlore.dev>
-In-Reply-To: <97468.rc485254480@nixpkgs.nixlore.dev>
-References: <97468@nixpkgs.nixlore.dev> <97468.rc485254480@nixpkgs.nixlore.dev>
+Subject: Re: Programmer dvorak does not have alt-layer in gnome
+Date: Wed, 09 Sep 2020 08:31:20 +0000
+Message-ID: <97447.c689414021@nixpkgs.nixlore.dev>
+In-Reply-To: <97447@nixpkgs.nixlore.dev>
+References: <97447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97468#discussion_r485427980
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97447#issuecomment-689414021
+X-GitHub-Login: Poetastrophe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/keysmith/default.nix b/pkgs/tools/security/keysmith/default.nix
-> @@ -30,8 +30,8 @@ mkDerivation rec {
->    postInstall = ''
->      mv $out/bin/org.kde.keysmith $out/bin/.org.kde.keysmith-wrapped
->      makeWrapper $out/bin/.org.kde.keysmith-wrapped $out/bin/org.kde.keysmith \
-> -      --set QML2_IMPORT_PATH "${lib.getLib kirigami2}/lib/qt-5.12.7/qml:${lib.getBin qtquickcontrols2}/lib/qt-5.12.7/qml:${lib.getBin qtdeclarative}/lib/qt-5.12.7/qml:${qtgraphicaleffects}/lib/qt-5.12.7/qml" \
-> -      --set QT_PLUGIN_PATH "${lib.getBin qtbase}/lib/qt-5.12.7/plugins"
-> +      --set QML2_IMPORT_PATH "${lib.getLib kirigami2}/${qtbase.qtQmlPrefix}:${lib.getBin qtquickcontrols2}/${qtbase.qtQmlPrefix}:${lib.getBin qtdeclarative}/${qtbase.qtQmlPrefix}:${qtgraphicaleffects}/${qtbase.qtQmlPrefix}" \
-> +      --set QT_PLUGIN_PATH "${lib.getBin qtbase}/${qtbase.qtPluginPrefix}"
+`> "Have you tried to turn it off and then on?"`
+Ok a temporary fix (but the problem above is still a bug): 
 
-Some people couldn't run it on WM setup. This didn't fixed it but I kept it in case of.
+0. Just go to Settings -> Region & Language. 
+1. Remove Programmer dvorak from input sources
+2. Add programmer dvorak to input sources
+Now the behaviour works as expected.
