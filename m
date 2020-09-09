@@ -1,29 +1,36 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/config: move nano to defaultPackages
-Date: Wed, 09 Sep 2020 23:03:06 +0000
-Message-ID: <97565.rc485968415@nixpkgs.nixlore.dev>
-In-Reply-To: <97565.rc485793307@nixpkgs.nixlore.dev>
-References: <97565@nixpkgs.nixlore.dev> <97565.rc485793307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chrony: Create state directory with correct owner.
+Date: Wed, 09 Sep 2020 23:05:23 +0000
+Message-ID: <97592.c689868934@nixpkgs.nixlore.dev>
+In-Reply-To: <97592@nixpkgs.nixlore.dev>
+References: <97592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97565#discussion_r485968415
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97592#issuecomment-689868934
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
-> @@ -1050,7 +1050,7 @@ services.transmission.settings.rpc-bind-address = "0.0.0.0";
->     </listitem>
->     <listitem>
->      <para>
-> -      The option <option>defaultPackages</option> was added. It installs the packages <package>perl</package>, <package>rsync</package> and <package>strace</package> for now. They were added unconditionally to <option>systemPackages</option> before, but are not strictly necessary for a minimal NixOS install. You can set it to an empty list to have a more minimal system. Be aware that some functionality might still have an impure dependency on those packages, so things might break.
-> +      The option <option>defaultPackages</option> was added. It installs the packages <package>nano</package>, <package>perl</package>, <package>rsync</package> and <package>strace</package> for now. They were added unconditionally to <option>systemPackages</option> before, but are not strictly necessary for a minimal NixOS install. You can set it to an empty list to have a more minimal system. Be aware that some functionality might still have an impure dependency on those packages, so things might break.
+> I'm not quite sure I understand. Do you mean that it shouldn't be a problem not running as root because it drops privileges anyways or it shouldn't be a problem to write that file because it is started as root?
 
-Yes, we could.
+Yeah… that was some faulty logic on my part, sorry.
 
-I want that defaultPackages can really be set to empty without causing any issues, so i would like more testing on unstable...
+In fact, my `chronyd.service`s do not have `StateDirectory` set, because I'm on 20.03 and it was only introduced by @flokli in f25a301a0a98a96b54b1a221c2dd410a3b32c4f1/#73934.
 
-In this case it might be ok.
+As for why chronyd runs as root in the first place, they seem to have a check for that, which can be bypassed as such:
+```
+  chrony = super.chrony.overrideAttrs (oA: {
+    configureFlags = (oA.configureFlags or []) ++ [ "--with-pidfile=/run/chrony/chrony.pid" "--chronyrundir=/run/chrony" ];
 
-I have micro installed and use it most of the time, but git still opens nano. I haven't made the effort to change that yet. Have you tested for example such a case? And there might be edgecases like with rsync and nixops.
+    postPatch = ''
+      ${oA.postPatch or ""}
+
+      substituteInPlace main.c --replace 'LOG_FATAL("Not superuser")' '((void)0)'
+    '';
+  });
+```
+
+Where the `configureFlags` might not be strictly necessary.
+
+With all that said, I'd say we _could_ merge this as a quick fix, but in the long run it would definitely be better to not run this as root, in the first place.
