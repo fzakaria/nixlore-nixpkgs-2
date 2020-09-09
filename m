@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] super-slicer: init at 2.2.53.1
-Date: Wed, 09 Sep 2020 16:29:05 +0000
-Message-ID: <96882.c689675063@nixpkgs.nixlore.dev>
-In-Reply-To: <96882@nixpkgs.nixlore.dev>
-References: <96882@nixpkgs.nixlore.dev>
+Date: Wed, 09 Sep 2020 17:28:55 +0000
+Message-ID: <96882.rc485794779@nixpkgs.nixlore.dev>
+In-Reply-To: <96882.rc485748078@nixpkgs.nixlore.dev>
+References: <96882@nixpkgs.nixlore.dev> <96882.rc485748078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96882#issuecomment-689675063
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96882#discussion_r485794779
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/misc/prusa-slicer/super-slicer.nix b/pkgs/applications/misc/prusa-slicer/super-slicer.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  description = "PrusaSlicer fork with more features and faster development cycle";
+> +  override = super: {
+> +    inherit version pname;
+> +
+> +    src = fetchFromGitHub {
+> +      owner = "supermerill";
+> +      repo = "SuperSlicer";
+> +      sha256 = "sha256-CAhwmQ63N/XJYToTnIV84lNnjDGNbkmYPzNKNL/wVxs=";
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/218
+I did nix-prefetch-github, and on nix-unstable it always returns this type of hash
