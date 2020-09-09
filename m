@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.3proxy: fix flakiness
-Date: Wed, 09 Sep 2020 03:33:21 +0000
-Message-ID: <95752.merged.1599622401@nixpkgs.nixlore.dev>
-In-Reply-To: <95752@nixpkgs.nixlore.dev>
-References: <95752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/jellyfin: document stateVersion 20.09 in release notes
+Date: Wed, 09 Sep 2020 07:55:12 +0000
+Message-ID: <95987.c689390341@nixpkgs.nixlore.dev>
+In-Reply-To: <95987@nixpkgs.nixlore.dev>
+References: <95987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95752
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95987#issuecomment-689390341
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a38ffcc20ede65981c7b9e84fb796a2e1ebc5406.
+@worldofpeace done, thanks!
