@@ -1,33 +1,60 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <git@JohnEricson.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [20.09] cc-wrapper: Fix for prebuilt android
-Date: Wed, 09 Sep 2020 00:28:20 +0000
-Message-ID: <97488@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] cc-wrapper: Fix for prebuilt android
+Date: Wed, 09 Sep 2020 00:28:21 +0000
+Message-ID: <97488.patch.204dc3a88b69@nixpkgs.nixlore.dev>
+In-Reply-To: <97488@nixpkgs.nixlore.dev>
+References: <97488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97488/commits/204dc3a88b69e64a4882852c4cf69405f7f6bc21
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport of #97387.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+We don't want to use Nix-built GCC's libs with prebuilt clang in this
+case.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97488
-base-commit: e83908c966ed933138687c98ea76adbdb1403c9b
+ pkgs/build-support/cc-wrapper/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index bfb15f2f7836..0e4e76d72843 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -61,6 +61,12 @@ let
+     then import ../expand-response-params { inherit (buildPackages) stdenv; }
+     else "";
+ 
++  useGccForLibs = isClang
++    && libcxx == null
++    && !(stdenv.targetPlatform.useLLVM or false)
++    && !(stdenv.targetPlatform.useAndroidPrebuilt or false)
++    && gccForLibs != null;
++
+   # older compilers (for example bootstrap's GCC 5) fail with -march=too-modern-cpu
+   isGccArchSupported = arch:
+     if isGNU then
+@@ -272,7 +278,7 @@ stdenv.mkDerivation {
+     ##
+     ## GCC libs for non-GCC support
+     ##
+-    + optionalString (isClang && libcxx == null && !(stdenv.targetPlatform.useLLVM or false) && gccForLibs != null) ''
++    + optionalString useGccForLibs ''
+ 
+       echo "-B${gccForLibs}/lib/gcc/${targetPlatform.config}/${gccForLibs.version}" >> $out/nix-support/cc-cflags
+       echo "-L${gccForLibs}/lib/gcc/${targetPlatform.config}/${gccForLibs.version}" >> $out/nix-support/cc-ldflags
+@@ -316,11 +322,11 @@ stdenv.mkDerivation {
+ 
+     # We have a libc++ directly, we have one via "smuggled" GCC, or we have one
+     # bundled with the C compiler because it is GCC
+-    + optionalString (libcxx != null || (isClang && !(stdenv.targetPlatform.useLLVM or false) && gccForLibs.langCC or false) || (isGNU && cc.langCC or false)) ''
++    + optionalString (libcxx != null || (useGccForLibs && gccForLibs.langCC or false) || (isGNU && cc.langCC or false)) ''
+       touch "$out/nix-support/libcxx-cxxflags"
+       touch "$out/nix-support/libcxx-ldflags"
+     ''
+-    + optionalString (libcxx == null && (isClang && !(stdenv.targetPlatform.useLLVM or false) && gccForLibs.langCC or false)) ''
++    + optionalString (libcxx == null && (useGccForLibs && gccForLibs.langCC or false)) ''
+       for dir in ${gccForLibs}/include/c++/*; do
+         echo "-isystem $dir" >> $out/nix-support/libcxx-cxxflags
+       done
