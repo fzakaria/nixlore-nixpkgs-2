@@ -1,17 +1,19 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cc-wrapper: Fix for prebuilt android
-Date: Wed, 09 Sep 2020 00:20:51 +0000
-Message-ID: <97387.r484576652@nixpkgs.nixlore.dev>
-In-Reply-To: <97387@nixpkgs.nixlore.dev>
-References: <97387@nixpkgs.nixlore.dev>
+Subject: nixos-rebuild + flakes to support build-vm
+Date: Wed, 09 Sep 2020 00:20:52 +0000
+Message-ID: <97487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97387#pullrequestreview-484576652
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97487
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Describe the bug**
+It was left out being implemented in the initial PR https://github.com/NixOS/nixpkgs/pull/68897#discussion_r375983736, but it's a **very** useful feature for nixos development and endusers. I do understand it's nothing `nix build` can't do, but it's a useful wrapper.
 
-Reviewed-by: matthewbauer <matthewbauer@users.noreply.github.com>
+cc @edolstra
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/97487
