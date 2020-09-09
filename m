@@ -1,33 +1,23 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "samuelgrf" <samuelgrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scripts/build: ensure drv eval didn't error
-Date: Wed, 09 Sep 2020 17:29:49 +0000
-Message-ID: <97571.patch.4c87eeaa71c0@nixpkgs.nixlore.dev>
-In-Reply-To: <97571@nixpkgs.nixlore.dev>
-References: <97571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/config: move nano to defaultPackages
+Date: Wed, 09 Sep 2020 17:32:30 +0000
+Message-ID: <97565.rc485796918@nixpkgs.nixlore.dev>
+In-Reply-To: <97565.rc485793307@nixpkgs.nixlore.dev>
+References: <97565@nixpkgs.nixlore.dev> <97565.rc485793307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97571/commits/4c87eeaa71c0aca9fdb8ccdebd3e54e812f19e11
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97565#discussion_r485796918
+X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/scripts/build.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+> @@ -1050,7 +1050,7 @@ services.transmission.settings.rpc-bind-address = "0.0.0.0";
+>     </listitem>
+>     <listitem>
+>      <para>
+> -      The option <option>defaultPackages</option> was added. It installs the packages <package>perl</package>, <package>rsync</package> and <package>strace</package> for now. They were added unconditionally to <option>systemPackages</option> before, but are not strictly necessary for a minimal NixOS install. You can set it to an empty list to have a more minimal system. Be aware that some functionality might still have an impure dependency on those packages, so things might break.
+> +      The option <option>defaultPackages</option> was added. It installs the packages <package>nano</package>, <package>perl</package>, <package>rsync</package> and <package>strace</package> for now. They were added unconditionally to <option>systemPackages</option> before, but are not strictly necessary for a minimal NixOS install. You can set it to an empty list to have a more minimal system. Be aware that some functionality might still have an impure dependency on those packages, so things might break.
 
-diff --git a/maintainers/scripts/build.nix b/maintainers/scripts/build.nix
-index 9b2bf00c803a..1c8a41f08947 100644
---- a/maintainers/scripts/build.nix
-+++ b/maintainers/scripts/build.nix
-@@ -19,8 +19,9 @@ let
-                 then packagesWith cond return pkg
-                 else [ ]
-               );
-+            isDerivation = result.success && (pkgs.lib.isDerivation result.value);
-           in
--          if result.success then result.value
-+          if isDerivation then result.value
-           else [ ]
-         )
-         set
+Can't we just backport this pr? Nano is still installed by default, so this shouldn't affect any setups.
