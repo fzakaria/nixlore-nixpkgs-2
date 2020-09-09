@@ -1,35 +1,35 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.vtk: vtk = vtk_9
-Date: Wed, 09 Sep 2020 03:28:46 +0000
-Message-ID: <97499.patch.16393d2e8bc3@nixpkgs.nixlore.dev>
-In-Reply-To: <97499@nixpkgs.nixlore.dev>
-References: <97499@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] nixosTests.3proxy: fix flakiness
+Date: Wed, 09 Sep 2020 03:39:38 +0000
+Message-ID: <97500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97499/commits/16393d2e8bc387af3201a52fbed1be658f6eea3b
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97500
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 71723b1b2d87..70d50c0eca5f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7341,10 +7341,10 @@ in {
- 
-   vsts-cd-manager = callPackage ../development/python-modules/vsts-cd-manager { };
- 
--  vtk = toPythonModule (pkgs.vtk_7.override {
-+  vtk = disabledIf isPy27 (toPythonModule (pkgs.vtk_9.override {
-     inherit (self) python;
-     enablePython = true;
--  });
-+  }));
- 
-   vultr = callPackage ../development/python-modules/vultr { };
- 
+ZHF: #97479
+Backport: #95752
+cc @NixOS/nixos-release-managers
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97500
+base-commit: ffe1621ea09880f90c05b3f9c3e82026b25379a0
