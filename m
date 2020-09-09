@@ -1,38 +1,17 @@
-From: "Jason Carr" <jcarr250@gmail.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lesspass-cli: 9.0.0 -> 9.1.9
-Date: Wed, 09 Sep 2020 07:19:25 +0000
-Message-ID: <97511.patch.ff99c52704df@nixpkgs.nixlore.dev>
-In-Reply-To: <97511@nixpkgs.nixlore.dev>
-References: <97511@nixpkgs.nixlore.dev>
+Subject: Re: Blender segfaults on OpenCL render
+Date: Wed, 09 Sep 2020 07:25:18 +0000
+Message-ID: <97401.c689363502@nixpkgs.nixlore.dev>
+In-Reply-To: <97401@nixpkgs.nixlore.dev>
+References: <97401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97511/commits/ff99c52704df296411a61247cc6be13262b7cd6f
-X-GitHub-Login: jasoncarr0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97401#issuecomment-689363502
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/lesspass-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+There is `hardware.opengl.package`, which we could use to override system package. I guess if it works, we could add a module along the lines of the `amdgpu-pro` support, which would use `mesa_rocm` as the OpenGL package and could even add the ICD definition to `extraPackages`. But we should probably first test how well building mesa against the LLVM fork works. At least it builds ;).
 
-diff --git a/pkgs/tools/security/lesspass-cli/default.nix b/pkgs/tools/security/lesspass-cli/default.nix
-index 0d59c34ee9a3..5bf7358fa76a 100644
---- a/pkgs/tools/security/lesspass-cli/default.nix
-+++ b/pkgs/tools/security/lesspass-cli/default.nix
-@@ -6,13 +6,13 @@ let
- in
- buildPythonApplication rec {
-   pname = "lesspass-cli";
--  version = "9.0.0";
-+  version = "9.1.9";
- 
-   src = fetchFromGitHub {
-     owner = repo;
-     repo = repo;
-     rev = version;
--    sha256 = "1mdv0c0fn4d72iigy8hz4s7kf7q3pg4gjjadxwxyjwsalapnsapk";
-+    sha256 = "126zk248s9r72qk9b8j27yvb8gglw49kazwz0sd69b5kkxvhz2dh";
-   };
-   sourceRoot = "source/cli";
- 
+I might have some time to look at this after work.
