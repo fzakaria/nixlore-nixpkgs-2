@@ -1,47 +1,45 @@
-From: "Maurice B. Lewis" <dreyer.maltem+dev@gmail.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers: add version to patchGoModVendor providers
-Date: Wed, 09 Sep 2020 19:40:39 +0000
-Message-ID: <97590.patch.5d309b6521e1@nixpkgs.nixlore.dev>
-In-Reply-To: <97590@nixpkgs.nixlore.dev>
-References: <97590@nixpkgs.nixlore.dev>
+Subject: php73Extensions.intl broken
+Date: Wed, 09 Sep 2020 19:47:11 +0000
+Message-ID: <97591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97590/commits/5d309b6521e1658f1cd011de146a4a4399fba14a
-X-GitHub-Login: Myhlamaeus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97591
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add version to binaries produced via patchGoModVendor to allow run-time provider
-version validation by terraform.
+**Describe the bug**
+A clear and concise description of what the bug is.
+nix-shell -p php73Extensions.intl
+**To Reproduce**
+Steps to reproduce the behavior:
+1. ...
+2. ...
+3. ...
 
-This was initially introduced in 4e63119c540 (terraform: add the version component to terraform provider paths (#34497), 2018-02-06)
-but broken in 3e5149a79ad (terraform-providers: fix the google and google-beta providers, 2020-03-24)
-for terraform-providers.google and terraform-providers.google-beta, and in 20f55a9fc07 (terraform-providers.ibm: move to update-all script, 2020-04-26)
-for terraform-providers.ibm.
+**Expected behavior**
+A clear and concise description of what you expected to happen.
+
+**Screenshots**
+If applicable, add screenshots to help explain your problem.
+
+**Additional context**
+Add any other context about the problem here.
+
+**Notify maintainers**
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
 ---
- .../networking/cluster/terraform-providers/default.nix        | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-index 686b9ef95007..8b28f8bab543 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-@@ -17,7 +17,7 @@ let
-       };
-       # Terraform allow checking the provider versions, but this breaks
-       # if the versions are not provided via file paths.
--      postBuild = "mv go/bin/${repo}{,_v${version}}";
-+      postBuild = "mv $NIX_BUILD_TOP/go/bin/${repo}{,_v${version}}";
-     };
- 
-   # Google is now using the vendored go modules, which works a bit differently
-@@ -39,6 +39,8 @@ let
-       # just build and install into $GOPATH/bin
-       buildPhase = ''
-         go install -mod=vendor -v -p 16 .
-+
-+        runHook postBuild
-       '';
- 
-       # don't run the tests, they are broken in this setup
+GitHub: https://github.com/NixOS/nixpkgs/issues/97591
