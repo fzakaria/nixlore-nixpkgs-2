@@ -1,24 +1,35 @@
-From: "prehonor" <prehonor@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?how_to_install_Maplesoft_Maple_2019.0_on_Linux_by_any_way?= =?utf-8?q?=EF=BC=9F?=
-Date: Wed, 09 Sep 2020 03:14:51 +0000
-Message-ID: <97498@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.vtk: vtk = vtk_9
+Date: Wed, 09 Sep 2020 03:28:45 +0000
+Message-ID: <97499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97498
-X-GitHub-Login: prehonor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97499
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-_describe the project a little_
+###### Motivation for this change
 
-**Metadata**
+Unbreak python3Packages.vtk.
 
-* homepage URL:
-* source URL:
-* license: mit, bsd, gpl2+ , ...
-* platforms: unix, linux, darwin, ...
+Will backport to 20.09 for ZHF once approved/merged.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/97498
+GitHub: https://github.com/NixOS/nixpkgs/pull/97499
+base-commit: a38ffcc20ede65981c7b9e84fb796a2e1ebc5406
