@@ -1,32 +1,45 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] pythonPackages.jug: fix tests
-Date: Wed, 09 Sep 2020 00:43:30 +0000
-Message-ID: <97490@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.jug: fix tests
+Date: Wed, 09 Sep 2020 00:43:31 +0000
+Message-ID: <97490.patch.c6e9ba3d89dd@nixpkgs.nixlore.dev>
+In-Reply-To: <97490@nixpkgs.nixlore.dev>
+References: <97490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97490/commits/c6e9ba3d89dd943a946803adfbe6b9da436002f4
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-cherry-pick of #97482
+these seem to have switched to pytest tests in 2.0.2
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 570dbab97567ce49e64f2cfdfc27fde781e28b71)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97490
-base-commit: 3265417378b541129185ccd671105b078e14a79e
+ pkgs/development/python-modules/jug/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/jug/default.nix b/pkgs/development/python-modules/jug/default.nix
+index 9b71a1515ad1..d55a5fad44b5 100644
+--- a/pkgs/development/python-modules/jug/default.nix
++++ b/pkgs/development/python-modules/jug/default.nix
+@@ -1,7 +1,8 @@
+ { stdenv, buildPythonPackage, fetchPypi, fetchpatch
+ , nose, numpy
+ , bottle, pyyaml, redis, six
+-, zlib }:
++, zlib
++, pytestCheckHook }:
+ 
+ buildPythonPackage rec {
+   pname = "Jug";
+@@ -21,6 +22,9 @@ buildPythonPackage rec {
+     sha256 = "859a4b4cb26a0010299b189c92cfba626852c97a38e22f3d1b56e4e1d8ad8620";
+   };
+ 
++  checkInputs = [ pytestCheckHook ];
++  pythonImportsCheck = [ "jug" ];
++
+   meta = with stdenv.lib; {
+     description = "A Task-Based Parallelization Framework";
+     license = licenses.mit;
