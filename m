@@ -1,53 +1,33 @@
-From: "ryneeverett" <ryneeverett@gmail.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lxpanel: fix build by switching to gdk-pixbuf-xlib
-Date: Wed, 09 Sep 2020 22:41:19 +0000
-Message-ID: <97608.patch.5b49a74747b4@nixpkgs.nixlore.dev>
-In-Reply-To: <97608@nixpkgs.nixlore.dev>
-References: <97608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] texlive: fix arara
+Date: Wed, 09 Sep 2020 22:51:25 +0000
+Message-ID: <97609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97608/commits/5b49a74747b41940e663385e21fe8ab5155d9a29
-X-GitHub-Login: ryneeverett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97609
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build has been broken since gdk-pixbuf-xlib was broken out into a
-separate package in #88086.
+###### Motivation for this change
 
-For some reason if I just add gdk-pixbuf-xlib.dev the headers don't make it
-into CFLAGS.
+Fixes: #97265
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/desktops/lxde/core/lxpanel/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/desktops/lxde/core/lxpanel/default.nix b/pkgs/desktops/lxde/core/lxpanel/default.nix
-index 20b5a35fc309..da146764c320 100644
---- a/pkgs/desktops/lxde/core/lxpanel/default.nix
-+++ b/pkgs/desktops/lxde/core/lxpanel/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, pkgconfig, gettext, m4, intltool, libxmlxx, keybinder
--, gtk2, libX11, libfm, libwnck, libXmu, libXpm, cairo, gdk-pixbuf
-+, gtk2, libX11, libfm, libwnck, libXmu, libXpm, cairo, gdk-pixbuf, gdk-pixbuf-xlib
- , menu-cache, lxmenu-data, wirelesstools
- , supportAlsa ? false, alsaLib
- }:
-@@ -14,10 +14,17 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ pkgconfig gettext m4 intltool libxmlxx ];
-   buildInputs = [
--    keybinder gtk2 libX11 libfm libwnck libXmu libXpm cairo gdk-pixbuf
-+    keybinder gtk2 libX11 libfm libwnck libXmu libXpm cairo gdk-pixbuf gdk-pixbuf-xlib.dev
-     menu-cache lxmenu-data m4 wirelesstools
-   ] ++ stdenv.lib.optional supportAlsa alsaLib;
- 
-+  postPatch = ''
-+    substituteInPlace src/Makefile.in \
-+      --replace "@PACKAGE_CFLAGS@" "@PACKAGE_CFLAGS@ -I${gdk-pixbuf-xlib.dev}/include/gdk-pixbuf-2.0"
-+    substituteInPlace plugins/Makefile.in \
-+      --replace "@PACKAGE_CFLAGS@" "@PACKAGE_CFLAGS@ -I${gdk-pixbuf-xlib.dev}/include/gdk-pixbuf-2.0"
-+  '';
-+
-   meta = {
-     description = "Lightweight X11 desktop panel for LXDE";
-     homepage = "https://lxde.org/";
+GitHub: https://github.com/NixOS/nixpkgs/pull/97609
+base-commit: fbefec0d3e1fde1ad36b661d44935959532b1c1c
