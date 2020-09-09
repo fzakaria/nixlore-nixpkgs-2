@@ -1,39 +1,29 @@
-From: "Tyson Whitehead" <twhitehead@gmail.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Accept $TMP, $TMPDIR, $TEMP, and $TEMPDIR paths in purity check
-Date: Wed, 09 Sep 2020 20:37:49 +0000
-Message-ID: <97597.patch.5796715bb707@nixpkgs.nixlore.dev>
-In-Reply-To: <97597@nixpkgs.nixlore.dev>
-References: <97597@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-appservice-slack: 1.4.0 -> 1.6.1
+Date: Wed, 09 Sep 2020 20:40:05 +0000
+Message-ID: <97598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97597/commits/5796715bb707bf88738f04a531925d13ee4cf6e7
-X-GitHub-Login: twhitehead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97598
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/wrapper-common/utils.bash | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+###### Things done
 
-diff --git a/pkgs/build-support/wrapper-common/utils.bash b/pkgs/build-support/wrapper-common/utils.bash
-index ce569ac2b8c4..d164982b4345 100644
---- a/pkgs/build-support/wrapper-common/utils.bash
-+++ b/pkgs/build-support/wrapper-common/utils.bash
-@@ -69,9 +69,13 @@ badPath() {
-     # directory (including the build directory).
-     test \
-         "$p" != "/dev/null" -a \
--        "${p#${NIX_STORE}}" = "$p" -a \
--        "${p#${TMP:-/tmp}}" = "$p" -a \
--        "${p#${NIX_BUILD_TOP}}" = "$p"
-+        "${p#${NIX_STORE}}"     = "$p" -a \
-+        "${p#${NIX_BUILD_TOP}}" = "$p" -a \
-+        "${p#/tmp}"             = "$p" -a \
-+        "${p#${TMP:-/tmp}}"     = "$p" -a \
-+        "${p#${TMPDIR:-/tmp}}"  = "$p" -a \
-+        "${p#${TEMP:-/tmp}}"    = "$p" -a \
-+        "${p#${TEMPDIR:-/tmp}}" = "$p"
- }
- 
- expandResponseParams() {
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97598
+base-commit: cf5397d5f9819bddd441874df46c7b65b1475f94
