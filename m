@@ -1,15 +1,17 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "locallycompact" <locallycompact@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg-full: Add support for rav1e (faster AV1 encoding)
-Date: Wed, 09 Sep 2020 13:52:34 +0000
-Message-ID: <95188.merged.1599659554@nixpkgs.nixlore.dev>
-In-Reply-To: <95188@nixpkgs.nixlore.dev>
-References: <95188@nixpkgs.nixlore.dev>
+Subject: Re: glibc: undefined symbol __clock_nanosleep in librt.so
+Date: Wed, 09 Sep 2020 14:35:24 +0000
+Message-ID: <95425.c689604305@nixpkgs.nixlore.dev>
+In-Reply-To: <95425@nixpkgs.nixlore.dev>
+References: <95425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95188
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95425#issuecomment-689604305
+X-GitHub-Login: locallycompact
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8f7063cac461529463d5597866e6eb61c2cc869.
+Thanks, but this does not seem to have worked for me. My set up is in shell.nix file that is pulling in the same version as in the nix/default.nix, but it still errors when trying to the shell provided R with the glibc error.
+
+https://gitlab.com/shakebook-site/shakebook-site.gitlab.io/-/tree/6398cef1267508cc702407e754d728332ea4cbab
