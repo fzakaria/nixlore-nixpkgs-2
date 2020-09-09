@@ -1,40 +1,31 @@
-From: "makefu" <github@syntax-fehler.de>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.pyhaversion: py3k only
-Date: Wed, 09 Sep 2020 16:15:09 +0000
-Message-ID: <97560.patch.b30dfc4f4bab@nixpkgs.nixlore.dev>
-In-Reply-To: <97560@nixpkgs.nixlore.dev>
-References: <97560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rav1e: 0.3.3 -> 0.3.4
+Date: Wed, 09 Sep 2020 16:15:45 +0000
+Message-ID: <97561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97560/commits/b30dfc4f4bab7a1be10946b43b4e5ca0048265ff
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97561
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyhaversion/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pyhaversion/default.nix b/pkgs/development/python-modules/pyhaversion/default.nix
-index 381ec45388bf..4fb28fb762dd 100644
---- a/pkgs/development/python-modules/pyhaversion/default.nix
-+++ b/pkgs/development/python-modules/pyhaversion/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, isPy3k
- # propagatedBuildInputs
- , aiohttp
- , async-timeout
-@@ -15,6 +16,9 @@ buildPythonPackage rec {
-   pname = "pyhaversion";
-   version = "3.3.0";
- 
-+  # needs aiohttp which is py3k-only
-+  disabled = !isPy3k;
-+
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "376a1b232a26035bc82d64affa1c4f312d782234fe5453e8d0f9e1350a97be5b";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97561
+base-commit: 5c84d57a592ad3a955a8c03240459c78568efe81
