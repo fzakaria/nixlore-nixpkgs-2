@@ -1,35 +1,31 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ncftp: do not override $TMPDIR
-Date: Wed, 09 Sep 2020 18:58:54 +0000
-Message-ID: <97584@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ncftp: do not override $TMPDIR
+Date: Wed, 09 Sep 2020 18:58:55 +0000
+Message-ID: <97584.patch.07999f480b31@nixpkgs.nixlore.dev>
+In-Reply-To: <97584@nixpkgs.nixlore.dev>
+References: <97584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97584/commits/07999f480b3117ab2b85410151fbac25bdb9b4ee
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes #97520
-
-ZHF: #97479
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97584
-base-commit: 63e11623578aaaf13db496c3069460ea49901277
+ pkgs/tools/networking/ncftp/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/tools/networking/ncftp/default.nix b/pkgs/tools/networking/ncftp/default.nix
+index 98fa6cc29f1a..d8c37ff58707 100644
+--- a/pkgs/tools/networking/ncftp/default.nix
++++ b/pkgs/tools/networking/ncftp/default.nix
+@@ -14,6 +14,8 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
+ 
+   preConfigure = ''
++    find -name Makefile.in | xargs sed -i '/^TMPDIR=/d'
++
+     find . -name '*.sh' -or -name '*.in' -or -name '*.c' -or -name configure | xargs sed -i \
+       -e 's@/bin/ls@${coreutils}/bin/ls@g' \
+       -e 's@/bin/rm@${coreutils}/bin/rm@g'
