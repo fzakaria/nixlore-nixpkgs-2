@@ -1,43 +1,35 @@
-From: "Simon Rainerson" <simon.rainerson@goodbyekansas.com>
+From: "Lucus16" <Lucus16@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wasmer: enable cranelift backend
-Date: Wed, 09 Sep 2020 08:59:36 +0000
-Message-ID: <97518.patch.5cf2869118b1@nixpkgs.nixlore.dev>
-In-Reply-To: <97518@nixpkgs.nixlore.dev>
-References: <97518@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clean: Accept hardcoded /tmp
+Date: Wed, 09 Sep 2020 09:15:28 +0000
+Message-ID: <97519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97518/commits/5cf2869118b1db3ae86e6e234462eadd4e1d098d
-X-GitHub-Login: simonrainerson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97519
+X-GitHub-Login: Lucus16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since wasmer 0.17 no backends are enabled by default. Backends are now detected
-using the [makefile](https://github.com/wasmerio/wasmer/blob/master/Makefile).
-This change enables cranelift as this used to be the old default. At
-least one backend is needed for the `run` subcommand to work. If we want
-to replicate the actual logic in the makefile, we would probably want to
-enable the singlepass and llvm backend as well. However enabling llvm
-backend introduces a dependency on openssl, so we opted for replicating
-the old default behavior.
----
- pkgs/development/interpreters/wasmer/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/interpreters/wasmer/default.nix b/pkgs/development/interpreters/wasmer/default.nix
-index c620b1686ea6..c036b0808909 100644
---- a/pkgs/development/interpreters/wasmer/default.nix
-+++ b/pkgs/development/interpreters/wasmer/default.nix
-@@ -22,6 +22,12 @@ rustPlatform.buildRustPackage rec {
- 
-   nativeBuildInputs = [ cmake pkg-config ];
- 
-+  # Since wasmer 0.17 no backends are enabled by default. Backends are now detected
-+  # using the [makefile](https://github.com/wasmerio/wasmer/blob/master/Makefile).
-+  # Enabling cranelift as this used to be the old default. At least one backend is
-+  # needed for the run subcommand to work.
-+  cargoBuildFlags = [ "--features 'backend-cranelift'" ];
-+
-   LIBCLANG_PATH = "${llvmPackages.libclang}/lib";
- 
-   meta = with lib; {
+This fixes a build failure caused by a /tmp path being detected as impure. Tested the compiler on some of my homework.
+
+ZHF: #97479
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97519
+base-commit: 3c45610ddd7009f535e3ddbf4fe4a6a4a0226f78
