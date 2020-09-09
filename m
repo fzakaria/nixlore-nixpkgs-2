@@ -1,33 +1,76 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] csvkit: fix build
-Date: Wed, 09 Sep 2020 08:46:16 +0000
-Message-ID: <97517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.crate: init at 0.24.0
+Date: Wed, 09 Sep 2020 08:46:17 +0000
+Message-ID: <97517.patch.28ede7500e63@nixpkgs.nixlore.dev>
+In-Reply-To: <97517@nixpkgs.nixlore.dev>
+References: <97517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97517/commits/28ede7500e63c3844192a5d2ebedec3ce863e77b
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#97479 cc @NixOS/nixos-release-managers .
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97517
-base-commit: ce065c6251d8fc4855c17f94684a593e8892c556
+ .../python-modules/crate/default.nix          | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/crate/default.nix
+
+diff --git a/pkgs/development/python-modules/crate/default.nix b/pkgs/development/python-modules/crate/default.nix
+new file mode 100644
+index 000000000000..42236b4d7c22
+--- /dev/null
++++ b/pkgs/development/python-modules/crate/default.nix
+@@ -0,0 +1,37 @@
++{ stdenv
++, fetchPypi
++, buildPythonPackage
++, urllib3
++, isPy3k
++, mock
++, sqlalchemy
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "crate";
++  version = "0.24.0";
++  disabled = !isPy3k;
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "028q9r1qyqkq185awkazhplfy7y1081963fnjzi3kf3lxvz6yhay";
++  };
++
++  propagatedBuildInputs = [
++    urllib3
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++    sqlalchemy
++    mock
++  ];
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/crate/crate-python";
++    description = "A Python client library for CrateDB";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ doronbehar ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 71723b1b2d87..6481fdc74289 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1311,6 +1311,8 @@ in {
+ 
+   crashtest = callPackage ../development/python-modules/crashtest { };
+ 
++  crate = callPackage ../development/python-modules/crate { };
++
+   crayons = callPackage ../development/python-modules/crayons { };
+ 
+   crc16 = callPackage ../development/python-modules/crc16 { };
