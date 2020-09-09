@@ -1,15 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] ubuntu-themes: 19.04 -> 20.10
-Date: Wed, 09 Sep 2020 00:49:03 +0000
-Message-ID: <97492.c689230707@nixpkgs.nixlore.dev>
-In-Reply-To: <97492@nixpkgs.nixlore.dev>
-References: <97492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] pythonPackages.jug: fix tests
+Date: Wed, 09 Sep 2020 01:00:43 +0000
+Message-ID: <97490.c689233854@nixpkgs.nixlore.dev>
+In-Reply-To: <97490@nixpkgs.nixlore.dev>
+References: <97490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97492#issuecomment-689230707
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97490#issuecomment-689233854
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @romildo
+please cherry pick from commit on master 570dbab97567ce49e64f2cfdfc27fde781e28b71
+
+the commit from your fork wont exist when mirrored (since you deleted your previous branch, it already doesn't exist)
