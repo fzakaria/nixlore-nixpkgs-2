@@ -1,17 +1,19 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cht-sh: unstable-2019-08-06 -> unstable-2020-08-06
-Date: Wed, 09 Sep 2020 14:01:11 +0000
-Message-ID: <97539.r485040686@nixpkgs.nixlore.dev>
-In-Reply-To: <97539@nixpkgs.nixlore.dev>
-References: <97539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] j: fix build on darwin
+Date: Wed, 09 Sep 2020 14:02:48 +0000
+Message-ID: <97525.r485042256@nixpkgs.nixlore.dev>
+In-Reply-To: <97525@nixpkgs.nixlore.dev>
+References: <97525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97539#pullrequestreview-485040686
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97525#pullrequestreview-485042256
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Please use the package attribute in the commit message (`cht-sh`), not the pname
+Built this on NixOS with clangStdenv. It did indeed fail before, and this commit fixes that. LGTM.
+
+Reviewed-by: Synthetica9 <Synthetica9@users.noreply.github.com>
