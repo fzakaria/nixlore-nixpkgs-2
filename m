@@ -1,17 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Blender segfaults on OpenCL render
-Date: Wed, 09 Sep 2020 07:25:18 +0000
-Message-ID: <97401.c689363502@nixpkgs.nixlore.dev>
-In-Reply-To: <97401@nixpkgs.nixlore.dev>
-References: <97401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arora: Remove
+Date: Wed, 09 Sep 2020 07:28:38 +0000
+Message-ID: <97509.c689365119@nixpkgs.nixlore.dev>
+In-Reply-To: <97509@nixpkgs.nixlore.dev>
+References: <97509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97401#issuecomment-689363502
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97509#issuecomment-689365119
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is `hardware.opengl.package`, which we could use to override system package. I guess if it works, we could add a module along the lines of the `amdgpu-pro` support, which would use `mesa_rocm` as the OpenGL package and could even add the ICD definition to `extraPackages`. But we should probably first test how well building mesa against the LLVM fork works. At least it builds ;).
-
-I might have some time to look at this after work.
+@doronbehar I cherrypicked the second commit to master: https://github.com/NixOS/nixpkgs/commit/09d00b5b98be0ffaf53d887ed44ee7414be70839
