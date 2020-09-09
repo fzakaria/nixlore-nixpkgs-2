@@ -1,33 +1,48 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] filezilla: 3.49.1 -> 3.50.0
-Date: Wed, 09 Sep 2020 09:37:18 +0000
-Message-ID: <97521@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libfilezilla: 0.24.0 -> 0.24.1
+Date: Wed, 09 Sep 2020 09:37:19 +0000
+Message-ID: <97521.patch.d70480f30e36@nixpkgs.nixlore.dev>
+In-Reply-To: <97521@nixpkgs.nixlore.dev>
+References: <97521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97521/commits/d70480f30e36c1dc040c3acc51a8166f61ced40e
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Regular update. ALso includes a corresponding libfilezilla update.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97521
-base-commit: 3c45610ddd7009f535e3ddbf4fe4a6a4a0226f78
+ pkgs/development/libraries/libfilezilla/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/libfilezilla/default.nix b/pkgs/development/libraries/libfilezilla/default.nix
+index 5edcb7e410fd..455d42e30502 100644
+--- a/pkgs/development/libraries/libfilezilla/default.nix
++++ b/pkgs/development/libraries/libfilezilla/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv
+ , fetchurl
+-
++, autoreconfHook
+ , gettext
+ , gnutls
+ , nettle
+@@ -11,14 +11,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libfilezilla";
+-  version = "0.24.0";
++  version = "0.24.1";
+ 
+   src = fetchurl {
+     url = "https://download.filezilla-project.org/${pname}/${pname}-${version}.tar.bz2";
+-    sha256 = "1372i9f501kn8p1vkqdydaqvvi6lzxsnw2yzyxx5j4syqd4p0qa5";
++    sha256 = "sha256-/dW07hkWr3sdQC591GfwXfdiS7ZfuVoIdaA3EuzC1v0=";
+   };
+ 
+-  nativeBuildInputs = [ pkgconfig ];
++  nativeBuildInputs = [ autoreconfHook pkgconfig ];
+ 
+   buildInputs = [ gettext gnutls nettle ]
+     ++ stdenv.lib.optionals stdenv.isDarwin [ libiconv ApplicationServices ];
