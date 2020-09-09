@@ -1,34 +1,32 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers/build: skip packages without meta
-Date: Wed, 09 Sep 2020 07:57:13 +0000
-Message-ID: <97514@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers/build: skip packages without meta
+Date: Wed, 09 Sep 2020 07:57:14 +0000
+Message-ID: <97514.patch.b4496d4095b2@nixpkgs.nixlore.dev>
+In-Reply-To: <97514@nixpkgs.nixlore.dev>
+References: <97514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97514/commits/b4496d4095b2defbc257fc1d26dafbf05291b768
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Some packages do not have a meta attribute, and made the script crash.
-This will be useful for ZHF: #97479
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97514
-base-commit: 44cb86f0d847f0b7b06f0d0ca10563c562c6de89
+ maintainers/scripts/build.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/maintainers/scripts/build.nix b/maintainers/scripts/build.nix
+index c70993cf138c..9b2bf00c803a 100644
+--- a/maintainers/scripts/build.nix
++++ b/maintainers/scripts/build.nix
+@@ -30,7 +30,7 @@ in
+ packagesWith
+   (name: pkg:
+     (
+-      if builtins.hasAttr "maintainers" pkg.meta
++      if builtins.hasAttr "meta" pkg && builtins.hasAttr "maintainers" pkg.meta
+       then (
+         if builtins.isList pkg.meta.maintainers
+         then builtins.elem maintainer_ pkg.meta.maintainers
