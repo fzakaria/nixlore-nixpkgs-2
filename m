@@ -1,15 +1,37 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/modules: fix systemd start rate-limits
-Date: Wed, 09 Sep 2020 08:36:44 +0000
-Message-ID: <97512.c689416767@nixpkgs.nixlore.dev>
-In-Reply-To: <97512@nixpkgs.nixlore.dev>
-References: <97512@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nginx: update nginxModules
+Date: Wed, 09 Sep 2020 08:42:23 +0000
+Message-ID: <97516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97512#issuecomment-689416767
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97516
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oopsie, fixed an ofborg eval error. ought to work now
+###### Motivation for this change
+Update nginxModules:
+ - shibboleth to 2020.09.04
+ - opentracing to v0.10.0
+ - naxsi to 2020.09.09
+
+cc @Mic92
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97516
+base-commit: d8a648bc851c8c5cb8bdf38d3c1ef62c2ad060d7
