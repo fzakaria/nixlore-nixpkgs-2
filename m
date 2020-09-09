@@ -1,49 +1,28 @@
-From: "Thomas Tuegel" <ttuegel@mailbox.org>
+From: "Thomas Tuegel" <thomas.tuegel@runtimeverification.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] plasma5: pin to qt512
-Date: Wed, 09 Sep 2020 10:16:10 +0000
-Message-ID: <97524.patch.ce4eb0b79b3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] khotkeys: not broken with qt512
+Date: Wed, 09 Sep 2020 10:16:11 +0000
+Message-ID: <97524.patch.f101cb2d4791@nixpkgs.nixlore.dev>
 In-Reply-To: <97524@nixpkgs.nixlore.dev>
 References: <97524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97524/commits/ce4eb0b79b3b8e830d40345fb6457fac6ca9a9ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97524/commits/f101cb2d479104a55624b735b2f50f6626bebda2
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/desktops/plasma-5/khotkeys.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ee4d57b4330c..1fda458ecc5b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13025,7 +13025,7 @@ in
-     let
-       mkFrameworks = import ../development/libraries/kde-frameworks;
-       attrs = {
--        libsForQt5 = libsForQt514;
-+        libsForQt5 = libsForQt512;
-         inherit lib fetchurl;
-       };
-     in
-@@ -21293,7 +21293,7 @@ in
-     let
-       mkApplications = import ../applications/kde;
-       attrs = {
--        libsForQt5 = libsForQt514;
-+        libsForQt5 = libsForQt512;
-         inherit lib fetchurl;
-         inherit okteta;
-       };
-@@ -25509,7 +25509,7 @@ in
-     let
-       mkPlasma5 = import ../desktops/plasma-5;
-       attrs = {
--        libsForQt5 = libsForQt514;
-+        libsForQt5 = libsForQt512;
-         inherit lib fetchurl;
-         gconf = gnome2.GConf;
-         inherit gsettings-desktop-schemas;
+diff --git a/pkgs/desktops/plasma-5/khotkeys.nix b/pkgs/desktops/plasma-5/khotkeys.nix
+index ad78d602deca..fd366443861b 100644
+--- a/pkgs/desktops/plasma-5/khotkeys.nix
++++ b/pkgs/desktops/plasma-5/khotkeys.nix
+@@ -14,5 +14,4 @@ mkDerivation {
+     plasma-framework plasma-workspace qtx11extras
+   ];
+   outputs = [ "bin" "dev" "out" ];
+-  meta.broken = lib.versionOlder qtbase.version "5.14";
+ }
