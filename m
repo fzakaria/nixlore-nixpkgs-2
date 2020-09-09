@@ -1,32 +1,21 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/development/tools/knightos/mkrom/default.nix
-Date: Wed, 09 Sep 2020 14:07:17 +0000
-Message-ID: <97545.patch.9101eede6e7a@nixpkgs.nixlore.dev>
-In-Reply-To: <97545@nixpkgs.nixlore.dev>
-References: <97545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/modules: fix systemd start rate-limits
+Date: Wed, 09 Sep 2020 14:07:29 +0000
+Message-ID: <97512.c689586783@nixpkgs.nixlore.dev>
+In-Reply-To: <97512@nixpkgs.nixlore.dev>
+References: <97512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97545/commits/9101eede6e7a3669813ed3c8de707db381f59f88
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97512#issuecomment-689586783
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Daniël de Kok <me@github.danieldk.eu>
----
- pkgs/development/tools/knightos/mkrom/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This contributes to #45785, right?
 
-diff --git a/pkgs/development/tools/knightos/mkrom/default.nix b/pkgs/development/tools/knightos/mkrom/default.nix
-index 258f238fd6d9..380bdc58d49b 100644
---- a/pkgs/development/tools/knightos/mkrom/default.nix
-+++ b/pkgs/development/tools/knightos/mkrom/default.nix
-@@ -7,7 +7,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "KnightOS";
-     repo = "mkrom";
--    rev = "${version}";
-+    rev = version;
-     sha256 = "1nx3787gvs04xdvvamzkjkn9nmy2w70ja8dnh4szk420mvpc85na";
-   };
- 
+Independently, could you confirm whether
+
+> These have been broken since 2016
+
+is really true? In https://github.com/NixOS/nixpkgs/issues/45785#issuecomment-612268015 I found that systemd did not remove `serviceConfig.StartLimitIntervalSec` -- its legacy usage is still supported, but undocumented. But I don't know if that's really the case for the burst option. As the other one is not documented, you may not get the answer from the documentation, but only from the code (or trying it).
