@@ -1,17 +1,17 @@
-From: "jpgu-epam" <jpgu-epam@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Uptade pytest-timeout and x265 derivations
-Date: Wed, 09 Sep 2020 10:07:54 +0000
-Message-ID: <97344.c689464366@nixpkgs.nixlore.dev>
-In-Reply-To: <97344@nixpkgs.nixlore.dev>
-References: <97344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Remove Qt 5.15 from the Plasma 5 closure
+Date: Wed, 09 Sep 2020 10:14:02 +0000
+Message-ID: <97456.c689467293@nixpkgs.nixlore.dev>
+In-Reply-To: <97456@nixpkgs.nixlore.dev>
+References: <97456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97344#issuecomment-689464366
-X-GitHub-Login: jpgu-epam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97456#issuecomment-689467293
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I notice that your branch name mentions nixos-20.03. Unless it's a security update, this likely won't get backported (due to potential breakages)
+> Feel like this should be backported
 
-So, should I create a PR to nixpkgs-20.03 as well?
+The stable branch actually needs something different, because we're going back to Qt 5.12.
