@@ -1,19 +1,25 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma5: 5.18.5 -> 5.19.5
-Date: Wed, 09 Sep 2020 01:03:37 +0000
-Message-ID: <97391.r484588956@nixpkgs.nixlore.dev>
-In-Reply-To: <97391@nixpkgs.nixlore.dev>
-References: <97391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [20.09] cc-wrapper: Fix for prebuilt android
+Date: Wed, 09 Sep 2020 01:06:03 +0000
+Message-ID: <97488.r484589623@nixpkgs.nixlore.dev>
+In-Reply-To: <97488@nixpkgs.nixlore.dev>
+References: <97488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97391#pullrequestreview-484588956
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97488#pullrequestreview-484589623
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Tested on my system, it's working great !
+LGTM
 
-Reviewed-by: nyanloutre <nyanloutre@users.noreply.github.com>
+```
+https://github.com/NixOS/nixpkgs/pull/97488
+4 packages built:
+adbfs-rootless apktool gnirehtet scrcpy
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
