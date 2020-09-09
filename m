@@ -1,21 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] csvkit: fix build
-Date: Wed, 09 Sep 2020 17:40:34 +0000
-Message-ID: <97517.c689714887@nixpkgs.nixlore.dev>
-In-Reply-To: <97517@nixpkgs.nixlore.dev>
-References: <97517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] filezilla: 3.49.1 -> 3.50.0
+Date: Wed, 09 Sep 2020 17:40:35 +0000
+Message-ID: <97521.merged.1599673235@nixpkgs.nixlore.dev>
+In-Reply-To: <97521@nixpkgs.nixlore.dev>
+References: <97521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97517#issuecomment-689714887
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97521
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorry, I saw the other first, I think a fix already went it
-
-for the commit message, please have it adhere to CONTRIBUTing:
-```
-csvkit: <message>
-```
-ZHF is just a period of time
+Merged into master as f729755d4d84bad742e39499cf308e6c2c47e37f.
