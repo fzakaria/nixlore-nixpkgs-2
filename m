@@ -1,31 +1,116 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [20.09] cinnamon fixes
-Date: Wed, 09 Sep 2020 21:56:35 +0000
-Message-ID: <97604@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] cinnamon.warpinator: init at 1.0.8
+Date: Wed, 09 Sep 2020 21:56:36 +0000
+Message-ID: <97604.patch.28dec5fe33e0@nixpkgs.nixlore.dev>
+In-Reply-To: <97604@nixpkgs.nixlore.dev>
+References: <97604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97604/commits/28dec5fe33e0fe2667ca6faba10718961d761052
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit bf9e9cd08a658c0baa2ac6f19831bb9fde177470)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97604
-base-commit: 3b50998b4fa9cfb69eb99e8df948ecd97a58e3a7
+ pkgs/desktops/cinnamon/default.nix            |  1 +
+ pkgs/desktops/cinnamon/warpinator/default.nix | 79 +++++++++++++++++++
+ 2 files changed, 80 insertions(+)
+ create mode 100644 pkgs/desktops/cinnamon/warpinator/default.nix
+
+diff --git a/pkgs/desktops/cinnamon/default.nix b/pkgs/desktops/cinnamon/default.nix
+index e406da2b8e56..00029bb1fc45 100644
+--- a/pkgs/desktops/cinnamon/default.nix
++++ b/pkgs/desktops/cinnamon/default.nix
+@@ -29,4 +29,5 @@ lib.makeScope pkgs.newScope (self: with self; {
+   mint-y-icons = callPackage ./mint-y-icons { };
+   muffin = callPackage ./muffin { };
+   xapps = callPackage ./xapps { };
++  warpinator = callPackage ./warpinator { };
+ })
+diff --git a/pkgs/desktops/cinnamon/warpinator/default.nix b/pkgs/desktops/cinnamon/warpinator/default.nix
+new file mode 100644
+index 000000000000..279b046be9f8
+--- /dev/null
++++ b/pkgs/desktops/cinnamon/warpinator/default.nix
+@@ -0,0 +1,79 @@
++{ fetchFromGitHub
++, stdenv
++, gobject-introspection
++, meson
++, ninja
++, python3
++, gtk3
++, gdk-pixbuf
++, wrapGAppsHook
++, gettext
++, polkit
++, glib
++}:
++
++python3.pkgs.buildPythonApplication rec  {
++  pname = "warpinator";
++  version = "1.0.8";
++
++  format = "other";
++  doCheck = false;
++
++  src = fetchFromGitHub {
++    owner = "linuxmint";
++    repo = pname;
++    rev = version;
++    sha256 = "0n1b50j2w76qnhfj5yg5q2j7fgxr9gbmzpazmbml4q41h8ybcmxm";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    gobject-introspection
++    wrapGAppsHook
++    gettext
++    polkit # for its gettext
++  ];
++
++  buildInputs = [
++    glib
++    gtk3
++    gdk-pixbuf
++  ];
++
++  propagatedBuildInputs = with python3.pkgs; [
++    grpcio-tools
++    protobuf
++    pygobject3
++    setproctitle
++    xapp
++    zeroconf
++    grpcio
++    setuptools
++    cryptography
++    pynacl
++    netifaces
++  ];
++
++  postPatch = ''
++    chmod +x install-scripts/*
++    patchShebangs .
++
++    find . -type f -exec sed -i \
++      -e s,/usr/libexec/warpinator,$out/libexec/warpinator,g \
++      {} +
++  '';
++
++  preFixup = ''
++    # these get loaded via import from bin, so don't need wrapping
++    chmod -x+X $out/libexec/warpinator/*.py
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/linuxmint/warpinator";
++    description = "Share files across the LAN";
++    license = licenses.gpl3plus;
++    platforms = platforms.linux;
++    maintainers = [ maintainers.mkg20001 ];
++  };
++}
