@@ -1,22 +1,33 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mlton: fix build
-Date: Wed, 09 Sep 2020 18:12:18 +0000
-Message-ID: <97576.rc485818756@nixpkgs.nixlore.dev>
-In-Reply-To: <97576.patch.ad0d43e1a714@nixpkgs.nixlore.dev>
-References: <97576@nixpkgs.nixlore.dev> <97576.patch.ad0d43e1a714@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.exfat-nofuse: 2019-09-06 -> 2020-04-15
+Date: Wed, 09 Sep 2020 18:15:21 +0000
+Message-ID: <97577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97576#discussion_r485818756
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97577
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/mlton/default.nix b/pkgs/development/compilers/mlton/default.nix
-> @@ -1,4 +1,4 @@
-> -{ stdenv, fetchurl, fetchgit, patchelf, gmp }:
-> +{ stdenv, fetchurl, fetchgit, patchelf, gmp, which }:
->  rec {
->    mlton20130715 = import ./20130715.nix {
 
-shouldn't these actually be `callPackage`?
+###### Motivation for this change
+#97479 , fix builds for newer kernels and add assertion for newer linux kernels which come with native exfat support
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97577
+base-commit: 3adf44128466a5f8fef31ce563e5620c7bc1beaa
