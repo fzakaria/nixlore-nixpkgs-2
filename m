@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codimd: build with nodejs-12_x instead of nodejs-10_x
-Date: Wed, 09 Sep 2020 17:53:02 +0000
-Message-ID: <97463.c689721106@nixpkgs.nixlore.dev>
-In-Reply-To: <97463@nixpkgs.nixlore.dev>
-References: <97463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unityhub: fix by adding libxml2
+Date: Wed, 09 Sep 2020 17:54:59 +0000
+Message-ID: <97472.c689722128@nixpkgs.nixlore.dev>
+In-Reply-To: <97472@nixpkgs.nixlore.dev>
+References: <97472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97463#issuecomment-689721106
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97472#issuecomment-689722128
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ported to 20.09 as 3265417378b541129185ccd671105b078e14a79e.
+Duplicate #96544
