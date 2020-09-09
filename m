@@ -1,39 +1,39 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.xdis: 4.2.4 -> 5.0.4, fix build
-Date: Wed, 09 Sep 2020 00:19:25 +0000
-Message-ID: <97486@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.xdis: 4.2.4 -> 5.0.4, fix build
+Date: Wed, 09 Sep 2020 00:19:26 +0000
+Message-ID: <97486.patch.4bc7291d2b0e@nixpkgs.nixlore.dev>
+In-Reply-To: <97486@nixpkgs.nixlore.dev>
+References: <97486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97486/commits/4bc7291d2b0e8525ee2f055d7c9124f637ae0e2b
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHF: #97479
-
-@NixOS/nixos-release-managers
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-```
-https://github.com/NixOS/nixpkgs/pull/97486
-6 packages built:
-python37Packages.uncompyle6 python37Packages.unrpa python37Packages.xdis python38Packages.uncompyle6 unrpa python38Packages.xdis
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97486
-base-commit: 570dbab97567ce49e64f2cfdfc27fde781e28b71
+ pkgs/development/python-modules/xdis/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/xdis/default.nix b/pkgs/development/python-modules/xdis/default.nix
+index b4c8e46f146d..27f3c1af202d 100644
+--- a/pkgs/development/python-modules/xdis/default.nix
++++ b/pkgs/development/python-modules/xdis/default.nix
+@@ -6,14 +6,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "xdis";
+-  version = "4.2.4";
++  version = "5.0.4";
+   disabled = isPy27;
+ 
+   src = fetchFromGitHub {
+     owner = "rocky";
+     repo = "python-xdis";
+     rev = version;
+-    sha256 = "0nq6ijmj48c2dk75vmb040wgvr4y7wyjxrcm2dyvcwfk2h6phwri";
++    sha256 = "0hh5pam8dabvh0w1bks0rqfq85gjy3h6ljrzmjg0nqsaapp1g4dd";
+   };
+ 
+   checkInputs = [ pytest ];
