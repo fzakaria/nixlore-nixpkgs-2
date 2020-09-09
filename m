@@ -1,35 +1,37 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] [20.03] go: 1.13.12 -> 1.13.15, 1.14.4 -> 1.14.8
-Date: Wed, 09 Sep 2020 16:49:43 +0000
-Message-ID: <97566@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] go: 1.14.4 -> 1.14.5
+Date: Wed, 09 Sep 2020 16:49:44 +0000
+Message-ID: <97566.patch.72614e199af7@nixpkgs.nixlore.dev>
+In-Reply-To: <97566@nixpkgs.nixlore.dev>
+References: <97566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97566/commits/72614e199af7a80df8cc2ff60f33519e5889be51
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Addresses CVE-2020-16845, CVE-2020-15586, CVE-2020-14039
-Fixes #93982, #96789, #94006
-
-I didn't rebuild everything for lack of spare compute right now, is that necessary for review?
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit af1b0c92ad1cebd1816a0edac5489a91c6a6dc7c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97566
-base-commit: 243666de114ffcca224603acc33abfe4edb75a6b
+ pkgs/development/compilers/go/1.14.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/go/1.14.nix b/pkgs/development/compilers/go/1.14.nix
+index f35c339ebd07..9b8c1b987d7c 100644
+--- a/pkgs/development/compilers/go/1.14.nix
++++ b/pkgs/development/compilers/go/1.14.nix
+@@ -31,11 +31,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "go";
+-  version = "1.14.4";
++  version = "1.14.5";
+ 
+   src = fetchurl {
+     url = "https://dl.google.com/go/go${version}.src.tar.gz";
+-    sha256 = "1105qk2l4kfy1ki9n9gh8j4gfqrfgfwapa1fp38hih9aphxsy4bh";
++    sha256 = "0p1i80j3dk597ph5h6mvvv8p7rbzwmxdfb6558amcpkkj060hk6a";
+   };
+ 
+   # perl is used for testing go vet
