@@ -1,15 +1,33 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/shadowsocks: add test without plugin
-Date: Wed, 09 Sep 2020 00:26:07 +0000
-Message-ID: <97478.c689214506@nixpkgs.nixlore.dev>
-In-Reply-To: <97478@nixpkgs.nixlore.dev>
-References: <97478@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [20.09] cc-wrapper: Fix for prebuilt android
+Date: Wed, 09 Sep 2020 00:28:20 +0000
+Message-ID: <97488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97478#issuecomment-689214506
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97488
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test shadowsocks.shadowsocks shadowsocks.shadowsocks-v2ray-plugin
+###### Motivation for this change
+
+Backport of #97387.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97488
+base-commit: e83908c966ed933138687c98ea76adbdb1403c9b
