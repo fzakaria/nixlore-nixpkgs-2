@@ -1,55 +1,23 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: unityhub: network not working
-Date: Wed, 09 Sep 2020 23:34:00 +0000
-Message-ID: <97610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/config: move nano to defaultPackages
+Date: Wed, 09 Sep 2020 23:59:55 +0000
+Message-ID: <97565.rc485985384@nixpkgs.nixlore.dev>
+In-Reply-To: <97565.rc485793307@nixpkgs.nixlore.dev>
+References: <97565@nixpkgs.nixlore.dev> <97565.rc485793307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97610
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97565#discussion_r485985384
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+> diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+> @@ -1050,7 +1050,7 @@ services.transmission.settings.rpc-bind-address = "0.0.0.0";
+>     </listitem>
+>     <listitem>
+>      <para>
+> -      The option <option>defaultPackages</option> was added. It installs the packages <package>perl</package>, <package>rsync</package> and <package>strace</package> for now. They were added unconditionally to <option>systemPackages</option> before, but are not strictly necessary for a minimal NixOS install. You can set it to an empty list to have a more minimal system. Be aware that some functionality might still have an impure dependency on those packages, so things might break.
+> +      The option <option>defaultPackages</option> was added. It installs the packages <package>nano</package>, <package>perl</package>, <package>rsync</package> and <package>strace</package> for now. They were added unconditionally to <option>systemPackages</option> before, but are not strictly necessary for a minimal NixOS install. You can set it to an empty list to have a more minimal system. Be aware that some functionality might still have an impure dependency on those packages, so things might break.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Install unityhub
-2. Install unity2020 from there and create a new project
-3. Try to use the package manager or any service that requires network, it fails with some dns errors
-
-**Expected behavior**
-Network works
-
-**Screenshots**
-![image](https://user-images.githubusercontent.com/7735145/92664903-87fb4980-f305-11ea-995f-291bb3e583c6.png)
-
-
-**Additional context**
-I'm using a custom DNS setup with stubby DNS that works as it should, unsure if the application is at fault or the userenv is not correctly propagating the DNS config
-
-**Notify maintainers**
-@tesq0 
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.63, NixOS, 21.03pre-git (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.7`
- - channels(root): `"nixos-20.09pre242769.61525137fd1, nixpkgs, solaros"`
- - channels(maciej): `"nixpkgs-20.09pre242495.3c0e3697520, solaros"`
- - nixpkgs: `/home/maciej/.nix-defexpr/channels/nixpkgs`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-- unityhub
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/97610
+I agree with @davidak - I'm a big fan of removing packages causing side effects but let's keep this in `unstable` to bake for the next 6 months... we'll catch most issues that way.
