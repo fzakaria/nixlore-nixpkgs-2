@@ -1,34 +1,39 @@
-From: "misuzu" <bakalolka@gmail.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.3proxy: fix flakiness
-Date: Wed, 09 Sep 2020 03:39:39 +0000
-Message-ID: <97500.patch.fabfbffa94b3@nixpkgs.nixlore.dev>
-In-Reply-To: <97500@nixpkgs.nixlore.dev>
-References: <97500@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openfortivpn: allow config in /etc/openfortivpn
+Date: Wed, 09 Sep 2020 03:43:23 +0000
+Message-ID: <97501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97500/commits/fabfbffa94b31525bd76c3190792d4db66a5b9a3
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97501
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0c688868e7a02cb197b9c0b60339400fac904214)
----
- nixos/tests/3proxy.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Motivation for this change
 
-diff --git a/nixos/tests/3proxy.nix b/nixos/tests/3proxy.nix
-index 3e2061d7e42f..de3056f6710f 100644
---- a/nixos/tests/3proxy.nix
-+++ b/nixos/tests/3proxy.nix
-@@ -134,6 +134,10 @@ import ./make-test-python.nix ({ pkgs, ...} : {
-   };
- 
-   testScript = ''
-+    start_all()
-+
-+    peer0.wait_for_unit("network-online.target")
-+
-     peer1.wait_for_unit("3proxy.service")
-     peer1.wait_for_open_port("9999")
- 
+openfortivpn would look in the nix store for config files, which
+obviously doesn't work, so make it go to /etc/openfortivpn instead so
+we *can* configure it system-wide.
+
+Also add systemd units on Linux.
+
+Cc @madjar
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97501
+base-commit: 72b9660dc18ba347f7cd41a9504fc181a6d87dc3
