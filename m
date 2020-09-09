@@ -1,33 +1,39 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lorri: remove unnecessary output override
-Date: Wed, 09 Sep 2020 15:21:35 +0000
-Message-ID: <97548@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lorri: remove unnecessary output override
+Date: Wed, 09 Sep 2020 15:21:36 +0000
+Message-ID: <97548.patch.9557fb1b04cf@nixpkgs.nixlore.dev>
+In-Reply-To: <97548@nixpkgs.nixlore.dev>
+References: <97548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97548/commits/9557fb1b04cff2fe135ddfd647b27a9dc1390bc8
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @zowoq
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97548
-base-commit: fa0ed8d276dd48ef211c0d55251b3e8e968807b1
+ pkgs/tools/misc/lorri/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/lorri/default.nix b/pkgs/tools/misc/lorri/default.nix
+index 8c544d3f0db1..99ac31f6a0b9 100644
+--- a/pkgs/tools/misc/lorri/default.nix
++++ b/pkgs/tools/misc/lorri/default.nix
+@@ -37,6 +37,8 @@ in (rustPlatform.buildRustPackage rec {
+     inherit sha256;
+   };
+ 
++  outputs = [ "out" "man" "doc" ];
++
+   inherit cargoSha256;
+   doCheck = false;
+ 
+@@ -68,7 +70,4 @@ in (rustPlatform.buildRustPackage rec {
+       nixos = nixosTests.lorri;
+     };
+   };
+-}).overrideAttrs (old: {
+-  # add man and doc outputs to put our documentation into
+-  outputs = old.outputs or [ "out" ] ++ [ "man" "doc" ];
+ })
