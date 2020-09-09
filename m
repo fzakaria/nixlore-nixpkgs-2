@@ -1,30 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxpanel: fix build by switching to gdk-pixbuf-xlib
-Date: Wed, 09 Sep 2020 23:24:39 +0000
-Message-ID: <97608.rc485975039@nixpkgs.nixlore.dev>
-In-Reply-To: <97608.patch.5b49a74747b4@nixpkgs.nixlore.dev>
-References: <97608@nixpkgs.nixlore.dev> <97608.patch.5b49a74747b4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING.md: bump backport example
+Date: Wed, 09 Sep 2020 23:27:13 +0000
+Message-ID: <97600.c689876426@nixpkgs.nixlore.dev>
+In-Reply-To: <97600@nixpkgs.nixlore.dev>
+References: <97600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97608#discussion_r485975039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97600#issuecomment-689876426
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/lxde/core/lxpanel/default.nix b/pkgs/desktops/lxde/core/lxpanel/default.nix
-> @@ -14,10 +14,17 @@ stdenv.mkDerivation rec {
-> [...]
->    nativeBuildInputs = [ pkgconfig gettext m4 intltool libxmlxx ];
->    buildInputs = [
-> -    keybinder gtk2 libX11 libfm libwnck libXmu libXpm cairo gdk-pixbuf
-> +    keybinder gtk2 libX11 libfm libwnck libXmu libXpm cairo gdk-pixbuf gdk-pixbuf-xlib.dev
->      menu-cache lxmenu-data m4 wirelesstools
->    ] ++ stdenv.lib.optional supportAlsa alsaLib;
->  
-> +  preConfigure = ''
-
-Sorry, one last thing
-```suggestion
- postPatch = ''
-```
+Usually we do this when it's released, but I guess it makes more sense to do it when it's branched https://github.com/NixOS/nixpkgs/pull/97141/files. An alternative is to make the example non literal
