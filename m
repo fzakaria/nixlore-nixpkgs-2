@@ -1,35 +1,40 @@
-From: "teh" <teh@users.noreply.github.com>
+From: "Tom Hunger" <tehunger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] zict: disable python 2 and 3.5.
-Date: Wed, 09 Sep 2020 21:57:24 +0000
-Message-ID: <97605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] zict: disable build for Python older than 3.6
+Date: Wed, 09 Sep 2020 21:57:25 +0000
+Message-ID: <97605.patch.3c9f61240f8d@nixpkgs.nixlore.dev>
+In-Reply-To: <97605@nixpkgs.nixlore.dev>
+References: <97605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97605/commits/3c9f61240f8dcf3c922bc3ad53cc581331072dcb
 X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of ZHF in #97479
-
-###### Motivation for this change
-
-Zero hydra failures
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+No longer supported as of
+https://github.com/dask/zict/commit/4d5e14dadba940235a59f7e5076653cf7d51d27d
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97605
-base-commit: 3072630c317e373958e6dec2c940f0c286d04d97
+ pkgs/development/python-modules/zict/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/zict/default.nix b/pkgs/development/python-modules/zict/default.nix
+index 0aa379322ee6..c5629a6fb73f 100644
+--- a/pkgs/development/python-modules/zict/default.nix
++++ b/pkgs/development/python-modules/zict/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, buildPythonPackage, fetchPypi
+-, pytest, heapdict }:
++, pytest, heapdict, pythonOlder }:
+ 
+ buildPythonPackage rec {
+   pname = "zict";
+@@ -10,6 +10,8 @@ buildPythonPackage rec {
+     sha256 = "8e2969797627c8a663575c2fc6fcb53a05e37cdb83ee65f341fc6e0c3d0ced16";
+   };
+ 
++  disabled = pythonOlder "3.6";
++
+   buildInputs = [ pytest ];
+   propagatedBuildInputs = [ heapdict ];
+ 
