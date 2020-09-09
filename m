@@ -1,67 +1,36 @@
-From: "wheelsandmetal" <wheelsandmetal@users.noreply.github.com>
+From: "zookatron" <zookatron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Allegro 4.4.3: Malformed UTF-8 character (fatal)
-Date: Wed, 09 Sep 2020 18:24:56 +0000
-Message-ID: <97579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] csvkit: fix failing test
+Date: Wed, 09 Sep 2020 18:30:38 +0000
+Message-ID: <97580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97579
-X-GitHub-Login: wheelsandmetal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97580
+X-GitHub-Login: zookatron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building `allegro` with `nix-shell -p allegro` (on nixpkgs unstable) leads to
-```sh
-utf8 "\xB0" does not map to Unicode at /nix/store/jjnl8b9gd6ri1bwfrkcbsz169qhj7asb-texinfo-6.7/share/texinfo/Texinfo/ParserNonXS.pm line 1796, <FH> line 18520.
-Malformed UTF-8 character: \xb0 (unexpected continuation byte 0xb0, with no preceding start byte) in pattern match (m//) at /nix/store/jjnl8b9gd6ri1bwfrkcbsz169qhj7asb-texinfo-6.7/share/texinfo/Texinfo/ParserNonXS.pm line 3364.
-Malformed UTF-8 character (fatal) at /nix/store/jjnl8b9gd6ri1bwfrkcbsz169qhj7asb-texinfo-6.7/share/texinfo/Texinfo/ParserNonXS.pm line 3364.
-make[2]: *** [docs/CMakeFiles/docs.dir/build.make:435: docs/info/allegro.info] Error 25
-make[1]: *** [CMakeFiles/Makefile2:647: docs/CMakeFiles/docs.dir/all] Error 2
-make[1]: *** Waiting for unfinished jobs....
-```
-I found [this](https://bugzilla.redhat.com/show_bug.cgi?id=1767827) identical issue from 2019 in RedHat.
+###### Motivation for this change
+ZHF: #97479
 
-They claim this patch
-```patch
-diff -up allegro-4.4.3/docs/src/allegro._tx.orig allegro-4.4.3/docs/src/allegro._tx
---- allegro-4.4.3/docs/src/allegro._tx.orig     2019-02-02 20:28:46.000000000 +0100
-+++ allegro-4.4.3/docs/src/allegro._tx  2019-11-04 11:12:39.352699777 +0100
-@@ -23,6 +23,7 @@
- @man_shortdesc_force1=allegro
- @man_shortdesc_force2=Allegro game programming library.
- @$\input texinfo
-+@$@documentencoding ISO-8859-1
- @$@setfilename allegro.inf
- @$@settitle Allegro Manual
- @$@setchapternewpage odd
-```
-fixes the issue, however I haven't tested this. (Mainly because I don't know how)
+The build for this package was failing due to failing tests that were caused by a breaking change in a dependency. The requirements.txt for this package does not pin specific versions so it was trying to build with the new version of the dependency and failing. This commit overrides the version of the dependency that is used to build the package.
 
-I'd be happy to try to fix this, looks like just adding that patch will do the trick, but I'm new to nixpkgs
+(cherry picked from commit 32c9ee2cfc18cf9d798011b3822c176a2ce819d9)
 
-**Notify maintainers**
-@chkno @7c6f434c
+###### Things done
 
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.54, NixOS, 20.09pre236721.840c782d507 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.7`
- - channels(jakob): `""`
- - channels(root): `"home-manager, nixos-20.09pre242769.61525137fd1, nixos-hardware"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/97579
+GitHub: https://github.com/NixOS/nixpkgs/pull/97580
+base-commit: 3265417378b541129185ccd671105b078e14a79e
