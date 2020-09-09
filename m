@@ -1,15 +1,15 @@
-From: "badmutex" <badmutex@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: 3.1.1929.45-1 -> 3.2.1967.47-1
-Date: Wed, 09 Sep 2020 15:35:56 +0000
-Message-ID: <96842.closed.1599665756@nixpkgs.nixlore.dev>
-In-Reply-To: <96842@nixpkgs.nixlore.dev>
-References: <96842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Electron updates
+Date: Wed, 09 Sep 2020 15:43:29 +0000
+Message-ID: <96871.c689647402@nixpkgs.nixlore.dev>
+In-Reply-To: <96871@nixpkgs.nixlore.dev>
+References: <96871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96842
-X-GitHub-Login: badmutex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96871#issuecomment-689647402
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Backport to 20.09 here: https://github.com/NixOS/nixpkgs/pull/97552
