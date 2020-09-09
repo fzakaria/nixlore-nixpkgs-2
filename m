@@ -1,20 +1,34 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Waybar fonts broken by #97146
-Date: Wed, 09 Sep 2020 19:13:28 +0000
-Message-ID: <97585.c689761326@nixpkgs.nixlore.dev>
-In-Reply-To: <97585@nixpkgs.nixlore.dev>
-References: <97585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hackage2nix: remove hsmagick
+Date: Wed, 09 Sep 2020 19:16:41 +0000
+Message-ID: <97588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97585#issuecomment-689761326
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97588
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-AFAICT your system is on 20.03, and you want to run waybar from unstable? I am afraid this bug might be related to the breaking fontconfig changes in master.
+https://github.com/NixOS/nixpkgs/pull/82564
 
-Can you try the workaround from https://github.com/NixOS/nixpkgs/issues/94073#issuecomment-668775738?
-`nix run -f https://github.com/NixOS/nixpkgs/archive/5717d9d2f7ca0662291910c52f1d7b95b568fec2.tar.gz fontconfig -c fc-cache -f`
+###### Motivation for this change
+It depends on jasper which is being removed https://github.com/NixOS/nixpkgs/pull/82564. I hope I did this correctly.
 
-#94073 cc @jtojnar
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97588
+base-commit: 709b3b8941ffa7e3b627f69387716f16f7a2e3f0
