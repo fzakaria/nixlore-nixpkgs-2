@@ -1,32 +1,27 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "jojosch" <jojosch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/caddy: add support for caddy v2 (take 2)
-Date: Wed, 09 Sep 2020 06:18:17 +0000
-Message-ID: <97217.c689332544@nixpkgs.nixlore.dev>
-In-Reply-To: <97217@nixpkgs.nixlore.dev>
-References: <97217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mailhog: 1.0.0 -> 1.0.1
+Date: Wed, 09 Sep 2020 06:22:52 +0000
+Message-ID: <97445.rc485365167@nixpkgs.nixlore.dev>
+In-Reply-To: <97445.rc485212254@nixpkgs.nixlore.dev>
+References: <97445@nixpkgs.nixlore.dev> <97445.rc485212254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97217#issuecomment-689332544
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97445#discussion_r485365167
+X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think this is a regression caused by this PR, but for some reason, it's emitting a StartLimitIntervalSec in the wrong section (should be under [Unit] as of some time in 2017 according to [the mailing list](https://lists.freedesktop.org/archives/systemd-devel/2017-July/039255.html)).
+> diff --git a/pkgs/servers/mail/mailhog/default.nix b/pkgs/servers/mail/mailhog/default.nix
+> @@ -11,15 +11,13 @@ buildGoPackage rec {
+> [...]
+> +    sha256 = "124216850572r1h0ii7ad6jd1cd5czcvkz7k2jzvjb4pv2kl8p3y";
+>    };
+>  
+> -  goDeps = ./deps.nix;
+> -
+>    meta = with stdenv.lib; {
+>      description = "Web and API based SMTP testing";
+>      homepage = "https://github.com/mailhog/MailHog";
 
-Here's the generated service file:
-
-```ini
-[Unit]
-After=network-online.target
-Description=Caddy web server
-Wants=network-online.target
-
-[Service]
-# ... snip ...
-StartLimitIntervalSec=14400
-TimeoutStopSec=5s
-Type=simple
-User=caddy
-
-```
+added the changelog entry
