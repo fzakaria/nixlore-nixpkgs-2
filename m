@@ -1,67 +1,55 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mlton: fix build
-Date: Wed, 09 Sep 2020 17:56:32 +0000
-Message-ID: <97576.patch.a7f9d336b7fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mlton: use callPackage
+Date: Wed, 09 Sep 2020 17:56:33 +0000
+Message-ID: <97576.patch.ad0d43e1a714@nixpkgs.nixlore.dev>
 In-Reply-To: <97576@nixpkgs.nixlore.dev>
 References: <97576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97576/commits/a7f9d336b7fa7c0a14f056e5acdadae9d7b3c58e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97576/commits/ad0d43e1a714e7fcc10aef96c61a726d6254217b
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/mlton/default.nix         | 6 +++---
- pkgs/development/compilers/mlton/from-git-source.nix | 3 +++
- 2 files changed, 6 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/mlton/default.nix | 17 ++++++-----------
+ 1 file changed, 6 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/development/compilers/mlton/default.nix b/pkgs/development/compilers/mlton/default.nix
-index aaf588851402..67dfd3d26898 100644
+index 67dfd3d26898..e4381774781c 100644
 --- a/pkgs/development/compilers/mlton/default.nix
 +++ b/pkgs/development/compilers/mlton/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, fetchgit, patchelf, gmp }:
-+{ stdenv, fetchurl, fetchgit, patchelf, gmp, which }:
+@@ -1,26 +1,21 @@
+-{ stdenv, fetchurl, fetchgit, patchelf, gmp, which }:
++{ callPackage }:
++
  rec {
-   mlton20130715 = import ./20130715.nix {
-     inherit stdenv fetchurl patchelf gmp;
-@@ -13,7 +13,7 @@ rec {
+-  mlton20130715 = import ./20130715.nix {
+-    inherit stdenv fetchurl patchelf gmp;
+-  };
++  mlton20130715 = callPackage ./20130715.nix {};
+ 
+-  mlton20180207Binary = import ./20180207-binary.nix {
+-    inherit stdenv fetchurl patchelf gmp;
+-  };
++  mlton20180207Binary = callPackage ./20180207-binary.nix {};
+ 
+-  mlton20180207 = import ./from-git-source.nix {
++  mlton20180207 = callPackage ./from-git-source.nix {
+     mltonBootstrap = mlton20180207Binary;
      version = "20180207";
      rev = "on-20180207-release";
      sha256 = "00rdd2di5x1dzac64il9z05m3fdzicjd3226wwjyynv631jj3q2a";
--    inherit stdenv fetchgit gmp;
-+    inherit stdenv fetchgit gmp which;
+-    inherit stdenv fetchgit gmp which;
    };
  
-   mltonHEAD = import ./from-git-source.nix {
-@@ -21,6 +21,6 @@ rec {
+-  mltonHEAD = import ./from-git-source.nix {
++  mltonHEAD = callPackage ./from-git-source.nix {
+     mltonBootstrap = mlton20180207Binary;
      version = "HEAD";
      rev = "e149c9917cfbfe6aba5c986a958ed76d5cc6cfde";
      sha256 = "0a0j1i0f0fxw2my1309srq5j3vz0kawrrln01gxms2m5hy5dl50d";
--    inherit stdenv fetchgit gmp;
-+    inherit stdenv fetchgit gmp which;
+-    inherit stdenv fetchgit gmp which;
    };
  }
-diff --git a/pkgs/development/compilers/mlton/from-git-source.nix b/pkgs/development/compilers/mlton/from-git-source.nix
-index 2585b599caf3..dc5862e6e3d8 100644
---- a/pkgs/development/compilers/mlton/from-git-source.nix
-+++ b/pkgs/development/compilers/mlton/from-git-source.nix
-@@ -6,6 +6,7 @@
- , sha256
- , stdenv
- , version
-+, which
- }:
- 
- stdenv.mkDerivation {
-@@ -16,6 +17,8 @@ stdenv.mkDerivation {
-     inherit url rev sha256;
-   };
- 
-+  nativeBuildInputs = [ which ];
-+
-   buildInputs = [mltonBootstrap gmp];
- 
-   preBuild = ''
