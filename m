@@ -1,34 +1,38 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "makefu" <github@syntax-fehler.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyhaversion: add missing semantic-version
-Date: Wed, 09 Sep 2020 18:18:14 +0000
-Message-ID: <97578@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyhaversion: add missing semantic-version
+Date: Wed, 09 Sep 2020 18:18:15 +0000
+Message-ID: <97578.patch.92bf2d7c03f0@nixpkgs.nixlore.dev>
+In-Reply-To: <97578@nixpkgs.nixlore.dev>
+References: <97578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97578/commits/92bf2d7c03f0d93334b229e612f9f365a7db72b2
 X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#97479 , fix pyhaversion build by adding missing dependency
-
-tested py3.6,3.7,3.8
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97578
-base-commit: 3adf44128466a5f8fef31ce563e5620c7bc1beaa
+ pkgs/development/python-modules/pyhaversion/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/pyhaversion/default.nix b/pkgs/development/python-modules/pyhaversion/default.nix
+index 4fb28fb762dd..b6ef4bc4a8ba 100644
+--- a/pkgs/development/python-modules/pyhaversion/default.nix
++++ b/pkgs/development/python-modules/pyhaversion/default.nix
+@@ -5,6 +5,7 @@
+ # propagatedBuildInputs
+ , aiohttp
+ , async-timeout
++, semantic-version
+ # buildInputs
+ , pytestrunner
+ # checkInputs
+@@ -27,6 +28,7 @@ buildPythonPackage rec {
+   propagatedBuildInputs = [
+     aiohttp
+     async-timeout
++    semantic-version
+   ];
+ 
+   buildInputs = [
