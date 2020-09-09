@@ -1,67 +1,29 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] texlive: fix arara
-Date: Wed, 09 Sep 2020 22:51:26 +0000
-Message-ID: <97609.patch.37d65c869884@nixpkgs.nixlore.dev>
-In-Reply-To: <97609@nixpkgs.nixlore.dev>
-References: <97609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/config: move nano to defaultPackages
+Date: Wed, 09 Sep 2020 23:03:06 +0000
+Message-ID: <97565.rc485968415@nixpkgs.nixlore.dev>
+In-Reply-To: <97565.rc485793307@nixpkgs.nixlore.dev>
+References: <97565@nixpkgs.nixlore.dev> <97565.rc485793307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97609/commits/37d65c869884689a79655d9df19ba0b2534a423d
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97565#discussion_r485968415
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/typesetting/tex/texlive/default.nix  | 17 ++++++++++++++++-
- .../typesetting/tex/texlive/fixedHashes.nix     |  2 +-
- 2 files changed, 17 insertions(+), 2 deletions(-)
+> diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+> @@ -1050,7 +1050,7 @@ services.transmission.settings.rpc-bind-address = "0.0.0.0";
+>     </listitem>
+>     <listitem>
+>      <para>
+> -      The option <option>defaultPackages</option> was added. It installs the packages <package>perl</package>, <package>rsync</package> and <package>strace</package> for now. They were added unconditionally to <option>systemPackages</option> before, but are not strictly necessary for a minimal NixOS install. You can set it to an empty list to have a more minimal system. Be aware that some functionality might still have an impure dependency on those packages, so things might break.
+> +      The option <option>defaultPackages</option> was added. It installs the packages <package>nano</package>, <package>perl</package>, <package>rsync</package> and <package>strace</package> for now. They were added unconditionally to <option>systemPackages</option> before, but are not strictly necessary for a minimal NixOS install. You can set it to an empty list to have a more minimal system. Be aware that some functionality might still have an impure dependency on those packages, so things might break.
 
-diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
-index a2651c63e1d6..cc6763e9ee91 100644
---- a/pkgs/tools/typesetting/tex/texlive/default.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/default.nix
-@@ -2,7 +2,7 @@
-   - source: ../../../../../doc/languages-frameworks/texlive.xml
-   - current html: https://nixos.org/nixpkgs/manual/#sec-language-texlive
- */
--{ stdenv, lib, fetchurl, runCommand, writeText, buildEnv
-+{ stdenv, lib, fetchurl, fetchpatch, runCommand, writeText, buildEnv
- , callPackage, ghostscriptX, harfbuzz, poppler_min
- , makeWrapper, python, ruby, perl
- , useFixedHashes ? true
-@@ -57,6 +57,21 @@ let
-       collection-plaingeneric = orig.collection-plaingeneric // {
-         deps = orig.collection-plaingeneric.deps // { inherit (tl) xdvi; };
-       };
-+
-+      # TODO revert for texlive 2020
-+      arara = lib.recursiveUpdate orig.arara {
-+        postUnpack = let
-+          arara_jar_fix = fetchpatch {
-+            url = "https://github.com/TeX-Live/texlive-source/commit/dbaf12f4a47dcd62bcc96346f65493fda3fec2c8.diff";
-+            sha256 = "148knr8k6sm6fpyj31kdq85yxvzvwp1prjha3f07q24kbar2l830";
-+          };
-+        in ''
-+          if [ -f "$out"/scripts/arara/arara.sh ]; then
-+            cd "$out"/scripts/
-+            patch -p4 <${arara_jar_fix}
-+          fi
-+        '';
-+      };
-     }); # overrides
- 
-     # tl =
-diff --git a/pkgs/tools/typesetting/tex/texlive/fixedHashes.nix b/pkgs/tools/typesetting/tex/texlive/fixedHashes.nix
-index e7ea017ac162..758b24f98e07 100644
---- a/pkgs/tools/typesetting/tex/texlive/fixedHashes.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/fixedHashes.nix
-@@ -553,7 +553,7 @@
- "adhocfilelist-2019"="l8ayz7mqaa5lma2bvqb2brc879y0viij";
- "adhocfilelist.doc-2019"="gm20nhwq88s1cmch3pcgkqnyahb5gnri";
- "adhocfilelist.source-2019"="3qx23im0z07cnk2bd5vrskl153zxy6ff";
--"arara-4.0.6"="qk5dq5f0il52m1gp8ckd7ilqbmpkvfmj";
-+"arara-4.0.6"="6jhbdl9kh0d7iaq9qrl71kqzrmvvx9ya";
- "arara.doc-4.0.6"="rvkrcair91scrk763igaj9mmi23n5j7x";
- "arara.source-4.0.6"="s7rlspqx9dqsbixbnmnaz9hh7gwkmkfi";
- "asymptote-2.49"="ka921kxzvyq3hi5frln4hh7qg1kfgch7";
+Yes, we could.
+
+I want that defaultPackages can really be set to empty without causing any issues, so i would like more testing on unstable...
+
+In this case it might be ok.
+
+I have micro installed and use it most of the time, but git still opens nano. I haven't made the effort to change that yet. Have you tested for example such a case? And there might be edgecases like with rsync and nixops.
