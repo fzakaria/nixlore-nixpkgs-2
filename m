@@ -1,38 +1,21 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "trevorcook" <trevorcook@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZERO Hydra Failures 20.09
-Date: Wed, 09 Sep 2020 14:42:34 +0000
-Message-ID: <97479.c689608758@nixpkgs.nixlore.dev>
-In-Reply-To: <97479@nixpkgs.nixlore.dev>
-References: <97479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add an "addPackages" utility to python buildEnv
+Date: Wed, 09 Sep 2020 14:48:12 +0000
+Message-ID: <97467.c689612277@nixpkgs.nixlore.dev>
+In-Reply-To: <97467@nixpkgs.nixlore.dev>
+References: <97467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97479#issuecomment-689608758
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97467#issuecomment-689612277
+X-GitHub-Login: trevorcook
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @makefu you could try to build them with the command i posted in this thread
-
-I actually tried that but the build it looks like the process fails pre-build. I am now in the progress of trying to fix all evaluation errors
-
+Thanks FRidh for reviewing this and for the alternative. I've tried for a few hours to provide a low code-impact replacement based on your suggestion, but what I am coming up with seems to need to something like the following added to `python/default.nix`:
 ```
-~/nixpkgs git reset --hard upstream/master                                  
-HEAD is now at 5d131d33268 Merge pull request #97540 from danieldk/fix-clpeak
-~/nixpkgs nix-build maintainers/scripts/build.nix --argstr maintainer makefu --show-trace --keep-going
-error: while evaluating the attribute 'drvPath' at /home/makefu/nixpkgs/lib/customisation.nix:163:7:
-while evaluating the attribute 'buildInputs' of the derivation 'python2.7-aresponses-2.0.0' at /home/makefu/nixpkgs/pkgs/development/interpreters/python/mk-python-derivation.nix:108:5:
-while evaluating 'getOutput' at /home/makefu/nixpkgs/lib/attrsets.nix:464:23, called from undefined position:
-while evaluating anonymous function at /home/makefu/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:143:17, called from undefined position:
-while evaluating 'callPackageWith' at /home/makefu/nixpkgs/lib/customisation.nix:117:35, called from /home/makefu/nixpkgs/pkgs/top-level/python-packages.nix:5446:20:
-while evaluating 'makeOverridable' at /home/makefu/nixpkgs/lib/customisation.nix:67:24, called from /home/makefu/nixpkgs/lib/customisation.nix:121:8:
-while evaluating anonymous function at /home/makefu/nixpkgs/pkgs/development/python-modules/pytest-asyncio/default.nix:1:1, called from /home/makefu/nixpkgs/lib/customisation.nix:69:16:
-while evaluating 'makeOverridablePythonPackage' at /home/makefu/nixpkgs/pkgs/top-level/python-packages.nix:36:37, called from /home/makefu/nixpkgs/pkgs/development/python-modules/pytest-asyncio/default.nix:2:1:
-while evaluating 'makeOverridable' at /home/makefu/nixpkgs/lib/customisation.nix:67:24, called from /home/makefu/nixpkgs/pkgs/top-level/python-packages.nix:38:12:
-while evaluating anonymous function at /home/makefu/nixpkgs/pkgs/development/interpreters/python/mk-python-derivation.nix:31:1, called from /home/makefu/nixpkgs/lib/customisation.nix:69:16:
-pytest-asyncio-0.14.0 not supported for interpreter python2.7
+passthruFun = ... 
+  envBuild =add-AddPackages (callPackage ./wrapper.nix { python = self; inherit (pythonPackages) requiredPythonModules; };
+  withPackages = add-addPackages (import ./with-packages.nix { inherit buildEnv pythonPackages;};)
 ```
-
-I'll be back once i finished that and maybe encountered some actual build errors.
-
-EDIT: is it preferable to pool all the py3k-related evaluation fixes ( disabled = !isPy3k; ) or should i create a PR for each package?
+I've not got it working, and I need to get on to other things, so I wanted to ask if it is worth pursuing. You said you are against adding this to `withPackages`. Does this mean you have some issues just with the implementation i proposed, or is it more along the lines that you think an `addPackages` type extension is the wrong move in the first place? If its worth pursuing, could you give some guidance on what would be preferrable? Integrated into `buildEnv`s `wrapper.nix`? A separate `add-packages.nix` that would modify the `passthruFun.buildEnv` and `passthruFun.withPackages`?
