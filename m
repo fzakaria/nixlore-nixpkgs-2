@@ -1,25 +1,34 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "arapov" <arapov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thermald: 2.2 -> 2.3
-Date: Wed, 09 Sep 2020 05:36:51 +0000
-Message-ID: <97469.c689316282@nixpkgs.nixlore.dev>
-In-Reply-To: <97469@nixpkgs.nixlore.dev>
-References: <97469@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodePackages.node-red: fix build
+Date: Wed, 09 Sep 2020 05:45:27 +0000
+Message-ID: <97504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97469#issuecomment-689316282
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97504
+X-GitHub-Login: arapov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran:
-```
-$ nix-shell -p nixpkgs-fmt --run "nixpkgs-fmt pkgs/tools/system/thermald/default.nix"
-these paths will be fetched (0.90 MiB download, 3.64 MiB unpacked):
-  /nix/store/2yv66xci59v5pjl56zmhv5i1rrv1fizb-nixpkgs-fmt-1.0.0
-  /nix/store/bgdqr36i8csfda3yfq5asbcnsdkwrklc-bash-interactive-4.4-p23-dev
-copying path '/nix/store/bgdqr36i8csfda3yfq5asbcnsdkwrklc-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
-copying path '/nix/store/2yv66xci59v5pjl56zmhv5i1rrv1fizb-nixpkgs-fmt-1.0.0' from 'https://cache.nixos.org'...
-0 / 1 have been reformatted
-```
-I don't know why no reformatting was applied. Fixed up the sorting and all other issues manually.
+###### Motivation for this change
+
+resolves build issue #89205
+
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97504
+base-commit: 607b0ae7aeb28227b8941c9a565ac20b0d38f6d5
