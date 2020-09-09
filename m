@@ -1,38 +1,40 @@
 From: "makefu" <github@syntax-fehler.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.aresponses: only py3k
-Date: Wed, 09 Sep 2020 16:15:08 +0000
-Message-ID: <97560.patch.467dcc5b7516@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.pyhaversion: py3k only
+Date: Wed, 09 Sep 2020 16:15:09 +0000
+Message-ID: <97560.patch.b30dfc4f4bab@nixpkgs.nixlore.dev>
 In-Reply-To: <97560@nixpkgs.nixlore.dev>
 References: <97560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97560/commits/467dcc5b75165a8a62d84b932a44f6393275b6fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97560/commits/b30dfc4f4bab7a1be10946b43b4e5ca0048265ff
 X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aresponses/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/python-modules/pyhaversion/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/aresponses/default.nix b/pkgs/development/python-modules/aresponses/default.nix
-index c790f4804105..56093192d6c7 100644
---- a/pkgs/development/python-modules/aresponses/default.nix
-+++ b/pkgs/development/python-modules/aresponses/default.nix
-@@ -6,12 +6,15 @@
- # buildInputs
- , pytest
- , pytest-asyncio
+diff --git a/pkgs/development/python-modules/pyhaversion/default.nix b/pkgs/development/python-modules/pyhaversion/default.nix
+index 381ec45388bf..4fb28fb762dd 100644
+--- a/pkgs/development/python-modules/pyhaversion/default.nix
++++ b/pkgs/development/python-modules/pyhaversion/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
 +, isPy3k
- }:
+ # propagatedBuildInputs
+ , aiohttp
+ , async-timeout
+@@ -15,6 +16,9 @@ buildPythonPackage rec {
+   pname = "pyhaversion";
+   version = "3.3.0";
  
- buildPythonPackage rec {
-   pname = "aresponses";
-   version = "2.0.0";
- 
++  # needs aiohttp which is py3k-only
 +  disabled = !isPy3k;
 +
    src = fetchPypi {
      inherit pname version;
-     sha256 = "58693a6b715edfa830a20903ee1d1b2a791251923f311b3bebf113e8ff07bb35";
+     sha256 = "376a1b232a26035bc82d64affa1c4f312d782234fe5453e8d0f9e1350a97be5b";
