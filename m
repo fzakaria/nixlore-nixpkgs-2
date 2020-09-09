@@ -1,15 +1,17 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncftp: do not override $TMPDIR
-Date: Wed, 09 Sep 2020 20:13:57 +0000
-Message-ID: <97584.c689796642@nixpkgs.nixlore.dev>
-In-Reply-To: <97584@nixpkgs.nixlore.dev>
-References: <97584@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [20.09] lxd: Backport #97550
+Date: Wed, 09 Sep 2020 20:15:57 +0000
+Message-ID: <97593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97584#issuecomment-689796642
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97593
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported as b0349fc6e1e0315b652e0077e0e33caea3d97769
+This pull request backports https://github.com/NixOS/nixpkgs/pull/97550 for 20.09.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97593
+base-commit: 16b3748827a181945897c5e2caee32959fda6ba4
