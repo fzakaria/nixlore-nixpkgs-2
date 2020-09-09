@@ -1,19 +1,37 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/build: skip packages without meta
-Date: Wed, 09 Sep 2020 13:09:09 +0000
-Message-ID: <97514.c689551987@nixpkgs.nixlore.dev>
-In-Reply-To: <97514@nixpkgs.nixlore.dev>
-References: <97514@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clpeak: fix build
+Date: Wed, 09 Sep 2020 13:11:12 +0000
+Message-ID: <97540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97514#issuecomment-689551987
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97540
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sikmir yes, you could add a check here after the `)`:
+###### Motivation for this change
 
-https://github.com/NixOS/nixpkgs/blob/793017e93ab42eb2a8e0b8a9897a64d6655617c9/maintainers/scripts/build.nix#L34-L38
+The build of clpeak recently started failing because opencl-clhpp was
+updated. The latest version of opencl-hpp does not ship the deprecated
+cl.hpp header anymore.
 
-something like `&& (includesDarwin pkg.meta.platforms)` (not sure how to implement `inlcudesDarwin`. there's probably a function somewhere in nixpkgs that can do that)
+ZHF: #97479
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97540
+base-commit: 793017e93ab42eb2a8e0b8a9897a64d6655617c9
