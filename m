@@ -1,33 +1,20 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix arch eval error introduced in #61019
-Date: Wed, 09 Sep 2020 19:07:16 +0000
-Message-ID: <97587.patch.8f3efbde4e5d@nixpkgs.nixlore.dev>
-In-Reply-To: <97587@nixpkgs.nixlore.dev>
-References: <97587@nixpkgs.nixlore.dev>
+Subject: Re: Waybar fonts broken by #97146
+Date: Wed, 09 Sep 2020 19:13:28 +0000
+Message-ID: <97585.c689761326@nixpkgs.nixlore.dev>
+In-Reply-To: <97585@nixpkgs.nixlore.dev>
+References: <97585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97587/commits/8f3efbde4e5d5d5f6af97e8f7e199f37d51d9faa
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97585#issuecomment-689761326
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This occurs when using a `platform.gcc.arch` that isn't one of the
-pre-existing hard-coded options.
----
- lib/systems/architectures.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+AFAICT your system is on 20.03, and you want to run waybar from unstable? I am afraid this bug might be related to the breaking fontconfig changes in master.
 
-diff --git a/lib/systems/architectures.nix b/lib/systems/architectures.nix
-index 9d1c29fd9f0b..bfecaec1ae88 100644
---- a/lib/systems/architectures.nix
-+++ b/lib/systems/architectures.nix
-@@ -60,7 +60,7 @@ rec {
-   };
- 
-   predicates = let
--    featureSupport = feature: x: builtins.elem feature features.${x};
-+    featureSupport = feature: x: builtins.elem feature features.${x} or [];
-   in {
-     sse3Support    = featureSupport "sse3";
-     ssse3Support   = featureSupport "ssse3";
+Can you try the workaround from https://github.com/NixOS/nixpkgs/issues/94073#issuecomment-668775738?
+`nix run -f https://github.com/NixOS/nixpkgs/archive/5717d9d2f7ca0662291910c52f1d7b95b568fec2.tar.gz fontconfig -c fc-cache -f`
+
+#94073 cc @jtojnar
