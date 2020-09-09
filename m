@@ -1,24 +1,37 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "wkral" <wkral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] instead: 3.3.1 -> 3.3.2; fix compilation
-Date: Wed, 09 Sep 2020 17:36:05 +0000
-Message-ID: <97562.r485251221@nixpkgs.nixlore.dev>
-In-Reply-To: <97562@nixpkgs.nixlore.dev>
-References: <97562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] python3Packages.jq: 0.1.8 -> 1.0.2
+Date: Wed, 09 Sep 2020 17:37:31 +0000
+Message-ID: <97572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97562#pullrequestreview-485251221
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97572
+X-GitHub-Login: wkral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+(cherry picked from commit cf54ef99b63a38a99cee677ecf1daf32b95358e1)
 
-LGTM
+###### Motivation for this change
 
-Result of nixpkgs-review pr 97562 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+ZHF: #97479
 
-- instead
-- instead-launcher
+I'll add a comment when this builds successfully on Hydra `trunk-combined`
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97572
+base-commit: 1d6f2020d13f970c7ccca2f9a0d43a0bd3e3d485
