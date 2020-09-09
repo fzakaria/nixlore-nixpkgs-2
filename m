@@ -1,19 +1,39 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "ryneeverett" <ryneeverett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chrony: Create state directory with correct owner.
-Date: Wed, 09 Sep 2020 22:36:52 +0000
-Message-ID: <97592.c689858906@nixpkgs.nixlore.dev>
-In-Reply-To: <97592@nixpkgs.nixlore.dev>
-References: <97592@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lxpanel: fix build by switching to gdk-pixbuf-xlib
+Date: Wed, 09 Sep 2020 22:41:18 +0000
+Message-ID: <97608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97592#issuecomment-689858906
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97608
+X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, that's odd. The [documented behaviour of  `StateDirectory`](https://www.freedesktop.org/software/systemd/man/systemd.exec.html#RuntimeDirectory=) is clearly to chown that directory to root. At first I thought that having that file owned by chrony would be enough but I don't think it is because chrony does a create+rename to write it. So unless it has a less safe fallback for when it doesn't have permissions it would fail if that directory every got chowned to root. I am quite curious how it is working on your system. Does your `chronyd.service` file have the `StateDirectory=` set?
+###### Motivation for this change
 
-> Since it's dropping privileges (-u chrony) this really shouldn't be a problem.
+The build has been broken since gdk-pixbuf-xlib was broken out into a
+separate package in #88086.
 
-I'm not quite sure I understand. Do you mean that it shouldn't be a problem not running as root because it drops privileges anyways or it shouldn't be a problem to write that file because it is started as root?
+For some reason if I just add gdk-pixbuf-xlib.dev the headers don't make it
+into CFLAGS.
+
+ZHF: #97479
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97608
+base-commit: fbefec0d3e1fde1ad36b661d44935959532b1c1c
