@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: All faust software fails to build: impure path in link
-Date: Wed, 09 Sep 2020 16:11:24 +0000
-Message-ID: <97531.c689664752@nixpkgs.nixlore.dev>
-In-Reply-To: <97531@nixpkgs.nixlore.dev>
-References: <97531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi: 3.1.1929.45-1 -> 3.3.2022.39-1
+Date: Wed, 09 Sep 2020 16:15:31 +0000
+Message-ID: <97551.r485184554@nixpkgs.nixlore.dev>
+In-Reply-To: <97551@nixpkgs.nixlore.dev>
+References: <97551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97531#issuecomment-689664752
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97551#pullrequestreview-485184554
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I expect that script we have in wrapper gets confused by (re-)definition of `$TMP`.
+Approved.
+
+Reviewed-by: NeQuissimus <NeQuissimus@users.noreply.github.com>
