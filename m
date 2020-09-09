@@ -1,39 +1,40 @@
 From: "IvarWithoutBones" <ivar.scholten@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] xwallpaper: remove libseccomp dependency
-Date: Wed, 09 Sep 2020 15:05:10 +0000
-Message-ID: <97547.patch.89c2e38e83c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] xwallpaper: formatting fix
+Date: Wed, 09 Sep 2020 15:05:11 +0000
+Message-ID: <97547.patch.6aca5b354b92@nixpkgs.nixlore.dev>
 In-Reply-To: <97547@nixpkgs.nixlore.dev>
 References: <97547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97547/commits/89c2e38e83c005afec52c5ce8b8b8c0b383799eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97547/commits/6aca5b354b92a7bc6584ff87815cb12e6d7d36b7
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4008f2c6ea6595c87c4c80ce57105a60ef5fdfea)
+(cherry picked from commit cff6e7b161fd1cc4df9ba09374a0df0f23b34b69)
 ---
- pkgs/tools/X11/xwallpaper/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/X11/xwallpaper/default.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/X11/xwallpaper/default.nix b/pkgs/tools/X11/xwallpaper/default.nix
-index ad2995b4ca60..ff33055d41ef 100644
+index ff33055d41ef..759613553fe0 100644
 --- a/pkgs/tools/X11/xwallpaper/default.nix
 +++ b/pkgs/tools/X11/xwallpaper/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchFromGitHub, pkg-config, autoreconfHook, pixman, xcbutil, xcbutilimage
--, libseccomp, libjpeg, libpng, libXpm }:
-+, libjpeg, libpng, libXpm }:
+@@ -1,5 +1,14 @@
+-{ stdenv, fetchFromGitHub, pkg-config, autoreconfHook, pixman, xcbutil, xcbutilimage
+-, libjpeg, libpng, libXpm }:
++{ stdenv
++, fetchFromGitHub
++, pkg-config
++, autoreconfHook
++, pixman
++, xcbutil
++, xcbutilimage
++, libjpeg
++, libpng
++, libXpm
++}:
  
  stdenv.mkDerivation rec {
    pname = "xwallpaper";
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-   preConfigure = "./autogen.sh";
- 
-   nativeBuildInputs = [ pkg-config autoreconfHook ];
--  buildInputs = [ pixman xcbutilimage xcbutil libseccomp libjpeg libpng libXpm ];
-+  buildInputs = [ pixman xcbutilimage xcbutil libjpeg libpng libXpm ];
- 
-   meta = with stdenv.lib; {
-     homepage = "https://github.com/stoeckmann/xwallpaper";
