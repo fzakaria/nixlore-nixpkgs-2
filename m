@@ -1,30 +1,39 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] knightos-mkrom: unstable-2020-06-11 -> 1.0.2
-Date: Wed, 09 Sep 2020 14:07:15 +0000
-Message-ID: <97545@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] knightos-mkrom: unstable-2020-06-11 -> 1.0.2
+Date: Wed, 09 Sep 2020 14:07:16 +0000
+Message-ID: <97545.patch.ad473ca1808e@nixpkgs.nixlore.dev>
+In-Reply-To: <97545@nixpkgs.nixlore.dev>
+References: <97545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97545/commits/ad473ca1808ec9eb63494009dbe5d3a7447bc45b
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97545
-base-commit: b8f7063cac461529463d5597866e6eb61c2cc869
+ pkgs/development/tools/knightos/mkrom/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/knightos/mkrom/default.nix b/pkgs/development/tools/knightos/mkrom/default.nix
+index eec63f75e71c..258f238fd6d9 100644
+--- a/pkgs/development/tools/knightos/mkrom/default.nix
++++ b/pkgs/development/tools/knightos/mkrom/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "mkrom";
+-  version = "unstable-2020-06-11";
++  version = "1.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "KnightOS";
+     repo = "mkrom";
+-    rev = "7a735ecbe09409e74680a9dc1c50dd4db99a409f";
+-    sha256 = "18h7a0fb5zb991iy9ljpknmk9qvl9nz3yh1zh5bm399rpxn4nzx3";
++    rev = "${version}";
++    sha256 = "1nx3787gvs04xdvvamzkjkn9nmy2w70ja8dnh4szk420mvpc85na";
+   };
+ 
+   nativeBuildInputs = [
