@@ -1,57 +1,47 @@
 From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] bcachefs-tools: 2020-04-04 -> 2020-08-25
-Date: Wed, 09 Sep 2020 20:51:12 +0000
-Message-ID: <97599.patch.920441f96e44@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] linux_testing_bcachefs: 5.3 -> 5.8
+Date: Wed, 09 Sep 2020 20:51:13 +0000
+Message-ID: <97599.patch.3cc3e864b3d7@nixpkgs.nixlore.dev>
 In-Reply-To: <97599@nixpkgs.nixlore.dev>
 References: <97599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97599/commits/920441f96e44772fb955ad8067ce4894c2792717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97599/commits/3cc3e864b3d78c73f953f912554c5d3bf18a93df
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../filesystems/bcachefs-tools/default.nix      | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+versioning scheme: major.minor.YYYY.MM.DD -> major.minor.patch-YYYY.MM.DD
 
-diff --git a/pkgs/tools/filesystems/bcachefs-tools/default.nix b/pkgs/tools/filesystems/bcachefs-tools/default.nix
-index 2c5cdf17c315..ee2af363a566 100644
---- a/pkgs/tools/filesystems/bcachefs-tools/default.nix
-+++ b/pkgs/tools/filesystems/bcachefs-tools/default.nix
-@@ -1,17 +1,18 @@
--{ stdenv, fetchgit, pkgconfig, attr, libuuid, libscrypt, libsodium, keyutils
--, liburcu, zlib, libaio, zstd, lz4, valgrind, python3Packages
-+{ stdenv, fetchFromGitHub, pkgconfig, attr, libuuid, libscrypt, libsodium, keyutils
-+, liburcu, zlib, libaio, udev, zstd, lz4, valgrind, python3Packages
- , fuseSupport ? false, fuse3 ? null }:
+Makes a lot more sense imho
+---
+ .../linux/kernel/linux-testing-bcachefs.nix       | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
+index 456913c5e6d1..81dcb5d4563b 100644
+--- a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
++++ b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
+@@ -1,13 +1,14 @@
+-{ stdenv, buildPackages, fetchgit, fetchpatch, perl, buildLinux, ... } @ args:
++{ stdenv, buildPackages, fetchFromGitHub, fetchpatch, perl, buildLinux, ... } @ args:
  
- assert fuseSupport -> fuse3 != null;
- 
- stdenv.mkDerivation {
-   pname = "bcachefs-tools";
--  version = "2020-04-04";
-+  version = "2020-08-25";
+ buildLinux (args // {
+-  version = "5.3.2020.04.04";
+-  modDirVersion = "5.3.0";
++  version = "5.8.0-2020.09.07";
++  modDirVersion = "5.8.0";
  
 -  src = fetchgit {
--    url = "https://evilpiepirate.org/git/bcachefs-tools.git";
--    rev = "5d6e237b728cfb7c3bf2cb1a613e64bdecbd740d";
--    sha256 = "1syym9k3njb0bk2mg6832cbf6r42z6y8b6hjv7dg4gmv2h7v7l7g";
+-    url = "https://evilpiepirate.org/git/bcachefs.git";
+-    rev = "a27d7265e75f6d65c2b972ce4ac27abfc153c230";
+-    sha256 = "0wnjl4xs7073d5ipcsplv5qpcxb7zpfqd5gqvh3mhqc5j3qn816x";
 +  src = fetchFromGitHub {
 +    owner = "koverstreet";
-+    repo = "bcachefs-tools";
-+    rev = "487ddeb03c574e902c5b749b4307e87e2150976a";
-+    sha256 = "1pcid7apxmbl9dyvxcqby3k489wi69k8pl596ddzmkw5gmhgvgid";
++    repo = "bcachefs";
++    rev = "fb2821e72648f35d3cff61ac26041d634fd1dacf";
++    sha256 = "0f9hx6fz27rm8h1lk9868v727klvyzcbw6hcgm5mypbfq1nqirdy";
    };
  
-   postPatch = ''
-@@ -29,7 +30,7 @@ stdenv.mkDerivation {
- 
-   buildInputs = [
-     libuuid libscrypt libsodium keyutils liburcu zlib libaio
--    zstd lz4 python3Packages.pytest
-+    zstd lz4 python3Packages.pytest udev valgrind
-   ] ++ stdenv.lib.optional fuseSupport fuse3;
- 
-   doCheck = false; # needs bcachefs module loaded on builder
+   extraConfig = "BCACHEFS_FS m";
