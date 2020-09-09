@@ -1,17 +1,15 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cht-sh: unstable-2019-08-06 -> unstable-2020-08-06
-Date: Wed, 09 Sep 2020 14:09:52 +0000
-Message-ID: <97539.c689588231@nixpkgs.nixlore.dev>
-In-Reply-To: <97539@nixpkgs.nixlore.dev>
-References: <97539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.node-red: fix build
+Date: Wed, 09 Sep 2020 14:10:03 +0000
+Message-ID: <97504.merged.1599660603@nixpkgs.nixlore.dev>
+In-Reply-To: <97504@nixpkgs.nixlore.dev>
+References: <97504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97539#issuecomment-689588231
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97504
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please use the package attribute in the commit message (`cht-sh`), not the pname
-
-I will make sure I also do this going forward. Thanks!
+Merged into master as c17a10cd1db3e8f5fff747621afa35fa143e7252.
