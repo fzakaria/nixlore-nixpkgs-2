@@ -1,178 +1,33 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/caddy: add support for caddy v2 (take 2)
-Date: Wed, 09 Sep 2020 06:50:58 +0000
-Message-ID: <97217.c689346362@nixpkgs.nixlore.dev>
-In-Reply-To: <97217@nixpkgs.nixlore.dev>
-References: <97217@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] arora: Remove
+Date: Wed, 09 Sep 2020 06:53:31 +0000
+Message-ID: <97509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97217#issuecomment-689346362
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97509
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In terms of actual bugs in this PR though:
+It's last release was 10 years ago, and it won't build since a long time now, due to webkit unfound for qt4.
 
-@sephii 
+###### Motivation for this change
 
-There's a bug introduced in this PR where we are doing a bit of hamfisted overwriting of the `tls` key in our generated configs, breaking `tls internal` settings in the config section. Here's a repro:
+###### Things done
 
-```nix
-{pkgs, ...}: {
-    services.caddy.package = pkgs.caddy;
-    services.caddy.enable = true;
-    services.caddy.agree = true;
-    services.caddy.email = "letsencrypt@catgirl.enterprises";
-    services.caddy.ca = "https://acme-staging-v02.api.letsencrypt.org/directory";
-    services.caddy.config = ''
-      test.catgirl.enterprises:443 {
-        encode zstd gzip
-        log
-        tls internal
-        reverse_proxy localhost:3000
-      }
-    '';
-}
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-is making the following bad config:
-
-```json
-{
-  "apps": {
-    "http": {
-      "servers": {
-        "srv0": {
-          "listen": [
-            ":443"
-          ],
-          "routes": [
-            {
-              "match": [
-                {
-                  "host": [
-                    "test.catgirl.enterprises"
-                  ]
-                }
-              ],
-              "handle": [
-                {
-                  "handler": "subroute",
-                  "routes": [
-                    {
-                      "handle": [
-                        {
-                          "encodings": {
-                            "gzip": {},
-                            "zstd": {}
-                          },
-                          "handler": "encode"
-                        },
-                        {
-                          "handler": "reverse_proxy",
-                          "upstreams": [
-                            {
-                              "dial": "localhost:3000"
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ],
-              "terminal": true
-            }
-          ],
-          "logs": {}
-        }
-      }
-    },
-    "tls": {
-      "automation": {
-        "policies": [
-          {
-            "issuer": {
-              "ca": "https://acme-staging-v02.api.letsencrypt.org/directory",
-              "email": "letsencrypt@catgirl.enterprises",
-              "module": "acme"
-            }
-          }
-        ]
-      }
-    }
-  }
-}
-```
-
-Compare the tls section to what caddy adapt produces for the equivalent caddyfile with the content of `config`:
-
-```json
-{
-  "apps": {
-    "http": {
-      "servers": {
-        "srv0": {
-          "listen": [
-            ":443"
-          ],
-          "routes": [
-            {
-              "match": [
-                {
-                  "host": [
-                    "test.catgirl.enterprises"
-                  ]
-                }
-              ],
-              "handle": [
-                {
-                  "handler": "subroute",
-                  "routes": [
-                    {
-                      "handle": [
-                        {
-                          "encodings": {
-                            "gzip": {},
-                            "zstd": {}
-                          },
-                          "handler": "encode"
-                        },
-                        {
-                          "handler": "reverse_proxy",
-                          "upstreams": [
-                            {
-                              "dial": "localhost:3000"
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ],
-              "terminal": true
-            }
-          ],
-          "logs": {}
-        }
-      }
-    },
-    "tls": {
-      "automation": {
-        "policies": [
-          {
-            "subjects": [
-              "test.catgirl.enterprises"
-            ],
-            "issuer": {
-              "module": "internal"
-            }
-          }
-        ]
-      }
-    }
-  }
-}
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97509
+base-commit: 44cb86f0d847f0b7b06f0d0ca10563c562c6de89
