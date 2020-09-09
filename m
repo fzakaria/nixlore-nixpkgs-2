@@ -1,62 +1,23 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nifticlib: 2.0.0 -> 3.0.1
-Date: Wed, 09 Sep 2020 19:23:25 +0000
-Message-ID: <97589.patch.98512f3eaa98@nixpkgs.nixlore.dev>
-In-Reply-To: <97589@nixpkgs.nixlore.dev>
-References: <97589@nixpkgs.nixlore.dev>
+Subject: Re: Waybar fonts broken by #97146
+Date: Wed, 09 Sep 2020 19:32:59 +0000
+Message-ID: <97585.c689771963@nixpkgs.nixlore.dev>
+In-Reply-To: <97585@nixpkgs.nixlore.dev>
+References: <97585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97589/commits/98512f3eaa9875bbc634e7e1f3f9e752de0dbcae
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97585#issuecomment-689771963
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/biology/nifticlib/default.nix     | 26 ++++++++++++-------
- 1 file changed, 17 insertions(+), 9 deletions(-)
+I solved the issue by just using waybar from a custom fork of 20.03, which uses latest version of waybar(https://github.com/rvolosatovs/nixpkgs/tree/dc28f1d2d1cd19151d99bbc873a0dcf459b08a29). 
+FTR, this is the list of all packages from unstable I use on top of 20.03 https://github.com/rvolosatovs/infrastructure/blob/4973d900dc29d931f7f873207293de79a21869c6/nixpkgs/overlays.nix#L9-L219
 
-diff --git a/pkgs/development/libraries/science/biology/nifticlib/default.nix b/pkgs/development/libraries/science/biology/nifticlib/default.nix
-index 37055259e7c8..572c31dd1e52 100644
---- a/pkgs/development/libraries/science/biology/nifticlib/default.nix
-+++ b/pkgs/development/libraries/science/biology/nifticlib/default.nix
-@@ -1,22 +1,30 @@
--{ stdenv, fetchurl, cmake, zlib }:
-+{ stdenv, fetchFromGitHub, cmake, zlib }:
- 
- stdenv.mkDerivation rec {
--  pname    = "nifticlib";
--  pversion = "2.0.0";
--  name  = "${pname}-${pversion}";
-+  pname = "nifticlib";
-+  version = "3.0.1";
- 
--  src = fetchurl {
--    url    = "mirror://sourceforge/project/niftilib/${pname}/${pname}_2_0_0/${name}.tar.gz";
--    sha256 = "123z9bwzgin5y8gi5ni8j217k7n683whjsvg0lrpii9flgk8isd3";
-+  src = fetchFromGitHub {
-+    owner = "NIFTI-Imaging";
-+    repo = "nifti_clib";
-+    rev = "v${version}";
-+    sha256 = "0hamm6nvbjdjjd5md4jahzvn5559frigxaiybnjkh59ckxwb1hy4";
-   };
- 
-+  cmakeFlags = [ "-DDOWNLOAD_TEST_DATA=OFF" ];
-+
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [ zlib ];
- 
--  doCheck = false; # fails 7 out of 293 tests
-+  checkPhase = ''
-+    runHook preCheck
-+    ctest -LE 'NEEDS_DATA'
-+    runHook postCheck
-+  '';
-+  doCheck = true;
- 
-   meta = with stdenv.lib; {
--    homepage = "https://sourceforge.net/projects/niftilib";
-+    homepage = "https://nifti-imaging.github.io";
-     description = "Medical imaging format C API";
-     maintainers = with maintainers; [ bcdarwin ];
-     platforms = platforms.unix;
+> Can you try the workaround from [#94073 (comment)](https://github.com/NixOS/nixpkgs/issues/94073#issuecomment-668775738)?
+> `nix run -f https://github.com/NixOS/nixpkgs/archive/5717d9d2f7ca0662291910c52f1d7b95b568fec2.tar.gz fontconfig -c fc-cache -f`
+> 
+> #94073 cc @jtojnar
+
+Unfortunately it does not help, but that also makes sense because I'm on 20.03, so the "old" font cache is already there and more likely the issue is that waybar from unstable needs "new" font cache
