@@ -1,19 +1,16 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "samuelgrf" <samuelgrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] picoloop: init at 0.77e
-Date: Tue, 08 Sep 2020 19:24:29 +0000
-Message-ID: <92269.r484429392@nixpkgs.nixlore.dev>
-In-Reply-To: <92269@nixpkgs.nixlore.dev>
-References: <92269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/g810-led: init
+Date: Wed, 09 Sep 2020 16:47:01 +0000
+Message-ID: <92124.c689684929@nixpkgs.nixlore.dev>
+In-Reply-To: <92124@nixpkgs.nixlore.dev>
+References: <92124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92269#pullrequestreview-484429392
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92124#issuecomment-689684929
+X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Don't know what this program is supposed to do, but diff looks good, and gui runs fine.
-
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+/marvin opt-in
+/status needs_reviewer
