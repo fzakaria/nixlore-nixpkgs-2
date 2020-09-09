@@ -1,31 +1,35 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] release-notes: mention cinnamon
-Date: Wed, 09 Sep 2020 22:22:23 +0000
-Message-ID: <97606@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] release-notes: mention cinnamon
+Date: Wed, 09 Sep 2020 22:22:24 +0000
+Message-ID: <97606.patch.bc3d459cebb5@nixpkgs.nixlore.dev>
+In-Reply-To: <97606@nixpkgs.nixlore.dev>
+References: <97606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97606/commits/bc3d459cebb536122f0214779cc82432008d4041
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97606
-base-commit: cbe0b2e2c5194ee2f729126e73d807fc337377c1
+ nixos/doc/manual/release-notes/rl-2009.xml | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+index 8bc51c906ae8..009e2532a311 100644
+--- a/nixos/doc/manual/release-notes/rl-2009.xml
++++ b/nixos/doc/manual/release-notes/rl-2009.xml
+@@ -26,6 +26,12 @@
+    <listitem>
+     <para>GNOME desktop environment was upgraded to 3.36, see its <link xlink:href="https://help.gnome.org/misc/release-notes/3.36/">release notes</link>.</para>
+    </listitem>
++   <listitem>
++     <para>
++     The Cinnamon desktop environment (v4.6) has been added. <varname>services.xserver.desktopManager.cinnamon.enable = true;</varname> to try it out!
++     Remember that, with any new feature it's possible you could run into issues, so please send all support requests to <link xlink:href="https://github.com/NixOS/nixpkgs/issues">github.com/NixOS/nixpkgs</link> to notify the maintainers.
++     </para>
++   </listitem>
+    <listitem>
+     <para>
+     <package>maxx</package> package removed along with <varname>services.xserver.desktopManager.maxx</varname> module.
