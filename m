@@ -1,15 +1,33 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "luc65r" <luc65r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mlton: fix build
-Date: Wed, 09 Sep 2020 18:51:57 +0000
-Message-ID: <97576.c689750403@nixpkgs.nixlore.dev>
-In-Reply-To: <97576@nixpkgs.nixlore.dev>
-References: <97576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rbw: 0.4.4 -> 0.4.6
+Date: Wed, 09 Sep 2020 18:55:41 +0000
+Message-ID: <97583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97576#issuecomment-689750403
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97583
+X-GitHub-Login: luc65r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported as 3a8c2b75c2fa14cd46dc68dbdf89b34862bcf94b and a824b76b791fb178e1ee7a0769f1f805a7e48378.
+###### Motivation for this change
+
+Update rbw
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97583
+base-commit: 63e11623578aaaf13db496c3069460ea49901277
