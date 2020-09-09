@@ -1,45 +1,35 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.jug: fix tests
-Date: Wed, 09 Sep 2020 00:43:31 +0000
-Message-ID: <97490.patch.c6e9ba3d89dd@nixpkgs.nixlore.dev>
-In-Reply-To: <97490@nixpkgs.nixlore.dev>
-References: <97490@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flashplayer: 32.0.0.414 -> 32.0.0.433
+Date: Wed, 09 Sep 2020 00:45:38 +0000
+Message-ID: <97491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97490/commits/c6e9ba3d89dd943a946803adfbe6b9da436002f4
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97491
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-these seem to have switched to pytest tests in 2.0.2
+###### Motivation for this change
 
-(cherry picked from commit 570dbab97567ce49e64f2cfdfc27fde781e28b71)
+- Bug fixes
+
+https://helpx.adobe.com/flash-player/release-note/fp_32_air_32_release_notes.html
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/jug/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/jug/default.nix b/pkgs/development/python-modules/jug/default.nix
-index 9b71a1515ad1..d55a5fad44b5 100644
---- a/pkgs/development/python-modules/jug/default.nix
-+++ b/pkgs/development/python-modules/jug/default.nix
-@@ -1,7 +1,8 @@
- { stdenv, buildPythonPackage, fetchPypi, fetchpatch
- , nose, numpy
- , bottle, pyyaml, redis, six
--, zlib }:
-+, zlib
-+, pytestCheckHook }:
- 
- buildPythonPackage rec {
-   pname = "Jug";
-@@ -21,6 +22,9 @@ buildPythonPackage rec {
-     sha256 = "859a4b4cb26a0010299b189c92cfba626852c97a38e22f3d1b56e4e1d8ad8620";
-   };
- 
-+  checkInputs = [ pytestCheckHook ];
-+  pythonImportsCheck = [ "jug" ];
-+
-   meta = with stdenv.lib; {
-     description = "A Task-Based Parallelization Framework";
-     license = licenses.mit;
+GitHub: https://github.com/NixOS/nixpkgs/pull/97491
+base-commit: b169bfc9e2c981a46680c53343258d90be6f6d9f
