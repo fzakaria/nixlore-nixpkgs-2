@@ -1,15 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] palemoon: Add libpulseaudio to wrapper
-Date: Wed, 09 Sep 2020 20:47:40 +0000
-Message-ID: <97508.c689813196@nixpkgs.nixlore.dev>
-In-Reply-To: <97508@nixpkgs.nixlore.dev>
-References: <97508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libuv: 1.38.1 -> 1.39.0
+Date: Wed, 09 Sep 2020 20:50:22 +0000
+Message-ID: <97496.r485393531@nixpkgs.nixlore.dev>
+In-Reply-To: <97496@nixpkgs.nixlore.dev>
+References: <97496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97508#issuecomment-689813196
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97496#pullrequestreview-485393531
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you
+Approved.
+
+Looks good, including the ChangeLog and local sandboxed Linux builds.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
