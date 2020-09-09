@@ -1,25 +1,34 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] python3Packages.jq: 0.1.8 -> 1.0.2
-Date: Wed, 09 Sep 2020 17:39:58 +0000
-Message-ID: <97572.r485253984@nixpkgs.nixlore.dev>
-In-Reply-To: <97572@nixpkgs.nixlore.dev>
-References: <97572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] recoll: qt4 -> qt5, fix build
+Date: Wed, 09 Sep 2020 17:42:06 +0000
+Message-ID: <97573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97572#pullrequestreview-485253984
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97573
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+(cherry picked from commit 9cdfa8adc25daaabe4e08de040826a088f2f0dc9)
 
-LGTM
+###### Motivation for this change
+backport #97570
 
-Result of nixpkgs-review pr 97572 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+###### Things done
 
-- python27Packages.jq
-- python37Packages.jq
-- python38Packages.jq
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97573
+base-commit: 786a346d0b56b585d1ebdd02847e4225ece11b52
