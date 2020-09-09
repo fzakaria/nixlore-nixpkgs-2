@@ -1,38 +1,23 @@
-From: "Reed" <mrnitsuj1@gmail.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] noisetorch: 0.8.0-beta -> 0.8.2
-Date: Wed, 09 Sep 2020 11:31:57 +0000
-Message-ID: <97530.patch.eb065adbdefa@nixpkgs.nixlore.dev>
-In-Reply-To: <97530@nixpkgs.nixlore.dev>
-References: <97530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/picom: add experimentalBackends option
+Date: Wed, 09 Sep 2020 11:35:37 +0000
+Message-ID: <97390.r484916882@nixpkgs.nixlore.dev>
+In-Reply-To: <97390@nixpkgs.nixlore.dev>
+References: <97390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97530/commits/eb065adbdefa5446af7ea08d912caff8254995b0
-X-GitHub-Login: reedrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97390#pullrequestreview-484916882
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/noisetorch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/audio/noisetorch/default.nix b/pkgs/applications/audio/noisetorch/default.nix
-index 15335c15d2af..1932f239cfd7 100644
---- a/pkgs/applications/audio/noisetorch/default.nix
-+++ b/pkgs/applications/audio/noisetorch/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "NoiseTorch";
--  version = "0.8.0-beta";
-+  version = "0.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "lawl";
-     repo = "NoiseTorch";
-     rev = version;
--    sha256 = "0cb9vbszxrgq83q5p5y5vgs2fvywlwmjglcamhibscag2zdd8kdp";
-+    sha256 = "14i04rmraxbddcvk0k9c6ak9invln7002g5jms54kcjzv9p39hbf";
-   };
- 
-   patches = [ ./version.patch ./embedlibrnnoise.patch ];
+Simple enough change, LGTM :+1: 
+
+I've never used `picom` and have no specific knowledge of it, so it would be nice to get an approval from one of the maintainers before merge... ping @Twey @Enzime @ertes 
+
+If we don't hear back in a few days feel free to ping me and we'll merge. Thanks!
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
