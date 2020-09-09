@@ -1,34 +1,42 @@
 From: "John Ericson" <git@JohnEricson.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] androidndkPkgs: Take version from underlying package
-Date: Wed, 09 Sep 2020 00:28:23 +0000
-Message-ID: <97488.patch.7cac79b3adc2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] lib.systems.examples: Bump android SDK to 21
+Date: Wed, 09 Sep 2020 00:28:24 +0000
+Message-ID: <97488.patch.e2bef8fbdc99@nixpkgs.nixlore.dev>
 In-Reply-To: <97488@nixpkgs.nixlore.dev>
 References: <97488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97488/commits/7cac79b3adc20cbf4e94bec35d7f8f9e6535de96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97488/commits/e2bef8fbdc998c07c146db1d047a1e331e4f0517
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can now do this, so let's.
+074bc78cc8749faa31729096b65f2ef51b10abeb evidently meant to do this, but
+forgot.
 ---
- pkgs/development/androidndk-pkgs/androidndk-pkgs.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ lib/systems/examples.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix b/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
-index 04420370ff1c..995789b8c1ba 100644
---- a/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
-+++ b/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
-@@ -53,7 +53,9 @@ in
- 
- rec {
-   # Misc tools
--  binaries = runCommand "ndk-gcc-binutils" {
-+  binaries = runCommand "ndk-toolchain-binutils" {
-+    pname = "ndk-toolchain-binutils";
-+    inherit (androidndk) version;
-     isClang = true; # clang based cc, but bintools ld
-     nativeBuildInputs = [ makeWrapper ];
-     propagatedBuildInputs = [ androidndk ];
+diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
+index 40e2b8fcefbc..5403f73405c2 100644
+--- a/lib/systems/examples.nix
++++ b/lib/systems/examples.nix
+@@ -47,7 +47,7 @@ rec {
+   armv7a-android-prebuilt = {
+     config = "armv7a-unknown-linux-androideabi";
+     sdkVer = "29";
+-    ndkVer = "18b";
++    ndkVer = "21";
+     platform = platforms.armv7a-android;
+     useAndroidPrebuilt = true;
+   };
+@@ -55,7 +55,7 @@ rec {
+   aarch64-android-prebuilt = {
+     config = "aarch64-unknown-linux-android";
+     sdkVer = "29";
+-    ndkVer = "18b";
++    ndkVer = "21";
+     platform = platforms.aarch64-multiplatform;
+     useAndroidPrebuilt = true;
+   };
