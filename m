@@ -1,153 +1,65 @@
-From: =?utf-8?q?=D0=94=D0=B0=D0=BC=D1=98=D0=B0=D0=BD_=D0=93=D0=B5=D0=BE=D1=80?= =?utf-8?q?=D0=B3=D0=B8=D0=B5=D0=B2=D1=81=D0=BA=D0=B8?= <gdamjan@gmail.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] uwsgi: the php plugin needs to link with session.so
-Date: Wed, 09 Sep 2020 12:32:57 +0000
-Message-ID: <97536.patch.22e8804308ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/tests/uwsgi: test PHP plugin
+Date: Wed, 09 Sep 2020 12:32:58 +0000
+Message-ID: <97536.patch.c32ef2192f01@nixpkgs.nixlore.dev>
 In-Reply-To: <97536@nixpkgs.nixlore.dev>
 References: <97536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97536/commits/22e8804308ff8e328f9f17210573a8a66c3b9a3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97536/commits/c32ef2192f0117e5355e3a049f79bcf3fda9f504
 X-GitHub-Login: gdamjan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On NixOS the session.so php extension is a separate package (and not builtin
-in libphp.so). But since the uwsgi php plugin uses the session
-mechanisms, we need to link the plugin to that library too.
-
-With this change uwsgipluginpy is hacked to take an additional UWSGICONFIG_PHP_LDFLAGS
-environment variable and add it to its LDFLAGS, and then in the nix
-expression the UWSGICONFIG_PHP_LDFLAGS is set to point to php.extensions.session
 ---
- ...o-ext-session-php_session.h-on-NixOS.patch | 29 -------------------
- .../uwsgi/additional-php-ldflags.patch        | 13 +++++++++
- pkgs/servers/uwsgi/default.nix                | 15 +++++++++-
- ...o-ext-session-php_session.h-on-NixOS.patch | 29 +++++++++++++++++++
- 4 files changed, 56 insertions(+), 30 deletions(-)
- delete mode 100644 pkgs/servers/uwsgi/0001-no-ext-session-php_session.h-on-NixOS.patch
- create mode 100644 pkgs/servers/uwsgi/additional-php-ldflags.patch
- create mode 100644 pkgs/servers/uwsgi/no-ext-session-php_session.h-on-NixOS.patch
+ nixos/tests/uwsgi.nix | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/uwsgi/0001-no-ext-session-php_session.h-on-NixOS.patch b/pkgs/servers/uwsgi/0001-no-ext-session-php_session.h-on-NixOS.patch
-deleted file mode 100644
-index bde8f4fda1dc..000000000000
---- a/pkgs/servers/uwsgi/0001-no-ext-session-php_session.h-on-NixOS.patch
-+++ /dev/null
-@@ -1,29 +0,0 @@
--From 6b9b3559d8ce59eda6c5cd6f04224cebaaa5d0ea Mon Sep 17 00:00:00 2001
--From: =?UTF-8?q?=D0=94=D0=B0=D0=BC=D1=98=D0=B0=D0=BD=20=D0=93=D0=B5=D0=BE?=
-- =?UTF-8?q?=D1=80=D0=B3=D0=B8=D0=B5=D0=B2=D1=81=D0=BA=D0=B8?=
-- <gdamjan@gmail.com>
--Date: Tue, 8 Sep 2020 17:11:39 +0200
--Subject: [PATCH] no ext/session/php_session.h on NixOS
--
--on NixOS php_session.h is in its own package, and is not installed in
--ext/session/
-----
-- plugins/php/common.h | 2 +-
-- 1 file changed, 1 insertion(+), 1 deletion(-)
--
--diff --git a/plugins/php/common.h b/plugins/php/common.h
--index 9bf1c069..be93f519 100644
----- a/plugins/php/common.h
--+++ b/plugins/php/common.h
--@@ -10,7 +10,7 @@
-- #endif
-- #include "ext/standard/info.h"
-- 
---#include "ext/session/php_session.h"
--+#include "php_session.h"
-- 
-- #include <uwsgi.h>
-- 
---- 
--2.28.0
--
-diff --git a/pkgs/servers/uwsgi/additional-php-ldflags.patch b/pkgs/servers/uwsgi/additional-php-ldflags.patch
-new file mode 100644
-index 000000000000..8549d5c2d03c
---- /dev/null
-+++ b/pkgs/servers/uwsgi/additional-php-ldflags.patch
-@@ -0,0 +1,13 @@
-+diff --git a/plugins/php/uwsgiplugin.py b/plugins/php/uwsgiplugin.py
-+index d930c44e..2fcbc22a 100644
-+--- a/plugins/php/uwsgiplugin.py
-++++ b/plugins/php/uwsgiplugin.py
-+@@ -17,6 +17,8 @@ php_version = os.popen(PHPPATH + ' --version').read().rstrip().split('.')[0]
-+ CFLAGS = [os.popen(PHPPATH + ' --includes').read().rstrip(), '-Wno-sign-compare']
-+ LDFLAGS = os.popen(PHPPATH + ' --ldflags').read().rstrip().split()
-+ 
-++LDFLAGS.append(os.environ.get('UWSGICONFIG_PHP_LDFLAGS', []))
-++
-+ if ld_run_path:
-+     LDFLAGS.append('-L%s' % ld_run_path)
-+     os.environ['LD_RUN_PATH'] = ld_run_path
-diff --git a/pkgs/servers/uwsgi/default.nix b/pkgs/servers/uwsgi/default.nix
-index bb2742ecba8e..cf69d76bd1a4 100644
---- a/pkgs/servers/uwsgi/default.nix
-+++ b/pkgs/servers/uwsgi/default.nix
-@@ -65,7 +65,10 @@ stdenv.mkDerivation rec {
-     sha256 = "0256v72b7zr6ds4srpaawk1px3bp0djdwm239w3wrxpw7dzk1gjn";
+diff --git a/nixos/tests/uwsgi.nix b/nixos/tests/uwsgi.nix
+index 7f4945a88030..5c0b294e2d29 100644
+--- a/nixos/tests/uwsgi.nix
++++ b/nixos/tests/uwsgi.nix
+@@ -4,12 +4,13 @@ import ./make-test-python.nix ({ pkgs, ... }:
+   meta = with pkgs.stdenv.lib.maintainers; {
+     maintainers = [ lnl7 ];
+   };
++
+   machine = { pkgs, ... }: {
+     services.uwsgi.enable = true;
+-    services.uwsgi.plugins = [ "python3" ];
++    services.uwsgi.plugins = [ "python3" "php" ];
+     services.uwsgi.instance = {
+       type = "emperor";
+-      vassals.hello = {
++      vassals.python = {
+         type = "normal";
+         master = true;
+         workers = 2;
+@@ -25,6 +26,17 @@ import ./make-test-python.nix ({ pkgs, ... }:
+         '';
+         pythonPackages = self: with self; [ flask ];
+       };
++      vassals.php = {
++        type = "normal";
++        master = true;
++        workers = 2;
++        http-socket = ":8001";
++        http-socket-modifier1 = 14;
++        php-index = "index.php";
++        php-docroot = pkgs.writeTextDir "index.php" ''
++          <?php echo "Hello World\n"; ?>
++        '';
++      };
+     };
    };
  
--  patches = [ ./0001-no-ext-session-php_session.h-on-NixOS.patch ];
-+  patches = [
-+        ./no-ext-session-php_session.h-on-NixOS.patch
-+        ./additional-php-ldflags.patch
-+  ];
- 
-   nativeBuildInputs = [ python3 pkgconfig ];
- 
-@@ -89,6 +92,16 @@ stdenv.mkDerivation rec {
-     substituteAll ${./nixos.ini} buildconf/nixos.ini
-   '';
- 
-+  # this is a hack to make the php plugin link with session.so (which on nixos is a separate package)
-+  # the hack works in coordination with ./additional-php-ldflags.patch
-+  UWSGICONFIG_PHP_LDFLAGS = lib.optionalString (builtins.any (x: x.name == "php") needed)
-+        lib.concatStringsSep "," [
-+            "-Wl"
-+            "-rpath=${php-embed.extensions.session}/lib/php/extensions/"
-+            "--library-path=${php-embed.extensions.session}/lib/php/extensions/"
-+            "-l:session.so"
-+        ];
-+
-   buildPhase = ''
-     mkdir -p $pluginDir
-     python3 uwsgiconfig.py --build nixos
-diff --git a/pkgs/servers/uwsgi/no-ext-session-php_session.h-on-NixOS.patch b/pkgs/servers/uwsgi/no-ext-session-php_session.h-on-NixOS.patch
-new file mode 100644
-index 000000000000..bde8f4fda1dc
---- /dev/null
-+++ b/pkgs/servers/uwsgi/no-ext-session-php_session.h-on-NixOS.patch
-@@ -0,0 +1,29 @@
-+From 6b9b3559d8ce59eda6c5cd6f04224cebaaa5d0ea Mon Sep 17 00:00:00 2001
-+From: =?UTF-8?q?=D0=94=D0=B0=D0=BC=D1=98=D0=B0=D0=BD=20=D0=93=D0=B5=D0=BE?=
-+ =?UTF-8?q?=D1=80=D0=B3=D0=B8=D0=B5=D0=B2=D1=81=D0=BA=D0=B8?=
-+ <gdamjan@gmail.com>
-+Date: Tue, 8 Sep 2020 17:11:39 +0200
-+Subject: [PATCH] no ext/session/php_session.h on NixOS
-+
-+on NixOS php_session.h is in its own package, and is not installed in
-+ext/session/
-+---
-+ plugins/php/common.h | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/plugins/php/common.h b/plugins/php/common.h
-+index 9bf1c069..be93f519 100644
-+--- a/plugins/php/common.h
-++++ b/plugins/php/common.h
-+@@ -10,7 +10,7 @@
-+ #endif
-+ #include "ext/standard/info.h"
-+ 
-+-#include "ext/session/php_session.h"
-++#include "php_session.h"
-+ 
-+ #include <uwsgi.h>
-+ 
-+-- 
-+2.28.0
-+
+@@ -33,6 +45,8 @@ import ./make-test-python.nix ({ pkgs, ... }:
+       machine.wait_for_unit("multi-user.target")
+       machine.wait_for_unit("uwsgi.service")
+       machine.wait_for_open_port(8000)
++      machine.wait_for_open_port(8001)
+       assert "Hello World" in machine.succeed("curl -fv 127.0.0.1:8000")
++      assert "Hello World" in machine.succeed("curl -fv 127.0.0.1:8001")
+     '';
+ })
