@@ -1,23 +1,15 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btrbk: Fix shebangs
-Date: Wed, 09 Sep 2020 07:01:34 +0000
-Message-ID: <97465.rc485382755@nixpkgs.nixlore.dev>
-In-Reply-To: <97465.rc485210602@nixpkgs.nixlore.dev>
-References: <97465@nixpkgs.nixlore.dev> <97465.rc485210602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/caddy: add support for caddy v2 (take 2)
+Date: Wed, 09 Sep 2020 07:02:30 +0000
+Message-ID: <97217.c689352134@nixpkgs.nixlore.dev>
+In-Reply-To: <97217@nixpkgs.nixlore.dev>
+References: <97217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97465#discussion_r485382755
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97217#issuecomment-689352134
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/backup/btrbk/default.nix b/pkgs/tools/backup/btrbk/default.nix
-> @@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
->  
->    nativeBuildInputs = [ asciidoc asciidoctor makeWrapper ];
->  
-> -  buildInputs = with perlPackages; [ perl DateCalc ];
-> +  buildInputs = with perlPackages; [ perl DateCalc bash ];
-
-Went for option number 3
+Update: it looks like it's that for some reason jq is not merging arrays while doing a `*` recursive merge. I don't know enough jq to fix it though, sorry. I'll instead go fix the systemd unit option issues [EDIT: done this fix, see #97512] :)
