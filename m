@@ -1,17 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] aflplusplus: 2.65c -> 2.66c
-Date: Wed, 09 Sep 2020 19:52:36 +0000
-Message-ID: <94680.c689784060@nixpkgs.nixlore.dev>
+Date: Wed, 09 Sep 2020 21:16:59 +0000
+Message-ID: <94680.c689826812@nixpkgs.nixlore.dev>
 In-Reply-To: <94680@nixpkgs.nixlore.dev>
 References: <94680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94680#issuecomment-689784060
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94680#issuecomment-689826812
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you squash down your commits and rebase?
+If you could explain how to do that, I'd be happy to run some checks. Or is testing by yourself easier?
 
-I should probably check it still works with wine and i686, which means a massive download for me...
+I'll squash the commits down and rebase so it's one clean commit when I find the time :+1:
