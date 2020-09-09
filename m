@@ -1,36 +1,67 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mlton: fix build
-Date: Wed, 09 Sep 2020 17:56:31 +0000
-Message-ID: <97576@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mlton: fix build
+Date: Wed, 09 Sep 2020 17:56:32 +0000
+Message-ID: <97576.patch.a7f9d336b7fa@nixpkgs.nixlore.dev>
+In-Reply-To: <97576@nixpkgs.nixlore.dev>
+References: <97576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97576/commits/a7f9d336b7fa7c0a14f056e5acdadae9d7b3c58e
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Failed to build because `which` is missing.
-https://hydra.nixos.org/build/126588345/nixlog/1
-
-ZHF: #97479
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97576
-base-commit: 3adf44128466a5f8fef31ce563e5620c7bc1beaa
+ pkgs/development/compilers/mlton/default.nix         | 6 +++---
+ pkgs/development/compilers/mlton/from-git-source.nix | 3 +++
+ 2 files changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/mlton/default.nix b/pkgs/development/compilers/mlton/default.nix
+index aaf588851402..67dfd3d26898 100644
+--- a/pkgs/development/compilers/mlton/default.nix
++++ b/pkgs/development/compilers/mlton/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, fetchgit, patchelf, gmp }:
++{ stdenv, fetchurl, fetchgit, patchelf, gmp, which }:
+ rec {
+   mlton20130715 = import ./20130715.nix {
+     inherit stdenv fetchurl patchelf gmp;
+@@ -13,7 +13,7 @@ rec {
+     version = "20180207";
+     rev = "on-20180207-release";
+     sha256 = "00rdd2di5x1dzac64il9z05m3fdzicjd3226wwjyynv631jj3q2a";
+-    inherit stdenv fetchgit gmp;
++    inherit stdenv fetchgit gmp which;
+   };
+ 
+   mltonHEAD = import ./from-git-source.nix {
+@@ -21,6 +21,6 @@ rec {
+     version = "HEAD";
+     rev = "e149c9917cfbfe6aba5c986a958ed76d5cc6cfde";
+     sha256 = "0a0j1i0f0fxw2my1309srq5j3vz0kawrrln01gxms2m5hy5dl50d";
+-    inherit stdenv fetchgit gmp;
++    inherit stdenv fetchgit gmp which;
+   };
+ }
+diff --git a/pkgs/development/compilers/mlton/from-git-source.nix b/pkgs/development/compilers/mlton/from-git-source.nix
+index 2585b599caf3..dc5862e6e3d8 100644
+--- a/pkgs/development/compilers/mlton/from-git-source.nix
++++ b/pkgs/development/compilers/mlton/from-git-source.nix
+@@ -6,6 +6,7 @@
+ , sha256
+ , stdenv
+ , version
++, which
+ }:
+ 
+ stdenv.mkDerivation {
+@@ -16,6 +17,8 @@ stdenv.mkDerivation {
+     inherit url rev sha256;
+   };
+ 
++  nativeBuildInputs = [ which ];
++
+   buildInputs = [mltonBootstrap gmp];
+ 
+   preBuild = ''
