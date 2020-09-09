@@ -1,68 +1,15 @@
-From: "nyanloutre" <paul@nyanlout.re>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] electron-cash: 4.0.14 -> 4.1.0
-Date: Wed, 09 Sep 2020 22:29:34 +0000
-Message-ID: <97607.patch.d3958aa3fa5f@nixpkgs.nixlore.dev>
-In-Reply-To: <97607@nixpkgs.nixlore.dev>
-References: <97607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chrony: Create state directory with correct owner.
+Date: Wed, 09 Sep 2020 22:29:35 +0000
+Message-ID: <97592.c689856129@nixpkgs.nixlore.dev>
+In-Reply-To: <97592@nixpkgs.nixlore.dev>
+References: <97592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97607/commits/d3958aa3fa5fbd9ee162a0872ef3d4562d951d6f
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97592#issuecomment-689856129
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/electron-cash/default.nix            | 20 +++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/applications/misc/electron-cash/default.nix b/pkgs/applications/misc/electron-cash/default.nix
-index 1616c082c017..a6ba3444dcdb 100644
---- a/pkgs/applications/misc/electron-cash/default.nix
-+++ b/pkgs/applications/misc/electron-cash/default.nix
-@@ -1,14 +1,15 @@
--{ lib, fetchFromGitHub, python3Packages, qtbase, wrapQtAppsHook, secp256k1 }:
-+{ lib, fetchFromGitHub, python3Packages, qtbase, fetchpatch, wrapQtAppsHook
-+, secp256k1 }:
- 
- python3Packages.buildPythonApplication rec {
-   pname = "electron-cash";
--  version = "4.0.14";
-+  version = "4.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "Electron-Cash";
-     repo = "Electron-Cash";
-     rev = version;
--    sha256 = "1dp7cj1185h6xfz6jzh0iq58zvg3wq9hl96bkgxkf5h4ygni2vm6";
-+    sha256 = "1ccfm6kkmbkvykfdzrisxvr0lx9kgq4l43ixk6v3xnvhnbfwz4s2";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [
-@@ -35,6 +36,15 @@ python3Packages.buildPythonApplication rec {
- 
-   nativeBuildInputs = [ wrapQtAppsHook ];
- 
-+  patches = [
-+    # Patch a failed test, this can be removed in next version
-+    (fetchpatch {
-+      url =
-+        "https://github.com/Electron-Cash/Electron-Cash/commit/1a9122d59be0c351b14c174a60880c2e927e6168.patch";
-+      sha256 = "0zw629ypn9jxb1y124s3dkbbf2q3wj1i97j16lzdxpjy3sk0p5hk";
-+    })
-+  ];
-+
-   postPatch = ''
-     substituteInPlace contrib/requirements/requirements.txt \
-       --replace "qdarkstyle==2.6.8" "qdarkstyle<3"
-@@ -43,9 +53,7 @@ python3Packages.buildPythonApplication rec {
-       --replace "(share_dir" "(\"share\""
-   '';
- 
--  checkInputs = with python3Packages; [
--    pytest
--  ];
-+  checkInputs = with python3Packages; [ pytest ];
- 
-   checkPhase = ''
-     unset HOME
+Hm. What's weird is that I'm running chrony on two systems (on 20.03) and I don't see this issue. Both instances have `/var/lib/chrony/chrony.drift` files which changed yesterday, so they're definitely being written to. The folders belong to chrony on both systems. Since it's dropping privileges (`-u chrony`) this really shouldn't be a problem.
