@@ -1,50 +1,56 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] electron: move definition into generic.nix
-Date: Wed, 09 Sep 2020 15:42:51 +0000
-Message-ID: <97552.patch.0281de09d31d@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] 1password-gui: move required electron version to package definition
+Date: Wed, 09 Sep 2020 15:42:52 +0000
+Message-ID: <97552.patch.a0494119953f@nixpkgs.nixlore.dev>
 In-Reply-To: <97552@nixpkgs.nixlore.dev>
 References: <97552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97552/commits/0281de09d31dea0af2e3d6c52d5d4c0a26316206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97552/commits/a0494119953f342b0947fc6f51b814e41b1fd785
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 504750252a66ed88c23883c72a1568eb436773c6)
+(cherry picked from commit 1c10ce66c5a19c766f0da7a8ee43ea4b8d60662f)
 ---
- pkgs/development/tools/electron/default.nix | 5 ++++-
- pkgs/top-level/all-packages.nix             | 3 +--
- 2 files changed, 5 insertions(+), 3 deletions(-)
+ pkgs/tools/security/1password-gui/default.nix | 7 ++++++-
+ pkgs/top-level/all-packages.nix               | 4 +---
+ 2 files changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/default.nix b/pkgs/development/tools/electron/default.nix
-index 560cd878d797..c9df28e5cded 100644
---- a/pkgs/development/tools/electron/default.nix
-+++ b/pkgs/development/tools/electron/default.nix
-@@ -3,7 +3,10 @@
- let
-   mkElectron = import ./generic.nix args;
- in
--{
-+rec {
+diff --git a/pkgs/tools/security/1password-gui/default.nix b/pkgs/tools/security/1password-gui/default.nix
+index 91052f945ede..b8ecf45c6295 100644
+--- a/pkgs/tools/security/1password-gui/default.nix
++++ b/pkgs/tools/security/1password-gui/default.nix
+@@ -2,10 +2,15 @@
+ , fetchurl
+ , appimageTools
+ , makeWrapper
+-, electron
++, electron_9
+ , openssl
+ }:
+ 
++let
++  electron = electron_9;
 +
-+  electron = electron_10;
++in
 +
-   electron_3 = mkElectron "3.1.13" {
-     x86_64-linux = "1psmbplz6jhnnf6hmfhxbmmhn4n1dpnhzbc12pxn645xhfpk9ark";
-     x86_64-darwin = "1vvjm4jifzjqvbs2kjlwg1h9p2czr2b5imjr9hld1j8nyfrzb0dx";
+ stdenv.mkDerivation rec {
+   pname = "1password";
+   version = "0.8.4";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1bd7f12757e8..c32911e0d85d 100644
+index c32911e0d85d..36316cb794ee 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10440,8 +10440,7 @@ in
-   aws-adfs = with python3Packages; toPythonApplication aws-adfs;
+@@ -553,9 +553,7 @@ in
  
-   inherit (callPackages ../development/tools/electron { })
--    electron_3 electron_4 electron_5 electron_6 electron_7 electron_8 electron_9 electron_10;
--  electron = electron_10;
-+    electron electron_3 electron_4 electron_5 electron_6 electron_7 electron_8 electron_9 electron_10;
+   _1password = callPackage ../applications/misc/1password { };
  
-   autobuild = callPackage ../development/tools/misc/autobuild { };
+-  _1password-gui = callPackage ../tools/security/1password-gui {
+-    electron = electron_9;
+-  };
++  _1password-gui = callPackage ../tools/security/1password-gui { };
+ 
+   _6tunnel = callPackage ../tools/networking/6tunnel { };
  
