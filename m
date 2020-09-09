@@ -1,35 +1,34 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] nixosTests.3proxy: fix flakiness
-Date: Wed, 09 Sep 2020 03:39:38 +0000
-Message-ID: <97500@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.3proxy: fix flakiness
+Date: Wed, 09 Sep 2020 03:39:39 +0000
+Message-ID: <97500.patch.fabfbffa94b3@nixpkgs.nixlore.dev>
+In-Reply-To: <97500@nixpkgs.nixlore.dev>
+References: <97500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97500/commits/fabfbffa94b31525bd76c3190792d4db66a5b9a3
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ZHF: #97479
-Backport: #95752
-cc @NixOS/nixos-release-managers
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 0c688868e7a02cb197b9c0b60339400fac904214)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97500
-base-commit: ffe1621ea09880f90c05b3f9c3e82026b25379a0
+ nixos/tests/3proxy.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/nixos/tests/3proxy.nix b/nixos/tests/3proxy.nix
+index 3e2061d7e42f..de3056f6710f 100644
+--- a/nixos/tests/3proxy.nix
++++ b/nixos/tests/3proxy.nix
+@@ -134,6 +134,10 @@ import ./make-test-python.nix ({ pkgs, ...} : {
+   };
+ 
+   testScript = ''
++    start_all()
++
++    peer0.wait_for_unit("network-online.target")
++
+     peer1.wait_for_unit("3proxy.service")
+     peer1.wait_for_open_port("9999")
+ 
