@@ -1,35 +1,66 @@
-From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
+From: "Mathnerd314" <mathnerd314.gph+hs@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] unnethack: 5.2.0 -> 5.3.2
-Date: Wed, 09 Sep 2020 20:32:59 +0000
-Message-ID: <97595@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] unnethack: 5.2.0 -> 5.3.2
+Date: Wed, 09 Sep 2020 20:33:00 +0000
+Message-ID: <97595.patch.2098ab8ecb76@nixpkgs.nixlore.dev>
+In-Reply-To: <97595@nixpkgs.nixlore.dev>
+References: <97595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97595/commits/2098ab8ecb765e4c6eef90fbd7586e5694a2c9d1
 X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-As part of [ZHF](https://github.com/NixOS/nixpkgs/issues/97479), so it should be backported.
-
-Upgrading the version didn't fix the failure, but adding the bison include directive did.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Also fix bison/yacc error
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97595
-base-commit: 0065551641cccec146f6232df213d5cd30109e09
+ pkgs/games/unnethack/default.nix | 23 ++++++++++++++++-------
+ 1 file changed, 16 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/games/unnethack/default.nix b/pkgs/games/unnethack/default.nix
+index 1ac87c1d41b2..724bc8bfe515 100644
+--- a/pkgs/games/unnethack/default.nix
++++ b/pkgs/games/unnethack/default.nix
+@@ -1,13 +1,15 @@
+-{ stdenv, fetchgit, utillinux, ncurses, flex, bison }:
++{ stdenv, fetchFromGitHub, fetchpatch, utillinux, ncurses, flex, bison }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "unnethack";
+-  version = "5.2.0";
++  version = "5.3.2";
+ 
+-  src = fetchgit {
+-    url = "https://github.com/UnNetHack/UnNetHack";
+-    rev = "refs/tags/${version}";
+-    sha256 = "088gd2c7v95f2pm9ky38i28sz73mnsksr2p2hhhflkchxncd21f1";
++  src = fetchFromGitHub {
++    name = "UnNetHack";
++    owner = "UnNetHack";
++    repo = "UnNetHack";
++    rev = version;
++    sha256 = "1rg0mqyplgn3dfh3wz09a600qxk7aidqw4d84kyiincljvhyb7ps";
+   };
+ 
+   buildInputs = [ ncurses ];
+@@ -22,6 +24,13 @@ stdenv.mkDerivation rec {
+                    ];
+ 
+   makeFlags = [ "GAMEPERM=744" ];
++  patches = [
++    (fetchpatch {
++      name = "fix-bison.patch";
++      url = "https://github.com/UnNetHack/UnNetHack/commit/04f0a3a850a94eb8837ddcef31303968240d1c31.patch";
++      sha256 = "1zblbwqqz9nx16k6n31wi2hdvz775lvzmkjblmrx18nbm4ylj0n9";
++    })
++  ];
+ 
+   enableParallelBuilding = true;
+ 
+@@ -54,5 +63,5 @@ stdenv.mkDerivation rec {
+     license = "nethack";
+     platforms = platforms.all;
+     maintainers = with maintainers; [ abbradar ];
+-  }; 
++  };
+ }
