@@ -1,34 +1,32 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers/build: skip packages without meta
-Date: Wed, 09 Sep 2020 16:13:39 +0000
-Message-ID: <97559.patch.558d5ce485f1@nixpkgs.nixlore.dev>
-In-Reply-To: <97559@nixpkgs.nixlore.dev>
-References: <97559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] aresponses,pyhaversion: disable for py2
+Date: Wed, 09 Sep 2020 16:15:07 +0000
+Message-ID: <97560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97559/commits/558d5ce485f16ead0c8ed83bf52fa1bb50c4710e
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97560
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some packages do not have a meta attribute, and made the script crash.
+#### Motivation for this change
+#97479 , should be back-ported to 20.09
 
-(cherry picked from commit b4496d4095b2defbc257fc1d26dafbf05291b768)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- maintainers/scripts/build.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/maintainers/scripts/build.nix b/maintainers/scripts/build.nix
-index c70993cf138c..9b2bf00c803a 100644
---- a/maintainers/scripts/build.nix
-+++ b/maintainers/scripts/build.nix
-@@ -30,7 +30,7 @@ in
- packagesWith
-   (name: pkg:
-     (
--      if builtins.hasAttr "maintainers" pkg.meta
-+      if builtins.hasAttr "meta" pkg && builtins.hasAttr "maintainers" pkg.meta
-       then (
-         if builtins.isList pkg.meta.maintainers
-         then builtins.elem maintainer_ pkg.meta.maintainers
+GitHub: https://github.com/NixOS/nixpkgs/pull/97560
+base-commit: 5c84d57a592ad3a955a8c03240459c78568efe81
