@@ -1,89 +1,35 @@
-From: =?utf-8?q?Samuel_Gr=C3=A4fenstein?= <git@samuelgrf.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/config: move nano to defaultPackages
-Date: Wed, 09 Sep 2020 16:38:34 +0000
-Message-ID: <97565.patch.e6cd793a74c7@nixpkgs.nixlore.dev>
-In-Reply-To: <97565@nixpkgs.nixlore.dev>
-References: <97565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] [20.03] go: 1.13.12 -> 1.13.15, 1.14.4 -> 1.14.8
+Date: Wed, 09 Sep 2020 16:49:43 +0000
+Message-ID: <97566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97565/commits/e6cd793a74c75f01c48731ed97d55da916fad19a
-X-GitHub-Login: samuelgrf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97566
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some people already have another editor installed and may want to
-get rid of applications they don't use.
----
- nixos/doc/manual/release-notes/rl-2105.xml |  9 +++++++++
- nixos/modules/config/system-path.nix       | 20 ++++++++++++++------
- 2 files changed, 23 insertions(+), 6 deletions(-)
+###### Motivation for this change
+Addresses CVE-2020-16845, CVE-2020-15586, CVE-2020-14039
+Fixes #93982, #96789, #94006
 
-diff --git a/nixos/doc/manual/release-notes/rl-2105.xml b/nixos/doc/manual/release-notes/rl-2105.xml
-index b7947293c012..50afeec955d6 100644
---- a/nixos/doc/manual/release-notes/rl-2105.xml
-+++ b/nixos/doc/manual/release-notes/rl-2105.xml
-@@ -625,6 +625,15 @@ environment.systemPackages = [
-      </programlisting>
-     </para>
-    </listitem>
-+   <listitem>
-+    <para>
-+     <option>environment.defaultPackages</option> now includes the nano package.
-+     If <package>pkgs.nano</package> is not added to the list,
-+     make sure another editor is installed and the <literal>EDITOR</literal>
-+     environment variable is set to it.
-+     Environment variables can be set using <option>environment.variables</option>.
-+    </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
- 
-diff --git a/nixos/modules/config/system-path.nix b/nixos/modules/config/system-path.nix
-index aee7a041d043..1292c3008c6f 100644
---- a/nixos/modules/config/system-path.nix
-+++ b/nixos/modules/config/system-path.nix
-@@ -29,7 +29,6 @@ let
-       pkgs.xz
-       pkgs.less
-       pkgs.libcap
--      pkgs.nano
-       pkgs.ncurses
-       pkgs.netcat
-       config.programs.ssh.package
-@@ -43,7 +42,8 @@ let
-     ];
- 
-     defaultPackages = map (pkg: setPrio ((pkg.meta.priority or 5) + 3) pkg)
--      [ pkgs.perl
-+      [ pkgs.nano
-+        pkgs.perl
-         pkgs.rsync
-         pkgs.strace
-       ];
-@@ -75,13 +75,21 @@ in
-         default = defaultPackages;
-         example = literalExample "[]";
-         description = ''
--          Set of packages users expect from a minimal linux istall.
--          Like systemPackages, they appear in
--          /run/current-system/sw.  These packages are
-+          Set of default packages that aren't strictly neccessary
-+          for a running system, entries can be removed for a more
-+          minimal NixOS installation.
-+
-+          Note: If <package>pkgs.nano</package> is removed from this list,
-+          make sure another editor is installed and the
-+          <literal>EDITOR</literal> environment variable is set to it.
-+          Environment variables can be set using
-+          <option>environment.variables</option>.
-+
-+          Like with systemPackages, packages are installed to
-+          <filename>/run/current-system/sw</filename>. They are
-           automatically available to all users, and are
-           automatically updated every time you rebuild the system
-           configuration.
--          If you want a more minimal system, set it to an empty list.
-         '';
-       };
- 
+I didn't rebuild everything for lack of spare compute right now, is that necessary for review?
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97566
+base-commit: 243666de114ffcca224603acc33abfe4edb75a6b
