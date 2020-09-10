@@ -1,12 +1,12 @@
 From: "WhittlesJr" <WhittlesJr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] robotframework: Add unit tests and optional dependencies
-Date: Thu, 10 Sep 2020 16:32:30 +0000
-Message-ID: <96873.rc486479721@nixpkgs.nixlore.dev>
+Date: Thu, 10 Sep 2020 17:02:10 +0000
+Message-ID: <96873.rc486497942@nixpkgs.nixlore.dev>
 In-Reply-To: <96873.rc481315416@nixpkgs.nixlore.dev>
 References: <96873@nixpkgs.nixlore.dev> <96873.rc481315416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96873#discussion_r486479721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96873#discussion_r486497942
 X-GitHub-Login: WhittlesJr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  checkPhase = ''
 
-@jonringer, looks like I only needed to skip one test file, so I'm just adding a patch that deletes it. (I don't see a convenient way to skip certain tests with this custom runner they have.) 
-
-I'm also running their "acceptance" tests. The unit tests run in only a few seconds, but the acceptance tests take minutes to complete. Should we include the acceptance tests in checkPhase?
-
-I am actually finding more missing libraries by running their acceptance tests, so it has been beneficial. Is it important to try to avoid making the build process take a long time?
+Looks like there are several acceptance tests that fail even with all of the dependencies. I think I'll comment them out for now and push my code. Let me know what you think.
