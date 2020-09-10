@@ -1,86 +1,82 @@
 From: "Kyle Wanzek" <kyle@bookbub.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/18] Override not add
-Date: Thu, 10 Sep 2020 14:14:14 +0000
-Message-ID: <97663.patch.b89154230e8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/18] Try this patch
+Date: Thu, 10 Sep 2020 14:14:15 +0000
+Message-ID: <97663.patch.036099578c38@nixpkgs.nixlore.dev>
 In-Reply-To: <97663@nixpkgs.nixlore.dev>
 References: <97663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97663/commits/b89154230e8c0be03c9fe5c2179d1cc3c50e2859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97663/commits/036099578c38d54eacb8c09691b5d26c100d73aa
 X-GitHub-Login: kyle-bookbub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/python/default.nix |  4 ++--
- pkgs/top-level/all-packages.nix                  |  6 +++---
- pkgs/top-level/static.nix                        | 13 ++++++-------
- 3 files changed, 11 insertions(+), 12 deletions(-)
+ .../python/cpython/3.5/no-ldconfig.patch      | 44 ++++++-------------
+ 1 file changed, 13 insertions(+), 31 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index 2de894eb96e7..68a8968320ba 100644
---- a/pkgs/development/interpreters/python/default.nix
-+++ b/pkgs/development/interpreters/python/default.nix
-@@ -63,8 +63,8 @@ in {
-     inherit passthruFun;
-   };
- 
--  python352 = callPackage ./cpython {
--    self = python352;
-+  python35 = callPackage ./cpython {
-+    self = python35;
-     sourceVersion = {
-       major = "3";
-       minor = "5";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3c94c55b8b81..c9d641034e19 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9823,7 +9823,7 @@ in
-   python2Full = python2.override{x11Support=true;};
-   python27Full = python27.override{x11Support=true;};
-   python3Full = python3.override{x11Support=true;};
--  python35Full = python352.override{x11Support=true;};
-+  python35Full = python35.override{x11Support=true;};
-   python36Full = python36.override{x11Support=true;};
-   python37Full = python37.override{x11Support=true;};
-   python38Full = python38.override{x11Support=true;};
-@@ -9835,11 +9835,11 @@ in
-   python3Packages = python3.pkgs;
- 
-   pythonInterpreters = callPackage ./../development/interpreters/python {};
--  inherit (pythonInterpreters) python27 python352 python36 python37 python38 python39 python3Minimal pypy27 pypy36;
-+  inherit (pythonInterpreters) python27 python35 python36 python37 python38 python39 python3Minimal pypy27 pypy36;
- 
-   # Python package sets.
-   python27Packages = lib.hiPrioSet (recurseIntoAttrs python27.pkgs);
--  python352Packages = python352.pkgs;
-+  python35Packages = python35.pkgs;
-   python36Packages = python36.pkgs;
-   python37Packages = recurseIntoAttrs python37.pkgs;
-   python38Packages = recurseIntoAttrs python38.pkgs;
-diff --git a/pkgs/top-level/static.nix b/pkgs/top-level/static.nix
-index 195485676a57..fcfe856398ef 100644
---- a/pkgs/top-level/static.nix
-+++ b/pkgs/top-level/static.nix
-@@ -264,13 +264,12 @@ in {
-     if set ? overrideScope' then set.overrideScope' ocamlStaticAdapter else set
-   ) super.ocaml-ng;
- 
--  python27  = super.python27.override { static = true; };
--  python352 = super.python352.override { static = true; };
--  #python35  = super.python35.override { static = true; };
--  python36  = super.python36.override { static = true; };
--  python37  = super.python37.override { static = true; };
--  python38  = super.python38.override { static = true; };
--  python39  = super.python39.override { static = true; };
-+  python27 = super.python27.override { static = true; };
-+  python35 = super.python35.override { static = true; };
-+  python36 = super.python36.override { static = true; };
-+  python37 = super.python37.override { static = true; };
-+  python38 = super.python38.override { static = true; };
-+  python39 = super.python39.override { static = true; };
-   python3Minimal = super.python3Minimal.override { static = true; };
- 
- 
+diff --git a/pkgs/development/interpreters/python/cpython/3.5/no-ldconfig.patch b/pkgs/development/interpreters/python/cpython/3.5/no-ldconfig.patch
+index 9718b1d8dceb..fb2c7bd4a954 100644
+--- a/pkgs/development/interpreters/python/cpython/3.5/no-ldconfig.patch
++++ b/pkgs/development/interpreters/python/cpython/3.5/no-ldconfig.patch
+@@ -16,46 +16,28 @@ index 7684eab81d..e9957d7951 100644
+      import re, tempfile
+  
+      def _findLib_gcc(name):
+--        # Run GCC's linker with the -t (aka --trace) option and examine the
+--        # library name it prints out. The GCC command will fail because we
+--        # haven't supplied a proper program with main(), but that does not
+--        # matter.
+--        expr = os.fsencode(r'[^\(\)\s]*lib%s\.[^\(\)\s]*' % re.escape(name))
+--
+--        c_compiler = shutil.which('gcc')
+--        if not c_compiler:
+--            c_compiler = shutil.which('cc')
+--        if not c_compiler:
+--            # No C compiler available, give up
+--            return None
+--
+--        temp = tempfile.NamedTemporaryFile()
++-        expr = r'[^\(\)\s]*lib%s\.[^\(\)\s]*' % re.escape(name)
++-        fdout, ccout = tempfile.mkstemp()
++-        os.close(fdout)
++-        cmd = 'if type gcc >/dev/null 2>&1; then CC=gcc; elif type cc >/dev/null 2>&1; then CC=cc;else exit 10; fi;' \
++-              'LANG=C LC_ALL=C $CC -Wl,-t -o ' + ccout + ' 2>&1 -l' + name
+ -        try:
+--            args = [c_compiler, '-Wl,-t', '-o', temp.name, '-l' + name]
+--
+--            env = dict(os.environ)
+--            env['LC_ALL'] = 'C'
+--            env['LANG'] = 'C'
++-            f = os.popen(cmd)
+ -            try:
+--                proc = subprocess.Popen(args,
+--                                        stdout=subprocess.PIPE,
+--                                        stderr=subprocess.STDOUT,
+--                                        env=env)
+--            except OSError:  # E.g. bad executable
+--                return None
+--            with proc:
+--                trace = proc.stdout.read()
++-                trace = f.read()
++-            finally:
++-                rv = f.close()
+ -        finally:
+ -            try:
+--                temp.close()
++-                os.unlink(ccout)
+ -            except FileNotFoundError:
+--                # Raised if the file was already removed, which is the normal
+--                # behaviour of GCC if linking fails
+ -                pass
++-        if rv == 10:
++-            raise OSError('gcc or cc command not found')
+ -        res = re.search(expr, trace)
+ -        if not res:
+ -            return None
+--        return os.fsdecode(res.group(0))
++-        return res.group(0)
+ +        return None
+  
+  
