@@ -1,25 +1,17 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pyjet: fix tests
-Date: Thu, 10 Sep 2020 22:16:41 +0000
-Message-ID: <97706.r486349113@nixpkgs.nixlore.dev>
-In-Reply-To: <97706@nixpkgs.nixlore.dev>
-References: <97706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09]: python3Packages.nmigen: fix build
+Date: Thu, 10 Sep 2020 22:19:10 +0000
+Message-ID: <97624.c690762391@nixpkgs.nixlore.dev>
+In-Reply-To: <97624@nixpkgs.nixlore.dev>
+References: <97624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97706#pullrequestreview-486349113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97624#issuecomment-690762391
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Whoever merged it into `master` must have done a rebase-merge.
 
-LGTM
-
-Result of nixpkgs-review pr 97706 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
-
-- python27Packages.pyjet
-- python37Packages.pyjet
-- python38Packages.pyjet
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I'm not a big fan of merge commits, so I prefer rebase-merge. Git history looks a lot nicer
