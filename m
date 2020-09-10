@@ -1,15 +1,16 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "danielfullmer" <danielfullmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exiv2: disable output splitting
-Date: Thu, 10 Sep 2020 20:12:49 +0000
-Message-ID: <97534.c690694780@nixpkgs.nixlore.dev>
-In-Reply-To: <97534@nixpkgs.nixlore.dev>
-References: <97534@nixpkgs.nixlore.dev>
+Subject: Re: systemd-boot-builder failing
+Date: Thu, 10 Sep 2020 20:14:10 +0000
+Message-ID: <97426.c690696306@nixpkgs.nixlore.dev>
+In-Reply-To: <97426@nixpkgs.nixlore.dev>
+References: <97426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97534#issuecomment-690694780
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97426#issuecomment-690696306
+X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, right, this should actually be `${CMAKE_INSTALL_INCLUDEDIR}` https://github.com/Exiv2/exiv2/blob/bb771e5ea9fb1470a47227a040dc6b14274bb77a/src/CMakeLists.txt#L162
+Yours definitely seems to be a separate issue, as you are not failing at `bootctl status`, but rather at the update/install stage. Could you post the output of:
+```SYSTEMD_LOG_LEVEL=debug /nix/store/kmlzasz1lbkigpirk4vwyg14g206wq18-systemd-246/bin/bootctl --path=/boot install```
