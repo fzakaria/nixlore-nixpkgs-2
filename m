@@ -1,31 +1,32 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "Mikolaj Galkowski" <mikolaj.galkowski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [20.09] unityhub fix
-Date: Thu, 10 Sep 2020 15:10:28 +0000
-Message-ID: <97667@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] unityhub: fix editor with versions >= 2020.1.3f1 not opening
+Date: Thu, 10 Sep 2020 15:10:29 +0000
+Message-ID: <97667.patch.3a757abce1e1@nixpkgs.nixlore.dev>
+In-Reply-To: <97667@nixpkgs.nixlore.dev>
+References: <97667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97667/commits/3a757abce1e1c2dcb249d7204e9518aba9e68c36
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 1c4de332c3babf49bb4f7e4eeabb4b86d9b9b0d4)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97667
-base-commit: 4e43b8a9e75790f9a50feda13ddf05cd25c3f4a7
+ pkgs/development/tools/unityhub/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/unityhub/default.nix b/pkgs/development/tools/unityhub/default.nix
+index 7e62aaf4088d..768f29fdd841 100644
+--- a/pkgs/development/tools/unityhub/default.nix
++++ b/pkgs/development/tools/unityhub/default.nix
+@@ -13,7 +13,7 @@ in appimageTools.wrapType2 rec {
+     libX11 libXcursor libXdamage libXfixes libXrender libXi
+     libXcomposite libXext libXrandr libXtst libSM libICE libxcb
+ 
+-    libselinux pciutils libpulseaudio
++    libselinux pciutils libpulseaudio libxml2
+   ]);
+ 
+   profile = ''
