@@ -1,33 +1,38 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openrgb: 0.3 -> 0.4
-Date: Thu, 10 Sep 2020 21:25:53 +0000
-Message-ID: <97711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openrgb: 0.3 -> 0.4
+Date: Thu, 10 Sep 2020 21:25:54 +0000
+Message-ID: <97711.patch.aa14b2b3ea3b@nixpkgs.nixlore.dev>
+In-Reply-To: <97711@nixpkgs.nixlore.dev>
+References: <97711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97711/commits/aa14b2b3ea3b9e123308f24990d88e4c33f43906
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://gitlab.com/CalcProgrammer1/OpenRGB/-/releases/release_0.4
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97711
-base-commit: d31ddcb42cd9c64438c3c452fc8814ca0e7494f3
+ pkgs/applications/misc/openrgb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/openrgb/default.nix b/pkgs/applications/misc/openrgb/default.nix
+index 89a16568281a..b657ff3b177d 100644
+--- a/pkgs/applications/misc/openrgb/default.nix
++++ b/pkgs/applications/misc/openrgb/default.nix
+@@ -2,13 +2,13 @@
+ 
+ mkDerivation rec {
+   pname = "openrgb";
+-  version = "0.3";
++  version = "0.4";
+ 
+   src = fetchFromGitHub {
+     owner = "CalcProgrammer1";
+     repo = "OpenRGB";
+     rev = "release_${version}";
+-    sha256 = "1931aisdahjr99d4qqk824ib4x19mvhqgqmkm3j6fc5zd2hnw87m";
++    sha256 = "sha256-tHrRG2Zx7NYqn+WPiRpAlWA/QmxuAYidENanTkC1XVw";
+   };
+ 
+   nativeBuildInputs = [ qmake pkg-config ];
