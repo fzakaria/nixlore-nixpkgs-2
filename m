@@ -1,27 +1,27 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] csvkit: fix build
-Date: Thu, 10 Sep 2020 08:10:28 +0000
-Message-ID: <97517.rc486148520@nixpkgs.nixlore.dev>
-In-Reply-To: <97517.rc486017259@nixpkgs.nixlore.dev>
-References: <97517@nixpkgs.nixlore.dev> <97517.rc486017259@nixpkgs.nixlore.dev>
+Date: Thu, 10 Sep 2020 08:10:42 +0000
+Message-ID: <97517.rc486148618@nixpkgs.nixlore.dev>
+In-Reply-To: <97517.rc486016815@nixpkgs.nixlore.dev>
+References: <97517@nixpkgs.nixlore.dev> <97517.rc486016815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97517#discussion_r486148520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97517#discussion_r486148618
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/crate/default.nix b/pkgs/development/python-modules/crate/default.nix
-> @@ -0,0 +1,35 @@
+> diff --git a/pkgs/tools/text/csvkit/default.nix b/pkgs/tools/text/csvkit/default.nix
+> @@ -1,44 +1,33 @@
 > [...]
-> +    sqlalchemy
-> +    mock
-> +  ];
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = "http://www.sqlalchemy.org/";
-> +    description = "A Python SQL toolkit and Object Relational Mapper";
-> +    license = licenses.mit;
+>  
+>    src = python3.pkgs.fetchPypi {
+>      inherit pname version;
+> -    sha256 = "1830lb95rh1iyi3drlwxzb6y3pqkii0qiyzd40c1kvhvaf1s6lqk";
+> +    sha256 = "1ffmbzk4rxnl1yhqfl58v7kvl5m9cbvjm8v7xp4mvr00sgs91lvv";
+>    };
+>  
+> +  patches = [
 
-Sure, myself. I also updated the whole meta attribute as this one was of a copy paste.
+:+1:.
