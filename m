@@ -1,27 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] csvkit: fix build
-Date: Thu, 10 Sep 2020 08:10:42 +0000
-Message-ID: <97517.rc486148618@nixpkgs.nixlore.dev>
-In-Reply-To: <97517.rc486016815@nixpkgs.nixlore.dev>
-References: <97517@nixpkgs.nixlore.dev> <97517.rc486016815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thermald: 2.2 -> 2.3
+Date: Thu, 10 Sep 2020 08:20:40 +0000
+Message-ID: <97469.c690075122@nixpkgs.nixlore.dev>
+In-Reply-To: <97469@nixpkgs.nixlore.dev>
+References: <97469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97517#discussion_r486148618
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97469#issuecomment-690075122
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/csvkit/default.nix b/pkgs/tools/text/csvkit/default.nix
-> @@ -1,44 +1,33 @@
-> [...]
->  
->    src = python3.pkgs.fetchPypi {
->      inherit pname version;
-> -    sha256 = "1830lb95rh1iyi3drlwxzb6y3pqkii0qiyzd40c1kvhvaf1s6lqk";
-> +    sha256 = "1ffmbzk4rxnl1yhqfl58v7kvl5m9cbvjm8v7xp4mvr00sgs91lvv";
->    };
->  
-> +  patches = [
-
-:+1:.
+Right, I've pushed the module change into this PR as well.
