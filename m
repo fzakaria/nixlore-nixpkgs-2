@@ -1,17 +1,37 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "immae" <immae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.09] haskellPackages.hakyll: fix build
-Date: Thu, 10 Sep 2020 14:16:44 +0000
-Message-ID: <97563.c690319214@nixpkgs.nixlore.dev>
-In-Reply-To: <97563@nixpkgs.nixlore.dev>
-References: <97563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] nagios: fix build
+Date: Thu, 10 Sep 2020 14:19:58 +0000
+Message-ID: <97664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97563#issuecomment-690319214
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97664
+X-GitHub-Login: immae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hakyll builds just fine in LTS-16.12, which Nixpkgs is based on. It seems to have been broken by https://github.com/NixOS/nixpkgs/pull/96560/commits/05bf5320827b3105abfc450da60228ca01f90c2f.
+###### Motivation for this change
 
-I would expect that updates on top of stackage are opt-in. Doing it that way increases the chance that stackage builds successfully, which has most of the important packages.
+Backport of https://github.com/NixOS/nixpkgs/pull/97649
+
+ZHF: #97479
+
+cc @NixOS/nixos-release-managers
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97664
+base-commit: 5a27ca12f94b2d240b80dd971956155a47309531
