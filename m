@@ -1,21 +1,31 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mayavi: 4.7.1 -> 4.7.2; vtk -> vtk_9
-Date: Thu, 10 Sep 2020 02:55:40 +0000
-Message-ID: <97602.r485531051@nixpkgs.nixlore.dev>
-In-Reply-To: <97602@nixpkgs.nixlore.dev>
-References: <97602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyfakefs: disable on python 2.7
+Date: Thu, 10 Sep 2020 03:01:35 +0000
+Message-ID: <97619.r485532730@nixpkgs.nixlore.dev>
+In-Reply-To: <97619@nixpkgs.nixlore.dev>
+References: <97619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97602#pullrequestreview-485531051
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97619#pullrequestreview-485532730
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-* [x] Diff LGTM
-* [x] Commits LGTM
-* [x] Builds via ``nix-review``: Built everything through ``vtk_9``, but that was taking too long so I quit.
+LGTM
 
-Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
+Result of nixpkgs-review pr 97619 [1](https://github.com/Mic92/nixpkgs-review)  9 packages built:
+
+- python37Packages.aws-adfs
+- python37Packages.fido2
+- python37Packages.pyfakefs
+- python37Packages.pyu2f
+- python37Packages.qasm2image
+- python37Packages.qiskit
+- python37Packages.qiskit-aqua
+- python37Packages.qiskit-ignis
+- python37Packages.solo-python
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
