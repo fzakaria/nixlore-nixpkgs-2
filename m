@@ -1,33 +1,59 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] discord: 0.0.11 -> 0.0.12
-Date: Thu, 10 Sep 2020 19:11:15 +0000
-Message-ID: <97693@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] discord: 0.0.11 -> 0.0.12
+Date: Thu, 10 Sep 2020 19:11:16 +0000
+Message-ID: <97693.patch.9fda881e819e@nixpkgs.nixlore.dev>
+In-Reply-To: <97693@nixpkgs.nixlore.dev>
+References: <97693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97693/commits/9fda881e819ee230ac3eaf71a7a494629559a48a
 X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Broken currently
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97693
-base-commit: 34f475f5eae13d18b4e4b8a17aa7a772d8619b0b
+ .../instant-messengers/discord/default.nix           | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
+index eadf90a0bae4..649e3b673df9 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
+@@ -7,30 +7,30 @@ in {
+     pname = "discord";
+     binaryName = "Discord";
+     desktopName = "Discord";
+-    version = "0.0.11";
++    version = "0.0.12";
+     src = fetchurl {
+       url = "https://dl.discordapp.net/apps/linux/${version}/discord-${version}.tar.gz";
+-      sha256 = "1saqwigi1gjgy4q8rgnwyni57aaszi0w9vqssgyvfgzff8fpcx54";
++      sha256 = "0qrzvc8cp8azb1b2wb5i4jh9smjfw5rxiw08bfqm8p3v74ycvwk8";
+     };
+   };
+   ptb = callPackage ./base.nix rec {
+     pname = "discord-ptb";
+     binaryName = "DiscordPTB";
+     desktopName = "Discord PTB";
+-    version = "0.0.21";
++    version = "0.0.22";
+     src = fetchurl {
+       url = "https://dl-ptb.discordapp.net/apps/linux/${version}/discord-ptb-${version}.tar.gz";
+-      sha256 = "1i164wpi07d45w19i7l5hs47crc29k3plg4y9kc97x75rhh4xym1";
++      sha256 = "06qyh8i9d7il6q7q7iaymbbcmdcgrj6rc4z4xik1ay3fr7qy299j";
+     };
+   };
+   canary = callPackage ./base.nix rec {
+     pname = "discord-canary";
+     binaryName = "DiscordCanary";
+     desktopName = "Discord Canary";
+-    version = "0.0.111";
++    version = "0.0.112";
+     src = fetchurl {
+       url = "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
+-      sha256 = "0ngmb40pwfwydvxyfby89yp17lsvmv642jci9b12cyc3hlkf85n4";
++      sha256 = "1ibw3lsk1060g6b79v78292q45ayqj3izrs3ilvg4gfwmfxmm1a0";
+     };
+   };
+ }.${branch}
