@@ -1,33 +1,54 @@
 From: "Christian Kampka" <christian@kampka.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] kops_1_18: 1.18.0 -> 1.18.1
-Date: Thu, 10 Sep 2020 08:50:15 +0000
-Message-ID: <97643.patch.c524f8b574fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] kops: Add meta.changelog
+Date: Thu, 10 Sep 2020 08:50:16 +0000
+Message-ID: <97643.patch.656915d250b8@nixpkgs.nixlore.dev>
 In-Reply-To: <97643@nixpkgs.nixlore.dev>
 References: <97643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97643/commits/c524f8b574fc7e7223adc428b605611ab528ad9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97643/commits/656915d250b83baa3955ce3bc7692109630f9cdd
 X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/kops/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../applications/networking/cluster/kops/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/kops/default.nix b/pkgs/applications/networking/cluster/kops/default.nix
-index af20e7a3cd0b..7bcc97c73921 100644
+index 7bcc97c73921..baf10e273fb7 100644
 --- a/pkgs/applications/networking/cluster/kops/default.nix
 +++ b/pkgs/applications/networking/cluster/kops/default.nix
-@@ -62,8 +62,8 @@ in rec {
-   };
+@@ -1,11 +1,11 @@
+ { stdenv, lib, buildGoPackage, fetchFromGitHub, go-bindata, installShellFiles }:
+-
+ let
+   goPackagePath = "k8s.io/kops";
  
-   kops_1_18 = mkKops rec {
--    version = "1.18.0";
--    sha256 = "16zbjxxv08j31y7lhkqx2bnx0pc3r0vpfrlhdjs26z22p5rc4rrh";
-+    version = "1.18.1";
-+    sha256 = "0jw23vmq2v9czxyansggq4fapz1bcaclmxpw6na4dsn8zcssz320";
-     rev = "v${version}";
-   };
- }
+-  generic = { version, sha256, rev ? version, ...}@attrs:
+-    let attrs' = builtins.removeAttrs attrs ["version" "sha256" "rev"] ; in
+-      buildGoPackage {
++  generic = { version, sha256, rev ? version, ... }@attrs:
++    let attrs' = builtins.removeAttrs attrs [ "version" "sha256" "rev" ]; in
++    buildGoPackage
++      {
+         pname = "kops";
+         inherit version;
+ 
+@@ -42,12 +42,14 @@ let
+         meta = with stdenv.lib; {
+           description = "Easiest way to get a production Kubernetes up and running";
+           homepage = "https://github.com/kubernetes/kops";
++          changelog = "https://github.com/kubernetes/kops/tree/master/docs/releases";
+           license = licenses.asl20;
+           maintainers = with maintainers; [ offline zimbatm kampka ];
+           platforms = platforms.unix;
+         };
+       } // attrs';
+-in rec {
++in
++rec {
+ 
+   mkKops = generic;
+ 
