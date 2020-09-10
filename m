@@ -1,31 +1,42 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shadowsocks-rust: 1.8.16 -> 1.8.17
-Date: Thu, 10 Sep 2020 04:03:12 +0000
-Message-ID: <97628@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shadowsocks-rust: 1.8.16 -> 1.8.17
+Date: Thu, 10 Sep 2020 04:03:13 +0000
+Message-ID: <97628.patch.051ac1265017@nixpkgs.nixlore.dev>
+In-Reply-To: <97628@nixpkgs.nixlore.dev>
+References: <97628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97628/commits/051ac12650176a113045c8616fda01a984e55aae
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97628
-base-commit: b03c729c88dadfcab53019d4d7a7db9899fb6ad6
+ pkgs/tools/networking/shadowsocks-rust/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/networking/shadowsocks-rust/default.nix b/pkgs/tools/networking/shadowsocks-rust/default.nix
+index 3fb34697da1d..e9e09e8cdffe 100644
+--- a/pkgs/tools/networking/shadowsocks-rust/default.nix
++++ b/pkgs/tools/networking/shadowsocks-rust/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "shadowsocks-rust";
+-  version = "1.8.16";
++  version = "1.8.17";
+ 
+   src = fetchFromGitHub {
+     rev = "v${version}";
+     owner = "shadowsocks";
+     repo = pname;
+-    sha256 = "09wncvy1cn8038xf8srz8y955xw9h59zh7avrh060wm50azrhlg5";
++    sha256 = "1fl23q4hccwdapknj7yd8294jil15758k1r6ljbms2gijlly9lg3";
+   };
+ 
+-  cargoSha256 = "0n03dg1rrhlryap0dqqmmzhp49lxvhh3478z123x23fm04ygln44";
++  cargoSha256 = "0jgzh9p6ziq3337461cj4fkbghks3bq8dnrn6ab8dkynjwvd47bx";
+ 
+   SODIUM_USE_PKG_CONFIG = 1;
+ 
