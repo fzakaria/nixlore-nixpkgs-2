@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nfs: fix permissions
-Date: Thu, 10 Sep 2020 18:09:34 +0000
-Message-ID: <97656.c690591594@nixpkgs.nixlore.dev>
-In-Reply-To: <97656@nixpkgs.nixlore.dev>
-References: <97656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-loader: fix pkgconfig libdir path
+Date: Thu, 10 Sep 2020 18:14:28 +0000
+Message-ID: <97679.r486195434@nixpkgs.nixlore.dev>
+In-Reply-To: <97679@nixpkgs.nixlore.dev>
+References: <97679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97656#issuecomment-690591594
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97679#pullrequestreview-486195434
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test nfs3.simple nfs4.kerberos nfs4.simple
+Approved.
+
+Reviewed-by: Ralith <Ralith@users.noreply.github.com>
