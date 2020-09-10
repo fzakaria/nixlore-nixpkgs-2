@@ -1,23 +1,22 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.09] haskellPackages.hakyll: fix build
-Date: Thu, 10 Sep 2020 00:38:31 +0000
-Message-ID: <97563.rc485995972@nixpkgs.nixlore.dev>
-In-Reply-To: <97563.patch.2be6b34280a0@nixpkgs.nixlore.dev>
-References: <97563@nixpkgs.nixlore.dev> <97563.patch.2be6b34280a0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] verilog: cleanup & test
+Date: Thu, 10 Sep 2020 00:41:27 +0000
+Message-ID: <97613.rc485996780@nixpkgs.nixlore.dev>
+In-Reply-To: <97613.patch.ba886f7b1a7f@nixpkgs.nixlore.dev>
+References: <97613@nixpkgs.nixlore.dev> <97613.patch.ba886f7b1a7f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97563#discussion_r485995972
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97613#discussion_r485996780
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -144,7 +144,22 @@ self: super: {
->      then dontCheck (overrideCabal super.hakyll (drv: {
->        testToolDepends = [];
->      }))
-> -    else super.hakyll;
-> +    else overrideCabal super.hakyll {
+> diff --git a/pkgs/applications/science/electronics/verilog/default.nix b/pkgs/applications/science/electronics/verilog/default.nix
+> @@ -13,13 +23,6 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-sT9j/0Q2FD5MOGpH/quMGvAuM7t7QavRHKD9lX7Elfs=";
+>    };
+>  
+> -  enableParallelBuilding = true;
 
-After fixing the above two problems, can you add a comment here that links to the PR containing these patches and explains why they are necessary?
+Why is this redundant?
