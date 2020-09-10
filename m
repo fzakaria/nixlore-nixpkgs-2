@@ -1,35 +1,34 @@
-From: "corpix" <corpix@users.noreply.github.com>
+From: "Dmitry Moskowski" <me@corpix.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zandronum: change url
-Date: Thu, 10 Sep 2020 18:04:18 +0000
-Message-ID: <97684@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zandronum: change url
+Date: Thu, 10 Sep 2020 18:04:19 +0000
+Message-ID: <97684.patch.a3a69607c416@nixpkgs.nixlore.dev>
+In-Reply-To: <97684@nixpkgs.nixlore.dev>
+References: <97684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97684/commits/a3a69607c4163494d1f0360534e232e792e98248
 X-GitHub-Login: corpix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 repository moved because bitbucked retired Mercurial support
 
 see: https://zandronum.com/forum/viewtopic.php?f=4&t=9985
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97684
-base-commit: ec49caa0b0a07c9d89a961a2a9211024de0ea8e6
+ pkgs/games/zandronum/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/games/zandronum/default.nix b/pkgs/games/zandronum/default.nix
+index e7200ff22e95..bdafff992434 100644
+--- a/pkgs/games/zandronum/default.nix
++++ b/pkgs/games/zandronum/default.nix
+@@ -14,7 +14,7 @@ in stdenv.mkDerivation rec {
+   version = "3.0.1";
+ 
+   src = fetchhg {
+-    url = "https://bitbucket.org/Torr_Samaho/zandronum-stable";
++    url = "https://hg.osdn.net/view/zandronum/zandronum-stable";
+     rev = "ZA_${version}";
+     sha256 = "16v5b6wfrmabs3ky6isbfhlrqdjrr1pvfxlxwk0im02kcpxxw9qw";
+   };
