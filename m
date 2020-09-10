@@ -1,29 +1,24 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "samuelgrf" <samuelgrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [20.03] go: 1.13.12 -> 1.13.15, 1.14.4 -> 1.14.8
-Date: Thu, 10 Sep 2020 08:23:10 +0000
-Message-ID: <97566.c690076513@nixpkgs.nixlore.dev>
-In-Reply-To: <97566@nixpkgs.nixlore.dev>
-References: <97566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/config: move nano to defaultPackages
+Date: Thu, 10 Sep 2020 08:24:30 +0000
+Message-ID: <97565.rc486156890@nixpkgs.nixlore.dev>
+In-Reply-To: <97565.rc485793307@nixpkgs.nixlore.dev>
+References: <97565@nixpkgs.nixlore.dev> <97565.rc485793307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97566#issuecomment-690076513
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97565#discussion_r486156890
+X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commits shouldn't be squashed.
+> diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+> @@ -1050,7 +1050,7 @@ services.transmission.settings.rpc-bind-address = "0.0.0.0";
+>     </listitem>
+>     <listitem>
+>      <para>
+> -      The option <option>defaultPackages</option> was added. It installs the packages <package>perl</package>, <package>rsync</package> and <package>strace</package> for now. They were added unconditionally to <option>systemPackages</option> before, but are not strictly necessary for a minimal NixOS install. You can set it to an empty list to have a more minimal system. Be aware that some functionality might still have an impure dependency on those packages, so things might break.
+> +      The option <option>defaultPackages</option> was added. It installs the packages <package>nano</package>, <package>perl</package>, <package>rsync</package> and <package>strace</package> for now. They were added unconditionally to <option>systemPackages</option> before, but are not strictly necessary for a minimal NixOS install. You can set it to an empty list to have a more minimal system. Be aware that some functionality might still have an impure dependency on those packages, so things might break.
 
-For go 1.14 cherry pick:
-1.14.4 -> 1.14.5 af1b0c92ad1cebd1816a0edac5489a91c6a6dc7c
-1.14.5 -> 1.14.6 4c99c5543ca2dabd6efe136f2e3ccdb95ee9156b
-1.14.6 -> 1.14.7 792f562ad546735c0b4ccea6b06813da03eb9c8e
-1.14.7 -> 1.14.8 eef56567c4808729d918384ff671a88c8dba0630
-
-
-For go 1.13:
-1.13.12 -> 1.13.13 ea3d6dddd8b5be2540c5704764b8256208278d53
-1.13.13 -> 1.13.14 9cbf74bb7beba69bfafb166fb6eac382795f3432
-1.13.14 -> 1.13.15 1a83aa1190b6b67be0c777ba521428fd1305197d
-
-See https://github.com/NixOS/nixpkgs/pull/90217 as an example.
+Thanks for the thorough answers. I didn't think about the edge cases, so stabilizing this first makes sense, I'll update the pr.
+Also, can someone proofread the release notes? English isn't my first language.
