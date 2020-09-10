@@ -1,17 +1,15 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/caddy: fix overwriting of tls settings in config
-Date: Thu, 10 Sep 2020 06:56:02 +0000
-Message-ID: <97618.c690030688@nixpkgs.nixlore.dev>
-In-Reply-To: <97618@nixpkgs.nixlore.dev>
-References: <97618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron-cash: 4.0.14 -> 4.1.0
+Date: Thu, 10 Sep 2020 07:07:15 +0000
+Message-ID: <97607.merged.1599721635@nixpkgs.nixlore.dev>
+In-Reply-To: <97607@nixpkgs.nixlore.dev>
+References: <97607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97618#issuecomment-690030688
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97607
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can confirm that the large  jq command from https://github.com/NixOS/nixpkgs/pull/97217#issuecomment-689647988 *does* fix it as well.
-
-I'm very interested in what about nix-generated JSON causes it to lose the context though, that seems like a bug? Or at least, it seems rather problematic.
+Merged into master as 0ce8cf87d8402fc7e4677ea3a2138a7673f0756e.
