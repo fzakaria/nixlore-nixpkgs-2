@@ -1,54 +1,16 @@
-From: "Christian Kampka" <christian@kampka.net>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] kops: Add meta.changelog
-Date: Thu, 10 Sep 2020 08:50:16 +0000
-Message-ID: <97643.patch.656915d250b8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Kops
+Date: Thu, 10 Sep 2020 08:50:51 +0000
+Message-ID: <97643.c690091103@nixpkgs.nixlore.dev>
 In-Reply-To: <97643@nixpkgs.nixlore.dev>
 References: <97643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97643/commits/656915d250b83baa3955ce3bc7692109630f9cdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97643#issuecomment-690091103
 X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/networking/cluster/kops/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/kops/default.nix b/pkgs/applications/networking/cluster/kops/default.nix
-index 7bcc97c73921..baf10e273fb7 100644
---- a/pkgs/applications/networking/cluster/kops/default.nix
-+++ b/pkgs/applications/networking/cluster/kops/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, lib, buildGoPackage, fetchFromGitHub, go-bindata, installShellFiles }:
--
- let
-   goPackagePath = "k8s.io/kops";
- 
--  generic = { version, sha256, rev ? version, ...}@attrs:
--    let attrs' = builtins.removeAttrs attrs ["version" "sha256" "rev"] ; in
--      buildGoPackage {
-+  generic = { version, sha256, rev ? version, ... }@attrs:
-+    let attrs' = builtins.removeAttrs attrs [ "version" "sha256" "rev" ]; in
-+    buildGoPackage
-+      {
-         pname = "kops";
-         inherit version;
- 
-@@ -42,12 +42,14 @@ let
-         meta = with stdenv.lib; {
-           description = "Easiest way to get a production Kubernetes up and running";
-           homepage = "https://github.com/kubernetes/kops";
-+          changelog = "https://github.com/kubernetes/kops/tree/master/docs/releases";
-           license = licenses.asl20;
-           maintainers = with maintainers; [ offline zimbatm kampka ];
-           platforms = platforms.unix;
-         };
-       } // attrs';
--in rec {
-+in
-+rec {
- 
-   mkKops = generic;
- 
+@GrahamcOfBorg build kops_1_17
+@GrahamcOfBorg build kops_1_18
