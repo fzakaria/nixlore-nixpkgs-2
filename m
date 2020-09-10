@@ -1,15 +1,17 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING.md: bump backport example
-Date: Thu, 10 Sep 2020 01:38:00 +0000
-Message-ID: <97600.c689919027@nixpkgs.nixlore.dev>
-In-Reply-To: <97600@nixpkgs.nixlore.dev>
-References: <97600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [20.09] lxd: Backport #97550
+Date: Thu, 10 Sep 2020 01:39:50 +0000
+Message-ID: <97593.r485508354@nixpkgs.nixlore.dev>
+In-Reply-To: <97593@nixpkgs.nixlore.dev>
+References: <97593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97600#issuecomment-689919027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97593#pullrequestreview-485508354
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-20.09 hasn't been official released, and ZHF period is a little be more liberal in what can be backported. We should probably mention that important backports should target both branches. And according to the nixos manual, 20.03 isn't officially deprecated until october
+When backporting changes, please follow https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#backporting-changes.
+
+Namely, you should be doing `git cherry-pick -x <rev>` from a commit that has already landed in master. If the branches have diverged, you may alter the commit or add another commit to ensure that the package is able to still evaluate and build
