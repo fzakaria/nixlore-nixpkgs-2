@@ -1,35 +1,52 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [20.09] nixos/dmidecode: added recommended patches
-Date: Thu, 10 Sep 2020 18:08:25 +0000
-Message-ID: <97686@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] [20.09] .github/workflows/editorconfig.yml: remove
+Date: Thu, 10 Sep 2020 18:08:26 +0000
+Message-ID: <97686.patch.5de9fa28e319@nixpkgs.nixlore.dev>
+In-Reply-To: <97686@nixpkgs.nixlore.dev>
+References: <97686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97686/commits/5de9fa28e319d00286d823f3c0b8104cb2bb1a39
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-In ARM libvirtd is broken because of a bug in 'dmidecode'. This patch applies the upstream recommended patches for dmidecode and fixes issue #97544 .
-
-Backporting #97614 to nixos-20.09
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97686
-base-commit: da320dba12d7de258e2c48fa499b7f582cf3f028
+ .github/workflows/editorconfig.yml | 27 ---------------------------
+ 1 file changed, 27 deletions(-)
+ delete mode 100644 .github/workflows/editorconfig.yml
+
+diff --git a/.github/workflows/editorconfig.yml b/.github/workflows/editorconfig.yml
+deleted file mode 100644
+index 98c7afbab780..000000000000
+--- a/.github/workflows/editorconfig.yml
++++ /dev/null
+@@ -1,27 +0,0 @@
+-name: "Checking EditorConfig"
+-
+-on:
+-  pull_request:
+-
+-jobs:
+-  tests:
+-    runs-on: ubuntu-latest
+-    steps:
+-    - uses: actions/checkout@v2
+-      with:
+-        fetch-depth: 0
+-    - uses: technote-space/get-diff-action@v3.1.0
+-    - name: Fetch editorconfig-checker
+-      if: env.GIT_DIFF
+-      env:
+-        ECC_VERSION: "2.1.0"
+-        ECC_URL: "https://github.com/editorconfig-checker/editorconfig-checker/releases/download"
+-      run: |
+-        curl -sSf -O -L -C - "$ECC_URL/$ECC_VERSION/ec-linux-amd64.tar.gz" && \
+-        tar xzf ec-linux-amd64.tar.gz && \
+-        mv ./bin/ec-linux-amd64 ./bin/editorconfig-checker
+-    - name: Checking EditorConfig
+-      if: env.GIT_DIFF
+-      run: |
+-        ./bin/editorconfig-checker -disable-indentation \
+-        ${{ env.GIT_DIFF }}
