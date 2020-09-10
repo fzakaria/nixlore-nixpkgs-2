@@ -1,56 +1,22 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.pyjet: fix tests
-Date: Thu, 10 Sep 2020 20:47:34 +0000
-Message-ID: <97706.patch.7083a0f48f07@nixpkgs.nixlore.dev>
-In-Reply-To: <97706@nixpkgs.nixlore.dev>
-References: <97706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] buildRustPackage: support setting test-threads
+Date: Thu, 10 Sep 2020 20:48:06 +0000
+Message-ID: <97603.rc486624305@nixpkgs.nixlore.dev>
+In-Reply-To: <97603.rc486353179@nixpkgs.nixlore.dev>
+References: <97603@nixpkgs.nixlore.dev> <97603.rc486353179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97706/commits/7083a0f48f071d844f68a7e0ae7ba3bcb85f1f20
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97603#discussion_r486624305
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tests are now pytest tests, and not included in the pypi tarball
----
- .../python-modules/pyjet/default.nix            | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
+> @@ -29,6 +29,7 @@
+>  , target ? null
+>  , cargoVendorDir ? null
+>  , checkType ? buildType
+> +, singleTestThread ? false
 
-diff --git a/pkgs/development/python-modules/pyjet/default.nix b/pkgs/development/python-modules/pyjet/default.nix
-index c535ddad1089..abf4beaada0d 100644
---- a/pkgs/development/python-modules/pyjet/default.nix
-+++ b/pkgs/development/python-modules/pyjet/default.nix
-@@ -1,12 +1,15 @@
--{ lib, buildPythonPackage, fetchPypi, cython, nose, numpy }:
-+{ lib, buildPythonPackage, fetchFromGitHub, cython, pytest, numpy }:
- 
- buildPythonPackage rec {
-   pname = "pyjet";
-   version = "1.6.0";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "ab6e63f8a8fd73bbd76ef2a384eea69bc1c201f2ce876faa4151ade6c0b20615";
-+  # tests not included in pypi tarball
-+  src = fetchFromGitHub {
-+    owner = "scikit-hep";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "0b68jnbfk2rw9i1nnwsrbrbgkj7r0w1nw0i9f8fah1wmn78k9csv";
-   };
- 
-   # fix for python37
-@@ -19,7 +22,11 @@ buildPythonPackage rec {
-   '';
- 
-   propagatedBuildInputs = [ numpy ];
--  checkInputs = [ nose ];
-+  checkInputs = [ pytest ];
-+  checkPhase = ''
-+    mv pyjet _pyjet
-+    pytest tests/
-+  '';
- 
-   meta = with lib; {
-     homepage = "https://github.com/scikit-hep/pyjet";
+There is an `enableParallelChecking` option used in a couple of places but I thought it might be ambiguous in this case as we would only be using it to set `test-threads=1` and not `cargo test -j 1` as well.
