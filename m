@@ -1,35 +1,33 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresqlPackages.age: fix build
-Date: Thu, 10 Sep 2020 15:46:27 +0000
-Message-ID: <97675@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresqlPackages.age: fix build
+Date: Thu, 10 Sep 2020 15:46:28 +0000
+Message-ID: <97675.patch.9c0da93d03df@nixpkgs.nixlore.dev>
+In-Reply-To: <97675@nixpkgs.nixlore.dev>
+References: <97675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97675/commits/9c0da93d03df403673a52929ef36c5035b9615ee
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The build broke by a recent bison update. Use `bison_3_5`.
-
-ZHF: #97479
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The build broke by a recent bison update. Use bison_3_5.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97675
-base-commit: 336ce7a797ecab930b0218f4a4d3da4cdf140ca0
+ pkgs/servers/sql/postgresql/packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/sql/postgresql/packages.nix b/pkgs/servers/sql/postgresql/packages.nix
+index 6dbb7a8ed11a..d45c2d37c8db 100644
+--- a/pkgs/servers/sql/postgresql/packages.nix
++++ b/pkgs/servers/sql/postgresql/packages.nix
+@@ -1,6 +1,8 @@
+ self: super: {
+ 
+-    age = super.callPackage ./ext/age.nix { };
++    age = super.callPackage ./ext/age.nix {
++      bison = self.bison_3_5;
++    };
+ 
+     periods = super.callPackage ./ext/periods.nix { };
+ 
