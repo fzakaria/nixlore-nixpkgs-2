@@ -1,27 +1,29 @@
-From: "ryneeverett" <ryneeverett@users.noreply.github.com>
+From: "ryneeverett" <ryneeverett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/lxd: explicitly load kernel modules
-Date: Thu, 10 Sep 2020 19:07:44 +0000
-Message-ID: <97692@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/lxd: explicitly load kernel modules
+Date: Thu, 10 Sep 2020 19:07:45 +0000
+Message-ID: <97692.patch.80e263b38905@nixpkgs.nixlore.dev>
+In-Reply-To: <97692@nixpkgs.nixlore.dev>
+References: <97692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97692/commits/80e263b3890565035c78341d7f937c2cf296f774
 X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 This is analogous to #70447 and #76487.
 
 These are all needed to attach a container to the default bridge
 network, without which the final line of the following script fails with
 the error for each respective kernel module listed below.
+
 ```sh
 lxc storage create foo dir
 lxc launch -s foo ubuntu:trusty bar
 lxc network attach lxdbr0 bar
 ```
+
 veth
 ----
 
@@ -41,21 +43,20 @@ xt_MASQUERADE
 -------------
 
 > vl=eror msg="Failed to bring up network" err="Failed to run: iptables -w -t nat -I POSTROUTING -s 10.0.107.0/24 ! -d 10.0.107.0/24 -j MASQUERADE -m comment --comment generated for LXD network lxdbr0: iptables v1.8.4 (legacy): Couldn't load target `MASQUERADE':No such file or directory\n\nTry `iptables -h' or 'iptables --help' for more information." name=lxdbr0
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97692
-base-commit: f7dccd8e25a867c530857639d1ceb9edd6472c98
+ nixos/modules/virtualisation/lxd.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/nixos/modules/virtualisation/lxd.nix b/nixos/modules/virtualisation/lxd.nix
+index 96e8d68ae50e..375fc1d256c3 100644
+--- a/nixos/modules/virtualisation/lxd.nix
++++ b/nixos/modules/virtualisation/lxd.nix
+@@ -169,5 +169,8 @@ in {
+       "net.ipv6.neigh.default.gc_thresh3" = 8192;
+       "kernel.keys.maxkeys" = 2000;
+     };
++
++    boot.kernelModules = [ "veth" "xt_comment" "xt_MASQUERADE" ]
++      ++ optionals (!config.networking.nftables.enable) [ "iptable_mangle" ];
+   };
+ }
