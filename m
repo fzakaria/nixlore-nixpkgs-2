@@ -1,20 +1,32 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: services. nginx.enableSandbox still exists
-Date: Thu, 10 Sep 2020 00:08:12 +0000
-Message-ID: <97611@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox-esr-68: drop
+Date: Thu, 10 Sep 2020 00:10:47 +0000
+Message-ID: <97612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97611
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97612
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @Izorkin @Mic92 @Ma27 @flokli 
+###### Motivation for this change
+Upstream EOL. This also needs a backport to 20.09, because we missed the branch-off on this.
 
-It was agreed that `services.nginx.enableSandbox` should be removed before `20.09`. It was generally accepted that an `enableSandbox` option isn't a great idea and was added to the module temporarily for ease of testing. It is important to remove this because other people have seen this option and started believing this is an accepted design pattern for NixOS modules - we don't want people getting the wrong idea and having more options like this slip in.
+###### Things done
 
-@Izorkin can you please file a PR removing this option and the entry from the `20.09` release notes?
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/97611
+GitHub: https://github.com/NixOS/nixpkgs/pull/97612
+base-commit: b83b7153e3b49bb7cfd5adfcb28563deeacd29ee
