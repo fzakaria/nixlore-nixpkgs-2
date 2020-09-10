@@ -1,55 +1,15 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.pq: fix build
-Date: Thu, 10 Sep 2020 20:58:52 +0000
-Message-ID: <97707.patch.60669d6325a9@nixpkgs.nixlore.dev>
-In-Reply-To: <97707@nixpkgs.nixlore.dev>
-References: <97707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] discord: 0.0.11 -> 0.0.12
+Date: Thu, 10 Sep 2020 21:00:54 +0000
+Message-ID: <97694.c690727601@nixpkgs.nixlore.dev>
+In-Reply-To: <97694@nixpkgs.nixlore.dev>
+References: <97694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97707/commits/60669d6325a90b82266b221093d9429c6ea07457
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97694#issuecomment-690727601
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-we can't run the tests anyway, so remove fragile attempts to patch them
----
- pkgs/development/python-modules/pq/default.nix | 16 +---------------
- 1 file changed, 1 insertion(+), 15 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pq/default.nix b/pkgs/development/python-modules/pq/default.nix
-index 75a722d831ee..cfc5419bd239 100644
---- a/pkgs/development/python-modules/pq/default.nix
-+++ b/pkgs/development/python-modules/pq/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , buildPythonPackage
- , fetchPypi
--, psycopg2
- , isPy27
- }:
- 
-@@ -15,22 +14,9 @@ buildPythonPackage rec {
-     sha256 = "f54143844e73f4182532e68548dee447dd78dd00310a087e8cdee756d476a173";
-   };
- 
--  # psycopg2cffi is compatible with psycopg2 and author states that
--  # module is compatible with psycopg2
--  postConfigure = ''
--    substituteInPlace setup.py \
--      --replace "psycopg2cffi" "psycopg2"
--
--    substituteInPlace pq/tests.py \
--      --replace "psycopg2cffi" "psycopg2"
--  '';
--
--  checkInputs = [
--    psycopg2
--  ];
--
-   # tests require running postgresql cluster
-   doCheck = false;
-+  pythonImportsCheck = [ "pq" ];
- 
-   meta = with lib; {
-     description = "PQ is a transactional queue for PostgreSQL";
+please backport
