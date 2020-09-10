@@ -1,35 +1,30 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mlton: use $TMPDIR
-Date: Thu, 10 Sep 2020 15:13:59 +0000
-Message-ID: <97668@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mlton: use $TMPDIR
+Date: Thu, 10 Sep 2020 15:14:00 +0000
+Message-ID: <97668.patch.213feab38ab6@nixpkgs.nixlore.dev>
+In-Reply-To: <97668@nixpkgs.nixlore.dev>
+References: <97668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97668/commits/213feab38ab6d6d0af036705a81c8abf50c7476f
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Apparently I based my last mlton PR (#97576) off an old master revision, and so I didn't notice this issue earlier.
-
-ZHF: #97479
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97668
-base-commit: bc0dd710e5e2eb9a9652c18fb53e985033e5cd63
+ pkgs/development/compilers/mlton/from-git-source.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/compilers/mlton/from-git-source.nix b/pkgs/development/compilers/mlton/from-git-source.nix
+index dc5862e6e3d8..ec0b96bbf23a 100644
+--- a/pkgs/development/compilers/mlton/from-git-source.nix
++++ b/pkgs/development/compilers/mlton/from-git-source.nix
+@@ -23,6 +23,7 @@ stdenv.mkDerivation {
+ 
+   preBuild = ''
+     find . -type f | grep -v -e '\.tgz''$' | xargs sed -i "s@/usr/bin/env bash@$(type -p bash)@"
++    sed -i "s|/tmp|$TMPDIR|" bin/regression
+ 
+     makeFlagsArray=(
+       MLTON_VERSION="${version} ${rev}"
