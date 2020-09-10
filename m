@@ -1,35 +1,30 @@
 From: "Kyle Wanzek" <kyle@bookbub.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/18] Add terraform 13 beta 2 to nixpkgs fork
-Date: Thu, 10 Sep 2020 14:14:04 +0000
-Message-ID: <97663.patch.4c3ca8920289@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/18] Add tf13 to all packages
+Date: Thu, 10 Sep 2020 14:14:05 +0000
+Message-ID: <97663.patch.5fd582106843@nixpkgs.nixlore.dev>
 In-Reply-To: <97663@nixpkgs.nixlore.dev>
 References: <97663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97663/commits/4c3ca892028978006ff8d948a94abee38104e020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97663/commits/5fd5821068436d61e20dec6456352300abc6d5c1
 X-GitHub-Login: kyle-bookbub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/terraform/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
-index 080bc832544a..265500474a13 100644
---- a/pkgs/applications/networking/cluster/terraform/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform/default.nix
-@@ -130,6 +130,12 @@ in rec {
-     passthru = { inherit plugins; };
-   });
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 43dab8a77c23..d60e57d18a35 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26290,6 +26290,7 @@ in
+     terraform_0_11
+     terraform_0_11-full
+     terraform_0_12
++    terraform_0_13-beta2
+     terraform_plugins_test
+     ;
  
-+  terraform_0_13-beta2 = pluggable (generic {
-+    version = "0.13.0-beta2";
-+    sha256 = "03ki7xgi70mziq3l15affdh4mxhz71bq2kyyv4qikmbd043ly9b5";
-+    passthru = { inherit plugins; };
-+  });
-+
-   # Tests that the plugins are being used. Terraform looks at the specific
-   # file pattern and if the plugin is not found it will try to download it
-   # from the Internet. With sandboxing enable this test will fail if that is
