@@ -1,38 +1,34 @@
-From: "Philip Nelson" <me@pnelson.ca>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextdns: 1.7.1 -> 1.8.3
-Date: Thu, 10 Sep 2020 19:58:09 +0000
-Message-ID: <97701.patch.c36dabdbddea@nixpkgs.nixlore.dev>
-In-Reply-To: <97701@nixpkgs.nixlore.dev>
-References: <97701@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/systemd.tmpfiles: add structured attrs
+Date: Thu, 10 Sep 2020 20:00:25 +0000
+Message-ID: <97702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97701/commits/c36dabdbddea22bd4856b2a41652a491a987455e
-X-GitHub-Login: pnelson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97702
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/nextdns/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+providing an non array way to work with systemd tmpfiles rules.
 
-diff --git a/pkgs/applications/networking/nextdns/default.nix b/pkgs/applications/networking/nextdns/default.nix
-index de3ff40e43c0..8cdacf6d8380 100644
---- a/pkgs/applications/networking/nextdns/default.nix
-+++ b/pkgs/applications/networking/nextdns/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "nextdns";
--  version = "1.7.1";
-+  version = "1.8.3";
- 
-   src = fetchFromGitHub {
-     owner = "nextdns";
-     repo = "nextdns";
-     rev = "v${version}";
--    sha256 = "001swxmf7ga2g0ri3gsnwvgjcarwdhfg476ymblg34kk9wclidmy";
-+    sha256 = "1bl6ky258hnai4v7d0gskn6nf5sdsc3xlwl959iwzqhpp0j3q9xg";
-   };
- 
-   vendorSha256 = "09whpzsn16znyrknfm5zlhla253r69j6d751czza4c83m4r36swj";
+###### Things done
+create the attribute set options `systemd.tmpfiles.paths`.
+
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97702
+base-commit: 1350c410f6cc3b4ab2d819409d460fe732aaafbb
