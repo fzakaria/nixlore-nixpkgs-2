@@ -1,16 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "corpix" <corpix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Adjust all non-conforming package descriptions
-Date: Thu, 10 Sep 2020 18:05:56 +0000
-Message-ID: <97685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zandronum: change url
+Date: Thu, 10 Sep 2020 18:08:22 +0000
+Message-ID: <97684.c690590385@nixpkgs.nixlore.dev>
+In-Reply-To: <97684@nixpkgs.nixlore.dev>
+References: <97684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97685
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97684#issuecomment-690590385
+X-GitHub-Login: corpix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's a section in `CONTRIBUTING.md` that gives some rules on package descriptions, e.g. do not start with package name, do not end with period. However, a quick grep reveals that a lot of packages have periods at the end, and some even start with the package name. Can we fix this, perhaps with some automation as well?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/97685
+Oops, duplicate of #97452
