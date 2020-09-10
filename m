@@ -1,38 +1,34 @@
-From: "Tethys Svensson" <freaken@freaken.dk>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/systemd-boot: Temporarily ignore errors
-Date: Thu, 10 Sep 2020 18:36:33 +0000
-Message-ID: <97689.patch.b32701bc5404@nixpkgs.nixlore.dev>
-In-Reply-To: <97689@nixpkgs.nixlore.dev>
-References: <97689@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_inkscape:_1.0_=E2=86=92_1.0.1?=
+Date: Thu, 10 Sep 2020 18:40:22 +0000
+Message-ID: <97690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97689/commits/b32701bc5404ae37cfa01429962588b833913d7d
-X-GitHub-Login: TethysSvensson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97690
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a temporary fix for #97433. A more proper fix has been
-implemented upstream in systemd/systemd#17001, however until it gets
-backported, we are stuck with ignoring the error.
+###### Motivation for this change
 
-After the backport lands, this commit should be reverted.
+- https://inkscape.org/news/2020/09/06/inkscape-version-101-patches-crashes-bugs/
+- https://inkscape.org/release/inkscape-1.0.1/
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- .../system/boot/loader/systemd-boot/systemd-boot-builder.py   | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-index 97e824fe629c..65c7b825f855 100644
---- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-+++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-@@ -200,7 +200,9 @@ def main():
-     else:
-         # Update bootloader to latest if needed
-         systemd_version = subprocess.check_output(["@systemd@/bin/bootctl", "--version"], universal_newlines=True).split()[1]
--        sdboot_status = subprocess.check_output(["@systemd@/bin/bootctl", "--path=@efiSysMountPoint@", "status"], universal_newlines=True)
-+        # Ideally this should use check_output as well, but as a temporary
-+        # work-around for #97433 we ignore any errors.
-+        sdboot_status = subprocess.run(["@systemd@/bin/bootctl", "--path=@efiSysMountPoint@", "status"], universal_newlines=True, stdout=subprocess.PIPE).stdout
- 
-         # See status_binaries() in systemd bootctl.c for code which generates this
-         m = re.search("^\W+File:.*/EFI/(BOOT|systemd)/.*\.efi \(systemd-boot (\d+)\)$",
+GitHub: https://github.com/NixOS/nixpkgs/pull/97690
+base-commit: 34f475f5eae13d18b4e4b8a17aa7a772d8619b0b
