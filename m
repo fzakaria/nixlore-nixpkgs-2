@@ -1,24 +1,22 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "masaeedu" <masaeedu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zict: disable python 2 and 3.5.
-Date: Thu, 10 Sep 2020 02:23:30 +0000
-Message-ID: <97605.r485520291@nixpkgs.nixlore.dev>
-In-Reply-To: <97605@nixpkgs.nixlore.dev>
-References: <97605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] buildRustPackage: support setting test-threads
+Date: Thu, 10 Sep 2020 02:31:41 +0000
+Message-ID: <97603.rc486026325@nixpkgs.nixlore.dev>
+In-Reply-To: <97603.patch.e4c71e6c6c76@nixpkgs.nixlore.dev>
+References: <97603@nixpkgs.nixlore.dev> <97603.patch.e4c71e6c6c76@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97605#pullrequestreview-485520291
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97603#discussion_r486026325
+X-GitHub-Login: masaeedu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
+> @@ -204,11 +205,12 @@ stdenv.mkDerivation (args // {
+>  
+>    checkPhase = args.checkPhase or (let
+>      argstr = "${stdenv.lib.optionalString (checkType == "release") "--release"} --target ${rustTarget} --frozen";
+> +    threads = if singleTestThread == false then "$NIX_BUILD_CORES" else "1";
 
-* [x] Diff LGTM, minus change to clearer ``pythonOlder``
-* [ ] commits should be broken up, one per file.
-* [x] builds via ``nix-review``
-
-```
-1 package removed:
-python2.7-zict (†2.0.0)
-```
+not super relevant, but this can also be written as `if singleTestThread then "1" else "$NIX_BUILD_CORES"`
