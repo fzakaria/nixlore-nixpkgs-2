@@ -1,23 +1,32 @@
-From: "treed" <treed@users.noreply.github.com>
+From: "WhittlesJr" <WhittlesJr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpm: add openmp when building with clang
-Date: Thu, 10 Sep 2020 19:19:45 +0000
-Message-ID: <97630.c690654298@nixpkgs.nixlore.dev>
-In-Reply-To: <97630@nixpkgs.nixlore.dev>
-References: <97630@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] allegro: Add patch to fix fatal build error
+Date: Thu, 10 Sep 2020 19:23:27 +0000
+Message-ID: <97696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97630#issuecomment-690654298
-X-GitHub-Login: treed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97696
+X-GitHub-Login: WhittlesJr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The default compiler on linux is gcc, on darwin it's clang.
+###### Motivation for this change
+Fixes #97579
 
-Ah, yes. That would explain it. It might also explain a few other failures I saw when looking through the Darwin build failures that looked like syntax errors. I bet they only compile with gcc.
+###### Things done
 
-> I'd instead test stdenv.cc.isClang, because it means if some linux person tries to build this with clang it'll work. Probably.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-And, yeah, that then seems the reasonable answer. Thanks!
-
-I've made the change locally and am rebuilding it to verify; I'll push an update shortly.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97696
+base-commit: 303078d9ca62cf34a746a4f7d220063847856ee0
