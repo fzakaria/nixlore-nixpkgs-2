@@ -1,15 +1,17 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "schneefux" <schneefux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icon-lang: 9.5.1 -> 9.5.20i
-Date: Thu, 10 Sep 2020 18:49:36 +0000
-Message-ID: <97081.c690617325@nixpkgs.nixlore.dev>
-In-Reply-To: <97081@nixpkgs.nixlore.dev>
-References: <97081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix compiling and linking the php plugin in uwsgi
+Date: Thu, 10 Sep 2020 18:59:00 +0000
+Message-ID: <97536.r486226287@nixpkgs.nixlore.dev>
+In-Reply-To: <97536@nixpkgs.nixlore.dev>
+References: <97536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97081#issuecomment-690617325
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97536#pullrequestreview-486226287
+X-GitHub-Login: schneefux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. Can someone test on Darwin? I really only use Icon for noweb on NixOS.
+Approved.
+
+Reviewed-by: schneefux <schneefux@users.noreply.github.com>
