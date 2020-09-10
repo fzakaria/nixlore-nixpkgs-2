@@ -1,15 +1,17 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd-confinement: handle ExecStarts etc being lists
-Date: Thu, 10 Sep 2020 19:20:22 +0000
-Message-ID: <97303.c690654886@nixpkgs.nixlore.dev>
-In-Reply-To: <97303@nixpkgs.nixlore.dev>
-References: <97303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] test-driver.py: fix VM state directory deletion
+Date: Thu, 10 Sep 2020 19:30:57 +0000
+Message-ID: <97346.r486248169@nixpkgs.nixlore.dev>
+In-Reply-To: <97346@nixpkgs.nixlore.dev>
+References: <97346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97303#issuecomment-690654886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97346#pullrequestreview-486248169
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the fix!
+Approved.
+
+Reviewed-by: flokli <flokli@users.noreply.github.com>
