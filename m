@@ -1,39 +1,54 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] lxd: reference nixos tests
-Date: Thu, 10 Sep 2020 19:07:46 +0000
-Message-ID: <97692.patch.c1b8fdf83b9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/lxd: fix race condition in test
+Date: Thu, 10 Sep 2020 19:07:47 +0000
+Message-ID: <97692.patch.243521f52f9e@nixpkgs.nixlore.dev>
 In-Reply-To: <97692@nixpkgs.nixlore.dev>
 References: <97692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97692/commits/c1b8fdf83b9f7dd9172879334d8fef4ccc4c0f9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97692/commits/243521f52f9e24033e18650adb5e37ae2a1f3025
 X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/lxd/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ nixos/tests/lxd.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/tools/admin/lxd/default.nix b/pkgs/tools/admin/lxd/default.nix
-index 417e01a325d3..9ab7d37d7671 100644
---- a/pkgs/tools/admin/lxd/default.nix
-+++ b/pkgs/tools/admin/lxd/default.nix
-@@ -7,6 +7,7 @@
- , bash
- , installShellFiles
- , nftablesSupport ? false
-+, nixosTests
- }:
+diff --git a/nixos/tests/lxd.nix b/nixos/tests/lxd.nix
+index ab56b75c02e4..889ca9598e3f 100644
+--- a/nixos/tests/lxd.nix
++++ b/nixos/tests/lxd.nix
+@@ -96,6 +96,7 @@ in {
+         ## limits.cpu ##
  
- let
-@@ -58,6 +59,8 @@ buildGoPackage rec {
-     installShellCompletion --bash --name lxd go/src/github.com/lxc/lxd/scripts/bash/lxd-client
-   '';
+         machine.succeed("lxc config set test limits.cpu 1")
++        machine.succeed("lxc restart test")
  
-+  passthru.tests.lxd = nixosTests.lxd;
-+
-   nativeBuildInputs = [ installShellFiles pkg-config makeWrapper ];
-   buildInputs = [ lxc acl libcap libco-canonical.dev dqlite.dev
-                   raft-canonical.dev sqlite-replication udev.dev ];
+         # Since Alpine doesn't have `nproc` pre-installed, we've gotta resort
+         # to the primal methods
+@@ -105,6 +106,7 @@ in {
+         )
+ 
+         machine.succeed("lxc config set test limits.cpu 2")
++        machine.succeed("lxc restart test")
+ 
+         assert (
+             "2"
+@@ -115,6 +117,7 @@ in {
+         ## limits.memory ##
+ 
+         machine.succeed("lxc config set test limits.memory 64MB")
++        machine.succeed("lxc restart test")
+ 
+         assert (
+             "MemTotal:          62500 kB"
+@@ -122,6 +125,7 @@ in {
+         )
+ 
+         machine.succeed("lxc config set test limits.memory 128MB")
++        machine.succeed("lxc restart test")
+ 
+         assert (
+             "MemTotal:         125000 kB"
