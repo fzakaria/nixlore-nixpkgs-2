@@ -1,15 +1,15 @@
-From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unnethack: 5.2.0 -> 5.3.2
-Date: Thu, 10 Sep 2020 18:25:29 +0000
-Message-ID: <97595.c690601160@nixpkgs.nixlore.dev>
-In-Reply-To: <97595@nixpkgs.nixlore.dev>
-References: <97595@nixpkgs.nixlore.dev>
+Subject: Re: Adjust all non-conforming package descriptions
+Date: Thu, 10 Sep 2020 18:31:41 +0000
+Message-ID: <97685.c690605217@nixpkgs.nixlore.dev>
+In-Reply-To: <97685@nixpkgs.nixlore.dev>
+References: <97685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97595#issuecomment-690601160
-X-GitHub-Login: Mathnerd314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97685#issuecomment-690605217
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @NixOS/nixos-release-managers
+@siraben Yep, this actually should be very easy to add a check for this.
