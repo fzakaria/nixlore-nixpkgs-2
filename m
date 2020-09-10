@@ -1,21 +1,17 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: After upgrading to NixOS 20.09, some applications do not start when using linuxPackages_hardened, complaining about chrome-sandbox
-Date: Thu, 10 Sep 2020 19:12:08 +0000
-Message-ID: <97682.c690644848@nixpkgs.nixlore.dev>
-In-Reply-To: <97682@nixpkgs.nixlore.dev>
-References: <97682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] discord: 0.0.11 -> 0.0.12
+Date: Thu, 10 Sep 2020 19:13:29 +0000
+Message-ID: <97694.c690647239@nixpkgs.nixlore.dev>
+In-Reply-To: <97694@nixpkgs.nixlore.dev>
+References: <97694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97682#issuecomment-690644848
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97694#issuecomment-690647239
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Setting
-```nix
-{ # ...
-  security.chromiumSuidSandbox.enable = true;
-}
-```
-resolves the problem for `chromium` but not for any of the others.
+30 seconds of difference ;D #97693
+
+But you splited in different commits for each package
