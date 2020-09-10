@@ -1,22 +1,15 @@
-From: "alexherbo2" <alexherbo2@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Rename_ant-dracula-theme_=E2=86=92_gtk-dracula-theme?=
-Date: Thu, 10 Sep 2020 11:39:45 +0000
-Message-ID: <97655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conmon: 2.0.20 -> 2.0.21
+Date: Thu, 10 Sep 2020 12:15:28 +0000
+Message-ID: <97654.r485866576@nixpkgs.nixlore.dev>
+In-Reply-To: <97654@nixpkgs.nixlore.dev>
+References: <97654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97655
-X-GitHub-Login: alexherbo2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97654#pullrequestreview-485866576
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Ant-Dracula] has moved to [Dracula].
-
-[Dracula]: https://draculatheme.com
-[Ant-Dracula]: https://github.com/EliverLara/Ant-Dracula
-
-Homepage: https://draculatheme.com/gtk
-Repository: https://github.com/dracula/gtk
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/97655
+LGTM :tiger:
