@@ -1,25 +1,24 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "Sohalt" <Sohalt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tensorflow: update to 2.3.0
-Date: Thu, 10 Sep 2020 12:55:47 +0000
-Message-ID: <95824.c690266570@nixpkgs.nixlore.dev>
-In-Reply-To: <95824@nixpkgs.nixlore.dev>
-References: <95824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mpd: Allow to configure a credentialsFile
+Date: Thu, 10 Sep 2020 13:15:51 +0000
+Message-ID: <95599.rc486326659@nixpkgs.nixlore.dev>
+In-Reply-To: <95599.patch.b4756fe0c473@nixpkgs.nixlore.dev>
+References: <95599@nixpkgs.nixlore.dev> <95599.patch.b4756fe0c473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95824#issuecomment-690266570
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95599#discussion_r486326659
+X-GitHub-Login: Sohalt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Any idea could be helpful here.
+> diff --git a/nixos/modules/services/audio/mpd.nix b/nixos/modules/services/audio/mpd.nix
+> @@ -181,7 +193,12 @@ in {
+>  
+>        serviceConfig = {
+>          User = "${cfg.user}";
+> -        ExecStart = "${pkgs.mpd}/bin/mpd --no-daemon ${mpdConf}";
+> +        ExecStart = "${pkgs.mpd}/bin/mpd --no-daemon /etc/mpd.conf";
+> +        ExecStartPre = pkgs.writeScript "mpd-start-pre" ''
 
-Overriding should still be possible (didn't test it though), but you have to override `cudatoolkit`, `cudnn`, and `nccl`. Something like:
-
-```nix
-tensorflow_2.override {
-    cudatoolkit = pkgs.cudatoolkit_10_1;
-    cudnn = pkgs.cudnn_cudatoolkit_10_1;
-    nccl = pkgs.nccl_cudatoolkit_10;
-}
-```
+Maybe we should only do this when `credentialsFile` is actually used?
