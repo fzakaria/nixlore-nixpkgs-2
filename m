@@ -1,34 +1,36 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] pythonPackages.hiredis: fix tests
-Date: Thu, 10 Sep 2020 23:39:59 +0000
-Message-ID: <97720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.hiredis: fix tests
+Date: Thu, 10 Sep 2020 23:40:00 +0000
+Message-ID: <97720.patch.e6012dadc7bf@nixpkgs.nixlore.dev>
+In-Reply-To: <97720@nixpkgs.nixlore.dev>
+References: <97720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97720/commits/e6012dadc7bfbeb28e7a0136a2f82767977878c7
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Backport of #97709
+just requires the source-directory-hiding trick
 
-ZHF: #97479
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 483fa86c3695ab411d914cdedfe8cbcd82e18865)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97720
-base-commit: b6a1ccd933d0edb7d8096ed62a0b5e2030cf4430
+ pkgs/development/python-modules/hiredis/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/hiredis/default.nix b/pkgs/development/python-modules/hiredis/default.nix
+index eaeb45627b1f..891c79f1b7b8 100644
+--- a/pkgs/development/python-modules/hiredis/default.nix
++++ b/pkgs/development/python-modules/hiredis/default.nix
+@@ -16,8 +16,10 @@ buildPythonPackage rec {
+   propagatedBuildInputs = [ redis ];
+ 
+   checkPhase = ''
++    mv hiredis _hiredis
+     ${python.interpreter} test.py
+   '';
++  pythonImportsCheck = [ "hiredis" ];
+ 
+   meta = with stdenv.lib; {
+     description = "Wraps protocol parsing code in hiredis, speeds up parsing of multi bulk replies";
