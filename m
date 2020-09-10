@@ -1,32 +1,35 @@
-From: "Vladimir Che" <58270982+vlche@users.noreply.github.com>
+From: "corpix" <corpix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update cmake62.nix
-Date: Thu, 10 Sep 2020 18:00:22 +0000
-Message-ID: <97683.patch.25a0138dede3@nixpkgs.nixlore.dev>
-In-Reply-To: <97683@nixpkgs.nixlore.dev>
-References: <97683@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zandronum: change url
+Date: Thu, 10 Sep 2020 18:04:18 +0000
+Message-ID: <97684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97683/commits/25a0138dede31e2278304b9549fc435a8294f27e
-X-GitHub-Login: vlche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97684
+X-GitHub-Login: corpix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-foundationdb: fix incorrect maintainer
----
- pkgs/servers/foundationdb/cmake62.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/foundationdb/cmake62.nix b/pkgs/servers/foundationdb/cmake62.nix
-index 5b7c23e29fb6..80146694e623 100644
---- a/pkgs/servers/foundationdb/cmake62.nix
-+++ b/pkgs/servers/foundationdb/cmake62.nix
-@@ -124,7 +124,7 @@ let
-           homepage    = https://www.foundationdb.org;
-           license     = licenses.asl20;
-           platforms   = [ "x86_64-linux" ];
--          maintainers = with maintainers; [ vlche ];
-+          maintainers = with maintainers; [ thoughtpolice ];
-        };
-     };
- in makeFdb
+repository moved because bitbucked retired Mercurial support
+
+see: https://zandronum.com/forum/viewtopic.php?f=4&t=9985
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97684
+base-commit: ec49caa0b0a07c9d89a961a2a9211024de0ea8e6
