@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nfsd: run rpc-statd as a normal user
-Date: Thu, 10 Sep 2020 06:20:42 +0000
-Message-ID: <96844.c690015233@nixpkgs.nixlore.dev>
-In-Reply-To: <96844@nixpkgs.nixlore.dev>
-References: <96844@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 92: go-1.14.4: 1 advisory [7.5]
+Date: Thu, 10 Sep 2020 09:06:38 +0000
+Message-ID: <96789.c690099505@nixpkgs.nixlore.dev>
+In-Reply-To: <96789@nixpkgs.nixlore.dev>
+References: <96789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96844#issuecomment-690015233
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96789#issuecomment-690099505
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This merge breaks a test #97582 (I checked a local revert).  Unless we have a fix very soon (say, today), I suggest to revert it until the issue is resolved.
+Addressed by https://github.com/NixOS/nixpkgs/pull/97566
