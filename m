@@ -1,32 +1,49 @@
-From: "WhittlesJr" <WhittlesJr@users.noreply.github.com>
+From: "Alex Whitt" <alex.joseph.whitt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] allegro: Add patch to fix fatal build error
-Date: Thu, 10 Sep 2020 19:23:27 +0000
-Message-ID: <97696@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] allegro: Add patch to fix fatal build error
+Date: Thu, 10 Sep 2020 19:23:28 +0000
+Message-ID: <97696.patch.309fb9c03b85@nixpkgs.nixlore.dev>
+In-Reply-To: <97696@nixpkgs.nixlore.dev>
+References: <97696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97696/commits/309fb9c03b85e8849869029e8787f70d342f9c0e
 X-GitHub-Login: WhittlesJr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes #97579
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97696
-base-commit: 303078d9ca62cf34a746a4f7d220063847856ee0
+ pkgs/development/libraries/allegro/default.nix    |  1 +
+ pkgs/development/libraries/allegro/encoding.patch | 10 ++++++++++
+ 2 files changed, 11 insertions(+)
+ create mode 100644 pkgs/development/libraries/allegro/encoding.patch
+
+diff --git a/pkgs/development/libraries/allegro/default.nix b/pkgs/development/libraries/allegro/default.nix
+index 6071f63255d9..c7534134397a 100644
+--- a/pkgs/development/libraries/allegro/default.nix
++++ b/pkgs/development/libraries/allegro/default.nix
+@@ -14,6 +14,7 @@ stdenv.mkDerivation rec {
+ 
+   patches = [
+     ./nix-unstable-sandbox-fix.patch
++    ./encoding.patch
+   ];
+ 
+   buildInputs = [
+diff --git a/pkgs/development/libraries/allegro/encoding.patch b/pkgs/development/libraries/allegro/encoding.patch
+new file mode 100644
+index 000000000000..1dca94752801
+--- /dev/null
++++ b/pkgs/development/libraries/allegro/encoding.patch
+@@ -0,0 +1,10 @@
++--- allegro-4.4.3/docs/src/allegro._tx.orig     2019-02-02 20:28:46.000000000 +0100
+++++ allegro-4.4.3/docs/src/allegro._tx  2019-11-04 11:12:39.352699777 +0100
++@@ -23,6 +23,7 @@
++ @man_shortdesc_force1=allegro
++ @man_shortdesc_force2=Allegro game programming library.
++ @$\input texinfo
+++@$@documentencoding ISO-8859-1
++ @$@setfilename allegro.inf
++ @$@settitle Allegro Manual
++ @$@setchapternewpage odd
+\ No newline at end of file
