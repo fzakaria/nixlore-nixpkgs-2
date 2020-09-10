@@ -1,23 +1,31 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/config: move nano to defaultPackages
-Date: Thu, 10 Sep 2020 15:46:41 +0000
-Message-ID: <97565.rc486448216@nixpkgs.nixlore.dev>
-In-Reply-To: <97565.rc485793307@nixpkgs.nixlore.dev>
-References: <97565@nixpkgs.nixlore.dev> <97565.rc485793307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyfakefs: disable on python 2.7
+Date: Thu, 10 Sep 2020 15:47:10 +0000
+Message-ID: <97619.r486074108@nixpkgs.nixlore.dev>
+In-Reply-To: <97619@nixpkgs.nixlore.dev>
+References: <97619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97565#discussion_r486448216
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97619#pullrequestreview-486074108
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
-> @@ -1050,7 +1050,7 @@ services.transmission.settings.rpc-bind-address = "0.0.0.0";
->     </listitem>
->     <listitem>
->      <para>
-> -      The option <option>defaultPackages</option> was added. It installs the packages <package>perl</package>, <package>rsync</package> and <package>strace</package> for now. They were added unconditionally to <option>systemPackages</option> before, but are not strictly necessary for a minimal NixOS install. You can set it to an empty list to have a more minimal system. Be aware that some functionality might still have an impure dependency on those packages, so things might break.
-> +      The option <option>defaultPackages</option> was added. It installs the packages <package>nano</package>, <package>perl</package>, <package>rsync</package> and <package>strace</package> for now. They were added unconditionally to <option>systemPackages</option> before, but are not strictly necessary for a minimal NixOS install. You can set it to an empty list to have a more minimal system. Be aware that some functionality might still have an impure dependency on those packages, so things might break.
+Approved.
 
-I'm also not a native speaker, but i see no issue. Thanks!
+LGTM
+
+Result of nixpkgs-review pr 97619 [1](https://github.com/Mic92/nixpkgs-review)  9 packages built:
+
+- python37Packages.aws-adfs
+- python37Packages.fido2
+- python37Packages.pyfakefs
+- python37Packages.pyu2f
+- python37Packages.qasm2image
+- python37Packages.qiskit
+- python37Packages.qiskit-aqua
+- python37Packages.qiskit-ignis
+- python37Packages.solo-python
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
