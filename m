@@ -1,36 +1,33 @@
-From: "ryneeverett" <ryneeverett@gmail.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/lxd: explicitly load xt_CHECKSUM module
-Date: Thu, 10 Sep 2020 19:07:48 +0000
-Message-ID: <97692.patch.161a35b0b8e4@nixpkgs.nixlore.dev>
-In-Reply-To: <97692@nixpkgs.nixlore.dev>
-References: <97692@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] discord: 0.0.11 -> 0.0.12
+Date: Thu, 10 Sep 2020 19:11:15 +0000
+Message-ID: <97693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97692/commits/161a35b0b8e4a5cb8d5fac3d5083ee9fb82cfbe2
-X-GitHub-Login: ryneeverett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97693
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This module is needed to create bridge networks such as the default
-lxdbr0 created by `lxd init`. Without this module, running `lxc network
-create lxdbr0` errors with:
+###### Motivation for this change
 
-> Error: Failed to create network 'lxdbr0': Failed to run: iptables -w -t mangle -I POSTROUTING -o lxdbr0 -p udp --dport 68 -j CHECKSUM --checksum-fill -m comment --comment generated for LXD network lxdbr0: iptables v1.8.5 (legacy): unknown option "--checksum-fill"
+Broken currently
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/modules/virtualisation/lxd.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/virtualisation/lxd.nix b/nixos/modules/virtualisation/lxd.nix
-index 375fc1d256c3..42a1f2f1a301 100644
---- a/nixos/modules/virtualisation/lxd.nix
-+++ b/nixos/modules/virtualisation/lxd.nix
-@@ -170,7 +170,7 @@ in {
-       "kernel.keys.maxkeys" = 2000;
-     };
- 
--    boot.kernelModules = [ "veth" "xt_comment" "xt_MASQUERADE" ]
-+    boot.kernelModules = [ "veth" "xt_comment" "xt_CHECKSUM" "xt_MASQUERADE" ]
-       ++ optionals (!config.networking.nftables.enable) [ "iptable_mangle" ];
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/97693
+base-commit: 34f475f5eae13d18b4e4b8a17aa7a772d8619b0b
