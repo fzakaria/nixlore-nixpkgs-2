@@ -1,55 +1,33 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "anna328p" <anna328p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pytorch: update to use passthru's for checks
-Date: Thu, 10 Sep 2020 19:26:58 +0000
-Message-ID: <97698.patch.c85fc341b045@nixpkgs.nixlore.dev>
-In-Reply-To: <97698@nixpkgs.nixlore.dev>
-References: <97698@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] discord: 0.0.11 -> 0.0.12, discord-ptb: 0.0.21 -> 0.0.22, discord-canary: 0.0.111 -> 0.0.112
+Date: Thu, 10 Sep 2020 19:27:20 +0000
+Message-ID: <97699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97698/commits/c85fc341b04548c3442ceb7027004f822f0a052a
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97699
+X-GitHub-Login: anna328p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes the checks a little easier to understand - we can just
-check it in the passthru. Also increase major check for cuda 11.
----
- .../libraries/science/math/magma/default.nix           |  2 ++
- pkgs/development/python-modules/pytorch/default.nix    | 10 +++-------
- 2 files changed, 5 insertions(+), 7 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/science/math/magma/default.nix b/pkgs/development/libraries/science/math/magma/default.nix
-index 38700c963bf8..2079ace021b6 100644
---- a/pkgs/development/libraries/science/math/magma/default.nix
-+++ b/pkgs/development/libraries/science/math/magma/default.nix
-@@ -50,4 +50,6 @@ in stdenv.mkDerivation {
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ tbenst ];
-   };
-+
-+  passthru.cudatoolkit = cudatoolkit;
- }
-diff --git a/pkgs/development/python-modules/pytorch/default.nix b/pkgs/development/python-modules/pytorch/default.nix
-index 9bdead706d7b..4635f813c3a6 100644
---- a/pkgs/development/python-modules/pytorch/default.nix
-+++ b/pkgs/development/python-modules/pytorch/default.nix
-@@ -25,15 +25,11 @@ assert !openMPISupport || openmpi != null;
- assert !cudaSupport || cudatoolkit != null;
- assert cudnn == null || cudatoolkit != null;
- assert !cudaSupport || (let majorIs = lib.versions.major cudatoolkit.version;
--                        in majorIs == "9" || majorIs == "10");
-+                        in majorIs == "9" || majorIs == "10" || majorIs == "11");
- 
--let
--  hasDependency = dep: pkg: lib.lists.any (inp: inp == dep) pkg.buildInputs;
--  matchesCudatoolkit = hasDependency cudatoolkit;
--in
- # confirm that cudatoolkits are sync'd across dependencies
--assert !(openMPISupport && cudaSupport) || matchesCudatoolkit openmpi;
--assert !cudaSupport || matchesCudatoolkit magma;
-+assert !(openMPISupport && cudaSupport) || openmpi.cudatoolkit == cudatoolkit;
-+assert !cudaSupport || magma.cudatoolkit == cudatoolkit;
- 
- let
-   cudatoolkit_joined = symlinkJoin {
+Bump these packages to the latest versions.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97699
+base-commit: 303078d9ca62cf34a746a4f7d220063847856ee0
