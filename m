@@ -1,54 +1,36 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "ryneeverett" <ryneeverett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/lxd: fix race condition in test
-Date: Thu, 10 Sep 2020 19:07:47 +0000
-Message-ID: <97692.patch.243521f52f9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/lxd: explicitly load xt_CHECKSUM module
+Date: Thu, 10 Sep 2020 19:07:48 +0000
+Message-ID: <97692.patch.161a35b0b8e4@nixpkgs.nixlore.dev>
 In-Reply-To: <97692@nixpkgs.nixlore.dev>
 References: <97692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97692/commits/243521f52f9e24033e18650adb5e37ae2a1f3025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97692/commits/161a35b0b8e4a5cb8d5fac3d5083ee9fb82cfbe2
 X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/lxd.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+This module is needed to create bridge networks such as the default
+lxdbr0 created by `lxd init`. Without this module, running `lxc network
+create lxdbr0` errors with:
 
-diff --git a/nixos/tests/lxd.nix b/nixos/tests/lxd.nix
-index ab56b75c02e4..889ca9598e3f 100644
---- a/nixos/tests/lxd.nix
-+++ b/nixos/tests/lxd.nix
-@@ -96,6 +96,7 @@ in {
-         ## limits.cpu ##
+> Error: Failed to create network 'lxdbr0': Failed to run: iptables -w -t mangle -I POSTROUTING -o lxdbr0 -p udp --dport 68 -j CHECKSUM --checksum-fill -m comment --comment generated for LXD network lxdbr0: iptables v1.8.5 (legacy): unknown option "--checksum-fill"
+---
+ nixos/modules/virtualisation/lxd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/virtualisation/lxd.nix b/nixos/modules/virtualisation/lxd.nix
+index 375fc1d256c3..42a1f2f1a301 100644
+--- a/nixos/modules/virtualisation/lxd.nix
++++ b/nixos/modules/virtualisation/lxd.nix
+@@ -170,7 +170,7 @@ in {
+       "kernel.keys.maxkeys" = 2000;
+     };
  
-         machine.succeed("lxc config set test limits.cpu 1")
-+        machine.succeed("lxc restart test")
- 
-         # Since Alpine doesn't have `nproc` pre-installed, we've gotta resort
-         # to the primal methods
-@@ -105,6 +106,7 @@ in {
-         )
- 
-         machine.succeed("lxc config set test limits.cpu 2")
-+        machine.succeed("lxc restart test")
- 
-         assert (
-             "2"
-@@ -115,6 +117,7 @@ in {
-         ## limits.memory ##
- 
-         machine.succeed("lxc config set test limits.memory 64MB")
-+        machine.succeed("lxc restart test")
- 
-         assert (
-             "MemTotal:          62500 kB"
-@@ -122,6 +125,7 @@ in {
-         )
- 
-         machine.succeed("lxc config set test limits.memory 128MB")
-+        machine.succeed("lxc restart test")
- 
-         assert (
-             "MemTotal:         125000 kB"
+-    boot.kernelModules = [ "veth" "xt_comment" "xt_MASQUERADE" ]
++    boot.kernelModules = [ "veth" "xt_comment" "xt_CHECKSUM" "xt_MASQUERADE" ]
+       ++ optionals (!config.networking.nftables.enable) [ "iptable_mangle" ];
+   };
+ }
