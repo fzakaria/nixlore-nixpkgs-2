@@ -1,42 +1,26 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shadowsocks-rust: 1.8.16 -> 1.8.17
-Date: Thu, 10 Sep 2020 04:03:13 +0000
-Message-ID: <97628.patch.051ac1265017@nixpkgs.nixlore.dev>
-In-Reply-To: <97628@nixpkgs.nixlore.dev>
-References: <97628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dmidecode: added recommended patches
+Date: Thu, 10 Sep 2020 04:06:06 +0000
+Message-ID: <97614.rc486050097@nixpkgs.nixlore.dev>
+In-Reply-To: <97614.patch.d284d3203a1a@nixpkgs.nixlore.dev>
+References: <97614@nixpkgs.nixlore.dev> <97614.patch.d284d3203a1a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97628/commits/051ac12650176a113045c8616fda01a984e55aae
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97614#discussion_r486050097
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/shadowsocks-rust/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/os-specific/linux/dmidecode/default.nix b/pkgs/os-specific/linux/dmidecode/default.nix
+> @@ -8,6 +8,49 @@ stdenv.mkDerivation rec {
+>      sha256 = "1pcfhcgs2ifdjwp7amnsr3lq95pgxpr150bjhdinvl505px0cw07";
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch {
 
-diff --git a/pkgs/tools/networking/shadowsocks-rust/default.nix b/pkgs/tools/networking/shadowsocks-rust/default.nix
-index 3fb34697da1d..e9e09e8cdffe 100644
---- a/pkgs/tools/networking/shadowsocks-rust/default.nix
-+++ b/pkgs/tools/networking/shadowsocks-rust/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "shadowsocks-rust";
--  version = "1.8.16";
-+  version = "1.8.17";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "shadowsocks";
-     repo = pname;
--    sha256 = "09wncvy1cn8038xf8srz8y955xw9h59zh7avrh060wm50azrhlg5";
-+    sha256 = "1fl23q4hccwdapknj7yd8294jil15758k1r6ljbms2gijlly9lg3";
-   };
- 
--  cargoSha256 = "0n03dg1rrhlryap0dqqmmzhp49lxvhh3478z123x23fm04ygln44";
-+  cargoSha256 = "0jgzh9p6ziq3337461cj4fkbghks3bq8dnrn6ab8dkynjwvd47bx";
- 
-   SODIUM_USE_PKG_CONFIG = 1;
- 
+```suggestion
+    # suggested patches for 3.2 according to https://www.nongnu.org/dmidecode/
+    (fetchpatch {
+```
