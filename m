@@ -1,43 +1,62 @@
-From: "William Kral" <william.kral@gmail.com>
+From: "justinlovinger" <justinlovinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jwt-cli: fix build
-Date: Thu, 10 Sep 2020 01:01:46 +0000
-Message-ID: <97615.patch.369a5d8ef99c@nixpkgs.nixlore.dev>
-In-Reply-To: <97615@nixpkgs.nixlore.dev>
-References: <97615@nixpkgs.nixlore.dev>
+Subject: Add options to configure idmapd.conf
+Date: Thu, 10 Sep 2020 01:08:04 +0000
+Message-ID: <97616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97615/commits/369a5d8ef99c764ddc101121652f288390f05e9a
-X-GitHub-Login: wkral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97616
+X-GitHub-Login: justinlovinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/jwt-cli/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+## Issue description
 
-diff --git a/pkgs/tools/security/jwt-cli/default.nix b/pkgs/tools/security/jwt-cli/default.nix
-index be3de71f25ca..23c25accc930 100644
---- a/pkgs/tools/security/jwt-cli/default.nix
-+++ b/pkgs/tools/security/jwt-cli/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, rustPlatform, Security }:
-+{ stdenv, fetchFromGitHub, rustPlatform, Security, fetchpatch }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "jwt-cli";
-@@ -13,6 +13,14 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoSha256 = "165g1v0c8jxs8ddm8ld0hh7k8mvk3566ig43pf99hnw009fg1yc2";
- 
-+  patches = [
-+    # to fix `cargo test -- --test-threads $NIX_BUILD_CORES`
-+    (fetchpatch {
-+      url = "https://github.com/mike-engel/jwt-cli/commit/df87111f3084abdecce5d58ad031edb6e7fef94a.patch";
-+      sha256 = "1vjk7wy8ddkz9wjkiayag61gklrq59m7bwlaiyinjp4n15gx0j1k";
-+    })
-+  ];
+If you want root access to an NFS share secured with Kerberos, you need to modify the default idmapd.conf . Currently, I override the idmapd.conf source, because NixOS has no options to modify idmapd.conf :
+
+```
+environment.etc."idmapd.conf".source = let
+  nfsStateDir = "/var/lib/nfs";
+  rpcMountpoint = "${nfsStateDir}/rpc_pipefs";
+in lib.mkForce (pkgs.writeText "idmapd.conf" ''
+  [General]
+  Pipefs-Directory = ${rpcMountpoint}
+  ${lib.optionalString (config.networking.domain != null)
+    "Domain = ${config.networking.domain}"}
+
+  [Mapping]
+  Nobody-User = nobody
+  Nobody-Group = nogroup
+
+  [Translation]
+  GSS-Methods = static,nsswitch
+
+  [Static]
+  root/hostname.domain.com@REALM.COM = root
+'');
+```
+
+The text is mostly copied from the default NixOS idmapd.conf . The only changes are
+
+```
+-  Method = nsswitch
++  GSS-Methods = static,nsswitch
 +
-   buildInputs = stdenv.lib.optional stdenv.isDarwin Security;
- 
-   meta = with stdenv.lib; {
++  [Static]
++  root/hostname.domain.com@REALM.COM = root
+```
+
+This solution is brittle, and requires manual intervention if the default idmapd.conf ever changes. I'm not sure exactly what the NixOS options should look like, but there should be mechanisms to modify idmapd.conf in NixOS.
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.62, NixOS, 20.03.2882.51d115ac89d (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.6`
+ - channels(root): `"nixos-20.03.2882.51d115ac89d"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/97616
