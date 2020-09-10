@@ -1,15 +1,17 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qt5ct: do not require qtstyleplugins
-Date: Thu, 10 Sep 2020 06:52:05 +0000
-Message-ID: <97596.c690028799@nixpkgs.nixlore.dev>
-In-Reply-To: <97596@nixpkgs.nixlore.dev>
-References: <97596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/caddy: fix overwriting of tls settings in config
+Date: Thu, 10 Sep 2020 06:56:02 +0000
+Message-ID: <97618.c690030688@nixpkgs.nixlore.dev>
+In-Reply-To: <97618@nixpkgs.nixlore.dev>
+References: <97618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97596#issuecomment-690028799
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97618#issuecomment-690030688
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported as 87aa949c773f103981e2a18a1557a22c699095d5
+Can confirm that the large  jq command from https://github.com/NixOS/nixpkgs/pull/97217#issuecomment-689647988 *does* fix it as well.
+
+I'm very interested in what about nix-generated JSON causes it to lose the context though, that seems like a bug? Or at least, it seems rather problematic.
