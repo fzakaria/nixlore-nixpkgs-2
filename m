@@ -1,51 +1,15 @@
-From: "Raghav Sood" <r@raghavsood.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-ethereum: 1.9.20 -> 1.9.21
-Date: Thu, 10 Sep 2020 16:13:49 +0000
-Message-ID: <97678.patch.3d75e5d5ecca@nixpkgs.nixlore.dev>
-In-Reply-To: <97678@nixpkgs.nixlore.dev>
-References: <97678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-esr-68: drop
+Date: Thu, 10 Sep 2020 16:14:40 +0000
+Message-ID: <97612.c690425396@nixpkgs.nixlore.dev>
+In-Reply-To: <97612@nixpkgs.nixlore.dev>
+References: <97612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97678/commits/3d75e5d5eccad7fd37b167fefcb4d60e95fd164e
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97612#issuecomment-690425396
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/go-ethereum.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/applications/blockchains/go-ethereum.nix b/pkgs/applications/blockchains/go-ethereum.nix
-index 5c3f22076434..6952d469adbd 100644
---- a/pkgs/applications/blockchains/go-ethereum.nix
-+++ b/pkgs/applications/blockchains/go-ethereum.nix
-@@ -2,17 +2,17 @@
- 
- buildGoModule rec {
-   pname = "go-ethereum";
--  version = "1.9.20";
-+  version = "1.9.21";
- 
-   src = fetchFromGitHub {
-     owner = "ethereum";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "031cbl8yqw5g5yrm5h1x8s5ckdw2xkym46009l579zvafn2vcnj7";
-+    sha256 = "0mr5pw08jka11lzgl28555nb90cqxx9vlqd1plfmyic6rb5z11df";
-   };
- 
-   runVend = true;
--  vendorSha256 = "1744df059bjksvih4653nnvb4kb1xvzdhypd0nnz36m1wrihqssv";
-+  vendorSha256 = "155hmny3543h02ryn1nnlpmvs0qvhd0lb66vmkhw5351m6gkbx7x";
- 
-   doCheck = false;
- 
-@@ -31,7 +31,6 @@ buildGoModule rec {
-     "cmd/puppeth"
-     "cmd/rlpdump"
-     "cmd/utils"
--    "cmd/wnode"
-   ];
- 
-   # Fix for usb-related segmentation faults on darwin
+Quantum certainly did have some unpleasant consequences, but it's probably best to refer to past threads like https://github.com/NixOS/nixpkgs/pull/45787
