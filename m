@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyfakefs: disable on python 2.7
-Date: Thu, 10 Sep 2020 03:01:35 +0000
-Message-ID: <97619.r485532730@nixpkgs.nixlore.dev>
-In-Reply-To: <97619@nixpkgs.nixlore.dev>
-References: <97619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nmigen: fix build
+Date: Thu, 10 Sep 2020 03:04:38 +0000
+Message-ID: <97617.r485533527@nixpkgs.nixlore.dev>
+In-Reply-To: <97617@nixpkgs.nixlore.dev>
+References: <97617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97619#pullrequestreview-485532730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97617#pullrequestreview-485533527
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,16 +16,15 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 97619 [1](https://github.com/Mic92/nixpkgs-review)  9 packages built:
+Result of nixpkgs-review pr 97617 [1](https://github.com/Mic92/nixpkgs-review)  8 packages built:
 
-- python37Packages.aws-adfs
-- python37Packages.fido2
-- python37Packages.pyfakefs
-- python37Packages.pyu2f
-- python37Packages.qasm2image
-- python37Packages.qiskit
-- python37Packages.qiskit-aqua
-- python37Packages.qiskit-ignis
-- python37Packages.solo-python
+- glasgow (python38Packages.glasgow)
+- python37Packages.glasgow
+- python37Packages.nmigen
+- python37Packages.nmigen-boards
+- python37Packages.nmigen-soc
+- python38Packages.nmigen
+- python38Packages.nmigen-boards
+- python38Packages.nmigen-soc
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
