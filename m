@@ -1,35 +1,35 @@
-From: "TethysSvensson" <TethysSvensson@users.noreply.github.com>
+From: "Tethys Svensson" <freaken@freaken.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] discord: 0.0.11 -> 0.0.12
-Date: Thu, 10 Sep 2020 19:11:42 +0000
-Message-ID: <97694@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] discord: 0.0.11 -> 0.0.12
+Date: Thu, 10 Sep 2020 19:11:43 +0000
+Message-ID: <97694.patch.de1107a5c9aa@nixpkgs.nixlore.dev>
+In-Reply-To: <97694@nixpkgs.nixlore.dev>
+References: <97694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97694/commits/de1107a5c9aaabd30db7bc5393a14f71d30a8184
 X-GitHub-Login: TethysSvensson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran `update-discord.sh`. It also updated `discord-ptb` and `discord-canary`.
-
-###### Motivation for this change
-
-Discord does not work anymore because of the update.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97694
-base-commit: 34f475f5eae13d18b4e4b8a17aa7a772d8619b0b
+ .../networking/instant-messengers/discord/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
+index eadf90a0bae4..d6f15f928e58 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
+@@ -7,10 +7,10 @@ in {
+     pname = "discord";
+     binaryName = "Discord";
+     desktopName = "Discord";
+-    version = "0.0.11";
++    version = "0.0.12";
+     src = fetchurl {
+       url = "https://dl.discordapp.net/apps/linux/${version}/discord-${version}.tar.gz";
+-      sha256 = "1saqwigi1gjgy4q8rgnwyni57aaszi0w9vqssgyvfgzff8fpcx54";
++      sha256 = "0qrzvc8cp8azb1b2wb5i4jh9smjfw5rxiw08bfqm8p3v74ycvwk8";
+     };
+   };
+   ptb = callPackage ./base.nix rec {
