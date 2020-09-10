@@ -1,35 +1,29 @@
-From: "Stig Palmquist" <stig@stig.io>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] CODEOWNERS: add stigtsp to perl
-Date: Thu, 10 Sep 2020 08:59:20 +0000
-Message-ID: <97644.patch.5198ec411389@nixpkgs.nixlore.dev>
-In-Reply-To: <97644@nixpkgs.nixlore.dev>
-References: <97644@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update weather
+Date: Thu, 10 Sep 2020 09:01:33 +0000
+Message-ID: <97645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97644/commits/5198ec411389b29d2b3f51a0d4cfd3d0ee606cc0
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97645
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/CODEOWNERS | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Things done
 
-diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-index 19b9ad57933c..556dcd770ca6 100644
---- a/.github/CODEOWNERS
-+++ b/.github/CODEOWNERS
-@@ -83,9 +83,9 @@
- /pkgs/development/haskell-modules/hoogle.nix	      @cdepillabout
- 
- # Perl
--/pkgs/development/interpreters/perl @volth
--/pkgs/top-level/perl-packages.nix   @volth
--/pkgs/development/perl-modules      @volth
-+/pkgs/development/interpreters/perl @volth @stigtsp
-+/pkgs/top-level/perl-packages.nix   @volth @stigtsp
-+/pkgs/development/perl-modules      @volth @stigtsp
- 
- # R
- /pkgs/applications/science/math/R   @peti
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97645
+base-commit: a4a1c016a332c270924f7901a2cb10f97034645c
