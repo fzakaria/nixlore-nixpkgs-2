@@ -1,26 +1,35 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Avaq" <Avaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencascade: enable macOS build and add features
-Date: Thu, 10 Sep 2020 15:39:41 +0000
-Message-ID: <97661.rc486443182@nixpkgs.nixlore.dev>
-In-Reply-To: <97661@nixpkgs.nixlore.dev>
-References: <97661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] minecraft-server: 1.16.2 -> 1.16.3
+Date: Thu, 10 Sep 2020 15:41:43 +0000
+Message-ID: <97674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97661#discussion_r486443182
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97674
+X-GitHub-Login: Avaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/opencascade/opencascade-oce-vtk.patch b/pkgs/development/libraries/opencascade/opencascade-oce-vtk.patch
-> @@ -0,0 +1,20 @@
-> +--- a/src/IVtkVTK/IVtkVTK_ShapeData.cxx	2020-09-04 10:24:46.000000000 +0200
-> ++++ b/src/IVtkVTK/IVtkVTK_ShapeData.cxx	2020-09-04 10:58:12.000000000 +0200
-> +@@ -104,7 +104,7 @@
-> +                                     const IVtk_PointId  thePointId2,
-> +                                     const IVtk_MeshType theMeshType)
-> + {
-> +-  vtkIdType aPoints[2] = { thePointId1, thePointId2 };
-> ++  vtkIdType aPoints[2] = { static_cast<vtkIdType>(thePointId1), static_cast<vtkIdType>(thePointId2) };
+###### Motivation for this change
 
-~I'm surprised that you need an explicit type casting here. What problem does this solve?~
+Desire to update my minecraft server
+
+###### Things done
+
+- [x] Ran `./update.sh`
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97674
+base-commit: 336ce7a797ecab930b0218f4a4d3da4cdf140ca0
