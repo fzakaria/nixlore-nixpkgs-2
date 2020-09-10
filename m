@@ -1,79 +1,32 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "vlche" <vlche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: After upgrading to NixOS 20.09, some applications do not start when using linuxPackages_hardened, complaining about chrome-sandbox
-Date: Thu, 10 Sep 2020 17:45:43 +0000
-Message-ID: <97682@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] foundationdb: add branch 6.2
+Date: Thu, 10 Sep 2020 18:00:19 +0000
+Message-ID: <97683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97682
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97683
+X-GitHub-Login: vlche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
+A new branch of Foundationdb exists for quite a long time, current branch is 6.2.25, so this PR adds support for it.
 
-After upgrading to NixOS 20.09 Alpha using `linuxPackages_hardened`, `chromium`, `skypeforlinux`, `element-desktop`, `Discord`, `geogebra` do not start and produce the message:
-> The SUID sandbox helper binary was found, but is not configured correctly.
+###### Things done
 
-For example:
-```console
-$ element-desktop
-[7118:0910/194017.479748:FATAL:setuid_sandbox_host.cc(158)] The SUID sandbox helper binary was found, but is not configured correctly. Rather than run without sandboxing I'm aborting now. You need to make sure that /nix/store/vxm05gk1ri7rnfhlx9l20506aa3x7fpm-electron-9.0.2/lib/electron/chrome-sandbox is owned by root and has mode 4755.
-fish: “element-desktop” terminated by signal SIGTRAP (Trace or breakpoint trap)
-```
-The problem happens when using
-```nix
-{ #...
-  boot.kernelPackages = pkgs.linuxPackages_hardened; 
-}
-```
-There is no problem when using
-```nix
-{ #...
-  boot.kernelPackages = pkgs.linuxPackages_5_4; 
-}
-```
-**To Reproduce**
-
-Steps to reproduce the behavior:
-1. In `/etc/nixos/configuration.nix` set
-    ```nix
-    { #...
-      boot.kernelPackages = pkgs.linuxPackages_hardened; 
-    }
-    ```
-    and rebuild the system.
-2. Install `chromium` or `skypeforlinux`, or `element-desktop`, or `Discord`, or `geogebra` into user profile with `nix-env -i`.
-3. Try to start one of these applications from terminal.
-
-**Expected behavior**
-
-The application should start normally.
-
-**Additional context**
-
-No problem with `linuxPackages_5_4` instead of `linuxPackages_hardened`.
-
-Possibly related issues:
-
- * #89599.
- * electron/electron/issues/17972
- * electron-userland/electron-builder/issues/3872
-
-**Notify maintainers**
-
-**Metadata**
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.62-hardened, NixOS, 20.09alpha47.c411fe8ae08 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.7`
- - channels(alexey): `""`
- - channels(root): `"nixos-20.09alpha47.c411fe8ae08"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/97682
+GitHub: https://github.com/NixOS/nixpkgs/pull/97683
+base-commit: ec49caa0b0a07c9d89a961a2a9211024de0ea8e6
