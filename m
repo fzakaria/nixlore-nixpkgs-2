@@ -1,21 +1,54 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "Erik Arvstedt" <erik.arvstedt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [20.09] Fix paperless and other Python pkgs
-Date: Thu, 10 Sep 2020 07:26:01 +0000
-Message-ID: <97637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.django-picklefield: fix tests
+Date: Thu, 10 Sep 2020 07:26:02 +0000
+Message-ID: <97637.patch.79693de9a7ad@nixpkgs.nixlore.dev>
+In-Reply-To: <97637@nixpkgs.nixlore.dev>
+References: <97637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97637/commits/79693de9a7ad683e71a1760284915024171fbb8f
 X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backport of #97283
-
-ZHF: #97479
-
-cc @NixOS/nixos-release-managers
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97637
-base-commit: 4a1d2f7507d087180e3ef068b3236d980cb5f95f
+ .../django-picklefield/default.nix            | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django-picklefield/default.nix b/pkgs/development/python-modules/django-picklefield/default.nix
+index a9a03e9066c4..4710de2c7ecb 100644
+--- a/pkgs/development/python-modules/django-picklefield/default.nix
++++ b/pkgs/development/python-modules/django-picklefield/default.nix
+@@ -1,16 +1,27 @@
+-{ lib, buildPythonPackage, fetchPypi, django }:
++{ lib, buildPythonPackage, fetchFromGitHub, django, pytest, pytest-django }:
+ 
+ buildPythonPackage rec {
+   pname = "django-picklefield";
+   version = "3.0.1";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "15ccba592ca953b9edf9532e64640329cd47b136b7f8f10f2939caa5f9ce4287";
++  # The PyPi source doesn't contain tests
++  src = fetchFromGitHub {
++    owner = "gintas";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0ni7bc86k0ra4pc8zv451pzlpkhs1nyil1sq9jdb4m2mib87b5fk";
+   };
+ 
+   propagatedBuildInputs = [ django ];
+ 
++  checkInputs = [ pytest pytest-django ];
++
++  checkPhase = ''
++    PYTHONPATH="$(pwd):$PYTHONPATH" \
++    DJANGO_SETTINGS_MODULE=tests.settings \
++      pytest tests/tests.py
++  '';
++
+   meta = {
+     description = "A pickled object field for Django";
+     homepage = "https://github.com/gintas/django-picklefield";
