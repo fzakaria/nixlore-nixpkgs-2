@@ -1,27 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pysnow: fix build & tests
-Date: Thu, 10 Sep 2020 22:57:58 +0000
-Message-ID: <97716.rc486678619@nixpkgs.nixlore.dev>
-In-Reply-To: <97716.rc486662533@nixpkgs.nixlore.dev>
-References: <97716@nixpkgs.nixlore.dev> <97716.rc486662533@nixpkgs.nixlore.dev>
+Subject: Re: chrony: Run as unprivileged user.
+Date: Thu, 10 Sep 2020 22:58:38 +0000
+Message-ID: <97718.c690774952@nixpkgs.nixlore.dev>
+In-Reply-To: <97718@nixpkgs.nixlore.dev>
+References: <97718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97716#discussion_r486678619
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97718#issuecomment-690774952
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pysnow/default.nix b/pkgs/development/python-modules/pysnow/default.nix
-> @@ -15,10 +16,31 @@ buildPythonPackage rec {
-> [...]
-> -  };
-> +  srcs = [
-> +    # for the actual source. the github source is in painful poetry format.
-> +    (fetchPypi {
-> +        inherit pname version;
-> +        sha256 = "5df61091470e48b5b3a6ea75637f69d3aacae20041487ea457a9a0e3093fba8c";
-> +    })
-> +    # for the tests - important because we make some dependency version subsitutions
+According to a discussion on the mailing list this mostly works, however it can cause issues for some functions: https://www.mail-archive.com/chrony-users@chrony.tuxfamily.org/msg01751.html
 
-I think that's fine, python2 has been EOL for 9 months now
+However maybe it would make sense to downgrade the current assertion to a warning.
