@@ -1,33 +1,51 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "Raghav Sood" <r@raghavsood.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go-ethereum: 1.9.20 -> 1.9.21
-Date: Thu, 10 Sep 2020 16:13:48 +0000
-Message-ID: <97678@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go-ethereum: 1.9.20 -> 1.9.21
+Date: Thu, 10 Sep 2020 16:13:49 +0000
+Message-ID: <97678.patch.3d75e5d5ecca@nixpkgs.nixlore.dev>
+In-Reply-To: <97678@nixpkgs.nixlore.dev>
+References: <97678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97678/commits/3d75e5d5eccad7fd37b167fefcb4d60e95fd164e
 X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New upstream version
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97678
-base-commit: 893ad96c18169bdd698330f6d76bf1d871a7adcc
+ pkgs/applications/blockchains/go-ethereum.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/go-ethereum.nix b/pkgs/applications/blockchains/go-ethereum.nix
+index 5c3f22076434..6952d469adbd 100644
+--- a/pkgs/applications/blockchains/go-ethereum.nix
++++ b/pkgs/applications/blockchains/go-ethereum.nix
+@@ -2,17 +2,17 @@
+ 
+ buildGoModule rec {
+   pname = "go-ethereum";
+-  version = "1.9.20";
++  version = "1.9.21";
+ 
+   src = fetchFromGitHub {
+     owner = "ethereum";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "031cbl8yqw5g5yrm5h1x8s5ckdw2xkym46009l579zvafn2vcnj7";
++    sha256 = "0mr5pw08jka11lzgl28555nb90cqxx9vlqd1plfmyic6rb5z11df";
+   };
+ 
+   runVend = true;
+-  vendorSha256 = "1744df059bjksvih4653nnvb4kb1xvzdhypd0nnz36m1wrihqssv";
++  vendorSha256 = "155hmny3543h02ryn1nnlpmvs0qvhd0lb66vmkhw5351m6gkbx7x";
+ 
+   doCheck = false;
+ 
+@@ -31,7 +31,6 @@ buildGoModule rec {
+     "cmd/puppeth"
+     "cmd/rlpdump"
+     "cmd/utils"
+-    "cmd/wnode"
+   ];
+ 
+   # Fix for usb-related segmentation faults on darwin
