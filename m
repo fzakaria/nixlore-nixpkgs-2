@@ -1,75 +1,48 @@
-From: "prehonor" <prehonor@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?steam_not_launch=EF=BC=81?=
-Date: Thu, 10 Sep 2020 14:55:19 +0000
-Message-ID: <97665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nextcloud: fix `nginx`-config for Nextcloud 19 and older
+Date: Thu, 10 Sep 2020 15:01:58 +0000
+Message-ID: <97666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97665
-X-GitHub-Login: prehonor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97666
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Running Steam on nixos 20.03.git.bdd5d2d0a6cM 64-bit
-STEAM_RUNTIME has been set by the user to: /steamrt
-Installing breakpad exception handler for appid(steam)/version(0)
-Installing breakpad exception handler for appid(steam)/version(1.0)
-Installing breakpad exception handler for appid(steam)/version(1.0)
-Installing breakpad exception handler for appid(steam)/version(1.0)
-Installing breakpad exception handler for appid(steam)/version(1.0)
-[2020-09-10 22:45:17] Startup - updater built Apr  9 2019 22:48:20
-ILocalize::AddFile() failed to load file "public/steambootstrapper_english.txt".
-[2020-09-10 22:45:17] Verifying installation...
-[2020-09-10 22:45:17] Unable to read and verify install manifest /home/prehonor/.local/share/Steam/package/steam_client_ubuntu12.installed
-[2020-09-10 22:45:17] Verification complete
-[2020-09-10 22:45:17] Downloading Update...
-[2020-09-10 22:45:17] Checking for available update...
-[2020-09-10 22:45:17] Downloading manifest: client-download.steampowered.com/client/steam_client_ubuntu12
-[2020-09-10 22:45:18] Download failed: http error 0 (client-download.steampowered.com/client/steam_client_ubuntu12)
-[2020-09-10 22:45:18] Downloading manifest: media.steampowered.com/client/steam_client_ubuntu12
-[2020-09-10 22:45:18] Download failed: http error 0 (media.steampowered.com/client/steam_client_ubuntu12)
-[2020-09-10 22:45:18] failed to load manifest from buffer.
-[2020-09-10 22:45:18] Failed to load manifest
-[2020-09-10 22:45:18] Error: Download failed: http error 0
-[2020-09-10 22:45:18] Error: Steam needs to be online to update.         Please confirm your network connection and try again.
-[2020-09-10 22:46:09] Shutdown
-threadtools.cpp (3225) : Assertion Failed: Illegal termination of worker thread 'Thread(0x0x577551c0/0x0xf7100b'
-Installing breakpad exception handler for appid(steam)/version(1.0)
-crash_20200910224610_7.dmp[5750]: Uploading dump (out-of-process)
-/tmp/dumps/crash_20200910224610_7.dmp
-threadtools.cpp (3225) : Assertion Failed: Illegal termination of worker thread 'Thread(0x0x577551c0/0x0xf7100b'
-crash_20200910224610_7.dmp[5750]: Finished uploading minidump (out-of-process): success = yes
-crash_20200910224610_7.dmp[5750]: response: CrashID=bp-efae0802-602d-421c-8bb7-5db922200910
-crash_20200910224610_7.dmp[5750]: file ''/tmp/dumps/crash_20200910224610_7.dmp'', upload yes: ''CrashID=bp-efae0802-602d-421c-8bb7-5db922200910''
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1.  add steam package：
-environment.systemPackages = with pkgs; [
-  ...
-  steam
-  ];
-2. run steam in terminal
+###### Motivation for this change
 
-**Expected behavior**
-steam launch successfully
+It seems as I misconfigured `nginx` for certain cases such as the
+`ldap`-plugin[1] in 42f6244899d1ef8839c6e0c0a9340e1334d40264. This patch
+fixes the `nginx`-config to match the upstream recommendations[2].
 
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
+Also added a comment to the module to remind myself to ensure that
+`nginx` will work with both v19 and v20 as soon as the latter is
+released and can be packaged in `nixpkgs`.
 
-**Additional context**
+Co-authored-by: nivadis <nivadis@users.noreply.github.com>
 
-**Notify maintainers**
+[1] https://github.com/nextcloud/server/issues/16194#issuecomment-688839888
+[2] https://docs.nextcloud.com/server/19/admin_manual/installation/nginx.html
 
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.58, NixOS, 20.03.git.bdd5d2d0a6cM (Markhor)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.4pre20200721_ff314f1`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+cc @mweinelt @nivadis @flokli
+**Needs** backport to `20.09` and `20.03`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/97665
+GitHub: https://github.com/NixOS/nixpkgs/pull/97666
+base-commit: bc0dd710e5e2eb9a9652c18fb53e985033e5cd63
