@@ -1,32 +1,34 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hackage2nix: remove hsmagick
-Date: Thu, 10 Sep 2020 00:32:52 +0000
-Message-ID: <97588.rc485994430@nixpkgs.nixlore.dev>
-In-Reply-To: <97588.patch.82ede050d7ed@nixpkgs.nixlore.dev>
-References: <97588@nixpkgs.nixlore.dev> <97588.patch.82ede050d7ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] verilog: cleanup & test
+Date: Thu, 10 Sep 2020 00:34:53 +0000
+Message-ID: <97613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97588#discussion_r485994430
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97613
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-> @@ -6499,7 +6499,6 @@ broken-packages:
->    - hslogger-template
->    - hslogstash
->    - hsluv-haskell
-> -  - hsmagick
+###### Motivation for this change
+Independently from #97513, I was working on cleaning up the package for ZHF, and didn't see that PR before merging.
 
-This line being here marks `hsmagick` as broken.  This means that when `hackage2nix` runs the next time and regenerates the `pkgs/development/haskell-modules/hackage-packages.nix` file, the `hsmagick` derivation will have `broken = true` set.
+This cleans up the derivation and adds self-tests along the lines of what is done in CI. https://github.com/steveicarus/iverilog/blob/07bbf4ce0f1aeb6dcfbabe239514c55822779fd9/.travis.yml
 
-However, if you remove this `hsmagick` line here, then the next time `hackage2nix` is run, it will generate the `hsmagick` derivation without `broken = true`, effectively marking it unbroken.
+###### Things done
 
-As it is, I don't think this PR is necessary.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
------------------------------------------------
-
-Based on the title of this PR, it sounds like you want to completely stop the `haskellPackages.hsmagick` derivation from ever getting created.
-
-I'm not sure that this functionality exists in the hackage2nix tooling.  In general, we expose all packages available from Hackage.  However, we leave a lot of the packages just marked `broken`.  It looks like `hsmagick` is currently marked broken, so I think the current situation should be alright, and this PR can probably be closed?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97613
+base-commit: 264e9f5570a6a287e7cb52468bb50523277dab41
