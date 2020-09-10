@@ -1,30 +1,21 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.graspy: 0.2.0 -> 0.3.0; unbreak tests
-Date: Thu, 10 Sep 2020 23:32:41 +0000
-Message-ID: <97695.rc486689283@nixpkgs.nixlore.dev>
-In-Reply-To: <97695.patch.71498b17d4da@nixpkgs.nixlore.dev>
-References: <97695@nixpkgs.nixlore.dev> <97695.patch.71498b17d4da@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_steam_not_launch=EF=BC=81?=
+Date: Thu, 10 Sep 2020 23:35:33 +0000
+Message-ID: <97665.c690786365@nixpkgs.nixlore.dev>
+In-Reply-To: <97665@nixpkgs.nixlore.dev>
+References: <97665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97695#discussion_r486689283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97665#issuecomment-690786365
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/graspy/default.nix b/pkgs/development/python-modules/graspy/default.nix
-> @@ -34,12 +36,11 @@ buildPythonPackage rec {
->      seaborn
->    ];
->  
-> -  checkInputs = [ pytest pytestcov ];
-> +  checkInputs = [ pytestCheckHook pytestcov ];
->  
->    checkPhase = ''
->      runHook preCheck
-
-since you used pytestCheckHook, you can replace the current checkPhase
-```suggestion
-  pytestFlagsArray = [ "tests" "--ignore=docs" ];
-  disabledTests = [ "gridplot_outputs" ];
+Hmm, this looks like it failed to update, did it have internet access at the time?
 ```
+[2020-09-10 22:45:18] Error: Download failed: http error 0
+[2020-09-10 22:45:18] Error: Steam needs to be online to update. Please confirm your network connection and try again.
+```
+
+steam launches fine on master and 20.03 for me
