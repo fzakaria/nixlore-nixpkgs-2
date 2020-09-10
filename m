@@ -1,22 +1,29 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hackage2nix: remove hsmagick
-Date: Thu, 10 Sep 2020 01:23:07 +0000
-Message-ID: <97588.rc486007748@nixpkgs.nixlore.dev>
-In-Reply-To: <97588.rc485994430@nixpkgs.nixlore.dev>
-References: <97588@nixpkgs.nixlore.dev> <97588.rc485994430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-esr-68: drop
+Date: Thu, 10 Sep 2020 01:31:12 +0000
+Message-ID: <97612.c689916811@nixpkgs.nixlore.dev>
+In-Reply-To: <97612@nixpkgs.nixlore.dev>
+References: <97612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97588#discussion_r486007748
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97612#issuecomment-689916811
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-> @@ -6499,7 +6499,6 @@ broken-packages:
->    - hslogger-template
->    - hslogstash
->    - hsluv-haskell
-> -  - hsmagick
+Sounds good to me.
 
-When evaluating nixpkgs, I don't _think_ it will throw an error for jasper missing.  If it does throw an error, I imagine it will get fixed up before `haskell-updates` is merged into `master`.
+On Thu, Sep 10, 2020, 03:21 WORLDofPEACE <notifications@github.com> wrote:
+
+> @worldofpeace <https://github.com/worldofpeace> requested your review on:
+> #97612 <https://github.com/NixOS/nixpkgs/pull/97612> firefox-esr-68: drop.
+>
+> —
+> You are receiving this because your review was requested.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/97612#event-3748456574>, or
+> unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AAE365BKKBRH3FDBVRDILTDSFASZFANCNFSM4RDUMRQA>
+> .
+>
