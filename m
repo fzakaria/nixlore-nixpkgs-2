@@ -1,41 +1,35 @@
-From: "Mikolaj Galkowski" <mikolaj.galkowski@gmail.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] unityhub: update to 2.3.2
-Date: Thu, 10 Sep 2020 15:10:30 +0000
-Message-ID: <97667.patch.b8de5a6834d8@nixpkgs.nixlore.dev>
-In-Reply-To: <97667@nixpkgs.nixlore.dev>
-References: <97667@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mlton: use $TMPDIR
+Date: Thu, 10 Sep 2020 15:13:59 +0000
+Message-ID: <97668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97667/commits/b8de5a6834d86b7be7a6beed67362ace60fcdee3
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97668
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 60c3ade786ab4900481b152ec32f8a48bf7385a2)
----
- pkgs/development/tools/unityhub/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/unityhub/default.nix b/pkgs/development/tools/unityhub/default.nix
-index 768f29fdd841..85b7a704b9cc 100644
---- a/pkgs/development/tools/unityhub/default.nix
-+++ b/pkgs/development/tools/unityhub/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchurl, appimageTools, gsettings-desktop-schemas, gtk3 }:
- 
- let
--  version = "2.3.1";
-+  version = "2.3.2";
- in appimageTools.wrapType2 rec {
-   name = "unityhub";
- 
-@@ -23,7 +23,7 @@ in appimageTools.wrapType2 rec {
-   src = fetchurl {
-     # mirror of https://public-cdn.cloud.unity3d.com/hub/prod/UnityHub.AppImage
-     url = "https://archive.org/download/unity-hub-${version}/UnityHub.AppImage";
--    sha256 = "09nrgjlknl3hgrrl7rc79bmbrq6r6sl49dw0cmvs37vjqnvlr8ny";
-+    sha256 = "07nfyfp9apshqarc6pgshsczila6x4943hiyyizc55kp85aw0imn";
-   };
- 
-   meta = with stdenv.lib; {
+Apparently I based my last mlton PR (#97576) off an old master revision, and so I didn't notice this issue earlier.
+
+ZHF: #97479
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97668
+base-commit: bc0dd710e5e2eb9a9652c18fb53e985033e5cd63
