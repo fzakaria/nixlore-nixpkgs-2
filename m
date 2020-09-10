@@ -1,17 +1,15 @@
-From: "Jiehong" <Jiehong@users.noreply.github.com>
+From: "jacereda" <jacereda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ryujinx: 1.0.5160 -> 1.0.5320
-Date: Thu, 10 Sep 2020 18:53:55 +0000
-Message-ID: <97660.r486222649@nixpkgs.nixlore.dev>
-In-Reply-To: <97660@nixpkgs.nixlore.dev>
-References: <97660@nixpkgs.nixlore.dev>
+Subject: Re: Can't build nim programs using nimble
+Date: Thu, 10 Sep 2020 18:56:27 +0000
+Message-ID: <97601.c690621694@nixpkgs.nixlore.dev>
+In-Reply-To: <97601@nixpkgs.nixlore.dev>
+References: <97601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97660#pullrequestreview-486222649
-X-GitHub-Login: Jiehong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97601#issuecomment-690621694
+X-GitHub-Login: jacereda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Jiehong <Jiehong@users.noreply.github.com>
+@ehmry The previous commit 06ac3c1d2a4d0f9476baa660574110f64b6dbf72 works fine. Pinging also @r-ryantm who updated to 1.2.6.
