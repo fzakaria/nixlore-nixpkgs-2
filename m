@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcpp: add patch for CVE-2019-14274
-Date: Thu, 10 Sep 2020 13:51:17 +0000
-Message-ID: <97345.c690302693@nixpkgs.nixlore.dev>
-In-Reply-To: <97345@nixpkgs.nixlore.dev>
-References: <97345@nixpkgs.nixlore.dev>
+Subject: Re: VSCode Segmentation fault after update
+Date: Thu, 10 Sep 2020 14:28:11 +0000
+Message-ID: <97443.c690326642@nixpkgs.nixlore.dev>
+In-Reply-To: <97443@nixpkgs.nixlore.dev>
+References: <97443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97345#issuecomment-690302693
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97443#issuecomment-690326642
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@conferno better?
+I would try updating to https://github.com/NixOS/nixpkgs/pull/97441 and deleting `~/.cache/fontconfig`.
