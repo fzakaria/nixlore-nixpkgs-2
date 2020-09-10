@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mpdscribble: 0.22 -> 0.23
-Date: Thu, 10 Sep 2020 18:40:18 +0000
-Message-ID: <97541.merged.1599763218@nixpkgs.nixlore.dev>
-In-Reply-To: <97541@nixpkgs.nixlore.dev>
-References: <97541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icon-lang: 9.5.1 -> 9.5.20i
+Date: Thu, 10 Sep 2020 18:49:36 +0000
+Message-ID: <97081.c690617325@nixpkgs.nixlore.dev>
+In-Reply-To: <97081@nixpkgs.nixlore.dev>
+References: <97081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97541
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97081#issuecomment-690617325
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d5d6bd7f0857d8c277a3eb99a453e7818b76f646.
+Thanks. Can someone test on Darwin? I really only use Icon for noweb on NixOS.
