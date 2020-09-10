@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 92: go-1.14.4: 1 advisory [7.5]
-Date: Thu, 10 Sep 2020 09:06:38 +0000
-Message-ID: <96789.closed.1599728798@nixpkgs.nixlore.dev>
-In-Reply-To: <96789@nixpkgs.nixlore.dev>
-References: <96789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zoom-us: 5.1 -> 5.2
+Date: Thu, 10 Sep 2020 10:07:19 +0000
+Message-ID: <96867.r485780453@nixpkgs.nixlore.dev>
+In-Reply-To: <96867@nixpkgs.nixlore.dev>
+References: <96867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96789
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96867#pullrequestreview-485780453
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
