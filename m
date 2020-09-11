@@ -1,31 +1,44 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tab: use python3
-Date: Fri, 11 Sep 2020 04:29:59 +0000
-Message-ID: <97731@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tab: use python3
+Date: Fri, 11 Sep 2020 04:30:00 +0000
+Message-ID: <97731.patch.c45e09039b41@nixpkgs.nixlore.dev>
+In-Reply-To: <97731@nixpkgs.nixlore.dev>
+References: <97731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97731/commits/c45e09039b412fe81ad9828af59431f5dfa20bc9
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97731
-base-commit: 4c9b89a764a80d9f280a9197a40454f54d3728a3
+ pkgs/tools/text/tab/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/text/tab/default.nix b/pkgs/tools/text/tab/default.nix
+index f7796c8a3291..cd3bfbe85d8a 100644
+--- a/pkgs/tools/text/tab/default.nix
++++ b/pkgs/tools/text/tab/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromBitbucket, python2 }:
++{ stdenv, fetchFromBitbucket, python3 }:
+ 
+ stdenv.mkDerivation rec {
+   version = "7.2";
+@@ -11,10 +11,14 @@ stdenv.mkDerivation rec {
+     sha256 = "1bm15lw0vp901dj2vsqx6yixmn7ls3brrzh1w6zgd1ksjzlm5aax";
+   };
+ 
+-  nativeBuildInputs = [ python2 ];
++  checkInputs = [ python3 ];
+ 
+   doCheck = true;
+ 
++  preCheck = ''
++    substituteInPlace Makefile --replace "python2 go2.py" "python go.py"
++  '';
++
+   checkTarget = "test";
+ 
+   installPhase = ''
