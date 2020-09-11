@@ -1,120 +1,86 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "j0hax" <j0hax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openmsx: 0.15.0 -> 16.0
-Date: Fri, 11 Sep 2020 17:45:48 +0000
-Message-ID: <97794.patch.c4b869efc5e2@nixpkgs.nixlore.dev>
-In-Reply-To: <97794@nixpkgs.nixlore.dev>
-References: <97794@nixpkgs.nixlore.dev>
+Subject: SDDM Crashes when displayManager.autoLogin is set
+Date: Fri, 11 Sep 2020 18:03:27 +0000
+Message-ID: <97795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97794/commits/c4b869efc5e2e82a794d72d26d2fb35f03ece6e9
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97795
+X-GitHub-Login: j0hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/openmsx/custom-nix.mk   |  9 +++++++++
- pkgs/misc/emulators/openmsx/custom-nixos.mk |  9 ---------
- pkgs/misc/emulators/openmsx/default.nix     | 18 ++++++++----------
- pkgs/top-level/all-packages.nix             |  2 +-
- 4 files changed, 18 insertions(+), 20 deletions(-)
- create mode 100644 pkgs/misc/emulators/openmsx/custom-nix.mk
- delete mode 100644 pkgs/misc/emulators/openmsx/custom-nixos.mk
+**Describe the bug**
+On a cold boot, `sddm-helper` exits uncleanly, leaving a black screen.
 
-diff --git a/pkgs/misc/emulators/openmsx/custom-nix.mk b/pkgs/misc/emulators/openmsx/custom-nix.mk
-new file mode 100644
-index 000000000000..9098762e40d5
---- /dev/null
-+++ b/pkgs/misc/emulators/openmsx/custom-nix.mk
-@@ -0,0 +1,9 @@
-+# This file substitutes $sourceRoot/build/custom.mk
-+
-+VERSION_EXEC:=false
-+SYMLINK_FOR_BINARY:=false
-+INSTALL_CONTRIB:=true
-+INSTALL_BASE:=${out}
-+INSTALL_DOC_DIR:=${INSTALL_BASE}/share/doc/openmsx
-+INSTALL_SHARE_DIR:=${INSTALL_BASE}/share/openmsx
-+INSTALL_BINARY_DIR:=${INSTALL_BASE}/bin
-diff --git a/pkgs/misc/emulators/openmsx/custom-nixos.mk b/pkgs/misc/emulators/openmsx/custom-nixos.mk
-deleted file mode 100644
-index 9098762e40d5..000000000000
---- a/pkgs/misc/emulators/openmsx/custom-nixos.mk
-+++ /dev/null
-@@ -1,9 +0,0 @@
--# This file substitutes $sourceRoot/build/custom.mk
--
--VERSION_EXEC:=false
--SYMLINK_FOR_BINARY:=false
--INSTALL_CONTRIB:=true
--INSTALL_BASE:=${out}
--INSTALL_DOC_DIR:=${INSTALL_BASE}/share/doc/openmsx
--INSTALL_SHARE_DIR:=${INSTALL_BASE}/share/openmsx
--INSTALL_BINARY_DIR:=${INSTALL_BASE}/bin
-diff --git a/pkgs/misc/emulators/openmsx/default.nix b/pkgs/misc/emulators/openmsx/default.nix
-index f0ab48aa6258..dc533c4f17ce 100644
---- a/pkgs/misc/emulators/openmsx/default.nix
-+++ b/pkgs/misc/emulators/openmsx/default.nix
-@@ -2,21 +2,19 @@
- , python
- , alsaLib, glew, libGL, libpng
- , libogg, libtheora, libvorbis
--, SDL, SDL_image, SDL_ttf
-+, SDL2, SDL2_image, SDL2_ttf
- , freetype, tcl, zlib
- }:
- 
--with stdenv.lib;
- stdenv.mkDerivation rec {
--
-   pname = "openmsx";
--  version = "0.15.0";
-+  version = "16.0";
- 
-   src = fetchFromGitHub {
-     owner = "openMSX";
-     repo = "openMSX";
--    rev = "RELEASE_0_15_0";
--    sha256 = "1lv5kdw0812mkf7k20z2djzk0pbs792xq2mibbnz9rfjf02whi7l";
-+    rev = "RELEASE_${builtins.replaceStrings ["."] ["_"] version}";
-+    sha256 = "04sphn9ph378r0qv881riv90cgz58650jcqcwmi1mv6gbcb3img5";
-     fetchSubmodules = true;
-   };
- 
-@@ -24,10 +22,10 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ alsaLib glew libGL libpng
-     libogg libtheora libvorbis freetype
--    SDL SDL_image SDL_ttf tcl zlib ];
-+    SDL2 SDL2_image SDL2_ttf tcl zlib ];
- 
-   postPatch = ''
--    cp ${./custom-nixos.mk} build/custom.mk
-+    cp ${./custom-nix.mk} build/custom.mk
-   '';
- 
-   dontAddPrefix = true;
-@@ -36,8 +34,8 @@ stdenv.mkDerivation rec {
-   # for providing support to Nixpkgs :)
-   TCL_CONFIG="${tcl}/lib/";
- 
--  meta = {
--    description = "A MSX emulator";
-+  meta = with stdenv.lib;{
-+    description = "The MSX emulator that aims for perfection";
-     longDescription = ''
-       OpenMSX is an emulator for the MSX home computer system. Its goal is
-       to emulate all aspects of the MSX with 100% accuracy.
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 91d9790fca8e..71b69ad42635 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -27664,7 +27664,7 @@ in
-   snes9x-gtk = callPackage ../misc/emulators/snes9x-gtk { };
- 
-   openmsx = callPackage ../misc/emulators/openmsx {
--    python = python27;
-+    python = python3;
-   };
- 
-   higan = callPackage ../misc/emulators/higan {
+This issue seems to have appeared on 20.03 (stable) up to the (at the time of this report) latest `nixos-unstable-small` channel. 
+
+Running `sudo systemctl restart display-manager.service` from a different TTY will immediately load Plasma with the expected automatic login.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Include `nixpkgs/nixos/modules/profiles/graphical.nix` as an import at the top of the system configuration
+2. Enable `services.xserver.displayManager.autoLogin` and set `services.xserver.displayManager.autoLogin.user`
+
+**Expected behavior**
+Automatic login to Plasma after the Plymouth screen.
+
+**Screenshots**
+No screenshots, but here's an excerpt of the output of `systemctl -b -u display-manager.service`:
+
+```
+...
+Sep 11 19:08:24 nixos sddm-helper[842]: [PAM] Starting...
+Sep 11 19:08:24 nixos sddm-helper[842]: [PAM] Authenticating...
+Sep 11 19:08:24 nixos sddm-helper[842]: [PAM] Preparing to converse...
+Sep 11 19:08:24 nixos sddm-helper[842]: [PAM] Conversation with 1 messages
+Sep 11 19:08:24 nixos sddm[812]: Authentication error: "\"System is booting up. Unprivileged users are not permitted to log in yet. Please come back later. For technical details, see pam_nologin(8).\""
+Sep 11 19:08:24 nixos sddm-helper[842]: [PAM] authenticate: Authentication failure
+Sep 11 19:08:24 nixos sddm-helper[842]: [PAM] returning.
+Sep 11 19:08:24 nixos sddm[812]: Authentication error: "Authentication failure"
+Sep 11 19:08:24 nixos sddm-helper[842]: [PAM] Ended.
+Sep 11 19:08:24 nixos sddm[812]: Auth: sddm-helper exited with 1
+Sep 11 19:09:24 nixos xserver-wrapper[826]: (EE) event12 - Telink Wireless Receiver: client bug: event processing lagging behind by 17ms, your system is too slow
+Sep 11 19:09:24 nixos xserver-wrapper[826]: (II) event2  - Power Button: device removed
+Sep 11 19:09:24 nixos xserver-wrapper[826]: (II) event13 - Video Bus: device removed
+Sep 11 19:09:24 nixos xserver-wrapper[826]: (II) event0  - Power Button: device removed
+Sep 11 19:09:24 nixos xserver-wrapper[826]: (II) event1  - Sleep Button: device removed
+Sep 11 19:09:24 nixos xserver-wrapper[826]: (II) event9  - Telink Wireless Receiver Mouse: device removed
+Sep 11 19:09:24 nixos xserver-wrapper[826]: (II) event11 - Telink Wireless Receiver System Control: device removed
+Sep 11 19:09:24 nixos xserver-wrapper[826]: (II) event12 - Telink Wireless Receiver: device removed
+Sep 11 19:09:24 nixos xserver-wrapper[826]: (II) event7  - HP WMI hotkeys: device removed
+Sep 11 19:09:24 nixos xserver-wrapper[826]: (II) event10 - Telink Wireless Receiver Consumer Control: device removed
+Sep 11 19:09:24 nixos xserver-wrapper[826]: (II) AIGLX: Suspending AIGLX clients for VT switch
+Sep 11 19:11:05 nixos sddm[812]: Signal received: SIGTERM
+Sep 11 19:11:05 nixos sddm[812]: Display server stopping...
+Sep 11 19:11:05 nixos systemd[1]: Stopping X11 Server...
+...
+```
+
+**Additional context**
+Using the same configuration this issue appears on only 2 of my 3 machines. The affected ones are using Intel integrated graphics with SSDs, while the other one has an older AMD GPU and HDD. I'm unsure if this could be an issue relating to drivers (with autologin off, SDDM and X work OOTB) or the significant difference in boot times.
+
+**Notify maintainers**
+@abbradar @ttuegel 
+
+**Metadata**
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.8.8, NixOS, 21.03pre243391.b38c90caa22 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(johannes): `""`
+ - channels(root): `"nixos-21.03pre243391.b38c90caa22"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/97795
