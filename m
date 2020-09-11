@@ -1,42 +1,31 @@
-From: "freezeboy" <freezeboy@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python2Packages.gsd
-Date: Fri, 11 Sep 2020 12:42:50 +0000
-Message-ID: <97769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] haskell-language-server, stylish-haskell: Fix build on GHC 8.10.*
+Date: Fri, 11 Sep 2020 12:43:10 +0000
+Message-ID: <97744.rc487018642@nixpkgs.nixlore.dev>
+In-Reply-To: <97744.rc486928510@nixpkgs.nixlore.dev>
+References: <97744@nixpkgs.nixlore.dev> <97744.rc486928510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97769
-X-GitHub-Login: freezeboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97744#discussion_r487018642
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-While working on ZHF, I found the package `pythonPackages.gsd`. its situation is really strange:
+> diff --git a/pkgs/development/tools/haskell/haskell-language-server/hls-ghcide.nix b/pkgs/development/tools/haskell/haskell-language-server/hls-ghcide.nix
+> @@ -5,21 +5,20 @@
+> [...]
+> +, stdenv, stm, syb, tasty, tasty-expected-failure, tasty-hunit
+> +, tasty-quickcheck, tasty-rerun, text, time, transformers, unix
+> +, unordered-containers, utf8-string, yaml
+>  }:
+>  mkDerivation {
+>    pname = "ghcide";
+> -  version = "0.2.0";
+> +  version = "0.3.0";
 
-- Since 697be75 @jonringer inroduced a specific version freeze to continue tu support python2
-- A few days later d1a46d4 @FRidh changed the version to one that doesn't work with python2 (I suspect a bulk update)
+I don't particularly worry about it that much.  I agree that it is a good idea to have atomic changes, but there is some trade-off with making it unreasonably challenging for people to contribute.
 
-Now python2 is EOL and apparently noone complained about this variation being broken.
+If you don't split out your commits, I guess you run the risk of having a whole bunch of unrelated changes reverted if something in one of your commits needs to be reverted.
 
-2 solutions to fix the hydra failure:
-
-- Revert partially @FRidh commit to get a working gsd package for python2
-- Remove this freeze for this package and disable it for python2
-
-I personally prefer the second one, but I can do one or the other, which one is the best for you ?
-
-**Notify maintainers**
-
-cc @costrouc
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-  - python2Packages.gsd
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/97769
+I would be fine with the HLS stuff all going into one commit, since it is all basically related anyway.
