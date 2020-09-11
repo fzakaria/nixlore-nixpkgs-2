@@ -1,15 +1,17 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minetime: 1.7.3 -> 1.8.4
-Date: Thu, 10 Sep 2020 19:18:36 +0000
-Message-ID: <94138.closed.1599765516@nixpkgs.nixlore.dev>
-In-Reply-To: <94138@nixpkgs.nixlore.dev>
-References: <94138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/postfix: migrate test to use tlsTrustedAuthorities
+Date: Fri, 11 Sep 2020 13:06:55 +0000
+Message-ID: <94484.c691083898@nixpkgs.nixlore.dev>
+In-Reply-To: <94484@nixpkgs.nixlore.dev>
+References: <94484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94138
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94484#issuecomment-691083898
+X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@mweinelt tbh I don't feel competent enough with nixos testsing to approve the changes.
+
+/cc @peti @nlewo can you help out?
