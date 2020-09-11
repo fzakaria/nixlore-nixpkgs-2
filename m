@@ -1,32 +1,33 @@
-From: "zeta-00" <zeta-00@users.noreply.github.com>
+From: "dawidsowa" <dawidsowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: help packaging the `Eclipse JDT Language Server` with nix, and placing it in nixpkgs:
-Date: Fri, 11 Sep 2020 23:11:25 +0000
-Message-ID: <97814@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gallery-dl: 1.14.3 -> 1.14.5
+Date: Fri, 11 Sep 2020 23:11:42 +0000
+Message-ID: <97815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97814
-X-GitHub-Login: zeta-00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97815
+X-GitHub-Login: dawidsowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hello there, i setup emacs with lsp-java, but i'm currently having some trouble getting the `Eclipse JDT Language Server` to install when executing the emacs command: `M-x lsp-install-server`, the command returns: `there are no servers with automatic installation`.
+###### Motivation for this change
 
-anyways, it would be nice if i could package this java language server with nix in nixpkgs, so i can install it through a nix-channel in my shell.nix environment, i would like to do this, but i'm not a nix expert, so i'm going to need some help and about how long will it take to package this java lsp  with nix and push it to nixpkgs?
+Updated gallery-dl to [1.14.5](https://github.com/mikf/gallery-dl/releases/tag/v1.14.5)
 
-if you could help me out with this issue !
+###### Things done
 
-here's the related links:
-
-https://github.com/eclipse/eclipse.jdt.ls
-
-https://github.com/emacs-lsp/lsp-java
-
-https://www.reddit.com/r/NixOS/comments/ihwi53/how_to_install_eclipse_jdt_language_server/
-
-https://nixos.org/manual/nixpkgs/stable/#sec-language-java
-
-https://nixos.wiki/wiki/Java
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/97814
+GitHub: https://github.com/NixOS/nixpkgs/pull/97815
+base-commit: e0759a49733dfc3aa225b8a7423c00da6e1ecb67
