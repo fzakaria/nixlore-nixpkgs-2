@@ -1,31 +1,32 @@
-From: "Thomas Friese" <tasmo@tasmo.de>
+From: "Galagora" <Galagora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sunvox: fix hash mismatch
-Date: Fri, 11 Sep 2020 08:25:09 +0000
-Message-ID: <97742.patch.edd8fb3757df@nixpkgs.nixlore.dev>
-In-Reply-To: <97742@nixpkgs.nixlore.dev>
-References: <97742@nixpkgs.nixlore.dev>
+Subject: haskell-language-server: Build fails on GHC 8.10.*
+Date: Fri, 11 Sep 2020 08:27:29 +0000
+Message-ID: <97743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97742/commits/edd8fb3757df0515c167de7e738cf155b0a5894d
-X-GitHub-Login: tasmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97743
+X-GitHub-Login: Galagora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/sunvox/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+**Describe the bug**
+`data-tree-print`, a nested dependency, requires `base` < 4.1.14.
 
-diff --git a/pkgs/applications/audio/sunvox/default.nix b/pkgs/applications/audio/sunvox/default.nix
-index 48ad9bc971c2..2cd48806f7d0 100644
---- a/pkgs/applications/audio/sunvox/default.nix
-+++ b/pkgs/applications/audio/sunvox/default.nix
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "http://www.warmplace.ru/soft/sunvox/sunvox-${version}.zip";
--    sha256 = "15pyc3dk4dqlivgzki8sv7xpwg3bbn5xv9338g16a0dbn7s3kich";
-+    sha256 = "04f7psm0lvc09nw7d2wp0sncf37bym2v7hhxp4v8c8gdgayj7k8m";
-   };
- 
-   buildInputs = [ unzip ];
+**To Reproduce**
+```
+$ nix-shell -p haskell.packages.ghc8102.haskell-language-server
+...
+Configuring data-tree-print-0.1.0.2...
+...
+Setup: Encountered missing or private dependencies:
+base >=4.8 && <4.14
+
+builder for '/nix/store/r64ljzwip4kbs7028zikybbzfywbshm1-data-tree-print-0.1.0.2.drv' failed with exit code 1
+cannot build derivation '/nix/store/993w8c1b6rv4zf6kb30xl08qmvrlkb8g-brittany-0.12.1.1.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/kykvvrh65s2bfd9l3w4bdyva4bjzrhl9-haskell-language-server-0.4.0.0.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/kykvvrh65s2bfd9l3w4bdyva4bjzrhl9-haskell-language-server-0.4.0.0.drv' failed
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/97743
