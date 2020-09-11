@@ -1,17 +1,38 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] test-driver.py: defaulting keepVmState in Machine init
-Date: Fri, 11 Sep 2020 11:50:04 +0000
-Message-ID: <97746.c691047558@nixpkgs.nixlore.dev>
-In-Reply-To: <97746@nixpkgs.nixlore.dev>
-References: <97746@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] nixos/dmidecode: added recommended patches
+Date: Fri, 11 Sep 2020 11:51:45 +0000
+Message-ID: <97764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97746#issuecomment-691047558
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97764
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, we need to backport that to 20.09.
+Co-authored-by: Jörg Thalheim <Mic92@users.noreply.github.com>
+(cherry picked from commit d284d3203a1a2273a049d22f25d6e35ff3aa66b9)
 
-[edit]: I'm on it.
+###### Motivation for this change
+
+Backporting #97614
+
+In ARM libvirtd is broken because of a bug in 'dmidecode'. This patch applies the upstream recommended patches for dmidecode and fixes issue #97544 .
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97764
+base-commit: ae8cbb739f5c86efa2ad2dc9375a568be8f1f400
