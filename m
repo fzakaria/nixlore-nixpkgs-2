@@ -1,15 +1,15 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: 246 -> 246.4
-Date: Fri, 11 Sep 2020 21:08:25 +0000
-Message-ID: <97658.c691312796@nixpkgs.nixlore.dev>
-In-Reply-To: <97658@nixpkgs.nixlore.dev>
-References: <97658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cod: init at unstable-2020-09-10
+Date: Fri, 11 Sep 2020 21:09:41 +0000
+Message-ID: <97700.c691313234@nixpkgs.nixlore.dev>
+In-Reply-To: <97700@nixpkgs.nixlore.dev>
+References: <97700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97658#issuecomment-691312796
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97700#issuecomment-691313234
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are there any estimationa? I'm using flakes and it says it needs to rebuild 1982 packages (it's getting down fast, now its at 1785, aah I understand the output it's downloading some packages I think) and I have a laptop with an 500 gigs nvme ssd, 16 gb ram, some swap and AMD Ryzen 7 4700U (8 cores, max is 4 GHz or so). I don't think it will manage it.
+I've added the ldflags. I am unsure about the other stuff.
