@@ -1,18 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] haskell-language-server, stylish-haskell: Fix build on GHC 8.10.*
-Date: Fri, 11 Sep 2020 12:06:05 +0000
-Message-ID: <97744.c691054223@nixpkgs.nixlore.dev>
-In-Reply-To: <97744@nixpkgs.nixlore.dev>
-References: <97744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tectonic: 0.1.12 -> 0.1.15
+Date: Fri, 11 Sep 2020 12:06:55 +0000
+Message-ID: <97662.merged.1599826015@nixpkgs.nixlore.dev>
+In-Reply-To: <97662@nixpkgs.nixlore.dev>
+References: <97662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97744#issuecomment-691054223
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97662
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build haskellPackages.haskell-language-server
-@GrahamcOfBorg build haskellPackages.stylish-haskell
-@GrahamcOfBorg build haskell.packages.ghc8102.haskell-language-server
-@GrahamcOfBorg build haskell.packages.ghc8102.hls-brittany
+Merged into master as 4f39ab3c335acc8ad3d5a09e5fb5fc64ff945f47.
