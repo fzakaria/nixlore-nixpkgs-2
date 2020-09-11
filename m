@@ -1,27 +1,19 @@
-From: "Galagora" <Galagora@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] haskell-language-server, stylish-haskell: Fix build on GHC 8.10.*
-Date: Fri, 11 Sep 2020 11:35:24 +0000
-Message-ID: <97744.rc486986410@nixpkgs.nixlore.dev>
-In-Reply-To: <97744.rc486928510@nixpkgs.nixlore.dev>
-References: <97744@nixpkgs.nixlore.dev> <97744.rc486928510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] test-driver.py: defaulting keepVmState in Machine init
+Date: Fri, 11 Sep 2020 11:38:47 +0000
+Message-ID: <97746.r486730363@nixpkgs.nixlore.dev>
+In-Reply-To: <97746@nixpkgs.nixlore.dev>
+References: <97746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97744#discussion_r486986410
-X-GitHub-Login: Galagora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97746#pullrequestreview-486730363
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/haskell/haskell-language-server/hls-ghcide.nix b/pkgs/development/tools/haskell/haskell-language-server/hls-ghcide.nix
-> @@ -5,21 +5,20 @@
-> [...]
-> +, stdenv, stm, syb, tasty, tasty-expected-failure, tasty-hunit
-> +, tasty-quickcheck, tasty-rerun, text, time, transformers, unix
-> +, unordered-containers, utf8-string, yaml
->  }:
->  mkDerivation {
->    pname = "ghcide";
-> -  version = "0.2.0";
-> +  version = "0.3.0";
+Approved.
 
-I split out the commits and added a note to update.sh to remind others to do the same. I don't think the script should be split out; you'll probably want to test the binary with all the automated updates applied, and you'll probably want to commit only after the binary works.
+Seems good at a quick look (I don't know this code).  The four tests that regressed in `-small` get fixed by this.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
