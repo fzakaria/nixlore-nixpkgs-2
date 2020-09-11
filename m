@@ -1,15 +1,26 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release*: Support nixpkgsArgs for all release-*.nix files
-Date: Fri, 11 Sep 2020 16:26:12 +0000
-Message-ID: <97790.c691192581@nixpkgs.nixlore.dev>
-In-Reply-To: <97790@nixpkgs.nixlore.dev>
-References: <97790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add .redist flag for licenses and auto-build all redist packages
+Date: Fri, 11 Sep 2020 16:29:31 +0000
+Message-ID: <97789.c691194274@nixpkgs.nixlore.dev>
+In-Reply-To: <97789@nixpkgs.nixlore.dev>
+References: <97789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97790#issuecomment-691192581
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97789#issuecomment-691194274
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be neat if this function signature and its defaults could be written down in one place, but otherwise nice.
+The required changes for hydra builds are still missing.
+
+```
+nixpkgs.config = {
+  allowUnfree = true;
+  allowUnfreePredicate = (x: if x ? meta.license.redist then x.meta.license.redist else false);
+};
+```
+
+Not sure if I should make an option like `allowUnfreeRedistributableOnly = true;` that would enable only unfree redist = true packages.
+
+Or make `allowRedistibutable = true;` which which would enable redist = true packages regardless of license..
