@@ -1,17 +1,15 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xva-img: init at 1.4.1
-Date: Fri, 11 Sep 2020 11:19:31 +0000
-Message-ID: <97756.r486719440@nixpkgs.nixlore.dev>
-In-Reply-To: <97756@nixpkgs.nixlore.dev>
-References: <97756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-boot: Temporarily ignore errors
+Date: Fri, 11 Sep 2020 11:25:40 +0000
+Message-ID: <97689.c691037933@nixpkgs.nixlore.dev>
+In-Reply-To: <97689@nixpkgs.nixlore.dev>
+References: <97689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97756#pullrequestreview-486719440
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97689#issuecomment-691037933
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: WilliButz <WilliButz@users.noreply.github.com>
+@TethysSvensson this also needs to be backported to 20.09, right?
