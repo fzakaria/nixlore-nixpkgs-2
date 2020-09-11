@@ -1,19 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] haskell-language-server, stylish-haskell: Fix build on GHC 8.10.*
-Date: Fri, 11 Sep 2020 09:32:55 +0000
-Message-ID: <97744.r486652940@nixpkgs.nixlore.dev>
-In-Reply-To: <97744@nixpkgs.nixlore.dev>
-References: <97744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.09] nixos/dmidecode: added recommended patches
+Date: Fri, 11 Sep 2020 09:34:59 +0000
+Message-ID: <97686.closed.1599816899@nixpkgs.nixlore.dev>
+In-Reply-To: <97686@nixpkgs.nixlore.dev>
+References: <97686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97744#pullrequestreview-486652940
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97686
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you change this to target the `haskell-updates` branch instead of `master`?
-
-Other than the branch and the the one suggestion below, this looks good to me!
-
-cc @maralorn and @GuillaumeDesforges
+Closed without merging.
