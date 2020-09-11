@@ -1,25 +1,25 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: fix `nginx`-config for Nextcloud 19 and older
-Date: Fri, 11 Sep 2020 13:46:00 +0000
-Message-ID: <97666.c691104753@nixpkgs.nixlore.dev>
-In-Reply-To: <97666@nixpkgs.nixlore.dev>
-References: <97666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd.tmpfiles: add structured attrs
+Date: Fri, 11 Sep 2020 13:47:14 +0000
+Message-ID: <97702.rc487056408@nixpkgs.nixlore.dev>
+In-Reply-To: <97702.rc486802172@nixpkgs.nixlore.dev>
+References: <97702@nixpkgs.nixlore.dev> <97702.rc486802172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97666#issuecomment-691104753
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97702#discussion_r487056408
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I replaced `package = pkgs.nextcloud18` with
+> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+> @@ -891,7 +971,9 @@ in
+>        in optional
+>        (type == "oneshot" && (restart == "always" || restart == "on-success"))
+>        "Service '${name}.service' with 'Type=oneshot' cannot have 'Restart=always' or 'Restart=on-success'")
+> -      cfg.services);
+> +      cfg.services) ++ optional (cfg.tmpfiles.rules != [ ]) ''
+> +        systemd.tmpfiles.`rules` is deprecated, please use systemd.tmpfiles.`paths`.
+> +      '';
 
-```
-    package =
-      let
-        url = "https://github.com/nixos/nixpkgs/archive/8d8871c565373a46792fc0e4d3976a3c2ac58c18.tar.gz";
-        p = import (builtins.fetchTarball url) {};
-      in p.nextcloud18
-```
-
-in my configuration for my server, and it works. Not sure whether this is a sufficient test, tho.
+Yes, just wanted to keep this pr small for the beginning, so it's easier to review.
