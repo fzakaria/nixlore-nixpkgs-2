@@ -1,27 +1,15 @@
-From: "Twey" <Twey@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rainloop service: init
-Date: Fri, 11 Sep 2020 16:21:36 +0000
-Message-ID: <97272.rc487152444@nixpkgs.nixlore.dev>
-In-Reply-To: <97272.rc487106689@nixpkgs.nixlore.dev>
-References: <97272@nixpkgs.nixlore.dev> <97272.rc487106689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openresty: 1.15.8.3 -> 1.17.8.2
+Date: Fri, 11 Sep 2020 16:35:13 +0000
+Message-ID: <97078.merged.1599842113@nixpkgs.nixlore.dev>
+In-Reply-To: <97078@nixpkgs.nixlore.dev>
+References: <97078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97272#discussion_r487152444
-X-GitHub-Login: Twey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97078
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/rainloop.nix b/nixos/modules/services/mail/rainloop.nix
-> @@ -0,0 +1,110 @@
-> [...]
-> +        upload_max_filesize = 40m
-> +        post_max_size = 49M
-> +      '';
-> +    };
-> +
-> +    vhost.name = domain;
-> +    vhost.value = {
-> +      extraConfig = ''client_max_body_size 50m;'';
-
-What do the extra linebreaks do?
+Merged into master as bbafcaa9c6bd46c594d3fea73ec2920dd918fa96.
