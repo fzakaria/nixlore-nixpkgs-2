@@ -1,15 +1,17 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nfsd: run rpc-statd as a normal user
-Date: Fri, 11 Sep 2020 04:29:56 +0000
-Message-ID: <96844.c690866824@nixpkgs.nixlore.dev>
-In-Reply-To: <96844@nixpkgs.nixlore.dev>
-References: <96844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging] rust: 1.45 -> 1.46.0
+Date: Fri, 11 Sep 2020 06:48:39 +0000
+Message-ID: <96890.r486515807@nixpkgs.nixlore.dev>
+In-Reply-To: <96890@nixpkgs.nixlore.dev>
+References: <96890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96844#issuecomment-690866824
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96890#pullrequestreview-486515807
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for handling this - things were working perfectly fine here. I'll get this fixed later.
+Approved.
+
+Reviewed-by: lblasc <lblasc@users.noreply.github.com>
