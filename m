@@ -1,35 +1,60 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] python3Packages.parso: disable on python 2.7
-Date: Fri, 11 Sep 2020 00:39:54 +0000
-Message-ID: <97725@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.parso: disable on python 2.7
+Date: Fri, 11 Sep 2020 00:39:55 +0000
+Message-ID: <97725.patch.2e4b24fab7e0@nixpkgs.nixlore.dev>
+In-Reply-To: <97725@nixpkgs.nixlore.dev>
+References: <97725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97725/commits/2e4b24fab7e0b753760e89806e9fa4fa9c796890
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Disables ``python27Packages.parso``
-Backport of #97620
+* Disabled on python 2.7
+* Updated meta
+* Changed to pytestCheckHook
 
-ZHF: #97479
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 8f6436a82585450cb283ea0d3d10f8d05e9d40ea)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97725
-base-commit: da320dba12d7de258e2c48fa499b7f582cf3f028
+ pkgs/development/python-modules/parso/default.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/parso/default.nix b/pkgs/development/python-modules/parso/default.nix
+index 4ab09f5938ef..f9a87fa5f65f 100644
+--- a/pkgs/development/python-modules/parso/default.nix
++++ b/pkgs/development/python-modules/parso/default.nix
+@@ -1,24 +1,26 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, pytest
++, pythonOlder
++, pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "parso";
+   version = "0.8.0";
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "2b6db14759c528d857eeb9eac559c2166b2554548af39f5198bdfb976f72aa64";
+   };
+ 
+-  checkInputs = [ pytest ];
++  checkInputs = [ pytestCheckHook ];
+ 
+-  meta = {
++  meta = with lib; {
+     description = "A Python Parser";
+-    homepage = "https://github.com/davidhalter/parso";
+-    license = lib.licenses.mit;
++    homepage = "https://parso.readthedocs.io/en/latest/";
++    changelog = "https://github.com/davidhalter/parso/blob/master/CHANGELOG.rst";
++    license = licenses.mit;
+   };
+-
+ }
