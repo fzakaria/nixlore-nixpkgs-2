@@ -1,34 +1,37 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python2Packages.dependency-injector: add missing dependencies
-Date: Fri, 11 Sep 2020 11:54:48 +0000
-Message-ID: <97765@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python2Packages.dependency-injector: add missing dependencies
+Date: Fri, 11 Sep 2020 11:54:49 +0000
+Message-ID: <97765.patch.2102764e62ba@nixpkgs.nixlore.dev>
+In-Reply-To: <97765@nixpkgs.nixlore.dev>
+References: <97765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97765/commits/2102764e62ba5b548757f1e26ed3b9699e9c25fd
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Tests were missing flask and pyyaml
-ZHF: #97479
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97765
-base-commit: 5d92cf5f238de52e3287730867c20c00a8cdb010
+ .../python-modules/dependency-injector/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dependency-injector/default.nix b/pkgs/development/python-modules/dependency-injector/default.nix
+index ea0ef7835739..1a90462a245f 100644
+--- a/pkgs/development/python-modules/dependency-injector/default.nix
++++ b/pkgs/development/python-modules/dependency-injector/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, buildPythonPackage, fetchPypi, isPy3k, six, unittest2 }:
++{ stdenv, buildPythonPackage, fetchPypi, isPy3k, six, unittest2, pyyaml, flask }:
+ 
+ let
+   testPath =
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+   };
+ 
+   propagatedBuildInputs = [ six ];
+-  checkInputs = [ unittest2 ];
++  checkInputs = [ unittest2 pyyaml flask ];
+ 
+   checkPhase = ''
+     unit2 discover -s tests/unit -p "${testPath}"
