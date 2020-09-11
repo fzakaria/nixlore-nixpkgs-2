@@ -1,23 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cod: init at unstable-2020-09-10
-Date: Fri, 11 Sep 2020 17:00:09 +0000
-Message-ID: <97700.rc487173112@nixpkgs.nixlore.dev>
-In-Reply-To: <97700.rc487123454@nixpkgs.nixlore.dev>
-References: <97700@nixpkgs.nixlore.dev> <97700.rc487123454@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] open-iscsi: install systemd files
+Date: Fri, 11 Sep 2020 17:21:36 +0000
+Message-ID: <97793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97700#discussion_r487173112
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97793
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/cod/default.nix b/pkgs/tools/misc/cod/default.nix
-> @@ -0,0 +1,24 @@
-> +{ lib, fetchFromGitHub, buildGoPackage }:
-> +
-> +buildGoPackage rec {
-> +  pname = "cod";
-> +  version = "unstable-2020-09-10";
+###### Motivation for this change
+So they can be used with `systemd.packages`.
 
-not sure if we want to take it. 0.0.0 is a weird version number.
+As draft, because I need to properly test this.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97793
+base-commit: a39ad857267091e3f75016f09589405a6a41e658
