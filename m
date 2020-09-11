@@ -1,15 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Adjust all non-conforming package descriptions
-Date: Fri, 11 Sep 2020 15:43:39 +0000
-Message-ID: <97685.c691171007@nixpkgs.nixlore.dev>
-In-Reply-To: <97685@nixpkgs.nixlore.dev>
-References: <97685@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/17] Update Haskell package set to LTS 16.13 (plus other fixes)
+Date: Fri, 11 Sep 2020 15:44:10 +0000
+Message-ID: <97784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97685#issuecomment-691171007
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97784
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Though I do believe the above code can be a nix check inside ofborg.
+This PR is test-built by Hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. I'll fix up the remaining errors and merge it on Friday, 2020-09-11 20:00 +02:00. You can watch this live on Twitch at https://www.twitch.tv/peti343. In addition to the chat features offered by Twitch, there is also a voice conference at https://discord.gg/YTEa3XR that viewers can use to chat with me and with each other.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97784
+base-commit: b552ded466e788746211552fb1743880bd36d587
