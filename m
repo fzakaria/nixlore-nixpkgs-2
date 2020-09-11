@@ -1,15 +1,18 @@
-From: "freezeboy" <freezeboy@users.noreply.github.com>
+From: "evanjs" <evanjs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anytree: disable python2.7 as it requires enum (from python3.4+)
-Date: Fri, 11 Sep 2020 16:43:17 +0000
-Message-ID: <97761.closed.1599842597@nixpkgs.nixlore.dev>
-In-Reply-To: <97761@nixpkgs.nixlore.dev>
-References: <97761@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitkraken: 7.3.0 -> 7.3.2
+Date: Fri, 11 Sep 2020 16:47:37 +0000
+Message-ID: <97791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97761
-X-GitHub-Login: freezeboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97791
+X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+###### Motivation for this change
+GitKraken version [7.3.2](https://support.gitkraken.com/release-notes/current/#version-732) has been released.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97791
+base-commit: 5f4b38152788296694cab52cac4385ecd35009d7
