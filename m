@@ -1,25 +1,17 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd.tmpfiles: add structured attrs
-Date: Fri, 11 Sep 2020 13:47:14 +0000
-Message-ID: <97702.rc487056408@nixpkgs.nixlore.dev>
-In-Reply-To: <97702.rc486802172@nixpkgs.nixlore.dev>
-References: <97702@nixpkgs.nixlore.dev> <97702.rc486802172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update bcachefs, fix build in hydra
+Date: Fri, 11 Sep 2020 13:51:11 +0000
+Message-ID: <97599.c691107643@nixpkgs.nixlore.dev>
+In-Reply-To: <97599@nixpkgs.nixlore.dev>
+References: <97599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97702#discussion_r487056408
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97599#issuecomment-691107643
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-> @@ -891,7 +971,9 @@ in
->        in optional
->        (type == "oneshot" && (restart == "always" || restart == "on-success"))
->        "Service '${name}.service' with 'Type=oneshot' cannot have 'Restart=always' or 'Restart=on-success'")
-> -      cfg.services);
-> +      cfg.services) ++ optional (cfg.tmpfiles.rules != [ ]) ''
-> +        systemd.tmpfiles.`rules` is deprecated, please use systemd.tmpfiles.`paths`.
-> +      '';
+I don't think there is a way yet. Bcachefs is a very unstable thing still and there is not a single release, much less a stable one. The only known compatible versions are whatever is the newest.
 
-Yes, just wanted to keep this pr small for the beginning, so it's easier to review.
+We do have a nixos test you can use to do integration tests, I think expanding that to cover most of bcachefs' features would be the best we can do for now. A topic for a different PR though IMO.
