@@ -1,26 +1,15 @@
-From: "hannesweisbach" <hannesweisbach@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencascade: enable macOS build and add features
-Date: Fri, 11 Sep 2020 13:09:51 +0000
-Message-ID: <97661.rc487033633@nixpkgs.nixlore.dev>
-In-Reply-To: <97661.rc486443182@nixpkgs.nixlore.dev>
-References: <97661@nixpkgs.nixlore.dev> <97661.rc486443182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xva-img: init at 1.4.1
+Date: Fri, 11 Sep 2020 13:23:36 +0000
+Message-ID: <97756.merged.1599830616@nixpkgs.nixlore.dev>
+In-Reply-To: <97756@nixpkgs.nixlore.dev>
+References: <97756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97661#discussion_r487033633
-X-GitHub-Login: hannesweisbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97756
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/opencascade/opencascade-oce-vtk.patch b/pkgs/development/libraries/opencascade/opencascade-oce-vtk.patch
-> @@ -0,0 +1,20 @@
-> +--- a/src/IVtkVTK/IVtkVTK_ShapeData.cxx	2020-09-04 10:24:46.000000000 +0200
-> ++++ b/src/IVtkVTK/IVtkVTK_ShapeData.cxx	2020-09-04 10:58:12.000000000 +0200
-> +@@ -104,7 +104,7 @@
-> +                                     const IVtk_PointId  thePointId2,
-> +                                     const IVtk_MeshType theMeshType)
-> + {
-> +-  vtkIdType aPoints[2] = { thePointId1, thePointId2 };
-> ++  vtkIdType aPoints[2] = { static_cast<vtkIdType>(thePointId1), static_cast<vtkIdType>(thePointId2) };
-
-Done. Though I don't know when it will be picked up.
+Merged into master as e200440bd094ed481b35cd3a954986067eddf87e.
