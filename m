@@ -1,15 +1,15 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: After upgrading to NixOS 20.09, some applications do not start when using linuxPackages_hardened, complaining about chrome-sandbox
-Date: Fri, 11 Sep 2020 08:34:52 +0000
-Message-ID: <97682.c690957009@nixpkgs.nixlore.dev>
-In-Reply-To: <97682@nixpkgs.nixlore.dev>
-References: <97682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-esr-68: drop
+Date: Fri, 11 Sep 2020 08:46:01 +0000
+Message-ID: <97612.c690962099@nixpkgs.nixlore.dev>
+In-Reply-To: <97612@nixpkgs.nixlore.dev>
+References: <97612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97682#issuecomment-690957009
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97612#issuecomment-690962099
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@primeos , thanks. Indeed, everything works with `linuxPackages_5_4` instead of `linuxPackages_hardened`.
+Ooof, well in that case we'd need to drop the `nss_3_44` commit from that PR again.
