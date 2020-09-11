@@ -1,54 +1,38 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: zoom-us: problem signing in via google when chrome is default browser
-Date: Fri, 11 Sep 2020 15:38:19 +0000
-Message-ID: <97782@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] can-isotp: 20180629 -> 20200910
+Date: Fri, 11 Sep 2020 15:38:41 +0000
+Message-ID: <97783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97782
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97783
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Zoom Google Login with Chrome fails
+(cherry picked from commit 4dc07b6)
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Open zoom-us
-2. Sign in > Google
-3. Select account in chrome
+###### Motivation for this change
 
-**Expected behavior**
-Logs in, returns to zoom
+Fixes build for can-isotp
 
-**Screenshots**
-"An error occured" page
+Backports: #97780
+ZHF: #97479
 
-**Additional context**
-Probably the URL isn't passed properly to chrome or properly parsed by chrome
+###### Things done
 
-**Notify maintainers**
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.63, NixOS, 21.03pre-git (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.7`
- - channels(root): `"nixos-20.09pre242769.61525137fd1, nixpkgs, solaros"`
- - channels(maciej): `"nixpkgs-20.09pre242495.3c0e3697520, solaros"`
- - nixpkgs: `/home/maciej/.nix-defexpr/channels/nixpkgs`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
- - zoom-us
- - google-chrome
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/97782
+GitHub: https://github.com/NixOS/nixpkgs/pull/97783
+base-commit: e2bf65470e0af019fa214b378d787de0db9e364c
