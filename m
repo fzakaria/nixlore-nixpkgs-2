@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: fix `nginx`-config for Nextcloud 19 and older
-Date: Fri, 11 Sep 2020 14:06:57 +0000
-Message-ID: <97666.c691116118@nixpkgs.nixlore.dev>
-In-Reply-To: <97666@nixpkgs.nixlore.dev>
-References: <97666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anytree: disable python2.7 as it requires enum (from python3.4+)
+Date: Fri, 11 Sep 2020 14:07:48 +0000
+Message-ID: <97761.c691116543@nixpkgs.nixlore.dev>
+In-Reply-To: <97761@nixpkgs.nixlore.dev>
+References: <97761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97666#issuecomment-691116118
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97761#issuecomment-691116543
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer not sure why it works now, but to test this change you'd actually have to replace the Nextcloud *module*, not the package (e.g. with `disabledModules` and `imports`).
+Looking at this package, only the tests require ``enum``, so we should be able to ignore those files on python2.7: https://github.com/c0fec0de/anytree/search?q=enum&unscoped_q=enum
+
+Regardless, should use ``pythonOlder`` or ``isPy3k`` vs the whole python as a dependency.
