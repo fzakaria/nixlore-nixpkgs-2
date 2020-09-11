@@ -1,27 +1,31 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rainloop service: init
-Date: Fri, 11 Sep 2020 17:04:42 +0000
-Message-ID: <97272.rc487175407@nixpkgs.nixlore.dev>
-In-Reply-To: <97272.rc487106689@nixpkgs.nixlore.dev>
-References: <97272@nixpkgs.nixlore.dev> <97272.rc487106689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/promscale: init
+Date: Fri, 11 Sep 2020 19:27:25 +0000
+Message-ID: <97372.rc487247026@nixpkgs.nixlore.dev>
+In-Reply-To: <97372.rc486987780@nixpkgs.nixlore.dev>
+References: <97372@nixpkgs.nixlore.dev> <97372.rc486987780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97272#discussion_r487175407
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97372#discussion_r487247026
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/rainloop.nix b/nixos/modules/services/mail/rainloop.nix
-> @@ -0,0 +1,110 @@
+> diff --git a/nixos/modules/services/monitoring/timescale-prometheus.nix b/nixos/modules/services/monitoring/timescale-prometheus.nix
+> @@ -0,0 +1,272 @@
 > [...]
-> +        upload_max_filesize = 40m
-> +        post_max_size = 49M
-> +      '';
-> +    };
+> +        default = 10000;
+> +        description = ''
+> +          maximum number of metric names to cache [TS_PROM_METRICS_CACHE_SIZE] (default 10000)
+> +        '';
+> +      };
 > +
-> +    vhost.name = domain;
-> +    vhost.value = {
-> +      extraConfig = ''client_max_body_size 50m;'';
+> +      migrate = mkOption {
+> +        type = types.str;
 
-Nothing, but they make it more readable, IMO and future diffs look better.
+- with types.bool:
+```
+timescale-prometheus-start[877]: Fatal error: cannot parse flags  Invalid option for migrate: 1. Valid options are [true, false, only]
+```
+Migrating to types.enum instead.
