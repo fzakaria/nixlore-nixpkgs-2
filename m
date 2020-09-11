@@ -1,15 +1,21 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kconfigwidgets: install plugin in .out
-Date: Fri, 11 Sep 2020 20:27:51 +0000
-Message-ID: <97670.merged.1599856071@nixpkgs.nixlore.dev>
-In-Reply-To: <97670@nixpkgs.nixlore.dev>
-References: <97670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Make socket activated user dbus session mandatory
+Date: Fri, 11 Sep 2020 20:29:41 +0000
+Message-ID: <97801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97670
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97801
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6d269ce4095d110e9e1bc0e358338f8dc8f58076.
+###### Motivation for this change
+
+Removes non-socket activated user D-Bus session. To do this it was also necessary to add a hook that moves systemd user units to a place discoverable through `XDG_DATA_DIRS`. Replaces #67942.
+
+Many CPU hours have died to bring us these two commits.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97801
+base-commit: e78b52ede751783703035eac366b55322ecc513d
