@@ -1,19 +1,30 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages: init Catalyst::Authentication::Store::LDAP at 1.016 (and dependencies)
-Date: Fri, 11 Sep 2020 22:21:52 +0000
-Message-ID: <97673.r487152089@nixpkgs.nixlore.dev>
-In-Reply-To: <97673@nixpkgs.nixlore.dev>
-References: <97673@nixpkgs.nixlore.dev>
+Subject: python.pkgs.grpcio is broken in latest master
+Date: Fri, 11 Sep 2020 22:24:49 +0000
+Message-ID: <97811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97673#pullrequestreview-487152089
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97811
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+**Describe the bug**
+python.pkgs.grpcio is broken in latest master
 
-Hi there, just a few things:
+**To Reproduce**
+Steps to reproduce the behavior:
+1. nix-build -A lieer
 
-The commit message should be consistent with [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md), like `perlPackages.CatalystAuthenticationStoreLDAP: init at 1.016`
+```
+/build/source/third_party/boringssl-with-bazel/linux-x86_64/crypto/chacha/chacha-x86_64.S:56: undefined reference to `OPENSSL_ia32cap_P'
+/nix/store/iygzjy14i075hkxr2gq8cpfjvk2rkx0b-binutils-2.31.1/bin/ld: python_build/temp.linux-x86_64-3.8/third_party/boringssl-with-bazel/linux-x86_64/crypto/chacha/chacha-x86_64.o: relocation R_X86_64_PC32 against undefined hidden symbol `OPENSSL_ia32cap_P' can not be used when making a shared object
+/nix/store/iygzjy14i075hkxr2gq8cpfjvk2rkx0b-binutils-2.31.1/bin/ld: final link failed: bad value
+collect2: error: ld returned 1 exit status
+```
+
+cc @matthewbauer @lopsided98 @jonringer https://github.com/NixOS/nixpkgs/pull/85246
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/97811
