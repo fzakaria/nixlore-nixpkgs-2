@@ -1,17 +1,35 @@
-From: "jeff-hykin" <jeff-hykin@users.noreply.github.com>
+From: "mkgvt" <mkgvt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OpenCV videoio Darwin/Mac issue/discussion
-Date: Fri, 11 Sep 2020 18:42:32 +0000
-Message-ID: <97575.c691254056@nixpkgs.nixlore.dev>
-In-Reply-To: <97575@nixpkgs.nixlore.dev>
-References: <97575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pytricia: unstable-2019-01-16 -> 1.0.2
+Date: Fri, 11 Sep 2020 18:42:33 +0000
+Message-ID: <97796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97575#issuecomment-691254056
-X-GitHub-Login: jeff-hykin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97796
+X-GitHub-Login: mkgvt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You can use an overlay or a nixpkgs checkout with this patch to build with videoio
+###### Motivation for this change
 
-I was originally attempting to use an overlay. After getting nowhere, I made a [discourse post here](https://discourse.nixos.org/t/overrides-potentially-not-being-applied/8890), which is what redirected me to the nix build. So if you want to help me close that thread, that'd be awesome 😁  cause both me and the person that helped me still don't know how to access/change the `cmakeFlags` from an overlay.
+Update to newest version on Pypi.
+
+Fixes version per #68518.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97796
+base-commit: b552ded466e788746211552fb1743880bd36d587
