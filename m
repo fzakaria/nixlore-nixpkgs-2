@@ -1,31 +1,40 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/17] git-annex: update sha256 hash for the new 8.20200908 release
-Date: Fri, 11 Sep 2020 15:44:17 +0000
-Message-ID: <97784.patch.d3810727cf21@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/17] haskell-lsp-test: update override for the new version
+Date: Fri, 11 Sep 2020 15:44:18 +0000
+Message-ID: <97784.patch.10ec99b0de64@nixpkgs.nixlore.dev>
 In-Reply-To: <97784@nixpkgs.nixlore.dev>
 References: <97784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97784/commits/d3810727cf219c045462efcd901f94640609c521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97784/commits/10ec99b0de6446a3d2a64564019e912d15132142
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 6acd64a625f9..b4fd9ecf7faa 100644
+index b4fd9ecf7faa..f3c30f7fa9b2 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -69,7 +69,7 @@ self: super: {
-       name = "git-annex-${super.git-annex.version}-src";
-       url = "git://git-annex.branchable.com/";
-       rev = "refs/tags/" + super.git-annex.version;
--      sha256 = "1d24080xh7gl197i0y5bkn3j94hvh8zqyg9gfcnx2qdlxfca1knb";
-+      sha256 = "19ipaalp9g25zhg44rialwhp2fv5n8q5fzqw72rfcjcca5iy6r72";
-     };
-   }).override {
-     dbus = if pkgs.stdenv.isLinux then self.dbus else null;
+@@ -1211,7 +1211,7 @@ self: super: {
+   # we need an override because ghcide is tracking haskell-lsp closely.
+   ghcide = dontCheck (appendPatch (super.ghcide.override {
+     hie-bios = dontCheck super.hie-bios_0_7_1;
+-    lsp-test = dontCheck self.lsp-test_0_11_0_4;
++    lsp-test = dontCheck self.lsp-test_0_11_0_5;
+   }) (pkgs.fetchpatch {
+     # This patch loosens the hie-bios upper bound.
+     # It is already merged into upstream and won‘t be needed for ghcide 0.4.0
+@@ -1480,7 +1480,7 @@ self: super: {
+     ghcide = hls-ghcide;
+     # we are faster than stack here
+     hie-bios = dontCheck super.hie-bios_0_7_1;
+-    lsp-test = dontCheck super.lsp-test_0_11_0_4;
++    lsp-test = dontCheck super.lsp-test_0_11_0_5;
+     # fourmolu can‘t compile with an older aeson
+     aeson = dontCheck super.aeson_1_5_2_0;
+     # brittany has an aeson upper bound of 1.5
