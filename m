@@ -1,15 +1,27 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oauth2_proxy: 6.0.0 -> 6.1.1
-Date: Fri, 11 Sep 2020 16:43:36 +0000
-Message-ID: <97083.c691200598@nixpkgs.nixlore.dev>
-In-Reply-To: <97083@nixpkgs.nixlore.dev>
-References: <97083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rainloop service: init
+Date: Fri, 11 Sep 2020 17:04:42 +0000
+Message-ID: <97272.rc487175407@nixpkgs.nixlore.dev>
+In-Reply-To: <97272.rc487106689@nixpkgs.nixlore.dev>
+References: <97272@nixpkgs.nixlore.dev> <97272.rc487106689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97083#issuecomment-691200598
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97272#discussion_r487175407
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks!
+> diff --git a/nixos/modules/services/mail/rainloop.nix b/nixos/modules/services/mail/rainloop.nix
+> @@ -0,0 +1,110 @@
+> [...]
+> +        upload_max_filesize = 40m
+> +        post_max_size = 49M
+> +      '';
+> +    };
+> +
+> +    vhost.name = domain;
+> +    vhost.value = {
+> +      extraConfig = ''client_max_body_size 50m;'';
+
+Nothing, but they make it more readable, IMO and future diffs look better.
