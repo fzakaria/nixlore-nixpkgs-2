@@ -1,80 +1,72 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python.pkgs.zulip: init at 0.7.0
-Date: Fri, 11 Sep 2020 23:49:50 +0000
-Message-ID: <97817.patch.c9c5be8a1e39@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python.pkgs.urwid-readline: init at 0.11
+Date: Fri, 11 Sep 2020 23:49:51 +0000
+Message-ID: <97817.patch.bc402f3e4d83@nixpkgs.nixlore.dev>
 In-Reply-To: <97817@nixpkgs.nixlore.dev>
 References: <97817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97817/commits/c9c5be8a1e399437b9876dabe7effda913906d90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97817/commits/bc402f3e4d83ec6a54519779b04066cbe6369981
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/zulip/default.nix          | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/zulip/default.nix
+ .../python-modules/urwid-readline/default.nix | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/urwid-readline/default.nix
 
-diff --git a/pkgs/development/python-modules/zulip/default.nix b/pkgs/development/python-modules/zulip/default.nix
+diff --git a/pkgs/development/python-modules/urwid-readline/default.nix b/pkgs/development/python-modules/urwid-readline/default.nix
 new file mode 100644
-index 000000000000..229a4f17bd34
+index 000000000000..1ded152cba91
 --- /dev/null
-+++ b/pkgs/development/python-modules/zulip/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/python-modules/urwid-readline/default.nix
+@@ -0,0 +1,33 @@
 +{ lib
 +, buildPythonPackage
-+, isPy3k
-+, fetchFromGitHub
-+, requests
-+, matrix-client
-+, distro
++, fetchPypi
++, urwid
++, glibcLocales
++, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "zulip";
-+  version = "0.7.0";
++  pname = "urwid_readline";
++  version = "0.11";
 +
-+  disabled = !isPy3k;
-+
-+  # no sdist on PyPI
-+  src = fetchFromGitHub {
-+    owner = "zulip";
-+    repo = "python-zulip-api";
-+    rev = version;
-+    sha256 = "0waldgpzq3ms1r1z14lxdj56lf082fnmi83l3fn8i8gqr8nvnch1";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "24e376d4b75940d19e8bc81c264be5d383f8d4da560f68f648dd16c85f6afdb5";
 +  };
-+  sourceRoot = "source/zulip";
 +
 +  propagatedBuildInputs = [
-+    requests
-+    matrix-client
-+    distro
++    urwid
 +  ];
 +
-+  preCheck = ''
-+    export COLUMNS=80
-+  '';
++  checkInputs = [
++    glibcLocales
++    pytestCheckHook
++  ];
 +
 +  meta = with lib; {
-+    description = "Bindings for the Zulip message API";
-+    homepage = "https://github.com/zulip/python-zulip-api";
-+    license = licenses.asl20;
++    description = "A textbox edit widget for urwid that supports readline shortcuts";
++    homepage = "https://github.com/rr-/urwid_readline";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 24eecdd196ce..138041aefd78 100644
+index 138041aefd78..55fb080d3b74 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7693,6 +7693,8 @@ in {
+@@ -7230,6 +7230,8 @@ in {
  
-   zstd = callPackage ../development/python-modules/zstd { inherit (pkgs) zstd pkgconfig; };
+   urwidtrees = callPackage ../development/python-modules/urwidtrees { };
  
-+  zulip = callPackage ../development/python-modules/zulip { };
++  urwid-readline = callPackage ../development/python-modules/urwid-readline { };
 +
-   zxcvbn = callPackage ../development/python-modules/zxcvbn { };
+   usbtmc = callPackage ../development/python-modules/usbtmc { };
  
- });
+   us = callPackage ../development/python-modules/us { };
