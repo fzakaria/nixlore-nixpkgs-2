@@ -1,36 +1,30 @@
 From: "galagora" <lightningstrikeiv@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/17] haskellPackages.stylish-haskell: fix cabal bounds
-Date: Fri, 11 Sep 2020 15:44:24 +0000
-Message-ID: <97784.patch.9ee19bc889df@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/17] haskell-language-server: don't test fourmolu
+Date: Fri, 11 Sep 2020 15:44:25 +0000
+Message-ID: <97784.patch.5175a8947d87@nixpkgs.nixlore.dev>
 In-Reply-To: <97784@nixpkgs.nixlore.dev>
 References: <97784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97784/commits/9ee19bc889dfaaecdf71392453c22ad2f3595cf7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97784/commits/5175a8947d87ebe1ef0574beb49685eba33196dd
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/haskell-modules/configuration-common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 29ee9d481584..79c1e003ec13 100644
+index 79c1e003ec13..96bf7cb70fdb 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1470,6 +1470,13 @@ self: super: {
-   pandoc-types = doDistribute self.pandoc-types_1_21;
-   rfc5051 = doDistribute self.rfc5051_0_2;
- 
-+  # Upstream forgot to change the Cabal version bounds in the test suite.
-+  # See: https://github.com/jaspervdj/stylish-haskell/pull/297
-+  # Will be fixed whenever they next bump the version number
-+  stylish-haskell = appendPatch super.stylish-haskell (pkgs.fetchpatch {
-+    url = "https://github.com/jaspervdj/stylish-haskell/commit/9550aa1cd177aa6fe271d075177109d66a79e67f.patch";
-+    sha256 = "159jr80k40hdq5gpqfjknqx6vj2licx1l0f57l5r3k4264lnxjdb";
-+  });
-   # INSERT NEW OVERRIDES ABOVE THIS LINE
- 
- } // (let
+@@ -1500,6 +1500,6 @@ self: super: {
+     haskell-language-server = dontCheck (doJailbreak (super.haskell-language-server.overrideScope hlsScopeOverride));
+     hls-ghcide = dontCheck (super.hls-ghcide.overrideScope hlsScopeOverride);
+     hls-brittany = dontCheck (super.hls-brittany.overrideScope hlsScopeOverride);
+-    fourmolu = super.fourmolu.overrideScope hlsScopeOverride;
++    fourmolu = dontCheck (super.fourmolu.overrideScope hlsScopeOverride);
+   }
+ )  // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
