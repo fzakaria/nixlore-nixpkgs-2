@@ -1,17 +1,32 @@
-From: "mstarzyk" <mstarzyk@users.noreply.github.com>
+From: "tasmo" <tasmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tab: use python3
-Date: Fri, 11 Sep 2020 08:23:54 +0000
-Message-ID: <97731.r486576299@nixpkgs.nixlore.dev>
-In-Reply-To: <97731@nixpkgs.nixlore.dev>
-References: <97731@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sunvox: fix hash mismatch
+Date: Fri, 11 Sep 2020 08:25:08 +0000
+Message-ID: <97742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97731#pullrequestreview-486576299
-X-GitHub-Login: mstarzyk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97742
+X-GitHub-Login: tasmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+fixes hash for downloaded zip file
 
-Reviewed-by: mstarzyk <mstarzyk@users.noreply.github.com>
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97742
+base-commit: 684d691c6e9d49d3aab96f4053d011c225aa75bf
