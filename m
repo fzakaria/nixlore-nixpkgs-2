@@ -1,35 +1,38 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lp_solve: fix build
-Date: Fri, 11 Sep 2020 10:20:26 +0000
-Message-ID: <97757@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lp_solve: fix buildCommand some binaries moved
+Date: Fri, 11 Sep 2020 10:20:27 +0000
+Message-ID: <97757.patch.3fc3fd14cf82@nixpkgs.nixlore.dev>
+In-Reply-To: <97757@nixpkgs.nixlore.dev>
+References: <97757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97757/commits/3fc3fd14cf82759ca0ddc7a0a7a4fa10fe567834
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-temporary builds are no more in nested folders
-ZHF: #97479
-cc @NixOS/nixos-release-managers
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97757
-base-commit: 0483b186b255eb0989eb79054e5c94bab40dc292
+ pkgs/applications/science/math/lp_solve/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/math/lp_solve/default.nix b/pkgs/applications/science/math/lp_solve/default.nix
+index f39c6a04d190..673c28ffa77f 100644
+--- a/pkgs/applications/science/math/lp_solve/default.nix
++++ b/pkgs/applications/science/math/lp_solve/default.nix
+@@ -23,13 +23,13 @@ stdenv.mkDerivation rec {
+     cd lp_solve*/lpsolve55
+     bash ccc
+     mkdir -pv $out/lib
+-    cp -v bin/*/* $out/lib
++    find bin -type f -exec cp -v "{}" $out/lib \;
+     )
+     (
+     cd lp_solve*/lp_solve
+     bash ccc
+     mkdir -pv $out/bin
+-    cp -v bin/*/* $out/bin
++    find bin -type f -exec cp -v "{}" $out/bin \;
+     )
+     (
+     mkdir -pv $out/include
