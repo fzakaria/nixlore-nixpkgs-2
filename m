@@ -1,38 +1,31 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] dotnetCorePackages.sdk_5_0: init at version 5.0.100-preview.8.20417.9
-Date: Fri, 11 Sep 2020 21:17:52 +0000
-Message-ID: <97806.patch.7b3d1d64f8d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] dotnetCorePackages.sdk_5_0: add to all-packages.nix
+Date: Fri, 11 Sep 2020 21:17:53 +0000
+Message-ID: <97806.patch.7977c1ac1c24@nixpkgs.nixlore.dev>
 In-Reply-To: <97806@nixpkgs.nixlore.dev>
 References: <97806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97806/commits/7b3d1d64f8d7e7a090d52dd2d2d801b2047c972c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97806/commits/7977c1ac1c24a0fbcc52aedc58f2eb2d3ad99205
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/dotnet/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/top-level/all-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/compilers/dotnet/default.nix b/pkgs/development/compilers/dotnet/default.nix
-index e04f7a03f942..2dd5088919d0 100644
---- a/pkgs/development/compilers/dotnet/default.nix
-+++ b/pkgs/development/compilers/dotnet/default.nix
-@@ -102,4 +102,15 @@ rec {
-       x86_64-darwin = "00xs87zj94v6yr6xs294bficp6lxpghyfswhnwqfkx62jy80qr5fa2y7s10ich3cbm2daa8dby56iizdvi7rnlvp23gfkq12gq4w1g8";
-     };
-   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 211dcea5188d..6bfd9224da0f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -262,6 +262,8 @@ in
+ 
+   dotnet-sdk_3 = dotnetCorePackages.sdk_3_1;
+ 
++  dotnet-sdk_5 = dotnetCorePackages.sdk_5_0;
 +
-+  # v5.0.0
-+
-+  sdk_5_0 = buildNetCoreSdk {
-+    version = "5.0.100-preview.8.20417.9";
-+    sha512 = {
-+      x86_64-linux = "2a4m4jb75hc0l135pjpinawlc0jr3rz9hyfm22kkaqs5wacwj5d87lsds2wvp2jf7r1f445098sg65l6az9zqwg4da52qrvcv1ck1hd";
-+      aarch64-linux = "1zb5f3ihlcjbij6sa9nfvj9rn4frhdbiw0nplqm8lf8q2z2y7h210p8r4l1qwkkm080185kj7kgd2hja54hddgghva26jpq6r36b7hj";
-+      x86_64-darwin = "0c5cj6b0kc4nrsbxfmal4c1z5anqbxr6gd6knpqfb6m30z37qiks16xakacrm69313wmqpr9mmyiwpj38gcsw2dam9hgzawibwnv4fv";
-+    };
-+  };
- }
+   dotnet-netcore = dotnetCorePackages.netcore_2_1;
+ 
+   dotnet-aspnetcore = dotnetCorePackages.aspnetcore_2_1;
