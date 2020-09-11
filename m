@@ -1,31 +1,80 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] zulip-term: init at 0.5.2
-Date: Fri, 11 Sep 2020 23:49:49 +0000
-Message-ID: <97817@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python.pkgs.zulip: init at 0.7.0
+Date: Fri, 11 Sep 2020 23:49:50 +0000
+Message-ID: <97817.patch.c9c5be8a1e39@nixpkgs.nixlore.dev>
+In-Reply-To: <97817@nixpkgs.nixlore.dev>
+References: <97817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97817/commits/c9c5be8a1e399437b9876dabe7effda913906d90
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97817
-base-commit: e0759a49733dfc3aa225b8a7423c00da6e1ecb67
+ .../python-modules/zulip/default.nix          | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/zulip/default.nix
+
+diff --git a/pkgs/development/python-modules/zulip/default.nix b/pkgs/development/python-modules/zulip/default.nix
+new file mode 100644
+index 000000000000..229a4f17bd34
+--- /dev/null
++++ b/pkgs/development/python-modules/zulip/default.nix
+@@ -0,0 +1,41 @@
++{ lib
++, buildPythonPackage
++, isPy3k
++, fetchFromGitHub
++, requests
++, matrix-client
++, distro
++}:
++
++buildPythonPackage rec {
++  pname = "zulip";
++  version = "0.7.0";
++
++  disabled = !isPy3k;
++
++  # no sdist on PyPI
++  src = fetchFromGitHub {
++    owner = "zulip";
++    repo = "python-zulip-api";
++    rev = version;
++    sha256 = "0waldgpzq3ms1r1z14lxdj56lf082fnmi83l3fn8i8gqr8nvnch1";
++  };
++  sourceRoot = "source/zulip";
++
++  propagatedBuildInputs = [
++    requests
++    matrix-client
++    distro
++  ];
++
++  preCheck = ''
++    export COLUMNS=80
++  '';
++
++  meta = with lib; {
++    description = "Bindings for the Zulip message API";
++    homepage = "https://github.com/zulip/python-zulip-api";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 24eecdd196ce..138041aefd78 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7693,6 +7693,8 @@ in {
+ 
+   zstd = callPackage ../development/python-modules/zstd { inherit (pkgs) zstd pkgconfig; };
+ 
++  zulip = callPackage ../development/python-modules/zulip { };
++
+   zxcvbn = callPackage ../development/python-modules/zxcvbn { };
+ 
+ });
