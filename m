@@ -1,51 +1,37 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "CheariX" <CheariX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cryptodev: 1.9 -> 1.11
-Date: Fri, 11 Sep 2020 13:40:19 +0000
-Message-ID: <97773.patch.f36b8a3955f1@nixpkgs.nixlore.dev>
-In-Reply-To: <97773@nixpkgs.nixlore.dev>
-References: <97773@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] joplin-desktop: 1.0.241 -> 1.0.245
+Date: Fri, 11 Sep 2020 13:43:34 +0000
+Message-ID: <97774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97773/commits/f36b8a3955f1e902d8a3d237e1fe45764307ff0e
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97774
+X-GitHub-Login: CheariX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/cryptodev/default.nix | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+###### Motivation for this change
+Update joplin-desktop to latest version.
 
-diff --git a/pkgs/os-specific/linux/cryptodev/default.nix b/pkgs/os-specific/linux/cryptodev/default.nix
-index 321f00b0ef2d..79132852d239 100644
---- a/pkgs/os-specific/linux/cryptodev/default.nix
-+++ b/pkgs/os-specific/linux/cryptodev/default.nix
-@@ -1,14 +1,14 @@
--{ fetchurl, stdenv, kernel ? false }:
-+{ fetchFromGitHub, stdenv, kernel ? false }:
- 
- stdenv.mkDerivation rec {
--  pname = "cryptodev-linux-1.9";
-+  pname = "cryptodev-linux-1.11";
-   name = "${pname}-${kernel.version}";
- 
--  src = fetchurl {
--    urls = [
--      "http://nwl.cc/pub/cryptodev-linux/${pname}.tar.gz"
--    ];
--    sha256 = "0l3r8s71vkd0s2h01r7fhqnc3j8cqw4msibrdxvps9hfnd4hnk4z";
-+  src = fetchFromGitHub {
-+    owner = "cryptodev-linux";
-+    repo = "cryptodev-linux";
-+    rev = pname;
-+    sha256 = "1ky850qiyacq8p3lng7n3w6h3x2clqrz4lkv2cv3psy92mg9pvc9";
-   };
- 
-   hardeningDisable = [ "pic" ];
-@@ -22,6 +22,5 @@ stdenv.mkDerivation rec {
-     homepage = "http://cryptodev-linux.org/";
-     license = stdenv.lib.licenses.gpl2Plus;
-     platforms = stdenv.lib.platforms.linux;
--    broken = !stdenv.lib.versionOlder kernel.version "4.13";
-   };
- }
+Since 1.0.241, sync targets needs to be upgraded.
+If anyone uses a recent Android Version, this upgrade (>241) is necessary.
+
+###### Things done
+
+Update version number & sha256
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97774
+base-commit: 2dfcbdb54865a5d58170f3bfe6df23a160247d97
