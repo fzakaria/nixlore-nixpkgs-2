@@ -1,15 +1,15 @@
-From: "8573" <8573@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: After upgrading to NixOS 20.09, some applications do not start when using linuxPackages_hardened, complaining about chrome-sandbox
-Date: Fri, 11 Sep 2020 20:23:06 +0000
-Message-ID: <97682.c691295299@nixpkgs.nixlore.dev>
-In-Reply-To: <97682@nixpkgs.nixlore.dev>
-References: <97682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackmix, jackmix_jack1: fix build, add alsaLib dependency
+Date: Fri, 11 Sep 2020 20:25:02 +0000
+Message-ID: <97753.c691296110@nixpkgs.nixlore.dev>
+In-Reply-To: <97753@nixpkgs.nixlore.dev>
+References: <97753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97682#issuecomment-691295299
-X-GitHub-Login: 8573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97753#issuecomment-691296110
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, I overlooked that your kernel is hardened.  In that case, if you prefer not to use `security.wrappers`, you should be able to disable the relevant access control with `boot.kernel.sysctl."kernel.unprivileged_userns_clone" = 1` (cf. <https://github.com/NixOS/nixpkgs/issues/89599#issuecomment-644532117>) as a less drastic alternative to changing the kernel.  (You also would need `security.allowUserNamespaces = true` if you don't have that already.)
+WFM, non-nixos linux x86_64
