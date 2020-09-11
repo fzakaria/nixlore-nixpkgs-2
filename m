@@ -1,50 +1,36 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Relax-NG validity error : Element book has extra content: info
-Date: Fri, 11 Sep 2020 13:32:10 +0000
-Message-ID: <97772@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cryptodev: 1.9 -> 1.11
+Date: Fri, 11 Sep 2020 13:40:18 +0000
+Message-ID: <97773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97772
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97773
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Nixpkgs master doesn't build any more.
+###### Motivation for this change
+- Update
+- Unbreak for newer kernels
+- Fix hydra failure for 4.4 kernels (#97479)
 
-**To Reproduce**
-1. nixos-rebuild switch on master (I'm using flakes)
+###### Things done
 
-**Expected behavior**
-It builds a working system
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Additional context**
-```
-builder for '/nix/store/l74605ym4n652a525j58bab8s9cfqksq-nixos-manual-combined.drv' failed with exit code 3; last 10 log lines:
-  manual-combined.xml:3: element info: Relax-NG validity error : Element book has extra content: info
-       1   <?xml version="1.0"?>
-       2  <book xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xi="http://www.w3.org/2001/XInclude" version="5.0" xml:id="book-nixos-manual">
-       3     <info>
-       4          <title>NixOS Manual</title>
-       5    <subtitle>Version 21.03
-       6        </subtitle>
-       7   </info>
-  
-  manual-combined.xml fails to validate
-```
-**Metadata**
-```
-nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.8.7, NixOS, 21.03.20200908.c73ef96 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 3.0pre20200829_f156513`
- - channels(root): `"nixos-20.09pre242714.a31736120c5, home-manager"`
- - channels(moritz): `"home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+**! Needs to be cherry-picked into 20.09 !**
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/97772
+GitHub: https://github.com/NixOS/nixpkgs/pull/97773
+base-commit: 2dfcbdb54865a5d58170f3bfe6df23a160247d97
