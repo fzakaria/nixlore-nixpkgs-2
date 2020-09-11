@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jackmix, jackmix_jack1: fix build, add alsaLib dependency
-Date: Fri, 11 Sep 2020 20:25:35 +0000
-Message-ID: <97753.merged.1599855935@nixpkgs.nixlore.dev>
-In-Reply-To: <97753@nixpkgs.nixlore.dev>
-References: <97753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kconfigwidgets: install plugin in .out
+Date: Fri, 11 Sep 2020 20:27:51 +0000
+Message-ID: <97670.merged.1599856071@nixpkgs.nixlore.dev>
+In-Reply-To: <97670@nixpkgs.nixlore.dev>
+References: <97670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97753
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97670
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8029886d2815404f610c302ac849f4bf116a585e.
+Merged into staging as 6d269ce4095d110e9e1bc0e358338f8dc8f58076.
