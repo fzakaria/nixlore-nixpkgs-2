@@ -1,19 +1,15 @@
-From: "jonasnick" <jonasnick@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add btcpayserver
-Date: Thu, 10 Sep 2020 18:38:23 +0000
-Message-ID: <95104.r486211940@nixpkgs.nixlore.dev>
-In-Reply-To: <95104@nixpkgs.nixlore.dev>
-References: <95104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-install: add support for flakes
+Date: Fri, 11 Sep 2020 16:01:34 +0000
+Message-ID: <95194.c691180162@nixpkgs.nixlore.dev>
+In-Reply-To: <95194@nixpkgs.nixlore.dev>
+References: <95194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95104#pullrequestreview-486211940
-X-GitHub-Login: jonasnick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95194#issuecomment-691180162
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: jonasnick <jonasnick@users.noreply.github.com>
+I think `jq` is still missing from https://github.com/NixOS/nixpkgs/blob/607f5a6755dddb0b6ecce5bb227234db1a527501/nixos/modules/installer/tools/tools.nix#L25 (just stumbled upon this, as `jq` is not in my default `PATH`)
