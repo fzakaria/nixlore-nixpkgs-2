@@ -1,15 +1,16 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Galagora" <Galagora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-esr-68: drop
-Date: Fri, 11 Sep 2020 08:46:01 +0000
-Message-ID: <97612.c690962099@nixpkgs.nixlore.dev>
-In-Reply-To: <97612@nixpkgs.nixlore.dev>
-References: <97612@nixpkgs.nixlore.dev>
+Subject: stylish-haskell-0.11.0.3: Encountered missing or private dependencies: Cabal >=2.4 && <3.1
+Date: Fri, 11 Sep 2020 08:46:10 +0000
+Message-ID: <97745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97612#issuecomment-690962099
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97745
+X-GitHub-Login: Galagora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ooof, well in that case we'd need to drop the `nss_3_44` commit from that PR again.
+[Here's why.](https://github.com/jaspervdj/stylish-haskell/commit/9550aa1cd177aa6fe271d075177109d66a79e67f)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/97745
