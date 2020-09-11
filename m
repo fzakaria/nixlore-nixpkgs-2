@@ -1,33 +1,33 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] [20.09] j: fix build on darwin
-Date: Fri, 11 Sep 2020 09:46:08 +0000
-Message-ID: <97749.patch.efc358ed37cc@nixpkgs.nixlore.dev>
-In-Reply-To: <97749@nixpkgs.nixlore.dev>
-References: <97749@nixpkgs.nixlore.dev>
+Subject: Error on openvpn server
+Date: Fri, 11 Sep 2020 09:48:01 +0000
+Message-ID: <97750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97749/commits/efc358ed37cc1191b7f3d0480cfefffde9d005f7
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97750
+X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fbefec0)
----
- pkgs/development/interpreters/j/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+**Describe the bug**
 
-diff --git a/pkgs/development/interpreters/j/default.nix b/pkgs/development/interpreters/j/default.nix
-index c612135cd184..b7f8b63d54ad 100644
---- a/pkgs/development/interpreters/j/default.nix
-+++ b/pkgs/development/interpreters/j/default.nix
-@@ -27,6 +27,9 @@ stdenv.mkDerivation rec {
- 
-   doCheck = true;
- 
-+  # Causes build failure due to warning
-+  hardeningDisable = stdenv.lib.optional stdenv.cc.isClang "strictoverflow";
-+
-   buildPhase = ''
-     export SOURCE_DIR=$(pwd)
-     export HOME=$TMPDIR
+```
+error: --- TypeError -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- nix
+at: (16:18) in file: /nix/store/ns5yr8m9fqxp44pqz82mbl6z14x0w1d9-source/nixos/modules/services/networking/openvpn.nix
+
+    15|
+    16|       upScript = ''
+      |                  ^
+    17|         #! /bin/sh
+
+cannot coerce a list to a string
+(use '--show-trace' to show detailed location information)
+```
+
+**Metadata**
+
+There's my `flake.lock`: https://gist.github.com/suhr/ec7c479fcd0cf25171ab3949afb732ec
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/97750
