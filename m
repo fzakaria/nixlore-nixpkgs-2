@@ -1,15 +1,34 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-esr-68: drop
-Date: Fri, 11 Sep 2020 11:57:27 +0000
-Message-ID: <97612.c691050493@nixpkgs.nixlore.dev>
-In-Reply-To: <97612@nixpkgs.nixlore.dev>
-References: <97612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python2Packages.flask-api: remove
+Date: Fri, 11 Sep 2020 12:00:28 +0000
+Message-ID: <97766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97612#issuecomment-691050493
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97766
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc @NixOS/nixos-release-managers for the 20.09 implications.  (Say, in case they only want FF to be marked as insecure in 20.09.)  With Thunderbird [there seems to be](https://github.com/NixOS/nixpkgs/pull/97612#issuecomment-690446382) not much choice ATM.
+###### Motivation for this change
+
+package use syntax from python3 and don't support python 2
+ZHF: #97479
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97766
+base-commit: 2dfcbdb54865a5d58170f3bfe6df23a160247d97
