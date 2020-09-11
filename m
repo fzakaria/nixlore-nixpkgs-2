@@ -1,26 +1,15 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python2Packages.green: remove
-Date: Fri, 11 Sep 2020 13:53:49 +0000
-Message-ID: <97771.r486826833@nixpkgs.nixlore.dev>
-In-Reply-To: <97771@nixpkgs.nixlore.dev>
-References: <97771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: fix `nginx`-config for Nextcloud 19 and older
+Date: Fri, 11 Sep 2020 13:53:59 +0000
+Message-ID: <97666.c691109121@nixpkgs.nixlore.dev>
+In-Reply-To: <97666@nixpkgs.nixlore.dev>
+References: <97666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97771#pullrequestreview-486826833
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97666#issuecomment-691109121
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-* [x] Diff LGTM
-* [x] Commits LGTM
-* [x] Builds via ``nix-review``:
-
-```
-1 package removed:
-python2.7-green (†3.2.1)
-```
-
-Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
+But I still get an error when updating my channels.
