@@ -1,17 +1,36 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prosody: 0.11.5 -> 0.11.6
-Date: Fri, 11 Sep 2020 09:44:15 +0000
-Message-ID: <97739.c690990037@nixpkgs.nixlore.dev>
-In-Reply-To: <97739@nixpkgs.nixlore.dev>
-References: <97739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] j: fix build on darwin
+Date: Fri, 11 Sep 2020 09:46:07 +0000
+Message-ID: <97749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97739#issuecomment-690990037
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97749
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just for the record the changelog is here: https://blog.prosody.im/prosody-0.11.6-released/
+###### Motivation for this change
+backport of #97525
 
-I'll give this a spin on my prosody server.
+ZHF: #97479
+
+cc @NixOS/nixos-release-managers
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97749
+base-commit: 2b4b36a3eb5f0e9b37c5900c89dd821aef797a44
