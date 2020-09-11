@@ -1,25 +1,38 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd.tmpfiles: add structured attrs
-Date: Fri, 11 Sep 2020 06:32:00 +0000
-Message-ID: <97702.rc486802172@nixpkgs.nixlore.dev>
-In-Reply-To: <97702.patch.2a6679418677@nixpkgs.nixlore.dev>
-References: <97702@nixpkgs.nixlore.dev> <97702.patch.2a6679418677@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prosody: 0.11.5 -> 0.11.6
+Date: Fri, 11 Sep 2020 06:35:34 +0000
+Message-ID: <97739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97702#discussion_r486802172
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97739
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-> @@ -891,7 +971,9 @@ in
->        in optional
->        (type == "oneshot" && (restart == "always" || restart == "on-success"))
->        "Service '${name}.service' with 'Type=oneshot' cannot have 'Restart=always' or 'Restart=on-success'")
-> -      cfg.services);
-> +      cfg.services) ++ optional (cfg.tmpfiles.rules != [ ]) ''
-> +        systemd.tmpfiles.`rules` is deprecated, please use systemd.tmpfiles.`paths`.
-> +      '';
+###### Motivation for this change
 
-After the design of this new option will be reviewed and approved, perhaps we should also sprint over all the services that use `rules`, and switch them to `paths`?
+Version bump
+
+###### Things done
+
+- Bumped Prosody
+- Bumped Community Modules
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @ju1m
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97739
+base-commit: 35521e4ea7a5bb471ce6b7286f5ce951b13a1027
