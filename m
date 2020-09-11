@@ -1,44 +1,51 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux-rpi: 4.19.118 -> 5.4.61
-Date: Fri, 11 Sep 2020 04:58:22 +0000
-Message-ID: <97732.patch.04c18e3f5f34@nixpkgs.nixlore.dev>
-In-Reply-To: <97732@nixpkgs.nixlore.dev>
-References: <97732@nixpkgs.nixlore.dev>
+Subject: gnat: failed to build (gentoo-gnatboot-wrapper-4.1/nix-support/add-flags.sh: line 36: cInclude: unbound variable)
+Date: Fri, 11 Sep 2020 05:02:06 +0000
+Message-ID: <97733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97732/commits/04c18e3f5f347002861fedd97d8c57e3cf2fbeb6
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97733
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to Raspberry Pi kernel for Linux 5.4. This brings rpi in line
-with default for mainline NixOS.
----
- pkgs/os-specific/linux/kernel/linux-rpi.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Describe the bug**
+Building `gnat` fails with the following error message:
+> /nix/store/nv40l4sh3l6pycy9dj05dbmz01wb2afx-gentoo-gnatboot-wrapper-4.1/nix-support/add-flags.sh: line 36: cInclude: unbound variable
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-rpi.nix b/pkgs/os-specific/linux/kernel/linux-rpi.nix
-index a3d2bfd4836c..1f08772f4f6a 100644
---- a/pkgs/os-specific/linux/kernel/linux-rpi.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-rpi.nix
-@@ -1,8 +1,8 @@
- { stdenv, lib, buildPackages, fetchFromGitHub, perl, buildLinux, rpiVersion, ... } @ args:
- 
- let
--  modDirVersion = "4.19.118";
--  tag = "1.20200601";
-+  modDirVersion = "5.4.51";
-+  tag = "1.20200819";
- in
- lib.overrideDerivation (buildLinux (args // {
-   version = "${modDirVersion}-${tag}";
-@@ -12,7 +12,7 @@ lib.overrideDerivation (buildLinux (args // {
-     owner = "raspberrypi";
-     repo = "linux";
-     rev = "raspberrypi-kernel_${tag}-1";
--    sha256 = "11jzsmnd1qry2ir9vmsv0nfdzjpgkn5yab5ylxcz406plc073anp";
-+    sha256 = "109bmhnkfccvmi9xwmgh7rcs9krqhhrjm9rl3yrwngpkpmfllymv";
-   };
- 
-   defconfig = {
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Execute `nix-shell -p gnat`.
+
+**Expected behavior**
+It enters a nix-shell with the `gnat` command available.
+
+**Screenshots**
+None
+
+**Additional context**
+The build log is available at [https://gist.github.com/omasanori/e3a7d487829f94dbce9207409643a37f](https://gist.github.com/omasanori/e3a7d487829f94dbce9207409643a37f).
+
+**Notify maintainers**
+@Lucus16 (gnatboot) and @peti (gnat)
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.104-microsoft-standard, Ubuntu, 20.04.1 LTS (Focal Fossa)`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(omasanori): `"nixpkgs-20.09pre242495.3c0e3697520"`
+ - nixpkgs: `/home/omasanori/.nix-defexpr/channels/nixpkgs`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: gnat
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/97733
