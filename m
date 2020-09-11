@@ -1,35 +1,35 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Thomas Tuegel" <thomas.tuegel@runtimeverification.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plasma-workspace: fix path to qdbus
-Date: Fri, 11 Sep 2020 15:54:27 +0000
-Message-ID: <97786@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plasma-workspace: remove dependency on qtbase.dev
+Date: Fri, 11 Sep 2020 15:54:28 +0000
+Message-ID: <97786.patch.b2f6053415eb@nixpkgs.nixlore.dev>
+In-Reply-To: <97786@nixpkgs.nixlore.dev>
+References: <97786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97786/commits/b2f6053415eba52ad4079a2ca88d4db317dcf3ca
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 (cherry picked from commit 3bdf44875a656cc3276560d1bf80f5e0ac10ddc0)
-
-###### Motivation for this change
-
-Port of #97669
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97786
-base-commit: e2bf65470e0af019fa214b378d787de0db9e364c
+ pkgs/desktops/plasma-5/plasma-workspace/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/desktops/plasma-5/plasma-workspace/default.nix b/pkgs/desktops/plasma-5/plasma-workspace/default.nix
+index 2c4287f8edf7..8df146068cf2 100644
+--- a/pkgs/desktops/plasma-5/plasma-workspace/default.nix
++++ b/pkgs/desktops/plasma-5/plasma-workspace/default.nix
+@@ -48,6 +48,11 @@ mkDerivation {
+     ./0002-absolute-wallpaper-install-dir.patch
+   ];
+ 
++  postPatch = ''
++    substituteInPlace wallpapers/image/wallpaper.knsrc.cmake \
++      --replace '@QtBinariesDir@/qdbus' ${getBin qttools}/bin/qdbus
++  '';
++
+   NIX_CFLAGS_COMPILE = [
+     ''-DNIXPKGS_XMESSAGE="${getBin xmessage}/bin/xmessage"''
+     ''-DNIXPKGS_XRDB="${getBin xrdb}/bin/xrdb"''
