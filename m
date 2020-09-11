@@ -1,34 +1,39 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] open-iscsi: install systemd files
-Date: Fri, 11 Sep 2020 17:21:36 +0000
-Message-ID: <97793@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] open-iscsi: install systemd files
+Date: Fri, 11 Sep 2020 17:21:37 +0000
+Message-ID: <97793.patch.027dbda28d34@nixpkgs.nixlore.dev>
+In-Reply-To: <97793@nixpkgs.nixlore.dev>
+References: <97793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97793/commits/027dbda28d344fbd21cd2e025df2622f715f0976
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-So they can be used with `systemd.packages`.
-
-As draft, because I need to properly test this.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97793
-base-commit: a39ad857267091e3f75016f09589405a6a41e658
+ pkgs/os-specific/linux/open-iscsi/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/open-iscsi/default.nix b/pkgs/os-specific/linux/open-iscsi/default.nix
+index 01bbd9a9cc16..6314dcea62d2 100644
+--- a/pkgs/os-specific/linux/open-iscsi/default.nix
++++ b/pkgs/os-specific/linux/open-iscsi/default.nix
+@@ -25,8 +25,16 @@ stdenv.mkDerivation rec {
+     sed -i 's|/usr|/|' Makefile
+   '';
+ 
++  installFlags = [
++    "install"
++    "install_systemd"
++  ];
++
+   postInstall = ''
+     cp usr/iscsistart $out/sbin/
++    for f in $out/lib/systemd/system/*; do
++      substituteInPlace $f --replace /sbin $out/bin
++    done
+     $out/sbin/iscsistart -v
+   '';
+ 
