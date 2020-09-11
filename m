@@ -1,23 +1,27 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "Twey" <Twey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Syncthing fails to start when using different user
-Date: Fri, 11 Sep 2020 16:18:09 +0000
-Message-ID: <97389.c691188545@nixpkgs.nixlore.dev>
-In-Reply-To: <97389@nixpkgs.nixlore.dev>
-References: <97389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rainloop service: init
+Date: Fri, 11 Sep 2020 16:21:36 +0000
+Message-ID: <97272.rc487152444@nixpkgs.nixlore.dev>
+In-Reply-To: <97272.rc487106689@nixpkgs.nixlore.dev>
+References: <97272@nixpkgs.nixlore.dev> <97272.rc487106689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97389#issuecomment-691188545
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97272#discussion_r487152444
+X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->Why are you interested in running it as yourself?
+> diff --git a/nixos/modules/services/mail/rainloop.nix b/nixos/modules/services/mail/rainloop.nix
+> @@ -0,0 +1,110 @@
+> [...]
+> +        upload_max_filesize = 40m
+> +        post_max_size = 49M
+> +      '';
+> +    };
+> +
+> +    vhost.name = domain;
+> +    vhost.value = {
+> +      extraConfig = ''client_max_body_size 50m;'';
 
-It should create files in `/home/davidak/info` and sync that folder.
-
-https://codeberg.org/davidak/nixos-config/src/commit/2568db09953b5a0085303eac4cd2d112dad20809/users/davidak/base.nix#L21
-
-Maybe i should have the services data also in my home, like the state of other desktop software? Could that be a recommendation for desktop users?
-
-`dataDir = "/home/davidak/.syncthing";`
+What do the extra linebreaks do?
