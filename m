@@ -1,19 +1,19 @@
-From: "jeff-hykin" <jeff-hykin@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv: enable videoio on darwin
-Date: Fri, 11 Sep 2020 19:09:23 +0000
-Message-ID: <97633.c691265792@nixpkgs.nixlore.dev>
-In-Reply-To: <97633@nixpkgs.nixlore.dev>
-References: <97633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] haskell-language-server, stylish-haskell: Fix build on GHC 8.10.*
+Date: Fri, 11 Sep 2020 19:14:44 +0000
+Message-ID: <97744.c691268151@nixpkgs.nixlore.dev>
+In-Reply-To: <97744@nixpkgs.nixlore.dev>
+References: <97744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97633#issuecomment-691265792
-X-GitHub-Login: jeff-hykin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97744#issuecomment-691268151
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll need python to test with it. e.g. `nix-shell -I nixpkgs=./nixpkgs -p opencv4` isn't enough for me to test. Copying from my shell.nix, I tried `nix-shell -I nixpkgs=./nixpkgs -p python37.opencv4` but that failed so I'm going to have to spend more time on it another day. 
+@galagora It looks like on aarch64 https://github.com/NixOS/nixpkgs/issues/97407 still applies which means there's no working GHC on that platform so you can probably ignore it.
 
-`nix-shell -I nixpkgs=./nixpkgs -p opencv4` did compile `opencv` for me on Sierra without errors though
+For the hash-mismatch - a hash returned by `nix-prefetch-url` is generally not suitable for use in `fetchpatch` which does additional post-processing to normalise the contents. However if you ran it locally `nix-prefetch-url` would register a fixed-output derivation in your store. When you feed that hash to `fetchpatch` Nix will see it already has it so won't do any work `fetchpatch` would normally do and just use it as is. On the builders, which don't have it yet, the patch will be fetched, post-processed, which will produce different output with different hash.
 
-Note: my system also might not be the most representative since I've got opencv installed in many forms already. I'll use --pure to help limit the external interaction though
+You should be able to reproduce it locally if you delete the result of `nix-prefetch-url` from your store (`nix-store --delete` on the result).
