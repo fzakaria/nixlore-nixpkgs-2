@@ -1,17 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tensorflow: update to 2.3.0
-Date: Fri, 11 Sep 2020 04:41:02 +0000
-Message-ID: <95824.c690869534@nixpkgs.nixlore.dev>
-In-Reply-To: <95824@nixpkgs.nixlore.dev>
-References: <95824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mpd: Allow to configure a credentialsFile
+Date: Fri, 11 Sep 2020 06:11:01 +0000
+Message-ID: <95599.c690897567@nixpkgs.nixlore.dev>
+In-Reply-To: <95599@nixpkgs.nixlore.dev>
+References: <95599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95824#issuecomment-690869534
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95599#issuecomment-690897567
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated with proper commit message formatting, and squashed.
-
-@jyp Perhaps we should stay on cudatoolkit-10? I think that will resolve your issue; minimum nvidia driver is 450.51.06. This was added in 9edafbc1b72.
+Thanks @Sohalt for the review. For the record, I was considering whether release notes should be updated, and I think the answer is no - there is no breaking change, facing users - it's only `/etc/mpd.conf` that's now used. If someone feels differently please ping me and I'll open a new PR.
