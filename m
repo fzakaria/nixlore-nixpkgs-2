@@ -1,15 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Galagora" <Galagora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] aws-sam-cli: fix version bounds
-Date: Fri, 11 Sep 2020 18:05:29 +0000
-Message-ID: <97741.c691237794@nixpkgs.nixlore.dev>
-In-Reply-To: <97741@nixpkgs.nixlore.dev>
-References: <97741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] haskell-language-server, stylish-haskell: Fix build on GHC 8.10.*
+Date: Fri, 11 Sep 2020 18:18:48 +0000
+Message-ID: <97744.c691243463@nixpkgs.nixlore.dev>
+In-Reply-To: <97744@nixpkgs.nixlore.dev>
+References: <97744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97741#issuecomment-691237794
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97744#issuecomment-691243463
+X-GitHub-Login: Galagora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could please follow https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#backporting-changes and use `cherry-pick -x`. And also reference the PR this backports here?
+@GrahamcOfBorg build haskellPackages.haskell-language-server
+@GrahamcOfBorg build haskellPackages.stylish-haskell
+@GrahamcOfBorg build haskell.packages.ghc8102.haskell-language-server
