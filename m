@@ -1,19 +1,32 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] haskell-language-server, stylish-haskell: Fix build on GHC 8.10.*
-Date: Fri, 11 Sep 2020 19:14:44 +0000
-Message-ID: <97744.c691268151@nixpkgs.nixlore.dev>
-In-Reply-To: <97744@nixpkgs.nixlore.dev>
-References: <97744@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docs: add -L to remaining curl install commands
+Date: Fri, 11 Sep 2020 19:15:52 +0000
+Message-ID: <97797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97744#issuecomment-691268151
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97797
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@galagora It looks like on aarch64 https://github.com/NixOS/nixpkgs/issues/97407 still applies which means there's no working GHC on that platform so you can probably ignore it.
+###### Motivation for this change
+Users could get confused if any of these remain without the -L.
 
-For the hash-mismatch - a hash returned by `nix-prefetch-url` is generally not suitable for use in `fetchpatch` which does additional post-processing to normalise the contents. However if you ran it locally `nix-prefetch-url` would register a fixed-output derivation in your store. When you feed that hash to `fetchpatch` Nix will see it already has it so won't do any work `fetchpatch` would normally do and just use it as is. On the builders, which don't have it yet, the patch will be fetched, post-processed, which will produce different output with different hash.
+###### Things done
 
-You should be able to reproduce it locally if you delete the result of `nix-prefetch-url` from your store (`nix-store --delete` on the result).
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97797
+base-commit: b552ded466e788746211552fb1743880bd36d587
