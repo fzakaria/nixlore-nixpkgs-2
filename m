@@ -1,33 +1,47 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add .redist flag for licenses and auto-build all redist packages
-Date: Fri, 11 Sep 2020 16:15:13 +0000
-Message-ID: <97789@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib/licenses: add .redist, auto-fill .free and .redist, add .redist for some licenses
+Date: Fri, 11 Sep 2020 16:15:14 +0000
+Message-ID: <97789.patch.757114563651@nixpkgs.nixlore.dev>
+In-Reply-To: <97789@nixpkgs.nixlore.dev>
+References: <97789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97789/commits/75711456365165c8c8552a38be4b0584c542a89c
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…or some licenses
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97789
-base-commit: 607f5a6755dddb0b6ecce5bb227234db1a527501
+ lib/licenses.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/lib/licenses.nix b/lib/licenses.nix
+index 8492cf2495b4..d77c950ec99a 100644
+--- a/lib/licenses.nix
++++ b/lib/licenses.nix
+@@ -7,7 +7,7 @@ let
+ 
+ in
+ 
+-lib.mapAttrs (n: v: v // { shortName = n; }) {
++lib.mapAttrs (n: v: v // { shortName = n; free = if v ? free then v.free else true; redist = if v ? redist then v.redist else if v ? free then v.free else true; }) {
+   /* License identifiers from spdx.org where possible.
+    * If you cannot find your license here, then look for a similar license or
+    * add it to this list. The URL mentioned above is a good source for inspiration.
+@@ -710,12 +710,13 @@ lib.mapAttrs (n: v: v // { shortName = n; }) {
+   unfreeRedistributable = {
+     fullName = "Unfree redistributable";
+     free = false;
++    redist = true;
+   };
+ 
+   unfreeRedistributableFirmware = {
+     fullName = "Unfree redistributable firmware";
+-    # Note: we currently consider these "free" for inclusion in the
+-    # channel and NixOS images.
++    free = false;
++    redist = true;
+   };
+ 
+   unicode-dfs-2016 = spdx {
