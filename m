@@ -1,36 +1,36 @@
-From: "nyanloutre" <paul@nyanlout.re>
+From: "dpercy" <dpercy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant: remove unnecessary protobof version pin
-Date: Sat, 12 Sep 2020 21:55:56 +0000
-Message-ID: <97867.patch.c00d1e0a67d8@nixpkgs.nixlore.dev>
-In-Reply-To: <97867@nixpkgs.nixlore.dev>
-References: <97867@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fac-build: init at 0.5.3
+Date: Sat, 12 Sep 2020 21:56:12 +0000
+Message-ID: <97868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97867/commits/c00d1e0a67d85467a6419ab5d2b055519c0e6c5e
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97868
+X-GitHub-Login: dpercy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 7 -------
- 1 file changed, 7 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 8f4d65066d06..17ce095e3938 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -35,13 +35,6 @@ let
-     (mkOverride "bcrypt" "3.1.7"
-       "0hhywhxx301cxivgxrpslrangbfpccc8y83qbwn1f57cab3nj00b")
- 
--    # required by aioesphomeapi
--    (self: super: {
--      protobuf = super.protobuf.override {
--        protobuf = protobuf3_6;
--      };
--    })
--
-     # hass-frontend does not exist in python3.pkgs
-     (self: super: {
-       hass-frontend = self.callPackage ./frontend.nix { };
+Add fac build system: http://sites.science.oregonstate.edu/~roundyd/fac/
+
+The Nix package name "fac" is taken, so does "fac-build" make sense instead?
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+       (fac only supports Linux today.)
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97868
+base-commit: eaf452f2016a7f7b0425a0ae52d823d0c802bca5
