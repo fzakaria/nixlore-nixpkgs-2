@@ -1,32 +1,21 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "moyamo" <moyamo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd.tmpfiles: add structured attrs
-Date: Sat, 12 Sep 2020 08:45:53 +0000
-Message-ID: <97702.rc487386790@nixpkgs.nixlore.dev>
-In-Reply-To: <97702.rc486799565@nixpkgs.nixlore.dev>
-References: <97702@nixpkgs.nixlore.dev> <97702.rc486799565@nixpkgs.nixlore.dev>
+Subject: Re: Discord requires upgrade to 0.0.12
+Date: Sat, 12 Sep 2020 08:49:08 +0000
+Message-ID: <97828.c691448106@nixpkgs.nixlore.dev>
+In-Reply-To: <97828@nixpkgs.nixlore.dev>
+References: <97828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97702#discussion_r487386790
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97828#issuecomment-691448106
+X-GitHub-Login: moyamo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-> @@ -746,6 +746,86 @@ in
-> [...]
-> 
-> +    systemd.tmpfiles.paths = mkOption {
-> +      description = ''
-> +        Rules for creating and cleaning up temporary files
-> +        automatically. See
-> +        <citerefentry><refentrytitle>tmpfiles.d</refentrytitle><manvolnum>5</manvolnum></citerefentry>
-> +        for the exact format.
-> +      '';
+It seems like it's in the pipeline already https://github.com/NixOS/nixpkgs/pull/97708. I think it will only be available in the channels once the Hydra tests pass.
 
-What about:
-~~~
-Attributes to automaticly create and remove files. See
-<citerefentry><refentrytitle>tmpfiles.d</refentrytitle><manvolnum>5</manvolnum></citerefentry>
-for the exact format.
-~~~
+To get Discord 0.12 right now you can run
+
+``` bash
+nix-env -f https://github.com/NixOS/nixpkgs/archive/release-20.03.tar.gz -iA discord
+```
