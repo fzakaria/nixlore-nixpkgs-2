@@ -1,20 +1,27 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: the config environment.gnome3.excludePackages = [ 'pkgs.gnome3.geary ' ] can not work
-Date: Sat, 12 Sep 2020 09:42:59 +0000
-Message-ID: <97829.c691457357@nixpkgs.nixlore.dev>
-In-Reply-To: <97829@nixpkgs.nixlore.dev>
-References: <97829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/spice-usb-redirection: init
+Date: Sat, 12 Sep 2020 09:54:47 +0000
+Message-ID: <97826.rc487392456@nixpkgs.nixlore.dev>
+In-Reply-To: <97826.patch.ad7b27b4c848@nixpkgs.nixlore.dev>
+References: <97826@nixpkgs.nixlore.dev> <97826.patch.ad7b27b4c848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97829#issuecomment-691457357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97826#discussion_r487392456
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, this is expected.
+> diff --git a/nixos/modules/virtualisation/spice-usb-redirection.nix b/nixos/modules/virtualisation/spice-usb-redirection.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +      connected to this machine to libvirt VMs, both local and
+> +      remote. Note that this allows users arbitrary access to USB
+> +      devices.
+> +    '';
+> +  };
+> +
+> +  config = lib.mkIf config.virtualisation.spiceUSBRedirection.enable {
+> +    environment.systemPackages = [ pkgs.spice_gtk ];
 
-We have a [PR](
-https://github.com/NixOS/nixpkgs/pull/86288) that will document this behaviour but it has not been merged yet:
-
-https://github.com/NixOS/nixpkgs/blob/e70e481a54f4327d32a3ecf8c61f6bc96d9d5ac5/nixos/modules/services/x11/desktop-managers/gnome3.xml#L56-L61
+`spice_gtk` is a legacy alias that is not available with `allowAliases = false`
