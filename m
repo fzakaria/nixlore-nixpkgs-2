@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-slicer: init at 2.2.53.1
-Date: Sat, 12 Sep 2020 13:44:56 +0000
-Message-ID: <96882.merged.1599918296@nixpkgs.nixlore.dev>
-In-Reply-To: <96882@nixpkgs.nixlore.dev>
-References: <96882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: Data module imports
+Date: Sat, 12 Sep 2020 14:39:55 +0000
+Message-ID: <96641.c691499830@nixpkgs.nixlore.dev>
+In-Reply-To: <96641@nixpkgs.nixlore.dev>
+References: <96641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96882
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96641#issuecomment-691499830
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b4329e38328588d64d967d06bcbaa537631f9e2.
+Great idea @Infinisil . Updated!
