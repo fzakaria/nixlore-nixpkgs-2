@@ -1,15 +1,25 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "wkral" <wkral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam: fix typo in LD_LIBRARY_PATH
-Date: Sat, 12 Sep 2020 03:19:31 +0000
-Message-ID: <97818.merged.1599880771@nixpkgs.nixlore.dev>
-In-Reply-To: <97818@nixpkgs.nixlore.dev>
-References: <97818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] python3Packages.minio: fix cred tests
+Date: Sat, 12 Sep 2020 04:00:42 +0000
+Message-ID: <97824.c691400995@nixpkgs.nixlore.dev>
+In-Reply-To: <97824@nixpkgs.nixlore.dev>
+References: <97824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97818
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97824#issuecomment-691400995
+X-GitHub-Login: wkral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3de09bc52cae81148403671cfa1ae9b63eec78c.
+Result of `nixpkgs-review pr 97824` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- python37Packages.rl-coach
+
+  3 packages built:
+
+- python37Packages.minio
+- python38Packages.minio
+- sourcehut.gitsrht
