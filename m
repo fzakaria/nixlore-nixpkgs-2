@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildah: 1.16.0 -> 1.16.1
-Date: Sat, 12 Sep 2020 06:38:51 +0000
-Message-ID: <97799.merged.1599892731@nixpkgs.nixlore.dev>
-In-Reply-To: <97799@nixpkgs.nixlore.dev>
-References: <97799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Make socket activated user dbus session mandatory
+Date: Sat, 12 Sep 2020 06:38:53 +0000
+Message-ID: <97801.c691426352@nixpkgs.nixlore.dev>
+In-Reply-To: <97801@nixpkgs.nixlore.dev>
+References: <97801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97799
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97801#issuecomment-691426352
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ebe78f63ad2130354323e4416c8e65ad446f06ec.
+> I'll add a note to the 21.03 release notes when the file is added.
+
+https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2103.xml is already there actually
