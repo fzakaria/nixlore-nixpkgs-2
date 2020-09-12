@@ -1,38 +1,32 @@
-From: "dawidsowa" <dawid_sowa@posteo.net>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions.dash-to-panel: 38 -> 39
-Date: Sat, 12 Sep 2020 12:57:20 +0000
-Message-ID: <97840.patch.98abda21f63e@nixpkgs.nixlore.dev>
-In-Reply-To: <97840@nixpkgs.nixlore.dev>
-References: <97840@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alsa-utils: do not sed info script
+Date: Sat, 12 Sep 2020 12:57:46 +0000
+Message-ID: <97841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97840/commits/98abda21f63e23ef76f21fa6d5d67ede0eef8bd0
-X-GitHub-Login: dawidsowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97841
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/extensions/dash-to-panel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+The script contains lspci.log file names and the overeager replacement breaks it.
 
-diff --git a/pkgs/desktops/gnome-3/extensions/dash-to-panel/default.nix b/pkgs/desktops/gnome-3/extensions/dash-to-panel/default.nix
-index a41719f2b9b4..8a0314cd8b4e 100644
---- a/pkgs/desktops/gnome-3/extensions/dash-to-panel/default.nix
-+++ b/pkgs/desktops/gnome-3/extensions/dash-to-panel/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-shell-dash-to-panel";
--  version = "38";
-+  version = "39";
- 
-   src = fetchFromGitHub {
-     owner = "home-sweet-gnome";
-     repo = "dash-to-panel";
-     rev = "v${version}";
--    sha256 = "1kvybb49l1vf0fvh8d0c6xkwnry8m330scamf5x40y63d4i213j1";
-+    sha256 = "0r7kbmrizl9ilqy7gzzvjwxcv8xpp13n5n0a8s84blg97cih0hw2";
-   };
- 
-   buildInputs = [
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of `alsa-info.sh`
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97841
+base-commit: a1a99eac8938a2c7e367c3ec44152c1df2546ed4
