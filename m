@@ -1,25 +1,17 @@
-From: "wkral" <wkral@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] python3Packages.minio: fix cred tests
-Date: Sat, 12 Sep 2020 04:00:42 +0000
-Message-ID: <97824.c691400995@nixpkgs.nixlore.dev>
-In-Reply-To: <97824@nixpkgs.nixlore.dev>
-References: <97824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] can-isotp: 20180629 -> 20200910
+Date: Sat, 12 Sep 2020 04:01:36 +0000
+Message-ID: <97783.c691401141@nixpkgs.nixlore.dev>
+In-Reply-To: <97783@nixpkgs.nixlore.dev>
+References: <97783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97824#issuecomment-691400995
-X-GitHub-Login: wkral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97783#issuecomment-691401141
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 97824` [1](https://github.com/Mic92/nixpkgs-review)
+@risicle I see, sure - looks like the PR for master is still pending, so I'll have to wait until it is merged before I can pick a rebased commit from master.
 
-  1 package failed to build:
-
-- python37Packages.rl-coach
-
-  3 packages built:
-
-- python37Packages.minio
-- python38Packages.minio
-- sourcehut.gitsrht
+Although, if I'm not mistaken, once the original PR is merged, the commit cherry picked by this one will be present in master as there are no conflicts, and it should be a straightforward merge - would I still need to redo this PR and pick another commit?
