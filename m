@@ -1,34 +1,44 @@
-From: "Ted Reed" <ted.reed@gmail.com>
+From: "vy-let" <vy-let@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] acme-client: build with gcc
-Date: Sat, 12 Sep 2020 20:01:09 +0000
-Message-ID: <97858.patch.590026b08ffc@nixpkgs.nixlore.dev>
-In-Reply-To: <97858@nixpkgs.nixlore.dev>
-References: <97858@nixpkgs.nixlore.dev>
+Subject: Update Swift to 5.3
+Date: Sat, 12 Sep 2020 20:05:06 +0000
+Message-ID: <97859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97858/commits/590026b08ffcd9ecae590ccb32da7260efa3b355
-X-GitHub-Login: treed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97859
+X-GitHub-Login: vy-let
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-acme-client fails to build with clang, which breaks the build on darwin.
+## Issue description
 
-(cherry picked from commit e45ddaeddfbf6dabeffa0c5db8a4357807fe8c44)
+I'm trying to work on a project using the [Vapor framework][vapor], whose stable versions require at least Swift 5.2. The current version in nixpkgs [is still 5.1][one]. I've tried to do the legwork of upgrading Swift in nixpkgs myself, but I'm not familiar enough with the Swift codebase and have quickly found myself in over my head!
+
+In any case, I'd like to be able to use the current version of Swift without resorting to their docker images, and I'm happy to help out any way I can.
+
+
+### Steps to reproduce
+
+N/A
+
+## Technical details
+
+`nix-shell -p nix-info --run "nix-info -m"`:
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.61, NixOS, 20.03.2862.925ae0dee63 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.6`
+ - channels(root): `"nixos-20.03.2862.925ae0dee63, home-manager-20.03, nixos-hardware"`
+ - channels(mistress): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+
+
+
+[vapor]: https://github.com/vapor/vapor
+[one]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/compilers/swift/default.nix#L38
+
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 69725afd7f8f..a29685d2e0ba 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -619,7 +619,7 @@ in
- 
-   aescrypt = callPackage ../tools/misc/aescrypt { };
- 
--  acme-client = callPackage ../tools/networking/acme-client { inherit (darwin) apple_sdk; };
-+  acme-client = callPackage ../tools/networking/acme-client { inherit (darwin) apple_sdk; stdenv = gccStdenv; };
- 
-   amass = callPackage ../tools/networking/amass { };
- 
+GitHub: https://github.com/NixOS/nixpkgs/issues/97859
