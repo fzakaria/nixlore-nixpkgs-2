@@ -1,34 +1,34 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "wkral" <wkral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] softmaker-office: 1018 -> 1020
-Date: Sat, 12 Sep 2020 17:40:13 +0000
-Message-ID: <97853.patch.e2c8ae9881c3@nixpkgs.nixlore.dev>
-In-Reply-To: <97853@nixpkgs.nixlore.dev>
-References: <97853@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] ytree: fix build
+Date: Sat, 12 Sep 2020 17:53:51 +0000
+Message-ID: <97854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97853/commits/e2c8ae9881c3e221d2736ed1eaddadd7ab8fa28b
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97854
+X-GitHub-Login: wkral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/softmaker/softmaker_office.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+(cherry picked from commit 0a10ec483bd9ffd85552176bbec13869cd639872)
 
-diff --git a/pkgs/applications/office/softmaker/softmaker_office.nix b/pkgs/applications/office/softmaker/softmaker_office.nix
-index 6aaa8c6745a7..d0eb2ffdc935 100644
---- a/pkgs/applications/office/softmaker/softmaker_office.nix
-+++ b/pkgs/applications/office/softmaker/softmaker_office.nix
-@@ -6,9 +6,9 @@
-   # Softmaker Office or when the upstream archive was replaced and
-   # nixpkgs is not in sync yet.
- , officeVersion ? {
--  version = "1018";
-+  version = "1020";
-   edition = "2021";
--  sha256 = "1g9mcn0z7s3xw7d5bcjxbnamh6knzndcysahydskfcds6czdxg0c";
-+  sha256 = "1v227pih1p33x7axsw7wz8pz5walpbqnk0iqng711ixk883nqxn5";
- }
- 
- , ... } @ args:
+###### Motivation for this change
+ZHF: #97479
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97854
+base-commit: 5573fdc6b4e288fe17e48ec87132274749525848
