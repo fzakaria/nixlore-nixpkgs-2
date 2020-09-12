@@ -1,15 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electrum: 4.0.2 -> 4.0.3
-Date: Sat, 12 Sep 2020 10:19:27 +0000
-Message-ID: <97792.c691463372@nixpkgs.nixlore.dev>
-In-Reply-To: <97792@nixpkgs.nixlore.dev>
-References: <97792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd.tmpfiles: add structured attrs
+Date: Sat, 12 Sep 2020 10:27:01 +0000
+Message-ID: <97702.c691464523@nixpkgs.nixlore.dev>
+In-Reply-To: <97702@nixpkgs.nixlore.dev>
+References: <97702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97792#issuecomment-691463372
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97702#issuecomment-691464523
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated the PR to fix the Qt issue.
+Changed it to the other format.
+
+What do we do about the merging with tmpfiles.packages? Is the merging from systemd enough for that?
