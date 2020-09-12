@@ -1,27 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "ghuntley" <ghuntley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] carla: 2.1.1 -> 2.2.0-RC2
-Date: Sat, 12 Sep 2020 18:26:21 +0000
-Message-ID: <97834.rc487435629@nixpkgs.nixlore.dev>
-In-Reply-To: <97834.patch.a1a52ab8669a@nixpkgs.nixlore.dev>
-References: <97834@nixpkgs.nixlore.dev> <97834.patch.a1a52ab8669a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.licenses: add Prosperity-3.0.0 license
+Date: Sat, 12 Sep 2020 18:27:20 +0000
+Message-ID: <97832.c691527415@nixpkgs.nixlore.dev>
+In-Reply-To: <97832@nixpkgs.nixlore.dev>
+References: <97832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97834#discussion_r487435629
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97832#issuecomment-691527415
+X-GitHub-Login: ghuntley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/carla/default.nix b/pkgs/applications/audio/carla/default.nix
-> @@ -1,9 +1,11 @@
-> -{ stdenv, fetchFromGitHub, alsaLib, file, fluidsynth, ffmpeg_3, jack2,
-> -  liblo, libpulseaudio, libsndfile, pkgconfig, python3Packages,
-> -  which, withFrontend ? true,
-> -  withQt ? true, qtbase ? null, wrapQtAppsHook ? null,
-> -  withGtk2 ? true, gtk2 ? null,
-> -  withGtk3 ? true, gtk3 ? null }:
-> +{ stdenv, fetchFromGitHub, alsaLib, file, fluidsynth, ffmpeg_3, jack2
-
-```suggestion
-{ stdenv, fetchFromGitHub, alsaLib, file, fluidsynth, ffmpeg, jack2
-```
+Not in the immediate future. Personally, I'm using Prosperity for most of my (non nix) projects. See https://ghuntley.com/licensing. Let's move discussions about merits of this type of licensed to irc or twitter tho :-)
