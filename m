@@ -1,15 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-install: add support for flakes
-Date: Fri, 11 Sep 2020 17:04:29 +0000
-Message-ID: <95194.c691210308@nixpkgs.nixlore.dev>
-In-Reply-To: <95194@nixpkgs.nixlore.dev>
-References: <95194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/41] glibc: 2.31 -> 2.32
+Date: Sat, 12 Sep 2020 08:04:02 +0000
+Message-ID: <95089.r487213498@nixpkgs.nixlore.dev>
+In-Reply-To: <95089@nixpkgs.nixlore.dev>
+References: <95089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95194#issuecomment-691210308
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95089#pullrequestreview-487213498
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported to 20.09 281c8991a21915f856f6f882626f84f10052f23e
+Approved.
+
+I think this is ready to merge into *staging*.
+
+Reviewed-by: FRidh <FRidh@users.noreply.github.com>
