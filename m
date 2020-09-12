@@ -1,25 +1,32 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electrum: 4.0.2 -> 4.0.3
-Date: Sat, 12 Sep 2020 08:44:58 +0000
-Message-ID: <97792.c691447449@nixpkgs.nixlore.dev>
-In-Reply-To: <97792@nixpkgs.nixlore.dev>
-References: <97792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd.tmpfiles: add structured attrs
+Date: Sat, 12 Sep 2020 08:45:53 +0000
+Message-ID: <97702.rc487386790@nixpkgs.nixlore.dev>
+In-Reply-To: <97702.rc486799565@nixpkgs.nixlore.dev>
+References: <97702@nixpkgs.nixlore.dev> <97702.rc486799565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97792#issuecomment-691447449
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97702#discussion_r487386790
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can build successfully on aarch64, but if I start the binary I get the error
-```
-qt.qpa.plugin: Could not load the Qt platform plugin "xcb" in "" even though it was found.
-This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+> @@ -746,6 +746,86 @@ in
+> [...]
+> 
+> +    systemd.tmpfiles.paths = mkOption {
+> +      description = ''
+> +        Rules for creating and cleaning up temporary files
+> +        automatically. See
+> +        <citerefentry><refentrytitle>tmpfiles.d</refentrytitle><manvolnum>5</manvolnum></citerefentry>
+> +        for the exact format.
+> +      '';
 
-Available platform plugins are: wayland-egl, wayland, wayland-xcomposite-egl, wayland-xcomposite-glx, eglfs, linuxfb, minimal, minimalegl, offscreen, vnc, xcb.
-
-fish: “./result/bin/electrum” terminated by signal SIGABRT (Abort)
-```
-
-This is not a new error, but it would be nice to fix with this update.
+What about:
+~~~
+Attributes to automaticly create and remove files. See
+<citerefentry><refentrytitle>tmpfiles.d</refentrytitle><manvolnum>5</manvolnum></citerefentry>
+for the exact format.
+~~~
