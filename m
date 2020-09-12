@@ -1,32 +1,53 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alsa-utils: do not sed info script
-Date: Sat, 12 Sep 2020 12:57:46 +0000
-Message-ID: <97841@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alsa-utils: do not sed info script
+Date: Sat, 12 Sep 2020 12:57:47 +0000
+Message-ID: <97841.patch.89785689464f@nixpkgs.nixlore.dev>
+In-Reply-To: <97841@nixpkgs.nixlore.dev>
+References: <97841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97841/commits/89785689464fc30273913e7629cd29367bb15dc8
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 The script contains lspci.log file names and the overeager replacement breaks it.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of `alsa-info.sh`
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97841
-base-commit: a1a99eac8938a2c7e367c3ec44152c1df2546ed4
+ pkgs/os-specific/linux/alsa-utils/default.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/alsa-utils/default.nix b/pkgs/os-specific/linux/alsa-utils/default.nix
+index 470536db4b7b..91d7e05a882c 100644
+--- a/pkgs/os-specific/linux/alsa-utils/default.nix
++++ b/pkgs/os-specific/linux/alsa-utils/default.nix
+@@ -1,4 +1,4 @@
+-{stdenv, fetchurl, alsaLib, gettext, ncurses, libsamplerate, pciutils, fftw}:
++{stdenv, fetchurl, alsaLib, gettext, makeWrapper, ncurses, libsamplerate, pciutils, which, fftw}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "alsa-utils";
+@@ -9,18 +9,17 @@ stdenv.mkDerivation rec {
+     sha256 = "1ai1z4kf91b1m3qrpwqkc1af5vm2fkdkknqv95xdwf19q94aw6gz";
+   };
+ 
+-  patchPhase = ''
+-    substituteInPlace alsa-info/alsa-info.sh \
+-      --replace "which" "type -p" \
+-      --replace "lspci" "${pciutils}/bin/lspci"
+-  '';
+-  nativeBuildInputs = [ gettext ];
++  nativeBuildInputs = [ gettext makeWrapper ];
+   buildInputs = [ alsaLib ncurses libsamplerate fftw ];
+ 
+   configureFlags = [ "--disable-xmlto" "--with-udev-rules-dir=$(out)/lib/udev/rules.d" ];
+ 
+   installFlags = [ "ASOUND_STATE_DIR=$(TMPDIR)/dummy" ];
+ 
++  postFixup = ''
++    wrapProgram $out/bin/alsa-info.sh --prefix PATH : "${stdenv.lib.makeBinPath [ which pciutils ]}"
++  '';
++
+   meta = with stdenv.lib; {
+     homepage = "http://www.alsa-project.org/";
+     description = "ALSA, the Advanced Linux Sound Architecture utils";
