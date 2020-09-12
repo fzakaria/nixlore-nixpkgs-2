@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sublime-merge: use 2033 as dev and 2032 as stable versions
-Date: Sat, 12 Sep 2020 17:59:31 +0000
-Message-ID: <97681.c691524707@nixpkgs.nixlore.dev>
-In-Reply-To: <97681@nixpkgs.nixlore.dev>
-References: <97681@nixpkgs.nixlore.dev>
+Subject: Re: zoom-us: problem signing in via google when chrome is default browser
+Date: Sat, 12 Sep 2020 18:02:51 +0000
+Message-ID: <97782.c691525028@nixpkgs.nixlore.dev>
+In-Reply-To: <97782@nixpkgs.nixlore.dev>
+References: <97782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97681#issuecomment-691524707
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97782#issuecomment-691525028
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/221
+It says something about hanging on "connecting..."
+In my case it's the google auth page that gives an error
