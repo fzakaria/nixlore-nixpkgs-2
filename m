@@ -1,19 +1,15 @@
-From: "wkral" <wkral@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ytree: fix build
-Date: Sat, 12 Sep 2020 00:43:46 +0000
-Message-ID: <97819.c691367488@nixpkgs.nixlore.dev>
-In-Reply-To: <97819@nixpkgs.nixlore.dev>
-References: <97819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Make socket activated user dbus session mandatory
+Date: Sat, 12 Sep 2020 00:56:28 +0000
+Message-ID: <97801.c691369996@nixpkgs.nixlore.dev>
+In-Reply-To: <97801@nixpkgs.nixlore.dev>
+References: <97801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97819#issuecomment-691367488
-X-GitHub-Login: wkral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97801#issuecomment-691369996
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 97819` [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- ytree
+I think in xserver.nix we still do `startDbusSession`
