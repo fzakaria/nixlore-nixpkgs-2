@@ -1,17 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] can-isotp: 20180629 -> 20200910
-Date: Sat, 12 Sep 2020 10:55:03 +0000
-Message-ID: <97783.c691469044@nixpkgs.nixlore.dev>
-In-Reply-To: <97783@nixpkgs.nixlore.dev>
-References: <97783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd.tmpfiles: add structured attrs
+Date: Sat, 12 Sep 2020 10:57:31 +0000
+Message-ID: <97702.rc487397555@nixpkgs.nixlore.dev>
+In-Reply-To: <97702.patch.2a6679418677@nixpkgs.nixlore.dev>
+References: <97702@nixpkgs.nixlore.dev> <97702.patch.2a6679418677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97783#issuecomment-691469044
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97702#discussion_r487397555
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah I didn't notice the original was still unmerged - we generally don't open the backport PR until the original is merged.
+> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+> @@ -746,6 +746,70 @@ in
+> [...]
+> +              inherit description;
+> +            };
+> +          in {
+> +            path = mkOption {
+> +              type = types.str;
+> +              default = name;
+> +              description = "The path to the file to create";
+> +            };
 
-Even if there are no conflicts, whoever merges the original could choose to do a "rebase merge" because they prefer a branchless result as it's neater. So really you never know what the final commit hash is going to be until it's merged.
+I know many such attribute set options exist in NixOS (e.g [syncthing's declarative folders / devices](https://github.com/NixOS/nixpkgs-channels/blob/61525137fd1002f6f2a5eb0ea27d480713362cd5/nixos/modules/services/networking/syncthing.nix#L119-L125)), but is it really necessary? I remember it was rather confusing to me, to read the example _and_ to see this option together.
