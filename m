@@ -1,15 +1,15 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ytree: fix build
-Date: Sat, 12 Sep 2020 11:34:36 +0000
-Message-ID: <97819.c691474384@nixpkgs.nixlore.dev>
+Date: Sat, 12 Sep 2020 11:34:57 +0000
+Message-ID: <97819.merged.1599910497@nixpkgs.nixlore.dev>
 In-Reply-To: <97819@nixpkgs.nixlore.dev>
 References: <97819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97819#issuecomment-691474384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97819
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-WFM macos 10.14
+Merged into master as 1435f5be15d7c294016888abcffd2bc1aa084916.
