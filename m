@@ -1,36 +1,31 @@
-From: "Gabriel Ebner" <gebner@gebner.org>
+From: "zachcoyle" <zachcoyle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.websockets: make tests deterministic
-Date: Sat, 12 Sep 2020 17:24:32 +0000
-Message-ID: <97850.patch.b5fcd79c3f97@nixpkgs.nixlore.dev>
-In-Reply-To: <97850@nixpkgs.nixlore.dev>
-References: <97850@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vimPlugins.nerdtree-git-plugin: init at 2020-09-11
+Date: Sat, 12 Sep 2020 17:31:17 +0000
+Message-ID: <97851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97850/commits/b5fcd79c3f97f1fae6f73979db41be719237a7e9
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97851
+X-GitHub-Login: zachcoyle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/websockets/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/websockets/default.nix b/pkgs/development/python-modules/websockets/default.nix
-index 1e1e1ef58a8e..eeb12bd5b75b 100644
---- a/pkgs/development/python-modules/websockets/default.nix
-+++ b/pkgs/development/python-modules/websockets/default.nix
-@@ -22,6 +22,13 @@ buildPythonPackage rec {
-   # Tests fail on Darwin with `OSError: AF_UNIX path too long`
-   doCheck = !stdenv.isDarwin;
- 
-+  # Disable all tests that need to terminate within a predetermined amount of
-+  # time.  This is nondeterministic.
-+  patchPhase = ''
-+    sed -i 's/with self.assertCompletesWithin.*:/if True:/' \
-+      tests/test_protocol.py
-+  '';
-+
-   meta = with lib; {
-     description = "WebSocket implementation in Python 3";
-     homepage = "https://github.com/aaugustin/websockets";
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97851
+base-commit: 4a559f8fee64bf8dc6017d66667eb42e778f819e
