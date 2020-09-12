@@ -1,74 +1,37 @@
-From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.anytree: fix build
-Date: Sat, 12 Sep 2020 15:39:02 +0000
-Message-ID: <97847.patch.1d86636aca9f@nixpkgs.nixlore.dev>
-In-Reply-To: <97847@nixpkgs.nixlore.dev>
-References: <97847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solc: 0.6.8 -> 0.7.1
+Date: Sat, 12 Sep 2020 15:45:13 +0000
+Message-ID: <97730.c691508093@nixpkgs.nixlore.dev>
+In-Reply-To: <97730@nixpkgs.nixlore.dev>
+References: <97730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97847/commits/1d86636aca9f795215668e3c5d297e20b84bf272
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97730#issuecomment-691508093
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests fail on python2.7 b/c the tests use enums (python 3.4+).
-Follow-on from #97761.
-Converts tests to use pytestCheckHook for easier test disabling.
----
- .../python-modules/anytree/default.nix        | 22 +++++++++----------
- 1 file changed, 10 insertions(+), 12 deletions(-)
+Fails to build for me on macos 10.14:
 
-diff --git a/pkgs/development/python-modules/anytree/default.nix b/pkgs/development/python-modules/anytree/default.nix
-index 6b25952493be..c11833ba5793 100644
---- a/pkgs/development/python-modules/anytree/default.nix
-+++ b/pkgs/development/python-modules/anytree/default.nix
-@@ -1,13 +1,15 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, pythonOlder
- , substituteAll
--, fetchpatch
--, nose
- , six
- , withGraphviz ? true
- , graphviz
- , fontconfig
-+# Tests
-+, pytestCheckHook
-+, nose
- }:
- 
- buildPythonPackage rec {
-@@ -26,10 +28,6 @@ buildPythonPackage rec {
-     })
-   ];
- 
--  checkInputs = [
--    nose
--  ];
--
-   propagatedBuildInputs = [
-     six
-   ];
-@@ -42,13 +40,13 @@ buildPythonPackage rec {
-   # circular dependency anytree → graphviz → pango → glib → gtk-doc → anytree
-   doCheck = withGraphviz;
- 
--  checkPhase = ''
--    runHook preCheck
-+  checkInputs = [ pytestCheckHook nose ];
- 
--    nosetests
--
--    runHook postCheck
--  '';
-+  pytestFlagsArray = lib.optionals (pythonOlder "3.4") [
-+    # Use enums, which aren't available pre-python3.4
-+    "--ignore=tests/test_resolver.py"
-+    "--ignore=tests/test_search.py"
-+  ];
- 
-   meta = with lib; {
-     description = "Powerful and Lightweight Python Tree Data Structure";
+```
+/tmp/nix-build-solc-0.7.1.drv-0/source/libsmtutil/CVC4Interface.cpp:231:24: error: call to constructor of 'CVC4::BitVector' is ambiguous
+                                        m_context.mkConst(CVC4::BitVector(1, size_t(0)))
+                                                          ^               ~~~~~~~~~~~~
+/nix/store/4j8gspc6s2vlrdghbw8mn36aan8r6z3l-cvc4-1.8/include/cvc4/util/bitvector.h:47:3: note: candidate constructor
+  BitVector(unsigned size, uint32_t z) : d_size(size), d_value(z)
+  ^
+/nix/store/4j8gspc6s2vlrdghbw8mn36aan8r6z3l-cvc4-1.8/include/cvc4/util/bitvector.h:59:3: note: candidate constructor
+  BitVector(unsigned size, uint64_t z) : d_size(size), d_value(z)
+  ^
+/nix/store/4j8gspc6s2vlrdghbw8mn36aan8r6z3l-cvc4-1.8/include/cvc4/util/bitvector.h:33:3: note: candidate constructor
+  BitVector(unsigned size, const Integer& val)
+  ^
+/nix/store/4j8gspc6s2vlrdghbw8mn36aan8r6z3l-cvc4-1.8/include/cvc4/util/bitvector.h:64:3: note: candidate constructor
+  BitVector(unsigned size, const BitVector& q)
+  ^
+1 error generated.
+make[2]: *** [libsmtutil/CMakeFiles/smtutil.dir/build.make:160: libsmtutil/CMakeFiles/smtutil.dir/CVC4Interface.cpp.o] Error 1
+make[1]: *** [CMakeFiles/Makefile2:518: libsmtutil/CMakeFiles/smtutil.dir/all] Error 2
+make: *** [Makefile:149: all] Error 2
+```
