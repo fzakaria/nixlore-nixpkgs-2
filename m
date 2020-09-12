@@ -1,21 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] choose: init at 1.3.1
-Date: Sat, 12 Sep 2020 11:43:03 +0000
-Message-ID: <97812.r487224409@nixpkgs.nixlore.dev>
-In-Reply-To: <97812@nixpkgs.nixlore.dev>
-References: <97812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gallery-dl: 1.14.3 -> 1.14.5
+Date: Sat, 12 Sep 2020 11:44:58 +0000
+Message-ID: <97815.merged.1599911098@nixpkgs.nixlore.dev>
+In-Reply-To: <97815@nixpkgs.nixlore.dev>
+References: <97815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97812#pullrequestreview-487224409
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97815
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Hi there!
-
-~`sohalt` is not in `maintainers/maintainers-list.nix`. You can add a commit to this PR that adds you to this list.~
-
-Apologies, my checkout was out of date.
+Merged into master as b2d6006980f498039cc72d1348e91a19f1d116d3.
