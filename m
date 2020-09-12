@@ -1,33 +1,33 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] emojione: fix build with Inkscape 1
-Date: Sat, 12 Sep 2020 21:23:42 +0000
-Message-ID: <97862.patch.f35535217780@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] twemoji-color-font: fix build with Inkscape 1
+Date: Sat, 12 Sep 2020 21:23:43 +0000
+Message-ID: <97862.patch.24a6d1152d61@nixpkgs.nixlore.dev>
 In-Reply-To: <97862@nixpkgs.nixlore.dev>
 References: <97862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97862/commits/f35535217780644b32ee74c0b02bde131da438ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97862/commits/24a6d1152d61ee52043a665e479009e24aa4ab45
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/emojione/default.nix | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
+ pkgs/data/fonts/twemoji-color-font/default.nix | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/data/fonts/emojione/default.nix b/pkgs/data/fonts/emojione/default.nix
-index 6f5168e90d5e..d5b9b29dd85d 100644
---- a/pkgs/data/fonts/emojione/default.nix
-+++ b/pkgs/data/fonts/emojione/default.nix
+diff --git a/pkgs/data/fonts/twemoji-color-font/default.nix b/pkgs/data/fonts/twemoji-color-font/default.nix
+index a9bf3720c071..23ae8e76b1d5 100644
+--- a/pkgs/data/fonts/twemoji-color-font/default.nix
++++ b/pkgs/data/fonts/twemoji-color-font/default.nix
 @@ -1,4 +1,4 @@
 -{ stdenv, fetchFromGitHub, inkscape, imagemagick, potrace, svgo, scfbuild }:
 +{ stdenv, fetchFromGitHub, fetchpatch, inkscape, imagemagick, potrace, svgo, scfbuild }:
  
  stdenv.mkDerivation rec {
-   pname = "emojione";
-@@ -11,6 +11,22 @@ stdenv.mkDerivation rec {
-     sha256 = "1781kxfbhnvylypbkwxc3mx6hi0gcjisfjr9cf0jdz4d1zkf09b3";
+   pname = "twemoji-color-font";
+@@ -10,6 +10,19 @@ stdenv.mkDerivation rec {
+     sha256 = "00pbgqpkq21wl8fs0q1xp49xb10m48b9sz8cdc58flkd2vqfssw2";
    };
  
 +  patches = [
@@ -35,17 +35,14 @@ index 6f5168e90d5e..d5b9b29dd85d 100644
 +    # https://github.com/eosrei/twemoji-color-font/pull/82
 +    (fetchpatch {
 +      url = "https://github.com/eosrei/twemoji-color-font/commit/208ad63c2ceb38c528b5237abeb2b85ceedc1d37.patch";
-+      sha256 = "7tDWIkpcdir1V6skgXSM3r0FwHy0F6PyJ07OPRsSStA=";
++      sha256 = "TV8I++BEnVUQg7FNbnrEQ/MLV9n3drmspqjmDZgTGFI=";
 +      postFetch = ''
 +        substituteInPlace $out \
-+          --replace "inkscape --without-gui" "inkscape --export-png" \
-+          --replace TWEMOJI EMOJIONE \
-+          --replace "the assets" "the emojione assets" \
-+          --replace twemoji emojione
++          --replace "inkscape --without-gui" "inkscape --export-png"
 +      '';
 +    })
 +  ];
 +
-   preBuild = ''
-     sed -i 's,SCFBUILD :=.*,SCFBUILD := scfbuild,' Makefile
-     # Shut up inkscape's warnings
+   nativeBuildInputs = [ inkscape imagemagick potrace svgo scfbuild ];
+   # silence inkscape errors about non-writable home
+   preBuild = "export HOME=\"$NIX_BUILD_ROOT\"";
