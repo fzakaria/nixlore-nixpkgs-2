@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs/go: Document respected attributes better
-Date: Sat, 12 Sep 2020 21:05:11 +0000
-Message-ID: <97856.c691548243@nixpkgs.nixlore.dev>
-In-Reply-To: <97856@nixpkgs.nixlore.dev>
-References: <97856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nextcloud: 17.0.6 -> 17.0.9, 18.0.7 -> 18.0.9, 19.0.1 -> 19.0.3
+Date: Sat, 12 Sep 2020 21:08:25 +0000
+Message-ID: <97751.c691548775@nixpkgs.nixlore.dev>
+In-Reply-To: <97751@nixpkgs.nixlore.dev>
+References: <97751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97856#issuecomment-691548243
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97751#issuecomment-691548775
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-DAMN. I would have never guessed it by myself, that quotes for spaces are not needed. This should be documented. I'm turning over the PR to a docs PR.
+Nice. Will take care of it on monday.
