@@ -1,21 +1,51 @@
-From: "moyamo" <moyamo@users.noreply.github.com>
+From: "gemone" <gemone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Discord requires upgrade to 0.0.12
-Date: Sat, 12 Sep 2020 08:49:08 +0000
-Message-ID: <97828.c691448106@nixpkgs.nixlore.dev>
-In-Reply-To: <97828@nixpkgs.nixlore.dev>
-References: <97828@nixpkgs.nixlore.dev>
+Subject: the config environment.gnome3.excludePackages = [ 'pkgs.gnome3.geary ' ] can not work
+Date: Sat, 12 Sep 2020 09:02:30 +0000
+Message-ID: <97829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97828#issuecomment-691448106
-X-GitHub-Login: moyamo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97829
+X-GitHub-Login: gemone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like it's in the pipeline already https://github.com/NixOS/nixpkgs/pull/97708. I think it will only be available in the channels once the Hydra tests pass.
+**Describe the bug**
+When use the config `environment.gnome3.excludePackages = [ 'pkgs.gnome3.geary ' ]`, the program `geary` still exists in the system.
 
-To get Discord 0.12 right now you can run
+**Notify maintainers**
 
-``` bash
-nix-env -f https://github.com/NixOS/nixpkgs/archive/release-20.03.tar.gz -iA discord
+@jtojnar @Infinisil Sorry to disturb.
+
+**Additional context**
+
+Just use:
+```nix
+   environment.gnome3 = {  
+       excludePackages = [ 
+           pkgs.epiphany 
+           pkgs.gnome3.geary 
+           pkgs.gnome3.gnome-maps 
+           pkgs.gnome3.gnome-software 
+       ]; 
+   };
 ```
+BUT it can not delete the package `geary`.
+
+If I use `programs.geary.enable = false;`, the package `geary` will be delete. I check my config, and I did not find which add the `geary`. *Is the Command Conflict?*
+
+**Metadata**
+
+Maintainer information:
+```yaml
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.62, NixOS, 20.03.2913.4bd1938e03e (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.6`
+ - channels(root): `"nixos-20.03"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/97829
