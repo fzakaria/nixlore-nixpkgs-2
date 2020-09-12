@@ -1,19 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_reason:_3.6.0_=E2=86=92_3.6.2?=
-Date: Sat, 12 Sep 2020 16:05:02 +0000
-Message-ID: <97502.r487238758@nixpkgs.nixlore.dev>
-In-Reply-To: <97502@nixpkgs.nixlore.dev>
-References: <97502@nixpkgs.nixlore.dev>
+Subject: Re: plasma-workspace: plasmashell not working properly after recent upgrade
+Date: Sat, 12 Sep 2020 18:51:39 +0000
+Message-ID: <97157.c691530444@nixpkgs.nixlore.dev>
+In-Reply-To: <97157@nixpkgs.nixlore.dev>
+References: <97157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97502#pullrequestreview-487238758
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97157#issuecomment-691530444
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Commit looks fine, builds on NixOS, binaries appear to work.
-
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+BTW, I set the kernel version to be `4.19.*`, but I'm not sure if that is related to this issue.
