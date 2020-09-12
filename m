@@ -1,24 +1,34 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: twemoji-color-font: Use release tarball font instead of building from source to reduce build times?
-Date: Sat, 12 Sep 2020 23:37:43 +0000
-Message-ID: <97871@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] asciinema-scenario: init at 0.1.0
+Date: Sat, 12 Sep 2020 23:37:46 +0000
+Message-ID: <97872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97871
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97872
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package `twemoji-color-font` takes a long time to build the individual glyphs using [e.g. 1.5 hours on Hydra](https://hydra.nixos.org/build/126808851).
+###### Motivation for this change
 
-See also https://github.com/eosrei/twemoji-color-font/issues/83.
+###### Things done
 
-Other distros simply use the release tarball (e.g. AUR [here](https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=ttf-twemoji-color&id=d1258f544f6d4ed653748a15181fb47e0c1cfa48)) which already has the resulting 13 MB `.ttf` file prebuilt.
-
-Should we do this as well, given that it's a font?
-
-CC maintainer: @fgaz
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/97871
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/97872)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97872
+base-commit: d352574eebcaa0a32ba2a7914fefefb816f68300
