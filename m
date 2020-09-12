@@ -1,16 +1,21 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openrgb: 0.3 -> 0.4
-Date: Sat, 12 Sep 2020 08:13:07 +0000
-Message-ID: <97711.c691442038@nixpkgs.nixlore.dev>
-In-Reply-To: <97711@nixpkgs.nixlore.dev>
-References: <97711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cod: init at unstable-2020-09-10
+Date: Sat, 12 Sep 2020 08:14:08 +0000
+Message-ID: <97700.rc487384163@nixpkgs.nixlore.dev>
+In-Reply-To: <97700.rc487122395@nixpkgs.nixlore.dev>
+References: <97700@nixpkgs.nixlore.dev> <97700.rc487122395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97711#issuecomment-691442038
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97700#discussion_r487384163
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream has accepted my MR, so I've updated the 'patch' commit to reflect that.
-Or we can not patch it for now and then the next release should fix it.
+> diff --git a/pkgs/tools/misc/cod/default.nix b/pkgs/tools/misc/cod/default.nix
+> @@ -0,0 +1,24 @@
+> +{ lib, fetchFromGitHub, buildGoPackage }:
+> +
+> +buildGoPackage rec {
+
+I'm sorry, I meant `buildGoModule`.
