@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_deja-dup:_40.6_=E2=86=92_42.4?=
-Date: Sat, 12 Sep 2020 15:46:49 +0000
-Message-ID: <97839.merged.1599925609@nixpkgs.nixlore.dev>
-In-Reply-To: <97839@nixpkgs.nixlore.dev>
-References: <97839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove periods from the end of package descriptions
+Date: Sat, 12 Sep 2020 15:50:05 +0000
+Message-ID: <97835.c691508632@nixpkgs.nixlore.dev>
+In-Reply-To: <97835@nixpkgs.nixlore.dev>
+References: <97835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97839
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97835#issuecomment-691508632
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 489f4d807b162dba7a588d6cab4beb9cfdd7f77c.
+doesn't mean much if we can't enforce this rule via ofborg. Also some of these descriptions are generated so we would need to fix those descriptions as well. Not worth the hassle IMO.
