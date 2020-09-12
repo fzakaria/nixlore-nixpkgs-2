@@ -1,15 +1,15 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-rpi: 4.19.118 -> 5.4.61
-Date: Sat, 12 Sep 2020 13:44:41 +0000
-Message-ID: <97732.c691490596@nixpkgs.nixlore.dev>
-In-Reply-To: <97732@nixpkgs.nixlore.dev>
-References: <97732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pytorch: update to use passthru's for checks
+Date: Sat, 12 Sep 2020 13:46:51 +0000
+Message-ID: <97698.merged.1599918411@nixpkgs.nixlore.dev>
+In-Reply-To: <97698@nixpkgs.nixlore.dev>
+References: <97698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97732#issuecomment-691490596
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97698
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to the title and the commit message, this updates the kernel to 5.4.61 but the `modDirVersion` is actually 5.4.51. Version 5.4.61 doesn't have a tag yet.
+Merged into master as 931c4f2f47261c4fce6f4095a04907f0c128e5bb.
