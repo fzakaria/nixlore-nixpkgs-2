@@ -1,15 +1,19 @@
 From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] jackmix, jackmix_jack1: fix build, add alsaLib dependency
-Date: Sat, 12 Sep 2020 15:22:17 +0000
-Message-ID: <97843.merged.1599924137@nixpkgs.nixlore.dev>
-In-Reply-To: <97843@nixpkgs.nixlore.dev>
-References: <97843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.dash-to-panel: 38 -> 39
+Date: Sat, 12 Sep 2020 15:23:04 +0000
+Message-ID: <97840.c691505506@nixpkgs.nixlore.dev>
+In-Reply-To: <97840@nixpkgs.nixlore.dev>
+References: <97840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97840#issuecomment-691505506
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as 37fd028ec1bf28afaab6624e6ce8b4778ff32411.
+Result of `nixpkgs-review pr 97840` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- gnomeExtensions.dash-to-panel
