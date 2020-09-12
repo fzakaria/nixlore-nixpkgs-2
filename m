@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/stunnel: Options for client certificates
-Date: Sat, 12 Sep 2020 22:00:40 +0000
-Message-ID: <96401.c691557602@nixpkgs.nixlore.dev>
-In-Reply-To: <96401@nixpkgs.nixlore.dev>
-References: <96401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kubernetes: 1.18.8 -> 1.19.1
+Date: Sat, 12 Sep 2020 22:45:56 +0000
+Message-ID: <96446.merged.1599950756@nixpkgs.nixlore.dev>
+In-Reply-To: <96446@nixpkgs.nixlore.dev>
+References: <96446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96401#issuecomment-691557602
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96446
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't this put the client's private key into the nix store?
+Merged into master as 701064bb107aceb57371d2dd01986e9e111467b4.
