@@ -1,21 +1,31 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Make socket activated user dbus session mandatory
-Date: Sat, 12 Sep 2020 16:32:10 +0000
-Message-ID: <97801.rc487425972@nixpkgs.nixlore.dev>
-In-Reply-To: <97801.rc487414917@nixpkgs.nixlore.dev>
-References: <97801@nixpkgs.nixlore.dev> <97801.rc487414917@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flexget: 3.1.67 -> 3.1.71
+Date: Sat, 12 Sep 2020 16:32:23 +0000
+Message-ID: <97848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97801#discussion_r487425972
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97848
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/move-systemd-user-units.sh b/pkgs/build-support/setup-hooks/move-systemd-user-units.sh
-> @@ -0,0 +1,25 @@
-> +#!/run/current-system/sw/bin/bash
+###### Motivation for this change
 
-No, the shebang is not serving any function beside helping the editor and shellcheck detect that the code is expected to be Bash compatible.
+###### Things done
 
-I changed to a more generic `#!/usr/bin/env bash` line, though, that is probably more familar.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97848
+base-commit: 1be0767ec81a9928a716de7f8a480074a7af1d2c
