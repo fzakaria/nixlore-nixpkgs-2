@@ -1,15 +1,35 @@
-From: "puppe" <puppe@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nextcloud: 17.0.6 -> 17.0.9, 18.0.7 -> 18.0.9, 19.0.1 -> 19.0.3
-Date: Sat, 12 Sep 2020 13:04:40 +0000
-Message-ID: <97751.c691484940@nixpkgs.nixlore.dev>
-In-Reply-To: <97751@nixpkgs.nixlore.dev>
-References: <97751@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] jackmix, jackmix_jack1: fix build, add alsaLib dependency
+Date: Sat, 12 Sep 2020 13:07:36 +0000
+Message-ID: <97843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97751#issuecomment-691484940
-X-GitHub-Login: puppe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97843
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 Sure, that's okay. Thanks. :)
+(cherry picked from commit 6dafaa525893f5459484239412d4d5b1603c252a)
+
+###### Motivation for this change
+
+initial PR: #97753
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97843
+base-commit: a49bcf59712e6e9db96ec31c14d8a71a4465e958
