@@ -1,15 +1,15 @@
-From: "zookatron" <zookatron@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sublime-merge: use 2033 as dev and 2032 as stable versions
-Date: Sat, 12 Sep 2020 16:44:18 +0000
-Message-ID: <97681.c691514973@nixpkgs.nixlore.dev>
-In-Reply-To: <97681@nixpkgs.nixlore.dev>
-References: <97681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minecraft-server: 1.16.2 -> 1.16.3
+Date: Sat, 12 Sep 2020 16:44:44 +0000
+Message-ID: <97674.merged.1599929084@nixpkgs.nixlore.dev>
+In-Reply-To: <97674@nixpkgs.nixlore.dev>
+References: <97674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97681#issuecomment-691514973
-X-GitHub-Login: zookatron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97674
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've tested out these changes and everything looks good. Thanks @Jiehong !
+Merged into master as 3558be46b0385f55474a7a9a02ea8ba3b9a80907.
