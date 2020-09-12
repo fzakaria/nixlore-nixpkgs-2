@@ -1,30 +1,36 @@
 From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.parse: 1.16.0 -> 1.18.0, python-docx: run behave tests
-Date: Sat, 12 Sep 2020 15:34:59 +0000
-Message-ID: <97737.r487237156@nixpkgs.nixlore.dev>
-In-Reply-To: <97737@nixpkgs.nixlore.dev>
-References: <97737@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python27Packages.anytree: fix build
+Date: Sat, 12 Sep 2020 15:39:01 +0000
+Message-ID: <97847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97737#pullrequestreview-487237156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97847
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+ZHF: #97479
 
-* [x] Diff LGTM
-* [x] Commits LGTM
-* [x] Confirm nix-review results from author:
+Tests fail on python2.7 b/c the tests use enums (python 3.4+).
+Follow-on from closed #97761.
+Converts tests to use pytestCheckHook for easier test disabling.
 
-```
-https://github.com/NixOS/nixpkgs/pull/97737
-2 packages failed to build:
-python38Packages.pytest-bdd terraform-compliance
+###### Things done
 
-18 packages built:
-nrfutil python27Packages.parse python27Packages.parse-type python27Packages.pyparser python27Packages.pytest-bdd python37Packages.behave python37Packages.parse python37Packages.parse-type python37Packages.pyparser python37Packages.pytest-bdd python37Packages.python-docx python37Packages.radish-bdd python38Packages.behave python38Packages.parse python38Packages.parse-type python38Packages.pyparser python38Packages.python-docx python38Packages.radish-bdd
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97847
+base-commit: 0065551641cccec146f6232df213d5cd30109e09
