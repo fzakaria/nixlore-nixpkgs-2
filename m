@@ -1,28 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unnethack: 5.2.0 -> 5.3.2
-Date: Sun, 13 Sep 2020 04:47:21 +0000
-Message-ID: <97595.rc487480815@nixpkgs.nixlore.dev>
-In-Reply-To: <97595.patch.fe4b357d496c@nixpkgs.nixlore.dev>
-References: <97595@nixpkgs.nixlore.dev> <97595.patch.fe4b357d496c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-snap7: init 0.11
+Date: Sun, 13 Sep 2020 04:51:20 +0000
+Message-ID: <97881.rc487481085@nixpkgs.nixlore.dev>
+In-Reply-To: <97881.rc487480074@nixpkgs.nixlore.dev>
+References: <97881@nixpkgs.nixlore.dev> <97881.rc487480074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97595#discussion_r487480815
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97881#discussion_r487481085
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/unnethack/default.nix b/pkgs/games/unnethack/default.nix
-> @@ -22,6 +24,13 @@ stdenv.mkDerivation rec {
->                     ];
->  
->    makeFlags = [ "GAMEPERM=744" ];
-> +  patches = [
-> +    (fetchpatch {
+> diff --git a/pkgs/development/python-modules/python-snap7/default.nix b/pkgs/development/python-modules/python-snap7/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +
+> +  prePatch = ''
+> +    substituteInPlace snap7/common.py \
+> +      --replace "lib_location = None" "lib_location = '${snap7}/lib/libsnap7.so'"
+> +  '';
+> +
+> +  # Tests are broken in this release, future release should fix this
+> +  doCheck = false;
 
-usually with patches, there's a comment on why it's necessary, and when it can be removed
-```suggestion
-  patches = [
-    # fix regression with bison, merged in master
-    (fetchpatch {
-```
+Ok, looking for what I can do
