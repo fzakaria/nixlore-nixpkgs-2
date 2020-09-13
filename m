@@ -1,40 +1,49 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Revert "python: pamqp: 2.3.0 -> 3.0.1"
-Date: Sun, 13 Sep 2020 23:41:45 +0000
-Message-ID: <97941.patch.70f874745da6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.rabbitpy: 1.0.0 -> 2.0.1
+Date: Sun, 13 Sep 2020 23:41:46 +0000
+Message-ID: <97941.patch.734d65bb79be@nixpkgs.nixlore.dev>
 In-Reply-To: <97941@nixpkgs.nixlore.dev>
 References: <97941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97941/commits/70f874745da68590926cbd5909ae5537c8c838f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97941/commits/734d65bb79be53d5647ebb0d597829376d582d34
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No version of pythonPackages.rabbitpy currently exists that supports 3.0.1
-
-This reverts commit 4250cdeee909dc9038b9048d82d19c52488a93c7.
 ---
- pkgs/development/python-modules/pamqp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/rabbitpy/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pamqp/default.nix b/pkgs/development/python-modules/pamqp/default.nix
-index 8353e8d7895f..09cda2797300 100644
---- a/pkgs/development/python-modules/pamqp/default.nix
-+++ b/pkgs/development/python-modules/pamqp/default.nix
-@@ -9,12 +9,12 @@
+diff --git a/pkgs/development/python-modules/rabbitpy/default.nix b/pkgs/development/python-modules/rabbitpy/default.nix
+index 26f3ffd4fe6b..9844c8dca443 100644
+--- a/pkgs/development/python-modules/rabbitpy/default.nix
++++ b/pkgs/development/python-modules/rabbitpy/default.nix
+@@ -7,7 +7,7 @@
  }:
  
  buildPythonPackage rec {
--  version = "3.0.1";
-+  version = "2.3.0";
-   pname = "pamqp";
+-  version = "1.0.0";
++  version = "2.0.1";
+   pname = "rabbitpy";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0a9b49bde3f554ec49b47ebdb789133979985f24d5f4698935ed589a2d4392a4";
-+    sha256 = "1s4lwbsiikz3czqad7jarb7k303q0wamla0rirghvwl9bslgbl2w";
+   # No tests in the pypi tarball, so we directly fetch from git
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
+     owner = "gmr";
+     repo = pname;
+     rev = version;
+-    sha256 = "0fd80zlr4p2sh77rxyyfi9l0h2zqi2csgadr0rhnpgpqsy10qck6";
++    sha256 = "0m5z3i3d5adrz1wh6y35xjlls3cq6p4y9p1mzghw3k7hdvg26cck";
    };
  
-   buildInputs = [ mock nose pep8 pylint mccabe ];
+   propagatedBuildInputs = [ pamqp ];
+@@ -31,7 +31,7 @@ buildPythonPackage rec {
+   postPatch = ''
+     # See: https://github.com/gmr/rabbitpy/issues/118
+     substituteInPlace setup.py \
+-      --replace 'pamqp>=1.6.1,<2.0' 'pamqp'
++      --replace 'pamqp>=2,<3' 'pamqp'
+   '';
+ 
+   meta = with stdenv.lib; {
