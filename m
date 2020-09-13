@@ -1,35 +1,31 @@
-From: "TethysSvensson" <TethysSvensson@users.noreply.github.com>
+From: "Tethys Svensson" <freaken@freaken.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] busybox: Fix 404 error by using git instead
-Date: Sun, 13 Sep 2020 09:34:56 +0000
-Message-ID: <97894@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fetchgitlab: Escape a few more characters in the revision
+Date: Sun, 13 Sep 2020 09:34:57 +0000
+Message-ID: <97894.patch.43cd431b443c@nixpkgs.nixlore.dev>
+In-Reply-To: <97894@nixpkgs.nixlore.dev>
+References: <97894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97894/commits/43cd431b443c2df4b1be9247083a2bcb8d6540fd
 X-GitHub-Login: TethysSvensson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Same motivation as for #97286: The current master is broken, as debian has yanked an upstream tarball, which we need to get `default.script`.
-
-This PR solves the issue by getting the file from git instead.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97894
-base-commit: 35ca475f8b201951be9545fd8ee060840f824af1
+ pkgs/build-support/fetchgitlab/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/fetchgitlab/default.nix b/pkgs/build-support/fetchgitlab/default.nix
+index f1850fbaa1ea..77512510a7c6 100644
+--- a/pkgs/build-support/fetchgitlab/default.nix
++++ b/pkgs/build-support/fetchgitlab/default.nix
+@@ -12,7 +12,7 @@ let
+     ((optional (group != null) group) ++ [ owner repo ]);
+ 
+   escapedSlug = replaceStrings ["." "/"] ["%2E" "%2F"] slug;
+-  escapedRev = replaceStrings ["+"] ["%2B"] rev;
++  escapedRev = replaceStrings ["+" "%" "/"] ["%2B" "%25" "%2F"] rev;
+ in
+ 
+ fetchzip ({
