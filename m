@@ -1,26 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "TethysSvensson" <TethysSvensson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ArchiSteamFarm: 4.2.3.6 -> 4.2.4.0
-Date: Sun, 13 Sep 2020 16:37:37 +0000
-Message-ID: <97885.r487321965@nixpkgs.nixlore.dev>
-In-Reply-To: <97885@nixpkgs.nixlore.dev>
-References: <97885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hacksaw: init as 1.0.4
+Date: Sun, 13 Sep 2020 16:38:23 +0000
+Message-ID: <97891.rc487550324@nixpkgs.nixlore.dev>
+In-Reply-To: <97891.rc487549683@nixpkgs.nixlore.dev>
+References: <97891@nixpkgs.nixlore.dev> <97891.rc487549683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97885#pullrequestreview-487321965
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97891#discussion_r487550324
+X-GitHub-Login: TethysSvensson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/misc/hacksaw/default.nix b/pkgs/tools/misc/hacksaw/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ pkg-config python3 ];
+> +
+> +  buildInputs = [ libXrandr libX11 ];
+> +
+> +  src = fetchCrate {
+> +    inherit pname version;
+> +    sha256 = "sha256-HRYTiccXU8DboAwZAr2gfzXUs8igSiFDpOEGtHpI0dA=";
 
-LGTM
-Requires some configuration to start up properly, but seems to be working fine
-
-```
-https://github.com/NixOS/nixpkgs/pull/97885
-1 package built:
-ArchiSteamFarm
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Done
