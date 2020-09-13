@@ -1,27 +1,15 @@
-From: "TethysSvensson" <TethysSvensson@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] busybox: Fix 404 error by using git instead
-Date: Sun, 13 Sep 2020 10:31:00 +0000
-Message-ID: <97894.rc487511622@nixpkgs.nixlore.dev>
-In-Reply-To: <97894.rc487508652@nixpkgs.nixlore.dev>
-References: <97894@nixpkgs.nixlore.dev> <97894.rc487508652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] Backport lp solve
+Date: Sun, 13 Sep 2020 10:32:51 +0000
+Message-ID: <97896.c691653497@nixpkgs.nixlore.dev>
+In-Reply-To: <97896@nixpkgs.nixlore.dev>
+References: <97896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97894#discussion_r487511622
-X-GitHub-Login: TethysSvensson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97896#issuecomment-691653497
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
-> @@ -32,12 +32,16 @@ let
-> [...]
-> -    sha256 = "03m4rvs2pd0hj0mdkdm3r4m1gh0bgwr0cvnqds297xnkfi5s01nx";
-> +  # The debian version lacks behind the upstream version and also contains
-> +  # a debian-specific suffix. We only fetch the debian repository to get the
-> +  # default.script
-> +  debianVersion = "1.30.1-6";
-> +  debianSource = fetchgit {
-> +    url = "https://salsa.debian.org/installer-team/busybox.git";
-> +    rev = "debian/1%${debianVersion}";
-
-`fetchFromGitlab` does not currently work when the revision contains a slash, as the line `renamed="$TMPDIR/${baseNameOf url}"` does not work as expected.
+WFM macos 10.14, linux x86_64
