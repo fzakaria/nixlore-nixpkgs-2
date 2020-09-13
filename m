@@ -1,56 +1,27 @@
-From: "Christoph Neidahl" <christoph.neidahl@gmail.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] palemoon: 28.12.0 -> 28.13.0
-Date: Sun, 13 Sep 2020 21:14:50 +0000
-Message-ID: <97932.patch.48b66b89ba98@nixpkgs.nixlore.dev>
-In-Reply-To: <97932@nixpkgs.nixlore.dev>
-References: <97932@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_hop:_2.5.1_=E2=86=92_3.3.0?=
+Date: Sun, 13 Sep 2020 21:23:56 +0000
+Message-ID: <97887.rc487579058@nixpkgs.nixlore.dev>
+In-Reply-To: <97887.rc487548635@nixpkgs.nixlore.dev>
+References: <97887@nixpkgs.nixlore.dev> <97887.rc487548635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97932/commits/48b66b89ba983f944a390cf9093dbc5fb569365c
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97887#discussion_r487579058
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5efe403c935af24b6a43092607cd48896f8bb537)
----
- .../applications/networking/browsers/palemoon/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/hop/default.nix b/pkgs/development/compilers/hop/default.nix
+> @@ -1,21 +1,21 @@
+> [...]
+>    '';
+>  
+> +  buildInputs = [ bigloo ];
+> +
+>    configureFlags = [
+>      "--bigloo=${bigloo}/bin/bigloo"
+> -    "--bigloolibdir=${bigloo}/lib/bigloo/4.1a/"
+> +    "--bigloolibdir=${bigloo}/lib/bigloo/4.3h/"
 
-diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
-index ef28e9234ed6..9f2eda4c3baf 100644
---- a/pkgs/applications/networking/browsers/palemoon/default.nix
-+++ b/pkgs/applications/networking/browsers/palemoon/default.nix
-@@ -16,13 +16,13 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "palemoon";
--  version = "28.12.0";
-+  version = "28.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "MoonchildProductions";
-     repo = "Pale-Moon";
-     rev = "${version}_Release";
--    sha256 = "1cc75972nhmxkkynkky1m2fijbf3qlzvpxsd98mxlx0b7h4d3l5l";
-+    sha256 = "1lza6239kb32wnwd9cwddn11npg1qx7p69l7qy63h9c59w29iypa";
-     fetchSubmodules = true;
-   };
- 
-@@ -88,12 +88,16 @@ in stdenv.mkDerivation rec {
-     ac_add_options --disable-debug
-     ac_add_options --disable-necko-wifi
-     ac_add_options --disable-updater
-+
-     ac_add_options --with-pthreads
- 
-     # Please see https://www.palemoon.org/redist.shtml for restrictions when using the official branding.
-     ac_add_options --enable-official-branding
-     export MOZILLA_OFFICIAL=1
- 
-+    # For versions after 28.12.0
-+    ac_add_options --enable-phoenix-extensions
-+
-     ac_add_options --x-libraries=${lib.makeLibraryPath [ xorg.libX11 ]}
- 
-     export MOZ_PKG_SPECIAL=gtk$_GTK_VERSION
+Dude, extracting the version number from a package's `name` is the standard way of doing it (that's why there's a `parseDrvName` function in `builtins`) and we "guess" directory names from version numbers every time we use `python.sitePackages` (everywhere) - but you're the maintainer...
