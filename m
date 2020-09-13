@@ -1,51 +1,33 @@
-From: "Bruno Bigras" <bigras.bruno@gmail.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chatterino2: 2.1.7 -> 2.2.2
-Date: Sun, 13 Sep 2020 16:02:49 +0000
-Message-ID: <97914.patch.d8bc3fa196ce@nixpkgs.nixlore.dev>
-In-Reply-To: <97914@nixpkgs.nixlore.dev>
-References: <97914@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/4]_ocamlPackages.qcheck:_0.7_=E2=86=92_0.15?=
+Date: Sun, 13 Sep 2020 16:08:06 +0000
+Message-ID: <97915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97914/commits/d8bc3fa196ce459724f02f78bed3c63d8d064c3f
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97915
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Cole Helbling <cole.e.helbling@outlook.com>
----
- .../instant-messengers/chatterino2/default.nix        | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/instant-messengers/chatterino2/default.nix b/pkgs/applications/networking/instant-messengers/chatterino2/default.nix
-index 8fd0128ef2ca..617c02de2635 100644
---- a/pkgs/applications/networking/instant-messengers/chatterino2/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/chatterino2/default.nix
-@@ -2,12 +2,12 @@
- 
- mkDerivation rec {
-   pname = "chatterino2";
--  version = "2.1.7";
-+  version = "2.2.2";
-   src = fetchFromGitHub {
--    owner = "fourtf";
-+    owner = "Chatterino";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0bbdzainfa7hlz5p0jfq4y04i3wix7z3i6w193906bi4gr9wilpg";
-+    sha256 = "026cs48hmqkv7k4akbm205avj2pn3x1g7q46chwa707k9km325dz";
-     fetchSubmodules = true;
-   };
-   nativeBuildInputs = [ qmake pkgconfig wrapQtAppsHook ];
-@@ -26,8 +26,9 @@ mkDerivation rec {
-       improved/extended version of the Twitch web chat. Chatterino 2 is
-       the second installment of the Twitch chat client series
-       "Chatterino".
--  '';
--    homepage = "https://github.com/fourtf/chatterino2";
-+    '';
-+    homepage = "https://github.com/Chatterino/chatterino2";
-+    changelog = "https://github.com/Chatterino/chatterino2/blob/master/CHANGELOG.md";
-     license = licenses.mit;
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ rexim ];
+Fixes & improvements: https://github.com/c-cube/qcheck/blob/0.15/CHANGELOG.md
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97915
+base-commit: 972fc493647c8d10ccc5b2d1027811b9d08dea8d
