@@ -1,27 +1,15 @@
-From: "freezeboy" <freezeboy@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-snap7: init 0.11
-Date: Sun, 13 Sep 2020 04:51:20 +0000
-Message-ID: <97881.rc487481085@nixpkgs.nixlore.dev>
-In-Reply-To: <97881.rc487480074@nixpkgs.nixlore.dev>
-References: <97881@nixpkgs.nixlore.dev> <97881.rc487480074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] instead: 3.3.1 -> 3.3.2; fix compilation
+Date: Sun, 13 Sep 2020 04:53:21 +0000
+Message-ID: <97641.c691612729@nixpkgs.nixlore.dev>
+In-Reply-To: <97641@nixpkgs.nixlore.dev>
+References: <97641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97881#discussion_r487481085
-X-GitHub-Login: freezeboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97641#issuecomment-691612729
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-snap7/default.nix b/pkgs/development/python-modules/python-snap7/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +
-> +  prePatch = ''
-> +    substituteInPlace snap7/common.py \
-> +      --replace "lib_location = None" "lib_location = '${snap7}/lib/libsnap7.so'"
-> +  '';
-> +
-> +  # Tests are broken in this release, future release should fix this
-> +  doCheck = false;
-
-Ok, looking for what I can do
+the referenced commit should be https://github.com/NixOS/nixpkgs/commit/43d9d1d7d8f558cbaa4ce386a7c3fb9be2b0d9c1which exists on master, the other commit was the one which existed on your fork
