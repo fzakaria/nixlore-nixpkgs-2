@@ -1,37 +1,38 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] thunderbird, thunderbird-bin: 78.2.1 -> 78.2.2
-Date: Sun, 13 Sep 2020 09:10:30 +0000
-Message-ID: <97892@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] thunderbird: 78.2.1 -> 78.2.2
+Date: Sun, 13 Sep 2020 09:10:31 +0000
+Message-ID: <97892.patch.5bcc37d79ed3@nixpkgs.nixlore.dev>
+In-Reply-To: <97892@nixpkgs.nixlore.dev>
+References: <97892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97892/commits/5bcc37d79ed3be6f1c6bc6a1d5df96753c4a625b
 X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- Various fixes and changes, including OpenPGP related issues.
-
-https://www.thunderbird.net/en-US/thunderbird/78.2.2/releasenotes/
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-After running `thunderbird-bin`, `.cache/fontconfig` is corrupted and other applications fail with segfault on startup. I don't know whether this happens only on my environment or not.  Maybe, mixing fontconfig versions caused this.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97892
-base-commit: 66f0303a29a20801c1ccf7235155b6968a431f97
+ .../networking/mailreaders/thunderbird/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
+index 7a10c7f1d2a5..e6b279fd35c1 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird/default.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
+@@ -69,13 +69,13 @@ assert waylandSupport -> gtk3Support == true;
+ 
+ stdenv.mkDerivation rec {
+   pname = "thunderbird";
+-  version = "78.2.1";
++  version = "78.2.2";
+ 
+   src = fetchurl {
+     url =
+       "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
+     sha512 =
+-      "2iya9a5qaini524wrdrnxx6wsrgb8fa2b1m42mlypskxjjgb7n66vpxlbpi9x9mqzc63ca2ag36fjpbpsvbv5ppxvpfwk2j1zbfvb5w";
++      "2cbpyx9jn23kc289z8ikzx3035g5z6p076izvld50mj3kqc0v4n3igih3rv1lsdwysik8c0ax5w3pa037lnrp6ridgbnix34gxr4nw6";
+   };
+ 
+   nativeBuildInputs = [
