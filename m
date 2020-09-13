@@ -1,15 +1,29 @@
-From: "syberant" <syberant@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitoxide: 0.3.0 -> 0.4.0
-Date: Sun, 13 Sep 2020 18:45:06 +0000
-Message-ID: <97893.c691708690@nixpkgs.nixlore.dev>
-In-Reply-To: <97893@nixpkgs.nixlore.dev>
-References: <97893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python2Packages.google_resumable_media: fix tests
+Date: Sun, 13 Sep 2020 18:45:44 +0000
+Message-ID: <97768.rc487563026@nixpkgs.nixlore.dev>
+In-Reply-To: <97768.rc487553195@nixpkgs.nixlore.dev>
+References: <97768@nixpkgs.nixlore.dev> <97768.rc487553195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97893#issuecomment-691708690
-X-GitHub-Login: syberant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97768#discussion_r487563026
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Applied and squashed, thanks for the feedback!
+> diff --git a/pkgs/development/python-modules/google-crc32c/default.nix b/pkgs/development/python-modules/google-crc32c/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  buildInputs = [ pkgs.crc32c  ];
+> +  propagatedBuildInputs = [ cffi ];
+> +
+> +  preConfigure = ''
+> +    export LDFLAGS="-L${pkgs.crc32c}/lib"
+> +    export CFLAGS="-I${pkgs.crc32c}/include"
+> +  '';
+> +
+
+> But I don't understand which library it is related to ...
+
+It's a c++11 thing, it's just a little confusing why it's not being linked in automagically as we should be providing it with all it needs... :thinking:
