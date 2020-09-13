@@ -1,33 +1,46 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.httpx: fix tests
-Date: Sun, 13 Sep 2020 11:51:38 +0000
-Message-ID: <97899@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.httpx: fix tests
+Date: Sun, 13 Sep 2020 11:51:39 +0000
+Message-ID: <97899.patch.92a9db2e3ee9@nixpkgs.nixlore.dev>
+In-Reply-To: <97899@nixpkgs.nixlore.dev>
+References: <97899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97899/commits/92a9db2e3ee96447986b29d03f5d4dcee05ffc9f
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Test suite contained a literal timestamp which expired, causing all builds to fail, fixed upstream but not included in a release yet.
-
-Suppose this counts towards ZHF #97479.
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+test suite contained a literal timestamp which expired, fixed upstream
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97899
-base-commit: b3fd4226babd83ef4d7f25ec67bc69006c7a3d89
+ pkgs/development/python-modules/httpx/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/development/python-modules/httpx/default.nix b/pkgs/development/python-modules/httpx/default.nix
+index 58152ca270ee..5361e047207a 100644
+--- a/pkgs/development/python-modules/httpx/default.nix
++++ b/pkgs/development/python-modules/httpx/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, fetchpatch
+ , certifi
+ , chardet
+ , h11
+@@ -31,6 +32,14 @@ buildPythonPackage rec {
+     sha256 = "08b6k5g8car3bic90aw4ysb2zvsa5nm8qk3hk4dgamllnnxzl5br";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "fix-cookie-test-timestamp.patch";
++      url = "https://github.com/encode/httpx/pull/1270.patch";
++      sha256 = "1hgrynac6226sgnyzmsr1nr15rn49gbfmk4c2kx3dwkbh6vr7jpd";
++    })
++  ];
++
+   propagatedBuildInputs = [
+     certifi
+     chardet
