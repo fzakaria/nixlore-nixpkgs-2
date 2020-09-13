@@ -1,35 +1,32 @@
-From: "TethysSvensson" <TethysSvensson@users.noreply.github.com>
+From: "Tethys Svensson" <freaken@freaken.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [20.09] busybox: Fix 404 error by using git instead
-Date: Sun, 13 Sep 2020 20:17:06 +0000
-Message-ID: <97929@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fetchgitlab: Escape a few more characters in the revision
+Date: Sun, 13 Sep 2020 20:17:07 +0000
+Message-ID: <97929.patch.f6d9962180f7@nixpkgs.nixlore.dev>
+In-Reply-To: <97929@nixpkgs.nixlore.dev>
+References: <97929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97929/commits/f6d9962180f7ad40e05047c2d140e08bab3c0ffc
 X-GitHub-Login: TethysSvensson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of #97894
-
-CC: @worldofpeace
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 43cd431b443c2df4b1be9247083a2bcb8d6540fd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97929
-base-commit: 5d5307af500e36271077f880337eee84638f6320
+ pkgs/build-support/fetchgitlab/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/fetchgitlab/default.nix b/pkgs/build-support/fetchgitlab/default.nix
+index f1850fbaa1ea..77512510a7c6 100644
+--- a/pkgs/build-support/fetchgitlab/default.nix
++++ b/pkgs/build-support/fetchgitlab/default.nix
+@@ -12,7 +12,7 @@ let
+     ((optional (group != null) group) ++ [ owner repo ]);
+ 
+   escapedSlug = replaceStrings ["." "/"] ["%2E" "%2F"] slug;
+-  escapedRev = replaceStrings ["+"] ["%2B"] rev;
++  escapedRev = replaceStrings ["+" "%" "/"] ["%2B" "%25" "%2F"] rev;
+ in
+ 
+ fetchzip ({
