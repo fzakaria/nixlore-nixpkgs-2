@@ -1,27 +1,36 @@
-From: "freezeboy" <freezeboy@users.noreply.github.com>
+From: "KaiHa" <KaiHa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python2Packages.google_resumable_media: fix tests
-Date: Sun, 13 Sep 2020 17:34:35 +0000
-Message-ID: <97768.rc487555885@nixpkgs.nixlore.dev>
-In-Reply-To: <97768.rc487553195@nixpkgs.nixlore.dev>
-References: <97768@nixpkgs.nixlore.dev> <97768.rc487553195@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] signal-desktop: fix test
+Date: Sun, 13 Sep 2020 17:35:59 +0000
+Message-ID: <97922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97768#discussion_r487555885
-X-GitHub-Login: freezeboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97922
+X-GitHub-Login: KaiHa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/google-crc32c/default.nix b/pkgs/development/python-modules/google-crc32c/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +  buildInputs = [ pkgs.crc32c  ];
-> +  propagatedBuildInputs = [ cffi ];
-> +
-> +  preConfigure = ''
-> +    export LDFLAGS="-L${pkgs.crc32c}/lib"
-> +    export CFLAGS="-I${pkgs.crc32c}/include"
-> +  '';
-> +
+Test was broken because network is not available during sandboxed test
+run and therefore the expected text was never shown.
 
-no probem always love to add more tests
+ZHF: #97479
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97922
+base-commit: 7849d114789b88ce68dc87d7dadd315b3cdb3140
