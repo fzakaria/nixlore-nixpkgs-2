@@ -1,15 +1,35 @@
-From: "meithecatte" <meithecatte@users.noreply.github.com>
+From: "TethysSvensson" <TethysSvensson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chez-modules: Fix path to csv-site.
-Date: Sun, 13 Sep 2020 20:12:46 +0000
-Message-ID: <97927.c691719189@nixpkgs.nixlore.dev>
-In-Reply-To: <97927@nixpkgs.nixlore.dev>
-References: <97927@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [20.09] busybox: Fix 404 error by using git instead
+Date: Sun, 13 Sep 2020 20:17:06 +0000
+Message-ID: <97929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97927#issuecomment-691719189
-X-GitHub-Login: meithecatte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97929
+X-GitHub-Login: TethysSvensson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's funny that you mentioned it, I switched from Guix to Nix literally yesterday. I'm not sure how `setupHook`s work yet, but if nobody beats me to it, I'll submit a follow-up PR that makes the packages work in an interactive `nix-shell` (and probably simplifies the build procedures).
+Backport of #97894
+
+CC: @worldofpeace
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97929
+base-commit: 5d5307af500e36271077f880337eee84638f6320
