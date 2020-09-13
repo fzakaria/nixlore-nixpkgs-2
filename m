@@ -1,17 +1,34 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] csvkit: fix build
-Date: Sun, 13 Sep 2020 16:43:28 +0000
-Message-ID: <97517.c691694939@nixpkgs.nixlore.dev>
-In-Reply-To: <97517@nixpkgs.nixlore.dev>
-References: <97517@nixpkgs.nixlore.dev>
+Date: Sun, 13 Sep 2020 16:47:04 +0000
+Message-ID: <97517.rc487551186@nixpkgs.nixlore.dev>
+In-Reply-To: <97517.patch.28ede7500e63@nixpkgs.nixlore.dev>
+References: <97517@nixpkgs.nixlore.dev> <97517.patch.28ede7500e63@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97517#issuecomment-691694939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97517#discussion_r487551186
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think for master, this is fine, but for release-20.09 it's adding a new package, and affecting some others.
+> diff --git a/pkgs/development/python-modules/crate/default.nix b/pkgs/development/python-modules/crate/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +, mock
+> +, sqlalchemy
+> +, pytestCheckHook
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "crate";
+> +  version = "0.24.0";
 
-I was on vacation and only had a laptop, so I couldn't do large rebuilds
+```suggestion
+  version = "0.24.0";
+  disabled = !isPy3k;
+```
+```
+  Processing ./crate-0.24.0-py2.py3-none-any.whl
+  ERROR: Package 'crate' requires a different Python: 2.7.18 not in '>=3.4'
+```
