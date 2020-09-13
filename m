@@ -1,27 +1,37 @@
-From: "trepetti" <trepetti@users.noreply.github.com>
+From: "jfaure" <jfaure@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vimPlugins.presenting-vim: init at 2018-11-25
-Date: Sun, 13 Sep 2020 23:29:12 +0000
-Message-ID: <97877.rc487591469@nixpkgs.nixlore.dev>
-In-Reply-To: <97877.rc487513791@nixpkgs.nixlore.dev>
-References: <97877@nixpkgs.nixlore.dev> <97877.rc487513791@nixpkgs.nixlore.dev>
+Subject: J addons
+Date: Sun, 13 Sep 2020 23:32:30 +0000
+Message-ID: <97940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97877#discussion_r487591469
-X-GitHub-Login: trepetti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97940
+X-GitHub-Login: jfaure
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-> @@ -135,18 +135,6 @@ let
-> [...]
-> -      owner = "prabirshrestha";
-> -      repo = "asyncomplete.vim";
-> -      rev = "0d4ec1805d50fd39b8b41626e0761736feb307d0";
-> -      sha256 = "0lcqdh51fd8lx1g02dcwrfnnx3zfm71g57nv2pmin5ap7qgh8kir";
-> -    };
-> -    meta.homepage = "https://github.com/prabirshrestha/asyncomplete.vim/";
-> -  };
-> -
+The nix expression for the J interpreter is here:
+https://github.com/NixOS/nixpkgs-channels/blob/nixos-unstable/pkgs/development/interpreters/j/default.nix#L69
 
-This was done by `update.py`. It looks like the package has a new owner on GitHub, and the `update.py` script follows redirect links. A recent PR I made for vimPlugins featured the same update.
+Addons are intended to be installed by running eg. `install 'plot'` as root in the jconsole interpreter
+
+some J documentation:
+https://code.jsoftware.com/wiki/Addons/Installation
+
+---
+
+edit: copied from #148465
+
+> **Project description** `J` is a programming language, and its package manager sucks. But it has a few libraries that are hard to install otherwise (because `J` fetches them in the derivation directory), so it would be cool if its libraries were packaged directly under NixOS. Specifically, if the package could be overridden to specify which libraries to install.
+> 
+> This does not seem complicated since most libraries are very simply structured (most of the time two files, a manifest and the source file), and J is interprated so no building required (even though some libraries are bindings to other libraries, such as ncurses, and thus require the original library to be installed).
+> 
+> **Metadata**
+> 
+> * homepage URL: [overview of J libraries](https://code.jsoftware.com/wiki/Vocabulary/Libraries)
+> * source URL: [the repo](http://www.jsoftware.com/jal/j902/addons/)
+> * license: gpl3 or a commercial license from Jsoftware
+> * platforms: linux, darwin, android
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/97940
