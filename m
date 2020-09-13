@@ -1,15 +1,35 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python2Packages.cfn-lint: fix importlib-resources version bounds
-Date: Sun, 13 Sep 2020 01:40:12 +0000
-Message-ID: <97762.c691589453@nixpkgs.nixlore.dev>
-In-Reply-To: <97762@nixpkgs.nixlore.dev>
-References: <97762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] python2Packages.flask-api: remove
+Date: Sun, 13 Sep 2020 01:41:50 +0000
+Message-ID: <97878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97762#issuecomment-691589453
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97878
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seeing as we're now patching the source, would you be able to add a `pythonImportsCheck =` seeing as we don't have tests enabled here? It's better than nothing.
+(cherry picked from commit bd6dbf19713df1496c94af7bc8949eaf5b0a55c2)
+
+###### Motivation for this change
+
+Initial PR: #97766
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97878
+base-commit: e0508c81809b12013bce95562d556b1e672e3541
