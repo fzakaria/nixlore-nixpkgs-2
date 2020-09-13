@@ -1,34 +1,35 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] python2Packages.flask-api: remove (#97766)
-Date: Sun, 13 Sep 2020 12:05:58 +0000
-Message-ID: <97901@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python2Packages.flask-api: remove (#97766)
+Date: Sun, 13 Sep 2020 12:05:59 +0000
+Message-ID: <97901.patch.0489f5bf464a@nixpkgs.nixlore.dev>
+In-Reply-To: <97901@nixpkgs.nixlore.dev>
+References: <97901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97901/commits/0489f5bf464ae02ead044976311e8993e26f7936
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Initial PR: #97766
-ZHF: #97479
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97901
-base-commit: 67906104b7692652e8559445cf03d741f4a7d54c
+ pkgs/development/python-modules/flask-api/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/flask-api/default.nix b/pkgs/development/python-modules/flask-api/default.nix
+index bbac045675fa..3bc3061b3b5f 100644
+--- a/pkgs/development/python-modules/flask-api/default.nix
++++ b/pkgs/development/python-modules/flask-api/default.nix
+@@ -1,9 +1,11 @@
+-{ lib, buildPythonPackage, fetchPypi, flask, markdown }:
++{ lib, buildPythonPackage, pythonOlder, fetchPypi, flask, markdown }:
+ 
+ buildPythonPackage rec {
+   pname = "Flask-API";
+   version = "2.0";
+ 
++  disabled = pythonOlder "3.6";
++
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "6986642e5b25b7def710ca9489ed2b88c94006bfc06eca01c78da7cf447e66e5";
