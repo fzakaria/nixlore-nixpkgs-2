@@ -1,22 +1,31 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox segfaults immediately when started (if using hardened NixOS profile)
-Date: Sun, 13 Sep 2020 18:26:02 +0000
-Message-ID: <97898.c691706531@nixpkgs.nixlore.dev>
-In-Reply-To: <97898@nixpkgs.nixlore.dev>
-References: <97898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python2Packages.google_resumable_media: fix tests
+Date: Sun, 13 Sep 2020 18:39:51 +0000
+Message-ID: <97768.rc487562356@nixpkgs.nixlore.dev>
+In-Reply-To: <97768.rc487553195@nixpkgs.nixlore.dev>
+References: <97768@nixpkgs.nixlore.dev> <97768.rc487553195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97898#issuecomment-691706531
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97768#discussion_r487562356
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 04:39 13.09.20, Alexander Bakker wrote:
-> Yes, still the same crash after ``mv ~/.mozilla ~/.mozilla_backup``.
+> diff --git a/pkgs/development/python-modules/google-crc32c/default.nix b/pkgs/development/python-modules/google-crc32c/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  buildInputs = [ pkgs.crc32c  ];
+> +  propagatedBuildInputs = [ cffi ];
+> +
+> +  preConfigure = ''
+> +    export LDFLAGS="-L${pkgs.crc32c}/lib"
+> +    export CFLAGS="-I${pkgs.crc32c}/include"
+> +  '';
+> +
 
-That is weird. I've just ran the same binary (`nix build /nix/store/mc47vql2pjjkx9rqshx6klf89v4rhslq-firefox-unwrapped-80.0.1 && ./result/bin/firefox`).
+Looks like the generated so is missing a reference to this function
 
-And it works just fine for me. What kind of environment are you running
-in? Any specific GPU? Anything in `LD_LIBRARY_PATH` or `LD_PRELOAD` that
-could interfere with this?
+`ImportError: /nix/store/r9sa0sqljf62qjhr9k4fifwq66b0kbjm-python3.8-google-crc32c-1.0.0/lib/python3.8/site-packages/google_crc32c/_crc32c_cffi.abi3.so: undefined symbol: __cxa_guard_release`
+
+But I don't understand which library it is related to ...
