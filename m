@@ -1,17 +1,34 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python2Packages.cfn-lint: fix importlib-resources version bounds
-Date: Sun, 13 Sep 2020 02:05:28 +0000
-Message-ID: <97762.c691592481@nixpkgs.nixlore.dev>
-In-Reply-To: <97762@nixpkgs.nixlore.dev>
-References: <97762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] python2Packages.cx_Freeze: remove
+Date: Sun, 13 Sep 2020 02:39:33 +0000
+Message-ID: <97879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97762#issuecomment-691592481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97879
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As it is supposed to be an app more than a library, I only took the packages in the root folder's `__init__py` file.
+(cherry picked from commit e3912be86a9c75a22297e6d6e82e9248e25465d1)
 
-Built for python2 and 3 locally
+###### Motivation for this change
+ Initial PR #97763
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97879
+base-commit: e0508c81809b12013bce95562d556b1e672e3541
