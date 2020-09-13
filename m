@@ -1,40 +1,31 @@
-From: "reyman" <reyman@users.noreply.github.com>
+From: "TethysSvensson" <TethysSvensson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gpg path of pinentry listed by nixos is not installed ...
-Date: Sun, 13 Sep 2020 08:42:49 +0000
-Message-ID: <97861.c691637202@nixpkgs.nixlore.dev>
-In-Reply-To: <97861@nixpkgs.nixlore.dev>
-References: <97861@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hacksaw: init as 1.0.4
+Date: Sun, 13 Sep 2020 08:50:54 +0000
+Message-ID: <97891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97861#issuecomment-691637202
-X-GitHub-Login: reyman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97891
+X-GitHub-Login: TethysSvensson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@flokli Yes @NieDzejkob is right, this is the first time i try this thing, using unstable to get some recent patch for yubikey/ssh/luks things.
+##### Motivation for this change
 
-Perhaps problem of pinentry could be link to https://github.com/NixOS/nixpkgs/issues/95777 ? 
+###### Things done
 
-I'm constating another thing strange, after some time i need to restart manually gpg-agent : 
-`systemctl --user restart gpg-agent`
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
-[root@arkham:~]# ps wwaux|grep gpg-agent
- 4124 root      0:00 grep gpg-agent
-
-[root@arkham:~]# systemctl --user restart gpg-agent
-
-[root@arkham:~]# ps wwaux|grep gpg-agent
- 4131 root      0:00 /nix/store/76dkq6ahwc32amdbbypmfsdvjkh1ab82-gnupg-2.2.23/bin/gpg-agent --supervised --pinentry-program /nix/store/shw8mdjaiv0gbgzzv5sbnw2g0vjvpkg0-pinentry-1.1.0-curses/bin/pinentry
-
-```
-
-But i see another thing weird, it seems there is another gpg that run sometimes : 
-
-```
-[root@arkham:~]# ps wwaux|grep gpg-agent
- 4192 root      0:00 gpg-agent --homedir /root/.gnupg --use-standard-socket --daemon
-```
-
-So there is some hook somewhere that start another gpg agent, i suppose this is linked to other issues on gpg like https://github.com/NixOS/nixpkgs/issues/92084 / https://github.com/NixOS/nixpkgs/issues/57779  / https://github.com/NixOS/nixpkgs/issues/72597 /
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97891
+base-commit: 1810cb2e0cc6f14447073c035aafbe75dd07d195
