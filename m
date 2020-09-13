@@ -1,23 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "endocrimes" <endocrimes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.brother: 0.1.14 -> 0.1.17
-Date: Sun, 13 Sep 2020 16:41:05 +0000
-Message-ID: <97907.r487322243@nixpkgs.nixlore.dev>
-In-Reply-To: <97907@nixpkgs.nixlore.dev>
-References: <97907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui: 0.8.4 -> 0.8.5-1
+Date: Sun, 13 Sep 2020 16:41:23 +0000
+Message-ID: <97852.c691694659@nixpkgs.nixlore.dev>
+In-Reply-To: <97852@nixpkgs.nixlore.dev>
+References: <97852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97907#pullrequestreview-487322243
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97852#issuecomment-691694659
+X-GitHub-Login: endocrimes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 97852` [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  1 package built:
 
-Result of nixpkgs-review pr 97907 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- python38Packages.brother
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- _1password-gui
