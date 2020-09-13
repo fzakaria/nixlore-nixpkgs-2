@@ -1,15 +1,23 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.parse: 1.16.0 -> 1.18.0, python-docx: run behave tests
-Date: Sun, 13 Sep 2020 13:02:02 +0000
-Message-ID: <97737.c691668861@nixpkgs.nixlore.dev>
-In-Reply-To: <97737@nixpkgs.nixlore.dev>
-References: <97737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docs/go: Document respected attributes better
+Date: Sun, 13 Sep 2020 13:04:26 +0000
+Message-ID: <97856.rc487527294@nixpkgs.nixlore.dev>
+In-Reply-To: <97856.rc487476287@nixpkgs.nixlore.dev>
+References: <97856@nixpkgs.nixlore.dev> <97856.rc487476287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97737#issuecomment-691668861
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97856#discussion_r487527294
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I simply think I've got slower computers than you (maybe try building on a heavily loaded machine), and as I say, timing-based tests are just trouble sooner or later. It's not too much of a loss disabling just `test_step_decorator_async_run_until_complete*` is it?
+> diff --git a/doc/languages-frameworks/go.xml b/doc/languages-frameworks/go.xml
+> @@ -152,7 +152,7 @@ deis = buildGoPackage rec {
+>      </callout>
+>      <callout arearefs='ex-buildGoPackage-5'>
+>       <para>
+> -      <varname>buildFlags</varname> is a list of flags passed to the go build command.
+> +       <varname>buildFlags</varname> is a list of flags passed to the go build command, explained with more examples <link xlink:href="#ssec-go-common-attributes">here</link>.
+
+I agree.
