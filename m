@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python2Packages.dependency-injector: add missing dependencies
-Date: Sun, 13 Sep 2020 11:00:40 +0000
-Message-ID: <97765.merged.1599994840@nixpkgs.nixlore.dev>
-In-Reply-To: <97765@nixpkgs.nixlore.dev>
-References: <97765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python2Packages.google_resumable_media: fix tests
+Date: Sun, 13 Sep 2020 11:01:35 +0000
+Message-ID: <97768.c691656535@nixpkgs.nixlore.dev>
+In-Reply-To: <97768@nixpkgs.nixlore.dev>
+References: <97768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97765
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97768#issuecomment-691656535
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3fd4226babd83ef4d7f25ec67bc69006c7a3d89.
+Ok I'll add google-crc32c
