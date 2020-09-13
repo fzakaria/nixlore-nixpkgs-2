@@ -1,17 +1,33 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "trepetti" <trepetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: julia says "ffmpeg: error while loading shared libraries: libstdc++.so.6: cannot open shared object file: No such file or directory"
-Date: Sun, 13 Sep 2020 21:45:36 +0000
-Message-ID: <97890.c691730004@nixpkgs.nixlore.dev>
-In-Reply-To: <97890@nixpkgs.nixlore.dev>
-References: <97890@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vimPlugins.vim-ocaml: init at 2020-08-20
+Date: Sun, 13 Sep 2020 21:45:49 +0000
+Message-ID: <97935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97890#issuecomment-691730004
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97935
+X-GitHub-Login: trepetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This sounds kind of like an error with the FFMPEG julia package and not with nixpkgs. I imagine there's no way for nixpkgs to know what shared libraries any potential julia package will depend on, so it's really up to julia packages themselves to handle that sort of thing.
+###### Motivation for this change
 
-One immediate workaround might be to run julia within a nix-shell that includes the necessary libraries.
+Add vim-ocaml plugin support.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97935
+base-commit: 58802bec5f4624e5e9e03d167ff2409892eb7811
