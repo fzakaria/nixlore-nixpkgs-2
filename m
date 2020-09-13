@@ -1,15 +1,19 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kubernetes: 1.18.8 -> 1.19.1
-Date: Sat, 12 Sep 2020 22:45:56 +0000
-Message-ID: <96446.merged.1599950756@nixpkgs.nixlore.dev>
-In-Reply-To: <96446@nixpkgs.nixlore.dev>
-References: <96446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-python.python: 2020.7.96456 -> 2020.8.103604
+Date: Sun, 13 Sep 2020 22:31:27 +0000
+Message-ID: <96106.r487345303@nixpkgs.nixlore.dev>
+In-Reply-To: <96106@nixpkgs.nixlore.dev>
+References: <96106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96446
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96106#pullrequestreview-487345303
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 701064bb107aceb57371d2dd01986e9e111467b4.
+Approved.
+
+Was there an update script that produced this change?
+
+Reviewed-by: samuela <samuela@users.noreply.github.com>
