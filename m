@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.python-snap7: init 0.11
-Date: Sun, 13 Sep 2020 04:35:50 +0000
-Message-ID: <97881.rc487480050@nixpkgs.nixlore.dev>
+Date: Sun, 13 Sep 2020 04:36:25 +0000
+Message-ID: <97881.rc487480074@nixpkgs.nixlore.dev>
 In-Reply-To: <97881.patch.0dba8adaab7e@nixpkgs.nixlore.dev>
 References: <97881@nixpkgs.nixlore.dev> <97881.patch.0dba8adaab7e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97881#discussion_r487480050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97881#discussion_r487480074
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,14 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,35 @@
 > [...]
 > +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "2vg58l8kvy1PE7X+bnuCCKApJInMPkIbt8wd6u0FERA=";
-> +  };
+> +  prePatch = ''
+> +    substituteInPlace snap7/common.py \
+> +      --replace "lib_location = None" "lib_location = '${snap7}/lib/libsnap7.so'"
+> +  '';
 > +
-> +  buildInput = [ six ];
-> +  propagatedBuildInputs = [ setuptools ];
+> +  # Tests are broken in this release, future release should fix this
+> +  doCheck = false;
 
-```suggestion
-  propagatedBuildInputs = [ setuptools six ];
-```
+not.... confidence inducing
+
+ please point to an upstream issue where this is being addressed
