@@ -1,19 +1,19 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nvidia-x11.vulkan_beta: init at 450.56.11
-Date: Sun, 13 Sep 2020 15:01:40 +0000
-Message-ID: <97882.r487314218@nixpkgs.nixlore.dev>
-In-Reply-To: <97882@nixpkgs.nixlore.dev>
-References: <97882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wordgrinder: fix build
+Date: Sun, 13 Sep 2020 15:11:23 +0000
+Message-ID: <97911.r487315524@nixpkgs.nixlore.dev>
+In-Reply-To: <97911@nixpkgs.nixlore.dev>
+References: <97911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97882#pullrequestreview-487314218
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97911#pullrequestreview-487315524
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Otherwise everything looks fine.
+WFM, linux x86_64, macos 10.14
 
-Didn't test it out myself but builds fine.
+Reviewed-by: risicle <risicle@users.noreply.github.com>
