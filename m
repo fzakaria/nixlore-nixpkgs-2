@@ -1,32 +1,37 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "Tethys Svensson" <freaken@freaken.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] restic: allow prune without backup
-Date: Sun, 13 Sep 2020 21:49:30 +0000
-Message-ID: <97937@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gambatte: Fix compilation issue by adding alsa dependency
+Date: Sun, 13 Sep 2020 21:49:31 +0000
+Message-ID: <97936.patch.cf562c37159c@nixpkgs.nixlore.dev>
+In-Reply-To: <97936@nixpkgs.nixlore.dev>
+References: <97936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97937
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97936/commits/cf562c37159cd36a3ed83ad2a1ec584b01479290
+X-GitHub-Login: TethysSvensson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fixes #97820
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97937
-base-commit: 0263b16742a0580423b1dc4073db5fe08d2cc177
+ pkgs/games/gambatte/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/gambatte/default.nix b/pkgs/games/gambatte/default.nix
+index ac099e21d56f..f8714ab3d49e 100644
+--- a/pkgs/games/gambatte/default.nix
++++ b/pkgs/games/gambatte/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, scons, qt4 }:
++{ stdenv, fetchFromGitHub, scons, qt4, alsaLib }:
+ 
+ stdenv.mkDerivation {
+   pname = "gambatte";
+@@ -11,7 +11,7 @@ stdenv.mkDerivation {
+     sha256 = "1arv4zkh3fhrghsykl4blazc9diw09m44pyff1059z5b98smxy3v";
+   };
+ 
+-  buildInputs = [ scons qt4 ];
++  buildInputs = [ scons qt4 alsaLib ];
+ 
+   patches = [ ./fix-scons-paths.patch ];
+ 
