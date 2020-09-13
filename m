@@ -1,34 +1,76 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.pulp: fix by adding new dependency amply
-Date: Sun, 13 Sep 2020 12:29:29 +0000
-Message-ID: <97904@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.amply: init at 0.1.2
+Date: Sun, 13 Sep 2020 12:29:30 +0000
+Message-ID: <97904.patch.c305f3fac34b@nixpkgs.nixlore.dev>
+In-Reply-To: <97904@nixpkgs.nixlore.dev>
+References: <97904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97904/commits/c305f3fac34b3297c1883c0d79fa9d3e4a16a6ee
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHF: #97479
-
-`pythonPackages.pulp` now requires a new dependency, `amply`, which we didn't have packaged. Add it.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97904
-base-commit: b3fd4226babd83ef4d7f25ec67bc69006c7a3d89
+ .../python-modules/amply/default.nix          | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/amply/default.nix
+
+diff --git a/pkgs/development/python-modules/amply/default.nix b/pkgs/development/python-modules/amply/default.nix
+new file mode 100644
+index 000000000000..e0e9100f7924
+--- /dev/null
++++ b/pkgs/development/python-modules/amply/default.nix
+@@ -0,0 +1,37 @@
++{ stdenv
++, fetchPypi
++, buildPythonPackage
++, setuptools_scm
++, docutils
++, pyparsing
++}:
++
++buildPythonPackage rec {
++  pname = "amply";
++  version = "0.1.2";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1j2dqdz1y1nbyw33qq89v0f5rkmqfbga72d9hax909vpcapm6pbf";
++  };
++
++  buildInputs = [ setuptools_scm ];
++  propagatedBuildInputs = [
++    docutils
++    pyparsing
++  ];
++
++  checkPhase = ''
++    python tests/test_amply.py
++  '';
++  pythonImportsCheck = [ "amply" ];
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/willu47/amply";
++    description = ''
++      Allows you to load and manipulate AMPL/GLPK data as Python data structures
++    '';
++    maintainers = with maintainers; [ ris ];
++    license = licenses.epl10;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ca39973e0025..dfcff1828238 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -270,6 +270,8 @@ in {
+ 
+   amazon_kclpy = callPackage ../development/python-modules/amazon_kclpy { };
+ 
++  amply = callPackage ../development/python-modules/amply { };
++
+   amqp = callPackage ../development/python-modules/amqp { };
+ 
+   amqplib = callPackage ../development/python-modules/amqplib { };
