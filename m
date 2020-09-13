@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.batteries:_3.0.0_=E2=86=92_3.1.0?=
-Date: Sun, 13 Sep 2020 10:08:57 +0000
-Message-ID: <97277.c691650698@nixpkgs.nixlore.dev>
-In-Reply-To: <97277@nixpkgs.nixlore.dev>
-References: <97277@nixpkgs.nixlore.dev>
+Subject: Re: Gotify's HTTP framework is in debug mode
+Date: Sun, 13 Sep 2020 13:55:45 +0000
+Message-ID: <97210.c691674618@nixpkgs.nixlore.dev>
+In-Reply-To: <97210@nixpkgs.nixlore.dev>
+References: <97210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97277#issuecomment-691650698
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97210#issuecomment-691674618
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into 20.09 as 567e4a93cd6941464dc547524cff243409e2a4c5
+The problem was that we _didn't_ in fact set production mode properly in the ldflags, (I learned that in https://github.com/NixOS/nixpkgs/pull/97856). See fix in https://github.com/NixOS/nixpkgs/pull/97910 .
