@@ -1,27 +1,15 @@
 From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ipgrep: 1.0 -> 1.0.1
-Date: Sun, 13 Sep 2020 22:44:36 +0000
-Message-ID: <97903.rc487586691@nixpkgs.nixlore.dev>
-In-Reply-To: <97903.rc487546079@nixpkgs.nixlore.dev>
-References: <97903@nixpkgs.nixlore.dev> <97903.rc487546079@nixpkgs.nixlore.dev>
+Date: Sun, 13 Sep 2020 22:45:13 +0000
+Message-ID: <97903.merged.1600037113@nixpkgs.nixlore.dev>
+In-Reply-To: <97903@nixpkgs.nixlore.dev>
+References: <97903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97903#discussion_r487586691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97903
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/ipgrep/default.nix b/pkgs/tools/networking/ipgrep/default.nix
-> @@ -1,23 +1,25 @@
-> [...]
-> +  disabled = python3Packages.isPy27;
-> +
->    src = fetchFromGitHub {
->      owner = "jedisct1";
->      repo = pname;
->      rev = version;
-> -    sha256 = "1qaxvbqdalvz05aplhhrg7s4h7yx4clbfd50k46bgavhgcqqv8n3";
-> +    hash = "sha256:02z5b5slalza27m5gyqsksrzkv0b5284dld056xbxy0cai85rf1n";
-
-that will be the case in Nix 3.0 :+1:
+Merged into master as d88f262fd216503ea777a1c9377fe63112ae8189.
