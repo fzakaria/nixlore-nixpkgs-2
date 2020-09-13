@@ -1,50 +1,29 @@
-From: "buffet" <buffet@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: rust-analyzer: requires cargo in path to work properly
-Date: Sun, 13 Sep 2020 18:03:58 +0000
-Message-ID: <97926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python2Packages.google_resumable_media: fix tests
+Date: Sun, 13 Sep 2020 18:05:04 +0000
+Message-ID: <97768.rc487558888@nixpkgs.nixlore.dev>
+In-Reply-To: <97768.rc487553195@nixpkgs.nixlore.dev>
+References: <97768@nixpkgs.nixlore.dev> <97768.rc487553195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97926
-X-GitHub-Login: buffet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97768#discussion_r487558888
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+> diff --git a/pkgs/development/python-modules/google-crc32c/default.nix b/pkgs/development/python-modules/google-crc32c/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  buildInputs = [ pkgs.crc32c  ];
+> +  propagatedBuildInputs = [ cffi ];
+> +
+> +  preConfigure = ''
+> +    export LDFLAGS="-L${pkgs.crc32c}/lib"
+> +    export CFLAGS="-I${pkgs.crc32c}/include"
+> +  '';
+> +
 
-Rust analyzer needs cargo to work properly, otherwise it says "Rust Analyzer is loading..." infinitely
+That's the hook that actually runs the tests. It's weird because it works fine on macos, fails on linux.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. install rust-analyzer
-2. make sure cargo isn't in your path
-3. try to use it
-
-**Expected behavior**
-A clear and concise description of what you expected to happen.
-
-It should just work.
-
-**Notify maintainers**
-
-@oxalica
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-- system: `"x86_64-linux"`
- - host os: `Linux 5.4.58, NixOS, 20.03post-git (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.6`
- - nixpkgs: `/nix/store/96pn32ivdpxaz8d8cq765jhllvb334xl-source`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: rust-analyzer
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/97926
+It's the same for me however the `LDFLAGS`/`CFLAGS` are set.
