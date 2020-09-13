@@ -1,76 +1,39 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.amply: init at 0.1.2
-Date: Sun, 13 Sep 2020 12:29:30 +0000
-Message-ID: <97904.patch.c305f3fac34b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.pulp: fix by adding new dependency amply
+Date: Sun, 13 Sep 2020 12:29:31 +0000
+Message-ID: <97904.patch.26e023bfa76f@nixpkgs.nixlore.dev>
 In-Reply-To: <97904@nixpkgs.nixlore.dev>
 References: <97904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97904/commits/c305f3fac34b3297c1883c0d79fa9d3e4a16a6ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97904/commits/26e023bfa76ff83b97a7ae4ecafd8eb4614f7321
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/amply/default.nix          | 37 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/amply/default.nix
+ pkgs/development/python-modules/pulp/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/amply/default.nix b/pkgs/development/python-modules/amply/default.nix
-new file mode 100644
-index 000000000000..e0e9100f7924
---- /dev/null
-+++ b/pkgs/development/python-modules/amply/default.nix
-@@ -0,0 +1,37 @@
-+{ stdenv
-+, fetchPypi
-+, buildPythonPackage
-+, setuptools_scm
-+, docutils
-+, pyparsing
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "amply";
-+  version = "0.1.2";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1j2dqdz1y1nbyw33qq89v0f5rkmqfbga72d9hax909vpcapm6pbf";
-+  };
-+
-+  buildInputs = [ setuptools_scm ];
-+  propagatedBuildInputs = [
-+    docutils
-+    pyparsing
-+  ];
-+
-+  checkPhase = ''
-+    python tests/test_amply.py
-+  '';
-+  pythonImportsCheck = [ "amply" ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = "https://github.com/willu47/amply";
-+    description = ''
-+      Allows you to load and manipulate AMPL/GLPK data as Python data structures
-+    '';
-+    maintainers = with maintainers; [ ris ];
-+    license = licenses.epl10;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ca39973e0025..dfcff1828238 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -270,6 +270,8 @@ in {
+diff --git a/pkgs/development/python-modules/pulp/default.nix b/pkgs/development/python-modules/pulp/default.nix
+index 60b34f098333..a98c7a518d20 100644
+--- a/pkgs/development/python-modules/pulp/default.nix
++++ b/pkgs/development/python-modules/pulp/default.nix
+@@ -2,6 +2,7 @@
+ , fetchPypi
+ , buildPythonPackage
+ , pyparsing
++, amply
+ }:
  
-   amazon_kclpy = callPackage ../development/python-modules/amazon_kclpy { };
+ buildPythonPackage rec {
+@@ -13,7 +14,7 @@ buildPythonPackage rec {
+     sha256 = "9d8ecf532868cc31fa9ff59ee5d5b2049600c5c902c18c794a2bad677c1f92e5";
+   };
  
-+  amply = callPackage ../development/python-modules/amply { };
-+
-   amqp = callPackage ../development/python-modules/amqp { };
+-  propagatedBuildInputs = [ pyparsing ];
++  propagatedBuildInputs = [ pyparsing amply ];
  
-   amqplib = callPackage ../development/python-modules/amqplib { };
+   # only one test that requires an extra
+   doCheck = false;
