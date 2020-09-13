@@ -1,31 +1,33 @@
-From: "Maxine E. Aubrey" <maxeaubrey@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] nomad_0_12: 0.12.6 -> 0.12.7
-Date: Sun, 13 Sep 2020 16:34:23 +0000
-Message-ID: <97918.patch.e9880430ff47@nixpkgs.nixlore.dev>
-In-Reply-To: <97918@nixpkgs.nixlore.dev>
-References: <97918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] barman: init 2.11
+Date: Sun, 13 Sep 2020 16:35:41 +0000
+Message-ID: <97880.rc487550075@nixpkgs.nixlore.dev>
+In-Reply-To: <97880.patch.027184fbd22e@nixpkgs.nixlore.dev>
+References: <97880@nixpkgs.nixlore.dev> <97880.patch.027184fbd22e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97918/commits/e9880430ff47628f72a977400c87dfd0b7ab67d7
-X-GitHub-Login: endocrimes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97880#discussion_r487550075
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/nomad/0.12.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/misc/barman/default.nix b/pkgs/tools/misc/barman/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    sha256 = "0w5lh4aavab9ynfy2mq09ga6j4vss4k0vlc3g6f5a9i4175g9pmr";
+> +  };
+> +
+> +  propagatedBuildInputs = [ dateutil argh psycopg2 boto3 argcomplete ];
+> +
+> +  # Tests are not present in tarball
+> +  doCheck = false;
+> +
 
-diff --git a/pkgs/applications/networking/cluster/nomad/0.12.nix b/pkgs/applications/networking/cluster/nomad/0.12.nix
-index b92bf568b79f..863f7cbed2f9 100644
---- a/pkgs/applications/networking/cluster/nomad/0.12.nix
-+++ b/pkgs/applications/networking/cluster/nomad/0.12.nix
-@@ -2,6 +2,6 @@
- 
- callPackage ./generic.nix {
-   inherit buildGoPackage;
--  version = "0.12.6";
--  sha256 = "1fd7i50zc7g7d879bijh1ckvyq0h28169p6hw5ip71n71zhvvgp0";
-+  version = "0.12.7";
-+  sha256 = "0y1nwmpc4fqgjyb19n1f2w4y5k7fy4p68v2vnnry11nj3im7ia14";
- }
+This catches a lot of failures, and checkPhase on buildPythonApplication maps to installCheckPhase on mkDerivation.
+```suggestion
+  checkPhase = ''
+    $out/bin/barman --help > /dev/null
+  '';
+
+```
