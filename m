@@ -1,37 +1,41 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-rpi: 4.19.118 -> 5.4.61
-Date: Sun, 13 Sep 2020 04:38:17 +0000
-Message-ID: <97732.c691610976@nixpkgs.nixlore.dev>
-In-Reply-To: <97732@nixpkgs.nixlore.dev>
-References: <97732@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nvidia-x11.vulkan_beta: init at 450.56.11
+Date: Sun, 13 Sep 2020 04:40:00 +0000
+Message-ID: <97882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97732#issuecomment-691610976
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97882
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This brings rpi in line with default for mainline NixOS.
+- This is fetched from a different URL, so allow passing that explicitly.
 
-This shouldn't be a goal in itself.
+- There also isn't an nvidia-persistenced or nvidia-settings release for
+  this version, so use 450.57 instead. Also implement passing
+  persistenced and settings version explicitly.
 
-The goal with this vendor kernel should be to *stay compatible with the vendor's ecosystem*.
+See also https://github.com/NixOS/nixpkgs/pull/96057
 
-Last time I looked into that it wasn't clear what was up with the 5.4 branch. It was still unsupported.
+CC @eadwu
 
-Since then this was posted:
+###### Motivation for this change
 
- * https://www.raspberrypi.org/forums/viewtopic.php?t=269769
+###### Things done
 
-So it looks like this is *their* way forward with their custom kernel.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-* * *
-
-@doronbehar Since this is not exactly the mainline kernel, but still the foundation's fork, I don't know if that holds true. I would assume that since they are updating to it wholesale in Raspberry Pi OS that it should support their previous hardware too.
-
-I won't be set to test this just now, but for the record, if this ends up not being the case we'll have to make this an option where Raspberry Pi 0 through 2 get the older branch, while 3 through 4 gets the newer branch.
-
-* * *
-
-Currently building with #97883
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97882
+base-commit: 47ee595790cbe82b36e8bddb0d5bef11c783f127
