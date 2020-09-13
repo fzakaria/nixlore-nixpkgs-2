@@ -1,34 +1,38 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] python2Packages.cx_Freeze: remove
-Date: Sun, 13 Sep 2020 02:39:33 +0000
-Message-ID: <97879@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python2Packages.cx_Freeze: remove
+Date: Sun, 13 Sep 2020 02:39:34 +0000
+Message-ID: <97879.patch.4320a7d59401@nixpkgs.nixlore.dev>
+In-Reply-To: <97879@nixpkgs.nixlore.dev>
+References: <97879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97879/commits/4320a7d59401dec2acca86416b93b63330f66e5f
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 (cherry picked from commit e3912be86a9c75a22297e6d6e82e9248e25465d1)
-
-###### Motivation for this change
- Initial PR #97763
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97879
-base-commit: e0508c81809b12013bce95562d556b1e672e3541
+ pkgs/development/python-modules/cx_freeze/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/cx_freeze/default.nix b/pkgs/development/python-modules/cx_freeze/default.nix
+index e9292bfa737a..dd8b1dccc1c3 100644
+--- a/pkgs/development/python-modules/cx_freeze/default.nix
++++ b/pkgs/development/python-modules/cx_freeze/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, buildPythonPackage, fetchPypi, ncurses }:
++{ stdenv, buildPythonPackage, pythonOlder, fetchPypi, ncurses }:
+ 
+ buildPythonPackage rec {
+   pname = "cx_Freeze";
+@@ -9,6 +9,8 @@ buildPythonPackage rec {
+     sha256 = "44bbbcea3196b79da77cc22637cb28a825b51182d32209e8a3f6cd4042edc247";
+   };
+ 
++  disabled = pythonOlder "3.5";
++
+   propagatedBuildInputs = [ ncurses ];
+ 
+   # timestamp need to come after 1980 for zipfiles and nix store is set to epoch
