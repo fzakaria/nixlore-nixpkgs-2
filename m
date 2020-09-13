@@ -1,23 +1,40 @@
-From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unnethack: 5.2.0 -> 5.3.2
-Date: Sun, 13 Sep 2020 21:08:06 +0000
-Message-ID: <97595.rc487577601@nixpkgs.nixlore.dev>
-In-Reply-To: <97595.rc487480815@nixpkgs.nixlore.dev>
-References: <97595@nixpkgs.nixlore.dev> <97595.rc487480815@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] palemoon: 28.12.0 -> 28.13.0
+Date: Sun, 13 Sep 2020 21:14:49 +0000
+Message-ID: <97932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97595#discussion_r487577601
-X-GitHub-Login: Mathnerd314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97932
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/unnethack/default.nix b/pkgs/games/unnethack/default.nix
-> @@ -22,6 +24,13 @@ stdenv.mkDerivation rec {
->                     ];
->  
->    makeFlags = [ "GAMEPERM=744" ];
-> +  patches = [
-> +    (fetchpatch {
+(cherry picked from commit 5efe403c935af24b6a43092607cd48896f8bb537)
 
-Then there should be a comment in the manual on that. But there isn't: https://github.com/NixOS/nixpkgs/blob/master/doc/contributing/coding-conventions.xml#L862
+Backport of #97930
+
+###### Motivation for this change
+Version bump, CVE fixes.
+
+> Security issues fixed: CVE-2020-15664, CVE-2020-15666, CVE-2020-15667, CVE-2020-15668 and CVE-2020-15669.
+
+###### Things done
+
+Version bumped, mozconfig adjusted to upstream changes.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97932
+base-commit: 5d5307af500e36271077f880337eee84638f6320
