@@ -1,74 +1,37 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.gssapi: 1.6.2 -> 1.6.9
-Date: Sun, 13 Sep 2020 00:02:17 +0000
-Message-ID: <97873.patch.f56a8ba3a076@nixpkgs.nixlore.dev>
-In-Reply-To: <97873@nixpkgs.nixlore.dev>
-References: <97873@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] home-assistant: drop protobuf override
+Date: Sun, 13 Sep 2020 00:02:32 +0000
+Message-ID: <97874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97873/commits/f56a8ba3a076bac1254669ff492ccfbb144591a7
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97874
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gssapi/default.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/gssapi/default.nix b/pkgs/development/python-modules/gssapi/default.nix
-index 811d5f28ce7e..9013c7d978fd 100644
---- a/pkgs/development/python-modules/gssapi/default.nix
-+++ b/pkgs/development/python-modules/gssapi/default.nix
-@@ -1,14 +1,13 @@
- { stdenv
- , lib
- , buildPythonPackage
-+, pythonOlder
- , fetchFromGitHub
- , six
--, enum34
- , decorator
- , nose
- , krb5Full
- , darwin
--, isPy27
- , parameterized
- , shouldbe
- , cython
-@@ -18,13 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "gssapi";
--  version = "1.6.2";
-+  version = "1.6.9";
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "pythongssapi";
-     repo = "python-${pname}";
-     rev = "v${version}";
--    sha256 = "195x3zqzyv491i9hf7l4asmic5pb2w3l1r7bps89651wkb3mrz1l";
-+    sha256 = "1shm3pc0l2r91qadkpq4bx45my0165nw3kdcp0gw4lk50z215hag";
-   };
- 
-   # It's used to locate headers
-@@ -41,7 +41,7 @@ buildPythonPackage rec {
-   propagatedBuildInputs =  [
-     decorator
-     six
--  ] ++ lib.optional isPy27 enum34;
-+  ];
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     darwin.apple_sdk.frameworks.GSS
-@@ -55,7 +55,8 @@ buildPythonPackage rec {
-     six
-   ];
- 
--  doCheck = !stdenv.isDarwin; # many failures on darwin
-+  doCheck = pythonOlder "3.8"  # `shouldbe` not available
-+    && !stdenv.isDarwin;  # many failures on darwin
- 
-   # skip tests which fail possibly due to be an upstream issue (see
-   # https://github.com/pythongssapi/python-gssapi/issues/220)
+Backports #97870, which fixes the esphome integration in home-assistant.
+```
+aioesphome was updated to 2.6.3 which requires protobuf>=3.12.2,<4.0.
+
+(cherry picked from commit 68c4099d7349236870e91eafd251edba245634c3)
+```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97874
+base-commit: 81a70da6e3c8712cbf2220e76f1e03b1afb1cbb9
