@@ -1,15 +1,16 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/zfs: Fix boot.zfs.forceImportAll
-Date: Sat, 12 Sep 2020 23:26:32 +0000
-Message-ID: <95751.c691571561@nixpkgs.nixlore.dev>
-In-Reply-To: <95751@nixpkgs.nixlore.dev>
-References: <95751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/postgresql: replace extraConfig option with settings option
+Date: Sun, 13 Sep 2020 01:28:28 +0000
+Message-ID: <95880.c691587927@nixpkgs.nixlore.dev>
+In-Reply-To: <95880@nixpkgs.nixlore.dev>
+References: <95880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95751#issuecomment-691571561
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95880#issuecomment-691587927
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@asdf8dfafjk I have changed the default so that it matches the previous behaviour. Thanks for the diligence. :)
+I think I have already made my perspective clear, thanks.
+Please make sure you put something in the 20.09 release notes about this.
