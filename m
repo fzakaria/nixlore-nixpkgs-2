@@ -1,35 +1,36 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "Olli Helenius" <liff@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kismet: 2020-04-R2 -> 2020-09-R2
-Date: Sun, 13 Sep 2020 18:56:19 +0000
-Message-ID: <97928@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kismet: 2020-04-R2 -> 2020-09-R2
+Date: Sun, 13 Sep 2020 18:56:20 +0000
+Message-ID: <97928.patch.355ad5f1f818@nixpkgs.nixlore.dev>
+In-Reply-To: <97928@nixpkgs.nixlore.dev>
+References: <97928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97928/commits/355ad5f1f818804e94182cd9fbedd406bfdd799a
 X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Kismet 2020-04-R2 fails to build but a later release works fine.
-
-ZHF: #97479
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97928
-base-commit: f5fdc6b240ebd83d3f2bc607b75216264930682e
+ pkgs/applications/networking/sniffers/kismet/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/sniffers/kismet/default.nix b/pkgs/applications/networking/sniffers/kismet/default.nix
+index 93ccf254a3a4..61d149ba5b8e 100644
+--- a/pkgs/applications/networking/sniffers/kismet/default.nix
++++ b/pkgs/applications/networking/sniffers/kismet/default.nix
+@@ -10,11 +10,11 @@ assert !withPython;
+ 
+ stdenv.mkDerivation rec {
+   pname = "kismet";
+-  version = "2020-04-R2";
++  version = "2020-09-R2";
+ 
+   src = fetchurl {
+     url = "https://www.kismetwireless.net/code/${pname}-${version}.tar.xz";
+-    sha256 = "0hxmaln0y6bk9m1rshr4swmg0sqy3ic693vfk8haj7f5gnph96cm";
++    sha256 = "1n6y6sgqf50bng8n0mhs2r1w0ak14mv654sqay72a78wh2s7ywzg";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
