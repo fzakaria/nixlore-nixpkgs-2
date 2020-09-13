@@ -1,24 +1,30 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.brother: 0.1.14 -> 0.1.17
-Date: Sun, 13 Sep 2020 16:29:23 +0000
-Message-ID: <97907.rc487549507@nixpkgs.nixlore.dev>
-In-Reply-To: <97907.rc487548976@nixpkgs.nixlore.dev>
-References: <97907@nixpkgs.nixlore.dev> <97907.rc487548976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hacksaw: init as 1.0.4
+Date: Sun, 13 Sep 2020 16:31:03 +0000
+Message-ID: <97891.rc487549683@nixpkgs.nixlore.dev>
+In-Reply-To: <97891.patch.fbe690aaee4a@nixpkgs.nixlore.dev>
+References: <97891@nixpkgs.nixlore.dev> <97891.patch.fbe690aaee4a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97907#discussion_r487549507
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97891#discussion_r487549683
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/brother/default.nix b/pkgs/development/python-modules/brother/default.nix
-> @@ -4,14 +4,14 @@
->  
->  buildPythonPackage rec {
->    pname = "brother";
-> -  version = "0.1.14";
-> +  version = "0.1.17";
->    disabled = pythonOlder "3.6";
+> diff --git a/pkgs/tools/misc/hacksaw/default.nix b/pkgs/tools/misc/hacksaw/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ pkg-config python3 ];
+> +
+> +  buildInputs = [ libXrandr libX11 ];
+> +
+> +  src = fetchCrate {
+> +    inherit pname version;
+> +    sha256 = "sha256-HRYTiccXU8DboAwZAr2gfzXUs8igSiFDpOEGtHpI0dA=";
 
-Good catch. I forgot to nixpkgs-review.
+until minver gets bumped, please use base32 hashes, or use the "hash" attr
+```suggestion
+    sha256 = "1l6i91xb81p1li1j2jm0r2rx8dbzl2yh468cl3dw0lqpqy4i65hx";
+```
