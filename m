@@ -1,17 +1,19 @@
-From: "TethysSvensson" <TethysSvensson@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] busybox: Fix 404 error by using git instead
-Date: Sun, 13 Sep 2020 11:12:50 +0000
-Message-ID: <97894.c691657680@nixpkgs.nixlore.dev>
-In-Reply-To: <97894@nixpkgs.nixlore.dev>
-References: <97894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: 246 -> 246.4
+Date: Sun, 13 Sep 2020 11:14:23 +0000
+Message-ID: <97658.r487297501@nixpkgs.nixlore.dev>
+In-Reply-To: <97658@nixpkgs.nixlore.dev>
+References: <97658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97894#issuecomment-691657680
-X-GitHub-Login: TethysSvensson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97658#pullrequestreview-487297501
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pbogdan If you are okay with this, I would prefer to get it merged as-is.
+Approved.
 
-I am getting a bit tired of bikeshedding how to get this file, since I have already tried four different methods for based on reiews (inlining the file in the nixpkgs repo, downloading from a debian tarball, downloading using `fetchgit` and now downloading via `fetchFromGitLab`).
+Still boots on my laptop. Checked some systemd services and journalctl - seems to be fine. Built without the bash-completion test-suite.
+
+Reviewed-by: mohe2015 <mohe2015@users.noreply.github.com>
