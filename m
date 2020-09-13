@@ -1,33 +1,78 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.python-snap7: init 0.11
-Date: Sun, 13 Sep 2020 04:04:59 +0000
-Message-ID: <97881@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.python-snap7: init 0.11
+Date: Sun, 13 Sep 2020 04:05:00 +0000
+Message-ID: <97881.patch.0dba8adaab7e@nixpkgs.nixlore.dev>
+In-Reply-To: <97881@nixpkgs.nixlore.dev>
+References: <97881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97881/commits/0dba8adaab7e7e1d1d2649a29021254cb3375a5f
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New package
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97881
-base-commit: 5e891fd07339fa6e388e75e07637e8de1088cca1
+ .../python-modules/python-snap7/default.nix   | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-snap7/default.nix
+
+diff --git a/pkgs/development/python-modules/python-snap7/default.nix b/pkgs/development/python-modules/python-snap7/default.nix
+new file mode 100644
+index 000000000000..06e1185e3430
+--- /dev/null
++++ b/pkgs/development/python-modules/python-snap7/default.nix
+@@ -0,0 +1,37 @@
++{ lib, buildPythonPackage, snap7, fetchFromGitHub, six, setuptools }:
++
++buildPythonPackage rec {
++  pname = "python-snap7";
++  version = "0.11";
++
++  src = fetchFromGitHub {
++    owner = "gijzelaerr";
++    repo = "python-snap7";
++    rev = "899a94c6eeca76fb9b18afd5056e5003646d7f94";
++    sha256 = "169zd1nxq86nmi6132vxl1f6wxm9w3waihq2wn14kkmld1vkmvfd";
++  };
++
++  propagatedBuildInputs = [ setuptools six ];
++
++  prePatch = ''
++    substituteInPlace snap7/common.py \
++      --replace "lib_location = None" "lib_location = '${snap7}/lib/libsnap7.so'"
++  '';
++
++  # Tests require root privileges to open privilaged ports
++  # We cannot run them
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "snap7"
++    "snap7.six"
++    "snap7.util"
++  ];
++
++  meta = with lib; {
++    description = "Python wrapper for the snap7 PLC communication library ";
++    homepage = "https://github.com/gijzelaerr/python-snap7";
++    license = licenses.mit;
++    maintainers = with maintainers; [ freezeboy ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ca39973e0025..8995123da766 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5744,6 +5744,10 @@ in {
+ 
+   python-slugify = callPackage ../development/python-modules/python-slugify { };
+ 
++  python-snap7 = callPackage ../development/python-modules/python-snap7 {
++    inherit (pkgs) snap7;
++  };
++
+   python-snappy = callPackage ../development/python-modules/python-snappy { inherit (pkgs) snappy; };
+ 
+   python-socketio = callPackage ../development/python-modules/python-socketio { };
