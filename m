@@ -1,26 +1,26 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.brother: 0.1.14 -> 0.1.17
-Date: Sun, 13 Sep 2020 16:24:20 +0000
-Message-ID: <97907.rc487548976@nixpkgs.nixlore.dev>
-In-Reply-To: <97907.patch.5ed90d351af1@nixpkgs.nixlore.dev>
-References: <97907@nixpkgs.nixlore.dev> <97907.patch.5ed90d351af1@nixpkgs.nixlore.dev>
+Date: Sun, 13 Sep 2020 16:24:42 +0000
+Message-ID: <97907.r487320983@nixpkgs.nixlore.dev>
+In-Reply-To: <97907@nixpkgs.nixlore.dev>
+References: <97907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97907#discussion_r487548976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97907#pullrequestreview-487320983
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/brother/default.nix b/pkgs/development/python-modules/brother/default.nix
-> @@ -4,14 +4,14 @@
->  
->  buildPythonPackage rec {
->    pname = "brother";
-> -  version = "0.1.14";
-> +  version = "0.1.17";
->    disabled = pythonOlder "3.6";
+this packages uses async/await, thus only>=python3.8
+```
 
-```suggestion
-  disabled = pythonOlder "3.8";
+self = <brother.Brother object at 0x7ffff4ff5590>
+
+    async def async_update(self):  # pylint:disable=too-many-branches
+        """Update data from printer."""
+>       raw_data = await self._get_data()
+E       TypeError: object NoneType can't be used in 'await' expression
+
+brother/__init__.py:67: TypeError
 ```
