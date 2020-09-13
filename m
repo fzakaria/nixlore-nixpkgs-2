@@ -1,37 +1,39 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "Olli Helenius" <liff@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uqm: fix build
-Date: Sun, 13 Sep 2020 16:46:00 +0000
-Message-ID: <97919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uqm: fix build
+Date: Sun, 13 Sep 2020 16:46:01 +0000
+Message-ID: <97919.patch.bfb5c2819f5d@nixpkgs.nixlore.dev>
+In-Reply-To: <97919@nixpkgs.nixlore.dev>
+References: <97919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97919/commits/bfb5c2819f5d8d356659a95e78b3507c7edd433d
 X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ZHF: #97479
-
-###### Things done
-
-1. The build failed with impurity error due to it wanting to write to `/tmp`. Replaced with `$TMP`.
-1. The game expects libpng to be available but the build doesn’t seem to link to it in any way. Added explicitly with patchelf.
-1. Enabled release build mode (debug build was default).
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97919
-base-commit: 54a0a400f2d1ab30764cf752dd107a86fef11ffa
+ pkgs/games/uqm/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/games/uqm/default.nix b/pkgs/games/uqm/default.nix
+index bce8fde3acd6..b2a5b5fe3184 100644
+--- a/pkgs/games/uqm/default.nix
++++ b/pkgs/games/uqm/default.nix
+@@ -65,6 +65,8 @@ in stdenv.mkDerivation rec {
+     ln -s "${videos}" "uqm-${version}/content/addons/3dovideo"
+   '';
+ 
++  NIX_LDFLAGS = "-lpng";
++
+   postPatch = ''
+     # Using _STRINGS_H as include guard conflicts with glibc.
+     sed -i -e '/^#/s/_STRINGS_H/_UQM_STRINGS_H/g' src/uqm/comm/*/strings.h
+@@ -79,6 +81,7 @@ in stdenv.mkDerivation rec {
+     echo "INPUT_install_bindir_VALUE='$out/bin'" >> config.state
+     echo "INPUT_install_libdir_VALUE='$out/lib'" >> config.state
+     echo "INPUT_install_sharedir_VALUE='$out/share'" >> config.state
++    echo "CHOICE_debug_VALUE=nodebug" >> config.state
+     PREFIX=$out ./build.sh uqm config
+   '';
+ 
