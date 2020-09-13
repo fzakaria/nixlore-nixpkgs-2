@@ -1,36 +1,28 @@
-From: "Olli Helenius" <liff@iki.fi>
+From: "alexbakker" <alexbakker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kismet: 2020-04-R2 -> 2020-09-R2
-Date: Sun, 13 Sep 2020 18:56:20 +0000
-Message-ID: <97928.patch.355ad5f1f818@nixpkgs.nixlore.dev>
-In-Reply-To: <97928@nixpkgs.nixlore.dev>
-References: <97928@nixpkgs.nixlore.dev>
+Subject: Re: Firefox segfaults immediately when started (if using hardened NixOS profile)
+Date: Sun, 13 Sep 2020 19:07:12 +0000
+Message-ID: <97898.c691711282@nixpkgs.nixlore.dev>
+In-Reply-To: <97898@nixpkgs.nixlore.dev>
+References: <97898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97928/commits/355ad5f1f818804e94182cd9fbedd406bfdd799a
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97898#issuecomment-691711282
+X-GitHub-Login: alexbakker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/sniffers/kismet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> And it works just fine for me.
 
-diff --git a/pkgs/applications/networking/sniffers/kismet/default.nix b/pkgs/applications/networking/sniffers/kismet/default.nix
-index 93ccf254a3a4..61d149ba5b8e 100644
---- a/pkgs/applications/networking/sniffers/kismet/default.nix
-+++ b/pkgs/applications/networking/sniffers/kismet/default.nix
-@@ -10,11 +10,11 @@ assert !withPython;
- 
- stdenv.mkDerivation rec {
-   pname = "kismet";
--  version = "2020-04-R2";
-+  version = "2020-09-R2";
- 
-   src = fetchurl {
-     url = "https://www.kismetwireless.net/code/${pname}-${version}.tar.xz";
--    sha256 = "0hxmaln0y6bk9m1rshr4swmg0sqy3ic693vfk8haj7f5gnph96cm";
-+    sha256 = "1n6y6sgqf50bng8n0mhs2r1w0ak14mv654sqay72a78wh2s7ywzg";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+Are you also on 20.09?
+
+> What kind of environment are you running in?
+
+Since upgrading to 20.09, this issue appears on both of my machines. One has an Intel 7200U and uses integrated graphics. The other has an AMD 3900X and an RX 590.
+
+Firefox worked fine on 20.03.
+
+> Anything in `LD_LIBRARY_PATH` or `LD_PRELOAD` that
+could interfere with this?
+
+I don't manually set LD_LIBRARY_PATH or LD_PRELOAD, if that's what you mean.
