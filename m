@@ -1,36 +1,40 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.pamqp: revert bump to fix pythonPackages.rabbitpy, bump pythonPackages.rabbitpy
-Date: Sun, 13 Sep 2020 23:41:44 +0000
-Message-ID: <97941@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Revert "python: pamqp: 2.3.0 -> 3.0.1"
+Date: Sun, 13 Sep 2020 23:41:45 +0000
+Message-ID: <97941.patch.70f874745da6@nixpkgs.nixlore.dev>
+In-Reply-To: <97941@nixpkgs.nixlore.dev>
+References: <97941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97941/commits/70f874745da68590926cbd5909ae5537c8c838f0
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHF: #97479
+No version of pythonPackages.rabbitpy currently exists that supports 3.0.1
 
-In attempting to fix `pythonPackages.rabbitpy` for ZHF I realized it wouldn't be possible with the recent bump of `pythonPackages.pamqp`, because no version of `rabbitpy` yet exists that supports `pamqp` 3.x. Seeing as there's only one other package (`pythonPackages.aioamqp`) depending on `pamqp`, and it seems fine with the old 2.3.0, I wondered if the best thing to do would be just to revert the bump for this release?
-
-At the same time I bumped `rabbitpy` itself as I realized it was due.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This reverts commit 4250cdeee909dc9038b9048d82d19c52488a93c7.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97941
-base-commit: 687ae42f20391cbddc94518d6feafebddddbe694
+ pkgs/development/python-modules/pamqp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pamqp/default.nix b/pkgs/development/python-modules/pamqp/default.nix
+index 8353e8d7895f..09cda2797300 100644
+--- a/pkgs/development/python-modules/pamqp/default.nix
++++ b/pkgs/development/python-modules/pamqp/default.nix
+@@ -9,12 +9,12 @@
+ }:
+ 
+ buildPythonPackage rec {
+-  version = "3.0.1";
++  version = "2.3.0";
+   pname = "pamqp";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0a9b49bde3f554ec49b47ebdb789133979985f24d5f4698935ed589a2d4392a4";
++    sha256 = "1s4lwbsiikz3czqad7jarb7k303q0wamla0rirghvwl9bslgbl2w";
+   };
+ 
+   buildInputs = [ mock nose pep8 pylint mccabe ];
