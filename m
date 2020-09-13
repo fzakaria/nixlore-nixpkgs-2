@@ -1,56 +1,23 @@
-From: "Christoph Neidahl" <christoph.neidahl@gmail.com>
+From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] palemoon: 28.12.0 -> 28.13.0
-Date: Sun, 13 Sep 2020 21:04:43 +0000
-Message-ID: <97931.patch.9103fba5a026@nixpkgs.nixlore.dev>
-In-Reply-To: <97931@nixpkgs.nixlore.dev>
-References: <97931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unnethack: 5.2.0 -> 5.3.2
+Date: Sun, 13 Sep 2020 21:08:06 +0000
+Message-ID: <97595.rc487577601@nixpkgs.nixlore.dev>
+In-Reply-To: <97595.rc487480815@nixpkgs.nixlore.dev>
+References: <97595@nixpkgs.nixlore.dev> <97595.rc487480815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97931/commits/9103fba5a026ade984844845ee60265e0feec969
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97595#discussion_r487577601
+X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5efe403c935af24b6a43092607cd48896f8bb537)
----
- .../applications/networking/browsers/palemoon/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/games/unnethack/default.nix b/pkgs/games/unnethack/default.nix
+> @@ -22,6 +24,13 @@ stdenv.mkDerivation rec {
+>                     ];
+>  
+>    makeFlags = [ "GAMEPERM=744" ];
+> +  patches = [
+> +    (fetchpatch {
 
-diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
-index b8767636f653..9fcd387623e4 100644
---- a/pkgs/applications/networking/browsers/palemoon/default.nix
-+++ b/pkgs/applications/networking/browsers/palemoon/default.nix
-@@ -16,13 +16,13 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "palemoon";
--  version = "28.12.0";
-+  version = "28.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "MoonchildProductions";
-     repo = "Pale-Moon";
-     rev = "${version}_Release";
--    sha256 = "1cc75972nhmxkkynkky1m2fijbf3qlzvpxsd98mxlx0b7h4d3l5l";
-+    sha256 = "1lza6239kb32wnwd9cwddn11npg1qx7p69l7qy63h9c59w29iypa";
-     fetchSubmodules = true;
-   };
- 
-@@ -88,12 +88,16 @@ in stdenv.mkDerivation rec {
-     ac_add_options --disable-debug
-     ac_add_options --disable-necko-wifi
-     ac_add_options --disable-updater
-+
-     ac_add_options --with-pthreads
- 
-     # Please see https://www.palemoon.org/redist.shtml for restrictions when using the official branding.
-     ac_add_options --enable-official-branding
-     export MOZILLA_OFFICIAL=1
- 
-+    # For versions after 28.12.0
-+    ac_add_options --enable-phoenix-extensions
-+
-     ac_add_options --x-libraries=${lib.makeLibraryPath [ xorg.libX11 ]}
- 
-     export MOZ_PKG_SPECIAL=gtk$_GTK_VERSION
+Then there should be a comment in the manual on that. But there isn't: https://github.com/NixOS/nixpkgs/blob/master/doc/contributing/coding-conventions.xml#L862
