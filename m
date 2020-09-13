@@ -1,22 +1,33 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "pkern" <pkern@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: restic: module path example wrong
-Date: Sun, 13 Sep 2020 21:28:27 +0000
-Message-ID: <97821.c691728117@nixpkgs.nixlore.dev>
-In-Reply-To: <97821@nixpkgs.nixlore.dev>
-References: <97821@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/prometheus: Support environmentFile
+Date: Sun, 13 Sep 2020 21:29:40 +0000
+Message-ID: <97933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97821#issuecomment-691728117
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97933
+X-GitHub-Login: pkern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure what's going on here.  The option declaration at https://github.com/NixOS/nixpkgs-channels/blob/nixos-unstable/nixos/modules/services/backup/restic.nix#L95 does not contain a comma in its ``example``, and when I run `man configuration.nix` locally I don't have a comma in the example value either.
+###### Motivation for this change
 
-I wonder if this is a bug in the way that https://search.nixos.org renders its results?  The same issue is present in lots of other cases, for example:
+For the same reason Alertmanager supports environmentFile to pass secrets along, it is useful to support the same for Prometheus' configuration to store authentication/bearer tokens outside the Nix store.
 
-* `boot.initrd.network.ssh.hostKeys`: https://search.nixos.org/options?show=boot.initrd.network.ssh.hostKeys&query=hostKeys&from=0&size=30&sort=alpha_asc&channel=unstable#disabled
-* `hardware.printers.ensurePrinters.*.deviceUri`: https://search.nixos.org/options?show=hardware.printers.ensurePrinters.*.deviceUri&query=ensurePrinters&from=0&size=30&sort=alpha_asc&channel=unstable#disabled
+###### Things done
 
-... but interestingly, not `hardware.opengl.extraPackages`, whose example has a `with pkgs;` in front of it: https://search.nixos.org/options?show=hardware.opengl.extraPackages&query=opengl&from=0&size=30&sort=alpha_asc&channel=unstable#disabled
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97933
+base-commit: 680d3201230c7864755bff80fcdef30d7487500a
