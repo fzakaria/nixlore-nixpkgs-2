@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotify-cli: Add version and commit to ldflags
-Date: Mon, 14 Sep 2020 10:57:33 +0000
-Message-ID: <97865.c691978647@nixpkgs.nixlore.dev>
-In-Reply-To: <97865@nixpkgs.nixlore.dev>
-References: <97865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] add nodePackages vega-cli and vega-lite
+Date: Mon, 14 Sep 2020 11:20:16 +0000
+Message-ID: <97908.c691988912@nixpkgs.nixlore.dev>
+In-Reply-To: <97908@nixpkgs.nixlore.dev>
+References: <97908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97865#issuecomment-691978647
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97908#issuecomment-691988912
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Ported to stable as 23ff83bbf8bd13fa8922e0d4a02201f50864d648.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/299
