@@ -1,15 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: unset SDKROOT on Darwin
-Date: Mon, 14 Sep 2020 05:37:51 +0000
-Message-ID: <97000.merged.1600061871@nixpkgs.nixlore.dev>
-In-Reply-To: <97000@nixpkgs.nixlore.dev>
-References: <97000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lyrebird: init at 1.1.0
+Date: Mon, 14 Sep 2020 08:53:27 +0000
+Message-ID: <96895.c691917571@nixpkgs.nixlore.dev>
+In-Reply-To: <96895@nixpkgs.nixlore.dev>
+References: <96895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97000
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96895#issuecomment-691917571
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f92809bcee268150d7c03ab2be6a7d5d2527ee83.
+Rebased on current master, I hope that helps with the fontconfig cache issue.
