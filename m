@@ -1,17 +1,29 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Introduce `types.orderOf`
-Date: Mon, 14 Sep 2020 14:30:25 +0000
-Message-ID: <97392.c692096322@nixpkgs.nixlore.dev>
-In-Reply-To: <97392@nixpkgs.nixlore.dev>
-References: <97392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rust-analyzer: 2020-08-24 -> 2020-09-14 and some clean-up
+Date: Mon, 14 Sep 2020 14:32:22 +0000
+Message-ID: <97444.rc487979339@nixpkgs.nixlore.dev>
+In-Reply-To: <97444.rc487914889@nixpkgs.nixlore.dev>
+References: <97444@nixpkgs.nixlore.dev> <97444.rc487914889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97392#issuecomment-692096322
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97444#discussion_r487979339
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In particular, I don’t know if you can actually have any guarantees about the result being acyclic by modeling it this way?
+> diff --git a/pkgs/development/tools/rust/rust-analyzer/default.nix b/pkgs/development/tools/rust/rust-analyzer/default.nix
+> @@ -1,12 +1,18 @@
+> [...]
+> +    sha256 = "1yz3s40m4snw3h480cz562mbh5yrsqliynchra0wvyhajg9n8w0s";
+> +    cargoSha256 = "08b41y8hnvm3yqiq6zs295nr4gx09r6p8fflrfyl35ihv67a7jwn";
+> +
+> +    patches = [
+> +      # FIXME: Temporary fix for our rust 1.45.0 since rust-analyzer requires 1.46.0
+> +      ./no-loop-in-const-fn.patch
+> +      ./no-option-zip.patch
+> +    ];
 
-Also properties I would expect from a DAG, like “if B is a subtree and A is before B, then every child of B is after A” are not a given.
+:thinking: But it's temporary.
+
+Well, I'm not quite sure what should be put in generic file. You mean all about "how to build", yeah?
