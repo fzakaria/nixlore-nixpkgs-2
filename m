@@ -1,55 +1,35 @@
-From: "Travis CI" <travis@travis-ci.org>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitAndTools.git-machete: 2.15.4 -> 2.15.5
-Date: Mon, 14 Sep 2020 15:56:33 +0000
-Message-ID: <97981.patch.6d0c57fb934f@nixpkgs.nixlore.dev>
-In-Reply-To: <97981@nixpkgs.nixlore.dev>
-References: <97981@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] python27Packages.anytree: fix build
+Date: Mon, 14 Sep 2020 15:59:36 +0000
+Message-ID: <97982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97981/commits/6d0c57fb934f18f0e513685981bad0e2f1f9f723
-X-GitHub-Login: PawelLipski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97982
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ###### Motivation for this change
-Update to latest upstream version
+
+Backport of #97847 to ``release-20.09``. **NOTE: the original PR went to ``staging``, not sure if this one should target ``staging-20.09`` as well**
+
+ZHF: #97479
 
 ###### Things done
- * [ ]  Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
- * Built on platform(s)
 
-   * [x]  NixOS
-   * [ ]  macOS
-   * [ ]  other Linux distributions
- * [ ]  Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
- * [ ]  Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
- * [x]  Tested execution of all binary files (usually in `./result/bin/`)
- * [ ]  Determined the impact on package closure size (by running `nix path-info -S` before and after)
- * [ ]  Ensured that relevant documentation is up to date
- * [x]  Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-###### Notify maintainers
-cc @blitz @Ma27 @tfc @worldofpeace
 ---
- .../version-management/git-and-tools/git-machete/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/version-management/git-and-tools/git-machete/default.nix b/pkgs/applications/version-management/git-and-tools/git-machete/default.nix
-index a7d8080708eb..2e1c790348e1 100644
---- a/pkgs/applications/version-management/git-and-tools/git-machete/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git-machete/default.nix
-@@ -4,11 +4,11 @@
- 
- buildPythonApplication rec {
-   pname = "git-machete";
--  version = "2.15.4";
-+  version = "2.15.5";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0n2lrsjs3flfv7650yfhck1c96wkn41cv49440m7csy5yw16zlim";
-+    sha256 = "11an0hwva1jlf9y7vd9mscs4g6lzja1rwizsani6411xs6m121a3";
-   };
- 
-   nativeBuildInputs = [ installShellFiles pbr ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/97982
+base-commit: 5f5d8947d2583eeeba7b9e350506e15d6632af1e
