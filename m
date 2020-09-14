@@ -1,21 +1,18 @@
 From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.parse: 1.16.0 -> 1.18.0, python-docx: run behave tests
-Date: Mon, 14 Sep 2020 13:56:21 +0000
-Message-ID: <97737.c692069477@nixpkgs.nixlore.dev>
-In-Reply-To: <97737@nixpkgs.nixlore.dev>
-References: <97737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zict: disable python 2 and 3.5.
+Date: Mon, 14 Sep 2020 14:00:08 +0000
+Message-ID: <97605.c692071783@nixpkgs.nixlore.dev>
+In-Reply-To: <97605@nixpkgs.nixlore.dev>
+References: <97605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97737#issuecomment-692069477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97605#issuecomment-692071783
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can disable only that test if using ``pytestCheckHook`` and ``disableTests``
+Can you break this into 3 commits, one per file? You can do this with ``git reset --soft HEAD~1``, then individually commit & force-push ``git push -f``.
 
-```nix
-checkInputs = [ pytestCheckHook ... ];
-
-disabledTests = lib.optionals stdenv.isDarwin [ "test_step_decorator_async_run_until_complete" ];
-```
+PR & commit titles should also be named something like ``python27Packages.zict: disable`` (NOTE the pythonPackages prefix especially).
+Thanks for the PR!
