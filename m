@@ -1,65 +1,59 @@
 From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] orocos-kdl: init at 1.4.0
-Date: Mon, 14 Sep 2020 20:35:12 +0000
-Message-ID: <97998.patch.1768d17d7155@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.pykdl: init at 1.4.0
+Date: Mon, 14 Sep 2020 20:35:13 +0000
+Message-ID: <97998.patch.a4deb66daed9@nixpkgs.nixlore.dev>
 In-Reply-To: <97998@nixpkgs.nixlore.dev>
 References: <97998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97998/commits/1768d17d715508235913e9b5930eb2206d00beb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97998/commits/a4deb66daed9dc98e7e7319f3b08abfb5e60214d
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/orocos-kdl/default.nix          | 26 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/libraries/orocos-kdl/default.nix
+ .../python-modules/pykdl/default.nix          | 20 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pykdl/default.nix
 
-diff --git a/pkgs/development/libraries/orocos-kdl/default.nix b/pkgs/development/libraries/orocos-kdl/default.nix
+diff --git a/pkgs/development/python-modules/pykdl/default.nix b/pkgs/development/python-modules/pykdl/default.nix
 new file mode 100644
-index 000000000000..094ee544649d
+index 000000000000..5fc38cd5dd4d
 --- /dev/null
-+++ b/pkgs/development/libraries/orocos-kdl/default.nix
-@@ -0,0 +1,26 @@
-+{ lib, stdenv, fetchFromGitHub, cmake, eigen }:
++++ b/pkgs/development/python-modules/pykdl/default.nix
+@@ -0,0 +1,20 @@
++{ lib, stdenv, toPythonModule, cmake, orocos-kdl, python, sip }:
 +
-+stdenv.mkDerivation rec {
-+  pname = "orocos-kdl";
-+  version = "1.4.0";
++toPythonModule (stdenv.mkDerivation {
++  pname = "pykdl";
++  inherit (orocos-kdl) version src;
 +
-+  src = fetchFromGitHub {
-+    owner = "orocos";
-+    repo = "orocos_kinematics_dynamics";
-+    rev = "v${version}";
-+    sha256 = "0qj56j231h0rnjbglakammxn2lwmhy5f2qa37v1f6pcn81dn13vv";
-+  };
-+
-+  sourceRoot = "source/orocos_kdl";
++  sourceRoot = "source/python_orocos_kdl";
 +
 +  nativeBuildInputs = [ cmake ];
-+  buildInputs = [ eigen ];
++  buildInputs = [ orocos-kdl ];
++  propagatedBuildInputs = [ python sip ];
 +
 +  meta = with lib; {
-+    description = "Kinematics and Dynamics Library";
++    description = "Kinematics and Dynamics Library (Python bindings)";
 +    homepage = "https://www.orocos.org/kdl.html";
 +    license = licenses.lgpl21Only;
 +    maintainers = with maintainers; [ lopsided98 ];
 +    platforms = platforms.all;
 +  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bc1c16f474a0..70d072269981 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9474,6 +9474,8 @@ in
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e17ccce7f27f..b6941e97d58f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4976,6 +4976,8 @@ in {
  
-   orc = callPackage ../development/compilers/orc { };
+   pyjwt = callPackage ../development/python-modules/pyjwt { };
  
-+  orocos-kdl = callPackage ../development/libraries/orocos-kdl { };
++  pykdl = callPackage ../development/python-modules/pykdl { };
 +
-   metaocaml_3_09 = callPackage ../development/compilers/ocaml/metaocaml-3.09.nix { };
+   pykdtree = callPackage ../development/python-modules/pykdtree { inherit (pkgs.llvmPackages) openmp; };
  
-   ber_metaocaml = callPackage ../development/compilers/ocaml/ber-metaocaml.nix { };
+   pykeepass = callPackage ../development/python-modules/pykeepass { };
