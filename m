@@ -1,38 +1,46 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sozu: 0.11.46 -> 0.11.50; fix Darwin build
-Date: Mon, 14 Sep 2020 04:53:04 +0000
-Message-ID: <97949@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sozu: 0.11.46 -> 0.11.50; fix Darwin build
+Date: Mon, 14 Sep 2020 04:53:05 +0000
+Message-ID: <97949.patch.7cc977e1823b@nixpkgs.nixlore.dev>
+In-Reply-To: <97949@nixpkgs.nixlore.dev>
+References: <97949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97949/commits/7cc977e1823b58283bcf0980ca4a46eb5d4e453b
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-darwin build failing https://hydra.nixos.org/build/126539600
-
-###### Things done
-
-update sozu to 0.11.50
-
-add missing security dependency for Darwin
-
-@filalex77 let me know if anything
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97949
-base-commit: 45b9b512a16a07b09a83312f8d300ed427326da1
+ pkgs/servers/sozu/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/sozu/default.nix b/pkgs/servers/sozu/default.nix
+index 1e8083587055..c6b3ca7f6210 100644
+--- a/pkgs/servers/sozu/default.nix
++++ b/pkgs/servers/sozu/default.nix
+@@ -1,17 +1,19 @@
+-{ stdenv, rustPlatform, fetchFromGitHub }:
++{ stdenv, rustPlatform, fetchFromGitHub, Security }:
+ 
+ rustPlatform.buildRustPackage rec {
+     pname = "sozu";
+-    version = "0.11.46";
++    version = "0.11.50";
+ 
+     src = fetchFromGitHub {
+         owner = "sozu-proxy";
+         repo = pname;
+         rev = version;
+-        sha256 = "0anng5qvdx9plxs9qqr5wmjjz0gx5113jq28xwbxaaklvd4ni7cm";
++        sha256 = "1srg2b8vwc4vp07kg4fizqj1rbm9hvf6hj1mjdh6yvb9cpbw3jz7";
+     };
+ 
+-    cargoSha256 = "19c2s9h4jk9pff72wdqw384mvrf40d8x4sx7qysnpb4hayq2ijh3";
++    cargoSha256 = "5WOigCiQZQ5DaTd15vV8pUh8Xl3UIe9yLG1ptUtY+iA=";
++
++    buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security ];
+ 
+     meta = with stdenv.lib; {
+         description = "Open Source HTTP Reverse Proxy built in Rust for Immutable Infrastructures";
