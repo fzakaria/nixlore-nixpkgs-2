@@ -1,37 +1,39 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] openresty: 1.15.8.3 -> 1.17.8.2
-Date: Mon, 14 Sep 2020 11:35:44 +0000
-Message-ID: <97973@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openresty: 1.15.8.3 -> 1.17.8.2
+Date: Mon, 14 Sep 2020 11:35:45 +0000
+Message-ID: <97973.patch.f340ba403bcb@nixpkgs.nixlore.dev>
+In-Reply-To: <97973@nixpkgs.nixlore.dev>
+References: <97973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97973/commits/f340ba403bcbe1fadae70ccaaac778fce6b7cb78
 X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport of #97078 for 20.09
-
-ZHF: #97479
-
-cc @NixOS/nixos-release-managers
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit aca8ce740bb5930a51376876b02a6d0f462ec0c6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97973
-base-commit: 23ff83bbf8bd13fa8922e0d4a02201f50864d648
+ pkgs/servers/http/openresty/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/http/openresty/default.nix b/pkgs/servers/http/openresty/default.nix
+index d845d92ec8a5..734dfb041403 100644
+--- a/pkgs/servers/http/openresty/default.nix
++++ b/pkgs/servers/http/openresty/default.nix
+@@ -8,12 +8,12 @@
+ 
+ callPackage ../nginx/generic.nix args rec {
+   pname = "openresty";
+-  nginxVersion = "1.15.8";
+-  version = "${nginxVersion}.3";
++  nginxVersion = "1.17.8";
++  version = "${nginxVersion}.2";
+ 
+   src = fetchurl {
+     url = "https://openresty.org/download/openresty-${version}.tar.gz";
+-    sha256 = "1a1la7vszv1parsnhphydblz64ffhycazncn3ividnvqg2mg735n";
++    sha256 = "1813w33hjm1hcqvl3b3f67qgi5zfjiqg6s01hiy12a5j3jqilcig";
+   };
+ 
+   fixPatch = patch: let name = patch.name or (builtins.baseNameOf patch); in
