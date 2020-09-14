@@ -1,22 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] akira: 2020-05-01 -> 0.0.13
-Date: Mon, 14 Sep 2020 21:27:32 +0000
-Message-ID: <98007.r488153686@nixpkgs.nixlore.dev>
-In-Reply-To: <98007@nixpkgs.nixlore.dev>
-References: <98007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.holidays: fix build by adding korean-lunar-calendar dependency
+Date: Mon, 14 Sep 2020 21:28:14 +0000
+Message-ID: <97845.merged.1600118894@nixpkgs.nixlore.dev>
+In-Reply-To: <97845@nixpkgs.nixlore.dev>
+References: <97845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98007#pullrequestreview-488153686
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97845
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The commit message should be
-```
-akira: 2020-05-01 -> 0.0.13
-```
-
-See CONTRIBUTING.md and git log
+Merged into master as 58802bec5f4624e5e9e03d167ff2409892eb7811.
