@@ -1,31 +1,32 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox segfaults immediately when started (if using hardened NixOS profile)
-Date: Mon, 14 Sep 2020 00:19:38 +0000
-Message-ID: <97898.c691748086@nixpkgs.nixlore.dev>
-In-Reply-To: <97898@nixpkgs.nixlore.dev>
-References: <97898@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tomcat-native: 1.2.24 -> 1.2.25
+Date: Mon, 14 Sep 2020 00:29:54 +0000
+Message-ID: <97942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97898#issuecomment-691748086
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97942
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 12:07 13.09.20, Alexander Bakker wrote:
-> > And it works just fine for me.
-> 
-> Are you also on 20.09?
+###### Motivation for this change
+http://tomcat.apache.org/native-doc/miscellaneous/changelog.html
 
-No but I tested the exact same binary in the VM test for firefox 20.09
-which both look fine. It could still be some graphics stuff. Are you
-able to boot a 20.09 graphicall install CD to verify if it also crashes
-on there?
+###### Things done
 
-One of those ISOs is available at https://releases.nixos.org/nixos/20.09/nixos-20.09alpha235.e0508c81809/nixos-plasma5-20.09alpha235.e0508c81809-x86_64-linux.iso
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-> > What kind of environment are you running in?
-> Since upgrading to 20.09, this issue appears on both of my machines. One has an Intel 7200U and uses integrated graphics. The other has an AMD 3900X and an RX 590.
-
-I'm also on an 3900X and RX 590. The notebooks, one with a 6th gen Intel
-an another with an 8th gen CPU/GPU are also working just fine.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97942
+base-commit: 9763e553459eedb017f88fec33b4d1c31a0951ef
