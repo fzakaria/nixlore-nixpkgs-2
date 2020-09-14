@@ -1,16 +1,27 @@
-From: "unclechu" <unclechu@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Can=E2=80=99t_install_VirtualBox_on_NixOS_20.09?=
-Date: Mon, 14 Sep 2020 20:42:52 +0000
-Message-ID: <97999.c692302876@nixpkgs.nixlore.dev>
-In-Reply-To: <97999@nixpkgs.nixlore.dev>
-References: <97999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] melody: init at 2.2.1
+Date: Mon, 14 Sep 2020 20:46:06 +0000
+Message-ID: <97995.rc488209734@nixpkgs.nixlore.dev>
+In-Reply-To: <97995.patch.4392f533e673@nixpkgs.nixlore.dev>
+References: <97995@nixpkgs.nixlore.dev> <97995.patch.4392f533e673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97999#issuecomment-692302876
-X-GitHub-Login: unclechu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97995#discussion_r488209734
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hardware config of the machine I’m trying to build it on:
-https://github.com/unclechu/nixos-config/blob/964b248d8a6ee074ddab13d3bdfbb7b2aa666929/hardware/rw-wenzel-nixos-laptop.nix
+> diff --git a/pkgs/applications/audio/melody/default.nix b/pkgs/applications/audio/melody/default.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +, cmake
+> +, gst_all_1
+> +, json-glib
+> +, libgee
+> +, libsoup
+> +, pantheon
+> +, sqlite
+> +, taglib
+
+Sort these alphabetically
