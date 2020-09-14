@@ -1,33 +1,46 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nginx-sso: add environmentfile config load
-Date: Mon, 14 Sep 2020 20:49:06 +0000
-Message-ID: <98001@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nginx-sso: add environmentfile config load
+Date: Mon, 14 Sep 2020 20:49:07 +0000
+Message-ID: <98001.patch.8a4b5502f87c@nixpkgs.nixlore.dev>
+In-Reply-To: <98001@nixpkgs.nixlore.dev>
+References: <98001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98001/commits/8a4b5502f87c347c7f0cec0f33906569596202d4
 X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Configuration of secrets is possible through environment variables. I made an option to make it visible.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98001
-base-commit: 9d60354faee3ec42fccd724fa795ac2f64bef82d
+ nixos/modules/services/security/nginx-sso.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/nixos/modules/services/security/nginx-sso.nix b/nixos/modules/services/security/nginx-sso.nix
+index 50d250fc4d76..3e3138538273 100644
+--- a/nixos/modules/services/security/nginx-sso.nix
++++ b/nixos/modules/services/security/nginx-sso.nix
+@@ -46,6 +46,15 @@ in {
+         as a Nix attribute set.
+       '';
+     };
++
++    environmentFile = mkOption {
++      type = types.nullOr types.path;
++      default = null;
++      description = ''
++        File containing environment variables in systemd EnvironmentFile format.
++        <literal>COOKIE_AUTHENTICATION_KEY</literal> is a supported variable.
++      '';
++    };
+   };
+ 
+   config = mkIf cfg.enable {
+@@ -59,6 +68,7 @@ in {
+             --config ${configYml} \
+             --frontend-dir ${pkg}/share/frontend
+         '';
++        EnvironmentFile = cfg.environmentFile;
+         Restart = "always";
+         DynamicUser = true;
+       };
