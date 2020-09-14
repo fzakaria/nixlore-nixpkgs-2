@@ -1,15 +1,21 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_adwaita-qt:_dark_theme_for_Qt_applications_doesn=E2=80=99t_?= =?utf-8?q?work_on_NixOS_20.09?=
-Date: Mon, 14 Sep 2020 22:29:49 +0000
-Message-ID: <98009.c692347427@nixpkgs.nixlore.dev>
-In-Reply-To: <98009@nixpkgs.nixlore.dev>
-References: <98009@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "git: enable zsh completion"
+Date: Mon, 14 Sep 2020 22:31:34 +0000
+Message-ID: <98012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98009#issuecomment-692347427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98012
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps related to https://github.com/FedoraQt/adwaita-qt/issues/140 and issues with qt https://github.com/FedoraQt/adwaita-qt/issues/140#issuecomment-684251930
+Reverts NixOS/nixpkgs#79578
+
+
+Closes #98010
+I believe there's enough compelling evidence to do so based off the information provided in the issue.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98012
+base-commit: 3bfdbea8819989c610ef30ae1e0acf7739a74807
