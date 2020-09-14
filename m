@@ -1,33 +1,67 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] enlightenment.evisum: init at 0.5.6
-Date: Mon, 14 Sep 2020 20:25:33 +0000
-Message-ID: <97997@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] enlightenment.evisum: init at 0.5.6
+Date: Mon, 14 Sep 2020 20:25:34 +0000
+Message-ID: <97997.patch.c0064c3c22ed@nixpkgs.nixlore.dev>
+In-Reply-To: <97997@nixpkgs.nixlore.dev>
+References: <97997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97997/commits/c0064c3c22ed62acc91ebdf24a19ad0c18ef1bf2
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add [evisum](https://www.enlightenment.org/news/2020-09-14-evisum-055-release), a process monitor and system monitor using the Enlightenment Foundation Libraries.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97997
-base-commit: 47ee595790cbe82b36e8bddb0d5bef11c783f127
+ pkgs/desktops/enlightenment/default.nix       |  1 +
+ .../desktops/enlightenment/evisum/default.nix | 29 +++++++++++++++++++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/desktops/enlightenment/evisum/default.nix
+
+diff --git a/pkgs/desktops/enlightenment/default.nix b/pkgs/desktops/enlightenment/default.nix
+index 5c6a64b1f33d..80b4eb58ab57 100644
+--- a/pkgs/desktops/enlightenment/default.nix
++++ b/pkgs/desktops/enlightenment/default.nix
+@@ -8,6 +8,7 @@
+ 
+   #### APPLICATIONS
+   econnman = callPackage ./econnman { };
++  evisum = callPackage ./evisum { };
+   terminology = callPackage ./terminology { };
+   rage = callPackage ./rage { };
+   ephoto = callPackage ./ephoto { };
+diff --git a/pkgs/desktops/enlightenment/evisum/default.nix b/pkgs/desktops/enlightenment/evisum/default.nix
+new file mode 100644
+index 000000000000..7b97d871e60b
+--- /dev/null
++++ b/pkgs/desktops/enlightenment/evisum/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, fetchurl, meson, ninja, pkg-config, efl }:
++
++stdenv.mkDerivation rec {
++  pname = "evisum";
++  version = "0.5.6";
++
++  src = fetchurl {
++    url = "https://download.enlightenment.org/rel/apps/${pname}/${pname}-${version}.tar.xz";
++    sha256 = "1l8pym7738kncvic5ga03sj9d5igigvmcxa9lbg47z2yvdjwzv97";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++  ];
++
++  buildInputs = [
++    efl
++  ];
++
++  meta = with stdenv.lib; {
++    description = "System and process monitor written with EFL";
++    homepage = "https://www.enlightenment.org";
++    license = with licenses; [ isc ];
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ romildo ];
++  };
++}
