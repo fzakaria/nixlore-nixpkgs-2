@@ -1,32 +1,33 @@
-From: "Arnout Engelen" <arnout@bzzt.net>
+From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] inkcut: fix by using the standard qt5 version
-Date: Mon, 14 Sep 2020 11:30:31 +0000
-Message-ID: <97971.patch.69403aabb6ef@nixpkgs.nixlore.dev>
-In-Reply-To: <97971@nixpkgs.nixlore.dev>
-References: <97971@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] power-profiles-daemon: init at 0.1, add service module
+Date: Mon, 14 Sep 2020 11:31:00 +0000
+Message-ID: <97972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97971/commits/69403aabb6ef8a24caf5b6ba578dd41f9222aa00
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97972
+X-GitHub-Login: mvnetbiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke with c1a0dfadea3c0f56d5213a677dbbd7b3e89ee98f
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Adds user selected power profile handling through DBus daemon.
+nixpkgs issue  #97714
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 91d9790fca8e..fa33b67d1cec 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21211,7 +21211,7 @@ in
-   # Impressive, formerly known as "KeyJNote".
-   impressive = callPackage ../applications/office/impressive { };
- 
--  inkcut = libsForQt514.callPackage ../applications/misc/inkcut { };
-+  inkcut = libsForQt5.callPackage ../applications/misc/inkcut { };
- 
-   inkscape = callPackage ../applications/graphics/inkscape {
-     lcms = lcms2;
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97972
+base-commit: 5464a2355a08bfe7d841ea2f8a625761cda608b8
