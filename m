@@ -1,34 +1,54 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "Sebastian Neubauer" <sebastian.neubauer@amd.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rgp: 1.7.0.29 -> 1.8
-Date: Mon, 14 Sep 2020 16:48:43 +0000
-Message-ID: <97983@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rgp: 1.7.0.29 -> 1.8
+Date: Mon, 14 Sep 2020 16:48:44 +0000
+Message-ID: <97983.patch.26c23c01a631@nixpkgs.nixlore.dev>
+In-Reply-To: <97983@nixpkgs.nixlore.dev>
+References: <97983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97983/commits/26c23c01a63165172503e973d28ffef3f14f919c
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-RGP 1.8 was released: https://github.com/GPUOpen-Tools/radeon_gpu_profiler/releases/tag/v1.8
-Today seems to be release day :)
-
-###### Things done
-
-Tested capturing and viewing a profile of vkcube.
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97983
-base-commit: 10e2e5be3063a4264226da41d4d11ac1a7710500
+ pkgs/development/tools/rgp/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/rgp/default.nix b/pkgs/development/tools/rgp/default.nix
+index dea0512b7d6b..8c3da159d64e 100644
+--- a/pkgs/development/tools/rgp/default.nix
++++ b/pkgs/development/tools/rgp/default.nix
+@@ -13,16 +13,20 @@
+ , libXi
+ , ncurses5
+ , qtbase
++, qtdeclarative
+ , zlib
+ }:
+ 
++let
++  buildNum = "2020-09-11-26";
++in
+ stdenv.mkDerivation rec {
+   pname = "rgp";
+-  version = "1.7.0.29";
++  version = "1.8";
+ 
+   src = fetchurl {
+-    url = "https://github.com/GPUOpen-Tools/radeon_gpu_profiler/releases/download/v${lib.versions.majorMinor version}/RadeonGPUProfiler_${version}.tgz";
+-    sha256 = "d7d4aa92231796a509dfcf92e9618cac98ae6572c12efd0871eb43afa4e8240a";
++    url = "https://github.com/GPUOpen-Tools/radeon_gpu_profiler/releases/download/v${lib.versions.majorMinor version}/RadeonDeveloperTools-${buildNum}.tgz";
++    sha256 = "1lpkh7sfpq697lm4xnkpjfchh8zpy49f4mb3c5qcn7brav5iqwfh";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper autoPatchelfHook ];
+@@ -38,6 +42,7 @@ stdenv.mkDerivation rec {
+     libXi
+     ncurses5
+     qtbase
++    qtdeclarative
+     zlib
+   ];
+ 
