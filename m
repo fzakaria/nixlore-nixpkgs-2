@@ -1,42 +1,37 @@
-From: "JesusMtnez" <jesusmartinez93@gmail.com>
+From: "uosis" <uosis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode: 1.48.2 -> 1.49.0
-Date: Mon, 14 Sep 2020 04:54:27 +0000
-Message-ID: <97950.patch.16a6fbdac924@nixpkgs.nixlore.dev>
-In-Reply-To: <97950@nixpkgs.nixlore.dev>
-References: <97950@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] GnuPG: add scdaemon shared access patch
+Date: Mon, 14 Sep 2020 05:18:08 +0000
+Message-ID: <97951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97950/commits/16a6fbdac9243fe908bb13cd722e0215fcdd6dfe
-X-GitHub-Login: JesusMtnez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97951
+X-GitHub-Login: uosis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/vscode.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
-index bedc8c60c707..057112ae538f 100644
---- a/pkgs/applications/editors/vscode/vscode.nix
-+++ b/pkgs/applications/editors/vscode/vscode.nix
-@@ -11,8 +11,8 @@ let
-   archive_fmt = if system == "x86_64-darwin" then "zip" else "tar.gz";
- 
-   sha256 = {
--    x86_64-linux = "1i4vq8a81jgshn9iqkj8rp0yqihq2bjim27c8sh4vl9d6a8a6vcr";
--    x86_64-darwin = "090xj8pq3fdn7dcfrzvgvx906k6gs2xm04xkymz8vpm3a4rq1svn";
-+    x86_64-linux = "0l2cb7iig527lilvawzp4v9hhyjsn66avns1iih90markb8b5650";
-+    x86_64-darwin = "07zmssdpj23n4r7sjk6ln3wkjgvxblnfpy4pnim086lqna9f3qf0";
-   }.${system};
- in
-   callPackage ./generic.nix rec {
-@@ -21,7 +21,7 @@ in
- 
-     # Please backport all compatible updates to the stable release.
-     # This is important for the extension ecosystem.
--    version = "1.48.2";
-+    version = "1.49.0";
-     pname = "vscode";
- 
-     executableName = "code" + lib.optionalString isInsiders "-insiders";
+GnuPG stubbornly refuses to share access to smartcards, which, among other things, makes it not work properly with Yubikey-manager.
+
+This adds a patch maintained by [MacOS GPGTools](https://github.com/GPGTools/MacGPG2) which adds an option to enable shared smartcard access.
+
+There is no change in default behavior, and patch applies cleanly without modifications, so I see no reason why Nix should not have it as well.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97951
+base-commit: 8cdf9c95c453e15d761378c104b25578f51749d5
