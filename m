@@ -2,14 +2,14 @@ From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nushell: fix Darwin build
 Date: Mon, 14 Sep 2020 08:10:34 +0000
-Message-ID: <97943.c691895062@nixpkgs.nixlore.dev>
+Message-ID: <97943.closed.1600071034@nixpkgs.nixlore.dev>
 In-Reply-To: <97943@nixpkgs.nixlore.dev>
 References: <97943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97943#issuecomment-691895062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97943
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cool, I'll close this for now then
+Closed without merging.
