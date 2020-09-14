@@ -1,43 +1,21 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rust-analyzer: 2020-08-24 -> 2020-09-14 and some clean-up
-Date: Mon, 14 Sep 2020 15:22:01 +0000
-Message-ID: <97444.rc488017965@nixpkgs.nixlore.dev>
-In-Reply-To: <97444.rc487914889@nixpkgs.nixlore.dev>
-References: <97444@nixpkgs.nixlore.dev> <97444.rc487914889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Introduce `types.orderOf`
+Date: Mon, 14 Sep 2020 15:27:10 +0000
+Message-ID: <97392.c692132645@nixpkgs.nixlore.dev>
+In-Reply-To: <97392@nixpkgs.nixlore.dev>
+References: <97392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97444#discussion_r488017965
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97392#issuecomment-692132645
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/rust-analyzer/default.nix b/pkgs/development/tools/rust/rust-analyzer/default.nix
-> @@ -1,12 +1,18 @@
-> [...]
-> +    sha256 = "1yz3s40m4snw3h480cz562mbh5yrsqliynchra0wvyhajg9n8w0s";
-> +    cargoSha256 = "08b41y8hnvm3yqiq6zs295nr4gx09r6p8fflrfyl35ihv67a7jwn";
-> +
-> +    patches = [
-> +      # FIXME: Temporary fix for our rust 1.45.0 since rust-analyzer requires 1.46.0
-> +      ./no-loop-in-const-fn.patch
-> +      ./no-option-zip.patch
-> +    ];
+> The type _converts_ the definitions to a list that is sorted according to the `before` function. Such an outcome is not possible when the input is cyclic, so the non-exception result _is_ guaranteed to be acyclic.
 
-I'd expect most patches are supposed to be temporary workarounds, so it wouldn't be a problem as long as there's a comment explaining why they're necessary. If you want to make absolutely sure that you remove the patch when it's no longer needed, I guess you could do something like this:
+Yes, but it would mean an “infinite recursion” in practice, right? Which is not very user-friendly.
 
-```nix
-  patches = with lib;
-    if !versionAtLeast (getVersion rustPlatform.rust.rustc) "1.46.0" then [
-      # FIXME: Temporary fix for our rust 1.45.0 since rust-analyzer requires 1.46.0
-      ./no-loop-in-const-fn.patch
-      ./no-option-zip.patch
-    ] else warn "Some patches for ${pname} needs to be removed." [];
-```
-(edited, it was missing a `!`)
+Plus, this is still an issue in my mind:
 
-This would exclude the patches from the build and warn you about it once `rustc` reaches 1.46.0.
-
-> You mean all about "how to build", yeah?
-
-Yes.
+> Also properties I would expect from a DAG, like “if B is a subtree and A is before B, then every child of B is after A” are not a given.
