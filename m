@@ -1,17 +1,15 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/postgresql: fix inaccurate docs for authentication
-Date: Mon, 14 Sep 2020 03:15:52 +0000
-Message-ID: <97622.r487389053@nixpkgs.nixlore.dev>
-In-Reply-To: <97622@nixpkgs.nixlore.dev>
-References: <97622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotify-server: 2.0.17 -> 2.0.18
+Date: Mon, 14 Sep 2020 03:17:31 +0000
+Message-ID: <97910.merged.1600053451@nixpkgs.nixlore.dev>
+In-Reply-To: <97910@nixpkgs.nixlore.dev>
+References: <97910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97622#pullrequestreview-487389053
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97910
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: aszlig <aszlig@users.noreply.github.com>
+Merged into master as 883575046b5bb7872a51da823ae1e6293e77c899.
