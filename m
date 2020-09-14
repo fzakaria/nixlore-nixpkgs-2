@@ -1,27 +1,15 @@
 From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Introduce `types.anything`
-Date: Mon, 14 Sep 2020 13:32:23 +0000
-Message-ID: <97119.rc487915675@nixpkgs.nixlore.dev>
-In-Reply-To: <97119.patch.67551f46fbc2@nixpkgs.nixlore.dev>
-References: <97119@nixpkgs.nixlore.dev> <97119.patch.67551f46fbc2@nixpkgs.nixlore.dev>
+Date: Mon, 14 Sep 2020 13:32:55 +0000
+Message-ID: <97119.r487771101@nixpkgs.nixlore.dev>
+In-Reply-To: <97119@nixpkgs.nixlore.dev>
+References: <97119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97119#discussion_r487915675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97119#pullrequestreview-487771101
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -101,6 +101,42 @@ rec {
-> [...]
-> +            if getType def.value == type
-> +            then type
-> +            else throw "The option `${showOption loc}' has conflicting option types in ${showFiles (getFiles defs)}"
-> +          ) (getType (head defs).value) defs;
-> +
-> +          mergeFunction = {
-> +            # Recursively merge attribute sets
-> +            set = (attrsOf anything).merge;
-
-Is that a right-based merge?
+Changes requested.
