@@ -1,25 +1,37 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qutebrowser: use qt515
-Date: Mon, 14 Sep 2020 11:32:50 +0000
-Message-ID: <97586.rc487842915@nixpkgs.nixlore.dev>
-In-Reply-To: <97586.patch.d2298c703e11@nixpkgs.nixlore.dev>
-References: <97586@nixpkgs.nixlore.dev> <97586.patch.d2298c703e11@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] openresty: 1.15.8.3 -> 1.17.8.2
+Date: Mon, 14 Sep 2020 11:35:44 +0000
+Message-ID: <97973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97586#discussion_r487842915
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97973
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -9,16 +9,13 @@
->  { pkgs
->  , stdenv
->  , python
-> +, qt5
-> +, libsForQt5
+###### Motivation for this change
 
-It looks like this updated *all* of python-packages to qt515 - I had to update inkcut to 515 to reflect this (#97971). 
+Backport of #97078 for 20.09
 
-It's possible that more of the changes in 22167ae45fb27fac1e6aec7d1bf6ce82516fcb12 can now be rolled back, but I tried a few and they don't seem to have the same problem inkcut had.
+ZHF: #97479
+
+cc @NixOS/nixos-release-managers
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97973
+base-commit: 23ff83bbf8bd13fa8922e0d4a02201f50864d648
