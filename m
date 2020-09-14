@@ -1,62 +1,34 @@
-From: "Norbert Melzer" <timmelzer@gmail.com>
+From: "elohmeier" <elohmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lefthook: use go 1.14 to build
-Date: Mon, 14 Sep 2020 07:28:44 +0000
-Message-ID: <97964.patch.fd37e9247aaa@nixpkgs.nixlore.dev>
-In-Reply-To: <97964@nixpkgs.nixlore.dev>
-References: <97964@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] qtstyleplugins: Fix build with qt>=5.15
+Date: Mon, 14 Sep 2020 07:49:01 +0000
+Message-ID: <97965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97964/commits/fd37e9247aaa0de55f5423c7662bca279605becc
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97965
+X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Due to some changes in `go` from 1.14 to 1.15 the lefthook tool
-currently can't start external programs and errors each test it tries
-to run, making it effectively useless.
+(cherry picked from commit ff6c3a9e3485ab0d3ce3687b9795555453b699d0)
 
-This is a temporary fix to make `lefthook` usable again until the
-upstream issue was fixed and a new release has been cut.
+###### Motivation for this change
+#97479
 
-Upstream issue: https://github.com/Arkweid/lefthook/issues/151
+###### Things done
 
-(cherry picked from commit 4312e2460a98c88438ad15a0797b14c7c873ab8b)
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- .../version-management/git-and-tools/default.nix            | 6 +++++-
- .../version-management/git-and-tools/lefthook/default.nix   | 6 ++++++
- 2 files changed, 11 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/version-management/git-and-tools/default.nix b/pkgs/applications/version-management/git-and-tools/default.nix
-index fc3af0a933bb..d5c0a4e0fadc 100644
---- a/pkgs/applications/version-management/git-and-tools/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/default.nix
-@@ -165,7 +165,11 @@ let
- 
-   lab = callPackage ./lab { };
- 
--  lefthook = callPackage ./lefthook { };
-+  lefthook = callPackage ./lefthook {
-+    # Please use empty attrset once upstream bugs have been fixed
-+    # https://github.com/Arkweid/lefthook/issues/151
-+    buildGoModule = buildGo114Module;
-+  };
- 
-   pre-commit = pkgs.python3Packages.toPythonApplication pkgs.python3Packages.pre-commit;
- 
-diff --git a/pkgs/applications/version-management/git-and-tools/lefthook/default.nix b/pkgs/applications/version-management/git-and-tools/lefthook/default.nix
-index 04ba4c7c48fd..bc21856e023b 100644
---- a/pkgs/applications/version-management/git-and-tools/lefthook/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/lefthook/default.nix
-@@ -1,5 +1,11 @@
- { stdenv, buildGoModule, fetchFromGitHub }:
- 
-+# Currently `buildGo114Module` is passed as `buildGoModule` from
-+# `../default.nix`. Please remove the fixed 1.14 once a new release has been
-+# made and the issue linked below has been closed upstream.
-+
-+# https://github.com/Arkweid/lefthook/issues/151
-+
- buildGoModule rec {
-   pname = "lefthook";
-   version = "0.6.3";
+GitHub: https://github.com/NixOS/nixpkgs/pull/97965
+base-commit: c1dbaed781e769cb9d5383b031e5ef82e3acbeae
