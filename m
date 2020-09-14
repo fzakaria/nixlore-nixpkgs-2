@@ -1,15 +1,37 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2020.09.06 -> 2020.09.14
-Date: Mon, 14 Sep 2020 06:46:19 +0000
-Message-ID: <97934.c691851957@nixpkgs.nixlore.dev>
-In-Reply-To: <97934@nixpkgs.nixlore.dev>
-References: <97934@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] python.pkgs.geopandas: 0.8.0 -> 0.8.1
+Date: Mon, 14 Sep 2020 06:50:08 +0000
+Message-ID: <97960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97934#issuecomment-691851957
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97960
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's a *bugfix* release though. Will take care of the backport.
+###### Motivation for this change
+This fixes the geopandas build, which did break with the update of
+pandas from 1.0.5 to 1.1.0.
+
+(cherry picked from commit dc2e45e3e580bc2a0fb69a80fdd2207eb1b8ba1a)
+
+ZHF: #97479
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97960
+base-commit: f6ef6485e3b489d199472a2e9d27634731eb6a0b
