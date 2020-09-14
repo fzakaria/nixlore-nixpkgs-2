@@ -1,31 +1,26 @@
-From: "Nicolas Berbiche" <nicolas@normie.dev>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] build-erlang-mk: preserve passed buildInputs
-Date: Mon, 14 Sep 2020 16:55:31 +0000
-Message-ID: <97984.patch.8ddc83c67fb5@nixpkgs.nixlore.dev>
-In-Reply-To: <97984@nixpkgs.nixlore.dev>
-References: <97984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] python.pkgs.geopandas: 0.8.0 -> 0.8.1
+Date: Mon, 14 Sep 2020 16:56:32 +0000
+Message-ID: <97960.r487969290@nixpkgs.nixlore.dev>
+In-Reply-To: <97960@nixpkgs.nixlore.dev>
+References: <97960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97984/commits/8ddc83c67fb5d962cdf898aa21e77bad6860c894
-X-GitHub-Login: berbiche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97960#pullrequestreview-487969290
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/beam-modules/build-erlang-mk.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/beam-modules/build-erlang-mk.nix b/pkgs/development/beam-modules/build-erlang-mk.nix
-index 4ea8a52601c6..c2d1ebabae27 100644
---- a/pkgs/development/beam-modules/build-erlang-mk.nix
-+++ b/pkgs/development/beam-modules/build-erlang-mk.nix
-@@ -40,7 +40,7 @@ let
-     ''
-     else setupHook;
- 
--    buildInputs = [ erlang perl which gitMinimal wget ];
-+    buildInputs = buildInputs ++ [ erlang perl which gitMinimal wget ];
-     propagatedBuildInputs = beamDeps;
- 
-     buildFlags = [ "SKIP_DEPS=1" ]
+LGTM
+
+Result of nixpkgs-review pr 97960 [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
+
+- python37Packages.geopandas
+- python37Packages.osmnx
+- python38Packages.geopandas
+- python38Packages.osmnx
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
