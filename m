@@ -1,38 +1,31 @@
-From: "Sebastian Neubauer" <sebastian.neubauer@amd.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] amdvlk: 2020.Q3.4 -> 2020.Q3.5
-Date: Mon, 14 Sep 2020 12:39:39 +0000
-Message-ID: <97976.patch.50733da4b0f1@nixpkgs.nixlore.dev>
-In-Reply-To: <97976@nixpkgs.nixlore.dev>
-References: <97976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] power-profiles-daemon: init at 0.1, add service module
+Date: Mon, 14 Sep 2020 12:39:43 +0000
+Message-ID: <97972.rc487879162@nixpkgs.nixlore.dev>
+In-Reply-To: <97972.patch.9a3190a960b9@nixpkgs.nixlore.dev>
+References: <97972@nixpkgs.nixlore.dev> <97972.patch.9a3190a960b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97976/commits/50733da4b0f1187d65111449d80dea241abf7985
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97972#discussion_r487879162
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/amdvlk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/power-profiles-daemon/default.nix b/pkgs/os-specific/linux/power-profiles-daemon/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +    owner = "hadess";
+> +    repo = "power-profiles-daemon";
+> +    rev = version;
+> +    sha256 = "012w3aryw5d43dr9jj5i6wy2a0n21jidr4ggs9ix7d4z9byr175w";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    pkgconfig
 
-diff --git a/pkgs/development/libraries/amdvlk/default.nix b/pkgs/development/libraries/amdvlk/default.nix
-index 2480a2707f9c..1f75892b9ac8 100644
---- a/pkgs/development/libraries/amdvlk/default.nix
-+++ b/pkgs/development/libraries/amdvlk/default.nix
-@@ -21,13 +21,13 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "amdvlk";
--  version = "2020.Q3.4";
-+  version = "2020.Q3.5";
- 
-   src = fetchRepoProject {
-     name = "${pname}-src";
-     manifest = "https://github.com/GPUOpen-Drivers/AMDVLK.git";
-     rev = "refs/tags/v-${version}";
--    sha256 = "13yy1v43wyw2dbanl39sk1798344smmycgvl3gla61ipqls0qfgd";
-+    sha256 = "08fj3cg3axnwadlpfim23g5nyjl69044fqxdr57af6y79441njay";
-   };
- 
-   buildInputs = [
+Drop some aliases:
+
+```suggestion
+    pkg-config
+```
