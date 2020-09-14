@@ -1,135 +1,73 @@
 From: "ryneeverett" <ryneeverett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] chromium-extensions.ublock: rename ublock-origin
-Date: Mon, 14 Sep 2020 22:51:09 +0000
-Message-ID: <98014.patch.193977e15f5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] chromium-extensions: move source to top level
+Date: Mon, 14 Sep 2020 22:51:10 +0000
+Message-ID: <98014.patch.a969ae56986a@nixpkgs.nixlore.dev>
 In-Reply-To: <98014@nixpkgs.nixlore.dev>
 References: <98014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98014/commits/193977e15f5aadc4b641102997665166c3eca47f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98014/commits/a969ae56986a70137b895d3f15f60ca9c7c014e3
 X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As pointed out by @samuelgrf ublock could be confusing and the author
-is fairly consistent in preferring the ublock origin namespace.
+This is an artifact of an earlier revision in which I was going to put a
+nix-support folder in each extension rather than have a separate
+chromium-extensions derivation. It was a lot simpler but didn't work because
+chromium ignores multiple --load-extension flags.
 ---
- pkgs/misc/chromium-extensions/default.nix     |  2 +-
- .../extensions/ublock-origin/default.nix      | 44 +++++++++++++++++++
- .../extensions/ublock/default.nix             | 44 -------------------
- 3 files changed, 45 insertions(+), 45 deletions(-)
- create mode 100644 pkgs/misc/chromium-extensions/extensions/ublock-origin/default.nix
- delete mode 100644 pkgs/misc/chromium-extensions/extensions/ublock/default.nix
+ pkgs/applications/networking/browsers/chromium/plugins.nix  | 2 +-
+ .../networking/browsers/ungoogled-chromium/plugins.nix      | 2 +-
+ pkgs/misc/chromium-extensions/build-chromium-extension.nix  | 6 +++---
+ 3 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/misc/chromium-extensions/default.nix b/pkgs/misc/chromium-extensions/default.nix
-index d0be2d07ccda..d0e028037cb0 100644
---- a/pkgs/misc/chromium-extensions/default.nix
-+++ b/pkgs/misc/chromium-extensions/default.nix
-@@ -6,5 +6,5 @@ in {
+diff --git a/pkgs/applications/networking/browsers/chromium/plugins.nix b/pkgs/applications/networking/browsers/chromium/plugins.nix
+index 75e88e6cfcb8..1eb29b4db101 100644
+--- a/pkgs/applications/networking/browsers/chromium/plugins.nix
++++ b/pkgs/applications/networking/browsers/chromium/plugins.nix
+@@ -90,7 +90,7 @@ let
+   extensions = stdenv.mkDerivation {
+     name = "chromium-extensions";
+     builder = let
+-      extpaths = strings.concatMapStringsSep "," (pkg: pkg + "/lib") enableExtensions;
++      extpaths = concatStringsSep "," enableExtensions;
+     in pkgs.writeScript "builder.sh" ''
+       source $stdenv/setup
  
-   https-everywhere = pkgs.callPackage ./extensions/https-everywhere { inherit buildChromiumExtension; };
+diff --git a/pkgs/applications/networking/browsers/ungoogled-chromium/plugins.nix b/pkgs/applications/networking/browsers/ungoogled-chromium/plugins.nix
+index 75e88e6cfcb8..4939dd94135f 100644
+--- a/pkgs/applications/networking/browsers/ungoogled-chromium/plugins.nix
++++ b/pkgs/applications/networking/browsers/ungoogled-chromium/plugins.nix
+@@ -90,7 +90,7 @@ let
+   extensions = stdenv.mkDerivation {
+     name = "chromium-extensions";
+     builder = let
+-      extpaths = strings.concatMapStringsSep "," (pkg: pkg + "/lib") enableExtensions;
++      extpaths = strings.concatStringsSep "," enableExtensions;
+     in pkgs.writeScript "builder.sh" ''
+       source $stdenv/setup
  
--  ublock = pkgs.callPackage ./extensions/ublock { inherit buildChromiumExtension; };
-+  ublock-origin = pkgs.callPackage ./extensions/ublock-origin { inherit buildChromiumExtension; };
+diff --git a/pkgs/misc/chromium-extensions/build-chromium-extension.nix b/pkgs/misc/chromium-extensions/build-chromium-extension.nix
+index e49724547f63..4efb979a7d53 100644
+--- a/pkgs/misc/chromium-extensions/build-chromium-extension.nix
++++ b/pkgs/misc/chromium-extensions/build-chromium-extension.nix
+@@ -19,15 +19,15 @@
+       installPhase = ''
+         runHook preInstall
+ 
+-        mkdir -p $out/lib
+-        cp -r . $out/lib
++        mkdir -p $out
++        cp -r . $out
+ 
+         runHook postInstall
+       '';
+ 
+       doInstallCheck = true;
+       installCheckPhase = ''
+-        test -e $out/lib/manifest.json || (echo "INVALID EXTENSION: missing manifest.json" && exit 1)
++        test -e $out/manifest.json || (echo "INVALID EXTENSION: missing manifest.json" && exit 1)
+       '';
+     });
  }
-diff --git a/pkgs/misc/chromium-extensions/extensions/ublock-origin/default.nix b/pkgs/misc/chromium-extensions/extensions/ublock-origin/default.nix
-new file mode 100644
-index 000000000000..5b0014781133
---- /dev/null
-+++ b/pkgs/misc/chromium-extensions/extensions/ublock-origin/default.nix
-@@ -0,0 +1,44 @@
-+{ stdenv, pkgs, buildChromiumExtension, fetchFromGitHub }:
-+with stdenv.lib;
-+let
-+  uassets = import ../../libs/uassets { inherit stdenv fetchFromGitHub; };
-+in
-+buildChromiumExtension rec {
-+  pname = "ublock-origin";
-+  version = "1.29.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "gorhill";
-+    repo = "uBlock";
-+    rev = version;
-+    sha256 = "1z38084inkphlq3y7fkqj9gdk3xa5yj9amhqhm3saqvfrzkngzcs";
-+  };
-+
-+  buildInputs = [
-+    pkgs.bash
-+    pkgs.python
-+    uassets
-+  ];
-+
-+  patchPhase = ''
-+    # Fail build phase on any script failure.
-+    sed -i 's/^bash/bash -e -o pipefail/g' ./tools/*.sh
-+    # Patch in static assets from separate package.
-+    substituteInPlace ./tools/make-assets.sh --replace ../uAssets ${uassets}
-+  '';
-+
-+  buildPhase = ''
-+    ${pkgs.bash}/bin/bash -e -o pipefail ./tools/make-chromium.sh
-+  '';
-+
-+  preInstall = ''
-+    cd dist/build/uBlock0.chromium
-+  '';
-+
-+  meta = {
-+    description = "An efficient blocker add-on for various browsers";
-+    homepage = "https://github.com/gorhill/uBlock";
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ ryneeverett ];
-+  };
-+}
-diff --git a/pkgs/misc/chromium-extensions/extensions/ublock/default.nix b/pkgs/misc/chromium-extensions/extensions/ublock/default.nix
-deleted file mode 100644
-index 19fda7537f42..000000000000
---- a/pkgs/misc/chromium-extensions/extensions/ublock/default.nix
-+++ /dev/null
-@@ -1,44 +0,0 @@
--{ stdenv, pkgs, buildChromiumExtension, fetchFromGitHub }:
--with stdenv.lib;
--let
--  uassets = import ../../libs/uassets { inherit stdenv fetchFromGitHub; };
--in
--buildChromiumExtension rec {
--  pname = "ublock";
--  version = "1.29.2";
--
--  src = fetchFromGitHub {
--    owner = "gorhill";
--    repo = "uBlock";
--    rev = version;
--    sha256 = "1z38084inkphlq3y7fkqj9gdk3xa5yj9amhqhm3saqvfrzkngzcs";
--  };
--
--  buildInputs = [
--    pkgs.bash
--    pkgs.python
--    uassets
--  ];
--
--  patchPhase = ''
--    # Fail build phase on any script failure.
--    sed -i 's/^bash/bash -e -o pipefail/g' ./tools/*.sh
--    # Patch in static assets from separate package.
--    substituteInPlace ./tools/make-assets.sh --replace ../uAssets ${uassets}
--  '';
--
--  buildPhase = ''
--    ${pkgs.bash}/bin/bash -e -o pipefail ./tools/make-chromium.sh
--  '';
--
--  preInstall = ''
--    cd dist/build/uBlock0.chromium
--  '';
--
--  meta = {
--    description = "An efficient blocker add-on for various browsers";
--    homepage = "https://github.com/gorhill/uBlock";
--    license = licenses.gpl3;
--    maintainers = with maintainers; [ ryneeverett ];
--  };
--}
