@@ -1,25 +1,27 @@
 From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rust-analyzer: 2020-08-24 -> 2020-09-14 and some clean-up
-Date: Mon, 14 Sep 2020 13:25:46 +0000
-Message-ID: <97444.rc487909936@nixpkgs.nixlore.dev>
+Date: Mon, 14 Sep 2020 13:31:40 +0000
+Message-ID: <97444.rc487914889@nixpkgs.nixlore.dev>
 In-Reply-To: <97444.patch.e6f871ce75d6@nixpkgs.nixlore.dev>
 References: <97444@nixpkgs.nixlore.dev> <97444.patch.e6f871ce75d6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97444#discussion_r487909936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97444#discussion_r487914889
 X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/rust-analyzer/generic.nix b/pkgs/development/tools/rust/rust-analyzer/generic.nix
-> @@ -1,11 +1,12 @@
-> -{ lib, stdenv, fetchFromGitHub, rustPlatform, darwin
-> -, useJemalloc ? false
-> -, doCheck ? true
-> -
->  # Version specific args
-> -, rev, version, sha256, cargoSha256 }:
-> +{ rev, version, sha256, cargoSha256, ... }@args:
+> diff --git a/pkgs/development/tools/rust/rust-analyzer/default.nix b/pkgs/development/tools/rust/rust-analyzer/default.nix
+> @@ -1,12 +1,18 @@
+> [...]
+> +    sha256 = "1yz3s40m4snw3h480cz562mbh5yrsqliynchra0wvyhajg9n8w0s";
+> +    cargoSha256 = "08b41y8hnvm3yqiq6zs295nr4gx09r6p8fflrfyl35ihv67a7jwn";
+> +
+> +    patches = [
+> +      # FIXME: Temporary fix for our rust 1.45.0 since rust-analyzer requires 1.46.0
+> +      ./no-loop-in-const-fn.patch
+> +      ./no-option-zip.patch
+> +    ];
 
-Is it necessary to split the arguments? Looking at the output of `rg -B3 '@args'`, it doesn't look like a common pattern in nixpkgs.
+I think this would better belong in `generic.nix`, along with other build instructions.
