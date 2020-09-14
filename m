@@ -1,15 +1,17 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.swspotify: init at 1.2.1, swaglyrics: init at 1.2.2
-Date: Mon, 14 Sep 2020 09:18:32 +0000
-Message-ID: <96051.c691931721@nixpkgs.nixlore.dev>
-In-Reply-To: <96051@nixpkgs.nixlore.dev>
-References: <96051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/zfs: Fix boot.zfs.forceImportAll
+Date: Mon, 14 Sep 2020 17:10:52 +0000
+Message-ID: <95751.c692192058@nixpkgs.nixlore.dev>
+In-Reply-To: <95751@nixpkgs.nixlore.dev>
+References: <95751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96051#issuecomment-691931721
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95751#issuecomment-692192058
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I realize what's happening now by testing with `nix-shell` after `unpackPhase`, there doesn't seem to be a `tests` folder, is this due to the tests not being uploaded to PyPI?
+do you mind writing in the 2103 release notes that this is a potential breaking change for some users
+
+https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2103.xml
