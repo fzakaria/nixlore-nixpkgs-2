@@ -1,15 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: amdvlk 32bit
-Date: Mon, 14 Sep 2020 15:55:45 +0000
-Message-ID: <93027.closed.1600098945@nixpkgs.nixlore.dev>
-In-Reply-To: <93027@nixpkgs.nixlore.dev>
-References: <93027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/udev: use udev rules from $lib if present, otherwise $out
+Date: Mon, 14 Sep 2020 18:23:46 +0000
+Message-ID: <93006.c692230566@nixpkgs.nixlore.dev>
+In-Reply-To: <93006@nixpkgs.nixlore.dev>
+References: <93006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93027
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93006#issuecomment-692230566
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'm still not sure which output to best put this into, and it certainly won't happen in 20.09 either. Let's close this for the time being.
