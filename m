@@ -1,36 +1,25 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tomcat-native: 1.2.24 -> 1.2.25
-Date: Mon, 14 Sep 2020 00:29:55 +0000
-Message-ID: <97942.patch.cc34aad0d725@nixpkgs.nixlore.dev>
-In-Reply-To: <97942@nixpkgs.nixlore.dev>
-References: <97942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restic: allow prune without backup
+Date: Mon, 14 Sep 2020 00:34:28 +0000
+Message-ID: <97937.rc487599430@nixpkgs.nixlore.dev>
+In-Reply-To: <97937.patch.e0fd0c431506@nixpkgs.nixlore.dev>
+References: <97937@nixpkgs.nixlore.dev> <97937.patch.e0fd0c431506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97942/commits/cc34aad0d725d139e7d439c12a85b9645d5840b5
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97937#discussion_r487599430
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/tomcat/tomcat-native.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/backup/restic.nix b/nixos/modules/services/backup/restic.nix
+> @@ -96,7 +96,7 @@ in
+>            type = types.listOf types.str;
+>            default = [];
+>            description = ''
+> -            Which paths to backup.
+> +            Which paths to backup.  May be left empty if pruneOpts is non-empty, in order to create a prune-only job.
 
-diff --git a/pkgs/servers/http/tomcat/tomcat-native.nix b/pkgs/servers/http/tomcat/tomcat-native.nix
-index 17c4367866fb..fa2769f99dd3 100644
---- a/pkgs/servers/http/tomcat/tomcat-native.nix
-+++ b/pkgs/servers/http/tomcat/tomcat-native.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tomcat-native";
--  version = "1.2.24";
-+  version = "1.2.25";
- 
-   src = fetchurl {
-     url = "mirror://apache/tomcat/tomcat-connectors/native/${version}/source/${pname}-${version}-src.tar.gz";
--    sha512 = "5dae151a60f8bd5a9a29d63eca838c77174426025ee65a826f0698943494dd3656d50bcd417e220a926b9ce111ea167043d4b806264030e951873d06767b3d6f";
-+    sha512 = "e121c0a18c51b5f952833df44c3a0add1f9a6e1b61e300abbafa0bc7e8f32296e64c9f81e9ad7389c1bd24abc40739e4726a56158d08e33b7ef00e5fa8a1d33d";
-   };
- 
-   sourceRoot = "${pname}-${version}-src/native";
+It'd be better if it was `null`, instead of an empty string, IMHO. I think that better communicates that there will be no backup run.
+
+`types.listOf (types.nullOr types.str)`
