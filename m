@@ -1,48 +1,43 @@
-From: "Kai Harries" <kai.harries@posteo.de>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.sbv: fix tests
-Date: Mon, 14 Sep 2020 06:18:14 +0000
-Message-ID: <97958.patch.82954bd02c07@nixpkgs.nixlore.dev>
-In-Reply-To: <97958@nixpkgs.nixlore.dev>
-References: <97958@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] nwg-launchers: 0.2.0 -> 0.3.3; fix nwggrid not showing apps
+Date: Mon, 14 Sep 2020 06:37:24 +0000
+Message-ID: <97959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97958/commits/82954bd02c073444f397521848580daa1b346606
-X-GitHub-Login: KaiHa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97959
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By patching paths of the external provers and excluding not available
-provers from the test.
+(cherry picked from commit 1d5fb043fa848fffd18512e47ea57168fce5de6f)
 
-ZHF: #97479
+original pr: #97920
+upstream bug: https://github.com/nwg-piotr/nwg-launchers/issues/74
+
+###### Motivation for this change
+
+nwggrid wasn't showing any apps because it didn't respect XDG's specs or something like that.
+
+I'm not sure if it's a good enough reason for a backport since it's my first one.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+/nix/store/ys5fpzziivrm1qk97z5khnfmfvpzqa91-nwg-launchers-0.2.0	 294.6M
+/nix/store/7g8rhw9zqss4p1zplcis456qy6r81r5j-nwg-launchers-0.3.3	 294.7M
+
 ---
- .../haskell-modules/configuration-nix.nix           | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index cff7cc2cd80d..a1938de0ab37 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -571,9 +571,20 @@ self: super: builtins.intersectAttrs super {
-   }));
- 
-   # Expects z3 to be on path so we replace it with a hard
-+  #
-+  # The tests expect additional solvers on the path, replace the
-+  # available ones also with hard coded paths, and remove the missing
-+  # ones from the test.
-   sbv = overrideCabal super.sbv (drv: {
-     postPatch = ''
--      sed -i -e 's|"z3"|"${pkgs.z3}/bin/z3"|' Data/SBV/Provers/Z3.hs'';
-+      sed -i -e 's|"abc"|"${pkgs.abc-verifier}/bin/abc"|' Data/SBV/Provers/ABC.hs
-+      sed -i -e 's|"boolector"|"${pkgs.boolector}/bin/boolector"|' Data/SBV/Provers/Boolector.hs
-+      sed -i -e 's|"cvc4"|"${pkgs.cvc4}/bin/cvc4"|' Data/SBV/Provers/CVC4.hs
-+      sed -i -e 's|"yices-smt2"|"${pkgs.yices}/bin/yices-smt2"|' Data/SBV/Provers/Yices.hs
-+      sed -i -e 's|"z3"|"${pkgs.z3}/bin/z3"|' Data/SBV/Provers/Z3.hs
-+
-+      sed -i -e 's|\[abc, boolector, cvc4, mathSAT, yices, z3, dReal\]|[abc, boolector, cvc4, yices, z3]|' SBVTestSuite/SBVConnectionTest.hs
-+   '';
-   });
- 
-   # The test-suite requires a running PostgreSQL server.
+GitHub: https://github.com/NixOS/nixpkgs/pull/97959
+base-commit: d1befddac3829307c62f283b3737be1fa0d8fd42
