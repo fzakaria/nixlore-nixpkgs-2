@@ -1,33 +1,56 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.batchgenerators: 0.20.0 -> 0.20.1
-Date: Mon, 14 Sep 2020 19:32:45 +0000
-Message-ID: <97993@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.threadpoolctl: 2.0.0 -> 2.1.0
+Date: Mon, 14 Sep 2020 19:32:46 +0000
+Message-ID: <97993.patch.2a4a6554eb57@nixpkgs.nixlore.dev>
+In-Reply-To: <97993@nixpkgs.nixlore.dev>
+References: <97993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97993/commits/2a4a6554eb57a3e4d67452fbbffe41a8dccc952e
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python3Packages.threadpoolctl: 2.0.0 -> 2.1.0
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [NA] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [NA] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97993
-base-commit: c814b0ef2419c80234d8d20f330155621a9e27c8
+ .../python-modules/threadpoolctl/default.nix          | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/threadpoolctl/default.nix b/pkgs/development/python-modules/threadpoolctl/default.nix
+index e57b5c3b1567..fb2c6094b37c 100644
+--- a/pkgs/development/python-modules/threadpoolctl/default.nix
++++ b/pkgs/development/python-modules/threadpoolctl/default.nix
+@@ -3,7 +3,7 @@
+ , isPy27
+ , fetchFromGitHub
+ , flit
+-, pytest
++, pytestCheckHook
+ , pytestcov
+ , numpy
+ , scipy
+@@ -11,7 +11,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "threadpoolctl";
+-  version = "2.0.0";
++  version = "2.1.0";
+ 
+   disabled = isPy27;
+   format = "flit";
+@@ -20,13 +20,10 @@ buildPythonPackage rec {
+     owner = "joblib";
+     repo = pname;
+     rev = version;
+-    sha256 = "16z4n82f004i4l1jw6qrzazda1m6v2yjnpqlp71ipa8mzy9kw7dw";
++    sha256 = "0sl6mp3b2gb0dvqkhnkmrp2g3r5c7clyyyxzq44xih6sw1pgx9df";
+   };
+ 
+-  checkInputs = [ pytest pytestcov numpy scipy ];
+-
+-  checkPhase = "pytest tests -k 'not test_nested_prange_blas'";
+-  # cython doesn't get run on the tests when added to nativeBuildInputs, breaking this test
++  checkInputs = [ pytestCheckHook pytestcov numpy scipy ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/joblib/threadpoolctl";
