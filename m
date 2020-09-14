@@ -1,15 +1,37 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/lxd: explicitly load kernel modules
-Date: Mon, 14 Sep 2020 12:24:43 +0000
-Message-ID: <97692.c692018106@nixpkgs.nixlore.dev>
-In-Reply-To: <97692@nixpkgs.nixlore.dev>
-References: <97692@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] deno: 1.3.3 -> 1.4.0 -> 1.5.0
+Date: Mon, 14 Sep 2020 12:35:00 +0000
+Message-ID: <97975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97692#issuecomment-692018106
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97975
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just out of curiosity: should we load `iptables_mangle` even when `config.networking.nftables.enable` is active?
+###### Motivation for this change
+
+Bump `deno` to ~`1.4.0`~ `1.5.0`
+Removed test plugin lib and test server bin
+
+Depends on #96890
+~Will undraft and rebase once it's merged~ now in master
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS (x86_64)
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97975
+base-commit: 55669a901b98e420653ddaf3931700c8e0ce69e9
