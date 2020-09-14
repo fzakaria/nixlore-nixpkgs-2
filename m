@@ -1,25 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jenkinsapi: fix build
-Date: Sun, 13 Sep 2020 17:03:52 +0000
-Message-ID: <91673.r487323829@nixpkgs.nixlore.dev>
-In-Reply-To: <91673@nixpkgs.nixlore.dev>
-References: <91673@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 87: keycloak-10.0.2: 1 advisory [8.8]
+Date: Mon, 14 Sep 2020 03:11:47 +0000
+Message-ID: <92036.closed.1600053107@nixpkgs.nixlore.dev>
+In-Reply-To: <92036@nixpkgs.nixlore.dev>
+References: <92036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91673#pullrequestreview-487323829
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92036
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 91673 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
-
-- python27Packages.jenkinsapi
-- python37Packages.jenkinsapi
-- python38Packages.jenkinsapi
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Closed.
