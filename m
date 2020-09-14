@@ -1,70 +1,25 @@
-From: "Matt Votava" <mvnetbiz@gmail.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] power-profiles-daemon: add test
-Date: Mon, 14 Sep 2020 11:31:02 +0000
-Message-ID: <97972.patch.65968a1f5948@nixpkgs.nixlore.dev>
-In-Reply-To: <97972@nixpkgs.nixlore.dev>
-References: <97972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qutebrowser: use qt515
+Date: Mon, 14 Sep 2020 11:32:50 +0000
+Message-ID: <97586.rc487842915@nixpkgs.nixlore.dev>
+In-Reply-To: <97586.patch.d2298c703e11@nixpkgs.nixlore.dev>
+References: <97586@nixpkgs.nixlore.dev> <97586.patch.d2298c703e11@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97972/commits/65968a1f5948b8c428c42770a5739ebe75cf5a06
-X-GitHub-Login: mvnetbiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97586#discussion_r487842915
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/power-profiles-daemon.nix | 45 +++++++++++++++++++++++++++
- 1 file changed, 45 insertions(+)
- create mode 100644 nixos/tests/power-profiles-daemon.nix
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -9,16 +9,13 @@
+>  { pkgs
+>  , stdenv
+>  , python
+> +, qt5
+> +, libsForQt5
 
-diff --git a/nixos/tests/power-profiles-daemon.nix b/nixos/tests/power-profiles-daemon.nix
-new file mode 100644
-index 000000000000..422008316f07
---- /dev/null
-+++ b/nixos/tests/power-profiles-daemon.nix
-@@ -0,0 +1,45 @@
-+import ./make-test-python.nix ({ pkgs, ... }:
-+
-+{
-+  name = "power-profiles-daemon";
-+  meta = with pkgs.stdenv.lib.maintainers; {
-+    maintainers = [ mvnetbiz ];
-+  };
-+  machine = { pkgs, ... }: {
-+    services.power-profiles-daemon.enable = true;
-+    environment.systemPackages = [ pkgs.glib ];
-+  };
-+
-+  testScript = ''
-+    def get_profile():
-+        return machine.succeed(
-+            """gdbus call --system --dest net.hadess.PowerProfiles --object-path /net/hadess/PowerProfiles \
-+    --method org.freedesktop.DBus.Properties.Get 'net.hadess.PowerProfiles' 'ActiveProfile'
-+    """
-+        )
-+
-+
-+    def set_profile(profile):
-+        return machine.succeed(
-+            """gdbus call --system --dest net.hadess.PowerProfiles --object-path /net/hadess/PowerProfiles \
-+    --method org.freedesktop.DBus.Properties.Set 'net.hadess.PowerProfiles' 'ActiveProfile' "<'{profile}'>"
-+    """.format(
-+                profile=profile
-+            )
-+        )
-+
-+
-+    machine.wait_for_unit("multi-user.target")
-+
-+    set_profile("power-saver")
-+    profile = get_profile()
-+    if not "power-saver" in profile:
-+        raise Exception("Unable to set power-saver profile")
-+
-+
-+    set_profile("balanced")
-+    profile = get_profile()
-+    if not "balanced" in profile:
-+        raise Exception("Unable to set balanced profile")
-+  '';
-+})
+It looks like this updated *all* of python-packages to qt515 - I had to update inkcut to 515 to reflect this (#97971). 
+
+It's possible that more of the changes in 22167ae45fb27fac1e6aec7d1bf6ce82516fcb12 can now be rolled back, but I tried a few and they don't seem to have the same problem inkcut had.
