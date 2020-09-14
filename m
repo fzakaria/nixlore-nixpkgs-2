@@ -1,18 +1,20 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] systemd: 246.4 -> 246.6
-Date: Mon, 14 Sep 2020 18:12:49 +0000
-Message-ID: <97989@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] systemd: 246.4 -> 246.5
+Date: Mon, 14 Sep 2020 18:12:50 +0000
+Message-ID: <97989.patch.1f424f11ea2f@nixpkgs.nixlore.dev>
+In-Reply-To: <97989@nixpkgs.nixlore.dev>
+References: <97989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97989/commits/1f424f11ea2f3c8fe4828b3e32972690e65a9d9c
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This bumps systemd to the latest stable maintenance release.
+Update to latest stable version. Changes:
 
-d0f0f048ec (tag: v246.5, systemd-stable/v246-stable) sd-path: use ROOTPREFIX without suffixed slash
+d0f0f048ec sd-path: use ROOTPREFIX without suffixed slash
 e662cf6d51 hashmap: make sure to initialize shared hash key atomically
 da310c6b45 socket: downgrade log warnings about inability to set socket buffer sizes
 ab6fcd9135 core: fix securebits setting
@@ -63,23 +65,29 @@ c965063b64 network: expose route_{hash,compare}_func()
 a98bd75072 resolvectl: add 'log-level' to help message
 78262fe807 core/socket: we may get ENOTCONN from socket_instantiate_service()
 fecb3f00c4 homed: remember the secret even when the for_state is FIXATING_FOR_ACQUIRE
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/97989
-base-commit: 7c411b372977b3f6d8547345fe55d4742a3f27db
+ pkgs/os-specific/linux/systemd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 02b2a2d51688..0b526f360169 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -18,7 +18,7 @@
+ }:
+ 
+ let
+-  version = "246.4";
++  version = "246.5";
+ in stdenv.mkDerivation {
+   inherit version;
+   pname = "systemd";
+@@ -29,7 +29,7 @@ in stdenv.mkDerivation {
+     owner = "systemd";
+     repo = "systemd-stable";
+     rev = "v${version}";
+-    sha256 = "0ns12w55yv680p4l7f2i9il7scdph7hips68d9k8cyvxk2w9xg0x";
++    sha256 = "0nwchkk1f69pla68v52fzlc0zvwrgw74ri8imx2rcd6b68cwcwwm";
+   };
+ 
+   # If these need to be regenerated, `git am path/to/00*.patch` them into a
