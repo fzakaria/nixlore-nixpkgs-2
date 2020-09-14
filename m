@@ -1,27 +1,34 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] drawpile: fix build by adding libsecret
-Date: Mon, 14 Sep 2020 16:47:32 +0000
-Message-ID: <97956.r487961199@nixpkgs.nixlore.dev>
-In-Reply-To: <97956@nixpkgs.nixlore.dev>
-References: <97956@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rgp: 1.7.0.29 -> 1.8
+Date: Mon, 14 Sep 2020 16:48:43 +0000
+Message-ID: <97983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97956#pullrequestreview-487961199
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97983
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+RGP 1.8 was released: https://github.com/GPUOpen-Tools/radeon_gpu_profiler/releases/tag/v1.8
+Today seems to be release day :)
 
-* [x] Diff LGTM
-* [x] Commit LGTM
-* [x] Builds
+###### Things done
 
-```
-https://github.com/NixOS/nixpkgs/pull/97956
-1 package built:
-drawpile
-```
+Tested capturing and viewing a profile of vkcube.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97983
+base-commit: 10e2e5be3063a4264226da41d4d11ac1a7710500
