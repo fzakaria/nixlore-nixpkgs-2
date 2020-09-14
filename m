@@ -1,44 +1,33 @@
-From: "Philipp Bartsch" <phil@grmr.de>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libmodsecurity: add patch for CVE-2020-15598
-Date: Mon, 14 Sep 2020 21:09:28 +0000
-Message-ID: <98005.patch.0a220577d488@nixpkgs.nixlore.dev>
-In-Reply-To: <98005@nixpkgs.nixlore.dev>
-References: <98005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.bcrypt: use 3.1.x for python older than 3.6
+Date: Mon, 14 Sep 2020 21:10:35 +0000
+Message-ID: <97996.c692316381@nixpkgs.nixlore.dev>
+In-Reply-To: <97996@nixpkgs.nixlore.dev>
+References: <97996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98005/commits/0a220577d488908f8233cec69106fc9bf339e73d
-X-GitHub-Login: tnias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97996#issuecomment-692316381
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://coreruleset.org/20200914/cve-2020-15598/
----
- pkgs/tools/security/libmodsecurity/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+@mvnetbiz the standard way of doing this is overriding the package set to create a custom python installation with the version that you want. See for example https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/prospector/default.nix.
 
-diff --git a/pkgs/tools/security/libmodsecurity/default.nix b/pkgs/tools/security/libmodsecurity/default.nix
-index 3a347d02ef52..5a3d2b9d4afc 100644
---- a/pkgs/tools/security/libmodsecurity/default.nix
-+++ b/pkgs/tools/security/libmodsecurity/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig
-+{ stdenv, fetchFromGitHub, fetchpatch, autoreconfHook, pkgconfig
- , doxygen, perl, valgrind
- , curl, geoip, libxml2, lmdb, lua, pcre, yajl }:
- 
-@@ -16,6 +16,14 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig doxygen ];
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "cve-2020-15598.patch";
-+      url = "https://gist.githubusercontent.com/crsgists/0e1f6f7f1bd1f239ded64cecee46a11d/raw/181bc852065e9782367f1dc67c96d4d250e73a46/cve-2020-15598.patch";
-+      sha256 = "1bcb12563qkanxq2h5dfrw5vgwgj73midc1cfl7gj443zcqhf3si";
-+    })
-+  ];
-+
-   buildInputs = [ perl valgrind curl geoip libxml2 lmdb lua pcre yajl ];
- 
-   configureFlags = [
+That is, for ``mysql_workbench.nix``, you add something like 
+```
+let
+  py2 = python2.override {
+    packageOverrides = self: super:
+      bcrypt = super.bcrypt.overridePythonAttrs(oldAttrs: rec {
+        version = "3.1.X";
+        src = oldAttrs.src.override {
+          inherit version;
+          sha256 = "...";
+        };
+        disabled = false;
+      };
+    });
+  };
+in
+  ...
