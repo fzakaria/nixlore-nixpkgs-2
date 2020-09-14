@@ -1,39 +1,37 @@
-From: "ryneeverett" <ryneeverett@gmail.com>
+From: "Daniel Fullmer" <danielrf12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] chromium-extensions: allow custom installPhase
-Date: Mon, 14 Sep 2020 22:51:11 +0000
-Message-ID: <98014.patch.2da2c041e542@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] chromium-extensions: fixup manifest.json
+Date: Mon, 14 Sep 2020 22:51:12 +0000
+Message-ID: <98014.patch.e0174219be0a@nixpkgs.nixlore.dev>
 In-Reply-To: <98014@nixpkgs.nixlore.dev>
 References: <98014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98014/commits/2da2c041e5428aed716072f13f4d608d3d8b9d07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98014/commits/e0174219be0ac2db5553fc0bfd5b0fbd15136f09
 X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/chromium-extensions/build-chromium-extension.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../chromium-extensions/build-chromium-extension.nix     | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/pkgs/misc/chromium-extensions/build-chromium-extension.nix b/pkgs/misc/chromium-extensions/build-chromium-extension.nix
-index 4efb979a7d53..3d4ab3709c96 100644
+index 3d4ab3709c96..648df65722f9 100644
 --- a/pkgs/misc/chromium-extensions/build-chromium-extension.nix
 +++ b/pkgs/misc/chromium-extensions/build-chromium-extension.nix
-@@ -7,6 +7,7 @@
-     unpackPhase ? "",
-     configurePhase ? "",
-     buildPhase ? "",
-+    installPhase ? null,
-     preInstall ? "",
-     postInstall ? "",
-     ...
-@@ -16,7 +17,7 @@
- 
-       inherit configurePhase buildPhase preInstall postInstall;
- 
--      installPhase = ''
-+      installPhase = if installPhase != null then installPhase else ''
-         runHook preInstall
- 
-         mkdir -p $out
+@@ -30,5 +30,14 @@
+       installCheckPhase = ''
+         test -e $out/manifest.json || (echo "INVALID EXTENSION: missing manifest.json" && exit 1)
+       '';
++
++      # Filter out "key" and "update_url" entries from manifest.json
++      fixupPhase = ''
++        tmpmanifest=$(mktemp)
++        ${stdenv.lib.getBin pkgs.jq}/bin/jq \
++          'with_entries(.|select((.key != "key") and (.key != "update_url")))' \
++          $out/manifest.json >$tmpmanifest
++        mv $tmpmanifest $out/manifest.json
++      '';
+     });
+ }
