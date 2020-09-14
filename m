@@ -1,22 +1,22 @@
 From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.holidays: fix build by adding korean-lunar-calendar dependency
-Date: Mon, 14 Sep 2020 17:58:26 +0000
-Message-ID: <97845.rc488120359@nixpkgs.nixlore.dev>
-In-Reply-To: <97845.patch.cf5a892a242e@nixpkgs.nixlore.dev>
-References: <97845@nixpkgs.nixlore.dev> <97845.patch.cf5a892a242e@nixpkgs.nixlore.dev>
+Date: Mon, 14 Sep 2020 17:59:29 +0000
+Message-ID: <97845.r488013182@nixpkgs.nixlore.dev>
+In-Reply-To: <97845@nixpkgs.nixlore.dev>
+References: <97845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97845#discussion_r488120359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97845#pullrequestreview-488013182
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/korean-lunar-calendar/default.nix b/pkgs/development/python-modules/korean-lunar-calendar/default.nix
-> @@ -0,0 +1,25 @@
-> +{ stdenv
+Changes requested.
 
-```suggestion
-{ lib
-```
-Maybe just use lib since ``stdenv`` isn't actually used?
+Thanks for the work!
+
+Mostly LGTM, minor style points.
+* [x] Diff style improvements
+* [x] Commits LGTM
+* [x] Haven't attempted build yet.
