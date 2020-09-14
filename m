@@ -1,22 +1,26 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dvdbackup: fix build with libdvdread >= 6.1.0
-Date: Mon, 14 Sep 2020 20:13:48 +0000
-Message-ID: <97776.rc488193312@nixpkgs.nixlore.dev>
-In-Reply-To: <97776.rc488144568@nixpkgs.nixlore.dev>
-References: <97776@nixpkgs.nixlore.dev> <97776.rc488144568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencascade: enable macOS build and add features
+Date: Mon, 14 Sep 2020 20:15:05 +0000
+Message-ID: <97661.rc488194012@nixpkgs.nixlore.dev>
+In-Reply-To: <97661.rc486443182@nixpkgs.nixlore.dev>
+References: <97661@nixpkgs.nixlore.dev> <97661.rc486443182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97776#discussion_r488193312
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97661#discussion_r488194012
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/dvdbackup/default.nix b/pkgs/applications/video/dvdbackup/default.nix
-> @@ -11,6 +11,12 @@ stdenv.mkDerivation rec {
->  
->    buildInputs = [ libdvdread libdvdcss dvdauthor ];
->  
-> +  patchFlags = [ "-p0" ];
+> diff --git a/pkgs/development/libraries/opencascade/opencascade-oce-vtk.patch b/pkgs/development/libraries/opencascade/opencascade-oce-vtk.patch
+> @@ -0,0 +1,20 @@
+> +--- a/src/IVtkVTK/IVtkVTK_ShapeData.cxx	2020-09-04 10:24:46.000000000 +0200
+> ++++ b/src/IVtkVTK/IVtkVTK_ShapeData.cxx	2020-09-04 10:58:12.000000000 +0200
+> +@@ -104,7 +104,7 @@
+> +                                     const IVtk_PointId  thePointId2,
+> +                                     const IVtk_MeshType theMeshType)
+> + {
+> +-  vtkIdType aPoints[2] = { thePointId1, thePointId2 };
+> ++  vtkIdType aPoints[2] = { static_cast<vtkIdType>(thePointId1), static_cast<vtkIdType>(thePointId2) };
 
-Thanks for the hint, I was missing this. However, in the `-p0` case, we still need `patchFlags` (but could use `stripLen` if another patch needs `-p1`).
+Thank you. This file is not needed then.
