@@ -1,18 +1,18 @@
 From: "Marius Schmidt" <63499838+hotlineguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] maintainers: add hotlineguy
-Date: Mon, 14 Sep 2020 19:57:35 +0000
-Message-ID: <97995.patch.a1c1cf6bedf8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] maintainers: add hotlineguy add myself to maintainers-list.nix
+Date: Mon, 14 Sep 2020 19:57:36 +0000
+Message-ID: <97995.patch.22c508fe15ab@nixpkgs.nixlore.dev>
 In-Reply-To: <97995@nixpkgs.nixlore.dev>
 References: <97995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97995/commits/a1c1cf6bedf80f28afad00a48f6844fb09d065a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97995/commits/22c508fe15ab0b166f8d4411f3555759d1f8c0ef
 X-GitHub-Login: hotlineguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add myself to maintainers-list.nix
+<!-- Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers. -->
 
 - [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
 - Built on platform(s)
