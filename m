@@ -1,57 +1,31 @@
-From: =?utf-8?q?Josef_Kemetm=C3=BCller?= <josef.kemetmueller@gmail.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python.pkgs.geopandas: 0.8.0 -> 0.8.1
-Date: Mon, 14 Sep 2020 06:50:09 +0000
-Message-ID: <97960.patch.3b6e697ef891@nixpkgs.nixlore.dev>
-In-Reply-To: <97960@nixpkgs.nixlore.dev>
-References: <97960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.sbv: fix tests
+Date: Mon, 14 Sep 2020 06:52:28 +0000
+Message-ID: <97958.rc487687525@nixpkgs.nixlore.dev>
+In-Reply-To: <97958.patch.82954bd02c07@nixpkgs.nixlore.dev>
+References: <97958@nixpkgs.nixlore.dev> <97958.patch.82954bd02c07@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97960/commits/3b6e697ef891ac81c162081b0edebbc49b3eb1e8
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97958#discussion_r487687525
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the geopandas build, which did break with the update of
-pandas from 1.0.5 to 1.1.0.
+> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+> @@ -571,9 +571,20 @@ self: super: builtins.intersectAttrs super {
+> [...]
+> +      sed -i -e 's|"abc"|"${pkgs.abc-verifier}/bin/abc"|' Data/SBV/Provers/ABC.hs
+> +      sed -i -e 's|"boolector"|"${pkgs.boolector}/bin/boolector"|' Data/SBV/Provers/Boolector.hs
+> +      sed -i -e 's|"cvc4"|"${pkgs.cvc4}/bin/cvc4"|' Data/SBV/Provers/CVC4.hs
+> +      sed -i -e 's|"yices-smt2"|"${pkgs.yices}/bin/yices-smt2"|' Data/SBV/Provers/Yices.hs
+> +      sed -i -e 's|"z3"|"${pkgs.z3}/bin/z3"|' Data/SBV/Provers/Z3.hs
+> +
+> +      sed -i -e 's|\[abc, boolector, cvc4, mathSAT, yices, z3, dReal\]|[abc, boolector, cvc4, yices, z3]|' SBVTestSuite/SBVConnectionTest.hs
+> +   '';
 
-(cherry picked from commit dc2e45e3e580bc2a0fb69a80fdd2207eb1b8ba1a)
----
- .../python-modules/geopandas/default.nix           | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+I feel like this solution is somewhat unfortunate, since now sbv will have dependencies on these various solvers even if you don't use them.
 
-diff --git a/pkgs/development/python-modules/geopandas/default.nix b/pkgs/development/python-modules/geopandas/default.nix
-index 07982b1e42b1..200dfffa562b 100644
---- a/pkgs/development/python-modules/geopandas/default.nix
-+++ b/pkgs/development/python-modules/geopandas/default.nix
-@@ -1,19 +1,27 @@
- { stdenv, buildPythonPackage, fetchFromGitHub, isPy27
- , pandas, shapely, fiona, descartes, pyproj
--, pytest, Rtree }:
-+, pytest, Rtree, fetchpatch }:
- 
- buildPythonPackage rec {
-   pname = "geopandas";
--  version = "0.8.0";
-+  version = "0.8.1";
-   disabled = isPy27;
- 
-   src = fetchFromGitHub {
-     owner = "geopandas";
-     repo = "geopandas";
-     rev = "v${version}";
--    sha256 = "033jygbyycl9s6b0kqix9xynhapc2xd8nh47kcfacn514gyncgah";
-+    sha256 = "0618p0s0biisxk2s0h43hkc3bs1nwjk84rxbfyd6brfvs9yx4vq7";
-   };
- 
-+  patches = [
-+    # Fix for test test_numerical_operations: https://github.com/geopandas/geopandas/issues/1541
-+    (fetchpatch {
-+      url = "https://github.com/geopandas/geopandas/pull/1544/commits/6ce868a33a2f483b071089d51e178030fa4414d0.patch";
-+      sha256 = "1sjgxrqgbhz5krx51hrv230ywszcdl6z8q3bj6830kfad8n8b5dq";
-+    })
-+  ];
-+
-   checkInputs = [ pytest Rtree ];
- 
-   checkPhase = ''
+But since this was the original way the package was setup (using `sed` to get a path to `z3`), I guess it we can continue using it like this.
+
+Could you change the base branch for this to `haskell-updates`?
