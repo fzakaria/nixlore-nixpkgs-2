@@ -1,51 +1,19 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.holidays: fix build by adding korean-lunar-calendar dependency
-Date: Mon, 14 Sep 2020 21:48:58 +0000
-Message-ID: <98008.patch.823888c2b588@nixpkgs.nixlore.dev>
-In-Reply-To: <98008@nixpkgs.nixlore.dev>
-References: <98008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.bcrypt: use 3.1.x for python older than 3.6
+Date: Mon, 14 Sep 2020 21:49:19 +0000
+Message-ID: <97996.c692332560@nixpkgs.nixlore.dev>
+In-Reply-To: <97996@nixpkgs.nixlore.dev>
+References: <97996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98008/commits/823888c2b588e367ac2e4a208464433b10e1708b
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97996#issuecomment-692332560
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9fb14d899da482468359fee171546b86d0f97129)
----
- .../python-modules/holidays/default.nix         | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+> Since it is deprecated it seems like it would make sense to keep the definition in the package that requires it, so it can be removed once it isn't needed any more, but this is used by at least 2 used packages, also the expression might deviate significantly from the new version, would that end up being too verbose keeping in a per-use override? Would it be better to add a separate pythonPackages.bcrypt_3_1, and use that in these packages?
 
-diff --git a/pkgs/development/python-modules/holidays/default.nix b/pkgs/development/python-modules/holidays/default.nix
-index 79d49e654f9d..10ee1bbf2e76 100644
---- a/pkgs/development/python-modules/holidays/default.nix
-+++ b/pkgs/development/python-modules/holidays/default.nix
-@@ -1,4 +1,11 @@
--{ stdenv, buildPythonPackage, fetchPypi, six, dateutil, convertdate }:
-+{ stdenv
-+, buildPythonPackage
-+, fetchPypi
-+, convertdate
-+, dateutil
-+, korean-lunar-calendar
-+, six
-+}:
- 
- buildPythonPackage rec {
-   pname = "holidays";
-@@ -9,7 +16,13 @@ buildPythonPackage rec {
-     sha256 = "839281f2b1ae7ac576da7951472482f6e714818296853107ea861fa60f5013cc";
-   };
- 
--  propagatedBuildInputs = [ six dateutil convertdate ];
-+  propagatedBuildInputs = [
-+    convertdate
-+    dateutil
-+    korean-lunar-calendar
-+    six
-+  ];
-+  pythonImportsCheck = [ "holidays" ];
- 
-   meta = with stdenv.lib; {
-     homepage = "https://github.com/dr-prodigy/python-holidays";
+I took about 10 mins and looked at usages of bcrypt throughout nixpkgs. In the applications that need it, ``bcrypt`` is always overridden to a version ``~3.1.7`` (e.g. ``home-assistant``). I think this is probably the path that you should take. I wouldn't worry about long derivation overrides, most seem to be pretty short.
+
+pinging maintainer of ``bcrypt`` @domenkozar
