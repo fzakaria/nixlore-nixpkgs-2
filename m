@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.anytree: fix build
-Date: Mon, 14 Sep 2020 18:25:24 +0000
-Message-ID: <97847.c692231435@nixpkgs.nixlore.dev>
-In-Reply-To: <97847@nixpkgs.nixlore.dev>
-References: <97847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] python3Packages.python-snap7: init 0.11
+Date: Mon, 14 Sep 2020 18:35:16 +0000
+Message-ID: <97924.c692236539@nixpkgs.nixlore.dev>
+In-Reply-To: <97924@nixpkgs.nixlore.dev>
+References: <97924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97847#issuecomment-692231435
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97924#issuecomment-692236539
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(it's my fault - I'm supposed to catch these things)
+> ok so we should close this one ?
+
+@freezeboy Yes, and same for #97925
