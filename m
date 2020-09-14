@@ -1,15 +1,26 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] verilog: cleanup & test
-Date: Mon, 14 Sep 2020 20:06:11 +0000
-Message-ID: <97613.c692284522@nixpkgs.nixlore.dev>
-In-Reply-To: <97613@nixpkgs.nixlore.dev>
-References: <97613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uqm: fix build
+Date: Mon, 14 Sep 2020 20:08:38 +0000
+Message-ID: <97919.rc488190785@nixpkgs.nixlore.dev>
+In-Reply-To: <97919.patch.bfb5c2819f5d@nixpkgs.nixlore.dev>
+References: <97919@nixpkgs.nixlore.dev> <97919.patch.bfb5c2819f5d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97613#issuecomment-692284522
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97919#discussion_r488190785
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You could try asking for access to https://github.com/nix-community/aarch64-build-box (instructions in the README) -- unfortunately, ofborg deployment has been broken for a while, ~and we need Graham to fix it (who is unavailable on account of having a newborn to help take care of)~. It's been fixed, but to get three evaluators back, we need to deploy down to 1 evaluator, and then back up, which I don't currently have the time to do.
+> diff --git a/pkgs/games/uqm/default.nix b/pkgs/games/uqm/default.nix
+> @@ -65,6 +65,12 @@ in stdenv.mkDerivation rec {
+>      ln -s "${videos}" "uqm-${version}/content/addons/3dovideo"
+>    '';
+>  
+> +  patchFlags = [ "-p0" ];
+> +  patches = [ ./tempfile.patch ];
+
+```suggestion
+  postPatch = "substituteInPlace build/unix/config_functions --replace "/tmp/build.$$.tmp" "$TMP/build.$$.tmp"
+```
+An inline one-line patch is preferable IMHO vs a separate patch file which might need removed in future.
