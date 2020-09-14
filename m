@@ -1,38 +1,32 @@
-From: "Christoph Neidahl" <christoph.neidahl@gmail.com>
+From: "uosis" <uosis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] acme: 120 -> unstable-2020-12-27
-Date: Mon, 14 Sep 2020 22:22:50 +0000
-Message-ID: <98011.patch.e0b02ce141b3@nixpkgs.nixlore.dev>
-In-Reply-To: <98011@nixpkgs.nixlore.dev>
-References: <98011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] GnuPG: add scdaemon shared access patch
+Date: Mon, 14 Sep 2020 22:28:15 +0000
+Message-ID: <97951.c692346902@nixpkgs.nixlore.dev>
+In-Reply-To: <97951@nixpkgs.nixlore.dev>
+References: <97951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98011/commits/e0b02ce141b37f78609cc88079a20e4f92cda003
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97951#issuecomment-692346902
+X-GitHub-Login: uosis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/acme/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Should this patch use `fetchpatch` (making it easier to update the patch given that https://github.com/GPGTools/MacGPG2/blob/dev/patches/gnupg/scdaemon_shared-access.patch seems to change every now and then with newer GPG releases) or does that not work for this package?
 
-diff --git a/pkgs/development/compilers/acme/default.nix b/pkgs/development/compilers/acme/default.nix
-index 89c5620f5fce..f2f2c9cf8aa6 100644
---- a/pkgs/development/compilers/acme/default.nix
-+++ b/pkgs/development/compilers/acme/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "acme";
--  version = "120";
-+  version = "unstable-2020-12-27";
- 
-   src = fetchsvn {
-     url = "svn://svn.code.sf.net/p/acme-crossass/code-0/trunk";
--    rev = version;
--    sha256 = "0w17b8f8bis22m6l5bg8qg8nniy20f8yg2xmzjipblmc39vpv6s2";
-+    rev = "314";
-+    sha256 = "08zg26rh19nlif7id91nv0syx5n243ssxhfw0nk2r2bhjm5jrjz1";
-   };
- 
-   sourceRoot = "code-0-r${src.rev}/src";
+I see no reason to not use `fetchpatch` - I was just following the same pattern as other patches in this package. Changed to use `fetchpatch`.
+
+
+> GPG upstream seems to find shared card access controversial because it may (apparently?) allow other apps to interact with a hardware-button security key than the one that requested the operation (GPG), see https://wiki.archlinux.org/index.php/GnuPG#Shared_access_with_pcscd (now linked in the comment).
+
+And just to add to this, while the security concern may have had some weight in the old days of plain "dumb" smartcards, now that smartcards are actually USB tokens with physical button authorization for each operation, the whole argument is moot.
+
+
+
+> @uosis How is this added feature supposed to be used? The [Arch wiki](https://wiki.archlinux.org/index.php/GnuPG#Shared_access_with_pcscd) says
+> 
+> > After patching your `scdaemon` you can enable shared access by modifying your `scdaemon.conf` file and adding `shared-access` line end of it.
+> 
+> Should there also be a NixOS setting to enable that easily?
+
+It is a user level configuration setting in `~/.gnupg`, so I don't think there is anything to do here at NixOS level. I have home-manager branch that adds this option that I will try to get merged in after this PR is in.
