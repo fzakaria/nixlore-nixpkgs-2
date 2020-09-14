@@ -1,32 +1,35 @@
 From: "StephenWithPH" <StephenWithPH@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] go-swag: init at 1.6.7
-Date: Mon, 14 Sep 2020 23:27:09 +0000
-Message-ID: <98015@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add StephenWithPH
+Date: Mon, 14 Sep 2020 23:27:10 +0000
+Message-ID: <98015.patch.083041a6f804@nixpkgs.nixlore.dev>
+In-Reply-To: <98015@nixpkgs.nixlore.dev>
+References: <98015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98015/commits/083041a6f8044dea486431c216cbfe5a45fdd71c
 X-GitHub-Login: StephenWithPH
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Adding a subjectively simpler tool for generating Swagger/OpenAPI specs using annotations in Go code.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98015
-base-commit: 7447bdc5232e86dda606cf17de4f2477eebe514e
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 1ed9f5aea2e3..3c56c36d90ca 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7995,6 +7995,12 @@
+     githubId = 231788;
+     name = "Stephen Weinberg";
+   };
++  stephenwithph = {
++    name = "StephenWithPH";
++    email = "StephenWithPH@users.noreply.github.com";
++    github = "StephenWithPH";
++    githubId = 2990492;
++  };
+   sterfield = {
+     email = "sterfield@gmail.com";
+     github = "sterfield";
