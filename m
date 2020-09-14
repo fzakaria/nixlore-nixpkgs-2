@@ -1,56 +1,65 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.threadpoolctl: 2.0.0 -> 2.1.0
-Date: Mon, 14 Sep 2020 19:32:46 +0000
-Message-ID: <97993.patch.2a4a6554eb57@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.batchgenerators: 0.20.0 -> 0.20.1
+Date: Mon, 14 Sep 2020 19:32:47 +0000
+Message-ID: <97993.patch.1f5f6424a7c5@nixpkgs.nixlore.dev>
 In-Reply-To: <97993@nixpkgs.nixlore.dev>
 References: <97993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97993/commits/2a4a6554eb57a3e4d67452fbbffe41a8dccc952e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97993/commits/1f5f6424a7c5f69322df77e1414472e8d2a6ab6a
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/threadpoolctl/default.nix          | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ .../python-modules/batchgenerators/default.nix        | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/threadpoolctl/default.nix b/pkgs/development/python-modules/threadpoolctl/default.nix
-index e57b5c3b1567..fb2c6094b37c 100644
---- a/pkgs/development/python-modules/threadpoolctl/default.nix
-+++ b/pkgs/development/python-modules/threadpoolctl/default.nix
+diff --git a/pkgs/development/python-modules/batchgenerators/default.nix b/pkgs/development/python-modules/batchgenerators/default.nix
+index b0f3cdb6e119..16b8f317a223 100644
+--- a/pkgs/development/python-modules/batchgenerators/default.nix
++++ b/pkgs/development/python-modules/batchgenerators/default.nix
 @@ -3,7 +3,7 @@
  , isPy27
  , fetchFromGitHub
- , flit
+ , fetchpatch
 -, pytest
 +, pytestCheckHook
- , pytestcov
+ , unittest2
+ , future
  , numpy
- , scipy
-@@ -11,7 +11,7 @@
+@@ -16,7 +16,7 @@
  
  buildPythonPackage rec {
-   pname = "threadpoolctl";
--  version = "2.0.0";
-+  version = "2.1.0";
+   pname = "batchgenerators";
+-  version = "0.20.0";
++  version = "0.20.1";
  
    disabled = isPy27;
-   format = "flit";
-@@ -20,13 +20,10 @@ buildPythonPackage rec {
-     owner = "joblib";
+ 
+@@ -24,11 +24,12 @@ buildPythonPackage rec {
+     owner = "MIC-DKFZ";
      repo = pname;
-     rev = version;
--    sha256 = "16z4n82f004i4l1jw6qrzazda1m6v2yjnpqlp71ipa8mzy9kw7dw";
-+    sha256 = "0sl6mp3b2gb0dvqkhnkmrp2g3r5c7clyyyxzq44xih6sw1pgx9df";
+     rev = "v${version}";
+-    sha256 = "0cc3i4wznqb7lk8n6jkprvkpsby6r7khkxqwn75k8f01mxgjfpvf";
++    sha256 = "1f91yflv9rschyl5bnfn735hp1rxrzcxkx18aajmlzb067h0ip8m";
+ 
    };
  
--  checkInputs = [ pytest pytestcov numpy scipy ];
--
--  checkPhase = "pytest tests -k 'not test_nested_prange_blas'";
--  # cython doesn't get run on the tests when added to nativeBuildInputs, breaking this test
-+  checkInputs = [ pytestCheckHook pytestcov numpy scipy ];
+   patches = [
++    # lift Pillow bound; should be merged in next release
+     (fetchpatch {
+       url = "https://github.com/MIC-DKFZ/batchgenerators/pull/59.patch";
+       sha256 = "171b3dm40yn0wi91m9s2nq3j565s1w39jpdf1mvc03rn75i8vdp0";
+@@ -39,9 +40,7 @@ buildPythonPackage rec {
+     future numpy pillow scipy scikitlearn scikitimage threadpoolctl
+   ];
  
-   meta = with lib; {
-     homepage = "https://github.com/joblib/threadpoolctl";
+-  checkInputs = [ pytest unittest2 ];
+-
+-  checkPhase = "pytest tests";
++  checkInputs = [ pytestCheckHook unittest2 ];
+ 
+   meta = {
+     description = "2D and 3D image data augmentation for deep learning";
