@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins: update
-Date: Mon, 14 Sep 2020 17:32:28 +0000
-Message-ID: <97986.c692203395@nixpkgs.nixlore.dev>
-In-Reply-To: <97986@nixpkgs.nixlore.dev>
-References: <97986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rgp: 1.7.0.29 -> 1.8
+Date: Mon, 14 Sep 2020 17:32:32 +0000
+Message-ID: <97983.r487995412@nixpkgs.nixlore.dev>
+In-Reply-To: <97983@nixpkgs.nixlore.dev>
+References: <97983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97986#issuecomment-692203395
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97983#pullrequestreview-487995412
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-noticed that the `asyncomplete.vim` plugin was removed on the update, it wasn't correctly added https://github.com/NixOS/nixpkgs/pull/97128
+Changes requested.
+
+Looks good! One requested change.
