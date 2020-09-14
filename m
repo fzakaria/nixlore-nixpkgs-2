@@ -1,15 +1,15 @@
-From: "prehonor" <prehonor@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_how_to_install_Maplesoft_Maple_2019.0_on_Linux_by_any_way?= =?utf-8?q?=EF=BC=9F?=
-Date: Mon, 14 Sep 2020 02:58:10 +0000
-Message-ID: <97498.closed.1600052290@nixpkgs.nixlore.dev>
-In-Reply-To: <97498@nixpkgs.nixlore.dev>
-References: <97498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloak: 10.0.2 -> 11.0.2
+Date: Mon, 14 Sep 2020 03:11:47 +0000
+Message-ID: <97075.merged.1600053107@nixpkgs.nixlore.dev>
+In-Reply-To: <97075@nixpkgs.nixlore.dev>
+References: <97075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97498
-X-GitHub-Login: prehonor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97075
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 35510ed882c9cf917b2f64ec75f04eaac6aaf889.
