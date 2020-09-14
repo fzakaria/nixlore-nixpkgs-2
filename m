@@ -1,37 +1,38 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09]: pythonPackage.python-gitlab: add missing tests requirements
-Date: Mon, 14 Sep 2020 20:41:52 +0000
-Message-ID: <98000@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackage.python-gitlab: add missing tests requirements
+Date: Mon, 14 Sep 2020 20:41:53 +0000
+Message-ID: <98000.patch.82ca46ccc5a8@nixpkgs.nixlore.dev>
+In-Reply-To: <98000@nixpkgs.nixlore.dev>
+References: <98000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98000/commits/82ca46ccc5a860be546899aa1999cf2d093ab1c1
 X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 (cherry picked from commit 9225192bf67c72ec69b7d489b0e3d368a778ee4b)
-
-###### Motivation for this change
-
-Cherry-picked to fix 20.09 branch
-
-#97479
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98000
-base-commit: 27c9f6f783d233e3a0fb7e55511a1b262f37ffa2
+ pkgs/development/python-modules/python-gitlab/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-gitlab/default.nix b/pkgs/development/python-modules/python-gitlab/default.nix
+index b543b435fc65..470095eae8d2 100644
+--- a/pkgs/development/python-modules/python-gitlab/default.nix
++++ b/pkgs/development/python-modules/python-gitlab/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, buildPythonPackage, fetchPypi, requests, mock, httmock, pythonOlder }:
++{ stdenv, buildPythonPackage, fetchPypi, requests, mock, httmock, pythonOlder, pytest, responses }:
+ 
+ buildPythonPackage rec {
+   pname = "python-gitlab";
+@@ -11,7 +11,7 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [ requests ];
+ 
+-  checkInputs = [ mock httmock ];
++  checkInputs = [ mock httmock pytest responses ];
+ 
+   disabled = pythonOlder "3.6";
+ 
