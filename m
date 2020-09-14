@@ -1,18 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: twemoji-color-font: Use release tarball font instead of building from source to reduce build times?
-Date: Mon, 14 Sep 2020 16:06:16 +0000
-Message-ID: <97871.c692156472@nixpkgs.nixlore.dev>
-In-Reply-To: <97871@nixpkgs.nixlore.dev>
-References: <97871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.timezonefinder: fix build
+Date: Mon, 14 Sep 2020 16:12:57 +0000
+Message-ID: <97961.merged.1600099977@nixpkgs.nixlore.dev>
+In-Reply-To: <97961@nixpkgs.nixlore.dev>
+References: <97961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97871#issuecomment-692156472
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97961
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ow. Well, that's a good enough reason to switch I guess :)
-
-I'll open a pr.
-edit: or I could Increase the timeout >:)
+Merged into master as 79b9007c941fc2921d2bea2b01a94da20c8c6e4d.
