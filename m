@@ -1,27 +1,27 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rust-analyzer: 2020-08-24 -> 2020-09-14 and some clean-up
-Date: Mon, 14 Sep 2020 13:31:40 +0000
-Message-ID: <97444.rc487914889@nixpkgs.nixlore.dev>
-In-Reply-To: <97444.patch.e6f871ce75d6@nixpkgs.nixlore.dev>
-References: <97444@nixpkgs.nixlore.dev> <97444.patch.e6f871ce75d6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Introduce `types.anything`
+Date: Mon, 14 Sep 2020 13:31:47 +0000
+Message-ID: <97119.rc487915024@nixpkgs.nixlore.dev>
+In-Reply-To: <97119.patch.310699319b42@nixpkgs.nixlore.dev>
+References: <97119@nixpkgs.nixlore.dev> <97119.patch.310699319b42@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97444#discussion_r487914889
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97119#discussion_r487915024
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/rust-analyzer/default.nix b/pkgs/development/tools/rust/rust-analyzer/default.nix
-> @@ -1,12 +1,18 @@
+> diff --git a/nixos/doc/manual/development/option-types.xml b/nixos/doc/manual/development/option-types.xml
+> @@ -21,6 +21,16 @@
 > [...]
-> +    sha256 = "1yz3s40m4snw3h480cz562mbh5yrsqliynchra0wvyhajg9n8w0s";
-> +    cargoSha256 = "08b41y8hnvm3yqiq6zs295nr4gx09r6p8fflrfyl35ihv67a7jwn";
-> +
-> +    patches = [
-> +      # FIXME: Temporary fix for our rust 1.45.0 since rust-analyzer requires 1.46.0
-> +      ./no-loop-in-const-fn.patch
-> +      ./no-option-zip.patch
-> +    ];
+>    <variablelist>
+> +   <varlistentry>
+> +    <term>
+> +     <varname>types.anything</varname>
+> +    </term>
+> +    <listitem>
+> +     <para>
+> +      A type that accepts any value and merges attribute sets together.
 
-I think this would better belong in `generic.nix`, along with other build instructions.
+I would give some more explanation and examples here. At least one working and one failing example. Nothing is truly trivial for every reader :)
