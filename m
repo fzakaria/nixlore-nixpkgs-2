@@ -1,15 +1,32 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "neonfuz" <neonfuz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] python3Packages.python-snap7: init 0.11
-Date: Mon, 14 Sep 2020 04:15:55 +0000
-Message-ID: <97924.c691800235@nixpkgs.nixlore.dev>
-In-Reply-To: <97924@nixpkgs.nixlore.dev>
-References: <97924@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xmenu: version bump 4.3.1 -> 4.4.1
+Date: Mon, 14 Sep 2020 04:16:39 +0000
+Message-ID: <97947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97924#issuecomment-691800235
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97947
+X-GitHub-Login: neonfuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The "stable" portion of a release channel refers to the version remaining stable. New package additions aren't really appropriate candidates. Generally backports are reserved for security updates, or updating programs which don't work without the updates. ZHF is a period to stabilize currently failing builds.
+###### Motivation for this change
+Version bump, and license change.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97947
+base-commit: d1ca119619e7d2e51485325335ea0b1924ee4fe3
