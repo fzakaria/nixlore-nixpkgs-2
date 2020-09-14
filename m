@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] drawpile: fix build by adding libsecret
-Date: Mon, 14 Sep 2020 19:02:50 +0000
-Message-ID: <97956.merged.1600110170@nixpkgs.nixlore.dev>
-In-Reply-To: <97956@nixpkgs.nixlore.dev>
-References: <97956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knot-dns: doInstallCheck = true
+Date: Mon, 14 Sep 2020 19:05:23 +0000
+Message-ID: <97967.c692252728@nixpkgs.nixlore.dev>
+In-Reply-To: <97967@nixpkgs.nixlore.dev>
+References: <97967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97956
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97967#issuecomment-692252728
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as be6fc631bf0cde4270e6bbe9e7e4ed017e870613.
+Weird; `checkPhase` hasn't changed and seems to be fine on Hydra: https://nix-cache.s3.amazonaws.com/log/sl744gdlwdzkl32qdmxbsaiqjdlb2zph-knot-dns-3.0.0.drv
