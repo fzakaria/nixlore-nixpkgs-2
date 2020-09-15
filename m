@@ -1,27 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/packetbeat: Add packetbeat module
-Date: Tue, 15 Sep 2020 20:44:53 +0000
-Message-ID: <97152.rc488962034@nixpkgs.nixlore.dev>
-In-Reply-To: <97152.rc483945299@nixpkgs.nixlore.dev>
-References: <97152@nixpkgs.nixlore.dev> <97152.rc483945299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nlohmann_json: 3.7.3 -> 3.9.1
+Date: Tue, 15 Sep 2020 21:28:27 +0000
+Message-ID: <97266.c692989470@nixpkgs.nixlore.dev>
+In-Reply-To: <97266@nixpkgs.nixlore.dev>
+References: <97266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97152#discussion_r488962034
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97266#issuecomment-692989470
+X-GitHub-Login: OmnipotentEntity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/logging/packetbeat.nix b/nixos/modules/services/logging/packetbeat.nix
-> @@ -0,0 +1,256 @@
-> [...]
-> +          };
-> +          nfs = {
-> +            ports = [ 2049 ];
-> +          };
-> +          tls = {
-> +            ports = [ 443 993 995 5223 8443 8883 9243 ];
-> +          };
-> +        };
+So one build failure with this PR seems to be changes within the library to support binary types in binary formats not being implemented on nix's side.  This is literally my fault, (as I was the one who implemented this in the json library).
 
-Do you have a link to where this deprecation is explained?
+I'll submit a PR to nix to try to fix this.
