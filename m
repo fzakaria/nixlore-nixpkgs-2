@@ -1,23 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] caddy1: fix build (#97988)
-Date: Tue, 15 Sep 2020 04:39:00 +0000
-Message-ID: <98020.r488316669@nixpkgs.nixlore.dev>
-In-Reply-To: <98020@nixpkgs.nixlore.dev>
-References: <98020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "git: enable zsh completion"
+Date: Tue, 15 Sep 2020 04:39:25 +0000
+Message-ID: <98012.merged.1600144765@nixpkgs.nixlore.dev>
+In-Reply-To: <98012@nixpkgs.nixlore.dev>
+References: <98012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98020#pullrequestreview-488316669
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98012
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 98020 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- caddy1
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into staging as ddfedf45cc6438854e346daf02fc1a571fddbe8a.
