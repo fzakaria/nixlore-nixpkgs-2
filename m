@@ -1,17 +1,23 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "git: enable zsh completion"
-Date: Tue, 15 Sep 2020 04:34:05 +0000
-Message-ID: <98012.r488315245@nixpkgs.nixlore.dev>
-In-Reply-To: <98012@nixpkgs.nixlore.dev>
-References: <98012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] caddy1: fix build (#97988)
+Date: Tue, 15 Sep 2020 04:39:00 +0000
+Message-ID: <98020.r488316669@nixpkgs.nixlore.dev>
+In-Reply-To: <98020@nixpkgs.nixlore.dev>
+References: <98020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98012#pullrequestreview-488315245
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98020#pullrequestreview-488316669
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: marsam <marsam@users.noreply.github.com>
+LGTM
+
+Result of nixpkgs-review pr 98020 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- caddy1
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
