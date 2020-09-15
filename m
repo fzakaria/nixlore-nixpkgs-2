@@ -1,15 +1,27 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chatterino2: 2.1.7 -> 2.2.2
-Date: Tue, 15 Sep 2020 03:10:36 +0000
-Message-ID: <97914.c692435770@nixpkgs.nixlore.dev>
-In-Reply-To: <97914@nixpkgs.nixlore.dev>
-References: <97914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.sievelib: fix build by adding patch
+Date: Tue, 15 Sep 2020 03:17:45 +0000
+Message-ID: <98016.rc488358109@nixpkgs.nixlore.dev>
+In-Reply-To: <98016.patch.ad0fcc9ac441@nixpkgs.nixlore.dev>
+References: <98016@nixpkgs.nixlore.dev> <98016.patch.ad0fcc9ac441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97914#issuecomment-692435770
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98016#discussion_r488358109
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done. Thanks.
+> diff --git a/pkgs/development/python-modules/sievelib/default.nix b/pkgs/development/python-modules/sievelib/default.nix
+> @@ -12,9 +12,15 @@ buildPythonPackage rec {
+> [...]
+>      (fetchpatch {
+> +      name = "pip-10-pip-req.patch";
+>        url = "https://github.com/tonioo/sievelib/commit/1deef0e2bf039a0e817ea6f19aaf1947dc9fafbc.patch";
+>        sha256 = "0vaj73mcij9dism8vfaai82irh8j1b2n8gf9jl1a19d2l26jrflk";
+>      })
+> +    (fetchpatch {
+> +      name = "requirements-in-setup-py.patch";
+> +      url = "https://github.com/tonioo/sievelib/pull/73.patch";
+
+this isn't a stable url
