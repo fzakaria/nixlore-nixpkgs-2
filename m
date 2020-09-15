@@ -1,27 +1,32 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.parse: 1.16.0 -> 1.18.0, python-docx: run behave tests
-Date: Tue, 15 Sep 2020 15:34:00 +0000
-Message-ID: <97737.rc488764006@nixpkgs.nixlore.dev>
-In-Reply-To: <97737.patch.b6d783c972fa@nixpkgs.nixlore.dev>
-References: <97737@nixpkgs.nixlore.dev> <97737.patch.b6d783c972fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [wip] hotel: init at 0.8.7
+Date: Tue, 15 Sep 2020 15:35:48 +0000
+Message-ID: <98049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97737#discussion_r488764006
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98049
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/behave/default.nix b/pkgs/development/python-modules/behave/default.nix
-> @@ -16,22 +16,21 @@ buildPythonApplication rec {
-> [...]
->    propagatedBuildInputs = [ colorama cucumber-tag-expressions parse parse-type six ];
->  
->    postPatch = ''
->      patchShebangs bin
->    '';
->  
-> -  doCheck = true;
-> +  pytestFlagsArray = [ "tests/" ];
+###### Motivation for this change
+I need this util since my team has decided to use it. Can be useful for others as well.
 
-Probably redundant b/c pytest would automatically find that folder, but not important.
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98049
+base-commit: a4e50bb197f032ec447a13f56910ff035b32017f
