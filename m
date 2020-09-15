@@ -1,15 +1,33 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_hop:_2.5.1_=E2=86=92_3.3.0?=
-Date: Tue, 15 Sep 2020 04:17:59 +0000
-Message-ID: <97887.c692453243@nixpkgs.nixlore.dev>
-In-Reply-To: <97887@nixpkgs.nixlore.dev>
-References: <97887@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shadowsocks-libev: 3.3.4 -> 3.3.5
+Date: Tue, 15 Sep 2020 04:20:43 +0000
+Message-ID: <98021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97887#issuecomment-692453243
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98021
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’ve just added the missing dependency of bigloo for macOS. Please let me know if you understand the linking issue.
+
+###### Motivation for this change
+https://github.com/shadowsocks/shadowsocks-libev/releases/tag/v3.3.5
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98021
+base-commit: be33b546725f2cac82251870b452091ab6c89831
