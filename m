@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Atom can not delete files
-Date: Tue, 15 Sep 2020 20:24:10 +0000
-Message-ID: <97233.c692959014@nixpkgs.nixlore.dev>
-In-Reply-To: <97233@nixpkgs.nixlore.dev>
-References: <97233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/packetbeat: Add packetbeat module
+Date: Tue, 15 Sep 2020 20:44:53 +0000
+Message-ID: <97152.rc488962034@nixpkgs.nixlore.dev>
+In-Reply-To: <97152.rc483945299@nixpkgs.nixlore.dev>
+References: <97152@nixpkgs.nixlore.dev> <97152.rc483945299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97233#issuecomment-692959014
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97152#discussion_r488962034
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can try installing `glib` globally. That contains `gio trash` command, which is `gvfs-trash`’s successor and most programs support it. Not sure about Atom though.
+> diff --git a/nixos/modules/services/logging/packetbeat.nix b/nixos/modules/services/logging/packetbeat.nix
+> @@ -0,0 +1,256 @@
+> [...]
+> +          };
+> +          nfs = {
+> +            ports = [ 2049 ];
+> +          };
+> +          tls = {
+> +            ports = [ 443 993 995 5223 8443 8883 9243 ];
+> +          };
+> +        };
+
+Do you have a link to where this deprecation is explained?
