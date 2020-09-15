@@ -1,22 +1,27 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] raylib: init at 3.5.0
-Date: Tue, 15 Sep 2020 14:48:50 +0000
-Message-ID: <98030.rc488729363@nixpkgs.nixlore.dev>
-In-Reply-To: <98030.patch.ce3b4a623f11@nixpkgs.nixlore.dev>
-References: <98030@nixpkgs.nixlore.dev> <98030.patch.ce3b4a623f11@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-passwordsafe: init at 3.99.2
+Date: Tue, 15 Sep 2020 14:49:38 +0000
+Message-ID: <98044.rc488730009@nixpkgs.nixlore.dev>
+In-Reply-To: <98044@nixpkgs.nixlore.dev>
+References: <98044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98030#discussion_r488729363
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98044#discussion_r488730009
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/raylib/default.nix b/pkgs/development/libraries/raylib/default.nix
-> @@ -0,0 +1,32 @@
-> +{ stdenv, fetchurl, cmake, alsaLib, libX11, libXi, libXcursor, libXrandr, libXinerama, mesa, libGLU, glfw }:
+> diff --git a/pkgs/applications/misc/passwordsafe/default.nix b/pkgs/applications/misc/passwordsafe/default.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +
+> +  buildInputs = [
+> +    gtk3
+> +    glib
+> +    gnome3.adwaita-icon-theme
+> +  ];
+> +
+> +  propagatedBuildInputs = with python3.pkgs; [
 
-Explaination see next point.
-```suggestion
-{ stdenv, fetchFromGitHub, cmake, alsaLib, libX11, libXi, libXcursor, libXrandr, libXinerama, mesa, libGLU, glfw }:
-```
+we're missing something called `construct` https://gitlab.gnome.org/World/PasswordSafe/-/blob/3.99.2/meson.build#L34
