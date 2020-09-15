@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gnome-passwordsafe: init at 3.99.2
-Date: Tue, 15 Sep 2020 14:37:37 +0000
-Message-ID: <98044.rc488720552@nixpkgs.nixlore.dev>
+Date: Tue, 15 Sep 2020 14:38:28 +0000
+Message-ID: <98044.rc488721230@nixpkgs.nixlore.dev>
 In-Reply-To: <98044.rc488654318@nixpkgs.nixlore.dev>
 References: <98044@nixpkgs.nixlore.dev> <98044.rc488654318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98044#discussion_r488720552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98044#discussion_r488721230
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  passwordsafe = callPackage ../applications/misc/passwordsafe { };
 
-Hey, a gnome maintainer found this :grin: In the case of any gtk application pinging a gnome maintainer is necessary because gtk packaging can be confusing. We're on the fence with there being `gnome3.*` at all, so I'd `gnome-passwordsafe` would be the best attribute for nixpkgs cc @jtojnar
+On another topic, the organization of `applications/misc` isn't optimal. I believe this would be a good chance to add a new directory `applications/password-managers`. What do you think?
