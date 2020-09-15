@@ -1,15 +1,25 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libmodsecurity bump version and fix CVE-2020-15598
-Date: Tue, 15 Sep 2020 14:53:45 +0000
-Message-ID: <98005.c692769652@nixpkgs.nixlore.dev>
-In-Reply-To: <98005@nixpkgs.nixlore.dev>
-References: <98005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-passwordsafe: init at 3.99.2
+Date: Tue, 15 Sep 2020 14:53:53 +0000
+Message-ID: <98044.rc488733261@nixpkgs.nixlore.dev>
+In-Reply-To: <98044@nixpkgs.nixlore.dev>
+References: <98044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98005#issuecomment-692769652
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98044#discussion_r488733261
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If upstream doesn't consider it an issue where does this patch come from and what exactly does it do?
+> diff --git a/pkgs/applications/misc/passwordsafe/default.nix b/pkgs/applications/misc/passwordsafe/default.nix
+> @@ -0,0 +1,65 @@
+> +{ stdenv, meson, ninja, pkg-config, gettext, fetchFromGitLab
+
+can you organize these like
+```
+{ stdenv
+, meson
+, ninja
+...
+```
