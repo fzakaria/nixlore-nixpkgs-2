@@ -1,34 +1,37 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: =?utf-8?q?Josef_Kemetm=C3=BCller?= <josef.kemetmueller@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python27.pkgs.joblib: Disable package
-Date: Tue, 15 Sep 2020 13:13:26 +0000
-Message-ID: <98046@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python27.pkgs.joblib: Disable package
+Date: Tue, 15 Sep 2020 13:13:27 +0000
+Message-ID: <98046.patch.43d64b163d16@nixpkgs.nixlore.dev>
+In-Reply-To: <98046@nixpkgs.nixlore.dev>
+References: <98046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98046/commits/43d64b163d16bbfc2c500e16545c09514809edbd
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 The version 0.16.0 doesn't support Python older than 3.6.
-cc @drewrisinger
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98046
-base-commit: 66df60b896ffdbc13b5f68c4e8820fabff403223
+ pkgs/development/python-modules/joblib/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/joblib/default.nix b/pkgs/development/python-modules/joblib/default.nix
+index de60f1426708..fa4fc450f1a8 100644
+--- a/pkgs/development/python-modules/joblib/default.nix
++++ b/pkgs/development/python-modules/joblib/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, pythonOlder
+ , buildPythonPackage
+ , fetchPypi
+ , stdenv
+@@ -13,6 +14,7 @@
+ buildPythonPackage rec {
+   pname = "joblib";
+   version = "0.16.0";
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
