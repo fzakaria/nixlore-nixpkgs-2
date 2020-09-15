@@ -1,29 +1,27 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rust-analyzer: 2020-08-24 -> 2020-09-14 and some clean-up
-Date: Tue, 15 Sep 2020 11:31:38 +0000
-Message-ID: <97444.rc488593084@nixpkgs.nixlore.dev>
-In-Reply-To: <97444.rc487914889@nixpkgs.nixlore.dev>
-References: <97444@nixpkgs.nixlore.dev> <97444.rc487914889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] csvkit: fix build
+Date: Tue, 15 Sep 2020 12:57:46 +0000
+Message-ID: <97517.r488652999@nixpkgs.nixlore.dev>
+In-Reply-To: <97517@nixpkgs.nixlore.dev>
+References: <97517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97444#discussion_r488593084
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97517#pullrequestreview-488652999
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/rust-analyzer/default.nix b/pkgs/development/tools/rust/rust-analyzer/default.nix
-> @@ -1,12 +1,18 @@
-> [...]
-> +    sha256 = "1yz3s40m4snw3h480cz562mbh5yrsqliynchra0wvyhajg9n8w0s";
-> +    cargoSha256 = "08b41y8hnvm3yqiq6zs295nr4gx09r6p8fflrfyl35ihv67a7jwn";
-> +
-> +    patches = [
-> +      # FIXME: Temporary fix for our rust 1.45.0 since rust-analyzer requires 1.46.0
-> +      ./no-loop-in-const-fn.patch
-> +      ./no-option-zip.patch
-> +    ];
+Approved.
 
-> If you want to make absolutely sure that you remove the patch when it's no longer needed, I guess you could do something like this
+* [x] Diff LGTM
+* [x] Commits LGTM
+* [x] Builds
 
-These patches just do the same thing in a more compatible way and don't change any semantics. I think it's not quite necessary to do that check.
+```
+https://github.com/NixOS/nixpkgs/pull/97517
+5 packages built:
+csvkit python37Packages.agate-sql python37Packages.crate python38Packages.agate-sql python38Packages.crate
+```
+
+Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
