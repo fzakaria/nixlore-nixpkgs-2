@@ -1,25 +1,27 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qutebrowser: use qt515
-Date: Tue, 15 Sep 2020 08:38:54 +0000
-Message-ID: <97586.rc488489925@nixpkgs.nixlore.dev>
-In-Reply-To: <97586.rc487842915@nixpkgs.nixlore.dev>
-References: <97586@nixpkgs.nixlore.dev> <97586.rc487842915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docs/go: Document respected attributes better
+Date: Tue, 15 Sep 2020 08:42:46 +0000
+Message-ID: <97856.rc488492420@nixpkgs.nixlore.dev>
+In-Reply-To: <97856.rc488449516@nixpkgs.nixlore.dev>
+References: <97856@nixpkgs.nixlore.dev> <97856.rc488449516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97586#discussion_r488489925
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97856#discussion_r488492420
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -9,16 +9,13 @@
->  { pkgs
->  , stdenv
->  , python
-> +, qt5
-> +, libsForQt5
+> diff --git a/doc/languages-frameworks/go.xml b/doc/languages-frameworks/go.xml
+> @@ -221,4 +179,73 @@ done
+> [...]
+> +       <para>
+> +        Note how no single quotes are needed!
+> +       </para>
+> +      </callout>
+> +     </calloutlist>
+> +     <para>
+> +      This form should also work:
+> +     </para>
 
-I don't know, I tried a bunch of them and they all seemed fine (except for inkcut).
-
-Personally I like the change and think we should fix any packages that might have been broken by this, but I guess it's hard to find out which are?
+:+1:.
