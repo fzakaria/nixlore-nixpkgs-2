@@ -1,24 +1,29 @@
-From: "unclechu" <unclechu@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_GPG_Agent_Pinentry_Gnome3_window_doesn=E2=80=99t_inherit_Ad?= =?utf-8?q?waita_Dark_theme_on_NixOS_20.09?=
-Date: Tue, 15 Sep 2020 01:13:06 +0000
-Message-ID: <98013.c692401034@nixpkgs.nixlore.dev>
-In-Reply-To: <98013@nixpkgs.nixlore.dev>
-References: <98013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatterino2: 2.1.7 -> 2.2.2
+Date: Tue, 15 Sep 2020 01:21:32 +0000
+Message-ID: <97914.rc488325724@nixpkgs.nixlore.dev>
+In-Reply-To: <97914.patch.d8bc3fa196ce@nixpkgs.nixlore.dev>
+References: <97914@nixpkgs.nixlore.dev> <97914.patch.d8bc3fa196ce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98013#issuecomment-692401034
-X-GitHub-Login: unclechu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97914#discussion_r488325724
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace 
-> Do you mean how they are applied?
+> diff --git a/pkgs/applications/networking/instant-messengers/chatterino2/default.nix b/pkgs/applications/networking/instant-messengers/chatterino2/default.nix
+> @@ -2,12 +2,12 @@
+>  
+>  mkDerivation rec {
+>    pname = "chatterino2";
+> -  version = "2.1.7";
+> +  version = "2.2.2";
+>    src = fetchFromGitHub {
+>      owner = "fourtf";
 
-I specifically mean “when”, like at what stage. I assume it should have some layers. Like I could imagine env vars defied at:
-1. In the earliest point of userspace running
-2. Before services like systemd ones
-3. Before loading X server
-4. Before loading particular WM
-5. After WM is loaded (for child applications)
-Something like this, from bottom to top layer.
+The repo is now hosted at https://github.com/Chatterino/chatterino2, so I think this should be updated to reflect that (as well as the `meta.homepage` below).
+
+```suggestion
+    owner = "Chatterino";
+```
