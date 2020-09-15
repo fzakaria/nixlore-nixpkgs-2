@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] nixos/dmidecode: added recommended patches
-Date: Tue, 15 Sep 2020 20:45:08 +0000
-Message-ID: <97764.c692969269@nixpkgs.nixlore.dev>
-In-Reply-To: <97764@nixpkgs.nixlore.dev>
-References: <97764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] nixos/dmidecode: added recommended patches
+Date: Tue, 15 Sep 2020 20:45:09 +0000
+Message-ID: <97767.c692969277@nixpkgs.nixlore.dev>
+In-Reply-To: <97767@nixpkgs.nixlore.dev>
+References: <97767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97764#issuecomment-692969269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97767#issuecomment-692969277
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
