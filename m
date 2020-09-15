@@ -1,52 +1,39 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ihatemoney: disable sandbox unfriendly tests, fix passthru
-Date: Tue, 15 Sep 2020 18:05:20 +0000
-Message-ID: <98060.patch.43d588b0afd4@nixpkgs.nixlore.dev>
-In-Reply-To: <98060@nixpkgs.nixlore.dev>
-References: <98060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] python3Packages.graphite_beacon: fix deps, add nixos test
+Date: Tue, 15 Sep 2020 18:08:44 +0000
+Message-ID: <98061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98060/commits/43d588b0afd4223f0d6b724d29d59ff81587eda2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98061
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/ihatemoney/default.nix            | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+###### Motivation for this change
+backport #98055
 
-diff --git a/pkgs/development/python-modules/ihatemoney/default.nix b/pkgs/development/python-modules/ihatemoney/default.nix
-index bcca68600e98..3e36b4dd8e2d 100644
---- a/pkgs/development/python-modules/ihatemoney/default.nix
-+++ b/pkgs/development/python-modules/ihatemoney/default.nix
-@@ -30,6 +30,7 @@
- , wtforms
- , psycopg2 # optional, for postgresql support
- , flask_testing
-+, pytestCheckHook
- }:
- 
- # ihatemoney is not really a library. It will only ever be imported
-@@ -113,12 +114,19 @@ buildPythonPackage rec {
-   ];
- 
-   checkInputs = [
--    flask_testing
-+    flask_testing pytestCheckHook
-+  ];
-+
-+  pytestFlagsArray = [ "--pyargs ihatemoney.tests.tests" ];
-+  disabledTests = [
-+    "test_notifications"  # requires running service.
-+    "test_invite"         # requires running service.
-   ];
- 
-   passthru.tests = {
--    inherit (nixosTests) ihatemoney;
-+    inherit (nixosTests.ihatemoney) ihatemoney-postgresql ihatemoney-sqlite;
-   };
-+
-   meta = with lib; {
-     homepage = "https://ihatemoney.org";
-     description = "A simple shared budget manager web application";
+ZHF #97479
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+```
+https://github.com/NixOS/nixpkgs/pull/98061
+3 packages built:
+python27Packages.graphite_beacon python37Packages.graphite_beacon python38Packages.graphite_beacon
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98061
+base-commit: 914d52623087f910ed36e7e88526ccc79f5daac8
