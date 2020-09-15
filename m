@@ -1,15 +1,20 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Fix ghcjs 8.6
-Date: Tue, 15 Sep 2020 03:08:38 +0000
-Message-ID: <96141.c692435264@nixpkgs.nixlore.dev>
-In-Reply-To: <96141@nixpkgs.nixlore.dev>
-References: <96141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-python.python: 2020.7.96456 -> 2020.8.103604
+Date: Tue, 15 Sep 2020 03:50:17 +0000
+Message-ID: <96106.r488302922@nixpkgs.nixlore.dev>
+In-Reply-To: <96106@nixpkgs.nixlore.dev>
+References: <96106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96141#issuecomment-692435264
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96106#pullrequestreview-488302922
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I've now discovered https://github.com/NixOS/nixpkgs/pull/96193. I think that's what you meant. OK then, no worries.
+Approved.
+
+diff LGTM
+builds fine
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
