@@ -1,64 +1,39 @@
-From: "mlvzk" <mlvzk@protonmail.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] manix: init at 0.6.2
-Date: Tue, 15 Sep 2020 17:45:55 +0000
-Message-ID: <98058.patch.92ba610833f1@nixpkgs.nixlore.dev>
-In-Reply-To: <98058@nixpkgs.nixlore.dev>
-References: <98058@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_scrypt:_1.3.0_=E2=86=92_1.3.1,_build_library,_enabl?= =?utf-8?q?e_tests?=
+Date: Tue, 15 Sep 2020 17:50:07 +0000
+Message-ID: <98059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98058/commits/92ba610833f1d4dd01bf31a2f4f52a08c9cf6e29
-X-GitHub-Login: mlvzk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98059
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/nix/manix/default.nix | 25 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix  |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/tools/nix/manix/default.nix
+* update scrypt
+* enable running of tests
+* build development library libscrypt-kdf,
+  install to lib output, headers to dev
+* default output remains untouched: contains binary plus man pages
 
-diff --git a/pkgs/tools/nix/manix/default.nix b/pkgs/tools/nix/manix/default.nix
-new file mode 100644
-index 000000000000..c4d1930a0fb5
---- /dev/null
-+++ b/pkgs/tools/nix/manix/default.nix
-@@ -0,0 +1,25 @@
-+{ stdenv, fetchFromGitHub, rustPlatform, darwin }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "manix";
-+  version = "0.6.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "mlvzk";
-+    repo  = pname;
-+    rev = "v${version}";
-+    sha256 = "0fv3sgzwjsgq2h1177r8r1cl5zrfja4ll801sd0bzj3nzmkyww7p";
-+  };
-+
-+  buildInputs = stdenv.lib.optional stdenv.isDarwin [ darwin.Security ];
-+
-+  cargoSha256 = "0f2q3bj1cmpbma0fjhc2lc92j4al78fhrx3yc37kmbgzaza0yan5";
-+
-+  meta = with stdenv.lib; {
-+    description = "A Fast Documentation Searcher for Nix";
-+    homepage    = "https://github.com/mlvzk/manix";
-+    license     = [ licenses.mpl20 ];
-+    maintainers = [ maintainers.mlvzk ];
-+    platforms   = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3681b0df2547..c2e33fafd171 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5368,6 +5368,8 @@ in
- 
-   mandoc = callPackage ../tools/misc/mandoc { };
- 
-+  manix = callPackage ../tools/nix/manix {};
-+
-   marktext = callPackage ../applications/misc/marktext { };
- 
-   mawk = callPackage ../tools/text/mawk { };
+cc @thoughtpolice
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98059
+base-commit: feda1d67d21a5b3976a8593453703b121f7040b9
