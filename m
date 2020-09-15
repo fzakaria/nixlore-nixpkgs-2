@@ -1,15 +1,30 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uqm: fix build
-Date: Tue, 15 Sep 2020 14:32:44 +0000
-Message-ID: <97919.c692755309@nixpkgs.nixlore.dev>
-In-Reply-To: <97919@nixpkgs.nixlore.dev>
-References: <97919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-passwordsafe: init at 3.99.2
+Date: Tue, 15 Sep 2020 14:34:43 +0000
+Message-ID: <98044.rc488718323@nixpkgs.nixlore.dev>
+In-Reply-To: <98044@nixpkgs.nixlore.dev>
+References: <98044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97919#issuecomment-692755309
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98044#discussion_r488718323
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changed to use `substituteInPlace`, thanks.
+> diff --git a/pkgs/applications/misc/passwordsafe/default.nix b/pkgs/applications/misc/passwordsafe/default.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +      };
+> +      propagatedBuildInputs = old.propagatedBuildInputs ++ [ pycryptodome ];
+> +    }))
+> +
+> +  ] ++ [
+> +    libhandy
+> +    libpwquality
+> +    gobject-introspection
+
+```suggestion
+```
+
+not a python dependency
