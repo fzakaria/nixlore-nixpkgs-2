@@ -1,27 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] deno: 1.3.3 -> 1.4.0 -> 1.5.0
-Date: Tue, 15 Sep 2020 06:00:12 +0000
-Message-ID: <97975.rc488405287@nixpkgs.nixlore.dev>
-In-Reply-To: <97975@nixpkgs.nixlore.dev>
-References: <97975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libmodsecurity bump version and fix CVE-2020-15598
+Date: Tue, 15 Sep 2020 06:02:52 +0000
+Message-ID: <98005.r488348562@nixpkgs.nixlore.dev>
+In-Reply-To: <98005@nixpkgs.nixlore.dev>
+References: <98005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97975#discussion_r488405287
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98005#pullrequestreview-488348562
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -9580,15 +9580,22 @@ in
-> [...]
-> +    llvmPackages = llvmPackages_10;
-> +  };
-> +  rust_1_46 = callPackage ../development/compilers/rust/1_46.nix {
-> +    inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
-> +    llvmPackages = llvmPackages_10;
->    };
-> -  rust = rust_1_45;
-> +  rust = rust_1_46;
+Approved.
 
-Someone should check what version we use for building firefox right now and if this is affected by this change.
+Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
