@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "adamlwgriffiths" <adamlwgriffiths@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-passwordsafe: init at 3.99.2
-Date: Tue, 15 Sep 2020 12:22:29 +0000
-Message-ID: <98044.c692679106@nixpkgs.nixlore.dev>
-In-Reply-To: <98044@nixpkgs.nixlore.dev>
-References: <98044@nixpkgs.nixlore.dev>
+Subject: Re: ckb-next doesn't provide ckb-next-daemon
+Date: Tue, 15 Sep 2020 12:25:56 +0000
+Message-ID: <98045.c692680815@nixpkgs.nixlore.dev>
+In-Reply-To: <98045@nixpkgs.nixlore.dev>
+References: <98045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98044#issuecomment-692679106
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98045#issuecomment-692680815
+X-GitHub-Login: adamlwgriffiths
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Ok, it seems I have to install this with `hardware.ckb-next.enable = true`.
+As soon as I did that, the daemon ran.
+Found this out by reading through issue #64032.
 
-https://discourse.nixos.org/t/trouble-building-passwordsafe-a-meson-python-gtk3-package/4652/17
+I find this quite confusing. Is there a way to determine when I need to do this and when I need to just install it like a normal application?
