@@ -1,24 +1,17 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "garrison" <garrison@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.bcrypt: use 3.1.x for python older than 3.6
-Date: Tue, 15 Sep 2020 16:35:35 +0000
-Message-ID: <97996.c692832512@nixpkgs.nixlore.dev>
-In-Reply-To: <97996@nixpkgs.nixlore.dev>
-References: <97996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Julia: reinit at latest
+Date: Tue, 15 Sep 2020 16:41:10 +0000
+Message-ID: <98043.c692835625@nixpkgs.nixlore.dev>
+In-Reply-To: <98043@nixpkgs.nixlore.dev>
+References: <98043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97996#issuecomment-692832512
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98043#issuecomment-692835625
+X-GitHub-Login: garrison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like enabling this breaks ``python27Packages.[junos-eznc, trackpy]`` b/c it's semi-adding a new package.
+In any case, I think that julia 1.0 ought to be included, and I would also suggest that it be called `julia_10` or `julia_10_lts` rather than `julia_lts`, as people may wish to continue using it even after a new LTS release has been declared, and ideally one package will not upgrade to another without a human explicitly changing a derivation.  Says the blog post on [Julia's Release Process](https://julialang.org/blog/2019/08/release-process/#long_term_support):
 
-```
-https://github.com/NixOS/nixpkgs/pull/97996
-2 packages failed to build:
-python27Packages.junos-eznc python27Packages.trackpy
-
-34 packages built:
-mysql-workbench poretools python27Packages.Fabric python27Packages.ansible python27Packages.awkward python27Packages.bcrypt python27Packages.bkcharts python27Packages.docker python27Packages.drms python27Packages.duckdb python27Packages.flammkuchen python27Packages.flask-bcrypt python27Packages.imbalanced-learn python27Packages.ldaptor python27Packages.mapsplotlib python27Packages.moto python27Packages.ncclient python27Packages.pandas python27Packages.paramiko python27Packages.passlib python27Packages.privacyidea-ldap-proxy python27Packages.pwntools python27Packages.pysftp python27Packages.pytest-ansible python27Packages.robotframework-sshlibrary python27Packages.scp python27Packages.seaborn python27Packages.sshtunnel python27Packages.uproot python27Packages.uproot-methods python27Packages.vega_datasets python27Packages.vidstab python27Packages.yfinance syncthing-gtk
-```
+> Fortunately, even [a new LTS branch] does not force people using Julia 1.0.x to upgrade: they can keep using the last 1.0.x version and packages that are compatible with it. At that point it will be the most stable, thoroughly tested, patched version of Julia in existence, so it will be safe to keep using indefinitely if one doesn't need newer features.
