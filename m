@@ -1,19 +1,34 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hledger, hledger-lib, hledger-ui, and hledger-web: v1.19 -> v1.19.1
-Date: Tue, 15 Sep 2020 12:16:20 +0000
-Message-ID: <98019.c692676270@nixpkgs.nixlore.dev>
-In-Reply-To: <98019@nixpkgs.nixlore.dev>
-References: <98019@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome-passwordsafe: init at 3.99.2
+Date: Tue, 15 Sep 2020 12:16:21 +0000
+Message-ID: <98044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98019#issuecomment-692676270
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98044
+X-GitHub-Login: mvnetbiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good, tests pass.
+###### Motivation for this change
+Wanted application to replace keepass
+other interest in this application: https://discourse.nixos.org/t/trouble-building-passwordsafe-a-meson-python-gtk3-package/4652
 
-Thanks @charukiewicz!
+###### Things done
+Added gnome-passwordsafe 3.99.2 application
 
-cc @peti about this since he is the hledger maintainer here in nixpkgs.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98044
+base-commit: a1c5bd00abb8de3a07959395adc25c3dcc935a39
