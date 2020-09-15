@@ -1,15 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nm-applet: starts the applet with Appindicator support
-Date: Tue, 15 Sep 2020 00:19:09 +0000
-Message-ID: <98004.c692385813@nixpkgs.nixlore.dev>
-In-Reply-To: <98004@nixpkgs.nixlore.dev>
-References: <98004@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_GPG_Agent_Pinentry_Gnome3_window_doesn=E2=80=99t_inherit_Ad?= =?utf-8?q?waita_Dark_theme_on_NixOS_20.09?=
+Date: Tue, 15 Sep 2020 00:20:57 +0000
+Message-ID: <98013.c692386386@nixpkgs.nixlore.dev>
+In-Reply-To: <98013@nixpkgs.nixlore.dev>
+References: <98013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98004#issuecomment-692385813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98013#issuecomment-692386386
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just tried this with pantheon and the session wouldn't start. Though I couldn't reproduce it afterwards, not sure what's going on there. Though, I still think it would be correct to disable there. Could you also turn off `indicator` in `pantheon.nix`?
+Can you try `environment.sessionVariables`?
