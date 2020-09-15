@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] mariadb-connector-c: multiple outputs
-Date: Tue, 15 Sep 2020 10:38:29 +0000
-Message-ID: <97672.merged.1600166309@nixpkgs.nixlore.dev>
-In-Reply-To: <97672@nixpkgs.nixlore.dev>
-References: <97672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bloop: add update.sh script
+Date: Tue, 15 Sep 2020 10:42:23 +0000
+Message-ID: <98041.c692632721@nixpkgs.nixlore.dev>
+In-Reply-To: <98041@nixpkgs.nixlore.dev>
+References: <98041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97672
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98041#issuecomment-692632721
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c0825ddbe925d50be9c1068546a51e34e1835903.
+[`passthru.updateScript`](https://nixos.org/manual/nixpkgs/unstable/#var-passthru-updateScript) might  be useful.
