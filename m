@@ -1,17 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: twemoji-color-font: Use release tarball font instead of building from source to reduce build times?
-Date: Tue, 15 Sep 2020 00:46:14 +0000
-Message-ID: <97871.c692393464@nixpkgs.nixlore.dev>
-In-Reply-To: <97871@nixpkgs.nixlore.dev>
-References: <97871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] akira: 2020-05-01 -> 0.0.13
+Date: Tue, 15 Sep 2020 00:48:53 +0000
+Message-ID: <98007.c692394143@nixpkgs.nixlore.dev>
+In-Reply-To: <98007@nixpkgs.nixlore.dev>
+References: <98007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97871#issuecomment-692393464
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98007#issuecomment-692394143
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a sentiment for source builds but no rational arguments. The above arguments for building `twemoji-color-font` from source are reasonable.
+> I kept unstable because it's still early alpha software, all they did is recently start tagging builds. Does -unstable on nixos just mean an untagged / dated release? If so it should probably be removed, contributing.md doesn't say anything about this but I thought I remember reading somewhere in nix docs what -unstable means
 
-We also have `twitter-color-emoji` package for a bitmap version of the font (using build system from Noto). That artefact is not available upstream so we need to build it ourselves, unless we want to depend on Fedora.
+`*-unstable` **packages** exists for packages that simultaneously distribute an unstable version with a stable version, or are just strictly alpha software. I can see from the version `0.0.13` (if this is actual semantic version) as a pre-release. So I guess we **don't** have to change this just yet.
