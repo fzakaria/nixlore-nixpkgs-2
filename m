@@ -1,25 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "maxxk" <maxxk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-passwordsafe: init at 3.99.2
-Date: Tue, 15 Sep 2020 14:53:53 +0000
-Message-ID: <98044.rc488733261@nixpkgs.nixlore.dev>
-In-Reply-To: <98044@nixpkgs.nixlore.dev>
-References: <98044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.parse: 1.16.0 -> 1.18.0, python-docx: run behave tests
+Date: Tue, 15 Sep 2020 14:56:26 +0000
+Message-ID: <97737.c692771428@nixpkgs.nixlore.dev>
+In-Reply-To: <97737@nixpkgs.nixlore.dev>
+References: <97737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98044#discussion_r488733261
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97737#issuecomment-692771428
+X-GitHub-Login: maxxk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/passwordsafe/default.nix b/pkgs/applications/misc/passwordsafe/default.nix
-> @@ -0,0 +1,65 @@
-> +{ stdenv, meson, ninja, pkg-config, gettext, fetchFromGitLab
-
-can you organize these like
-```
-{ stdenv
-, meson
-, ninja
-...
-```
+Thanks, I added the change. I'd just prefer to fix the test, at least by increasing the timeout, but skipping it on darwin is fine too.
