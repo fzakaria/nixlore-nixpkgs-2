@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bs1770gain: 0.5.2 -> 0.7.0
-Date: Fri, 11 Sep 2020 06:22:09 +0000
-Message-ID: <90504.c690901391@nixpkgs.nixlore.dev>
-In-Reply-To: <90504@nixpkgs.nixlore.dev>
-References: <90504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esptool: 2.7 -> 2.8
+Date: Tue, 15 Sep 2020 19:51:07 +0000
+Message-ID: <90351.c692942340@nixpkgs.nixlore.dev>
+In-Reply-To: <90351@nixpkgs.nixlore.dev>
+References: <90351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90504#issuecomment-690901391
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90351#issuecomment-692942340
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was unable to backport upstream's https://github.com/beetbox/beets/pull/3480 for beets 1.4.9. I think we can't merge this until beets 1.5.0.
+pretty sure this PR is ready for being merged
