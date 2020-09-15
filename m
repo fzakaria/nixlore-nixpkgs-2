@@ -1,32 +1,55 @@
-From: "ferranlala" <ferranlala@users.noreply.github.com>
+From: "Ferran Pujol Camins" <ferranpujolcamins@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] chromaprint: add darwin compatibility
-Date: Tue, 15 Sep 2020 17:42:18 +0000
-Message-ID: <98057@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] chromaprint: add darwin compatibility
+Date: Tue, 15 Sep 2020 17:42:19 +0000
+Message-ID: <98057.patch.52396b5542fb@nixpkgs.nixlore.dev>
+In-Reply-To: <98057@nixpkgs.nixlore.dev>
+References: <98057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98057/commits/52396b5542fbd28a26ad0ccd548ceee06f31d55a
 X-GitHub-Login: ferranlala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Software relying on chromaprint cannot currently be built with nix on macOS.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98057
-base-commit: feda1d67d21a5b3976a8593453703b121f7040b9
+ .../development/libraries/chromaprint/default.nix | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/chromaprint/default.nix b/pkgs/development/libraries/chromaprint/default.nix
+index 4702d67a01f2..8907e64d5d61 100644
+--- a/pkgs/development/libraries/chromaprint/default.nix
++++ b/pkgs/development/libraries/chromaprint/default.nix
+@@ -1,6 +1,7 @@
+-{ stdenv, fetchurl, cmake, boost, ffmpeg }:
++{ lib, stdenv, fetchurl, cmake, boost, ffmpeg, zlib }:
+ 
+-stdenv.mkDerivation rec {
++let frameworks = (import <nixpkgs> {}).darwin.apple_sdk.frameworks;
++in stdenv.mkDerivation rec {
+   pname = "chromaprint";
+   version = "1.5.0";
+ 
+@@ -11,7 +12,13 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ cmake ];
+ 
+-  buildInputs = [ boost ffmpeg ];
++  darwinInputs = [
++    frameworks.Accelerate
++    frameworks.CoreGraphics
++    frameworks.CoreVideo
++    zlib
++    ];
++  buildInputs = [ boost ffmpeg ] ++ lib.optional stdenv.isDarwin darwinInputs;
+ 
+   cmakeFlags = [ "-DBUILD_EXAMPLES=ON" "-DBUILD_TOOLS=ON" ];
+ 
+@@ -20,6 +27,6 @@ stdenv.mkDerivation rec {
+     description = "AcoustID audio fingerprinting library";
+     maintainers = with maintainers; [ ehmry ];
+     license = licenses.lgpl21Plus;
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+   };
+ }
