@@ -1,15 +1,15 @@
 From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vdr-vaapidevice: 0.7.0 -> 20190526
-Date: Tue, 15 Sep 2020 20:20:48 +0000
-Message-ID: <97404.merged.1600201248@nixpkgs.nixlore.dev>
-In-Reply-To: <97404@nixpkgs.nixlore.dev>
-References: <97404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vdr-epgsearch: 2.4.0 -> 20191202
+Date: Tue, 15 Sep 2020 20:21:06 +0000
+Message-ID: <97400.merged.1600201266@nixpkgs.nixlore.dev>
+In-Reply-To: <97400@nixpkgs.nixlore.dev>
+References: <97400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97400
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e9a572791db7bc9de46a5863a066f7bdc97388c.
+Merged into master as 56190b7794fadffb769c46ef46e08dfe881b762b.
