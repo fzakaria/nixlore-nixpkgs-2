@@ -1,18 +1,22 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mdns support for nss does not work when networkd is enabled
-Date: Tue, 15 Sep 2020 16:02:07 +0000
-Message-ID: <98050.c692813568@nixpkgs.nixlore.dev>
-In-Reply-To: <98050@nixpkgs.nixlore.dev>
-References: <98050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-passwordsafe: init at 3.99.2
+Date: Tue, 15 Sep 2020 16:07:35 +0000
+Message-ID: <98044.rc488787902@nixpkgs.nixlore.dev>
+In-Reply-To: <98044.rc488654318@nixpkgs.nixlore.dev>
+References: <98044@nixpkgs.nixlore.dev> <98044.rc488654318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98050#issuecomment-692813568
-X-GitHub-Login: poscat0x04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98044#discussion_r488787902
+X-GitHub-Login: mvnetbiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-possibly related modules:
-- nsswitch
-- resolved
-- avahi-daemon
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1124,6 +1124,8 @@ in
+>  
+>    passExtensions = recurseIntoAttrs pass.extensions;
+>  
+> +  passwordsafe = callPackage ../applications/misc/passwordsafe { };
+
+also: `pkgs/tools/security/gnome-keysign`
