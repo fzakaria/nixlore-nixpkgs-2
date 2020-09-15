@@ -1,17 +1,33 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.patch-package: init at 6.2.2
-Date: Tue, 15 Sep 2020 13:41:12 +0000
-Message-ID: <98036.r488695020@nixpkgs.nixlore.dev>
-In-Reply-To: <98036@nixpkgs.nixlore.dev>
-References: <98036@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jitsi-meet-electron: 2.2.0 -> 2.3.1
+Date: Tue, 15 Sep 2020 13:58:03 +0000
+Message-ID: <98047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98036#pullrequestreview-488695020
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98047
+X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Reviewed-by: midchildan <midchildan@users.noreply.github.com>
+Bump `jitsi-meet-electron` to 2.3.1
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98047
+base-commit: b632ca6963d5b794842319fe2f0a5c2cf94b9f3d
