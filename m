@@ -1,27 +1,32 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.sievelib: fix build by adding patch
-Date: Tue, 15 Sep 2020 16:49:10 +0000
-Message-ID: <98016.rc488814485@nixpkgs.nixlore.dev>
-In-Reply-To: <98016.rc488358109@nixpkgs.nixlore.dev>
-References: <98016@nixpkgs.nixlore.dev> <98016.rc488358109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pigpio: init at 79
+Date: Tue, 15 Sep 2020 16:51:13 +0000
+Message-ID: <98052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98016#discussion_r488814485
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98052
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sievelib/default.nix b/pkgs/development/python-modules/sievelib/default.nix
-> @@ -12,9 +12,15 @@ buildPythonPackage rec {
-> [...]
->      (fetchpatch {
-> +      name = "pip-10-pip-req.patch";
->        url = "https://github.com/tonioo/sievelib/commit/1deef0e2bf039a0e817ea6f19aaf1947dc9fafbc.patch";
->        sha256 = "0vaj73mcij9dism8vfaai82irh8j1b2n8gf9jl1a19d2l26jrflk";
->      })
-> +    (fetchpatch {
-> +      name = "requirements-in-setup-py.patch";
-> +      url = "https://github.com/tonioo/sievelib/pull/73.patch";
+###### Motivation for this change
+Raspberry Pi GPIO module: https://github.com/joan2937/pigpio
 
-`https://github.com/tonioo/sievelib/commit/91f40ec226ea288e98379da01672a46dabd89fc9.patch` should be the same while being stable.
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98052
+base-commit: 44dac5f5c69c2c72f3b2018ec681e477e0fc6a6c
