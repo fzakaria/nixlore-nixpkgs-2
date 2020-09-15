@@ -1,23 +1,25 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dvdbackup: fix build with libdvdread >= 6.1.0
-Date: Tue, 15 Sep 2020 06:12:28 +0000
-Message-ID: <97776.rc488410088@nixpkgs.nixlore.dev>
-In-Reply-To: <97776.rc488387247@nixpkgs.nixlore.dev>
-References: <97776@nixpkgs.nixlore.dev> <97776.rc488387247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python36Packages.ipython: 7.17 -> 7.16.1 (downgrade on Python 3.6 for compatibility)
+Date: Tue, 15 Sep 2020 06:15:41 +0000
+Message-ID: <98024.r488354488@nixpkgs.nixlore.dev>
+In-Reply-To: <98024@nixpkgs.nixlore.dev>
+References: <98024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97776#discussion_r488410088
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98024#pullrequestreview-488354488
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/dvdbackup/default.nix b/pkgs/applications/video/dvdbackup/default.nix
-> @@ -11,6 +11,12 @@ stdenv.mkDerivation rec {
->  
->    buildInputs = [ libdvdread libdvdcss dvdauthor ];
->  
-> +  patchFlags = [ "-p0" ];
-> +  patches = [ (fetchpatch {
+To comply with [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes) please have the commit message name be of the format
+```
+<pkg-name>: <subject-line>
+```
+for more examples, please look at https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes
 
-Added a reference to the related upstream bug report where the patch seems to be originated.
+in your case, the commit message should be:
+```
+python36Packages: disable
+```
+cc @FRidh
