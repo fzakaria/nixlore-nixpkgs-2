@@ -1,42 +1,39 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] streamlit: fix build
-Date: Tue, 15 Sep 2020 18:20:19 +0000
-Message-ID: <98062@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] streamlit: fix build
+Date: Tue, 15 Sep 2020 18:20:20 +0000
+Message-ID: <98062.patch.07660b28bc74@nixpkgs.nixlore.dev>
+In-Reply-To: <98062@nixpkgs.nixlore.dev>
+References: <98062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98062/commits/07660b28bc74f2d0422731b60174cc16920a82a7
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-noticed it was broken reviewing another package:
-```
-  ERROR: No matching distribution found for tornado<6.0,>=5.0 (from streamlit==0.50.2)
-  builder for '/nix/store/pmqmrlxqcgyym7dw1lxkfqgi51fch31z-streamlit-0.50.2.drv' failed with exit code 1
-```
-ZHF: #97479
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-```
-https://github.com/NixOS/nixpkgs/pull/98062
-1 package built:
-streamlit
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98062
-base-commit: 2003495474b512e377eafe379ed02d8c39d495cb
+ .../science/machine-learning/streamlit/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/machine-learning/streamlit/default.nix b/pkgs/applications/science/machine-learning/streamlit/default.nix
+index 3856b8ec841a..26b241ff0ada 100644
+--- a/pkgs/applications/science/machine-learning/streamlit/default.nix
++++ b/pkgs/applications/science/machine-learning/streamlit/default.nix
+@@ -1,6 +1,6 @@
+ {   lib, buildPythonApplication, fetchPypi
+   , altair, astor, base58, blinker, boto3, botocore, click, enum-compat
+-  , future, pillow, protobuf, requests, toml, tornado, tzlocal, validators, watchdog
++  , future, pillow, protobuf, requests, toml, tornado_5, tzlocal, validators, watchdog
+   , jinja2, setuptools
+ }:
+ 
+@@ -16,7 +16,7 @@ buildPythonApplication rec {
+ 
+   propagatedBuildInputs = [
+     altair astor base58 blinker boto3 botocore click enum-compat
+-    future pillow protobuf requests toml tornado tzlocal validators watchdog
++    future pillow protobuf requests toml tornado_5 tzlocal validators watchdog
+     jinja2 setuptools
+   ];
+ 
