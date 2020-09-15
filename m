@@ -1,38 +1,32 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] hotel: init at 0.8.7
-Date: Tue, 15 Sep 2020 15:35:49 +0000
-Message-ID: <98049.patch.74e953adfc14@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fixup! hotel: init at 0.8.7
+Date: Tue, 15 Sep 2020 15:35:50 +0000
+Message-ID: <98049.patch.66d4d0cff73d@nixpkgs.nixlore.dev>
 In-Reply-To: <98049@nixpkgs.nixlore.dev>
 References: <98049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98049/commits/74e953adfc14fe36fd158c064b3e46346a40883c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98049/commits/66d4d0cff73dc820cd552242c3dc4ec08edc6662
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/hotel/default.nix      |    41 +
- .../networking/cluster/hotel/generate.sh      |     4 +
- .../networking/cluster/hotel/hotel.nix        |    17 +
- .../cluster/hotel/node-packages.nix           | 13225 ++++++++++++++++
- .../networking/cluster/hotel/pkg.json         |     3 +
- pkgs/top-level/all-packages.nix               |     2 +
- 6 files changed, 13292 insertions(+)
- create mode 100644 pkgs/applications/networking/cluster/hotel/default.nix
- create mode 100755 pkgs/applications/networking/cluster/hotel/generate.sh
- create mode 100644 pkgs/applications/networking/cluster/hotel/hotel.nix
- create mode 100644 pkgs/applications/networking/cluster/hotel/node-packages.nix
- create mode 100644 pkgs/applications/networking/cluster/hotel/pkg.json
-
-[nixlore: this patch is 488834 bytes, so its hunks are left out. The file headers below are complete.]
+ pkgs/applications/networking/cluster/hotel/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/applications/networking/cluster/hotel/default.nix b/pkgs/applications/networking/cluster/hotel/default.nix
-diff --git a/pkgs/applications/networking/cluster/hotel/generate.sh b/pkgs/applications/networking/cluster/hotel/generate.sh
-diff --git a/pkgs/applications/networking/cluster/hotel/hotel.nix b/pkgs/applications/networking/cluster/hotel/hotel.nix
-diff --git a/pkgs/applications/networking/cluster/hotel/node-packages.nix b/pkgs/applications/networking/cluster/hotel/node-packages.nix
-diff --git a/pkgs/applications/networking/cluster/hotel/pkg.json b/pkgs/applications/networking/cluster/hotel/pkg.json
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/74e953adfc14fe36fd158c064b3e46346a40883c.patch
+index ea08d4b67f55..7c2987578bfc 100644
+--- a/pkgs/applications/networking/cluster/hotel/default.nix
++++ b/pkgs/applications/networking/cluster/hotel/default.nix
+@@ -14,6 +14,9 @@ let
+   myHotel = hotel.overrideAttrs(oa: oa // {
+     preRebuild = ''
+       ${nodejs}/bin/node node_modules/babel-cli/bin/babel.js src -d lib --copy-files --ignore src/app
++
++      # Needed but fails
++      ${nodejs}/bin/node node_modules/webpack/bin/webpack.js --config webpack.prod.js
+     '';
+   });
+ 
