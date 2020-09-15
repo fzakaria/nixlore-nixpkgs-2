@@ -1,29 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-passwordsafe: init at 3.99.2
-Date: Tue, 15 Sep 2020 14:46:04 +0000
-Message-ID: <98044.rc488727149@nixpkgs.nixlore.dev>
-In-Reply-To: <98044@nixpkgs.nixlore.dev>
-References: <98044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] nwg-launchers: 0.2.0 -> 0.3.3; fix nwggrid not showing apps
+Date: Tue, 15 Sep 2020 14:46:56 +0000
+Message-ID: <97959.c692764606@nixpkgs.nixlore.dev>
+In-Reply-To: <97959@nixpkgs.nixlore.dev>
+References: <97959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98044#discussion_r488727149
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97959#issuecomment-692764606
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/passwordsafe/default.nix b/pkgs/applications/misc/passwordsafe/default.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +        sha256 = "1ysjn92bixq8wkwhlbhrjj9z0h80qnlnj7ks5478ndkzdw5gxvm1";
-> +      };
-> +      propagatedBuildInputs = old.propagatedBuildInputs ++ [ pycryptodome ];
-> +    }))
-> +
-> +  ] ++ [
-> +    libhandy
-> +    libpwquality
-
-```suggestion
-    libpwquality # using the python bindings
-```
+@GrahamcOfBorg build nwg-launchers
