@@ -1,15 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Make socket activated user dbus session mandatory
-Date: Tue, 15 Sep 2020 20:40:59 +0000
-Message-ID: <97801.c692967172@nixpkgs.nixlore.dev>
-In-Reply-To: <97801@nixpkgs.nixlore.dev>
-References: <97801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-rpi: 4.19.118 -> 5.4.61
+Date: Tue, 15 Sep 2020 20:41:26 +0000
+Message-ID: <97732.c692967408@nixpkgs.nixlore.dev>
+In-Reply-To: <97732@nixpkgs.nixlore.dev>
+References: <97732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97801#issuecomment-692967172
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97732#issuecomment-692967408
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the merge @worldofpeace. It'll be very nice to be able to rely on people having a functional dbus even in non-graphical logins 😀
+Closing in favor of https://github.com/NixOS/nixpkgs/pull/97883
