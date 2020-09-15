@@ -1,28 +1,15 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs/go: Document respected attributes better
-Date: Tue, 15 Sep 2020 07:33:20 +0000
-Message-ID: <97856.rc488449516@nixpkgs.nixlore.dev>
-In-Reply-To: <97856.patch.2b35327f2b13@nixpkgs.nixlore.dev>
-References: <97856@nixpkgs.nixlore.dev> <97856.patch.2b35327f2b13@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cri-o: 1.18.3 -> 1.19.0
+Date: Tue, 15 Sep 2020 07:34:50 +0000
+Message-ID: <98033.c692526912@nixpkgs.nixlore.dev>
+In-Reply-To: <98033@nixpkgs.nixlore.dev>
+References: <98033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97856#discussion_r488449516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98033#issuecomment-692526912
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/go.xml b/doc/languages-frameworks/go.xml
-> @@ -221,4 +179,73 @@ done
-> [...]
-> +       <para>
-> +        Note how no single quotes are needed!
-> +       </para>
-> +      </callout>
-> +     </calloutlist>
-> +     <para>
-> +      This form should also work:
-> +     </para>
-
-```suggestion
-```
+I think we can remove `sed -i '/version.buildDate/d' Makefile` and `socat` from the wrapper?
