@@ -1,21 +1,27 @@
-From: "kini" <kini@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python36Packages.ipython: 7.17 -> 7.16.1 (downgrade on Python 3.6 for compatibility)
-Date: Tue, 15 Sep 2020 06:31:08 +0000
-Message-ID: <98024.c692497219@nixpkgs.nixlore.dev>
-In-Reply-To: <98024@nixpkgs.nixlore.dev>
-References: <98024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python.pkgs.scikit-optimize: 0.6 -> 0.8.1
+Date: Tue, 15 Sep 2020 06:31:53 +0000
+Message-ID: <97990.rc488418204@nixpkgs.nixlore.dev>
+In-Reply-To: <97990.rc488361401@nixpkgs.nixlore.dev>
+References: <97990@nixpkgs.nixlore.dev> <97990.rc488361401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98024#issuecomment-692497219
-X-GitHub-Login: kini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97990#discussion_r488418204
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Argh, sorry about that. I've now changed the commit message to 
+> diff --git a/pkgs/development/python-modules/scikit-optimize/default.nix b/pkgs/development/python-modules/scikit-optimize/default.nix
+> @@ -1,25 +1,28 @@
+> [...]
+>  , pytest
+> +, pytestCheckHook
+>  }:
+>  
+>  buildPythonPackage rec {
+>    pname = "scikit-optimize";
+> -  version = "0.6";
+> +  version = "0.8.1";
 
-```
-python36Packages.ipython: python36 not supported
-```
-
-to match your commit ec1dc42420b1640007a2a877c122cbbb23226a45 from last year.
+Thx. Fixed!
