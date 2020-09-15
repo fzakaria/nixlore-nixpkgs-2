@@ -1,41 +1,47 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python2Packages.hickle: disable
-Date: Tue, 15 Sep 2020 18:29:43 +0000
-Message-ID: <98064.patch.66e70be52376@nixpkgs.nixlore.dev>
-In-Reply-To: <98064@nixpkgs.nixlore.dev>
-References: <98064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.lightparam: fix source and deps
+Date: Tue, 15 Sep 2020 18:40:23 +0000
+Message-ID: <98065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98064/commits/66e70be52376dc645e10b5cadf467878818d3161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98065
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-  Processing ./hickle-4.0.1-py2-none-any.whl
-  ERROR: Package 'hickle' requires a different Python: 2.7.18 not in '>=3.5'
-```
----
- pkgs/development/python-modules/hickle/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
+noticed it was broken reviewing #97846
 
-diff --git a/pkgs/development/python-modules/hickle/default.nix b/pkgs/development/python-modules/hickle/default.nix
-index 6dbaf073d78d..0806573d7bec 100644
---- a/pkgs/development/python-modules/hickle/default.nix
-+++ b/pkgs/development/python-modules/hickle/default.nix
-@@ -1,5 +1,6 @@
- { buildPythonPackage
- , fetchPypi
-+, pythonOlder
- , h5py
- , numpy
- , dill
-@@ -19,6 +20,7 @@
- buildPythonPackage rec {
-   pname   = "hickle";
-   version = "4.0.1";
-+  disabled = pythonOlder "3.5";
- 
-   src = fetchPypi {
-     inherit pname version;
+source was broken:
+```
+hash mismatch in fixed-output derivation '/nix/store/y7x8gnv9b3ydwag4p33n3hz6a3ypin2p-lightparam-0.4.6-py3-none-any.whl':
+  wanted: sha256:0cf6962rig1pbghpprg27b78qscycnprpcbdl2vay222a8b319pc
+  got:    sha256:0hxchr7gqs09xzblw4l9rr50vcqrr3iclgj4f3gpihf4mhp0nxkr
+```
+deps were also broken
+
+ZHF: #97479
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+```
+https://github.com/NixOS/nixpkgs/pull/98065
+4 packages built:
+python37Packages.lightparam python37Packages.stytra python38Packages.lightparam python38Packages.stytra
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98065
+base-commit: 2003495474b512e377eafe379ed02d8c39d495cb
