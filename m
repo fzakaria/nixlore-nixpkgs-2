@@ -1,15 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wire-desktop: Add libdbusmenu dependency
-Date: Mon, 14 Sep 2020 08:24:14 +0000
-Message-ID: <96313.merged.1600071854@nixpkgs.nixlore.dev>
-In-Reply-To: <96313@nixpkgs.nixlore.dev>
-References: <96313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Fix ghcjs 8.6
+Date: Tue, 15 Sep 2020 03:07:51 +0000
+Message-ID: <96141.c692435067@nixpkgs.nixlore.dev>
+In-Reply-To: <96141@nixpkgs.nixlore.dev>
+References: <96141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96313
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96141#issuecomment-692435067
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f9ce9e49545d18eb4c9467cf35e6091ce2acf09.
+> Closing this PR in favour of #96141 which is correctly branched off `haskell-updates` cc @cdepillabout
+
+You have closed this PR in favor of itself. That doesn't seem right?
