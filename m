@@ -1,15 +1,32 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jitsi-meet-electron: 2.2.0 -> 2.3.1
-Date: Tue, 15 Sep 2020 14:56:26 +0000
-Message-ID: <98047.merged.1600181786@nixpkgs.nixlore.dev>
-In-Reply-To: <98047@nixpkgs.nixlore.dev>
-References: <98047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] raylib: init at 3.5.0
+Date: Tue, 15 Sep 2020 14:57:42 +0000
+Message-ID: <98030.rc488736266@nixpkgs.nixlore.dev>
+In-Reply-To: <98030.patch.ce3b4a623f11@nixpkgs.nixlore.dev>
+References: <98030@nixpkgs.nixlore.dev> <98030.patch.ce3b4a623f11@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98047
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98030#discussion_r488736266
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9232ca2ac1d120526c30f1f90a69fe8db23437c8.
+> diff --git a/pkgs/development/libraries/raylib/default.nix b/pkgs/development/libraries/raylib/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  version = "3.0.0";
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/raysan5/raylib/archive/3.0.0.tar.gz";
+> +    sha256 = "164d1cc1710bb8e711a495e84cc585681b30098948d67d482e11dc37d2054eab";
+> +  };
+> +
+> +  buildInputs = [ cmake alsaLib libX11 libXi libXcursor libXrandr libXinerama mesa libGLU glfw ];
+
+CMake is only needed at build time.
+```suggestion
+  nativeBuildInputs = [ cmake ];
+
+  buildInputs = [ alsaLib libX11 libXi libXcursor libXrandr libXinerama mesa libGLU glfw ];
+```
