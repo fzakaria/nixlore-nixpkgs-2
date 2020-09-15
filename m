@@ -1,48 +1,36 @@
-From: "dnaq" <dnaq@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: plover.dev: broken in nixos-unstable (master)
-Date: Tue, 15 Sep 2020 19:31:37 +0000
-Message-ID: <98069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] esphome: 1.14.5 -> 1.15.0
+Date: Tue, 15 Sep 2020 19:49:40 +0000
+Message-ID: <98070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98069
-X-GitHub-Login: dnaq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98070
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-plover in latest nixpkgs-master and nixos-unstable segfaults on start
+upstream switched from setup.py to define the requirements to requirements.txt
 
-**To Reproduce**
-Steps to reproduce the behavior:
-```
-$ plover
-qt.qpa.plugin: Could not load the Qt platform plugin "xcb" in "" even though it was found.
-This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+###### Motivation for this change
 
-Available platform plugins are: wayland-egl, wayland, wayland-xcomposite-egl, wayland-xcomposite-glx, eglfs, linuxfb, minimal, minimalegl, offscreen, vnc, xcb.
+esphome 1.15.0 comes with a lot cool new modules
 
-Aborted (core dumped)
-```
+###### Things done
 
-**Expected behavior**
-plover should start and not crash.
-
-**Additional context**
-This seems related to commit 7c07beb2a9388e78343ecb37caa739b0c9bbc4d4. Reverting that commit makes plover start again.
-
-**Notify maintainers**
-@Twey @KoviRobi @ttuegel 
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.64, NixOS, 21.03pre243434.e0759a49733 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `relaxed`
- - version: `nix-env (Nix) 2.3.7`
- - channels(root): `"nixos-21.03pre243434.e0759a49733, home-manager"`
- - channels(dna): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+  - tested building esp32 with new modules
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/98069
+GitHub: https://github.com/NixOS/nixpkgs/pull/98070
+base-commit: ffc3f8227bbe93f47636122a8d05ddc975a3283f
