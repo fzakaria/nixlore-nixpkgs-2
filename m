@@ -1,17 +1,29 @@
-From: "kini" <kini@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python36Packages.ipython: 7.17 -> 7.16.1 (downgrade on Python 3.6 for compatibility)
-Date: Tue, 15 Sep 2020 07:19:17 +0000
-Message-ID: <98024.c692519056@nixpkgs.nixlore.dev>
-In-Reply-To: <98024@nixpkgs.nixlore.dev>
-References: <98024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docs/go: Document respected attributes better
+Date: Tue, 15 Sep 2020 07:25:18 +0000
+Message-ID: <97856.rc488444682@nixpkgs.nixlore.dev>
+In-Reply-To: <97856.patch.2b35327f2b13@nixpkgs.nixlore.dev>
+References: <97856@nixpkgs.nixlore.dev> <97856.patch.2b35327f2b13@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98024#issuecomment-692519056
-X-GitHub-Login: kini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97856#discussion_r488444682
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I didn't notice that, thanks. (I still see `isPy35` defined in `pkgs/top-level/python-packages.nix` and used in various places, but I guess it's just always false then.)
+> diff --git a/doc/languages-frameworks/go.xml b/doc/languages-frameworks/go.xml
+> @@ -221,4 +179,73 @@ done
+> [...]
+> +  <variablelist>
+> +   <varlistentry xml:id="var-go-buildFlagsArray">
+> +    <term>
+> +     <varname>buildFlagsArray</varname> and <varname>buildFlags</varname>
+> +    </term>
+> +    <listitem>
+> +     <para>
+> +      These attributes set build flags supported by <varname>go</varname>'s commands such as <varname>go install</varname> and <varname>go build</varname>. We recommend to use <varname>buildFlagsArray</varname>. The most common usecase of these attributes, is to make the resulting executable aware of it's own version, or alike. For example:
 
-I've added a duplicate expression for 7.16 and plugged it into `python36Packages`, and changed the commit message accordingly.
+```suggestion
+      These attributes set build flags supported by <varname>go build</varname>. We recommend using <varname>buildFlagsArray</varname>. The most common use case of these attributes is to make the resulting executable aware of its own version. For example:
+```
