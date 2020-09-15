@@ -1,22 +1,27 @@
-From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-passwordsafe: init at 3.99.2
-Date: Tue, 15 Sep 2020 14:58:43 +0000
-Message-ID: <98044.rc488737083@nixpkgs.nixlore.dev>
-In-Reply-To: <98044.rc488654318@nixpkgs.nixlore.dev>
-References: <98044@nixpkgs.nixlore.dev> <98044.rc488654318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] raylib: init at 3.5.0
+Date: Tue, 15 Sep 2020 14:59:08 +0000
+Message-ID: <98030.rc488737443@nixpkgs.nixlore.dev>
+In-Reply-To: <98030.patch.7832afede7b9@nixpkgs.nixlore.dev>
+References: <98030@nixpkgs.nixlore.dev> <98030.patch.7832afede7b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98044#discussion_r488737083
-X-GitHub-Login: mvnetbiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98030#discussion_r488737443
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1124,6 +1124,8 @@ in
->  
->    passExtensions = recurseIntoAttrs pass.extensions;
->  
-> +  passwordsafe = callPackage ../applications/misc/passwordsafe { };
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -158,6 +158,12 @@
+> [...]
+>      name = "Anthony Cowley";
+>    };
+> +  adamgriffiths = {
+> +    email = "adam.lw.griffiths@gmail.com";
+> +    github = "adamlwgriffiths";
+> +    githubId = 1239156;
+> +    name = "Adam Griffiths";
+> +  };
 
-I found this here, but maybe tools isn't a good directory either? `pkgs/tools/security/1password-gui/`
+Please move this into a separate commit, preceding the `raylib: init` one.
