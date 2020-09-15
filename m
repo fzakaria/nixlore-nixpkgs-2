@@ -1,24 +1,23 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.bcrypt: use 3.1.x for python older than 3.6
-Date: Tue, 15 Sep 2020 03:41:44 +0000
-Message-ID: <97996.c692444024@nixpkgs.nixlore.dev>
-In-Reply-To: <97996@nixpkgs.nixlore.dev>
-References: <97996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unnethack: 5.2.0 -> 5.3.2
+Date: Tue, 15 Sep 2020 03:48:04 +0000
+Message-ID: <97595.rc488365669@nixpkgs.nixlore.dev>
+In-Reply-To: <97595.rc487480815@nixpkgs.nixlore.dev>
+References: <97595@nixpkgs.nixlore.dev> <97595.rc487480815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97996#issuecomment-692444024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97595#discussion_r488365669
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also, please disable python2Packages.trytond:
-```
-  Processing ./trytond-5.6.5-py2-none-any.whl
-  ERROR: Package 'trytond' requires a different Python: 2.7.18 not in '>=3.5'
-```
-```
-https://github.com/NixOS/nixpkgs/pull/97996
-3 packages failed to build:
-python27Packages.junos-eznc python27Packages.trackpy python27Packages.trytond
-```
+> diff --git a/pkgs/games/unnethack/default.nix b/pkgs/games/unnethack/default.nix
+> @@ -22,6 +24,13 @@ stdenv.mkDerivation rec {
+>                     ];
+>  
+>    makeFlags = [ "GAMEPERM=744" ];
+> +  patches = [
+> +    (fetchpatch {
+
+In the case of the manual, the name of the patch gives away the intent. although we should probably add that maintainer-ship is a lot easier when the patches mention whether they should be removed when bumping.
