@@ -1,27 +1,23 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.sievelib: fix build by adding patch
-Date: Tue, 15 Sep 2020 19:50:26 +0000
-Message-ID: <98016.rc488933511@nixpkgs.nixlore.dev>
-In-Reply-To: <98016.rc488358109@nixpkgs.nixlore.dev>
-References: <98016@nixpkgs.nixlore.dev> <98016.rc488358109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qutebrowser: use qt515
+Date: Tue, 15 Sep 2020 20:08:00 +0000
+Message-ID: <97586.rc488942801@nixpkgs.nixlore.dev>
+In-Reply-To: <97586.rc487842915@nixpkgs.nixlore.dev>
+References: <97586@nixpkgs.nixlore.dev> <97586.rc487842915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98016#discussion_r488933511
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97586#discussion_r488942801
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sievelib/default.nix b/pkgs/development/python-modules/sievelib/default.nix
-> @@ -12,9 +12,15 @@ buildPythonPackage rec {
-> [...]
->      (fetchpatch {
-> +      name = "pip-10-pip-req.patch";
->        url = "https://github.com/tonioo/sievelib/commit/1deef0e2bf039a0e817ea6f19aaf1947dc9fafbc.patch";
->        sha256 = "0vaj73mcij9dism8vfaai82irh8j1b2n8gf9jl1a19d2l26jrflk";
->      })
-> +    (fetchpatch {
-> +      name = "requirements-in-setup-py.patch";
-> +      url = "https://github.com/tonioo/sievelib/pull/73.patch";
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -9,16 +9,13 @@
+>  { pkgs
+>  , stdenv
+>  , python
+> +, qt5
+> +, libsForQt5
 
-Can that _happen_ post-merge?
+Found this just now, maestral-gui is affected (https://github.com/NixOS/nixpkgs/issues/98067). Not sure what the correct fix for this is?
