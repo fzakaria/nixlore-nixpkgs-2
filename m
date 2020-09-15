@@ -1,48 +1,33 @@
-From: "Ferran Pujol Camins" <ferranpujolcamins@gmail.com>
+From: "mlvzk" <mlvzk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] chromaprint: fix derivation
-Date: Tue, 15 Sep 2020 17:42:20 +0000
-Message-ID: <98057.patch.3a5b71b76e6a@nixpkgs.nixlore.dev>
-In-Reply-To: <98057@nixpkgs.nixlore.dev>
-References: <98057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] manix: init at 0.6.2
+Date: Tue, 15 Sep 2020 17:45:53 +0000
+Message-ID: <98058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98057/commits/3a5b71b76e6a959c1e71a7c323e4b65bc932de2e
-X-GitHub-Login: ferranlala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98058
+X-GitHub-Login: mlvzk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/chromaprint/default.nix | 14 ++++----------
- 1 file changed, 4 insertions(+), 10 deletions(-)
+#### Motivation for this change
 
-diff --git a/pkgs/development/libraries/chromaprint/default.nix b/pkgs/development/libraries/chromaprint/default.nix
-index 8907e64d5d61..12f844aa5958 100644
---- a/pkgs/development/libraries/chromaprint/default.nix
-+++ b/pkgs/development/libraries/chromaprint/default.nix
-@@ -1,7 +1,6 @@
--{ lib, stdenv, fetchurl, cmake, boost, ffmpeg, zlib }:
-+{ lib, stdenv, fetchurl, cmake, boost, ffmpeg, darwin, zlib }:
- 
--let frameworks = (import <nixpkgs> {}).darwin.apple_sdk.frameworks;
--in stdenv.mkDerivation rec {
-+stdenv.mkDerivation rec {
-   pname = "chromaprint";
-   version = "1.5.0";
- 
-@@ -12,13 +11,8 @@ in stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake ];
- 
--  darwinInputs = [
--    frameworks.Accelerate
--    frameworks.CoreGraphics
--    frameworks.CoreVideo
--    zlib
--    ];
--  buildInputs = [ boost ffmpeg ] ++ lib.optional stdenv.isDarwin darwinInputs;
-+  buildInputs = [ boost ffmpeg ] ++ lib.optionals stdenv.isDarwin
-+    (with darwin.apple_sdk.frameworks; [Accelerate CoreGraphics CoreVideo zlib]);
- 
-   cmakeFlags = [ "-DBUILD_EXAMPLES=ON" "-DBUILD_TOOLS=ON" ];
- 
+Init manix, a CLI documentation searcher for Nix. https://github.com/mlvzk/manix
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98058
+base-commit: 2003495474b512e377eafe379ed02d8c39d495cb
