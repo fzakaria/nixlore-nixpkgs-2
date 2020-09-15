@@ -1,67 +1,28 @@
-From: "Demyan Rogozhin" <Demyan.Rogozhin@gmail.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencl-info: fix build
-Date: Tue, 15 Sep 2020 17:19:23 +0000
-Message-ID: <98054.patch.26d930cb76b4@nixpkgs.nixlore.dev>
-In-Reply-To: <98054@nixpkgs.nixlore.dev>
-References: <98054@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Can=E2=80=99t_install_VirtualBox_on_NixOS_20.09?=
+Date: Tue, 15 Sep 2020 17:24:03 +0000
+Message-ID: <97999.c692858691@nixpkgs.nixlore.dev>
+In-Reply-To: <97999@nixpkgs.nixlore.dev>
+References: <97999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98054/commits/26d930cb76b475986f7b01cfeddd036d01b7be29
-X-GitHub-Login: demyanrogozhin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97999#issuecomment-692858691
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/opencl-info/default.nix     |  8 +++++++
- .../opencl-info/opencl-info-clhpp2.diff       | 22 +++++++++++++++++++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/tools/system/opencl-info/opencl-info-clhpp2.diff
+LOL was about to open that issue too, this bug is related to the **5.8 kernel**, as you can see here:
 
-diff --git a/pkgs/tools/system/opencl-info/default.nix b/pkgs/tools/system/opencl-info/default.nix
-index a5013a688855..34295c90ae43 100644
---- a/pkgs/tools/system/opencl-info/default.nix
-+++ b/pkgs/tools/system/opencl-info/default.nix
-@@ -10,6 +10,14 @@ stdenv.mkDerivation {
-     sha256 = "114lxgnjg40ivjjszkv4n3f3yq2lbrvywryvbazf20kqmdz7315l";
-   };
- 
-+  patches = [
-+    # The cl.hpp header was removed from opencl-clhpp. This patch
-+    # updates opencl-info to use the new cp2.hpp header.
-+    #
-+    # Submitted upstream: https://github.com/marchv/opencl-info/pull/2
-+    ./opencl-info-clhpp2.diff
-+  ];
-+
-   buildInputs = [ opencl-clhpp ocl-icd ];
- 
-   NIX_LDFLAGS = "-lOpenCL";
-diff --git a/pkgs/tools/system/opencl-info/opencl-info-clhpp2.diff b/pkgs/tools/system/opencl-info/opencl-info-clhpp2.diff
-new file mode 100644
-index 000000000000..013222beebf7
---- /dev/null
-+++ b/pkgs/tools/system/opencl-info/opencl-info-clhpp2.diff
-@@ -0,0 +1,22 @@
-+diff --git a/opencl-info.cpp b/opencl-info.cpp
-+index a23015d..a6de0c1 100644
-+--- a/opencl-info.cpp
-++++ b/opencl-info.cpp
-+@@ -7,7 +7,7 @@
-+ #if defined(__APPLE__) || defined(__MACOSX)
-+ #  include <OpenCL/cl.hpp>
-+ #else
-+-#  include <CL/cl.hpp>
-++#  include <CL/cl2.hpp>
-+ #endif
-+ 
-+ #include <iostream>
-+@@ -130,7 +130,7 @@ int main() {
-+                 PconstEnd;
-+                 P(device, CL_DEVICE_LOCAL_MEM_SIZE);
-+                 Pbool(device, CL_DEVICE_ERROR_CORRECTION_SUPPORT);
-+-                Pbool(device, CL_DEVICE_HOST_UNIFIED_MEMORY);
-++                // Pbool(device, CL_DEVICE_HOST_UNIFIED_MEMORY); /* Deprecated in 2.0 */
-+                 P(device, CL_DEVICE_PROFILING_TIMER_RESOLUTION);
-+                 Pbool(device, CL_DEVICE_ENDIAN_LITTLE);
-+                 Pbool(device, CL_DEVICE_AVAILABLE);
+- https://www.virtualbox.org/ticket/19644?cversion=0&cnum_hist=8
+
+Basically we need a version bump from **6.1.10** to **6.1.14**, this should bring the needed patches for this kernel version.
+
+For now as workarround you can use the `pkgs.linuxPackages_5_7` as you `boot.kernelPackages`.
+
+
+EDIT: Based on the last commit of virtualbox, its not so hard to update it: 
+
+- https://github.com/NixOS/nixpkgs-channels/commit/d5f7c6ed3c3e65ee5f50c4867591ac2bf42d2626
+
+I will see if I can update and test if after work.
