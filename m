@@ -1,25 +1,34 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-passwordsafe: init at 3.99.2
-Date: Tue, 15 Sep 2020 13:11:38 +0000
-Message-ID: <98044.rc488654318@nixpkgs.nixlore.dev>
-In-Reply-To: <98044.patch.2cebafe5ba75@nixpkgs.nixlore.dev>
-References: <98044@nixpkgs.nixlore.dev> <98044.patch.2cebafe5ba75@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python27.pkgs.joblib: Disable package
+Date: Tue, 15 Sep 2020 13:13:26 +0000
+Message-ID: <98046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98044#discussion_r488654318
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98046
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1124,6 +1124,8 @@ in
->  
->    passExtensions = recurseIntoAttrs pass.extensions;
->  
-> +  passwordsafe = callPackage ../applications/misc/passwordsafe { };
+###### Motivation for this change
 
-Probably should be gnome-passwordsafe since that is what you called it. Looks like there is something else called passwordsafe too: https://repology.org/projects/?search=passwordsafe
-```suggestion
-  gnome-passwordsafe = callPackage ../applications/misc/gnome-passwordsafe { };
-```
+The version 0.16.0 doesn't support Python older than 3.6.
+cc @drewrisinger
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98046
+base-commit: 66df60b896ffdbc13b5f68c4e8820fabff403223
