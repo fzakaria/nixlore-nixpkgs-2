@@ -1,15 +1,15 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "L-as" <L-as@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] freeimage: Unbundle dependencies, fix aarch64 support, and other fixes
-Date: Tue, 15 Sep 2020 05:22:34 +0000
-Message-ID: <92708.c692471582@nixpkgs.nixlore.dev>
+Date: Tue, 15 Sep 2020 09:45:10 +0000
+Message-ID: <92708.c692603095@nixpkgs.nixlore.dev>
 In-Reply-To: <92708@nixpkgs.nixlore.dev>
 References: <92708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92708#issuecomment-692471582
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92708#issuecomment-692603095
+X-GitHub-Login: L-as
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This works for me, I've been using it with `imv` on the pinebook pro. Thanks for doing this @L-as, I look forward to it being merged.
+Apparently there is a newer version of freeimage (r1859 / 3.19.0) which fedora uses [since 2 months ago](https://src.fedoraproject.org/rpms/freeimage/c/b66646279733c55a7e5c5b9c652549c8e650559b?branch=master). It makes a lot of the patches redundant, which is nice.
