@@ -1,25 +1,34 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "charukiewicz" <charukiewicz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chatterino2: 2.1.7 -> 2.2.2
-Date: Tue, 15 Sep 2020 01:27:21 +0000
-Message-ID: <97914.r488258248@nixpkgs.nixlore.dev>
-In-Reply-To: <97914@nixpkgs.nixlore.dev>
-References: <97914@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] hledger, hledger-lib, hledger-ui, and hledger-web: v1.19 -> v1.19.1
+Date: Tue, 15 Sep 2020 01:43:37 +0000
+Message-ID: <98019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97914#pullrequestreview-488258248
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98019
+X-GitHub-Login: charukiewicz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
 
-Diff LGTM (provided minor nit below is addressed). Also, worketh for me:
+###### Motivation for this change
 
-Result of `nixpkgs-review pr 97914` [1](https://github.com/Mic92/nixpkgs-review)
+Backporting version bumps of `hledger`, `hledger-lib`, `hledger-ui`, and `hledger-web` from `v1.19` to `v1.19.1` from the `master` branch.
 
-  1 package built:
+###### Things done
 
-- chatterino2
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: cole-h <cole-h@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98019
+base-commit: ded557901cc02de23bdd706507cc805631c67135
