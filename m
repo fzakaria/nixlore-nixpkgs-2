@@ -1,27 +1,15 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.sievelib: fix build by adding patch
-Date: Tue, 15 Sep 2020 03:17:45 +0000
-Message-ID: <98016.rc488358109@nixpkgs.nixlore.dev>
-In-Reply-To: <98016.patch.ad0fcc9ac441@nixpkgs.nixlore.dev>
-References: <98016@nixpkgs.nixlore.dev> <98016.patch.ad0fcc9ac441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.bcrypt: use 3.1.x for python older than 3.6
+Date: Tue, 15 Sep 2020 03:24:06 +0000
+Message-ID: <97996.c692439424@nixpkgs.nixlore.dev>
+In-Reply-To: <97996@nixpkgs.nixlore.dev>
+References: <97996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98016#discussion_r488358109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97996#issuecomment-692439424
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sievelib/default.nix b/pkgs/development/python-modules/sievelib/default.nix
-> @@ -12,9 +12,15 @@ buildPythonPackage rec {
-> [...]
->      (fetchpatch {
-> +      name = "pip-10-pip-req.patch";
->        url = "https://github.com/tonioo/sievelib/commit/1deef0e2bf039a0e817ea6f19aaf1947dc9fafbc.patch";
->        sha256 = "0vaj73mcij9dism8vfaai82irh8j1b2n8gf9jl1a19d2l26jrflk";
->      })
-> +    (fetchpatch {
-> +      name = "requirements-in-setup-py.patch";
-> +      url = "https://github.com/tonioo/sievelib/pull/73.patch";
-
-this isn't a stable url
+@drewrisinger that's only if it's a python application, if he still needs python2 to work, this is the correct method. We do it for packages such as numpy.
