@@ -1,15 +1,22 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sops: 3.6.0 -> 3.6.1
-Date: Tue, 15 Sep 2020 14:06:36 +0000
-Message-ID: <98022.merged.1600178796@nixpkgs.nixlore.dev>
-In-Reply-To: <98022@nixpkgs.nixlore.dev>
-References: <98022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-passwordsafe: init at 3.99.2
+Date: Tue, 15 Sep 2020 14:13:01 +0000
+Message-ID: <98044.rc488701087@nixpkgs.nixlore.dev>
+In-Reply-To: <98044.rc488654318@nixpkgs.nixlore.dev>
+References: <98044@nixpkgs.nixlore.dev> <98044.rc488654318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98022
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98044#discussion_r488701087
+X-GitHub-Login: mvnetbiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7357d08d500b65c32b61160174cafde95828d30.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1124,6 +1124,8 @@ in
+>  
+>    passExtensions = recurseIntoAttrs pass.extensions;
+>  
+> +  passwordsafe = callPackage ../applications/misc/passwordsafe { };
+
+Okay, I was wondering also if it should not go in gnome3.passwordsafe? I am not sure what goes into deciding that. Should I ping a gnome maintainer?
