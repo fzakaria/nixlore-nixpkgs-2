@@ -1,19 +1,17 @@
-From: "samuelgrf" <samuelgrf@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cod: init at unstable-2020-09-10
-Date: Tue, 15 Sep 2020 19:43:02 +0000
-Message-ID: <97700.r489014251@nixpkgs.nixlore.dev>
-In-Reply-To: <97700@nixpkgs.nixlore.dev>
-References: <97700@nixpkgs.nixlore.dev>
+Subject: Re: git: do not install distributed zsh completion
+Date: Tue, 15 Sep 2020 19:46:31 +0000
+Message-ID: <98010.c692940040@nixpkgs.nixlore.dev>
+In-Reply-To: <98010@nixpkgs.nixlore.dev>
+References: <98010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97700#pullrequestreview-489014251
-X-GitHub-Login: samuelgrf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98010#issuecomment-692940040
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Should have been closed by https://github.com/NixOS/nixpkgs/pull/98012, so closing it now.
 
-LGTM 👍
-
-Reviewed-by: samuelgrf <samuelgrf@users.noreply.github.com>
+The revert will be available in the next staging cycle (whenever that happens).
