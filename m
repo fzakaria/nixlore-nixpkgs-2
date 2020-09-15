@@ -1,17 +1,15 @@
-From: "justinlovinger" <justinlovinger@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add options to configure idmapd.conf
-Date: Tue, 15 Sep 2020 13:22:44 +0000
-Message-ID: <97616.c692710960@nixpkgs.nixlore.dev>
-In-Reply-To: <97616@nixpkgs.nixlore.dev>
-References: <97616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui: 0.8.5-1 -> 0.8.6-2
+Date: Tue, 15 Sep 2020 13:24:33 +0000
+Message-ID: <98026.c692712005@nixpkgs.nixlore.dev>
+In-Reply-To: <98026@nixpkgs.nixlore.dev>
+References: <98026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97616#issuecomment-692710960
-X-GitHub-Login: justinlovinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98026#issuecomment-692712005
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @JustinLovinger what about an option like [this](https://github.com/NixOS/nixpkgs/compare/master...aanderse:idmapd?expand=1) so you can easily override/append values as you see fit?
-
-That looks great. I'm a big fan of RFC 42 :) Just one question though. Can you remove an option, such as `Translation.Method = null`?
+I was going to ask why we are packaging a development preview but that's all they have so that seems fine.
