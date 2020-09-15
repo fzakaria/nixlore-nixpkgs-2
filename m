@@ -1,23 +1,52 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python36Packages.ipython: 7.17 -> 7.16.1 (downgrade on Python 3.6 for compatibility)
-Date: Tue, 15 Sep 2020 20:09:10 +0000
-Message-ID: <98024.rc488943367@nixpkgs.nixlore.dev>
-In-Reply-To: <98024.patch.c3618b0d9c5c@nixpkgs.nixlore.dev>
-References: <98024@nixpkgs.nixlore.dev> <98024.patch.c3618b0d9c5c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Julia: reinit at latest
+Date: Tue, 15 Sep 2020 20:09:28 +0000
+Message-ID: <98043.c692951742@nixpkgs.nixlore.dev>
+In-Reply-To: <98043@nixpkgs.nixlore.dev>
+References: <98043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98024#discussion_r488943367
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98043#issuecomment-692951742
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -2908,6 +2908,8 @@ in {
->  
->    ipython = if isPy27 then
->      callPackage ../development/python-modules/ipython/5.nix { }
-> +  else if isPy36 then
-> +    callPackage ../development/python-modules/ipython/7.16.nix { }
+Also, I wouldn't lend high hopes in the work here. I'm getting weird "file not found" errors during build, when trying to use as many external deps as possible. I'm using [direnv](https://direnv.net/) and [lorri](https://github.com/target/lorri) and this `.envrc` and `shell.nix` put in where the tarball was extracted:
 
-I'd be cautious & thoroughly test this if-elseif-else syntax in Nix. I've had troubles before where it doesn't evaluate as you would expect from other languages.
+```sh
+# .envrc
+eval "$(lorri direnv)"
+PATH=$PATH:$CMAKE_BIN
+out=$PWD/nix-out
+# for the "out command":
+PATH=$PATH:$PWD/nix-out-cmd-bin
+```
+
+Where the file `$PWD/nix-out-cmd-bin/out` has:
+
+```sh
+#!/bin/sh
+echo $out
+```
+
+And `shell.nix` has:
+
+```nix
+with import /home/doron/repos/nixpkgs {};
+
+mkShell {
+  inherit (julia) buildInputs nativeBuildInputs makeFlags;
+  CMAKE_BIN="${cmake}/bin";
+}
+```
+
+I'm launching `make` with `eval make ${makeFlags[@]}`. The persistent error is:
+
+```
+cat: /home/doron/downloads/julia-1.5.1/usr/manifest/suitesparse-wrapper: No such file or directory
+WARNING: using mismatched version for :
+  want
+```
+
+Trying building with their suitesparse or ours, and using their blas and lapack didn't help.
