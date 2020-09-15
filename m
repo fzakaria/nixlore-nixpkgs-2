@@ -1,20 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-python.python: 2020.7.96456 -> 2020.8.103604
-Date: Tue, 15 Sep 2020 03:50:17 +0000
-Message-ID: <96106.r488302922@nixpkgs.nixlore.dev>
-In-Reply-To: <96106@nixpkgs.nixlore.dev>
-References: <96106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linuxPackages.system76, system76-acpi, system76-io: init at 1.0.x
+Date: Tue, 15 Sep 2020 05:51:10 +0000
+Message-ID: <96514.merged.1600149070@nixpkgs.nixlore.dev>
+In-Reply-To: <96514@nixpkgs.nixlore.dev>
+References: <96514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96106#pullrequestreview-488302922
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96514
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff LGTM
-builds fine
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as c407eb8c88ad0dbd9f7cc1bf3ef51fd34ea3f784.
