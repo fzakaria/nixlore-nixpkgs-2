@@ -1,49 +1,33 @@
-From: "K900" <me@0upti.me>
+From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netdata: 1.24.0 -> 1.25.0
-Date: Tue, 15 Sep 2020 09:09:34 +0000
-Message-ID: <98039.patch.a839779e0a4f@nixpkgs.nixlore.dev>
-In-Reply-To: <98039@nixpkgs.nixlore.dev>
-References: <98039@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] coursier: add update.sh script
+Date: Tue, 15 Sep 2020 09:19:31 +0000
+Message-ID: <98040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98039/commits/a839779e0a4f57d55e123c0729844d4592731150
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98040
+X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also update homepage URL to point to the new domain
----
- pkgs/tools/system/netdata/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
-index 752721689baa..f1bb1f9d62d0 100644
---- a/pkgs/tools/system/netdata/default.nix
-+++ b/pkgs/tools/system/netdata/default.nix
-@@ -15,14 +15,14 @@ with stdenv.lib;
- let
-   go-d-plugin = callPackage ./go.d.plugin.nix {};
- in stdenv.mkDerivation rec {
--  version = "1.24.0";
-+  version = "1.25.0";
-   pname = "netdata";
- 
-   src = fetchFromGitHub {
-     owner = "netdata";
-     repo = "netdata";
-     rev = "v${version}";
--    sha256 = "19zr2wlsc8rbw6a7vjy4ivgq71l34lh70pcgwa0k5sp1vryj7r3d";
-+    sha256 = "0wsgs0slqmj9q5prwlx7d4692lc4c42g0sv35r33vlxnfdwimfh5";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
-@@ -76,7 +76,7 @@ in stdenv.mkDerivation rec {
- 
-   meta = {
-     description = "Real-time performance monitoring tool";
--    homepage = "https://my-netdata.io/";
-+    homepage = "https://www.netdata.cloud/";
-     license = licenses.gpl3;
-     platforms = platforms.unix;
-     maintainers = [ maintainers.lethalman ];
+`update.sh` will fetch the latest release based on the latest tags and update the version and the hashes properly. This will help automate and keep `coursier` up-to-date.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98040
+base-commit: 5837509c6591ad9bbb321a87deff1d4d92f5d11e
