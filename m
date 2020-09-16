@@ -1,15 +1,15 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.topydo: Don't fail build on tests
-Date: Wed, 16 Sep 2020 22:50:19 +0000
-Message-ID: <98110.c693706618@nixpkgs.nixlore.dev>
+Date: Wed, 16 Sep 2020 23:06:32 +0000
+Message-ID: <98110.c693712287@nixpkgs.nixlore.dev>
 In-Reply-To: <98110@nixpkgs.nixlore.dev>
 References: <98110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98110#issuecomment-693706618
-X-GitHub-Login: Pamplemousse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98110#issuecomment-693712287
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for you help @risicle!
+not at all
