@@ -1,29 +1,15 @@
-From: "jyp" <jyp@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tensorflow: update to 2.3.0
-Date: Tue, 15 Sep 2020 11:56:03 +0000
-Message-ID: <95824.c692666729@nixpkgs.nixlore.dev>
-In-Reply-To: <95824@nixpkgs.nixlore.dev>
-References: <95824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatcam: init at 8.5
+Date: Wed, 16 Sep 2020 02:17:59 +0000
+Message-ID: <95734.merged.1600222679@nixpkgs.nixlore.dev>
+In-Reply-To: <95734@nixpkgs.nixlore.dev>
+References: <95734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95824#issuecomment-692666729
-X-GitHub-Login: jyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95734
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I put libcuda.so.1 in /run/opengl-driver/lib:
-
-```
-$ ls -l /run/opengl-driver/lib/
-total 0
-lrwxrwxrwx. 1 root root 19 11 sep 09.36 libcuda.so.1 -> /lib64/libcuda.so.1
-```
-and it appears that the library can be loaded, but then it fails with:
-```
-Internal: CUDA runtime implicit initialization on GPU:0 failed. Status: unknown error
-```
-Am I forgetting something in /run/opengl-driver?
-Perhaps I forgot some links in /run
-
-Edit: also, I did not override the cudatoolkit version.
+Merged into master as 811709ff942a9cba4b6b7765c712d7e1cadb80e1.
