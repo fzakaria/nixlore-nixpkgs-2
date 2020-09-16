@@ -1,45 +1,48 @@
 From: "marius david" <mariusdavid@laposte.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] python3Packages.baron: init at 0.9
-Date: Wed, 16 Sep 2020 11:48:17 +0000
-Message-ID: <98093.patch.eca871cbaaad@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] python3Packages.redbaron: init at 0.9.2
+Date: Wed, 16 Sep 2020 11:48:18 +0000
+Message-ID: <98093.patch.f4a58813fa24@nixpkgs.nixlore.dev>
 In-Reply-To: <98093@nixpkgs.nixlore.dev>
 References: <98093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98093/commits/eca871cbaaada388f24cc59645a909b9b6cde028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98093/commits/f4a58813fa241caf6e516d90279efcca85c50e06
 X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/baron/default.nix          | 24 +++++++++++++++++++
+ .../python-modules/redbaron/default.nix       | 27 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/baron/default.nix
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/redbaron/default.nix
 
-diff --git a/pkgs/development/python-modules/baron/default.nix b/pkgs/development/python-modules/baron/default.nix
+diff --git a/pkgs/development/python-modules/redbaron/default.nix b/pkgs/development/python-modules/redbaron/default.nix
 new file mode 100644
-index 000000000000..8a04befc6d16
+index 000000000000..841d6a31fb2c
 --- /dev/null
-+++ b/pkgs/development/python-modules/baron/default.nix
-@@ -0,0 +1,24 @@
-+{ lib, fetchPypi, buildPythonPackage, rply, pytestCheckHook, isPy3k }:
++++ b/pkgs/development/python-modules/redbaron/default.nix
+@@ -0,0 +1,27 @@
++{ lib, fetchPypi, buildPythonPackage, baron, pytestCheckHook }:
 +
 +buildPythonPackage rec {
-+  pname = "baron";
-+  version = "0.9";
++  pname = "redbaron";
++  version = "0.9.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0fib74nkqnl1i2zzlhbbfpw3whwc4951p9x61r2xrxhwp4r9yn5h";
++    sha256 = "0bqkq0wn20cc3qrcd1ifq74p4m570j345bkq4axl08kbr8whfba7";
 +  };
 +
-+  propagatedBuildInputs = [ rply ];
++  propagatedBuildInputs = [ baron ];
++
++  preCheck = ''
++    rm -rf tests/__pycache__
++    rm tests/test_bounding_box.py
++  ''; #error about fixtures
 +
 +  checkInputs = [ pytestCheckHook ];
-+
-+  doCheck = isPy3k;
 +
 +  meta = with lib; {
 +    homepage = "https://github.com/gristlabs/asttokens";
@@ -49,15 +52,15 @@ index 000000000000..8a04befc6d16
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ac981709cb2a..c1d379f5773e 100644
+index c1d379f5773e..ae0d3bda8195 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -752,6 +752,8 @@ in {
+@@ -6004,6 +6004,8 @@ in {
  
-   bap = callPackage ../development/python-modules/bap { bap = pkgs.ocaml-ng.ocamlPackages_4_06.bap; };
+   recommonmark = callPackage ../development/python-modules/recommonmark { };
  
-+  baron = callPackage ../development/python-modules/baron { };
++  redbaron = callPackage ../development/python-modules/redbaron { };
 +
-   base58 = callPackage ../development/python-modules/base58 { };
+   redis = callPackage ../development/python-modules/redis { };
  
-   baselines = callPackage ../development/python-modules/baselines { };
+   rednose = callPackage ../development/python-modules/rednose { };
