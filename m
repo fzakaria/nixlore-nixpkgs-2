@@ -1,21 +1,21 @@
-From: "adamlwgriffiths" <adamlwgriffiths@users.noreply.github.com>
+From: "ryneeverett" <ryneeverett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] raylib: init at 3.5.0
-Date: Wed, 16 Sep 2020 06:43:19 +0000
-Message-ID: <98030.c693207569@nixpkgs.nixlore.dev>
-In-Reply-To: <98030@nixpkgs.nixlore.dev>
-References: <98030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [WIP] chromium.withPackages/chromium-extensions: init
+Date: Wed, 16 Sep 2020 07:13:27 +0000
+Message-ID: <98014.c693220483@nixpkgs.nixlore.dev>
+In-Reply-To: <98014@nixpkgs.nixlore.dev>
+References: <98014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98030#issuecomment-693207569
-X-GitHub-Login: adamlwgriffiths
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98014#issuecomment-693220483
+X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For some reason the lib paths that are being search don't include alsa. I'm not sure why because the other dependencies (glu, etc) are there.
+I'm thinking the simplest patching approach would be to add an environment variable to the wrapper with a serialized mapping of `{nix-store-path -> extension-name}` and then patch in to `GenerateIdForPath`:
 
-If I add
+*python/pseudocode:*
+```py
+nixmap = json.loads(os.getenv('NIX_CHROMIUM_EXTENSIONS`, ''))
+path = nixmap.get(path, path)
 ```
-LD_LIBRARY_PATH="${alsaLib}/lib";
-```
-to the definition, then audio plays - at least in the nix-shell used to build the library. But I have a feeling that's not the correct solution here.
