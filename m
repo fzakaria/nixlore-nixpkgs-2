@@ -1,24 +1,17 @@
-From: "L-as" <L-as@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] freeimage: Unbundle dependencies, fix aarch64 support, and other fixes
-Date: Wed, 16 Sep 2020 15:31:20 +0000
-Message-ID: <92708.c693484481@nixpkgs.nixlore.dev>
+Date: Wed, 16 Sep 2020 20:22:34 +0000
+Message-ID: <92708.c693644637@nixpkgs.nixlore.dev>
 In-Reply-To: <92708@nixpkgs.nixlore.dev>
 References: <92708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92708#issuecomment-693484481
-X-GitHub-Login: L-as
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92708#issuecomment-693644637
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@risicle so freeimage requires private headers from libtiff (tiffiop.h) and private headers that should be public from libjpeg-turbo (transupp.h). Fedora just disables the plugin, but I assume that that's due to their build system not being powerful enough and the fact that it's not a monorepo, so coordinating changes across is probably hard. Do you think it's acceptable to make these 2 derivations export these headers? It is a simple change that just adds a line to CMakeLists.txt as so (for libjpeg-turbo):
-```nix
-{
-  # ...
-  prePatch = ''
-    echo 'install(FILES ''${CMAKE_CURRENT_SOURCE_DIR}/transupp.h DESTINATION ''${CMAKE_INSTALL_INCLUDEDIR})' >> CMakeLists.txt
-  '';
-  # ...
-}
-```
+It's an interesting one - libjpeg is a pretty central package, and people like to limit weirdness. Seeing as this is a _header_ change, might it be possible to dig into `libjpeg.src` and extract the required files for just this package's use (perhaps by giving it to a `runCommand ... "cp include/some_header.h $out/include/"`-style derivation)?
+
+Also, with `freeimage` itself being a library, what do you mean by _requires_ these headers? Does it require these headers just at `freeimage` build-time, or at build-time of a program _using_ `freeimage`?
