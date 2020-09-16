@@ -1,55 +1,76 @@
-From: "Titouan" <hi@titouan.co>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mkvtoolnix: 48.0.0 -> 50.0.0
-Date: Wed, 16 Sep 2020 17:00:36 +0000
-Message-ID: <98112.patch.99ae3e932bb0@nixpkgs.nixlore.dev>
-In-Reply-To: <98112@nixpkgs.nixlore.dev>
-References: <98112@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] maestral-qt: 1.1.0 -> 1.2.0
+Date: Wed, 16 Sep 2020 17:10:54 +0000
+Message-ID: <98113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98112/commits/99ae3e932bb0d8ba203be162d15ecd3dfd5558dd
-X-GitHub-Login: titouanco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98113
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/mkvtoolnix/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/video/mkvtoolnix/default.nix b/pkgs/applications/video/mkvtoolnix/default.nix
-index 9b2c8f83577e..fa68c58f5af1 100644
---- a/pkgs/applications/video/mkvtoolnix/default.nix
-+++ b/pkgs/applications/video/mkvtoolnix/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchFromGitLab, pkgconfig, autoconf, automake, libiconv, drake
- , ruby, docbook_xsl, file, xdg_utils, gettext, expat, boost, libebml, zlib
--, fmt, libmatroska, libogg, libvorbis, flac, libxslt, cmark
-+, fmt, libmatroska, libogg, libvorbis, flac, libxslt, cmark, pcre2
- , withGUI ? true
-   , qtbase ? null
-   , qtmultimedia ? null
-@@ -13,13 +13,13 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   pname = "mkvtoolnix";
--  version = "48.0.0";
-+  version = "50.0.0";
- 
-   src = fetchFromGitLab {
-     owner  = "mbunkus";
-     repo   = "mkvtoolnix";
-     rev    = "release-${version}";
--    sha256 = "0lbl3w2m12blymda3m00afl9racgahvl0z4b2clwbawhvypc5vfc";
-+    sha256 = "001i206lwxjyrp406svv4zpb1pliac3f4k5zhzgkjbk2dzj85pyd";
-   };
- 
-   nativeBuildInputs = [
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [
-     expat file xdg_utils boost libebml zlib fmt
--    libmatroska libogg libvorbis flac cmark
-+    libmatroska libogg libvorbis flac cmark pcre2
-   ] ++ optional  stdenv.isDarwin libiconv
-     ++ optionals withGUI [ qtbase qtmultimedia wrapQtAppsHook ];
- 
+New release https://github.com/SamSchott/maestral/releases/tag/v1.2.0
+
+~~The first commit is a duplicate of #98073 to make sure this branch actually works.~~ The PR that caused this issue has been reverted in a4e50bb197f032ec447a13f56910ff035b32017f.
+This PR also includes necessary dependency updates for the maestral base package, and transitively dropbox. The updated maestral package also requires a new package dbus-next.
+
+The dbus-next package has testing disabled at the moment because I get and I'm not sure what to do about this.
+
+```
+running install tests
+no Makefile or custom buildPhase, doing nothing
+pythonCatchConflictsPhase
+pythonRemoveBinBytecodePhase
+pythonImportsCheckPhase
+Executing pythonImportsCheckPhase
+setuptoolsCheckPhase
+Executing setuptoolsCheckPhase
+running test
+WARNING: Testing via this command is deprecated and will be removed in a future version. Users looking for a generic test entry point independent of test runner are encouraged to use tox.
+running egg_info
+writing dbus_next.egg-info/PKG-INFO
+writing dependency_links to dbus_next.egg-info/dependency_links.txt
+writing top-level names to dbus_next.egg-info/top_level.txt
+reading manifest file 'dbus_next.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+writing manifest file 'dbus_next.egg-info/SOURCES.txt'
+running build_ext
+error: [Errno 2] No such file or directory: '/build/dbus_next-0.1.4/test/data/introspection.xml'
+note: keeping build directory '/tmp/nix-build-python3.8-dbus-next-0.1.4.drv-0'
+error: --- Error --- nix-daemon
+builder for '/nix/store/06g2adww93xpq9957frc5pqmfd5z01y3-python3.8-dbus-next-0.1.4.drv' failed with exit code 1; last 10 log lines:
+  WARNING: Testing via this command is deprecated and will be removed in a future version. Users looking for a generic test entry point independent of test runner are encouraged to use tox.
+  running egg_info
+  writing dbus_next.egg-info/PKG-INFO
+  writing dependency_links to dbus_next.egg-info/dependency_links.txt
+  writing top-level names to dbus_next.egg-info/top_level.txt
+  reading manifest file 'dbus_next.egg-info/SOURCES.txt'
+  reading manifest template 'MANIFEST.in'
+  writing manifest file 'dbus_next.egg-info/SOURCES.txt'
+  running build_ext
+  error: [Errno 2] No such file or directory: '/build/dbus_next-0.1.4/test/data/introspection.xml'
+error: --- Error -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- nix-build
+error: --- Error --- nix-daemon
+1 dependencies of derivation '/nix/store/8p39zvlwmqm8kh6vinxzxii001pyisbg-maestral-qt-1.2.0.drv' failed to build
+```
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98113
+base-commit: bd4805b659f5691010a1845e4f5c123ff4eb184a
