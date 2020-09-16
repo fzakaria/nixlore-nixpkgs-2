@@ -1,15 +1,20 @@
-From: "mtreca" <mtreca@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] calibre: build with py3 by default
-Date: Wed, 16 Sep 2020 17:18:54 +0000
-Message-ID: <97270.c693545859@nixpkgs.nixlore.dev>
-In-Reply-To: <97270@nixpkgs.nixlore.dev>
-References: <97270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rust-analyzer: 2020-08-24 -> 2020-09-14 and some clean-up
+Date: Wed, 16 Sep 2020 17:39:34 +0000
+Message-ID: <97444.c693556456@nixpkgs.nixlore.dev>
+In-Reply-To: <97444@nixpkgs.nixlore.dev>
+References: <97444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97270#issuecomment-693545859
-X-GitHub-Login: mtreca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97444#issuecomment-693556456
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #98067
+The global node-packages (`pkgs/development/node-packages/node-packages.nix`) is updated too frequently.
+I'm thinking about using a standalone generated `node-packages.nix` for the package.
+
+What's the best practice about these npm packages as only build-dependency?
+
+@jonringer
