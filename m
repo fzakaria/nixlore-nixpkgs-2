@@ -1,23 +1,27 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] filebot: init at 4.9.1
-Date: Wed, 16 Sep 2020 14:02:04 +0000
-Message-ID: <97298.c693426679@nixpkgs.nixlore.dev>
-In-Reply-To: <97298@nixpkgs.nixlore.dev>
-References: <97298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thermald: 2.2 -> 2.3
+Date: Wed, 16 Sep 2020 16:13:41 +0000
+Message-ID: <97469.rc489559677@nixpkgs.nixlore.dev>
+In-Reply-To: <97469.rc489335545@nixpkgs.nixlore.dev>
+References: <97469@nixpkgs.nixlore.dev> <97469.rc489335545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97298#issuecomment-693426679
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97469#discussion_r489559677
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@felschr, try rebasing this on master & seeing if the EditorConfig error disappears. Easier than trying to explain.
+> diff --git a/pkgs/tools/system/thermald/default.nix b/pkgs/tools/system/thermald/default.nix
+> @@ -1,26 +1,48 @@
+> [...]
+>    };
+>  
+> -  nativeBuildInputs = [ pkgconfig ];
+> -  buildInputs = [ autoconf automake libtool dbus dbus-glib libxml2 autoconf-archive ];
+> -
+> -  patchPhase = ''sed -e 's/upstartconfdir = \/etc\/init/upstartconfdir = $(out)\/etc\/init/' -i data/Makefile.am'';
+> +  nativeBuildInputs = [
+> +    gtk-doc
 
-```bash
-git checkout master
-git pull upstream master 
-git checkout feat/filebot 
-git rebase -i master 
-git push -f
-```
+Done.
