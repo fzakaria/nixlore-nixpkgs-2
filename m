@@ -1,36 +1,80 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] pythonPackages.dropbox: 10.3.1 -> 10.4.1
-Date: Wed, 16 Sep 2020 17:10:56 +0000
-Message-ID: <98113.patch.7fd3694eef10@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] pythonPackages.dbus-next: init at 0.1.4
+Date: Wed, 16 Sep 2020 17:10:57 +0000
+Message-ID: <98113.patch.97db1e3795a7@nixpkgs.nixlore.dev>
 In-Reply-To: <98113@nixpkgs.nixlore.dev>
 References: <98113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98113/commits/7fd3694eef10651051ec104bb69cfe0c1979ed01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98113/commits/97db1e3795a78edb4e7a41a9276e42231a3a2359
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dropbox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/dbus-next/default.nix      | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dbus-next/default.nix
 
-diff --git a/pkgs/development/python-modules/dropbox/default.nix b/pkgs/development/python-modules/dropbox/default.nix
-index 51ddaa0de23a..754fe962b5a1 100644
---- a/pkgs/development/python-modules/dropbox/default.nix
-+++ b/pkgs/development/python-modules/dropbox/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/development/python-modules/dbus-next/default.nix b/pkgs/development/python-modules/dbus-next/default.nix
+new file mode 100644
+index 000000000000..163a7adcb10d
+--- /dev/null
++++ b/pkgs/development/python-modules/dbus-next/default.nix
+@@ -0,0 +1,41 @@
++{ stdenv
++, buildPythonPackage
++, fetchFromGitHub
++, python
++, dbus, dbus-python, pytest, pytestcov, pytest-asyncio, pytest-timeout
++}:
++
++buildPythonPackage rec {
++  pname = "dbus-next";
++  version = "0.1.4";
++
++  src = fetchFromGitHub {
++    owner = "altdesktop";
++    repo = "python-dbus-next";
++    rev = "v${version}";
++    sha256 = "sha256-C/aFDHmt6Qws6ek+++wM5GRN6TEvMGMiFktKIXRdGL0=";
++  };
++
++  checkInputs = [
++    dbus
++    dbus-python
++    pytest
++    pytestcov
++    pytest-asyncio
++    pytest-timeout
++  ];
++
++  # test_peer_interface hits a timeout
++  checkPhase = ''
++    dbus-run-session --config-file=${dbus.daemon}/share/dbus-1/session.conf \
++      ${python.interpreter} -m pytest -sv --cov=dbus_next \
++      -k "not test_peer_interface"
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/altdesktop/python-dbus-next";
++    description = "A zero-dependency DBus library for Python with asyncio support";
++    license = licenses.mit;
++    maintainers = with maintainers; [ sfrijters ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 03b751ae2881..71023437f774 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1460,6 +1460,8 @@ in {
  
- buildPythonPackage rec {
-   pname = "dropbox";
--  version = "10.3.1";
-+  version = "10.4.1";
+   dbfread = callPackage ../development/python-modules/dbfread { };
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "6de5f6f36aad32d4382f3d0ad88ee85a22d81d638c960667b8e1ada05db2f98c";
-+    sha256 = "sha256-INA50DD3wfVPItGCgywZCe5bViatUkaaGdJ0vwcEHgY=";
-   };
++  dbus-next = callPackage ../development/python-modules/dbus-next { };
++
+   dbus-python = callPackage ../development/python-modules/dbus { inherit (pkgs) dbus pkgconfig; };
  
-   # Set DROPBOX_TOKEN environment variable to a valid token.
+   dcmstack = callPackage ../development/python-modules/dcmstack { };
