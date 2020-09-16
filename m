@@ -1,32 +1,33 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "tokudan" <tokudan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: boot.initrd.network.ssh.hostKeys expects hostkey on target machine
-Date: Wed, 16 Sep 2020 17:27:22 +0000
-Message-ID: <98100.c693550081@nixpkgs.nixlore.dev>
-In-Reply-To: <98100@nixpkgs.nixlore.dev>
-References: <98100@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-synapse: 1.19.1 -> 1.19.2 [20.03]
+Date: Wed, 16 Sep 2020 17:27:32 +0000
+Message-ID: <98114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98100#issuecomment-693550081
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98114
+X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think if you use `"${/path/to/key}"` rather than `/path/to/key` it should work, with the caveat that the private key will end up in the Nix store of your build machine.
+(cherry picked from commit 21779aece5848870fd47b7dbfb55823e7355f6a8)
 
-I'm trying this like so
+###### Motivation for this change
 
-```
-        ssh = {
-          enable = true;
-          hostKeys = [
-            "${../../secrets/machines + "/${config.networking.hostName}/initrd/ssh_host_ed25519_key"}"
-          ];
-        };
-```
+###### Things done
 
-Results in
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
-error: the string '/nix/store/jklw3mamg7maxyq0dp0650bbqhbi7zs5-ssh_host_ed25519_key' is not allowed to refer to a store path (such as '/nix/store/jklw3mamg7maxyq0dp0650bbqhbi7zs5-ssh_host_ed25519_key'), at /nix/store/02z7a8c44cmz7bf07ccxyx3v4finmszh-nixpkgs-src/nixos/modules/system/boot/initrd-ssh.nix:206:27
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98114
+base-commit: e82b1de75a195856945cadff4f40b7bea9530f67
