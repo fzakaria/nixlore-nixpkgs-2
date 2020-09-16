@@ -1,15 +1,36 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidStudioPackages.beta: 4.1.0.17 -> 4.1.0.18
-Date: Wed, 16 Sep 2020 16:19:51 +0000
-Message-ID: <98101.merged.1600273191@nixpkgs.nixlore.dev>
-In-Reply-To: <98101@nixpkgs.nixlore.dev>
-References: <98101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.topydo: Don't fail build on tests
+Date: Wed, 16 Sep 2020 16:39:52 +0000
+Message-ID: <98110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98101
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98110
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6b616bbe59dc4ad0afe521c874b0a8f0b019dd0.
+##### Motivation for this change
+
+Get `topydo` to build.
+ZHF: #97479
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] ~Ensured that relevant documentation is up to date~
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Signed-off-by: Pamplemousse <xav.maso@gmail.com>
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98110
+base-commit: 9dfcba812aa0f4dc374acfe0600d591885f4e274
