@@ -1,37 +1,42 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "Claudio Bley" <cbley@exa-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tensorflow: Fix compilation with numpy 1.19.x
-Date: Wed, 16 Sep 2020 08:23:01 +0000
-Message-ID: <98083@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tensorflow: Fix compilation with numpy 1.19.x
+Date: Wed, 16 Sep 2020 08:23:02 +0000
+Message-ID: <98083.patch.8f5bfd6af15e@nixpkgs.nixlore.dev>
+In-Reply-To: <98083@nixpkgs.nixlore.dev>
+References: <98083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98083/commits/8f5bfd6af15ef83d3ff17cd278061293cd3a1f58
 X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Numpy introduced a breaking API change in version 1.19.x, see [1].
 
-Current version does not build.
+There is a simple fix [2] available in the master branch.
 
-ZHF: #97479
-
-Context: https://hydra.nixos.org/build/126811197/nixlog/1
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+[1]: https://github.com/tensorflow/tensorflow/issues/40688
+[2]: https://github.com/tensorflow/tensorflow/commit/75ea0b31477d6ba9e990e296bbbd8ca4e7eebadf
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98083
-base-commit: c12cfa428c0ee2bf2d900c32d5f0096b80236ce8
+ pkgs/development/python-modules/tensorflow/1/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/python-modules/tensorflow/1/default.nix b/pkgs/development/python-modules/tensorflow/1/default.nix
+index 5f65004b3d68..1aad8677ca28 100644
+--- a/pkgs/development/python-modules/tensorflow/1/default.nix
++++ b/pkgs/development/python-modules/tensorflow/1/default.nix
+@@ -132,6 +132,13 @@ let
+       })
+       ./lift-gast-restriction.patch
+ 
++      (fetchpatch {
++        # fix compilation with numpy >= 1.19
++        name = "add-const-overload.patch";
++        url = "https://github.com/tensorflow/tensorflow/commit/75ea0b31477d6ba9e990e296bbbd8ca4e7eebadf.patch";
++        sha256 = "1xp1icacig0xm0nmb05sbrf4nw4xbln9fhc308birrv8286zx7wv";
++      })
++
+       # cuda 10.2 does not have "-bin2c-path" option anymore
+       # https://github.com/tensorflow/tensorflow/issues/34429
+       ../cuda-10.2-no-bin2c-path.patch
