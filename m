@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] screenkey: 0.9 -> 1.2
-Date: Wed, 16 Sep 2020 09:47:48 +0000
-Message-ID: <95437.c693297767@nixpkgs.nixlore.dev>
-In-Reply-To: <95437@nixpkgs.nixlore.dev>
-References: <95437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add btcpayserver
+Date: Wed, 16 Sep 2020 17:10:20 +0000
+Message-ID: <95104.c693541483@nixpkgs.nixlore.dev>
+In-Reply-To: <95104@nixpkgs.nixlore.dev>
+References: <95104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95437#issuecomment-693297767
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95104#issuecomment-693541483
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/301
+Thank you, great work!
