@@ -1,35 +1,29 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.pyslurm: mark as broken
-Date: Wed, 16 Sep 2020 10:04:54 +0000
-Message-ID: <98089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.pyslurm: mark as broken
+Date: Wed, 16 Sep 2020 10:04:55 +0000
+Message-ID: <98089.patch.afe8e9d24de9@nixpkgs.nixlore.dev>
+In-Reply-To: <98089@nixpkgs.nixlore.dev>
+References: <98089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98089/commits/afe8e9d24de90ecec211e57ec684ab92af0e3bb8
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This version of `pyslurm` needs to be built on a outdated version of slurm which is not supported in nixpkgs anymore. `pyslurm` should therefore be marked as broken until a new version is released.
-
-ZHF (#97479)
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98089
-base-commit: c12cfa428c0ee2bf2d900c32d5f0096b80236ce8
+ pkgs/development/python-modules/pyslurm/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/python-modules/pyslurm/default.nix b/pkgs/development/python-modules/pyslurm/default.nix
+index f5169b68393d..a113314aa403 100644
+--- a/pkgs/development/python-modules/pyslurm/default.nix
++++ b/pkgs/development/python-modules/pyslurm/default.nix
+@@ -22,5 +22,6 @@ buildPythonPackage rec {
+     description = "Python bindings to Slurm";
+     license = licenses.gpl2;
+     maintainers = with maintainers; [ bhipple ];
++    broken = true;  # still needs slurm-19.05, but nixpkgs has slurm-20+ now
+   };
+ }
