@@ -1,37 +1,32 @@
-From: "ajs124" <git@ajs124.de>
+From: "Galagora" <Galagora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-synapse: 1.19.1 -> 1.19.2
-Date: Wed, 16 Sep 2020 17:27:33 +0000
-Message-ID: <98114.patch.732163c10f58@nixpkgs.nixlore.dev>
-In-Reply-To: <98114@nixpkgs.nixlore.dev>
-References: <98114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages: default to qt514
+Date: Wed, 16 Sep 2020 17:28:50 +0000
+Message-ID: <98115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98114/commits/732163c10f58ec5260e8efbe62507bba08213b6a
-X-GitHub-Login: tokudan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98115
+X-GitHub-Login: Galagora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 21779aece5848870fd47b7dbfb55823e7355f6a8)
----
- pkgs/servers/matrix-synapse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Essentially a partial revert of the changes made https://github.com/NixOS/nixpkgs/pull/97586, which fixes Python QT packages that aren't wrapped well and leaves the version configurability for those that are. This should sort out the likes of #98067 and #98069.
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index 063711bc2e11..da1cf763d703 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -23,11 +23,11 @@ let
- 
- in buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.19.1";
-+  version = "1.19.2";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0ddn3g3q0nkxpmw0xpjhnl0m1g3lrlp89abqbal9k6n689h6kfly";
-+    sha256 = "0q2w3aid6xsn1ibpsl3wf6m7vl0znngz8n717rx1jndz4s6014nj";
-   };
- 
-   patches = [
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98115
+base-commit: 6338098ffb1c5dce2cb441c4a9c02c6a56f2a77a
