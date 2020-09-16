@@ -1,27 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] maestral-qt: 1.1.0 -> 1.2.0
-Date: Wed, 16 Sep 2020 19:04:56 +0000
-Message-ID: <98113.rc489680573@nixpkgs.nixlore.dev>
-In-Reply-To: <98113.rc489679531@nixpkgs.nixlore.dev>
-References: <98113@nixpkgs.nixlore.dev> <98113.rc489679531@nixpkgs.nixlore.dev>
+Subject: Re: spark with python3 - export PYSPARK_PYTHON=python3
+Date: Wed, 16 Sep 2020 19:06:05 +0000
+Message-ID: <98102.c693602277@nixpkgs.nixlore.dev>
+In-Reply-To: <98102@nixpkgs.nixlore.dev>
+References: <98102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98113#discussion_r489680573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98102#issuecomment-693602277
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dbus-next/default.nix b/pkgs/development/python-modules/dbus-next/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +
-> +  src = fetchPypi {
-> +    inherit version;
-> +    pname = "dbus_next";
-> +    sha256 = "sha256-GxlCv/zIyaW9aDQlffInpV7ijgfdQT6tgt3SMRVlI2M=";
-> +  };
-> +
-> +  doCheck = false;
-
-The warning can be ignored. It seems some file is missing.
+I once had a brief look at the expression, and I concluded that it probably needs a lot of work by someone who knows what wrappers are needed.
