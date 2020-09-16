@@ -1,15 +1,15 @@
-From: "dpercy" <dpercy@users.noreply.github.com>
+From: "danielfullmer" <danielfullmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fac-build: init at 0.5.3
-Date: Wed, 16 Sep 2020 01:33:11 +0000
-Message-ID: <97868.c693116845@nixpkgs.nixlore.dev>
-In-Reply-To: <97868@nixpkgs.nixlore.dev>
-References: <97868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [WIP] chromium.withPackages/chromium-extensions: init
+Date: Wed, 16 Sep 2020 01:36:19 +0000
+Message-ID: <98014.closed.1600220179@nixpkgs.nixlore.dev>
+In-Reply-To: <98014@nixpkgs.nixlore.dev>
+References: <98014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97868#issuecomment-693116845
-X-GitHub-Login: dpercy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98014
+X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the feedback! I think I've addressed everything so far.
+Closed without merging.
