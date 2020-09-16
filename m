@@ -1,36 +1,40 @@
-From: "Gerschtli" <Gerschtli@users.noreply.github.com>
+From: "Tobias Happ" <tobias.happ@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] atom, atom-beta: fix not working file deletion
-Date: Wed, 16 Sep 2020 20:06:29 +0000
-Message-ID: <98124@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] atom, atom-beta: fix not working file deletion
+Date: Wed, 16 Sep 2020 20:06:30 +0000
+Message-ID: <98124.patch.d2a975169a73@nixpkgs.nixlore.dev>
+In-Reply-To: <98124@nixpkgs.nixlore.dev>
+References: <98124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98124/commits/d2a975169a73215e58ffb1fa6c7c8270775382f8
 X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Through deprecation of gvfs-trash, gio has to be in PATH. Atom
 automagically detects gio and uses it.
-
-Fixes https://github.com/NixOS/nixpkgs/issues/97233
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98124
-base-commit: f9d9227040e8ee342d7e2a6d06078768a202ff69
+ pkgs/applications/editors/atom/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/atom/default.nix b/pkgs/applications/editors/atom/default.nix
+index 7a6d5b5cd918..e7a9a26f066c 100644
+--- a/pkgs/applications/editors/atom/default.nix
++++ b/pkgs/applications/editors/atom/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, pkgs, fetchurl, wrapGAppsHook, gvfs, gtk3, atomEnv }:
++{ lib, stdenv, pkgs, fetchurl, wrapGAppsHook, glib, gtk3, atomEnv }:
+ 
+ let
+   versions = {
+@@ -54,7 +54,8 @@ let
+ 
+     preFixup = ''
+       gappsWrapperArgs+=(
+-        --prefix "PATH" : "${gvfs}/bin"
++        # needed for gio executable to be able to delete files
++        --prefix "PATH" : "${glib.bin}/bin"
+       )
+     '';
+ 
