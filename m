@@ -1,36 +1,33 @@
-From: "Maxwell L-T" <maxwell.lt@live.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yed: 3.20 -> 3.20.1
-Date: Tue, 15 Sep 2020 22:18:14 +0000
-Message-ID: <98075.patch.7fcd2497f3bb@nixpkgs.nixlore.dev>
-In-Reply-To: <98075@nixpkgs.nixlore.dev>
-References: <98075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nodejs: 10.22.0 -> 10.22.1, 12.18.3 -> 12.18.4
+Date: Wed, 16 Sep 2020 00:03:33 +0000
+Message-ID: <98076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98075/commits/7fcd2497f3bb2f70e0dd95d6399c921745014ea8
-X-GitHub-Login: Maxwell-lt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98076
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/yed/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://nodejs.org/en/blog/release/v10.22.1/
+https://nodejs.org/en/blog/release/v12.18.4/
 
-diff --git a/pkgs/applications/graphics/yed/default.nix b/pkgs/applications/graphics/yed/default.nix
-index 9472f9312469..f92e910eacce 100644
---- a/pkgs/applications/graphics/yed/default.nix
-+++ b/pkgs/applications/graphics/yed/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "yEd";
--  version = "3.20";
-+  version = "3.20.1";
- 
-   src = fetchzip {
-     url = "https://www.yworks.com/resources/yed/demo/${pname}-${version}.zip";
--    sha256 = "08j8lpn2nd41gavgrj03rlrxl04wcamq1y02f1x1569ykbhycb3m";
-+    sha256 = "0sd73s700f3gqq5zq1psrqjg6ff2gv49f8vd37v6bv65vdxqxryq";
-   };
- 
-   nativeBuildInputs = [ makeWrapper unzip ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98076
+base-commit: c80258af164d2b3d51f864c791ffd6c438d6f582
