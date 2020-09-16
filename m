@@ -1,28 +1,27 @@
-From: "adamlwgriffiths" <adamlwgriffiths@users.noreply.github.com>
+From: "dpercy" <dpercy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] raylib: init at 3.5.0
-Date: Wed, 16 Sep 2020 01:22:53 +0000
-Message-ID: <98030.rc489106040@nixpkgs.nixlore.dev>
-In-Reply-To: <98030.rc488737443@nixpkgs.nixlore.dev>
-References: <98030@nixpkgs.nixlore.dev> <98030.rc488737443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fac-build: init at 0.5.3
+Date: Wed, 16 Sep 2020 01:26:21 +0000
+Message-ID: <97868.rc489106986@nixpkgs.nixlore.dev>
+In-Reply-To: <97868.rc487490885@nixpkgs.nixlore.dev>
+References: <97868@nixpkgs.nixlore.dev> <97868.rc487490885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98030#discussion_r489106040
-X-GitHub-Login: adamlwgriffiths
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97868#discussion_r489106986
+X-GitHub-Login: dpercy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -158,6 +158,12 @@
+> diff --git a/pkgs/development/tools/build-managers/fac/default.nix b/pkgs/development/tools/build-managers/fac/default.nix
+> @@ -0,0 +1,52 @@
 > [...]
->      name = "Anthony Cowley";
->    };
-> +  adamgriffiths = {
-> +    email = "adam.lw.griffiths@gmail.com";
-> +    github = "adamlwgriffiths";
-> +    githubId = 1239156;
-> +    name = "Adam Griffiths";
-> +  };
+> +  ];
+> +
+> +  # workaround for missing Cargo.lock file
+> +  cargoPatches = [ ./cargo-lock.patch ];
+> +
+> +  cargoSha256 = "sha256:1kk1d957h34z0z5xvzdrbjz99qddw20kpkrw7pn5nxnanyjavln5";
+> +
+> +  buildInputs = with pkgs; [ git ];
 
-Will do.
-This will require a force push. It seems github handles that ok from what I've seen.
+Oh nice, I didn't know about that distinction. Looks like it's only required at runtime.
