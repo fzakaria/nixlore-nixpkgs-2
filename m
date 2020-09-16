@@ -1,42 +1,38 @@
 From: "Scott Worley" <scottworley@scottworley.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/41] nixos/tests/cadvisor: Use curl --fail
-Date: Wed, 16 Sep 2020 18:10:53 +0000
-Message-ID: <98119.patch.5d576145cc3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/41] nixos/tests/caddy: Use curl --fail
+Date: Wed, 16 Sep 2020 18:10:54 +0000
+Message-ID: <98119.patch.410519044fd3@nixpkgs.nixlore.dev>
 In-Reply-To: <98119@nixpkgs.nixlore.dev>
 References: <98119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98119/commits/5d576145cc3e3a50119b730fed5c23ed5316bcf8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98119/commits/410519044fd332fb99ebe10459e6474718101610
 X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/cadvisor.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/caddy.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/cadvisor.nix b/nixos/tests/cadvisor.nix
-index 60c04f147800..664aa3ad876a 100644
---- a/nixos/tests/cadvisor.nix
-+++ b/nixos/tests/cadvisor.nix
-@@ -19,16 +19,16 @@ import ./make-test-python.nix ({ pkgs, ... } : {
-   testScript =  ''
-       start_all()
-       machine.wait_for_unit("cadvisor.service")
--      machine.succeed("curl http://localhost:8080/containers/")
-+      machine.succeed("curl -f http://localhost:8080/containers/")
+diff --git a/nixos/tests/caddy.nix b/nixos/tests/caddy.nix
+index 445a7fa6b0b4..f2de34ff2da2 100644
+--- a/nixos/tests/caddy.nix
++++ b/nixos/tests/caddy.nix
+@@ -57,11 +57,13 @@ import ./make-test-python.nix ({ pkgs, ... }: {
  
-       influxdb.wait_for_unit("influxdb.service")
- 
-       # create influxdb database
-       influxdb.succeed(
--          'curl -XPOST http://localhost:8086/query --data-urlencode "q=CREATE DATABASE root"'
-+          'curl -f -XPOST http://localhost:8086/query --data-urlencode "q=CREATE DATABASE root"'
-       )
- 
-       influxdb.wait_for_unit("cadvisor.service")
--      influxdb.succeed("curl http://localhost:8080/containers/")
-+      influxdb.succeed("curl -f http://localhost:8080/containers/")
-     '';
- })
+     def check_etag(url):
+         etag = webserver.succeed(
+-            "curl -v '{}' 2>&1 | sed -n -e \"s/^< [Ee][Tt][Aa][Gg]: *//p\"".format(url)
++            "curl --fail -v '{}' 2>&1 | sed -n -e \"s/^< [Ee][Tt][Aa][Gg]: *//p\"".format(
++                url
++            )
+         )
+         etag = etag.replace("\r\n", " ")
+         http_code = webserver.succeed(
+-            "curl --silent --show-error -o /dev/null -w \"%{{http_code}}\" --head -H 'If-None-Match: {}' {}".format(
++            "curl --fail --silent --show-error -o /dev/null -w \"%{{http_code}}\" --head -H 'If-None-Match: {}' {}".format(
+                 etag, url
+             )
+         )
