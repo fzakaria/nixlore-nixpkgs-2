@@ -1,15 +1,23 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.zed:_2.0.3_=E2=86=92_3.1.0?=
-Date: Wed, 16 Sep 2020 05:45:12 +0000
-Message-ID: <98079.c693185396@nixpkgs.nixlore.dev>
-In-Reply-To: <98079@nixpkgs.nixlore.dev>
-References: <98079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chromaprint: add darwin compatibility
+Date: Wed, 16 Sep 2020 06:28:53 +0000
+Message-ID: <98057.rc489193136@nixpkgs.nixlore.dev>
+In-Reply-To: <98057.patch.3a5b71b76e6a@nixpkgs.nixlore.dev>
+References: <98057@nixpkgs.nixlore.dev> <98057.patch.3a5b71b76e6a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98079#issuecomment-693185396
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98057#discussion_r489193136
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build reason
+> diff --git a/pkgs/development/libraries/chromaprint/default.nix b/pkgs/development/libraries/chromaprint/default.nix
+> @@ -1,6 +1,7 @@
+> -{ stdenv, fetchurl, cmake, boost, ffmpeg }:
+> +{ lib, stdenv, fetchurl, cmake, boost, ffmpeg, zlib }:
+> 
+> -stdenv.mkDerivation rec {
+> +let frameworks = (import <nixpkgs> {}).darwin.apple_sdk.frameworks;
+
+Do not import `<nixpkgs>` from within nixpkgs, add `darwin` to the function arguments on line 1.
