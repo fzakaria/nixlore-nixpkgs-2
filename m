@@ -1,54 +1,37 @@
 From: "Scott Worley" <scottworley@scottworley.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/41] nixos/tests/syncthing: Use curl --fail
-Date: Wed, 16 Sep 2020 18:10:19 +0000
-Message-ID: <98119.patch.4f9459770987@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/41] nixos/tests/matrix-synapse: Use curl --fail
+Date: Wed, 16 Sep 2020 18:10:20 +0000
+Message-ID: <98119.patch.ddd6ad48a647@nixpkgs.nixlore.dev>
 In-Reply-To: <98119@nixpkgs.nixlore.dev>
 References: <98119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98119/commits/4f9459770987a89e57910e40550384d39dd5372f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98119/commits/ddd6ad48a647dde471106defde84a46751a18fa1
 X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/syncthing-relay.nix | 2 +-
- nixos/tests/syncthing.nix       | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/matrix-synapse.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/syncthing-relay.nix b/nixos/tests/syncthing-relay.nix
-index cd72ef1cbe1d..c144bf7fca37 100644
---- a/nixos/tests/syncthing-relay.nix
-+++ b/nixos/tests/syncthing-relay.nix
-@@ -19,7 +19,7 @@ import ./make-test-python.nix ({ lib, pkgs, ... }: {
-     machine.wait_for_open_port(12346)
- 
-     out = machine.succeed(
--        "curl -sS http://localhost:12346/status | jq -r '.options.\"provided-by\"'"
-+        "curl -sSf http://localhost:12346/status | jq -r '.options.\"provided-by\"'"
+diff --git a/nixos/tests/matrix-synapse.nix b/nixos/tests/matrix-synapse.nix
+index 9ca808721763..6c8f1e188d52 100644
+--- a/nixos/tests/matrix-synapse.nix
++++ b/nixos/tests/matrix-synapse.nix
+@@ -77,12 +77,12 @@ in {
+     start_all()
+     serverpostgres.wait_for_unit("matrix-synapse.service")
+     serverpostgres.wait_until_succeeds(
+-        "curl -L --cacert ${ca_pem} https://localhost:8448/"
++        "curl --fail -L --cacert ${ca_pem} https://localhost:8448/"
      )
-     assert "nixos-test" in out
+     serverpostgres.require_unit_state("postgresql.service")
+     serversqlite.wait_for_unit("matrix-synapse.service")
+     serversqlite.wait_until_succeeds(
+-        "curl -L --cacert ${ca_pem} https://localhost:8448/"
++        "curl --fail -L --cacert ${ca_pem} https://localhost:8448/"
+     )
+     serversqlite.succeed("[ -e /var/lib/matrix-synapse/homeserver.db ]")
    '';
-diff --git a/nixos/tests/syncthing.nix b/nixos/tests/syncthing.nix
-index 9e2a8e01e3fb..ac9df5e50c8c 100644
---- a/nixos/tests/syncthing.nix
-+++ b/nixos/tests/syncthing.nix
-@@ -25,7 +25,7 @@ import ./make-test-python.nix ({ lib, pkgs, ... }: {
-             "xmllint --xpath 'string(configuration/gui/apikey)' %s/config.xml" % confdir
-         ).strip()
-         oldConf = host.succeed(
--            "curl -Ss -H 'X-API-Key: %s' 127.0.0.1:8384/rest/system/config" % APIKey
-+            "curl -Ssf -H 'X-API-Key: %s' 127.0.0.1:8384/rest/system/config" % APIKey
-         )
-         conf = json.loads(oldConf)
-         conf["devices"].append({"deviceID": deviceID, "id": name})
-@@ -39,7 +39,7 @@ import ./make-test-python.nix ({ lib, pkgs, ... }: {
-         )
-         newConf = json.dumps(conf)
-         host.succeed(
--            "curl -Ss -H 'X-API-Key: %s' 127.0.0.1:8384/rest/system/config -d %s"
-+            "curl -Ssf -H 'X-API-Key: %s' 127.0.0.1:8384/rest/system/config -d %s"
-             % (APIKey, shlex.quote(newConf))
-         )
- 
