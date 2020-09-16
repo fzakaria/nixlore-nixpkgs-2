@@ -1,46 +1,31 @@
 From: "Scott Worley" <scottworley@scottworley.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/41] nixos/tests/trickster: Use curl --fail
-Date: Wed, 16 Sep 2020 18:10:41 +0000
-Message-ID: <98119.patch.60273b891ea5@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/41] nixos/tests/oci-containers: Use curl --fail
+Date: Wed, 16 Sep 2020 18:10:42 +0000
+Message-ID: <98119.patch.5aa1055a6579@nixpkgs.nixlore.dev>
 In-Reply-To: <98119@nixpkgs.nixlore.dev>
 References: <98119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98119/commits/60273b891ea5df11ab6dbf510602d612b6b0d890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98119/commits/5aa1055a6579846a0892835da88f2c369ee43a77
 X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/trickster.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ nixos/tests/oci-containers.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/tests/trickster.nix b/nixos/tests/trickster.nix
-index 713ac8f0b2fa..e32f919a1ada 100644
---- a/nixos/tests/trickster.nix
-+++ b/nixos/tests/trickster.nix
-@@ -19,19 +19,19 @@ import ./make-test-python.nix ({ pkgs, ... }: {
-     prometheus.wait_for_unit("prometheus.service")
-     prometheus.wait_for_open_port(9090)
-     prometheus.wait_until_succeeds(
--        "curl -L http://localhost:9090/metrics | grep 'promhttp_metric_handler_requests_total{code=\"500\"} 0'"
-+        "curl -fL http://localhost:9090/metrics | grep 'promhttp_metric_handler_requests_total{code=\"500\"} 0'"
-     )
-     trickster.wait_for_unit("trickster.service")
-     trickster.wait_for_open_port(8082)
-     trickster.wait_for_open_port(9090)
-     trickster.wait_until_succeeds(
--        "curl -L http://localhost:8082/metrics | grep 'promhttp_metric_handler_requests_total{code=\"500\"} 0'"
-+        "curl -fL http://localhost:8082/metrics | grep 'promhttp_metric_handler_requests_total{code=\"500\"} 0'"
-     )
-     trickster.wait_until_succeeds(
--        "curl -L http://prometheus:9090/metrics | grep 'promhttp_metric_handler_requests_total{code=\"500\"} 0'"
-+        "curl -fL http://prometheus:9090/metrics | grep 'promhttp_metric_handler_requests_total{code=\"500\"} 0'"
-     )
-     trickster.wait_until_succeeds(
--        "curl -L http://localhost:9090/metrics | grep 'promhttp_metric_handler_requests_total{code=\"500\"} 0'"
-+        "curl -fL http://localhost:9090/metrics | grep 'promhttp_metric_handler_requests_total{code=\"500\"} 0'"
-     )
-   '';
- })
+diff --git a/nixos/tests/oci-containers.nix b/nixos/tests/oci-containers.nix
+index bb6c019f07c9..0dfc7ffb276b 100644
+--- a/nixos/tests/oci-containers.nix
++++ b/nixos/tests/oci-containers.nix
+@@ -32,7 +32,7 @@ let
+       start_all()
+       ${backend}.wait_for_unit("${backend}-nginx.service")
+       ${backend}.wait_for_open_port(8181)
+-      ${backend}.wait_until_succeeds("curl http://localhost:8181 | grep Hello")
++      ${backend}.wait_until_succeeds("curl -f http://localhost:8181 | grep Hello")
+     '';
+   };
+ 
