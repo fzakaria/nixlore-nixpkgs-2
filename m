@@ -1,39 +1,28 @@
-From: "Pamplemousse" <xav.maso@gmail.com>
+From: "oyren" <oyren@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] topydo: Don't fail build on tests
-Date: Wed, 16 Sep 2020 16:39:53 +0000
-Message-ID: <98110.patch.c603f6262868@nixpkgs.nixlore.dev>
-In-Reply-To: <98110@nixpkgs.nixlore.dev>
-References: <98110@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gtg: unstable-2020-08-02 -> unstable-2020-09-16
+Date: Wed, 16 Sep 2020 17:00:14 +0000
+Message-ID: <98111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98110/commits/c603f6262868d7ea4893b83ad7ddd3e38714470b
-X-GitHub-Login: Pamplemousse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98111
+X-GitHub-Login: oyren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Pamplemousse <xav.maso@gmail.com>
----
- pkgs/applications/misc/topydo/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/applications/misc/topydo/default.nix b/pkgs/applications/misc/topydo/default.nix
-index eb3894c7b47d..6db651ff3929 100644
---- a/pkgs/applications/misc/topydo/default.nix
-+++ b/pkgs/applications/misc/topydo/default.nix
-@@ -22,7 +22,14 @@ buildPythonApplication rec {
-     watchdog
-   ];
- 
--  checkInputs = [ mock freezegun coverage green pylint ];
-+  checkInputs = [ mock freezegun pylint ];
-+
-+  # Skip test that has been reported multiple times upstream without result:
-+  # bram85/topydo#271, bram85/topydo#274.
-+  checkPhase = ''
-+    substituteInPlace test/test_revert_command.py --replace 'test_revert_ls' 'dont_test_revert_ls'
-+    python -m unittest discover
-+  '';
- 
-   LC_ALL="en_US.UTF-8";
- 
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98111
+base-commit: 6a8415c93fd5045f3c640fad025b1f8068d1aefa
