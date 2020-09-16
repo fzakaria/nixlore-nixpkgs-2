@@ -1,17 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] add nodePackages vega-cli and vega-lite
-Date: Wed, 16 Sep 2020 09:44:22 +0000
-Message-ID: <97908.c693296050@nixpkgs.nixlore.dev>
-In-Reply-To: <97908@nixpkgs.nixlore.dev>
-References: <97908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.dash-to-panel: 38 -> 39
+Date: Wed, 16 Sep 2020 10:00:05 +0000
+Message-ID: <97650.c693303893@nixpkgs.nixlore.dev>
+In-Reply-To: <97650@nixpkgs.nixlore.dev>
+References: <97650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97908#issuecomment-693296050
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97650#issuecomment-693303893
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MMesch It's almost impossible to merge changes to node packages, unfortunately. Could you please fix them and ping me when you are ready? Preferably, `git add` all the files (don't use `--patch` to select only the changes relevant to you). I promise I'll merge it before there are merge conflicts.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Once that'll be done, I'd be happy to get your help on https://github.com/NixOS/nixpkgs/pull/96961 .
+https://discourse.nixos.org/t/prs-ready-for-review/3032/302
