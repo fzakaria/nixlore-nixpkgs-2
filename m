@@ -1,35 +1,64 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "Sascha Grunert" <sgrunert@suse.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/cri-o: add `networkDir` option
-Date: Wed, 16 Sep 2020 09:46:29 +0000
-Message-ID: <98086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/cri-o: add `networkDir` option
+Date: Wed, 16 Sep 2020 09:46:30 +0000
+Message-ID: <98086.patch.c0f0a27bc4ea@nixpkgs.nixlore.dev>
+In-Reply-To: <98086@nixpkgs.nixlore.dev>
+References: <98086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98086/commits/c0f0a27bc4ea5239b2c0047b59b2035325538636
 X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 The new option can be used to specify the network directory for CNI
 plugin configurations.
 
-Required by https://github.com/NixOS/nixpkgs/pull/96084
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Sascha Grunert <sgrunert@suse.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98086
-base-commit: 7fab0b1c1acfa89634ed4a330a550c3e39ea59cc
+ nixos/modules/virtualisation/cri-o.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/virtualisation/cri-o.nix b/nixos/modules/virtualisation/cri-o.nix
+index 70e7c8794d43..f05ba3ff092d 100644
+--- a/nixos/modules/virtualisation/cri-o.nix
++++ b/nixos/modules/virtualisation/cri-o.nix
+@@ -1,14 +1,13 @@
+ { config, lib, pkgs, ... }:
+ 
+ with lib;
+-
+ let
+   cfg = config.virtualisation.cri-o;
+ 
+   crioPackage = (pkgs.cri-o.override { inherit (cfg) extraPackages; });
+ 
+   # Copy configuration files to avoid having the entire sources in the system closure
+-  copyFile = filePath: pkgs.runCommandNoCC (builtins.unsafeDiscardStringContext (builtins.baseNameOf filePath)) {} ''
++  copyFile = filePath: pkgs.runCommandNoCC (builtins.unsafeDiscardStringContext (builtins.baseNameOf filePath)) { } ''
+     cp ${filePath} $out
+   '';
+ in
+@@ -78,6 +77,13 @@ in
+         The final CRI-O package (including extra packages).
+       '';
+     };
++
++    networkDir = mkOption {
++      type = types.nullOr types.path;
++      default = null;
++      description = "Override the network_dir option.";
++      internal = true;
++    };
+   };
+ 
+   config = mkIf cfg.enable {
+@@ -95,6 +101,7 @@ in
+ 
+       [crio.network]
+       plugin_dirs = ["${pkgs.cni-plugins}/bin/"]
++      ${optionalString (cfg.networkDir != null) ''network_dir = "${cfg.networkDir}"''}
+ 
+       [crio.runtime]
+       cgroup_manager = "systemd"
