@@ -1,8 +1,8 @@
 From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.topydo: Don't fail build on tests
-Date: Wed, 16 Sep 2020 22:00:09 +0000
-Message-ID: <98110.closed.1600293609@nixpkgs.nixlore.dev>
+Date: Wed, 16 Sep 2020 22:00:11 +0000
+Message-ID: <98110.reopened.1600293611@nixpkgs.nixlore.dev>
 In-Reply-To: <98110@nixpkgs.nixlore.dev>
 References: <98110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
