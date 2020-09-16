@@ -1,38 +1,54 @@
-From: "chkno" <chkno@users.noreply.github.com>
+From: "Scott Worley" <scottworley@scottworley.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/41] Use curl --fail in NixOS tests
-Date: Wed, 16 Sep 2020 18:10:18 +0000
-Message-ID: <98119@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/41] nixos/tests/syncthing: Use curl --fail
+Date: Wed, 16 Sep 2020 18:10:19 +0000
+Message-ID: <98119.patch.4f9459770987@nixpkgs.nixlore.dev>
+In-Reply-To: <98119@nixpkgs.nixlore.dev>
+References: <98119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98119/commits/4f9459770987a89e57910e40550384d39dd5372f
 X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-Many tests use `machine.succeed("curl ...")` to poke the software under test.  This does not do what it reads like.  Without the `--fail` flag, `curl` exits successfully even if the request returned a failure status (404, 500, etc.).
-
-Tests should pretty much always use `curl --fail`.
-
-This PR adds `--fail` to all the tests that still pass after doing so.  (Tests that are broken at HEAD and tests for which adding `--fail` introduces breakage are omitted.)
-
-This makes the tests work as the test authors probably intended.
-
-This provides many more examples of correct usage in the NixOS tests, so folks adding tests in the future have good examples to borrow from.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98119
-base-commit: 4ecaf7ef3a65cffac09cf55235fb99b4c19befe0
+ nixos/tests/syncthing-relay.nix | 2 +-
+ nixos/tests/syncthing.nix       | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/tests/syncthing-relay.nix b/nixos/tests/syncthing-relay.nix
+index cd72ef1cbe1d..c144bf7fca37 100644
+--- a/nixos/tests/syncthing-relay.nix
++++ b/nixos/tests/syncthing-relay.nix
+@@ -19,7 +19,7 @@ import ./make-test-python.nix ({ lib, pkgs, ... }: {
+     machine.wait_for_open_port(12346)
+ 
+     out = machine.succeed(
+-        "curl -sS http://localhost:12346/status | jq -r '.options.\"provided-by\"'"
++        "curl -sSf http://localhost:12346/status | jq -r '.options.\"provided-by\"'"
+     )
+     assert "nixos-test" in out
+   '';
+diff --git a/nixos/tests/syncthing.nix b/nixos/tests/syncthing.nix
+index 9e2a8e01e3fb..ac9df5e50c8c 100644
+--- a/nixos/tests/syncthing.nix
++++ b/nixos/tests/syncthing.nix
+@@ -25,7 +25,7 @@ import ./make-test-python.nix ({ lib, pkgs, ... }: {
+             "xmllint --xpath 'string(configuration/gui/apikey)' %s/config.xml" % confdir
+         ).strip()
+         oldConf = host.succeed(
+-            "curl -Ss -H 'X-API-Key: %s' 127.0.0.1:8384/rest/system/config" % APIKey
++            "curl -Ssf -H 'X-API-Key: %s' 127.0.0.1:8384/rest/system/config" % APIKey
+         )
+         conf = json.loads(oldConf)
+         conf["devices"].append({"deviceID": deviceID, "id": name})
+@@ -39,7 +39,7 @@ import ./make-test-python.nix ({ lib, pkgs, ... }: {
+         )
+         newConf = json.dumps(conf)
+         host.succeed(
+-            "curl -Ss -H 'X-API-Key: %s' 127.0.0.1:8384/rest/system/config -d %s"
++            "curl -Ssf -H 'X-API-Key: %s' 127.0.0.1:8384/rest/system/config -d %s"
+             % (APIKey, shlex.quote(newConf))
+         )
+ 
