@@ -1,47 +1,34 @@
-From: "Scott Worley" <scottworley@scottworley.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/41] nixos/tests/hadoop: Use curl --fail
-Date: Wed, 16 Sep 2020 18:10:59 +0000
-Message-ID: <98119.patch.25c4483ef9ae@nixpkgs.nixlore.dev>
-In-Reply-To: <98119@nixpkgs.nixlore.dev>
-References: <98119@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] transcribe: drop
+Date: Wed, 16 Sep 2020 18:14:03 +0000
+Message-ID: <98120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98119/commits/25c4483ef9ae273b05f9cce6e8e0cc7d81d7da8d
-X-GitHub-Login: chkno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98120
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/hadoop/hdfs.nix | 4 ++--
- nixos/tests/hadoop/yarn.nix | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
+Was marked as broken on Apr 7, 2019.
 
-diff --git a/nixos/tests/hadoop/hdfs.nix b/nixos/tests/hadoop/hdfs.nix
-index 85aaab34b158..f1f98ed42eb3 100644
---- a/nixos/tests/hadoop/hdfs.nix
-+++ b/nixos/tests/hadoop/hdfs.nix
-@@ -48,7 +48,7 @@ import ../make-test-python.nix ({...}: {
-     datanode.wait_for_open_port(9866)
-     datanode.wait_for_open_port(9867)
- 
--    namenode.succeed("curl http://namenode:9870")
--    datanode.succeed("curl http://datanode:9864")
-+    namenode.succeed("curl -f http://namenode:9870")
-+    datanode.succeed("curl -f http://datanode:9864")
-   '';
- })
-diff --git a/nixos/tests/hadoop/yarn.nix b/nixos/tests/hadoop/yarn.nix
-index 2264ecaff155..01077245d397 100644
---- a/nixos/tests/hadoop/yarn.nix
-+++ b/nixos/tests/hadoop/yarn.nix
-@@ -40,7 +40,7 @@ import ../make-test-python.nix ({...}: {
-     nodemanager.wait_for_open_port(8042)
-     nodemanager.wait_for_open_port(8041)
- 
--    resourcemanager.succeed("curl http://localhost:8088")
--    nodemanager.succeed("curl http://localhost:8042")
-+    resourcemanager.succeed("curl -f http://localhost:8088")
-+    nodemanager.succeed("curl -f http://localhost:8042")
-   '';
- })
+cc @timokau @michalrus
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98120
+base-commit: 6338098ffb1c5dce2cb441c4a9c02c6a56f2a77a
