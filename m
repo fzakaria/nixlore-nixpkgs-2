@@ -1,36 +1,35 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "Pamplemousse" <xav.maso@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wordgrinder: Correct build failure
-Date: Wed, 16 Sep 2020 00:50:13 +0000
-Message-ID: <98078@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wordgrinder: Remove unecessary flags
+Date: Wed, 16 Sep 2020 00:50:14 +0000
+Message-ID: <98078.patch.c421794d4e2f@nixpkgs.nixlore.dev>
+In-Reply-To: <98078@nixpkgs.nixlore.dev>
+References: <98078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98078/commits/c421794d4e2f7da3f5f086505b29cb54669c5767
 X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+They don't correspond to any variables (anymore) in the `Makefile`:
+https://github.com/davidgiven/wordgrinder/blob/0.7.2/Makefile
 
-Update `wordgrinder` for it to build properly.
-ZHF: #97479
-
-~Opened davidgiven/wordgrinder#114 upstream for an elegant way to fix the failure.~ (unnecessary)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] ~Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"~
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] ~Ensured that relevant documentation is up to date~
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Pamplemousse <xav.maso@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98078
-base-commit: eaf452f2016a7f7b0425a0ae52d823d0c802bca5
+ pkgs/applications/office/wordgrinder/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/applications/office/wordgrinder/default.nix b/pkgs/applications/office/wordgrinder/default.nix
+index c2ccbabe2f16..f362761eddf1 100644
+--- a/pkgs/applications/office/wordgrinder/default.nix
++++ b/pkgs/applications/office/wordgrinder/default.nix
+@@ -14,8 +14,6 @@ stdenv.mkDerivation rec {
+ 
+   makeFlags = [
+     "PREFIX=$(out)"
+-    "LUA_INCLUDE=${lua52Packages.lua}/include"
+-    "LUA_LIB=${lua52Packages.lua}/lib/liblua.so"
+   ];
+ 
+   preBuild = stdenv.lib.optionalString stdenv.isLinux ''
