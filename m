@@ -1,110 +1,67 @@
 From: "marius david" <mariusdavid@laposte.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] patool: init at 1.12
-Date: Wed, 16 Sep 2020 11:48:19 +0000
-Message-ID: <98093.patch.9c17a5448b66@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] tes3cmd: init at 0.40-pre-release-2
+Date: Wed, 16 Sep 2020 11:48:20 +0000
+Message-ID: <98093.patch.e71198d9f07e@nixpkgs.nixlore.dev>
 In-Reply-To: <98093@nixpkgs.nixlore.dev>
 References: <98093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98093/commits/9c17a5448b665cb7fa5d5270a998719becdc5b89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98093/commits/e71198d9f07e3624c50c9b9152dbb93d4bdd3354
 X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/patool/default.nix         | 57 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 61 insertions(+)
- create mode 100644 pkgs/development/python-modules/patool/default.nix
+ pkgs/games/tes3cmd/default.nix  | 28 ++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/games/tes3cmd/default.nix
 
-diff --git a/pkgs/development/python-modules/patool/default.nix b/pkgs/development/python-modules/patool/default.nix
+diff --git a/pkgs/games/tes3cmd/default.nix b/pkgs/games/tes3cmd/default.nix
 new file mode 100644
-index 000000000000..1420597a1f32
+index 000000000000..b71f9930cade
 --- /dev/null
-+++ b/pkgs/development/python-modules/patool/default.nix
-@@ -0,0 +1,57 @@
-+{ stdenv, lib, buildPythonPackage, fetchFromGitHub, pytestCheckHook, p7zip,
-+  unzip, cabextract, zip, zopfli, lzip, zpaq, gnutar, gnugrep, diffutils, file,
-+  gzip, bzip2, xz}:
++++ b/pkgs/games/tes3cmd/default.nix
+@@ -0,0 +1,28 @@
++{ stdenv, lib, perlPackages, fetchFromGitHub }:
 +
-+# unrar is unfree, as well as 7z with unrar support, not including it (patool doesn't support unar)
++stdenv.mkDerivation rec {
++  pname = "tes3cmd";
++  version = "0.40-pre-release-2";
 +
-+let
-+  compression-utilities = [
-+    p7zip
-+    unzip
-+    gnutar
-+    cabextract
-+    zip
-+    zopfli
-+    lzip
-+    zpaq
-+    gzip
-+    gnugrep
-+    diffutils
-+    bzip2
-+    file
-+    xz
-+  ];
-+in
-+buildPythonPackage rec {
-+  pname = "patool";
-+  version = "1.12";
-+
-+  #pypi doesn't have test data
 +  src = fetchFromGitHub {
-+    owner = "wummel";
++    owner = "john-moonsugar";
 +    repo = pname;
-+    rev = "upstream/${version}";
-+    sha256 = "0v4r77sm3yzh7y1whfwxmp01cchd82jbhvbg9zsyd2yb944imzjy";
++    rev = "f72e9ed9dd18e8545dd0dc2a4056c250cf505790";
++    sha256 = "01zqplp8yb0xnl54963n0zkz66rf3hn2x3i255jlhdhx1c43jba7";
 +  };
 +
-+  prePatch = ''
-+    substituteInPlace patoolib/util.py \
-+      --replace "path = None" 'path = append_to_path(os.environ["PATH"], "${lib.makeBinPath compression-utilities}")'
++  buildInputs = [ perlPackages.perl ];
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp tes3cmd $out/bin/tes3cmd
 +  '';
 +
-+  checkInputs = [ pytestCheckHook ] ++ compression-utilities;
-+
-+  disabledTests = [
-+    "test_unzip"
-+    "test_unzip_file"
-+    "test_zip"
-+    "test_zip_file"
-+  ];
-+
 +  meta = with lib; {
-+    description = "portable archive file manager";
-+    homepage = "https://wummel.github.io/patool/";
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ marius851000 ];
++    description = "A command line tool for examining and modifying plugins for the Elder Scrolls game Morrowind by Bethesda Softworks.";
++    homepage = "https://github.com/john-moonsugar/tes3cmd";
++    license = licenses.mit;
++    maintainers = [ maintainers.marius851000 ];
++    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 538559bb407c..e30a096b0239 100644
+index e30a096b0239..d9ef876e1558 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2298,6 +2298,8 @@ in
+@@ -25010,6 +25010,8 @@ in
  
-   patdiff = callPackage ../tools/misc/patdiff { };
+   openmw-tes3mp = libsForQt5.callPackage ../games/openmw/tes3mp.nix { };
  
-+  patool = with python3Packages; toPythonApplication patool;
++  tes3cmd = callPackage ../games/tes3cmd { };
 +
-   pbpst = callPackage ../applications/misc/pbpst { };
+   openraPackages = import ../games/openra pkgs;
  
-   pbzx = callPackage ../tools/compression/pbzx { };
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ae0d3bda8195..8ff240f4eb7c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4290,6 +4290,8 @@ in {
- 
-   pathtools = callPackage ../development/python-modules/pathtools { };
- 
-+  patool = callPackage ../development/python-modules/patool { };
-+
-   patsy = callPackage ../development/python-modules/patsy { };
- 
-   paver = callPackage ../development/python-modules/paver { };
+   openra = openraPackages.engines.release;
