@@ -1,15 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] nixos/dmidecode: added recommended patches
-Date: Wed, 16 Sep 2020 02:16:29 +0000
-Message-ID: <97764.merged.1600222589@nixpkgs.nixlore.dev>
-In-Reply-To: <97764@nixpkgs.nixlore.dev>
-References: <97764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvidia-x11.vulkan_beta: init at 450.56.11
+Date: Wed, 16 Sep 2020 02:20:22 +0000
+Message-ID: <97882.rc489121873@nixpkgs.nixlore.dev>
+In-Reply-To: <97882.rc487539173@nixpkgs.nixlore.dev>
+References: <97882@nixpkgs.nixlore.dev> <97882.rc487539173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97764
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97882#discussion_r489121873
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as fd491ec80fed1d0b4c20eda64097b620de918505.
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
+> @@ -44,7 +47,12 @@ let
+> [...]
+> +      if url != null then
+> +        fetchurl {
+> +          inherit url;
+> +          sha256 = if stdenv.hostPlatform.is64bit then sha256_64bit else sha256_32bit;
+> +        }
+> +      else if stdenv.hostPlatform.system == "x86_64-linux" then
+>          fetchurl {
+>            url = "https://download.nvidia.com/XFree86/Linux-x86_64/${version}/NVIDIA-Linux-x86_64-${version}${pkgSuffix}.run";
+
+done, thanks!
