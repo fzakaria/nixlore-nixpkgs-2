@@ -1,34 +1,31 @@
-From: "demyanrogozhin" <demyanrogozhin@users.noreply.github.com>
+From: "Demyan Rogozhin" <Demyan.Rogozhin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] react-native-debugger: 0.9.10 -> 0.11.4
-Date: Wed, 16 Sep 2020 20:49:38 +0000
-Message-ID: <98129@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] react-native-debugger: fix build
+Date: Wed, 16 Sep 2020 20:49:39 +0000
+Message-ID: <98129.patch.e77d4ecac28f@nixpkgs.nixlore.dev>
+In-Reply-To: <98129@nixpkgs.nixlore.dev>
+References: <98129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98129/commits/e77d4ecac28f14f79eb0df3261e98ad70500eea4
 X-GitHub-Login: demyanrogozhin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Small fix for generated desktop file.
-
-ZHF: #97479
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98129
-base-commit: 9147432d5fc8fafec564b4543af897ae9e9b55ea
+ pkgs/development/tools/react-native-debugger/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/react-native-debugger/default.nix b/pkgs/development/tools/react-native-debugger/default.nix
+index f4cf500c2f9c..ff1b669a2532 100644
+--- a/pkgs/development/tools/react-native-debugger/default.nix
++++ b/pkgs/development/tools/react-native-debugger/default.nix
+@@ -71,7 +71,7 @@ in stdenv.mkDerivation rec {
+     exec = "React\\ Native\\ Debugger";
+     desktopName = "React Native Debugger";
+     genericName = "React Native Debugger";
+-    categories = "Development;Tools;";
++    categories = "Development;Debugger;";
+   };
+ 
+   meta = with stdenv.lib; {
