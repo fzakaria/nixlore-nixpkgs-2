@@ -1,56 +1,31 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] portmod: init at 2.0_beta7
-Date: Wed, 16 Sep 2020 13:43:47 +0000
-Message-ID: <98093.c693414548@nixpkgs.nixlore.dev>
-In-Reply-To: <98093@nixpkgs.nixlore.dev>
-References: <98093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-synapse: 1.19.1 -> 1.19.2
+Date: Wed, 16 Sep 2020 13:49:16 +0000
+Message-ID: <98097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98093#issuecomment-693414548
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98097
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 98093` [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package failed to build:
+###### Things done
 
-- python27Packages.redbaron
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  15 packages built:
-
-- patool (python38Packages.patool)
-- portmod
-- python27Packages.baron
-- python27Packages.patool
-- python27Packages.pypblib
-- python27Packages.python-sat
-- python37Packages.baron
-- python37Packages.patool
-- python37Packages.pypblib
-- python37Packages.python-sat
-- python37Packages.redbaron
-- python38Packages.baron
-- python38Packages.pypblib
-- python38Packages.python-sat
-- python38Packages.redbaron
-
-`python27Packages.redbaron` error:
-```
-[2/11/31 built, 149 copied (1588.1/1588.6 MiB), 285.6 MiB DL] building python3.7-python-sat-0.1.6.dev6 (buildPhase): |       ^~~
-builder for '/nix/store/1pi10m6myd6rcjw7k5iz9nxwm16nzsdr-python2.7-redbaron-0.9.2.drv' failed with exit code 2; last 10 log lines:
-  HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
-  ____________________ ERROR collecting tests/test_setter.py _____________________
-  import file mismatch:
-  imported module 'tests.test_setter' has this __file__ attribute:
-    /home/psycojoker/code/python/redbaron/tests/test_setter.py
-  which is not the same as the test file we want to collect:
-    /build/redbaron-0.9.2/tests/test_setter.py
-  HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
-  !!!!!!!!!!!!!!!!!!! Interrupted: 13 errors during collection !!!!!!!!!!!!!!!!!!!
-  =========================== 13 error in 8.46 seconds ===========================
-cannot build derivation '/nix/store/jx4pgvd31fy01ldzvplk4kg8qizcf7xh-env.drv': 1 dependencies couldn't be built
-[29 built (1 failed), 149 copied (1588.1 MiB), 285.6 MiB DL]
-error: build of '/nix/store/jx4pgvd31fy01ldzvplk4kg8qizcf7xh-env.drv' failed
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98097
+base-commit: 6e98b8ff93bda77048a5c48a88edc907b819e190
