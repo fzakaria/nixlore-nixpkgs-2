@@ -1,17 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "L-as" <L-as@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] freeimage: Unbundle dependencies, fix aarch64 support, and other fixes
-Date: Wed, 16 Sep 2020 20:22:34 +0000
-Message-ID: <92708.c693644637@nixpkgs.nixlore.dev>
+Date: Wed, 16 Sep 2020 23:36:39 +0000
+Message-ID: <92708.c693721756@nixpkgs.nixlore.dev>
 In-Reply-To: <92708@nixpkgs.nixlore.dev>
 References: <92708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92708#issuecomment-693644637
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92708#issuecomment-693721756
+X-GitHub-Login: L-as
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's an interesting one - libjpeg is a pretty central package, and people like to limit weirdness. Seeing as this is a _header_ change, might it be possible to dig into `libjpeg.src` and extract the required files for just this package's use (perhaps by giving it to a `runCommand ... "cp include/some_header.h $out/include/"`-style derivation)?
-
-Also, with `freeimage` itself being a library, what do you mean by _requires_ these headers? Does it require these headers just at `freeimage` build-time, or at build-time of a program _using_ `freeimage`?
+@risicle The headers are only required when building `freeimage`, not when building derivations that depends on `freeimage`. As for using the `src` attribute, that is not possible for `libjpeg`, since it seems that `transupp.c` (for `transupp.h`) isn't actually included in the library either! It works fine if I also include that to be built into `libjpeg.so`, but because of that obviously just using the header won't work. As for `libtiff`, one of the headers is built when building `libtiff`, so that header needs to be somehow exported from the build process. Would using `overrideAttrs` be preferred?
