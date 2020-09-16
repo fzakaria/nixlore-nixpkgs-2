@@ -1,32 +1,36 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs-14_x: 14.10.1 -> 14.11.0
-Date: Wed, 16 Sep 2020 00:45:56 +0000
-Message-ID: <98077.patch.c70cd7355de4@nixpkgs.nixlore.dev>
-In-Reply-To: <98077@nixpkgs.nixlore.dev>
-References: <98077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wordgrinder: Correct build failure
+Date: Wed, 16 Sep 2020 00:50:13 +0000
+Message-ID: <98078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98077/commits/c70cd7355de44c99f271e0015eb881fbb93dc118
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98078
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nodejs/node/releases/tag/v14.11.0
----
- pkgs/development/web/nodejs/v14.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/web/nodejs/v14.nix b/pkgs/development/web/nodejs/v14.nix
-index 7eeed0a27e68..9c6c8bcdc0aa 100644
---- a/pkgs/development/web/nodejs/v14.nix
-+++ b/pkgs/development/web/nodejs/v14.nix
-@@ -8,6 +8,6 @@ let
- in
-   buildNodejs {
-     inherit enableNpm;
--    version = "14.10.1";
--    sha256 = "1dymx9j3g6wbbdmw6083yg49ydxwfl2fgy9i8jxpngnskvwq4lrb";
-+    version = "14.11.0";
-+    sha256 = "1sq5j9fpcj0sb9062fik35chkc3lgdbwj56fcza186qsfzrf9iji";
-   }
+Update `wordgrinder` for it to build properly.
+ZHF: #97479
+
+~Opened davidgiven/wordgrinder#114 upstream for an elegant way to fix the failure.~ (unnecessary)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] ~Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"~
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] ~Ensured that relevant documentation is up to date~
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98078
+base-commit: eaf452f2016a7f7b0425a0ae52d823d0c802bca5
