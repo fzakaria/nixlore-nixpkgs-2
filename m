@@ -1,39 +1,15 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] maestral-qt: 1.1.0 -> 1.2.0
-Date: Wed, 16 Sep 2020 17:10:59 +0000
-Message-ID: <98113.patch.017bc9235edb@nixpkgs.nixlore.dev>
-In-Reply-To: <98113@nixpkgs.nixlore.dev>
-References: <98113@nixpkgs.nixlore.dev>
+Subject: Re: boot.initrd.network.ssh.hostKeys expects hostkey on target machine
+Date: Wed, 16 Sep 2020 17:19:18 +0000
+Message-ID: <98100.c693546034@nixpkgs.nixlore.dev>
+In-Reply-To: <98100@nixpkgs.nixlore.dev>
+References: <98100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98113/commits/017bc9235edba04ea26158fd30801d58dca7b9fb
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98100#issuecomment-693546034
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/maestral-qt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/maestral-qt/default.nix b/pkgs/applications/networking/maestral-qt/default.nix
-index ea6303a3c34d..d6a7705b19eb 100644
---- a/pkgs/applications/networking/maestral-qt/default.nix
-+++ b/pkgs/applications/networking/maestral-qt/default.nix
-@@ -7,14 +7,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "maestral-qt";
--  version = "1.1.0";
-+  version = "1.2.0";
-   disabled = python3.pkgs.pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "SamSchott";
-     repo = "maestral-qt";
-     rev = "v${version}";
--    sha256 = "0clzzwwbrynfbvawhaaa4mp2qi8smng31mmz0is166z6g67bwdl6";
-+    sha256 = "sha256-bEVxtp2MqEsjQvcVXmrWcwys3AMg+lPcdYn4IlYhyqw=";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
+Nothing was changed here in the switch from Dropbear to OpenSSH (other than requiring a host key to be provided rather than defaulting to generating a new one each boot); I think you are most likely seeing the effects of #85418. The fallback initrd secrets support differs in behaviour in a number of ways from the flow when the bootloader natively supports it, unfortunately; see #85000, #85563.
