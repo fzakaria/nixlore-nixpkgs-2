@@ -1,56 +1,27 @@
-From: "Robert Helgesson" <robert@rycee.net>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jwt-cli: 3.1.0 -> 3.2.1
-Date: Wed, 16 Sep 2020 21:21:11 +0000
-Message-ID: <98131.patch.9dfcba812aa0@nixpkgs.nixlore.dev>
-In-Reply-To: <98131@nixpkgs.nixlore.dev>
-References: <98131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atom, atom-beta: fix not working file deletion
+Date: Wed, 16 Sep 2020 21:21:54 +0000
+Message-ID: <98124.rc489761706@nixpkgs.nixlore.dev>
+In-Reply-To: <98124.patch.d2a975169a73@nixpkgs.nixlore.dev>
+References: <98124@nixpkgs.nixlore.dev> <98124.patch.d2a975169a73@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98131/commits/9dfcba812aa0f4dc374acfe0600d591885f4e274
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98124#discussion_r489761706
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/jwt-cli/default.nix | 17 ++++++-----------
- 1 file changed, 6 insertions(+), 11 deletions(-)
+> diff --git a/pkgs/applications/editors/atom/default.nix b/pkgs/applications/editors/atom/default.nix
+> @@ -54,7 +54,7 @@ let
+>  
+>      preFixup = ''
+>        gappsWrapperArgs+=(
+> -        --prefix "PATH" : "${gvfs}/bin"
+> +        --prefix "PATH" : "${glib}/bin"
 
-diff --git a/pkgs/tools/security/jwt-cli/default.nix b/pkgs/tools/security/jwt-cli/default.nix
-index 23c25accc930..728ea0a92da5 100644
---- a/pkgs/tools/security/jwt-cli/default.nix
-+++ b/pkgs/tools/security/jwt-cli/default.nix
-@@ -2,27 +2,22 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "jwt-cli";
--  version = "3.1.0";
-+  version = "3.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "mike-engel";
-     repo = pname;
-     rev = version;
--    sha256 = "0pmxis3m3madwnmswz9hn0i8fz6a9bg11slgrrwql7mx23ijqf6y";
-+    sha256 = "07mnkr7hi29fyyyn7llb30p4ndiqz4gf1lnhm44qm09alaxmfvws";
-   };
- 
--  cargoSha256 = "165g1v0c8jxs8ddm8ld0hh7k8mvk3566ig43pf99hnw009fg1yc2";
--
--  patches = [
--    # to fix `cargo test -- --test-threads $NIX_BUILD_CORES`
--    (fetchpatch {
--      url = "https://github.com/mike-engel/jwt-cli/commit/df87111f3084abdecce5d58ad031edb6e7fef94a.patch";
--      sha256 = "1vjk7wy8ddkz9wjkiayag61gklrq59m7bwlaiyinjp4n15gx0j1k";
--    })
--  ];
-+  cargoSha256 = "0jkzy7ssg9v9phhlldq6s4rfs3sn17y2r1k0jr10g9j15lzixa04";
- 
-   buildInputs = stdenv.lib.optional stdenv.isDarwin Security;
- 
-+  doInstallCheck = true;
-+  installCheckPhase = "$out/bin/jwt --version";
-+
-   meta = with stdenv.lib; {
-     description = "Super fast CLI tool to decode and encode JWTs";
-     homepage = "https://github.com/mike-engel/jwt-cli";
+```suggestion
+        --prefix "PATH" : "${glib.bin}/bin"
+```
+
+just to be certain. and can a comment also be added? (for gio)
