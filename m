@@ -1,21 +1,31 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slurm: 20.02.4.1 -> 20.02.5.1
-Date: Wed, 16 Sep 2020 09:58:57 +0000
-Message-ID: <98066.r489466479@nixpkgs.nixlore.dev>
-In-Reply-To: <98066@nixpkgs.nixlore.dev>
-References: <98066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Bump VSCode version
+Date: Wed, 16 Sep 2020 10:04:16 +0000
+Message-ID: <98088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98066#pullrequestreview-489466479
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98088
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Built & tested (with `nixos/tests/slurm.nix`).
+###### Things done
 
-All good for me.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: lsix <lsix@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98088
+base-commit: e7add4afc1615e12474a79098b897e11686953b7
