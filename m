@@ -1,32 +1,41 @@
-From: "Galagora" <Galagora@users.noreply.github.com>
+From: "galagora" <lightningstrikeiv@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages: default to qt514
-Date: Wed, 16 Sep 2020 17:28:50 +0000
-Message-ID: <98115@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages: default to qt514
+Date: Wed, 16 Sep 2020 17:28:51 +0000
+Message-ID: <98115.patch.4e8ac88594de@nixpkgs.nixlore.dev>
+In-Reply-To: <98115@nixpkgs.nixlore.dev>
+References: <98115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98115/commits/4e8ac88594de7f0a46841bf1912b972565aea837
 X-GitHub-Login: Galagora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Essentially a partial revert of the changes made https://github.com/NixOS/nixpkgs/pull/97586, which fixes Python QT packages that aren't wrapped well and leaves the version configurability for those that are. This should sort out the likes of #98067 and #98069.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98115
-base-commit: 6338098ffb1c5dce2cb441c4a9c02c6a56f2a77a
+ pkgs/top-level/python-packages.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 09d9f1f53a05..c97425702634 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9,8 +9,8 @@
+ { pkgs
+ , stdenv
+ , python
+-, qt5
+-, libsForQt5
++, qt5 ? pkgs.qt514
++, libsForQt5 ? pkgs.libsForQt514
+ , overrides ? (self: super: {})
+ }:
+ 
+@@ -21,6 +21,7 @@ let
+ 
+ let
+   inherit (python.passthru) isPy27 isPy35 isPy36 isPy37 isPy38 isPy39 isPy3k isPyPy pythonAtLeast pythonOlder;
++  inherit libsForQt5 qt5;
+ 
+   callPackage = pkgs.newScope self;
+ 
