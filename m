@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "ferranlala" <ferranlala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.metalib:_20170713_=E2=86=92_2020052?= =?utf-8?q?7?=
-Date: Wed, 16 Sep 2020 07:09:24 +0000
-Message-ID: <98080.c693218718@nixpkgs.nixlore.dev>
-In-Reply-To: <98080@nixpkgs.nixlore.dev>
-References: <98080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chromaprint: add darwin compatibility
+Date: Wed, 16 Sep 2020 07:15:44 +0000
+Message-ID: <98057.c693221482@nixpkgs.nixlore.dev>
+In-Reply-To: <98057@nixpkgs.nixlore.dev>
+References: <98057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98080#issuecomment-693218718
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98057#issuecomment-693221482
+X-GitHub-Login: ferranlala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build coqPackages.metalib
+@ehmry thanks for the review and the explanations. I've fixed the issues.
