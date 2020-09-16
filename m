@@ -1,67 +1,75 @@
 From: "marius david" <mariusdavid@laposte.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] tes3cmd: init at 0.40-pre-release-2
-Date: Wed, 16 Sep 2020 11:48:20 +0000
-Message-ID: <98093.patch.e71198d9f07e@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] tr-patcher: init at 1.0.5
+Date: Wed, 16 Sep 2020 11:48:21 +0000
+Message-ID: <98093.patch.27c87b0fa888@nixpkgs.nixlore.dev>
 In-Reply-To: <98093@nixpkgs.nixlore.dev>
 References: <98093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98093/commits/e71198d9f07e3624c50c9b9152dbb93d4bdd3354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98093/commits/27c87b0fa8884533c21f3fe0a21d439cd23654ce
 X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/tes3cmd/default.nix  | 28 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/games/tes3cmd/default.nix
+ pkgs/games/tr-patcher/default.nix | 36 +++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/games/tr-patcher/default.nix
 
-diff --git a/pkgs/games/tes3cmd/default.nix b/pkgs/games/tes3cmd/default.nix
+diff --git a/pkgs/games/tr-patcher/default.nix b/pkgs/games/tr-patcher/default.nix
 new file mode 100644
-index 000000000000..b71f9930cade
+index 000000000000..68e3eb608954
 --- /dev/null
-+++ b/pkgs/games/tes3cmd/default.nix
-@@ -0,0 +1,28 @@
-+{ stdenv, lib, perlPackages, fetchFromGitHub }:
++++ b/pkgs/games/tr-patcher/default.nix
+@@ -0,0 +1,36 @@
++{ stdenv, lib, fetchurl, fetchzip, jre, makeWrapper }:
 +
++let
++translation-file = fetchurl {
++  url = "https://gitlab.com/bmwinger/tr-patcher/-/raw/master/lib/Translation.txt?inline=false";
++  sha256 = "136zd2s73b4n1w2n34wxi656bm448748nn3y7a64fd89ysg9n7n8";
++};
++in
 +stdenv.mkDerivation rec {
-+  pname = "tes3cmd";
-+  version = "0.40-pre-release-2";
++  pname = "tr-patcher";
++  version = "1.0.5";
 +
-+  src = fetchFromGitHub {
-+    owner = "john-moonsugar";
-+    repo = pname;
-+    rev = "f72e9ed9dd18e8545dd0dc2a4056c250cf505790";
-+    sha256 = "01zqplp8yb0xnl54963n0zkz66rf3hn2x3i255jlhdhx1c43jba7";
++  # use the pre compiled source, as compilation is a bit complex
++  src = fetchzip {
++    url = "https://gitlab.com/bmwinger/tr-patcher/uploads/b57899980b2351c136393f02977c4fab/tr-patcher-shadow.zip";
++    sha256 = "0va7nbmlgf3p2nc0z2b9n1285y4q5rpyjr4w93rdnx38wrhinxnw";
 +  };
 +
-+  buildInputs = [ perlPackages.perl ];
++  nativeBuildInputs = [ makeWrapper ];
 +
 +  installPhase = ''
++    install -Dm644 lib/tr-patcher-all.jar $out/lib/tr-patcher.jar
++    install -Dm644 ${translation-file} $out/lib/Translation.txt
 +    mkdir -p $out/bin
-+    cp tes3cmd $out/bin/tes3cmd
++    makeWrapper ${jre}/bin/java $out/bin/tr-patcher \
++    --add-flags "-jar $out/lib/tr-patcher.jar"
 +  '';
 +
 +  meta = with lib; {
-+    description = "A command line tool for examining and modifying plugins for the Elder Scrolls game Morrowind by Bethesda Softworks.";
-+    homepage = "https://github.com/john-moonsugar/tes3cmd";
-+    license = licenses.mit;
++    description = "Allow to update dependancies of the Tamriel-Data mod for morrowind";
++    homepage = "https://gitlab.com/bmwinger/tr-patcher";
++    license = licenses.gpl3;
 +    maintainers = [ maintainers.marius851000 ];
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e30a096b0239..d9ef876e1558 100644
+index d9ef876e1558..dee38860bd5f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -25010,6 +25010,8 @@ in
  
    openmw-tes3mp = libsForQt5.callPackage ../games/openmw/tes3mp.nix { };
  
-+  tes3cmd = callPackage ../games/tes3cmd { };
++  tr-patcher = callPackage ../games/tr-patcher { };
 +
-   openraPackages = import ../games/openra pkgs;
+   tes3cmd = callPackage ../games/tes3cmd { };
  
-   openra = openraPackages.engines.release;
+   openraPackages = import ../games/openra pkgs;
