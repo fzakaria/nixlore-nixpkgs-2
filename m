@@ -1,43 +1,36 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] maestral-gui: Fix Qt by using libsForQt5
-Date: Wed, 16 Sep 2020 17:10:55 +0000
-Message-ID: <98113.patch.2afda280661c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] pythonPackages.dropbox: 10.3.1 -> 10.4.1
+Date: Wed, 16 Sep 2020 17:10:56 +0000
+Message-ID: <98113.patch.7fd3694eef10@nixpkgs.nixlore.dev>
 In-Reply-To: <98113@nixpkgs.nixlore.dev>
 References: <98113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98113/commits/2afda280661ccca6154b18205dc9a1e1f97064ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98113/commits/7fd3694eef10651051ec104bb69cfe0c1979ed01
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is needed after c88f3adb179 to make sure the libs are consistent.
 ---
- pkgs/top-level/all-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/dropbox/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8fe1e4cd5253..4f6a3c2818bb 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10860,8 +10860,8 @@ in
-     if stdenv.targetPlatform.isi686
-       then gcc6.cc
-     else if stdenv.targetPlatform == stdenv.hostPlatform && targetPackages.stdenv.cc.isGNU
--	  # Can only do this is in the native case, otherwise we might get infinite
--	  # recursion if `targetPackages.stdenv.cc.cc` itself uses `gccForLibs`.
-+    # Can only do this is in the native case, otherwise we might get infinite
-+    # recursion if `targetPackages.stdenv.cc.cc` itself uses `gccForLibs`.
-       then targetPackages.stdenv.cc.cc
-     else gcc.cc;
+diff --git a/pkgs/development/python-modules/dropbox/default.nix b/pkgs/development/python-modules/dropbox/default.nix
+index 51ddaa0de23a..754fe962b5a1 100644
+--- a/pkgs/development/python-modules/dropbox/default.nix
++++ b/pkgs/development/python-modules/dropbox/default.nix
+@@ -3,11 +3,11 @@
  
-@@ -23237,7 +23237,7 @@ in
+ buildPythonPackage rec {
+   pname = "dropbox";
+-  version = "10.3.1";
++  version = "10.4.1";
  
-   maestral = with python3Packages; toPythonApplication maestral;
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "6de5f6f36aad32d4382f3d0ad88ee85a22d81d638c960667b8e1ada05db2f98c";
++    sha256 = "sha256-INA50DD3wfVPItGCgywZCe5bViatUkaaGdJ0vwcEHgY=";
+   };
  
--  maestral-gui = libsForQt514.callPackage ../applications/networking/maestral-qt { };
-+  maestral-gui = libsForQt5.callPackage ../applications/networking/maestral-qt { };
- 
-   insync = callPackage ../applications/networking/insync { };
- 
+   # Set DROPBOX_TOKEN environment variable to a valid token.
