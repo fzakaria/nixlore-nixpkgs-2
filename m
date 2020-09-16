@@ -1,50 +1,39 @@
-From: "Diego Rodriguez" <dr.elhombrechile@gmail.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eksctl: 0.26.0 -> 0.27.0
-Date: Wed, 16 Sep 2020 20:34:52 +0000
-Message-ID: <98127.patch.5a6ec92badcb@nixpkgs.nixlore.dev>
-In-Reply-To: <98127@nixpkgs.nixlore.dev>
-References: <98127@nixpkgs.nixlore.dev>
+Subject: Re: signal-desktop: not able to make calls
+Date: Wed, 16 Sep 2020 20:35:48 +0000
+Message-ID: <98082.c693650949@nixpkgs.nixlore.dev>
+In-Reply-To: <98082@nixpkgs.nixlore.dev>
+References: <98082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98127/commits/5a6ec92badcbaf3405edb99ea197f4d036bcb96d
-X-GitHub-Login: Chili-Man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98082#issuecomment-693650949
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/eksctl/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Indeed, there's a missing runtime dependency on `libpulse.so`! This is almost certainly the wrong way to fix things, but voice/video calls work with the patch below. Adding `libpulseaudio` to `nativeBuildInputs` and `runtimeDependencies` does not work (even if I run `autoPatchelf` on the `ringrtc` node module, which I figured was worth a try due to the `--no-recurse` workaround).
 
-diff --git a/pkgs/tools/admin/eksctl/default.nix b/pkgs/tools/admin/eksctl/default.nix
-index 7c240aa41319..74cc3f3f1711 100644
---- a/pkgs/tools/admin/eksctl/default.nix
-+++ b/pkgs/tools/admin/eksctl/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "eksctl";
--  version = "0.26.0";
-+  version = "0.27.0";
- 
-   src = fetchFromGitHub {
-     owner = "weaveworks";
-     repo = pname;
-     rev = version;
--    sha256 = "1av5w32ia68j2xrw4m16mzm9jn6xlap93kwi8iqw0s6wgihzadds";
-+    sha256 = "1yclffhr76jd5rzqi37bpdj524lmywmgcfr9r0ahacfkp1hxdn3v";
-   };
- 
--  vendorSha256 = "13sc4yrzgx2sm98whibfy2kjia3yy9cdvibvhbvg2lz2spprjb9v";
-+  vendorSha256 = "133g2d7l1szmpxjdg28yjm3pw6galwq8948rvalnh932kxngkxys";
- 
-   doCheck = false;
- 
-@@ -36,6 +36,6 @@ buildGoModule rec {
-     description = "A CLI for Amazon EKS";
-     homepage = "https://github.com/weaveworks/eksctl";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ xrelkd ];
-+    maintainers = with maintainers; [ xrelkd Chili-Man ];
-   };
- }
+```diff
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/defa
+ult.nix                                                                                                                                                     
+index dc8fc81d35e..98d19adb725 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+@@ -4,7 +4,7 @@
+ , libXext, libXfixes, libXrender, libXtst, libXScrnSaver, nss, nspr, alsaLib
+ , cups, expat, libuuid, at-spi2-core, libappindicator-gtk3
+ # Runtime dependencies:
+-, systemd, libnotify, libdbusmenu
++, systemd, libnotify, libdbusmenu, libpulseaudio
+ # Unfortunately this also overwrites the UI language (not just the spell
+ # checking language!):
+ , hunspellDicts, spellcheckerLanguage ? null # E.g. "de_DE"
+@@ -114,6 +114,7 @@ in stdenv.mkDerivation rec {
+   preFixup = ''
+     gappsWrapperArgs+=(
+       --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [ stdenv.cc.cc ] }"
++      --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [ libpulseaudio ] }"
+       ${customLanguageWrapperArgs}
+     )
+```
