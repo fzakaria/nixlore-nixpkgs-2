@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bubblemail: init at 1.2
-Date: Thu, 17 Sep 2020 06:26:58 +0000
-Message-ID: <96112.c693966444@nixpkgs.nixlore.dev>
-In-Reply-To: <96112@nixpkgs.nixlore.dev>
-References: <96112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_testing_bcachefs: 5.3 -> 5.7
+Date: Thu, 17 Sep 2020 21:22:06 +0000
+Message-ID: <96251.closed.1600377726@nixpkgs.nixlore.dev>
+In-Reply-To: <96251@nixpkgs.nixlore.dev>
+References: <96251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96112#issuecomment-693966444
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96251
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed the trailing space directly in master: eaf667bbf00
+Closed without merging.
