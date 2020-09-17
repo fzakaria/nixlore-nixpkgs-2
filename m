@@ -1,15 +1,17 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 92: traefik-1.7.21: 1 advisory [4.7]
-Date: Wed, 16 Sep 2020 13:05:06 +0000
-Message-ID: <96836.c693391178@nixpkgs.nixlore.dev>
-In-Reply-To: <96836@nixpkgs.nixlore.dev>
-References: <96836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adobe-reader: add knownVulnerabilities
+Date: Thu, 17 Sep 2020 04:59:19 +0000
+Message-ID: <96887.c693852630@nixpkgs.nixlore.dev>
+In-Reply-To: <96887@nixpkgs.nixlore.dev>
+References: <96887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96836#issuecomment-693391178
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96887#issuecomment-693852630
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since #97564 was merged this can be closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/adobe-reader-wine-package/9036/1
