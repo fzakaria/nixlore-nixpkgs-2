@@ -1,43 +1,31 @@
-From: "ajs124" <git@ajs124.de>
+From: "superherointj" <sergiomarcelo@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] matomo: 3.14.0 -> 3.14.1
-Date: Thu, 17 Sep 2020 17:20:49 +0000
-Message-ID: <98169.patch.88363a870400@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] dmidecode version bump to 3.2.8
+Date: Thu, 17 Sep 2020 17:20:50 +0000
+Message-ID: <98169.patch.36dd4063a0a9@nixpkgs.nixlore.dev>
 In-Reply-To: <98169@nixpkgs.nixlore.dev>
 References: <98169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98169/commits/88363a870400d0978266469405f818b77a86df6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98169/commits/36dd4063a0a9d86168646fa7e22b9ba23401f00f
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/web-apps/matomo/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/dmidecode/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/web-apps/matomo/default.nix b/pkgs/servers/web-apps/matomo/default.nix
-index 22b1bf200ed8..eca43dc6f13f 100644
---- a/pkgs/servers/web-apps/matomo/default.nix
-+++ b/pkgs/servers/web-apps/matomo/default.nix
-@@ -3,16 +3,16 @@
- let
-   versions = {
-     matomo = {
--      version = "3.14.0";
--      sha256 = "05ycc4k4w01212pklzgxrbwpzp572jmj8i9ija6s7c01071yjjzv";
-+      version = "3.14.1";
-+      sha256 = "0gp6v797118z703nh0p77zvsizvdg0c2jkn26996d4sqw5pa78v3";
-     };
+diff --git a/pkgs/os-specific/linux/dmidecode/default.nix b/pkgs/os-specific/linux/dmidecode/default.nix
+index 7d0990d9f81a..43368291f129 100644
+--- a/pkgs/os-specific/linux/dmidecode/default.nix
++++ b/pkgs/os-specific/linux/dmidecode/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchurl, fetchpatch }:
  
-     matomo-beta = {
--      version = "3.14.0";
-+      version = "3.14.1";
-       # `beta` examples: "b1", "rc1", null
-       # TOOD when updating: use null if stable version is >= latest beta or release candidate
-       beta = null;
--      sha256 = "05ycc4k4w01212pklzgxrbwpzp572jmj8i9ija6s7c01071yjjzv";
-+      sha256 = "0gp6v797118z703nh0p77zvsizvdg0c2jkn26996d4sqw5pa78v3";
-     };
-   };
-   common = pname: { version, sha256, beta ? null }:
+ stdenv.mkDerivation rec {
+-  name = "dmidecode-3.2";
++  name = "dmidecode-3.2.8";
+ 
+   src = fetchurl {
+     url = "mirror://savannah/dmidecode/${name}.tar.xz";
