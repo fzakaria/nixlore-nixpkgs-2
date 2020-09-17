@@ -1,16 +1,19 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grpcio-tools: add setuptools dependency
-Date: Thu, 17 Sep 2020 13:08:56 +0000
-Message-ID: <98157@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grpcio-tools: add setuptools dependency
+Date: Thu, 17 Sep 2020 13:08:57 +0000
+Message-ID: <98157.patch.69e313f3bc91@nixpkgs.nixlore.dev>
+In-Reply-To: <98157@nixpkgs.nixlore.dev>
+References: <98157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98157/commits/69e313f3bc910510b379abbcfee05b106997e8bb
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Without this change this I get:
+
 ```
 $ nix-shell -p python3Packages.grpcio-tools --pure
 
@@ -26,24 +29,26 @@ Traceback (most recent call last):
     import pkg_resources
 ModuleNotFoundError: No module named 'pkg_resources'
 ```
-###### Motivation for this change
-
-To be able to use the tool at all :)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98157
-base-commit: 2ef8a50129b42c315001425afb965897994ef04c
+ pkgs/development/python-modules/grpcio-tools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/grpcio-tools/default.nix b/pkgs/development/python-modules/grpcio-tools/default.nix
+index 94a440bb4f10..c60acb2d1f16 100644
+--- a/pkgs/development/python-modules/grpcio-tools/default.nix
++++ b/pkgs/development/python-modules/grpcio-tools/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, buildPythonPackage, fetchPypi, protobuf, grpcio }:
++{ stdenv, buildPythonPackage, fetchPypi, protobuf, grpcio, setuptools }:
+ 
+ buildPythonPackage rec {
+   pname = "grpcio-tools";
+@@ -11,7 +11,7 @@ buildPythonPackage rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  propagatedBuildInputs = [ protobuf grpcio ];
++  propagatedBuildInputs = [ protobuf grpcio setuptools ];
+ 
+   # no tests in the package
+   doCheck = false;
