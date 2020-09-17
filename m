@@ -1,26 +1,51 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "bryandatanerds" <bryandatanerds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lyrebird: init at 1.1.0
-Date: Thu, 17 Sep 2020 20:42:33 +0000
-Message-ID: <96895.c694489256@nixpkgs.nixlore.dev>
-In-Reply-To: <96895@nixpkgs.nixlore.dev>
-References: <96895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.03] nixUnstable: pre20200721_ff314f1 -> pre20200829_f156513, hydra-unstable: 2020-08-04 -> 2020-09-02
+Date: Thu, 17 Sep 2020 20:53:42 +0000
+Message-ID: <97049.c694494248@nixpkgs.nixlore.dev>
+In-Reply-To: <97049@nixpkgs.nixlore.dev>
+References: <97049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96895#issuecomment-694489256
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97049#issuecomment-694494248
+X-GitHub-Login: bryandatanerds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-getting these errors when trying to use it: 
-```
-sox FAIL formats: can't open output file `Lyrebird-Output': can not open audio device: No such entity
-No PulseAudio daemon running, or not running as session daemon.
-Traceback (most recent call last):
-  File "/nix/store/j475am9xsjzyvxjdgab6xmljj1l1dk2b-lyrebird-1.1.0/share/lyrebird/app/mainwindow.py", line 162, in toggle_activated
-    null_sink = subprocess.check_call(
-  File "/nix/store/bs03sg8b0gq2zr4v252hh9psp780qj5q-python3-3.8.5/lib/python3.8/subprocess.py", line 364, in check_call
-    raise CalledProcessError(retcode, cmd)
-subprocess.CalledProcessError: Command '['pacmd', 'load-module', 'module-null-sink', 'sink_name=Lyrebird-Output']' returned non-zero exit status 1.
-```
-wat do I need to do? otherwise looks good
+Is anyone else having problems with declarative jobsets with this new version of hydra-unstable that just hit the nixos-20.03 channel?  My configuration was working before but now it can't evaluate `.jobsets`:
+
+    Sep 17 13:43:47 localhost hydra-evaluator[7903]: starting evaluation of jobset ‘myproject:.jobsets’ (last checked 300 s ago)
+    Sep 17 13:43:48 localhost hydra-evaluator[7903]: ERROR: failed to process declarative jobset myproject:keepnr, Can't use string ("10") as a HASH ref while "strict refs" in use at /nix/store/5j0w87rbwfjjwfq8shn5ky3lhg107pil-hydra-2020-09-02/libexec/hydra/lib/Hydra/Helper/AddBuilds.pm line 48.
+    Sep 17 13:43:48 localhost hydra-evaluator[7903]: ERROR: failed to process declarative jobset myproject:checkinterval, Can't use string ("300") as a HASH ref while "strict refs" in use at /nix/store/5j0w87rbwfjjwfq8shn5ky3lhg107pil-hydra-2020-09-02/libexec/hydra/lib/Hydra/Helper/AddBuilds.pm line 48.
+    Sep 17 13:43:48 localhost hydra-evaluator[7903]: ERROR: failed to process declarative jobset myproject:emailoverride, Can't use string ("") as a HASH ref while "strict refs" in use at /nix/store/5j0w87rbwfjjwfq8shn5ky3lhg107pil-hydra-2020-09-02/libexec/hydra/lib/Hydra/Helper/AddBuilds.pm line 48.
+    Sep 17 13:43:48 localhost hydra-evaluator[7903]: ERROR: failed to process declarative jobset myproject:nixexprinput, Can't use string ("myrepo") as a HASH ref while "strict refs" in use at /nix/store/5j0w87rbwfjjwfq8shn5ky3lhg107pil-hydra-2020-09-02/libexec/hydra/lib/Hydra/Helper/AddBuilds.pm line 48.
+    Sep 17 13:43:48 localhost hydra-evaluator[7903]: ERROR: failed to process declarative jobset myproject:nixexprpath, Can't use string ("nix/hydra/myproject-jobsets.nix") as a HASH ref while "strict refs" in use at /nix/store/5j0w87rbwfjjwfq8shn5ky3lhg107pil-hydra-2020-09-02/libexec/hydra/lib/Hydra/Helper/AddBuilds.pm line 48.
+    Sep 17 13:43:48 localhost hydra-evaluator[7903]: ERROR: failed to process declarative jobset myproject:inputs, DBIx::Class::Storage::DBI::_dbh_execute(): DBI Exception: DBD::Pg::st execute failed: ERROR:  null value in column "emailoverride" violates not-null constraint
+    ...
+
+My config is nothing special:
+
+    {
+        "enabled": 1,
+        "hidden": false,
+        "description": "My jobsets",
+        "nixexprinput": "myrepo",
+        "nixexprpath": "nix/hydra/myproject-jobsets.nix",
+        "checkinterval": 300,
+        "schedulingshares": 100,
+        "enableemail": false,
+        "emailoverride": "",
+        "keepnr": 10,
+        "inputs": {
+            "nixpkgs": {
+                "type": "git",
+                "value": "https://github.com/NixOS/nixpkgs-channels.git nixos-20.03",
+                "emailresponsible": false
+            },
+            "devops": {
+                "type": "git",
+                "value": "ssh://git@github.com/.../myproject.git master",
+                "emailresponsible": false
+            }
+        }
+    }
