@@ -1,18 +1,17 @@
-From: "adamlwgriffiths" <adamlwgriffiths@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] raylib: init at 3.5.0
-Date: Thu, 17 Sep 2020 18:11:23 +0000
-Message-ID: <98030.c694408953@nixpkgs.nixlore.dev>
-In-Reply-To: <98030@nixpkgs.nixlore.dev>
-References: <98030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dmidecode: added recommended patches
+Date: Thu, 17 Sep 2020 18:16:06 +0000
+Message-ID: <97614.c694411444@nixpkgs.nixlore.dev>
+In-Reply-To: <97614@nixpkgs.nixlore.dev>
+References: <97614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98030#issuecomment-694408953
-X-GitHub-Login: adamlwgriffiths
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97614#issuecomment-694411444
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No that's a very helpful response and makes sense.
-I appreciate both of your time. This turned out to be a rougher introduction to nix packages than I had expected.
-Again, I'll have another go with your suggestions tomorrow.
-If I face any more issues I'll post on the IRC forums.
+What do you mean "update to unstable hasn't happened"?
+
+The version number, with Nix, is only used by `nix-env` for upgrades of packages installed with `nix-env -i`. Any other uses I can think about and the version number of a package is largely ignored.
