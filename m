@@ -1,21 +1,21 @@
-From: "ryneeverett" <ryneeverett@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] [WIP] chromium.withPackages/chromium-extensions: init
-Date: Thu, 17 Sep 2020 05:23:35 +0000
-Message-ID: <98014.c693886110@nixpkgs.nixlore.dev>
-In-Reply-To: <98014@nixpkgs.nixlore.dev>
-References: <98014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] add nodePackages vega-cli and vega-lite
+Date: Thu, 17 Sep 2020 06:21:07 +0000
+Message-ID: <97908.c693958089@nixpkgs.nixlore.dev>
+In-Reply-To: <97908@nixpkgs.nixlore.dev>
+References: <97908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98014#issuecomment-693886110
-X-GitHub-Login: ryneeverett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97908#issuecomment-693958089
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Another option would be a mapping of nix-store-path -> extension-id. It would allow us to manually set the extension id to any desired value via nix. If desired, it could still be based on the sha256 of the extension name.
+> What do you mean with this?
 
-Yes, perhaps it would be more robust to control the id in nix rather than in patched chromium. However I think it would be a slightly more involved patch because `GenerateIdForPath` appears to be used at least one other relevant place in the code base to load unpacked extensions and it should still perform it's function if a non-store path is passed to it.
+I mean that as a contributor, with no merge permissions, it's impossible to put out a PR, and when the time comes for a committer to merge it, the PR has no merge conflicts.
 
-> Another option would be to set it to the same id as is used by existing extensions in the chrome web store. Hopefully we could then use the same state as the existing extensions. There may be other conflicting issues associated with using the same extension id. (maybe security?)
+> I have done that equally for vega-cli and vega-lite on my machine. Do you think it would be better to move forward like this?
 
-I'm not sure sharing state with webstore-installed extensions by default is desirable. I also don't think it would work out of the box anyway since chromium seems to isolate the storage of local and webstore extension state. I don't foresee any conflicts or security issues though. It also *might* facilitate sharing state with webstore installations via browser sign-in, but I'm doubtful. Unpacked extensions are designed for development use so I wouldn't be surprised if features like that aren't supported.
+It depends on you. For balena-cli, I realized at a certain point I have to do it because their releases are too frequent for node packages' `generate.sh`. If you'd like to have more influence upon it, I'd suggest to make it have it's own set of generated nix expressions. Plus, for sure you'd probably won't encounter merge conflicts with the generated expressions.
