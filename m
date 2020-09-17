@@ -1,57 +1,45 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ntfy: Switch to python3. Also fixes test failure.
-Date: Thu, 17 Sep 2020 01:20:35 +0000
-Message-ID: <98140.patch.35593698d5dd@nixpkgs.nixlore.dev>
-In-Reply-To: <98140@nixpkgs.nixlore.dev>
-References: <98140@nixpkgs.nixlore.dev>
+Subject: KDE "Switch User" menu item and lock screen button no longer present after systemd 246 update
+Date: Thu, 17 Sep 2020 01:30:11 +0000
+Message-ID: <98141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98140/commits/35593698d5dd49117d9d082174add68389f96e08
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98141
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes test error:
+**Describe the bug**
+In the "Leave" section of the KDE Application Launcher, the "Switch User" item is no longer present after the update to systemd 246.  It is also missing from the lock screen.  I bisected this down to the 40d2968ebf3 merge commit from #94354.  (Which surprised me -- I was sure it was going to be the very next merge, 7cf3cd3 from #95893.)
 
-    AttributeError: 'module' object has no attribute 'test_prowl'
+**Additional context**
+There are discussions of this at KDE, but nothing truly concrete as far as I can tell.  The closest bug seems to be https://bugs.kde.org/show_bug.cgi?id=423526, but it seems to predate this.  Other links I've found while trying to track this down:
+https://bugs.kde.org/show_bug.cgi?id=423477
+https://phabricator.kde.org/D20237
+https://invent.kde.org/plasma/plasma-workspace/-/merge_requests/137
+https://bugs.kde.org/show_bug.cgi?id=425792
+https://bugs.archlinux.org/task/67623
+https://github.com/sddm/sddm/issues/1293
+
+**Notify maintainers**
+@ttuegel @andir @edolstra @flokli
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.59, NixOS, 20.09.git.77a22713e5 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.7`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
 ---
- pkgs/tools/misc/ntfy/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/tools/misc/ntfy/default.nix b/pkgs/tools/misc/ntfy/default.nix
-index a3cf6ad07d5b..593a8cfc637d 100644
---- a/pkgs/tools/misc/ntfy/default.nix
-+++ b/pkgs/tools/misc/ntfy/default.nix
-@@ -1,6 +1,6 @@
--{ stdenv, pythonPackages, fetchFromGitHub }:
-+{ stdenv, python3Packages, fetchFromGitHub }:
- 
--pythonPackages.buildPythonApplication rec {
-+python3Packages.buildPythonApplication rec {
-   pname = "ntfy";
-   version = "2.7.0";
- 
-@@ -11,11 +11,11 @@ pythonPackages.buildPythonApplication rec {
-     sha256 = "09f02cn4i1l2aksb3azwfb70axqhn7d0d0vl2r6640hqr74nc1cv";
-   };
- 
--  checkInputs = with pythonPackages; [
-+  checkInputs = with python3Packages; [
-     mock
-   ];
- 
--  propagatedBuildInputs = with pythonPackages; [
-+  propagatedBuildInputs = with python3Packages; [
-     requests ruamel_yaml appdirs
-     sleekxmpp dns
-     emoji
-@@ -25,7 +25,7 @@ pythonPackages.buildPythonApplication rec {
-   ];
- 
-   checkPhase = ''
--    HOME=$(mktemp -d) ${pythonPackages.python.interpreter} setup.py test
-+    HOME=$(mktemp -d) ${python3Packages.python.interpreter} setup.py test
-   '';
- 
-   meta = with stdenv.lib; {
+GitHub: https://github.com/NixOS/nixpkgs/issues/98141
