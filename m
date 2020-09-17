@@ -1,40 +1,39 @@
 From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] mame: 0.223 -> 0.224
-Date: Thu, 17 Sep 2020 17:16:24 +0000
-Message-ID: <98168.patch.34e8ce3de51c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] phodav: 2.4 -> 2.5
+Date: Thu, 17 Sep 2020 17:16:25 +0000
+Message-ID: <98168.patch.0366a7f2b7a0@nixpkgs.nixlore.dev>
 In-Reply-To: <98168@nixpkgs.nixlore.dev>
 References: <98168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98168/commits/34e8ce3de51cdfef4b6907a678c8de2fa34644c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98168/commits/0366a7f2b7a0a332861aa3cb8255b535832d9b6a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/emulators/mame/default.nix | 4 ++--
+ pkgs/tools/networking/phodav/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/misc/emulators/mame/default.nix b/pkgs/misc/emulators/mame/default.nix
-index ea5e97762265..a9901fa3dccc 100644
---- a/pkgs/misc/emulators/mame/default.nix
-+++ b/pkgs/misc/emulators/mame/default.nix
-@@ -7,7 +7,7 @@ with stdenv;
+diff --git a/pkgs/tools/networking/phodav/default.nix b/pkgs/tools/networking/phodav/default.nix
+index c6b479dd2507..4939e75661ec 100644
+--- a/pkgs/tools/networking/phodav/default.nix
++++ b/pkgs/tools/networking/phodav/default.nix
+@@ -2,14 +2,14 @@
+ , pkgconfig, libsoup, meson, ninja }:
  
  let
-   majorVersion = "0";
--  minorVersion = "223";
-+  minorVersion = "224";
+-  version = "2.4";
++  version = "2.5";
+ in stdenv.mkDerivation rec {
+   pname = "phodav";
+   inherit version;
  
-   desktopItem = makeDesktopItem {
-     name = "MAME";
-@@ -26,7 +26,7 @@ in mkDerivation {
-     owner = "mamedev";
-     repo = "mame";
-     rev = "mame${majorVersion}${minorVersion}";
--    sha256 = "1lh5cmz4f6km2d8fn3m9ns7fc4wzbdp71v0s6vjcynycpyhy3yl1";
-+    sha256 = "1z012fk7nlvxxixxcavmzc9443xli6i7xzz7fdf755g7v1cys7im";
+   src = fetchurl {
+     url = "http://ftp.gnome.org/pub/GNOME/sources/phodav/${version}/${pname}-${version}.tar.xz";
+-    sha256 = "1hxq8c5qfah3w7mxcyy3yhzdgswplll31a69p5mqdl04bsvw5pbx";
++    sha256 = "045rdzf8isqmzix12lkz6z073b5qvcqq6ad028advm5gf36skw3i";
    };
  
-   hardeningDisable = [ "fortify" ];
+   mesonFlags = [
