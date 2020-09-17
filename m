@@ -1,29 +1,31 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpuid: init at 20200427
-Date: Thu, 17 Sep 2020 17:09:32 +0000
-Message-ID: <98167.rc490423623@nixpkgs.nixlore.dev>
-In-Reply-To: <98167.patch.82638c79fc54@nixpkgs.nixlore.dev>
-References: <98167@nixpkgs.nixlore.dev> <98167.patch.82638c79fc54@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] update some packages I maintain
+Date: Thu, 17 Sep 2020 17:16:22 +0000
+Message-ID: <98168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98167#discussion_r490423623
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98168
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/cpuid/default.nix b/pkgs/os-specific/linux/cpuid/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  # For pod2man during the build process.
-> +  nativeBuildInputs = [ perl ];
-> +
-> +  # As runtime dependency for cpuinfo2cpuid.
-> +  buildInputs = [ perl ];
-> +
-> +  # The Makefile hardcodes $(BUILDROOT)/usr as installation
-> +  # destinatin. Just nuke all mentions of /usr to get the right
+###### Motivation for this change
 
-```suggestion
-  # destination. Just nuke all mentions of /usr to get the right
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98168
+base-commit: 2a14d21224f1eae5c4580a17ccac9d5158e31a9a
