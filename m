@@ -1,33 +1,38 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "midchildan" <git@midchildan.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers.midchildan: update info
-Date: Thu, 17 Sep 2020 01:51:08 +0000
-Message-ID: <98144@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers.midchildan: update info
+Date: Thu, 17 Sep 2020 01:51:09 +0000
+Message-ID: <98144.patch.a2f450984ab3@nixpkgs.nixlore.dev>
+In-Reply-To: <98144@nixpkgs.nixlore.dev>
+References: <98144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98144/commits/a2f450984ab3d5b02eb8cfa74de48668c4e83bff
 X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-* add keys
-* update email
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98144
-base-commit: cbe0b2e2c5194ee2f729126e73d807fc337377c1
+ maintainers/maintainer-list.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c6c14b438eb3..d4adf05d8838 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5552,10 +5552,14 @@
+     name = "Michael Mercier";
+   };
+   midchildan = {
+-    email = "midchildan+nix@gmail.com";
++    email = "git@midchildan.org";
+     github = "midchildan";
+     githubId = 7343721;
+     name = "midchildan";
++    keys = [{
++      longkeyid = "rsa4096/0x186A1EDAC5C63F83";
++      fingerprint = "FEF0 AE2D 5449 3482 5F06  40AA 186A 1EDA C5C6 3F83";
++    }];
+   };
+   mikefaille = {
+     email = "michael@faille.io";
