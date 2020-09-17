@@ -1,38 +1,32 @@
-From: "Robert Helgesson" <robert@rycee.net>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloc: 1.86 -> 1.88
-Date: Thu, 17 Sep 2020 18:36:20 +0000
-Message-ID: <98172.patch.358464409239@nixpkgs.nixlore.dev>
-In-Reply-To: <98172@nixpkgs.nixlore.dev>
-References: <98172@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] dmidecode version bump to 3.2.8
+Date: Thu, 17 Sep 2020 18:36:26 +0000
+Message-ID: <98173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98172/commits/3584644092391b342b77705bba4786b9d919f9f3
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98173
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/cloc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+[PR#97614](https://github.com/NixOS/nixpkgs/pull/97614) was missing dmidecode's version bump.
 
-diff --git a/pkgs/tools/misc/cloc/default.nix b/pkgs/tools/misc/cloc/default.nix
-index e35d5283256e..2b9cbfe10305 100644
---- a/pkgs/tools/misc/cloc/default.nix
-+++ b/pkgs/tools/misc/cloc/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cloc";
--  version = "1.86";
-+  version = "1.88";
- 
-   src = fetchFromGitHub {
-     owner = "AlDanial";
-     repo = "cloc";
-     rev = version;
--    sha256 = "082gj2b3x11bilz8c572dd60vn6n0fhld5zhi7wk7g1wy9wlgm9w";
-+    sha256 = "1ixgswzbzv63bl50gb2kgaqr0jcicjz6w610hi9fal1i7744zraw";
-   };
- 
-   setSourceRoot = ''
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98173
+base-commit: 594723985ce104d25065e72ff6f3849011fbb061
