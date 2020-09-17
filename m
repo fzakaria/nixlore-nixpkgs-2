@@ -1,63 +1,91 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "Julian Stecklina" <julian.stecklina@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cpuid: init at 20200427
-Date: Thu, 17 Sep 2020 17:06:00 +0000
-Message-ID: <98167@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cpuid: init at 20200427
+Date: Thu, 17 Sep 2020 17:06:01 +0000
+Message-ID: <98167.patch.82638c79fc54@nixpkgs.nixlore.dev>
+In-Reply-To: <98167@nixpkgs.nixlore.dev>
+References: <98167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98167/commits/82638c79fc546616fc9771b6952c1960097eda9c
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 cpuid is a tool to describe x86 CPU features. This is useful for
-people doing low-level software development. Output looks like this:
-```sh
-% cpuid -1
-CPU:
-   vendor_id = "GenuineIntel"
-   version information (1/eax):
-      processor type  = primary processor (0)
-      family          = 0x6 (6)
-      model           = 0xe (14)
-      stepping id     = 0xb (11)
-      extended family = 0x0 (0)
-      extended model  = 0x8 (8)
-      (family synth)  = 0x6 (6)
-      (model synth)   = 0x8e (142)
-      (simple synth)  = Intel Core (unknown type) (Whiskey Lake-U W0 / Amber Lake-Y W0) [Kaby Lake] {Skylake}, 14nm
-   miscellaneous (1/ebx):
-      process local APIC physical ID = 0x1 (1)
-      maximum IDs for CPUs in pkg    = 0x10 (16)
-      CLFLUSH line size              = 0x8 (8)
-      brand index                    = 0x0 (0)
-   brand id = 0x00 (0): unknown
-   feature information (1/edx):
-      x87 FPU on chip                        = true
-      VME: virtual-8086 mode enhancement     = true
-      DE: debugging extensions               = true
-      PSE: page size extensions              = true
-      TSC: time stamp counter                = true
-      RDMSR and WRMSR support                = true
-      PAE: physical address extensions       = true
-[ ... skip lots of other output ...]
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+people doing low-level software development.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98167
-base-commit: 2a14d21224f1eae5c4580a17ccac9d5158e31a9a
+ pkgs/os-specific/linux/cpuid/default.nix | 50 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/cpuid/default.nix
+
+diff --git a/pkgs/os-specific/linux/cpuid/default.nix b/pkgs/os-specific/linux/cpuid/default.nix
+new file mode 100644
+index 000000000000..df0017eadc1f
+--- /dev/null
++++ b/pkgs/os-specific/linux/cpuid/default.nix
+@@ -0,0 +1,50 @@
++{ stdenv, fetchurl, perl }:
++
++stdenv.mkDerivation rec {
++  pname = "cpuid";
++  version = "20200427";
++
++  src = fetchurl {
++    name = "${pname}-${version}.src.tar.gz";
++    url = "http://etallen.com/cpuid/${pname}-${version}.src.tar.gz";
++    sha256 = "1m31238z2ya8f8pzpyklwp0ksf5xicqrw1z941hhhx913wzldaf1";
++  };
++
++  # For pod2man during the build process.
++  nativeBuildInputs = [ perl ];
++
++  # As runtime dependency for cpuinfo2cpuid.
++  buildInputs = [ perl ];
++
++  # The Makefile hardcodes $(BUILDROOT)/usr as installation
++  # destination. Just nuke all mentions of /usr to get the right
++  # installation location.
++  patchPhase = ''
++    sed -i -e 's,/usr/,/,' Makefile
++  '';
++
++  installPhase = ''
++    make install BUILDROOT=$out
++
++    if [ ! -x $out/bin/cpuid ]; then
++      echo Failed to properly patch Makefile.
++      exit 1
++    fi
++  '';
++
++  meta = {
++    description = "Linux tool to dump x86 CPUID information about the CPU";
++    longDescription = ''
++      cpuid dumps detailed information about the CPU(s) gathered from the CPUID
++      instruction, and also determines the exact model of CPU(s). It supports
++      Intel, AMD, VIA, Hygon, and Zhaoxin CPUs, as well as older Transmeta,
++      Cyrix, UMC, NexGen, Rise, and SiS CPUs.
++    '';
++
++    platforms = [ "i686-linux" "x86_64-linux" ];
++    license = stdenv.lib.licenses.gpl2;
++    homepage = "http://etallen.com/cpuid.html";
++    maintainers = with stdenv.lib.maintainers; [ blitz ];
++  };
++
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ba56e09c8cfb..a00ba7201308 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -962,6 +962,8 @@ in
+ 
+   cozy = callPackage ../applications/audio/cozy-audiobooks { };
+ 
++  cpuid = callPackage ../os-specific/linux/cpuid { };
++
+   ctrtool = callPackage ../tools/archivers/ctrtool { };
+ 
+   crowbar = callPackage ../tools/security/crowbar { };
