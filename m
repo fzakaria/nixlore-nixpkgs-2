@@ -1,15 +1,15 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "jmininger" <jmininger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vmware-horizon-client: init at 2006
-Date: Thu, 17 Sep 2020 18:41:47 +0000
-Message-ID: <96849.c694425603@nixpkgs.nixlore.dev>
-In-Reply-To: <96849@nixpkgs.nixlore.dev>
-References: <96849@nixpkgs.nixlore.dev>
+Subject: Re: adobe-reader (acroreader) fails with `libgdk_pixbuf_xlib-2.0.so.0: cannot open shared object file`
+Date: Thu, 17 Sep 2020 18:54:51 +0000
+Message-ID: <96683.c694432651@nixpkgs.nixlore.dev>
+In-Reply-To: <96683@nixpkgs.nixlore.dev>
+References: <96683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96849#issuecomment-694425603
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96683#issuecomment-694432651
+X-GitHub-Login: jmininger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replaced some package name aliases with corresponding real names. Should pass ofborg tests now.
+The errors from above do not seem to be causing issues, and i believe were around back during the older working version, so i believe that this is maybe just a false alarm.
