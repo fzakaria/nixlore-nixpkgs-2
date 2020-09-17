@@ -1,20 +1,33 @@
-From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_noto-fonts-emoji:_unstable-2020-08-20_=E2=86=92?= =?utf-8?q?_2020-09-16?=
-Date: Thu, 17 Sep 2020 15:39:25 +0000
-Message-ID: <98159.r490731464@nixpkgs.nixlore.dev>
-In-Reply-To: <98159@nixpkgs.nixlore.dev>
-References: <98159@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.zarith: 1.9 -> 1.10
+Date: Thu, 17 Sep 2020 15:53:48 +0000
+Message-ID: <98164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98159#pullrequestreview-490731464
-X-GitHub-Login: Mathnerd314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98164
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
 
-They bumped the required version of nototools / notofonttools to 0.2.13:
-https://github.com/googlefonts/noto-emoji/commit/c9fde67449a31aedd953e79fbd8bb0abe0e124af
+New version, fixes some serious bugs of the previous one.
 
-Currently we have 0.2.12, so you should update that too.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98164
+base-commit: 2a14d21224f1eae5c4580a17ccac9d5158e31a9a
