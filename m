@@ -1,40 +1,33 @@
-From: "zeratax" <zeratax@users.noreply.github.com>
+From: "wkral" <wkral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: can't install plasma: undefined variable 'colord-kde'
-Date: Thu, 17 Sep 2020 01:31:31 +0000
-Message-ID: <98142@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.word2vec: fix build
+Date: Thu, 17 Sep 2020 01:47:48 +0000
+Message-ID: <98143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98142
-X-GitHub-Login: zeratax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98143
+X-GitHub-Login: wkral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+ZHF: #97479
+Testing changed to pytest, and requires an external dataset so check phase is omitted.
 
-Trying to install plasma as a desktop manager results in the following error:
+###### Things done
 
-```
-error: undefined variable 'colord-kde' at /nix/var/nix/profiles/per-user/root/channels/nixos/nixos/modules/services/x11/desktop-managers/plasma5.nix:312:55
-(use '--show-trace' to show detailed location information)
-```
-
-### Steps to reproduce
-
-1. use nixos-unstable channel
-2. add `services.xserver.desktopManager.plasma5.enable = true;` to your config
-3. run `nixos-rebuild switch`
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.59, NixOS, 20.09pre239318.c59ea8b8a0e (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.7`
- - channels(root): `"nixos-21.03pre243434.e0759a49733"`
- - channels(kaine): `"home-manager-20.03, nixos-unstable-20.09pre239318.c59ea8b8a0e"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/98142
+GitHub: https://github.com/NixOS/nixpkgs/pull/98143
+base-commit: 72b9660dc18ba347f7cd41a9504fc181a6d87dc3
