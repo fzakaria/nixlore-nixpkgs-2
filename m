@@ -1,16 +1,22 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "ashkitten" <ashkitten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: add libxkbcommon+wayland for ozone/wayland
-Date: Thu, 17 Sep 2020 22:43:06 +0000
-Message-ID: <97201.c694538708@nixpkgs.nixlore.dev>
-In-Reply-To: <97201@nixpkgs.nixlore.dev>
-References: <97201@nixpkgs.nixlore.dev>
+Subject: Re: Blender segfaults on OpenCL render
+Date: Thu, 17 Sep 2020 23:16:41 +0000
+Message-ID: <97401.c694549483@nixpkgs.nixlore.dev>
+In-Reply-To: <97401@nixpkgs.nixlore.dev>
+References: <97401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97201#issuecomment-694538708
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97401#issuecomment-694549483
+X-GitHub-Login: ashkitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, I finally figured out that I was testing this wrong, it looks like you need to do this:
-`google-chrome-unstable --enable-features=UseOzonePlatform --ozone-platform=wayland`. aaaand it doesn't work for me. (note, I bumped chromium's upstream-info locally)
+@danieldk i tried your amdgpu-rocm thing but now blender crashes with this error when opening user preferences:
+```
+Read prefs: /home/ash/.config/blender/2.83/config/userpref.blend
+mesa: CommandLine Error: Option 'h' registered more than once!
+LLVM ERROR: inconsistency in registered CommandLine options
+zsh: abort (core dumped)  blender
+```
+is this the error you mentioned you didn't have time to debug?
