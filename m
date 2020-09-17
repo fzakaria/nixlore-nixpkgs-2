@@ -1,62 +1,39 @@
-From: "mlvzk" <mlvzk@protonmail.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] csview: init at 0.3.1
-Date: Thu, 17 Sep 2020 20:48:10 +0000
-Message-ID: <98180.patch.1848472cfa85@nixpkgs.nixlore.dev>
-In-Reply-To: <98180@nixpkgs.nixlore.dev>
-References: <98180@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] miniserve: 0.8.0 -> 0.9.0
+Date: Thu, 17 Sep 2020 20:48:54 +0000
+Message-ID: <98181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98180/commits/1848472cfa8587d8f7ae24c8cb9e332d65d2813b
-X-GitHub-Login: mlvzk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98181
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/csview/default.nix | 23 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix    |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/tools/text/csview/default.nix
+https://github.com/svenstaro/miniserve/releases/tag/v0.9.0
 
-diff --git a/pkgs/tools/text/csview/default.nix b/pkgs/tools/text/csview/default.nix
-new file mode 100644
-index 000000000000..375b1f6c3d4a
---- /dev/null
-+++ b/pkgs/tools/text/csview/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, fetchFromGitHub, rustPlatform }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "csview";
-+  version = "0.3.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "wfxr";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1956vjs210i9xli6dzr6afbz4z4c76m5iplrisznshky1ac19yk6";
-+  };
-+
-+  cargoSha256 = "0w3rs56jbqx4b38fj5wkshkx626zii515mklwyy10cfwm6icnklf";
-+
-+  meta = with stdenv.lib; {
-+    description = "A high performance csv viewer with cjk/emoji support";
-+    homepage = "https://github.com/wfxr/csview";
-+    license = with licenses; [ mit asl20 ];
-+    maintainers = [ maintainers.mlvzk ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 35bfbcbdc736..8eb1fc75c585 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1715,6 +1715,8 @@ in
- 
-   csv2odf = callPackage ../applications/office/csv2odf { };
- 
-+  csview = callPackage ../tools/text/csview { };
-+
-   csvkit = callPackage ../tools/text/csvkit { };
- 
-   csv2latex = callPackage ../tools/misc/csv2latex { };
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Broken on darwin:
+```
+error: failed to run custom build command for `brotli-sys v0.3.2`
+```
+Edit: darwin failure seems to be specific to the darwin/rust toolchain in nixpkgs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98181
+base-commit: 8662a35112ba04fd8feb4d49314aad22232b4b8b
