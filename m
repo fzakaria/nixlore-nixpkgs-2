@@ -1,45 +1,40 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "zeratax" <zeratax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: KDE "Switch User" menu item and lock screen button no longer present after systemd 246 update
-Date: Thu, 17 Sep 2020 01:30:11 +0000
-Message-ID: <98141@nixpkgs.nixlore.dev>
+Subject: can't install plasma: undefined variable 'colord-kde'
+Date: Thu, 17 Sep 2020 01:31:31 +0000
+Message-ID: <98142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98141
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98142
+X-GitHub-Login: zeratax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-In the "Leave" section of the KDE Application Launcher, the "Switch User" item is no longer present after the update to systemd 246.  It is also missing from the lock screen.  I bisected this down to the 40d2968ebf3 merge commit from #94354.  (Which surprised me -- I was sure it was going to be the very next merge, 7cf3cd3 from #95893.)
+## Issue description
 
-**Additional context**
-There are discussions of this at KDE, but nothing truly concrete as far as I can tell.  The closest bug seems to be https://bugs.kde.org/show_bug.cgi?id=423526, but it seems to predate this.  Other links I've found while trying to track this down:
-https://bugs.kde.org/show_bug.cgi?id=423477
-https://phabricator.kde.org/D20237
-https://invent.kde.org/plasma/plasma-workspace/-/merge_requests/137
-https://bugs.kde.org/show_bug.cgi?id=425792
-https://bugs.archlinux.org/task/67623
-https://github.com/sddm/sddm/issues/1293
+Trying to install plasma as a desktop manager results in the following error:
 
-**Notify maintainers**
-@ttuegel @andir @edolstra @flokli
+```
+error: undefined variable 'colord-kde' at /nix/var/nix/profiles/per-user/root/channels/nixos/nixos/modules/services/x11/desktop-managers/plasma5.nix:312:55
+(use '--show-trace' to show detailed location information)
+```
 
-**Metadata**
+### Steps to reproduce
+
+1. use nixos-unstable channel
+2. add `services.xserver.desktopManager.plasma5.enable = true;` to your config
+3. run `nixos-rebuild switch`
+
+## Technical details
+
  - system: `"x86_64-linux"`
- - host os: `Linux 5.4.59, NixOS, 20.09.git.77a22713e5 (Nightingale)`
+ - host os: `Linux 5.4.59, NixOS, 20.09pre239318.c59ea8b8a0e (Nightingale)`
  - multi-user?: `yes`
  - sandbox: `yes`
  - version: `nix-env (Nix) 2.3.7`
+ - channels(root): `"nixos-21.03pre243434.e0759a49733"`
+ - channels(kaine): `"home-manager-20.03, nixos-unstable-20.09pre239318.c59ea8b8a0e"`
  - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/98141
+GitHub: https://github.com/NixOS/nixpkgs/issues/98142
