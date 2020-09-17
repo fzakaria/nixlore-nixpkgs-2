@@ -1,15 +1,15 @@
-From: "jmininger" <jmininger@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: adobe-reader (acroreader) fails with `libgdk_pixbuf_xlib-2.0.so.0: cannot open shared object file`
-Date: Thu, 17 Sep 2020 19:01:14 +0000
-Message-ID: <96683.closed.1600369274@nixpkgs.nixlore.dev>
-In-Reply-To: <96683@nixpkgs.nixlore.dev>
-References: <96683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crcpp: init at 1.0.1.0
+Date: Thu, 17 Sep 2020 19:38:37 +0000
+Message-ID: <97037.merged.1600371517@nixpkgs.nixlore.dev>
+In-Reply-To: <97037@nixpkgs.nixlore.dev>
+References: <97037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96683
-X-GitHub-Login: jmininger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97037
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 1ab2364f00866a3e6720fe6b604a18290447e4e7.
