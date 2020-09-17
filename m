@@ -1,23 +1,35 @@
 From: "Gerschtli" <Gerschtli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atom, atom-beta: fix not working file deletion
-Date: Thu, 17 Sep 2020 16:14:20 +0000
-Message-ID: <98124.rc490379772@nixpkgs.nixlore.dev>
-In-Reply-To: <98124.rc489761706@nixpkgs.nixlore.dev>
-References: <98124@nixpkgs.nixlore.dev> <98124.rc489761706@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] Update jetbrains products
+Date: Thu, 17 Sep 2020 16:16:41 +0000
+Message-ID: <98165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98124#discussion_r490379772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98165
 X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/atom/default.nix b/pkgs/applications/editors/atom/default.nix
-> @@ -54,7 +54,7 @@ let
->  
->      preFixup = ''
->        gappsWrapperArgs+=(
-> -        --prefix "PATH" : "${gvfs}/bin"
-> +        --prefix "PATH" : "${glib}/bin"
+###### Motivation for this change
 
-Something like this?
+Run the `update.pl` script after manual fixing the src url for MPS.
+
+Tested only `jetbrains.idea-ultimate` which worked.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98165
+base-commit: 2a14d21224f1eae5c4580a17ccac9d5158e31a9a
