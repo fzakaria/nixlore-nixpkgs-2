@@ -1,15 +1,17 @@
-From: "omasanori" <omasanori@users.noreply.github.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mmc-utils: Update to 2019-10-04
-Date: Thu, 17 Sep 2020 07:49:05 +0000
-Message-ID: <98108.c694057012@nixpkgs.nixlore.dev>
-In-Reply-To: <98108@nixpkgs.nixlore.dev>
-References: <98108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntfy: Switch to python3. Also fixes test failure
+Date: Thu, 17 Sep 2020 07:57:19 +0000
+Message-ID: <98140.r490335659@nixpkgs.nixlore.dev>
+In-Reply-To: <98140@nixpkgs.nixlore.dev>
+References: <98140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98108#issuecomment-694057012
-X-GitHub-Login: omasanori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98140#pullrequestreview-490335659
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wamserma Yes, I will. Thank you for your prompt response!
+Approved.
+
+Reviewed-by: kamilchm <kamilchm@users.noreply.github.com>
