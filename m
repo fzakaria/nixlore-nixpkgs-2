@@ -1,50 +1,37 @@
-From: "AlexGoico" <AlexGoico@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add Desktop Item to Google-Play-Music-Desktop-Player
-Date: Thu, 17 Sep 2020 01:11:57 +0000
-Message-ID: <98139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ntfy: Switch to python3. Also fixes test failure
+Date: Thu, 17 Sep 2020 01:20:34 +0000
+Message-ID: <98140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98139
-X-GitHub-Login: AlexGoico
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98140
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-There is no desktop item after installing google play music player.
+###### Motivation for this change
 
-**To Reproduce**
-1. Install nixos
-2. Enable KDE plasma in configuration.nix
-3. `nix-env -i google-play-music-desktop-player`
-4. Open the KDE search menu and search for google play music -- no results appear.
+Fixes test error (https://hydra.nixos.org/build/126783668):
 
-**Expected behavior**
-When you search for google play music after installing google-play-music-desktop-player it should appear in the search bar as an option.
+    AttributeError: 'module' object has no attribute 'test_prowl'
 
-**Screenshots**
-N/A
+###### Things done
 
-**Additional context**
-This is an enhancement not a bug. This can probably most easily be fixed by using `makeDekstopItem`. See jetbrains IDE as an example: https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/jetbrains/common.nix
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Notify maintainers**
-@SuprDewd 
-
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.61, NixOS, 20.03.2964.252bfe01075 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.6`
- - channels(typedeph): `""`
- - channels(root): `"nixos-20.03.2964.252bfe01075"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-N/A
+Should be backported to 20.09 for #97479 after merging.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/98139
+GitHub: https://github.com/NixOS/nixpkgs/pull/98140
+base-commit: cbe0b2e2c5194ee2f729126e73d807fc337377c1
