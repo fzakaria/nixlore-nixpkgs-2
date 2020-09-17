@@ -1,15 +1,23 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "Gerschtli" <Gerschtli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] portmod: init at 2.0_beta7
-Date: Thu, 17 Sep 2020 16:09:29 +0000
-Message-ID: <98093.c694337084@nixpkgs.nixlore.dev>
-In-Reply-To: <98093@nixpkgs.nixlore.dev>
-References: <98093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atom, atom-beta: fix not working file deletion
+Date: Thu, 17 Sep 2020 16:14:20 +0000
+Message-ID: <98124.rc490379772@nixpkgs.nixlore.dev>
+In-Reply-To: <98124.rc489761706@nixpkgs.nixlore.dev>
+References: <98124@nixpkgs.nixlore.dev> <98124.rc489761706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98093#issuecomment-694337084
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98124#discussion_r490379772
+X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-that should be fixed, thank.
+> diff --git a/pkgs/applications/editors/atom/default.nix b/pkgs/applications/editors/atom/default.nix
+> @@ -54,7 +54,7 @@ let
+>  
+>      preFixup = ''
+>        gappsWrapperArgs+=(
+> -        --prefix "PATH" : "${gvfs}/bin"
+> +        --prefix "PATH" : "${glib}/bin"
+
+Something like this?
