@@ -1,31 +1,42 @@
-From: "diegs" <diegs@users.noreply.github.com>
+From: "Diego Pontoriero" <74719+diegs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gopls: 0.4.4 -> 0.5.0
-Date: Thu, 17 Sep 2020 22:45:33 +0000
-Message-ID: <98182@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gopls: 0.4.4 -> 0.5.0
+Date: Thu, 17 Sep 2020 22:45:34 +0000
+Message-ID: <98182.patch.4b409ffc5aab@nixpkgs.nixlore.dev>
+In-Reply-To: <98182@nixpkgs.nixlore.dev>
+References: <98182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98182/commits/4b409ffc5aab7438446eb4d2f6cb380487ffc833
 X-GitHub-Login: diegs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98182
-base-commit: 5df26febadf537f8ccab0ea27c4538e4647916a6
+ pkgs/development/tools/gopls/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/gopls/default.nix b/pkgs/development/tools/gopls/default.nix
+index 4ce65518a856..1e750a2dec50 100644
+--- a/pkgs/development/tools/gopls/default.nix
++++ b/pkgs/development/tools/gopls/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "gopls";
+-  version = "0.4.4";
++  version = "0.5.0";
+ 
+   src = fetchgit {
+     rev = "gopls/v${version}";
+     url = "https://go.googlesource.com/tools";
+-    sha256 = "1h4ica6rwrdp5wg4ybpzvyvszj4m5l6w9hpvd9r2qcd9qdnqlykf";
++    sha256 = "150jg1qmdszfvh1x5fagawgc24xy19xjg9y1hq3drwy7lfdnahmq";
+   };
+ 
+   modRoot = "gopls";
+-  vendorSha256 = "175051d858lsdir2hj5qcimp6hakbi9grpws1ssvk3r2jna27x1z";
++  vendorSha256 = "1s3d4hnbw0mab7njck79qmgkjn87vs4ffk44zk2qdrzqjjlqq5iv";
+ 
+   doCheck = false;
+ 
