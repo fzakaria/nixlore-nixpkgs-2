@@ -1,15 +1,27 @@
-From: "neonfuz" <neonfuz@users.noreply.github.com>
+From: "jshholland" <jshholland@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmenu: init at 4.3.1
-Date: Mon, 14 Sep 2020 04:17:46 +0000
-Message-ID: <94095.c691800647@nixpkgs.nixlore.dev>
-In-Reply-To: <94095@nixpkgs.nixlore.dev>
-References: <94095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] as-tree: init at 0.12.0
+Date: Thu, 17 Sep 2020 11:29:40 +0000
+Message-ID: <94074.rc490170106@nixpkgs.nixlore.dev>
+In-Reply-To: <94074.rc470943711@nixpkgs.nixlore.dev>
+References: <94074@nixpkgs.nixlore.dev> <94074.rc470943711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94095#issuecomment-691800647
-X-GitHub-Login: neonfuz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94074#discussion_r490170106
+X-GitHub-Login: jshholland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just made a PR for the version bump, made the license change, thanks for pointing it out!
+> diff --git a/pkgs/tools/misc/as-tree/default.nix b/pkgs/tools/misc/as-tree/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "0c0g32pkyhyvqpgvzlw9244c80npq6s8mxy3may7q4qyd7hi3dz5";
+> +  };
+> +
+> +  cargoSha256 = "0g3x76l251g82jrd194whdsfxzlg45bhr1y6bjjfc79viz9mrr87";
+> +  cargoPatches = [ ./cargo-lock.patch ];
+> +  verifyCargoDeps = true;
+
+Done
