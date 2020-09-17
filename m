@@ -1,39 +1,92 @@
 From: =?utf-8?q?Jakub_K=C4=85dzio=C5=82ka?= <kuba@kadziolka.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add NieDzejkob
-Date: Thu, 17 Sep 2020 20:01:04 +0000
-Message-ID: <98177.patch.010a39160508@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sameboy: init at 0.13.6
+Date: Thu, 17 Sep 2020 20:01:05 +0000
+Message-ID: <98177.patch.27000908ee03@nixpkgs.nixlore.dev>
 In-Reply-To: <98177@nixpkgs.nixlore.dev>
 References: <98177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98177/commits/010a391605081ae43316fb82786a5b609d4c6555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98177/commits/27000908ee03df4ddc55b22f1fb7fa93865a941e
 X-GitHub-Login: meithecatte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/misc/emulators/sameboy/default.nix | 53 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 +
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/misc/emulators/sameboy/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index d4adf05d8838..6c3c541bb5c1 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6089,6 +6089,16 @@
-     githubId = 8214542;
-     name = "Nicolò Balzarotti";
-   };
-+  NieDzejkob = {
-+    email = "kuba@kadziolka.net";
-+    github = "NieDzejkob";
-+    githubId = 23580910;
-+    name = "Jakub Kądziołka";
-+    keys = [{
-+      longkeyid = "rsa4096/0xE315A75846131564";
-+      fingerprint = "E576 BFB2 CF6E B13D F571  33B9 E315 A758 4613 1564";
-+    }];
+diff --git a/pkgs/misc/emulators/sameboy/default.nix b/pkgs/misc/emulators/sameboy/default.nix
+new file mode 100644
+index 000000000000..e90cc5a00f50
+--- /dev/null
++++ b/pkgs/misc/emulators/sameboy/default.nix
+@@ -0,0 +1,53 @@
++{ stdenv, fetchFromGitHub, gtk3, rgbds, SDL2, wrapGAppsHook, glib }:
++
++stdenv.mkDerivation rec {
++  pname = "sameboy";
++  version = "0.13.6";
++
++  src = fetchFromGitHub {
++    owner = "LIJI32";
++    repo = "SameBoy";
++    rev = "v${version}";
++    sha256 = "04w8lybi7ssnax37ka4qw7pmcm7cgnmk90p9m73zbyp5chgpqqzc";
 +  };
-   NikolaMandic = {
-     email = "nikola@mandic.email";
-     github = "NikolaMandic";
++
++  enableParallelBuilding = true;
++  # glib and wrapGAppsHook are needed to make the Open ROM menu work.
++  nativeBuildInputs = [ rgbds glib wrapGAppsHook ];
++  buildInputs = [ SDL2 ];
++
++  makeFlags = "CONF=release DATA_DIR=$(out)/share/sameboy/";
++
++  patchPhase = ''
++    sed 's/-Werror //g' -i Makefile
++    sed 's@"libgtk-3.so"@"${gtk3}/lib/libgtk-3.so"@g' -i OpenDialog/gtk.c
++  '';
++
++  installPhase = ''
++    pushd build/bin/SDL
++    install -Dm755 sameboy $out/bin/sameboy
++    rm sameboy
++    mkdir -p $out/share/sameboy
++    cp -r * $out/share/sameboy
++    popd
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = "https://sameboy.github.io";
++    description = "Game Boy, Game Boy Color, and Super Game Boy emulator";
++
++    longDescription = ''
++      SameBoy is a user friendly Game Boy, Game Boy Color and Super
++      Game Boy emulator for macOS, Windows and Unix-like platforms.
++      SameBoy is extremely accurate and includes a wide range of
++      powerful debugging features, making it ideal for both casual
++      players and developers. In addition to accuracy and developer
++      capabilities, SameBoy has all the features one would expect from
++      an emulator – from save states to scaling filters.
++    '';
++
++    license = licenses.mit;
++    maintainers = with maintainers; [ NieDzejkob ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ba56e09c8cfb..f6b85057fa01 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22972,6 +22972,8 @@ in
+ 
+   sakura = callPackage ../applications/misc/sakura { };
+ 
++  sameboy = callPackage ../misc/emulators/sameboy { };
++
+   sayonara = libsForQt514.callPackage ../applications/audio/sayonara { };
+ 
+   sbagen = callPackage ../applications/misc/sbagen { };
