@@ -1,37 +1,31 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "Olli Helenius" <liff@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] wordgrinder: fix build
-Date: Thu, 17 Sep 2020 17:47:06 +0000
-Message-ID: <98170@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wordgrinder: fix build
+Date: Thu, 17 Sep 2020 17:47:07 +0000
+Message-ID: <98170.patch.182c9afd70aa@nixpkgs.nixlore.dev>
+In-Reply-To: <98170@nixpkgs.nixlore.dev>
+References: <98170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98170/commits/182c9afd70aa3992fc2b673dc4eadc4a20620287
 X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport of #97911
-
-ZHF: #97479
-
-cc @NixOS/nixos-release-managers
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 8cb1e75e3b6766322067bd6d6e933eb66c702f9f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98170
-base-commit: bea7aa233d434f9d4865de309fbcd7c715be92b4
+ pkgs/applications/office/wordgrinder/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/office/wordgrinder/default.nix b/pkgs/applications/office/wordgrinder/default.nix
+index c2ccbabe2f16..6438bed48285 100644
+--- a/pkgs/applications/office/wordgrinder/default.nix
++++ b/pkgs/applications/office/wordgrinder/default.nix
+@@ -16,6 +16,7 @@ stdenv.mkDerivation rec {
+     "PREFIX=$(out)"
+     "LUA_INCLUDE=${lua52Packages.lua}/include"
+     "LUA_LIB=${lua52Packages.lua}/lib/liblua.so"
++    "OBJDIR=$TMP/wg-build"
+   ];
+ 
+   preBuild = stdenv.lib.optionalString stdenv.isLinux ''
