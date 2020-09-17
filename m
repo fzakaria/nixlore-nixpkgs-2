@@ -1,41 +1,114 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pythonPackages.pandas: 1.1.1 -> 1.1.4 & cleanup
-Date: Thu, 17 Sep 2020 15:15:45 +0000
-Message-ID: <98162@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pythonPackages.pandas: cleanup
+Date: Thu, 17 Sep 2020 15:15:46 +0000
+Message-ID: <98162.patch.20220dddb708@nixpkgs.nixlore.dev>
+In-Reply-To: <98162@nixpkgs.nixlore.dev>
+References: <98162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98162/commits/20220dddb708d6fe2c302fadf8f6cfc908000f83
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/pandas-dev/pandas/releases/tag/v1.1.4
-
-Mostly bugfix & regression fixes.
-
-While upgrading, I saw a few things in the nix file that could use some cleanup:
-* Add changelog
-* sort dependencies
-* Convert tests to more-standard ``pytestCheckHook``
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Didn't do ``nix-review`` because of large rebuild
-
+* Sort imports
+* add changelog
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98162
-base-commit: 9eb00b9a71ad3fc215a7a39114db929806132278
+ .../python-modules/pandas/default.nix         | 53 ++++++++++---------
+ 1 file changed, 28 insertions(+), 25 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pandas/default.nix b/pkgs/development/python-modules/pandas/default.nix
+index d4c9706fe654..9329e9fde460 100644
+--- a/pkgs/development/python-modules/pandas/default.nix
++++ b/pkgs/development/python-modules/pandas/default.nix
+@@ -1,27 +1,29 @@
+-{ buildPythonPackage
++{ stdenv
++, buildPythonPackage
+ , fetchPypi
+ , python
+-, stdenv
+-, pytest
+-, glibcLocales
++, isPy38
++, beautifulsoup4
++, bottleneck
+ , cython
+ , dateutil
+-, scipy
+-, moto
++, html5lib
++, lxml
+ , numexpr
++, openpyxl
+ , pytz
+-, xlrd
+-, bottleneck
+ , sqlalchemy
+-, lxml
+-, html5lib
+-, beautifulsoup4
+-, hypothesis
+-, openpyxl
++, scipy
+ , tables
++, xlrd
+ , xlwt
++# Test Inputs
++, glibcLocales
++, hypothesis
++, moto
++, pytest
++# Darwin inputs
+ , runtimeShell
+-, isPy38
+ , libcxx ? null
+ }:
+ 
+@@ -43,18 +45,18 @@ in buildPythonPackage rec {
+   nativeBuildInputs = [ cython ];
+   buildInputs = optional isDarwin libcxx;
+   propagatedBuildInputs = [
++    beautifulsoup4
++    bottleneck
+     dateutil
+-    scipy
++    html5lib
+     numexpr
+-    pytz
+-    xlrd
+-    bottleneck
+-    sqlalchemy
+     lxml
+-    html5lib
+-    beautifulsoup4
+     openpyxl
++    pytz
++    scipy
++    sqlalchemy
+     tables
++    xlrd
+     xlwt
+   ];
+ 
+@@ -128,14 +130,15 @@ in buildPythonPackage rec {
+     runHook postCheck
+   '';
+ 
+-  meta = {
++  meta = with stdenv.lib; {
+     # https://github.com/pandas-dev/pandas/issues/14866
+     # pandas devs are no longer testing i686 so safer to assume it's broken
+     broken = stdenv.isi686;
+     homepage = "https://pandas.pydata.org/";
++    changelog = "https://pandas.pydata.org/docs/whatsnew/index.html";
+     description = "Python Data Analysis Library";
+-    license = stdenv.lib.licenses.bsd3;
+-    maintainers = with stdenv.lib.maintainers; [ raskin fridh knedlsepp ];
+-    platforms = stdenv.lib.platforms.unix;
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ raskin fridh knedlsepp ];
++    platforms = platforms.unix;
+   };
+ }
