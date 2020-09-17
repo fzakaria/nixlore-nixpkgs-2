@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dmidecode version bump to 3.2.8 [ignore this junk]
-Date: Thu, 17 Sep 2020 17:52:08 +0000
-Message-ID: <98169.closed.1600365128@nixpkgs.nixlore.dev>
-In-Reply-To: <98169@nixpkgs.nixlore.dev>
-References: <98169@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_noto-fonts-emoji:_unstable-2020-08-20_=E2=86=92?= =?utf-8?q?_2020-09-16?=
+Date: Thu, 17 Sep 2020 17:57:15 +0000
+Message-ID: <98159.c694401125@nixpkgs.nixlore.dev>
+In-Reply-To: <98159@nixpkgs.nixlore.dev>
+References: <98159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98169
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98159#issuecomment-694401125
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@GrahamcOfBorg build python3Packages.nototools
