@@ -1,15 +1,16 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Kazimazi" <Kazimazi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/plasma5: Fix build with config.services.colord.enable = true
-Date: Thu, 17 Sep 2020 04:42:35 +0000
-Message-ID: <97974.c693830272@nixpkgs.nixlore.dev>
-In-Reply-To: <97974@nixpkgs.nixlore.dev>
-References: <97974@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_how_to_install_r_pakage_in_Rstudio_on_Nixos=EF=BC=9F?=
+Date: Thu, 17 Sep 2020 04:55:18 +0000
+Message-ID: <98048.c693847074@nixpkgs.nixlore.dev>
+In-Reply-To: <98048@nixpkgs.nixlore.dev>
+References: <98048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97974#issuecomment-693830272
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98048#issuecomment-693847074
+X-GitHub-Login: Kazimazi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backport 20.09 8e68ff6b4b81607eaa7f398e7cf7be5aa06ef2ac
+I use rstudioWrapper and override packages.
+Like this: (rstudioWrapper.override { packages = with rPackages; [ foreign readxl ]; })
