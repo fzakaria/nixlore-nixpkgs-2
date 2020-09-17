@@ -1,15 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatcam: init at 8.5
-Date: Wed, 16 Sep 2020 02:17:59 +0000
-Message-ID: <95734.merged.1600222679@nixpkgs.nixlore.dev>
-In-Reply-To: <95734@nixpkgs.nixlore.dev>
-References: <95734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Duplicity fix b2 backend
+Date: Thu, 17 Sep 2020 18:16:11 +0000
+Message-ID: <95714.rc490462513@nixpkgs.nixlore.dev>
+In-Reply-To: <95714.rc471771248@nixpkgs.nixlore.dev>
+References: <95714@nixpkgs.nixlore.dev> <95714.rc471771248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95734
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95714#discussion_r490462513
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 811709ff942a9cba4b6b7765c712d7e1cadb80e1.
+> diff --git a/pkgs/development/python-modules/b2sdk/default.nix b/pkgs/development/python-modules/b2sdk/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +
+> +  # requires unpackaged dependencies like liccheck
+> +  doCheck = false;
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Client library and utilities for access to B2 Cloud Storage (backblaze).";
+> +    homepage = "https://github.com/Backblaze/b2-sdk-python";
+> +    license = licenses.mit;
+
+nope :)
