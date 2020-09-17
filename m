@@ -1,29 +1,17 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ibus emoji picker
-Date: Thu, 17 Sep 2020 07:12:14 +0000
-Message-ID: <98148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] requests-aws4auth: unbreak on python 3.x, cleanup
+Date: Thu, 17 Sep 2020 07:12:37 +0000
+Message-ID: <98138.r490303292@nixpkgs.nixlore.dev>
+In-Reply-To: <98138@nixpkgs.nixlore.dev>
+References: <98138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98148
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98138#pullrequestreview-490303292
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have this in my config:
-```nix
-{
-  i18n.inputMethod.enabled = "ibus";
-  i18n.inputMethod.ibus.engines = with pkgs.ibus-engines; [
-    typing-booster
-    uniemoji
-  ];
-}
-```
+Changes requested.
 
-When I use the ctrl-shift-e shortcut, it behaves very erratically, doesn't show a dropdown, laggy etc. When I use the uniemoji input method, everything is fine.
-
-cc @ericsagnes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/98148
+Please don't make any unnecessary style changes.
