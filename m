@@ -1,49 +1,48 @@
 From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] lib/types: Remove unreachable if branch
-Date: Thu, 17 Sep 2020 12:10:32 +0000
-Message-ID: <98155.patch.2ff7c3e2e198@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] lib/options: Introduce showDefs
+Date: Thu, 17 Sep 2020 12:10:33 +0000
+Message-ID: <98155.patch.7c20e68f6be7@nixpkgs.nixlore.dev>
 In-Reply-To: <98155@nixpkgs.nixlore.dev>
 References: <98155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98155/commits/2ff7c3e2e1982fd3db4f8f7725143f0645682a54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98155/commits/7c20e68f6be7b7421d8717cc8d0ad1dadef76c67
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The type's check function already ensured that it can't be passed
-non-lists
+For pretty-printing definitions, including file and values
 ---
- lib/types.nix | 18 ++++++++----------
- 1 file changed, 8 insertions(+), 10 deletions(-)
+ lib/options.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-diff --git a/lib/types.nix b/lib/types.nix
-index aae45366b8fb..77105740bc23 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -299,16 +299,14 @@ rec {
-       check = isList;
-       merge = loc: defs:
-         map (x: x.value) (filter (x: x ? value) (concatLists (imap1 (n: def:
--          if isList def.value then
--            imap1 (m: def':
--              (mergeDefinitions
--                (loc ++ ["[definition ${toString n}-entry ${toString m}]"])
--                elemType
--                [{ inherit (def) file; value = def'; }]
--              ).optionalValue
--            ) def.value
--          else
--            throw "The option value `${showOption loc}` in `${def.file}` is not a list.") defs)));
-+          imap1 (m: def':
-+            (mergeDefinitions
-+              (loc ++ ["[definition ${toString n}-entry ${toString m}]"])
-+              elemType
-+              [{ inherit (def) file; value = def'; }]
-+            ).optionalValue
-+          ) def.value
-+        ) defs)));
-       emptyValue = { value = {}; };
-       getSubOptions = prefix: elemType.getSubOptions (prefix ++ ["*"]);
-       getSubModules = elemType.getSubModules;
+diff --git a/lib/options.nix b/lib/options.nix
+index 0494a597ab80..73856573a5d1 100644
+--- a/lib/options.nix
++++ b/lib/options.nix
+@@ -213,6 +213,24 @@ rec {
+          else escaped;
+     in (concatStringsSep ".") (map escapeOptionPart parts);
+   showFiles = files: concatStringsSep " and " (map (f: "`${f}'") files);
++
++  showDefs = defs: concatMapStrings (def:
++    let
++      # Pretty print the value for display, if successful
++      prettyEval = builtins.tryEval (lib.generators.toPretty {} def.value);
++      # Split it into its lines
++      lines = filter (v: ! isList v) (builtins.split "\n" prettyEval.value);
++      # Only display the first 5 lines, and indent them for better visibility
++      value = concatStringsSep "\n    " (take 5 lines ++ optional (length lines > 5) "...");
++      result =
++        # Don't print any value if evaluating the value strictly fails
++        if ! prettyEval.success then ""
++        # Put it on a new line if it consists of multiple
++        else if length lines > 1 then ":\n    " + value
++        else ": " + value;
++    in "\n- In `${def.file}'${result}"
++  ) defs;
++
+   unknownModule = "<unknown-file>";
+ 
+ }
