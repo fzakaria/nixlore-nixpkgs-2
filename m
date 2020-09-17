@@ -1,20 +1,32 @@
-From: "wkral" <wkral@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.word2vec: fix build
-Date: Thu, 17 Sep 2020 01:54:53 +0000
-Message-ID: <98143.c693760410@nixpkgs.nixlore.dev>
-In-Reply-To: <98143@nixpkgs.nixlore.dev>
-References: <98143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xonsh: 0.9.21 -> 0.9.22
+Date: Thu, 17 Sep 2020 03:05:57 +0000
+Message-ID: <98145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98143#issuecomment-693760410
-X-GitHub-Login: wkral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98145
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 98143` [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+https://github.com/xonsh/xonsh/releases/tag/0.9.22
 
-  2 packages built:
+###### Things done
 
-- python37Packages.word2vec
-- python38Packages.word2vec
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98145
+base-commit: cbe0b2e2c5194ee2f729126e73d807fc337377c1
