@@ -1,17 +1,27 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "baracoder" <baracoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SDDM Crashes when displayManager.autoLogin is set
-Date: Thu, 17 Sep 2020 15:12:36 +0000
-Message-ID: <97795.c694303324@nixpkgs.nixlore.dev>
-In-Reply-To: <97795@nixpkgs.nixlore.dev>
-References: <97795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvidia-x11.vulkan_beta: init at 450.56.11
+Date: Thu, 17 Sep 2020 15:12:59 +0000
+Message-ID: <97882.rc490332143@nixpkgs.nixlore.dev>
+In-Reply-To: <97882.patch.a68646814b5e@nixpkgs.nixlore.dev>
+References: <97882@nixpkgs.nixlore.dev> <97882.patch.a68646814b5e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97795#issuecomment-694303324
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97882#discussion_r490332143
+X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> it's possible that it only needs one of `wants` or `after`
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
+> @@ -1,8 +1,11 @@
+>  { version
+> +, url ? null
+>  , sha256_32bit ? null
+>  , sha256_64bit
+>  , settingsSha256
+> +, settingsVersion ? null
 
-I doubt this part: `wants` and `after` are independent, and we need the display manager to wait until the other services are started, so we probably do need both. I'm not sure about the second part, I need to investigate.
+```suggestion
+, settingsVersion ? version
+```
+would remove the need for `...}@args` and lines like `persistencedVersion = args.persistencedVersion or version;`
