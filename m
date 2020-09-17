@@ -1,21 +1,33 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: k3s: package k3s-killall.sh script
-Date: Thu, 17 Sep 2020 00:15:05 +0000
-Message-ID: <98090.c693732437@nixpkgs.nixlore.dev>
-In-Reply-To: <98090@nixpkgs.nixlore.dev>
-References: <98090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform_0_13: 0.13.2 -> 0.13.3
+Date: Thu, 17 Sep 2020 00:17:51 +0000
+Message-ID: <98137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98090#issuecomment-693732437
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98137
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree those are handy scripts to have around.
-I think we may end up just wanting to fork em since the `systemd` related stuff won't work on nixos I think.
 
-In a normal k3s installation, the systemd unit files are dropped in etc by `install.sh` and can be deleted / stopped reasonably.
-On nixos, those systemd unit files are created / started / managed by the nixos module and nixos-rebuild, so having those scripts stop/remove them doesn't seem right.
+###### Motivation for this change
+https://github.com/hashicorp/terraform/releases/tag/v0.13.3
 
-For the other state nixos doesn't manage (the stuff in /var/lib/*, running containers, etc), having those makes sense.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98137
+base-commit: cbe0b2e2c5194ee2f729126e73d807fc337377c1
