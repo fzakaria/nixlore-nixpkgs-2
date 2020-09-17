@@ -1,69 +1,33 @@
-From: "Minijackson" <minijackson@riseup.net>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/jellyfin: add some systemd security options
-Date: Thu, 17 Sep 2020 19:38:16 +0000
-Message-ID: <98176.patch.4e51247318f1@nixpkgs.nixlore.dev>
-In-Reply-To: <98176@nixpkgs.nixlore.dev>
-References: <98176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.netaddr: 0.7.19 -> 0.8.0
+Date: Thu, 17 Sep 2020 19:39:55 +0000
+Message-ID: <98151.rc490516212@nixpkgs.nixlore.dev>
+In-Reply-To: <98151.patch.b1c7cd4e5775@nixpkgs.nixlore.dev>
+References: <98151@nixpkgs.nixlore.dev> <98151.patch.b1c7cd4e5775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98176/commits/4e51247318f1f28d79d0f85e26ddbe17918c97e4
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98151#discussion_r490516212
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/jellyfin.nix | 40 ++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
+> diff --git a/pkgs/development/python-modules/netaddr/default.nix b/pkgs/development/python-modules/netaddr/default.nix
+> @@ -4,33 +4,22 @@
+> [...]
+> -      sha256 = "0s1cdn9v5alpviabhcjmzc0m2pnpq9dh2fnnk2x96dnry1pshg39";
+> -    })
+> -  ];
+> +  checkInputs = [ glibcLocales pytest ]
+> +    ++ stdenv.lib.optionals (pythonOlder "3.7") [ importlib-resources ] ;
+>  
+>    meta = with stdenv.lib; {
+>      homepage = "https://github.com/drkjam/netaddr/";
 
-diff --git a/nixos/modules/services/misc/jellyfin.nix b/nixos/modules/services/misc/jellyfin.nix
-index 0493dadea94e..6a47dc3628f4 100644
---- a/nixos/modules/services/misc/jellyfin.nix
-+++ b/nixos/modules/services/misc/jellyfin.nix
-@@ -45,6 +45,46 @@ in
-         CacheDirectory = "jellyfin";
-         ExecStart = "${cfg.package}/bin/jellyfin --datadir '/var/lib/${StateDirectory}' --cachedir '/var/cache/${CacheDirectory}'";
-         Restart = "on-failure";
-+
-+        # Security options:
-+
-+        NoNewPrivileges = true;
-+
-+        AmbientCapabilities = "";
-+        CapabilityBoundingSet = "";
-+
-+        # ProtectClock= adds DeviceAllow=char-rtc r
-+        DeviceAllow = "";
-+
-+        LockPersonality = true;
-+
-+        PrivateTmp = true;
-+        PrivateDevices = true;
-+        PrivateUsers = true;
-+
-+        ProtectClock = true;
-+        ProtectControlGroups = true;
-+        ProtectHostname = true;
-+        ProtectKernelLogs = true;
-+        ProtectKernelModules = true;
-+        ProtectKernelTunables = true;
-+
-+        RemoveIPC = true;
-+
-+        RestrictNamespaces = true;
-+        # AF_NETLINK needed because Jellyfin monitors the network connection
-+        RestrictAddressFamilies = [ "AF_NETLINK" "AF_INET" "AF_INET6" ];
-+        RestrictRealtime = true;
-+        RestrictSUIDSGID = true;
-+
-+        SystemCallArchitectures = "native";
-+        SystemCallErrorNumber = "EPERM";
-+        SystemCallFilter = [
-+          "@system-service"
-+
-+          "~@chown" "~@cpu-emulation" "~@debug" "~@keyring" "~@memlock" "~@module"
-+          "~@obsolete" "~@privileged" "~@setuid"
-+        ];
-       };
-     };
- 
+```suggestion
+    homepage = "https://netaddr.readthedocs.io/en/latest/";
+    changelog = "https://netaddr.readthedocs.io/en/latest/changes.html";
+```
+That github repo is out of date.
+
+Would you consider adding yourself as maintainer as well, since this package doesn't have a maintainer?
