@@ -1,37 +1,57 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ntfy: Switch to python3. Also fixes test failure
-Date: Thu, 17 Sep 2020 01:20:34 +0000
-Message-ID: <98140@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ntfy: Switch to python3. Also fixes test failure.
+Date: Thu, 17 Sep 2020 01:20:35 +0000
+Message-ID: <98140.patch.35593698d5dd@nixpkgs.nixlore.dev>
+In-Reply-To: <98140@nixpkgs.nixlore.dev>
+References: <98140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98140/commits/35593698d5dd49117d9d082174add68389f96e08
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes test error (https://hydra.nixos.org/build/126783668):
+Fixes test error:
 
     AttributeError: 'module' object has no attribute 'test_prowl'
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Should be backported to 20.09 for #97479 after merging.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98140
-base-commit: cbe0b2e2c5194ee2f729126e73d807fc337377c1
+ pkgs/tools/misc/ntfy/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/misc/ntfy/default.nix b/pkgs/tools/misc/ntfy/default.nix
+index a3cf6ad07d5b..593a8cfc637d 100644
+--- a/pkgs/tools/misc/ntfy/default.nix
++++ b/pkgs/tools/misc/ntfy/default.nix
+@@ -1,6 +1,6 @@
+-{ stdenv, pythonPackages, fetchFromGitHub }:
++{ stdenv, python3Packages, fetchFromGitHub }:
+ 
+-pythonPackages.buildPythonApplication rec {
++python3Packages.buildPythonApplication rec {
+   pname = "ntfy";
+   version = "2.7.0";
+ 
+@@ -11,11 +11,11 @@ pythonPackages.buildPythonApplication rec {
+     sha256 = "09f02cn4i1l2aksb3azwfb70axqhn7d0d0vl2r6640hqr74nc1cv";
+   };
+ 
+-  checkInputs = with pythonPackages; [
++  checkInputs = with python3Packages; [
+     mock
+   ];
+ 
+-  propagatedBuildInputs = with pythonPackages; [
++  propagatedBuildInputs = with python3Packages; [
+     requests ruamel_yaml appdirs
+     sleekxmpp dns
+     emoji
+@@ -25,7 +25,7 @@ pythonPackages.buildPythonApplication rec {
+   ];
+ 
+   checkPhase = ''
+-    HOME=$(mktemp -d) ${pythonPackages.python.interpreter} setup.py test
++    HOME=$(mktemp -d) ${python3Packages.python.interpreter} setup.py test
+   '';
+ 
+   meta = with stdenv.lib; {
