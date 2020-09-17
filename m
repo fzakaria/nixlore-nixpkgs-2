@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noto-fonts: use poetry2nix for python build dependencies
-Date: Thu, 17 Sep 2020 18:05:35 +0000
-Message-ID: <96706.closed.1600365935@nixpkgs.nixlore.dev>
-In-Reply-To: <96706@nixpkgs.nixlore.dev>
-References: <96706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vmware-horizon-client: init at 2006
+Date: Thu, 17 Sep 2020 18:16:54 +0000
+Message-ID: <96849.c694411892@nixpkgs.nixlore.dev>
+In-Reply-To: <96849@nixpkgs.nixlore.dev>
+References: <96849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96706
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96849#issuecomment-694411892
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Just rebased on 441a7da, no code changes.
