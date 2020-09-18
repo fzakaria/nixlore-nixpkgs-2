@@ -1,24 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.cartopy: 0.17 -> 0.18
-Date: Fri, 18 Sep 2020 16:50:56 +0000
-Message-ID: <98210.r491629238@nixpkgs.nixlore.dev>
-In-Reply-To: <98210@nixpkgs.nixlore.dev>
-References: <98210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] NixOS/nix.gc: Add optional randomized delay
+Date: Fri, 18 Sep 2020 16:51:16 +0000
+Message-ID: <98192.rc491073404@nixpkgs.nixlore.dev>
+In-Reply-To: <98192.patch.3ff6706043e6@nixpkgs.nixlore.dev>
+References: <98192@nixpkgs.nixlore.dev> <98192.patch.3ff6706043e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98210#pullrequestreview-491629238
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98192#discussion_r491073404
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/misc/nix-gc.nix b/nixos/modules/services/misc/nix-gc.nix
+> @@ -41,6 +41,19 @@ in
+> [...]
+>  
+> +      randomizedDelaySec = mkOption {
+> +        default = "0";
+> +        type = types.str;
+> +        example = "45min";
+> +        description = ''
+> +          Add a randomized delay before each garbage collection.
+> +          The delay will be chozen between zero and this value.
 
-LGTM
-
-Result of nixpkgs-review pr 98210 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- python37Packages.cartopy
-- python38Packages.cartopy
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+s/chozen/chosen/
