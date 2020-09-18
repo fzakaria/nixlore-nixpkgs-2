@@ -1,47 +1,17 @@
-From: "William Kral" <william.kral@gmail.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.irc: fix build
-Date: Fri, 18 Sep 2020 19:56:06 +0000
-Message-ID: <98232.patch.7567bd6d8965@nixpkgs.nixlore.dev>
-In-Reply-To: <98232@nixpkgs.nixlore.dev>
-References: <98232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] poco: propagate dependencies imported by CMake scripts
+Date: Fri, 18 Sep 2020 19:56:40 +0000
+Message-ID: <98186.c695057383@nixpkgs.nixlore.dev>
+In-Reply-To: <98186@nixpkgs.nixlore.dev>
+References: <98186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98232/commits/7567bd6d89653e9cf275a803d9de4dbe059121a1
-X-GitHub-Login: wkral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98186#issuecomment-695057383
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/irc/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+I have submitted https://github.com/pocoproject/poco/pull/3105 upstream to make poco use GNUInstallDirs.
 
-diff --git a/pkgs/development/python-modules/irc/default.nix b/pkgs/development/python-modules/irc/default.nix
-index 9bd2b4ab2882..bc87015f1046 100644
---- a/pkgs/development/python-modules/irc/default.nix
-+++ b/pkgs/development/python-modules/irc/default.nix
-@@ -1,6 +1,6 @@
- { lib, buildPythonPackage, fetchPypi, isPy3k
- , six, jaraco_logging, jaraco_text, jaraco_stream, pytz, jaraco_itertools
--, setuptools_scm, jaraco_collections, importlib-metadata
-+, setuptools_scm, jaraco_collections, importlib-metadata, toml
- }:
- 
- buildPythonPackage rec {
-@@ -16,6 +16,8 @@ buildPythonPackage rec {
- 
-   doCheck = false;
- 
-+  pythonImportsCheck = [ "irc" ];
-+
-   nativeBuildInputs = [ setuptools_scm ];
-   propagatedBuildInputs = [
-     six
-@@ -26,6 +28,7 @@ buildPythonPackage rec {
-     pytz
-     jaraco_itertools
-     jaraco_collections
-+    toml
-   ];
- 
-   meta = with lib; {
+I added the patch to this PR.
