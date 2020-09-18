@@ -1,43 +1,15 @@
-From: "jorsn" <jorsn@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging Request: Hydrus Network
-Date: Fri, 18 Sep 2020 01:02:19 +0000
-Message-ID: <96572.c694585681@nixpkgs.nixlore.dev>
-In-Reply-To: <96572@nixpkgs.nixlore.dev>
-References: <96572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lyrebird: init at 1.1.0
+Date: Fri, 18 Sep 2020 04:54:17 +0000
+Message-ID: <96895.c694649644@nixpkgs.nixlore.dev>
+In-Reply-To: <96895@nixpkgs.nixlore.dev>
+References: <96895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96572#issuecomment-694585681
-X-GitHub-Login: jorsn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96895#issuecomment-694649644
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In case the broken python packages are connected with qt5, see #98185.
-I packaged a quite complex application (python+qt5+libreoffice+vlc+gstreamer) here in #91291. Feel free to take it as inspiration. Albeit, e.g. qutebrowser might be a somewhat simpler example for python+qt5.
-
-Basically, you should probably use `libsForQt514.callPackage` to call import the package file, and therein use `mkDerivationWith buildPythonPackage` (for libraries) or `mkDerivationWith buildPythonApplication`. If you read the respecting sections in the nixpkgs manual and especially about wrapping of qt, glib and python programs then packaging should not be too difficult anymore. You'll probably have to set something like this:
-
-```nix
-{ mkDerivationWith, python3Packages, wrapGAppsHook, … }:
-
-mkDerivationWith python3Packages.buildPythonPackage {
-
-…
-
-dontWrapQtApps = true;
-dontWrapGApps = true;
-
-nativeBuildInputs = [ wrapGAppsHook ];
-
-makeWrapperArgs = [
-  "\${gappsWrapperArgs[@]}"
-  "\${qtWrapperArgs[@]}"
-];
-
-postFixup = ''
-    wrapPythonPrograms
-'';
-}
-```
-
-as I do in #91291.
+Added `pulseaudio` to PATH so it can find `pacmd`, blind guess that's what's missing? If that didn't fix it then I'd suspect the application having a problem with your audio setup: are you running Pulse & does `pacmd load-module module-null-sink sink_name=Lyrebird-Output` complete without errors if you run it?
