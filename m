@@ -1,33 +1,29 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.logging-effect: fix dependency resolution
-Date: Fri, 18 Sep 2020 10:05:45 +0000
-Message-ID: <98205.patch.66ff03f93d96@nixpkgs.nixlore.dev>
-In-Reply-To: <98205@nixpkgs.nixlore.dev>
-References: <98205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.netaddr: 0.7.19 -> 0.8.0
+Date: Fri, 18 Sep 2020 10:07:37 +0000
+Message-ID: <98151.rc490842986@nixpkgs.nixlore.dev>
+In-Reply-To: <98151.rc490516212@nixpkgs.nixlore.dev>
+References: <98151@nixpkgs.nixlore.dev> <98151.rc490516212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98205/commits/66ff03f93d96f8a1b0a3fed9fdfd9bea1a92843c
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98151#discussion_r490842986
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/pkgs/development/python-modules/netaddr/default.nix b/pkgs/development/python-modules/netaddr/default.nix
+> @@ -4,33 +4,22 @@
+> [...]
+> -      sha256 = "0s1cdn9v5alpviabhcjmzc0m2pnpq9dh2fnnk2x96dnry1pshg39";
+> -    })
+> -  ];
+> +  checkInputs = [ glibcLocales pytest ]
+> +    ++ stdenv.lib.optionals (pythonOlder "3.7") [ importlib-resources ] ;
+>  
+>    meta = with stdenv.lib; {
+>      homepage = "https://github.com/drkjam/netaddr/";
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 18ec7ea30212..055b5e61a6e5 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1360,6 +1360,10 @@ self: super: {
-     extraPrefix = "";
-   });
- 
-+  logging-effect = markUnbroken (super.logging-effect.override {
-+    unliftio-core = super.unliftio-core_0_2_0_1;
-+  });
-+
-   # Missing -Iinclude parameter to doc-tests (pull has been accepted, so should be resolved when 0.5.3 released)
-   # https://github.com/lehins/massiv/pull/104
-   massiv = dontCheck super.massiv;
+I updated the homepage to point to the `netaddr/netaddr` GitHub repo, which seems to be the new home.
+
+I'd prefer not to add myself as a maintainer. I don't know much about this package other than it's in my nix-darwin system closure and doesn't build on current macOS without an update.
