@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] [nix-update-cpan] perlPackages.ParsePMFile: 0.42 -> 0.43
-Date: Fri, 18 Sep 2020 11:00:10 +0000
-Message-ID: <98212.patch.64eae8bc5a4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] [nix-update-cpan] perlPackages.PDL: 2.022 -> 2.025
+Date: Fri, 18 Sep 2020 11:00:11 +0000
+Message-ID: <98212.patch.c9cfd2e36f52@nixpkgs.nixlore.dev>
 In-Reply-To: <98212@nixpkgs.nixlore.dev>
 References: <98212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98212/commits/64eae8bc5a4a5f7e60f2034f1cb2934aea4bf969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98212/commits/c9cfd2e36f5251f43adff70e95ed42c432fa6a7c
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index a972d49c16f3..af33339500ca 100644
+index af33339500ca..00c68f601554 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -16095,10 +16095,10 @@ let
+@@ -16270,10 +16270,10 @@ let
  
-   ParsePMFile = buildPerlPackage {
-      pname = "Parse-PMFile";
--     version = "0.42";
-+     version = "0.43";
-      src = fetchurl {
--       url = "mirror://cpan/authors/id/I/IS/ISHIGAKI/Parse-PMFile-0.42.tar.gz";
--       sha256 = "0v3k5jslbl29735hs32x9si546v55cyy6sb58aib8vmq684wgxp7";
-+       url = "mirror://cpan/authors/id/I/IS/ISHIGAKI/Parse-PMFile-0.43.tar.gz";
-+       sha256 = "08q6j1lw5l49yhzx8gm4zal7zp1gk58iacpda86cyf27403yhqdy";
-      };
-      buildInputs = [ ExtUtilsMakeMakerCPANfile ];
-      meta = {
+   PDL = buildPerlPackage rec {
+     pname = "PDL";
+-    version = "2.022";
++    version = "2.025";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/E/ET/ETJ/${pname}-${version}.tar.gz";
+-      sha256 = "12isj05ni44bgf76lc0fs5v88ai8gn5dqrppsbj7vsxblcya7113";
++      url = "mirror://cpan/authors/id/E/ET/ETJ/PDL-2.025.tar.gz";
++      sha256 = "1mlab95ij5a4q5pkrmgfas8x46cms2vqwzyjvaajsxr7mmz1cnhv";
+     };
+     patchPhase = ''
+       substituteInPlace perldl.conf \
