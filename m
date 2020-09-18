@@ -1,15 +1,18 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "prehonor" <prehonor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: boot.initrd.network.ssh.hostKeys cannot be types.str
-Date: Fri, 18 Sep 2020 00:31:11 +0000
-Message-ID: <97876.closed.1600389071@nixpkgs.nixlore.dev>
-In-Reply-To: <97876@nixpkgs.nixlore.dev>
-References: <97876@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_how_to_install_r_pakage_in_Rstudio_on_Nixos=EF=BC=9F?=
+Date: Fri, 18 Sep 2020 05:41:28 +0000
+Message-ID: <98048.c694665099@nixpkgs.nixlore.dev>
+In-Reply-To: <98048@nixpkgs.nixlore.dev>
+References: <98048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97876
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98048#issuecomment-694665099
+X-GitHub-Login: prehonor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> I use rstudioWrapper and override packages.
+> Like this: (rstudioWrapper.override { packages = with rPackages; [ foreign readxl ]; })
+
+Thank you , I add the dependency of rJava package according to https://github.com/NixOS/nixpkgs-channels/blob/nixos-20.03/pkgs/development/r-modules/default.nix ,that works.
