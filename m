@@ -1,15 +1,19 @@
-From: "InLaw" <InLaw@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: spark with python3 - export PYSPARK_PYTHON=python3
-Date: Fri, 18 Sep 2020 15:24:30 +0000
-Message-ID: <98102.c694932428@nixpkgs.nixlore.dev>
-In-Reply-To: <98102@nixpkgs.nixlore.dev>
-References: <98102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Improved module errors
+Date: Fri, 18 Sep 2020 15:32:35 +0000
+Message-ID: <98155.r491572610@nixpkgs.nixlore.dev>
+In-Reply-To: <98155@nixpkgs.nixlore.dev>
+References: <98155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98102#issuecomment-694932428
-X-GitHub-Login: InLaw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98155#pullrequestreview-491572610
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python2 not anymore developed (EOL) so Python3 would really be needed
+Approved.
+
+Awesome work!
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
