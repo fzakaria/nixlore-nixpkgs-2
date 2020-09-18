@@ -1,40 +1,19 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] mate: update stable packages
-Date: Fri, 18 Sep 2020 19:03:28 +0000
-Message-ID: <98225.c695036088@nixpkgs.nixlore.dev>
-In-Reply-To: <98225@nixpkgs.nixlore.dev>
-References: <98225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] WIP: gnome3: Update all gnome3. packages
+Date: Fri, 18 Sep 2020 19:12:46 +0000
+Message-ID: <98216.c695040037@nixpkgs.nixlore.dev>
+In-Reply-To: <98216@nixpkgs.nixlore.dev>
+References: <98216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98225#issuecomment-695036088
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98216#issuecomment-695040037
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Links to upstream changes:
+> IIRC we've always hit something needing the newer glib, but if that's avoidable it would make local builds more pleasant and could be worth it tbh. (though I don't think we'll be able to avoid webkitgtk builds :p).
 
-https://github.com/mate-desktop/caja-extensions/releases/tag/v1.24.1
-https://github.com/mate-desktop/engrampa/releases/tag/v1.24.1
-https://github.com/mate-desktop/eom/releases/tag/v1.24.1
-https://github.com/mate-desktop/libmatekbd/releases/tag/v1.24.1
-https://github.com/mate-desktop/libmatemixer/releases/tag/v1.24.1
-https://github.com/mate-desktop/libmateweather/releases/tag/v1.24.1
-https://github.com/mate-desktop/mate-applets/releases/tag/v1.24.1
-https://github.com/mate-desktop/mate-backgrounds/releases/tag/v1.24.2
-https://github.com/mate-desktop/mate-calc/releases/tag/v1.24.1
-https://github.com/mate-desktop/mate-common/releases/tag/v1.24.2
-https://github.com/mate-desktop/mate-control-center/releases/tag/v1.24.1
-https://github.com/mate-desktop/mate-desktop/releases/tag/v1.24.1
-https://github.com/mate-desktop/mate-media/releases/tag/v1.24.1
-https://github.com/mate-desktop/mate-menus/releases/tag/v1.24.1
-https://github.com/mate-desktop/mate-notification-daemon/releases/tag/v1.24.1
-https://github.com/mate-desktop/mate-panel/releases/tag/v1.24.1
-https://github.com/mate-desktop/mate-power-manager/releases/tag/v1.24.2
-https://github.com/mate-desktop/mate-screensaver/releases/tag/v1.24.1
-https://github.com/mate-desktop/mate-sensors-applet/releases/tag/v1.24.1
-https://github.com/mate-desktop/mate-session-manager/releases/tag/v1.24.1
-https://github.com/mate-desktop/mate-settings-daemon/releases/tag/v1.24.1
-https://github.com/mate-desktop/mate-system-monitor/releases/tag/v1.24.1
-https://github.com/mate-desktop/mate-terminal/releases/tag/v1.24.1
-https://github.com/mate-desktop/pluma/releases/tag/v1.24.1
+Indeed, after updating things I just ran into gvfs-1.46.0 needing newer glib :-/
+
+Anyway, will leave it up to you folks.
