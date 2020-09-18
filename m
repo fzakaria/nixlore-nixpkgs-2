@@ -1,35 +1,55 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sphinxcontrib-autoapi: init at version 1.5.1
-Date: Fri, 18 Sep 2020 17:00:27 +0000
-Message-ID: <98202.rc491078153@nixpkgs.nixlore.dev>
-In-Reply-To: <98202.patch.aac8f1e1b94e@nixpkgs.nixlore.dev>
-References: <98202@nixpkgs.nixlore.dev> <98202.patch.aac8f1e1b94e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.vim-nerdtree-syntax-highlight: init at 2020-07-19
+Date: Fri, 18 Sep 2020 17:00:40 +0000
+Message-ID: <98188.r491636267@nixpkgs.nixlore.dev>
+In-Reply-To: <98188@nixpkgs.nixlore.dev>
+References: <98188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98202#discussion_r491078153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98188#pullrequestreview-491636267
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sphinxcontrib-autoapi/default.nix b/pkgs/development/python-modules/sphinxcontrib-autoapi/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "1hq96s0kg5v6zkb813k4w11rx0n1hv9iqyllsj24sa0qfsgbdzwm";
-> +  };
-> +
-> +  propagatedBuildInputs = [ astroid jinja2 pyyaml sphinx unidecode ];
-> +
+Approved.
 
-There are no tests included. Please try to checkout from source and check if they have unit tests, and try to run them. Unit tests give a good indication that they package has a high degree of validity and correctness given the python package set.
+LGTM
 
-If tests are not available, then please use `pythonImportsCheck` to import the most important modules. This isn't as good as unit tests, but will usually give a good indication of run-time errors. Please see [pythonImportsCheck documentation](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#using-pythonimportscheck) for more information.
+Result of nixpkgs-review pr 98188 [1](https://github.com/Mic92/nixpkgs-review)  33 packages built:
 
-```
+- vimPlugins.Coqtail
+- vimPlugins.YouCompleteMe
+- vimPlugins.asyncomplete-vim
+- vimPlugins.coc-explorer
+- vimPlugins.coc-markdownlint
+- vimPlugins.coc-spell-checker
+- vimPlugins.completion-nvim
+- vimPlugins.context_filetype-vim
+- vimPlugins.defx-nvim
+- vimPlugins.denite-nvim
+- vimPlugins.diagnostic-nvim
+- vimPlugins.lh-vim-lib
+- vimPlugins.neoformat
+- vimPlugins.neovim-fuzzy
+- vimPlugins.nvim-gdb
+- vimPlugins.nvim-treesitter
+- vimPlugins.vim-airline
+- vimPlugins.vim-clap
+- vimPlugins.vim-floaterm
+- vimPlugins.vim-go
+- vimPlugins.vim-grammarous
+- vimPlugins.vim-kitty-navigator
+- vimPlugins.vim-lsp
+- vimPlugins.vim-nerdtree-syntax-highlight
+- vimPlugins.vim-ocaml
+- vimPlugins.vim-phabricator
+- vimPlugins.vim-polyglot
+- vimPlugins.vim-rails
+- vimPlugins.vim-terraform
+- vimPlugins.vim-visual-multi
+- vimPlugins.vim-vsnip
+- vimPlugins.vimtex
+- vimPlugins.vista-vim
 
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
-```
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
