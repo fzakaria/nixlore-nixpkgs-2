@@ -1,29 +1,31 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.netaddr: 0.7.19 -> 0.8.0
-Date: Fri, 18 Sep 2020 10:07:37 +0000
-Message-ID: <98151.rc490842986@nixpkgs.nixlore.dev>
-In-Reply-To: <98151.rc490516212@nixpkgs.nixlore.dev>
-References: <98151@nixpkgs.nixlore.dev> <98151.rc490516212@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux_zen: 5.8.7 -> 5.8.10
+Date: Fri, 18 Sep 2020 10:11:29 +0000
+Message-ID: <98206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98151#discussion_r490842986
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98206
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/netaddr/default.nix b/pkgs/development/python-modules/netaddr/default.nix
-> @@ -4,33 +4,22 @@
-> [...]
-> -      sha256 = "0s1cdn9v5alpviabhcjmzc0m2pnpq9dh2fnnk2x96dnry1pshg39";
-> -    })
-> -  ];
-> +  checkInputs = [ glibcLocales pytest ]
-> +    ++ stdenv.lib.optionals (pythonOlder "3.7") [ importlib-resources ] ;
->  
->    meta = with stdenv.lib; {
->      homepage = "https://github.com/drkjam/netaddr/";
+###### Motivation for this change
 
-I updated the homepage to point to the `netaddr/netaddr` GitHub repo, which seems to be the new home.
+###### Things done
 
-I'd prefer not to add myself as a maintainer. I don't know much about this package other than it's in my nix-darwin system closure and doesn't build on current macOS without an update.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98206
+base-commit: 0c1807e3e22c15e351b5a9319de4988a767b5866
