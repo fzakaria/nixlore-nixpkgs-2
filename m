@@ -1,27 +1,27 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "jorsn" <jorsn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] agdaPackages.standard-library: 1.3 -> 1.4
-Date: Fri, 18 Sep 2020 09:51:41 +0000
-Message-ID: <98199.c694772514@nixpkgs.nixlore.dev>
-In-Reply-To: <98199@nixpkgs.nixlore.dev>
-References: <98199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix passing qt5 version to pythonInterpreters
+Date: Fri, 18 Sep 2020 09:53:29 +0000
+Message-ID: <98197.rc490835827@nixpkgs.nixlore.dev>
+In-Reply-To: <98197.patch.626ce32e9fd5@nixpkgs.nixlore.dev>
+References: <98197@nixpkgs.nixlore.dev> <98197.patch.626ce32e9fd5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98199#issuecomment-694772514
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98197#discussion_r490835827
+X-GitHub-Login: jorsn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd prefer not to modify the test here, and likely not in this way. I don't think anything else checks that all their packages build.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -10160,11 +10160,12 @@ in
+> [...]
+> -      libsForQt5 = pkgs.libsForQt514;
+> -    };
+> +    pkgs = pkgs.extend (final: prev: {
+> +      qt5 = prev.qt514;
+> +      libsForQt5 = prev.libsForQt514;
+> +    });
+>    };
+> +
 
-But we should add some test somewhere that builds all packages, do you agree? Where could such a test reside?
-
-> Don't update yet and wait for some things to catch up
-
-I guess that's fine as well. As far as I could see, `generic` is the only package that failed, and it's probably fairly easy to fix.
- 
-> Add a standard-library_1.3 package
-
-I think that's a great option as well. I can make the standard library builder generic and call it twice, with both versions.
-
-I'd go for first waiting a bit until all packages work with 1.4. It's an interesting experiment to see whether there is enough motivation in the community to stay coherent. If it works out fine, then great. If not, we can wonder about the other options.
+This one's fine. I tested it and it works as expected.
