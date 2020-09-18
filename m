@@ -1,27 +1,20 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sameboy: init at 0.13.6
-Date: Fri, 18 Sep 2020 12:17:11 +0000
-Message-ID: <98177.rc490908903@nixpkgs.nixlore.dev>
-In-Reply-To: <98177.patch.27000908ee03@nixpkgs.nixlore.dev>
-References: <98177@nixpkgs.nixlore.dev> <98177.patch.27000908ee03@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix #98209. Test all agda packages
+Date: Fri, 18 Sep 2020 12:17:56 +0000
+Message-ID: <98214.c694834201@nixpkgs.nixlore.dev>
+In-Reply-To: <98214@nixpkgs.nixlore.dev>
+References: <98214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98177#discussion_r490908903
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98214#issuecomment-694834201
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/emulators/sameboy/default.nix b/pkgs/misc/emulators/sameboy/default.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +    sed 's/-Werror //g' -i Makefile
-> +    sed 's@"libgtk-3.so"@"${gtk3}/lib/libgtk-3.so"@g' -i OpenDialog/gtk.c
-> +  '';
-> +
-> +  installPhase = ''
-> +    pushd build/bin/SDL
-> +    install -Dm755 sameboy $out/bin/sameboy
-> +    rm sameboy
+Disclaimer that I am not sure about this but this is what I believe happens:
 
-There's no need to remove this manually, the build env gets garbage collected in its entirety when it's not required anymore.
+- When you submit the PR, by default ofBorg just checks that the nix evaluates (i.e. doesn't build anything)
+- If the user is recognised(?) by ofBorg (via putting in a pr to ofBorg) and the pr title has a certain format, or if someone types ofBorg build (but actually tagging ofBorg), it tries to build the package and runs any tests contained in `passthru.tests`
+
+However the CI checks have looked a bit different recently, and I'm not sure if there is a detailed description of what they do somewhere
