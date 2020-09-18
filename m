@@ -1,40 +1,35 @@
-From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux_zen: 5.8.7 -> 5.8.10
-Date: Fri, 18 Sep 2020 10:11:30 +0000
-Message-ID: <98206.patch.1e9f9492a84e@nixpkgs.nixlore.dev>
-In-Reply-To: <98206@nixpkgs.nixlore.dev>
-References: <98206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] exercism: Add NobbZ as maintainer
+Date: Fri, 18 Sep 2020 10:14:26 +0000
+Message-ID: <98207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98206/commits/1e9f9492a84e3761e9aa06692e28aab1b13d4754
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98207
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-zen.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-zen.nix b/pkgs/os-specific/linux/kernel/linux-zen.nix
-index 8dea4c170925..ce90893586aa 100644
---- a/pkgs/os-specific/linux/kernel/linux-zen.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-zen.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchFromGitHub, buildLinux, ... } @ args:
- 
- let
--  version = "5.8.7";
-+  version = "5.8.10";
- in
- 
- buildLinux (args // {
-@@ -12,7 +12,7 @@ buildLinux (args // {
-     owner = "zen-kernel";
-     repo = "zen-kernel";
-     rev = "v${version}-zen1";
--    sha256 = "06s7dpfxvwqfyh8qm8krcaxy98ki26cgh67k12g734bclg4bqsc5";
-+    sha256 = "1mm4x2amnpwixvi7q8pj9my75b08ps2mafgz4j2iszpylkdzi53d";
-   };
- 
-   extraMeta = {
+The user @rbasso, who has been an active member in the exercism community a long time ago, and was the only maintainer of the `exercism` package has left GitHub as it seems. His profile is nearly empty and does not show a single GitHub contribution over the last year.
+
+As I am still an active GitHub user, an active member of the exercism.io community and a nixOS user and provided last two version bumps of the package, I think it makes sense to set myself as package maintainer.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98207
+base-commit: 0c1807e3e22c15e351b5a9319de4988a767b5866
