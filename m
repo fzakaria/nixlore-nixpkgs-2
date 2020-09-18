@@ -1,31 +1,30 @@
-From: "zachcoyle" <zachcoyle@users.noreply.github.com>
+From: "Zach Coyle" <zach.coyle@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] weather: enable on darwin
-Date: Fri, 18 Sep 2020 03:38:06 +0000
-Message-ID: <98195@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] weather: enable on darwin
+Date: Fri, 18 Sep 2020 03:38:07 +0000
+Message-ID: <98195.patch.b06070c2bb4b@nixpkgs.nixlore.dev>
+In-Reply-To: <98195@nixpkgs.nixlore.dev>
+References: <98195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98195/commits/b06070c2bb4bdb59b3439eb65b020b2e92b7916f
 X-GitHub-Login: zachcoyle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98195
-base-commit: 647be9d0ddd034a968191d005e49f0fe0b74a220
+ pkgs/applications/misc/weather/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/weather/default.nix b/pkgs/applications/misc/weather/default.nix
+index f44b5f1f56a3..fdfed065321f 100644
+--- a/pkgs/applications/misc/weather/default.nix
++++ b/pkgs/applications/misc/weather/default.nix
+@@ -36,6 +36,6 @@ stdenv.mkDerivation rec {
+         description = "Quick access to current weather conditions and forecasts";
+         license = licenses.isc;
+         maintainers = [ maintainers.matthiasbeyer ];
+-        platforms = platforms.linux; # my only platform
++        platforms = platforms.linux ++ platforms.darwin;
+     };
+ }
