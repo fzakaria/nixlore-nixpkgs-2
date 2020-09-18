@@ -1,33 +1,33 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.logging-effect: fix dependency resolution
-Date: Fri, 18 Sep 2020 10:05:44 +0000
-Message-ID: <98205@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.logging-effect: fix dependency resolution
+Date: Fri, 18 Sep 2020 10:05:45 +0000
+Message-ID: <98205.patch.66ff03f93d96@nixpkgs.nixlore.dev>
+In-Reply-To: <98205@nixpkgs.nixlore.dev>
+References: <98205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98205/commits/66ff03f93d96f8a1b0a3fed9fdfd9bea1a92843c
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#### Motivation for this change
-
-This probably fixes another 10 packages that depend on this library.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98205
-base-commit: 0c1807e3e22c15e351b5a9319de4988a767b5866
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 18ec7ea30212..055b5e61a6e5 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1360,6 +1360,10 @@ self: super: {
+     extraPrefix = "";
+   });
+ 
++  logging-effect = markUnbroken (super.logging-effect.override {
++    unliftio-core = super.unliftio-core_0_2_0_1;
++  });
++
+   # Missing -Iinclude parameter to doc-tests (pull has been accepted, so should be resolved when 0.5.3 released)
+   # https://github.com/lehins/massiv/pull/104
+   massiv = dontCheck super.massiv;
