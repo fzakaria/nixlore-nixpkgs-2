@@ -1,41 +1,26 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] WIP: gnome3: Update all gnome3. packages
-Date: Fri, 18 Sep 2020 13:51:41 +0000
-Message-ID: <98216.c694880763@nixpkgs.nixlore.dev>
-In-Reply-To: <98216@nixpkgs.nixlore.dev>
-References: <98216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/babeld: lock down service
+Date: Fri, 18 Sep 2020 13:52:40 +0000
+Message-ID: <98187.rc490964779@nixpkgs.nixlore.dev>
+In-Reply-To: <98187.patch.c821e0d4be2b@nixpkgs.nixlore.dev>
+References: <98187@nixpkgs.nixlore.dev> <98187.patch.c821e0d4be2b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98216#issuecomment-694880763
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98187#discussion_r490964779
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's possible to fix this infinite recursion with this:
+> diff --git a/nixos/modules/services/networking/babeld.nix b/nixos/modules/services/networking/babeld.nix
+> @@ -87,9 +87,38 @@ in
+>        description = "Babel routing daemon";
+>        after = [ "network.target" ];
+>        wantedBy = [ "multi-user.target" ];
+> -      serviceConfig.ExecStart = "${pkgs.babeld}/bin/babeld -c ${configFile}";
+> +      serviceConfig = {
+> +        ExecStart = "${pkgs.babeld}/bin/babeld -c ${configFile} -I /run/babeld/babeld.pid -S /var/lib/babeld/state";
+> +        DeviceAllow = [ "/dev/null" "/dev/urandom" ];
+> +        CapabilityBoundingSet = [ "CAP_NET_ADMIN" ];
 
-```patch
-diff --git i/pkgs/development/libraries/glib/default.nix w/pkgs/development/libraries/glib/default.nix
-index 797547cadd2..1bb6edff63f 100644
---- i/pkgs/development/libraries/glib/default.nix
-+++ w/pkgs/development/libraries/glib/default.nix
-@@ -100,15 +100,14 @@ stdenv.mkDerivation rec {
-   ]);
- 
-   nativeBuildInputs = [
--    meson ninja pkgconfig perl python3 gettext gtk-doc docbook_xsl docbook_xml_dtd_45
-+    meson ninja pkgconfig perl python3 gettext docbook_xsl docbook_xml_dtd_45
-   ];
- 
-   propagatedBuildInputs = [ zlib libffi gettext libiconv ];
- 
-   mesonFlags = [
--    # Avoid the need for gobject introspection binaries in PATH in cross-compiling case.
--    # Instead we just copy them over from the native output.
--    "-Dgtk_doc=${if stdenv.hostPlatform == stdenv.buildPlatform then "true" else "false"}"
-+    # Requiring this, requires git, which when evaluated, creates an infinite recursion
-+    "-Dgtk_doc=false"
-     "-Dnls=enabled"
-     "-Ddevbindir=${placeholder ''dev''}/bin"
-   ];
-```
+Can't we use `DynamicUser=true` in this case? What other privs does the process need that justify running as root?
