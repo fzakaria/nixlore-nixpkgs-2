@@ -1,36 +1,55 @@
-From: "lb5tr" <lb5tr@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vcv-rack: fix broken pffft reference
-Date: Fri, 18 Sep 2020 22:28:09 +0000
-Message-ID: <98237@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/datadog: allow specifying dd_url (#97775)
+Date: Fri, 18 Sep 2020 22:28:10 +0000
+Message-ID: <98237.patch.be92e21e2519@nixpkgs.nixlore.dev>
+In-Reply-To: <98237@nixpkgs.nixlore.dev>
+References: <98237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98237/commits/be92e21e2519143f8c6ea70fa8052deff5126ce5
 X-GitHub-Login: lb5tr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-vcv-rack: fix broken pffft reference
-(cherry picked from commit 5096b51667dfa837d7253a3a5b7ac2b8ce8551a3)
+Useful when you want to point datadog to another endpoint, either
+because you need a proxy to send out data, or because you use their EU
+endpoint.
 
-Reason: only changed download ref. Source code of pffft remains unchanged.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 2865a8867faab01af76946d146c880800e1cb2e2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98237
-base-commit: 3b8ddb2f1ee6f4c0794fb6dfbd273c3599492b76
+ .../modules/services/monitoring/datadog-agent.nix  | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/monitoring/datadog-agent.nix b/nixos/modules/services/monitoring/datadog-agent.nix
+index f1cb890794e1..673bc7b02b26 100644
+--- a/nixos/modules/services/monitoring/datadog-agent.nix
++++ b/nixos/modules/services/monitoring/datadog-agent.nix
+@@ -6,7 +6,7 @@ let
+   cfg = config.services.datadog-agent;
+ 
+   ddConf = {
+-    dd_url              = "https://app.datadoghq.com";
++    dd_url              = cfg.ddUrl;
+     skip_ssl_validation = false;
+     confd_path          = "/etc/datadog-agent/conf.d";
+     additional_checksd  = "/etc/datadog-agent/checks.d";
+@@ -77,6 +77,18 @@ in {
+       type = types.path;
+     };
+ 
++    ddUrl = mkOption {
++      description = ''
++        Custom dd_url to configure the agent with.
++        Useful when you want to point datadog to another endpoint, either
++        because you need a proxy to send out data, or because you use their EU
++        endpoint.
++      '';
++      default = "https://app.datadoghq.com";
++      example = "https://app.datadoghq.eu";
++      type = types.str;
++    };
++
+     tags = mkOption {
+       description = "The tags to mark this Datadog agent";
+       example = [ "test" "service" ];
