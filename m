@@ -1,30 +1,33 @@
-From: "Norbert Melzer" <timmelzer@gmail.com>
+From: "umazalakain" <umazalakain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] exercism: Add NobbZ as maintainer
-Date: Fri, 18 Sep 2020 10:14:28 +0000
-Message-ID: <98207.patch.76e3103b7ab8@nixpkgs.nixlore.dev>
-In-Reply-To: <98207@nixpkgs.nixlore.dev>
-References: <98207@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] agda-stdlib: 1.3 -> 1.4
+Date: Fri, 18 Sep 2020 10:15:06 +0000
+Message-ID: <98208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98207/commits/76e3103b7ab863e2da8ebdb2e0496d1785d8c57b
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98208
+X-GitHub-Login: umazalakain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/exercism/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/exercism/default.nix b/pkgs/applications/misc/exercism/default.nix
-index b1e9f3ac35a3..87e59d4292fc 100644
---- a/pkgs/applications/misc/exercism/default.nix
-+++ b/pkgs/applications/misc/exercism/default.nix
-@@ -21,6 +21,6 @@ buildGoModule rec {
-    inherit (src.meta) homepage;
-    description = "A Go based command line tool for exercism.io";
-    license     = licenses.mit;
--   maintainers = [ maintainers.rbasso ];
-+   maintainers = [ maintainers.rbasso maintainers.nobbz ];
-   };
- }
+Update agda-stdlib to its newly released version.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98208
+base-commit: 0c1807e3e22c15e351b5a9319de4988a767b5866
