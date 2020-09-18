@@ -1,36 +1,36 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/25] mate.mate-notification-daemon: 1.24.0 -> 1.24.1
-Date: Fri, 18 Sep 2020 17:23:25 +0000
-Message-ID: <98225.patch.329d4d13e3c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/25] mate.mate-panel: 1.24.0 -> 1.24.1
+Date: Fri, 18 Sep 2020 17:23:26 +0000
+Message-ID: <98225.patch.f9e91684b5fc@nixpkgs.nixlore.dev>
 In-Reply-To: <98225@nixpkgs.nixlore.dev>
 References: <98225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98225/commits/329d4d13e3c2489bae12ac974d03a98b3aef00ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98225/commits/f9e91684b5fcd6bf38ceb6f8d513f1ceec23818a
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/mate/mate-notification-daemon/default.nix | 4 ++--
+ pkgs/desktops/mate/mate-panel/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/mate/mate-notification-daemon/default.nix b/pkgs/desktops/mate/mate-notification-daemon/default.nix
-index 32d0cc9ed8e4..0a797f4defa0 100644
---- a/pkgs/desktops/mate/mate-notification-daemon/default.nix
-+++ b/pkgs/desktops/mate/mate-notification-daemon/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/desktops/mate/mate-panel/default.nix b/pkgs/desktops/mate/mate-panel/default.nix
+index dce656751898..4b021bcc0991 100644
+--- a/pkgs/desktops/mate/mate-panel/default.nix
++++ b/pkgs/desktops/mate/mate-panel/default.nix
+@@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "mate-notification-daemon";
+   pname = "mate-panel";
 -  version = "1.24.0";
 +  version = "1.24.1";
  
    src = fetchurl {
      url = "https://pub.mate-desktop.org/releases/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0y362b51lb8nq2cw254qc39x8hpficn5rxddzp0fxqxakrh7vcif";
-+    sha256 = "1ybzr8mni5pgrspf8hqnisd0r0hwdlgk7n5mzsh7xisbkgivpw2b";
+-    sha256 = "1hrh10pqk8mva1ix2nmsp3cbbn81cgqy0b9lqhsl0b5p0s40i7in";
++    sha256 = "0xblqrhfazd01h0jdmx4hvavkb7f9anbd4rjsk5r6wxhp027l64l";
    };
  
    nativeBuildInputs = [
