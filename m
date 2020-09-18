@@ -1,20 +1,29 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix #98209. Test all agda packages
-Date: Fri, 18 Sep 2020 12:17:56 +0000
-Message-ID: <98214.c694834201@nixpkgs.nixlore.dev>
-In-Reply-To: <98214@nixpkgs.nixlore.dev>
-References: <98214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sameboy: init at 0.13.6
+Date: Fri, 18 Sep 2020 12:18:42 +0000
+Message-ID: <98177.rc490909659@nixpkgs.nixlore.dev>
+In-Reply-To: <98177.patch.27000908ee03@nixpkgs.nixlore.dev>
+References: <98177@nixpkgs.nixlore.dev> <98177.patch.27000908ee03@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98214#issuecomment-694834201
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98177#discussion_r490909659
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disclaimer that I am not sure about this but this is what I believe happens:
+> diff --git a/pkgs/misc/emulators/sameboy/default.nix b/pkgs/misc/emulators/sameboy/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +    mkdir -p $out/share/sameboy
+> +    cp -r * $out/share/sameboy
+> +    popd
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = "https://sameboy.github.io";
+> +    description = ''Game Boy, Game Boy Color, and Super Game Boy emulator'';
 
-- When you submit the PR, by default ofBorg just checks that the nix evaluates (i.e. doesn't build anything)
-- If the user is recognised(?) by ofBorg (via putting in a pr to ofBorg) and the pr title has a certain format, or if someone types ofBorg build (but actually tagging ofBorg), it tries to build the package and runs any tests contained in `passthru.tests`
-
-However the CI checks have looked a bit different recently, and I'm not sure if there is a detailed description of what they do somewhere
+```suggestion
+    description = "Game Boy, Game Boy Color, and Super Game Boy emulator";
+```
