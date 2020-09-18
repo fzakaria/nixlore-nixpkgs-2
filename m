@@ -1,15 +1,34 @@
 From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] agdaPackages.standard-library: 1.3 -> 1.4
-Date: Fri, 18 Sep 2020 12:08:13 +0000
-Message-ID: <98199.c694830257@nixpkgs.nixlore.dev>
-In-Reply-To: <98199@nixpkgs.nixlore.dev>
-References: <98199@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Fix #98209. Test all agda packages
+Date: Fri, 18 Sep 2020 12:09:08 +0000
+Message-ID: <98214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98199#issuecomment-694830257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98214
 X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, they seem to have released it several times until they got it right. I think nixpkgs can help there because we can build one consistent package set.
+###### Motivation for this change
+Test all agda packages
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+@alexarice This is WIP still.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98214
+base-commit: f0672fa7fb193143318f3b03b2f2f53523df35cb
