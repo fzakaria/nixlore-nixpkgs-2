@@ -1,42 +1,33 @@
-From: =?utf-8?q?Martin_Povi=C5=A1er?= <povik@protonmail.com>
+From: "karolchmist" <karolchmist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.pkgs.libiio: fix build
-Date: Fri, 18 Sep 2020 08:40:22 +0000
-Message-ID: <98201.patch.cedbe71354df@nixpkgs.nixlore.dev>
-In-Reply-To: <98201@nixpkgs.nixlore.dev>
-References: <98201@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.sphinxcontrib-autoapi: init at version 1.5.1
+Date: Fri, 18 Sep 2020 08:50:29 +0000
+Message-ID: <98202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98201/commits/cedbe71354dfaa15c37aebd040f920595f5304aa
-X-GitHub-Login: povik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98202
+X-GitHub-Login: karolchmist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add missing setuptools dependency.
 
-(cherry picked from commit ce0a59cb9fee380765455d7ef6802e6e0a28514e)
+###### Motivation for this change
+This adds Sphinx AutoAPI extension, which provides "autodoc" style documentation for multiple programming languages without needing to load, run, or import the project being documented.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/libiio/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/libiio/default.nix b/pkgs/development/libraries/libiio/default.nix
-index c4136428035c..3c3ccf27884f 100644
---- a/pkgs/development/libraries/libiio/default.nix
-+++ b/pkgs/development/libraries/libiio/default.nix
-@@ -7,6 +7,7 @@
- , python
- , libusb1
- , runtimeShell
-+, lib
- }:
- 
- stdenv.mkDerivation rec {
-@@ -32,7 +33,7 @@ stdenv.mkDerivation rec {
-     python
-     libxml2
-     libusb1
--  ];
-+  ] ++ lib.optional python.isPy3k python.pkgs.setuptools;
- 
-   cmakeFlags = [
-     "-DUDEV_RULES_INSTALL_DIR=${placeholder "out"}/lib/udev/rules.d"
+GitHub: https://github.com/NixOS/nixpkgs/pull/98202
+base-commit: ce0cded3d6802b6f98b1475f6a5eca5c8676276a
