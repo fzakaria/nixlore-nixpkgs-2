@@ -1,55 +1,35 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/datadog: allow specifying dd_url (#97775)
-Date: Fri, 18 Sep 2020 22:28:10 +0000
-Message-ID: <98237.patch.be92e21e2519@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Merge pull request #98051 from lb5tr/master
+Date: Fri, 18 Sep 2020 22:28:11 +0000
+Message-ID: <98237.patch.f2a5a2018cba@nixpkgs.nixlore.dev>
 In-Reply-To: <98237@nixpkgs.nixlore.dev>
 References: <98237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98237/commits/be92e21e2519143f8c6ea70fa8052deff5126ce5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98237/commits/f2a5a2018cbab69e7b02d4b5176d378250e2c66a
 X-GitHub-Login: lb5tr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Useful when you want to point datadog to another endpoint, either
-because you need a proxy to send out data, or because you use their EU
-endpoint.
+vcv-rack: fix broken pffft reference
+(cherry picked from commit 5096b51667dfa837d7253a3a5b7ac2b8ce8551a3)
 
-(cherry picked from commit 2865a8867faab01af76946d146c880800e1cb2e2)
+Reason: only changed download ref. Source code of pffft remains unchanged.
 ---
- .../modules/services/monitoring/datadog-agent.nix  | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ pkgs/applications/audio/vcv-rack/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/monitoring/datadog-agent.nix b/nixos/modules/services/monitoring/datadog-agent.nix
-index f1cb890794e1..673bc7b02b26 100644
---- a/nixos/modules/services/monitoring/datadog-agent.nix
-+++ b/nixos/modules/services/monitoring/datadog-agent.nix
-@@ -6,7 +6,7 @@ let
-   cfg = config.services.datadog-agent;
- 
-   ddConf = {
--    dd_url              = "https://app.datadoghq.com";
-+    dd_url              = cfg.ddUrl;
-     skip_ssl_validation = false;
-     confd_path          = "/etc/datadog-agent/conf.d";
-     additional_checksd  = "/etc/datadog-agent/checks.d";
-@@ -77,6 +77,18 @@ in {
-       type = types.path;
-     };
- 
-+    ddUrl = mkOption {
-+      description = ''
-+        Custom dd_url to configure the agent with.
-+        Useful when you want to point datadog to another endpoint, either
-+        because you need a proxy to send out data, or because you use their EU
-+        endpoint.
-+      '';
-+      default = "https://app.datadoghq.com";
-+      example = "https://app.datadoghq.eu";
-+      type = types.str;
-+    };
-+
-     tags = mkOption {
-       description = "The tags to mark this Datadog agent";
-       example = [ "test" "service" ];
+diff --git a/pkgs/applications/audio/vcv-rack/default.nix b/pkgs/applications/audio/vcv-rack/default.nix
+index 2aa09ec0be81..18d8f7415b56 100644
+--- a/pkgs/applications/audio/vcv-rack/default.nix
++++ b/pkgs/applications/audio/vcv-rack/default.nix
+@@ -10,7 +10,7 @@ let
+   pfft-source = fetchFromBitbucket {
+     owner = "jpommier";
+     repo = "pffft";
+-    rev = "29e4f76ac53bef048938754f32231d7836401f79";
++    rev = "74d7261be17cf659d5930d4830609406bd7553e3";
+     sha256 = "084csgqa6f1a270bhybjayrh3mpyi2jimc87qkdgsqcp8ycsx1l1";
+   };
+   nanovg-source = fetchFromGitHub {
