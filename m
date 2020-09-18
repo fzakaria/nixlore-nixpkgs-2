@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] [nix-update-cpan] perlPackages.TestSimple13: 1.302177 -> 1.302183
-Date: Fri, 18 Sep 2020 11:00:46 +0000
-Message-ID: <98212.patch.0dcc67f52a62@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] [nix-update-cpan] perlPackages.TestWWWMechanize: 1.52 -> 1.54
+Date: Fri, 18 Sep 2020 11:00:47 +0000
+Message-ID: <98212.patch.87abe2349349@nixpkgs.nixlore.dev>
 In-Reply-To: <98212@nixpkgs.nixlore.dev>
 References: <98212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98212/commits/0dcc67f52a62bf0ef2fa92d38f72303606c2ea8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98212/commits/87abe2349349a208ae38bc2a3d10a351768ef152
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 6efad17f8718..3c066a214dcc 100644
+index 3c066a214dcc..2e57d04cf54d 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -20879,10 +20879,10 @@ let
+@@ -21082,10 +21082,10 @@ let
  
-   TestSimple13 = buildPerlPackage {
-     pname = "Test-Simple";
--    version = "1.302177";
-+    version = "1.302183";
+   TestWWWMechanize = buildPerlPackage {
+     pname = "Test-WWW-Mechanize";
+-    version = "1.52";
++    version = "1.54";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/E/EX/EXODIST/Test-Simple-1.302177.tar.gz";
--      sha256 = "9fbf263096d893d7f8e0dcb0ea0dfe8d62b973b86e6360f43b54080bd2974554";
-+      url = "mirror://cpan/authors/id/E/EX/EXODIST/Test-Simple-1.302183.tar.gz";
-+      sha256 = "1zq6841yrwxmrmhgzmzx0njlymsv9mzl6l5njabfl2j2xjjvs0ws";
+-      url = "mirror://cpan/authors/id/P/PE/PETDANCE/Test-WWW-Mechanize-1.52.tar.gz";
+-      sha256 = "1jsywlbxhqw39ij7s8vmgff5vys58vlfaq27072awacnxc65aal4";
++      url = "mirror://cpan/authors/id/P/PE/PETDANCE/Test-WWW-Mechanize-1.54.tar.gz";
++      sha256 = "1z4s8fijwx8p74fw29435d2c2l6c1sgzz0n7lrdby5212xdqpa6w";
      };
-     meta = {
-       description = "Basic utilities for writing tests";
+     buildInputs = [ TestLongString ];
+     propagatedBuildInputs = [ CarpAssertMore HTTPServerSimple WWWMechanize ];
