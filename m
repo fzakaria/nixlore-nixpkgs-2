@@ -1,15 +1,17 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.zarith: 1.9 -> 1.10
-Date: Fri, 18 Sep 2020 08:54:26 +0000
-Message-ID: <98164.c694745139@nixpkgs.nixlore.dev>
-In-Reply-To: <98164@nixpkgs.nixlore.dev>
-References: <98164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] agdaPackages.standard-library: 1.3 -> 1.4
+Date: Fri, 18 Sep 2020 09:03:06 +0000
+Message-ID: <98199.c694749280@nixpkgs.nixlore.dev>
+In-Reply-To: <98199@nixpkgs.nixlore.dev>
+References: <98199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98164#issuecomment-694745139
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98199#issuecomment-694749280
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note sure if this was some transient error, but when trying to build those packages manually, I didn't get any failure.
+I don't understand why there is no CI failure. When I do `nix-build nixos/tests/agda.nix`, it fails with the error message described here:
+
+https://github.com/effectfully/Generic/issues/5
