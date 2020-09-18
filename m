@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] [nix-update-cpan] perlPackages.TestRunPluginTrimDisplayedFilenames: 0.0125 -> 0.0126
-Date: Fri, 18 Sep 2020 11:00:44 +0000
-Message-ID: <98212.patch.3949ca37e284@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] [nix-update-cpan] perlPackages.TestRunValgrind: 0.2.1 -> 0.2.2
+Date: Fri, 18 Sep 2020 11:00:45 +0000
+Message-ID: <98212.patch.31bfc7a1887c@nixpkgs.nixlore.dev>
 In-Reply-To: <98212@nixpkgs.nixlore.dev>
 References: <98212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98212/commits/3949ca37e284bba3b4ad5a9746185a4b47a8e49f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98212/commits/31bfc7a1887c0a88c2253c36592b02b510e28bf5
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index ad8b257baae0..081c302e41d8 100644
+index 081c302e41d8..6efad17f8718 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -20806,10 +20806,10 @@ let
+@@ -20822,10 +20822,10 @@ let
  
-   TestRunPluginTrimDisplayedFilenames = buildPerlModule {
-     pname = "Test-Run-Plugin-TrimDisplayedFilenames";
--    version = "0.0125";
-+    version = "0.0126";
+   TestRunValgrind = buildPerlModule {
+     pname = "Test-RunValgrind";
+-    version = "0.2.1";
++    version = "0.2.2";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/S/SH/SHLOMIF/Test-Run-Plugin-TrimDisplayedFilenames-0.0125.tar.gz";
--      sha256 = "2255bc5cb6ab65ee4dfff3bcdf007fb74785ff3bb439a9cef5052c66d80424a5";
-+      url = "mirror://cpan/authors/id/S/SH/SHLOMIF/Test-Run-Plugin-TrimDisplayedFilenames-0.0126.tar.gz";
-+      sha256 = "0a4hxbsbhsnkx99h3d01fchv7ip0c1np2jmf6xvqm657qv1lk1la";
+-      url = "mirror://cpan/authors/id/S/SH/SHLOMIF/Test-RunValgrind-0.2.1.tar.gz";
+-      sha256 = "25a4a8bfcefaed7c40d8b8492e8828e798e6c85ca5f34ce4b9993f9899a7b09c";
++      url = "mirror://cpan/authors/id/S/SH/SHLOMIF/Test-RunValgrind-0.2.2.tar.gz";
++      sha256 = "1vm5iw5sy0mhjjypaaviil9qgqixmkaghdbjbcyb4lf2mm6d24v9";
      };
-     buildInputs = [ TestRun TestRunCmdLine TestTrap YAMLLibYAML ];
-     propagatedBuildInputs = [ Moose ];
+     buildInputs = [ TestTrap ];
+     propagatedBuildInputs = [ PathTiny ];
