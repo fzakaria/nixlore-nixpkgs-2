@@ -1,15 +1,17 @@
-From: "catern" <catern@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pdoc3: init at 0.9.1
-Date: Fri, 18 Sep 2020 21:12:58 +0000
-Message-ID: <97155.c695088911@nixpkgs.nixlore.dev>
-In-Reply-To: <97155@nixpkgs.nixlore.dev>
-References: <97155@nixpkgs.nixlore.dev>
+Subject: Re: Steam does not run anymore
+Date: Fri, 18 Sep 2020 22:07:22 +0000
+Message-ID: <97234.c695107655@nixpkgs.nixlore.dev>
+In-Reply-To: <97234@nixpkgs.nixlore.dev>
+References: <97234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97155#issuecomment-695088911
-X-GitHub-Login: catern
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97234#issuecomment-695107655
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer ping?
+This sounds like an upstream bubblewrap bug tbh.
+
+Does the same thing happen in Lutris and android studio?
