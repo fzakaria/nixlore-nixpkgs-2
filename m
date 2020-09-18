@@ -1,30 +1,36 @@
-From: "Zach Coyle" <zach.coyle@gmail.com>
+From: "LaloHao" <LaloHao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] weather: enable on darwin
-Date: Fri, 18 Sep 2020 03:38:07 +0000
-Message-ID: <98195.patch.b06070c2bb4b@nixpkgs.nixlore.dev>
-In-Reply-To: <98195@nixpkgs.nixlore.dev>
-References: <98195@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] haskellPackage.binary-search: unbreak
+Date: Fri, 18 Sep 2020 05:23:39 +0000
+Message-ID: <98196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98195/commits/b06070c2bb4bdb59b3439eb65b020b2e92b7916f
-X-GitHub-Login: zachcoyle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98196
+X-GitHub-Login: LaloHao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/weather/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Fix broken haskell package "binary-search"
 
-diff --git a/pkgs/applications/misc/weather/default.nix b/pkgs/applications/misc/weather/default.nix
-index f44b5f1f56a3..fdfed065321f 100644
---- a/pkgs/applications/misc/weather/default.nix
-+++ b/pkgs/applications/misc/weather/default.nix
-@@ -36,6 +36,6 @@ stdenv.mkDerivation rec {
-         description = "Quick access to current weather conditions and forecasts";
-         license = licenses.isc;
-         maintainers = [ maintainers.matthiasbeyer ];
--        platforms = platforms.linux; # my only platform
-+        platforms = platforms.linux ++ platforms.darwin;
-     };
- }
+###### Things done
+- Created patch
+- Removed broken flag
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+I will try and test with more of those parameters in the meantime
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98196
+base-commit: 4dd1fc8d3cc4f522ac401dfb4c4764df30e70498
