@@ -1,37 +1,38 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "Pamplemousse" <xav.maso@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] verilator: 4.040 -> 4.100
-Date: Fri, 18 Sep 2020 23:54:49 +0000
-Message-ID: <98240@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] verilator: 4.040 -> 4.100
+Date: Fri, 18 Sep 2020 23:54:50 +0000
+Message-ID: <98240.patch.14b64adfece7@nixpkgs.nixlore.dev>
+In-Reply-To: <98240@nixpkgs.nixlore.dev>
+References: <98240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98240/commits/14b64adfece7d9c04b37e49424729830d3f2fed4
 X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-(cherry picked from commit [`9839c0b2`](https://github.com/NixOS/nixpkgs/commit/9839c0b2))
-
-backport of #98109
-
-ZHF: #97479
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] ~Ensured that relevant documentation is up to date~
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Pamplemousse <xav.maso@gmail.com>
+(cherry picked from commit 9839c0b292a35f77aefe8c1ff319a455ba6dcbee)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98240
-base-commit: a3783f968b052625840aa88b02a869d7e3168817
+ pkgs/applications/science/electronics/verilator/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/electronics/verilator/default.nix b/pkgs/applications/science/electronics/verilator/default.nix
+index 9c59ad3a394b..ce8ebe42ea87 100644
+--- a/pkgs/applications/science/electronics/verilator/default.nix
++++ b/pkgs/applications/science/electronics/verilator/default.nix
+@@ -4,11 +4,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "verilator";
+-  version = "4.040";
++  version = "4.100";
+ 
+   src = fetchurl {
+     url    = "https://www.veripool.org/ftp/${pname}-${version}.tgz";
+-    sha256 = "1qy0wllsmxva3c838spxwmacxx36r3njxwhgp172m4l3829785bf";
++    sha256 = "0vg1gk1hqlnz74gfpf57588758myxvhqzi37yl4vqjcq40r83nr2";
+   };
+ 
+   enableParallelBuilding = true;
