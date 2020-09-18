@@ -1,39 +1,29 @@
-From: =?utf-8?q?Martin_Povi=C5=A1er?= <povik@protonmail.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.pkgs.cartopy: 0.17 -> 0.18
-Date: Fri, 18 Sep 2020 10:20:18 +0000
-Message-ID: <98210.patch.afc7d9f2232d@nixpkgs.nixlore.dev>
-In-Reply-To: <98210@nixpkgs.nixlore.dev>
-References: <98210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages: default to qt514
+Date: Fri, 18 Sep 2020 10:21:38 +0000
+Message-ID: <98115.c694786592@nixpkgs.nixlore.dev>
+In-Reply-To: <98115@nixpkgs.nixlore.dev>
+References: <98115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98210/commits/afc7d9f2232d57fe0699963f5a35bade02f83863
-X-GitHub-Login: povik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98115#issuecomment-694786592
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes build. Formerly cartopy tests were failing, likely since update of
-matplotlib to 3.3.0.
----
- pkgs/development/python-modules/cartopy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@FRidh The override doesn't seem to work for me at all (this is on current master):
+```
+$ nix repl .
+nix-repl> python38Packages.pyqt5.buildInputs
+[ «derivation /nix/store/sgkk9zpr8ans81f0g5wpi5y6yy0inq1s-dbus-1.12.20.drv»
+  «derivation /nix/store/2i6wvm2jqw83qq7rcsh7acdkyisdc3bw-qtbase-5.15.0.drv»
+  «derivation /nix/store/q0fg5km866036a1y86rw4bp572v7pwyx-qtsvg-5.15.0.drv»
+  «derivation /nix/store/wa02900pzn8q4ylkpkzyh1bsbzgfbv6r-qtdeclarative-5.15.0.drv» ]
 
-diff --git a/pkgs/development/python-modules/cartopy/default.nix b/pkgs/development/python-modules/cartopy/default.nix
-index c01f27608fdf..f41aa6985da9 100644
---- a/pkgs/development/python-modules/cartopy/default.nix
-+++ b/pkgs/development/python-modules/cartopy/default.nix
-@@ -9,12 +9,12 @@
- 
- buildPythonPackage rec {
-   pname = "cartopy";
--  version = "0.17.0";
-+  version = "0.18.0";
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "Cartopy";
--    sha256 = "0q9ckfi37cxj7jwnqnzij62vwcf4krccx576vv5lhvpgvplxjjs2";
-+    sha256 = "0d24fk0cbp29gmkysrwq05vry13swmwi3vx3cpcy04c0ixz33ykz";
-   };
- 
-   checkInputs = [ filelock mock pytest_4 pep8 ];
+nix-repl> python38Packages.shiboken2.buildInputs
+[ «derivation /nix/store/qfkak7qkx2cgwqrs9qy275dxfd501c5z-clang-7.1.0.drv»
+  «derivation /nix/store/xy9dx0qx4gcnph7bz0g6d616ls5vm0j6-python3-3.8.5.drv»
+  «derivation /nix/store/2i6wvm2jqw83qq7rcsh7acdkyisdc3bw-qtbase-5.15.0.drv»
+  «derivation /nix/store/2kdzq789vahilya85jbwd1dipazvnx9g-qtxmlpatterns-5.15.0.drv» ]
+```
