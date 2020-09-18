@@ -1,10 +1,12 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Johannes Rosenberger" <johannes@jorsn.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fix passing qt5 version to pythonInterpreters
-Date: Fri, 18 Sep 2020 06:11:32 +0000
-Message-ID: <98197@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fix passing qt5 version to pythonInterpreters
+Date: Fri, 18 Sep 2020 06:11:33 +0000
+Message-ID: <98197.patch.626ce32e9fd5@nixpkgs.nixlore.dev>
+In-Reply-To: <98197@nixpkgs.nixlore.dev>
+References: <98197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98197/commits/626ce32e9fd52b8b73e499d29363e610be55c91e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,23 +29,65 @@ must be used.
 
 qutebrowser only used the right qt5 version (5.15) because all
 pythonPackages used it anyway.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98197
-base-commit: e9364d173706051f1cf8844f9c211c573a37d0cc
+ .../interpreters/python/default.nix           |  2 +-
+ pkgs/top-level/all-packages.nix               | 29 ++++++++-----------
+ 2 files changed, 13 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index e4230093e9c3..94422518b255 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -1,4 +1,4 @@
+-{ pkgs, lib }:
++{ pkgs }:
+ 
+ with pkgs;
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 952ddd197807..a56352eae727 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10164,10 +10164,10 @@ in
+ 
+   pythonInterpreters = callPackage ./../development/interpreters/python {
+     # Overrides that apply to all Python interpreters
+-    pkgs = pkgs // {
+-      qt5 = pkgs.qt514;
+-      libsForQt5 = pkgs.libsForQt514;
+-    };
++    pkgs = pkgs.extend (final: _: {
++      qt5 = final.qt514;
++      libsForQt5 = final.libsForQt514;
++    });
+   };
+   inherit (pythonInterpreters) python27 python36 python37 python38 python39 python3Minimal pypy27 pypy36;
+ 
+@@ -22840,19 +22840,14 @@ in
+   quodlibet-xine-full = quodlibet-full.override { xineBackend = true; tag = "-xine-full"; };
+ 
+   qutebrowser = let
+-    libsForQt5 = libsForQt515;
+-    qt5 = qt515;
+-    python = python3.override {
+-      packageOverrides = self: super: {
+-        pkgs = pkgs // {
+-          inherit libsForQt5 qt5;
+-        };
+-      };
+-      self = python3;
+-    };
+-  in libsForQt5.callPackage ../applications/networking/browsers/qutebrowser {
+-    python3 = python;
+-  };
++    pkgs_ = pkgs.extend(_: prev: {
++      pythonInterpreters = prev.pythonInterpreters.override(oldAttrs: {
++        pkgs = oldAttrs.pkgs.extend(_: _: {
++          inherit (pkgs) qt5 libsForQt5;
++        });
++      });
++    });
++  in pkgs_.libsForQt5.callPackage ../applications/networking/browsers/qutebrowser { };
+ 
+   rabbitvcs = callPackage ../applications/version-management/rabbitvcs {};
+ 
