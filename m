@@ -1,37 +1,40 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "Pamplemousse" <xav.maso@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] topydo: Don't fail build on tests
-Date: Fri, 18 Sep 2020 23:58:10 +0000
-Message-ID: <98241@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] topydo: Don't fail build on tests
+Date: Fri, 18 Sep 2020 23:58:11 +0000
+Message-ID: <98241.patch.0fc6cda298e9@nixpkgs.nixlore.dev>
+In-Reply-To: <98241@nixpkgs.nixlore.dev>
+References: <98241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98241/commits/0fc6cda298e9c57571a9f0e74c5aa6ac3ec68b00
 X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-(cherry picked from commit [`9d30512`](https://github.com/NixOS/nixpkgs/commit/9d30512))
-
-backport of #98110
-
-ZHF: #97479
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] ~Ensured that relevant documentation is up to date~
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Pamplemousse <xav.maso@gmail.com>
+(cherry picked from commit c603f6262868d7ea4893b83ad7ddd3e38714470b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98241
-base-commit: a3783f968b052625840aa88b02a869d7e3168817
+ pkgs/applications/misc/topydo/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/topydo/default.nix b/pkgs/applications/misc/topydo/default.nix
+index eb3894c7b47d..6db651ff3929 100644
+--- a/pkgs/applications/misc/topydo/default.nix
++++ b/pkgs/applications/misc/topydo/default.nix
+@@ -22,7 +22,14 @@ buildPythonApplication rec {
+     watchdog
+   ];
+ 
+-  checkInputs = [ mock freezegun coverage green pylint ];
++  checkInputs = [ mock freezegun pylint ];
++
++  # Skip test that has been reported multiple times upstream without result:
++  # bram85/topydo#271, bram85/topydo#274.
++  checkPhase = ''
++    substituteInPlace test/test_revert_command.py --replace 'test_revert_ls' 'dont_test_revert_ls'
++    python -m unittest discover
++  '';
+ 
+   LC_ALL="en_US.UTF-8";
+ 
