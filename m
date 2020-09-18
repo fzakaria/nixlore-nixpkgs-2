@@ -1,35 +1,45 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.fluent-logger: relax version for msgpack
-Date: Fri, 18 Sep 2020 10:50:50 +0000
-Message-ID: <98211@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.fluent-logger: relax version for msgpack
+Date: Fri, 18 Sep 2020 10:50:51 +0000
+Message-ID: <98211.patch.8ccad60f5ac7@nixpkgs.nixlore.dev>
+In-Reply-To: <98211@nixpkgs.nixlore.dev>
+References: <98211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98211/commits/8ccad60f5ac73d72b7f9516f7fbdd4aceed97a22
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Also add imports tests as we can't do more using the pip release
-
-###### Motivation for this change
-
-ZHF: #97479
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98211
-base-commit: 948d8289559e1097873a5fe9d8c398874bc4cd09
+ .../python-modules/fluent-logger/default.nix          | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/development/python-modules/fluent-logger/default.nix b/pkgs/development/python-modules/fluent-logger/default.nix
+index e99ececc24e1..70c9173f4d50 100644
+--- a/pkgs/development/python-modules/fluent-logger/default.nix
++++ b/pkgs/development/python-modules/fluent-logger/default.nix
+@@ -9,10 +9,21 @@ buildPythonPackage rec {
+     sha256 = "a7d47eae4d2a11c8cb0df10ae3d034d95b0b8cef9d060e59e7519ad1f82ffa73";
+   };
+ 
++  prePatch = ''
++    substituteInPlace setup.py \
++      --replace "msgpack<1.0.0" "msgpack"
++  '';
++
+   propagatedBuildInputs = [ msgpack ];
+ 
+   # Tests fail because absent in package
+   doCheck = false;
++  pythonImportsCheck = [
++    "fluent"
++    "fluent.event"
++    "fluent.handler"
++    "fluent.sender"
++  ];
+ 
+   meta = with lib; {
+     description = "A structured logger for Fluentd (Python)";
