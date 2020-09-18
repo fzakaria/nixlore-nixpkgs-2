@@ -1,21 +1,33 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] haskellPackage.binary-search: unbreak
-Date: Fri, 18 Sep 2020 06:42:15 +0000
-Message-ID: <98196.c694687492@nixpkgs.nixlore.dev>
-In-Reply-To: <98196@nixpkgs.nixlore.dev>
-References: <98196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] agdaPackages.standard-library: 1.3 -> 1.4
+Date: Fri, 18 Sep 2020 07:09:04 +0000
+Message-ID: <98199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98196#issuecomment-694687492
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98199
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One last small thing.  In general, you should try to format commit messages as described in https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md.  So for this PR, the commit might look like:
+###### Motivation for this change
 
-```
-haskellPackage.binary-search: unbreak
-```
+###### Things done
 
-(Or even something more descriptive.)
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+CC: @alexarice @jwiegley
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98199
+base-commit: 7ef527cff856ea7938dba20769a6d59ebc9575e6
