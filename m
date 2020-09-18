@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] [nix-update-cpan] perlPackages.TestDataSplit: 0.2.1 -> 0.2.2
-Date: Fri, 18 Sep 2020 11:00:35 +0000
-Message-ID: <98212.patch.f996c5778321@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] [nix-update-cpan] perlPackages.TestEOL: 2.00 -> 2.02
+Date: Fri, 18 Sep 2020 11:00:36 +0000
+Message-ID: <98212.patch.9f8b55ef98b8@nixpkgs.nixlore.dev>
 In-Reply-To: <98212@nixpkgs.nixlore.dev>
 References: <98212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98212/commits/f996c57783216b9c0a63d095b11be55dbe381c4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98212/commits/9f8b55ef98b82f5d93c1c487915c1d968572685d
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 388b6f92d74d..2f58ecb9b47d 100644
+index 2f58ecb9b47d..15541173cfdf 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -19890,10 +19890,10 @@ let
+@@ -19958,10 +19958,10 @@ let
  
-   TestDataSplit = buildPerlModule {
-     pname = "Test-Data-Split";
--    version = "0.2.1";
-+    version = "0.2.2";
+   TestEOL = buildPerlPackage {
+     pname = "Test-EOL";
+-    version = "2.00";
++    version = "2.02";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/S/SH/SHLOMIF/Test-Data-Split-0.2.1.tar.gz";
--      sha256 = "9ba0c27a9e23c5dd8ede7611a049180485acc512a63783e1d1843b6569db5ae7";
-+      url = "mirror://cpan/authors/id/S/SH/SHLOMIF/Test-Data-Split-0.2.2.tar.gz";
-+      sha256 = "08l0h9xkikj6ggm24dark2hp9wffypanjdbha3gdfc5dmn83h275";
+-      url = "mirror://cpan/authors/id/E/ET/ETHER/Test-EOL-2.00.tar.gz";
+-      sha256 = "0l3bxpsw0x7j9nclizcp53mnf9wny25dmg2iglfhzgnk0xfpwzwf";
++      url = "mirror://cpan/authors/id/E/ET/ETHER/Test-EOL-2.02.tar.gz";
++      sha256 = "1i5g40bx72fh0nszxh75v042bp66f4jv3xva4bi7z017zgbrjc98";
      };
-     buildInputs = [ TestDifferences ];
-     propagatedBuildInputs = [ IOAll ListMoreUtils MooX MooXlate ];
+     meta = {
+       description = "Check the correct line endings in your project";
