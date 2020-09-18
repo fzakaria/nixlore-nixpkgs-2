@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] orocos-kdl: init at 1.4.0
-Date: Fri, 18 Sep 2020 17:24:12 +0000
-Message-ID: <97998.r491651252@nixpkgs.nixlore.dev>
-In-Reply-To: <97998@nixpkgs.nixlore.dev>
-References: <97998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enlightenment.evisum: init at 0.5.6
+Date: Fri, 18 Sep 2020 19:56:34 +0000
+Message-ID: <97997.c695057343@nixpkgs.nixlore.dev>
+In-Reply-To: <97997@nixpkgs.nixlore.dev>
+References: <97997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97998#pullrequestreview-491651252
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97997#issuecomment-695057343
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-or else you will have issues importing the package
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/303
