@@ -1,48 +1,33 @@
-From: "William Kral" <william.kral@gmail.com>
+From: "lovek323" <lovek323@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.requests-aws4auth: fix build
-Date: Fri, 18 Sep 2020 02:23:12 +0000
-Message-ID: <98193.patch.b408fcebe091@nixpkgs.nixlore.dev>
-In-Reply-To: <98193@nixpkgs.nixlore.dev>
-References: <98193@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] idea: 2020.2.1 -> 2020.2.2
+Date: Fri, 18 Sep 2020 02:25:45 +0000
+Message-ID: <98194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98193/commits/b408fcebe091b7769363479c726b511799a87428
-X-GitHub-Login: wkral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98194
+X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/requests-aws4auth/default.nix    | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/requests-aws4auth/default.nix b/pkgs/development/python-modules/requests-aws4auth/default.nix
-index c54657b4bf58..f954a340b7fa 100644
---- a/pkgs/development/python-modules/requests-aws4auth/default.nix
-+++ b/pkgs/development/python-modules/requests-aws4auth/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildPythonPackage, fetchPypi, isPy3k, requests }:
-+{ lib, buildPythonPackage, fetchPypi, python, requests }:
- with lib;
- buildPythonPackage rec {
-   pname = "requests-aws4auth";
-@@ -9,15 +9,12 @@ buildPythonPackage rec {
-     sha256 = "2950f6ff686b5a452a269076d990e4821d959b61cfac319c3d3c6daaa5db55ce";
-   };
- 
--  postPatch = optionalString isPy3k ''
--    sed "s/path_encoding_style/'path_encoding_style'/" \
--      -i requests_aws4auth/service_parameters.py
--  '';
--
-   propagatedBuildInputs = [ requests ];
- 
--  # The test fail on Python >= 3 because of module import errors.
--  doCheck = !isPy3k;
-+  checkPhase = ''
-+    cd requests_aws4auth
-+    ${python.interpreter} test/requests_aws4auth_test.py
-+  '';
- 
-   meta = {
-     description = "Amazon Web Services version 4 authentication for the Python Requests library.";
+Updating to the latest version of IntelliJ IDEs.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98194
+base-commit: 72b9660dc18ba347f7cd41a9504fc181a6d87dc3
