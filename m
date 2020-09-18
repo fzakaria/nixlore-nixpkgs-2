@@ -1,33 +1,40 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] rocm-smi: 3.7.0 -> 3.8.0
-Date: Fri, 18 Sep 2020 18:46:23 +0000
-Message-ID: <98230.patch.57bf6699c183@nixpkgs.nixlore.dev>
-In-Reply-To: <98230@nixpkgs.nixlore.dev>
-References: <98230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] mate: update stable packages
+Date: Fri, 18 Sep 2020 19:03:28 +0000
+Message-ID: <98225.c695036088@nixpkgs.nixlore.dev>
+In-Reply-To: <98225@nixpkgs.nixlore.dev>
+References: <98225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98230/commits/57bf6699c1830b8511c3b27a1d2db8f058916b9e
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98225#issuecomment-695036088
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tag refers to the same commit as 3.7.0, so the hash did not
-change.
----
- pkgs/tools/system/rocm-smi/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Links to upstream changes:
 
-diff --git a/pkgs/tools/system/rocm-smi/default.nix b/pkgs/tools/system/rocm-smi/default.nix
-index 8cbc56e04689..69f523773107 100644
---- a/pkgs/tools/system/rocm-smi/default.nix
-+++ b/pkgs/tools/system/rocm-smi/default.nix
-@@ -2,7 +2,7 @@
- 
- buildPythonApplication rec {
-   pname = "rocm-smi";
--  version = "3.7.0";
-+  version = "3.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "RadeonOpenCompute";
+https://github.com/mate-desktop/caja-extensions/releases/tag/v1.24.1
+https://github.com/mate-desktop/engrampa/releases/tag/v1.24.1
+https://github.com/mate-desktop/eom/releases/tag/v1.24.1
+https://github.com/mate-desktop/libmatekbd/releases/tag/v1.24.1
+https://github.com/mate-desktop/libmatemixer/releases/tag/v1.24.1
+https://github.com/mate-desktop/libmateweather/releases/tag/v1.24.1
+https://github.com/mate-desktop/mate-applets/releases/tag/v1.24.1
+https://github.com/mate-desktop/mate-backgrounds/releases/tag/v1.24.2
+https://github.com/mate-desktop/mate-calc/releases/tag/v1.24.1
+https://github.com/mate-desktop/mate-common/releases/tag/v1.24.2
+https://github.com/mate-desktop/mate-control-center/releases/tag/v1.24.1
+https://github.com/mate-desktop/mate-desktop/releases/tag/v1.24.1
+https://github.com/mate-desktop/mate-media/releases/tag/v1.24.1
+https://github.com/mate-desktop/mate-menus/releases/tag/v1.24.1
+https://github.com/mate-desktop/mate-notification-daemon/releases/tag/v1.24.1
+https://github.com/mate-desktop/mate-panel/releases/tag/v1.24.1
+https://github.com/mate-desktop/mate-power-manager/releases/tag/v1.24.2
+https://github.com/mate-desktop/mate-screensaver/releases/tag/v1.24.1
+https://github.com/mate-desktop/mate-sensors-applet/releases/tag/v1.24.1
+https://github.com/mate-desktop/mate-session-manager/releases/tag/v1.24.1
+https://github.com/mate-desktop/mate-settings-daemon/releases/tag/v1.24.1
+https://github.com/mate-desktop/mate-system-monitor/releases/tag/v1.24.1
+https://github.com/mate-desktop/mate-terminal/releases/tag/v1.24.1
+https://github.com/mate-desktop/pluma/releases/tag/v1.24.1
