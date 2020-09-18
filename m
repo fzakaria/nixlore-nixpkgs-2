@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] python3.pkgs.libiio: fix build
-Date: Fri, 18 Sep 2020 18:09:17 +0000
-Message-ID: <98201.merged.1600452557@nixpkgs.nixlore.dev>
-In-Reply-To: <98201@nixpkgs.nixlore.dev>
-References: <98201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.09] pythonPackages.bcrypt: use 3.1.x for python older than 3.6
+Date: Fri, 18 Sep 2020 18:10:50 +0000
+Message-ID: <98222.c695012134@nixpkgs.nixlore.dev>
+In-Reply-To: <98222@nixpkgs.nixlore.dev>
+References: <98222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98201
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98222#issuecomment-695012134
+X-GitHub-Login: mvnetbiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as 4910c6ba83b0a353af36f314c5fca97ca70d139b.
+I think I must have copy pasted wrong. I did get it right this time correct?
