@@ -1,47 +1,21 @@
-From: "jgedri" <jgedri@users.noreply.github.com>
+From: "wkral" <wkral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Missing stdlibc++.so.6
-Date: Fri, 18 Sep 2020 19:57:36 +0000
-Message-ID: <98233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.irc: fix build
+Date: Fri, 18 Sep 2020 19:58:54 +0000
+Message-ID: <98232.c695058221@nixpkgs.nixlore.dev>
+In-Reply-To: <98232@nixpkgs.nixlore.dev>
+References: <98232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98233
-X-GitHub-Login: jgedri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98232#issuecomment-695058221
+X-GitHub-Login: wkral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Running a build task in VS Code or `haxelib run lime build (platform)` fails.
+Result of `nixpkgs-review pr 98232` [1](https://github.com/Mic92/nixpkgs-review)
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Create a lime project.
-2. Open project in VS code.
-3. Try to build.
+  3 packages built:
 
-**Expected behavior**
-A lime project should be built and run.
-**Additional context**
-
-**Notify maintainers**
-@MarcWeber 
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.58, NixOS, 20.03.2819.f0924dbf552 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.6`
- - channels(jorin): `"nixpkgs-20.09pre239985.a332da8588a"`
- - nixpkgs: `/home/jorin/.nix-defexpr/channels/nixpkgs`
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/98233
+- errbot
+- python37Packages.irc
+- python38Packages.irc
