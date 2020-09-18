@@ -1,15 +1,15 @@
-From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.09] pythonPackages.bcrypt: use 3.1.x for python older than 3.6
-Date: Fri, 18 Sep 2020 18:10:50 +0000
-Message-ID: <98222.c695012134@nixpkgs.nixlore.dev>
-In-Reply-To: <98222@nixpkgs.nixlore.dev>
-References: <98222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] streamlit: fix build
+Date: Fri, 18 Sep 2020 18:13:06 +0000
+Message-ID: <98226.c695013208@nixpkgs.nixlore.dev>
+In-Reply-To: <98226@nixpkgs.nixlore.dev>
+References: <98226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98222#issuecomment-695012134
-X-GitHub-Login: mvnetbiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98226#issuecomment-695013208
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I must have copy pasted wrong. I did get it right this time correct?
+This could do with some `pythonImportsCheck` love sometime, but WFM linux x86_64 & macos 10.14.
