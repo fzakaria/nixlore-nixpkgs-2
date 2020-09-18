@@ -1,31 +1,36 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nvidia_x11: 2020.09 - 2020.10
-Date: Fri, 18 Sep 2020 01:47:07 +0000
-Message-ID: <98191@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nvidia_x11_beta: stable -> 455.23.04
+Date: Fri, 18 Sep 2020 01:47:08 +0000
+Message-ID: <98191.patch.7a00fdf5cf26@nixpkgs.nixlore.dev>
+In-Reply-To: <98191@nixpkgs.nixlore.dev>
+References: <98191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98191/commits/7a00fdf5cf269909f33af6dc3cc230f4557af42d
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98191
-base-commit: 00e3a3a8552f844a82ddb56a9e96675bbea07739
+ pkgs/os-specific/linux/nvidia-x11/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
+index 7c37fcf231fc..c963a93b46c3 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/default.nix
++++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
+@@ -30,7 +30,12 @@ rec {
+     else legacy_390;
+ 
+   # No active beta right now
+-  beta = stable;
++  beta = generic {
++    version = "455.23.04";
++    sha256_64bit = "0rvbb9s4ijb0gyiscd93chbgim4lqmy4ksfy15b4abf078qk7q4g";
++    settingsSha256 = "0l0lkmnm05gf5020qnjlhg11flh0kz79ak5ivzgya9fybjaixrc4";
++    persistencedSha256 = "005dnxgqvari158xmh9ha58mlyz3ljzg4pbbiczib0ry73p6dimn";
++  };
+ 
+   # Vulkan developer beta driver
+   vulkan_beta = generic {
