@@ -1,32 +1,47 @@
-From: "wkral" <wkral@users.noreply.github.com>
+From: "William Kral" <william.kral@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.irc: fix build
-Date: Fri, 18 Sep 2020 19:56:05 +0000
-Message-ID: <98232@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.irc: fix build
+Date: Fri, 18 Sep 2020 19:56:06 +0000
+Message-ID: <98232.patch.7567bd6d8965@nixpkgs.nixlore.dev>
+In-Reply-To: <98232@nixpkgs.nixlore.dev>
+References: <98232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98232/commits/7567bd6d89653e9cf275a803d9de4dbe059121a1
 X-GitHub-Login: wkral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHF: #97479
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98232
-base-commit: 7e120085693d7fb6a33d78dbae9e0934e043f85e
+ pkgs/development/python-modules/irc/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/irc/default.nix b/pkgs/development/python-modules/irc/default.nix
+index 9bd2b4ab2882..bc87015f1046 100644
+--- a/pkgs/development/python-modules/irc/default.nix
++++ b/pkgs/development/python-modules/irc/default.nix
+@@ -1,6 +1,6 @@
+ { lib, buildPythonPackage, fetchPypi, isPy3k
+ , six, jaraco_logging, jaraco_text, jaraco_stream, pytz, jaraco_itertools
+-, setuptools_scm, jaraco_collections, importlib-metadata
++, setuptools_scm, jaraco_collections, importlib-metadata, toml
+ }:
+ 
+ buildPythonPackage rec {
+@@ -16,6 +16,8 @@ buildPythonPackage rec {
+ 
+   doCheck = false;
+ 
++  pythonImportsCheck = [ "irc" ];
++
+   nativeBuildInputs = [ setuptools_scm ];
+   propagatedBuildInputs = [
+     six
+@@ -26,6 +28,7 @@ buildPythonPackage rec {
+     pytz
+     jaraco_itertools
+     jaraco_collections
++    toml
+   ];
+ 
+   meta = with lib; {
