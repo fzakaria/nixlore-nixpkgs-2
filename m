@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] [nix-update-cpan] perlPackages.TestRunPluginColorSummary: 0.0202 -> 0.0203
-Date: Fri, 18 Sep 2020 11:00:43 +0000
-Message-ID: <98212.patch.bbccf825b5ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] [nix-update-cpan] perlPackages.TestRunPluginTrimDisplayedFilenames: 0.0125 -> 0.0126
+Date: Fri, 18 Sep 2020 11:00:44 +0000
+Message-ID: <98212.patch.3949ca37e284@nixpkgs.nixlore.dev>
 In-Reply-To: <98212@nixpkgs.nixlore.dev>
 References: <98212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98212/commits/bbccf825b5ef74ec6542fbeb5f2b7ad27580fea5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98212/commits/3949ca37e284bba3b4ad5a9746185a4b47a8e49f
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 2dd6ee854525..ad8b257baae0 100644
+index ad8b257baae0..081c302e41d8 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -20789,10 +20789,10 @@ let
+@@ -20806,10 +20806,10 @@ let
  
-   TestRunPluginColorSummary = buildPerlModule {
-     pname = "Test-Run-Plugin-ColorSummary";
--    version = "0.0202";
-+    version = "0.0203";
+   TestRunPluginTrimDisplayedFilenames = buildPerlModule {
+     pname = "Test-Run-Plugin-TrimDisplayedFilenames";
+-    version = "0.0125";
++    version = "0.0126";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/S/SH/SHLOMIF/Test-Run-Plugin-ColorSummary-0.0202.tar.gz";
--      sha256 = "ea4fb6768c4f6645cedf87d9b7c6baf97364ebc6f4171e4dd5f68939fb2bdd3a";
-+      url = "mirror://cpan/authors/id/S/SH/SHLOMIF/Test-Run-Plugin-ColorSummary-0.0203.tar.gz";
-+      sha256 = "1zca7w360m0vf3srf8af1s2k9k8hi85w1cavql7m2sr9kcvpknbv";
+-      url = "mirror://cpan/authors/id/S/SH/SHLOMIF/Test-Run-Plugin-TrimDisplayedFilenames-0.0125.tar.gz";
+-      sha256 = "2255bc5cb6ab65ee4dfff3bcdf007fb74785ff3bb439a9cef5052c66d80424a5";
++      url = "mirror://cpan/authors/id/S/SH/SHLOMIF/Test-Run-Plugin-TrimDisplayedFilenames-0.0126.tar.gz";
++      sha256 = "0a4hxbsbhsnkx99h3d01fchv7ip0c1np2jmf6xvqm657qv1lk1la";
      };
-     buildInputs = [ TestRun TestRunCmdLine TestTrap ];
-     moreInputs = [ TestTrap ]; # Added because tests were failing without it
+     buildInputs = [ TestRun TestRunCmdLine TestTrap YAMLLibYAML ];
+     propagatedBuildInputs = [ Moose ];
