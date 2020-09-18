@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "jakubgs" <jakubgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Rework androidenv package list generation
-Date: Fri, 18 Sep 2020 01:26:39 +0000
-Message-ID: <89775.c694594529@nixpkgs.nixlore.dev>
+Date: Fri, 18 Sep 2020 06:51:01 +0000
+Message-ID: <89775.c694690813@nixpkgs.nixlore.dev>
 In-Reply-To: <89775@nixpkgs.nixlore.dev>
 References: <89775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89775#issuecomment-694594529
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89775#issuecomment-694690813
+X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@prusnak Done.
+Btw, you can check `(Built on) other Linux distributions` as I did that in https://github.com/NixOS/nixpkgs/pull/89775#issuecomment-682019764.
