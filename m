@@ -1,24 +1,23 @@
 From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Test whether all agda packages build on CI
-Date: Fri, 18 Sep 2020 10:19:36 +0000
-Message-ID: <98209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] agdaPackages.standard-library: 1.3 -> 1.4
+Date: Fri, 18 Sep 2020 10:20:07 +0000
+Message-ID: <98199.c694785938@nixpkgs.nixlore.dev>
+In-Reply-To: <98199@nixpkgs.nixlore.dev>
+References: <98199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98199#issuecomment-694785938
 X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In https://github.com/NixOS/nixpkgs/pull/98199 I nearly broke agda packages that depend on the agda standard library. It would be nice if there was some automatised check that builds all agda packages. Currently it's not very many packages, so I don't expect this to be a heavy load addition to CI.
+I fixed `generic` here: https://github.com/effectfully/Generic/pull/6
 
-I added such a functionality in this commit: https://github.com/NixOS/nixpkgs/pull/98199/commits/e1e2d431fb9fb2e58f9339200a58d5ba54c99e1e But it was out of scope for that PR, and also not a approach in general because that test doesn't concern the agda package set, but agda itself.
+Maybe it gets released soon.
 
-In this issue, we should determine and implement whether and how we test whether all agda packages build.
+> I'm not sure it's usual to have a test like this, but if we did perhaps it should be a standard library test rather than an agda test
 
-My proposal is adding a small test that builds all agda packages that are not marked as broken.
+I'm also not sure, but it doesn't seem wasteful to me. The packages need to be built anyways for the cache, and it would be nice to have some signal if something breaks. In Haskell, this is done by stackage. I'm imagining that nixpkgs could step in for the corresponding task in the Agda world. Given that it's just a handful curated packages, it seems feasible.
 
-@alexarice
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/98209
+Anyways, I guess it's a separate issue. I opened one: https://github.com/NixOS/nixpkgs/issues/98209
