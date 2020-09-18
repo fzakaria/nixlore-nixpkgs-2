@@ -1,19 +1,18 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] WIP: gnome3: Update all gnome3. packages
-Date: Fri, 18 Sep 2020 19:12:46 +0000
-Message-ID: <98216.c695040037@nixpkgs.nixlore.dev>
-In-Reply-To: <98216@nixpkgs.nixlore.dev>
-References: <98216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] mate: update stable packages
+Date: Fri, 18 Sep 2020 19:13:09 +0000
+Message-ID: <98225.c695040214@nixpkgs.nixlore.dev>
+In-Reply-To: <98225@nixpkgs.nixlore.dev>
+References: <98225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98216#issuecomment-695040037
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98225#issuecomment-695040214
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> IIRC we've always hit something needing the newer glib, but if that's avoidable it would make local builds more pleasant and could be worth it tbh. (though I don't think we'll be able to avoid webkitgtk builds :p).
+- engrampa:
+We could enable libmagic to mime-type for zstd files https://github.com/mate-desktop/engrampa/blob/6b2b3b41ac74254d0dcd3a22d8e6fec2be499a90/configure.ac#L145
 
-Indeed, after updating things I just ran into gvfs-1.46.0 needing newer glib :-/
-
-Anyway, will leave it up to you folks.
+Everything else seemed fine, thanks for the links :+1:
