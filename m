@@ -1,25 +1,45 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "j4m3s-s" <j4m3s-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/babeld: lock down service
-Date: Fri, 18 Sep 2020 20:16:02 +0000
-Message-ID: <98187.rc491169754@nixpkgs.nixlore.dev>
-In-Reply-To: <98187.rc490962876@nixpkgs.nixlore.dev>
-References: <98187@nixpkgs.nixlore.dev> <98187.rc490962876@nixpkgs.nixlore.dev>
+Subject: Firefox segfault when the hardened profile activated
+Date: Fri, 18 Sep 2020 20:29:37 +0000
+Message-ID: <98235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98187#discussion_r491169754
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98235
+X-GitHub-Login: j4m3s-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/babeld.nix b/nixos/modules/services/networking/babeld.nix
-> @@ -87,9 +87,38 @@ in
->        description = "Babel routing daemon";
->        after = [ "network.target" ];
->        wantedBy = [ "multi-user.target" ];
-> -      serviceConfig.ExecStart = "${pkgs.babeld}/bin/babeld -c ${configFile}";
-> +      serviceConfig = {
-> +        ExecStart = "${pkgs.babeld}/bin/babeld -c ${configFile} -I /run/babeld/babeld.pid -S /var/lib/babeld/state";
-> +        DeviceAllow = [ "/dev/null" "/dev/urandom" ];
+**Describe the bug**
+Firefox segfault on launch when using the hardened profile. 
 
-Isn't this more narrow and thus an improvement?
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Install firefox
+2. Activate the hardened profile
+3. launch firefox
+
+**Notify maintainers**
+@taku0 
+
+**Metadata**
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.59, NixOS, 20.09pre-git (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(root): `"nixos, nixos-hardware"`
+ - channels(j4m3s): `"home-manager"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Maintainer information:
+```yaml
+# a list of nixos modules affected by the problem
+module:
+  firefox-bin
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/98235
