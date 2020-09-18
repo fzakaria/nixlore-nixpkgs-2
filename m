@@ -1,35 +1,50 @@
-From: "titouanco" <titouanco@users.noreply.github.com>
+From: "Titouan" <hi@titouan.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lazygit: 0.22.1 -> 0.22.8
-Date: Fri, 18 Sep 2020 12:06:29 +0000
-Message-ID: <98213@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lazygit: 0.22.1 -> 0.22.8
+Date: Fri, 18 Sep 2020 12:06:30 +0000
+Message-ID: <98213.patch.1655af5e1796@nixpkgs.nixlore.dev>
+In-Reply-To: <98213@nixpkgs.nixlore.dev>
+References: <98213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98213/commits/1655af5e17969dbe526463600d8f44d29dd15773
 X-GitHub-Login: titouanco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Bumped version from `0.22.1` to `0.22.8`
-- Switched to `buildGoModule` instead of `buildGoPackage`
-- Added `buildFlagsArray`
-  - `main.version=${version}` to have the correct version number when doing `lazygit --version` (instead of `version=unversioned`)
-  - `main.buildSource=nix` to have `build source=nix` returned when doing `lazygit --version` (instead of `build source=unknown`)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98213
-base-commit: 47ee595790cbe82b36e8bddb0d5bef11c783f127
+ pkgs/development/tools/lazygit/default.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/tools/lazygit/default.nix b/pkgs/development/tools/lazygit/default.nix
+index a0bdfdb083d2..02b4d8abf247 100644
+--- a/pkgs/development/tools/lazygit/default.nix
++++ b/pkgs/development/tools/lazygit/default.nix
+@@ -1,12 +1,8 @@
+-{ stdenv, buildGoPackage, fetchFromGitHub }:
++{ stdenv, buildGoModule, fetchFromGitHub }:
+ 
+-buildGoPackage rec {
++buildGoModule rec {
+   pname = "lazygit";
+-  version = "0.22.1";
+-
+-  goPackagePath = "github.com/jesseduffield/lazygit";
+-
+-  subPackages = [ "." ];
++  version = "0.22.8";
+ 
+   src = fetchFromGitHub {
+     owner = "jesseduffield";
+@@ -15,6 +11,11 @@ buildGoPackage rec {
+     sha256 = "1jq093nsfh7xqvsjvaad9wvqd3rjrpyp5fl8qxwbhaj3sxx19v7g";
+   };
+ 
++  vendorSha256 = null;
++  subPackages = [ "." ];
++
++  buildFlagsArray = [ "-ldflags=-X main.version=${version} -X main.buildSource=nix" ];
++
+   meta = with stdenv.lib; {
+     description = "Simple terminal UI for git commands";
+     homepage = "https://github.com/jesseduffield/lazygit";
