@@ -1,15 +1,32 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "wkral" <wkral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: riscv-gnu-toolchain
-Date: Fri, 18 Sep 2020 19:34:17 +0000
-Message-ID: <98220.c695048652@nixpkgs.nixlore.dev>
-In-Reply-To: <98220@nixpkgs.nixlore.dev>
-References: <98220@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.irc: fix build
+Date: Fri, 18 Sep 2020 19:56:05 +0000
+Message-ID: <98232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98220#issuecomment-695048652
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98232
+X-GitHub-Login: wkral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What exactly are you looking for? nixpkgs does have support for cross-compiling to riscv, e.g. you can just build gnu hello with `nix-build -A pkgsCross.riscv64.hello` in a nixpkgs checkout.
+###### Motivation for this change
+ZHF: #97479
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98232
+base-commit: 7e120085693d7fb6a33d78dbae9e0934e043f85e
