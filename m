@@ -1,29 +1,36 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/monit: add ryantm as maintainer
-Date: Sat, 19 Sep 2020 05:11:39 +0000
-Message-ID: <98261.patch.16b94bf2314e@nixpkgs.nixlore.dev>
-In-Reply-To: <98261@nixpkgs.nixlore.dev>
-References: <98261@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitolite: fix updating of gitweb access list and description
+Date: Sat, 19 Sep 2020 05:37:50 +0000
+Message-ID: <98262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98261/commits/16b94bf2314e44a67fc346bfd84fddfa043e94ff
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98262
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/monitoring/monit.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
+Currently when `git push` a gitolite repository:
+```
+remote: /nix/store/apcg7hcpaiy5ajy73y59fxhddxgszz4f-gitolite-3.6.12/bin/triggers/post-compile/update-gitweb-access-list: line 39: perl: command not found
+remote: /nix/store/apcg7hcpaiy5ajy73y59fxhddxgszz4f-gitolite-3.6.12/bin/triggers/post-compile/update-description-file: line 13: perl: command not found
+```
+###### Things done
+- [X] Add `perl` to `gitolite-shell`'s `PATH.
 
-diff --git a/nixos/modules/services/monitoring/monit.nix b/nixos/modules/services/monitoring/monit.nix
-index ca9352272174..379ee967620e 100644
---- a/nixos/modules/services/monitoring/monit.nix
-+++ b/nixos/modules/services/monitoring/monit.nix
-@@ -43,4 +43,6 @@ in
-     };
- 
-   };
-+
-+  meta.maintainers = with maintainers; [ ryantm ];
- }
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98262
+base-commit: 4418b3796e386e031dbfd301f6108492c8500b88
