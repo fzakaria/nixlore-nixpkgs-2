@@ -1,25 +1,35 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnetCorePackages.aspnetcore_3_1: 3.1.5 -> 3.1.8
-Date: Sat, 19 Sep 2020 14:38:41 +0000
-Message-ID: <97805.r492002746@nixpkgs.nixlore.dev>
-In-Reply-To: <97805@nixpkgs.nixlore.dev>
-References: <97805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] add nodePackages vega-cli and vega-lite
+Date: Sat, 19 Sep 2020 14:49:42 +0000
+Message-ID: <97908.c695225347@nixpkgs.nixlore.dev>
+In-Reply-To: <97908@nixpkgs.nixlore.dev>
+References: <97908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97805#pullrequestreview-492002746
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97908#issuecomment-695225347
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@MMesch after fixing once more the indentation, please apply this patch:
 
-##### Reviewed points
+```patch
+diff --git i/pkgs/development/node-packages/default.nix w/pkgs/development/node-packages/default.nix
+index 71b9bd77411..8d8d9fc89ae 100644
+--- i/pkgs/development/node-packages/default.nix
++++ w/pkgs/development/node-packages/default.nix
+@@ -181,6 +181,8 @@ let
+         # https://sharp.pixelplumbing.com/install
+         vips
+ 
++        libsecret
++        self.node-gyp-build
+         self.node-pre-gyp
+       ];
+     };
+```
 
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] package build on x86_64-linux
-- [x] executables tested on x86_64-linux
-- [x] all depending packages build
+And commit it as: `joplin: fix build by adding libsecret and node-gyp-build`.
 
-Reviewed-by: felschr <felschr@users.noreply.github.com>
+It's not related to your PR, but these are new deps that your update to all of node packages require - since you ran `./generate.sh`.
