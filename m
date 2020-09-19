@@ -1,21 +1,17 @@
-From: "Sorixelle" <Sorixelle@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam does not run anymore
-Date: Sat, 19 Sep 2020 07:43:06 +0000
-Message-ID: <97234.c695179213@nixpkgs.nixlore.dev>
-In-Reply-To: <97234@nixpkgs.nixlore.dev>
-References: <97234@nixpkgs.nixlore.dev>
+Subject: Re: ghc won't bootstrap on aarch64-linux anymore
+Date: Sat, 19 Sep 2020 07:55:16 +0000
+Message-ID: <97407.c695180334@nixpkgs.nixlore.dev>
+In-Reply-To: <97407@nixpkgs.nixlore.dev>
+References: <97407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97234#issuecomment-695179213
-X-GitHub-Login: Sorixelle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97407#issuecomment-695180334
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is a bug in buildFHSUserEnvBubblewrap. Running Steam with `bash -x steam` to get some debugging info on the wrapper script, `auto_mounts` ends up being set to the following value:
+I've now tried running exactly the patchelf command that happens during the ghc build, with patchelf 0.9, 0.10, 0.11 and 0.12.
 
-```
-auto_mounts=' --bind /boot /boot --bind /home /home --bind /lost+found /lost+found --bind /opt /opt --bind /root /root --bind /run /run --bind /srv /srv --bind /sys /sys --bind /System Volume Information /System Volume Information --bind /tmp /tmp --bind /var /var'
-```
-
-My guess is that because the folder name has spaces in it, and it's not being quoted, those spaces are messing up the arguments to bwrap.
+In all 4 cases, the resulting binary segfaults with the exact same symptoms. I'm puzzled as to how this ever worked frankly. patchelf is broken, but this is not new brokenness.
