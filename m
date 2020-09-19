@@ -1,15 +1,24 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "rpearce" <rpearce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: fix dead link
-Date: Sat, 19 Sep 2020 13:21:12 +0000
-Message-ID: <98272.merged.1600521672@nixpkgs.nixlore.dev>
-In-Reply-To: <98272@nixpkgs.nixlore.dev>
-References: <98272@nixpkgs.nixlore.dev>
+Subject: Add gh (GitHub) CLI
+Date: Sat, 19 Sep 2020 13:43:52 +0000
+Message-ID: <98279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98272
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98279
+X-GitHub-Login: rpearce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe3a49fd9047a1f14cc139d1833f588897468897.
+**Project description**
+The official `gh` (GitHub) CLI is now at `v1.0.0`.
+
+**Metadata**
+
+* homepage URL: https://github.com/cli/cli
+* source URL: https://github.com/cli/cli/releases/tag/v1.0.0
+* license: MIT
+* platforms: linux, darwin, windows
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/98279
