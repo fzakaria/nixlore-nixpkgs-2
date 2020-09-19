@@ -1,65 +1,66 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] truvari: 1.3.4 -> 2.0.2, fixing build
-Date: Sat, 19 Sep 2020 14:38:38 +0000
-Message-ID: <98283.patch.ecd588683028@nixpkgs.nixlore.dev>
-In-Reply-To: <98283@nixpkgs.nixlore.dev>
-References: <98283@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.xpadneo: 0.8.2 -> 0.8.3
+Date: Sat, 19 Sep 2020 14:52:59 +0000
+Message-ID: <98284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98283/commits/ecd588683028b29c92c61b9f1cf685431482efd4
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98284
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-seeing it has no tests, use pythonImportsCheck in an attempt to detect
-total breakage, even though it's not intended to be used as an importable
-module
----
- .../science/biology/truvari/default.nix       | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+###### Motivation for this change
+Upgrade to the latest release: https://github.com/atar-axis/xpadneo/releases/tag/v0.8.3
 
-diff --git a/pkgs/applications/science/biology/truvari/default.nix b/pkgs/applications/science/biology/truvari/default.nix
-index 84cc9909a48d..fffeca2c740c 100644
---- a/pkgs/applications/science/biology/truvari/default.nix
-+++ b/pkgs/applications/science/biology/truvari/default.nix
-@@ -5,13 +5,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "truvari";
--  version = "1.3.4";
-+  version = "2.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "spiralgenetics";
-     repo = "truvari";
-     rev = "v${version}";
--    sha256 = "1bph7v48s7pyfagz8a2fzl5fycjliqzn5lcbv3m2bp2ih1f1gd1v";
-+    sha256 = "0lp1wnldjv92k4ncga1h0icb0dpjsrx427vggg40x04a7kp9lwx0";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [
-@@ -21,15 +21,16 @@ python3Packages.buildPythonApplication rec {
-     pysam
-     pyfaidx
-     intervaltree
-+    pytabix
-+    acebinf
-+    bwapy
-+    joblib
-+    pandas
-   ];
- 
--  prePatch = ''
--    substituteInPlace ./setup.py \
--      --replace '"progressbar2==3.41.0",' '"progressbar2",' \
--      --replace '"pysam==0.15.2",' '"pysam",' \
--      --replace '"pyfaidx==0.5.5.2",' '"pyfaidx",' \
--      --replace '"intervaltree==3.0.2",' '"intervaltree",'
--  '';
-+  # no tests
-+  doCheck = false;
-+  pythonImportsCheck = [ "truvari" ];
- 
-   meta = with lib; {
-     description = "Structural variant comparison tool for VCFs";
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+  ```
+  17 packages built:
+  linuxPackages-libre.xpadneo linuxPackages.xpadneo linuxPackages_4_14.xpadneo linuxPackages_4_19.xpadneo linuxPackages_4_4.xpadneo linuxPackages_4_9.xpadneo linuxPackages_5_7.xpadneo linuxPackages_5_8.xpadneo linuxPackages_hardened.xpadneo linuxPackages_latest-libre.xpadneo linuxPackages_latest_hardened.xpadneo linuxPackages_latest_xen_dom0.xpadneo linuxPackages_latest_xen_dom0_hardened.xpadneo linuxPackages_testing_bcachefs.xpadneo linuxPackages_xen_dom0.xpadneo linuxPackages_xen_dom0_hardened.xpadneo linuxPackages_zen.xpadneo
+  ```
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+  No binary files. Enabled with `hardware.xpadneo.enable = true` & tested through use of Xbox One controller.
+
+  Tested:
+  - Bluetooth connectivity
+  - All buttons
+  - Rumble support
+
+  ```
+  > modinfo hid_xpadneo
+  filename:       /run/current-system/kernel-modules/lib/modules/5.8.10/extra/hid-xpadneo.ko.xz
+  version:        0.8.3
+  description:    Linux kernel driver for Xbox ONE S+ gamepads (BT), incl. FF
+  author:         Florian Dollinger <dollinger.florian@gmx.de>
+  license:        GPL
+  srcversion:     B33227CF7366F36E942D975
+  alias:          hid:b0005g*v0000045Ep00000B05
+  alias:          hid:b0005g*v0000045Ep000002E0
+  alias:          hid:b0005g*v0000045Ep000002FD
+  depends:        hid,ff-memless
+  retpoline:      Y
+  name:           hid_xpadneo
+  vermagic:       5.8.10 SMP mod_unload
+  parm:           debug_level:(u8) Debug information level: 0 (none) to 3+ (most verbose). (byte)
+  parm:           combined_z_axis:(bool) Combine the triggers to form a single axis. 1: combine, 0: do not combine. (bool)
+  parm:           trigger_rumble_mode:(u8) Trigger rumble mode. 0: pressure, 1: directional, 2: disable. (byte)
+  parm:           rumble_attenuation:(u8) Attenuate the rumble strength: all[,triggers] 0 (none, full rumble) to 100 (max, no rumble). (array of byte)
+  parm:           ff_connect_notify:(bool) Connection notification using force feedback. 1: enable, 0: disable. (bool)
+      parm:           gamepad_compliance:(bool) Adhere to Linux Gamepad Specification by using signed axis values. 1: enable, 0: disable. (bool)
+  parm:           disable_deadzones:(bool) Disable dead zone handling for raw processing by Wine/Proton, confuses joydev. 0: disable, 1: enable. (bool)
+  parm:           quirks:(string) Override device quirks, specify as: "MAC1:quirks1[,...16]", MAC format = 11:22:33:44:55:66, no pulse parameters = 1, no trigger rumble = 2, no motor masking = 4, use Linux button mappings = 16, use Nintendo mappings = 32 (array of charp)
+  ```
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98284
+base-commit: a9953f1eade4003516603611a4e9b05d76cfc643
