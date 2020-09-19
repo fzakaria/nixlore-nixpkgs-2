@@ -1,17 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.graspy: 0.2.0 -> 0.3.0; unbreak tests
-Date: Sat, 19 Sep 2020 11:23:24 +0000
-Message-ID: <97695.c695201254@nixpkgs.nixlore.dev>
-In-Reply-To: <97695@nixpkgs.nixlore.dev>
-References: <97695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] add nodePackages vega-cli and vega-lite
+Date: Sat, 19 Sep 2020 11:41:19 +0000
+Message-ID: <97908.rc491398764@nixpkgs.nixlore.dev>
+In-Reply-To: <97908@nixpkgs.nixlore.dev>
+References: <97908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97695#issuecomment-695201254
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97908#discussion_r491398764
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-WFM macos 10.14.
+> diff --git a/pkgs/development/node-packages/default.bak b/pkgs/development/node-packages/default.bak
+> @@ -0,0 +1,200 @@
+> +{ pkgs, nodejs, stdenv }:
 
-`hyppo` tests are a bit :sweat: though
+This file is a Git rebase leftover right?
