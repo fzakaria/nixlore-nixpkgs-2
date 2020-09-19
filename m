@@ -1,38 +1,37 @@
 From: "Yves Fischer" <yvesf+git@xapek.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] qcad: 3.25.0.0 -> 3.25.2.0
-Date: Sat, 19 Sep 2020 20:23:32 +0000
-Message-ID: <98290.patch.ea72791b9bfe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] qcad: fix library browser
+Date: Sat, 19 Sep 2020 20:23:33 +0000
+Message-ID: <98290.patch.2f934a967c67@nixpkgs.nixlore.dev>
 In-Reply-To: <98290@nixpkgs.nixlore.dev>
 References: <98290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98290/commits/ea72791b9bfe3303635484daa6f5bc772ce590f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98290/commits/2f934a967c67423d842c813ed5c1275e7a1e58d4
 X-GitHub-Login: yvesf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+the drawing library of qcad uses qt's database abstract for sqlite.
+
+Somehow the libqsqlite library file is not found in the default
+location. As workaround it is copied to the qcad library directory.
 ---
- pkgs/applications/misc/qcad/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/qcad/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/applications/misc/qcad/default.nix b/pkgs/applications/misc/qcad/default.nix
-index 26b6f3297644..0472a88c356b 100644
+index 0472a88c356b..ad3c884f25e5 100644
 --- a/pkgs/applications/misc/qcad/default.nix
 +++ b/pkgs/applications/misc/qcad/default.nix
-@@ -11,13 +11,13 @@
+@@ -61,6 +61,10 @@ mkDerivationWith stdenv.mkDerivation rec {
+     cp -r plugins $out/lib/plugins
+     cp -r patterns $out/lib/patterns
  
- mkDerivationWith stdenv.mkDerivation rec {
-   pname = "qcad";
--  version = "3.25.0.0";
-+  version = "3.25.2.0";
++    # workaround to fix the library browser:
++    rm -r $out/lib/plugins/sqldrivers
++    ln -s -t $out/lib/plugins ${qt5.qtbase}/${qt5.qtbase.qtPluginPrefix}/sqldrivers
++
+     install -Dm644 scripts/qcad_icon.svg $out/share/icons/hicolor/scalable/apps/qcad.svg
  
-   src = fetchFromGitHub {
-     owner = "qcad";
-     repo = "qcad";
-     rev = "v${version}";
--    sha256 = "07qph2645m1wi9yi04ixdvx8dli03q1vimj3laqdmnpipi54lljc";
-+    sha256 = "1lz6q9n2p0l7k8rwqsdj6av9p3426423g5avc4y6s7nbk36280mz";
-   };
- 
-   patches = [
+     runHook postInstall
