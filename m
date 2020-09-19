@@ -1,32 +1,17 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "gperciva" <gperciva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avy: 2017.10.16 -> cav19
-Date: Sat, 19 Sep 2020 20:53:05 +0000
-Message-ID: <98239.rc491526369@nixpkgs.nixlore.dev>
-In-Reply-To: <98239.patch.40722346b81d@nixpkgs.nixlore.dev>
-References: <98239@nixpkgs.nixlore.dev> <98239.patch.40722346b81d@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_scrypt:_1.3.0_=E2=86=92_1.3.1,_build_library,_e?= =?utf-8?q?nable_tests?=
+Date: Sat, 19 Sep 2020 21:04:20 +0000
+Message-ID: <98059.c695355910@nixpkgs.nixlore.dev>
+In-Reply-To: <98059@nixpkgs.nixlore.dev>
+References: <98059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98239#discussion_r491526369
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98059#issuecomment-695355910
+X-GitHub-Login: gperciva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/avy/default.nix b/pkgs/applications/science/logic/avy/default.nix
-> @@ -1,13 +1,13 @@
->  { stdenv, fetchgit, cmake, zlib, boost }:
->  
-> -stdenv.mkDerivation {
-> +stdenv.mkDerivation rec {
->    pname = "avy";
-> -  version = "2017.10.16";
-> +  version = "cav19";
+@sternenseemann has correctly summarized scrypt's position about `scrypt_kdf()`: that's the intended public API for `libscrypt-kdf`.  `crypto_scrypt()` was the function to use before we had a library, when people just copied our files into their projects directly.
 
-The version must start with a decimal digit, this will be interpreted as having package name "avy-cav19":
-
-    nix-repl> builtins.parseDrvName "avy-cav19"
-    { name = "avy-cav19"; version = ""; }
-
-I would suggest continuing with the date based format and put cav19 as a comment, i.e., something like
-
-    version = "2020-mm-dd"; # Date of the "cav19" tag.
+We'll be updating our `README.md` and website soon.
