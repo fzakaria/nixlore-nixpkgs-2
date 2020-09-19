@@ -1,25 +1,15 @@
-From: "jeff-hykin" <jeff-hykin@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv: enable videoio on darwin
-Date: Sat, 19 Sep 2020 14:59:42 +0000
-Message-ID: <97633.c695232723@nixpkgs.nixlore.dev>
-In-Reply-To: <97633@nixpkgs.nixlore.dev>
-References: <97633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dotnetCorePackages.sdk_3_1: 3.1.102 -> 3.1.402
+Date: Sat, 19 Sep 2020 15:02:54 +0000
+Message-ID: <97803.c695234245@nixpkgs.nixlore.dev>
+In-Reply-To: <97803@nixpkgs.nixlore.dev>
+References: <97803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97633#issuecomment-695232723
-X-GitHub-Login: jeff-hykin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97803#issuecomment-695234245
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You can also just run the following to get a nix-shell with the package available:
-> 
-> ```
-> nix-shell -I nixpkgs=https://github.com/marsam/nixpkgs/archive/1966a0a4e1c1e07991406e3b90e3b088df252aea.tar.gz -p opencv4 python3Packages.opencv4
-> ```
-
-That is awesome! Thanks @mjlbach 
-
-Using that I tested the change just now, and can confirm it works 👍 
-
-thanks @marsam for merging this in
+Yes, I'd assume this falls under https://nixos.org/manual/nixpkgs/stable/#submitting-changes-hotfixing-pull-requests.
