@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.sslyze: downgrade cryptography to 2.9
-Date: Sat, 19 Sep 2020 18:01:06 +0000
-Message-ID: <98255.c695338624@nixpkgs.nixlore.dev>
-In-Reply-To: <98255@nixpkgs.nixlore.dev>
-References: <98255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avy: 2017.10.16 -> cav19
+Date: Sat, 19 Sep 2020 18:27:19 +0000
+Message-ID: <98239.c695341529@nixpkgs.nixlore.dev>
+In-Reply-To: <98239@nixpkgs.nixlore.dev>
+References: <98239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98255#issuecomment-695338624
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98239#issuecomment-695341529
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mark the package as broken, then?
+Builds happily, linux x86_64.
