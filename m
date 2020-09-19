@@ -1,83 +1,45 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/14] doc: Undocument attr-set of passthru.updateScript
-Date: Sat, 19 Sep 2020 23:10:11 +0000
-Message-ID: <98304.patch.c1b05442ffd6@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/14] maintainers/scripts/update.nix: run update script with UPDATE_NIX_ATTR_PATH
+Date: Sat, 19 Sep 2020 23:10:12 +0000
+Message-ID: <98304.patch.0c5ddf335836@nixpkgs.nixlore.dev>
 In-Reply-To: <98304@nixpkgs.nixlore.dev>
 References: <98304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98304/commits/c1b05442ffd6cf3cf529cad469bebe8169b156e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98304/commits/0c5ddf335836c521215ecc9bfbb07ba45256a7df
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We no longer need it for most use cases so I am making it experimental.
-
-I have something in mind where it might be useful in the future (customizing commit messages)
-but for now, it would only confuse people.
+The environment variable will contain the attribute path the script is supposed to update.
 ---
- doc/stdenv/stdenv.xml | 43 -------------------------------------------
- 1 file changed, 43 deletions(-)
+ doc/stdenv/stdenv.xml         | 1 +
+ maintainers/scripts/update.py | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/doc/stdenv/stdenv.xml b/doc/stdenv/stdenv.xml
-index 6962c57a6acb..d33ee382d0b5 100644
+index d33ee382d0b5..6b74e96aad55 100644
 --- a/doc/stdenv/stdenv.xml
 +++ b/doc/stdenv/stdenv.xml
-@@ -474,14 +474,6 @@ passthru.updateScript = writeScript "update-zoom-us" ''
-       The attribute can also contain a list, a script followed by arguments to be passed to it:
+@@ -475,6 +475,7 @@ passthru.updateScript = writeScript "update-zoom-us" ''
  <programlisting>
  passthru.updateScript = [ ../../update.sh pname "--requested-release=unstable" ];
--</programlisting>
--      Finally, the attribute can be an attribute set, listing the attribute path and extra supported features in addition to command.
--<programlisting>
--passthru.updateScript = {
--  command = [ ../../update.sh pname ];
--  attrPath = pname;
--  supportedFeatures = [ … ];
--};
  </programlisting>
++      The script will be run with <variable>UPDATE_NIX_ATTR_PATH</variable> environment variable set to the attribute path it is supposed to update.
        <note>
         <para>
-@@ -489,41 +481,6 @@ passthru.updateScript = {
-        </para>
-       </note>
-      </para>
--     <para>
--       <filename>maintainers/scripts/update.nix</filename> also supports automatically creating commits by running it with <literal>--argstr commit true</literal>. Neither declaring the <variable>attrPath</variable> attribute, or adding a <literal>commit</literal> to <variable>supportedFeatures</variable> and <link xlink:href="#var-passthru-updateScript-commit">modifying the script accordingly</link> is required. It might be useful if you want to customize the values to something else than what <filename>update.nix</filename> detects.
--     </para>
--     <variablelist>
--      <title>Supported features</title>
--      <varlistentry xml:id="var-passthru-updateScript-commit">
--       <term>
--        <varname>commit</varname>
--       </term>
--       <listitem>
--        <para>
--         Whenever the update script exits with <literal>0</literal> return
--         status, it is expected to print a JSON list containing an object for
--         each updated attribute. Empty list can be returned when the script did
--         not update any files: for example, when the attribute is already the
--         latest version. The required keys can be seen below:
--<programlisting>
--[
--  {
--    "attrPath": "volume_key",
--    "oldVersion": "0.3.11",
--    "newVersion": "0.3.12",
--    "files": [
--      "/path/to/nixpkgs/pkgs/development/libraries/volume-key/default.nix"
--    ]
--  }
--]
--</programlisting>
--        </para>
--        <para>
--          When the returned array contains exactly one object (e.g. <literal>[{}]</literal>), keys can be omitted and will be determined automatically. Finding out <variable>newVersion</variable> requires <variable>attrPath</variable> to be present either in the update script output or passed to the <variable>passthru.updateScript</variable> attribute set.
--        </para>
--       </listitem>
--      </varlistentry>
--     </variablelist>
-      <para>
-       For information about how to run the updates, execute <command>nix-shell maintainers/scripts/update.nix</command>.
-      </para>
+         The script will be usually run from the root of the Nixpkgs repository but you should not rely on that. Also note that the update scripts will be run in parallel by default; you should avoid running <command>git commit</command> or any other commands that cannot handle that.
+diff --git a/maintainers/scripts/update.py b/maintainers/scripts/update.py
+index 61387ee8cb33..74e36eaf80c6 100644
+--- a/maintainers/scripts/update.py
++++ b/maintainers/scripts/update.py
+@@ -39,7 +39,7 @@ async def run_update_script(merge_lock: asyncio.Lock, temp_dir: Optional[Tuple[s
+     eprint(f" - {package['name']}: UPDATING ...")
+ 
+     try:
+-        update_process = await check_subprocess(*package['updateScript'], stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE, cwd=worktree)
++        update_process = await check_subprocess('env', f"UPDATE_NIX_ATTR_PATH={package['attrPath']}", *package['updateScript'], stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE, cwd=worktree)
+         update_info = await update_process.stdout.read()
+ 
+         await merge_changes(merge_lock, package, update_info, temp_dir)
