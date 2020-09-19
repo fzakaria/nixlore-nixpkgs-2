@@ -1,64 +1,15 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "nixos/monit: Allow splitting the config in multiple files"
-Date: Sat, 19 Sep 2020 04:58:07 +0000
-Message-ID: <98259.patch.61863c5155c8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nixos/monit: Allow splitting the config in multiple files"
+Date: Sat, 19 Sep 2020 04:58:54 +0000
+Message-ID: <98259.c695165016@nixpkgs.nixlore.dev>
 In-Reply-To: <98259@nixpkgs.nixlore.dev>
 References: <98259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98259/commits/61863c5155c8b324ac3d16f77b726c7ee3d9bd2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98259#issuecomment-695165016
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/monitoring/monit.nix | 18 ++++--------------
- 1 file changed, 4 insertions(+), 14 deletions(-)
-
-diff --git a/nixos/modules/services/monitoring/monit.nix b/nixos/modules/services/monitoring/monit.nix
-index aa51b83912ce..ca9352272174 100644
---- a/nixos/modules/services/monitoring/monit.nix
-+++ b/nixos/modules/services/monitoring/monit.nix
-@@ -4,29 +4,19 @@ with lib;
- 
- let
-   cfg = config.services.monit;
--  extraConfig = pkgs.writeText "monitConfig" cfg.extraConfig;
- in
- 
- {
--  imports = [
--    (mkRenamedOptionModule [ "services" "monit" "config" ] ["services" "monit" "extraConfig" ])
--  ];
--
-   options.services.monit = {
- 
-     enable = mkEnableOption "Monit";
- 
--    configFiles = mkOption {
--      type = types.listOf types.path;
--      default = [];
--      description = "List of paths to be included in the monitrc file";
--    };
--
--    extraConfig = mkOption {
-+    config = mkOption {
-       type = types.lines;
-       default = "";
--      description = "Additional monit config as string";
-+      description = "monitrc content";
-     };
-+
-   };
- 
-   config = mkIf cfg.enable {
-@@ -34,7 +24,7 @@ in
-     environment.systemPackages = [ pkgs.monit ];
- 
-     environment.etc.monitrc = {
--      text = concatMapStringsSep "\n" (path: "include ${path}")  (cfg.configFiles ++ [extraConfig]);
-+      text = cfg.config;
-       mode = "0400";
-     };
- 
+cc @JoeDupuis @Lassulus
