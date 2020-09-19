@@ -1,50 +1,38 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] xmlbird: fix build with python 3.8
-Date: Sat, 19 Sep 2020 21:52:03 +0000
-Message-ID: <98298.patch.06284508832a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] birdfont: fix build on non-nixos/debian systems
+Date: Sat, 19 Sep 2020 21:52:04 +0000
+Message-ID: <98298.patch.2eafdb65aa34@nixpkgs.nixlore.dev>
 In-Reply-To: <98298@nixpkgs.nixlore.dev>
 References: <98298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98298/commits/06284508832a5189fe769d98bba69b3dbcf0d0c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98298/commits/2eafdb65aa34fed553b86ee02dc2a16cb87d39ab
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also force use of gccStdenv to fix darwin build
+to do this we need to prevent platform.version() from using uname to
+discover this is a debian kernel and try dpkg nonsense
 ---
- pkgs/tools/misc/birdfont/xmlbird.nix | 6 +++++-
- pkgs/top-level/all-packages.nix      | 2 +-
- 2 files changed, 6 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/birdfont/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/birdfont/xmlbird.nix b/pkgs/tools/misc/birdfont/xmlbird.nix
-index e5ad56376cac..eddcba1c9c89 100644
---- a/pkgs/tools/misc/birdfont/xmlbird.nix
-+++ b/pkgs/tools/misc/birdfont/xmlbird.nix
-@@ -13,7 +13,11 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ glib ];
+diff --git a/pkgs/tools/misc/birdfont/default.nix b/pkgs/tools/misc/birdfont/default.nix
+index bdf68d708a5d..7cec0cab996e 100644
+--- a/pkgs/tools/misc/birdfont/default.nix
++++ b/pkgs/tools/misc/birdfont/default.nix
+@@ -14,7 +14,12 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ python3 pkgconfig vala_0_44 gobject-introspection wrapGAppsHook ];
+   buildInputs = [ xmlbird libgee cairo gdk-pixbuf glib gtk3 webkitgtk libnotify sqlite gsettings-desktop-schemas ];
  
 -  postPatch = "patchShebangs .";
 +  postPatch = ''
-+    substituteInPlace configure \
-+      --replace 'platform.dist()[0]' '"nix"'
++    substituteInPlace install.py \
++      --replace 'platform.version()' '"Nix"'
++
 +    patchShebangs .
 +  '';
  
    buildPhase = "./build.py";
  
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 07625de358c1..574ecbb3f70d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2560,7 +2560,7 @@ in
-   biblatex-check = callPackage ../tools/typesetting/biblatex-check { };
- 
-   birdfont = callPackage ../tools/misc/birdfont { };
--  xmlbird = callPackage ../tools/misc/birdfont/xmlbird.nix { };
-+  xmlbird = callPackage ../tools/misc/birdfont/xmlbird.nix { stdenv = gccStdenv; };
- 
-   blastem = callPackage ../misc/emulators/blastem {
-     inherit (python27Packages) pillow;
