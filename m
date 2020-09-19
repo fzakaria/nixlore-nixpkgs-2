@@ -1,15 +1,17 @@
-From: "KaiHa" <KaiHa@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] haskellPackages.sbv: fix tests
-Date: Sat, 19 Sep 2020 10:17:12 +0000
-Message-ID: <98269.c695195063@nixpkgs.nixlore.dev>
-In-Reply-To: <98269@nixpkgs.nixlore.dev>
-References: <98269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages.junos_eznc: fix build by packaging missing dependencies
+Date: Sat, 19 Sep 2020 10:29:43 +0000
+Message-ID: <98253.c695196378@nixpkgs.nixlore.dev>
+In-Reply-To: <98253@nixpkgs.nixlore.dev>
+References: <98253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98269#issuecomment-695195063
-X-GitHub-Login: KaiHa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98253#issuecomment-695196378
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping @NixOS/nixos-release-managers
+LGTM, WFM macos 10.14 & linux x86_64
+
+@ofborg build python37Packages.junos_eznc python38Packages.junos_eznc python27Packages.textfsm python27Packages.yamlordereddictloader
