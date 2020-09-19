@@ -1,40 +1,45 @@
 From: "joncojonathan" <joncojonathan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] keepass: remove joncojonathan as maintainer
-Date: Sat, 19 Sep 2020 09:40:29 +0000
-Message-ID: <98266.patch.ff078a7e0f0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] gramps: remove joncojonathan as maintainer
+Date: Sat, 19 Sep 2020 09:40:30 +0000
+Message-ID: <98266.patch.609e3aa50777@nixpkgs.nixlore.dev>
 In-Reply-To: <98266@nixpkgs.nixlore.dev>
 References: <98266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98266/commits/ff078a7e0f0fe16fea672d83ab8dfe91417a93b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98266/commits/609e3aa50777ccea330366d3da2245a75a83834c
 X-GitHub-Login: joncojonathan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/keepass/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/gramps/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/keepass/default.nix b/pkgs/applications/misc/keepass/default.nix
-index 1d668e039bd0..d1a6154a0ef3 100644
---- a/pkgs/applications/misc/keepass/default.nix
-+++ b/pkgs/applications/misc/keepass/default.nix
-@@ -84,7 +84,7 @@ with builtins; buildDotnetPackage rec {
+diff --git a/pkgs/applications/misc/gramps/default.nix b/pkgs/applications/misc/gramps/default.nix
+index e5a2b87f16ef..09717cd64265 100644
+--- a/pkgs/applications/misc/gramps/default.nix
++++ b/pkgs/applications/misc/gramps/default.nix
+@@ -13,14 +13,13 @@ in buildPythonApplication rec {
+   pname = "gramps";
  
-   dynlibPath = stdenv.lib.makeLibraryPath [ gtk2 ];
+   nativeBuildInputs = [ wrapGAppsHook gettext ];
+-  buildInputs = [ intltool gtk3 gobject-introspection pango gnome3.gexiv2 ] 
++  buildInputs = [ intltool gtk3 gobject-introspection pango gnome3.gexiv2 ]
+     # Map support
+     ++ stdenv.lib.optional enableOSM osm-gps-map
+     # Graphviz support
+     ++ stdenv.lib.optional enableGraphviz graphviz
+     # Ghostscript support
+     ++ stdenv.lib.optional enableGhostscript ghostscript
+-    
+   ;
  
--  postInstall = 
-+  postInstall =
-   let
-     extractFDeskIcons = ./extractWinRscIconsToStdFreeDesktopDir.sh;
-   in
-@@ -108,7 +108,7 @@ with builtins; buildDotnetPackage rec {
-   meta = {
-     description = "GUI password manager with strong cryptography";
-     homepage = "http://www.keepass.info/";
--    maintainers = with stdenv.lib.maintainers; [ amorsillo obadz joncojonathan jraygauthier ];
-+    maintainers = with stdenv.lib.maintainers; [ amorsillo obadz jraygauthier ];
-     platforms = with stdenv.lib.platforms; all;
-     license = stdenv.lib.licenses.gpl2;
+   src = fetchFromGitHub {
+@@ -60,6 +59,5 @@ in buildPythonApplication rec {
+     description = "Genealogy software";
+     homepage = "https://gramps-project.org";
+     license = licenses.gpl2;
+-    maintainers = with maintainers; [ joncojonathan ];
    };
+ }
