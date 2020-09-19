@@ -1,17 +1,25 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jeff-hykin" <jeff-hykin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnetCorePackages.{aspnetcore,netcore,sdk}_2.1: 2.1.15 -> 2.1.22
-Date: Sat, 19 Sep 2020 14:59:02 +0000
-Message-ID: <97808.c695232484@nixpkgs.nixlore.dev>
-In-Reply-To: <97808@nixpkgs.nixlore.dev>
-References: <97808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencv: enable videoio on darwin
+Date: Sat, 19 Sep 2020 14:59:42 +0000
+Message-ID: <97633.c695232723@nixpkgs.nixlore.dev>
+In-Reply-To: <97633@nixpkgs.nixlore.dev>
+References: <97633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97808#issuecomment-695232484
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97633#issuecomment-695232723
+X-GitHub-Login: jeff-hykin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> You can also just run the following to get a nix-shell with the package available:
+> 
+> ```
+> nix-shell -I nixpkgs=https://github.com/marsam/nixpkgs/archive/1966a0a4e1c1e07991406e3b90e3b088df252aea.tar.gz -p opencv4 python3Packages.opencv4
+> ```
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/231
+That is awesome! Thanks @mjlbach 
+
+Using that I tested the change just now, and can confirm it works 👍 
+
+thanks @marsam for merging this in
