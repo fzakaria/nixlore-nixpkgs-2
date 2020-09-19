@@ -1,15 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] python3Packages.irc: fix build
-Date: Sat, 19 Sep 2020 01:23:58 +0000
-Message-ID: <98236.merged.1600478638@nixpkgs.nixlore.dev>
-In-Reply-To: <98236@nixpkgs.nixlore.dev>
-References: <98236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.runway-python: add missing deps
+Date: Sat, 19 Sep 2020 01:36:39 +0000
+Message-ID: <98063.c695146503@nixpkgs.nixlore.dev>
+In-Reply-To: <98063@nixpkgs.nixlore.dev>
+References: <98063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98236
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98063#issuecomment-695146503
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as c22c22bf6440ab045137cec6bf491c5383ea51cf.
+```
+https://github.com/NixOS/nixpkgs/pull/98063
+2 packages built:
+python37Packages.runway-python python38Packages.runway-python
+```
