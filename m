@@ -1,34 +1,33 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] imagemagick: 6.9.11-14 -> 6.9.11-29
-Date: Sat, 19 Sep 2020 18:32:17 +0000
-Message-ID: <98285@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imagemagick: 6.9.11-14 -> 6.9.11-29
+Date: Sat, 19 Sep 2020 18:32:18 +0000
+Message-ID: <98285.patch.3f3bc71c898d@nixpkgs.nixlore.dev>
+In-Reply-To: <98285@nixpkgs.nixlore.dev>
+References: <98285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98285/commits/3f3bc71c898d1acbdc4ebf85591f84485fe7af3b
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upstream update.
-
-Not sure if this should be against staging instead.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98285
-base-commit: 5ea751ca704a58d569926862e2d0e7eebcbc5f8d
+ pkgs/applications/graphics/ImageMagick/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
+index 7a2ae8e4d66f..c3945a57d270 100644
+--- a/pkgs/applications/graphics/ImageMagick/default.nix
++++ b/pkgs/applications/graphics/ImageMagick/default.nix
+@@ -13,8 +13,8 @@ let
+     else throw "ImageMagick is not supported on this platform.";
+ 
+   cfg = {
+-    version = "6.9.11-14";
+-    sha256 = "0x51vf48g75cfp0mbwf3ckmlwa6v00592xx3gvrqzjzx7vlayjyg";
++    version = "6.9.11-29";
++    sha256 = "0adjdpi91ya0g3v7y503n95833m25aibkim5swg5lnwjrba407hg";
+     patches = [];
+   }
+     # Freeze version on mingw so we don't need to port the patch too often.
