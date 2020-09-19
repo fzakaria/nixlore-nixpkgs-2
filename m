@@ -1,15 +1,26 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.pysdl2: fix build
-Date: Sat, 19 Sep 2020 22:28:54 +0000
-Message-ID: <98300.c695362504@nixpkgs.nixlore.dev>
-In-Reply-To: <98300@nixpkgs.nixlore.dev>
-References: <98300@nixpkgs.nixlore.dev>
+Subject: RFP: libavif
+Date: Sat, 19 Sep 2020 22:47:22 +0000
+Message-ID: <98303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98300#issuecomment-695362504
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98303
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds successfully on macos 10.14 & non-nixos linux x86_64. Seems like a slightly better approach than previously.
+**Project description**
+friendly, portable C implementation of the AV1 Image File Format
+
+**Metadata**
+
+* homepage URL: https://github.com/AOMediaCodec/libavif
+* source URL: https://github.com/AOMediaCodec/libavif
+* license: mit?
+* platforms: unix/linux
+
+Notes: Building with libaom recommended, provides "avifenc"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/98303
