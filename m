@@ -1,24 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.{segments,clldutils,csvw}: init
-Date: Sat, 19 Sep 2020 21:35:39 +0000
-Message-ID: <98297.c695358542@nixpkgs.nixlore.dev>
-In-Reply-To: <98297@nixpkgs.nixlore.dev>
-References: <98297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonic-lineup: 1.0.1 -> 1.1, fix build
+Date: Sat, 19 Sep 2020 21:37:25 +0000
+Message-ID: <98278.c695358745@nixpkgs.nixlore.dev>
+In-Reply-To: <98278@nixpkgs.nixlore.dev>
+References: <98278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98297#issuecomment-695358542
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98278#issuecomment-695358745
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 98297` [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- python37Packages.clldutils
-- python37Packages.csvw
-- python37Packages.segments
-- python38Packages.clldutils
-- python38Packages.csvw
-- python38Packages.segments
+WFM non-nixos linux x86_64
