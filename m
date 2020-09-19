@@ -1,21 +1,27 @@
 From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.48.2 -> 1.49.1
-Date: Sat, 19 Sep 2020 13:51:24 +0000
-Message-ID: <98189.r492000065@nixpkgs.nixlore.dev>
-In-Reply-To: <98189@nixpkgs.nixlore.dev>
-References: <98189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] corefonts: fix hash mismatch update
+Date: Sat, 19 Sep 2020 14:06:46 +0000
+Message-ID: <98122.r492000952@nixpkgs.nixlore.dev>
+In-Reply-To: <98122@nixpkgs.nixlore.dev>
+References: <98122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98189#pullrequestreview-492000065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98122#pullrequestreview-492000952
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Please set the change the commit message and PR title according to the [contribution guidelines](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+Good catch!
 
-Also, I realize that this was generated automatically, but it really helps if PRs have a correctly filled PR template:
+Result of `nixpkgs-review pr 98122` [1](https://github.com/Mic92/nixpkgs-review)
 
-https://github.com/NixOS/nixpkgs/blob/master/.github/PULL_REQUEST_TEMPLATE.md
+  1 package built:
+
+- corefonts
+
+I wondered what changed the fixed-output. Turns out it was 6dd3b54cccf8b1a4422c0cb42d0cdc2ae8593693.
+
+Reviewed-by: danieldk <danieldk@users.noreply.github.com>
