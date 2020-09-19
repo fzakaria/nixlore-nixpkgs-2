@@ -1,8 +1,8 @@
 From: "hannesweisbach" <hannesweisbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: KiCad: Create App Bundle with CMake fails on macOS CoreFoundation RPATH @rpath
-Date: Sat, 19 Sep 2020 14:28:35 +0000
-Message-ID: <98203.closed.1600525715@nixpkgs.nixlore.dev>
+Date: Sat, 19 Sep 2020 14:28:53 +0000
+Message-ID: <98203.reopened.1600525733@nixpkgs.nixlore.dev>
 In-Reply-To: <98203@nixpkgs.nixlore.dev>
 References: <98203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
