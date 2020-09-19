@@ -1,40 +1,21 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Sorixelle" <Sorixelle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ghc won't bootstrap on aarch64-linux anymore
-Date: Sat, 19 Sep 2020 07:36:48 +0000
-Message-ID: <97407.c695178632@nixpkgs.nixlore.dev>
-In-Reply-To: <97407@nixpkgs.nixlore.dev>
-References: <97407@nixpkgs.nixlore.dev>
+Subject: Re: Steam does not run anymore
+Date: Sat, 19 Sep 2020 07:43:06 +0000
+Message-ID: <97234.c695179213@nixpkgs.nixlore.dev>
+In-Reply-To: <97234@nixpkgs.nixlore.dev>
+References: <97234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97407#issuecomment-695178632
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97234#issuecomment-695179213
+X-GitHub-Login: Sorixelle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm managing to reproduce the crash by taking the ghc binary pre-patchelf and running `patchelf --set-rpath` twice on it. The crash doesn't even happen in ghc, it's ld-linux that can't process the rpath for some reason.
+I think this is a bug in buildFHSUserEnvBubblewrap. Running Steam with `bash -x steam` to get some debugging info on the wrapper script, `auto_mounts` ends up being set to the following value:
 
-```shell
-[nix-shell:~]$ ldd /nix/store/413gmmlyhiik8ckxbhm8wvk0fqc3nclh-ghc-8.6.5-binary/lib/ghc-8.6.5/bin/ghc
-Segmentation fault (core dumped)
+```
+auto_mounts=' --bind /boot /boot --bind /home /home --bind /lost+found /lost+found --bind /opt /opt --bind /root /root --bind /run /run --bind /srv /srv --bind /sys /sys --bind /System Volume Information /System Volume Information --bind /tmp /tmp --bind /var /var'
 ```
 
-But that's also reproducible on patchelf all the way to 0.9...
-
-```shell
-[nix-shell:~/patchelf]$ git checkout 0.9
-Previous HEAD position was e1e39f3 Update release.nix
-HEAD is now at 44b7f95 Update README
-
-[nix-shell:~/patchelf]$ autoreconf -is && ./configure && make
-...
-make[1]: Leaving directory '/home/ubuntu/patchelf'
-
-[nix-shell:~/patchelf]$ cp /nix/store/413gmmlyhiik8ckxbhm8wvk0fqc3nclh-ghc-8.6.5-binary/lib/ghc-8.6.5/bin/ghc.orig /tmp/ghc
-[nix-shell:~/patchelf]$ src/patchelf --set-rpath /foo/bar/lol /tmp/ghc
-[nix-shell:~/patchelf]$ src/patchelf --set-rpath /foo/bar/lol:/foo/bar/lol:/foo/bar/lol:/foo/bar/lol:/foo/bar/lol/foo/bar/lol:/foo/bar/lol/foo/bar/lol:/foo/bar/lol/foo/bar/lol:/foo/bar/lol/foo/bar/lol:/foo/bar/lol/foo/bar/lol:/foo/bar/lol/foo/bar/lol:/foo/bar/lol/foo/bar/lol:/foo/bar/lol/foo/bar/lol:/foo/bar/lol/foo/bar/lol:/foo/bar/lol/foo/bar/lol:/foo/bar/lol /tmp/ghc
-[nix-shell:~/patchelf]$ ldd /tmp/ghc
-Segmentation fault (core dumped)
-```
-
-The symptoms are exactly the same though, so I suspect there's a latent bug that happened to surface with 0.12 for some reason.
+My guess is that because the folder name has spaces in it, and it's not being quoted, those spaces are messing up the arguments to bwrap.
