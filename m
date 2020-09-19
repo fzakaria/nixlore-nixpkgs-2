@@ -1,23 +1,25 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] restic: allow prune without backup
-Date: Sat, 19 Sep 2020 14:51:05 +0000
-Message-ID: <97937.rc491462264@nixpkgs.nixlore.dev>
-In-Reply-To: <97937.rc487599430@nixpkgs.nixlore.dev>
-References: <97937@nixpkgs.nixlore.dev> <97937.rc487599430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnetCorePackages.{aspnetcore,netcore,sdk}_2.1: 2.1.15 -> 2.1.22
+Date: Sat, 19 Sep 2020 14:53:52 +0000
+Message-ID: <97808.r492003681@nixpkgs.nixlore.dev>
+In-Reply-To: <97808@nixpkgs.nixlore.dev>
+References: <97808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97937#discussion_r491462264
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97808#pullrequestreview-492003681
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/restic.nix b/nixos/modules/services/backup/restic.nix
-> @@ -96,7 +96,7 @@ in
->            type = types.listOf types.str;
->            default = [];
->            description = ''
-> -            Which paths to backup.
-> +            Which paths to backup.  May be left empty if pruneOpts is non-empty, in order to create a prune-only job.
+Approved.
 
-Done.
+##### Reviewed points
+
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package build on x86_64-linux
+- [x] executables tested on x86_64-linux
+- [x] all depending packages build
+
+Reviewed-by: felschr <felschr@users.noreply.github.com>
