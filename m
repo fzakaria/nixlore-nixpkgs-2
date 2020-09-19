@@ -1,16 +1,15 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bacnet-stack: init at 1.0.0
-Date: Fri, 18 Sep 2020 19:33:00 +0000
-Message-ID: <96872.c695048128@nixpkgs.nixlore.dev>
-In-Reply-To: <96872@nixpkgs.nixlore.dev>
-References: <96872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] [Reverted] Module-builtin assertions, disabling assertions and submodule assertions
+Date: Sat, 19 Sep 2020 01:06:44 +0000
+Message-ID: <97023.c695142687@nixpkgs.nixlore.dev>
+In-Reply-To: <97023@nixpkgs.nixlore.dev>
+References: <97023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96872#issuecomment-695048128
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97023#issuecomment-695142687
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-no we just need someone with mergeaccess to look at it
-@jonringer
+@Profpatsch The problem is that if a module is just `{ assertions = ...; }` this becomes ambiguous: Is it the NixOS option `assertions` or is it the module-builtin `assertions`? I'd rather avoid the confusion and explicitly call it something different
