@@ -1,38 +1,43 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [20.09] python2Packages.hickle: disable
-Date: Sat, 19 Sep 2020 01:05:33 +0000
-Message-ID: <98249@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python2Packages.hickle: disable
+Date: Sat, 19 Sep 2020 01:05:34 +0000
+Message-ID: <98249.patch.348bf044b83a@nixpkgs.nixlore.dev>
+In-Reply-To: <98249@nixpkgs.nixlore.dev>
+References: <98249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98249/commits/348bf044b83a938a730af259587a1c649d369b45
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-backport  #98064
 ```
   Processing ./hickle-4.0.1-py2-none-any.whl
   ERROR: Package 'hickle' requires a different Python: 2.7.18 not in '>=3.5'
 ```
+
 (cherry picked from commit f1325cdfe7da80f809c4c6f6d22a4d1a22c7422e)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98249
-base-commit: 497587ae2f47ff0b364aedde2c1172068ebc58d8
+ pkgs/development/python-modules/hickle/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/hickle/default.nix b/pkgs/development/python-modules/hickle/default.nix
+index f481509e6a37..9dec38f729f0 100644
+--- a/pkgs/development/python-modules/hickle/default.nix
++++ b/pkgs/development/python-modules/hickle/default.nix
+@@ -1,5 +1,6 @@
+ { buildPythonPackage
+ , fetchPypi
++, pythonOlder
+ , h5py
+ , numpy
+ , dill
+@@ -19,6 +20,7 @@
+ buildPythonPackage rec {
+   pname   = "hickle";
+   version = "4.0.1";
++  disabled = pythonOlder "3.5";
+ 
+   src = fetchPypi {
+     inherit pname version;
