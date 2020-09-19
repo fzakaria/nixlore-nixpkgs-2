@@ -1,76 +1,47 @@
-From: "Alvar Penning" <post@0x21.biz>
+From: "alapshin" <alapshin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dmenu: 4.9 -> 5.0
-Date: Sat, 19 Sep 2020 09:50:39 +0000
-Message-ID: <98267.patch.f6464bcad1e6@nixpkgs.nixlore.dev>
-In-Reply-To: <98267@nixpkgs.nixlore.dev>
-References: <98267@nixpkgs.nixlore.dev>
+Subject: Qt applications use Windows style regardless of style selected in KDE settings
+Date: Sat, 19 Sep 2020 09:50:54 +0000
+Message-ID: <98268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98267/commits/f6464bcad1e68c3cc6c7b96f358dcf8a3d3ce183
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98268
+X-GitHub-Login: alapshin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/dmenu/default.nix |  6 ++---
- pkgs/applications/misc/dmenu/xim.patch   | 31 ------------------------
- 2 files changed, 3 insertions(+), 34 deletions(-)
- delete mode 100644 pkgs/applications/misc/dmenu/xim.patch
+**Describe the bug**
+Various Qt applications (smplayer, qjackctl etc) use Windows style regardless of what style is selected in KDE System Settings.
+When I try to pass style via command line it doesn't work either.
+```
+qjackctl -style Breeze
+QApplication: invalid style override 'Breeze' passed, ignoring it.
+        Available styles: Breeze, Windows, Fusion
+```
 
-diff --git a/pkgs/applications/misc/dmenu/default.nix b/pkgs/applications/misc/dmenu/default.nix
-index e4d0c82c4176..f83c5fc7f01f 100644
---- a/pkgs/applications/misc/dmenu/default.nix
-+++ b/pkgs/applications/misc/dmenu/default.nix
-@@ -1,11 +1,11 @@
--{ stdenv, fetchurl, libX11, libXinerama, libXft, zlib, patches ? [ ./xim.patch ] }:
-+{ stdenv, fetchurl, libX11, libXinerama, libXft, zlib, patches ? null }:
- 
- stdenv.mkDerivation rec {
--  name = "dmenu-4.9";
-+  name = "dmenu-5.0";
- 
-   src = fetchurl {
-     url = "https://dl.suckless.org/tools/${name}.tar.gz";
--    sha256 = "0ia9nqr83bv6x247q30bal0v42chcj9qcjgv59xs6xj46m7iz5xk";
-+    sha256 = "1lvfxzg3chsgcqbc2vr0zic7vimijgmbvnspayx73kyvqi1f267y";
-   };
- 
-   buildInputs = [ libX11 libXinerama zlib libXft ];
-diff --git a/pkgs/applications/misc/dmenu/xim.patch b/pkgs/applications/misc/dmenu/xim.patch
-deleted file mode 100644
-index f77d48324da4..000000000000
---- a/pkgs/applications/misc/dmenu/xim.patch
-+++ /dev/null
-@@ -1,31 +0,0 @@
--Revert https://git.suckless.org/dmenu/commit/377bd37e212b1ec4c03a481245603c6560d0be22.html
--
--Upstream has reverted it after v4.9 in https://git.suckless.org/dmenu/commit/db6093f6ec1bb884f7540f2512935b5254750b30.html
----- a/dmenu.c
--+++ b/dmenu.c
--@@ -552,7 +552,7 @@ run(void)
-- 	XEvent ev;
-- 
-- 	while (!XNextEvent(dpy, &ev)) {
---		if (XFilterEvent(&ev, None))
--+		if (XFilterEvent(&ev, win))
-- 			continue;
-- 		switch(ev.type) {
-- 		case Expose:
--@@ -664,7 +664,6 @@ setup(void)
-- 	                XNClientWindow, win, XNFocusWindow, win, NULL);
-- 
-- 	XMapRaised(dpy, win);
---	XSetInputFocus(dpy, win, RevertToParent, CurrentTime);
-- 	if (embed) {
-- 		XSelectInput(dpy, parentwin, FocusChangeMask);
-- 		if (XQueryTree(dpy, parentwin, &dw, &w, &dws, &du) && dws) {
--@@ -730,8 +729,6 @@ main(int argc, char *argv[])
-- 
-- 	if (!setlocale(LC_CTYPE, "") || !XSupportsLocale())
-- 		fputs("warning: no locale support\n", stderr);
---	if (!XSetLocaleModifiers(""))
---		fputs("warning: no locale modifiers support\n", stderr);
-- 	if (!(dpy = XOpenDisplay(NULL)))
-- 		die("cannot open display");
-- 	screen = DefaultScreen(dpy);
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Select any style (Breeze, Fusion) in KDE System Settings
+2. Launch Qt application (smplayer for example)
+3. Application uses Windows style
+
+**Expected behavior**
+Qt applications should use style selected in KDE System Settings
+
+**Screenshots**
+![Screenshot_20200919_124746](https://user-images.githubusercontent.com/321946/93664316-8e609280-fa76-11ea-8197-646acdb48b3d.png)
+
+**Metadata**
+```
+- system: `"x86_64-linux"`
+ - host os: `Linux 5.7.19, NixOS, 21.03pre243690.441a7da8080 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(root): `"nixos-21.03pre243690.441a7da8080"`
+ - channels(alapshin): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/98268
