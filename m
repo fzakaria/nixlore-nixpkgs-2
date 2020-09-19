@@ -1,15 +1,15 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_how_to_update_julia_to_1.5.1_please_or_how_to_make_the_?= =?utf-8?q?=E2=80=9Duse-system-utf8proc-julia-1.3.patch=E2=80=9C_to_?= =?utf-8?q?=E2=80=9Duse-system-utf8proc-julia-1.5.patch=E2=80=9C_in_/home/?= =?utf-8?q?prehonor/Public/Code/nixpkgs/pkgs/development/compilers/julia/_?= =?utf-8?q?=3F?=
-Date: Sat, 19 Sep 2020 18:52:36 +0000
-Message-ID: <97778.closed.1600541556@nixpkgs.nixlore.dev>
-In-Reply-To: <97778@nixpkgs.nixlore.dev>
-References: <97778@nixpkgs.nixlore.dev>
+Subject: Re: zoom-us: problem signing in via google when chrome is default browser
+Date: Sat, 19 Sep 2020 19:00:16 +0000
+Message-ID: <97782.c695344811@nixpkgs.nixlore.dev>
+In-Reply-To: <97782@nixpkgs.nixlore.dev>
+References: <97782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97782#issuecomment-695344811
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Does it work with firefox? If not, sounds like an upstream issue to me - maybe they have updated their Google auth urls and the update hasn't landed in their releases. I can confirm that as of now we have their most updated version in Nixpkgs.
