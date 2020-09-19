@@ -1,15 +1,17 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snowsql: 1.2.5 -> 1.2.9
-Date: Fri, 18 Sep 2020 14:23:07 +0000
-Message-ID: <96374.merged.1600438987@nixpkgs.nixlore.dev>
-In-Reply-To: <96374@nixpkgs.nixlore.dev>
-References: <96374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add rtl_433 Prometheus exporter
+Date: Sat, 19 Sep 2020 05:03:52 +0000
+Message-ID: <96511.c695165470@nixpkgs.nixlore.dev>
+In-Reply-To: <96511@nixpkgs.nixlore.dev>
+References: <96511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96374
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96511#issuecomment-695165470
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 751779af38c48dbf2c9764623b0ec9f4565a99f7.
+FYI I'm now using this successfully on one of my systems. https://github.com/delroth/infra.delroth.net/commit/067c7092c2c4815c3fd0b64f84af662df5ba2bb9
+
+@WilliButz any way you could help move this PR forward? I've done some review passes already and I feel like it's in a good shape, modulo one comment on "how to enable the hardware.* support when the exporter is enabled" still pending.
