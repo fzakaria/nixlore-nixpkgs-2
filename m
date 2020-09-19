@@ -1,15 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pythonPackages.junos_eznc: fix build by packaging missing dependencies
-Date: Sat, 19 Sep 2020 12:06:12 +0000
-Message-ID: <98253.c695205278@nixpkgs.nixlore.dev>
-In-Reply-To: <98253@nixpkgs.nixlore.dev>
-References: <98253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] WIP: gnome3: Update all gnome3. packages
+Date: Sat, 19 Sep 2020 12:11:06 +0000
+Message-ID: <98216.c695205721@nixpkgs.nixlore.dev>
+In-Reply-To: <98216@nixpkgs.nixlore.dev>
+References: <98216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98253#issuecomment-695205278
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98216#issuecomment-695205721
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed up meta.maintainer**s** in textfsm and yamlordereddictloader.
+> @doronbehar I'm inclined to close this PR as we usually prefer to have an update commit for each package etc. (which #59372 actually allows to be done automatic), and we'd have to move it to a branch into nixpkgs anyways so the hydra jobset can run.
+
+History can be rewritten but certainly having a `gnome-3.38` branch in `NixOS/nixpkgs` would be better. I propose this scheme:
+
+1. Open a PR for merging a new branch `NixOS/gnome-3.38` into staging.
+2. Tell contributors to target their PRs to the branch `gnome-3.38`, or push directly to it, if permitted.
+3. Declare a hydra jobset for this `gnome-3.38` branch, while it's PR is open.
