@@ -1,15 +1,27 @@
-From: "penguwin" <penguwin@users.noreply.github.com>
+From: "LEXUGE" <LEXUGE@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knoxite: init at 2020-06-15
-Date: Thu, 17 Sep 2020 02:46:13 +0000
-Message-ID: <92809.c693775023@nixpkgs.nixlore.dev>
-In-Reply-To: <92809@nixpkgs.nixlore.dev>
-References: <92809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] minecraft-server: add declarative setting for ops.json
+Date: Sat, 19 Sep 2020 10:33:29 +0000
+Message-ID: <92711.rc491372659@nixpkgs.nixlore.dev>
+In-Reply-To: <92711.rc488293345@nixpkgs.nixlore.dev>
+References: <92711@nixpkgs.nixlore.dev> <92711.rc488293345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92809#issuecomment-693775023
-X-GitHub-Login: penguwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92711#discussion_r491372659
+X-GitHub-Login: LEXUGE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Converting to draft, gonna reopen with the next stable release of knoxite
+> diff --git a/nixos/modules/services/games/minecraft-server.nix b/nixos/modules/services/games/minecraft-server.nix
+> @@ -117,9 +122,55 @@ in {
+> [...]
+> +                '';
+> +              };
+> +              level = mkOption {
+> +                type = int;
+> +                description = "Level of the OP permissions of the OP user.";
+> +              };
+> +            };
+> +          });
+
+Busying now, probably would apply the change a few days later.
