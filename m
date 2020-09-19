@@ -1,42 +1,15 @@
-From: "upkeep-bot" <foo@bar.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Update vscodium to 1.49.1
-Date: Sat, 19 Sep 2020 19:49:54 +0000
-Message-ID: <98289.patch.fe5407b163ad@nixpkgs.nixlore.dev>
-In-Reply-To: <98289@nixpkgs.nixlore.dev>
-References: <98289@nixpkgs.nixlore.dev>
+Subject: Re: graalvm8 fails to build on linux-x86_64
+Date: Sat, 19 Sep 2020 20:21:03 +0000
+Message-ID: <98256.c695352321@nixpkgs.nixlore.dev>
+In-Reply-To: <98256@nixpkgs.nixlore.dev>
+References: <98256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98289/commits/fe5407b163ad2934e35f74047f5fa9dd77f91b35
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98256#issuecomment-695352321
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/vscodium.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
-index 5039fa4707c7..d311e644a293 100644
---- a/pkgs/applications/editors/vscode/vscodium.nix
-+++ b/pkgs/applications/editors/vscode/vscodium.nix
-@@ -11,8 +11,8 @@ let
-   archive_fmt = if system == "x86_64-darwin" then "zip" else "tar.gz";
- 
-   sha256 = {
--    x86_64-linux = "17frdyli375l20mb7sb5bmw000p9cplj4pagmhnb6nibi9wqypdx";
--    x86_64-darwin = "1dh5k36fjdfwhidlsg1grjwy3s9jik3pg6xpdgi6946vzqv1vxll";
-+    x86_64-linux = "10v13j1zg1bpgmr99vqhs1gwcipvnbkln0w6yphwn9440fw9fyp4";
-+    x86_64-darwin = "1mgi2awrqsm11l1yb8rgmfrxvjfn9z3qvp5np76vgbaibq2ihh0k";
-   }.${system};
- 
-   sourceRoot = {
-@@ -27,7 +27,7 @@ in
- 
-     # Please backport all compatible updates to the stable release.
-     # This is important for the extension ecosystem.
--    version = "1.48.2";
-+    version = "1.49.1";
-     pname = "vscodium";
- 
-     executableName = "codium";
+Did you try using jdk 14? jdk 8 is unmaintained . See also https://github.com/NixOS/nixpkgs/pull/89731 .
