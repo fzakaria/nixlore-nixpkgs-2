@@ -1,105 +1,173 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/14] maintainers/scripts/update.nix: Run update scripts from the worktree
-Date: Sat, 19 Sep 2020 23:10:13 +0000
-Message-ID: <98304.patch.71c246c7856e@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/14] maintainers/scripts/update.nix: Clean up
+Date: Sat, 19 Sep 2020 23:10:14 +0000
+Message-ID: <98304.patch.74a5bb4041bb@nixpkgs.nixlore.dev>
 In-Reply-To: <98304@nixpkgs.nixlore.dev>
 References: <98304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98304/commits/71c246c7856eafe369d673aec4ecbf7568b50a9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98304/commits/74a5bb4041bb4ef001875d5b6b26a2105dc24450
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`update.nix` extracts `passthru.updateScript` attributes in the main repo
-and when they are relative paths (e.g. `./update.sh`), Nix will resolve them
-to absolute paths in the main repo.
-
-Update scripts can use $(dirname $0) to get the location of files they
-should update but that would point to the main repo.
-We want them to modify the appropriate git worktree instead
-so we replace the prefix accordingly.
-
-`git rev-parse --show-toplevel` will resolve symlinks but, fortunately,
-Nix will do that as well, so the path will match:
-
-https://github.com/NixOS/nixpkgs/pull/98304#issuecomment-695761754
+- Make some arguments more fitting (the path is actually full, not just relative to prefix…).
+- Increase the purity of packages* functions (they now take pkgs from argument, not from scope).
+- Add some documentation comments.
 ---
- maintainers/scripts/update.py | 20 +++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+ maintainers/scripts/update.nix | 82 +++++++++++++++++++++-------------
+ 1 file changed, 52 insertions(+), 30 deletions(-)
 
-diff --git a/maintainers/scripts/update.py b/maintainers/scripts/update.py
-index 74e36eaf80c6..8cc2bcbd67c9 100644
---- a/maintainers/scripts/update.py
-+++ b/maintainers/scripts/update.py
-@@ -5,6 +5,7 @@ import asyncio
- import contextlib
- import json
- import os
-+import re
- import subprocess
- import sys
- import tempfile
-@@ -30,16 +31,22 @@ async def check_subprocess(*args, **kwargs):
+diff --git a/maintainers/scripts/update.nix b/maintainers/scripts/update.nix
+index c60860629a99..5bacf9dda6a8 100755
+--- a/maintainers/scripts/update.nix
++++ b/maintainers/scripts/update.nix
+@@ -32,9 +32,18 @@ let
+       in
+         [x] ++ nubOn f xs;
  
-     return process
- 
--async def run_update_script(merge_lock: asyncio.Lock, temp_dir: Optional[Tuple[str, str]], package: Dict, keep_going: bool):
-+async def run_update_script(nixpkgs_root: str, merge_lock: asyncio.Lock, temp_dir: Optional[Tuple[str, str]], package: Dict, keep_going: bool):
-     worktree: Optional[str] = None
- 
-+    update_script_command = package['updateScript']
++  /* Recursively find all packages (derivations) in `pkgs` matching `cond` predicate.
 +
-     if temp_dir is not None:
-         worktree, _branch = temp_dir
- 
-+        # Update scripts can use $(dirname $0) to get their location but we want to run
-+        # their clones in the git worktree, not in the main nixpkgs repo.
-+        update_script_command = map(lambda arg: re.sub(r'^{0}'.format(re.escape(nixpkgs_root)), worktree, arg), update_script_command)
++    Type: packagesWithPath :: AttrPath → (AttrPath → derivation → bool) → (AttrSet | List) → List<AttrSet{attrPath :: str; package :: derivation; }>
++          AttrPath :: [str]
 +
-     eprint(f" - {package['name']}: UPDATING ...")
++    The packages will be returned as a list of named pairs comprising of:
++      - attrPath: stringified attribute path (based on `rootPath`)
++      - package: corresponding derivation
++   */
+   packagesWithPath = rootPath: cond: pkgs:
+     let
+-      packagesWithPathInner = relativePath: pathContent:
++      packagesWithPathInner = path: pathContent:
+         let
+           result = builtins.tryEval pathContent;
  
-     try:
--        update_process = await check_subprocess('env', f"UPDATE_NIX_ATTR_PATH={package['attrPath']}", *package['updateScript'], stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE, cwd=worktree)
-+        update_process = await check_subprocess('env', f"UPDATE_NIX_ATTR_PATH={package['attrPath']}", *update_script_command, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE, cwd=worktree)
-         update_info = await update_process.stdout.read()
+@@ -42,24 +51,28 @@ let
+         in
+           if result.success then
+             let
+-              pathContent = result.value;
++              evaluatedPathContent = result.value;
+             in
+-              if lib.isDerivation pathContent then
+-                lib.optional (cond relativePath pathContent) { attrPath = lib.concatStringsSep "." relativePath; package = pathContent; }
+-              else if lib.isAttrs pathContent then
++              if lib.isDerivation evaluatedPathContent then
++                lib.optional (cond path evaluatedPathContent) { attrPath = lib.concatStringsSep "." path; package = evaluatedPathContent; }
++              else if lib.isAttrs evaluatedPathContent then
+                 # If user explicitly points to an attrSet or it is marked for recursion, we recur.
+-                if relativePath == rootPath || pathContent.recurseForDerivations or false || pathContent.recurseForRelease or false then
+-                  dedupResults (lib.mapAttrsToList (name: elem: packagesWithPathInner (relativePath ++ [name]) elem) pathContent)
++                if path == rootPath || evaluatedPathContent.recurseForDerivations or false || evaluatedPathContent.recurseForRelease or false then
++                  dedupResults (lib.mapAttrsToList (name: elem: packagesWithPathInner (path ++ [name]) elem) evaluatedPathContent)
+                 else []
+-              else if lib.isList pathContent then
+-                dedupResults (lib.imap0 (i: elem: packagesWithPathInner (relativePath ++ [i]) elem) pathContent)
++              else if lib.isList evaluatedPathContent then
++                dedupResults (lib.imap0 (i: elem: packagesWithPathInner (path ++ [i]) elem) evaluatedPathContent)
+               else []
+           else [];
+     in
+       packagesWithPathInner rootPath pkgs;
  
-         await merge_changes(merge_lock, package, update_info, temp_dir)
-@@ -125,7 +132,7 @@ async def merge_changes(merge_lock: asyncio.Lock, package: Dict, update_info: st
-     else:
-         eprint(f" - {package['name']}: DONE.")
++  /* Recursively find all packages (derivations) in `pkgs` matching `cond` predicate.
++   */
+   packagesWith = packagesWithPath [];
  
--async def updater(temp_dir: Optional[Tuple[str, str]], merge_lock: asyncio.Lock, packages_to_update: asyncio.Queue[Optional[Dict]], keep_going: bool, commit: bool):
-+async def updater(nixpkgs_root: str, temp_dir: Optional[Tuple[str, str]], merge_lock: asyncio.Lock, packages_to_update: asyncio.Queue[Optional[Dict]], keep_going: bool, commit: bool):
-     while True:
-         package = await packages_to_update.get()
-         if package is None:
-@@ -135,7 +142,7 @@ async def updater(temp_dir: Optional[Tuple[str, str]], merge_lock: asyncio.Lock,
-         if not ('commit' in package['supportedFeatures'] or 'attrPath' in package):
-             temp_dir = None
- 
--        await run_update_script(merge_lock, temp_dir, package, keep_going)
-+        await run_update_script(nixpkgs_root, merge_lock, temp_dir, package, keep_going)
- 
- async def start_updates(max_workers: int, keep_going: bool, commit: bool, packages: List[Dict]):
-     merge_lock = asyncio.Lock()
-@@ -147,6 +154,9 @@ async def start_updates(max_workers: int, keep_going: bool, commit: bool, packag
-         # Do not create more workers than there are packages.
-         num_workers = min(max_workers, len(packages))
- 
-+        nixpkgs_root_process = await check_subprocess('git', 'rev-parse', '--show-toplevel', stdout=asyncio.subprocess.PIPE)
-+        nixpkgs_root = (await nixpkgs_root_process.stdout.read()).decode('utf-8').strip()
++  /* Recursively find all packages in `pkgs` with updateScript by given maintainer.
++   */
+   packagesWithUpdateScriptAndMaintainer = maintainer':
+     let
+       maintainer =
+@@ -68,18 +81,19 @@ let
+         else
+           builtins.getAttr maintainer' lib.maintainers;
+     in
+-      packagesWith (relativePath: pkg: builtins.hasAttr "updateScript" pkg &&
+-                                 (if builtins.hasAttr "maintainers" pkg.meta
+-                                   then (if builtins.isList pkg.meta.maintainers
+-                                           then builtins.elem maintainer pkg.meta.maintainers
+-                                           else maintainer == pkg.meta.maintainers
+-                                        )
+-                                   else false
+-                                 )
+-                   )
+-                   pkgs;
+-
+-  packagesWithUpdateScript = path:
++      packagesWith (path: pkg: builtins.hasAttr "updateScript" pkg &&
++                         (if builtins.hasAttr "maintainers" pkg.meta
++                           then (if builtins.isList pkg.meta.maintainers
++                                   then builtins.elem maintainer pkg.meta.maintainers
++                                   else maintainer == pkg.meta.maintainers
++                                )
++                           else false
++                         )
++                   );
 +
-         # Set up temporary directories when using auto-commit.
-         for i in range(num_workers):
-             temp_dir = stack.enter_context(make_worktree()) if commit else None
-@@ -163,7 +173,7 @@ async def start_updates(max_workers: int, keep_going: bool, commit: bool, packag
++  /* Recursively find all packages under `path` in `pkgs` with updateScript.
++   */
++  packagesWithUpdateScript = path: pkgs:
+     let
+       prefix = lib.splitString "." path;
+       pathContent = lib.attrByPath prefix null pkgs;
+@@ -87,27 +101,31 @@ let
+       if pathContent == null then
+         builtins.throw "Attribute path `${path}` does not exists."
+       else
+-        packagesWithPath prefix (relativePath: pkg: builtins.hasAttr "updateScript" pkg)
++        packagesWithPath prefix (path: pkg: builtins.hasAttr "updateScript" pkg)
+                        pathContent;
  
-         # Prepare updater workers for each temp_dir directory.
-         # At most `num_workers` instances of `run_update_script` will be running at one time.
--        updaters = asyncio.gather(*[updater(temp_dir, merge_lock, packages_to_update, keep_going, commit) for temp_dir in temp_dirs])
-+        updaters = asyncio.gather(*[updater(nixpkgs_root, temp_dir, merge_lock, packages_to_update, keep_going, commit) for temp_dir in temp_dirs])
+-  packageByName = name:
++  /* Find a package under `path` in `pkgs` and require that it has an updateScript.
++   */
++  packageByName = path: pkgs:
+     let
+-        package = lib.attrByPath (lib.splitString "." name) null pkgs;
++        package = lib.attrByPath (lib.splitString "." path) null pkgs;
+     in
+       if package == null then
+-        builtins.throw "Package with an attribute name `${name}` does not exists."
++        builtins.throw "Package with an attribute name `${path}` does not exists."
+       else if ! builtins.hasAttr "updateScript" package then
+-        builtins.throw "Package with an attribute name `${name}` does not have a `passthru.updateScript` attribute defined."
++        builtins.throw "Package with an attribute name `${path}` does not have a `passthru.updateScript` attribute defined."
+       else
+-        { attrPath = name; inherit package; };
++        { attrPath = path; inherit package; };
  
-         try:
-             # Start updater workers.
++  /* List of packages matched based on the CLI arguments.
++   */
+   packages =
+     if package != null then
+-      [ (packageByName package) ]
++      [ (packageByName package pkgs) ]
+     else if maintainer != null then
+-      packagesWithUpdateScriptAndMaintainer maintainer
++      packagesWithUpdateScriptAndMaintainer maintainer pkgs
+     else if path != null then
+-      packagesWithUpdateScript path
++      packagesWithUpdateScript path pkgs
+     else
+       builtins.throw "No arguments provided.\n\n${helpText}";
+ 
+@@ -143,6 +161,8 @@ let
+         --argstr commit true
+   '';
+ 
++  /* Transform a matched package into an object for update.py.
++   */
+   packageData = { package, attrPath }: {
+     name = package.name;
+     pname = lib.getName package;
+@@ -152,6 +172,8 @@ let
+     attrPath = package.updateScript.attrPath or attrPath;
+   };
+ 
++  /* JSON file with data for update.py.
++   */
+   packagesJson = pkgs.writeText "packages.json" (builtins.toJSON (map packageData packages));
+ 
+   optionalArgs =
