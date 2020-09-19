@@ -1,15 +1,29 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] unnethack: 5.2.0 -> 5.3.2, fix build
-Date: Sat, 19 Sep 2020 03:43:16 +0000
-Message-ID: <98254.merged.1600486996@nixpkgs.nixlore.dev>
-In-Reply-To: <98254@nixpkgs.nixlore.dev>
-References: <98254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.netaddr: 0.7.19 -> 0.8.0
+Date: Sat, 19 Sep 2020 03:43:37 +0000
+Message-ID: <98151.rc491264197@nixpkgs.nixlore.dev>
+In-Reply-To: <98151.rc490516212@nixpkgs.nixlore.dev>
+References: <98151@nixpkgs.nixlore.dev> <98151.rc490516212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98254
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98151#discussion_r491264197
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as bea7aa233d434f9d4865de309fbcd7c715be92b4.
+> diff --git a/pkgs/development/python-modules/netaddr/default.nix b/pkgs/development/python-modules/netaddr/default.nix
+> @@ -4,33 +4,22 @@
+> [...]
+> -      sha256 = "0s1cdn9v5alpviabhcjmzc0m2pnpq9dh2fnnk2x96dnry1pshg39";
+> -    })
+> -  ];
+> +  checkInputs = [ glibcLocales pytest ]
+> +    ++ stdenv.lib.optionals (pythonOlder "3.7") [ importlib-resources ] ;
+>  
+>    meta = with stdenv.lib; {
+>      homepage = "https://github.com/drkjam/netaddr/";
+
+> I generally prefer to point the homepage to what would make the most sense for users, not maintainers
+
+Seems reasonable to me, I wasn’t aware of this convention but I do see a number of usages in the python part of nixpkgs. Updated to have the recommended `homepage` and `downloadPage`
