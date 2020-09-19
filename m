@@ -1,40 +1,38 @@
-From: "Hongchang Wu" <wuhc85@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tmuxPlugins.nord: init at 0.3.0
-Date: Sat, 19 Sep 2020 00:44:40 +0000
-Message-ID: <98246.patch.9583f5295eb7@nixpkgs.nixlore.dev>
-In-Reply-To: <98246@nixpkgs.nixlore.dev>
-References: <98246@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] batman-adv: 2019.5 -> 2020.3
+Date: Sat, 19 Sep 2020 00:48:27 +0000
+Message-ID: <98247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98246/commits/9583f5295eb76fc3bc0ce08686842c3764644b00
-X-GitHub-Login: hongchangwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98247
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/tmux-plugins/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-index f1f1bc5c8c59..8efa0000da7b 100644
---- a/pkgs/misc/tmux-plugins/default.nix
-+++ b/pkgs/misc/tmux-plugins/default.nix
-@@ -184,6 +184,17 @@ in rec {
-     };
-   };
- 
-+  nord = mkDerivation rec {
-+    pluginName = "nord";
-+    version = "0.3.0";
-+    src = pkgs.fetchFromGitHub {
-+      owner = "arcticicestudio";
-+      repo = "nord-tmux";
-+      rev = "v${version}";
-+      sha256 = "14xhh49izvjw4ycwq5gx4if7a0bcnvgsf3irywc3qps6jjcf5ymk";
-+    };
-+  };
-+
-   maildir-counter = mkDerivation {
-     pluginName = "maildir-counter";
-     version = "unstable-2016-11-25";
+Updates batman-adv to the latest release, fixes compilation issues with kernel 5.7 and 5.8.
+
+https://hydra.nixos.org/build/126808636
+https://hydra.nixos.org/build/127446749
+
+ZHF #97479
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98247
+base-commit: f6e70564fc18d3e941b5b144143f9029099cb00a
