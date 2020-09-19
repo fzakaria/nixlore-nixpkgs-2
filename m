@@ -1,35 +1,31 @@
 From: "joncojonathan" <joncojonathan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] maintainers: remove joncojonathan
-Date: Sat, 19 Sep 2020 09:40:27 +0000
-Message-ID: <98266.patch.eb61d33a3d0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] deja-dup: remove joncojonathan as maintainer
+Date: Sat, 19 Sep 2020 09:40:28 +0000
+Message-ID: <98266.patch.328fa73819f6@nixpkgs.nixlore.dev>
 In-Reply-To: <98266@nixpkgs.nixlore.dev>
 References: <98266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98266/commits/eb61d33a3d0a6d32c8225e27b9f1789a0471428a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98266/commits/328fa73819f684fb513b4b0964d9babb3e239794
 X-GitHub-Login: joncojonathan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ------
- 1 file changed, 6 deletions(-)
+ pkgs/applications/backup/deja-dup/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 1fff2727848a..73f86b83d743 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3725,12 +3725,6 @@
-     githubId = 1843676;
-     name = "Jonathan Reeve";
+diff --git a/pkgs/applications/backup/deja-dup/default.nix b/pkgs/applications/backup/deja-dup/default.nix
+index d283dc7107d7..6aa6c5a17ac4 100644
+--- a/pkgs/applications/backup/deja-dup/default.nix
++++ b/pkgs/applications/backup/deja-dup/default.nix
+@@ -106,7 +106,7 @@ stdenv.mkDerivation rec {
+     '';
+     homepage = "https://wiki.gnome.org/Apps/DejaDup";
+     license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ jtojnar joncojonathan ];
++    maintainers = with maintainers; [ jtojnar ];
+     platforms = platforms.linux;
    };
--  joncojonathan = {
--    email = "joncojonathan@gmail.com";
--    github = "joncojonathan";
--    githubId = 11414454;
--    name = "Jonathan Haddock";
--  };
-   jonringer = {
-     email = "jonringer117@gmail.com";
-     github = "jonringer";
+ }
