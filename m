@@ -1,60 +1,32 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: devilutionx fails to build on master and release-20.09
-Date: Sat, 19 Sep 2020 00:23:07 +0000
-Message-ID: <98242@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lxd: 4.5 -> 4.6
+Date: Sat, 19 Sep 2020 00:28:24 +0000
+Message-ID: <98243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98242
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98243
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+###### Motivation for this change
+https://discuss.linuxcontainers.org/t/lxd-4-6-has-been-released/8981
 
-`devilutionx` fails to build on `master` and `release-20.09`.
+###### Things done
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix-build -A devilutionx`
-
-**Expected behavior**
-A clear and concise description of what you expected to happen.
-
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
-
-**Additional context**
-Add any other context about the problem here.
-
-Build failure ends with...
-```
-[ 98%] Building CXX object CMakeFiles/devilutionx.dir/SourceX/dvlnet/tcp_server.cpp.o
-make[2]: *** No rule to make target '/nix/store/gs1y2f04ljx7gy7cz8l4nqad5zxlb47x-SDL2-2.0.12/lib/libSDL2main.a', needed by 'devilutionx'.  Stop.
-make[2]: *** Waiting for unfinished jobs....
-[ 99%] Building CXX object CMakeFiles/devilutionx.dir/SourceX/dvlnet/udp_p2p.cpp.o
-make[1]: *** [CMakeFiles/Makefile2:109: CMakeFiles/devilutionx.dir/all] Error 2
-make: *** [Makefile:103: all] Error 2
-builder for '/nix/store/10kkkhdvfziz408xf28vs4z52sshkx3v-devilutionx-1.0.1.drv' failed with exit code 2
-error: build of '/nix/store/10kkkhdvfziz408xf28vs4z52sshkx3v-devilutionx-1.0.1.drv' failed
-```
-Also see https://hydra.nixos.org/build/126792976
-
-**Notify maintainers**
-
-ping @karolchmist
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: devilutionx
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/98242
+GitHub: https://github.com/NixOS/nixpkgs/pull/98243
+base-commit: f6e70564fc18d3e941b5b144143f9029099cb00a
