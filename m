@@ -1,54 +1,44 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/3]_fcft:_2.2.6_=E2=86=92_2.3.1?=
-Date: Sat, 19 Sep 2020 10:43:20 +0000
-Message-ID: <98270.patch.d060cba9d83a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/3]_foot:_1.4.4_=E2=86=92_1.5.0?=
+Date: Sat, 19 Sep 2020 10:43:21 +0000
+Message-ID: <98270.patch.0568355753c0@nixpkgs.nixlore.dev>
 In-Reply-To: <98270@nixpkgs.nixlore.dev>
 References: <98270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98270/commits/d060cba9d83a90503ddf106419dfbcd2b89d67af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98270/commits/0568355753c01fb5b22aee1d2f8e303aa6501ad7
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/fcft/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/applications/misc/foot/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/fcft/default.nix b/pkgs/development/libraries/fcft/default.nix
-index 0c5d2b334ac2..f934118ab79f 100644
---- a/pkgs/development/libraries/fcft/default.nix
-+++ b/pkgs/development/libraries/fcft/default.nix
-@@ -1,18 +1,19 @@
- { stdenv, lib, fetchgit, pkg-config, meson, ninja, scdoc
--,freetype, fontconfig, pixman, tllist, check }:
-+,freetype, fontconfig, pixman, tllist, check, harfbuzz
-+}:
+diff --git a/pkgs/applications/misc/foot/default.nix b/pkgs/applications/misc/foot/default.nix
+index 02909ee1f2fc..d5c694ce6781 100644
+--- a/pkgs/applications/misc/foot/default.nix
++++ b/pkgs/applications/misc/foot/default.nix
+@@ -5,12 +5,12 @@
  
  stdenv.mkDerivation rec {
-   pname = "fcft";
--  version = "2.2.6";
-+  version = "2.3.1";
+   pname = "foot";
+-  version = "1.4.4";
++  version = "1.5.0";
  
    src = fetchgit {
-     url = "https://codeberg.org/dnkl/fcft.git";
--    rev = "${version}";
--    sha256 = "06zywvvgrch9k4d07bir2sxddwsli2gzpvlvjfcwbrj3bw5x6j1b";
-+    rev = version;
-+    sha256 = "1ddzdfq6y9db50zimxfsr955zkpr8y6fk4nrblsl0j0vliywlg8l";
+     url = "https://codeberg.org/dnkl/foot.git";
+     rev = "${version}";
+-    sha256 = "1cr4sz075v18clh8nlvgyxlbvfkhbsg0qrqgnclip5rwa24ry1lg";
++    sha256 = "0k1aqwydbybf94nag93b92d78rzn4zk3dr5n4mm9lvr76fys3kfs";
    };
  
-   nativeBuildInputs = [ pkg-config meson ninja scdoc ];
--  buildInputs = [ freetype fontconfig pixman tllist ];
-+  buildInputs = [ freetype fontconfig pixman tllist harfbuzz ];
-   checkInputs = [ check ];
- 
-   mesonFlags = [ "--buildtype=release" ];
-@@ -25,5 +26,6 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ fionera ];
+   nativeBuildInputs = [
+@@ -34,5 +34,6 @@ stdenv.mkDerivation rec {
      license = licenses.mit;
-     platforms = with platforms; linux;
-+    changelog = "https://codeberg.org/dnkl/fcft/releases/tag/${version}";
+     maintainers = [ maintainers.sternenseemann ];
+     platforms = platforms.linux;
++    changelog = "https://codeberg.org/dnkl/foot/releases/tag/${version}";
    };
  }
