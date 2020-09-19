@@ -1,34 +1,50 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xmlbird: fix build with python 3.8
-Date: Sat, 19 Sep 2020 21:52:02 +0000
-Message-ID: <98298@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xmlbird: fix build with python 3.8
+Date: Sat, 19 Sep 2020 21:52:03 +0000
+Message-ID: <98298.patch.06284508832a@nixpkgs.nixlore.dev>
+In-Reply-To: <98298@nixpkgs.nixlore.dev>
+References: <98298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98298/commits/06284508832a5189fe769d98bba69b3dbcf0d0c5
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHF: #97479
-
-Also fix a similar bug in `birdfont` (`xmlbird`'s only reverse-dependency) which would cause build to fail on debian-based non-nixos systems.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+also force use of gccStdenv to fix darwin build
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98298
-base-commit: 7fcc9a4eaa9d5ff9e92ed208c0a82bdfe60f8024
+ pkgs/tools/misc/birdfont/xmlbird.nix | 6 +++++-
+ pkgs/top-level/all-packages.nix      | 2 +-
+ 2 files changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/birdfont/xmlbird.nix b/pkgs/tools/misc/birdfont/xmlbird.nix
+index e5ad56376cac..eddcba1c9c89 100644
+--- a/pkgs/tools/misc/birdfont/xmlbird.nix
++++ b/pkgs/tools/misc/birdfont/xmlbird.nix
+@@ -13,7 +13,11 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ glib ];
+ 
+-  postPatch = "patchShebangs .";
++  postPatch = ''
++    substituteInPlace configure \
++      --replace 'platform.dist()[0]' '"nix"'
++    patchShebangs .
++  '';
+ 
+   buildPhase = "./build.py";
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 07625de358c1..574ecbb3f70d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2560,7 +2560,7 @@ in
+   biblatex-check = callPackage ../tools/typesetting/biblatex-check { };
+ 
+   birdfont = callPackage ../tools/misc/birdfont { };
+-  xmlbird = callPackage ../tools/misc/birdfont/xmlbird.nix { };
++  xmlbird = callPackage ../tools/misc/birdfont/xmlbird.nix { stdenv = gccStdenv; };
+ 
+   blastem = callPackage ../misc/emulators/blastem {
+     inherit (python27Packages) pillow;
