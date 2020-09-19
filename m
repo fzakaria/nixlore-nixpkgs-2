@@ -1,53 +1,54 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.csvw: init at 1.8.0
-Date: Sat, 19 Sep 2020 21:30:47 +0000
-Message-ID: <98297.patch.3ed73ccb2332@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.clldutils: init at 3.5.2
+Date: Sat, 19 Sep 2020 21:30:48 +0000
+Message-ID: <98297.patch.5664b31437c3@nixpkgs.nixlore.dev>
 In-Reply-To: <98297@nixpkgs.nixlore.dev>
 References: <98297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98297/commits/3ed73ccb2332eac7c93a137215fc20e4e734db58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98297/commits/5664b31437c3fc43611cac2c3eb01a36282cce4a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/csvw/default.nix           | 51 +++++++++++++++++++
+ .../python-modules/clldutils/default.nix      | 53 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/csvw/default.nix
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/clldutils/default.nix
 
-diff --git a/pkgs/development/python-modules/csvw/default.nix b/pkgs/development/python-modules/csvw/default.nix
+diff --git a/pkgs/development/python-modules/clldutils/default.nix b/pkgs/development/python-modules/clldutils/default.nix
 new file mode 100644
-index 000000000000..76f7cb73b4c4
+index 000000000000..69813e6a2eb7
 --- /dev/null
-+++ b/pkgs/development/python-modules/csvw/default.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/development/python-modules/clldutils/default.nix
+@@ -0,0 +1,53 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
 +, isPy27
 +, attrs
-+, isodate
++, colorlog
++, csvw
 +, dateutil
-+, rfc3986
-+, uritemplate
++, tabulate
 +, mock
++, postgresql
 +, pytestCheckHook
 +, pytest-mock
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "csvw";
-+  version = "1.8.0";
++  pname = "clldutils";
++  version = "3.5.2";
 +  disabled = isPy27;
 +
 +  src = fetchFromGitHub {
-+    owner = "cldf";
-+    repo = "csvw";
++    owner = "clld";
++    repo = pname;
 +    rev = "v${version}";
-+    sha256 = "0maxrsiv9i9hkg627hwqyq8g6jg3g8iv8gdqaxz4aysjd9xddydd";
++    sha256 = "0qlqp9yq4lbi9ik2psgw0svxlb7raadqaxdh2dgkn85d7h20y4nd";
 +  };
 +
 +  patchPhase = ''
@@ -55,15 +56,16 @@ index 000000000000..76f7cb73b4c4
 +  '';
 +
 +  propagatedBuildInputs = [
-+    attrs
-+    isodate
 +    dateutil
-+    rfc3986
-+    uritemplate
++    tabulate
++    colorlog
++    attrs
++    csvw
 +  ];
 +
 +  checkInputs = [
 +    mock
++    postgresql
 +    pytestCheckHook
 +    pytest-mock
 +  ];
@@ -76,15 +78,15 @@ index 000000000000..76f7cb73b4c4
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c2c471d97721..ee98e2a898b1 100644
+index ee98e2a898b1..74bd24f3d935 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1353,6 +1353,8 @@ in {
+@@ -1186,6 +1186,8 @@ in {
  
-   csvs-to-sqlite = callPackage ../development/python-modules/csvs-to-sqlite { };
+   clize = callPackage ../development/python-modules/clize { };
  
-+  csvw = callPackage ../development/python-modules/csvw { };
++  clldutils = callPackage ../development/python-modules/clldutils { };
 +
-   cucumber-tag-expressions = callPackage ../development/python-modules/cucumber-tag-expressions { };
+   closure-linter = callPackage ../development/python-modules/closure-linter { };
  
-   cufflinks = callPackage ../development/python-modules/cufflinks { };
+   cloudflare = callPackage ../development/python-modules/cloudflare { };
