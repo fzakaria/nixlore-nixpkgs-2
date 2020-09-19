@@ -1,28 +1,32 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] maintainers/scripts/update.nix: Add support for auto-commiting changes
-Date: Sat, 19 Sep 2020 23:10:00 +0000
-Message-ID: <98304@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] update.nix: use ThreadPoolExecutor
+Date: Sat, 19 Sep 2020 23:10:01 +0000
+Message-ID: <98304.patch.5adbeb13c5ae@nixpkgs.nixlore.dev>
+In-Reply-To: <98304@nixpkgs.nixlore.dev>
+References: <98304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98304/commits/5adbeb13c5ae590ea31bf5599c54b9b604edc380
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This replaces https://github.com/NixOS/nixpkgs/pull/59372 and fixes #57609.
-
-I decided to abandon the asyncio_pool library since it seemed buggy and just went with plain asyncio from standard library.
-I also managed to figure out how to make the updates work without any changes to `passthru.updateScript` necessary.
-
-## How to best use this to update GNOME
-0. Choose a base commit, for example `channels/nixos-unstable` branch.
-1. Run the tool `nix-shell maintainers/scripts/update.nix --argstr maintainer jtojnar --argstr commit true`
-2. Read the changelogs spit out by `nix run github:jtojnar/what-changed between-commits <base-commit>` ([currently](https://github.com/jtojnar/what-changed/issues/2) only support projects hosted on GNOME servers)
-3. Fix expressions that do not build and then use `git commit --fixup &lt;package&gt;`Tab`` to create a fixup commit. (Or `--squash` to be able to add extra content to the old commit message.)
-4. Push to `gnome-3.38` branch
-5. Before merging, run `git rebase --interactive --autosquash <base-commit>`
-
+Not sure why I chose ProcessPoolExecutor in the first place.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98304
-base-commit: 684d691c6e9d49d3aab96f4053d011c225aa75bf
+ maintainers/scripts/update.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/maintainers/scripts/update.py b/maintainers/scripts/update.py
+index eb7d0ef2647b..b9e17736bed3 100644
+--- a/maintainers/scripts/update.py
++++ b/maintainers/scripts/update.py
+@@ -31,7 +31,7 @@ def main(max_workers, keep_going, packages):
+         eprint()
+         eprint('Running update for:')
+ 
+-        with concurrent.futures.ProcessPoolExecutor(max_workers=max_workers) as executor:
++        with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as executor:
+             for package in packages:
+                 updates[executor.submit(run_update_script, package)] = package
+ 
