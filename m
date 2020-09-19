@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/activation: fix type for activationScripts and userActivationScripts
-Date: Sat, 19 Sep 2020 04:05:37 +0000
-Message-ID: <98257@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/activation: fix type for activationScripts and userActivationScripts
+Date: Sat, 19 Sep 2020 04:05:38 +0000
+Message-ID: <98257.patch.e8157cd2eca4@nixpkgs.nixlore.dev>
+In-Reply-To: <98257@nixpkgs.nixlore.dev>
+References: <98257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98257/commits/e8157cd2eca4f432bd556ae213d64fba22a4285b
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,23 +20,49 @@ evaluation order.
 { dep = "c"; text = "a"; }
 
 The fix: give it a good type that handles merging in the typical way!
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98257
-base-commit: 6740a5998b7b62a892dc1799fa2889fd3c7937cd
+ .../system/activation/activation-script.nix     | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/system/activation/activation-script.nix b/nixos/modules/system/activation/activation-script.nix
+index ddfd1af4a319..346748e6984b 100644
+--- a/nixos/modules/system/activation/activation-script.nix
++++ b/nixos/modules/system/activation/activation-script.nix
+@@ -5,6 +5,19 @@ with lib;
+ 
+ let
+ 
++  stringWithDepsType = (
++    types.coercedTo types.str noDepEntry (
++      types.submodule {
++        options.text = mkOption {
++          type = types.str;
++          default = "";
++        };
++        options.deps = mkOption {
++          type = types.listOf types.str;
++          default = [];
++        };
++      }));
++
+   addAttributeName = mapAttrs (a: v: v // {
+     text = ''
+       #### Activation script snippet ${a}:
+@@ -62,7 +75,7 @@ in
+         idempotent and fast.
+       '';
+ 
+-      type = types.attrsOf types.unspecified; # FIXME
++      type = types.attrsOf stringWithDepsType;
+ 
+       apply = set: {
+         script =
+@@ -125,7 +138,7 @@ in
+         idempotent and fast.
+       '';
+ 
+-      type = types.attrsOf types.unspecified;
++      type = types.attrsOf stringWithDepsType;
+ 
+       apply = set: {
+         script = ''
