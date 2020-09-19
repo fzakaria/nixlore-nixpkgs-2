@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "hlolli" <hlolli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxd: 4.5 -> 4.6
-Date: Sat, 19 Sep 2020 15:51:23 +0000
-Message-ID: <98243.merged.1600530683@nixpkgs.nixlore.dev>
-In-Reply-To: <98243@nixpkgs.nixlore.dev>
-References: <98243@nixpkgs.nixlore.dev>
+Subject: Re: graalvm8 fails to build on linux-x86_64
+Date: Sat, 19 Sep 2020 16:36:28 +0000
+Message-ID: <98256.c695329459@nixpkgs.nixlore.dev>
+In-Reply-To: <98256@nixpkgs.nixlore.dev>
+References: <98256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98243
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98256#issuecomment-695329459
+X-GitHub-Login: hlolli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4de27b16a1e551ebc4ba2002ce68cac1d4a21d3d.
+This is annoying. I'm not sure how's best to move forward on this. There are 2 open PR's for updates, mine which compiles graalvm from sources is still WIP, the other one patches the prebuilt ones but has some bugs and I'm not sure what the status on that one is.
