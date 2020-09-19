@@ -1,30 +1,19 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ghc won't bootstrap on aarch64-linux anymore
-Date: Sat, 19 Sep 2020 16:24:20 +0000
-Message-ID: <97407.c695328115@nixpkgs.nixlore.dev>
-In-Reply-To: <97407@nixpkgs.nixlore.dev>
-References: <97407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/59] Qt 5.15.0
+Date: Sat, 19 Sep 2020 16:43:27 +0000
+Message-ID: <97242.c695330233@nixpkgs.nixlore.dev>
+In-Reply-To: <97242@nixpkgs.nixlore.dev>
+References: <97242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97407#issuecomment-695328115
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97242#issuecomment-695330233
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```patch
-diff --git a/pkgs/development/compilers/ghc/8.6.5-binary.nix b/pkgs/development/compilers/ghc/8.6.5-binary.nix
-index 41af279e83f..2bed9f017d3 100644
---- a/pkgs/development/compilers/ghc/8.6.5-binary.nix
-+++ b/pkgs/development/compilers/ghc/8.6.5-binary.nix
-@@ -55,6 +55,8 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ perl ];
-   propagatedBuildInputs = stdenv.lib.optionals useLLVM [ llvmPackages.llvm ];
- 
-+  dontStrip = true;
-+
-   # Cannot patchelf beforehand due to relative RPATHs that anticipate
-   # the final install location/
-   ${libEnvVar} = libPath;
+> In this case I would argue for downgrading the KDE Applications to 20.04 on the release branch.
 
-```
+I settled on a better idea. KDE Applications do not have to be updated in sync with one another; these are separate projects upstream that have just agreed to have a common release schedule. We can downgrade _only_ the packages from 20.08 that require Qt 5.15. That will leave most packages at their latest version, but retain compatibility with Plasma for the remainder!
+
+Edit: In fact, the applications and libraries requiring Qt 5.15 all seem to belong under the KDE PIM umbrella, so now I'm wondering if we should just separate that subset from the rest of KDE Applications in the future.
