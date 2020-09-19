@@ -1,15 +1,31 @@
-From: "MMesch" <MMesch@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] add nodePackages vega-cli and vega-lite
-Date: Sat, 19 Sep 2020 12:30:01 +0000
-Message-ID: <97908.c695207404@nixpkgs.nixlore.dev>
-In-Reply-To: <97908@nixpkgs.nixlore.dev>
-References: <97908@nixpkgs.nixlore.dev>
+Date: Sat, 19 Sep 2020 12:34:22 +0000
+Message-ID: <97908.rc491416704@nixpkgs.nixlore.dev>
+In-Reply-To: <97908.patch.9c12892e7ba1@nixpkgs.nixlore.dev>
+References: <97908@nixpkgs.nixlore.dev> <97908.patch.9c12892e7ba1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97908#issuecomment-695207404
-X-GitHub-Login: MMesch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97908#discussion_r491416704
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hope it's ok now @doronbehar . I ran the `vega-cli` and `vega-lite` tests that I posted above and they work.
+> diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
+> @@ -181,6 +181,20 @@ let
+>        ];
+>      };
+>  
+> +    vega-lite = super.vega-lite.override {
+> +        postInstall = ''
+> +	# npx tries to install vega from scratch at vegalite runtime if it
+> +	# can't find it. We thus replace it with a direct call to the nix
+> +	# derivation.
+
+```suggestion
+        # npx tries to install vega from scratch at vegalite runtime if it
+        # can't find it. We thus replace it with a direct call to the nix
+        # derivation.
+        postInstall = ''
+```
