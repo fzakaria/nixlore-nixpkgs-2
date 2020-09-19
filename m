@@ -1,34 +1,38 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pulseeffects: 4.8.0 -> 4.8.1
-Date: Sat, 19 Sep 2020 20:40:30 +0000
-Message-ID: <98292@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pulseeffects: 4.8.0 -> 4.8.1
+Date: Sat, 19 Sep 2020 20:40:31 +0000
+Message-ID: <98292.patch.cca266ff5106@nixpkgs.nixlore.dev>
+In-Reply-To: <98292@nixpkgs.nixlore.dev>
+References: <98292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98292/commits/cca266ff51063108f1e343238e7db71f4b965699
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-saw it was out of date
-
-cc @jtojnar
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98292
-base-commit: 7fcc9a4eaa9d5ff9e92ed208c0a82bdfe60f8024
+ pkgs/applications/audio/pulseeffects/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/pulseeffects/default.nix b/pkgs/applications/audio/pulseeffects/default.nix
+index a3ee0e23ec63..a7b97e9daaf8 100644
+--- a/pkgs/applications/audio/pulseeffects/default.nix
++++ b/pkgs/applications/audio/pulseeffects/default.nix
+@@ -44,13 +44,13 @@ let
+   ];
+ in stdenv.mkDerivation rec {
+   pname = "pulseeffects";
+-  version = "4.8.0";
++  version = "4.8.1";
+ 
+   src = fetchFromGitHub {
+     owner = "wwmm";
+     repo = "pulseeffects";
+     rev = "v${version}";
+-    sha256 = "9dQNYWBx8iAifRTZr2FRlYv4keZt5Cfahwi/w01duFg=";
++    sha256 = "17yfs3ja7vflywhxbn3n3r8n6hl829x257kzplg2vpppppg6ylj6";
+   };
+ 
+   nativeBuildInputs = [
