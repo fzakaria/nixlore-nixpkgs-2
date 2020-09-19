@@ -1,29 +1,40 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.netaddr: 0.7.19 -> 0.8.0
-Date: Sat, 19 Sep 2020 03:43:37 +0000
-Message-ID: <98151.rc491264197@nixpkgs.nixlore.dev>
-In-Reply-To: <98151.rc490516212@nixpkgs.nixlore.dev>
-References: <98151@nixpkgs.nixlore.dev> <98151.rc490516212@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/activation: fix type for activationScripts and userActivationScripts
+Date: Sat, 19 Sep 2020 04:05:37 +0000
+Message-ID: <98257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98151#discussion_r491264197
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98257
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/netaddr/default.nix b/pkgs/development/python-modules/netaddr/default.nix
-> @@ -4,33 +4,22 @@
-> [...]
-> -      sha256 = "0s1cdn9v5alpviabhcjmzc0m2pnpq9dh2fnnk2x96dnry1pshg39";
-> -    })
-> -  ];
-> +  checkInputs = [ glibcLocales pytest ]
-> +    ++ stdenv.lib.optionals (pythonOlder "3.7") [ importlib-resources ] ;
->  
->    meta = with stdenv.lib; {
->      homepage = "https://github.com/drkjam/netaddr/";
+The problem: activationScripts (in my use case, deps) cannot be
+overriden because merging of types.unspecified depends on the module
+evaluation order.
 
-> I generally prefer to point the homepage to what would make the most sense for users, not maintainers
+> types.unspecified.merge [] [ { value = { text = "a"; dep = "b"; }; } { value = { dep = "c"; }; } ]
+{ dep = "c"; text = "a"; }
 
-Seems reasonable to me, I wasn’t aware of this convention but I do see a number of usages in the python part of nixpkgs. Updated to have the recommended `homepage` and `downloadPage`
+The fix: give it a good type that handles merging in the typical way!
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98257
+base-commit: 6740a5998b7b62a892dc1799fa2889fd3c7937cd
