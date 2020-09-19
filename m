@@ -1,31 +1,36 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wordpress: 5.4.2 -> 5.5.1
-Date: Sat, 19 Sep 2020 22:28:20 +0000
-Message-ID: <98302@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wordpress: 5.4.2 -> 5.5.1
+Date: Sat, 19 Sep 2020 22:28:21 +0000
+Message-ID: <98302.patch.c56f2783372a@nixpkgs.nixlore.dev>
+In-Reply-To: <98302@nixpkgs.nixlore.dev>
+References: <98302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98302/commits/c56f2783372ae721b18c37fd04bbdc142d3160d8
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98302
-base-commit: 3ebcc76c866ec1c17eedba817efbbbe3e1bc56ad
+ pkgs/servers/web-apps/wordpress/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/web-apps/wordpress/default.nix b/pkgs/servers/web-apps/wordpress/default.nix
+index e1a14ca59d4a..019988093471 100644
+--- a/pkgs/servers/web-apps/wordpress/default.nix
++++ b/pkgs/servers/web-apps/wordpress/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "wordpress";
+-  version = "5.4.2";
++  version = "5.5.1";
+ 
+   src = fetchurl {
+     url = "https://wordpress.org/${pname}-${version}.tar.gz";
+-    sha256 = "1pnl11yws2r2d5dfq0z85zcy5ilvm298bfs7h9z1sjakkwkh5sph";
++    sha256 = "15cjp48q23fw8ryy39mlxi4rd3rha2yqyrnk5mhx0h72ygawx8k6";
+   };
+ 
+   installPhase = ''
