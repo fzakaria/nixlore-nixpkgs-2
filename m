@@ -1,18 +1,24 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] uqm: fix build
-Date: Sat, 19 Sep 2020 07:38:07 +0000
-Message-ID: <97919.c695178745@nixpkgs.nixlore.dev>
+Date: Sat, 19 Sep 2020 09:56:45 +0000
+Message-ID: <97919.c695193142@nixpkgs.nixlore.dev>
 In-Reply-To: <97919@nixpkgs.nixlore.dev>
 References: <97919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97919#issuecomment-695178745
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97919#issuecomment-695193142
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm... apparently there are even new releases which also contain some fixes we could drop: [0.7.1](https://sourceforge.net/p/sc2/uqm/ci/v0.7.1/tree/), [0.7.2](https://sourceforge.net/p/sc2/uqm/ci/v0.7.2/tree/), [0.8.0](https://sourceforge.net/p/sc2/uqm/ci/v0.8.0/tree/)
-However, these are branches and not tags, so I'm not sure whether they officially count as "releases".
+This is the error without the libpng patch:
 
-**Update:** Wrote an email asking for clarification, let's see :-)
+```
+_GetCelData: Unable to load image!
+Gfx Driver reports: Failed loading libpng16.so.16: libpng16.so.16: cannot open shared object file: No such file or directory
+```
+
+uqm uses SDL_image to load the images and apparently SDL_image [locates the appropriate libraries dynamically](https://www.libsdl.org/projects/SDL_image/release-1.2.html). uqm build never refers to libpng directly.
+
+Looks like adding `-lpng` to `NIX_LDFLAGS` works too.
