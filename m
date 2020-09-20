@@ -1,15 +1,25 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] poco: propagate dependencies imported by CMake scripts
-Date: Sun, 20 Sep 2020 16:46:26 +0000
-Message-ID: <98186.c695808577@nixpkgs.nixlore.dev>
-In-Reply-To: <98186@nixpkgs.nixlore.dev>
-References: <98186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] GNOME 3.38
+Date: Sun, 20 Sep 2020 16:52:08 +0000
+Message-ID: <98316.rc491710054@nixpkgs.nixlore.dev>
+In-Reply-To: <98316.rc491709492@nixpkgs.nixlore.dev>
+References: <98316@nixpkgs.nixlore.dev> <98316.rc491709492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98186#issuecomment-695808577
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316#discussion_r491710054
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @orivej
+> diff --git a/pkgs/development/tools/documentation/gtk-doc/default.nix b/pkgs/development/tools/documentation/gtk-doc/default.nix
+> @@ -14,16 +14,18 @@
+>  
+>  python3.pkgs.buildPythonApplication rec {
+>    pname = "gtk-doc";
+> -  version = "1.32";
+> +  version = "1.32.1";
+>  
+> +  # TODO: Is this used?
+
+I believe last time I helped someone package an app like this it needed `format = "other"`
