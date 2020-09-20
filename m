@@ -1,25 +1,17 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bluej: init at 4.2.2
-Date: Sun, 20 Sep 2020 10:54:25 +0000
-Message-ID: <98204.rc491679373@nixpkgs.nixlore.dev>
-In-Reply-To: <98204.rc491677440@nixpkgs.nixlore.dev>
-References: <98204@nixpkgs.nixlore.dev> <98204.rc491677440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjdk: add jdk11 jre and headless jre
+Date: Sun, 20 Sep 2020 10:58:18 +0000
+Message-ID: <98275.c695773487@nixpkgs.nixlore.dev>
+In-Reply-To: <98275@nixpkgs.nixlore.dev>
+References: <98275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98204#discussion_r491679373
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98275#issuecomment-695773487
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/bluej/default.nix b/pkgs/applications/editors/bluej/default.nix
-> @@ -0,0 +1,34 @@
-> +{ stdenv, fetchurl, makeWrapper, jetbrains }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "bluej";
-> +  version = "4.2.2";
-> +  src = fetchurl {
-> +    url = "https://www.bluej.org/download/files/BlueJ-linux-${builtins.replaceStrings ["."] [""] version}.deb";
+> I would be perfectly happy to just use the jdk as the 'default jre'.
 
-You might think that, but it's not actually the case. That jar is an installer, which you need to run once, input some things into a graphical application and which will then install BlueJ itself into the paths you specified in that graphical installer. (See https://bluej.org/generic-installation-instructions.html).
+Oh, I see now #89731 was already merged, taking this exact approach. I'm happy to close this one. (I think there's some value in the jre.nix, but if we're not really going to use it in nixpkgs ourselves perhaps it shouldn't be in there)
