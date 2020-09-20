@@ -1,38 +1,50 @@
 From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] vte: 0.60.2 -> 0.62.0
-Date: Sun, 20 Sep 2020 12:07:07 +0000
-Message-ID: <98316.patch.281ac3d37100@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] gnome3.gnome-terminal: 3.36.2 -> 3.38.0
+Date: Sun, 20 Sep 2020 12:07:08 +0000
+Message-ID: <98316.patch.041b5bba4550@nixpkgs.nixlore.dev>
 In-Reply-To: <98316@nixpkgs.nixlore.dev>
 References: <98316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316/commits/281ac3d3710066d82ba942c9a9584ce40f949864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316/commits/041b5bba4550df1fecac0b1f2af55e080961fee7
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/vte/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/gnome-3/core/gnome-terminal/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/vte/default.nix b/pkgs/development/libraries/vte/default.nix
-index 811921df3e7c..ac3d7158178c 100644
---- a/pkgs/development/libraries/vte/default.nix
-+++ b/pkgs/development/libraries/vte/default.nix
-@@ -24,13 +24,13 @@
+diff --git a/pkgs/desktops/gnome-3/core/gnome-terminal/default.nix b/pkgs/desktops/gnome-3/core/gnome-terminal/default.nix
+index 821d5707c7c9..0f5ae6a97f73 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-terminal/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-terminal/default.nix
+@@ -1,14 +1,15 @@
+ { stdenv, fetchurl, pkgconfig, libxml2, gnome3, dconf, nautilus
+ , gtk3, gsettings-desktop-schemas, vte, gettext, which, libuuid, vala
+-, desktop-file-utils, itstool, wrapGAppsHook, glib, pcre2 }:
++, desktop-file-utils, itstool, wrapGAppsHook, glib, pcre2
++, libxslt, docbook-xsl-nons }:
  
  stdenv.mkDerivation rec {
-   pname = "vte";
--  version = "0.60.2";
-+  version = "0.62.0";
- 
-   outputs = [ "out" "dev" ];
+   pname = "gnome-terminal";
+-  version = "3.36.2";
++  version = "3.38.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "19ccbw0yca78h5qcnm8claj4fg1pj68nj1fsjqqfpzhj7w72i81m";
-+    sha256 = "05mhvcwmini97x1hrjvx1xyqp6bqyglsh6j7yrrwq23zsip28bad";
+     url = "mirror://gnome/sources/gnome-terminal/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0inzmkmxv8xw4px2zjfw7236d08yjcv7znxcjki6dh4pvjivdla1";
++    sha256 = "1xalmvic4h5dgw77h899h6nzyg56bgm1vgk92kbgzil3nflcf3qa";
    };
  
-   passthru = {
+   buildInputs = [
+@@ -18,7 +19,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   nativeBuildInputs = [
+-    pkgconfig gettext itstool which libxml2
++    pkgconfig gettext itstool which libxml2 libxslt docbook-xsl-nons
+     vala desktop-file-utils wrapGAppsHook pcre2
+   ];
+ 
