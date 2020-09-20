@@ -1,23 +1,36 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] maintainers/scripts/update.nix: Add support for auto-commiting changes
-Date: Sun, 20 Sep 2020 04:59:35 +0000
-Message-ID: <98304.c695744237@nixpkgs.nixlore.dev>
-In-Reply-To: <98304@nixpkgs.nixlore.dev>
-References: <98304@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] docker_18_09: fix build
+Date: Sun, 20 Sep 2020 05:20:40 +0000
+Message-ID: <98309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98304#issuecomment-695744237
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98309
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It appears to have created 4 worktrees?
-> I did check to see if the package was updated in all 4 worktrees and it was in only one.
+Cherry-picked commit https://github.com/NixOS/nixpkgs/pull/98264/commits/ab967271d759f26fdf13d97c9a669bbeba9db27f from https://github.com/NixOS/nixpkgs/pull/98264
+Disables patch for versions before bug was introduced
 
-Oh, I guess this is expected even if you update a single package
-```
-parser.add_argument('--max-workers', '-j', dest='max_workers', type=int, help='Number of updates to run concurrently', nargs='?', default=4)
-```
+###### Motivation for this change
 
-and https://github.com/NixOS/nixpkgs/pull/98304/files#diff-ef694abe116c19d066d3c003b85eadc9R146.
+ZHF 20.09 https://github.com/NixOS/nixpkgs/issues/97479
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions (Ubuntu x86_64)
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98309
+base-commit: 67ba80396d07458845c08954965fb4a1cae8a250
