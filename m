@@ -1,29 +1,25 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.scikit-optimize: 0.6 -> 0.8.1
-Date: Sun, 20 Sep 2020 22:27:51 +0000
-Message-ID: <97990.r492228103@nixpkgs.nixlore.dev>
-In-Reply-To: <97990@nixpkgs.nixlore.dev>
-References: <97990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.gssapi: fix tests, 1.6.2 -> 1.6.9
+Date: Sun, 20 Sep 2020 23:15:46 +0000
+Message-ID: <97873.c695849004@nixpkgs.nixlore.dev>
+In-Reply-To: <97873@nixpkgs.nixlore.dev>
+References: <97873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97990#pullrequestreview-492228103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97873#issuecomment-695849004
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Well ok, suppose that just means I've got to disable the tests for python 3.8 then
 
-LGTM
+Yea, that seems fine
 
-failures are broken on target branch
-```
-https://github.com/NixOS/nixpkgs/pull/97990
-1 package failed to build:
-python37Packages.optuna
 
-2 packages built:
-python37Packages.scikit-optimize python38Packages.scikit-optimize
-```
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+> On that note, it would be pretty useful to be able to introspect into packages to see if they're "disabled", allowing us to switch on that condition rather than replicate the logic of "`shouldbe` doesn't work on python 3.8" here.
+
+The problem is that "disabling" a package just correlates to throwing an error. And this is kind of an "exceptional" problem, as most upstreams aren't completely dead.
+
+It's unfortunate that upstream invested so much in an upstream library.
