@@ -1,29 +1,26 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencascade: enable macOS build and add features
-Date: Sat, 19 Sep 2020 22:26:51 +0000
-Message-ID: <97661.rc491572799@nixpkgs.nixlore.dev>
-In-Reply-To: <97661.patch.80a6743c37e1@nixpkgs.nixlore.dev>
-References: <97661@nixpkgs.nixlore.dev> <97661.patch.80a6743c37e1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.graspy: 0.2.0 -> 0.3.0; unbreak tests
+Date: Sun, 20 Sep 2020 03:38:04 +0000
+Message-ID: <97695.r492169745@nixpkgs.nixlore.dev>
+In-Reply-To: <97695@nixpkgs.nixlore.dev>
+References: <97695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97661#discussion_r491572799
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97695#pullrequestreview-492169745
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/opencascade/default.nix b/pkgs/development/libraries/opencascade/default.nix
-> @@ -33,6 +44,10 @@ stdenv.mkDerivation rec {
->        url = "https://github.com/tpaviot/oce/commit/3b44656e93270d782009b06ec4be84d2a13f8126.patch";
->        sha256 = "1ccakkcwy5g0184m23x0mnh22i0lk45xm8kgiv5z3pl7nh35dh8k";
->      })
-> +    (fetchpatch {
-> +      url = "https://github.com/tpaviot/oce/commit/cf50d078cd5fac03a48fd204938bd240930a08dc.patch";
-> +      sha256 = "1szrh4ai9dfkwhk425glyz4brrfhw1vg06jcsnmq18fgmih6x6kj";
+Approved.
 
-I get:
-```
-hash mismatch in fixed-output derivation '/nix/store/an2f9fnbn5p0yzr0yxja57jgs8kjhzqa-cf50d078cd5fac03a48fd204938bd240930a08dc.patch':
-  wanted: sha256:1szrh4ai9dfkwhk425glyz4brrfhw1vg06jcsnmq18fgmih6x6kj
-  got:    sha256:1xv94hcvggmb1c8vqwic1aiw9jw1sxk8mqbaak9xs9ycfqdvgdyc
-```
+LGTM
+
+Result of nixpkgs-review pr 97695 [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
+
+- python37Packages.graspy
+- python37Packages.hyppo
+- python38Packages.graspy
+- python38Packages.hyppo
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
