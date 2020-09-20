@@ -1,17 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/promscale: init
-Date: Sun, 20 Sep 2020 12:04:12 +0000
-Message-ID: <97372.r492190627@nixpkgs.nixlore.dev>
-In-Reply-To: <97372@nixpkgs.nixlore.dev>
-References: <97372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thermald: 2.2 -> 2.3
+Date: Sun, 20 Sep 2020 14:55:31 +0000
+Message-ID: <97469.merged.1600613731@nixpkgs.nixlore.dev>
+In-Reply-To: <97469@nixpkgs.nixlore.dev>
+References: <97469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97372#pullrequestreview-492190627
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97469
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-This looks great. Do we have any subject matter experts in the community that can give this a quick one over? From my perspective we're pretty much ready for a merge :+1:
+Merged into master as 0c550170d1a4a1c5d7ad3e81bbe31676b57f5292.
