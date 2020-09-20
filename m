@@ -1,42 +1,36 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] gtk-doc: 1.32 -> 1.33.0
-Date: Sun, 20 Sep 2020 12:06:14 +0000
-Message-ID: <98316.patch.d595f39fa550@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] glib: 2.64.5 -> 2.66.0
+Date: Sun, 20 Sep 2020 12:06:15 +0000
+Message-ID: <98316.patch.f64862159f68@nixpkgs.nixlore.dev>
 In-Reply-To: <98316@nixpkgs.nixlore.dev>
 References: <98316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316/commits/d595f39fa5506e044c8f224a2c6911ccfd4bb7e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316/commits/f64862159f68268bb215e0d1326c2689251d8caf
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/documentation/gtk-doc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/glib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/documentation/gtk-doc/default.nix b/pkgs/development/tools/documentation/gtk-doc/default.nix
-index c93ee954ceab..d7779540f97d 100644
---- a/pkgs/development/tools/documentation/gtk-doc/default.nix
-+++ b/pkgs/development/tools/documentation/gtk-doc/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
+index 88848deec412..797547cadd22 100644
+--- a/pkgs/development/libraries/glib/default.nix
++++ b/pkgs/development/libraries/glib/default.nix
+@@ -45,11 +45,11 @@ in
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "gtk-doc";
--  version = "1.32";
-+  version = "1.33.0";
+ stdenv.mkDerivation rec {
+   pname = "glib";
+-  version = "2.64.5";
++  version = "2.66.0";
  
-   format = "other";
- 
-@@ -22,8 +22,8 @@ python3.pkgs.buildPythonApplication rec {
-     domain = "gitlab.gnome.org";
-     owner = "GNOME";
-     repo = pname;
--    rev = "GTK_DOC_${stdenv.lib.replaceStrings ["."] ["_"] version }";
--    sha256 = "14fihxj662gg4ln1ngff6s52zzkpbcc58qa0nxysxypnhp0h4ypk";
-+    rev = version;
-+    sha256 = "ahOTEWwVVwHt8TDWBnPKHIAUq0GXllEvMRmaKul1Tq0=";
+   src = fetchurl {
+     url = "mirror://gnome/sources/glib/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "04fczq693wivkqd2qxvvi3sncqgznsvzfiiwsll1rbayf795pgcw";
++    sha256 = "0v0m268qichkh0sirj8gd4awwg6258yr8k6s6p0lhmh68gqnp9n5";
    };
  
-   patches = [
+   patches = optionals stdenv.isDarwin [
