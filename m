@@ -1,36 +1,38 @@
 From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] gnome3.gnome-chess: 3.36.1 -> 3.38.0
-Date: Sun, 20 Sep 2020 12:07:16 +0000
-Message-ID: <98316.patch.24d3f90c8ded@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] gnome3.gnome-klotski: 3.36.3 -> 3.38.0
+Date: Sun, 20 Sep 2020 12:07:17 +0000
+Message-ID: <98316.patch.a0024ddc42cb@nixpkgs.nixlore.dev>
 In-Reply-To: <98316@nixpkgs.nixlore.dev>
 References: <98316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316/commits/24d3f90c8dedb113200473f639d2f1fe0ccdfc41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316/commits/a0024ddc42cb094170a7cd0a82e2b3be519b28de
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/games/gnome-chess/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/games/gnome-klotski/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/games/gnome-chess/default.nix b/pkgs/desktops/gnome-3/games/gnome-chess/default.nix
-index 7747676f09e3..d2f9cfaa2dd1 100644
---- a/pkgs/desktops/gnome-3/games/gnome-chess/default.nix
-+++ b/pkgs/desktops/gnome-3/games/gnome-chess/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/desktops/gnome-3/games/gnome-klotski/default.nix b/pkgs/desktops/gnome-3/games/gnome-klotski/default.nix
+index eb6f4b10dbd6..2cec028d5075 100644
+--- a/pkgs/desktops/gnome-3/games/gnome-klotski/default.nix
++++ b/pkgs/desktops/gnome-3/games/gnome-klotski/default.nix
+@@ -5,13 +5,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "gnome-chess";
--  version = "3.36.1";
+ let
+   pname = "gnome-klotski";
+-  version = "3.36.3";
 +  version = "3.38.0";
+ in stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-chess/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "165bk8s3nngyqbikggspj4rff5nxxfkfcmgzjb4grmsrgbqwk5di";
-+    sha256 = "10y248xdjx9b0izxii9fjyvkra65jxfx66ivwznmn0cadda9gdqg";
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "0fj1hlkqpjdb4hxd0di16ahm5j2r5j218ckyk88pmhjf8whb2g6z";
++    sha256 = "08mcgwjfgi2fsfargidvl0328w22v3ax9rvjh8mkp5d70zvbb0l2";
    };
  
-   nativeBuildInputs = [ meson ninja vala pkgconfig gettext itstool libxml2 python3 wrapGAppsHook gobject-introspection ];
+   nativeBuildInputs = [
