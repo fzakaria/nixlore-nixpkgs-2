@@ -1,58 +1,65 @@
 From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] webkitgtk: 2.29.91 -> 2.30.0
-Date: Sun, 20 Sep 2020 12:07:09 +0000
-Message-ID: <98316.patch.c1307a041a20@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] gnome3.epiphany: 3.36.4 -> 3.38.0
+Date: Sun, 20 Sep 2020 12:07:10 +0000
+Message-ID: <98316.patch.c19cf7a6b9c9@nixpkgs.nixlore.dev>
 In-Reply-To: <98316@nixpkgs.nixlore.dev>
 References: <98316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316/commits/c1307a041a20a93ce7eea0025dd253dc6ed12b39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316/commits/c19cf7a6b9c9d28b129aadb2ea18b378478afe9e
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://webkitgtk.org/2020/08/14/webkitgtk2.29.90-released.html
-https://webkitgtk.org/2020/08/14/webkitgtk2.29.91-released.html
-https://webkitgtk.org/2020/07/29/webkitgtk2.29.4-released.html
-https://webkitgtk.org/2020/09/11/webkitgtk2.30.0-released.html
+https://gitlab.gnome.org/GNOME/epiphany/-/blob/3.38.0/NEWS
+
+Currently broken :-(, loading google.com shows:
+
+Cannot get default EGL display: EGL_BAD_PARAMETER
+Cannot create EGL context: invalid display (last error: EGL_SUCCESS)
+
+This might be related to:
+
+- https://bugs.webkit.org/show_bug.cgi?id=202362
+- https://bugs.webkit.org/show_bug.cgi?id=201507
+
+Also this seems to happen to me even before the package update.
 ---
- pkgs/development/libraries/webkitgtk/default.nix | 6 ++++--
+ pkgs/desktops/gnome-3/core/epiphany/default.nix | 6 ++++--
  1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-index d60e56763a17..ff5e24624dca 100644
---- a/pkgs/development/libraries/webkitgtk/default.nix
-+++ b/pkgs/development/libraries/webkitgtk/default.nix
-@@ -49,6 +49,7 @@
- , woff2
- , bubblewrap
- , libseccomp
-+, systemd
- , xdg-dbus-proxy
- , substituteAll
- , glib
-@@ -62,13 +63,13 @@ with stdenv.lib;
+diff --git a/pkgs/desktops/gnome-3/core/epiphany/default.nix b/pkgs/desktops/gnome-3/core/epiphany/default.nix
+index ad2d67972a97..9b99cb0b91f5 100644
+--- a/pkgs/desktops/gnome-3/core/epiphany/default.nix
++++ b/pkgs/desktops/gnome-3/core/epiphany/default.nix
+@@ -9,6 +9,7 @@
+ , icu
+ , wrapGAppsHook
+ , gnome3
++, libportal
+ , libxml2
+ , libxslt
+ , itstool
+@@ -35,11 +36,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "webkitgtk";
--  version = "2.28.4";
-+  version = "2.30.0";
- 
-   outputs = [ "out" "dev" ];
+   pname = "epiphany";
+-  version = "3.36.4";
++  version = "3.38.0";
  
    src = fetchurl {
-     url = "https://webkitgtk.org/releases/${pname}-${version}.tar.xz";
--    sha256 = "0r4lkk21pny2g4mmsw0ds14m5hhjys1l47gvy59dfgihr7l546c2";
-+    sha256 = "04axfmzsb9gnyqaz5v7ljapiycxnzwpiya1l9rhp4c1qsbrdpwya";
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1gs2a94fzpciv58rljgbirsc2kqgiaiyc2yg6ff50nlgb2qpb2jq";
++    sha256 = "0ln5i5wnyi1qbx5awz513sdxx2x8nn0nrk2yvgj431bzgh6q53i2";
    };
  
-   patches = optionals stdenv.isLinux [
-@@ -140,6 +141,7 @@ stdenv.mkDerivation rec {
-   ] ++ optionals stdenv.isLinux [
-     bubblewrap
-     libseccomp
-+    systemd
-     wayland
-     xdg-dbus-proxy
-   ] ++ optional enableGeoLocation geoclue2
+   # Tests need an X display
+@@ -80,6 +81,7 @@ stdenv.mkDerivation rec {
+     json-glib
+     libdazzle
+     libhandy
++    libportal
+     libnotify
+     libsecret
+     libsoup
