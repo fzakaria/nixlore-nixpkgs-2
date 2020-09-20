@@ -1,36 +1,63 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vmmlib: fix build
-Date: Sun, 20 Sep 2020 17:39:26 +0000
-Message-ID: <98335@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vmmlib: fix build
+Date: Sun, 20 Sep 2020 17:39:27 +0000
+Message-ID: <98335.patch.ef3771254058@nixpkgs.nixlore.dev>
+In-Reply-To: <98335@nixpkgs.nixlore.dev>
+References: <98335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98335/commits/ef37712540588f8ecf78e351b117399f9d189fc6
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHF: #97479
+provide lapack instead of blas, causing gaussian elimination tests to
+no longer fail
 
-Provide `lapack` instead of `blas`, causing gaussian elimination tests to no longer fail.
-
-I've got to say, I have no ides why this fixes it. I don't understand blas/lapack at the best of times and its new alternatives system compounds my head-scratching.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+remove some trailing spaces from the longDescription to please the linter.
+sorry.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98335
-base-commit: 783bf0ab8ab788f79d43efe51af12890c3a244b2
+ pkgs/development/libraries/vmmlib/default.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/libraries/vmmlib/default.nix b/pkgs/development/libraries/vmmlib/default.nix
+index 21c186a67327..f191a9764378 100644
+--- a/pkgs/development/libraries/vmmlib/default.nix
++++ b/pkgs/development/libraries/vmmlib/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, cmake, pkgconfig, boost, blas
++{ stdenv, fetchFromGitHub, cmake, pkgconfig, boost, lapack
+ , Accelerate, CoreGraphics, CoreVideo
+ }:
+ 
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   nativeBuildInputs = [ pkgconfig cmake ];
+-  buildInputs = [ boost blas ]
++  buildInputs = [ boost lapack ]
+     ++ stdenv.lib.optionals stdenv.isDarwin [ Accelerate CoreGraphics CoreVideo ];
+ 
+   enableParallelBuilding = true;
+@@ -30,11 +30,11 @@ stdenv.mkDerivation rec {
+   meta = with stdenv.lib; {
+     description = "A vector and matrix math library implemented using C++ templates";
+ 
+-    longDescription = ''vmmlib is a vector and matrix math library implemented 
+-            using C++ templates. Its basic functionality includes a vector 
+-            and a matrix class, with additional functionality for the 
++    longDescription = ''vmmlib is a vector and matrix math library implemented
++            using C++ templates. Its basic functionality includes a vector
++            and a matrix class, with additional functionality for the
+             often-used 3d and 4d vectors and 3x3 and 4x4 matrices.
+-            More advanced functionality include solvers, frustum 
++            More advanced functionality include solvers, frustum
+             computations and frustum culling classes, and spatial data structures'';
+ 
+     license     = licenses.bsd2;
+@@ -43,4 +43,3 @@ stdenv.mkDerivation rec {
+     platforms   = platforms.all;
+   };
+ }
+-
