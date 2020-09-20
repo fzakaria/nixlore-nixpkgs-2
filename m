@@ -1,54 +1,37 @@
 From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] gnome3.seahorse: 3.36.2 -> 3.37.2
-Date: Sun, 20 Sep 2020 12:06:54 +0000
-Message-ID: <98316.patch.19fc60226455@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] gnome3.gnome-system-monitor: 3.36.1 -> 3.38.0
+Date: Sun, 20 Sep 2020 12:06:55 +0000
+Message-ID: <98316.patch.d15d1faf66f1@nixpkgs.nixlore.dev>
 In-Reply-To: <98316@nixpkgs.nixlore.dev>
 References: <98316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316/commits/19fc60226455746102878495e679fd635d6f6c56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316/commits/d15d1faf66f179765b1edfba2dbd9e340a47ab53
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* use libhandy_0
-
-https://gitlab.gnome.org/GNOME/seahorse/-/blob/3.37.2/NEWS
+https://gitlab.gnome.org/GNOME/gnome-system-monitor/-/blob/3.38.0/NEWS
 ---
- pkgs/desktops/gnome-3/apps/seahorse/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/desktops/gnome-3/core/gnome-system-monitor/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/apps/seahorse/default.nix b/pkgs/desktops/gnome-3/apps/seahorse/default.nix
-index 3668fc171b36..370b7a07acf2 100644
---- a/pkgs/desktops/gnome-3/apps/seahorse/default.nix
-+++ b/pkgs/desktops/gnome-3/apps/seahorse/default.nix
-@@ -22,16 +22,16 @@
- , p11-kit
- , openssh
- , gsettings-desktop-schemas
--, libhandy
-+, libhandy_0
- }:
+diff --git a/pkgs/desktops/gnome-3/core/gnome-system-monitor/default.nix b/pkgs/desktops/gnome-3/core/gnome-system-monitor/default.nix
+index 2dd4ae9e7f7b..d9e652de5f6d 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-system-monitor/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-system-monitor/default.nix
+@@ -4,11 +4,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "seahorse";
--  version = "3.36.2";
-+  version = "3.37.2";
+   pname = "gnome-system-monitor";
+-  version = "3.36.1";
++  version = "3.38.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "16wmxxppgcgfj8zkagcny5af1c81x32ysm9d6j9f2k7bmik21ss5";
-+    hash = "sha256-flpBYSYDDDTONYZuRR3V2sx637Mp1dMQJ79fUGLtRio=";
+     url = "mirror://gnome/sources/gnome-system-monitor/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "18dwwwmw4m2kzvfmxyaxmnm66d1plwvh6c6naznb0xac1ymlfsw6";
++    sha256 = "1x5gd30g87im7fnqj63njlac69zywfd1r0vgsxkjag2hsns7mgvk";
    };
  
    doCheck = true;
-@@ -61,7 +61,7 @@ stdenv.mkDerivation rec {
-     openssh
-     openldap
-     libpwquality
--    libhandy
-+    libhandy_0 # not yet ported to libhandy-1
-   ];
- 
-   postPatch = ''
