@@ -1,32 +1,33 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_hop:_2.5.1_=E2=86=92_3.3.0?=
-Date: Sun, 20 Sep 2020 16:01:32 +0000
-Message-ID: <97887.rc491705372@nixpkgs.nixlore.dev>
-In-Reply-To: <97887.patch.fbd0b7ace4d9@nixpkgs.nixlore.dev>
-References: <97887@nixpkgs.nixlore.dev> <97887.patch.fbd0b7ace4d9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python2Packages.google_resumable_media: fix tests
+Date: Sun, 20 Sep 2020 16:03:09 +0000
+Message-ID: <97768.rc491705527@nixpkgs.nixlore.dev>
+In-Reply-To: <97768.rc487553195@nixpkgs.nixlore.dev>
+References: <97768@nixpkgs.nixlore.dev> <97768.rc487553195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97887#discussion_r491705372
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97768#discussion_r491705527
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/bigloo/default.nix b/pkgs/development/compilers/bigloo/default.nix
-> @@ -1,17 +1,28 @@
+> diff --git a/pkgs/development/python-modules/google-crc32c/default.nix b/pkgs/development/python-modules/google-crc32c/default.nix
+> @@ -0,0 +1,26 @@
 > [...]
-> +  ;
+> +  buildInputs = [ pkgs.crc32c  ];
+> +  propagatedBuildInputs = [ cffi ];
 > +
->    propagatedBuildInputs = [ gmp ];
->  
->    preConfigure =
-> +    # For libuv on darwin
-> +    '' export LIBTOOLIZE=libtoolize
-> +    '' +
+> +  preConfigure = ''
+> +    export LDFLAGS="-L${pkgs.crc32c}/lib"
+> +    export CFLAGS="-I${pkgs.crc32c}/include"
+> +  '';
+> +
 
-```suggestion
-  preConfigure = stdenv.lib.optionalString stdenv.isDarwn ''
-    export LIBTOOLIZE=libtoolize
-  '' +
-```
-if it's only needed for darwin, but I don't think it would be harmful to have this expose to either platform
+applied these fixes and built locally successfully :tada: :
+
+ * pkgs.crc32c
+ * pkgsStatic.crc32c
+ * pkgs.python2Packages.google_resumable_media
+ * pkgs.python37Packages.google_resumable_media
+ * pkgs.python38Packages.google_resumable_media
