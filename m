@@ -1,27 +1,15 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bluej: init at 4.2.2
-Date: Sun, 20 Sep 2020 09:54:33 +0000
-Message-ID: <98204.rc491674704@nixpkgs.nixlore.dev>
-In-Reply-To: <98204.rc491517876@nixpkgs.nixlore.dev>
-References: <98204@nixpkgs.nixlore.dev> <98204.rc491517876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.glom: fix tests
+Date: Sun, 20 Sep 2020 10:01:08 +0000
+Message-ID: <98310.c695768338@nixpkgs.nixlore.dev>
+In-Reply-To: <98310@nixpkgs.nixlore.dev>
+References: <98310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98204#discussion_r491674704
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98310#issuecomment-695768338
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/bluej/default.nix b/pkgs/applications/editors/bluej/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    makeWrapper ${jetbrains.jdk}/bin/java $out/bin/bluej \
-> +      --add-flags "-Djavafx.embed.singleThread=true -Dawt.useSystemAAFontSettings=on -Xmx512M -cp \"$out/share/bluej/bluej.jar:${jetbrains.jdk}/lib/tools.jar\" bluej.Boot"
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "A simple integrated development environment for Java";
-> +    homepage = "https://www.bluej.org/";
-> +    license = licenses.gpl2;
-
-Fixed, sorry about that.
+WFM macos 10.14, non-nixos linux x86_64
