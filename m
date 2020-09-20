@@ -1,46 +1,37 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] gpsprune: use latest jdk
-Date: Sun, 20 Sep 2020 09:46:55 +0000
-Message-ID: <98314.patch.effd6aa53a3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] clojure: use latest jdk
+Date: Sun, 20 Sep 2020 09:46:56 +0000
+Message-ID: <98314.patch.ef4cbbabd1f7@nixpkgs.nixlore.dev>
 In-Reply-To: <98314@nixpkgs.nixlore.dev>
 References: <98314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98314/commits/effd6aa53a3c85e1236e2888515b1d6f947b11d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98314/commits/ef4cbbabd1f7b4e3306b944926545fd60a5a9906
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/gpsprune/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/interpreters/clojure/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/gpsprune/default.nix b/pkgs/applications/misc/gpsprune/default.nix
-index 63ca213c2c42..828b3ca9bf0b 100644
---- a/pkgs/applications/misc/gpsprune/default.nix
-+++ b/pkgs/applications/misc/gpsprune/default.nix
+diff --git a/pkgs/development/interpreters/clojure/default.nix b/pkgs/development/interpreters/clojure/default.nix
+index 53cef387ae44..39db54babe44 100644
+--- a/pkgs/development/interpreters/clojure/default.nix
++++ b/pkgs/development/interpreters/clojure/default.nix
 @@ -1,4 +1,4 @@
--{ fetchurl, stdenv, makeDesktopItem, makeWrapper, unzip, jdk11 }:
-+{ fetchurl, stdenv, makeDesktopItem, makeWrapper, unzip, jdk }:
+-{ stdenv, fetchurl, installShellFiles, jdk11, rlwrap, makeWrapper }:
++{ stdenv, fetchurl, installShellFiles, jdk, rlwrap, makeWrapper }:
  
  stdenv.mkDerivation rec {
-   pname = "gpsprune";
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
-   };
+   pname = "clojure";
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
  
-   nativeBuildInputs = [ makeWrapper ];
--  buildInputs = [ jdk11 ];
-+  buildInputs = [ jdk ];
- 
-   desktopItem = makeDesktopItem {
-     name = "gpsprune";
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
-   buildCommand = ''
-     mkdir -p $out/bin $out/share/java
-     cp -v $src $out/share/java/gpsprune.jar
--    makeWrapper ${jdk11}/bin/java $out/bin/gpsprune \
-+    makeWrapper ${jdk}/bin/java $out/bin/gpsprune \
-       --add-flags "-jar $out/share/java/gpsprune.jar"
-     mkdir -p $out/share/applications
-     cp $desktopItem/share/applications"/"* $out/share/applications
+   installPhase =
+     let
+-      binPath = stdenv.lib.makeBinPath [ rlwrap jdk11 ];
++      binPath = stdenv.lib.makeBinPath [ rlwrap jdk ];
+     in
+     ''
+       mkdir -p $out/libexec
