@@ -1,15 +1,23 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] GNOME 3.38
-Date: Sun, 20 Sep 2020 22:59:53 +0000
-Message-ID: <98316.c695847152@nixpkgs.nixlore.dev>
-In-Reply-To: <98316@nixpkgs.nixlore.dev>
-References: <98316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.mohawk: init at 1.1.0
+Date: Sun, 20 Sep 2020 23:18:52 +0000
+Message-ID: <98336.rc491746809@nixpkgs.nixlore.dev>
+In-Reply-To: <98336.patch.b072de417f8b@nixpkgs.nixlore.dev>
+References: <98336@nixpkgs.nixlore.dev> <98336.patch.b072de417f8b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316#issuecomment-695847152
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98336#discussion_r491746809
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had @AmineChikhaoui fixup the jobset target and scheduling shares. The eval is currently running, though there isn't much here **yet**. Thought  it would be a good thing to get out the way while work is in progress. Also just rebased this to nixos-unstable so we don't have possibly broken changes underneath us. Will link the jobset and eval to compare in the OP.
+> diff --git a/pkgs/development/python-modules/mohawk/default.nix b/pkgs/development/python-modules/mohawk/default.nix
+> @@ -0,0 +1,26 @@
+> +{ lib, buildPythonPackage, fetchPypi, python, mock, nose, pytest, six }:
+
+personal preference to separate inputs from expression
+```suggestion
+{ lib, buildPythonPackage, fetchPypi, python, mock, nose, pytest, six }:
+
+```
