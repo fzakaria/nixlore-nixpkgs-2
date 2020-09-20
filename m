@@ -1,15 +1,24 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Thunderbird 78.2.2 rendering issues
-Date: Sun, 20 Sep 2020 11:14:28 +0000
-Message-ID: <97994.c695775057@nixpkgs.nixlore.dev>
-In-Reply-To: <97994@nixpkgs.nixlore.dev>
-References: <97994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencascade: enable macOS build and add features
+Date: Sun, 20 Sep 2020 11:55:30 +0000
+Message-ID: <97661.rc491684215@nixpkgs.nixlore.dev>
+In-Reply-To: <97661.rc491572799@nixpkgs.nixlore.dev>
+References: <97661@nixpkgs.nixlore.dev> <97661.rc491572799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97994#issuecomment-695775057
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97661#discussion_r491684215
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Btw temporary workaround would be to switch to thunderbird-bin-78 if you are not opposed to binaries
+> diff --git a/pkgs/development/libraries/opencascade/default.nix b/pkgs/development/libraries/opencascade/default.nix
+> @@ -33,6 +44,10 @@ stdenv.mkDerivation rec {
+>        url = "https://github.com/tpaviot/oce/commit/3b44656e93270d782009b06ec4be84d2a13f8126.patch";
+>        sha256 = "1ccakkcwy5g0184m23x0mnh22i0lk45xm8kgiv5z3pl7nh35dh8k";
+>      })
+> +    (fetchpatch {
+> +      url = "https://github.com/tpaviot/oce/commit/cf50d078cd5fac03a48fd204938bd240930a08dc.patch";
+> +      sha256 = "1szrh4ai9dfkwhk425glyz4brrfhw1vg06jcsnmq18fgmih6x6kj";
+
+`fetchpatch` cleans up the patch after downloading, so the hash you get is different from `fetchurl`.
