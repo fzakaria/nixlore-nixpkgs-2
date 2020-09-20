@@ -1,40 +1,40 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "Raphael Borun Das Gupta" <git@raphael.dasgupta.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [20.09] pythonPackages.mock-open: 1.3.1 -> 1.4.0
-Date: Sun, 20 Sep 2020 20:59:24 +0000
-Message-ID: <98347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.mock-open: 1.3.1 -> 1.3.2
+Date: Sun, 20 Sep 2020 20:59:25 +0000
+Message-ID: <98347.patch.9063398928d4@nixpkgs.nixlore.dev>
+In-Reply-To: <98347@nixpkgs.nixlore.dev>
+References: <98347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98347/commits/9063398928d4834124f509609915b079a5f39dd3
 X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-backport of #98313
-- ZHF: #97479 (1.3.1 -> 1.3.2) e3aa742
-  - mock-open 1.3.1 had [failing tests](https://hydra.nixos.org/build/126789024/nixlog/1) on Python &ge; 3.7 (nivbend/mock-open#7) that were fixed with 1.3.2 (nivbend/mock-open@2da5008fa55997d5fbf4aff5ec4679a548a587ec)
-- upgrade to latest upstream release (1.3.2 -> 1.4.0) f19d0ea
-  - requires patch from nivbend/mock-open#10 for Python 2.7
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-  - (there are none)
-  - (smoke-tested the resulting python lib on Python 2.7, 3.7, 3.8 instead)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-  - :x: `meta.maintainers` is **not** set
-
+(cherry picked from commit b103ddb9abc757b818303207f73c0de6108fb20b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98347
-base-commit: 379f99e422c5ee4aa828ca91f1e6b35833a1cabc
+ pkgs/development/python-modules/mock-open/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mock-open/default.nix b/pkgs/development/python-modules/mock-open/default.nix
+index 449430a593d1..7b6c97b8253f 100644
+--- a/pkgs/development/python-modules/mock-open/default.nix
++++ b/pkgs/development/python-modules/mock-open/default.nix
+@@ -2,14 +2,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "mock-open";
+-  version = "1.3.1";
++  version = "1.3.2";
+ 
+   # no tests in PyPI tarball
+   src = fetchFromGitHub {
+     owner = "nivbend";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0ikhrhlkl5c7qbigpsv44jw89ws1z7j06gzyg5dh1ki533ifbjm2";
++    sha256 = "08m8mq7wws59zir06b7dzikb6gl6plq3kk2zqrmar6922zcbnk8m";
+   };
+ 
+   propagatedBuildInputs = lib.optional (pythonOlder "3.3") mock;
