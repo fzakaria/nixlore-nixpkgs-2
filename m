@@ -1,106 +1,141 @@
-From: "WORLDofPEACE" <worldofpeace@protonmail.ch>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] gnome-tour: 0.0.1 -> 3.38.0
-Date: Sun, 20 Sep 2020 12:06:25 +0000
-Message-ID: <98316.patch.cdc3ce564d29@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] gjs: 1.64.4 -> 1.66.0
+Date: Sun, 20 Sep 2020 12:06:26 +0000
+Message-ID: <98316.patch.dde31ed48ede@nixpkgs.nixlore.dev>
 In-Reply-To: <98316@nixpkgs.nixlore.dev>
 References: <98316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316/commits/cdc3ce564d290992dcbb5ac726300ef80fce9e0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316/commits/dde31ed48ede3ca60ee59988548dd7169c8c8806
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* updateScript
-* use rust vendor (there's actually no isuse with doing that)
-* add libhandy
-* Values from /etc/os-release are now used (https://gitlab.gnome.org/GNOME/gnome-tour/-/issues/10)
+- Installed tests execdir was moved: https://gitlab.gnome.org/GNOME/gjs/-/issues/318
 
-Signed-off-by: Jan Tojnar <jtojnar@gmail.com>
+Changelogs:
+- https://ftp.gnome.org/pub/GNOME/sources/gjs/1.65/gjs-1.65.1.news
+- https://ftp.gnome.org/pub/GNOME/sources/gjs/1.65/gjs-1.65.2.news
+- https://ftp.gnome.org/pub/GNOME/sources/gjs/1.65/gjs-1.65.3.news
+- https://ftp.gnome.org/pub/GNOME/sources/gjs/1.65/gjs-1.65.4.news
+- https://ftp.gnome.org/pub/GNOME/sources/gjs/1.65/gjs-1.65.90.news
+    - libsysprof-capture-4 ← libsysprof-capture-3
+        - We did not depend on it previously either.
+    - SpiderMonkey 78
+- https://ftp.gnome.org/pub/GNOME/sources/gjs/1.65/gjs-1.65.91.news
+- https://ftp.gnome.org/pub/GNOME/sources/gjs/1.65/gjs-1.65.92.news
+- https://ftp.gnome.org/pub/GNOME/sources/gjs/1.66/gjs-1.66.0.news
+
+Changes reviewed by: Jan Tojnar <jtojnar@gmail.com>
 ---
- .../gnome-3/core/gnome-tour/default.nix       | 38 ++++++++-----------
- 1 file changed, 16 insertions(+), 22 deletions(-)
+ pkgs/development/libraries/gjs/default.nix    | 20 +++++++++----------
+ .../libraries/gjs/installed-tests-path.patch  | 12 +++++------
+ 2 files changed, 16 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-tour/default.nix b/pkgs/desktops/gnome-3/core/gnome-tour/default.nix
-index 719e97647f7a..ec2007e0ee4a 100644
---- a/pkgs/desktops/gnome-3/core/gnome-tour/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-tour/default.nix
-@@ -3,7 +3,7 @@
- , gettext
- , meson
- , ninja
--, fetchFromGitLab
-+, fetchurl
- , pkg-config
+diff --git a/pkgs/development/libraries/gjs/default.nix b/pkgs/development/libraries/gjs/default.nix
+index 1cad5c0deb96..0630a6aed95e 100644
+--- a/pkgs/development/libraries/gjs/default.nix
++++ b/pkgs/development/libraries/gjs/default.nix
+@@ -8,7 +8,7 @@
  , gtk3
- , glib
-@@ -13,34 +13,26 @@
- , wrapGAppsHook
- , python3
- , gnome3
--, config
-+, libhandy
-+, librsvg
- }:
+ , atk
+ , gobject-introspection
+-, spidermonkey_68
++, spidermonkey_78
+ , pango
+ , cairo
+ , readline
+@@ -29,11 +29,11 @@ let
+   ];
+ in stdenv.mkDerivation rec {
+   pname = "gjs";
+-  version = "1.64.4";
++  version = "1.66.0";
  
- rustPlatform.buildRustPackage rec {
-   pname = "gnome-tour";
--  version = "0.0.1";
-+  version = "3.38.0";
- 
--  # We don't use the uploaded tar.xz because it comes pre-vendored
--  src = fetchFromGitLab {
--    domain = "gitlab.gnome.org";
--    owner = "GNOME";
--    repo = "gnome-tour";
--    rev = version;
--    sha256 = "0lbkspnlziq3z177071w3jpghmdwflzra1krdwchzmkfmrhy50ch";
-+  src = fetchurl {
-+    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-+    hash = "sha256-hV/C/Lyz6e9zhe3FRw4Sox5gMqThDP57wVCTgcekjng=";
+   src = fetchurl {
+     url = "mirror://gnome/sources/gjs/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0k6l2qc2vkws34zrgdhl57qxf0jjkar2iziz6qn4n1w7va73mk53";
++    sha256 = "1y5m7as3jwhb3svb4xgk443hyxhijralk5q5s3ywidkd047gj37k";
    };
  
--  cargoSha256 = "0k1wp9wswr57fv2d9bysxn97fchd4vz29n5r8gfyp0gcm8rclmij";
--
--  mesonFlags = [
--    "-Ddistro_name=NixOS"
--    "-Ddistro_icon_name=nix-snowflake"
--    "-Ddistro_version=20.09"
--  ];
-+  cargoVendorDir = "vendor";
- 
-   nativeBuildInputs = [
-     appstream-glib
-     desktop-file-utils
-     gettext
-+    glib # glib-compile-resources
-     meson
-     ninja
-     pkg-config
-@@ -52,6 +44,8 @@ rustPlatform.buildRustPackage rec {
-     gdk-pixbuf
-     glib
-     gtk3
-+    libhandy
-+    librsvg
+   outputs = [ "out" "dev" "installedTests" ];
+@@ -51,7 +51,7 @@ in stdenv.mkDerivation rec {
+     gobject-introspection
+     cairo
+     readline
+-    spidermonkey_68
++    spidermonkey_78
+     dbus # for dbus-run-session
    ];
  
-   # Don't use buildRustPackage phases, only use it for rust deps setup
-@@ -65,11 +59,11 @@ rustPlatform.buildRustPackage rec {
-     patchShebangs build-aux/meson_post_install.py
+@@ -88,22 +88,22 @@ in stdenv.mkDerivation rec {
+     # in the GIR files. When running tests, the library is not yet installed,
+     # though, so we need to replace the absolute path with a local one during build.
+     # We are using a symlink that will be overridden during installation.
+-    mkdir -p $out/lib $installedTests/libexec/gjs/installed-tests
++    mkdir -p $out/lib $installedTests/libexec/installed-tests/gjs
+     ln -s $PWD/libgjs.so.0 $out/lib/libgjs.so.0
+-    ln -s $PWD/installed-tests/js/libgimarshallingtests.so $installedTests/libexec/gjs/installed-tests/libgimarshallingtests.so
+-    ln -s $PWD/installed-tests/js/libregress.so $installedTests/libexec/gjs/installed-tests/libregress.so
+-    ln -s $PWD/installed-tests/js/libwarnlib.so $installedTests/libexec/gjs/installed-tests/libwarnlib.so
++    ln -s $PWD/installed-tests/js/libgimarshallingtests.so $installedTests/libexec/installed-tests/gjs/libgimarshallingtests.so
++    ln -s $PWD/installed-tests/js/libregress.so $installedTests/libexec/installed-tests/gjs/libregress.so
++    ln -s $PWD/installed-tests/js/libwarnlib.so $installedTests/libexec/installed-tests/gjs/libwarnlib.so
    '';
  
--  # passthru = {
--  #   updateScript = gnome3.updateScript {
--  #     packageName = pname;
--  #   };
--  # };
-+  passthru = {
-+    updateScript = gnome3.updateScript {
-+      packageName = pname;
-+    };
-+  };
+   postInstall = ''
+-    # TODO: make the glib setup hook handle this
++    # TODO: make the glib setup hook handle moving the schemas in other outputs.
+     installedTestsSchemaDatadir="$installedTests/share/gsettings-schemas/${pname}-${version}"
+     mkdir -p "$installedTestsSchemaDatadir"
+     mv "$installedTests/share/glib-2.0" "$installedTestsSchemaDatadir"
+   '';
  
-   meta = with stdenv.lib; {
-     homepage = "https://gitlab.gnome.org/GNOME/gnome-tour";
+   postFixup = ''
+-    wrapProgram "$installedTests/libexec/gjs/installed-tests/minijasmine" \
++    wrapProgram "$installedTests/libexec/installed-tests/gjs/minijasmine" \
+       --prefix XDG_DATA_DIRS : "$installedTestsSchemaDatadir" \
+       --prefix GI_TYPELIB_PATH : "${stdenv.lib.makeSearchPath "lib/girepository-1.0" testDeps}"
+   '';
+diff --git a/pkgs/development/libraries/gjs/installed-tests-path.patch b/pkgs/development/libraries/gjs/installed-tests-path.patch
+index f9b1515b68e3..09cd8eaff434 100644
+--- a/pkgs/development/libraries/gjs/installed-tests-path.patch
++++ b/pkgs/development/libraries/gjs/installed-tests-path.patch
+@@ -1,22 +1,22 @@
+ diff --git a/installed-tests/meson.build b/installed-tests/meson.build
+-index 7e842025..1e5029e0 100644
++index 04c7910f..9647908c 100644
+ --- a/installed-tests/meson.build
+ +++ b/installed-tests/meson.build
+ @@ -1,7 +1,7 @@
+  ### Installed tests ############################################################
+  
+--installed_tests_execdir = get_option('prefix') / pkglibexecdir / 'installed-tests'
++-installed_tests_execdir = get_option('prefix') / get_option('libexecdir') / 'installed-tests' / meson.project_name()
+ -installed_tests_metadir = abs_datadir / 'installed-tests' / meson.project_name()
+-+installed_tests_execdir = get_option('installed_test_prefix') / 'libexec' / meson.project_name() / 'installed-tests'
+++installed_tests_execdir = get_option('installed_test_prefix') / 'libexec' / 'installed-tests' / meson.project_name()
+ +installed_tests_metadir = get_option('installed_test_prefix') / 'share' / 'installed-tests' / meson.project_name()
+  
+  # Simple shell script tests #
+  
+ diff --git a/meson.build b/meson.build
+-index 084d5396..e5d73fcd 100644
++index 9ab29475..42ffe07f 100644
+ --- a/meson.build
+ +++ b/meson.build
+-@@ -540,7 +540,7 @@ install_data('installed-tests/extra/lsan.supp',
++@@ -557,7 +557,7 @@ install_data('installed-tests/extra/lsan.supp',
+      install_dir: get_option('datadir') / api_name / 'lsan')
+  
+  if get_option('installed_tests')
+@@ -26,7 +26,7 @@ index 084d5396..e5d73fcd 100644
+      meson.add_install_script('build/compile-gschemas.py', schemadir)
+  endif
+ diff --git a/meson_options.txt b/meson_options.txt
+-index 66f66024..008687cb 100644
++index 825ba77a..21f0323c 100644
+ --- a/meson_options.txt
+ +++ b/meson_options.txt
+ @@ -25,3 +25,5 @@ option('skip_gtk_tests', type: 'boolean', value: false,
