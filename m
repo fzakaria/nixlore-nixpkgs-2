@@ -1,15 +1,17 @@
 From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protontricks: 1.4.1 -> 1.4.2
-Date: Sun, 20 Sep 2020 09:10:51 +0000
-Message-ID: <98280.merged.1600593051@nixpkgs.nixlore.dev>
-In-Reply-To: <98280@nixpkgs.nixlore.dev>
-References: <98280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Remove joncojonathan as maintainer
+Date: Sun, 20 Sep 2020 09:21:40 +0000
+Message-ID: <98266.c695764999@nixpkgs.nixlore.dev>
+In-Reply-To: <98266@nixpkgs.nixlore.dev>
+References: <98266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98266#issuecomment-695764999
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68f4e27857072aca5cfd582c099434cdd90036f0.
+Thanks for tidying up! I have reformatted the commit messages a bit and made one formatting change to (hopefully) make CI happy.
+
+Thanks for your contributions :+1: . Hope to see you back one day!
