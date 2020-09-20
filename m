@@ -1,69 +1,112 @@
 From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] gnome3.mutter: 3.36.5 -> 3.38.0
-Date: Sun, 20 Sep 2020 12:06:37 +0000
-Message-ID: <98316.patch.719892a69a30@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] gnome3.gnome-shell: 3.36.5 -> 3.38.0
+Date: Sun, 20 Sep 2020 12:06:38 +0000
+Message-ID: <98316.patch.a17b2aa43dc6@nixpkgs.nixlore.dev>
 In-Reply-To: <98316@nixpkgs.nixlore.dev>
 References: <98316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316/commits/719892a69a304f3794ac72b7a9ed9f6154abe409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316/commits/a17b2aa43dc69c1e0a3588a1966ee14daa6ddbb5
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/mutter/-/blob/3.38.0/NEWS
----
- pkgs/desktops/gnome-3/core/mutter/default.nix        |  4 ++--
- .../gnome-3/core/mutter/drop-inheritable.patch       | 12 ++++++------
- 2 files changed, 8 insertions(+), 8 deletions(-)
+https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/3.38.0/NEWS
 
-diff --git a/pkgs/desktops/gnome-3/core/mutter/default.nix b/pkgs/desktops/gnome-3/core/mutter/default.nix
-index 79cbbb9f5a8c..28e8608db4f4 100644
---- a/pkgs/desktops/gnome-3/core/mutter/default.nix
-+++ b/pkgs/desktops/gnome-3/core/mutter/default.nix
-@@ -42,13 +42,13 @@
- 
- let self = stdenv.mkDerivation rec {
-   pname = "mutter";
+- Screencasting service has been factored out:
+  https://gitlab.gnome.org/GNOME/gnome-shell/-/merge_requests/1372
+---
+ .../gnome-3/core/gnome-shell/default.nix      | 24 ++++++++++---------
+ .../gnome-3/core/gnome-shell/fix-paths.patch  |  4 ++--
+ 2 files changed, 15 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/desktops/gnome-3/core/gnome-shell/default.nix b/pkgs/desktops/gnome-3/core/gnome-shell/default.nix
+index 8f2e78c639c2..4d578160c8cb 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-shell/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-shell/default.nix
+@@ -51,6 +51,7 @@
+ , gtk3
+ , sassc
+ , systemd
++, pipewire
+ , gst_all_1
+ , adwaita-icon-theme
+ , gnome-bluetooth
+@@ -67,13 +68,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "gnome-shell";
 -  version = "3.36.5";
 +  version = "3.38.0";
  
-   outputs = [ "out" "dev" "man" ];
+   outputs = [ "out" "devdoc" ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/mutter/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1py7sqrpvg2qvswxclshysx7hd9jk65i6cwqsagd6rg6rnjhblp0";
-+    sha256 = "1aqfv7f3vsjghjy5bk50ck1pi92hc3368mgsnvlx719020yx33h5";
+-    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1hj7gmjmy92xndlgw7pzk5m6j2fbzcgfd1pxc32k38gml8qg19d4";
++    url = "mirror://gnome/sources/gnome-shell/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
++    sha256 = "15qabakial0jcsqkq1xg4fsssarixq6aqqksikdfcpl7q0xl09n6";
    };
  
    patches = [
-diff --git a/pkgs/desktops/gnome-3/core/mutter/drop-inheritable.patch b/pkgs/desktops/gnome-3/core/mutter/drop-inheritable.patch
-index 1600db1e705b..7374e1b86935 100644
---- a/pkgs/desktops/gnome-3/core/mutter/drop-inheritable.patch
-+++ b/pkgs/desktops/gnome-3/core/mutter/drop-inheritable.patch
-@@ -102,18 +102,18 @@ index 7f4f666d2..b27968f13 100644
-  #if defined(HAVE_NATIVE_BACKEND) && defined(HAVE_WAYLAND)
-  #include <systemd/sd-login.h>
-  #endif /* HAVE_WAYLAND && HAVE_NATIVE_BACKEND */
--@@ -673,6 +677,12 @@ meta_run (void)
--   if (!meta_display_open ())
--     meta_exit (META_EXIT_ERROR);
-- 
-+@@ -670,5 +674,12 @@ int
-+ meta_run (void)
-+ {
-+   meta_start ();
-++
- +#ifdef HAVE_LIBCAPNG
- +  capng_clear(CAPNG_SELECT_BOTH);
- +  capng_update(CAPNG_ADD, CAPNG_EFFECTIVE|CAPNG_PERMITTED, CAP_SYS_NICE);
- +  capng_apply(CAPNG_SELECT_BOTH);
- +#endif
- +
--   g_main_loop_run (meta_main_loop);
-- 
-+   meta_run_main_loop ();
-    meta_finalize ();
- diff --git a/src/meson.build b/src/meson.build
- index 90d80734f..a9fffa2c2 100644
+@@ -84,13 +85,6 @@ stdenv.mkDerivation rec {
+       gsettings = "${glib.bin}/bin/gsettings";
+     })
+ 
+-    # Install bash-completions to correct prefix.
+-    # https://gitlab.gnome.org/GNOME/gnome-shell/merge_requests/1194
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/GNOME/gnome-shell/commit/9f1ad5d86ddbabaa840eb2860279d53f4e635453.patch";
+-      sha256 = "18amnqw342vllcrjpfcq232z9xr28vgjsf2z8k73xx70nwah7hvz";
+-    })
+-
+     # Use absolute path for libshew installation to make our patched gobject-introspection
+     # aware of the location to hardcode in the generated GIR file.
+     ./shew-gir-path.patch
+@@ -105,6 +99,13 @@ stdenv.mkDerivation rec {
+       revert = true;
+       sha256 = "14h7ahlxgly0n3sskzq9dhxzbyb04fn80pv74vz1526396676dzl";
+     })
++
++    # Remove include of missing file preventing docs from building.
++    # https://gitlab.gnome.org/GNOME/gnome-shell/merge_requests/1448
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/gnome-shell/commit/84cff8920509f99be47c017bd8bdf8e45ea90535.patch";
++      sha256 = "9bFfT7bHMdxPjDUvjoIrFQ3eddQv/kXyeTOAM+7eUm8=";
++    })
+   ];
+ 
+   nativeBuildInputs = [
+@@ -160,6 +161,7 @@ stdenv.mkDerivation rec {
+     gobject-introspection
+ 
+     # recording
++    pipewire
+     gst_all_1.gstreamer
+     gst_all_1.gst-plugins-base
+     gst_all_1.gst-plugins-good
+@@ -197,7 +199,7 @@ stdenv.mkDerivation rec {
+ 
+   postFixup = ''
+     # The services need typelibs.
+-    for svc in org.gnome.Shell.Extensions org.gnome.Shell.Notifications; do
++    for svc in org.gnome.Shell.Extensions org.gnome.Shell.Notifications org.gnome.Shell.Screencast; do
+       wrapGApp $out/share/gnome-shell/$svc
+     done
+   '';
+diff --git a/pkgs/desktops/gnome-3/core/gnome-shell/fix-paths.patch b/pkgs/desktops/gnome-3/core/gnome-shell/fix-paths.patch
+index 7b93475619b2..e17a608a2d85 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-shell/fix-paths.patch
++++ b/pkgs/desktops/gnome-3/core/gnome-shell/fix-paths.patch
+@@ -19,8 +19,8 @@
+ +        Util.spawn(['@libgnomekbd@/bin/gkbd-keyboard-display', '-l', description]);
+      }
+  });
+---- a/data/gnome-shell-disable-extensions.service
+-+++ b/data/gnome-shell-disable-extensions.service
++--- a/data/org.gnome.Shell-disable-extensions.service
+++++ b/data/org.gnome.Shell-disable-extensions.service
+ @@ -10,5 +10,5 @@ Requisite=gnome-session-stable.timer
+  [Service]
+  Type=simple
