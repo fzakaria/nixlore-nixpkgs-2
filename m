@@ -1,12 +1,12 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] awstats: use latest jdk
-Date: Sun, 20 Sep 2020 09:46:53 +0000
-Message-ID: <98314.patch.5e46e2a78322@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] arduino: use latest jdk
+Date: Sun, 20 Sep 2020 09:46:54 +0000
+Message-ID: <98314.patch.3426068afe54@nixpkgs.nixlore.dev>
 In-Reply-To: <98314@nixpkgs.nixlore.dev>
 References: <98314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98314/commits/5e46e2a783229a75d4eadd57dce7d8331b71f29d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98314/commits/3426068afe541afb3b8c18beb6fb3850d5381701
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9dd438e4a115..b06ecdc188e8 100644
+index b06ecdc188e8..7858cee135a5 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1251,9 +1251,7 @@ in
+@@ -743,9 +743,7 @@ in
  
-   aws_mturk_clt = callPackage ../tools/misc/aws-mturk-clt { };
+   arduino-cli = callPackage ../development/arduino/arduino-cli { };
  
--  awstats = callPackage ../tools/system/awstats {
+-  arduino-core = callPackage ../development/arduino/arduino-core {
 -    jdk = jdk8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
 -  };
-+  awstats = callPackage ../tools/system/awstats { };
++  arduino-core = callPackage ../development/arduino/arduino-core { };
  
-   awsweeper = callPackage ../tools/admin/awsweeper { };
+   arduino-mk = callPackage ../development/arduino/arduino-mk {};
  
