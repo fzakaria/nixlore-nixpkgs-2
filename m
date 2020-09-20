@@ -1,15 +1,15 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cawbird: 1.1.0 -> 1.2.1
-Date: Sun, 20 Sep 2020 15:07:21 +0000
-Message-ID: <97230.c695797631@nixpkgs.nixlore.dev>
-In-Reply-To: <97230@nixpkgs.nixlore.dev>
-References: <97230@nixpkgs.nixlore.dev>
+Subject: Re: Steam does not run anymore
+Date: Sun, 20 Sep 2020 15:12:53 +0000
+Message-ID: <97234.c695798241@nixpkgs.nixlore.dev>
+In-Reply-To: <97234@nixpkgs.nixlore.dev>
+References: <97234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97230#issuecomment-695797631
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97234#issuecomment-695798241
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build cawbird
+Thanks a bunch for the investigation @Sorixelle, fixed in #98325!
