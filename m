@@ -1,34 +1,31 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openssh_hpn: fix source
-Date: Sun, 20 Sep 2020 07:44:01 +0000
-Message-ID: <98312@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openssh_hpn: fix source
+Date: Sun, 20 Sep 2020 07:44:02 +0000
+Message-ID: <98312.patch.f8473b1d3984@nixpkgs.nixlore.dev>
+In-Reply-To: <98312@nixpkgs.nixlore.dev>
+References: <98312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98312/commits/f8473b1d3984e7305335f296e9a6e956875ba0ea
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hash appears to be incorrect; checked using nix-prefetch-url and built locally.
-
-###### Motivation for this change
-ZHF 20.09 https://github.com/NixOS/nixpkgs/issues/97479
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions (Ubuntu x86_64)
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98312
-base-commit: d72b08150f48ad645ed97912a78af510de260fa1
+ pkgs/tools/networking/openssh/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
+index 1748a2d21d04..64e6757891e3 100644
+--- a/pkgs/tools/networking/openssh/default.nix
++++ b/pkgs/tools/networking/openssh/default.nix
+@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
+   src = if hpnSupport then
+       fetchurl {
+         url = "https://github.com/rapier1/openssh-portable/archive/hpn-KitchenSink-${replaceStrings [ "." "p" ] [ "_" "_P" ] version}.tar.gz";
+-        sha256 = "0lwr7xzhy8m4y0vzi1a78ddhag3qp6cba0c37mnhivbhb67dkywp";
++        sha256 = "1ssdwgdxnvjwigisqi8c053znps5a4jf7bzsi99y0xyfzbw0x55k";
+       }
+     else
+       fetchurl {
