@@ -1,29 +1,44 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "hannesweisbach" <hannesweisbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ufraw: libexiv2.so: undefined reference
-Date: Sun, 20 Sep 2020 04:50:23 +0000
-Message-ID: <97946.c695731177@nixpkgs.nixlore.dev>
-In-Reply-To: <97946@nixpkgs.nixlore.dev>
-References: <97946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencascade: enable macOS build and add features
+Date: Sun, 20 Sep 2020 08:13:53 +0000
+Message-ID: <97661.rc491666850@nixpkgs.nixlore.dev>
+In-Reply-To: <97661.rc491572799@nixpkgs.nixlore.dev>
+References: <97661@nixpkgs.nixlore.dev> <97661.rc491572799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97946#issuecomment-695731177
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97661#discussion_r491666850
+X-GitHub-Login: hannesweisbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using either `ufraw` or `nufraw`, I can get it to build just by bumping from `gcc6Stdenv` to `gcc9Stenv`, but it crashes when loading a Panasonic RW2 from the file chooser.
+> diff --git a/pkgs/development/libraries/opencascade/default.nix b/pkgs/development/libraries/opencascade/default.nix
+> @@ -33,6 +44,10 @@ stdenv.mkDerivation rec {
+>        url = "https://github.com/tpaviot/oce/commit/3b44656e93270d782009b06ec4be84d2a13f8126.patch";
+>        sha256 = "1ccakkcwy5g0184m23x0mnh22i0lk45xm8kgiv5z3pl7nh35dh8k";
+>      })
+> +    (fetchpatch {
+> +      url = "https://github.com/tpaviot/oce/commit/cf50d078cd5fac03a48fd204938bd240930a08dc.patch";
+> +      sha256 = "1szrh4ai9dfkwhk425glyz4brrfhw1vg06jcsnmq18fgmih6x6kj";
+
+Ok, interesting. I ran
 
 ```
-Thread 1 "nufraw" received signal SIGSEGV, Segmentation fault.
-0x00007ffff7ad0adb in lfLens::operator=(lfLens const&) () from /nix/store/8ahbzf4xspn8xmmw0wmqbnyqvhgwnags-lensfun-0.3.95/lib/liblensfun.so.2
+hannesweisbach@MBP nixpkgs % nix-prefetch-url --type sha256 http://github.com/tpaviot/oce/commit/cf50d078cd5fac03a48fd204938bd240930a08dc.patch
+[0.0 MiB DL]
+path is '/nix/store/cdqknhxvd9p2g0yzm6kdxpr9s3k90syl-cf50d078cd5fac03a48fd204938bd240930a08dc.patch'
+1szrh4ai9dfkwhk425glyz4brrfhw1vg06jcsnmq18fgmih6x6kj
 ```
 
-```
-Thread 1 "ufraw" received signal SIGSEGV, Segmentation fault.
-0x00007ffff7ad0adb in lfLens::operator=(lfLens const&) () from /nix/store/8ahbzf4xspn8xmmw0wmqbnyqvhgwnags-lensfun-0.3.95/lib/liblensfun.so.2
-```
+Is this incorrect?
 
-Found a thread where it seems the [same issue was reported for someone on Arch](https://sourceforge.net/p/nufraw/discussion/bugs/thread/f4a006a8ba/). I tried the same RW2 file from before with `nufraw` on an Arch computer and it doesn't crash, but the resulting image is just a single color. I then tried a Canon CR2 on Arch and that crashed `nufraw`.
+**Edit:**
 
-At this point it seems `ufraw` is sort of on life support and I'm not sure what need it fills that other tools don't already. With GIMP it seems you can use Darktable for RAW, which works much better. So I'd be fine closing this issue and/or removing the `ufraw` package entirely.
+Shouldtn't be the store paths
+```/nix/store/an2f9fnbn5p0yzr0yxja57jgs8kjhzqa-cf50d078cd5fac03a48fd204938bd240930a08dc.patch```
+
+and
+
+```/nix/store/cdqknhxvd9p2g0yzm6kdxpr9s3k90syl-cf50d078cd5fac03a48fd204938bd240930a08dc.patch```
+
+be the same?
