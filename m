@@ -1,42 +1,25 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sslyze: fix build
-Date: Sun, 20 Sep 2020 11:59:24 +0000
-Message-ID: <98315.patch.0301ecd12c89@nixpkgs.nixlore.dev>
-In-Reply-To: <98315@nixpkgs.nixlore.dev>
-References: <98315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bluej: init at 4.2.2
+Date: Sun, 20 Sep 2020 12:00:05 +0000
+Message-ID: <98204.rc491684557@nixpkgs.nixlore.dev>
+In-Reply-To: <98204.patch.090cc5d6ea54@nixpkgs.nixlore.dev>
+References: <98204@nixpkgs.nixlore.dev> <98204.patch.090cc5d6ea54@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98315/commits/0301ecd12c892bdc0e3dac7dd285f3d301622c1c
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98204#discussion_r491684557
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-need to further relax cryptography module version requirements
+> diff --git a/pkgs/applications/editors/bluej/default.nix b/pkgs/applications/editors/bluej/default.nix
+> @@ -0,0 +1,33 @@
+> +{ stdenv, fetchurl, makeWrapper, jetbrains }:
 
-(cherry picked from commit d61c16cda48a581dfecfce69099773d9737d5b76)
----
- pkgs/development/python-modules/sslyze/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+What if someone would like to make bluej use a different jdk? How complicated would it be to override it? How about using `jdk` as an argument here, and put in all-packages.nix this:
 
-diff --git a/pkgs/development/python-modules/sslyze/default.nix b/pkgs/development/python-modules/sslyze/default.nix
-index c127f6ea2e56..24b334ef8822 100644
---- a/pkgs/development/python-modules/sslyze/default.nix
-+++ b/pkgs/development/python-modules/sslyze/default.nix
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
- 
-   patchPhase = ''
-     substituteInPlace setup.py \
--      --replace "cryptography>=2.6,<=2.9" "cryptography>=2.6,<=3"
-+      --replace "cryptography>=2.6,<=2.9" "cryptography"
-   '';
- 
-   checkInputs = [ pytest ];
-@@ -39,6 +39,7 @@ buildPythonPackage rec {
-       tests/plugins_tests/certificate_info/test_certificate_utils.py \
-       -k "not (TestScanner and test_client_certificate_missing)"
-   '';
-+  pythonImportsCheck = [ "sslyze" ];
- 
-   propagatedBuildInputs = [ nassl cryptography typing-extensions faker ];
- 
+```nix
+bluej = callPackage ../path {
+  jdk = jetbrains.jdk;
+};
+```
