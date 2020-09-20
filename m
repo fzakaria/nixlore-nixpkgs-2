@@ -1,25 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mdns support for nss does not work when networkd is enabled
-Date: Sun, 20 Sep 2020 15:16:13 +0000
-Message-ID: <98050.c695798660@nixpkgs.nixlore.dev>
-In-Reply-To: <98050@nixpkgs.nixlore.dev>
-References: <98050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isso: build from master
+Date: Sun, 20 Sep 2020 15:27:50 +0000
+Message-ID: <97717.rc491702212@nixpkgs.nixlore.dev>
+In-Reply-To: <97717.patch.ff40f8b25b80@nixpkgs.nixlore.dev>
+References: <97717@nixpkgs.nixlore.dev> <97717.patch.ff40f8b25b80@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98050#issuecomment-695798660
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97717#discussion_r491702212
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar I don't think that commit changed anything - it was merely a code move.
+> diff --git a/pkgs/servers/isso/default.nix b/pkgs/servers/isso/default.nix
+> @@ -1,26 +1,32 @@
+> [...]
+> +with python3Packages; buildPythonApplication rec {
+>  
+> -with python2.pkgs; buildPythonApplication rec {
+>    pname = "isso";
+> -  version = "0.12.2";
+> +  # Can not use 0.12.2 because of:
+> +  # https://github.com/posativ/isso/issues/617
+> +  version = "master";
 
-As for the general placement, `nss-resolve(8)` says:
-
->       To activate the NSS module, add "resolve [!UNAVAIL=return]" to the line starting with "hosts:" in /etc/nsswitch.conf. Specifically, it is recommended to place "resolve" early in /etc/nsswitch.conf's "hosts:" line. It
->       should be before the "files" entry, since systemd-resolved supports /etc/hosts internally, but with caching. To the contrary, it should be after "mymachines", to give hostnames given to local VMs and containers
->       precedence over names received over DNS. Finally, we recommend placing "dns" somewhere after "resolve", to fall back to nss-dns if systemd-resolved.service is not available.
-
-From my understanding, systemd-resolved should also support mDNS (also see https://wiki.archlinux.org/index.php/Systemd-resolved#mDNS), so having it early might make sense w.r.t caching.
-
-I'm not sure if enabling both resolved and `services.avahi.nssmdns` is something that should work or not - I didn't really put much thought into it.
+common convention is to use `unstable-YYYY-MM-DD` where the date is taken from the day of the commit. :)
