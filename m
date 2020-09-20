@@ -1,53 +1,34 @@
-From: "khssnv" <khssnv@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Impossible to initialize nvidia nvml : Driver/library version mismatch
-Date: Sun, 20 Sep 2020 16:13:08 +0000
-Message-ID: <98328@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python38Packages.shouldbe: disable for python3.8
+Date: Sun, 20 Sep 2020 16:14:55 +0000
+Message-ID: <98329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98328
-X-GitHub-Login: khssnv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98329
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The issue is related to [nvtop](https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/system/nvtop/default.nix) package. It does not work for with legacy driver intalled producing the following error.
-```console
- % nvtop   
-Impossible to initialize nvidia nvml : Driver/library version mismatch
-```
-I have a laptop (Asus UX32VD) with NVIDIA GeForce GT 620M GPU. It does not work with most recent driver requiring legacy one I install with
-```console
-services.xserver.videoDrivers = [ "modesetting" "nvidiaLegacy390" ];
-```
-in my `configuration.nix`. 
+###### Motivation for this change
+https://github.com/DirectXMan12/should_be/issues/4
 
-While [nvtop readme](https://github.com/Syllo/nvtop#gpu-support) says it should work with all GeForce 600+ GPU's, it fails on NixOS installation with legacy driver. How can we fix that? Thank you.
+upstream hasn't seen any activity in more than a year. May want to consider removing the package
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Install nvidia legacy driver on NixOS tracking `unstable` channel with something like `services.xserver.videoDrivers = [ "modesetting" "nvidiaLegacy390" ];` in your `configuration.nix`
-2. Install `nvtop` with `nix-shell -p nvtop`
-3. Run `nvtop`
+###### Things done
 
-**Expected behavior**
-I'm expecting `nvtop` works both with recent and legacy drivers too.
-
-**Notify maintainers**
-@willibutz
-
-**Metadata**
-```console
-% nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.65, NixOS, 21.03pre243690.441a7da8080 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.7`
- - channels(root): `"nixos-21.03pre243690.441a7da8080, home-manager"`
- - channels(khassanov): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/98328
+GitHub: https://github.com/NixOS/nixpkgs/pull/98329
+base-commit: eb86bff30d874d7d65a7f7342dc81b70815a25df
