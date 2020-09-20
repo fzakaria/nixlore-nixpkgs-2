@@ -1,25 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] GNOME 3.38
-Date: Sun, 20 Sep 2020 16:52:08 +0000
-Message-ID: <98316.rc491710054@nixpkgs.nixlore.dev>
-In-Reply-To: <98316.rc491709492@nixpkgs.nixlore.dev>
-References: <98316@nixpkgs.nixlore.dev> <98316.rc491709492@nixpkgs.nixlore.dev>
+Date: Sun, 20 Sep 2020 16:53:15 +0000
+Message-ID: <98316.c695809323@nixpkgs.nixlore.dev>
+In-Reply-To: <98316@nixpkgs.nixlore.dev>
+References: <98316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316#discussion_r491710054
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316#issuecomment-695809323
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/documentation/gtk-doc/default.nix b/pkgs/development/tools/documentation/gtk-doc/default.nix
-> @@ -14,16 +14,18 @@
->  
->  python3.pkgs.buildPythonApplication rec {
->    pname = "gtk-doc";
-> -  version = "1.32";
-> +  version = "1.32.1";
->  
-> +  # TODO: Is this used?
+> Help will be appreciated by Meson / Gnome Gurus such as jtojnar && worldofpeace . I hope it's OK to contact you here and not in a PM or IRC, I'm just not an IRC kind of guy.
 
-I believe last time I helped someone package an app like this it needed `format = "other"`
+PR comments are usually better place to ask about PR anyway, people just sometimes prefer chat form (IRC or Matrix) because they find it more convenient.  But that only works when people are available at the same time :woman_shrugging: 
+
+Yeah, `patchShebangs` is usually the proper solution, though we should check if a correct Python is selected when cross-compiling (see `pkgsCross.aarch64-multiplatform.gobject-introspection`).
