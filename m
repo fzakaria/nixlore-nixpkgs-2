@@ -1,26 +1,34 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.09] python3Packages.graspy: 0.2.0 -> 0.3.0; unbreak tests
-Date: Sun, 20 Sep 2020 16:29:15 +0000
-Message-ID: <98308.r492205906@nixpkgs.nixlore.dev>
-In-Reply-To: <98308@nixpkgs.nixlore.dev>
-References: <98308@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] contributing.md: mention rebased or squashed merges
+Date: Sun, 20 Sep 2020 16:30:23 +0000
+Message-ID: <98330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98308#pullrequestreview-492205906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98330
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Mention squash or rebase merge strategies for selecting the correct commit to backport
 
-LGTM
+See: https://github.com/NixOS/nixpkgs/pull/98308#issuecomment-695804437
 
-Result of nixpkgs-review pr 98308 [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
+###### Things done
 
-- python37Packages.graspy
-- python37Packages.hyppo
-- python38Packages.graspy
-- python38Packages.hyppo
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98330
+base-commit: eb86bff30d874d7d65a7f7342dc81b70815a25df
