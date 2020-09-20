@@ -1,34 +1,32 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] GNOME 3.38
-Date: Sun, 20 Sep 2020 12:14:34 +0000
-Message-ID: <98316.c695780410@nixpkgs.nixlore.dev>
-In-Reply-To: <98316@nixpkgs.nixlore.dev>
-References: <98316@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] androidStudioPackages.{dev,canary}: 4.2.0.10 -> 4.2.0.11
+Date: Sun, 20 Sep 2020 12:18:14 +0000
+Message-ID: <98318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316#issuecomment-695780410
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98318
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The gobject-introspection build fails with:
+###### Motivation for this change
 
-```
-/build/gobject-introspection-1.66.0/build/tools/g-ir-scanner --output=gir/GLib-2.0.gir --no-libtool --quiet --reparse-validate --add-include-path /build/gobject-introspection-1.66.0/build/gir --add-include-path /build/gobject-introspection-1.66.0/gir --identifier-prefix=G --symbol-prefix=g --symbol-prefix=glib --c-include=glib.h --namespace=GLib --nsversion=2.0 --library=glib-2.0 --library=gobject-2.0 --external-library --pkg=glib-2.0 --cflags-begin -I/nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0 -I/nix/store/6n7zkqbr8fghca2m70f1s1mn813pwzlm-glib-2.66.0/lib/glib-2.0/include -DGLIB_COMPILATION -D__G_I18N_LIB_H__ -DGETTEXT_PACKAGE=Dummy --cflags-end /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/gobject/glib-types.h /nix/store/6n7zkqbr8fghca2m70f1s1mn813pwzlm-glib-2.66.0/lib/glib-2.0/include/glibconfig.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib-unix.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/galloca.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/garray.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gasyncqueue.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gatomic.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gbacktrace.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gbase64.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gbitlock.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gbookmarkfile.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gbytes.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gcharset.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gchecksum.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gconvert.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gdataset.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gdate.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gdatetime.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gdir.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/genviron.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gerror.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gfileutils.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/ggettext.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/ghash.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/ghmac.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/ghook.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/ghostutils.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gi18n-lib.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gi18n.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/giochannel.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gkeyfile.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/glist.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gmacros.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gmain.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gmappedfile.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gmarkup.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gmem.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gmessages.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gnode.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/goption.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gpattern.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gpoll.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gprimes.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gprintf.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gqsort.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gquark.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gqueue.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/grand.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/grcbox.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/grefcount.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/grefstring.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gregex.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gscanner.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gsequence.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gshell.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gslice.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gslist.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gspawn.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gstdio.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gstrfuncs.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gstring.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gstringchunk.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gtestutils.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gthread.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gthreadpool.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gtimer.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gtimezone.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gtrashstack.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gtree.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gtypes.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gunicode.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/guri.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gutils.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/guuid.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gvariant.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gvarianttype.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gversion.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gversionmacros.h /nix/store/kq473bdr42scj0igcsvl3mh9ihn41v58-glib-2.66.0-dev/include/glib-2.0/glib/gwin32.h ../gir/glib-2.0.c
-/bin/sh: /build/gobject-introspection-1.66.0/build/tools/g-ir-scanner: not found
 
-[100/163] Compiling C object tests/repository/gitestthrows.p/gitestthrows.c.o
-[101/163] Compiling C object tests/repository/gitestrepo.p/gitestrepo.c.o
-[102/163] Linking target tests/repository/giteststructinfo
-[103/163] Compiling C object tests/repository/gitypelibtest.p/gitypelibtest.c.o
-[104/163] Compiling C object tests/scanner/libregress-1.0.so.p/regress.c.o
-[105/163] Compiling C object tests/libgimarshallingtests-1.0.so.1.0.0.p/gimarshallingtests.c.o
-ninja: build stopped: subcommand failed.
-```
+###### Things done
 
-Something is wrong here: https://gitlab.gnome.org/GNOME/gobject-introspection/blob/5a673c1067b779bfbb4632a76340e0fa19305b58/gir/meson.build#L44-52 Though I can't find the culprint - in a cntr, the file `g-ir-scanner` exists in the reported location.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Disabling parallel building didn't help.
-
-Help will be appreciated by Meson / Gnome Gurus such as @jtojnar && @worldofpeace . I hope it's OK to contact you here and not in a PM or IRC, I'm just not an IRC kind of guy.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98318
+base-commit: dc413903fc11c2be8871765122ec9a345d059d91
