@@ -1,15 +1,27 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libavif: init at 0.8.1
-Date: Sun, 20 Sep 2020 13:13:56 +0000
-Message-ID: <98306.c695785903@nixpkgs.nixlore.dev>
-In-Reply-To: <98306@nixpkgs.nixlore.dev>
-References: <98306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.mock-open: 1.3.1 -> 1.4.0
+Date: Sun, 20 Sep 2020 13:14:59 +0000
+Message-ID: <98313.rc491690587@nixpkgs.nixlore.dev>
+In-Reply-To: <98313.rc491672883@nixpkgs.nixlore.dev>
+References: <98313@nixpkgs.nixlore.dev> <98313.rc491672883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98306#issuecomment-695785903
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98313#discussion_r491690587
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It also has been happening with just adding bin, so unsure...
+> diff --git a/pkgs/development/python-modules/mock-open/default.nix b/pkgs/development/python-modules/mock-open/default.nix
+> @@ -1,17 +1,25 @@
+> [...]
+> +    (fetchpatch {
+> +      name = "ascii-only.patch";
+> +      url = "https://github.com/das-g/mock-open/commit/521ff260da127949fe4aceff1667cba223c5b07b.patch";
+> +      sha256 = "0ampbhk7kwkn0q5d2h9wrflkr8fji2bybmdck4qdzw1qkslfwwrn";
+> +    })
+> +  ];
+> +
+>    propagatedBuildInputs = lib.optional (pythonOlder "3.3") mock;
+
+Oh, wait, it'd also be needed for 2.7, so all we could do is replace `(pythonOlder "3.3")` by `isPy27`.
