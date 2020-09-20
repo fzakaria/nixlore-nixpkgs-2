@@ -1,27 +1,21 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solc: 0.6.8 -> 0.7.1
-Date: Sun, 20 Sep 2020 16:09:26 +0000
-Message-ID: <97730.r492204677@nixpkgs.nixlore.dev>
-In-Reply-To: <97730@nixpkgs.nixlore.dev>
-References: <97730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Purity checking should also accept $TMP, $TMPDIR and $TEMP, $TEMPDIR
+Date: Sun, 20 Sep 2020 16:14:10 +0000
+Message-ID: <97597.r492204974@nixpkgs.nixlore.dev>
+In-Reply-To: <97597@nixpkgs.nixlore.dev>
+References: <97597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97730#pullrequestreview-492204677
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97597#pullrequestreview-492204974
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-still getting failures:
-```
-builder for '/nix/store/1bwdqa1k0ykk2qc3x4x7wacx7c6c5g3s-solc-0.7.1.drv' failed with exit code 1; last 10 log lines:
-  Expected result:
-    Warning 4661: (297-321): Assertion violation happens here
-  Obtained result:
-    Warning 1218: (297-321): Error trying to invoke SMT solver.
-    Warning 4661: (297-321): Assertion violation happens here
+Approved.
 
-  ***
+Seems good to me.  _The conflict is due to the previous version of this getting reverted._
 
-  *** 3 failures are detected in the test module "SolidityTests"
-```
+I believe this can be merged to `staging` without further testing.  This new version "breaks" only a subset of `badPath` invocations in comparison to the previous version which turned out not to be _that_ bad (was in `master` and `release-20.09` for some time).
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
