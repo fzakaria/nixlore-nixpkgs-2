@@ -1,34 +1,42 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] sslyze: fix build
-Date: Sun, 20 Sep 2020 11:59:23 +0000
-Message-ID: <98315@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sslyze: fix build
+Date: Sun, 20 Sep 2020 11:59:24 +0000
+Message-ID: <98315.patch.0301ecd12c89@nixpkgs.nixlore.dev>
+In-Reply-To: <98315@nixpkgs.nixlore.dev>
+References: <98315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98315/commits/0301ecd12c892bdc0e3dac7dd285f3d301622c1c
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHF: #97479
+need to further relax cryptography module version requirements
 
-Backport of #98301
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit d61c16cda48a581dfecfce69099773d9737d5b76)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98315
-base-commit: cd88f36a978c18bd67b9f1468994836e0c67fc18
+ pkgs/development/python-modules/sslyze/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/sslyze/default.nix b/pkgs/development/python-modules/sslyze/default.nix
+index c127f6ea2e56..24b334ef8822 100644
+--- a/pkgs/development/python-modules/sslyze/default.nix
++++ b/pkgs/development/python-modules/sslyze/default.nix
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+ 
+   patchPhase = ''
+     substituteInPlace setup.py \
+-      --replace "cryptography>=2.6,<=2.9" "cryptography>=2.6,<=3"
++      --replace "cryptography>=2.6,<=2.9" "cryptography"
+   '';
+ 
+   checkInputs = [ pytest ];
+@@ -39,6 +39,7 @@ buildPythonPackage rec {
+       tests/plugins_tests/certificate_info/test_certificate_utils.py \
+       -k "not (TestScanner and test_client_certificate_missing)"
+   '';
++  pythonImportsCheck = [ "sslyze" ];
+ 
+   propagatedBuildInputs = [ nassl cryptography typing-extensions faker ];
+ 
