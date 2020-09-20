@@ -1,25 +1,35 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Sohalt" <Sohalt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avy: 2017.10.16 -> cav19
-Date: Sun, 20 Sep 2020 13:55:23 +0000
-Message-ID: <98239.rc491694018@nixpkgs.nixlore.dev>
-In-Reply-To: <98239.rc491526369@nixpkgs.nixlore.dev>
-References: <98239@nixpkgs.nixlore.dev> <98239.rc491526369@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] sonic-lineup: 1.0.1 -> 1.1, fix build
+Date: Sun, 20 Sep 2020 13:55:32 +0000
+Message-ID: <98323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98239#discussion_r491694018
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98323
+X-GitHub-Login: Sohalt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/avy/default.nix b/pkgs/applications/science/logic/avy/default.nix
-> @@ -1,13 +1,13 @@
->  { stdenv, fetchgit, cmake, zlib, boost }:
->  
-> -stdenv.mkDerivation {
-> +stdenv.mkDerivation rec {
->    pname = "avy";
-> -  version = "2017.10.16";
-> +  version = "cav19";
+###### Motivation for this change
 
-The problem with that way is it leaves us with loads of tiny commits and includes intermediate non-working versions. I find if I'm going to pull that back down and do a squash it's usually just as much work as making the change myself.
+backport of 3ebcc76 sonic-lineup: 1.0.1 -> 1.1, fix build
+
+ZHF: #97479
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98323
+base-commit: 1db586cfc6c3af6d406e0282ed3531f081c64eff
