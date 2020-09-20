@@ -1,27 +1,21 @@
 From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.mock-open: 1.3.1 -> 1.4.0
-Date: Sun, 20 Sep 2020 09:30:01 +0000
-Message-ID: <98313.rc491672883@nixpkgs.nixlore.dev>
-In-Reply-To: <98313.patch.399d7afeb67b@nixpkgs.nixlore.dev>
-References: <98313@nixpkgs.nixlore.dev> <98313.patch.399d7afeb67b@nixpkgs.nixlore.dev>
+Date: Sun, 20 Sep 2020 09:33:41 +0000
+Message-ID: <98313.c695765974@nixpkgs.nixlore.dev>
+In-Reply-To: <98313@nixpkgs.nixlore.dev>
+References: <98313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98313#discussion_r491672883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98313#issuecomment-695765974
 X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mock-open/default.nix b/pkgs/development/python-modules/mock-open/default.nix
-> @@ -1,17 +1,25 @@
-> [...]
-> +    (fetchpatch {
-> +      name = "ascii-only.patch";
-> +      url = "https://github.com/das-g/mock-open/commit/521ff260da127949fe4aceff1667cba223c5b07b.patch";
-> +      sha256 = "0ampbhk7kwkn0q5d2h9wrflkr8fji2bybmdck4qdzw1qkslfwwrn";
-> +    })
-> +  ];
-> +
->    propagatedBuildInputs = lib.optional (pythonOlder "3.3") mock;
+Result of `nixpkgs-review pr 98313` [1](https://github.com/Mic92/nixpkgs-review)
 
-As this Python version isn't in nixpkgs `master` anymore, should this line be removed?
+  3 packages built:
+
+- python27Packages.mock-open
+- python37Packages.mock-open
+- python38Packages.mock-open
