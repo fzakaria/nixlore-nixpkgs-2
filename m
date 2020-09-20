@@ -1,33 +1,31 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] *: use latest jdk
-Date: Sun, 20 Sep 2020 09:46:46 +0000
-Message-ID: <98314@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] josm: use latest jdk
+Date: Sun, 20 Sep 2020 09:46:47 +0000
+Message-ID: <98314.patch.e11a487567fc@nixpkgs.nixlore.dev>
+In-Reply-To: <98314@nixpkgs.nixlore.dev>
+References: <98314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98314/commits/e11a487567fcc5f43aa13312969c6fc995f4ade0
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Continuation of #89731, upgrade some (tested) packages from jdk11 and jdk8 to jdk14.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98314
-base-commit: 770ecb1d3134a7b0e4469eb790836bd837c9f675
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f3273cb51dbb..97e6f7598fad 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21456,7 +21456,7 @@ in
+ 
+   joe = callPackage ../applications/editors/joe { };
+ 
+-  josm = callPackage ../applications/misc/josm { jre = jdk11; };
++  josm = callPackage ../applications/misc/josm { };
+ 
+   jwm = callPackage ../applications/window-managers/jwm { };
+ 
