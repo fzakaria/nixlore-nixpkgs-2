@@ -1,12 +1,12 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libndtypes, pythonPackages.ndtypes: unstable-2018-11-27 -> unstable-2019-08-01
-Date: Sun, 20 Sep 2020 22:07:53 +0000
-Message-ID: <98354.patch.d6a9a3292f92@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] libxnd, pythonPackages.xnd: unstable-2018-11-27 -> unstable-2019-08-01
+Date: Sun, 20 Sep 2020 22:07:54 +0000
+Message-ID: <98354.patch.3c60b99e8f55@nixpkgs.nixlore.dev>
 In-Reply-To: <98354@nixpkgs.nixlore.dev>
 References: <98354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98354/commits/d6a9a3292f92bda720517924f93936f30bda5e1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98354/commits/3c60b99e8f5581c3ed34e017852422e9f2dc0e8a
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,58 +16,73 @@ this is the most recent commit to upstream's master at time of writing
 
 includes fixes of python package for darwin
 
-(cherry picked from commit 044533c99be5fd12c50354056422e0685f37228f)
+(cherry picked from commit dcd6847ddb75553129e666ee6f3f9763d1d18b4d)
 ---
- pkgs/development/libraries/libndtypes/default.nix   |  8 ++++----
- pkgs/development/python-modules/ndtypes/default.nix | 13 ++++++++++++-
- 2 files changed, 16 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/libxnd/default.nix   | 16 ++++++++++++----
+ pkgs/development/python-modules/xnd/default.nix | 13 ++++++++++++-
+ 2 files changed, 24 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/libndtypes/default.nix b/pkgs/development/libraries/libndtypes/default.nix
-index ffb2f56d67e0..d27c1ba376d1 100644
---- a/pkgs/development/libraries/libndtypes/default.nix
-+++ b/pkgs/development/libraries/libndtypes/default.nix
-@@ -4,13 +4,13 @@
+diff --git a/pkgs/development/libraries/libxnd/default.nix b/pkgs/development/libraries/libxnd/default.nix
+index 7313b2582bea..1fac0d86d4c7 100644
+--- a/pkgs/development/libraries/libxnd/default.nix
++++ b/pkgs/development/libraries/libxnd/default.nix
+@@ -6,13 +6,13 @@
  
  stdenv.mkDerivation {
-   pname = "libndtypes";
+   pname = "libxnd";
 -  version = "unstable-2018-11-27";
 +  version = "unstable-2019-08-01";
  
    src = fetchFromGitHub {
 -    owner = "plures";
 +    owner = "xnd-project";
-     repo = "ndtypes";
--    rev = "4d810d0c4d54c81a7136f313f0ae6623853d574a";
--    sha256 = "1kk1sa7f17ffh49jc1qlizlsj536fr3s4flb6x4rjyi81rp7psb9";
-+    rev = "3ce6607c96d8fe67b72cc0c97bf595620cdd274e";
-+    sha256 = "18303q0jfar1lmi4krp94plczb455zcgw772f9lb8xa5p0bkhx01";
+     repo = "xnd";
+-    rev = "8a9f3bd1d01d872828b40bc9dbd0bc0184524da3";
+-    sha256 = "10jh2kqvhpzwy50adayh9az7z2lm16yxy4flrh99alzzbqdyls44";
++    rev = "6f305cd40d90b4f3fc2fe51ae144b433d186a6cc";
++    sha256 = "1n31d64qwlc7m3qkzbafhp0dgrvgvkdx89ykj63kll7r1n3yk59y";
    };
  
-   # Override linker with cc (symlink to either gcc or clang)
-diff --git a/pkgs/development/python-modules/ndtypes/default.nix b/pkgs/development/python-modules/ndtypes/default.nix
-index 0d5923820d27..0a6e5635a4fa 100644
---- a/pkgs/development/python-modules/ndtypes/default.nix
-+++ b/pkgs/development/python-modules/ndtypes/default.nix
+   buildInputs = [ libndtypes ];
+@@ -28,6 +28,14 @@ stdenv.mkDerivation {
+       "--with-libs=${libndtypes}/lib"
+   ];
+ 
++  # other packages which depend on libxnd seem to expect overflow.h, but
++  # it doesn't seem to be included in the installed headers. for now this
++  # works, but the generic name of the header could produce problems
++  # with collisions down the line.
++  postInstall = ''
++    cp libxnd/overflow.h $out/include/overflow.h
++  '';
++
+   doCheck = true;
+ 
+   meta = {
+diff --git a/pkgs/development/python-modules/xnd/default.nix b/pkgs/development/python-modules/xnd/default.nix
+index 558e414debf8..3178e171f844 100644
+--- a/pkgs/development/python-modules/xnd/default.nix
++++ b/pkgs/development/python-modules/xnd/default.nix
 @@ -1,4 +1,6 @@
 -{ buildPythonPackage
 +{ stdenv
 +, buildPythonPackage
 +, python
- , numpy
+ , ndtypes
  , libndtypes
- , isPy27
-@@ -24,5 +26,14 @@ buildPythonPackage {
+ , libxnd
+@@ -25,5 +27,14 @@ buildPythonPackage {
    postInstall = ''
      mkdir $out/include
-     cp python/ndtypes/*.h $out/include
+     cp python/xnd/*.h $out/include
 +  '' + stdenv.lib.optionalString stdenv.isDarwin ''
-+    install_name_tool -add_rpath ${libndtypes}/lib $out/${python.sitePackages}/ndtypes/_ndtypes.*.so
++    install_name_tool -add_rpath ${libxnd}/lib $out/${python.sitePackages}/xnd/_xnd.*.so
 +  '';
 +
 +  checkPhase = ''
 +    pushd python
-+    mv ndtypes _ndtypes
-+    python test_ndtypes.py
++    mv xnd _xnd
++    python test_xnd.py
 +    popd
    '';
  }
