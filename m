@@ -1,32 +1,15 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openblas: enable multiple outputs
-Date: Sun, 20 Sep 2020 18:20:05 +0000
-Message-ID: <98337.patch.598b04a952c1@nixpkgs.nixlore.dev>
-In-Reply-To: <98337@nixpkgs.nixlore.dev>
-References: <98337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] GNOME 3.38
+Date: Sun, 20 Sep 2020 18:23:33 +0000
+Message-ID: <98316.c695819180@nixpkgs.nixlore.dev>
+In-Reply-To: <98316@nixpkgs.nixlore.dev>
+References: <98316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98337/commits/598b04a952c1e9dbea680ce839a992195efbc081
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316#issuecomment-695819180
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/science/math/openblas/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
-index 89d88bdf564a..73a4ed09ade8 100644
---- a/pkgs/development/libraries/science/math/openblas/default.nix
-+++ b/pkgs/development/libraries/science/math/openblas/default.nix
-@@ -100,6 +100,9 @@ in
- stdenv.mkDerivation rec {
-   pname = "openblas";
-   version = "0.3.10";
-+
-+  outputs = [ "out" "dev" ];
-+
-   src = fetchFromGitHub {
-     owner = "xianyi";
-     repo = "OpenBLAS";
+What I'm pushing, is what's supposed to build. I'm climbing up the dependency chain to gnome's core apps, current goal is `gnome-shell`.
