@@ -1,49 +1,31 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "dawidsowa" <dawidsowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacsPackages.libgit: Fix build
-Date: Sun, 20 Sep 2020 20:28:32 +0000
-Message-ID: <98345.patch.fa1272e956c5@nixpkgs.nixlore.dev>
-In-Reply-To: <98345@nixpkgs.nixlore.dev>
-References: <98345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gallery-dl: 1.14.5 -> 1.15.0
+Date: Sun, 20 Sep 2020 20:44:42 +0000
+Message-ID: <98346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98345/commits/fa1272e956c54fa813790c9340e4d3cb3784a891
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98346
+X-GitHub-Login: dawidsowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/emacs-modes/melpa-packages.nix    | 20 +++++++++++++++++++
- 1 file changed, 20 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/editors/emacs-modes/melpa-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-index c48e342977e3..03e9923f737a 100644
---- a/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-+++ b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-@@ -196,6 +196,26 @@ let
- 
-         ivy-rtags = fix-rtags super.ivy-rtags;
- 
-+        libgit = super.libgit.overrideAttrs(attrs: {
-+          nativeBuildInputs = (attrs.nativeBuildInputs or []) ++ [ pkgs.cmake ];
-+          buildInputs = attrs.buildInputs ++ [ pkgs.libgit2 ];
-+          dontUseCmakeBuildDir = true;
-+          postPatch = ''
-+            sed -i s/'add_subdirectory(libgit2)'// CMakeLists.txt
-+          '';
-+          postBuild = ''
-+            pushd working/libgit
-+            make
-+            popd
-+          '';
-+          postInstall = ''
-+            outd=$(echo $out/share/emacs/site-lisp/elpa/libgit-**)
-+            mkdir $outd/build
-+            install -m444 -t $outd/build ./source/src/libegit2.so
-+            rm -r $outd/src $outd/Makefile $outd/CMakeLists.txt
-+          '';
-+        });
-+
-         magit = super.magit.overrideAttrs (attrs: {
-           # searches for Git at build time
-           nativeBuildInputs =
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98346
+base-commit: 684d691c6e9d49d3aab96f4053d011c225aa75bf
