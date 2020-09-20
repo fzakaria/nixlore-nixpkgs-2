@@ -1,15 +1,15 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Calibre 4.23 doesn't start (SIGABRT)
-Date: Sun, 20 Sep 2020 14:45:47 +0000
-Message-ID: <98322.c695795400@nixpkgs.nixlore.dev>
-In-Reply-To: <98322@nixpkgs.nixlore.dev>
-References: <98322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.mock-open: 1.3.1 -> 1.4.0
+Date: Sun, 20 Sep 2020 14:49:40 +0000
+Message-ID: <98313.c695795798@nixpkgs.nixlore.dev>
+In-Reply-To: <98313@nixpkgs.nixlore.dev>
+References: <98313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98322#issuecomment-695795400
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98313#issuecomment-695795798
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe this will be fixed by #98197
+LGTM
