@@ -1,31 +1,36 @@
-From: "dawidsowa" <dawidsowa@users.noreply.github.com>
+From: "dawidsowa" <dawid_sowa@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gallery-dl: 1.14.5 -> 1.15.0
-Date: Sun, 20 Sep 2020 20:44:42 +0000
-Message-ID: <98346@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gallery-dl: 1.14.5 -> 1.15.0
+Date: Sun, 20 Sep 2020 20:44:43 +0000
+Message-ID: <98346.patch.8bb5c62adc79@nixpkgs.nixlore.dev>
+In-Reply-To: <98346@nixpkgs.nixlore.dev>
+References: <98346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98346/commits/8bb5c62adc79e63fd6f0e67cf2f8f52faf8256c6
 X-GitHub-Login: dawidsowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98346
-base-commit: 684d691c6e9d49d3aab96f4053d011c225aa75bf
+ pkgs/applications/misc/gallery-dl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/gallery-dl/default.nix b/pkgs/applications/misc/gallery-dl/default.nix
+index ef634fcf72bc..db82aea2a508 100644
+--- a/pkgs/applications/misc/gallery-dl/default.nix
++++ b/pkgs/applications/misc/gallery-dl/default.nix
+@@ -2,11 +2,11 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "gallery_dl";
+-  version = "1.14.5";
++  version = "1.15.0";
+ 
+   src = python3Packages.fetchPypi {
+     inherit pname version;
+-    sha256 = "03xkrmwk4bvkqai9ghdm5arw9i4zhnfbabdn99lr1cv5prq7m4p3";
++    sha256 = "1g9hmb5637x8bhm2wzarqnxzj0i93fcdm1myvld2d97a2d32hy6m";
+   };
+ 
+   doCheck = false;
