@@ -1,33 +1,31 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] dbeaver: use latest jdk
-Date: Sun, 20 Sep 2020 09:46:48 +0000
-Message-ID: <98314.patch.aabe6e23a688@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] mediathekview: use latest jre
+Date: Sun, 20 Sep 2020 09:46:49 +0000
+Message-ID: <98314.patch.8ba71cef5d81@nixpkgs.nixlore.dev>
 In-Reply-To: <98314@nixpkgs.nixlore.dev>
 References: <98314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98314/commits/aabe6e23a688bbfe81685984f05706e9c945056c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98314/commits/8ba71cef5d814042962b4e046d6a35c1595d2bbd
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 97e6f7598fad..b4ceb8a0c481 100644
+index b4ceb8a0c481..befcbedf4c8c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3049,9 +3049,7 @@ in
+@@ -21911,7 +21911,7 @@ in
  
-   davfs2 = callPackage ../tools/filesystems/davfs2 { };
+   mediainfo-gui = callPackage ../applications/misc/mediainfo-gui { };
  
--  dbeaver = callPackage ../applications/misc/dbeaver {
--    jdk = jdk11;
--  };
-+  dbeaver = callPackage ../applications/misc/dbeaver { };
+-  mediathekview = callPackage ../applications/video/mediathekview { jre = openjdk11; };
++  mediathekview = callPackage ../applications/video/mediathekview { };
  
-   dbench = callPackage ../development/tools/misc/dbench { };
+   meteo = callPackage ../applications/networking/weather/meteo { };
  
