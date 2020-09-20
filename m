@@ -1,33 +1,36 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] svgbob: fix build
-Date: Sun, 20 Sep 2020 14:54:49 +0000
-Message-ID: <98324@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] svgbob: fix build
+Date: Sun, 20 Sep 2020 14:54:50 +0000
+Message-ID: <98324.patch.4bf72180afff@nixpkgs.nixlore.dev>
+In-Reply-To: <98324@nixpkgs.nixlore.dev>
+References: <98324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98324/commits/4bf72180afff98128722c18261240d62706d379e
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHF: #97479
-
-Simply needed to loosen the lint settings
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+loosen lint settings
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98324
-base-commit: b3a9f9d6ba8b53856210d3b8c6081e17fd1dfcdf
+ pkgs/tools/graphics/svgbob/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/graphics/svgbob/default.nix b/pkgs/tools/graphics/svgbob/default.nix
+index 374e090af6ae..a88506099448 100644
+--- a/pkgs/tools/graphics/svgbob/default.nix
++++ b/pkgs/tools/graphics/svgbob/default.nix
+@@ -10,8 +10,11 @@ rustPlatform.buildRustPackage rec {
+     rev = "0febc4377134a2ea3b3cd43ebdf5ea688a0e7432";
+     sha256 = "1n0w5b3fjgbczy1iw52172x1p3y1bvw1qpz77fkaxkhrkgfd7vwr";
+   };
+-
+   sourceRoot = "source/svgbob_cli";
++  postPatch = ''
++    substituteInPlace ../svgbob/src/lib.rs \
++      --replace '#![deny(warnings)]' ""
++  '';
+ 
+   cargoSha256 = "1y9jsnxmz51zychmmzp6mi29pb5ks2qww7lk5bshkhp56v51sm8d";
+ 
