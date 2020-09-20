@@ -1,38 +1,21 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.shouldbe: disable for python3.8
-Date: Sun, 20 Sep 2020 16:14:56 +0000
-Message-ID: <98329.patch.43c0499f3a00@nixpkgs.nixlore.dev>
-In-Reply-To: <98329@nixpkgs.nixlore.dev>
-References: <98329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.09] python3Packages.graspy: 0.2.0 -> 0.3.0; unbreak tests
+Date: Sun, 20 Sep 2020 16:21:20 +0000
+Message-ID: <98308.c695805923@nixpkgs.nixlore.dev>
+In-Reply-To: <98308@nixpkgs.nixlore.dev>
+References: <98308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98329/commits/43c0499f3a000b1ec56f36c7ea178834644b08de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98308#issuecomment-695805923
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/shouldbe/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> I've cherry-picked the new commits but not yet investigated OS X breakage.
 
-diff --git a/pkgs/development/python-modules/shouldbe/default.nix b/pkgs/development/python-modules/shouldbe/default.nix
-index 1623d216ac9c..068ed9343117 100644
---- a/pkgs/development/python-modules/shouldbe/default.nix
-+++ b/pkgs/development/python-modules/shouldbe/default.nix
-@@ -1,5 +1,6 @@
- { stdenv
- , buildPythonPackage
-+, pythonAtLeast
- , fetchPypi
- , nose
- , forbiddenfruit
-@@ -8,6 +9,8 @@
- buildPythonPackage rec {
-   version = "0.1.2";
-   pname = "shouldbe";
-+  # incompatible, https://github.com/DirectXMan12/should_be/issues/4
-+  disabled = pythonAtLeast "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
+I think this should be done as a separate PR, as this PR is still an improvement
+
+> I didn't think of the possibility of this happening, so maybe a caveat should be added to the backporting checklist in `CONTRIBUTING.md`?
+
+sure
