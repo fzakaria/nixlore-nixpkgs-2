@@ -1,52 +1,41 @@
 From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] cogl: 1.22.6 -> 1.22.8
-Date: Sun, 20 Sep 2020 12:06:27 +0000
-Message-ID: <98316.patch.11053b6fd1fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] gnome-online-accounts: 3.36.0 -> 2.37.90
+Date: Sun, 20 Sep 2020 12:06:28 +0000
+Message-ID: <98316.patch.b49e45e8dbd6@nixpkgs.nixlore.dev>
 In-Reply-To: <98316@nixpkgs.nixlore.dev>
 References: <98316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316/commits/11053b6fd1fd55e5a95823916683e75dc5195d9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316/commits/b49e45e8dbd67494dd96855a01246960b4b6e539
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The dropped patch is now included in the upstream release.
-
-https://gitlab.gnome.org/GNOME/cogl/-/blob/1.22.8/NEWS
+https://gitlab.gnome.org/GNOME/gnome-online-accounts/-/blob/3.37.90/NEWS
 ---
- pkgs/development/libraries/cogl/default.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ pkgs/development/libraries/gnome-online-accounts/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/cogl/default.nix b/pkgs/development/libraries/cogl/default.nix
-index 08b3b96784a9..f2a69e87d85e 100644
---- a/pkgs/development/libraries/cogl/default.nix
-+++ b/pkgs/development/libraries/cogl/default.nix
-@@ -7,11 +7,11 @@ let
-   pname = "cogl";
- in stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
--  version = "1.22.6";
-+  version = "1.22.8";
+diff --git a/pkgs/development/libraries/gnome-online-accounts/default.nix b/pkgs/development/libraries/gnome-online-accounts/default.nix
+index 7b254b922bcc..b8369db59fbc 100644
+--- a/pkgs/development/libraries/gnome-online-accounts/default.nix
++++ b/pkgs/development/libraries/gnome-online-accounts/default.nix
+@@ -30,7 +30,7 @@
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "0x8v4n61q89qy27v824bqswpz6bmn801403w2q3pa1lcwk9ln4vd";
-+    sha256 = "0nfph4ai60ncdx7hy6hl1i1cmp761jgnyjfhagzi0iqq36qb41d8";
+ stdenv.mkDerivation rec {
+   pname = "gnome-online-accounts";
+-  version = "3.36.0";
++  version = "3.37.90";
+ 
+   # https://gitlab.gnome.org/GNOME/gnome-online-accounts/issues/87
+   src = fetchFromGitLab {
+@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
+     owner = "GNOME";
+     repo = "gnome-online-accounts";
+     rev = version;
+-    sha256 = "15j3xh93rqjphjw56j00g40m684nr4zy3hs7dsngm6a21l87fkfd";
++    sha256 = "05ahib6bjbfyj2gbqjijzg9i7x1q0r67hyph0fbrgnnadlpk2cv8";
    };
  
-   patches = [
-@@ -29,12 +29,6 @@ in stdenv.mkDerivation rec {
-       url = "https://bug787443.bugzilla-attachments.gnome.org/attachment.cgi?id=361056";
-       sha256 = "09fyrdci4727fg6qm5aaapsbv71sf4wgfaqz8jqlyy61dibgg490";
-     })
--
--    # Fix build with libglvnd headers (these headers used to be provided by mesa)
--    (fetchpatch {
--      url = "https://gitlab.gnome.org/GNOME/cogl/commit/9c4764224aded552fb855b1c2b85b26d2b894adf.patch";
--      sha256 = "1v9drpzgcd5pq2shhdcw5px7mdiggk6ga13qjbklq8xpd92ac0i1";
--    })
-   ];
- 
-   outputs = [ "out" "dev" ];
+   outputs = [ "out" "man" "dev" "devdoc" ];
