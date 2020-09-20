@@ -1,17 +1,21 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helio-workstation: 2.2 -> 3.1
-Date: Sun, 20 Sep 2020 18:24:37 +0000
-Message-ID: <94950.r492213116@nixpkgs.nixlore.dev>
-In-Reply-To: <94950@nixpkgs.nixlore.dev>
-References: <94950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add KLU support to sundials
+Date: Sun, 20 Sep 2020 18:40:48 +0000
+Message-ID: <94930.c695820895@nixpkgs.nixlore.dev>
+In-Reply-To: <94930@nixpkgs.nixlore.dev>
+References: <94930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94950#pullrequestreview-492213116
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94930#issuecomment-695820895
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@jonringer I'm now testing the release candidate of Octave 6 which needs sundials with this patch, otherwise:
 
-Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
+```
+configure: WARNING: SUNDIALS IDA library not configured with SUNLINSOL_KLU or sunlinksol_klu.h is not usable.  The solvers ode15i and ode15s will not support the sparse Jacobian feature.
+```
+
+Is there anything left here to do / any objections left?
