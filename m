@@ -1,27 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Parasrah" <Parasrah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] csvkit: fix build
-Date: Sun, 20 Sep 2020 15:29:17 +0000
-Message-ID: <97517.r492202183@nixpkgs.nixlore.dev>
-In-Reply-To: <97517@nixpkgs.nixlore.dev>
-References: <97517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elixir-ls: init at 0.5.0
+Date: Sun, 20 Sep 2020 17:32:21 +0000
+Message-ID: <97245.c695813809@nixpkgs.nixlore.dev>
+In-Reply-To: <97245@nixpkgs.nixlore.dev>
+References: <97245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97517#pullrequestreview-492202183
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97245#issuecomment-695813809
+X-GitHub-Login: Parasrah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 97517 [1](https://github.com/Mic92/nixpkgs-review)  5 packages built:
-
-- csvkit
-- python37Packages.agate-sql
-- python37Packages.crate
-- python38Packages.agate-sql
-- python38Packages.crate
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+@NobbZ if you want to open a PR that's more robust than this I'm happy to close this in favour of a better solution
