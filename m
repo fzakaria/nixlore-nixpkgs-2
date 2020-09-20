@@ -1,37 +1,41 @@
 From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] grilo-plugins: 0.3.11 -> 0.3.12
-Date: Sun, 20 Sep 2020 12:07:42 +0000
-Message-ID: <98316.patch.2fa58d86cba8@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] grilo: 0.3.12 -> 0.3.13
+Date: Sun, 20 Sep 2020 12:07:43 +0000
+Message-ID: <98316.patch.7e54d67bc7fb@nixpkgs.nixlore.dev>
 In-Reply-To: <98316@nixpkgs.nixlore.dev>
 References: <98316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316/commits/2fa58d86cba8bf74efca3924c7910b0311602e68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316/commits/7e54d67bc7fba1aa444e1075e2ba9debea69a45a
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/grilo-plugins/-/blob/grilo-plugins-0.3.12/NEWS
+https://gitlab.gnome.org/GNOME/grilo/-/blob/grilo-0.3.13/NEWS
 ---
- pkgs/development/libraries/grilo-plugins/default.nix | 4 ++--
+ pkgs/development/libraries/grilo/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/grilo-plugins/default.nix b/pkgs/development/libraries/grilo-plugins/default.nix
-index 3dced2d62116..9073a501c09f 100644
---- a/pkgs/development/libraries/grilo-plugins/default.nix
-+++ b/pkgs/development/libraries/grilo-plugins/default.nix
-@@ -31,11 +31,11 @@
+diff --git a/pkgs/development/libraries/grilo/default.nix b/pkgs/development/libraries/grilo/default.nix
+index 12f069891e88..858e8d81fd42 100644
+--- a/pkgs/development/libraries/grilo/default.nix
++++ b/pkgs/development/libraries/grilo/default.nix
+@@ -4,7 +4,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "grilo-plugins";
--  version = "0.3.11";
-+  version = "0.3.12";
+ let
+   pname = "grilo";
+-  version = "0.3.12"; # if you change minor, also change ./setup-hook.sh
++  version = "0.3.13"; # if you change minor, also change ./setup-hook.sh
+ in stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+ 
+@@ -13,7 +13,7 @@ in stdenv.mkDerivation rec {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0wyd3n5mn7b77hxylkc3f62v01mlavh96901pz342hwrn42ydqnx";
-+    sha256 = "0xr59gzb8gw2bgj14mjllgn8y7srh373j0fp0v16ak8nd84dzdn6";
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "0w8sq5g6g1rg85h53vbll8va70fcp6082mlpmy98aa03444ddyyv";
++    sha256 = "0ywjvh7xw4ql1q4fvl0q5n06n08pga1g1nc9l7c3x5214gr3fj6i";
    };
  
-   patches = [
+   setupHook = ./setup-hook.sh;
