@@ -1,15 +1,30 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pforth: fix build with patch
-Date: Sun, 20 Sep 2020 12:06:07 +0000
-Message-ID: <98074.merged.1600603567@nixpkgs.nixlore.dev>
-In-Reply-To: <98074@nixpkgs.nixlore.dev>
-References: <98074@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] GNOME 3.38
+Date: Sun, 20 Sep 2020 12:06:13 +0000
+Message-ID: <98316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98074
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc413903fc11c2be8871765122ec9a345d059d91.
+### Progress/status
+See this [GitHub project](https://github.com/NixOS/nixpkgs/projects/30) for what work is in progress.
+
+### Rebase Todo's
+
+
+### Hydra
+Jobset: https://hydra.nixos.org/jobset/nixpkgs/gnome#tabs-evaluations
+
+This is based off https://hydra.nixos.org/build/127942802 84d74ae9c9cbed73274b8e4e00be14688ffc93fe.
+
+### Other
+
+Fixes https://github.com/NixOS/nixpkgs/issues/99767 + Fixes https://github.com/NixOS/nixpkgs/issues/99766 + Fixes https://github.com/NixOS/nixpkgs/issues/93993 + Fixes https://github.com/NixOS/nixpkgs/issues/94732 + Fixes https://github.com/NixOS/nixpkgs/issues/99754 .
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98316
+base-commit: 8317c630af3912e24747d78eb4496c391d8be73c
