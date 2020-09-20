@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] GNOME 3.38
-Date: Sun, 20 Sep 2020 17:15:38 +0000
-Message-ID: <98316.rc491712255@nixpkgs.nixlore.dev>
+Date: Sun, 20 Sep 2020 17:21:19 +0000
+Message-ID: <98316.rc491712710@nixpkgs.nixlore.dev>
 In-Reply-To: <98316.rc491712024@nixpkgs.nixlore.dev>
 References: <98316@nixpkgs.nixlore.dev> <98316.rc491712024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316#discussion_r491712255
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316#discussion_r491712710
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -
 > -    # Fix path handling in pkg-config
 
-It still applies.
+Yep, that make backporting very easy. Opened https://gitlab.gnome.org/GNOME/gtk/-/merge_requests/2605
