@@ -1,57 +1,77 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] sysprof: 3.36.0 -> 3.38.0
-Date: Sun, 20 Sep 2020 12:06:23 +0000
-Message-ID: <98316.patch.ed71430c448b@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] libsoup: 2.70.0 -> 2.72.0
+Date: Sun, 20 Sep 2020 12:06:24 +0000
+Message-ID: <98316.patch.37f72d1ad632@nixpkgs.nixlore.dev>
 In-Reply-To: <98316@nixpkgs.nixlore.dev>
 References: <98316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316/commits/ed71430c448bfea2322e406507a8df5dde1bbc58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316/commits/37f72d1ad63296239f1b6f5791ced25a25785312
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It adds support for profiling using Sysprof but we do not support Sysprof on Darwin
+so we need to disable it there. Otherwise it breaks eval of Darwin package set
+through “sysprof ← libsoup ← inkscape” chain.
 ---
- .../tools/profiling/sysprof/default.nix            | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+ .../development/libraries/libsoup/default.nix | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/tools/profiling/sysprof/default.nix b/pkgs/development/tools/profiling/sysprof/default.nix
-index ce7313098822..8fe19b5e31a3 100644
---- a/pkgs/development/tools/profiling/sysprof/default.nix
-+++ b/pkgs/development/tools/profiling/sysprof/default.nix
-@@ -2,7 +2,6 @@
- , lib
- , desktop-file-utils
- , fetchurl
--, fetchpatch
- , gettext
- , glib
- , gtk3
-@@ -21,24 +20,15 @@
+diff --git a/pkgs/development/libraries/libsoup/default.nix b/pkgs/development/libraries/libsoup/default.nix
+index a497661725b1..d316df15643b 100644
+--- a/pkgs/development/libraries/libsoup/default.nix
++++ b/pkgs/development/libraries/libsoup/default.nix
+@@ -1,14 +1,14 @@
+-{ stdenv, fetchurl, glib, libxml2, meson, ninja, pkgconfig, gnome3
++{ stdenv, lib, fetchurl, glib, libxml2, meson, ninja, pkgconfig, gnome3, sysprof
+ , gnomeSupport ? true, sqlite, glib-networking, gobject-introspection, vala
+ , libpsl, python3, brotli }:
  
  stdenv.mkDerivation rec {
-   pname = "sysprof";
--  version = "3.36.0";
-+  version = "3.38.0";
- 
-   outputs = [ "out" "lib" "dev" ];
+   pname = "libsoup";
+-  version = "2.70.0";
++  version = "2.72.0";
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "024i0gzqnm79rpr4gqxdvcj6gvf82xdlcp2p1k9ikcppmi6xnw46";
-+    sha256 = "1kj1yb7sfd874jm0666cnf5lc0c83gxhsdqhjic6ykppqa6p5kcb";
+-    sha256 = "0hjk9lgppc5435my0lyywbpmj7ib5vvcylwfin8ki97g9bvj1c2l";
++    sha256 = "11skbyw2pw32178q3h8pi7xqa41b2x4k6q4k9f75zxmh8s23y30p";
    };
  
--  patches = [
--    # Fix 32-bit builds
--    # https://gitlab.gnome.org/GNOME/sysprof/merge_requests/24
--    (fetchpatch {
--      url = "https://gitlab.gnome.org/GNOME/sysprof/commit/5dea152c7728f5a37370ad8a229115833e36b4f6.patch";
--      sha256 = "0c76s7r329pbdlmgvm3grn89iylrxv5wg87craqp937nwk3wb80g";
--    })
--  ];
--
-   nativeBuildInputs = [
-     desktop-file-utils
-     gettext
+   postPatch = ''
+@@ -17,7 +17,14 @@ stdenv.mkDerivation rec {
+ 
+   outputs = [ "out" "dev" ];
+ 
+-  buildInputs = [ python3 sqlite libpsl brotli ];
++  buildInputs = [
++    python3
++    sqlite
++    libpsl
++    brotli
++  ] ++ lib.optionals stdenv.isLinux [
++    sysprof
++  ];
+   nativeBuildInputs = [ meson ninja pkgconfig gobject-introspection vala glib ];
+   propagatedBuildInputs = [ glib libxml2 ];
+ 
+@@ -27,6 +34,8 @@ stdenv.mkDerivation rec {
+     "-Dvapi=enabled"
+     "-Dgnome=${if gnomeSupport then "true" else "false"}"
+     "-Dntlm=disabled"
++  ] ++ lib.optionals (!stdenv.isLinux) [
++    "-Dsysprof=disabled"
+   ];
+ 
+   doCheck = false; # ERROR:../tests/socket-test.c:37:do_unconnected_socket_test: assertion failed (res == SOUP_STATUS_OK): (2 == 200)
+@@ -41,7 +50,7 @@ stdenv.mkDerivation rec {
+   meta = {
+     description = "HTTP client/server library for GNOME";
+     homepage = "https://wiki.gnome.org/Projects/libsoup";
+-    license = stdenv.lib.licenses.gpl2;
++    license = stdenv.lib.licenses.lgpl2Plus;
+     inherit (glib.meta) maintainers platforms;
+   };
+ }
