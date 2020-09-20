@@ -1,66 +1,80 @@
 From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] gnome3.metacity: 3.36.1 -> 3.37.1
-Date: Sun, 20 Sep 2020 12:07:30 +0000
-Message-ID: <98316.patch.9db93f06ac0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] gnome3.libgnome-games-support: 1.6.1 -> 1.8.0
+Date: Sun, 20 Sep 2020 12:07:31 +0000
+Message-ID: <98316.patch.ecd7a3aa5859@nixpkgs.nixlore.dev>
 In-Reply-To: <98316@nixpkgs.nixlore.dev>
 References: <98316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316/commits/9db93f06ac0a0b6a4441d689cb1132c4ec44223d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316/commits/ecd7a3aa58596428776397033dde0c5f53504830
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* add libXres to buildInputs.
 * reformat
 
 Co-authored-by: WORLDofPEACE <worldofpeace@protonmail.ch>
 ---
- pkgs/desktops/gnome-3/misc/metacity/default.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ .../misc/libgnome-games-support/default.nix   | 43 ++++++++++++++-----
+ 1 file changed, 32 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/misc/metacity/default.nix b/pkgs/desktops/gnome-3/misc/metacity/default.nix
-index e62c6fe7fee3..49fb911c60d2 100644
---- a/pkgs/desktops/gnome-3/misc/metacity/default.nix
-+++ b/pkgs/desktops/gnome-3/misc/metacity/default.nix
-@@ -5,6 +5,7 @@
- , gnome3
- , gsettings-desktop-schemas
- , gtk3
-+, xorg
- , libcanberra-gtk3
- , libgtop
- , libstartup_notification
-@@ -12,17 +13,16 @@
- , pkgconfig
- , substituteAll
- , wrapGAppsHook
--, zenity }:
-+, zenity
+diff --git a/pkgs/desktops/gnome-3/misc/libgnome-games-support/default.nix b/pkgs/desktops/gnome-3/misc/libgnome-games-support/default.nix
+index 1f9afefd2e48..fb472ffff1db 100644
+--- a/pkgs/desktops/gnome-3/misc/libgnome-games-support/default.nix
++++ b/pkgs/desktops/gnome-3/misc/libgnome-games-support/default.nix
+@@ -1,22 +1,43 @@
+-{ stdenv, fetchurl, pkgconfig, glib, gtk3, libgee, gettext, vala, gnome3
+-, libintl, meson, ninja }:
++{ stdenv
++, fetchurl
++, pkgconfig
++, glib
++, gtk3
++, libgee
++, gettext
++, vala
++, gnome3
++, libintl
++, meson
++, ninja
 +}:
  
 -let
 +stdenv.mkDerivation rec {
-   pname = "metacity";
--  version = "3.36.1";
+   pname = "libgnome-games-support";
+-  version = "1.6.1";
 -in stdenv.mkDerivation rec {
 -  name = "${pname}-${version}";
-+  version = "3.37.1";
++  version = "1.8.0";
  
    src = fetchurl {
 -    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "08xkq5i6czvms0ygbj7ywzl70q1l0z44nfh6b43q8rmjwa9pdw0i";
+-    sha256 = "1gq8p38k92lsr6dbav6pgmw0adnzzhcs06jqdkr37p145vv6ls7v";
 +    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-+    sha256 = "09m102lpy68730y8y7vjyaw3cavlbdbiyix6s0kgna23bbcz7ml0";
++    sha256 = "1pdk9hc30xdlv0ba24f7pvcr2d5370zykrmpws7hgmjgl4wfbpdb";
    };
  
-   patches = [
-@@ -40,6 +40,7 @@ in stdenv.mkDerivation rec {
+-  nativeBuildInputs = [ meson ninja pkgconfig gettext vala ];
+-  buildInputs = [ libintl ];
++  nativeBuildInputs = [
++    gettext
++    meson
++    ninja
++    pkgconfig
++    vala
++  ];
++
++  buildInputs = [
++    libintl
++  ];
++
+   propagatedBuildInputs = [
+     # Required by libgnome-games-support-1.pc
+-    glib gtk3 libgee
++    glib
++    gtk3
++    libgee
    ];
  
-   buildInputs = [
-+    xorg.libXres
-     glib
-     gsettings-desktop-schemas
-     gtk3
+   passthru = {
