@@ -1,39 +1,32 @@
 From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] glib-networking: 2.64.3 -> 2.66.0
-Date: Sun, 20 Sep 2020 12:07:50 +0000
-Message-ID: <98316.patch.12ea15c6d0e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] nixos/gdm: add gdm to systemd.packages
+Date: Sun, 20 Sep 2020 12:07:51 +0000
+Message-ID: <98316.patch.f1f85419d22d@nixpkgs.nixlore.dev>
 In-Reply-To: <98316@nixpkgs.nixlore.dev>
 References: <98316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316/commits/12ea15c6d0e93950c7fe69627e3cbfe8ad321401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316/commits/f1f85419d22d55c64412bd3aec806d895ef9550e
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/glib-networking/-/blob/2.66.0/NEWS
+GDM now provides gnome-session@gnome-login.target.d/session.conf though I'm not even sure if it's needed.
 ---
- pkgs/development/libraries/glib-networking/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/x11/display-managers/gdm.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/glib-networking/default.nix b/pkgs/development/libraries/glib-networking/default.nix
-index 59bf8485971f..fc85b50e07f3 100644
---- a/pkgs/development/libraries/glib-networking/default.nix
-+++ b/pkgs/development/libraries/glib-networking/default.nix
-@@ -18,13 +18,13 @@
+diff --git a/nixos/modules/services/x11/display-managers/gdm.nix b/nixos/modules/services/x11/display-managers/gdm.nix
+index eae70a57c781..31e4cff438ac 100644
+--- a/nixos/modules/services/x11/display-managers/gdm.nix
++++ b/nixos/modules/services/x11/display-managers/gdm.nix
+@@ -160,7 +160,7 @@ in
+     ];
  
- stdenv.mkDerivation rec {
-   pname = "glib-networking";
--  version = "2.64.3";
-+  version = "2.66.0";
+     # Otherwise GDM will not be able to start correctly and display Wayland sessions
+-    systemd.packages = with pkgs.gnome3; [ gnome-session gnome-shell ];
++    systemd.packages = with pkgs.gnome3; [ gdm gnome-session gnome-shell ];
+     environment.systemPackages = [ pkgs.gnome3.adwaita-icon-theme ];
  
-   outputs = [ "out" "installedTests" ];
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0s518l4bwvdvcp51lbjqcw8g0vq18bznpf5hq2zi6a054jqhcylk";
-+    sha256 = "16807qwflbghp0c66jdx2gnaffvdp4bla35ppzp9dlgx6wjbxmy5";
-   };
- 
-   patches = [
+     systemd.services.display-manager.wants = [
