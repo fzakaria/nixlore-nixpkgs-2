@@ -1,21 +1,33 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jonafato" <jonafato@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to get Harfbuzz-0.0.gir into gobject-introspection?
-Date: Sun, 20 Sep 2020 19:25:27 +0000
-Message-ID: <98341.c695825681@nixpkgs.nixlore.dev>
-In-Reply-To: <98341@nixpkgs.nixlore.dev>
-References: <98341@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnomeExtensions.appindicator: 33 -> 34
+Date: Sun, 20 Sep 2020 19:27:41 +0000
+Message-ID: <98343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98341#issuecomment-695825681
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98343
+X-GitHub-Login: jonafato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No, it would be the haskell package's executable that needs to be wrapped (as that is what I believe the issue here is)
+###### Motivation for this change
 
-I believe the `*-gi` Haskell packages use GIRs to generate the bindings at build time (similarly to Rust).
+`gnomeExtensions.appindicator` has a new release. The [full changelog](https://github.com/ubuntu/gnome-shell-extension-appindicator/compare/v33...v34) notably includes a performance and bug [fix](https://github.com/ubuntu/gnome-shell-extension-appindicator/pull/231).
 
-> In my `/nix/store/10vkxyyap1spqphd73w198y3ig8120mb-harfbuzz-2.6.4-dev` there is no `gir` file. How did you get that?
+###### Things done
 
-We have only enabled building harfbuzz introspection files [recently](https://github.com/NixOS/nixpkgs/pull/93799) so you might need to update nixpkgs.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98343
+base-commit: 684d691c6e9d49d3aab96f4053d011c225aa75bf
