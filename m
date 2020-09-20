@@ -1,17 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix: Nix cannot be install without `libcrypto.so.1.1` in the environment
-Date: Sun, 20 Sep 2020 08:02:28 +0000
-Message-ID: <98286.c695758224@nixpkgs.nixlore.dev>
-In-Reply-To: <98286@nixpkgs.nixlore.dev>
-References: <98286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd: enable homed
+Date: Sun, 20 Sep 2020 08:02:40 +0000
+Message-ID: <98299.c695758240@nixpkgs.nixlore.dev>
+In-Reply-To: <98299@nixpkgs.nixlore.dev>
+References: <98299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98286#issuecomment-695758224
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98299#issuecomment-695758240
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@symphorien 
-* `LD_LIBRARY_PATH` is empty.
-* Nix hasn't been (successfully) installed yet. There is no file named `ldd` in `/nix`.
+@flokli you mean for systemd-homed? first I have to understad it :-). I'm currently trying to rebuild my pc, and then figure out how homed works.
