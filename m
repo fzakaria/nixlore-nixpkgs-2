@@ -1,77 +1,106 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "WORLDofPEACE" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] libsoup: 2.70.0 -> 2.72.0
-Date: Sun, 20 Sep 2020 12:06:24 +0000
-Message-ID: <98316.patch.37f72d1ad632@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] gnome-tour: 0.0.1 -> 3.38.0
+Date: Sun, 20 Sep 2020 12:06:25 +0000
+Message-ID: <98316.patch.cdc3ce564d29@nixpkgs.nixlore.dev>
 In-Reply-To: <98316@nixpkgs.nixlore.dev>
 References: <98316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316/commits/37f72d1ad63296239f1b6f5791ced25a25785312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316/commits/cdc3ce564d290992dcbb5ac726300ef80fce9e0a
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It adds support for profiling using Sysprof but we do not support Sysprof on Darwin
-so we need to disable it there. Otherwise it breaks eval of Darwin package set
-through “sysprof ← libsoup ← inkscape” chain.
----
- .../development/libraries/libsoup/default.nix | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
+* updateScript
+* use rust vendor (there's actually no isuse with doing that)
+* add libhandy
+* Values from /etc/os-release are now used (https://gitlab.gnome.org/GNOME/gnome-tour/-/issues/10)
 
-diff --git a/pkgs/development/libraries/libsoup/default.nix b/pkgs/development/libraries/libsoup/default.nix
-index a497661725b1..d316df15643b 100644
---- a/pkgs/development/libraries/libsoup/default.nix
-+++ b/pkgs/development/libraries/libsoup/default.nix
-@@ -1,14 +1,14 @@
--{ stdenv, fetchurl, glib, libxml2, meson, ninja, pkgconfig, gnome3
-+{ stdenv, lib, fetchurl, glib, libxml2, meson, ninja, pkgconfig, gnome3, sysprof
- , gnomeSupport ? true, sqlite, glib-networking, gobject-introspection, vala
- , libpsl, python3, brotli }:
+Signed-off-by: Jan Tojnar <jtojnar@gmail.com>
+---
+ .../gnome-3/core/gnome-tour/default.nix       | 38 ++++++++-----------
+ 1 file changed, 16 insertions(+), 22 deletions(-)
+
+diff --git a/pkgs/desktops/gnome-3/core/gnome-tour/default.nix b/pkgs/desktops/gnome-3/core/gnome-tour/default.nix
+index 719e97647f7a..ec2007e0ee4a 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-tour/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-tour/default.nix
+@@ -3,7 +3,7 @@
+ , gettext
+ , meson
+ , ninja
+-, fetchFromGitLab
++, fetchurl
+ , pkg-config
+ , gtk3
+ , glib
+@@ -13,34 +13,26 @@
+ , wrapGAppsHook
+ , python3
+ , gnome3
+-, config
++, libhandy
++, librsvg
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "libsoup";
--  version = "2.70.0";
-+  version = "2.72.0";
+ rustPlatform.buildRustPackage rec {
+   pname = "gnome-tour";
+-  version = "0.0.1";
++  version = "3.38.0";
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0hjk9lgppc5435my0lyywbpmj7ib5vvcylwfin8ki97g9bvj1c2l";
-+    sha256 = "11skbyw2pw32178q3h8pi7xqa41b2x4k6q4k9f75zxmh8s23y30p";
+-  # We don't use the uploaded tar.xz because it comes pre-vendored
+-  src = fetchFromGitLab {
+-    domain = "gitlab.gnome.org";
+-    owner = "GNOME";
+-    repo = "gnome-tour";
+-    rev = version;
+-    sha256 = "0lbkspnlziq3z177071w3jpghmdwflzra1krdwchzmkfmrhy50ch";
++  src = fetchurl {
++    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
++    hash = "sha256-hV/C/Lyz6e9zhe3FRw4Sox5gMqThDP57wVCTgcekjng=";
    };
  
-   postPatch = ''
-@@ -17,7 +17,14 @@ stdenv.mkDerivation rec {
+-  cargoSha256 = "0k1wp9wswr57fv2d9bysxn97fchd4vz29n5r8gfyp0gcm8rclmij";
+-
+-  mesonFlags = [
+-    "-Ddistro_name=NixOS"
+-    "-Ddistro_icon_name=nix-snowflake"
+-    "-Ddistro_version=20.09"
+-  ];
++  cargoVendorDir = "vendor";
  
-   outputs = [ "out" "dev" ];
- 
--  buildInputs = [ python3 sqlite libpsl brotli ];
-+  buildInputs = [
-+    python3
-+    sqlite
-+    libpsl
-+    brotli
-+  ] ++ lib.optionals stdenv.isLinux [
-+    sysprof
-+  ];
-   nativeBuildInputs = [ meson ninja pkgconfig gobject-introspection vala glib ];
-   propagatedBuildInputs = [ glib libxml2 ];
- 
-@@ -27,6 +34,8 @@ stdenv.mkDerivation rec {
-     "-Dvapi=enabled"
-     "-Dgnome=${if gnomeSupport then "true" else "false"}"
-     "-Dntlm=disabled"
-+  ] ++ lib.optionals (!stdenv.isLinux) [
-+    "-Dsysprof=disabled"
+   nativeBuildInputs = [
+     appstream-glib
+     desktop-file-utils
+     gettext
++    glib # glib-compile-resources
+     meson
+     ninja
+     pkg-config
+@@ -52,6 +44,8 @@ rustPlatform.buildRustPackage rec {
+     gdk-pixbuf
+     glib
+     gtk3
++    libhandy
++    librsvg
    ];
  
-   doCheck = false; # ERROR:../tests/socket-test.c:37:do_unconnected_socket_test: assertion failed (res == SOUP_STATUS_OK): (2 == 200)
-@@ -41,7 +50,7 @@ stdenv.mkDerivation rec {
-   meta = {
-     description = "HTTP client/server library for GNOME";
-     homepage = "https://wiki.gnome.org/Projects/libsoup";
--    license = stdenv.lib.licenses.gpl2;
-+    license = stdenv.lib.licenses.lgpl2Plus;
-     inherit (glib.meta) maintainers platforms;
-   };
- }
+   # Don't use buildRustPackage phases, only use it for rust deps setup
+@@ -65,11 +59,11 @@ rustPlatform.buildRustPackage rec {
+     patchShebangs build-aux/meson_post_install.py
+   '';
+ 
+-  # passthru = {
+-  #   updateScript = gnome3.updateScript {
+-  #     packageName = pname;
+-  #   };
+-  # };
++  passthru = {
++    updateScript = gnome3.updateScript {
++      packageName = pname;
++    };
++  };
+ 
+   meta = with stdenv.lib; {
+     homepage = "https://gitlab.gnome.org/GNOME/gnome-tour";
