@@ -1,36 +1,15 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] svgbob: fix build
-Date: Sun, 20 Sep 2020 14:54:50 +0000
-Message-ID: <98324.patch.4bf72180afff@nixpkgs.nixlore.dev>
-In-Reply-To: <98324@nixpkgs.nixlore.dev>
-References: <98324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Qcad 3.25.2.0
+Date: Sun, 20 Sep 2020 15:04:12 +0000
+Message-ID: <98290.merged.1600614252@nixpkgs.nixlore.dev>
+In-Reply-To: <98290@nixpkgs.nixlore.dev>
+References: <98290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98324/commits/4bf72180afff98128722c18261240d62706d379e
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98290
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-loosen lint settings
----
- pkgs/tools/graphics/svgbob/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/graphics/svgbob/default.nix b/pkgs/tools/graphics/svgbob/default.nix
-index 374e090af6ae..a88506099448 100644
---- a/pkgs/tools/graphics/svgbob/default.nix
-+++ b/pkgs/tools/graphics/svgbob/default.nix
-@@ -10,8 +10,11 @@ rustPlatform.buildRustPackage rec {
-     rev = "0febc4377134a2ea3b3cd43ebdf5ea688a0e7432";
-     sha256 = "1n0w5b3fjgbczy1iw52172x1p3y1bvw1qpz77fkaxkhrkgfd7vwr";
-   };
--
-   sourceRoot = "source/svgbob_cli";
-+  postPatch = ''
-+    substituteInPlace ../svgbob/src/lib.rs \
-+      --replace '#![deny(warnings)]' ""
-+  '';
- 
-   cargoSha256 = "1y9jsnxmz51zychmmzp6mi29pb5ks2qww7lk5bshkhp56v51sm8d";
- 
+Merged into master as 4e7b124f1311e1fa90ccd3b270d62dd9986f23d9.
