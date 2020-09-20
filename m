@@ -1,52 +1,38 @@
 From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] gnome3.gnome-screenshot: 3.36.0 -> 3.38.0
-Date: Sun, 20 Sep 2020 12:07:06 +0000
-Message-ID: <98316.patch.9582a74fcc9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] vte: 0.60.2 -> 0.62.0
+Date: Sun, 20 Sep 2020 12:07:07 +0000
+Message-ID: <98316.patch.281ac3d37100@nixpkgs.nixlore.dev>
 In-Reply-To: <98316@nixpkgs.nixlore.dev>
 References: <98316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316/commits/9582a74fcc9d3997e5f8f20a6aff674476e5abd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316/commits/281ac3d3710066d82ba942c9a9584ce40f949864
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-screenshot/-/blob/3.38.0/NEWS
 ---
- pkgs/desktops/gnome-3/core/gnome-screenshot/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/vte/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-screenshot/default.nix b/pkgs/desktops/gnome-3/core/gnome-screenshot/default.nix
-index 2eacfc2de777..05bb189c0e29 100644
---- a/pkgs/desktops/gnome-3/core/gnome-screenshot/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-screenshot/default.nix
-@@ -1,16 +1,16 @@
--{ stdenv, gettext, libxml2, fetchurl, pkgconfig, libcanberra-gtk3
-+{ stdenv, gettext, libxml2, libhandy, fetchurl, pkgconfig, libcanberra-gtk3
- , gtk3, glib, meson, ninja, python3, wrapGAppsHook, appstream-glib, desktop-file-utils
- , gnome3, gsettings-desktop-schemas }:
+diff --git a/pkgs/development/libraries/vte/default.nix b/pkgs/development/libraries/vte/default.nix
+index 811921df3e7c..ac3d7158178c 100644
+--- a/pkgs/development/libraries/vte/default.nix
++++ b/pkgs/development/libraries/vte/default.nix
+@@ -24,13 +24,13 @@
  
- let
-   pname = "gnome-screenshot";
--  version = "3.36.0";
-+  version = "3.38.0";
- in stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
+ stdenv.mkDerivation rec {
+   pname = "vte";
+-  version = "0.60.2";
++  version = "0.62.0";
+ 
+   outputs = [ "out" "dev" ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "0rhj6fkpxfm26jv3vsn7yb2ybkc2k86ggy23nxa945q74y4msj9k";
-+    sha256 = "1h4zsaybjrlkfcrvriyybg4gfr7v9d1ndh2p516k94ad2gfx6mp5";
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "19ccbw0yca78h5qcnm8claj4fg1pj68nj1fsjqqfpzhj7w72i81m";
++    sha256 = "05mhvcwmini97x1hrjvx1xyqp6bqyglsh6j7yrrwq23zsip28bad";
    };
  
-   doCheck = true;
-@@ -22,7 +22,7 @@ in stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ meson ninja pkgconfig gettext appstream-glib libxml2 desktop-file-utils python3 wrapGAppsHook ];
-   buildInputs = [
--    gtk3 glib libcanberra-gtk3 gnome3.adwaita-icon-theme
-+    gtk3 glib libcanberra-gtk3 libhandy gnome3.adwaita-icon-theme
-     gsettings-desktop-schemas
-   ];
- 
+   passthru = {
