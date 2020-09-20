@@ -1,45 +1,34 @@
-From: "WORLDofPEACE" <worldofpeace@protonmail.ch>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] amtk: reformat
-Date: Sun, 20 Sep 2020 12:07:53 +0000
-Message-ID: <98316.patch.05318e22b306@nixpkgs.nixlore.dev>
-In-Reply-To: <98316@nixpkgs.nixlore.dev>
-References: <98316@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] pforth: fix build with patch
+Date: Sun, 20 Sep 2020 12:11:02 +0000
+Message-ID: <98317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316/commits/05318e22b306f2043e88d9fd8566029301ba8f26
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98317
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/amtk/default.nix | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+###### Motivation for this change
+ZHF: #97479
 
-diff --git a/pkgs/development/libraries/amtk/default.nix b/pkgs/development/libraries/amtk/default.nix
-index db97b0aa6f55..df8a5838705c 100644
---- a/pkgs/development/libraries/amtk/default.nix
-+++ b/pkgs/development/libraries/amtk/default.nix
-@@ -1,10 +1,16 @@
--{ stdenv, fetchurl, gtk3
--, pkgconfig, gobject-introspection, gnome3, dbus, xvfb_run }:
--let
--  version = "5.1.1";
-+{ stdenv
-+, fetchurl
-+, gtk3
-+, pkgconfig
-+, gobject-introspection
-+, gnome3
-+, dbus
-+, xvfb_run
-+}:
-+
-+stdenv.mkDerivation rec {
-   pname = "amtk";
--in stdenv.mkDerivation {
--  name = "${pname}-${version}";
-+  version = "5.1.1";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+Backport of #98074
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98317
+base-commit: cd88f36a978c18bd67b9f1468994836e0c67fc18
