@@ -1,31 +1,30 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] firefox-bin/update: fix
-Date: Sun, 20 Sep 2020 18:28:10 +0000
-Message-ID: <98338@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] firefox-bin/update: don't pollute home dir
+Date: Sun, 20 Sep 2020 18:28:11 +0000
+Message-ID: <98338.patch.03860e0118f3@nixpkgs.nixlore.dev>
+In-Reply-To: <98338@nixpkgs.nixlore.dev>
+References: <98338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98338/commits/03860e0118f396ef64f68d536c8498061d4f9fc4
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98338
-base-commit: 9a4468b935107263ca8e9bab2219e72647a20bf2
+ pkgs/applications/networking/browsers/firefox-bin/update.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/networking/browsers/firefox-bin/update.nix b/pkgs/applications/networking/browsers/firefox-bin/update.nix
+index 03815a703321..6a95a9baebbc 100644
+--- a/pkgs/applications/networking/browsers/firefox-bin/update.nix
++++ b/pkgs/applications/networking/browsers/firefox-bin/update.nix
+@@ -23,6 +23,7 @@ in writeScript "update-${name}" ''
+   set -eux
+   pushd ${basePath}
+ 
++  HOME=`mktemp -d`
+   export GNUPGHOME=`mktemp -d`
+   gpg --keyserver hkps://gpg.mozilla.org --recv-keys 14F26682D0916CDD81E37B6D61B7B526D98F0353
+ 
