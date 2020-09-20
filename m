@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] GNOME 3.38
-Date: Sun, 20 Sep 2020 17:13:43 +0000
-Message-ID: <98316.rc491712024@nixpkgs.nixlore.dev>
-In-Reply-To: <98316.patch.0166eb0794c5@nixpkgs.nixlore.dev>
-References: <98316@nixpkgs.nixlore.dev> <98316.patch.0166eb0794c5@nixpkgs.nixlore.dev>
+Date: Sun, 20 Sep 2020 17:13:59 +0000
+Message-ID: <98316.rc491712044@nixpkgs.nixlore.dev>
+In-Reply-To: <98316.rc491712024@nixpkgs.nixlore.dev>
+References: <98316@nixpkgs.nixlore.dev> <98316.rc491712024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316#discussion_r491712024
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316#discussion_r491712044
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -
 > -    # Fix path handling in pkg-config
 
-this commit never made it into this tag https://gitlab.gnome.org/GNOME/gtk/-/commit/6d9db8610eff8c12d594d53b7813d9eea1247801. We still need it and should PR upstream to backport it
+:+1:.
