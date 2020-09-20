@@ -1,30 +1,34 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] GNOME 3.38
+Subject: [PATCH 0/3] [20.09] libndtypes, libxnd, libgumath: unstable-2018-11-27 -> unstable-2019-08-01, to fix gumath python package & darwin
 Date: Sun, 20 Sep 2020 22:07:52 +0000
-Message-ID: <98316.rc491740237@nixpkgs.nixlore.dev>
-In-Reply-To: <98316@nixpkgs.nixlore.dev>
-References: <98316@nixpkgs.nixlore.dev>
+Message-ID: <98354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316#discussion_r491740237
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98354
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/spidermonkey/78.nix b/pkgs/development/interpreters/spidermonkey/78.nix
-> @@ -0,0 +1,96 @@
-> [...]
-> +                        # to buid icu? seems weird
-> +                        yasm
-> +                        # for llvm-objdump
-> +                        llvmPackages.llvm
-> +                      ];
-> +
-> +  patches = [
-> +    (fetchpatch {
+###### Motivation for this change
+ZHF: #97479
 
-```suggestion
-    # https://mail.gnome.org/archives/distributor-list/2020-August/msg00000.html
-    (fetchpatch {
-```
+Backport of #97837
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98354
+base-commit: 640d5c9c6bb0aa4e2a353d7b6f2f22e299f08bf6
