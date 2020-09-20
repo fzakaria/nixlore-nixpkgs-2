@@ -1,36 +1,36 @@
 From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] gnome3.gnome-tetravex: 3.36.4 -> 3.38.0
-Date: Sun, 20 Sep 2020 12:07:23 +0000
-Message-ID: <98316.patch.6d4499c30975@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] gnome3.hitori: 3.36.0 -> 3.38.0
+Date: Sun, 20 Sep 2020 12:07:24 +0000
+Message-ID: <98316.patch.56c0d94541bd@nixpkgs.nixlore.dev>
 In-Reply-To: <98316@nixpkgs.nixlore.dev>
 References: <98316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316/commits/6d4499c30975b878a49ea5a7a6ef1bc0187f5a69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316/commits/56c0d94541bd7f62bde6394fb10d93795bc18c86
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/games/gnome-tetravex/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/games/hitori/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/games/gnome-tetravex/default.nix b/pkgs/desktops/gnome-3/games/gnome-tetravex/default.nix
-index f80012e22bb9..e0a94d2e7d7c 100644
---- a/pkgs/desktops/gnome-3/games/gnome-tetravex/default.nix
-+++ b/pkgs/desktops/gnome-3/games/gnome-tetravex/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/desktops/gnome-3/games/hitori/default.nix b/pkgs/desktops/gnome-3/games/hitori/default.nix
+index 8d1c9e3dd65b..7dac364dcb29 100644
+--- a/pkgs/desktops/gnome-3/games/hitori/default.nix
++++ b/pkgs/desktops/gnome-3/games/hitori/default.nix
+@@ -18,11 +18,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-tetravex";
--  version = "3.36.4";
+   pname = "hitori";
+-  version = "3.36.0";
 +  version = "3.38.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-tetravex/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0amnmd12mpny3vnf946wnphlsnbvjrvkx29sarplm57m1571qdc5";
-+    sha256 = "0m7p6i7lnmwnr3lnwzcmzrr8f07zfgvl0pg6f88s8l2dmql08gsa";
+     url = "mirror://gnome/sources/hitori/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0mq1jv8rbmvksnhbm1d25kcvcfr9lq58qipcacn7wa26xpx7cvs5";
++    sha256 = "0gjbbh4gym8wwa4jjg7wwifjh2h7bf6m0x23c5jjxvrf3vln9gfq";
    };
  
-   passthru = {
+   nativeBuildInputs = [
