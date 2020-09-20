@@ -1,53 +1,33 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] gusb: 0.3.3 -> 0.3.5
-Date: Sun, 20 Sep 2020 12:06:19 +0000
-Message-ID: <98316.patch.ad344c152934@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] vala_0_48: 0.48.7 -> 0.48.9
+Date: Sun, 20 Sep 2020 12:06:20 +0000
+Message-ID: <98316.patch.10944d9701ef@nixpkgs.nixlore.dev>
 In-Reply-To: <98316@nixpkgs.nixlore.dev>
 References: <98316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316/commits/ad344c1529341186196f95ea875bba8fff725b6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316/commits/10944d9701efb509d31bcee45c3213081d364cdd
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gusb/default.nix | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ pkgs/development/compilers/vala/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gusb/default.nix b/pkgs/development/libraries/gusb/default.nix
-index 204c9d8dd743..a2e157691459 100644
---- a/pkgs/development/libraries/gusb/default.nix
-+++ b/pkgs/development/libraries/gusb/default.nix
-@@ -1,20 +1,26 @@
- { stdenv, fetchurl, meson, ninja, pkgconfig, gettext, gobject-introspection
--, gtk-doc, docbook_xsl, docbook_xml_dtd_412, docbook_xml_dtd_44
-+, gtk-doc, docbook_xsl, docbook_xml_dtd_412, docbook_xml_dtd_44, python3
- , glib, systemd, libusb1, vala, hwdata
- }:
-+
-+let
-+  pythonEnv = python3.withPackages(ps: with ps; [
-+    setuptools
-+  ]);
-+in
- stdenv.mkDerivation rec {
-   pname = "gusb";
--  version = "0.3.3";
-+  version = "0.3.5";
- 
-   outputs = [ "bin" "out" "dev" "devdoc" ];
- 
-   src = fetchurl {
-     url = "https://people.freedesktop.org/~hughsient/releases/libgusb-${version}.tar.xz";
--    sha256 = "14pbd0812151ga7jrpzi88fcrwkckx6m07ay84l7dzkxbdc44fgr";
-+    sha256 = "1pv5ivbwxb9anq2j34i68r8fgs8nwsi4hmss7h9v1i3wk7300ajv";
+diff --git a/pkgs/development/compilers/vala/default.nix b/pkgs/development/compilers/vala/default.nix
+index 3b4cd1a5a790..1964d74cf3af 100644
+--- a/pkgs/development/compilers/vala/default.nix
++++ b/pkgs/development/compilers/vala/default.nix
+@@ -123,8 +123,8 @@ in rec {
    };
  
-   nativeBuildInputs = [
--    meson ninja pkgconfig gettext
-+    meson ninja pkgconfig gettext pythonEnv
-     gtk-doc docbook_xsl docbook_xml_dtd_412 docbook_xml_dtd_44
-     gobject-introspection vala
-   ];
+   vala_0_48 = generic {
+-    version = "0.48.7";
+-    sha256 = "0lswkb7gj0chas9n3l3dbrm9l71hs77adhvm2v600id2ipi37pi8";
++    version = "0.48.9";
++    sha256 = "1agyrvslv2yh9ikiw7k5nw6j6il1l2zrzfan0pzdpb9xpg9idslw";
+   };
+ 
+   vala = vala_0_48;
