@@ -1,34 +1,38 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python38Packages.shouldbe: disable for python3.8
-Date: Sun, 20 Sep 2020 16:14:55 +0000
-Message-ID: <98329@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python38Packages.shouldbe: disable for python3.8
+Date: Sun, 20 Sep 2020 16:14:56 +0000
+Message-ID: <98329.patch.43c0499f3a00@nixpkgs.nixlore.dev>
+In-Reply-To: <98329@nixpkgs.nixlore.dev>
+References: <98329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98329/commits/43c0499f3a000b1ec56f36c7ea178834644b08de
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/DirectXMan12/should_be/issues/4
-
-upstream hasn't seen any activity in more than a year. May want to consider removing the package
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98329
-base-commit: eb86bff30d874d7d65a7f7342dc81b70815a25df
+ pkgs/development/python-modules/shouldbe/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/python-modules/shouldbe/default.nix b/pkgs/development/python-modules/shouldbe/default.nix
+index 1623d216ac9c..068ed9343117 100644
+--- a/pkgs/development/python-modules/shouldbe/default.nix
++++ b/pkgs/development/python-modules/shouldbe/default.nix
+@@ -1,5 +1,6 @@
+ { stdenv
+ , buildPythonPackage
++, pythonAtLeast
+ , fetchPypi
+ , nose
+ , forbiddenfruit
+@@ -8,6 +9,8 @@
+ buildPythonPackage rec {
+   version = "0.1.2";
+   pname = "shouldbe";
++  # incompatible, https://github.com/DirectXMan12/should_be/issues/4
++  disabled = pythonAtLeast "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
