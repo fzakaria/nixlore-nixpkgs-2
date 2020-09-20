@@ -1,79 +1,76 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pythonPackages.textfsm: init at 1.1.1
-Date: Sun, 20 Sep 2020 13:33:04 +0000
-Message-ID: <98321.patch.d03cdf44655d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.ntc-templates: init at 1.5.0
+Date: Sun, 20 Sep 2020 13:33:05 +0000
+Message-ID: <98321.patch.bd6902a12640@nixpkgs.nixlore.dev>
 In-Reply-To: <98321@nixpkgs.nixlore.dev>
 References: <98321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98321/commits/d03cdf44655dc753e4a9affdcba845293f1aad6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98321/commits/bd6902a12640c331e0f2d18c52dc8c8fd017b176
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6898bcff086d9f543256c7d53ae372015ad8c4b0)
+(cherry picked from commit 278d069304b494c570a8783a4d106e027b7c3477)
 ---
- .../python-modules/textfsm/default.nix        | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/textfsm/default.nix
+ .../python-modules/ntc-templates/default.nix  | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ntc-templates/default.nix
 
-diff --git a/pkgs/development/python-modules/textfsm/default.nix b/pkgs/development/python-modules/textfsm/default.nix
+diff --git a/pkgs/development/python-modules/ntc-templates/default.nix b/pkgs/development/python-modules/ntc-templates/default.nix
 new file mode 100644
-index 000000000000..04bc47913d8f
+index 000000000000..923f8c196986
 --- /dev/null
-+++ b/pkgs/development/python-modules/textfsm/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/development/python-modules/ntc-templates/default.nix
+@@ -0,0 +1,36 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, fetchpatch
-+, six
-+, future
++, isPy27
++, textfsm
 +, pytestCheckHook
++, ruamel_yaml
++, yamllint
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "textfsm";
-+  version = "1.1.1";
++  pname = "ntc-templates";
++  version = "1.5.0";
++  disabled = isPy27;
 +
 +  src = fetchFromGitHub {
-+    owner = "google";
++    owner = "networktocode";
 +    repo = pname;
 +    rev = "v${version}";
-+    sha256 = "0fq2hphd89hns11nh0yifcp6brg6yy4n4hbvfk6avbjd7s40789a";
++    sha256 = "0pvd9n7hcmxl9cr8m1xlqcjmy3k2hga0qmn2k3x9hripjis7pbbi";
 +  };
 +
-+  patches = [
-+    (fetchpatch {
-+      # remove pytest-runner dependency
-+      url = "https://github.com/google/textfsm/commit/212db75fea4a79aca0f8f85a78954ffbc5667096.patch";
-+      sha256 = "0n6qh3sz9wy5gdpq9jjxx8firis48ypr20yacs5bqri59sziwjp0";
-+    })
-+  ];
++  propagatedBuildInputs = [ textfsm ];
 +
-+  propagatedBuildInputs = [ six future ];
++  checkInputs = [ pytestCheckHook ruamel_yaml yamllint ];
 +
-+  checkInputs = [ pytestCheckHook ];
++  # https://github.com/networktocode/ntc-templates/issues/743
++  disabledTests = [ "test_raw_data_against_mock" "test_verify_parsed_and_reference_data_exists" ];
 +
 +  meta = with lib; {
-+    description = "Python module for parsing semi-structured text into python tables";
-+    homepage = "https://github.com/google/textfsm";
++    description = "TextFSM templates for parsing show commands of network devices";
++    homepage = "https://github.com/networktocode/ntc-templates";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ hexa ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ae7c71df8b96..9491db2b1c9a 100644
+index 9491db2b1c9a..908885f6cc5a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6901,6 +6901,8 @@ in {
+@@ -4021,6 +4021,8 @@ in {
  
-   testfixtures = callPackage ../development/python-modules/testfixtures { };
+   nplusone = callPackage ../development/python-modules/nplusone { };
  
-+  textfsm = callPackage ../development/python-modules/textfsm { };
++  ntc-templates = callPackage ../development/python-modules/ntc-templates { };
 +
-   testpath = callPackage ../development/python-modules/testpath { };
+   ntlm-auth = callPackage ../development/python-modules/ntlm-auth { };
  
-   testrepository = callPackage ../development/python-modules/testrepository { };
+   ntplib = callPackage ../development/python-modules/ntplib { };
