@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "MMesch" <MMesch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: fix `nginx`-config for Nextcloud 19 and older
-Date: Sun, 20 Sep 2020 17:50:57 +0000
-Message-ID: <97666.c695815643@nixpkgs.nixlore.dev>
-In-Reply-To: <97666@nixpkgs.nixlore.dev>
-References: <97666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] add nodePackages vega-cli and vega-lite
+Date: Sun, 20 Sep 2020 18:23:31 +0000
+Message-ID: <97908.c695819174@nixpkgs.nixlore.dev>
+In-Reply-To: <97908@nixpkgs.nixlore.dev>
+References: <97908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97666#issuecomment-695815643
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97908#issuecomment-695819174
+X-GitHub-Login: MMesch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @matthiasbeyer any updates?
+Many thanks for you help @doronbehar . How can I help with your PR?
