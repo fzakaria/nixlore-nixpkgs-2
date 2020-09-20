@@ -1,36 +1,102 @@
 From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] gnome3.gnome-contacts: 3.36.2 -> 3.38
-Date: Sun, 20 Sep 2020 12:06:56 +0000
-Message-ID: <98316.patch.269c2ade9737@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] gsettings-desktop-schemas: 3.36.1 -> 3.38.0
+Date: Sun, 20 Sep 2020 12:06:57 +0000
+Message-ID: <98316.patch.f6b85b9f9284@nixpkgs.nixlore.dev>
 In-Reply-To: <98316@nixpkgs.nixlore.dev>
 References: <98316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316/commits/269c2ade9737b1c4e0306a2b6f0c513f392c8472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316/commits/f6b85b9f9284ac84d2a3259964703541760ffb73
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/core/gnome-contacts/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+* add metadata
+* reformat
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-contacts/default.nix b/pkgs/desktops/gnome-3/core/gnome-contacts/default.nix
-index 5372552a7208..d9337629b3f9 100644
---- a/pkgs/desktops/gnome-3/core/gnome-contacts/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-contacts/default.nix
-@@ -8,11 +8,11 @@
+https://gitlab.gnome.org/GNOME/gsettings-desktop-schemas/-/blob/3.38.0/NEWS
+
+Co-authored-by: WORLDofPEACE <worldofpeace@protonmail.ch>
+---
+ .../gsettings-desktop-schemas/default.nix     | 50 +++++++++++++------
+ 1 file changed, 34 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/development/libraries/gsettings-desktop-schemas/default.nix b/pkgs/development/libraries/gsettings-desktop-schemas/default.nix
+index 6a94944e9f18..1032f15196cc 100644
+--- a/pkgs/development/libraries/gsettings-desktop-schemas/default.nix
++++ b/pkgs/development/libraries/gsettings-desktop-schemas/default.nix
+@@ -1,22 +1,41 @@
+-{ stdenv, fetchurl, pkgconfig, glib, gobject-introspection
++{ stdenv
++, fetchurl
++, pkgconfig
++, glib
++, gobject-introspection
+ , meson
+ , ninja
+ , python3
+   # just for passthru
+-, gnome3 }:
++, gnome3
++}:
  
  stdenv.mkDerivation rec {
-   pname = "gnome-contacts";
--  version = "3.36.2";
-+  version = "3.38";
+   pname = "gsettings-desktop-schemas";
+-  version = "3.36.1";
++  version = "3.38.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-contacts/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "048l07biy8xrfidfyzrjd5lrnfzqhb767ih2gl7w6c4mmhj4g2dy";
-+    sha256 = "f8LuaJwfOcLmN163YLlOFlHOSoKK1AggbToD4TPaGa8=";
+-    url = "mirror://gnome/sources/gsettings-desktop-schemas/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1nf97vq07gadwdla6kws8z510xlmv0a7wlyqwwnhyagq7kjdnjq0";
++    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
++    sha256 = "0rwcg9sd5rv7gjwapcd1jjk6l16w0p3j7wkicq1rdch4c0kch12p";
    };
  
-   propagatedUserEnvPkgs = [ evolution-data-server ];
+-  passthru = {
+-    updateScript = gnome3.updateScript { packageName = "gsettings-desktop-schemas"; };
+-  };
++  nativeBuildInputs = [
++    glib
++    meson
++    ninja
++    pkgconfig
++    python3
++  ];
++
++  buildInputs = [
++    glib
++    gobject-introspection
++  ];
++
++  postPatch = ''
++    chmod +x build-aux/meson/post-install.py
++    patchShebangs build-aux/meson/post-install.py
++  '';
+ 
+   # meson installs the schemas to share/glib-2.0/schemas
+   # We add the override file there too so it will be compiled and later moved by
+@@ -32,16 +51,15 @@ stdenv.mkDerivation rec {
+     EOF
+   '';
+ 
+-  postPatch = ''
+-    chmod +x build-aux/meson/post-install.py
+-    patchShebangs build-aux/meson/post-install.py
+-  '';
+-
+-  buildInputs = [ glib gobject-introspection ];
+-
+-  nativeBuildInputs = [ pkgconfig python3 meson ninja glib ];
++  passthru = {
++    updateScript = gnome3.updateScript {
++      packageName = pname;
++    };
++  };
+ 
+   meta = with stdenv.lib; {
++    description = "Collection of GSettings schemas for settings shared by various components of a desktop";
++    license = licenses.lgpl21Plus;
+     maintainers = teams.gnome.members;
+   };
+ }
