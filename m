@@ -1,34 +1,65 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] vmmlib: fix build
-Date: Sun, 20 Sep 2020 22:14:46 +0000
-Message-ID: <98355@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vmmlib: fix build
+Date: Sun, 20 Sep 2020 22:14:47 +0000
+Message-ID: <98355.patch.40bc5616f5dc@nixpkgs.nixlore.dev>
+In-Reply-To: <98355@nixpkgs.nixlore.dev>
+References: <98355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98355/commits/40bc5616f5dcbeb97bd476ab6a5a6339d1eddb5f
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHF: #97479
+provide lapack instead of blas, causing gaussian elimination tests to
+no longer fail
 
-Backport of #98335
+remove some trailing spaces from the longDescription to please the linter.
+sorry.
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 566605626c7be044ea62b14f79d03afd9188a5be)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98355
-base-commit: 640d5c9c6bb0aa4e2a353d7b6f2f22e299f08bf6
+ pkgs/development/libraries/vmmlib/default.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/libraries/vmmlib/default.nix b/pkgs/development/libraries/vmmlib/default.nix
+index 21c186a67327..f191a9764378 100644
+--- a/pkgs/development/libraries/vmmlib/default.nix
++++ b/pkgs/development/libraries/vmmlib/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, cmake, pkgconfig, boost, blas
++{ stdenv, fetchFromGitHub, cmake, pkgconfig, boost, lapack
+ , Accelerate, CoreGraphics, CoreVideo
+ }:
+ 
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   nativeBuildInputs = [ pkgconfig cmake ];
+-  buildInputs = [ boost blas ]
++  buildInputs = [ boost lapack ]
+     ++ stdenv.lib.optionals stdenv.isDarwin [ Accelerate CoreGraphics CoreVideo ];
+ 
+   enableParallelBuilding = true;
+@@ -30,11 +30,11 @@ stdenv.mkDerivation rec {
+   meta = with stdenv.lib; {
+     description = "A vector and matrix math library implemented using C++ templates";
+ 
+-    longDescription = ''vmmlib is a vector and matrix math library implemented 
+-            using C++ templates. Its basic functionality includes a vector 
+-            and a matrix class, with additional functionality for the 
++    longDescription = ''vmmlib is a vector and matrix math library implemented
++            using C++ templates. Its basic functionality includes a vector
++            and a matrix class, with additional functionality for the
+             often-used 3d and 4d vectors and 3x3 and 4x4 matrices.
+-            More advanced functionality include solvers, frustum 
++            More advanced functionality include solvers, frustum
+             computations and frustum culling classes, and spatial data structures'';
+ 
+     license     = licenses.bsd2;
+@@ -43,4 +43,3 @@ stdenv.mkDerivation rec {
+     platforms   = platforms.all;
+   };
+ }
+-
