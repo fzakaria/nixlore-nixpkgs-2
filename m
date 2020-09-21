@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cawbird: 1.1.0 -> 1.2.1
-Date: Mon, 21 Sep 2020 16:27:26 +0000
-Message-ID: <97230.c696226136@nixpkgs.nixlore.dev>
+Date: Mon, 21 Sep 2020 16:28:15 +0000
+Message-ID: <97230.merged.1600705695@nixpkgs.nixlore.dev>
 In-Reply-To: <97230@nixpkgs.nixlore.dev>
 References: <97230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97230#issuecomment-696226136
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97230
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/304
+Merged into master as a95bf523fcaeba58e93fdf27c3ee7dc5911beb8b.
