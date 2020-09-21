@@ -1,15 +1,15 @@
-From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.48.2 -> 1.49.0
-Date: Mon, 21 Sep 2020 05:16:53 +0000
-Message-ID: <97950.closed.1600665413@nixpkgs.nixlore.dev>
-In-Reply-To: <97950@nixpkgs.nixlore.dev>
-References: <97950@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_fontmatrix:_0.6.0_=E2=86=92_0.6.0-qt5?=
+Date: Mon, 21 Sep 2020 06:01:38 +0000
+Message-ID: <97800.merged.1600668098@nixpkgs.nixlore.dev>
+In-Reply-To: <97800@nixpkgs.nixlore.dev>
+References: <97800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97950
-X-GitHub-Login: JesusMtnez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97800
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 4e155d6be99492803dadb443f9a43458214cb00d.
