@@ -1,33 +1,51 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] rustscan: 1.8.0 -> 1.10.1
-Date: Mon, 21 Sep 2020 17:22:52 +0000
-Message-ID: <98410@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] rustscan: 1.8.0 -> 1.9.0
+Date: Mon, 21 Sep 2020 17:22:53 +0000
+Message-ID: <98410.patch.ea302f17bc22@nixpkgs.nixlore.dev>
+In-Reply-To: <98410@nixpkgs.nixlore.dev>
+References: <98410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98410/commits/ea302f17bc223df31e2fd543efefa53d54b94b2a
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Keep things up to date.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98410
-base-commit: 93b593ae53d061abf07930a08f883b4fdaa4afa5
+ pkgs/tools/security/rustscan/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/security/rustscan/default.nix b/pkgs/tools/security/rustscan/default.nix
+index 2a2e8c7ec6c5..45e88e00786f 100644
+--- a/pkgs/tools/security/rustscan/default.nix
++++ b/pkgs/tools/security/rustscan/default.nix
+@@ -6,16 +6,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "rustscan";
+-  version = "1.8.0";
++  version = "1.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "RustScan";
+     repo = pname;
+     rev = "${version}";
+-    sha256 = "0rkqsh4i58cf18ad97yr4f68s5jg6z0ybz4bw8607lz7cjkfvjay";
++    sha256 = "0hj7k3yrd5vwxarn1kmxlhj5xlcg71w0vrzgnyrzbcppfxrbrj1m";
+   };
+ 
+-  cargoSha256 = "0mj214f2md7kjknmcayc5dcfmlk2b8mqkn7kxzdis8qv9a5xcbk8";
++  cargoSha256 = "0cknnhzkk7jyi436c4hxif455xxdwg9pc4kw1q1wmgnqdw340xin";
+ 
+   postPatch = ''
+     substituteInPlace src/main.rs \
+@@ -25,7 +25,7 @@ rustPlatform.buildRustPackage rec {
+   checkFlags = [
+     "--skip=infer_ulimit_lowering_no_panic"
+     "--skip=google_dns_runs"
+-    "--skip=parse_correct_ips_or_hosts"
++    "--skip=parse_correct_host_addresses"
+   ];
+ 
+   meta = with lib; {
