@@ -1,38 +1,32 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] inkcut: fix by using the standard qt5 version
-Date: Mon, 21 Sep 2020 21:11:57 +0000
-Message-ID: <98425@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] inkcut: fix by using the standard qt5 version
+Date: Mon, 21 Sep 2020 21:11:58 +0000
+Message-ID: <98425.patch.7a85de900345@nixpkgs.nixlore.dev>
+In-Reply-To: <98425@nixpkgs.nixlore.dev>
+References: <98425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98425/commits/7a85de900345d7c9682e4c755bc280189492dac4
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Without this inkcut fails to start with:
-```
-qt.qpa.plugin: Could not load the Qt platform plugin "xcb" in "" even though it was found.
-This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
-
-Available platform plugins are: wayland-egl, wayland, wayland-xcomposite-egl, wayland-xcomposite-glx, eglfs, linuxfb, minimal, minimalegl, offscreen, vnc, xcb.
-```
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This broke with c1a0dfadea3c0f56d5213a677dbbd7b3e89ee98f
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98425
-base-commit: 2e98177bd79ba132e453aae7cf9f05e6339575ec
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a04b0b02f4a2..70d4b20ffa7e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21258,7 +21258,7 @@ in
+   # Impressive, formerly known as "KeyJNote".
+   impressive = callPackage ../applications/office/impressive { };
+ 
+-  inkcut = libsForQt514.callPackage ../applications/misc/inkcut { };
++  inkcut = libsForQt5.callPackage ../applications/misc/inkcut { };
+ 
+   inkscape = callPackage ../applications/graphics/inkscape {
+     lcms = lcms2;
