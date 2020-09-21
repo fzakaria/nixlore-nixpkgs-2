@@ -1,40 +1,15 @@
-From: "Kevin Quick" <kquick@galois.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] Fix setup-hooks role.bash redirection to stderr, not a file named "2".
-Date: Mon, 21 Sep 2020 04:49:59 +0000
-Message-ID: <98369.patch.fd60deab99ed@nixpkgs.nixlore.dev>
-In-Reply-To: <98369@nixpkgs.nixlore.dev>
-References: <98369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tensorflow: Fix compilation with numpy 1.19.x
+Date: Mon, 21 Sep 2020 04:55:24 +0000
+Message-ID: <98083.merged.1600664124@nixpkgs.nixlore.dev>
+In-Reply-To: <98083@nixpkgs.nixlore.dev>
+References: <98083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98369/commits/fd60deab99ed0792722f05794a3aceae2cfcbece
-X-GitHub-Login: kquick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98083
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/setup-hooks/role.bash | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/build-support/setup-hooks/role.bash b/pkgs/build-support/setup-hooks/role.bash
-index cf69e732e7c3..b2d34a1f8606 100644
---- a/pkgs/build-support/setup-hooks/role.bash
-+++ b/pkgs/build-support/setup-hooks/role.bash
-@@ -17,7 +17,7 @@ function getRole() {
-             role_post='_FOR_TARGET'
-             ;;
-         *)
--            echo "@name@: used as improper sort of dependency" >2
-+            echo "@name@: used as improper sort of dependency" >&2
-             return 1
-             ;;
-     esac
-@@ -64,7 +64,7 @@ function getTargetRoleWrapper() {
-             export NIX_@wrapperName@_TARGET_TARGET_@suffixSalt@=1
-             ;;
-         *)
--            echo "@name@: used as improper sort of dependency" >2
-+            echo "@name@: used as improper sort of dependency" >&2
-             return 1
-             ;;
-     esac
+Merged into master as a034f204acf555280aa8bbcc76ad24bb9e2288bc.
