@@ -1,40 +1,48 @@
-From: "mpolden" <mpolden@users.noreply.github.com>
+From: "Martin Polden" <mpolden@mpolden.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] restic: 0.9.6 -> 0.10.0 (incomplete)
-Date: Mon, 21 Sep 2020 19:45:07 +0000
-Message-ID: <98419@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] restic: 0.9.6 -> 0.10.0
+Date: Mon, 21 Sep 2020 19:45:08 +0000
+Message-ID: <98419.patch.b73041d9a639@nixpkgs.nixlore.dev>
+In-Reply-To: <98419@nixpkgs.nixlore.dev>
+References: <98419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98419/commits/b73041d9a6394be6af1667587a1ab8f705ded3ba
 X-GitHub-Login: mpolden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New version: https://github.com/restic/restic/releases/tag/v0.10.0
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Note:
-
-This is currently incomplete. The package builds, but restic's tests fail because `fusermount` is unavailable. I'm not sure how this should be solved. Example:
-```
-integration_fuse_test.go:63: unexpected error: fusermount: exec: "fusermount": executable file not found in $PATH
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98419
-base-commit: 4eb55225a17b2b3cccc0f5c4a4adf7e83500f444
+ pkgs/tools/backup/restic/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/backup/restic/default.nix b/pkgs/tools/backup/restic/default.nix
+index 33cac4ad229b..9e9fa4709bcd 100644
+--- a/pkgs/tools/backup/restic/default.nix
++++ b/pkgs/tools/backup/restic/default.nix
+@@ -1,9 +1,9 @@
+-{ stdenv, lib, buildGoPackage, fetchFromGitHub, installShellFiles, makeWrapper
++{ stdenv, lib, buildGoModule, fetchFromGitHub, installShellFiles, makeWrapper
+ , nixosTests, rclone }:
+ 
+-buildGoPackage rec {
++buildGoModule rec {
+   pname = "restic";
+-  version = "0.9.6";
++  version = "0.10.0";
+ 
+   goPackagePath = "github.com/restic/restic";
+ 
+@@ -11,9 +11,11 @@ buildGoPackage rec {
+     owner = "restic";
+     repo = "restic";
+     rev = "v${version}";
+-    sha256 = "0lydll93n1lcn1fl669b9cikmzz9d6vfpc8ky3ng5fi8kj3v1dz7";
++    sha256 = "0nrh52cjymzcf093sqqa3kfw2nimnx6qwn8aw0wsci2v2r84yzzx";
+   };
+ 
++  vendorSha256 = "1pfixq3mbfn12gyablc4g0j8r00md3887q0l8xgxy76z0d8w924s";
++
+   subPackages = [ "cmd/restic" ];
+ 
+   nativeBuildInputs = [ installShellFiles makeWrapper ];
