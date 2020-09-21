@@ -1,40 +1,54 @@
-From: "anka-213" <anka-213@users.noreply.github.com>
+From: =?utf-8?q?Andreas_K=C3=A4llberg?= <anka.213@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wordnet: Fix darwin build
-Date: Mon, 21 Sep 2020 18:08:45 +0000
-Message-ID: <98415@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wordnet: Fix darwin build
+Date: Mon, 21 Sep 2020 18:08:46 +0000
+Message-ID: <98415.patch.0a6df8a06627@nixpkgs.nixlore.dev>
+In-Reply-To: <98415@nixpkgs.nixlore.dev>
+References: <98415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98415/commits/0a6df8a06627cab6e6c558d98eb89494e48c29a5
 X-GitHub-Login: anka-213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Building on darwin was failing with error:
-```
-14 warnings generated.
-clang  -g -O2   -o wishwn  wishwn-tkAppInit.o wishwn-stubs.o -L../lib -lWN -L/nix/store/vmpwxmns16dhv0d1nhyaxjxwjwzazp52-tk-8.6.9/lib -ltk
-ld: framework not found Cocoa
-clang-7: error: linker command failed with exit code 1 (use -v to see invocation)
-```
-This patch adds the missing dependency on darwin.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98415
-base-commit: 4eb55225a17b2b3cccc0f5c4a4adf7e83500f444
+ pkgs/applications/misc/wordnet/default.nix | 5 +++--
+ pkgs/top-level/all-packages.nix            | 4 +++-
+ 2 files changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/wordnet/default.nix b/pkgs/applications/misc/wordnet/default.nix
+index 1f0414838adb..f681923978bd 100644
+--- a/pkgs/applications/misc/wordnet/default.nix
++++ b/pkgs/applications/misc/wordnet/default.nix
+@@ -1,4 +1,4 @@
+-{stdenv, fetchurl, tcl, tk, xlibsWrapper, makeWrapper}:
++{ stdenv, fetchurl, tcl, tk, Cocoa, xlibsWrapper, makeWrapper }:
+ 
+ stdenv.mkDerivation rec {
+   version = "3.0";
+@@ -8,7 +8,8 @@ stdenv.mkDerivation rec {
+     sha256 = "08pgjvd2vvmqk3h641x63nxp7wqimb9r30889mkyfh2agc62sjbc";
+   };
+ 
+-  buildInputs = [tcl tk xlibsWrapper makeWrapper];
++  buildInputs = [ tcl tk xlibsWrapper makeWrapper ]
++    ++ stdenv.lib.optionals stdenv.isDarwin [ Cocoa ];
+ 
+   hardeningDisable = [ "format" ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 86a06d852b67..0c4c33216dfb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24047,7 +24047,9 @@ in
+ 
+   wofi = callPackage ../applications/misc/wofi { };
+ 
+-  wordnet = callPackage ../applications/misc/wordnet { };
++  wordnet = callPackage ../applications/misc/wordnet {
++    inherit (darwin.apple_sdk.frameworks) Cocoa;
++  };
+ 
+   wordgrinder = callPackage ../applications/office/wordgrinder { };
+ 
