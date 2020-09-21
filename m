@@ -1,35 +1,64 @@
-From: "buffet" <buffet@users.noreply.github.com>
+From: "buffet" <niclas@countingsort.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kakounePlugins.kakoune-gdb: init at 2019-11-24
-Date: Mon, 21 Sep 2020 13:30:24 +0000
-Message-ID: <98394@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kakounePlugins.kakoune-gdb: init at 2019-11-24
+Date: Mon, 21 Sep 2020 13:30:25 +0000
+Message-ID: <98394.patch.eec358656161@nixpkgs.nixlore.dev>
+In-Reply-To: <98394@nixpkgs.nixlore.dev>
+References: <98394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98394/commits/eec3586561617e72b03308f372507194774d7e10
 X-GitHub-Login: buffet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: This plugin depends on socat and gdb, I'm not exactly sure how to express that, since I can't just add them to this package.
-
-###### Motivation for this change
-
-It's a useful plugin.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98394
-base-commit: d4eed01376d33dc06571c256e96fcca9c3907c44
+ .../editors/kakoune/plugins/default.nix       |  1 +
+ .../editors/kakoune/plugins/kakoune-gdb.nix   | 26 +++++++++++++++++++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/applications/editors/kakoune/plugins/kakoune-gdb.nix
+
+diff --git a/pkgs/applications/editors/kakoune/plugins/default.nix b/pkgs/applications/editors/kakoune/plugins/default.nix
+index 3926973f7ead..ab44c430088d 100644
+--- a/pkgs/applications/editors/kakoune/plugins/default.nix
++++ b/pkgs/applications/editors/kakoune/plugins/default.nix
+@@ -8,6 +8,7 @@
+   kak-auto-pairs = pkgs.callPackage ./kak-auto-pairs.nix { };
+   kak-buffers = pkgs.callPackage ./kak-buffers.nix { };
+   kak-fzf = pkgs.callPackage ./kak-fzf.nix { };
++  kakoune-gdb = pkgs.callPackage ./kakoune-gdb.nix { };
+   kak-plumb = pkgs.callPackage ./kak-plumb.nix { };
+   kak-powerline = pkgs.callPackage ./kak-powerline.nix { };
+   kak-prelude = pkgs.callPackage ./kak-prelude.nix { };
+diff --git a/pkgs/applications/editors/kakoune/plugins/kakoune-gdb.nix b/pkgs/applications/editors/kakoune/plugins/kakoune-gdb.nix
+new file mode 100644
+index 000000000000..c7f6f791dc10
+--- /dev/null
++++ b/pkgs/applications/editors/kakoune/plugins/kakoune-gdb.nix
+@@ -0,0 +1,26 @@
++{ stdenv, fetchFromGitHub }:
++stdenv.mkDerivation rec {
++  name = "kakoune-gdb";
++  version = "2019-11-24";
++
++  src = fetchFromGitHub {
++    owner = "occivink";
++    repo = name;
++    rev = "57e2467e00a907d2bea798b66c56dcb5c1112efd";
++    sha256 = "06djnkfjawfakh14gsg3bxj301yxkc8i6v02yzdaha1j4287lpra";
++  };
++
++  installPhase = ''
++    mkdir -p $out/share/kak/autoload/plugins
++    cp gdb.kak $out/share/kak/autoload/plugins
++    cp gdb-output-handler.perl $out/share/kak/autoload/plugins
++  '';
++
++  meta = with stdenv.lib; {
++    description = "A gdb integration plugin";
++    homepage = "https://nixos.org/manual/nixpkgs/stable/";
++    license = licenses.unlicense;
++    platform = platforms.all;
++    maintainers = with maintainers; [ buffet ];
++  };
++}
