@@ -1,15 +1,17 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] nwg-launchers: 0.2.0 -> 0.3.3; fix nwggrid not showing apps
-Date: Mon, 21 Sep 2020 18:14:32 +0000
-Message-ID: <97959.c696283392@nixpkgs.nixlore.dev>
-In-Reply-To: <97959@nixpkgs.nixlore.dev>
-References: <97959@nixpkgs.nixlore.dev>
+Subject: Re: Adjust all non-conforming package descriptions
+Date: Mon, 21 Sep 2020 19:02:38 +0000
+Message-ID: <97685.c696309520@nixpkgs.nixlore.dev>
+In-Reply-To: <97685@nixpkgs.nixlore.dev>
+References: <97685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97959#issuecomment-696283392
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97685#issuecomment-696309520
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you very much!
+> Any update on this? Should I extend ofborg?
+
+I would go for github actions, as it can be reviewed by more people. Reviews in ofborg are kind of bottle-necked right now, since graham has less time these days for it.
