@@ -1,34 +1,42 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kopia: 0.6.4 -> 0.7.0
-Date: Mon, 21 Sep 2020 05:25:43 +0000
-Message-ID: <98372@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kopia: 0.6.4 -> 0.7.0
+Date: Mon, 21 Sep 2020 05:25:44 +0000
+Message-ID: <98372.patch.3c304a0fd608@nixpkgs.nixlore.dev>
+In-Reply-To: <98372@nixpkgs.nixlore.dev>
+References: <98372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98372/commits/3c304a0fd60874bdcc34da7ddcde1439f984083e
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-/nix/store/p9sz7927aakq3xwqsmifsvcybrag4khp-kopia-0.6.4   59.9M
-/nix/store/j55m9nm3fjh2azwqmhx1xlykh0pps809-kopia-0.7.0   60.0M
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98372
-base-commit: 799f149bbff72426c5cf47f363f712801a1ae108
+ pkgs/tools/backup/kopia/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/backup/kopia/default.nix b/pkgs/tools/backup/kopia/default.nix
+index 889598b07989..47a6c457e5ce 100644
+--- a/pkgs/tools/backup/kopia/default.nix
++++ b/pkgs/tools/backup/kopia/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "kopia";
+-  version = "0.6.4";
++  version = "0.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1mq3vx8vrvvh3jrdqhrkbnnfkjsjw5ipw15d0602i1x05fxah4v4";
++    sha256 = "0k0d9fb9f7zfyh7lifaviz8xnx1ansnh1f4q0rhc547m1y4kdw46";
+   };
+ 
+-  vendorSha256 = "1npxr7gp59xv38zdx1diilfxij6lb0cmvsnzvjx6n8g0326gf2ii";
++  vendorSha256 = "0br641lh2bqz18p5riv6dh01kr11vbbnrn4i5r80b0lgjy1774sl";
+ 
+   doCheck = false;
+ 
