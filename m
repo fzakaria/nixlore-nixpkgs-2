@@ -1,15 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "storvik" <storvik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [gnome 3.38] glib: apply upstream MR #1648
-Date: Mon, 21 Sep 2020 19:23:37 +0000
-Message-ID: <98412.merged.1600716217@nixpkgs.nixlore.dev>
-In-Reply-To: <98412@nixpkgs.nixlore.dev>
-References: <98412@nixpkgs.nixlore.dev>
+Subject: Re: Should dart and cache be made available when installing Flutter?
+Date: Mon, 21 Sep 2020 19:36:24 +0000
+Message-ID: <98405.c696327809@nixpkgs.nixlore.dev>
+In-Reply-To: <98405@nixpkgs.nixlore.dev>
+References: <98405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98412
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98405#issuecomment-696327809
+X-GitHub-Login: storvik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into gnome-3.38 as 169486a538f6f31c42c6e3cfad459e471a9bdf39.
+Ahh, thanks! I was wondering if I could solve it by installing dart separately, but wasn't sure it was recommended as dart version may differ from dart used by Flutter. I also have some issues when using `flutter-dev` as lsp-dart looks for `flutter`. Any workarounds here? Maybe it's better if lsp-dart adds a `defcustom` for customizing flutter executable name?
+
+I see that you are the maintainer of lsp-dart. Great work, much appreciated!
