@@ -1,27 +1,17 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "unclechu" <unclechu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] f3: clean-ups and compile on darwin
-Date: Mon, 21 Sep 2020 10:03:13 +0000
-Message-ID: <98365.rc491925070@nixpkgs.nixlore.dev>
-In-Reply-To: <98365.rc491877883@nixpkgs.nixlore.dev>
-References: <98365@nixpkgs.nixlore.dev> <98365.rc491877883@nixpkgs.nixlore.dev>
+Subject: Re: Steam segfaults on specific hardware (though it works under Fedora)
+Date: Mon, 21 Sep 2020 10:04:42 +0000
+Message-ID: <98362.c696019635@nixpkgs.nixlore.dev>
+In-Reply-To: <98362@nixpkgs.nixlore.dev>
+References: <98362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98365#discussion_r491925070
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98362#issuecomment-696019635
+X-GitHub-Login: unclechu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/f3/default.nix b/pkgs/tools/filesystems/f3/default.nix
-> @@ -1,38 +1,57 @@
-> [...]
-> +        --replace '$(dirname $0)' $out/bin
-> +     done
-> +  '';
-> +
-> +  buildInputs = [
-> +    parted
-> +  ]
-> +  ++ lib.optional stdenv.isLinux systemd;
-
-good to know :+1:
+Ha! Fixed it by replacing `DefaultDepth 30` to `DefaultDepth 24`.
+Thanks to [Arch Wiki](https://wiki.archlinux.org/index.php/AMDGPU) (see *“Xorg or applications will not start”*).
+Both Steam and SOMA are working fine now.
