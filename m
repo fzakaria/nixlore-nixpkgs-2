@@ -1,34 +1,36 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] iproute_mptcp: fix preConfigure
-Date: Mon, 21 Sep 2020 07:16:00 +0000
-Message-ID: <98378@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iproute_mptcp: fix preConfigure (#97747)
+Date: Mon, 21 Sep 2020 07:16:01 +0000
+Message-ID: <98378.patch.9b95e92470d6@nixpkgs.nixlore.dev>
+In-Reply-To: <98378@nixpkgs.nixlore.dev>
+References: <98378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98378/commits/9b95e92470d66bd37dee19ce13849aa9669cc114
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cherry picked https://github.com/NixOS/nixpkgs/commit/d0edb000191b5fc19971d2dec01decd65aa1957d from https://github.com/NixOS/nixpkgs/pull/97747
-
-###### Motivation for this change
-ZHF 20.09 https://github.com/NixOS/nixpkgs/issues/97479
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit d0edb000191b5fc19971d2dec01decd65aa1957d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98378
-base-commit: 775b368bb94d59eaac0aeb14e9fd5b2f7265895f
+ pkgs/os-specific/linux/iproute/mptcp.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/iproute/mptcp.nix b/pkgs/os-specific/linux/iproute/mptcp.nix
+index 4a58ae9e0469..63f0abcd2a29 100644
+--- a/pkgs/os-specific/linux/iproute/mptcp.nix
++++ b/pkgs/os-specific/linux/iproute/mptcp.nix
+@@ -11,6 +11,12 @@ iproute.overrideAttrs (oa: rec {
+     sha256 = "07fihvwlaj0ng8s8sxqhd0a9h1narcnp4ibk88km9cpsd32xv4q3";
+   };
+ 
++  preConfigure = ''
++    # Don't try to create /var/lib/arpd:
++    sed -e '/ARPDDIR/d' -i Makefile
++    patchShebangs configure
++  '';
++
+   meta = with stdenv.lib; {
+     homepage = "https://github.com/multipath-tcp/iproute-mptcp";
+     description = "IP-Route extensions for MultiPath TCP";
