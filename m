@@ -1,27 +1,27 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] GNOME 3.38
-Date: Mon, 21 Sep 2020 14:00:46 +0000
-Message-ID: <98316.c696133892@nixpkgs.nixlore.dev>
-In-Reply-To: <98316@nixpkgs.nixlore.dev>
-References: <98316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjdk: add derivation to generate bespoke minimal JRE's
+Date: Mon, 21 Sep 2020 14:13:53 +0000
+Message-ID: <98383.rc492079437@nixpkgs.nixlore.dev>
+In-Reply-To: <98383.rc492044383@nixpkgs.nixlore.dev>
+References: <98383@nixpkgs.nixlore.dev> <98383.rc492044383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316#issuecomment-696133892
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98383#discussion_r492079437
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`gexiv2` fails its test suite with:
+> diff --git a/pkgs/development/compilers/openjdk/jre.nix b/pkgs/development/compilers/openjdk/jre.nix
+> @@ -0,0 +1,19 @@
+> [...]
+> +    passthru = {
+> +      home = "${jre}";
+> +    };
+> +  }   ''
+> +      jlink --module-path ${jdk}/lib/openjdk/jmods --add-modules ${lib.concatStringsSep "," modules} --output $out
+> +      patchelf --shrink-rpath $out/bin/* $out/lib/jexec $out/lib/jspawnhelper $out/lib/*.so $out/lib/*/*.so
+> +  '';
+> +in jre
 
-```
-builder for '/nix/store/lfvbvb1bpky7fcrjj9s5qkmanwld2nwy-gexiv2-0.12.1.drv' failed with exit code 1; last 10 log lines:
-  Bail out! ERROR:../test/gexiv2-regression.c:248:test_ggo_xx: assertion failed (error == NULL): Error when getting information for file descriptor: Numerical result out of range (g-io-error-quark, 0)
-  --- stderr ---
-  **
-  ERROR:../test/gexiv2-regression.c:248:test_ggo_xx: assertion failed (error == NULL): Error when getting information for file descriptor: Numerical result out of range (g-io-error-quark, 0)
-  -------
-
-```
-
-which I'm guessing is related to glib changes.
+AFAICS this is needed to recursively refer to this `jre` on line 13 - or is there another way to refer to 'yourself'?
