@@ -1,21 +1,19 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.HamAPRSFAP: init at 1.21
-Date: Mon, 21 Sep 2020 13:07:35 +0000
-Message-ID: <98359.r492581151@nixpkgs.nixlore.dev>
-In-Reply-To: <98359@nixpkgs.nixlore.dev>
-References: <98359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-runner: 13.3.1 -> 13.4.0
+Date: Mon, 21 Sep 2020 13:08:45 +0000
+Message-ID: <98377.c696102665@nixpkgs.nixlore.dev>
+In-Reply-To: <98377@nixpkgs.nixlore.dev>
+References: <98377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98359#pullrequestreview-492581151
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98377#issuecomment-696102665
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 98377` [1](https://github.com/Mic92/nixpkgs-review)
 
-Built OK
+  1 package built:
 
-LGTM
-
-Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
+- gitlab-runner
