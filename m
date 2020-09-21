@@ -1,32 +1,40 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "anka-213" <anka-213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.Mako: cleanup & enable PyPy tests
-Date: Mon, 21 Sep 2020 18:08:01 +0000
-Message-ID: <98393.c696279926@nixpkgs.nixlore.dev>
-In-Reply-To: <98393@nixpkgs.nixlore.dev>
-References: <98393@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wordnet: Fix darwin build
+Date: Mon, 21 Sep 2020 18:08:45 +0000
+Message-ID: <98415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98393#issuecomment-696279926
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98415
+X-GitHub-Login: anka-213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fails on pypy2.7, maybe disable?
+###### Motivation for this change
 
+Building on darwin was failing with error:
 ```
-=================================== FAILURES ===================================
-____________________ EncodingTest.test_bytestring_passthru _____________________
-Traceback (most recent call last):
-  File "/build/Mako-1.1.3/test/test_template.py", line 603, in test_bytestring_passthru
-    self.assertRaises(UnicodeDecodeError, template.render)
-  File "/nix/store/idb40rk8awki0mjjsd2amdj3q1biiwm6-pypy-7.3.1/pypy-c/lib-python/2.7/unittest/case.py", line 473, in assertRaises
-    callableObj(*args, **kwargs)
-  File "/nix/store/idb40rk8awki0mjjsd2amdj3q1biiwm6-pypy-7.3.1/pypy-c/lib-python/2.7/unittest/case.py", line 116, in __exit__
-    "{0} not raised".format(exc_name))
-AssertionError: UnicodeDecodeError not raised
-=========================== short test summary info ============================
-FAILED test/test_template.py::EncodingTest::test_bytestring_passthru - Assert...
-======= 1 failed, 406 passed, 59 skipped, 3 deselected in 11.77 seconds ========
-builder for '/nix/store/3hvxvax9kf8i24bjs1f8hg1mbzg86760-pypy2.7-Mako-1.1.3.drv' failed with exit code 1
+14 warnings generated.
+clang  -g -O2   -o wishwn  wishwn-tkAppInit.o wishwn-stubs.o -L../lib -lWN -L/nix/store/vmpwxmns16dhv0d1nhyaxjxwjwzazp52-tk-8.6.9/lib -ltk
+ld: framework not found Cocoa
+clang-7: error: linker command failed with exit code 1 (use -v to see invocation)
 ```
+This patch adds the missing dependency on darwin.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98415
+base-commit: 4eb55225a17b2b3cccc0f5c4a4adf7e83500f444
