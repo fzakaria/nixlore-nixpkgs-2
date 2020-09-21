@@ -1,23 +1,17 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isso: build from master
-Date: Mon, 21 Sep 2020 18:03:23 +0000
-Message-ID: <97717.r492857665@nixpkgs.nixlore.dev>
-In-Reply-To: <97717@nixpkgs.nixlore.dev>
-References: <97717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] vimPlugins.markdown-preview: init at 2020-09-09
+Date: Mon, 21 Sep 2020 18:04:03 +0000
+Message-ID: <97781.c696277757@nixpkgs.nixlore.dev>
+In-Reply-To: <97781@nixpkgs.nixlore.dev>
+References: <97781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97717#pullrequestreview-492857665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97781#issuecomment-696277757
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Locally I have not had to add any of them as argument. Can you help me understand why I need to manually add them here? And do I need to add them both?
 
-LGTM
-
-Result of nixpkgs-review pr 97717 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- isso
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I'm not entirely sure either (little experience with node packaging), but it looks like it expects for the file to be available locally
