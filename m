@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bluej: init at 4.2.2
-Date: Mon, 21 Sep 2020 08:10:56 +0000
-Message-ID: <98204.merged.1600675856@nixpkgs.nixlore.dev>
-In-Reply-To: <98204@nixpkgs.nixlore.dev>
-References: <98204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Update jetbrains products
+Date: Mon, 21 Sep 2020 08:19:00 +0000
+Message-ID: <98165.c695971234@nixpkgs.nixlore.dev>
+In-Reply-To: <98165@nixpkgs.nixlore.dev>
+References: <98165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98204
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98165#issuecomment-695971234
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20bd6dd45de51f9fd9cbb48f816a319dec5c872f.
+This looks to be a duplicate of #98194, which was merged.
