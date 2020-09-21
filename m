@@ -1,15 +1,27 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwarf-fortress: update themes.json
-Date: Mon, 21 Sep 2020 01:13:02 +0000
-Message-ID: <98229.c695863626@nixpkgs.nixlore.dev>
-In-Reply-To: <98229@nixpkgs.nixlore.dev>
-References: <98229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.mohawk: init at 1.1.0
+Date: Mon, 21 Sep 2020 01:17:12 +0000
+Message-ID: <98336.rc491759482@nixpkgs.nixlore.dev>
+In-Reply-To: <98336.rc491746834@nixpkgs.nixlore.dev>
+References: <98336@nixpkgs.nixlore.dev> <98336.rc491746834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98229#issuecomment-695863626
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98336#discussion_r491759482
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks everybody!
+> diff --git a/pkgs/development/python-modules/mohawk/default.nix b/pkgs/development/python-modules/mohawk/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +    pytest mohawk/tests.py
+> +  '';
+> +
+> +  meta = {
+> +    description = "Python library for Hawk HTTP authorization.";
+> +    homepage = "https://github.com/kumar303/mohawk";
+> +    license = licenses.mpl20;
+> +    maintainers = [ ];
+
+I can do this, but just to be clear this PR is purely from ZHF, I don't use this package or Alerta. As I noted in the second paragraph I don't even know how to test importing this package currently.
