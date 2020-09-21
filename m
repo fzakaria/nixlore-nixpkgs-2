@@ -1,44 +1,32 @@
-From: "Andrew Dunham" <andrew@du.nham.ca>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.HamAPRSFAP: init at 1.21
-Date: Mon, 21 Sep 2020 01:02:14 +0000
-Message-ID: <98359.patch.a4edf4ca208c@nixpkgs.nixlore.dev>
-In-Reply-To: <98359@nixpkgs.nixlore.dev>
-References: <98359@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] liboping: fix build on Darwin
+Date: Mon, 21 Sep 2020 01:02:54 +0000
+Message-ID: <98360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98359/commits/a4edf4ca208c4d2596fcd9701ff1d03a6020685d
-X-GitHub-Login: andrew-d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98360
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+#### Motivation for this change
+ZHF 20.09 https://github.com/NixOS/nixpkgs/issues/97479
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index f1c9da714bad..64fc2011ff10 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -8809,6 +8809,21 @@ let
-     };
-   };
- 
-+  HamAPRSFAP = buildPerlPackage {
-+    pname = "Ham-APRS-FAP";
-+    version = "1.21";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/H/HE/HESSU/Ham-APRS-FAP-1.21.tar.gz";
-+      sha256 = "e01b455d46f44710dbcf21b6fa843f09358ce60eee1c4141bc74e0a204d3a020";
-+    };
-+    propagatedBuildInputs = [ DateCalc ];
-+    meta = with stdenv.lib; {
-+      description = "Finnish APRS Parser (Fabulous APRS Parser)";
-+      maintainers = with maintainers; [ andrew-d ];
-+      license = with licenses; [ artistic1 gpl1Plus ];
-+    };
-+  };
-+
-   HashDiff = buildPerlPackage {
-     pname = "Hash-Diff";
-     version = "0.010";
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98360
+base-commit: 7c7ee5877586641a19d5e504fc80b192fa008e8f
