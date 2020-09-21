@@ -1,33 +1,71 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Package.aionotify: init at 0.2.0
-Date: Mon, 21 Sep 2020 16:03:19 +0000
-Message-ID: <98406@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Package.aionotify: init at 0.2.0
+Date: Mon, 21 Sep 2020 16:03:20 +0000
+Message-ID: <98406.patch.25837fb34528@nixpkgs.nixlore.dev>
+In-Reply-To: <98406@nixpkgs.nixlore.dev>
+References: <98406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98406/commits/25837fb345281b90fd83ace0d6ac74432b21e4de
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add `python-aionotify` package: https://github.com/rbarrois/aionotify
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98406
-base-commit: 372884ffa528ad5c6eaf9b09afd10e46d1e152f4
+ .../python-modules/aionotify/default.nix      | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aionotify/default.nix
+
+diff --git a/pkgs/development/python-modules/aionotify/default.nix b/pkgs/development/python-modules/aionotify/default.nix
+new file mode 100644
+index 000000000000..93177733dedc
+--- /dev/null
++++ b/pkgs/development/python-modules/aionotify/default.nix
+@@ -0,0 +1,32 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, asynctest
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "aionotify";
++  version = "0.2.0";
++
++  src = fetchFromGitHub {
++    owner = "rbarrois";
++    repo = "aionotify";
++    rev = "v${version}";
++    sha256 = "1sk9i8czxgsbrswsf1nlb4c82vgnlzi8zrvrxdip92w2z8hqh43y";
++  };
++
++  disabled = pythonOlder "3.5";
++
++  checkInputs = [
++    asynctest
++  ];
++
++  meta = with lib; {
++    homepage = "https://github.com/rbarrois/aionotify";
++    description = "Simple, asyncio-based inotify library for Python";
++    license = with lib.licenses; [ bsd2 ];
++    platforms = platforms.linux;
++    maintainers = with lib.maintainers; [ thiagokokada ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f58b678f52d3..26f94af1bd8e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -228,6 +228,8 @@ in {
+ 
+   aiomysql = callPackage ../development/python-modules/aiomysql { };
+ 
++  aionotify = callPackage ../development/python-modules/aionotify { };
++
+   aioprocessing = callPackage ../development/python-modules/aioprocessing { };
+ 
+   aioredis = callPackage ../development/python-modules/aioredis { };
