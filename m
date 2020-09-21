@@ -1,21 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python2Packages.google_resumable_media: fix tests
-Date: Sun, 20 Sep 2020 23:49:53 +0000
-Message-ID: <97768.c695852542@nixpkgs.nixlore.dev>
-In-Reply-To: <97768@nixpkgs.nixlore.dev>
-References: <97768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: 1.48.2 -> 1.49.0
+Date: Mon, 21 Sep 2020 00:57:38 +0000
+Message-ID: <97950.c695861311@nixpkgs.nixlore.dev>
+In-Reply-To: <97950@nixpkgs.nixlore.dev>
+References: <97950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97768#issuecomment-695852542
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97950#issuecomment-695861311
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the crc32 changes should be their own commit
-
-```
-crc32: enable static
-```
-
-otherwise LGTM
+This seems to be duplicated by https://github.com/NixOS/nixpkgs/pull/98088 and superseded by https://github.com/NixOS/nixpkgs/pull/98189.
