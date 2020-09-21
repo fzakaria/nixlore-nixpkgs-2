@@ -1,20 +1,35 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "buffet" <buffet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkg freeoffice (softmaker) - sha256 missmatch
-Date: Mon, 21 Sep 2020 13:30:03 +0000
-Message-ID: <98385.c696115626@nixpkgs.nixlore.dev>
-In-Reply-To: <98385@nixpkgs.nixlore.dev>
-References: <98385@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kakounePlugins.kakoune-gdb: init at 2019-11-24
+Date: Mon, 21 Sep 2020 13:30:24 +0000
+Message-ID: <98394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98385#issuecomment-696115626
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98394
+X-GitHub-Login: buffet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a known problem, upstream replaces existing versions when there is a new release:
+Note: This plugin depends on socat and gdb, I'm not exactly sure how to express that, since I can't just add them to this package.
 
-https://discourse.nixos.org/t/hosting-binary-source-tarballs/5998
-https://forum.softmaker.com/viewtopic.php?f=320&t=19327
+###### Motivation for this change
 
-This is quite a frustrating problem - I don't see these failures, because I the old FreeOffice and Softmaker Office versions in my binary cache and Hydra doesn't build these derivations because they are non-free. If it was a rare occurrence, it would be ok, but there are quite regular updates. I will try to make an update script, hopefully that simplifies maintenance.
+It's a useful plugin.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98394
+base-commit: d4eed01376d33dc06571c256e96fcca9c3907c44
