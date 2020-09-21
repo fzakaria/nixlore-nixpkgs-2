@@ -1,17 +1,15 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 20.09 Release notes
-Date: Mon, 21 Sep 2020 10:13:33 +0000
-Message-ID: <95765.c696023525@nixpkgs.nixlore.dev>
-In-Reply-To: <95765@nixpkgs.nixlore.dev>
-References: <95765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Duplicity fix b2 backend
+Date: Mon, 21 Sep 2020 11:39:38 +0000
+Message-ID: <95714.merged.1600688378@nixpkgs.nixlore.dev>
+In-Reply-To: <95714@nixpkgs.nixlore.dev>
+References: <95714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95765#issuecomment-696023525
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95714
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's the source of this is not immediately clear, but if it's introduced in this release I think it warrants a note: https://github.com/NixOS/nixpkgs/issues/96753#issuecomment-696019991  "Deprecate boot.cleanTmpDir?"
-
-(Maybe we should just start pasting the systemd release notes in the release too? :P)
+Merged into master as 3c03a98235d88cc498e174564a73effc43687fa4.
