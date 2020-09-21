@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slurm: 20.02.4.1 -> 20.02.5.1
-Date: Mon, 21 Sep 2020 19:20:34 +0000
-Message-ID: <98066.c696319361@nixpkgs.nixlore.dev>
-In-Reply-To: <98066@nixpkgs.nixlore.dev>
-References: <98066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [gnome 3.38] glib: apply upstream MR #1648
+Date: Mon, 21 Sep 2020 19:23:37 +0000
+Message-ID: <98412.merged.1600716217@nixpkgs.nixlore.dev>
+In-Reply-To: <98412@nixpkgs.nixlore.dev>
+References: <98412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98066#issuecomment-696319361
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98412
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Back ported to 20.09 in 969984bb847fd0bf2aafd4bebc1892806162d68d
+Merged into gnome-3.38 as 169486a538f6f31c42c6e3cfad459e471a9bdf39.
