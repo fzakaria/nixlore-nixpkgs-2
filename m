@@ -1,21 +1,16 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "ayr-ton" <ayr-ton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [haskell-updates] haskellPackages: Mark unbroken
-Date: Mon, 21 Sep 2020 14:24:57 +0000
-Message-ID: <98340.c696150481@nixpkgs.nixlore.dev>
-In-Reply-To: <98340@nixpkgs.nixlore.dev>
-References: <98340@nixpkgs.nixlore.dev>
+Subject: Re: nodejs package with bad substitution error
+Date: Mon, 21 Sep 2020 14:26:49 +0000
+Message-ID: <98397.c696151584@nixpkgs.nixlore.dev>
+In-Reply-To: <98397@nixpkgs.nixlore.dev>
+References: <98397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98340#issuecomment-696150481
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98397#issuecomment-696151584
+X-GitHub-Login: ayr-ton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep.
-
-Sorry.
-
-Somehow got in.
-
-Removed `morte` from this update.
+Fixed by:
+https://github.com/NixOS/nixpkgs/issues/71625#issuecomment-544821281
