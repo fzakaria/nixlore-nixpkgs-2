@@ -1,15 +1,17 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apache-kafka: 2.4.0 -> 2.4.1/2.5.0
-Date: Mon, 21 Sep 2020 13:42:27 +0000
-Message-ID: <91170.merged.1600695747@nixpkgs.nixlore.dev>
-In-Reply-To: <91170@nixpkgs.nixlore.dev>
-References: <91170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.vadimcn.vscode-lldb: init at 1.5.3
+Date: Mon, 21 Sep 2020 19:12:12 +0000
+Message-ID: <91250.c696314803@nixpkgs.nixlore.dev>
+In-Reply-To: <91250@nixpkgs.nixlore.dev>
+References: <91250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91170
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91250#issuecomment-696314803
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44289eb20cd000507de63b86dd2c1a79aa5a0745.
+According to https://github.com/NixOS/nixpkgs/pull/97444#issuecomment-694968181, change to use global `node-packages.nix` again.
+
+r? @jonringer
