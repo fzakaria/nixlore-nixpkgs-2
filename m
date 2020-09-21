@@ -1,17 +1,17 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rust-analyzer: 2020-08-24 -> 2020-09-14 and some clean-up
-Date: Mon, 21 Sep 2020 16:10:01 +0000
-Message-ID: <97444.r492771720@nixpkgs.nixlore.dev>
-In-Reply-To: <97444@nixpkgs.nixlore.dev>
-References: <97444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cawbird: 1.1.0 -> 1.2.1
+Date: Mon, 21 Sep 2020 16:27:26 +0000
+Message-ID: <97230.c696226136@nixpkgs.nixlore.dev>
+In-Reply-To: <97230@nixpkgs.nixlore.dev>
+References: <97230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97444#pullrequestreview-492771720
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97230#issuecomment-696226136
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: midchildan <midchildan@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/304
