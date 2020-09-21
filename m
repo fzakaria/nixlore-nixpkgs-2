@@ -1,34 +1,48 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] spyder: 4.1.4 -> 4.1.5
-Date: Mon, 21 Sep 2020 16:44:41 +0000
-Message-ID: <98408@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.spyder-kernels: 1.9.3 -> 1.9.4
+Date: Mon, 21 Sep 2020 16:44:42 +0000
+Message-ID: <98408.patch.70c08f7d3aaf@nixpkgs.nixlore.dev>
+In-Reply-To: <98408@nixpkgs.nixlore.dev>
+References: <98408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98408/commits/70c08f7d3aaff71e45626e1a9de2234929c5e652
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Follow-up from #98407. Requires that to build properly, but that's intended for cherry-picking to [20.09].
-
-Update meta attributes
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+* Meta: add changelog & download page, update homepage
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98408
-base-commit: a95bf523fcaeba58e93fdf27c3ee7dc5911beb8b
+ .../development/python-modules/spyder-kernels/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/spyder-kernels/default.nix b/pkgs/development/python-modules/spyder-kernels/default.nix
+index 7652d2cf4c9e..868ce80558a6 100644
+--- a/pkgs/development/python-modules/spyder-kernels/default.nix
++++ b/pkgs/development/python-modules/spyder-kernels/default.nix
+@@ -3,11 +3,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "spyder-kernels";
+-  version = "1.9.3";
++  version = "1.9.4";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "877109d0691376f8ffb380ec1daf9b867958231065660277dbc5ccf0b4bf87d0";
++    sha256 = "ca9d997c475b714b54d2fd67aa140837ec3630e91cbbc2e0cd190f1b0bd9fe9d";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -23,7 +23,9 @@ buildPythonPackage rec {
+ 
+   meta = with stdenv.lib; {
+     description = "Jupyter kernels for Spyder's console";
+-    homepage = "https://github.com/spyder-ide/spyder-kernels";
++    homepage = "https://docs.spyder-ide.org/current/ipythonconsole.html";
++    downloadPage = "https://github.com/spyder-ide/spyder-kernels/releases";
++    changelog = "https://github.com/spyder-ide/spyder-kernels/blob/master/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ gebner ];
+   };
