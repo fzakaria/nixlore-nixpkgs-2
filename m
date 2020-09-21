@@ -1,37 +1,35 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package terraform-provider-libvirt-0.6.2 is not supported on x86_64-darwin
-Date: Mon, 21 Sep 2020 15:06:02 +0000
-Message-ID: <98398.c696175526@nixpkgs.nixlore.dev>
-In-Reply-To: <98398@nixpkgs.nixlore.dev>
-References: <98398@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_fdkaac:_1.0.0_=E2=86=92_v1.0.1?=
+Date: Mon, 21 Sep 2020 15:14:12 +0000
+Message-ID: <98399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98398#issuecomment-696175526
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98399
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So it looks like `terraform-provider-libvirt-0.6.2` is the issue here. It's pulled in by `terraform.full` on this line:
+###### Motivation for this change
 
-https://github.com/NixOS/nixpkgs/blob/d3b47f15561ce11f589fdea3ddb8e7839ef825f8/pkgs/applications/networking/cluster/terragrunt/default.nix#L26
+Update to latest
 
-I don't like the `terraform.full` usage personally because I'm fine with terraform grabbing providers on the fly.
+1.0.0 didn't have a v in the version name but 1.0.1 does ¯\\\_(ツ)\_/¯
 
+###### Things done
 
-You can try put this in `~/.config/nixpkgs/overlays.nix`:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```nix
-[
-  (self: super: {
-    terragrunt = super.terragrunt.overrideAttrs (oldAttrs: {
-      postInstall = ''
-        wrapProgram $out/bin/terragrunt \
-          --set TERRAGRUNT_TFPATH ${super.stdenv.lib.getBin super.terraform}/bin/terraform
-      '';
-    });
-  })
-]
-```
-
-If you did want to use the terraform providers in nixpkgs I guess you'll want to override `terraform.full` instead.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98399
+base-commit: d1e6dc3574563fc10fc378c6a0db152cff68d87d
