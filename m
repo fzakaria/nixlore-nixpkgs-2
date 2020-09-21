@@ -1,34 +1,37 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] spyder: fix build
-Date: Mon, 21 Sep 2020 17:06:39 +0000
-Message-ID: <98409@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.spyder: fix build
+Date: Mon, 21 Sep 2020 17:06:40 +0000
+Message-ID: <98409.patch.24c19a69033e@nixpkgs.nixlore.dev>
+In-Reply-To: <98409@nixpkgs.nixlore.dev>
+References: <98409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98409/commits/24c19a69033e65c2acadf3aee5aad5815804a073
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Backport of #98407 to ``release-20.09``.
+* Remove version locks that don't match what's in nixpkgs
 
-ZHF: #97479
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 3b6800c76a53426de8fe7c4ca09eaa56844d4cde)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98409
-base-commit: 3bbf7d3a96b7b8048f0fab2c3280d545f4aac097
+ pkgs/development/python-modules/spyder/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/spyder/default.nix b/pkgs/development/python-modules/spyder/default.nix
+index acaa2e888f8d..43bddb4e4719 100644
+--- a/pkgs/development/python-modules/spyder/default.nix
++++ b/pkgs/development/python-modules/spyder/default.nix
+@@ -42,7 +42,10 @@ buildPythonPackage rec {
+     # remove dependency on pyqtwebengine
+     # this is still part of the pyqt 5.11 version we have in nixpkgs
+     sed -i /pyqtwebengine/d setup.py
+-    substituteInPlace setup.py --replace "pyqt5<5.13" "pyqt5"
++    substituteInPlace setup.py \
++      --replace "pyqt5<5.13" "pyqt5" \
++      --replace "parso==0.7.0" "parso" \
++      --replace "jedi==0.17.1" "jedi"
+   '';
+ 
+   postInstall = ''
