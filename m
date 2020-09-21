@@ -1,48 +1,51 @@
 From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.spyder-kernels: 1.9.3 -> 1.9.4
-Date: Mon, 21 Sep 2020 16:44:42 +0000
-Message-ID: <98408.patch.70c08f7d3aaf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] spyder: 4.1.4 -> 4.1.5
+Date: Mon, 21 Sep 2020 16:44:43 +0000
+Message-ID: <98408.patch.5c5767e1287c@nixpkgs.nixlore.dev>
 In-Reply-To: <98408@nixpkgs.nixlore.dev>
 References: <98408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98408/commits/70c08f7d3aaff71e45626e1a9de2234929c5e652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98408/commits/5c5767e1287c3ccad4aca4b064573d6d15551b2f
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Meta: add changelog & download page, update homepage
+Changelog: https://github.com/spyder-ide/spyder/blob/master/CHANGELOG.md#version-415-2020-09-01
+* Meta: update homepage, add downloadPage & changelog
 ---
- .../development/python-modules/spyder-kernels/default.nix | 8 +++++---
+ pkgs/development/python-modules/spyder/default.nix | 8 +++++---
  1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/spyder-kernels/default.nix b/pkgs/development/python-modules/spyder-kernels/default.nix
-index 7652d2cf4c9e..868ce80558a6 100644
---- a/pkgs/development/python-modules/spyder-kernels/default.nix
-+++ b/pkgs/development/python-modules/spyder-kernels/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/development/python-modules/spyder/default.nix b/pkgs/development/python-modules/spyder/default.nix
+index acaa2e888f8d..5903d6a4961b 100644
+--- a/pkgs/development/python-modules/spyder/default.nix
++++ b/pkgs/development/python-modules/spyder/default.nix
+@@ -7,13 +7,13 @@
  
  buildPythonPackage rec {
-   pname = "spyder-kernels";
--  version = "1.9.3";
-+  version = "1.9.4";
+   pname = "spyder";
+-  version = "4.1.4";
++  version = "4.1.5";
+ 
+   disabled = isPy27;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "877109d0691376f8ffb380ec1daf9b867958231065660277dbc5ccf0b4bf87d0";
-+    sha256 = "ca9d997c475b714b54d2fd67aa140837ec3630e91cbbc2e0cd190f1b0bd9fe9d";
+-    sha256 = "6946b2128afaf1b64e878a74d33f9abd60c91f75949b3d05f305b3c3f5fec1e2";
++    sha256 = "d467f020b694193873a237ce6744ae36bd5a59f4d2b7ffbeb15dda68b03f5aa1";
    };
  
-   propagatedBuildInputs = [
-@@ -23,7 +23,9 @@ buildPythonPackage rec {
- 
-   meta = with stdenv.lib; {
-     description = "Jupyter kernels for Spyder's console";
--    homepage = "https://github.com/spyder-ide/spyder-kernels";
-+    homepage = "https://docs.spyder-ide.org/current/ipythonconsole.html";
-+    downloadPage = "https://github.com/spyder-ide/spyder-kernels/releases";
-+    changelog = "https://github.com/spyder-ide/spyder-kernels/blob/master/CHANGELOG.md";
+   nativeBuildInputs = [ pyqtwebengine.wrapQtAppsHook ];
+@@ -69,7 +69,9 @@ buildPythonPackage rec {
+       environment for the Python language with advanced editing, interactive
+       testing, debugging and introspection features.
+     '';
+-    homepage = "https://github.com/spyder-ide/spyder/";
++    homepage = "https://www.spyder-ide.org/";
++    downloadPage = "https://github.com/spyder-ide/spyder/releases";
++    changelog = "https://github.com/spyder-ide/spyder/blob/master/CHANGELOG.md";
      license = licenses.mit;
+     platforms = platforms.linux;
      maintainers = with maintainers; [ gebner ];
-   };
