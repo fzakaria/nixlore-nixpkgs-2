@@ -1,24 +1,24 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "chkno" <chkno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rising: init at 0.2.0post0
-Date: Mon, 21 Sep 2020 16:56:24 +0000
-Message-ID: <96230.r492808003@nixpkgs.nixlore.dev>
-In-Reply-To: <96230@nixpkgs.nixlore.dev>
-References: <96230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/stunnel: Options for client certificates
+Date: Mon, 21 Sep 2020 20:36:24 +0000
+Message-ID: <96401.c696360256@nixpkgs.nixlore.dev>
+In-Reply-To: <96401@nixpkgs.nixlore.dev>
+References: <96401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96230#pullrequestreview-492808003
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96401#issuecomment-696360256
+X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Doesn't this put the client's private key into the nix store?
 
-LGTM
+Good point.
 
-Result of nixpkgs-review pr 96230 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+It does if you use a path: `key = ./foo-client-key.pem`
+It does *not* if you use a string: `key = "/var/lib/foo/client-key.pem"`
 
-- python37Packages.rising
-- python38Packages.rising
+Experienced Nix users will know to use a path-in-a-string to avoid this problem, but you're right: There's no reason to leave this sharp edge here.  I changed `types.path` to `types.strMatching "/.*"`.
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Thanks.
