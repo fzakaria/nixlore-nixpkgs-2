@@ -1,33 +1,38 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] octopus-caller: 0.6.3 -> 0.7.0
-Date: Mon, 21 Sep 2020 22:44:16 +0000
-Message-ID: <98427@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] octopus-caller: 0.6.3 -> 0.7.0
+Date: Mon, 21 Sep 2020 22:44:17 +0000
+Message-ID: <98427.patch.4bbdb75f22bc@nixpkgs.nixlore.dev>
+In-Reply-To: <98427@nixpkgs.nixlore.dev>
+References: <98427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98427/commits/4bbdb75f22bcd19c7335d9190c1650a5239ccdf1
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New release.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98427
-base-commit: 647be9d0ddd034a968191d005e49f0fe0b74a220
+ pkgs/applications/science/biology/octopus/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/biology/octopus/default.nix b/pkgs/applications/science/biology/octopus/default.nix
+index 9d81e08d7293..7dee07275a0f 100644
+--- a/pkgs/applications/science/biology/octopus/default.nix
++++ b/pkgs/applications/science/biology/octopus/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "octopus";
+-  version = "0.6.3-beta";
++  version = "0.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "luntergroup";
+     repo = "octopus";
+     rev = "v${version}";
+-    sha256 = "042fycg8ppld7iajpzq2d8h8wr0nw43zbl57y125sfihryvr373n";
++    sha256 = "0y3g0xc3x3adbcmds6hh60023pfv1qrz6ak7jd88fg9vxi9bdrfb";
+   };
+ 
+   nativeBuildInputs = [ cmake pkg-config ];
