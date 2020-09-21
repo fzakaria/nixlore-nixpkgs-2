@@ -1,15 +1,15 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] GNOME 3.38
-Date: Mon, 21 Sep 2020 13:58:12 +0000
-Message-ID: <98316.c696132272@nixpkgs.nixlore.dev>
-In-Reply-To: <98316@nixpkgs.nixlore.dev>
-References: <98316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slack: 4.8.0 -> 4.9.1
+Date: Mon, 21 Sep 2020 13:59:41 +0000
+Message-ID: <98384.merged.1600696781@nixpkgs.nixlore.dev>
+In-Reply-To: <98384@nixpkgs.nixlore.dev>
+References: <98384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316#issuecomment-696132272
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98384
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not directly related to the changes here but we may want 3bfdbea8819989c610ef30ae1e0acf7739a74807 in this branch as the test suite if very unreliable.
+Merged into master as 8a5eb89b0f70999c08ce9ce6df89238671e186dc.
