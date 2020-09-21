@@ -1,34 +1,73 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] softmaker-office: remove /bin/ls intercept
-Date: Mon, 21 Sep 2020 17:57:44 +0000
-Message-ID: <98413@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] softmaker-office: remove /bin/ls intercept
+Date: Mon, 21 Sep 2020 17:57:45 +0000
+Message-ID: <98413.patch.e883c6578c55@nixpkgs.nixlore.dev>
+In-Reply-To: <98413@nixpkgs.nixlore.dev>
+References: <98413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98413/commits/e883c6578c5550fd577c53eaa7d27f7c464377cc
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 This does not seem to be necessary anymore and fixes segmentation
 faults on 20.03.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98413
-base-commit: 143289ad5ba74c60e576534d0c760493f4497608
+ .../applications/office/softmaker/generic.nix | 28 ++++---------------
+ 1 file changed, 5 insertions(+), 23 deletions(-)
+
+diff --git a/pkgs/applications/office/softmaker/generic.nix b/pkgs/applications/office/softmaker/generic.nix
+index c7803fa3d1d2..c1e25ecb00ec 100644
+--- a/pkgs/applications/office/softmaker/generic.nix
++++ b/pkgs/applications/office/softmaker/generic.nix
+@@ -5,7 +5,7 @@
+ 
+   # For fixing up execution of /bin/ls, which is necessary for
+   # product unlocking.
+-, coreutils, libredirect
++, coreutils
+ 
+ , pname, version, edition, suiteName, src, archive
+ 
+@@ -52,22 +52,7 @@ in stdenv.mkDerivation {
+     runHook postUnpack
+   '';
+ 
+-  installPhase = let
+-    # SoftMaker/FreeOffice collects some system information upon
+-    # unlocking the product. But in doing so, it attempts to execute
+-    # /bin/ls. If the execve syscall fails, the whole unlock
+-    # procedure fails. This works around that by rewriting /bin/ls
+-    # to the proper path.
+-    #
+-    # SoftMaker Office restarts itself upon some operations, such
+-    # changing the theme and unlocking. Unfortunately, we do not
+-    # have control over its environment then and it will fail
+-    # with an error.
+-    lsIntercept = ''
+-      --set LD_PRELOAD "${libredirect}/lib/libredirect.so" \
+-      --set NIX_REDIRECTS "/bin/ls=${coreutils}/bin/ls"
+-    '';
+-  in ''
++  installPhase = ''
+     runHook preInstall
+ 
+     mkdir -p $out/share
+@@ -76,12 +61,9 @@ in stdenv.mkDerivation {
+     # Wrap rather than symlinking, so that the programs can determine
+     # their resource path.
+     mkdir -p $out/bin
+-    makeWrapper $out/share/${pname}${edition}/planmaker $out/bin/${pname}-planmaker \
+-      ${lsIntercept}
+-    makeWrapper $out/share/${pname}${edition}/presentations $out/bin/${pname}-presentations \
+-      ${lsIntercept}
+-    makeWrapper $out/share/${pname}${edition}/textmaker $out/bin/${pname}-textmaker \
+-      ${lsIntercept}
++    makeWrapper $out/share/${pname}${edition}/planmaker $out/bin/${pname}-planmaker
++    makeWrapper $out/share/${pname}${edition}/presentations $out/bin/${pname}-presentations
++    makeWrapper $out/share/${pname}${edition}/textmaker $out/bin/${pname}-textmaker
+ 
+     for size in 16 32 48 64 96 128 256 512 1024; do
+       mkdir -p $out/share/icons/hicolor/''${size}x''${size}/apps
