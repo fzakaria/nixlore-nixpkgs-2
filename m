@@ -1,23 +1,27 @@
-From: "iclanzan" <iclanzan@users.noreply.github.com>
+From: "Enteee" <Enteee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] vimPlugins.markdown-preview: init at 2020-09-09
-Date: Mon, 21 Sep 2020 17:36:06 +0000
-Message-ID: <97781.c696262914@nixpkgs.nixlore.dev>
-In-Reply-To: <97781@nixpkgs.nixlore.dev>
-References: <97781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isso: build from master
+Date: Mon, 21 Sep 2020 17:50:15 +0000
+Message-ID: <97717.rc492241329@nixpkgs.nixlore.dev>
+In-Reply-To: <97717.rc491702212@nixpkgs.nixlore.dev>
+References: <97717@nixpkgs.nixlore.dev> <97717.rc491702212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97781#issuecomment-696262914
-X-GitHub-Login: iclanzan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97717#discussion_r492241329
+X-GitHub-Login: Enteee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My understanding is that both `package.json` and `yarn.lock` are read from the source by default:
+> diff --git a/pkgs/servers/isso/default.nix b/pkgs/servers/isso/default.nix
+> @@ -1,26 +1,32 @@
+> [...]
+> +with python3Packages; buildPythonApplication rec {
+>  
+> -with python2.pkgs; buildPythonApplication rec {
+>    pname = "isso";
+> -  version = "0.12.2";
+> +  # Can not use 0.12.2 because of:
+> +  # https://github.com/posativ/isso/issues/617
+> +  version = "master";
 
-https://github.com/NixOS/nixpkgs/blob/75ee18766ac52a97df1dc55a11a2d44cb0e68d0e/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix#L226-L227
-
-Locally I have not had to add any of them as argument. Can you help me understand why I need to manually add them here? And do I need to add them both?
-
-> do you mind squishing all the node commits into a single one
-
-Will do :+1:
+fixed
