@@ -1,20 +1,17 @@
-From: "erincandescent" <erincandescent@users.noreply.github.com>
+From: "Erin Shepherd" <erin.shepherd@e43.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Dino: Enable on macOS/Darwin
-Date: Mon, 21 Sep 2020 18:48:00 +0000
-Message-ID: <98418@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Dino: Enable on macOS/Darwin
+Date: Mon, 21 Sep 2020 18:48:01 +0000
+Message-ID: <98418.patch.4990bd11957a@nixpkgs.nixlore.dev>
+In-Reply-To: <98418@nixpkgs.nixlore.dev>
+References: <98418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98418/commits/4990bd11957a09f488c851ccd1f22e4da2c425c5
 X-GitHub-Login: erincandescent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-* Enabling use of Dino on macOS
-* Having an XMPP client which actually works on my Mac
-
-###### Things done
  * Remove direct dependencies on some X11 libs. We still inherit them through
    Gtk+ but it's a start
  * Rename plugin files from .dylib to .so so Dino's plugin loader finds them
@@ -22,19 +19,62 @@ Content-Transfer-Encoding: 8bit
 The experience is still somewhat janky (no app icon, macOS thinks the app is called
 ".dino-wrapped", and the Cocoa menu bar is nonresponsive), but beyond this things
 mostly work fine
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [x] ~Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))~ N/A
-- [x] ~Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`~ N/A Package has no rdepends
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98418
-base-commit: 4eb55225a17b2b3cccc0f5c4a4adf7e83500f444
+ .../instant-messengers/dino/default.nix       | 28 +++++++++++++++----
+ 1 file changed, 22 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/dino/default.nix b/pkgs/applications/networking/instant-messengers/dino/default.nix
+index 9c286d008320..70661fd94265 100644
+--- a/pkgs/applications/networking/instant-messengers/dino/default.nix
++++ b/pkgs/applications/networking/instant-messengers/dino/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub
++{ lib, stdenv, fetchFromGitHub
+ , vala, cmake, ninja, wrapGAppsHook, pkgconfig, gettext
+ , gobject-introspection, gnome3, glib, gdk-pixbuf, gtk3, glib-networking
+ , xorg, libXdmcp, libxkbcommon
+@@ -60,23 +60,39 @@ stdenv.mkDerivation rec {
+     libgcrypt
+     libsoup
+     pcre
+-    xorg.libxcb
+-    xorg.libpthreadstubs
+-    libXdmcp
+-    libxkbcommon
+     epoxy
+     at-spi2-core
+     dbus
+     icu
+     libsignal-protocol-c
+     librsvg
++  ] ++ lib.optionals (!stdenv.isDarwin) [
++    xorg.libxcb
++    xorg.libpthreadstubs
++    libXdmcp
++    libxkbcommon
+   ];
+ 
++  # Dino looks for plugins with a .so filename extension, even on macOS where
++  # .dylib is appropriate, and despite the fact that it builds said plugins with
++  # that as their filename extension
++  #
++  # Therefore, on macOS rename all of the plugins to use correct names that Dino
++  # will load
++  #
++  # See https://github.com/dino/dino/wiki/macOS
++  postFixup = lib.optionalString (stdenv.isDarwin) ''
++    cd "$out/lib/dino/plugins/"
++    for f in *.dylib; do
++      mv "$f" "$(basename "$f" .dylib).so"
++    done
++  '';
++
+   meta = with stdenv.lib; {
+     description = "Modern Jabber/XMPP Client using GTK/Vala";
+     homepage = "https://github.com/dino/dino";
+     license = licenses.gpl3;
+-    platforms = platforms.linux;
++    platforms = [ platforms.linux platforms.darwin ];
+     maintainers = with maintainers; [ mic92 qyliss ];
+   };
+ }
