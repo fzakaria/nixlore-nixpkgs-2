@@ -1,99 +1,114 @@
 From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.pecan: 1.3.3 -> 1.4.0
-Date: Mon, 21 Sep 2020 13:24:31 +0000
-Message-ID: <98391.patch.fe5a3367ad15@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.WSME: fix build
+Date: Mon, 21 Sep 2020 13:24:32 +0000
+Message-ID: <98391.patch.8b0cad49fc33@nixpkgs.nixlore.dev>
 In-Reply-To: <98391@nixpkgs.nixlore.dev>
 References: <98391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98391/commits/fe5a3367ad151ba436ef22b4b944aed7b5388cc9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98391/commits/8b0cad49fc330bb7feb4469b1bb094806c99bb17
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Update Homepage
-* Add Changelog
-* Convert to pytestCheckHook
-* Remove buildInputs, corrected to propagatedBuildInputs or checkInputs as appropriate.
-  This caused downstream failures because some required packages were not in the runtime closure (PYTHONPATH).
+* Remove unneeded patch
+* Run tests properly (misspelled before)
+* Update homepage & add changelog
+* Sort dependencies
 ---
- .../python-modules/pecan/default.nix          | 45 ++++++++++++++-----
- 1 file changed, 33 insertions(+), 12 deletions(-)
+ .../python-modules/WSME/default.nix           | 67 ++++++++++++-------
+ 1 file changed, 41 insertions(+), 26 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pecan/default.nix b/pkgs/development/python-modules/pecan/default.nix
-index 9f3c009f8c12..332f5153a981 100644
---- a/pkgs/development/python-modules/pecan/default.nix
-+++ b/pkgs/development/python-modules/pecan/default.nix
-@@ -1,38 +1,59 @@
- { stdenv
- , fetchPypi
- , buildPythonPackage
-+, isPy27
- # Python deps
--, singledispatch
- , logutils
--, webtest
- , Mako
-+, singledispatch
+diff --git a/pkgs/development/python-modules/WSME/default.nix b/pkgs/development/python-modules/WSME/default.nix
+index f587d186bfd4..c1c6395ab25b 100644
+--- a/pkgs/development/python-modules/WSME/default.nix
++++ b/pkgs/development/python-modules/WSME/default.nix
+@@ -1,7 +1,23 @@
+-{ lib, buildPythonPackage, fetchPypi, isPy3k
+-, pbr, six, simplegeneric, netaddr, pytz, webob
+-, cornice, nose, webtest, pecan, transaction, cherrypy, sphinx
+-, flask, flask-restful, suds-jurko, glibcLocales }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pbr
 +, six
++, simplegeneric
++, netaddr
++, pytz
++, webob
++# Test inputs
++, cherrypy
++, flask
++, flask-restful
++, glibcLocales
++, nose
++, pecan
++, sphinx
++, transaction
 +, webtest
-+# Test Inputs
-+, pytestCheckHook
- , genshi
--, Kajiki
--, sqlalchemy
- , gunicorn
- , jinja2
--, virtualenv
-+, Kajiki
- , mock
-+, sqlalchemy
-+, uwsgi
-+, virtualenv
- }:
++}:
  
  buildPythonPackage rec {
-   pname = "pecan";
--  version = "1.3.3";
-+  version = "1.4.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "b5461add4e3f35a7ee377b3d7f72ff13e93f40f3823b3208ab978b29bde936ff";
-+    sha256 = "4b2acd6802a04b59e306d0a6ccf37701d24376f4dc044bbbafba3afdf9d3389a";
+   pname = "WSME";
+@@ -12,38 +28,37 @@ buildPythonPackage rec {
+     sha256 = "965b9ce48161e5c50d84aedcf50dca698f05bf07e9d489201bccaec3141cd304";
    };
  
--  propagatedBuildInputs = [ singledispatch logutils ];
--  buildInputs = [
--    webtest Mako genshi Kajiki sqlalchemy gunicorn jinja2 virtualenv
-+  propagatedBuildInputs = [
-+    logutils
-+    Mako
-+    singledispatch
+-  postPatch = ''
+-    # remove turbogears tests as we don't have it packaged
+-    rm tests/test_tg*
+-    # WSME seems incompatible with recent SQLAlchemy version
+-    rm wsmeext/tests/test_sqlalchemy*
+-    # https://bugs.launchpad.net/wsme/+bug/1510823
+-    ${if isPy3k then "rm tests/test_cornice.py" else ""}
+-  '';
+-
+-  checkPhae = ''
+-    nosetests --exclude test_buildhtml \
+-              --exlcude test_custom_clientside_error \
+-              --exclude test_custom_non_http_clientside_error
+-  '';
+-
+-  # UnicodeEncodeError, ImportError, ...
+-  doCheck = !isPy3k;
+-
+   nativeBuildInputs = [ pbr ];
+ 
+   propagatedBuildInputs = [
+-    six simplegeneric netaddr pytz webob
++    netaddr
++    pytz
++    simplegeneric
 +    six
++    webob
+   ];
+ 
+   checkInputs = [
+-    cornice nose webtest pecan transaction cherrypy sphinx
+-    flask flask-restful suds-jurko glibcLocales
++    nose
++    cherrypy
++    flask
++    flask-restful
++    glibcLocales
++    pecan
++    sphinx
++    transaction
 +    webtest
    ];
  
--  checkInputs = [ mock ];
-+  checkInputs = [
-+    pytestCheckHook
-+    genshi
-+    gunicorn
-+    jinja2
-+    mock
-+    sqlalchemy
-+    virtualenv
-+  ] ++ stdenv.lib.optionals isPy27 [ Kajiki ];
++  # from tox.ini, tests don't work with pytest
++  checkPhase = ''
++    nosetests wsme/tests tests/pecantest tests/test_sphinxext.py tests/test_flask.py --verbose
++  '';
 +
-+  pytestFlagsArray = [
-+    "--pyargs pecan "
-+  ];
- 
-   meta = with stdenv.lib; {
-     description = "Pecan";
--    homepage = "https://github.com/pecan/pecan";
-+    homepage = "http://www.pecanpy.org/";
-+    changelog = "https://pecan.readthedocs.io/en/latest/changes.html";
+   meta = with lib; {
+     description = "Simplify the writing of REST APIs, and extend them with additional protocols";
+-    homepage = "http://git.openstack.org/cgit/openstack/wsme";
++    homepage = "https://pythonhosted.org/WSME/";
++    changelog = "https://pythonhosted.org/WSME/changes.html";
+     license = licenses.mit;
    };
  }
