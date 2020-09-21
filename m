@@ -1,29 +1,16 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Package.aionotify: init at 0.2.0
-Date: Mon, 21 Sep 2020 16:04:07 +0000
-Message-ID: <98406.rc492177019@nixpkgs.nixlore.dev>
-In-Reply-To: <98406.patch.25837fb34528@nixpkgs.nixlore.dev>
-References: <98406@nixpkgs.nixlore.dev> <98406.patch.25837fb34528@nixpkgs.nixlore.dev>
+Subject: Re: Should dart and cache be made available when installing Flutter?
+Date: Mon, 21 Sep 2020 16:06:20 +0000
+Message-ID: <98405.c696214225@nixpkgs.nixlore.dev>
+In-Reply-To: <98405@nixpkgs.nixlore.dev>
+References: <98405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98406#discussion_r492177019
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98405#issuecomment-696214225
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aionotify/default.nix b/pkgs/development/python-modules/aionotify/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    asynctest
-> +  ];
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/rbarrois/i3paionotify";
-> +    description = "Simple, asyncio-based inotify library for Python";
-> +    license = with lib.licenses; [ bsd2 ];
-> +    platforms = platforms.linux;
-
-Using the same recommendation as upstream: https://github.com/rbarrois/aionotify/blob/master/setup.py#L49
-
-Makes sense since inotify should be a Linux-only syscall.
+Yeah, I already asked myself that, IMO a good way to solve that would be the flutter derivation use the dart derivation and creates a cache folder with the dart bin inside.
+But for your issue with lsp-dart, you can set `lsp-dart-sdk-dir` to your dart derivation like [here](https://github.com/ericdallo/dotfiles/blob/master/.doom.d/config.el#L150-L155).
