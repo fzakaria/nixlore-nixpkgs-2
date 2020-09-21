@@ -1,36 +1,23 @@
-From: "Justin Bedo" <cu@cua0.org>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] singularity: 3.6.2 -> 3.6.3
-Date: Mon, 21 Sep 2020 02:08:53 +0000
-Message-ID: <98364.patch.efa99abf28a6@nixpkgs.nixlore.dev>
-In-Reply-To: <98364@nixpkgs.nixlore.dev>
-References: <98364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libversion: fix tests on Darwin
+Date: Mon, 21 Sep 2020 02:13:51 +0000
+Message-ID: <98361.r492250653@nixpkgs.nixlore.dev>
+In-Reply-To: <98361@nixpkgs.nixlore.dev>
+References: <98361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98364/commits/efa99abf28a65eb247bf0848d579d1e251da7f04
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98361#pullrequestreview-492250653
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/singularity/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/virtualization/singularity/default.nix b/pkgs/applications/virtualization/singularity/default.nix
-index 0c1569145e6a..2f2d66f3b2f5 100644
---- a/pkgs/applications/virtualization/singularity/default.nix
-+++ b/pkgs/applications/virtualization/singularity/default.nix
-@@ -18,11 +18,11 @@ with lib;
- 
- buildGoPackage rec {
-   pname = "singularity";
--  version = "3.6.2";
-+  version = "3.6.3";
- 
-   src = fetchurl {
-     url = "https://github.com/hpcng/singularity/releases/download/v${version}/singularity-${version}.tar.gz";
--    sha256 = "16sd08bfa2b1qgpnd3q6k7glw0w1wyrqyf47fz2220yafrryrmyz";
-+    sha256 = "1zd29s8lggv4x5xracgzywayg1skl9qc2bqh1zdxh1wrg9sqbadi";
-   };
- 
-   goPackagePath = "github.com/sylabs/singularity";
+LGTM, passes nixpkgs-review on x86_64-darwin:
+```
+3 package built:
+libversion python37Packages.libversion python38Packages.libversion
+```
+
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
