@@ -1,15 +1,21 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidStudioPackages.{dev,canary}: 4.2.0.10 -> 4.2.0.11
-Date: Mon, 21 Sep 2020 12:01:55 +0000
-Message-ID: <98318.c696069595@nixpkgs.nixlore.dev>
-In-Reply-To: <98318@nixpkgs.nixlore.dev>
-References: <98318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghc865Binary: disable stripping once again on ARMv8
+Date: Mon, 21 Sep 2020 12:02:18 +0000
+Message-ID: <98265.c696069771@nixpkgs.nixlore.dev>
+In-Reply-To: <98265@nixpkgs.nixlore.dev>
+References: <98265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98318#issuecomment-696069595
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98265#issuecomment-696069771
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@primeos
+Yes.  However, `null` values are filtered, so I'd use a simpler modification:
+```nix
+stdenv.mkDerivation {
+  # ...
+  dontStrip = if stdenv.hostPlatform.isAarch64 then true else null;
+}
+```
