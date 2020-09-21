@@ -1,31 +1,36 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "jonasnick" <jonasnick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.clifford: fix tests
-Date: Mon, 21 Sep 2020 18:38:25 +0000
-Message-ID: <98404.c696296129@nixpkgs.nixlore.dev>
-In-Reply-To: <98404@nixpkgs.nixlore.dev>
-References: <98404@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clightning: 0.9.0-1 -> 0.9.1
+Date: Mon, 21 Sep 2020 18:42:31 +0000
+Message-ID: <98417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98404#issuecomment-696296129
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98417
+X-GitHub-Login: jonasnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Test failure on macos 10.14 for me with python 3.8:
-> 
-> ```
-> ============================= test session starts ==============================
-> platform darwin -- Python 3.8.5, pytest-5.4.3, py-1.9.0, pluggy-0.13.1
-> benchmark: 3.2.2 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
-> rootdir: /private/tmp/nix-build-python3.8-clifford-1.3.1.drv-0/clifford-1.3.1, inifile: setup.cfg
-> plugins: benchmark-3.2.2
-> collected 432 items / 47 deselected / 385 selected
-> 
-> clifford/test/test_algebra_initialisation.py sssssss                     [  1%]
-> clifford/test/test_aliases.py .........                                  [  4%]
-> clifford/test/test_bit_helpers.py ..                                     [  4%]
-> clifford/test/test_cga.py .......x.......xx....x/nix/store/kld0w0jn0iq86h0n5vnvbza3lkqrq1fk-pytest-check-hook/nix-support/setup-hook: line 40: 41866 Abort trap: 6           /nix/store/cp9nlaz4a24n8sp9f738ngdnrd19s4rp-python3-3.8.5/bin/python3.8 -m pytest -k "not test_iterative_model_match and not test_estimate_rotor and not test_estimate_motor and not test_array_control and not test_clustering and not test_write_and_read and not test_assign_objects_to_objects and not test_general_logarithm_conformal and not test_get_properties_of_sphere and not test_get_midpoint_between_lines" --pyargs clifford --benchmark-skip -m 'not veryslow'
-> ```
 
-Strange @risicle, can replicate. investigating.
+###### Motivation for this change
+
+https://github.com/ElementsProject/lightning/releases/tag/v0.9.1
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions (ArchLinux)
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+CC @jb55
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98417
+base-commit: b0edb341fbae473331bc647fe328d678845329fc
