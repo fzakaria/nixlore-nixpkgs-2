@@ -1,27 +1,23 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] f3: clean-ups and compile on darwin
-Date: Mon, 21 Sep 2020 09:08:30 +0000
-Message-ID: <98365.rc491892205@nixpkgs.nixlore.dev>
-In-Reply-To: <98365.rc491877883@nixpkgs.nixlore.dev>
-References: <98365@nixpkgs.nixlore.dev> <98365.rc491877883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd: enable homed
+Date: Mon, 21 Sep 2020 09:13:22 +0000
+Message-ID: <98299.rc491894865@nixpkgs.nixlore.dev>
+In-Reply-To: <98299.rc491700536@nixpkgs.nixlore.dev>
+References: <98299@nixpkgs.nixlore.dev> <98299.rc491700536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98365#discussion_r491892205
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98299#discussion_r491894865
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/f3/default.nix b/pkgs/tools/filesystems/f3/default.nix
-> @@ -1,38 +1,57 @@
-> [...]
-> +        --replace '$(dirname $0)' $out/bin
-> +     done
-> +  '';
-> +
-> +  buildInputs = [
-> +    parted
-> +  ]
-> +  ++ lib.optional stdenv.isLinux systemd;
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -18120,7 +18135,21 @@ in
+>      # udev is the same package as systemd which depends on cryptsetup
+>      # which depends on lvm2 again.  But we only need the libudev part
+>      # which does not depend on cryptsetup.
+> -    udev = udev.override { cryptsetup = null; };
+> +    udev = udev.override {
 
-`udev` is an alias for `systemd`.
+:+1:
