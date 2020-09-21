@@ -1,36 +1,58 @@
-From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-compliance: fix build
-Date: Mon, 21 Sep 2020 18:07:15 +0000
-Message-ID: <98414.patch.85ce3805647d@nixpkgs.nixlore.dev>
-In-Reply-To: <98414@nixpkgs.nixlore.dev>
-References: <98414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.xlib: 0.25 -> 0.28
+Date: Mon, 21 Sep 2020 18:07:47 +0000
+Message-ID: <98403.r492860770@nixpkgs.nixlore.dev>
+In-Reply-To: <98403@nixpkgs.nixlore.dev>
+References: <98403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98414/commits/85ce3805647d12397969d87504493158d726ad1f
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98403#pullrequestreview-492860770
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Disables lock of pythonPackages.ipython to allow
-    building with what's in nixpkgs
----
- .../networking/cluster/terraform-compliance/default.nix      | 5 +++++
- 1 file changed, 5 insertions(+)
+Approved.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-compliance/default.nix b/pkgs/applications/networking/cluster/terraform-compliance/default.nix
-index e906f035fda2..6205b3bf5fe5 100644
---- a/pkgs/applications/networking/cluster/terraform-compliance/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform-compliance/default.nix
-@@ -27,6 +27,11 @@ buildPythonApplication rec {
-     sha256 = "161mszmxqp3wypnda48ama2mmq8yjilkxahwc1mxjwzy1n19sn7v";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "IPython==7.16.1" "IPython"
-+  '';
-+
-   checkInputs = [ pytestCheckHook ];
- 
-   disabledTests = [
+LGTM
+
+Result of nixpkgs-review pr 98403 [1](https://github.com/Mic92/nixpkgs-review)  36 packages built:
+
+- autokey
+- autotiling
+- caffeine-ng
+- dockbarx
+- flashfocus
+- gnome3.accerciser
+- i3-wk-switch
+- jellyfin-mpv-shim
+- neap
+- plover.dev
+- plover.stable
+- powerline (python38Packages.powerline)
+- python27Packages.ewmh
+- python27Packages.pynput
+- python27Packages.pystray
+- python27Packages.xlib
+- python37Packages.ewmh
+- python37Packages.i3ipc
+- python37Packages.powerline
+- python37Packages.py3status
+- python37Packages.pynput
+- python37Packages.pystray
+- python37Packages.ueberzug
+- python37Packages.xlib
+- python38Packages.ewmh
+- python38Packages.i3ipc
+- python38Packages.py3status
+- python38Packages.pynput
+- python38Packages.pystray
+- ueberzug (python38Packages.ueberzug)
+- python38Packages.xlib
+- raiseorlaunch
+- remarkable-mouse
+- safeeyes
+- sway-contrib.inactive-windows-transparency
+- xfce.xfce4-dockbarx-plugin (xfce.xfce4_dockbarx_plugin)
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
