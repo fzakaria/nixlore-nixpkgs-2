@@ -1,58 +1,32 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.xlib: 0.25 -> 0.28
-Date: Mon, 21 Sep 2020 18:07:47 +0000
-Message-ID: <98403.r492860770@nixpkgs.nixlore.dev>
-In-Reply-To: <98403@nixpkgs.nixlore.dev>
-References: <98403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.Mako: cleanup & enable PyPy tests
+Date: Mon, 21 Sep 2020 18:08:01 +0000
+Message-ID: <98393.c696279926@nixpkgs.nixlore.dev>
+In-Reply-To: <98393@nixpkgs.nixlore.dev>
+References: <98393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98403#pullrequestreview-492860770
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98393#issuecomment-696279926
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Fails on pypy2.7, maybe disable?
 
-LGTM
-
-Result of nixpkgs-review pr 98403 [1](https://github.com/Mic92/nixpkgs-review)  36 packages built:
-
-- autokey
-- autotiling
-- caffeine-ng
-- dockbarx
-- flashfocus
-- gnome3.accerciser
-- i3-wk-switch
-- jellyfin-mpv-shim
-- neap
-- plover.dev
-- plover.stable
-- powerline (python38Packages.powerline)
-- python27Packages.ewmh
-- python27Packages.pynput
-- python27Packages.pystray
-- python27Packages.xlib
-- python37Packages.ewmh
-- python37Packages.i3ipc
-- python37Packages.powerline
-- python37Packages.py3status
-- python37Packages.pynput
-- python37Packages.pystray
-- python37Packages.ueberzug
-- python37Packages.xlib
-- python38Packages.ewmh
-- python38Packages.i3ipc
-- python38Packages.py3status
-- python38Packages.pynput
-- python38Packages.pystray
-- ueberzug (python38Packages.ueberzug)
-- python38Packages.xlib
-- raiseorlaunch
-- remarkable-mouse
-- safeeyes
-- sway-contrib.inactive-windows-transparency
-- xfce.xfce4-dockbarx-plugin (xfce.xfce4_dockbarx_plugin)
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+```
+=================================== FAILURES ===================================
+____________________ EncodingTest.test_bytestring_passthru _____________________
+Traceback (most recent call last):
+  File "/build/Mako-1.1.3/test/test_template.py", line 603, in test_bytestring_passthru
+    self.assertRaises(UnicodeDecodeError, template.render)
+  File "/nix/store/idb40rk8awki0mjjsd2amdj3q1biiwm6-pypy-7.3.1/pypy-c/lib-python/2.7/unittest/case.py", line 473, in assertRaises
+    callableObj(*args, **kwargs)
+  File "/nix/store/idb40rk8awki0mjjsd2amdj3q1biiwm6-pypy-7.3.1/pypy-c/lib-python/2.7/unittest/case.py", line 116, in __exit__
+    "{0} not raised".format(exc_name))
+AssertionError: UnicodeDecodeError not raised
+=========================== short test summary info ============================
+FAILED test/test_template.py::EncodingTest::test_bytestring_passthru - Assert...
+======= 1 failed, 406 passed, 59 skipped, 3 deselected in 11.77 seconds ========
+builder for '/nix/store/3hvxvax9kf8i24bjs1f8hg1mbzg86760-pypy2.7-Mako-1.1.3.drv' failed with exit code 1
+```
