@@ -1,38 +1,34 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liboping: fix build on Darwin
-Date: Mon, 21 Sep 2020 01:02:55 +0000
-Message-ID: <98360.patch.bf71f459d208@nixpkgs.nixlore.dev>
-In-Reply-To: <98360@nixpkgs.nixlore.dev>
-References: <98360@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libversion: fix tests on Darwin
+Date: Mon, 21 Sep 2020 01:10:21 +0000
+Message-ID: <98361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98360/commits/bf71f459d208c3ef46ac6c186113c929b3aab77e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98361
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/liboping/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Tests on Darwin require CMake build RPATH; LD_LIBRARY_PATH workaround in preCheck hook only works on Linux.
 
-diff --git a/pkgs/development/libraries/liboping/default.nix b/pkgs/development/libraries/liboping/default.nix
-index 1b2d83b84d0a..956538b76240 100644
---- a/pkgs/development/libraries/liboping/default.nix
-+++ b/pkgs/development/libraries/liboping/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, ncurses ? null, perl ? null }:
-+{ stdenv, fetchurl, ncurses ? null, perl ? null, lib }:
- 
- stdenv.mkDerivation rec {
-   name = "liboping-1.10.0";
-@@ -8,7 +8,8 @@ stdenv.mkDerivation rec {
-     sha256 = "1n2wkmvw6n80ybdwkjq8ka43z2x8mvxq49byv61b52iyz69slf7b";
-   };
- 
--  NIX_CFLAGS_COMPILE = "-Wno-error=format-truncation";
-+  NIX_CFLAGS_COMPILE = lib.optionalString
-+    stdenv.cc.isGNU "-Wno-error=format-truncation";
- 
-   buildInputs = [ ncurses perl ];
- 
+###### Motivation for this change
+ZHF 20.09 https://github.com/NixOS/nixpkgs/issues/97479
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98361
+base-commit: 7c7ee5877586641a19d5e504fc80b192fa008e8f
