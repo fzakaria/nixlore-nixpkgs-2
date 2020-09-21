@@ -1,23 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "unclechu" <unclechu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systemd: enable homed
-Date: Mon, 21 Sep 2020 09:13:22 +0000
-Message-ID: <98299.rc491894865@nixpkgs.nixlore.dev>
-In-Reply-To: <98299.rc491700536@nixpkgs.nixlore.dev>
-References: <98299@nixpkgs.nixlore.dev> <98299.rc491700536@nixpkgs.nixlore.dev>
+Subject: Re: Steam segfaults on specific hardware (though it works under Fedora)
+Date: Mon, 21 Sep 2020 09:15:51 +0000
+Message-ID: <98362.c695997371@nixpkgs.nixlore.dev>
+In-Reply-To: <98362@nixpkgs.nixlore.dev>
+References: <98362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98299#discussion_r491894865
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98362#issuecomment-695997371
+X-GitHub-Login: unclechu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -18120,7 +18135,21 @@ in
->      # udev is the same package as systemd which depends on cryptsetup
->      # which depends on lvm2 again.  But we only need the libudev part
->      # which does not depend on cryptsetup.
-> -    udev = udev.override { cryptsetup = null; };
-> +    udev = udev.override {
-
-:+1:
+@jonringer This didn’t change anything,
