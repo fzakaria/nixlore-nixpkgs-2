@@ -1,34 +1,99 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.pecan: 1.3.3 -> 1.4.0, fix build; pythonPackages.WSME: fix build
-Date: Mon, 21 Sep 2020 13:24:30 +0000
-Message-ID: <98391@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.pecan: 1.3.3 -> 1.4.0
+Date: Mon, 21 Sep 2020 13:24:31 +0000
+Message-ID: <98391.patch.fe5a3367ad15@nixpkgs.nixlore.dev>
+In-Reply-To: <98391@nixpkgs.nixlore.dev>
+References: <98391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98391/commits/fe5a3367ad151ba436ef22b4b944aed7b5388cc9
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-While reviewing #98151, noticed this package was broken. Found out the issue was the upstream ``pythonPackages.pecan`` not propagating python dependencies, so build would fail. Fixed both.
-
-ZHF: #97479
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+* Update Homepage
+* Add Changelog
+* Convert to pytestCheckHook
+* Remove buildInputs, corrected to propagatedBuildInputs or checkInputs as appropriate.
+  This caused downstream failures because some required packages were not in the runtime closure (PYTHONPATH).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98391
-base-commit: a2228f4c18bdb95c8697b8c43ef99107e2c7af41
+ .../python-modules/pecan/default.nix          | 45 ++++++++++++++-----
+ 1 file changed, 33 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pecan/default.nix b/pkgs/development/python-modules/pecan/default.nix
+index 9f3c009f8c12..332f5153a981 100644
+--- a/pkgs/development/python-modules/pecan/default.nix
++++ b/pkgs/development/python-modules/pecan/default.nix
+@@ -1,38 +1,59 @@
+ { stdenv
+ , fetchPypi
+ , buildPythonPackage
++, isPy27
+ # Python deps
+-, singledispatch
+ , logutils
+-, webtest
+ , Mako
++, singledispatch
++, six
++, webtest
++# Test Inputs
++, pytestCheckHook
+ , genshi
+-, Kajiki
+-, sqlalchemy
+ , gunicorn
+ , jinja2
+-, virtualenv
++, Kajiki
+ , mock
++, sqlalchemy
++, uwsgi
++, virtualenv
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pecan";
+-  version = "1.3.3";
++  version = "1.4.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "b5461add4e3f35a7ee377b3d7f72ff13e93f40f3823b3208ab978b29bde936ff";
++    sha256 = "4b2acd6802a04b59e306d0a6ccf37701d24376f4dc044bbbafba3afdf9d3389a";
+   };
+ 
+-  propagatedBuildInputs = [ singledispatch logutils ];
+-  buildInputs = [
+-    webtest Mako genshi Kajiki sqlalchemy gunicorn jinja2 virtualenv
++  propagatedBuildInputs = [
++    logutils
++    Mako
++    singledispatch
++    six
++    webtest
+   ];
+ 
+-  checkInputs = [ mock ];
++  checkInputs = [
++    pytestCheckHook
++    genshi
++    gunicorn
++    jinja2
++    mock
++    sqlalchemy
++    virtualenv
++  ] ++ stdenv.lib.optionals isPy27 [ Kajiki ];
++
++  pytestFlagsArray = [
++    "--pyargs pecan "
++  ];
+ 
+   meta = with stdenv.lib; {
+     description = "Pecan";
+-    homepage = "https://github.com/pecan/pecan";
++    homepage = "http://www.pecanpy.org/";
++    changelog = "https://pecan.readthedocs.io/en/latest/changes.html";
+   };
+ }
