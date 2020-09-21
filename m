@@ -1,12 +1,12 @@
 From: "Daniel Hutzley" <endergeryt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] update luakit
-Date: Mon, 21 Sep 2020 00:23:07 +0000
-Message-ID: <98358.patch.7a524038bbc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] luakit: 2.1 -> 2.2.1
+Date: Mon, 21 Sep 2020 00:23:08 +0000
+Message-ID: <98358.patch.1ce7cecb5e1a@nixpkgs.nixlore.dev>
 In-Reply-To: <98358@nixpkgs.nixlore.dev>
 References: <98358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98358/commits/7a524038bbc1a151f62be09d6968242113065eb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98358/commits/1ce7cecb5e1a6c03bf7406ad20db40076e12c2fe
 X-GitHub-Login: enderger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
