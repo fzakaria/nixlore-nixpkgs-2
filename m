@@ -1,45 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Package.aionotify: init at 0.2.0
-Date: Mon, 21 Sep 2020 18:16:54 +0000
-Message-ID: <98406.rc492256414@nixpkgs.nixlore.dev>
-In-Reply-To: <98406.patch.25837fb34528@nixpkgs.nixlore.dev>
-References: <98406@nixpkgs.nixlore.dev> <98406.patch.25837fb34528@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3.pkgs.bokeh: 2.1.1 -> 2.2.1
+Date: Mon, 21 Sep 2020 18:27:37 +0000
+Message-ID: <98416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98406#discussion_r492256414
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98416
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aionotify/default.nix b/pkgs/development/python-modules/aionotify/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    sha256 = "01r5y76j889r1h83vgqgzzspjfr5m4q2gxpr6d2h65di1snh5dv4";
-> +  };
-> +
-> +  disabled = pythonOlder "3.5";
-> +
-> +  checkInputs = [
-> +    asynctest
-> +  ];
+###### Motivation for this change
 
-looks like it's having a hard time import tests
-```
-builder for '/nix/store/fa62zfsxmv6c4yfjan169743mv9q58l8-python3.7-aionotify-0.2.0.drv' failed with exit code 1; last 10 log lines:
-      module = __import__(module_name)
-  ModuleNotFoundError: No module named 'tests'
+###### Things done
 
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  ----------------------------------------------------------------------
-  Ran 1 test in 0.000s
-
-  FAILED (errors=1)
-  Test failed: <unittest.runner.TextTestResult run=1 errors=1 failures=0>
-  error: Test failed: <unittest.runner.TextTestResult run=1 errors=1 failures=0>
-```
-may want to try `pytestCheckHook`
-
-also, please include `pythonImportsCheck`
-
-If tests are not available, then please use `pythonImportsCheck` to import the most important modules. This isn't as good as unit tests, but will usually give a good indication of run-time errors. Please see [pythonImportsCheck documentation](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#using-pythonimportscheck) for more information.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98416
+base-commit: b0edb341fbae473331bc647fe328d678845329fc
