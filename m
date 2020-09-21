@@ -1,44 +1,27 @@
-From: "Claudio Bley" <cbley@exa-online.de>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tensorflow: Fix compilation with numpy 1.19.x
-Date: Mon, 21 Sep 2020 06:50:20 +0000
-Message-ID: <98375.patch.69809ce20e4b@nixpkgs.nixlore.dev>
-In-Reply-To: <98375@nixpkgs.nixlore.dev>
-References: <98375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] f3: clean-ups and compile on darwin
+Date: Mon, 21 Sep 2020 06:52:38 +0000
+Message-ID: <98365.rc491823797@nixpkgs.nixlore.dev>
+In-Reply-To: <98365.patch.ec9ec3337581@nixpkgs.nixlore.dev>
+References: <98365@nixpkgs.nixlore.dev> <98365.patch.ec9ec3337581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98375/commits/69809ce20e4b719be1ef94577241f3bc20c12c94
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98365#discussion_r491823797
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Numpy introduced a breaking API change in version 1.19.x, see [1].
+> diff --git a/pkgs/tools/filesystems/f3/default.nix b/pkgs/tools/filesystems/f3/default.nix
+> @@ -1,38 +1,54 @@
+> [...]
+> -  meta = {
+> +  meta = with lib; {
+>      description = "Fight Flash Fraud";
+>      homepage = "http://oss.digirati.com.br/f3/";
+> -    license = stdenv.lib.licenses.gpl2;
+> -    platforms = stdenv.lib.platforms.linux;
+> -    maintainers = with stdenv.lib.maintainers; [ makefu ];
+> +    license = licenses.gpl2;
 
-There is a simple fix [2] available in the master branch.
-
-[1]: https://github.com/tensorflow/tensorflow/issues/40688
-[2]: https://github.com/tensorflow/tensorflow/commit/75ea0b31477d6ba9e990e296bbbd8ca4e7eebadf
-
-(cherry picked from commit 8f5bfd6af15ef83d3ff17cd278061293cd3a1f58)
----
- pkgs/development/python-modules/tensorflow/1/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/pkgs/development/python-modules/tensorflow/1/default.nix b/pkgs/development/python-modules/tensorflow/1/default.nix
-index 5f65004b3d68..1aad8677ca28 100644
---- a/pkgs/development/python-modules/tensorflow/1/default.nix
-+++ b/pkgs/development/python-modules/tensorflow/1/default.nix
-@@ -132,6 +132,13 @@ let
-       })
-       ./lift-gast-restriction.patch
- 
-+      (fetchpatch {
-+        # fix compilation with numpy >= 1.19
-+        name = "add-const-overload.patch";
-+        url = "https://github.com/tensorflow/tensorflow/commit/75ea0b31477d6ba9e990e296bbbd8ca4e7eebadf.patch";
-+        sha256 = "1xp1icacig0xm0nmb05sbrf4nw4xbln9fhc308birrv8286zx7wv";
-+      })
-+
-       # cuda 10.2 does not have "-bin2c-path" option anymore
-       # https://github.com/tensorflow/tensorflow/issues/34429
-       ../cuda-10.2-no-bin2c-path.patch
+`gpl3` is unclear, use `gpl3Plus` or `gpl3Only`. See https://discourse.nixos.org/t/lib-licenses-gpl3-co-are-now-deprecated/8206 for more details.
