@@ -1,32 +1,27 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fontconfig: replace stdenv.lib with lib
-Date: Mon, 21 Sep 2020 07:41:37 +0000
-Message-ID: <98379.patch.3cb5d8ca8446@nixpkgs.nixlore.dev>
-In-Reply-To: <98379@nixpkgs.nixlore.dev>
-References: <98379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] f3: clean-ups and compile on darwin
+Date: Mon, 21 Sep 2020 07:46:10 +0000
+Message-ID: <98365.rc491847023@nixpkgs.nixlore.dev>
+In-Reply-To: <98365.rc491823797@nixpkgs.nixlore.dev>
+References: <98365@nixpkgs.nixlore.dev> <98365.rc491823797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98379/commits/3cb5d8ca844654d697dee94a7c59e2a723e0c826
-X-GitHub-Login: hannesweisbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98365#discussion_r491847023
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Pavol Rusnak <pavol@rusnak.io>
----
- pkgs/development/libraries/fontconfig/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/tools/filesystems/f3/default.nix b/pkgs/tools/filesystems/f3/default.nix
+> @@ -1,38 +1,54 @@
+> [...]
+> -  meta = {
+> +  meta = with lib; {
+>      description = "Fight Flash Fraud";
+>      homepage = "http://oss.digirati.com.br/f3/";
+> -    license = stdenv.lib.licenses.gpl2;
+> -    platforms = stdenv.lib.platforms.linux;
+> -    maintainers = with stdenv.lib.maintainers; [ makefu ];
+> +    license = licenses.gpl2;
 
-diff --git a/pkgs/development/libraries/fontconfig/default.nix b/pkgs/development/libraries/fontconfig/default.nix
-index 570037cab7e5..c1a62c16e756 100644
---- a/pkgs/development/libraries/fontconfig/default.nix
-+++ b/pkgs/development/libraries/fontconfig/default.nix
-@@ -74,7 +74,7 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [
-     expat
--  ] ++ stdenv.lib.optional stdenv.isDarwin CoreFoundation;
-+  ] ++ lib.optional stdenv.isDarwin CoreFoundation;
- 
-   propagatedBuildInputs = [
-     freetype
+I could not see any indication of `gpl3Plus` so I opened https://github.com/AltraMayor/f3/issues/148.
