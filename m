@@ -1,29 +1,44 @@
-From: "andrew-d" <andrew-d@users.noreply.github.com>
+From: "Andrew Dunham" <andrew@du.nham.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.HamAPRSFAP: init at 1.21
-Date: Mon, 21 Sep 2020 01:02:13 +0000
-Message-ID: <98359@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.HamAPRSFAP: init at 1.21
+Date: Mon, 21 Sep 2020 01:02:14 +0000
+Message-ID: <98359.patch.a4edf4ca208c@nixpkgs.nixlore.dev>
+In-Reply-To: <98359@nixpkgs.nixlore.dev>
+References: <98359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98359/commits/a4edf4ca208c4d2596fcd9701ff1d03a6020685d
 X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-Being able to decode APRS packets - this is the most common package in use for parsing APRS, as far as I'm aware.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98359
-base-commit: 7c7ee5877586641a19d5e504fc80b192fa008e8f
+ pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index f1c9da714bad..64fc2011ff10 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -8809,6 +8809,21 @@ let
+     };
+   };
+ 
++  HamAPRSFAP = buildPerlPackage {
++    pname = "Ham-APRS-FAP";
++    version = "1.21";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/H/HE/HESSU/Ham-APRS-FAP-1.21.tar.gz";
++      sha256 = "e01b455d46f44710dbcf21b6fa843f09358ce60eee1c4141bc74e0a204d3a020";
++    };
++    propagatedBuildInputs = [ DateCalc ];
++    meta = with stdenv.lib; {
++      description = "Finnish APRS Parser (Fabulous APRS Parser)";
++      maintainers = with maintainers; [ andrew-d ];
++      license = with licenses; [ artistic1 gpl1Plus ];
++    };
++  };
++
+   HashDiff = buildPerlPackage {
+     pname = "Hash-Diff";
+     version = "0.010";
