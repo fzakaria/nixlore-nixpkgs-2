@@ -1,18 +1,17 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainer: Add bryanasdev000
-Date: Mon, 21 Sep 2020 05:26:26 +0000
-Message-ID: <98368.c695906504@nixpkgs.nixlore.dev>
-In-Reply-To: <98368@nixpkgs.nixlore.dev>
-References: <98368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus: Unbreak IPv6 listenAddress
+Date: Mon, 21 Sep 2020 05:53:09 +0000
+Message-ID: <98349.r492292554@nixpkgs.nixlore.dev>
+In-Reply-To: <98349@nixpkgs.nixlore.dev>
+References: <98349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98368#issuecomment-695906504
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98349#pullrequestreview-492292554
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Oh, it explains the failure on popeye!
-> #98370
+Approved.
 
-That was quick!
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
