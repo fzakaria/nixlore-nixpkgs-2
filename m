@@ -1,27 +1,15 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] f3: clean-ups and compile on darwin
-Date: Mon, 21 Sep 2020 08:43:34 +0000
-Message-ID: <98365.rc491877883@nixpkgs.nixlore.dev>
-In-Reply-To: <98365.patch.ec9ec3337581@nixpkgs.nixlore.dev>
-References: <98365@nixpkgs.nixlore.dev> <98365.patch.ec9ec3337581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify: support --force-device-scale-factor for high-DPI displays
+Date: Mon, 21 Sep 2020 08:46:30 +0000
+Message-ID: <98350.c695984238@nixpkgs.nixlore.dev>
+In-Reply-To: <98350@nixpkgs.nixlore.dev>
+References: <98350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98365#discussion_r491877883
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98350#issuecomment-695984238
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/f3/default.nix b/pkgs/tools/filesystems/f3/default.nix
-> @@ -1,38 +1,57 @@
-> [...]
-> +        --replace '$(dirname $0)' $out/bin
-> +     done
-> +  '';
-> +
-> +  buildInputs = [
-> +    parted
-> +  ]
-> +  ++ lib.optional stdenv.isLinux systemd;
-
-I took the udev dependency from https://github.com/AltraMayor/f3#install-dependencies , is it better to use udev from systemd?
+Thanks for taking the time to contribute! I'm not entirely sure this belongs into the package itself. Couldn't you just create a new wrapper in your `configuration.nix`?
