@@ -1,29 +1,65 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.qtest:_2.7_=E2=86=92_2.11?=
-Date: Mon, 21 Sep 2020 20:07:59 +0000
-Message-ID: <98421@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.qtest:_2.7_=E2=86=92_2.11?=
+Date: Mon, 21 Sep 2020 20:08:00 +0000
+Message-ID: <98421.patch.71d09b815e28@nixpkgs.nixlore.dev>
+In-Reply-To: <98421@nixpkgs.nixlore.dev>
+References: <98421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98421/commits/71d09b815e2876511fdfd0a8f09176c0cf75e891
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98421
-base-commit: 4e1f8e4e3193cdde8f95c974502f0a31b9b3b74f
+ .../ocaml-modules/qtest/default.nix           | 34 ++++++++-----------
+ 1 file changed, 14 insertions(+), 20 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/qtest/default.nix b/pkgs/development/ocaml-modules/qtest/default.nix
+index 51a8e08983c7..3bbb542bcba5 100644
+--- a/pkgs/development/ocaml-modules/qtest/default.nix
++++ b/pkgs/development/ocaml-modules/qtest/default.nix
+@@ -1,28 +1,22 @@
+-{ stdenv, fetchzip, ocaml, findlib, ocamlbuild, qcheck, ounit }:
++{ lib, buildDunePackage, fetchFromGitHub, qcheck }:
+ 
+-if !stdenv.lib.versionAtLeast ocaml.version "4"
+-then throw "qtest is not available for OCaml ${ocaml.version}"
+-else
++buildDunePackage rec {
++  pname = "qtest";
++  version = "2.11";
+ 
+-let version = "2.7"; in
+-
+-stdenv.mkDerivation {
+-  name = "ocaml${ocaml.version}-qtest-${version}";
+-  src = fetchzip {
+-    url = "https://github.com/vincent-hugot/iTeML/archive/v${version}.tar.gz";
+-    sha256 = "0z72m2drp67qchvsxx4sg2qjrrq8hp6p9kzdx16ibx58pvpw1sh2";
++  src = fetchFromGitHub {
++    owner = "vincent-hugot";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "10fi2093ny8pp3jsi1gdqsllp3lr4r5mfcs2hrm7qvbnhrdbb0g3";
+   };
+ 
+-  buildInputs = [ ocaml findlib ocamlbuild ];
+-  propagatedBuildInputs = [ qcheck ounit ];
+-
+-  installFlags = [ "BIN=$(out)/bin" ];
+-  preInstall = "mkdir -p $out/bin";
++  propagatedBuildInputs = [ qcheck ];
+ 
+   meta = {
+-    description = "Inline (Unit) Tests for OCaml (formerly “qtest”)";
+-    homepage = "https://github.com/vincent-hugot/iTeML";
+-    platforms = ocaml.meta.platforms or [];
+-    maintainers = with stdenv.lib.maintainers; [ vbgl ];
++    description = "Inline (Unit) Tests for OCaml";
++    inherit (src.meta) homepage;
++    maintainers = with lib.maintainers; [ vbgl ];
++    license = lib.licenses.gpl3;
+   };
+ }
