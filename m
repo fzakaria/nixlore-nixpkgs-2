@@ -1,21 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc865Binary: disable stripping once again on ARMv8
-Date: Mon, 21 Sep 2020 12:02:18 +0000
-Message-ID: <98265.c696069771@nixpkgs.nixlore.dev>
-In-Reply-To: <98265@nixpkgs.nixlore.dev>
-References: <98265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.git-imerge: 1.1.0 -> 1.2.0
+Date: Mon, 21 Sep 2020 12:07:03 +0000
+Message-ID: <98348.merged.1600690023@nixpkgs.nixlore.dev>
+In-Reply-To: <98348@nixpkgs.nixlore.dev>
+References: <98348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98265#issuecomment-696069771
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98348
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes.  However, `null` values are filtered, so I'd use a simpler modification:
-```nix
-stdenv.mkDerivation {
-  # ...
-  dontStrip = if stdenv.hostPlatform.isAarch64 then true else null;
-}
-```
+Merged into master as fefb2ad107f532fd356dcc70ef1d148b6140e43e.
