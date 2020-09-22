@@ -1,15 +1,15 @@
-From: "wkral" <wkral@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] python3Packages.word2vec: fix build and tests
-Date: Tue, 22 Sep 2020 16:40:25 +0000
-Message-ID: <98223.c696840341@nixpkgs.nixlore.dev>
-In-Reply-To: <98223@nixpkgs.nixlore.dev>
-References: <98223@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.zed:_2.0.3_=E2=86=92_3.1.0?=
+Date: Tue, 22 Sep 2020 16:41:02 +0000
+Message-ID: <98079.merged.1600792862@nixpkgs.nixlore.dev>
+In-Reply-To: <98079@nixpkgs.nixlore.dev>
+References: <98079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98223#issuecomment-696840341
-X-GitHub-Login: wkral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98079
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer noticed that this hasn't been merged, guessing just overlooked amongst the many PRs. If it does need work please let me know.
+Merged into master as a775c939d47a9f49278c91ea6f510d52d0f4b6a6.
