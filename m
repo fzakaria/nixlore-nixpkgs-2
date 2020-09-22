@@ -1,28 +1,19 @@
-From: "HaoZeke" <HaoZeke@users.noreply.github.com>
+From: "ceedubs" <ceedubs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doxyrest: init at master
-Date: Tue, 22 Sep 2020 14:45:58 +0000
-Message-ID: <98449.rc492794764@nixpkgs.nixlore.dev>
-In-Reply-To: <98449.rc492778976@nixpkgs.nixlore.dev>
-References: <98449@nixpkgs.nixlore.dev> <98449.rc492778976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metals: 0.9.3 -> 0.9.4
+Date: Tue, 22 Sep 2020 14:46:10 +0000
+Message-ID: <98447.r493541464@nixpkgs.nixlore.dev>
+In-Reply-To: <98447@nixpkgs.nixlore.dev>
+References: <98447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98449#discussion_r492794764
-X-GitHub-Login: HaoZeke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98447#pullrequestreview-493541464
+X-GitHub-Login: ceedubs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/documentation/doxyrest/default.nix b/pkgs/development/tools/documentation/doxyrest/default.nix
-> @@ -0,0 +1,27 @@
-> +{ stdenv, fetchgit, cmake, lib, expat, ragelDev, which, lua5 }:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "doxyrest";
-> +  # Somehow fetchFromGithub was ignoring submodules
-> +  src = fetchgit {
-> +    url = "https://github.com/vovkos/doxyrest_b";
-> +    rev = "3500bc0101c5ebe4921d8cca49b42e209e761971";
+Approved.
 
-To be clearer, the current setup corresponds to https://github.com/vovkos/doxyrest/releases/tag/doxyrest-2.1.0
+👍 works for me on Mac OS
 
-It's just that the build repo doesn't release the same way (since it is updated with each push).
+Reviewed-by: ceedubs <ceedubs@users.noreply.github.com>
