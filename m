@@ -1,26 +1,22 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openlp: init at 2.4.6
-Date: Tue, 22 Sep 2020 06:41:06 +0000
-Message-ID: <91291.rc492503841@nixpkgs.nixlore.dev>
-In-Reply-To: <91291.rc491073224@nixpkgs.nixlore.dev>
-References: <91291@nixpkgs.nixlore.dev> <91291.rc491073224@nixpkgs.nixlore.dev>
+Date: Tue, 22 Sep 2020 16:05:00 +0000
+Message-ID: <91291.rc492857956@nixpkgs.nixlore.dev>
+In-Reply-To: <91291.rc491073777@nixpkgs.nixlore.dev>
+References: <91291@nixpkgs.nixlore.dev> <91291.rc491073777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91291#discussion_r492503841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91291#discussion_r492857956
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/openlp/BUGS b/pkgs/applications/misc/openlp/BUGS
-> @@ -0,0 +1,8 @@
-> +1. checks must be disabled because they are lacking the qt env.
-> +   (see ./lib.nix and https://discourse.nixos.org/t/qt-plugin-path-unset-in-test-phase/)
-> +1. segfault on exit. Not a real problem, according to debug log, everything
-> +   shuts down correctly. Maybe related to https://forums.openlp.org/discussion/3620/crash-on-exit.
-> +   Plan: Wait for OpenLP-3, since it is already in alpha 2
-> +   (2020-06-22; news: https://openlp.org/blog/)
-> +1. {my,postgre}sql and jenkins are disabled, because probably almost no one uses it and I
-> +   (jorsn) didn't test it. If someone needs support, please contact me.
+> diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+> @@ -1,4 +1,4 @@
+> -{ pkgs, lib }:
+> +{ pkgs }:
+>  
+>  with pkgs;
 
-I guess my concern is that people are likely to never become aware of this
+:(, idk. I guess you could help review other PR to help expedite it.
