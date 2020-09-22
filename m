@@ -1,31 +1,35 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mcoudron@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Tree sitter update
-Date: Tue, 22 Sep 2020 13:09:09 +0000
-Message-ID: <98465@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] tree-sitter: 0.16.4 -> 0.16.9
+Date: Tue, 22 Sep 2020 13:09:10 +0000
+Message-ID: <98465.patch.57597f605081@nixpkgs.nixlore.dev>
+In-Reply-To: <98465@nixpkgs.nixlore.dev>
+References: <98465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98465/commits/57597f605081e4b8daba937f68087840c02ca208
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98465
-base-commit: 7abb57c7b5eaa9aa34ea289fc1e23ed259547bdb
+ pkgs/development/tools/parsing/tree-sitter/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
+index b91acdca688e..7f48a6ad97dc 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/default.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/default.nix
+@@ -11,9 +11,9 @@ let
+   # 1) change all these hashes
+   # 2) nix-build -A tree-sitter.updater.update-all-grammars
+   # 3) run the ./result script that is output by that (it updates ./grammars)
+-  version = "0.16.4";
+-  sha256 = "1m0zxz7h4w2zny7yhrlxwqvizcf043cizg7ca5dn3h9k16adcxil";
+-  cargoSha256 = "0hxm73diwiybljm6yy3vmwfdpg33b4rlg0h7afq4xgccq2vkwafs";
++  version = "0.16.9";
++  sha256 = "sha256-e5Ft+jEpExLgBBFmiswW0VFrsKume4gmUiOiF4ODhhQ=";
++  cargoSha256 = "sha256-XbPLQEvf4JX517ddpx18eweiPrztS5E/X2pejkqmlCU=";
+ 
+   src = fetchFromGitHub {
+     owner = "tree-sitter";
