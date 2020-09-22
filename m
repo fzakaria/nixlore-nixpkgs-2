@@ -1,94 +1,34 @@
-From: "Christoph Neidahl" <christoph.neidahl@gmail.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] megapixels: init at 0.14.0
-Date: Tue, 22 Sep 2020 17:23:36 +0000
-Message-ID: <98479.patch.1ae6b4c2ee29@nixpkgs.nixlore.dev>
-In-Reply-To: <98479@nixpkgs.nixlore.dev>
-References: <98479@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.transformers: 3.1.0 -> 3.2.0
+Date: Tue, 22 Sep 2020 17:36:14 +0000
+Message-ID: <98480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98479/commits/1ae6b4c2ee29e020007fa263e8df99aeb4041bdd
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98480
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../graphics/megapixels/default.nix           | 55 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/applications/graphics/megapixels/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/graphics/megapixels/default.nix b/pkgs/applications/graphics/megapixels/default.nix
-new file mode 100644
-index 000000000000..29aaed1278d5
---- /dev/null
-+++ b/pkgs/applications/graphics/megapixels/default.nix
-@@ -0,0 +1,55 @@
-+{ stdenv
-+, lib
-+, fetchgit
-+, meson
-+, ninja
-+, pkg-config
-+, wrapGAppsHook
-+, gtk3
-+, gnome3
-+, tiffSupport ? true
-+, libraw
-+, jpgSupport ? true
-+, imagemagick
-+, exiftool
-+}:
-+
-+assert jpgSupport -> tiffSupport;
-+
-+let
-+  inherit (lib) makeBinPath optional optionals optionalString;
-+  runtimePath = makeBinPath (
-+    optional tiffSupport libraw
-+    ++ optionals jpgSupport [ imagemagick exiftool ]
-+  );
-+in
-+stdenv.mkDerivation rec {
-+  pname = "megapixels";
-+  version = "0.14.0";
-+
-+  src = fetchgit {
-+    url = "https://git.sr.ht/~martijnbraam/megapixels";
-+    rev = version;
-+    sha256 = "136rv9sx0kgfkpqn5s90j7j4qhb8h04p14g5qhqshb89kmmsmxiw";
-+  };
-+
-+  nativeBuildInputs = [ meson ninja pkg-config wrapGAppsHook ];
-+
-+  buildInputs = [ gtk3 gnome3.adwaita-icon-theme ]
-+  ++ optional tiffSupport libraw
-+  ++ optional jpgSupport imagemagick;
-+
-+  preFixup = optionalString (tiffSupport || jpgSupport) ''
-+    gappsWrapperArgs+=(
-+      --prefix PATH : ${runtimePath}
-+    )
-+  '';
-+
-+  meta = with lib; {
-+    description = "GTK3 camera application using raw v4l2 and media-requests";
-+    homepage = "https://sr.ht/~martijnbraam/Megapixels";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ OPNA2608 ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0d19db7332c4..3647abca381a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23120,6 +23120,8 @@ in
- 
-   mediathekview = callPackage ../applications/video/mediathekview { };
- 
-+  megapixels = callPackage ../applications/graphics/megapixels { };
-+
-   meteo = callPackage ../applications/networking/weather/meteo { };
- 
-   meld = callPackage ../applications/version-management/meld { };
+Changes:
+https://github.com/huggingface/transformers/releases/tag/v3.2.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98480
+base-commit: 0f5099067829194dc63f74ee1459269fa096d35d
