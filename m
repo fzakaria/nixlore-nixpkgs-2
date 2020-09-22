@@ -1,15 +1,23 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjdk: add derivation to generate bespoke minimal JRE's
-Date: Tue, 22 Sep 2020 13:58:30 +0000
-Message-ID: <98383.c696740030@nixpkgs.nixlore.dev>
-In-Reply-To: <98383@nixpkgs.nixlore.dev>
-References: <98383@nixpkgs.nixlore.dev>
+Subject: Add sof (modern laptop sound) support for PulseAudio & GNOME
+Date: Tue, 22 Sep 2020 13:58:43 +0000
+Message-ID: <98470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98383#issuecomment-696740030
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98470
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I like this. What I'd like more is: Docs explaining how to use this derivation, and how to discover (given a jar file?) what modules does a package need.
+**Project description**
+
+Some recent Dell and Lenovo laptops use SOF for audio, which requires UCM support in PulseAudio:
+
+* https://mail.gnome.org/archives/distributor-list/2020-September/msg00001.html
+* https://gitlab.gnome.org/GNOME/libgnome-volume-control/-/merge_requests/10#note_915865
+
+NixOS [supports](https://github.com/NixOS/nixpkgs/commit/6fc9fd53dba25f61a6493e7c0d8fef5eca9c51bf) sof since kernel 5.5 (backported to NixOS 20.03) so we need to apply the patches above if we want sound on modern laptops to work.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/98470
