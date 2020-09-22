@@ -1,13 +1,13 @@
-From: "ceedubs" <ceedubs@users.noreply.github.com>
+From: "iclanzan" <iclanzan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] vimPlugins.markdown-preview: init at 2020-09-09
-Date: Tue, 22 Sep 2020 14:35:32 +0000
-Message-ID: <97781.rc492786188@nixpkgs.nixlore.dev>
+Date: Tue, 22 Sep 2020 15:33:16 +0000
+Message-ID: <97781.rc492834381@nixpkgs.nixlore.dev>
 In-Reply-To: <97781.rc492449413@nixpkgs.nixlore.dev>
 References: <97781@nixpkgs.nixlore.dev> <97781.rc492449413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97781#discussion_r492786188
-X-GitHub-Login: ceedubs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97781#discussion_r492834381
+X-GitHub-Login: iclanzan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +      yarnLock = ./plugins/markdown-preview/yarn.lock;
 > +      yarnNix = ./plugins/markdown-preview/yarn.nix;
 
-I thought that the original problem was that it was trying to look in `app/package.json` because of its default relative to the `src` that was defined as `src + "/app"`. Because of the squashing it's tough for me to see the history of what failed. Was there a commit where you fixed that but it still complained that the files weren't local?
+Yes, I had incrementally added those files and watched _ofborg_ fail. At @jonringer’s recommendation I squashed the commits into 1 so all that history is lost.
+
+In reality all 3 files can be omitted and the plugin builds fine. It’s only these _ofborg_ tests that fail. If you look at other usages of `mkYarnPackage`  in `nixpkgs` you will notice that they have these 3 files commited:
+https://github.com/NixOS/nixpkgs/tree/75ee18766ac52a97df1dc55a11a2d44cb0e68d0e/pkgs/servers/web-apps/codimd
