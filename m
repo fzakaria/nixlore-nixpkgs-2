@@ -1,42 +1,42 @@
 From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] lib/debug: Switch traceSeqN to use toPretty's recursionLimit argument
-Date: Tue, 22 Sep 2020 16:42:17 +0000
-Message-ID: <98477.patch.7cf0c988d65d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] lib/generators.toPretty: Add error context when recursing
+Date: Tue, 22 Sep 2020 16:42:18 +0000
+Message-ID: <98477.patch.9654e8c468b5@nixpkgs.nixlore.dev>
 In-Reply-To: <98477@nixpkgs.nixlore.dev>
 References: <98477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98477/commits/7cf0c988d65dc1c35aa41e9d2c6cc686973e94e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98477/commits/9654e8c468b5ffa1eab7c5627c1884c47475e97b
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/debug.nix | 13 +------------
- 1 file changed, 1 insertion(+), 12 deletions(-)
+ lib/generators.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/lib/debug.nix b/lib/debug.nix
-index 2879f72ed2ba..51c04659a4ea 100644
---- a/lib/debug.nix
-+++ b/lib/debug.nix
-@@ -94,18 +94,7 @@ rec {
-        trace: { a = { b = {…}; }; }
-        => null
-    */
--  traceSeqN = depth: x: y: with lib;
--    let snip = v: if      isList  v then noQuotes "[…]" v
--                  else if isAttrs v then noQuotes "{…}" v
--                  else v;
--        noQuotes = str: v: { __pretty = const str; val = v; };
--        modify = n: fn: v: if (n == 0) then fn v
--                      else if isList  v then map (modify (n - 1) fn) v
--                      else if isAttrs v then mapAttrs
--                        (const (modify (n - 1) fn)) v
--                      else v;
--    in trace (generators.toPretty { allowPrettyValues = true; }
--               (modify depth snip x)) y;
-+  traceSeqN = depth: x: y: trace (lib.generators.toPretty { recursionLimit = depth; } x) y;
- 
-   /* A combination of `traceVal` and `traceSeq` that applies a
-      provided function to the value to be traced after `deepSeq`ing
+diff --git a/lib/generators.nix b/lib/generators.nix
+index 55713fbb2d42..9a8c1d4d5f56 100644
+--- a/lib/generators.nix
++++ b/lib/generators.nix
+@@ -237,7 +237,10 @@ rec {
+       if v == [] then "[ ]"
+       else if recursionLimit != null && depth >= recursionLimit then "[ ... ]"
+       else "[" + introSpace
+-        + libStr.concatMapStringsSep introSpace (go (depth + 1)) v
++        + libStr.concatStringsSep introSpace (lib.imap0 (n: value:
++            builtins.addErrorContext "while lib.generators.toPretty descended into list index `${toString n}'"
++            (go (depth + 1) value)
++          ) v)
+         + outroSpace + "]"
+     else if isFunction v then
+       let fna = lib.functionArgs v;
+@@ -257,6 +260,7 @@ rec {
+       else "{" + introSpace
+           + libStr.concatStringsSep introSpace (libAttr.mapAttrsToList
+               (name: value:
++                builtins.addErrorContext "while lib.generators.toPretty descended into the `${name}' attribute"
+                 "${libStr.escapeNixIdentifier name} = ${go (depth + 1) value};") v)
+         + outroSpace + "}"
+     else abort "generators.toPretty: should never happen (v = ${v})";
