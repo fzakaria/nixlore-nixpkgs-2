@@ -1,13 +1,13 @@
-From: "iclanzan" <iclanzan@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] vimPlugins.markdown-preview: init at 2020-09-09
-Date: Tue, 22 Sep 2020 15:33:16 +0000
-Message-ID: <97781.rc492834381@nixpkgs.nixlore.dev>
+Date: Tue, 22 Sep 2020 16:18:44 +0000
+Message-ID: <97781.rc492867279@nixpkgs.nixlore.dev>
 In-Reply-To: <97781.rc492449413@nixpkgs.nixlore.dev>
 References: <97781@nixpkgs.nixlore.dev> <97781.rc492449413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97781#discussion_r492834381
-X-GitHub-Login: iclanzan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97781#discussion_r492867279
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      yarnLock = ./plugins/markdown-preview/yarn.lock;
 > +      yarnNix = ./plugins/markdown-preview/yarn.nix;
 
-Yes, I had incrementally added those files and watched _ofborg_ fail. At @jonringer’s recommendation I squashed the commits into 1 so all that history is lost.
-
-In reality all 3 files can be omitted and the plugin builds fine. It’s only these _ofborg_ tests that fail. If you look at other usages of `mkYarnPackage`  in `nixpkgs` you will notice that they have these 3 files commited:
-https://github.com/NixOS/nixpkgs/tree/75ee18766ac52a97df1dc55a11a2d44cb0e68d0e/pkgs/servers/web-apps/codimd
+This is mostly likely due to "Import from derivation" or IFD. Ofborg doesn't like you creating one derivation, then re-using outputs of that derivation to create another. Which is why you need to check-in the deps file, which eliminates one of the links in the import chain.
