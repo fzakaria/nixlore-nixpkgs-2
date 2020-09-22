@@ -1,16 +1,27 @@
-From: "ericdallo" <ericdallo@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Should dart and cache be made available when installing Flutter?
-Date: Tue, 22 Sep 2020 12:42:26 +0000
-Message-ID: <98405.c696695529@nixpkgs.nixlore.dev>
-In-Reply-To: <98405@nixpkgs.nixlore.dev>
-References: <98405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages.{pure-python-adb,adb-shell,androidtv}: init
+Date: Tue, 22 Sep 2020 12:46:29 +0000
+Message-ID: <98452.rc492703814@nixpkgs.nixlore.dev>
+In-Reply-To: <98452.patch.ce18187e34b0@nixpkgs.nixlore.dev>
+References: <98452@nixpkgs.nixlore.dev> <98452.patch.ce18187e34b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98405#issuecomment-696695529
-X-GitHub-Login: ericdallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98452#discussion_r492703814
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, maybe flutter recent releases changed the binary path from flutter sdk, currently lsp-dart uses `bin/flutter`.
-But you can open a lsp-dart issue to track it there :)
+> diff --git a/pkgs/development/python-modules/adb-shell/default.nix b/pkgs/development/python-modules/adb-shell/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +    pname = "adb_shell";
+> +    sha256 = "0bb9589jv4h38mv3rhxxpmnyc4xvm29brfx3gzgnn51w3wdyc0qc";
+> +  };
+> +
+> +  propagatedBuildInputs = [ aiofiles cryptography libusb1 pyasn1 rsa ];
+> +
+> +  # Tests aren't included in pypi package
+> +  doCheck = false;
+
+Then please use fetchFromGitHub instead.
