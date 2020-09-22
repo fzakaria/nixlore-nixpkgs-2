@@ -1,37 +1,37 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] why3: 1.3.1 -> 1.3.3
-Date: Tue, 22 Sep 2020 05:24:18 +0000
-Message-ID: <98441.patch.64b68b30e98b@nixpkgs.nixlore.dev>
-In-Reply-To: <98441@nixpkgs.nixlore.dev>
-References: <98441@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] weather: cleanups, enable on all Unix platforms
+Date: Tue, 22 Sep 2020 05:47:28 +0000
+Message-ID: <98442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98441/commits/64b68b30e98b0a225d8a6b6cb26c47841b2a06e7
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98442
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/why3/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/logic/why3/default.nix b/pkgs/applications/science/logic/why3/default.nix
-index b9bd2172bb1c..eacff32bdf62 100644
---- a/pkgs/applications/science/logic/why3/default.nix
-+++ b/pkgs/applications/science/logic/why3/default.nix
-@@ -3,11 +3,11 @@
- 
- stdenv.mkDerivation {
-   pname = "why3";
--  version = "1.3.1";
-+  version = "1.3.3";
- 
-   src = fetchurl {
--    url = "https://gforge.inria.fr/frs/download.php/file/38291/why3-1.3.1.tar.gz";
--    sha256 = "16zcrc60zz2j3gd3ww93z2z9x2jkxb3kr57y8i5rcgmacy7mw3bv";
-+    url = "https://gforge.inria.fr/frs/download.php/file/38367/why3-1.3.3.tar.gz";
-+    sha256 = "1n0a2nn1gnk0zg339lh698g4wpk7m8m1vyi2yvifd5adqvk4milw";
-   };
- 
-   buildInputs = with ocamlPackages; [
+* Run `nixpkgs-fmt` to fix non-standard indentation.
+* Simplify `installPhase`.
+* Enable on all Unix platforms.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc: @matthiasbeyer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98442
+base-commit: 0f5099067829194dc63f74ee1459269fa096d35d
