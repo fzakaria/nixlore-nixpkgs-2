@@ -1,44 +1,49 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] firefox, firefox-bin: 80.0.1 -> 81.0, firefox-esr: 78.2.0esr -> 78.3.0esr [High security fixes]
-Date: Tue, 22 Sep 2020 13:52:01 +0000
-Message-ID: <98469@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] firefox: 80.0.1 -> 81.0
+Date: Tue, 22 Sep 2020 13:52:02 +0000
+Message-ID: <98469.patch.0669cd9d3f34@nixpkgs.nixlore.dev>
+In-Reply-To: <98469@nixpkgs.nixlore.dev>
+References: <98469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98469/commits/0669cd9d3f34e78c214892aec7ab40e514556857
 X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- High security fixes
-- Other changes and fixes.
-
-https://www.mozilla.org/en-US/firefox/81.0/releasenotes/
-https://www.mozilla.org/en-US/security/advisories/mfsa2020-42/
-
-https://www.mozilla.org/en-US/firefox/78.3.0/releasenotes/
-https://www.mozilla.org/en-US/security/advisories/mfsa2020-43/
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Note
-
-Firefox 81 requires `MACH_USE_SYSTEM_PYTHON` or `virtualenv` in HOME.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98469
-base-commit: 06b27898a4563ef2e0e653fd78f76b77c31820ff
+ pkgs/applications/networking/browsers/firefox/common.nix   | 2 ++
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index 5ca52a3953f1..f76a108c7ff1 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -138,6 +138,8 @@ stdenv.mkDerivation ({
+     "-I${nss.dev}/include/nss"
+   ];
+ 
++  MACH_USE_SYSTEM_PYTHON = "1";
++
+   postPatch = ''
+     rm -rf obj-x86_64-pc-linux-gnu
+ 
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index a024fc359d88..12cffc96bd56 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -7,10 +7,10 @@ in
+ rec {
+   firefox = common rec {
+     pname = "firefox";
+-    ffversion = "80.0.1";
++    ffversion = "81.0";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
+-      sha512 = "081sf41r7ickjij3kfrdq29a0d6wz7qv8950kx116kakh8qxgjy8ahk2mfwlcp6digrl4mimi8rl7ns1wjngsmrjh4lvqzh1xglx9cp";
++      sha512 = "1dnxn754vb99mccqrj3wr3pg2scjy42rvs5xc6bw022gh6n8kgipx9pbkapwfivkglynxmmbw1k11ak34zhr1g6p31m3550ad6azq19";
+     };
+ 
+     patches = [
