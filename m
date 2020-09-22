@@ -1,33 +1,64 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] materia-theme: 20190912 -> 20200916
-Date: Tue, 22 Sep 2020 01:01:51 +0000
-Message-ID: <98434@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] materia-theme: format with nix-format
+Date: Tue, 22 Sep 2020 01:01:52 +0000
+Message-ID: <98434.patch.066412597a0c@nixpkgs.nixlore.dev>
+In-Reply-To: <98434@nixpkgs.nixlore.dev>
+References: <98434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98434/commits/066412597a0c49ce0a77f47a9352420a09c80d59
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [20200916](https://github.com/nana-4/materia-theme/releases).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98434
-base-commit: 647be9d0ddd034a968191d005e49f0fe0b74a220
+ pkgs/data/themes/materia-theme/default.nix | 31 +++++++++++++++++-----
+ 1 file changed, 25 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/data/themes/materia-theme/default.nix b/pkgs/data/themes/materia-theme/default.nix
+index a93c242d2daf..6e658330e59a 100644
+--- a/pkgs/data/themes/materia-theme/default.nix
++++ b/pkgs/data/themes/materia-theme/default.nix
+@@ -1,4 +1,13 @@
+-{ stdenv, fetchFromGitHub, gnome3, glib, libxml2, gtk-engine-murrine, gdk-pixbuf, librsvg, bc }:
++{ stdenv
++, fetchFromGitHub
++, gnome3
++, glib
++, libxml2
++, gtk-engine-murrine
++, gdk-pixbuf
++, librsvg
++, bc
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "materia-theme";
+@@ -11,11 +20,21 @@ stdenv.mkDerivation rec {
+     sha256 = "07vbql1y9jfd0m34lw1674cfr6217dzg3irk0450kny8sjrrj6dx";
+   };
+ 
+-  nativeBuildInputs = [ glib libxml2 bc ];
+-
+-  buildInputs = [ gnome3.gnome-themes-extra gdk-pixbuf librsvg ];
+-
+-  propagatedUserEnvPkgs = [ gtk-engine-murrine ];
++  nativeBuildInputs = [
++    glib
++    libxml2
++    bc
++  ];
++
++  buildInputs = [
++    gnome3.gnome-themes-extra
++    gdk-pixbuf
++    librsvg
++  ];
++
++  propagatedUserEnvPkgs = [
++    gtk-engine-murrine
++  ];
+ 
+   dontBuild = true;
+ 
