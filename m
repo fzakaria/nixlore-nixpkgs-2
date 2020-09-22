@@ -1,35 +1,32 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpv: install mpv_identify.sh
-Date: Tue, 22 Sep 2020 13:11:50 +0000
-Message-ID: <98467@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpv: install mpv_identify.sh
+Date: Tue, 22 Sep 2020 13:11:51 +0000
+Message-ID: <98467.patch.1d8fae0b4d45@nixpkgs.nixlore.dev>
+In-Reply-To: <98467@nixpkgs.nixlore.dev>
+References: <98467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98467/commits/1d8fae0b4d45ea4152ac8d626e590238bbe26649
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-It is a file identification script.
-It is used in `mc` default actions for video files.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+It is file identification script.
+It is used in mc default actions for video files.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98467
-base-commit: 06b27898a4563ef2e0e653fd78f76b77c31820ff
+ pkgs/applications/video/mpv/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
+index 697a468f8908..4b7d78303b2f 100644
+--- a/pkgs/applications/video/mpv/default.nix
++++ b/pkgs/applications/video/mpv/default.nix
+@@ -209,6 +209,7 @@ in stdenv.mkDerivation rec {
+     mkdir -p $out/share/mpv
+     ln -s ${freefont_ttf}/share/fonts/truetype/FreeSans.ttf $out/share/mpv/subfont.ttf
+ 
++    cp TOOLS/mpv_identify.sh $out/bin
+     cp TOOLS/umpv $out/bin
+   '' + optionalString stdenv.isDarwin ''
+     mkdir -p $out/Applications
