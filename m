@@ -1,15 +1,30 @@
-From: "storvik" <storvik@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Should dart and cache be made available when installing Flutter?
-Date: Tue, 22 Sep 2020 14:22:42 +0000
-Message-ID: <98405.c696755111@nixpkgs.nixlore.dev>
-In-Reply-To: <98405@nixpkgs.nixlore.dev>
-References: <98405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doxyrest: init at master
+Date: Tue, 22 Sep 2020 14:26:44 +0000
+Message-ID: <98449.rc492778976@nixpkgs.nixlore.dev>
+In-Reply-To: <98449.patch.0aa18f3853ba@nixpkgs.nixlore.dev>
+References: <98449@nixpkgs.nixlore.dev> <98449.patch.0aa18f3853ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98405#issuecomment-696755111
-X-GitHub-Login: storvik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98449#discussion_r492778976
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Should we keep this open until you find a way to include the dart derivation for the flutter derivation or should we just close it?
+> diff --git a/pkgs/development/tools/documentation/doxyrest/default.nix b/pkgs/development/tools/documentation/doxyrest/default.nix
+> @@ -0,0 +1,27 @@
+> +{ stdenv, fetchgit, cmake, lib, expat, ragelDev, which, lua5 }:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "doxyrest";
+> +  # Somehow fetchFromGithub was ignoring submodules
+> +  src = fetchgit {
+> +    url = "https://github.com/vovkos/doxyrest_b";
+> +    rev = "3500bc0101c5ebe4921d8cca49b42e209e761971";
+
+Why this release won't do it:
+
+https://github.com/vovkos/doxyrest_b/releases/tag/doxyrest-2.0.0
+
+?
