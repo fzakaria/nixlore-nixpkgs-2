@@ -1,30 +1,31 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doxyrest: init at master
-Date: Tue, 22 Sep 2020 14:26:44 +0000
-Message-ID: <98449.rc492778976@nixpkgs.nixlore.dev>
-In-Reply-To: <98449.patch.0aa18f3853ba@nixpkgs.nixlore.dev>
-References: <98449@nixpkgs.nixlore.dev> <98449.patch.0aa18f3853ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] newsboat: 2.20.1 -> 2.21
+Date: Tue, 22 Sep 2020 14:28:02 +0000
+Message-ID: <98471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98449#discussion_r492778976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98471
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/documentation/doxyrest/default.nix b/pkgs/development/tools/documentation/doxyrest/default.nix
-> @@ -0,0 +1,27 @@
-> +{ stdenv, fetchgit, cmake, lib, expat, ragelDev, which, lua5 }:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "doxyrest";
-> +  # Somehow fetchFromGithub was ignoring submodules
-> +  src = fetchgit {
-> +    url = "https://github.com/vovkos/doxyrest_b";
-> +    rev = "3500bc0101c5ebe4921d8cca49b42e209e761971";
+###### Motivation for this change
 
-Why this release won't do it:
+###### Things done
 
-https://github.com/vovkos/doxyrest_b/releases/tag/doxyrest-2.0.0
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98471
+base-commit: 22dd0914a20665c77ef55752eec73b2aefa3dd27
