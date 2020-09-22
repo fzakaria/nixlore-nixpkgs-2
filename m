@@ -1,35 +1,29 @@
-From: "Stig Palmquist" <stig@stig.io>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perl-cross: fix . being included in INC
-Date: Tue, 22 Sep 2020 23:21:11 +0000
-Message-ID: <98505.patch.d969d5b570cc@nixpkgs.nixlore.dev>
-In-Reply-To: <98505@nixpkgs.nixlore.dev>
-References: <98505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qrupdate: refactor, and assert blas && lapack compatibility
+Date: Tue, 22 Sep 2020 23:25:14 +0000
+Message-ID: <98499.rc493087749@nixpkgs.nixlore.dev>
+In-Reply-To: <98499.rc493077557@nixpkgs.nixlore.dev>
+References: <98499@nixpkgs.nixlore.dev> <98499.rc493077557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98505/commits/d969d5b570cc961637e93e0c2fdf01be4a3ec81d
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98499#discussion_r493087749
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-perl-cross set `default_inc_excludes_dot` to undefined by default. This
-sets `-Ddefault_inc_excludes_dot` explicitly when cross compiling.
+> diff --git a/pkgs/development/libraries/qrupdate/default.nix b/pkgs/development/libraries/qrupdate/default.nix
+> @@ -3,25 +3,27 @@
+> [...]
+> +    "BLAS=-L${blas}/lib"
+> +    "PREFIX=$out"
+> +  ]
+> +    ++ stdenv.lib.optionals blas.isILP64 [
+> +      "FFLAGS=-fdefault-integer-8"
+> +    ]
+> +  ;
+> +  NIX_LDFLAGS = "-lblas -llapack";
 
-(cherry picked from commit e2926577a1498aef0653ab853859270ea68f1df9)
----
- pkgs/development/interpreters/perl/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> For now, could you add the makeFlags containing spaces to makeFlagsArray in preBuild?
 
-diff --git a/pkgs/development/interpreters/perl/default.nix b/pkgs/development/interpreters/perl/default.nix
-index 7fad936260c3..991c385cedca 100644
---- a/pkgs/development/interpreters/perl/default.nix
-+++ b/pkgs/development/interpreters/perl/default.nix
-@@ -73,7 +73,7 @@ let
-     # Miniperl needs -lm. perl needs -lrt.
-     configureFlags =
-       (if crossCompiling
--       then [ "-Dlibpth=\"\"" "-Dglibpth=\"\"" ]
-+       then [ "-Dlibpth=\"\"" "-Dglibpth=\"\"" "-Ddefault_inc_excludes_dot" ]
-        else [ "-de" "-Dcc=cc" ])
-       ++ [
-         "-Uinstallusrbinperl"
+That worked. Using `makeFlagsArray` as a Nix array didn't. So we prefer setting `makeFlagsArray` in `preBuild` instead of using `makeFlags` and `NIX_LDFLAGS`? The later feels less bashy and more Nixy.
