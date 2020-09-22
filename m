@@ -1,33 +1,30 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] qrupdate: refactor, and assert blas && lapack compatibility
-Date: Tue, 22 Sep 2020 21:26:59 +0000
-Message-ID: <98499@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] qrupdate: Add @doronbehar as maintainer
+Date: Tue, 22 Sep 2020 21:27:00 +0000
+Message-ID: <98499.patch.ed16fb06cef1@nixpkgs.nixlore.dev>
+In-Reply-To: <98499@nixpkgs.nixlore.dev>
+References: <98499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98499/commits/ed16fb06cef1fbcf055d7877fa129c8e08b27cae
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Implement in Nix code stuff I learned at https://savannah.gnu.org/bugs/?57591 .
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98499
-base-commit: 193b300f131299c689aabf0533a681c3ea6cefa0
+ pkgs/development/libraries/qrupdate/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/libraries/qrupdate/default.nix b/pkgs/development/libraries/qrupdate/default.nix
+index 424502dce0d4..33d98a492cd8 100644
+--- a/pkgs/development/libraries/qrupdate/default.nix
++++ b/pkgs/development/libraries/qrupdate/default.nix
+@@ -37,6 +37,7 @@ stdenv.mkDerivation {
+     description = "Library for fast updating of qr and cholesky decompositions";
+     homepage = "https://sourceforge.net/projects/qrupdate/";
+     license = licenses.gpl3;
++    maintainers = with maintainers; [ doronbehar ];
+     platforms = platforms.unix;
+   };
+ }
