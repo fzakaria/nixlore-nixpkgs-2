@@ -1,38 +1,35 @@
-From: "Cole Helbling" <cole.e.helbling@outlook.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/stage-1: set up /dev/fd
-Date: Tue, 22 Sep 2020 22:44:20 +0000
-Message-ID: <98502.patch.4586810487f8@nixpkgs.nixlore.dev>
-In-Reply-To: <98502@nixpkgs.nixlore.dev>
-References: <98502@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] doc: Improve code listings
+Date: Tue, 22 Sep 2020 22:45:18 +0000
+Message-ID: <98503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98502/commits/4586810487f8579959f5df575e404226e6d1ab87
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98503
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise, stage-2-init.sh will complain about not having access to
-/dev/fd/62 as of systemd v246.
+###### Motivation for this change
+I can't stand it when I double click a command line to select it and the prompt is selected too so I need to manually deselect it before copying, or delete it after pasting.
 
-On IRC, flokli said:
+Since the [last time I fixed this](https://github.com/NixOS/nixpkgs/pull/77683), there appeared some new unmarked prompts so I marked them.
+I also added few replaceables and removed extraneous indentation where I noticed it.
 
-    15:14 <flokli> cole-h: hmmm... I could imagine some of the setup inside /dev has been moved into other parts of systemd
-    15:14 <flokli> And given we run systemd much later (outside initramfs only) it doesn't work properly here
-    15:17 <flokli> We probably don't invoke udev correctly
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/share/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/modules/system/boot/stage-1-init.sh | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/system/boot/stage-1-init.sh b/nixos/modules/system/boot/stage-1-init.sh
-index 0c1be71cf532..f7c2940049e5 100644
---- a/nixos/modules/system/boot/stage-1-init.sh
-+++ b/nixos/modules/system/boot/stage-1-init.sh
-@@ -218,6 +218,7 @@ done
- # Create device nodes in /dev.
- @preDeviceCommands@
- echo "running udev..."
-+ln -sfn /proc/self/fd /dev/fd
- mkdir -p /etc/systemd
- ln -sfn @linkUnits@ /etc/systemd/network
- mkdir -p /etc/udev
+GitHub: https://github.com/NixOS/nixpkgs/pull/98503
+base-commit: 47297487c55762e206d53127f3b02b9c2901d31f
