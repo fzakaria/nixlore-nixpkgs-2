@@ -1,13 +1,13 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] calibre: Add python unrardll
-Date: Tue, 22 Sep 2020 16:29:14 +0000
-Message-ID: <98430.rc492874328@nixpkgs.nixlore.dev>
+Date: Tue, 22 Sep 2020 16:30:16 +0000
+Message-ID: <98430.rc492875042@nixpkgs.nixlore.dev>
 In-Reply-To: <98430.rc492813546@nixpkgs.nixlore.dev>
 References: <98430@nixpkgs.nixlore.dev> <98430.rc492813546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98430#discussion_r492874328
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98430#discussion_r492875042
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    ]
 > +    ] ++ lib.optional (unrarSupport) unrardll
 
-I am very much against making calibre unfree by default, so unrarSupport should stay false.
+Agree. Forgot that rar is unfree.
