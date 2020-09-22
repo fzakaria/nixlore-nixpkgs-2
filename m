@@ -1,19 +1,24 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] weather: cleanups, enable on all Unix platforms
-Date: Tue, 22 Sep 2020 06:15:57 +0000
-Message-ID: <98442.r493150369@nixpkgs.nixlore.dev>
-In-Reply-To: <98442@nixpkgs.nixlore.dev>
-References: <98442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dipy: 1.1.1 -> 1.2.0
+Date: Tue, 22 Sep 2020 06:16:35 +0000
+Message-ID: <98439.r493150652@nixpkgs.nixlore.dev>
+In-Reply-To: <98439@nixpkgs.nixlore.dev>
+References: <98439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98442#pullrequestreview-493150369
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98439#pullrequestreview-493150652
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Diff LGTM
+LGTM
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Result of nixpkgs-review pr 98439 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- python37Packages.dipy
+- python38Packages.dipy
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
