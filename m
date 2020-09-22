@@ -1,15 +1,17 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] python3Packages.word2vec: fix build and tests
-Date: Tue, 22 Sep 2020 17:09:31 +0000
-Message-ID: <98223.c696856141@nixpkgs.nixlore.dev>
-In-Reply-To: <98223@nixpkgs.nixlore.dev>
-References: <98223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.{segments,clldutils,csvw}: init
+Date: Tue, 22 Sep 2020 17:10:42 +0000
+Message-ID: <98297.c696856812@nixpkgs.nixlore.dev>
+In-Reply-To: <98297@nixpkgs.nixlore.dev>
+References: <98297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98223#issuecomment-696856141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98297#issuecomment-696856812
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i do a rebase, github probably had a merge right before this, and it failed to apply
+> Hah, odd. Wonder how I messed that up.
+
+when I copy from other expressions, I sometimes forget about fixed-point derivation hashes as well
