@@ -1,79 +1,35 @@
-From: "stephaneyfx" <stephaneyfx@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Some cursor themes contain empty cursor files (numix-cursor-theme, capitaine-cursors)
-Date: Tue, 22 Sep 2020 17:36:57 +0000
-Message-ID: <98481@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] _1password-gui: 0.8.6-2 -> 0.8.7
+Date: Tue, 22 Sep 2020 17:41:51 +0000
+Message-ID: <98482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98481
-X-GitHub-Login: stephaneyfx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98482
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Some cursor packages (e.g. `numix-cursor-theme` and `capitaine-cursors`) contain zero-byte cursor files, causing applications to fall back to the default X cursor theme.
+###### Motivation for this change
 
-**To Reproduce**
-Build the `numix-cursor-theme` package.
-```sh
-nix-build 'https://github.com/NixOS/nixpkgs/archive/master.tar.gz' -A numix-cursor-theme
-```
+Changes:
 
-Inspect the resulting files in `result/share/icons/Numix-Cursor/cursors`.
-```sh
-ls -l result/share/icons/Numix-Cursor/cursors
-```
+https://discussions.agilebits.com/discussion/115894/1password-development-preview-0-8-7
 
-**Expected behavior**
-The cursor files are valid (notably not empty).
+###### Things done
 
-**Actual behavior**
-The cursor files are empty (size of zero bytes).
-
-**Additional context**
-The issue started with commit 35deaa45a182d18858ae56c300ab786bdb6cb621. Other packages are affected (e.g. `capitaine-cursors`). The build output contains errors and warnings:
-
-```
-# For numix-cursor-theme
-Unknown option -f
-FAIL: src/config/alias.cursor xcursorgen: PNG error while reading x1/alias.png
-
-# For capitaine-cursors
-Warning: Option --without-gui= is deprecated
-Unknown option -e
-xcursorgen: PNG error while reading x1/alias.png
-```
-
-This reproduces the issue:
-```sh
-nix-build 'https://github.com/NixOS/nixpkgs/archive/35deaa45a182d18858ae56c300ab786bdb6cb621.tar.gz' -A numix-cursor-theme
-```
-
-The generated cursor files are valid with the previous commit:
-```sh
-nix-build 'https://github.com/NixOS/nixpkgs/archive/a45e68be364d751414a406bf78fadf9b60f8c606.tar.gz' -A numix-cursor-theme
-```
-
-**Notify maintainers**
-@jtojnar 
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.3.0-7648-generic, Pop!_OS, 18.04 LTS`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.7`
- - channels(root): `"nixpkgs-20.09pre236138.970b2b853d4"`
- - channels(stephane): `"home-manager, nixpkgs-21.03pre243895.72b9660dc18"`
- - nixpkgs: `/home/stephane/.nix-defexpr/channels/nixpkgs`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem (non-exhaustive)
-attribute:
-  - numix-cursor-theme
-  - capitaine-cursors
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/98481
+GitHub: https://github.com/NixOS/nixpkgs/pull/98482
+base-commit: 0f5099067829194dc63f74ee1459269fa096d35d
