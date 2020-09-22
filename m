@@ -1,64 +1,32 @@
-From: "adamlwgriffiths" <adamlwgriffiths@users.noreply.github.com>
+From: "HaoZeke" <HaoZeke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libvirt hooks run without bash context
-Date: Tue, 22 Sep 2020 07:31:39 +0000
-Message-ID: <98448@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doxyrest: init at master
+Date: Tue, 22 Sep 2020 08:01:04 +0000
+Message-ID: <98449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98448
-X-GitHub-Login: adamlwgriffiths
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98449
+X-GitHub-Login: HaoZeke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-This bug is partially related to #51152, in that a declarative method of adding the hooks would solve this.
+###### Motivation for this change
+Initialized a new package.
 
-Hooks (eg `/var/lib/libvirt/hooks/qemu`) normally start with `#!/usr/bin/env bash`.
-It seems this isn't valid within the libvirt context and causes the hook execution - and therefore the vm - to fail.
+###### Things done
 
-Instead I have had to work around this by using `#!/run/current-system/sw/bin/bash`.
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Copy hook script from here https://github.com/PassthroughPOST/VFIO-Tools/blob/master/libvirt_hooks/qemu to /var/lib/libvirt/hooks/qemu
-2. sudo systemctl restart libvirtd.service
-2. Run a VM
-3. VM fails with an error
-
-**Expected behavior**
-VM starts without error
-
-**Screenshots**
-![image](https://user-images.githubusercontent.com/1239156/93854383-fcb48780-fcf8-11ea-9bfe-90dc264f31c1.png)
-
-**Additional context**
-
-* Using `#!/usr/bin/env bash` does not fix the issue
-* Using `#!/run/current-system/sw/bin/bash` **does** fix the issue.
-
-This also applies to all hook scripts that are in turn executed by the hook itself.
-Eg. `qemu.d/<vm>/prepare/begin/start.sh`.
-
-**Notify maintainers**
-@fpletz
-
-**Metadata**
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.62, NixOS, 20.03.2913.4bd1938e03e (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.6`
- - channels(root): `"home-manager-20.03, nixos-20.03.2913.4bd1938e03e"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: libvirt
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/98448
+GitHub: https://github.com/NixOS/nixpkgs/pull/98449
+base-commit: 83162ab3b97d0e13b08e28938133381a7515c1e3
