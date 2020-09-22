@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PulseAudio fails to start on nixos-unstable with linuxPackages_latest.
-Date: Mon, 21 Sep 2020 22:44:16 +0000
-Message-ID: <95243.c696417986@nixpkgs.nixlore.dev>
-In-Reply-To: <95243@nixpkgs.nixlore.dev>
-References: <95243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] buildRustPackage: support custom targets
+Date: Tue, 22 Sep 2020 04:46:38 +0000
+Message-ID: <95542.rc492471741@nixpkgs.nixlore.dev>
+In-Reply-To: <95542.patch.512458c68a18@nixpkgs.nixlore.dev>
+References: <95542@nixpkgs.nixlore.dev> <95542.patch.512458c68a18@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95243#issuecomment-696417986
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95542#discussion_r492471741
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Possibly we might need the pulseaudio end of https://mail.gnome.org/archives/distributor-list/2020-September/msg00001.html, see #98470.
+> diff --git a/pkgs/build-support/rust/sysroot/default.nix b/pkgs/build-support/rust/sysroot/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    buildPackages.python3 buildPackages.python3.pkgs.toml
+> +  ];
+> +
+> +  unpackPhase = ''
+> +    python3 ${./cargo.py}
+> +  '';
+> +
+> +  RUSTC_SRC = rustPlatform.rustcSrc;
+
+Cool. so this works now without `./tools`?
