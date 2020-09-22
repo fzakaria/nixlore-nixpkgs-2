@@ -1,119 +1,262 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/syncoid: split in multiple systemd services and harden them
-Date: Tue, 22 Sep 2020 09:41:38 +0000
-Message-ID: <98455@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/syncoid: split in multiple systemd services
+Date: Tue, 22 Sep 2020 09:41:39 +0000
+Message-ID: <98455.patch.d05a1ab1e4c2@nixpkgs.nixlore.dev>
+In-Reply-To: <98455@nixpkgs.nixlore.dev>
+References: <98455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98455/commits/d05a1ab1e4c21a956d883af2252818c4ca486d1e
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Currently all syncoid commands are listed into a single script inside a single systemd service, hence if one command fails all the following commands are not run.
-Ping @lopsided98
-
-###### Things done
-- [X] Put each command into a dedicated systemd service.
-- [X] Add `interval` option per command, defaulting to the global `interval`.
-- [X] Hardening of the service:
-```
-$ systemd-analyze security syncoid-losurdo-home-julm-work.service
-  NAME                                                        DESCRIPTION                                                                    EXPOSURE
-✗ PrivateNetwork=                                             Service has access to the host's network                                            0.5
-✓ User=/DynamicUser=                                          Service runs under a static non-root user identity                                     
-✓ CapabilityBoundingSet=~CAP_SET(UID|GID|PCAP)                Service cannot change UID/GID identities/capabilities                                  
-✓ CapabilityBoundingSet=~CAP_SYS_ADMIN                        Service has no administrator privileges                                                
-✓ CapabilityBoundingSet=~CAP_SYS_PTRACE                       Service has no ptrace() debugging abilities                                            
-✗ RestrictAddressFamilies=~AF_(INET|INET6)                    Service may allocate Internet sockets                                               0.3
-✓ RestrictNamespaces=~CLONE_NEWUSER                           Service cannot create user namespaces                                                  
-✓ RestrictAddressFamilies=~…                                  Service cannot allocate exotic sockets                                                 
-✓ CapabilityBoundingSet=~CAP_(CHOWN|FSETID|SETFCAP)           Service cannot change file ownership/access mode/capabilities                          
-✓ CapabilityBoundingSet=~CAP_(DAC_*|FOWNER|IPC_OWNER)         Service cannot override UNIX file/IPC permission checks                                
-✓ CapabilityBoundingSet=~CAP_NET_ADMIN                        Service has no network configuration privileges                                        
-✓ CapabilityBoundingSet=~CAP_SYS_MODULE                       Service cannot load kernel modules                                                     
-✓ CapabilityBoundingSet=~CAP_SYS_RAWIO                        Service has no raw I/O access                                                          
-✓ CapabilityBoundingSet=~CAP_SYS_TIME                         Service processes cannot change the system clock                                       
-✗ DeviceAllow=                                                Service has a device ACL with some special devices                                  0.1
-✗ IPAddressDeny=                                              Service does not define an IP address allow list                                    0.2
-✓ KeyringMode=                                                Service doesn't share key material with other services                                 
-✓ NoNewPrivileges=                                            Service processes cannot acquire new privileges                                        
-✓ NotifyAccess=                                               Service child processes cannot alter service state                                     
-✓ PrivateDevices=                                             Service has no access to hardware devices                                              
-✓ PrivateMounts=                                              Service cannot install system mounts                                                   
-✓ PrivateTmp=                                                 Service has no access to other software's temporary files                              
-✓ PrivateUsers=                                               Service does not have access to other users                                            
-✓ ProtectClock=                                               Service cannot write to the hardware clock or system clock                             
-✓ ProtectControlGroups=                                       Service cannot modify the control group file system                                    
-✓ ProtectHome=                                                Service has no access to home directories                                              
-✓ ProtectKernelLogs=                                          Service cannot read from or write to the kernel log ring buffer                        
-✓ ProtectKernelModules=                                       Service cannot load or read kernel modules                                             
-✓ ProtectKernelTunables=                                      Service cannot alter kernel tunables (/proc/sys, …)                                    
-✓ ProtectSystem=                                              Service has strict read-only access to the OS file hierarchy                           
-✓ RestrictAddressFamilies=~AF_PACKET                          Service cannot allocate packet sockets                                                 
-✓ RestrictSUIDSGID=                                           SUID/SGID file creation by service is restricted                                       
-✓ SystemCallArchitectures=                                    Service may execute system calls only with native ABI                                  
-✓ SystemCallFilter=~@clock                                    System call allow list defined for service, and @clock is not included                 
-✓ SystemCallFilter=~@debug                                    System call allow list defined for service, and @debug is not included                 
-✓ SystemCallFilter=~@module                                   System call allow list defined for service, and @module is not included                
-✓ SystemCallFilter=~@mount                                    System call allow list defined for service, and @mount is not included                 
-✓ SystemCallFilter=~@raw-io                                   System call allow list defined for service, and @raw-io is not included                
-✓ SystemCallFilter=~@reboot                                   System call allow list defined for service, and @reboot is not included                
-✓ SystemCallFilter=~@swap                                     System call allow list defined for service, and @swap is not included                  
-✓ SystemCallFilter=~@privileged                               System call allow list defined for service, and @privileged is not included            
-✓ SystemCallFilter=~@resources                                System call allow list defined for service, and @resources is not included             
-✓ AmbientCapabilities=                                        Service process does not receive ambient capabilities                                  
-✓ CapabilityBoundingSet=~CAP_AUDIT_*                          Service has no audit subsystem access                                                  
-✓ CapabilityBoundingSet=~CAP_KILL                             Service cannot send UNIX signals to arbitrary processes                                
-✓ CapabilityBoundingSet=~CAP_MKNOD                            Service cannot create device nodes                                                     
-✓ CapabilityBoundingSet=~CAP_NET_(BIND_SERVICE|BROADCAST|RAW) Service has no elevated networking privileges                                          
-✓ CapabilityBoundingSet=~CAP_SYSLOG                           Service has no access to kernel logging                                                
-✓ CapabilityBoundingSet=~CAP_SYS_(NICE|RESOURCE)              Service has no privileges to change resource use parameters                            
-✓ RestrictNamespaces=~CLONE_NEWCGROUP                         Service cannot create cgroup namespaces                                                
-✓ RestrictNamespaces=~CLONE_NEWIPC                            Service cannot create IPC namespaces                                                   
-✓ RestrictNamespaces=~CLONE_NEWNET                            Service cannot create network namespaces                                               
-✓ RestrictNamespaces=~CLONE_NEWNS                             Service cannot create file system namespaces                                           
-✓ RestrictNamespaces=~CLONE_NEWPID                            Service cannot create process namespaces                                               
-✓ RestrictRealtime=                                           Service realtime scheduling access is restricted                                       
-✓ SystemCallFilter=~@cpu-emulation                            System call allow list defined for service, and @cpu-emulation is not included         
-✓ SystemCallFilter=~@obsolete                                 System call allow list defined for service, and @obsolete is not included              
-✓ RestrictAddressFamilies=~AF_NETLINK                         Service cannot allocate netlink sockets                                                
-✓ RootDirectory=/RootImage=                                   Service has its own root directory/image                                               
-✓ SupplementaryGroups=                                        Service has no supplementary groups                                                    
-✓ CapabilityBoundingSet=~CAP_MAC_*                            Service cannot adjust SMACK MAC                                                        
-✓ CapabilityBoundingSet=~CAP_SYS_BOOT                         Service cannot issue reboot()                                                          
-✓ Delegate=                                                   Service does not maintain its own delegated control group subtree                      
-✓ LockPersonality=                                            Service cannot change ABI personality                                                  
-✓ MemoryDenyWriteExecute=                                     Service cannot create writable executable memory mappings                              
-✓ RemoveIPC=                                                  Service user cannot leave SysV IPC objects around                                      
-✓ RestrictNamespaces=~CLONE_NEWUTS                            Service cannot create hostname namespaces                                              
-✓ UMask=                                                      Files created by service are accessible only by service's own user by default          
-✓ CapabilityBoundingSet=~CAP_LINUX_IMMUTABLE                  Service cannot mark files immutable                                                    
-✓ CapabilityBoundingSet=~CAP_IPC_LOCK                         Service cannot lock memory into RAM                                                    
-✓ CapabilityBoundingSet=~CAP_SYS_CHROOT                       Service cannot issue chroot()                                                          
-✓ ProtectHostname=                                            Service cannot change system host/domainname                                           
-✓ CapabilityBoundingSet=~CAP_BLOCK_SUSPEND                    Service cannot establish wake locks                                                    
-✓ CapabilityBoundingSet=~CAP_LEASE                            Service cannot create file leases                                                      
-✓ CapabilityBoundingSet=~CAP_SYS_PACCT                        Service cannot use acct()                                     
-✓ CapabilityBoundingSet=~CAP_SYS_TTY_CONFIG                   Service cannot issue vhangup()                                                         
-✓ CapabilityBoundingSet=~CAP_WAKE_ALARM                       Service cannot program timers that wake up the system                                  
-✗ RestrictAddressFamilies=~AF_UNIX                            Service may allocate local sockets                                                  0.1
-
-→ Overall exposure level for syncoid-losurdo-home-julm-work.service: 1.0 OK 🙂
-```
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98455
-base-commit: 97087745820218d37afb6360eebdc6063a21d93a
+ nixos/modules/services/backup/syncoid.nix | 169 ++++++++++++++++------
+ nixos/tests/sanoid.nix                    |   5 +-
+ 2 files changed, 127 insertions(+), 47 deletions(-)
+
+diff --git a/nixos/modules/services/backup/syncoid.nix b/nixos/modules/services/backup/syncoid.nix
+index b764db1f14e4..888ef20f642e 100644
+--- a/nixos/modules/services/backup/syncoid.nix
++++ b/nixos/modules/services/backup/syncoid.nix
+@@ -5,14 +5,15 @@ with lib;
+ let
+   cfg = config.services.syncoid;
+ 
+-  # Extract pool names of local datasets (ones that don't contain "@") that
+-  # have the specified type (either "source" or "target")
+-  getPools = type: unique (map (d: head (builtins.match "([^/]+).*" d)) (
+-    # Filter local datasets
+-    filter (d: !hasInfix "@" d)
+-    # Get datasets of the specified type
+-    (catAttrs type (attrValues cfg.commands))
+-  ));
++  # Extract the pool name of a local dataset (any dataset not containing "@")
++  localPoolName = d: optionals (d != null) (
++    let m = builtins.match "([^/@]+)[^@]*" d; in
++    optionals (m != null) m);
++
++  # Escape as required by: https://www.freedesktop.org/software/systemd/man/systemd.unit.html
++  escapeUnitName = name:
++    lib.concatMapStrings (s: if lib.isList s then "-" else s)
++    (builtins.split "[^a-zA-Z0-9_.\\-]+" name);
+ in {
+ 
+     # Interface
+@@ -77,6 +78,14 @@ in {
+         '';
+       };
+ 
++      service = mkOption {
++        type = types.attrs;
++        default = {};
++        description = ''
++          Systemd configuration common to all syncoid services.
++        '';
++      };
++
+       commands = mkOption {
+         type = types.attrsOf (types.submodule ({ name, ... }: {
+           options = {
+@@ -99,13 +108,7 @@ in {
+               '';
+             };
+ 
+-            recursive = mkOption {
+-              type = types.bool;
+-              default = false;
+-              description = ''
+-                Whether to also transfer child datasets.
+-              '';
+-            };
++            recursive = mkEnableOption ''the transfer of child datasets'';
+ 
+             sshKey = mkOption {
+               type = types.nullOr types.path;
+@@ -145,6 +148,14 @@ in {
+               '';
+             };
+ 
++            service = mkOption {
++              type = types.attrs;
++              default = {};
++              description = ''
++                Systemd configuration specific to this syncoid service.
++              '';
++            };
++
+             extraArgs = mkOption {
+               type = types.listOf types.str;
+               default = [];
+@@ -170,11 +181,15 @@ in {
+     # Implementation
+ 
+     config = mkIf cfg.enable {
+-      users =  {
++      users = {
+         users = mkIf (cfg.user == "syncoid") {
+           syncoid = {
+             group = cfg.group;
+             isSystemUser = true;
++            # For syncoid to be able to create /var/lib/syncoid/.ssh/
++            # and to use custom ssh_config or known_hosts.
++            home = "/var/lib/syncoid";
++            createHome = false;
+           };
+         };
+         groups = mkIf (cfg.group == "syncoid") {
+@@ -182,35 +197,99 @@ in {
+         };
+       };
+ 
+-      systemd.services.syncoid = {
+-        description = "Syncoid ZFS synchronization service";
+-        script = concatMapStringsSep "\n" (c: lib.escapeShellArgs
+-          ([ "${pkgs.sanoid}/bin/syncoid" ]
+-            ++ (optionals c.useCommonArgs cfg.commonArgs)
+-            ++ (optional c.recursive "-r")
+-            ++ (optionals (c.sshKey != null) [ "--sshkey" c.sshKey ])
+-            ++ c.extraArgs
+-            ++ [ "--sendoptions" c.sendOptions
+-                 "--recvoptions" c.recvOptions
+-                 "--no-privilege-elevation"
+-                 c.source c.target
+-               ])) (attrValues cfg.commands);
+-        after = [ "zfs.target" ];
+-        serviceConfig = {
+-          ExecStartPre = let
+-            allowCmd = permissions: pool: lib.escapeShellArgs [
+-              "+/run/booted-system/sw/bin/zfs" "allow"
+-              cfg.user (concatStringsSep "," permissions) pool
+-            ];
+-          in
+-            (map (allowCmd [ "hold" "send" "snapshot" "destroy" ]) (getPools "source")) ++
+-            (map (allowCmd [ "create" "mount" "receive" "rollback" ]) (getPools "target"));
+-          User = cfg.user;
+-          Group = cfg.group;
+-        };
+-        startAt = cfg.interval;
+-      };
++      systemd.services = mapAttrs' (name: c:
++        nameValuePair "syncoid-${escapeUnitName name}" (mkMerge [
++          { description = "Syncoid ZFS synchronization from ${c.source} to ${c.target}";
++            after = [ "zfs.target" ];
++            startAt = cfg.interval;
++            # syncoid may need zpool to get feature@extensible_dataset
++            path = [ "/run/booted-system/sw/bin/" ];
++            serviceConfig = {
++              ExecStartPre =
++                map (pool: lib.escapeShellArgs [
++                  "+/run/booted-system/sw/bin/zfs" "allow"
++                  cfg.user "bookmark,hold,send,snapshot,destroy" pool
++                  # Permissions snapshot and destroy are in case --no-sync-snap is not used
++                ]) (localPoolName c.source) ++
++                map (pool: lib.escapeShellArgs [
++                  "+/run/booted-system/sw/bin/zfs" "allow"
++                  cfg.user "create,mount,receive,rollback" pool
++                ]) (localPoolName c.target);
++              ExecStart = lib.escapeShellArgs ([ "${pkgs.sanoid}/bin/syncoid" ]
++                ++ optionals c.useCommonArgs cfg.commonArgs
++                ++ optional c.recursive "-r"
++                ++ optionals (c.sshKey != null) [ "--sshkey" c.sshKey ]
++                ++ c.extraArgs
++                ++ [ "--sendoptions" c.sendOptions
++                     "--recvoptions" c.recvOptions
++                     "--no-privilege-elevation"
++                     c.source c.target
++                   ]);
++              User = cfg.user;
++              Group = cfg.group;
++              StateDirectory = [ "syncoid" ];
++              StateDirectoryMode = "700";
++              # Prevent SSH control sockets of different syncoid services from interfering
++              PrivateTmp = true;
++              # Permissive access to /proc because syncoid
++              # calls ps(1) to detect ongoing `zfs receive`.
++              ProcSubset = "all";
++              ProtectProc = "default";
++
++              # The following options are only for optimizing:
++              # systemd-analyze security | grep syncoid-'*'
++              AmbientCapabilities = "";
++              CapabilityBoundingSet = "";
++              DeviceAllow = ["/dev/zfs"];
++              LockPersonality = true;
++              MemoryDenyWriteExecute = true;
++              NoNewPrivileges = true;
++              PrivateDevices = true;
++              PrivateMounts = true;
++              PrivateNetwork = mkDefault false;
++              PrivateUsers = true;
++              ProtectClock = true;
++              ProtectControlGroups = true;
++              ProtectHome = true;
++              ProtectHostname = true;
++              ProtectKernelLogs = true;
++              ProtectKernelModules = true;
++              ProtectKernelTunables = true;
++              ProtectSystem = "strict";
++              RemoveIPC = true;
++              RestrictAddressFamilies = [ "AF_UNIX" "AF_INET" "AF_INET6" ];
++              RestrictNamespaces = true;
++              RestrictRealtime = true;
++              RestrictSUIDSGID = true;
++              RootDirectory = "/run/syncoid/${escapeUnitName name}";
++              RootDirectoryStartOnly = true;
++              BindPaths = [ "/dev/zfs" ];
++              BindReadOnlyPaths = [ builtins.storeDir "/etc" "/run" "/bin/sh" ];
++              # Avoid useless mounting of RootDirectory= in the own RootDirectory= of ExecStart='s mount namespace.
++              InaccessiblePaths = ["-+/run/syncoid/${escapeUnitName name}"];
++              MountAPIVFS = true;
++              # Create RootDirectory= in the host's mount namespace.
++              RuntimeDirectory = [ "syncoid/${escapeUnitName name}" ];
++              RuntimeDirectoryMode = "700";
++              SystemCallFilter = [
++                "@system-service"
++                # Groups in @system-service which do not contain a syscall listed by:
++                # perf stat -x, 2>perf.log -e 'syscalls:sys_enter_*' syncoid …
++                # awk >perf.syscalls -F "," '$1 > 0 {sub("syscalls:sys_enter_","",$3); print $3}' perf.log
++                # systemd-analyze syscall-filter | grep -v -e '#' | sed -e ':loop; /^[^ ]/N; s/\n //; t loop' | grep $(printf ' -e \\<%s\\>' $(cat perf.syscalls)) | cut -f 1 -d ' '
++                "~@aio" "~@chown" "~@keyring" "~@memlock" "~@privileged"
++                "~@resources" "~@setuid" "~@sync" "~@timer"
++              ];
++              SystemCallArchitectures = "native";
++              # This is for BindPaths= and BindReadOnlyPaths=
++              # to allow traversal of directories they create in RootDirectory=.
++              UMask = "0066";
++            };
++          }
++          cfg.service
++          c.service
++        ])) cfg.commands;
+     };
+ 
+-    meta.maintainers = with maintainers; [ lopsided98 ];
++    meta.maintainers = with maintainers; [ julm lopsided98 ];
+   }
+diff --git a/nixos/tests/sanoid.nix b/nixos/tests/sanoid.nix
+index c691bfc08ef7..cac6d8101f54 100644
+--- a/nixos/tests/sanoid.nix
++++ b/nixos/tests/sanoid.nix
+@@ -44,7 +44,7 @@ in {
+           # Sync snapshot taken by sanoid
+           "pool/sanoid" = {
+             target = "root@target:pool/sanoid";
+-            extraArgs = [ "--no-sync-snap" ];
++            extraArgs = [ "--no-sync-snap" "--create-bookmark" ];
+           };
+           # Take snapshot and sync
+           "pool/syncoid".target = "root@target:pool/syncoid";
+@@ -92,8 +92,9 @@ in {
+     # Sync snapshots
+     target.wait_for_open_port(22)
+     source.succeed("touch /mnt/pool/syncoid/test.txt")
+-    source.systemctl("start --wait syncoid.service")
++    source.systemctl("start --wait syncoid-pool-sanoid.service")
+     target.succeed("cat /mnt/pool/sanoid/test.txt")
++    source.systemctl("start --wait syncoid-pool-syncoid.service")
+     target.succeed("cat /mnt/pool/syncoid/test.txt")
+   '';
+ })
