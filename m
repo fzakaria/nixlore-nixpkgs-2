@@ -1,55 +1,42 @@
 From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] lib/tests: Extend toPretty test for recursionLimit
-Date: Tue, 22 Sep 2020 16:42:16 +0000
-Message-ID: <98477.patch.72c6474a55b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] lib/debug: Switch traceSeqN to use toPretty's recursionLimit argument
+Date: Tue, 22 Sep 2020 16:42:17 +0000
+Message-ID: <98477.patch.7cf0c988d65d@nixpkgs.nixlore.dev>
 In-Reply-To: <98477@nixpkgs.nixlore.dev>
 References: <98477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98477/commits/72c6474a55b583de3208edc8e0a388c7a22444ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98477/commits/7cf0c988d65dc1c35aa41e9d2c6cc686973e94e7
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/tests/misc.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ lib/debug.nix | 13 +------------
+ 1 file changed, 1 insertion(+), 12 deletions(-)
 
-diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index 3a6db53c276d..05fa5fd8be72 100644
---- a/lib/tests/misc.nix
-+++ b/lib/tests/misc.nix
-@@ -486,7 +486,7 @@ runTests {
-   };
+diff --git a/lib/debug.nix b/lib/debug.nix
+index 2879f72ed2ba..51c04659a4ea 100644
+--- a/lib/debug.nix
++++ b/lib/debug.nix
+@@ -94,18 +94,7 @@ rec {
+        trace: { a = { b = {…}; }; }
+        => null
+    */
+-  traceSeqN = depth: x: y: with lib;
+-    let snip = v: if      isList  v then noQuotes "[…]" v
+-                  else if isAttrs v then noQuotes "{…}" v
+-                  else v;
+-        noQuotes = str: v: { __pretty = const str; val = v; };
+-        modify = n: fn: v: if (n == 0) then fn v
+-                      else if isList  v then map (modify (n - 1) fn) v
+-                      else if isAttrs v then mapAttrs
+-                        (const (modify (n - 1) fn)) v
+-                      else v;
+-    in trace (generators.toPretty { allowPrettyValues = true; }
+-               (modify depth snip x)) y;
++  traceSeqN = depth: x: y: trace (lib.generators.toPretty { recursionLimit = depth; } x) y;
  
-   testToPrettyMultiline = {
--    expr = mapAttrs (const (generators.toPretty { })) rec {
-+    expr = mapAttrs (const (generators.toPretty { recursionLimit = 3; })) rec {
-       list = [ 3 4 [ false ] ];
-       attrs = { foo = null; bar.foo = "baz"; };
-       newlinestring = "\n";
-@@ -499,6 +499,7 @@ runTests {
-         hello
-         there
-         test'';
-+      recursive = let x = { inherit x; }; in x;
-     };
-     expected = rec {
-       list = ''
-@@ -528,7 +529,14 @@ runTests {
-           hello
-           there
-           test''''';
--
-+      recursive = ''
-+        {
-+          x = {
-+            x = {
-+              x = { ... };
-+            };
-+          };
-+        }'';
-     };
-   };
- 
+   /* A combination of `traceVal` and `traceSeq` that applies a
+      provided function to the value to be traced after `deepSeq`ing
