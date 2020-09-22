@@ -1,21 +1,31 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjdk: add jdk11 jre and headless jre
-Date: Tue, 22 Sep 2020 08:29:33 +0000
-Message-ID: <98275.c696582134@nixpkgs.nixlore.dev>
-In-Reply-To: <98275@nixpkgs.nixlore.dev>
-References: <98275@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] purple-slack: 2019-08-19 - 2020-09-22
+Date: Tue, 22 Sep 2020 08:34:05 +0000
+Message-ID: <98451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98275#issuecomment-696582134
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98451
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for the attempt any way @raboof :).
+###### Motivation for this change
 
-:smile: :+1: 
+###### Things done
 
-> I think there's some value in the jre.nix
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x[ Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Proposed separately as #98383
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98451
+base-commit: e2145c0391e19a769ae2e85e14c5526f5a748899
