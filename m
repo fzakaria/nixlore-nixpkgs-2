@@ -1,71 +1,70 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] pythonPackages.adb-shell: init at 0.2.3
-Date: Tue, 22 Sep 2020 08:37:15 +0000
-Message-ID: <98452.patch.ce18187e34b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] pythonPackages.androidtv: init at 0.0.50
+Date: Tue, 22 Sep 2020 08:37:16 +0000
+Message-ID: <98452.patch.4bb55ce0895c@nixpkgs.nixlore.dev>
 In-Reply-To: <98452@nixpkgs.nixlore.dev>
 References: <98452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98452/commits/ce18187e34b0b1b194877ba9614f71e7c1afa1db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98452/commits/4bb55ce0895c4c4c9648d79271adebe6849ddec9
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/adb-shell/default.nix      | 32 +++++++++++++++++++
+ .../python-modules/androidtv/default.nix      | 31 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/adb-shell/default.nix
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/androidtv/default.nix
 
-diff --git a/pkgs/development/python-modules/adb-shell/default.nix b/pkgs/development/python-modules/adb-shell/default.nix
+diff --git a/pkgs/development/python-modules/androidtv/default.nix b/pkgs/development/python-modules/androidtv/default.nix
 new file mode 100644
-index 000000000000..9b2de53201ba
+index 000000000000..91140dc0bf1a
 --- /dev/null
-+++ b/pkgs/development/python-modules/adb-shell/default.nix
-@@ -0,0 +1,32 @@
-+{ aiofiles, buildPythonPackage, cryptography, fetchFromGitHub, isPy3k, lib
-+, libusb1, mock, pyasn1, python, pycryptodome, rsa }:
++++ b/pkgs/development/python-modules/androidtv/default.nix
+@@ -0,0 +1,31 @@
++{ aiofiles, adb-shell, buildPythonPackage, fetchFromGitHub, isPy3k, lib, mock
++, pure-python-adb, python }:
 +
 +buildPythonPackage rec {
-+  pname = "adb-shell";
-+  version = "0.2.3";
-+
-+  disabled = !isPy3k;
++  pname = "androidtv";
++  version = "0.0.50";
 +
 +  # pypi does not contain tests, using github sources instead
 +  src = fetchFromGitHub {
 +    owner = "JeffLIrion";
-+    repo = "adb_shell";
++    repo = "python-androidtv";
 +    rev = "v${version}";
-+    sha256 = "1ay598avmg656cxnc9phdx43z1plsrfjf9png9jwjwyhyjjiqxil";
++    sha256 = "1iqw40szwgzvhv3fbnx2wwfnw0d3clcwk9vsq1xsn30fjil2vl7b";
 +  };
 +
-+  propagatedBuildInputs = [ aiofiles cryptography libusb1 pyasn1 rsa ];
++  propagatedBuildInputs = [ adb-shell pure-python-adb ]
++    ++ lib.optionals (isPy3k) [ aiofiles ];
 +
-+  checkInputs = [ mock pycryptodome ];
++  checkInputs = [ mock ];
 +  checkPhase = ''
 +    ${python.interpreter} -m unittest discover -s tests -t .
 +  '';
 +
 +  meta = with lib; {
 +    description =
-+      "A Python implementation of ADB with shell and FileSync functionality.";
-+    homepage = "https://github.com/JeffLIrion/adb_shell";
-+    license = licenses.asl20;
++      "Communicate with an Android TV or Fire TV device via ADB over a network.";
++    homepage = "https://github.com/JeffLIrion/python-androidtv/";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ jamiemagee ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 757bf584c9ab..ae3644219aea 100644
+index ae3644219aea..f83a88f16445 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -164,6 +164,8 @@ in {
+@@ -282,6 +282,8 @@ in {
  
-   adb-homeassistant = callPackage ../development/python-modules/adb-homeassistant { };
+   amqplib = callPackage ../development/python-modules/amqplib { };
  
-+  adb-shell = callPackage ../development/python-modules/adb-shell { };
++  androidtv = callPackage ../development/python-modules/androidtv { };
 +
-   addic7ed-cli = callPackage ../development/python-modules/addic7ed-cli { };
+   androguard = callPackage ../development/python-modules/androguard { };
  
-   adguardhome= callPackage ../development/python-modules/adguardhome { };
+   aniso8601 = callPackage ../development/python-modules/aniso8601 { };
