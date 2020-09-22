@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] qrupdate: refactor, and assert blas && lapack compatibility
-Date: Tue, 22 Sep 2020 23:55:24 +0000
-Message-ID: <98499.rc493097095@nixpkgs.nixlore.dev>
+Date: Tue, 22 Sep 2020 23:58:03 +0000
+Message-ID: <98499.rc493097871@nixpkgs.nixlore.dev>
 In-Reply-To: <98499.rc493096867@nixpkgs.nixlore.dev>
 References: <98499@nixpkgs.nixlore.dev> <98499.rc493096867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98499#discussion_r493097095
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98499#discussion_r493097871
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >      homepage = "https://sourceforge.net/projects/qrupdate/";
 >      license = licenses.gpl3;
 
-Looks like `gpl3Plus` in this case, based on comments in `src/`
+I concluded as well.
