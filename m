@@ -1,26 +1,15 @@
-From: "HaoZeke" <HaoZeke@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doxyrest: init at master
-Date: Tue, 22 Sep 2020 14:40:36 +0000
-Message-ID: <98449.rc492790297@nixpkgs.nixlore.dev>
-In-Reply-To: <98449.rc492778976@nixpkgs.nixlore.dev>
-References: <98449@nixpkgs.nixlore.dev> <98449.rc492778976@nixpkgs.nixlore.dev>
+Subject: Re: Should dart and cache be made available when installing Flutter?
+Date: Tue, 22 Sep 2020 14:41:39 +0000
+Message-ID: <98405.c696766944@nixpkgs.nixlore.dev>
+In-Reply-To: <98405@nixpkgs.nixlore.dev>
+References: <98405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98449#discussion_r492790297
-X-GitHub-Login: HaoZeke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98405#issuecomment-696766944
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/documentation/doxyrest/default.nix b/pkgs/development/tools/documentation/doxyrest/default.nix
-> @@ -0,0 +1,27 @@
-> +{ stdenv, fetchgit, cmake, lib, expat, ragelDev, which, lua5 }:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "doxyrest";
-> +  # Somehow fetchFromGithub was ignoring submodules
-> +  src = fetchgit {
-> +    url = "https://github.com/vovkos/doxyrest_b";
-> +    rev = "3500bc0101c5ebe4921d8cca49b42e209e761971";
-
-It's much too old. A lot of fixes have been put in master since then.
+I think so, I think adding dart to flutter is something to improve on nix side too and I intend to do that soon :)
