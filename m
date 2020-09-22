@@ -1,72 +1,36 @@
 From: "Sarah Brofeldt" <sarah@qtr.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixos/apache-kafka: Use version-matched jre
-Date: Tue, 22 Sep 2020 06:51:16 +0000
-Message-ID: <98446.patch.fd02940262ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] apacheKafka: 2.5.0 -> 2.5.1 and adjust scala
+Date: Tue, 22 Sep 2020 06:51:17 +0000
+Message-ID: <98446.patch.f2edda94c5bd@nixpkgs.nixlore.dev>
 In-Reply-To: <98446@nixpkgs.nixlore.dev>
 References: <98446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98446/commits/fd02940262ab3b263bc979f6e28c6ed74ed9b41c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98446/commits/f2edda94c5bd25f8981ce00e85ee3f7ae4a79d1d
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Only 2.6.X recommends Scala 2.13, so use 2.12
 ---
- nixos/doc/manual/release-notes/rl-2105.xml   | 15 +++++++++++++++
- nixos/modules/services/misc/apache-kafka.nix |  9 ++++++++-
- 2 files changed, 23 insertions(+), 1 deletion(-)
+ pkgs/servers/apache-kafka/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2105.xml b/nixos/doc/manual/release-notes/rl-2105.xml
-index 9a1e6b6618df..e052632ecafd 100644
---- a/nixos/doc/manual/release-notes/rl-2105.xml
-+++ b/nixos/doc/manual/release-notes/rl-2105.xml
-@@ -562,6 +562,21 @@ self: super:
-      <xref linkend="opt-services.xserver.videoDrivers" /> no longer uses the deprecated <literal>cirrus</literal> and <literal>vesa</literal> device dependent X drivers by default. It also enables both <literal>amdgpu</literal> and <literal>nouveau</literal> drivers by default now.
-     </para>
-    </listitem>
-+   <listitem>
-+    <para>
-+      The <package>apacheKafka</package> packages are now built with
-+      version-matched JREs. Versions 2.6 and above, the ones that recommend it,
-+      use jdk11, while versions below remain on jdk8. The NixOS service has
-+      been adjusted to start the service using the same version as the package,
-+      adjustable with the new
-+      <link linkend="opt-services.apache-kafka.jre">services.apache-kafka.jre</link>
-+      option. Furthermore, the default list of
-+      <link linkend="opt-services.apache-kafka.jvmOptions">services.apache-kafka.jvmOptions</link>
-+      have been removed. You should set your own according to the
-+      <link xlink:href="https://kafka.apache.org/documentation/#java">upstream documentation</link>
-+      for your Kafka version.
-+    </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
- 
-diff --git a/nixos/modules/services/misc/apache-kafka.nix b/nixos/modules/services/misc/apache-kafka.nix
-index c1644c8f3658..69dfadfe54e0 100644
---- a/nixos/modules/services/misc/apache-kafka.nix
-+++ b/nixos/modules/services/misc/apache-kafka.nix
-@@ -106,6 +106,13 @@ in {
-       type = types.package;
+diff --git a/pkgs/servers/apache-kafka/default.nix b/pkgs/servers/apache-kafka/default.nix
+index e3ea6b6297ff..7ae0810f592f 100644
+--- a/pkgs/servers/apache-kafka/default.nix
++++ b/pkgs/servers/apache-kafka/default.nix
+@@ -12,9 +12,9 @@ let
+       jre = jre8;
      };
- 
-+    jre = mkOption {
-+      description = "The JRE with which to run Kafka";
-+      default = cfg.package.passthru.jre;
-+      defaultText = "pkgs.apacheKafka.passthru.jre";
-+      type = types.package;
-+    };
-+
+     "2.5" = {
+-      kafkaVersion = "2.5.0";
+-      scalaVersion = "2.13";
+-      sha256 = "0w3g7ii8x63m2blv2a8c491d0diczpliaqm9f7w5yn98hikh0aqi";
++      kafkaVersion = "2.5.1";
++      scalaVersion = "2.12";
++      sha256 = "1wn4iszrm2rvsfyyr515zx79k5m86davjkcwcwpxcgc4k3q0z7lv";
+       jre = jre8;
+     };
    };
- 
-   config = mkIf cfg.enable {
-@@ -126,7 +133,7 @@ in {
-       after = [ "network.target" ];
-       serviceConfig = {
-         ExecStart = ''
--          ${pkgs.jre}/bin/java \
-+          ${cfg.jre}/bin/java \
-             -cp "${cfg.package}/libs/*" \
-             -Dlog4j.configuration=file:${logConfig} \
-             ${toString cfg.jvmOptions} \
