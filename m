@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-passwordsafe: init at 3.99.2
-Date: Tue, 22 Sep 2020 12:54:56 +0000
-Message-ID: <98044.c696701957@nixpkgs.nixlore.dev>
-In-Reply-To: <98044@nixpkgs.nixlore.dev>
-References: <98044@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_hop:_2.5.1_=E2=86=92_3.3.0?=
+Date: Tue, 22 Sep 2020 14:26:23 +0000
+Message-ID: <97887.c696757361@nixpkgs.nixlore.dev>
+In-Reply-To: <97887@nixpkgs.nixlore.dev>
+References: <97887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98044#issuecomment-696701957
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97887#issuecomment-696757361
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using this package already for a while, works really well. Thank you for your work!
+Merged the `hop` fix into 20.09 as 6e313190635872b4fa650dac5c1fa990b44b3189
