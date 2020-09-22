@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcpp: add patch for CVE-2019-14274
-Date: Tue, 22 Sep 2020 14:01:06 +0000
-Message-ID: <97345.merged.1600783266@nixpkgs.nixlore.dev>
-In-Reply-To: <97345@nixpkgs.nixlore.dev>
-References: <97345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nlohmann_json: 3.7.3 -> 3.9.1
+Date: Tue, 22 Sep 2020 14:05:52 +0000
+Message-ID: <97266.reopened.1600783552@nixpkgs.nixlore.dev>
+In-Reply-To: <97266@nixpkgs.nixlore.dev>
+References: <97266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97345
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97266
+X-GitHub-Login: OmnipotentEntity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44a70c9e7dd634aaf233b47aab7be5995fc400d3.
+Reopened.
