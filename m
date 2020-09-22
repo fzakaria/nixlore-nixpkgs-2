@@ -1,36 +1,209 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] neo4j: 3.5.14 -> 4.1.1
-Date: Tue, 22 Sep 2020 05:58:14 +0000
-Message-ID: <98443@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] neo4j: 3.5.14 -> 4.1.1
+Date: Tue, 22 Sep 2020 05:58:15 +0000
+Message-ID: <98443.patch.8d2b738755af@nixpkgs.nixlore.dev>
+In-Reply-To: <98443@nixpkgs.nixlore.dev>
+References: <98443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98443/commits/8d2b738755afbb596e3c04d1b5f6c76e9fa153d7
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-wanted to use it for an upcoming project. Had difficulty using the 3.5 version, so i bumped it, and redid some of the module
-
-I'm not a big fan of how the state directory is created, but I'm not very knowledgeable with systemd.
-
-The nixosTests also seem to have a high degree of failure with "no space left on device". Not sure if it's hitting RAM or space issues. Most likely RAM issues.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98443
-base-commit: 479976340ae1963e2cedfe7c33fa81b8808d17f7
+ nixos/modules/services/databases/neo4j.nix | 47 +++++++++-------------
+ nixos/tests/neo4j.nix                      |  3 ++
+ pkgs/servers/nosql/neo4j/default.nix       | 25 +++++++-----
+ 3 files changed, 36 insertions(+), 39 deletions(-)
+
+diff --git a/nixos/modules/services/databases/neo4j.nix b/nixos/modules/services/databases/neo4j.nix
+index 09b453e75845..dcd605bbd4eb 100644
+--- a/nixos/modules/services/databases/neo4j.nix
++++ b/nixos/modules/services/databases/neo4j.nix
+@@ -35,24 +35,29 @@ let
+   serverConfig = pkgs.writeText "neo4j.conf" ''
+     # General
+     dbms.allow_upgrade=${boolToString cfg.allowUpgrade}
+-    dbms.connectors.default_listen_address=${cfg.defaultListenAddress}
++    dbms.default_listen_address=${cfg.defaultListenAddress}
+     dbms.read_only=${boolToString cfg.readOnly}
+     ${optionalString (cfg.workerCount > 0) ''
+       dbms.threads.worker_count=${toString cfg.workerCount}
+     ''}
+ 
+-    # Directories
++    # Directories (readonly)
+     dbms.directories.certificates=${cfg.directories.certificates}
+-    dbms.directories.data=${cfg.directories.data}
+-    dbms.directories.logs=${cfg.directories.home}/logs
+     dbms.directories.plugins=${cfg.directories.plugins}
++    dbms.directories.lib=${cfg.package}/share/neo4j/lib
+     ${optionalString (cfg.constrainLoadCsv) ''
+       dbms.directories.import=${cfg.directories.imports}
+-    ''}
++   ''}
++
++    # Directories (read and write)
++    dbms.directories.home=${cfg.directories.home}
++    dbms.directories.data=${cfg.directories.data}
++    dbms.directories.logs=${cfg.directories.home}/logs
++    dbms.directories.run=${cfg.directories.home}/run
+ 
+     # HTTP Connector
+     ${optionalString (cfg.http.enable) ''
+-      dbms.connector.http.enabled=${boolToString cfg.http.enable}
++      dbms.connector.http.enabled=${boolToString cfg.https.enable}
+       dbms.connector.http.listen_address=${cfg.http.listenAddress}
+     ''}
+     ${optionalString (!cfg.http.enable) ''
+@@ -66,17 +71,12 @@ let
+     # HTTPS Connector
+     dbms.connector.https.enabled=${boolToString cfg.https.enable}
+     dbms.connector.https.listen_address=${cfg.https.listenAddress}
+-    https.ssl_policy=${cfg.https.sslPolicy}
+ 
+     # BOLT Connector
+     dbms.connector.bolt.enabled=${boolToString cfg.bolt.enable}
+     dbms.connector.bolt.listen_address=${cfg.bolt.listenAddress}
+-    bolt.ssl_policy=${cfg.bolt.sslPolicy}
+     dbms.connector.bolt.tls_level=${cfg.bolt.tlsLevel}
+ 
+-    # neo4j-shell
+-    dbms.shell.enabled=${boolToString cfg.shell.enable}
+-
+     # SSL Policies
+     ${concatStringsSep "\n" sslPolicies}
+ 
+@@ -94,8 +94,10 @@ let
+     dbms.jvm.additional=-Djdk.tls.rejectClientInitiatedRenegotiation=true
+     dbms.jvm.additional=-Dunsupported.dbms.udc.source=tarball
+ 
+-    # Usage Data Collector
+-    dbms.udc.enabled=${boolToString cfg.udc.enable}
++    #dbms.memory.heap.initial_size=12000m
++    #dbms.memory.heap.max_size=12000m
++    #dbms.memory.pagecache.size=4g
++    #dbms.tx_state.max_off_heap_memory=8000m
+ 
+     # Extra Configuration
+     ${cfg.extraServerConfig}
+@@ -113,6 +115,8 @@ in {
+     (mkRemovedOptionModule [ "services" "neo4j" "port" ] "Use services.neo4j.http.listenAddress instead.")
+     (mkRemovedOptionModule [ "services" "neo4j" "boltPort" ] "Use services.neo4j.bolt.listenAddress instead.")
+     (mkRemovedOptionModule [ "services" "neo4j" "httpsPort" ] "Use services.neo4j.https.listenAddress instead.")
++    (mkRemovedOptionModule [ "services" "neo4j" "shell" "enabled" ] "shell.enabled was removed upstream")
++    (mkRemovedOptionModule [ "services" "neo4j" "udc" "enabled" ] "udc.enabled was removed upstream")
+   ];
+ 
+   ###### interface
+@@ -575,19 +579,6 @@ in {
+       '';
+     };
+ 
+-    udc = {
+-      enable = mkOption {
+-        type = types.bool;
+-        default = false;
+-        description = ''
+-          Enable the Usage Data Collector which Neo4j uses to collect usage
+-          data. Refer to the operations manual section on the
+-          <link xlink:href="https://neo4j.com/docs/operations-manual/current/configuration/usage-data-collector/">Usage Data Collector</link>
+-          for more information.
+-        '';
+-      };
+-    };
+-
+   };
+ 
+   ###### implementation
+@@ -619,7 +610,7 @@ in {
+         wantedBy = [ "multi-user.target" ];
+         after = [ "network.target" ];
+         environment = {
+-          NEO4J_HOME = "${cfg.package}/share/neo4j";
++          NEO4J_HOME = "${cfg.directories.home}";
+           NEO4J_CONF = "${cfg.directories.home}/conf";
+         };
+         serviceConfig = {
+@@ -658,6 +649,6 @@ in {
+     };
+ 
+   meta = {
+-    maintainers = with lib.maintainers; [ patternspandemic ];
++    maintainers = with lib.maintainers; [ patternspandemic jonringer ];
+   };
+ }
+diff --git a/nixos/tests/neo4j.nix b/nixos/tests/neo4j.nix
+index 32ee7f501b8b..a5394967c0c0 100644
+--- a/nixos/tests/neo4j.nix
++++ b/nixos/tests/neo4j.nix
+@@ -7,6 +7,9 @@ import ./make-test-python.nix {
+ 
+       {
+         services.neo4j.enable = true;
++        # require tls certs to be available
++        services.neo4j.https.enable = false;
++        services.neo4j.bolt.enable = false;
+       };
+   };
+ 
+diff --git a/pkgs/servers/nosql/neo4j/default.nix b/pkgs/servers/nosql/neo4j/default.nix
+index 743553f5f616..78999ed12214 100644
+--- a/pkgs/servers/nosql/neo4j/default.nix
++++ b/pkgs/servers/nosql/neo4j/default.nix
+@@ -1,39 +1,42 @@
+-{ stdenv, fetchurl, makeWrapper, jre8, which, gawk }:
++{ stdenv, fetchurl, makeWrapper, openjdk11, which, gawk }:
+ 
+ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "neo4j";
+-  version = "3.5.14";
++  version = "4.1.1";
+ 
+   src = fetchurl {
+     url = "https://neo4j.com/artifact.php?name=neo4j-community-${version}-unix.tar.gz";
+-    sha256 = "1zjb6cgk2lpzx6pq1cs5fh65in6b5ccpl1cgfiglgpjc948mnhzv";
++    sha256 = "0w8jgbk1fxwivjvasj5l63123wrsz4yfnbwpn78dyh7c1d93lrjg";
+   };
+ 
+-  buildInputs = [ makeWrapper jre8 which gawk ];
+-
++  nativeBuildInputs = [ makeWrapper ];
+ 
+   installPhase = ''
+     mkdir -p "$out/share/neo4j"
+     cp -R * "$out/share/neo4j"
+ 
+     mkdir -p "$out/bin"
+-    for NEO4J_SCRIPT in neo4j neo4j-admin neo4j-import cypher-shell
++    for NEO4J_SCRIPT in neo4j neo4j-admin cypher-shell
+     do
++        chmod +x "$out/share/neo4j/bin/$NEO4J_SCRIPT"
+         makeWrapper "$out/share/neo4j/bin/$NEO4J_SCRIPT" \
+             "$out/bin/$NEO4J_SCRIPT" \
+-            --prefix PATH : "${stdenv.lib.makeBinPath [ jre8 which gawk ]}" \
+-            --set JAVA_HOME "$jre8"
++            --prefix PATH : "${stdenv.lib.makeBinPath [ openjdk11 which gawk ]}" \
++            --set JAVA_HOME "${openjdk11}"
+     done
++
++    patchShebangs $out/share/neo4j/bin/neo4j-admin
++    # user will be asked to change password on first login
++    $out/bin/neo4j-admin set-initial-password neo4j
+   '';
+ 
+   meta = with stdenv.lib; {
+     description = "A highly scalable, robust (fully ACID) native graph database";
+     homepage = "http://www.neo4j.org/";
+     license = licenses.gpl3;
+-
+-    maintainers = [ maintainers.offline ];
+-    platforms = stdenv.lib.platforms.unix;
++    maintainers = with maintainers; [ jonringer offline ];
++    platforms = platforms.unix;
+   };
+ }
