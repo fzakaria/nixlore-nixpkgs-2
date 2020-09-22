@@ -1,31 +1,26 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "HaoZeke" <HaoZeke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] weather: cleanups, enable on all Unix platforms
-Date: Tue, 22 Sep 2020 14:36:17 +0000
-Message-ID: <98442.rc492786807@nixpkgs.nixlore.dev>
-In-Reply-To: <98442.patch.e05feccc4680@nixpkgs.nixlore.dev>
-References: <98442@nixpkgs.nixlore.dev> <98442.patch.e05feccc4680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doxyrest: init at master
+Date: Tue, 22 Sep 2020 14:40:36 +0000
+Message-ID: <98449.rc492790297@nixpkgs.nixlore.dev>
+In-Reply-To: <98449.rc492778976@nixpkgs.nixlore.dev>
+References: <98449@nixpkgs.nixlore.dev> <98449.rc492778976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98442#discussion_r492786807
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98449#discussion_r492790297
+X-GitHub-Login: HaoZeke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/weather/default.nix b/pkgs/applications/misc/weather/default.nix
-> @@ -1,41 +1,46 @@
-> [...]
-> +    installShellFiles
-> +    pythonPackages.wrapPython
-> +  ];
+> diff --git a/pkgs/development/tools/documentation/doxyrest/default.nix b/pkgs/development/tools/documentation/doxyrest/default.nix
+> @@ -0,0 +1,27 @@
+> +{ stdenv, fetchgit, cmake, lib, expat, ragelDev, which, lua5 }:
 > +
-> +  dontConfigure = true;
-> +  dontBuild = true;
-> +
-> +  installPhase = ''
+> +stdenv.mkDerivation rec {
+> +  name = "doxyrest";
+> +  # Somehow fetchFromGithub was ignoring submodules
+> +  src = fetchgit {
+> +    url = "https://github.com/vovkos/doxyrest_b";
+> +    rev = "3500bc0101c5ebe4921d8cca49b42e209e761971";
 
-```suggestion
-  # Upstream doesn't provide a setup.py or a like, so we follow:
-  # http://fungi.yuggoth.org/weather/doc/install.rst#id3
-  installPhase = ''
-```
+It's much too old. A lot of fixes have been put in master since then.
