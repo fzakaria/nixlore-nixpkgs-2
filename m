@@ -1,17 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] firefox, firefox-bin: 80.0.1 -> 81.0, firefox-esr: 78.2.0esr -> 78.3.0esr [High security fixes]
-Date: Tue, 22 Sep 2020 16:25:37 +0000
-Message-ID: <98469.r493640989@nixpkgs.nixlore.dev>
-In-Reply-To: <98469@nixpkgs.nixlore.dev>
-References: <98469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] t.py: init at 2020-04-11
+Date: Tue, 22 Sep 2020 16:26:07 +0000
+Message-ID: <98474.c696832468@nixpkgs.nixlore.dev>
+In-Reply-To: <98474@nixpkgs.nixlore.dev>
+References: <98474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98469#pullrequestreview-493640989
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98474#issuecomment-696832468
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kevincox <kevincox@users.noreply.github.com>
+@GrahamcOfBorg build t_py
