@@ -1,17 +1,33 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: use gold linker to speedup build
-Date: Tue, 22 Sep 2020 00:58:30 +0000
-Message-ID: <98331.c696457956@nixpkgs.nixlore.dev>
-In-Reply-To: <98331@nixpkgs.nixlore.dev>
-References: <98331@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] materia-theme: 20190912 -> 20200916
+Date: Tue, 22 Sep 2020 01:01:51 +0000
+Message-ID: <98434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98331#issuecomment-696457956
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98434
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IMHO what matters most is runtime performance of firefox. Which is why I've been trying to get around to implementing what https://github.com/NixOS/nixpkgs/issues/76484#issuecomment-673231152 describes.
+###### Motivation for this change
 
-That would switch the linker to `lld`, because it builds with `clang`.
+Update to version [20200916](https://github.com/nana-4/materia-theme/releases).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98434
+base-commit: 647be9d0ddd034a968191d005e49f0fe0b74a220
