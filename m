@@ -1,35 +1,62 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ikos:_2.1_=E2=86=92_3.0?=
-Date: Tue, 22 Sep 2020 20:02:57 +0000
-Message-ID: <98493@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ikos:_2.1_=E2=86=92_3.0?=
+Date: Tue, 22 Sep 2020 20:02:58 +0000
+Message-ID: <98493.patch.2834771b4c45@nixpkgs.nixlore.dev>
+In-Reply-To: <98493@nixpkgs.nixlore.dev>
+References: <98493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98493/commits/2834771b4c45b4e6f58a0b0ed889ea985daf857d
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes & improvements: https://github.com/nasa-sw-vnv/ikos/blob/master/RELEASE_NOTES.md#user-content-ikos-version-30-release-notes
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc/ @AtnNn maintainer
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98493
-base-commit: a1f8e0b4a12e19cb2d002c2f751e88e5e21bd378
+ pkgs/development/tools/analysis/ikos/default.nix | 8 ++++----
+ pkgs/top-level/all-packages.nix                  | 2 +-
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/ikos/default.nix b/pkgs/development/tools/analysis/ikos/default.nix
+index a7b7677484d2..7108e9311b82 100644
+--- a/pkgs/development/tools/analysis/ikos/default.nix
++++ b/pkgs/development/tools/analysis/ikos/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchFromGitHub, cmake, boost
++{ stdenv, lib, fetchFromGitHub, cmake, boost, tbb
+ , gmp, llvm, clang, sqlite, python3
+ , ocamlPackages, mpfr, ppl, doxygen, graphviz
+ }:
+@@ -11,16 +11,16 @@ in
+ 
+ stdenv.mkDerivation rec {
+   name = "ikos";
+-  version = "2.1";
++  version = "3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "NASA-SW-VnV";
+     repo = name;
+     rev = "v${version}";
+-    sha256 = "09nf47hpk5w5az4c0hcr5hhwvpz8zg1byyg185542cpzbq1xj8cb";
++    sha256 = "0k3kp1af0qx3l1x6a4sl4fm8qlwchjvwkvs2ck0fhfnc62q2im5f";
+   };
+ 
+-  buildInputs = [ cmake boost gmp clang llvm sqlite python
++  buildInputs = [ cmake boost tbb gmp clang llvm sqlite python
+                   ocamlPackages.apron mpfr ppl doxygen graphviz ];
+ 
+   cmakeFlags = [ "-DAPRON_ROOT=${ocamlPackages.apron}" ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 570e27b45ea8..d447f467665c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11168,7 +11168,7 @@ in
+   iconnamingutils = callPackage ../development/tools/misc/icon-naming-utils { };
+ 
+   ikos = callPackage ../development/tools/analysis/ikos {
+-    inherit (llvmPackages_7) stdenv clang llvm;
++    inherit (llvmPackages_9) stdenv clang llvm;
+   };
+ 
+   include-what-you-use = callPackage ../development/tools/analysis/include-what-you-use {
