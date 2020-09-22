@@ -1,17 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] t.py: init at 2020-04-11
-Date: Tue, 22 Sep 2020 15:43:40 +0000
-Message-ID: <98474.r493600518@nixpkgs.nixlore.dev>
-In-Reply-To: <98474@nixpkgs.nixlore.dev>
-References: <98474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] softmaker-office: remove /bin/ls intercept
+Date: Tue, 22 Sep 2020 15:53:06 +0000
+Message-ID: <98413.merged.1600789986@nixpkgs.nixlore.dev>
+In-Reply-To: <98413@nixpkgs.nixlore.dev>
+References: <98413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98474#pullrequestreview-493600518
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98413
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Just pass `buildPythonApplication` from `python3Packages` instead of the whole package set. This doesn't make a huge difference, but is more in line with other python applications in top level nixpkgs.
+Merged into master as 260f03f9e6e1c037d52c9b7ec5b902a62c57ef16.
