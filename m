@@ -1,89 +1,33 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sundials: assert that lapack and blas are compatible
-Date: Tue, 22 Sep 2020 22:01:40 +0000
-Message-ID: <98500.patch.16a01272ee2a@nixpkgs.nixlore.dev>
-In-Reply-To: <98500@nixpkgs.nixlore.dev>
-References: <98500@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] arpack: assert that blas and lapack are compatible
+Date: Tue, 22 Sep 2020 22:01:57 +0000
+Message-ID: <98501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98500/commits/16a01272ee2a9b6c0d3af0b356ee869912cfb63c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98501
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Instead of asserting that lapack and blas are both not using 64 bit
-index size, only make sure they are index size compatible. Plus, do it
-when evaluating buildInputs, per:
-https://github.com/NixOS/nixpkgs/pull/94892#discussion_r471110250
+###### Motivation for this change
 
-Don't pass SUNDIALS_INDEX_TYPE=int32_t if blas && lapack are compiled
-with 64 bit index size.
+Implement stuff I learned at https://savannah.gnu.org/bugs/?57591#comment112 .
 
-Bonus: Use checkTarget and not an overrided checkPhase, per:
-https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/explicit-phases.md
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- .../libraries/sundials/default.nix            | 27 ++++++++++++-------
- 1 file changed, 17 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/development/libraries/sundials/default.nix b/pkgs/development/libraries/sundials/default.nix
-index e1b4d375282e..2e1fd527e9a7 100644
---- a/pkgs/development/libraries/sundials/default.nix
-+++ b/pkgs/development/libraries/sundials/default.nix
-@@ -7,9 +7,8 @@
- , gfortran
- , suitesparse
- , lapackSupport ? true
--, kluSupport ? true }:
--
--assert (!blas.isILP64) && (!lapack.isILP64);
-+, kluSupport ? true
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "sundials";
-@@ -17,11 +16,14 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [
-     python
--  ] ++ stdenv.lib.optionals (lapackSupport) [
--    gfortran
--    blas
--    lapack
-   ]
-+    ++ stdenv.lib.optionals (lapackSupport)
-+    # Check that the same index size is used for both libraries
-+    (assert (blas.isILP64 == lapack.isILP64); [
-+      gfortran
-+      blas
-+      lapack
-+    ])
-   # KLU support is based on Suitesparse.
-   # It is tested upstream according to the section 1.1.4 of
-   # [INSTALL_GUIDE.pdf](https://raw.githubusercontent.com/LLNL/sundials/master/INSTALL_GUIDE.pdf)
-@@ -47,17 +49,22 @@ stdenv.mkDerivation rec {
-   cmakeFlags = [
-     "-DEXAMPLES_INSTALL_PATH=${placeholder "out"}/share/examples"
-   ] ++ stdenv.lib.optionals (lapackSupport) [
--    "-DSUNDIALS_INDEX_TYPE=int32_t"
-     "-DLAPACK_ENABLE=ON"
-     "-DLAPACK_LIBRARIES=${lapack}/lib/liblapack${stdenv.hostPlatform.extensions.sharedLibrary}"
-   ] ++ stdenv.lib.optionals (kluSupport) [
-     "-DKLU_ENABLE=ON"
-     "-DKLU_INCLUDE_DIR=${suitesparse.dev}/include"
-     "-DKLU_LIBRARY_DIR=${suitesparse}/lib"
--  ];
-+  ] ++ stdenv.lib.optionals (lapackSupport && !lapack.isILP64) [
-+    # Use the correct index type according to lapack which is supposed to be
-+    # the same index type compatible with blas, thanks to the assertion of
-+    # buildInputs
-+    "-DSUNDIALS_INDEX_TYPE=int32_t"
-+  ]
-+  ;
- 
-   doCheck = true;
--  checkPhase = "make test";
-+  checkTarget = "test";
- 
-   meta = with stdenv.lib; {
-     description = "Suite of nonlinear differential/algebraic equation solvers";
+GitHub: https://github.com/NixOS/nixpkgs/pull/98501
+base-commit: ff64cb724d3e1d4790c5b02caad217a4024f15fb
