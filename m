@@ -1,39 +1,17 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] _1password-gui: 0.8.6-2 -> 0.8.7
-Date: Tue, 22 Sep 2020 17:41:52 +0000
-Message-ID: <98482.patch.0dac5a3c6a8d@nixpkgs.nixlore.dev>
-In-Reply-To: <98482@nixpkgs.nixlore.dev>
-References: <98482@nixpkgs.nixlore.dev>
+Subject: Re: Some cursor themes contain empty cursor files (numix-cursor-theme, capitaine-cursors)
+Date: Tue, 22 Sep 2020 17:51:32 +0000
+Message-ID: <98481.c696879873@nixpkgs.nixlore.dev>
+In-Reply-To: <98481@nixpkgs.nixlore.dev>
+References: <98481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98482/commits/0dac5a3c6a8dc5046c5ec2dd2cfd515197b5ae05
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98481#issuecomment-696879873
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
+It turns out that https://gitlab.com/inkscape/inkscape/-/merge_requests/2056 did not re-introduce all of the legacy flags – it does not support using long options without equal sign and the short aliases.
 
-https://discussions.agilebits.com/discussion/115894/1password-development-preview-0-8-7
----
- pkgs/tools/security/1password-gui/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/security/1password-gui/default.nix b/pkgs/tools/security/1password-gui/default.nix
-index 17064cf913e8..ad3bb6eeb1b0 100644
---- a/pkgs/tools/security/1password-gui/default.nix
-+++ b/pkgs/tools/security/1password-gui/default.nix
-@@ -13,11 +13,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "1password";
--  version = "0.8.6-2";
-+  version = "0.8.7";
- 
-   src = fetchurl {
-     url = "https://onepassword.s3.amazonaws.com/linux/appimage/${pname}-${version}.AppImage";
--    sha256 = "1m7sql2y2kj94gr607n48m0h4b3rijyzvxrssyizv75spmxr4d5r";
-+    sha256 = "1101q5yavzl8imf8gqa3h929gcyy6lh7dy2dw0zs52qdcrb4z49j";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+I would suggest either patching the [build script](https://github.com/numixproject/numix-cursor-theme/blob/dd4fe40e7b1eb0308c577ea406360c083f12b8ac/build.sh#L53) as described in https://github.com/NixOS/nixpkgs/issues/86930 or adding the other legacy options to Inkscape.
