@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] vimPlugins.markdown-preview: init at 2020-09-09
-Date: Tue, 22 Sep 2020 16:18:44 +0000
-Message-ID: <97781.rc492867279@nixpkgs.nixlore.dev>
+Date: Tue, 22 Sep 2020 16:19:08 +0000
+Message-ID: <97781.rc492867548@nixpkgs.nixlore.dev>
 In-Reply-To: <97781.rc492449413@nixpkgs.nixlore.dev>
 References: <97781@nixpkgs.nixlore.dev> <97781.rc492449413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97781#discussion_r492867279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97781#discussion_r492867548
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      yarnLock = ./plugins/markdown-preview/yarn.lock;
 > +      yarnNix = ./plugins/markdown-preview/yarn.nix;
 
-This is mostly likely due to "Import from derivation" or IFD. Ofborg doesn't like you creating one derivation, then re-using outputs of that derivation to create another. Which is why you need to check-in the deps file, which eliminates one of the links in the import chain.
+@oxalica you've done some node work.
