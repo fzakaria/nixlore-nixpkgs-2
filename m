@@ -1,27 +1,15 @@
-From: "WhittlesJr" <WhittlesJr@users.noreply.github.com>
+From: "graham33" <graham33@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bacnet-stack: init at 1.0.0
-Date: Tue, 22 Sep 2020 18:30:36 +0000
-Message-ID: <96872.rc492948898@nixpkgs.nixlore.dev>
-In-Reply-To: <96872.rc492875777@nixpkgs.nixlore.dev>
-References: <96872@nixpkgs.nixlore.dev> <96872.rc492875777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] octave: use qt-5 mkDerivation for wrapQtAppsHook
+Date: Tue, 22 Sep 2020 21:09:27 +0000
+Message-ID: <96985.c696983119@nixpkgs.nixlore.dev>
+In-Reply-To: <96985@nixpkgs.nixlore.dev>
+References: <96985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96872#discussion_r492948898
-X-GitHub-Login: WhittlesJr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96985#issuecomment-696983119
+X-GitHub-Login: graham33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/bacnet-stack/default.nix b/pkgs/tools/networking/bacnet-stack/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +    sha256 = "078p7qsy9v6fl7pzwgcr72pgjqxfxmfxyqajih2zqlb5g5sf88vh";
-> +  };
-> +
-> +  hardeningDisable = [ "all" ];
-> +
-> +  buildPhase = ''
-> +    make BUILD=debug BACNET_PORT=linux BACDL_DEFINE=-DBACDL_BIP=1 BACNET_DEFINES=" -DPRINT_ENABLED=1 -DBACFILE -DBACAPP_ALL -DBACNET_PROPERTY_LISTS"
-> +  '';
-
-Do you want me to figure that out before merging? Or can I leave it as-is?
+@doronbehar that makes sense, thanks.  I'll update this PR to just use the right mkDerivation and test that, so we can either choose to merge or wait for a bigger refactoring.
