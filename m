@@ -1,31 +1,19 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/development/tools/omnisharp-roslyn/default.nix
-Date: Tue, 22 Sep 2020 02:02:20 +0000
-Message-ID: <98435.patch.fc3f2b8771ee@nixpkgs.nixlore.dev>
-In-Reply-To: <98435@nixpkgs.nixlore.dev>
-References: <98435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghc865Binary: disable stripping once again on ARMv8
+Date: Tue, 22 Sep 2020 02:16:32 +0000
+Message-ID: <98265.c696474808@nixpkgs.nixlore.dev>
+In-Reply-To: <98265@nixpkgs.nixlore.dev>
+References: <98265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98435/commits/fc3f2b8771ee362af78ad53015ddad99dbee8c7e
-X-GitHub-Login: ericdallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98265#issuecomment-696474808
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/omnisharp-roslyn/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> we could try to push it and see, but IIRC the stripping was done due to us hitting Hydra's output size limit (was it 2 GiB for sum of output NAR sizes
 
-diff --git a/pkgs/development/tools/omnisharp-roslyn/default.nix b/pkgs/development/tools/omnisharp-roslyn/default.nix
-index 089a5b0c32fd..11b6db6467d1 100644
---- a/pkgs/development/tools/omnisharp-roslyn/default.nix
-+++ b/pkgs/development/tools/omnisharp-roslyn/default.nix
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
-     mkdir -p $out/bin
-     cd ..
-     cp -r src $out/
--    rm -rf $out/src/.msbuild
-+    rm -r $out/src/.msbuild
-     cp -r ${msbuild}/lib/mono/msbuild $out/src/.msbuild
- 
-     chmod -R u+w $out/src
+Oh yeah, good memory.  This does sound familiar.  I think you're right here.  This appears to be the issue where it was discussed:
+
+https://github.com/NixOS/nixpkgs/issues/66277
