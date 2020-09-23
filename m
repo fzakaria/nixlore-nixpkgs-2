@@ -1,17 +1,15 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "elkowar" <elkowar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.irmin_1: remove at 1.4.0
-Date: Wed, 23 Sep 2020 15:18:00 +0000
-Message-ID: <98530.r494774693@nixpkgs.nixlore.dev>
-In-Reply-To: <98530@nixpkgs.nixlore.dev>
-References: <98530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fet-sh: 1.5 -> 1.7
+Date: Wed, 23 Sep 2020 15:29:47 +0000
+Message-ID: <98515.c697546302@nixpkgs.nixlore.dev>
+In-Reply-To: <98515@nixpkgs.nixlore.dev>
+References: <98515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98530#pullrequestreview-494774693
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98515#issuecomment-697546302
+X-GitHub-Login: elkowar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: alexfmpe <alexfmpe@users.noreply.github.com>
+looks good :+1:
