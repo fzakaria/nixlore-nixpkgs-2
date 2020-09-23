@@ -1,37 +1,32 @@
-From: "Lucus16" <Lucus16@users.noreply.github.com>
+From: "Lars Jellema" <lars.jellema@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] gnat: fix build
-Date: Wed, 23 Sep 2020 21:31:55 +0000
-Message-ID: <98596@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnat: fix build
+Date: Wed, 23 Sep 2020 21:31:56 +0000
+Message-ID: <98596.patch.a7e31cf5047c@nixpkgs.nixlore.dev>
+In-Reply-To: <98596@nixpkgs.nixlore.dev>
+References: <98596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98596/commits/a7e31cf5047ce4b3656238eb575119f2b0cdc2a8
 X-GitHub-Login: Lucus16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 (cherry picked from commit 7ea5b08cfcc5a4bdd206395f7f5922041df6178c)
-
-###### Motivation for this change
-
-backport of https://github.com/NixOS/nixpkgs/pull/98274
-
-ZHF: #97479
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98596
-base-commit: c8e389d512bf97b04fcba697b415a9857b8b44fe
+ pkgs/build-support/cc-wrapper/gnat-wrapper.sh | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/build-support/cc-wrapper/gnat-wrapper.sh b/pkgs/build-support/cc-wrapper/gnat-wrapper.sh
+index d3f7d382c19a..5714b228c595 100644
+--- a/pkgs/build-support/cc-wrapper/gnat-wrapper.sh
++++ b/pkgs/build-support/cc-wrapper/gnat-wrapper.sh
+@@ -15,6 +15,8 @@ if [[ -n "@coreutils_bin@" && -n "@gnugrep_bin@" ]]; then
+     PATH="@coreutils_bin@/bin:@gnugrep_bin@/bin"
+ fi
+ 
++cInclude=0
++
+ source @out@/nix-support/utils.bash
+ 
+ # Flirting with a layer violation here.
