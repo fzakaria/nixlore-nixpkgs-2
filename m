@@ -1,33 +1,65 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "Jean-Philippe Bernardy" <jeanphilippe.bernardy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] tensorflow-bin_2: 2.1.0 -> 2.3.0
-Date: Wed, 23 Sep 2020 04:29:43 +0000
-Message-ID: <98522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] tensorflow-tensorboard: 2.1.0 -> 2.2.0
+Date: Wed, 23 Sep 2020 04:29:44 +0000
+Message-ID: <98522.patch.3817350d51cc@nixpkgs.nixlore.dev>
+In-Reply-To: <98522@nixpkgs.nixlore.dev>
+References: <98522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98522/commits/3817350d51ccb213990332d6ba7807bdfb681920
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-After #95824 (tensorflow-build_2 upgrade) tensorflow-bin_2 should be upgraded aswell
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98522
-base-commit: 730751e73136c372b8e64617a6e49dc9752640a0
+ .../tensorflow-tensorboard/2/default.nix         | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tensorflow-tensorboard/2/default.nix b/pkgs/development/python-modules/tensorflow-tensorboard/2/default.nix
+index 945896dda018..5376b81c86ba 100644
+--- a/pkgs/development/python-modules/tensorflow-tensorboard/2/default.nix
++++ b/pkgs/development/python-modules/tensorflow-tensorboard/2/default.nix
+@@ -8,6 +8,7 @@
+ , futures
+ , absl-py
+ , google-auth-oauthlib
++, tensorboard-plugin-wit
+ }:
+ 
+ # tensorflow/tensorboard is built from a downloaded wheel, because
+@@ -16,20 +17,18 @@
+ 
+ buildPythonPackage rec {
+   pname = "tensorflow-tensorboard";
+-  version = "2.1.0";
++  version = "2.2.0";
+   format = "wheel";
+ 
+-  src = fetchPypi ({
++  disabled = ! isPy3k; # Python 2 not supported any more in version 2.2
++
++  src = fetchPypi {
+     pname = "tensorboard";
+     inherit version;
+     format = "wheel";
+-  } // (if isPy3k then {
+     python = "py3";
+-    sha256 = "1wpjdzhjpcdkyaahzd4bl71k4l30z5c55280ndiwj32hw70lxrp6";
+-  } else {
+-    python = "py2";
+-    sha256 = "1f805839xa36wxb7xac9fyxzaww92vw4d50vs6g61wnlr4byp00w";
+-  }));
++    sha256 = "1vdsgmr9i0nshcg884bfhr4rz5vnf90y8jdxdjx1319dmmsvqsxv";
++  };
+ 
+   propagatedBuildInputs = [
+     numpy
+@@ -39,6 +38,7 @@ buildPythonPackage rec {
+     grpcio
+     absl-py
+     google-auth-oauthlib
++    tensorboard-plugin-wit
+     # not declared in install_requires, but used at runtime
+     # https://github.com/NixOS/nixpkgs/issues/73840
+     wheel
