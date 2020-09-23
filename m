@@ -1,27 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] programs.neovim: init
-Date: Wed, 23 Sep 2020 15:49:50 +0000
-Message-ID: <98506.rc493702240@nixpkgs.nixlore.dev>
-In-Reply-To: <98506.rc493699488@nixpkgs.nixlore.dev>
-References: <98506@nixpkgs.nixlore.dev> <98506.rc493699488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Tree sitter update
+Date: Wed, 23 Sep 2020 16:15:12 +0000
+Message-ID: <98465.c697622611@nixpkgs.nixlore.dev>
+In-Reply-To: <98465@nixpkgs.nixlore.dev>
+References: <98465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98506#discussion_r493702240
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98465#issuecomment-697622611
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/neovim.nix b/nixos/modules/programs/neovim.nix
-> @@ -0,0 +1,183 @@
-> [...]
-> +      description = ''
-> +        Generate your init file from your list of plugins and custom commands,
-> +        and loads it from the store via <command>nvim -u /nix/store/hash-vimrc</command>
-> +
-> +        </para><para>
-> +
-> +        This option is mutually exclusive with <varname>extraConfig</varname>
-> +        and <varname>plugins</varname>.
-
-Do you even define these options anywhere?
+cc @Profpatsch . Not sure if you are a neovim user but the Pr allows the grammar to be used with neovim (scanner.cc needs to be compiled for some parsers).
