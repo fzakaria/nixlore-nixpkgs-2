@@ -1,35 +1,35 @@
-From: "ghuntley" <ghuntley@users.noreply.github.com>
+From: "Geoffrey Huntley" <ghuntley@ghuntley.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: add ghuntley
-Date: Wed, 23 Sep 2020 10:36:55 +0000
-Message-ID: <98552@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: add ghuntley
+Date: Wed, 23 Sep 2020 10:36:56 +0000
+Message-ID: <98552.patch.cf569267a27d@nixpkgs.nixlore.dev>
+In-Reply-To: <98552@nixpkgs.nixlore.dev>
+References: <98552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98552/commits/cf569267a27db51109102c5a5213ef9ec87b1b0b
 X-GitHub-Login: ghuntley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-Add @ghuntley to maintainers list
-
-###### Things done
-
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98552
-base-commit: 5bfe6004e1784b703202ad63b73e6c8bac2d146c
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index fd1b47603a80..a7cf2de7b064 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3149,6 +3149,12 @@
+     githubId = 3217744;
+     name = "Peter Ferenczy";
+   };
++  ghuntley = {
++    email = "ghuntley@ghuntley.com";
++    github = "ghuntley";
++    githubId = 127353;
++    name = "Geoffrey Huntley";
++  };
+   gila = {
+     email = "jeffry.molanus@gmail.com";
+     github = "gila";
