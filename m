@@ -1,50 +1,65 @@
-From: "WilliButz" <wbutz@cyberfnord.de>
+From: "astrojhgu" <astrojhgu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana: 7.1.5 -> 7.2.0
-Date: Wed, 23 Sep 2020 14:05:38 +0000
-Message-ID: <98566.patch.1a0a53ff8383@nixpkgs.nixlore.dev>
-In-Reply-To: <98566@nixpkgs.nixlore.dev>
-References: <98566@nixpkgs.nixlore.dev>
+Subject: NFS seems to be not able to restrict IPV6 address range
+Date: Wed, 23 Sep 2020 14:29:37 +0000
+Message-ID: <98567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98566/commits/1a0a53ff8383614e7690715906602cd05d6276e3
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98567
+X-GitHub-Login: astrojhgu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/grafana/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+**Describe the bug**
+A clear and concise description of what the bug is.
+In the `services.nfs.server.exports` option, I specified the IPV4 range as `192.168.1.0/24` and did not specify the ipv6 address. I thought it will automatically forbid access through ipv6. However, I find that I can mount the exported point from a machine with a global IPV6 address and this machine is not in the same subnet with the nfs server.
 
-diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
-index 0bcad77c4155..975c09225101 100644
---- a/pkgs/servers/monitoring/grafana/default.nix
-+++ b/pkgs/servers/monitoring/grafana/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "grafana";
--  version = "7.1.5";
-+  version = "7.2.0";
- 
-   excludedPackages = [ "release_publisher" ];
- 
-@@ -10,15 +10,15 @@ buildGoModule rec {
-     rev = "v${version}";
-     owner = "grafana";
-     repo = "grafana";
--    sha256 = "089z2x6jhiv5cx70vm7f1pyj5avappnaxrwah8jbnlkaz2kisp79";
-+    sha256 = "1pzsg6kr5kq5767plji7m6ssy2z9jxjp9zp182baxjd634mmclcx";
-   };
- 
-   srcStatic = fetchurl {
-     url = "https://dl.grafana.com/oss/release/grafana-${version}.linux-amd64.tar.gz";
--    sha256 = "0l1lw3y5w4s6qfkmclzc6h6hqwxqmxlppnwsq1zpm2hmrndy440j";
-+    sha256 = "003sn06r94m68b6l91cjr3xr3i7hq54ay0gb562i6y5swrfkqqwz";
-   };
- 
--  vendorSha256 = "0i0qdfh6cjdjg2mrrabm42427aaxs6a90ydb554ds14k6r4jdf8b";
-+  vendorSha256 = "1b33kibvfa1qgalqb9ngxqimcn92cy8sllsc81wc9gmz4giz9mn1";
- 
-   postPatch = ''
-     substituteInPlace pkg/cmd/grafana-server/main.go \
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Set the nfs related options as
+```
+services.nfs.server.enable = true;
+  	services.nfs.server.exports = ''
+    	/export/data1                 192.168.1.0/24 (rw,insecure,no_subtree_check) 
+''
+```
+2. check the ipv6 address of the nfs6 server with ip addr
+3. on an external machine that has enabled ipv6, run command
+```
+sudo mount '[ipv6 address]:/export/data1' /some/mounting/point
+```
+4. The mounting will succeed.
+
+**Expected behavior**
+A clear and concise description of what you expected to happen.
+As I didn't specify the ipv6 options in `servers.nfs.server.export`, shouldn't it disallow me from mounting the exported fs with a ipv6 address?
+
+**Screenshots**
+If applicable, add screenshots to help explain your problem.
+
+**Additional context**
+Add any other context about the problem here.
+
+**Notify maintainers**
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.62, NixOS, 20.03.2913.4bd1938e03e (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.6`
+ - channels(root): `"nixos-20.03"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/98567
