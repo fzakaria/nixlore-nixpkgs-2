@@ -1,27 +1,32 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.pysdl2: fix build
-Date: Wed, 23 Sep 2020 16:24:58 +0000
-Message-ID: <98300.rc493726558@nixpkgs.nixlore.dev>
-In-Reply-To: <98300.rc491710910@nixpkgs.nixlore.dev>
-References: <98300@nixpkgs.nixlore.dev> <98300.rc491710910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.09] pythonPackages.bcrypt: use 3.1.x for python older than 3.6
+Date: Wed, 23 Sep 2020 16:26:02 +0000
+Message-ID: <98222.r494838028@nixpkgs.nixlore.dev>
+In-Reply-To: <98222@nixpkgs.nixlore.dev>
+References: <98222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98300#discussion_r493726558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98222#pullrequestreview-494838028
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pysdl2/default.nix b/pkgs/development/python-modules/pysdl2/default.nix
-> @@ -21,15 +21,15 @@ buildPythonPackage rec {
-> [...]
-> -      "DLL(\"SDL2_image\")" "DLL('${SDL2_image}/lib/libSDL2_image${stdenv.hostPlatform.extensions.sharedLibrary}')"
-> +      "SDL2_image-path-from-nix" "${SDL2_image}/lib/libSDL2_image${stdenv.hostPlatform.extensions.sharedLibrary}"
->      substituteInPlace sdl2/sdlgfx.py --replace \
-> -     "DLL(\"SDL2_gfx\")" "DLL('${SDL2_gfx}/lib/libSDL2_gfx${stdenv.hostPlatform.extensions.sharedLibrary}')"
-> +      "SDL2_gfx-path-from-nix" "${SDL2_gfx}/lib/libSDL2_gfx${stdenv.hostPlatform.extensions.sharedLibrary}"
->      substituteInPlace sdl2/sdlmixer.py --replace \
-> -     "DLL(\"SDL2_mixer\")" "DLL('${SDL2_mixer}/lib/libSDL2_mixer${stdenv.hostPlatform.extensions.sharedLibrary}')"
-> +      "SDL2_mixer-path-from-nix" "${SDL2_mixer}/lib/libSDL2_mixer${stdenv.hostPlatform.extensions.sharedLibrary}"
+Approved.
 
-however, i forgot to post this review like 3 days ago. I think what you have works though
+LGTM
+
+failures are broken on target branch
+```
+https://github.com/NixOS/nixpkgs/pull/98222
+1 package marked as broken and skipped:
+python27Packages.junos-eznc
+
+1 package failed to build:
+python27Packages.trackpy
+
+34 packages built:
+mysql-workbench poretools python27Packages.Fabric python27Packages.ansible python27Packages.awkward python27Packages.bcrypt python27Packages.bkcharts python27Packages.docker python27Packages.drms python27Packages.duckdb python27Packages.flammkuchen python27Packages.flask-bcrypt python27Packages.imbalanced-learn python27Packages.ldaptor python27Packages.mapsplotlib python27Packages.moto python27Packages.ncclient python27Packages.pandas python27Packages.paramiko python27Packages.passlib python27Packages.privacyidea-ldap-proxy python27Packages.pwntools python27Packages.pysftp python27Packages.pytest-ansible python27Packages.robotframework-sshlibrary python27Packages.scp python27Packages.seaborn python27Packages.sshtunnel python27Packages.uproot python27Packages.uproot-methods python27Packages.vega_datasets python27Packages.vidstab python27Packages.yfinance syncthing-gtk
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
