@@ -1,36 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grip: 4.1.1 -> 4.2.0
-Date: Wed, 23 Sep 2020 10:03:06 +0000
-Message-ID: <98548.patch.d8424bad1987@nixpkgs.nixlore.dev>
-In-Reply-To: <98548@nixpkgs.nixlore.dev>
-References: <98548@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] python3Packages.fluent-logger: relax version for msgpack
+Date: Wed, 23 Sep 2020 10:08:22 +0000
+Message-ID: <98549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98548/commits/d8424bad19876c084913c9a2be75fa48093c0a18
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98549
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/grip/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Also add imports tests as we can't do more using the pip release
 
-diff --git a/pkgs/applications/misc/grip/default.nix b/pkgs/applications/misc/grip/default.nix
-index b1985be2c946..02544812eb12 100644
---- a/pkgs/applications/misc/grip/default.nix
-+++ b/pkgs/applications/misc/grip/default.nix
-@@ -2,11 +2,11 @@
- , curl, cdparanoia, libid3tag, ncurses, libtool }:
- 
- stdenv.mkDerivation rec {
--  name = "grip-4.1.1";
-+  name = "grip-4.2.0";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/grip/${name}.tar.gz";
--    sha256 = "1sbjgawb7qrinixybwi0adk7mpdfb565gkffp5gxxsw8fqd068fs";
-+    sha256 = "1si5kidwg0i2jg0brzyvjrzw24v3km2hdgd4kda1adzq81a3p1cs";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+(cherry picked from commit e3c1b8782a24286f8778baa784d9fbfd061cd1d5)
+
+###### Motivation for this change
+
+Initial PR: #98211
+ZHF: #97479
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98549
+base-commit: a780c60f9f7909586c18dc54dafd5e2490253857
