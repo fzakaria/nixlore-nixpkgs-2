@@ -1,36 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome-user-docs: 3.36.2 -> 3.38.0
-Date: Wed, 23 Sep 2020 05:59:18 +0000
-Message-ID: <98528.patch.73afe10c1338@nixpkgs.nixlore.dev>
-In-Reply-To: <98528@nixpkgs.nixlore.dev>
-References: <98528@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] minizinc: 2.4.3 -> unstable-2020-09-22
+Date: Wed, 23 Sep 2020 05:59:48 +0000
+Message-ID: <98529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98528/commits/73afe10c13382ab40a0cedf75e2d165e12bccd07
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98529
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/documentation/gnome-user-docs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+fixes regression in latest bison parser
 
-diff --git a/pkgs/data/documentation/gnome-user-docs/default.nix b/pkgs/data/documentation/gnome-user-docs/default.nix
-index 294f210c21ff..91abb04116a9 100644
---- a/pkgs/data/documentation/gnome-user-docs/default.nix
-+++ b/pkgs/data/documentation/gnome-user-docs/default.nix
-@@ -9,11 +9,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-user-docs";
--  version = "3.36.2";
-+  version = "3.38.0";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnome-user-docs/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0n4rbrq5zww6gjjmicyw5hlvzi8azc6m4sisak15snkp6v4f93qr";
-+    sha256 = "12pfvivsgz4qvx3y6zndxln28fgvbdv2kjy6l892i4f5bmdxplrq";
-   };
- 
-   nativeBuildInputs = [
+ZHF: #97479
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @sheenobu
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98529
+base-commit: 5e23b769d1734020a01abb7f7d7fd7b7287f802a
