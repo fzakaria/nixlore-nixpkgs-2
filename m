@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "maxxk" <maxxk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crun: 0.14.1 -> 0.15
-Date: Wed, 23 Sep 2020 17:04:34 +0000
-Message-ID: <98570.merged.1600880674@nixpkgs.nixlore.dev>
-In-Reply-To: <98570@nixpkgs.nixlore.dev>
-References: <98570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [20.09] python3Packages.parse: 1.16.0 -> 1.18.0, python-docx: run behave tests
+Date: Wed, 23 Sep 2020 17:17:28 +0000
+Message-ID: <98569.c697728628@nixpkgs.nixlore.dev>
+In-Reply-To: <98569@nixpkgs.nixlore.dev>
+References: <98569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98570
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98569#issuecomment-697728628
+X-GitHub-Login: maxxk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6519c87c667f69988f38feec1fbd186d12ceb97.
+Sorry, forgot about the rebase.
