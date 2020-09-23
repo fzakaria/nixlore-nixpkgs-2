@@ -1,37 +1,34 @@
-From: "Jamie McClymont" <jamie@kwiius.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/test-driver: re-introduce .nested
-Date: Wed, 23 Sep 2020 12:17:27 +0000
-Message-ID: <98562.patch.efc8d7fb1cd5@nixpkgs.nixlore.dev>
-In-Reply-To: <98562@nixpkgs.nixlore.dev>
-References: <98562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-manual: link to sources
+Date: Wed, 23 Sep 2020 12:30:17 +0000
+Message-ID: <98563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98562/commits/efc8d7fb1cd5293538c1d0029294968aeae5643f
-X-GitHub-Login: JJJollyjim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98563
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/lib/test-driver/test-driver.py | 8 ++++++++
- 1 file changed, 8 insertions(+)
+###### Motivation for this change
 
-diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
-index b76fc25671c2..a4bd0c7fc682 100644
---- a/nixos/lib/test-driver/test-driver.py
-+++ b/nixos/lib/test-driver/test-driver.py
-@@ -336,6 +336,14 @@ class Machine:
-     def log(self, message: str) -> None:
-         self.logger.info(message)
- 
-+    @contextmanager
-+    def nested(self, message: str) -> Iterator[None]:
-+        self.logger.info(message)
-+        tic = time.time()
-+        yield
-+        toc = time.time()
-+        self.logger.info("({:.2f}s)".format(toc - tic))
-+
-     def execute(self, command: str) -> Tuple[int, str]:
-         self.connect()
- 
+I wanted to contribute to the nixos-manual but it took me a while to figure out
+where it sources were. This should make that easier ;).
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98563
+base-commit: d1e6dc3574563fc10fc378c6a0db152cff68d87d
