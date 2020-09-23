@@ -1,27 +1,35 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] suitesparse: 5.7.2 -> 5.8.1
-Date: Wed, 23 Sep 2020 06:03:31 +0000
-Message-ID: <98485.rc493217330@nixpkgs.nixlore.dev>
-In-Reply-To: <98485.rc493032207@nixpkgs.nixlore.dev>
-References: <98485@nixpkgs.nixlore.dev> <98485.rc493032207@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.irmin_1: remove at 1.4.0
+Date: Wed, 23 Sep 2020 06:04:31 +0000
+Message-ID: <98530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98485#discussion_r493217330
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98530
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/suitesparse/default.nix b/pkgs/development/libraries/science/math/suitesparse/default.nix
-> @@ -41,8 +44,6 @@ stdenv.mkDerivation rec {
->      "INSTALL=${placeholder "out"}"
->      "INSTALL_INCLUDE=${placeholder "dev"}/include"
->      "JOBS=$(NIX_BUILD_CORES)"
-> -    "BLAS=-lblas"
-> -    "LAPACK=-llapack"
->      "MY_METIS_LIB=-lmetis"
->    ] ++ stdenv.lib.optionals blas.isILP64 [
+###### Motivation for this change
 
-I think that on Darwin it will try to link against `Accelerate` unless `BLAS`/`LAPACK` are set.
+https://github.com/NixOS/nixpkgs/pull/96995#issuecomment-686906839
 
-https://github.com/DrTimothyAldenDavis/SuiteSparse/blob/1869379f464f0f8dac471edb4e6d010b2b0e639d/SuiteSparse_config/SuiteSparse_config.mk#L368
+cc @marsam @alexfmpe 
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98530
+base-commit: 5e23b769d1734020a01abb7f7d7fd7b7287f802a
