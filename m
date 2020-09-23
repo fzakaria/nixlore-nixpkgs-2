@@ -1,70 +1,54 @@
 From: "onsails" <onsails@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/15] vimPlugins.completion-buffers: init at 2020-09-26
-Date: Wed, 23 Sep 2020 11:59:08 +0000
-Message-ID: <98560.patch.9dc13101bc7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/15] vimPlugins.nvim-highlite: init at 2020-11-18
+Date: Wed, 23 Sep 2020 11:59:09 +0000
+Message-ID: <98560.patch.9c773d9a6bcd@nixpkgs.nixlore.dev>
 In-Reply-To: <98560@nixpkgs.nixlore.dev>
 References: <98560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98560/commits/9dc13101bc7f64c21900d60cb44ff305bc5633d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98560/commits/9c773d9a6bcddc233346e2d9a2c52e121b5cdc4b
 X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vim-plugins/generated.nix    | 18 +++++++++++++++---
+ pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
  pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 16 insertions(+), 3 deletions(-)
+ 2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 677ef1748fad..4054d290c615 100644
+index 4054d290c615..e9a737508891 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -556,6 +556,18 @@ let
-     meta.homepage = "https://github.com/rhysd/committia.vim/";
+@@ -2626,6 +2626,18 @@ let
+     meta.homepage = "https://github.com/sakhnik/nvim-gdb/";
    };
  
-+  completion-buffers = buildVimPluginFrom2Nix {
-+    pname = "completion-buffers";
-+    version = "2020-09-26";
++  nvim-highlite = buildVimPluginFrom2Nix {
++    pname = "nvim-highlite";
++    version = "2020-11-18";
 +    src = fetchFromGitHub {
-+      owner = "steelsojka";
-+      repo = "completion-buffers";
-+      rev = "441a58b77c04409e8ccb35fd4970598ae551462f";
-+      sha256 = "14q5n7h5kaqf71cfd9mlhwb0xsihm6d3kizrxhlfnzxk6zkn8p0s";
++      owner = "Iron-E";
++      repo = "nvim-highlite";
++      rev = "b8b78237b8002f6a1cda1a205db11770ca748777";
++      sha256 = "136zd50kj3mzvh5m1f73spbfl7wsmac7676p8yhw4mhg9wv0vv7w";
 +    };
-+    meta.homepage = "https://github.com/steelsojka/completion-buffers/";
++    meta.homepage = "https://github.com/Iron-E/nvim-highlite/";
 +  };
 +
-   completion-nvim = buildVimPluginFrom2Nix {
-     pname = "completion-nvim";
-     version = "2020-11-16";
-@@ -2676,12 +2688,12 @@ let
- 
-   nvim-treesitter = buildVimPluginFrom2Nix {
-     pname = "nvim-treesitter";
--    version = "2020-11-17";
-+    version = "2020-11-18";
-     src = fetchFromGitHub {
-       owner = "nvim-treesitter";
-       repo = "nvim-treesitter";
--      rev = "00d5408527ffff3deffc750a8f46c1e916e730b8";
--      sha256 = "1fdpvq0613j0sdadw3nng895vhvhj4x504nd0x255qdn7k8l7pl8";
-+      rev = "289cdc9da8f7f21dcbf814032e9277ef0e9790a0";
-+      sha256 = "0fqsl6rva6rb0zdpkv8myn7x5frxg5nmjykhx0jxc23zx5q65nj3";
-     };
-     meta.homepage = "https://github.com/nvim-treesitter/nvim-treesitter/";
-   };
+   nvim-hs-vim = buildVimPluginFrom2Nix {
+     pname = "nvim-hs-vim";
+     version = "2020-08-29";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 1ea2b5acc056..0f9b712d85ce 100644
+index 0f9b712d85ce..25126eef5a4b 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -491,6 +491,7 @@ slashmili/alchemist.vim
- sodapopcan/vim-twiggy
- solarnz/arcanist.vim
- sonph/onehalf
-+steelsojka/completion-buffers
- stefandtw/quickfix-reflector.vim
- stephpy/vim-yaml
- sunaku/vim-dasht
+@@ -165,6 +165,7 @@ idris-hackers/idris-vim
+ Inazuma110/deoplete-greek
+ inkarkat/vim-SyntaxRange
+ int3/vim-extradite
++Iron-E/nvim-highlite
+ itchyny/calendar.vim
+ itchyny/lightline.vim
+ itchyny/thumbnail.vim
