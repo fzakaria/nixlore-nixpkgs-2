@@ -1,35 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] truvari: 1.3.4 -> 2.0.2, add new dependencies & fix build
-Date: Wed, 23 Sep 2020 00:21:41 +0000
-Message-ID: <98283.rc493104507@nixpkgs.nixlore.dev>
-In-Reply-To: <98283.rc492495984@nixpkgs.nixlore.dev>
-References: <98283@nixpkgs.nixlore.dev> <98283.rc492495984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.haskell-language-server: Add aliases with ghc version
+Date: Wed, 23 Sep 2020 00:34:47 +0000
+Message-ID: <98504.c697053329@nixpkgs.nixlore.dev>
+In-Reply-To: <98504@nixpkgs.nixlore.dev>
+References: <98504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98283#discussion_r493104507
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98504#issuecomment-697053329
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytabix/default.nix b/pkgs/development/python-modules/pytabix/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +
-> +  buildInputs = [ zlib ];
-> +
-> +  doCheck = !isPy3k;
-> +  preCheck = ''
-> +    substituteInPlace test/test.py \
-> +      --replace 'test_remote_file' 'dont_test_remote_file'
-> +  '';
+Well, if people install just haskell-language-server and ghc from pkgs.haskellPackages, yeah, they are fine.
 
-I believe it was an encoding error:
+But imagine they have a project with a ghc 8.6.5 in one nix-shell, another one with 8.10.2 in the next but by default they have haskell-language-server with 8.8.4 installed. If people want to install hls globally but work with different ghcs in different projects they need the wrapper.
 
-.... 
-but I can no longer reproduce it....
-```
-https://github.com/NixOS/nixpkgs/pull/98283
-11 packages built:
-bwa python27Packages.acebinf python27Packages.pytabix python37Packages.acebinf python37Packages.bwapy python37Packages.pytabix python38Packages.acebinf python38Packages.bwapy python38Packages.pytabix tebreak truvari
-```
+My next step is if we can maybe activate hydra-builds for haskell.packages.ghcxxx.haskell-language-server. Like we do with pandoc or stack. Then maybe users can install hls flexibly for all versions they need.
