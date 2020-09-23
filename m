@@ -1,55 +1,49 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/18] darwin (Big Sur): tbd based stdenv
-Date: Wed, 23 Sep 2020 08:02:57 +0000
-Message-ID: <98541@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/18] stdenv/darwin: bump bootstrap tools
+Date: Wed, 23 Sep 2020 08:02:58 +0000
+Message-ID: <98541.patch.7f1a82d4761e@nixpkgs.nixlore.dev>
+In-Reply-To: <98541@nixpkgs.nixlore.dev>
+References: <98541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98541/commits/7f1a82d4761ecced506035ee175160c2f3b5fe39
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+This new version has tapi support, which is needed to build the new
+stubs based libSystem, etc. and Big Sur support.
 
-This is an implementation of Text API (tapi, or `.tbd` files) based stdenv and Frameworks for Darwin. Closes #91748 and #19906.
-
-As of Big Sur the macOS filesystem no longer contains `.dylib` files and instead has a precomputed dyld cache. As a result the nixpkgs stdenv cannot link on Big Sur which vastly reduces the usability.
-
-Apple's SDK uses Text API descriptions of the contents of shared libraries.  These `.tbd` files are straightforward YAML, can be passed directly to the linker and behave exactly like having `.dylib` or framework files. The current implementation of the Darwin stdenv uses a combination of proxy dyld libraries and direct symlinks to system libraries. Switching from the proxy libraries and symlinks to linking against these `.tbd` files is an improvement to compatibility and reproducibility.
-
-There are two main options for sources of `.tbd` files: Apple's SDK, or generating them from an existing installation of macOS via `tapi stubify`. I assert that generating them is less likely to cause legal complications than deriving them from Apple's SDK. The [darwin-stubs][] repository contains appropriate stubs generated from macOS 10.12.6. Technically either source should be trivially interchangeable so we're not locked into either here.
-
-If this branch is merged, then nixpkgs will be usable on Big Sur but not bootstrappable. The bootstrap environment requires the construction of a libSystem proxy in order to run the bootstrap tools. This shouldn't be much of a problem since a usable stdenv will be available from the binary cache. The easy solution is to regenerate the bootstrap tools once again after these changes have propagated.
-
-I've spent some time testing on Big Sur and have been able to build my regular nix-darwin system closure which includes components written in rust, go, haskell (ghc), ruby, python, and using qt5. Note that the qt5 patch included here is the simplest thing that can work and is not generally applicable to upstream. I'm assuming upstream will produce a correct fix soon.
-
-Prerequisites:
- - [x] Transfer https://github.com/thefloweringash/darwin-stubs to the NixOS GitHub organization
- - [x] Wait for staging to be merged to master for bootstrap-tools changes in #93912
- - [ ] Review and merge "stdenv/darwin: put compiler-rt into bootstrap tarball" #94426
- - [x] Update bootstrap tools from hydra, ~including review and merge of "stdenv/darwin: assemble full clang toolchain" #94427~
-
-This PR will need to be updated after these prerequisites are satisfied. Opening now as a draft to have a description of the overall plan and to tie the prerequisites together.
-
-cc @matthewbauer and @LnL7
-
-[darwin-stubs]: https://github.com/thefloweringash/darwin-stubs
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+You can verify the provenance of these yourself by checking Hydra here:
+https://hydra.nixos.org/build/128192471
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98541
-base-commit: ca6e7454a46ae484505c697e09b5a814320ec640
+ pkgs/stdenv/darwin/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+index 58da8b71b650..5540216b0d8b 100644
+--- a/pkgs/stdenv/darwin/default.nix
++++ b/pkgs/stdenv/darwin/default.nix
+@@ -7,15 +7,15 @@
+ # Allow passing in bootstrap files directly so we can test the stdenv bootstrap process when changing the bootstrap tools
+ , bootstrapFiles ? let
+   fetch = { file, sha256, executable ? true }: import <nix/fetchurl.nix> {
+-    url = "http://tarballs.nixos.org/stdenv-darwin/x86_64/d5bdfcbfe6346761a332918a267e82799ec954d2/${file}";
++    url = "http://tarballs.nixos.org/stdenv-darwin/x86_64/5ab5783e4f46c373c6de84deac9ad59b608bb2e6/${file}";
+     inherit (localSystem) system;
+     inherit sha256 executable;
+   }; in {
+-    sh      = fetch { file = "sh";    sha256 = "07wm33f1yzfpcd3rh42f8g096k4cvv7g65p968j28agzmm2s7s8m"; };
+-    bzip2   = fetch { file = "bzip2"; sha256 = "0y9ri2aprkrp2dkzm6229l0mw4rxr2jy7vvh3d8mxv2698v2kdbm"; };
+-    mkdir   = fetch { file = "mkdir"; sha256 = "0sb07xpy66ws6f2jfnpjibyimzb71al8n8c6y4nr8h50al3g90nr"; };
+-    cpio    = fetch { file = "cpio";  sha256 = "0r5c54hg678w7zydx27bzl9p3v9fs25y5ix6vdfi1ilqim7xh65n"; };
+-    tarball = fetch { file = "bootstrap-tools.cpio.bz2"; sha256 = "18hp5w6klr8g307ap4368r255qpzg9r0vwg9vqvj8f2zy1xilcjf"; executable = false; };
++    sh      = fetch { file = "sh";    sha256 = "sha256-nbb4XEk3go7ttiWrQyKQMLzPr+qUnwnHkWMtVCZsMCs="; };
++    bzip2   = fetch { file = "bzip2"; sha256 = "sha256-ybnA+JWrKhXSfn20+GVKXkHFTp2Zt79hat8hAVmsUOc="; };
++    mkdir   = fetch { file = "mkdir"; sha256 = "sha256-nmvMxmfcY41/60Z/E8L9u0vgePW5l30Dqw1z+Nr02Hk="; };
++    cpio    = fetch { file = "cpio";  sha256 = "sha256-cB36rN3NLj19Tk37Kc5bodMFMO+mCpEQkKKo0AEMkaU="; };
++    tarball = fetch { file = "bootstrap-tools.cpio.bz2"; sha256 = "sha256-kh2vKmjCr/HvR06czZbxUxV5KDRxSF27M6nN3cyofRI="; executable = false; };
+   }
+ }:
+ 
