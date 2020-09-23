@@ -1,15 +1,27 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] notebook: fix tests on darwin, 6.1.3 -> 6.1.4
-Date: Wed, 23 Sep 2020 13:14:59 +0000
-Message-ID: <98486.c697356544@nixpkgs.nixlore.dev>
-In-Reply-To: <98486@nixpkgs.nixlore.dev>
-References: <98486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cri-o: add `networkDir` option
+Date: Wed, 23 Sep 2020 13:16:48 +0000
+Message-ID: <98086.rc493576002@nixpkgs.nixlore.dev>
+In-Reply-To: <98086.rc493234854@nixpkgs.nixlore.dev>
+References: <98086@nixpkgs.nixlore.dev> <98086.rc493234854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98486#issuecomment-697356544
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98086#discussion_r493576002
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace I fixed the editorconfig test
+> diff --git a/nixos/modules/virtualisation/cri-o.nix b/nixos/modules/virtualisation/cri-o.nix
+> @@ -80,60 +85,67 @@ in
+> [...]
+> +        ''}
+> +      '';
+> +
+> +      # Enable common /etc/containers configuration
+> +      virtualisation.containers.enable = true;
+> +
+> +      # Loopback should be always added independently if a custom network dir is used or not
+> +      environment.etc."cni/net.d/99-loopback.conf".source = copyFile "${pkgs.cri-o-unwrapped.src}/contrib/cni/99-loopback.conf";
+
+Indeed, thank you! :pray: Changed as suggested.
