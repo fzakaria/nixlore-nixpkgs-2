@@ -1,40 +1,54 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "samuelgrf" <samuelgrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] skypeforlinux: 8.63.0.76 -> 8.64.0.81
-Date: Wed, 23 Sep 2020 07:17:29 +0000
-Message-ID: <98535.patch.29620dbaa90b@nixpkgs.nixlore.dev>
-In-Reply-To: <98535@nixpkgs.nixlore.dev>
-References: <98535@nixpkgs.nixlore.dev>
+Subject: [20.09] plasma5: printer dialog not working
+Date: Wed, 23 Sep 2020 07:19:37 +0000
+Message-ID: <98536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98535/commits/29620dbaa90b17b5c265ec8825f536bfe7fc9b10
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98536
+X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/skypeforlinux/default.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+The printer dialog in the Plasma 5 taskbar doesn't work and outputs this error message:
+```
+Error loading QML file: file:///nix/store/anghgivrxfzkkag6s8rkxb6dr25p29i1-print-manager-20.08.1/share/plasma/plasmoids/org.kde.plasma.printmanager/contents/ui/printmanager.qml:64:34: Type PopupDialog unavailable
+file:///nix/store/anghgivrxfzkkag6s8rkxb6dr25p29i1-print-manager-20.08.1/share/plasma/plasmoids/org.kde.plasma.printmanager/contents/ui/PopupDialog.qml:81:23: Type PrinterItem unavailable
+file:///nix/store/anghgivrxfzkkag6s8rkxb6dr25p29i1-print-manager-20.08.1/share/plasma/plasmoids/org.kde.plasma.printmanager/contents/ui/PrinterItem.qml:28:1: Type PlasmaExtras.ExpandableListItem unavailable
+file:///nix/store/sgi7dk5siyfarhq30piyx6f7m1wpk0kc-plasma-framework-5.73.0-bin/lib/qt-5.12.7/qml/org/kde/plasma/extras/ExpandableListItem.qml:20:1: module "QtQuick" version 2.14 is not installed
+```
 
-diff --git a/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix b/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix
-index bdcaf3bd6085..bc5fa0e1f125 100644
---- a/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix
-@@ -7,7 +7,7 @@ let
- 
-   # Please keep the version x.y.0.z and do not update to x.y.76.z because the
-   # source of the latter disappears much faster.
--  version = "8.63.0.76";
-+  version = "8.64.0.81";
- 
-   rpath = stdenv.lib.makeLibraryPath [
-     alsaLib
-@@ -65,7 +65,7 @@ let
-           "https://mirror.cs.uchicago.edu/skype/pool/main/s/skypeforlinux/skypeforlinux_${version}_amd64.deb"
-           "https://web.archive.org/web/https://repo.skype.com/deb/pool/main/s/skypeforlinux/skypeforlinux_${version}_amd64.deb"
-         ];
--        sha256 = "0gmrk1giabr53imiwdflf6ykwpcj2q5zn3bynvrncnhivsbvaavy";
-+        sha256 = "0p6sp45kabm97p3hp3wp087b3k42m26ji99kzhpsz3n9vzjiczjh";
-       }
-     else
-       throw "Skype for linux is not supported on ${stdenv.hostPlatform.system}";
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Enable the plasma desktop.
+2. Have the printer widget in your taskbar, or add it to your desktop.
+
+**Screenshots**
+![Screenshot_20200922_092032](https://user-images.githubusercontent.com/67663538/93979201-5068b480-fd7d-11ea-9af7-90d9a3d5914a.png)
+
+**Additional context**
+This issue also happens on a newly created user with an empty home directory.
+
+**Notify maintainers**
+@ttuegel @andir @edolstra @flokli
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.8.7-zen1, NixOS, 20.09alpha290.3b8ddb2f1ee (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(root): `"home-manager, nixos-20.09alpha290.3b8ddb2f1ee, nixos-unstable-21.03pre244365.06b27898a45"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:plasma5
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/98536
