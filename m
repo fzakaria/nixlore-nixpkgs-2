@@ -1,35 +1,37 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ipfs: 0.6.0 -> 0.7.0
-Date: Wed, 23 Sep 2020 11:05:20 +0000
-Message-ID: <98554@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ipfs: remove executable bit from systemd units
+Date: Wed, 23 Sep 2020 11:05:21 +0000
+Message-ID: <98554.patch.1a382e983f9d@nixpkgs.nixlore.dev>
+In-Reply-To: <98554@nixpkgs.nixlore.dev>
+References: <98554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98554/commits/1a382e983f9db3ebfc8cf50c2aa036452ef931ee
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/ipfs/go-ipfs/releases/tag/v0.7.0
-
-Pinning go114 is no longer necessary with this version.
-Also fix a warning because of the system units being executable and a warning during the build because `mv` tried to move a directory into itself.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+IPFS would complain with warnings like
+Configuration file /nix/store/...-ipfs-0.6.0/etc/systemd/system/ipfs.service is marked executable. Please remove executable permission bits. Proceeding anyway.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98554
-base-commit: 5bfe6004e1784b703202ad63b73e6c8bac2d146c
+ pkgs/applications/networking/ipfs/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/ipfs/default.nix b/pkgs/applications/networking/ipfs/default.nix
+index dbc6dc97ef20..a91058af8908 100644
+--- a/pkgs/applications/networking/ipfs/default.nix
++++ b/pkgs/applications/networking/ipfs/default.nix
+@@ -27,9 +27,9 @@ buildGoModule rec {
+   vendorSha256 = null;
+ 
+   postInstall = ''
+-    install -D misc/systemd/ipfs.service $out/etc/systemd/system/ipfs.service
+-    install -D misc/systemd/ipfs-api.socket $out/etc/systemd/system/ipfs-api.socket
+-    install -D misc/systemd/ipfs-gateway.socket $out/etc/systemd/system/ipfs-gateway.socket
++    install --mode=444 -D misc/systemd/ipfs.service $out/etc/systemd/system/ipfs.service
++    install --mode=444 -D misc/systemd/ipfs-api.socket $out/etc/systemd/system/ipfs-api.socket
++    install --mode=444 -D misc/systemd/ipfs-gateway.socket $out/etc/systemd/system/ipfs-gateway.socket
+     substituteInPlace $out/etc/systemd/system/ipfs.service \
+       --replace /usr/bin/ipfs $out/bin/ipfs
+   '';
