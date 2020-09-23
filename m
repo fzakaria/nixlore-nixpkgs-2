@@ -1,43 +1,27 @@
-From: "William Kral" <william.kral@gmail.com>
+From: "wkral" <wkral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.gym: fix dependency constraints
-Date: Wed, 23 Sep 2020 20:49:08 +0000
-Message-ID: <98591.patch.c097e85a2f4b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gym: fix dependency constraints
+Date: Wed, 23 Sep 2020 20:54:38 +0000
+Message-ID: <98591.c697967373@nixpkgs.nixlore.dev>
 In-Reply-To: <98591@nixpkgs.nixlore.dev>
 References: <98591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98591/commits/c097e85a2f4b06c90a353810aab4cc79420de63e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98591#issuecomment-697967373
 X-GitHub-Login: wkral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gym/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 98591` [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/gym/default.nix b/pkgs/development/python-modules/gym/default.nix
-index 7588135e33c3..482b2c64aae2 100644
---- a/pkgs/development/python-modules/gym/default.nix
-+++ b/pkgs/development/python-modules/gym/default.nix
-@@ -14,8 +14,10 @@ buildPythonPackage rec {
- 
-   postPatch = ''
-     substituteInPlace setup.py \
--      --replace "pyglet>=1.2.0,<=1.3.2" "pyglet"
-+      --replace "pyglet>=1.2.0,<=1.3.2" "pyglet" \
-+      --replace "cloudpickle>=1.2.0,<1.4.0" "cloudpickle~=1.2"
-   '';
-+  # cloudpickle range has been expanded in package but not yet released
- 
-   propagatedBuildInputs = [
-     numpy requests six pyglet scipy cloudpickle
-@@ -24,6 +26,8 @@ buildPythonPackage rec {
-   # The test needs MuJoCo that is not free library.
-   doCheck = false;
- 
-+  pythonImportCheck = [ "gym" ];
-+
-   meta = with lib; {
-     description = "A toolkit by OpenAI for developing and comparing your reinforcement learning agents";
-     homepage = "https://gym.openai.com/";
+  1 package failed to build:
+
+- python37Packages.rl-coach
+
+  5 packages built:
+
+- python37Packages.baselines
+- python37Packages.gym
+- python37Packages.roboschool
+- python38Packages.gym
+- python38Packages.roboschool
