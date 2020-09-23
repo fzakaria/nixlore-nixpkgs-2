@@ -1,15 +1,15 @@
-From: "hauleth" <hauleth@users.noreply.github.com>
+From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elixir-ls: init at 0.5.0
-Date: Wed, 23 Sep 2020 14:18:50 +0000
-Message-ID: <97245.c697429824@nixpkgs.nixlore.dev>
-In-Reply-To: <97245@nixpkgs.nixlore.dev>
-References: <97245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nlohmann_json: 3.7.3 -> 3.9.1
+Date: Wed, 23 Sep 2020 14:46:50 +0000
+Message-ID: <97266.c697475845@nixpkgs.nixlore.dev>
+In-Reply-To: <97266@nixpkgs.nixlore.dev>
+References: <97266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97245#issuecomment-697429824
-X-GitHub-Login: hauleth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97266#issuecomment-697475845
+X-GitHub-Login: OmnipotentEntity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have updated my repo with overlay. Now it can be mostly copied to the NixPkgs almost as is. It adds support for ElixirLS, ErlangLS and Sourcer as well as adding `fetchMixDeps` and `buildMix'` derivation builders.
+Nix has been patched.  Just need to patiently wait for the nix patch to make it to a release, or need to include it as a patch in this PR. https://github.com/NixOS/nix/pull/4040
