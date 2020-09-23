@@ -1,13 +1,13 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lockdep: 4.1.2 -> 5.0.21, fix build, enable tests
-Date: Wed, 23 Sep 2020 06:23:47 +0000
-Message-ID: <98184.r494235019@nixpkgs.nixlore.dev>
-In-Reply-To: <98184@nixpkgs.nixlore.dev>
-References: <98184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octopus-caller: 0.6.3 -> 0.7.0
+Date: Wed, 23 Sep 2020 06:24:01 +0000
+Message-ID: <98427.r494235439@nixpkgs.nixlore.dev>
+In-Reply-To: <98427@nixpkgs.nixlore.dev>
+References: <98427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98184#pullrequestreview-494235019
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98427#pullrequestreview-494235439
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,8 +16,12 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 98184 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+Result of `nixpkgs-review pr 98427` [1](https://github.com/Mic92/nixpkgs-review)
 
-- lockdep
+  1 package built:
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- octopus-caller
+
+Binary confirmed to work.
+
+Reviewed-by: danieldk <danieldk@users.noreply.github.com>
