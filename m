@@ -1,38 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-jira: 1.0.23 -> 1.0.24
-Date: Wed, 23 Sep 2020 09:51:11 +0000
-Message-ID: <98546.patch.5b1381f619e0@nixpkgs.nixlore.dev>
-In-Reply-To: <98546@nixpkgs.nixlore.dev>
-References: <98546@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [20.09] Backport google resumable media
+Date: Wed, 23 Sep 2020 09:57:45 +0000
+Message-ID: <98547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98546/commits/5b1381f619e0e103858c46d599e8e9aa39a6cdb5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98547
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/go-jira/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/go-jira/default.nix b/pkgs/applications/misc/go-jira/default.nix
-index 7844a6a593ce..8b3ca1e2d8de 100644
---- a/pkgs/applications/misc/go-jira/default.nix
-+++ b/pkgs/applications/misc/go-jira/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "go-jira";
--  version = "1.0.23";
-+  version = "1.0.24";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "go-jira";
-     repo = "jira";
--    sha256 = "0qk5ifjxkqisvgv066rw8xj2zszc9mhc0by4338xjd7ng10jkk7b";
-+    sha256 = "1qpimh39hsg75mb32hlvxmd7jj5b0cmhdkqz3dizfcnidllr3grd";
-   };
- 
-   vendorSha256 = "18jwxnkv94lsxfv57ga519knxm077cc8chp5c992ipk58a04nv18";
+Initial PR: #97768
+ZHF: #97479
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98547
+base-commit: a780c60f9f7909586c18dc54dafd5e2490253857
