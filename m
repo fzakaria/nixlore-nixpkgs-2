@@ -1,21 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.magnetico: wait for open port and make curl actually fail
-Date: Wed, 23 Sep 2020 16:23:23 +0000
-Message-ID: <98244.r494835788@nixpkgs.nixlore.dev>
-In-Reply-To: <98244@nixpkgs.nixlore.dev>
-References: <98244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjdk: add derivation to generate bespoke minimal JRE's
+Date: Wed, 23 Sep 2020 16:24:07 +0000
+Message-ID: <98383.c697638097@nixpkgs.nixlore.dev>
+In-Reply-To: <98383@nixpkgs.nixlore.dev>
+References: <98383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98244#pullrequestreview-494835788
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98383#issuecomment-697638097
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 98244 [1](https://github.com/Mic92/nixpkgs-review)
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Right - I'd like to keep that outside the scope of this PR though :)
