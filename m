@@ -1,27 +1,32 @@
-From: "wkral" <wkral@users.noreply.github.com>
+From: "karthikiyengar" <karthikiyengar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gym: fix dependency constraints
-Date: Wed, 23 Sep 2020 20:54:38 +0000
-Message-ID: <98591.c697967373@nixpkgs.nixlore.dev>
-In-Reply-To: <98591@nixpkgs.nixlore.dev>
-References: <98591@nixpkgs.nixlore.dev>
+Subject: Autorandr service config does not specify the correct kill mode
+Date: Wed, 23 Sep 2020 21:13:15 +0000
+Message-ID: <98592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98591#issuecomment-697967373
-X-GitHub-Login: wkral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98592
+X-GitHub-Login: karthikiyengar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 98591` [1](https://github.com/Mic92/nixpkgs-review)
+**Describe the bug**
+As of autorandr 1.6, the service definition was changed per [this](https://github.com/phillipberndt/autorandr/issues/111) issue so that processed spawned by hooks aren't killed.
 
-  1 package failed to build:
 
-- python37Packages.rl-coach
+**To Reproduce**
+Try spawning a long living process from autorandr hooks
 
-  5 packages built:
+**Expected behavior**
+The processes should not be killed
 
-- python37Packages.baselines
-- python37Packages.gym
-- python37Packages.roboschool
-- python38Packages.gym
-- python38Packages.roboschool
+**Additional context**
+IIUC, this can be rectified by adding `KillMode=process` [here](https://github.com/NixOS/nixpkgs-channels/blob/nixos-unstable/nixos/modules/services/misc/autorandr.nix#L40)
+
+I would have tested and PRed this myself, but I'm not super familiar with Nix at the moment :-(
+
+**Notify maintainers**
+@globin @gnidorah
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/98592
