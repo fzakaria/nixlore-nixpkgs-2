@@ -1,31 +1,35 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "ghuntley" <ghuntley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zero-ice: skip patchPhase
-Date: Wed, 23 Sep 2020 10:19:21 +0000
-Message-ID: <98551.patch.3cd057810042@nixpkgs.nixlore.dev>
-In-Reply-To: <98551@nixpkgs.nixlore.dev>
-References: <98551@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: add ghuntley
+Date: Wed, 23 Sep 2020 10:36:55 +0000
+Message-ID: <98552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98551/commits/3cd057810042bab22f29c768649b0d094e6ec8b0
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98552
+X-GitHub-Login: ghuntley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/zeroc-ice/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/zeroc-ice/default.nix b/pkgs/development/libraries/zeroc-ice/default.nix
-index 9c9c5a6b0011..6d032c64ad94 100644
---- a/pkgs/development/libraries/zeroc-ice/default.nix
-+++ b/pkgs/development/libraries/zeroc-ice/default.nix
-@@ -15,6 +15,8 @@ let
-       sha256 = "1psryc2ql1cp91xd3f8jz84mdaqvwzkdq2pr96nwn03ds4cd88wh";
-     };
- 
-+    patches = [ ];
-+
-     installFlags = [ "PREFIX=$(out)" ];
-   });
- 
+###### Motivation for this change
+
+Add @ghuntley to maintainers list
+
+###### Things done
+
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98552
+base-commit: 5bfe6004e1784b703202ad63b73e6c8bac2d146c
