@@ -1,38 +1,42 @@
-From: "Stig Palmquist" <stig@stig.io>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] convos: 4.33 -> 4.40
-Date: Wed, 23 Sep 2020 11:16:05 +0000
-Message-ID: <98556.patch.88c34acae3b2@nixpkgs.nixlore.dev>
-In-Reply-To: <98556@nixpkgs.nixlore.dev>
-References: <98556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] [20.03] chromium: 85.0.4183.83 -> 85.0.4183.121
+Date: Wed, 23 Sep 2020 11:36:34 +0000
+Message-ID: <98557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98556/commits/88c34acae3b27a8f779dd1f090e7970e8f9390df
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98557
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/irc/convos/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/irc/convos/default.nix b/pkgs/applications/networking/irc/convos/default.nix
-index 7a30737c0471..9487780634da 100644
---- a/pkgs/applications/networking/irc/convos/default.nix
-+++ b/pkgs/applications/networking/irc/convos/default.nix
-@@ -6,13 +6,13 @@ with stdenv.lib;
- 
- perlPackages.buildPerlPackage rec {
-   pname = "convos";
--  version = "4.33";
-+  version = "4.40";
- 
-   src = fetchFromGitHub {
-     owner = "Nordaaker";
-     repo = pname;
-     rev = version;
--    sha256 = "0mxq4jpjk4vvhi5lqslj614dvk84iq12rsdyykxr8h9cnjjs57im";
-+    sha256 = "0yyykr86d494xq1ga5ncr6jmdf0ny1r4gm0wzwn49bxn2x1l0xck";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ]
+Backport of #98460 (and #97515, which I forgot to backport :o).
+
+##### Testing status
+
+| platform | attribute | status | tester |
+| --- | --- | --- | --- |
+| x86_64 | chromium | :white_check_mark: | @Frostman  |
+| x86_64 | nixosTests.chromium | :heavy_check_mark: | @Frostman |
+| x86_64 | google-chrome | - | - |
+| aarch64 | chromium | - | - |
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98557
+base-commit: 6ec10fc77e56b9f848930f129833cfbbac736e4f
