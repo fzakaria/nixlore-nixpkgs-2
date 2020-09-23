@@ -1,42 +1,36 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] [20.03] chromium: 85.0.4183.83 -> 85.0.4183.121
-Date: Wed, 23 Sep 2020 11:36:34 +0000
-Message-ID: <98557@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] chromiumDev: 86.0.4238.0 -> 86.0.4240.8
+Date: Wed, 23 Sep 2020 11:36:35 +0000
+Message-ID: <98557.patch.710d96824798@nixpkgs.nixlore.dev>
+In-Reply-To: <98557@nixpkgs.nixlore.dev>
+References: <98557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98557/commits/710d9682479806104666d6e87254770438620c25
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport of #98460 (and #97515, which I forgot to backport :o).
-
-##### Testing status
-
-| platform | attribute | status | tester |
-| --- | --- | --- | --- |
-| x86_64 | chromium | :white_check_mark: | @Frostman  |
-| x86_64 | nixosTests.chromium | :heavy_check_mark: | @Frostman |
-| x86_64 | google-chrome | - | - |
-| aarch64 | chromium | - | - |
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 5811b6c1cd8b3a8c45e90945110461ca21c3616b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98557
-base-commit: 6ec10fc77e56b9f848930f129833cfbbac736e4f
+ .../networking/browsers/chromium/upstream-info.nix          | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+index 5639ff2b6791..43d5893039bf 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+@@ -6,9 +6,9 @@
+     version = "85.0.4183.83";
+   };
+   dev = {
+-    sha256 = "16yj47x580i8p88m88f5bcs85qmrfwmyp9na7yrnk0lnq06wbj4i";
+-    sha256bin64 = "0i81xcfdn65j2i4vfx52v4a9vlar8y9ykqdhshymqfz4qqqk37d1";
+-    version = "86.0.4238.0";
++    sha256 = "1x0kbc7xp6599jyn461mbmchbixivnxm0jsyfq0snhxz8x81z55q";
++    sha256bin64 = "0y7drzxxfn0vmfq0m426l8xvkgyajb8pjydi0d7kzk6i92sjf45j";
++    version = "86.0.4240.8";
+   };
+   stable = {
+     sha256 = "0fz781bxx1rnjwfix2dgzq5w1lg3x6a9vd9k49gh4z5q092slr10";
