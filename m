@@ -1,84 +1,65 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lockdep: 4.1.2 -> 5.0.21, fix build, enable tests
-Date: Wed, 23 Sep 2020 18:38:23 +0000
-Message-ID: <98580.patch.99845613b53e@nixpkgs.nixlore.dev>
-In-Reply-To: <98580@nixpkgs.nixlore.dev>
-References: <98580@nixpkgs.nixlore.dev>
+Subject: mcpp update broke zeroc-ice compilation
+Date: Wed, 23 Sep 2020 18:41:53 +0000
+Message-ID: <98581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98580/commits/99845613b53e39d85efaa964f7920f705e952cab
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98581
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-required a bit of an overhaul to ensure we're compiling against *this*
-kernel's headers, not those in glibc which are presumably from some other
-random kernel version.
+**Describe the bug**
+A clear and concise description of what the bug is. `zeroc-mcpp`, a part of the `zeroc-ice` package, no longer applies since https://github.com/NixOS/nixpkgs/pull/97345 was merged, as the patch added does not apply to ZeroC's fork of mcpp (which has a different file structure and also already contains the same changes via https://github.com/zeroc-ice/mcpp/commit/fa26938c59db44823c84f24c1c89a5c6c9b04251)
 
-would be nice to update to a more recent version, the build of this tool
-reportedly got broken soon after this release.
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Build `zeroc-ice` or anything that depends on it.
 
-(cherry picked from commit b3951d18df52d076cc812e6080aad74f9b1eef0f)
+**Expected behavior**
+No build error.
+
+**Screenshots**
+Build error:
+```
+applying patch /nix/store/0ksf8l5kayy8nag9rn3nbfpmbmsgy4m0-CVE-2019-14274.patch
+can't find file to patch at input line 3
+Perhaps you used the wrong -p or --strip option?
+The text leading up to this was:
+--------------------------
+|--- a/src/support.c
+|+++ b/src/support.c
+--------------------------
+File to patch:
+Skip this patch? [y]
+Skipping patch.
+2 out of 2 hunks ignored
+```
+**Additional context**
+Sounds like the versions of mcpp have diverged enough that maybe `zeroc-mcpp` should be its own package?
+
+**Notify maintainers**
+
+@ckauhaus
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.8.10, NixOS, 21.03pre244365.06b27898a45 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(root): `"nixos-21.03pre244459.8662a35112b"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+- zeroc-ice
+# a list of nixos modules affected by the problem
+module:
+```
+
 ---
- pkgs/os-specific/linux/lockdep/default.nix | 43 +++++++++++++++++++---
- 1 file changed, 37 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/lockdep/default.nix b/pkgs/os-specific/linux/lockdep/default.nix
-index 74abd12868d5..2e9003c3f926 100644
---- a/pkgs/os-specific/linux/lockdep/default.nix
-+++ b/pkgs/os-specific/linux/lockdep/default.nix
-@@ -1,16 +1,47 @@
--{ stdenv, fetchurl }:
-+{ stdenv, fetchurl, bash, flex, bison, valgrind }:
- 
- stdenv.mkDerivation rec {
-   pname = "lockdep";
--  version = "4.1.2";
--  fullver = "4.1.2";
- 
-+  # it would be nice to be able to pick a kernel version in sync with something
-+  # else we already ship, but it seems userspace lockdep isn't very well maintained
-+  # and appears broken in many kernel releases
-+  version = "5.0.21";
-+  fullver = "5.0.21";
-   src = fetchurl {
--    url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "1mdyjhnzhh254cblahqmpsk226z006z6sm9dmwvg6jlhpsw4cjhy";
-+    url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
-+    sha256 = "1my2m9hvnvdrvzcg0fgqgaga59y2cd5zlpv7xrfj2nn98sjhglwq";
-   };
- 
--  preConfigure = "cd tools/lib/lockdep";
-+  # ensure *this* kernel's userspace-headers are picked up before we
-+  # fall back to those in glibc, as they will be from a mismatched
-+  # kernel version
-+  postPatch = ''
-+    substituteInPlace tools/lib/lockdep/Makefile \
-+      --replace 'CONFIG_INCLUDES =' $'CONFIG_INCLUDES = -I../../../usr/include\n#'
-+  '';
-+
-+  nativeBuildInputs = [ flex bison ];
-+
-+  buildPhase = ''
-+    make defconfig
-+    make headers_install
-+    cd tools/lib/lockdep
-+    make
-+  '';
-+
-+  doCheck = true;
-+  checkInputs = [ valgrind ];
-+  checkPhase = ''
-+    # there are more /bin/bash references than just shebangs
-+    for f in lockdep run_tests.sh tests/*.sh; do
-+      substituteInPlace $f \
-+        --replace '/bin/bash' '${bash}/bin/bash'
-+    done
-+
-+    ./run_tests.sh
-+  '';
-+
-   installPhase = ''
-     mkdir -p $out/bin $out/lib $out/include
- 
+GitHub: https://github.com/NixOS/nixpkgs/issues/98581
