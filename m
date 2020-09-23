@@ -1,38 +1,39 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "JJJollyjim" <JJJollyjim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tridactyl-native: 1.20.0 -> 1.20.1
-Date: Wed, 23 Sep 2020 02:41:26 +0000
-Message-ID: <98513.patch.21a2c12fe787@nixpkgs.nixlore.dev>
-In-Reply-To: <98513@nixpkgs.nixlore.dev>
-References: <98513@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mame: make the parallel build reliable
+Date: Wed, 23 Sep 2020 02:51:50 +0000
+Message-ID: <98514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98513/commits/21a2c12fe787fdf3520632e2d22832c00a8848d3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98514
+X-GitHub-Login: JJJollyjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/tridactyl-native/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+##### Motivation for this change
 
-diff --git a/pkgs/tools/networking/tridactyl-native/default.nix b/pkgs/tools/networking/tridactyl-native/default.nix
-index 5dd5f3c153fd..f0d2cd9a0df6 100644
---- a/pkgs/tools/networking/tridactyl-native/default.nix
-+++ b/pkgs/tools/networking/tridactyl-native/default.nix
-@@ -7,13 +7,13 @@ stdenv.mkDerivation rec {
-   pname = "tridactyl-native";
-   # this is actually the version of tridactyl itself; the native messenger will
-   # probably not change with every tridactyl version
--  version = "1.20.0";
-+  version = "1.20.1";
- 
-   src = fetchFromGitHub {
-     owner = "tridactyl";
-     repo = "tridactyl";
-     rev = version;
--    sha256 = "14p6jadw4yij45rrwjbyf1lq3zpsni4sph88c6mlwlf8w830s3q8";
-+    sha256 = "108zx2x5q23cq0fzxmix31xcw62k3r1wlb55612c15ilz9c5xm32";
-   };
-   sourceRoot = "source/native";
- 
+The build sometimes fails: https://hydra.nixos.org/build/127855120/nixlog/1, and this is not fixed even on mame master.
+
+Patch upstream: https://github.com/mamedev/mame/pull/7279.
+
+To be backported -- ZHF: #97479
+
+cc @gnidorah
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98514
+base-commit: fccf069e7735b03f002150f1a9655a8831a90465
