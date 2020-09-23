@@ -1,15 +1,15 @@
-From: "maxxk" <maxxk@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [20.09] python3Packages.parse: 1.16.0 -> 1.18.0, python-docx: run behave tests
-Date: Wed, 23 Sep 2020 17:17:28 +0000
-Message-ID: <98569.c697728628@nixpkgs.nixlore.dev>
-In-Reply-To: <98569@nixpkgs.nixlore.dev>
-References: <98569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] nixosTests.magnetico: wait for open port and make curl actually fail
+Date: Wed, 23 Sep 2020 17:27:27 +0000
+Message-ID: <98574.merged.1600882047@nixpkgs.nixlore.dev>
+In-Reply-To: <98574@nixpkgs.nixlore.dev>
+References: <98574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98569#issuecomment-697728628
-X-GitHub-Login: maxxk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98574
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, forgot about the rebase.
+Merged into release-20.09 as 9eb814f798fdb8c47b0def76d5796be0cef599fe.
