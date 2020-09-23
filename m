@@ -1,58 +1,32 @@
-From: "Nikolay Korotkiy" <sikmir@gmail.com>
+From: "tasmo" <tasmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gpxsee: 7.31 -> 7.32
-Date: Wed, 23 Sep 2020 06:51:40 +0000
-Message-ID: <98533.patch.6f2a5c3ef701@nixpkgs.nixlore.dev>
-In-Reply-To: <98533@nixpkgs.nixlore.dev>
-References: <98533@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bitwig-studio3: 3.2.7 -> 3.2.8
+Date: Wed, 23 Sep 2020 06:55:33 +0000
+Message-ID: <98534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98533/commits/6f2a5c3ef7013980f668c7fabe9066207c45fd7a
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98534
+X-GitHub-Login: tasmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/gpxsee/default.nix | 18 +++++++-----------
- 1 file changed, 7 insertions(+), 11 deletions(-)
+###### Motivation for this change
+Updates Bitwig Studio 3 to its latest version
 
-diff --git a/pkgs/applications/misc/gpxsee/default.nix b/pkgs/applications/misc/gpxsee/default.nix
-index 9ee3b96a5bbf..cc357917c850 100644
---- a/pkgs/applications/misc/gpxsee/default.nix
-+++ b/pkgs/applications/misc/gpxsee/default.nix
-@@ -1,28 +1,24 @@
--{ stdenv, mkDerivation, fetchFromGitHub, qmake, qttools, qttranslations }:
-+{ stdenv, mkDerivation, fetchFromGitHub, qmake, qttools, qttranslations, substituteAll }:
- 
- mkDerivation rec {
-   pname = "gpxsee";
--  version = "7.31";
-+  version = "7.32";
- 
-   src = fetchFromGitHub {
-     owner = "tumic0";
-     repo = "GPXSee";
-     rev = version;
--    sha256 = "0y60h66p8ydkinxk9x4sp4cm6gq66nc9jcavy135vmycsiq9gphn";
-+    sha256 = "0mcd6zv71laykg1208vkqmaxv1v12mqq47156gb78a5ww8paa0ka";
-   };
- 
--  patches = [
-+  patches = (substituteAll {
-     # See https://github.com/NixOS/nixpkgs/issues/86054
--    ./fix-qttranslations-path.diff
--  ];
-+    src = ./fix-qttranslations-path.diff;
-+    inherit qttranslations;
-+  });
- 
-   nativeBuildInputs = [ qmake qttools ];
- 
--  postPatch = ''
--    substituteInPlace src/GUI/app.cpp \
--      --subst-var-by qttranslations ${qttranslations}
--  '';
--
-   preConfigure = ''
-     lrelease gpxsee.pro
-   '';
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98534
+base-commit: 76aeb20d911b5d05085b41ee14d3e3ff40b29ba6
