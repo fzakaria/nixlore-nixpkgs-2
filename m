@@ -1,27 +1,19 @@
-From: "Soundtoxin" <Soundtoxin@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Shuvit
-Date: Wed, 23 Sep 2020 08:32:43 +0000
-Message-ID: <98543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graylog: 3.3.4 -> 3.3.5
+Date: Wed, 23 Sep 2020 08:38:52 +0000
+Message-ID: <98519.c697221205@nixpkgs.nixlore.dev>
+In-Reply-To: <98519@nixpkgs.nixlore.dev>
+References: <98519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98543
-X-GitHub-Login: Soundtoxin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98519#issuecomment-697221205
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-An open source skateboarding game
+https://www.graylog.org/post/announcing-graylog-v3-3-5 states in regards to Graylog:
+> No changes since v3.3.3
 
-
-**Metadata**
-
-* homepage URL: http://shuvit.org/grav/
-* source URL: http://gogs.shuvit.org:3000/Shuvit-Org/shuvit
-* license: cc0
-* platforms: linux
-
-The last release was 2018-05-21, but there are commits  from the past few months, so it could be worth packaging the latest commit instead of the very-old release.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/98543
+Graylog started to bump all versions whenever any component (Graylog, GraylogEnterprise, or Enterprise integrations) changes.
+As there was no change in either Graylog or the (unfree) Enterprise integrations plugin and we do not package GraylogEnterprise itself there is no need for us to update to 3.3.5.
