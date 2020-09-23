@@ -1,52 +1,33 @@
-From: "Andrey Kuznetsov" <fear@loathing.in>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/15] vimPlugins.vim-hexokinase: build bin
-Date: Wed, 23 Sep 2020 11:59:16 +0000
-Message-ID: <98560.patch.ad55d8353a70@nixpkgs.nixlore.dev>
-In-Reply-To: <98560@nixpkgs.nixlore.dev>
-References: <98560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs-14_x: 14.11.0 -> 14.12.0
+Date: Wed, 23 Sep 2020 12:10:05 +0000
+Message-ID: <98561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98560/commits/ad55d8353a70b9f16330f7ec977c5c7f5cab72bd
-X-GitHub-Login: onsails
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98561
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/overrides.nix | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-index 0031b6e7dc72..0ee45658a2ae 100644
---- a/pkgs/misc/vim-plugins/overrides.nix
-+++ b/pkgs/misc/vim-plugins/overrides.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv
- , python, cmake, meson, vim, ruby
- , which, fetchFromGitHub, fetchgit, fetchurl, fetchzip, fetchpatch
--, llvmPackages, rustPlatform
-+, llvmPackages, rustPlatform, buildGoModule
- , pkgconfig, curl, openssl, libgit2, libiconv
- , xkb-switch, fzf, skim, stylish-haskell
- , python3, boost, icu, ncurses
-@@ -595,6 +595,20 @@ self: super: {
-       '';
-   });
- 
-+  vim-hexokinase = super.vim-hexokinase.overrideAttrs(old: {
-+    preFixup = let
-+      hexokinase = buildGoModule {
-+        name = "hexokinase";
-+        src = old.src + "/hexokinase";
-+        vendorSha256 = "pQpattmS9VmO3ZIQUFn66az8GSmB4IvYhTTCFn6SUmo=";
-+      };
-+    in ''
-+      ln -s ${hexokinase}/bin/hexokinase $target/hexokinase/hexokinase
-+    '';
-+
-+    meta.platforms = stdenv.lib.platforms.all;
-+  });
-+
-   vim-clap = super.vim-clap.overrideAttrs(old: {
-     preFixup = let
-       maple-bin = rustPlatform.buildRustPackage {
+###### Motivation for this change
+https://github.com/nodejs/node/releases/tag/v14.12.0
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98561
+base-commit: 2363e6eb9c7f0413b52e4a6101984bdb7cadcb75
