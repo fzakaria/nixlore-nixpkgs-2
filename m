@@ -1,34 +1,51 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-manual: link to sources
-Date: Wed, 23 Sep 2020 12:30:17 +0000
-Message-ID: <98563@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-manual: link to sources
+Date: Wed, 23 Sep 2020 12:30:18 +0000
+Message-ID: <98563.patch.5fe818329d4c@nixpkgs.nixlore.dev>
+In-Reply-To: <98563@nixpkgs.nixlore.dev>
+References: <98563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98563/commits/5fe818329d4c55227a29151ed856014247cee707
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 I wanted to contribute to the nixos-manual but it took me a while to figure out
 where it sources were. This should make that easier ;).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98563
-base-commit: d1e6dc3574563fc10fc378c6a0db152cff68d87d
+ nixos/doc/manual/manual-contrib/manual-contrib.xml | 13 +++++++++++++
+ nixos/doc/manual/manual.xml                        |  1 +
+ 2 files changed, 14 insertions(+)
+ create mode 100644 nixos/doc/manual/manual-contrib/manual-contrib.xml
+
+diff --git a/nixos/doc/manual/manual-contrib/manual-contrib.xml b/nixos/doc/manual/manual-contrib/manual-contrib.xml
+new file mode 100644
+index 000000000000..469831798d97
+--- /dev/null
++++ b/nixos/doc/manual/manual-contrib/manual-contrib.xml
+@@ -0,0 +1,13 @@
++<appendix xmlns="http://docbook.org/ns/docbook"
++          xmlns:xlink="http://www.w3.org/1999/xlink"
++          xmlns:xi="http://www.w3.org/2001/XInclude"
++          version="5.0"
++          xml:id="ch-manual-contrib">
++ <title>Contributing to this manual</title>
++ <para>
++  The NixOS manual is maintained as part of the
++  <link xlink:href="https://github.com/nixos/nixpkgs">nixpkgs</link> collection.
++  You can find the sources and documentation on how to build them in
++  the <link xlink:href="https://github.com/nixos/nixpkgs/tree/master/nixos/doc/manual">nixos/doc/manual</link> directory.
++ </para>
++</appendix>
+diff --git a/nixos/doc/manual/manual.xml b/nixos/doc/manual/manual.xml
+index 18a67a2dd941..020909595f84 100644
+--- a/nixos/doc/manual/manual.xml
++++ b/nixos/doc/manual/manual.xml
+@@ -20,4 +20,5 @@
+                 xpointer="configuration-variable-list" />
+  </appendix>
+  <xi:include href="release-notes/release-notes.xml" />
++ <xi:include href="manual-contrib/manual-contrib.xml" />
+ </book>
