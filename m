@@ -1,65 +1,42 @@
-From: "astrojhgu" <astrojhgu@users.noreply.github.com>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NFS seems to be not able to restrict IPV6 address range
-Date: Wed, 23 Sep 2020 14:29:37 +0000
-Message-ID: <98567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] ponyc: update to 0.37.0
+Date: Wed, 23 Sep 2020 14:33:15 +0000
+Message-ID: <98568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98567
-X-GitHub-Login: astrojhgu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98568
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-A clear and concise description of what the bug is.
-In the `services.nfs.server.exports` option, I specified the IPV4 range as `192.168.1.0/24` and did not specify the ipv6 address. I thought it will automatically forbid access through ipv6. However, I find that I can mount the exported point from a machine with a global IPV6 address and this machine is not in the same subnet with the nfs server.
+###### Motivation for this change
+ponyc had been stalled at v0.33.2 for a while for three reasons:
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Set the nfs related options as
-```
-services.nfs.server.enable = true;
-  	services.nfs.server.exports = ''
-    	/export/data1                 192.168.1.0/24 (rw,insecure,no_subtree_check) 
-''
-```
-2. check the ipv6 address of the nfs6 server with ip addr
-3. on an external machine that has enabled ipv6, run command
-```
-sudo mount '[ipv6 address]:/export/data1' /some/mounting/point
-```
-4. The mounting will succeed.
+1. The buildsystem had been changed from make to cmake
+2. A bug was discovered in LLVM 9.x which caused SIGSEGV in the test suite.  The fix has been applied to LLVM upstream but is in the 10.x and master branch.  Since ponyc currently uses 9.x, the build requires a patched+fixed llvm **for the build only**
+3. The additional complexity of the (temporary) build-system in use was a real pain to integrate into a nix package.
 
-**Expected behavior**
-A clear and concise description of what you expected to happen.
-As I didn't specify the ipv6 options in `servers.nfs.server.export`, shouldn't it disallow me from mounting the exported fs with a ipv6 address?
+I believe I have finally tamed this beast.
 
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
+###### Things done
 
-**Additional context**
-Add any other context about the problem here.
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Notify maintainers**
+Note - I do not own a Mac so I'm going to be reliant on hydra to test against that platform.
 
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.62, NixOS, 20.03.2913.4bd1938e03e (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.6`
- - channels(root): `"nixos-20.03"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+Thanks!
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/98567
+GitHub: https://github.com/NixOS/nixpkgs/pull/98568
+base-commit: 3d048b1beeb41e5ee784eaddabad6e551cdfbbd4
