@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjdk: add derivation to generate bespoke minimal JRE's
-Date: Wed, 23 Sep 2020 16:24:07 +0000
-Message-ID: <98383.c697638097@nixpkgs.nixlore.dev>
-In-Reply-To: <98383@nixpkgs.nixlore.dev>
-References: <98383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fet-sh: 1.5 -> 1.7
+Date: Wed, 23 Sep 2020 16:24:54 +0000
+Message-ID: <98515.merged.1600878294@nixpkgs.nixlore.dev>
+In-Reply-To: <98515@nixpkgs.nixlore.dev>
+References: <98515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98383#issuecomment-697638097
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98515
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right - I'd like to keep that outside the scope of this PR though :)
+Merged into master as 05a04d85fd4597cdea463aacc705fba88a570f37.
