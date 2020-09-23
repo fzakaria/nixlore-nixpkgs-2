@@ -1,15 +1,27 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "povik" <povik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] programs.neovim: init
-Date: Wed, 23 Sep 2020 18:25:25 +0000
-Message-ID: <98506.c697840071@nixpkgs.nixlore.dev>
-In-Reply-To: <98506@nixpkgs.nixlore.dev>
-References: <98506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.pysdl2: fix build
+Date: Wed, 23 Sep 2020 18:31:40 +0000
+Message-ID: <98300.rc493803403@nixpkgs.nixlore.dev>
+In-Reply-To: <98300.rc491710910@nixpkgs.nixlore.dev>
+References: <98300@nixpkgs.nixlore.dev> <98300.rc491710910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98506#issuecomment-697840071
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98300#discussion_r493803403
+X-GitHub-Login: povik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How does this relate with the `neovim` module in home-manager?
+> diff --git a/pkgs/development/python-modules/pysdl2/default.nix b/pkgs/development/python-modules/pysdl2/default.nix
+> @@ -21,15 +21,15 @@ buildPythonPackage rec {
+> [...]
+> -      "DLL(\"SDL2_image\")" "DLL('${SDL2_image}/lib/libSDL2_image${stdenv.hostPlatform.extensions.sharedLibrary}')"
+> +      "SDL2_image-path-from-nix" "${SDL2_image}/lib/libSDL2_image${stdenv.hostPlatform.extensions.sharedLibrary}"
+>      substituteInPlace sdl2/sdlgfx.py --replace \
+> -     "DLL(\"SDL2_gfx\")" "DLL('${SDL2_gfx}/lib/libSDL2_gfx${stdenv.hostPlatform.extensions.sharedLibrary}')"
+> +      "SDL2_gfx-path-from-nix" "${SDL2_gfx}/lib/libSDL2_gfx${stdenv.hostPlatform.extensions.sharedLibrary}"
+>      substituteInPlace sdl2/sdlmixer.py --replace \
+> -     "DLL(\"SDL2_mixer\")" "DLL('${SDL2_mixer}/lib/libSDL2_mixer${stdenv.hostPlatform.extensions.sharedLibrary}')"
+> +      "SDL2_mixer-path-from-nix" "${SDL2_mixer}/lib/libSDL2_mixer${stdenv.hostPlatform.extensions.sharedLibrary}"
+
+I see, that makes for cleaner code. Take a look at the updated commit.
