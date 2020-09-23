@@ -1,54 +1,70 @@
 From: "onsails" <onsails@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/15] vimPlugins.ci_dark: init at 2020-11-07
-Date: Wed, 23 Sep 2020 11:59:07 +0000
-Message-ID: <98560.patch.afeb9976ad27@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/15] vimPlugins.completion-buffers: init at 2020-09-26
+Date: Wed, 23 Sep 2020 11:59:08 +0000
+Message-ID: <98560.patch.9dc13101bc7f@nixpkgs.nixlore.dev>
 In-Reply-To: <98560@nixpkgs.nixlore.dev>
 References: <98560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98560/commits/afeb9976ad27ecd277801837010fc4419bfe6d6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98560/commits/9dc13101bc7f64c21900d60cb44ff305bc5633d2
 X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
+ pkgs/misc/vim-plugins/generated.nix    | 18 +++++++++++++++---
  pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+ 2 files changed, 16 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index a872d29bbad7..677ef1748fad 100644
+index 677ef1748fad..4054d290c615 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -351,6 +351,18 @@ let
-     meta.homepage = "https://github.com/chrisbra/CheckAttach/";
+@@ -556,6 +556,18 @@ let
+     meta.homepage = "https://github.com/rhysd/committia.vim/";
    };
  
-+  ci_dark = buildVimPluginFrom2Nix {
-+    pname = "ci_dark";
-+    version = "2020-11-07";
++  completion-buffers = buildVimPluginFrom2Nix {
++    pname = "completion-buffers";
++    version = "2020-09-26";
 +    src = fetchFromGitHub {
-+      owner = "chuling";
-+      repo = "ci_dark";
-+      rev = "8a53f6267dffd1dea3f50adc4b61653178c00115";
-+      sha256 = "1bwprg23d593pplm5cwfkg5yj0i8k2gqb3aj8yp8sdiccikfbswk";
++      owner = "steelsojka";
++      repo = "completion-buffers";
++      rev = "441a58b77c04409e8ccb35fd4970598ae551462f";
++      sha256 = "14q5n7h5kaqf71cfd9mlhwb0xsihm6d3kizrxhlfnzxk6zkn8p0s";
 +    };
-+    meta.homepage = "https://github.com/chuling/ci_dark/";
++    meta.homepage = "https://github.com/steelsojka/completion-buffers/";
 +  };
 +
-   clang_complete = buildVimPluginFrom2Nix {
-     pname = "clang_complete";
-     version = "2020-09-18";
+   completion-nvim = buildVimPluginFrom2Nix {
+     pname = "completion-nvim";
+     version = "2020-11-16";
+@@ -2676,12 +2688,12 @@ let
+ 
+   nvim-treesitter = buildVimPluginFrom2Nix {
+     pname = "nvim-treesitter";
+-    version = "2020-11-17";
++    version = "2020-11-18";
+     src = fetchFromGitHub {
+       owner = "nvim-treesitter";
+       repo = "nvim-treesitter";
+-      rev = "00d5408527ffff3deffc750a8f46c1e916e730b8";
+-      sha256 = "1fdpvq0613j0sdadw3nng895vhvhj4x504nd0x255qdn7k8l7pl8";
++      rev = "289cdc9da8f7f21dcbf814032e9277ef0e9790a0";
++      sha256 = "0fqsl6rva6rb0zdpkv8myn7x5frxg5nmjykhx0jxc23zx5q65nj3";
+     };
+     meta.homepage = "https://github.com/nvim-treesitter/nvim-treesitter/";
+   };
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 6b9ea2fbcc75..1ea2b5acc056 100644
+index 1ea2b5acc056..0f9b712d85ce 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -53,6 +53,7 @@ chrisgeo/sparkup
- chriskempson/base16-vim
- christoomey/vim-sort-motion
- christoomey/vim-tmux-navigator
-+chuling/ci_dark
- ckarnell/antonys-macro-repeater
- cloudhead/neovim-fuzzy
- CoatiSoftware/vim-sourcetrail
+@@ -491,6 +491,7 @@ slashmili/alchemist.vim
+ sodapopcan/vim-twiggy
+ solarnz/arcanist.vim
+ sonph/onehalf
++steelsojka/completion-buffers
+ stefandtw/quickfix-reflector.vim
+ stephpy/vim-yaml
+ sunaku/vim-dasht
