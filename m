@@ -1,24 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libsForQt5*: bad interaction with nativeBuildInputs
-Date: Wed, 23 Sep 2020 08:13:49 +0000
-Message-ID: <98542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] datovka: 4.15.1 -> 4.15.2
+Date: Wed, 23 Sep 2020 08:16:37 +0000
+Message-ID: <98497.merged.1600848997@nixpkgs.nixlore.dev>
+In-Reply-To: <98497@nixpkgs.nixlore.dev>
+References: <98497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98542
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98497
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-_I haven't looked into details, at least for now._
-
-I noticed that after #97524 `kdiff3` started failing to build:
-```
-kparts-5.73.0/lib/libKF5Parts.so.5.73.0: undefined reference to `qt_version_tag@Qt_5.14'
-```
-which was weird.  Modifying kdiff3 expression not to use `nativeBuildInputs` works around the problem, so apparently there's some bad interaction between `libsForQt5*.callPackage` and native mechanism.  It's well possible that the issue is more general than just Qt.
-
-/cc @ttuegel
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/98542
+Merged into master as 3eb1f8a446d74c044c003f7a3276227783eac0ee.
