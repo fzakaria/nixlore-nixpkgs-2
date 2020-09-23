@@ -1,16 +1,15 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systemd: enable homed
-Date: Wed, 23 Sep 2020 14:06:05 +0000
-Message-ID: <98299.c697410544@nixpkgs.nixlore.dev>
-In-Reply-To: <98299@nixpkgs.nixlore.dev>
-References: <98299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/codimd: add option `environmentFile` for injecting secrets
+Date: Wed, 23 Sep 2020 14:06:46 +0000
+Message-ID: <98550.c697411611@nixpkgs.nixlore.dev>
+In-Reply-To: <98550@nixpkgs.nixlore.dev>
+References: <98550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98299#issuecomment-697410544
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98550#issuecomment-697411611
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, yeah. It's a draft.
-But I think I can't change it right now, as I only have my phone with me.
+@GrahamcOfBorg test codimd
