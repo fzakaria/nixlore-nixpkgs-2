@@ -1,17 +1,15 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/codimd: add option `environmentFile` for injecting secrets
-Date: Wed, 23 Sep 2020 15:32:33 +0000
-Message-ID: <98550.r494789516@nixpkgs.nixlore.dev>
+Date: Wed, 23 Sep 2020 15:32:40 +0000
+Message-ID: <98550.merged.1600875160@nixpkgs.nixlore.dev>
 In-Reply-To: <98550@nixpkgs.nixlore.dev>
 References: <98550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98550#pullrequestreview-494789516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98550
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+Merged into master as 8bcc2bae60051238ff44424d436d4ec2b0874aa7.
