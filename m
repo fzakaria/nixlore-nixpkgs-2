@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bwolf" <bwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/x11: Respect XCOMPOSECACHE/XDG_DATA_HOME if set in xsession-wrapper
-Date: Tue, 22 Sep 2020 19:22:14 +0000
-Message-ID: <95019.c696929167@nixpkgs.nixlore.dev>
-In-Reply-To: <95019@nixpkgs.nixlore.dev>
-References: <95019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Allow openfortivpn to be used on Darwin
+Date: Wed, 23 Sep 2020 19:49:07 +0000
+Message-ID: <94895.c697935542@nixpkgs.nixlore.dev>
+In-Reply-To: <94895@nixpkgs.nixlore.dev>
+References: <94895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95019#issuecomment-696929167
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94895#issuecomment-697935542
+X-GitHub-Login: bwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/305
+Problem with this is, although merged: the package depends on ppp which is not supported on macOS? The "Software" openfortivpn still works with the system ppp daemon(as it is designed to).
