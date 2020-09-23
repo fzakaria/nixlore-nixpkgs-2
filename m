@@ -1,15 +1,27 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fet-sh: 1.5 -> 1.7
-Date: Wed, 23 Sep 2020 16:24:54 +0000
-Message-ID: <98515.merged.1600878294@nixpkgs.nixlore.dev>
-In-Reply-To: <98515@nixpkgs.nixlore.dev>
-References: <98515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.pysdl2: fix build
+Date: Wed, 23 Sep 2020 16:24:58 +0000
+Message-ID: <98300.rc493726558@nixpkgs.nixlore.dev>
+In-Reply-To: <98300.rc491710910@nixpkgs.nixlore.dev>
+References: <98300@nixpkgs.nixlore.dev> <98300.rc491710910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98515
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98300#discussion_r493726558
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05a04d85fd4597cdea463aacc705fba88a570f37.
+> diff --git a/pkgs/development/python-modules/pysdl2/default.nix b/pkgs/development/python-modules/pysdl2/default.nix
+> @@ -21,15 +21,15 @@ buildPythonPackage rec {
+> [...]
+> -      "DLL(\"SDL2_image\")" "DLL('${SDL2_image}/lib/libSDL2_image${stdenv.hostPlatform.extensions.sharedLibrary}')"
+> +      "SDL2_image-path-from-nix" "${SDL2_image}/lib/libSDL2_image${stdenv.hostPlatform.extensions.sharedLibrary}"
+>      substituteInPlace sdl2/sdlgfx.py --replace \
+> -     "DLL(\"SDL2_gfx\")" "DLL('${SDL2_gfx}/lib/libSDL2_gfx${stdenv.hostPlatform.extensions.sharedLibrary}')"
+> +      "SDL2_gfx-path-from-nix" "${SDL2_gfx}/lib/libSDL2_gfx${stdenv.hostPlatform.extensions.sharedLibrary}"
+>      substituteInPlace sdl2/sdlmixer.py --replace \
+> -     "DLL(\"SDL2_mixer\")" "DLL('${SDL2_mixer}/lib/libSDL2_mixer${stdenv.hostPlatform.extensions.sharedLibrary}')"
+> +      "SDL2_mixer-path-from-nix" "${SDL2_mixer}/lib/libSDL2_mixer${stdenv.hostPlatform.extensions.sharedLibrary}"
+
+however, i forgot to post this review like 3 days ago. I think what you have works though
