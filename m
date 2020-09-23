@@ -1,21 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] perl-cross: fix . being included in INC
-Date: Wed, 23 Sep 2020 00:06:36 +0000
-Message-ID: <98505.r493925667@nixpkgs.nixlore.dev>
-In-Reply-To: <98505@nixpkgs.nixlore.dev>
-References: <98505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.haskell.haskell: init at 1.1.0
+Date: Wed, 23 Sep 2020 00:08:23 +0000
+Message-ID: <98251.merged.1600819703@nixpkgs.nixlore.dev>
+In-Reply-To: <98251@nixpkgs.nixlore.dev>
+References: <98251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98505#pullrequestreview-493925667
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98251
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 98505 [1](https://github.com/Mic92/nixpkgs-review)
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as 36ad05e8d297beb6ace05c7beb7df3e003829425.
