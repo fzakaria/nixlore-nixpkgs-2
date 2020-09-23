@@ -1,12 +1,12 @@
 From: "onsails" <onsails@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/15] vimPlugins.nlua-nvim: init at 2020-11-16
-Date: Wed, 23 Sep 2020 11:59:11 +0000
-Message-ID: <98560.patch.b3a6ed9f764f@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/15] vimPlugins.BetterLua-vim: init at 2020-08-14
+Date: Wed, 23 Sep 2020 11:59:12 +0000
+Message-ID: <98560.patch.8733417e3bb1@nixpkgs.nixlore.dev>
 In-Reply-To: <98560@nixpkgs.nixlore.dev>
 References: <98560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98560/commits/b3a6ed9f764f090bc2c9e89e770b6513631517f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98560/commits/8733417e3bb12c288c86294f118495ff6b150865
 X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +18,37 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index b7c4305c4fa5..99bd2741d188 100644
+index 99bd2741d188..d5fa48370758 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -2542,6 +2542,18 @@ let
-     meta.homepage = "https://github.com/zah/nim.vim/";
+@@ -267,6 +267,18 @@ let
+     meta.homepage = "https://github.com/rbgrouleff/bclose.vim/";
    };
  
-+  nlua-nvim = buildVimPluginFrom2Nix {
-+    pname = "nlua-nvim";
-+    version = "2020-11-16";
++  BetterLua-vim = buildVimPluginFrom2Nix {
++    pname = "BetterLua-vim";
++    version = "2020-08-14";
 +    src = fetchFromGitHub {
-+      owner = "tjdevries";
-+      repo = "nlua.nvim";
-+      rev = "92fdfb1eb791e79ff1d6403dd26b59ce61dd09c6";
-+      sha256 = "1ka8k8rxn406glrc0qz8rk3zrxhpdaky040v1a65g5alb50af9hz";
++      owner = "euclidianAce";
++      repo = "BetterLua.vim";
++      rev = "d2d6c115575d09258a794a6f20ac60233eee59d5";
++      sha256 = "1rvlx21kw8865dg6q97hx9i2s1n8mn1nyhn0m7dkx625pghsx3js";
 +    };
-+    meta.homepage = "https://github.com/tjdevries/nlua.nvim/";
++    meta.homepage = "https://github.com/euclidianAce/BetterLua.vim/";
 +  };
 +
-   nord-vim = buildVimPluginFrom2Nix {
-     pname = "nord-vim";
-     version = "2020-07-06";
+   bufexplorer = buildVimPluginFrom2Nix {
+     pname = "bufexplorer";
+     version = "2020-02-17";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 160e418e63a9..d7430b6b431d 100644
+index d7430b6b431d..1329ca7d5f50 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -517,6 +517,7 @@ thirtythreeforty/lessspace.vim
- thosakwe/vim-flutter
- tiagofumo/vim-nerdtree-syntax-highlight
- tikhomirov/vim-glsl
-+tjdevries/nlua.nvim
- tmhedberg/SimpylFold
- tmsvg/pear-tree
- tmux-plugins/vim-tmux
+@@ -104,6 +104,7 @@ enricobacis/vim-airline-clock
+ ensime/ensime-vim
+ ervandew/supertab
+ esneider/YUNOcommit.vim
++euclidianAce/BetterLua.vim
+ euclio/vim-markdown-composer
+ fannheyward/coc-markdownlint
+ farmergreg/vim-lastplace
