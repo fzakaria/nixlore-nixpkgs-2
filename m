@@ -1,16 +1,22 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] deno: 1.3.3 -> 1.4.0 -> 1.5.0
-Date: Wed, 23 Sep 2020 15:47:36 +0000
-Message-ID: <97975.c697575481@nixpkgs.nixlore.dev>
-In-Reply-To: <97975@nixpkgs.nixlore.dev>
-References: <97975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] buildRustPackage: support setting test-threads
+Date: Wed, 23 Sep 2020 15:51:36 +0000
+Message-ID: <97603.rc493703571@nixpkgs.nixlore.dev>
+In-Reply-To: <97603.patch.e4c71e6c6c76@nixpkgs.nixlore.dev>
+References: <97603@nixpkgs.nixlore.dev> <97603.patch.e4c71e6c6c76@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97975#issuecomment-697575481
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97603#discussion_r493703571
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rust `1.46` now merged. Going to rebase
-Edit: actually waiting for staging -> master
+> diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
+> @@ -29,6 +29,7 @@
+>  , target ? null
+>  , cargoVendorDir ? null
+>  , checkType ? buildType
+> +, cargoParallelTestThreads ? true
+
+Can you add this flags to the manual?
