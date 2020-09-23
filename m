@@ -1,13 +1,13 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] littlegptracker: init at unstable-2019-04-14
-Date: Wed, 23 Sep 2020 17:42:05 +0000
-Message-ID: <91766.rc493773926@nixpkgs.nixlore.dev>
+Date: Wed, 23 Sep 2020 18:31:48 +0000
+Message-ID: <91766.rc493803478@nixpkgs.nixlore.dev>
 In-Reply-To: <91766.rc493770887@nixpkgs.nixlore.dev>
 References: <91766@nixpkgs.nixlore.dev> <91766.rc493770887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91766#discussion_r493773926
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91766#discussion_r493803478
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  meta = with stdenv.lib; {
 > +    description = "A music tracker similar to lsdj optimised to run on portable game consoles";
 
-Same as the other pr, I read:
-
-> **Don’t** include a period at the end
+[Right](https://github.com/NixOS/nixpkgs/pull/85203#discussion_r493803099), shame on me.
