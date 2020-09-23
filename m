@@ -1,38 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitAndTools.gitstatus: 1.2.2 -> 1.3.0
-Date: Wed, 23 Sep 2020 06:30:54 +0000
-Message-ID: <98532.patch.9bf3bd946d4e@nixpkgs.nixlore.dev>
-In-Reply-To: <98532@nixpkgs.nixlore.dev>
-References: <98532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cri-o: add `networkDir` option
+Date: Wed, 23 Sep 2020 06:33:48 +0000
+Message-ID: <98086.rc493229379@nixpkgs.nixlore.dev>
+In-Reply-To: <98086.rc493036085@nixpkgs.nixlore.dev>
+References: <98086@nixpkgs.nixlore.dev> <98086.rc493036085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98532/commits/9bf3bd946d4e6e0bace50e44c18f40aabca31610
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98086#discussion_r493229379
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/gitstatus/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/virtualisation/cri-o.nix b/nixos/modules/virtualisation/cri-o.nix
+> @@ -80,60 +85,65 @@ in
+> [...]
+> +          Restart = "on-abnormal";
+> +        };
+>        };
+> -    };
+> -  };
+> +    })
+> +
+> +    (mkIf (cfg.enable && cfg.networkDir == null) {
 
-diff --git a/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix b/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix
-index b0e14859eedd..471b47c9d6b4 100644
---- a/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gitstatus";
--  version = "1.2.2";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "romkatv";
-     repo = "gitstatus";
-     rev = "v${version}";
--    sha256 = "1kspz2fhryyjhn6gqf029rv0386a1ga08sf6g0l6smivw628k71l";
-+    sha256 = "0zan1sa8c24hpqwj66y9srd4n15f4nk64fc5jrd4smgfgn22wph8";
-   };
- 
-   buildInputs = [ (callPackage ./romkatv_libgit2.nix {}) ];
+My idea was to install them only if the network dir is default. Usually if users want to specify their own network dir then this will happen on purpose that they use a custom setup method like:
+1. Start CRI-O with a custom network dir which does not contain any network
+2. Use a CNI bootstrap container like flannel which creates the config
+3. CRI-O picks-up the config from the network dir and uses it to create sandboxes from it.
+
+We probably want to add the 99-loopback.conf in any case… :thinking: I'll change that.
