@@ -1,40 +1,42 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fetchmail: 6.4.8 -> 6.4.12
-Date: Wed, 23 Sep 2020 01:22:20 +0000
-Message-ID: <98509.patch.9be69c5cc448@nixpkgs.nixlore.dev>
-In-Reply-To: <98509@nixpkgs.nixlore.dev>
-References: <98509@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/gnome3: don't enable modules for excludePackages
+Date: Wed, 23 Sep 2020 01:30:38 +0000
+Message-ID: <98510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98509/commits/9be69c5cc4480f05594277abf29e192348605a43
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98510
+X-GitHub-Login: mvnetbiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/fetchmail/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+#24667
+some packages disabled through environment.gnome3.excludePackages end up enabled anyways by their program module.
+example:
+```
+services.xserver.desktopManager.gnome3.enable = true;
+environment.gnome3.excludePackages = [ pkgs.gnome3.sushi ];
+```
+```
+$ which sushi
+/run/current-system/sw/bin/sushi
+```
+###### Things done
+Enable program module by default only if it's corresponding program is not listed in "excludedPackages"
 
-diff --git a/pkgs/applications/misc/fetchmail/default.nix b/pkgs/applications/misc/fetchmail/default.nix
-index bed673ef8d49..fab83b75e7c9 100644
---- a/pkgs/applications/misc/fetchmail/default.nix
-+++ b/pkgs/applications/misc/fetchmail/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchurl, openssl }:
- 
- let
--  version = "6.4.8";
-+  version = "6.4.12";
- in
- stdenv.mkDerivation {
-   pname = "fetchmail";
-@@ -9,7 +9,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/fetchmail/fetchmail-${version}.tar.xz";
--    sha256 = "1g893dr3982vrqzxybmflnqfmd1q6yipd9krvxn0avhlrrp97k96";
-+    sha256 = "11s83af63gs9nnrjb66yq58xriyvi8hzj4ykxp3kws5z3nby111b";
-   };
- 
-   buildInputs = [ openssl ];
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98510
+base-commit: 74c547209048372ca10fa92660108b03363c3489
