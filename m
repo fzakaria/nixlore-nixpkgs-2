@@ -1,38 +1,64 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tests.haskell-shellFor: get compiling again [backport to 20.09]
-Date: Wed, 23 Sep 2020 03:46:35 +0000
-Message-ID: <98518@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tests.haskell-shellFor: get compiling again
+Date: Wed, 23 Sep 2020 03:46:36 +0000
+Message-ID: <98518.patch.ffeaa98071b4@nixpkgs.nixlore.dev>
+In-Reply-To: <98518@nixpkgs.nixlore.dev>
+References: <98518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98518/commits/ffeaa98071b4538ff031ec69f336929c2d8d37be
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-Backport of https://github.com/NixOS/nixpkgs/pull/98459 to the 20.09 release branch.
-
 (cherry picked from commit bdc7deed613290588c2f77a4e0e65f98fa1562ff)
-
-ZHF: #97479
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98518
-base-commit: 9214e9509bc1662b2c9d6a87af1609373bdb610c
+ pkgs/test/haskell-shellFor/default.nix | 23 ++++++++++++++++-------
+ 1 file changed, 16 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/test/haskell-shellFor/default.nix b/pkgs/test/haskell-shellFor/default.nix
+index 1b3de999d228..05d09d6f39cf 100644
+--- a/pkgs/test/haskell-shellFor/default.nix
++++ b/pkgs/test/haskell-shellFor/default.nix
+@@ -1,7 +1,7 @@
+-{ stdenv, haskellPackages, cabal-install }:
++{ lib, stdenv, haskellPackages, cabal-install }:
+ 
+-haskellPackages.shellFor {
+-  packages = p: [ p.database-id-class p.constraints-extras ];
++(haskellPackages.shellFor {
++  packages = p: [ p.database-id-class p.constraints ];
+   nativeBuildInputs = [ cabal-install ];
+   phases = [ "unpackPhase" "buildPhase" "installPhase" ];
+   unpackPhase = ''
+@@ -9,16 +9,25 @@ haskellPackages.shellFor {
+     mkdir -p "$sourceRoot"
+     cd "$sourceRoot"
+     tar -xf ${haskellPackages.database-id-class.src}
+-    tar -xf ${haskellPackages.constraints-extras.src}
+-    cp ${builtins.toFile "cabal.project" "packages: database-id-class* constraints-extras*"} cabal.project
++    tar -xf ${haskellPackages.constraints.src}
++    cp ${builtins.toFile "cabal.project" "packages: database-id-class* constraints*"} cabal.project
+   '';
+   buildPhase = ''
+     export HOME=$(mktemp -d)
+     mkdir -p $HOME/.cabal
+     touch $HOME/.cabal/config
+-    cabal v2-build --offline --verbose database-id-class constraints-extras --ghc-options="-O0 -j$NIX_BUILD_CORES"
++    cabal v2-build --offline --verbose database-id-class constraints --ghc-options="-O0 -j$NIX_BUILD_CORES"
+   '';
+   installPhase = ''
+     touch $out
+   '';
+-}
++}).overrideAttrs (oldAttrs: {
++  meta =
++    let
++      oldMeta = oldAttrs.meta or {};
++      oldMaintainers = oldMeta.maintainers or [];
++      additionalMaintainers = with lib.maintainers; [ cdepillabout ];
++      allMaintainers = oldMaintainers ++ additionalMaintainers;
++    in
++    oldMeta // { maintainers = allMaintainers; };
++})
