@@ -1,15 +1,23 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octopus-caller: 0.6.3 -> 0.7.0
-Date: Wed, 23 Sep 2020 06:24:11 +0000
-Message-ID: <98427.merged.1600842251@nixpkgs.nixlore.dev>
-In-Reply-To: <98427@nixpkgs.nixlore.dev>
-References: <98427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fierce: fix build
+Date: Wed, 23 Sep 2020 06:24:56 +0000
+Message-ID: <98238.r494237059@nixpkgs.nixlore.dev>
+In-Reply-To: <98238@nixpkgs.nixlore.dev>
+References: <98238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98427
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98238#pullrequestreview-494237059
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af5b1a9f94bea1b5a2b5110651ef20b2ca698a65.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 98238 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- fierce
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
