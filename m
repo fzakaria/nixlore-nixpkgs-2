@@ -1,15 +1,15 @@
-From: "neonfuz" <neonfuz@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] crispy-doom: upgrade 5.8.0 -> 5.9.2 + add manpages
-Date: Wed, 23 Sep 2020 17:59:14 +0000
-Message-ID: <95996.c697797817@nixpkgs.nixlore.dev>
-In-Reply-To: <95996@nixpkgs.nixlore.dev>
-References: <95996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/{containers,cri-o,podman}: move copyFile to nixos/lib/utils
+Date: Wed, 23 Sep 2020 23:41:04 +0000
+Message-ID: <95629.c698027335@nixpkgs.nixlore.dev>
+In-Reply-To: <95629@nixpkgs.nixlore.dev>
+References: <95629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95996#issuecomment-697797817
-X-GitHub-Login: neonfuz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95629#issuecomment-698027335
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream upgraded to 5.9.2, so I pushed another update
+@ofborg build crun
