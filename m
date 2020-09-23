@@ -1,73 +1,64 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.crc32c: init at 1.0.0
-Date: Wed, 23 Sep 2020 09:57:47 +0000
-Message-ID: <98547.patch.72ab9370bbd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.google_resumable_media,python2Packages.google_resumable_media: fix tests
+Date: Wed, 23 Sep 2020 09:57:48 +0000
+Message-ID: <98547.patch.a9a70965078f@nixpkgs.nixlore.dev>
 In-Reply-To: <98547@nixpkgs.nixlore.dev>
 References: <98547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98547/commits/72ab9370bbd97a5d25a6e985ec8bd3bc9baffe3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98547/commits/a9a70965078f947731a237c4a27fcb909be9ca00
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2468315f2b4715ea3392450966e832aab756bc41)
+(cherry picked from commit 908d8c3459941010dfddd655116f9a23aac9670d)
 ---
- .../python-modules/google-crc32c/default.nix  | 31 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 +++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/python-modules/google-crc32c/default.nix
+ .../google_resumable_media/default.nix            | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-crc32c/default.nix b/pkgs/development/python-modules/google-crc32c/default.nix
-new file mode 100644
-index 000000000000..fbed406cebce
---- /dev/null
-+++ b/pkgs/development/python-modules/google-crc32c/default.nix
-@@ -0,0 +1,31 @@
-+{ lib, buildPythonPackage, isPy3k, fetchFromGitHub, cffi, crc32c, pytestCheckHook }:
-+
-+buildPythonPackage rec {
-+  pname = "google-crc32c";
+diff --git a/pkgs/development/python-modules/google_resumable_media/default.nix b/pkgs/development/python-modules/google_resumable_media/default.nix
+index ac8a111b3e76..5bd95004f93b 100644
+--- a/pkgs/development/python-modules/google_resumable_media/default.nix
++++ b/pkgs/development/python-modules/google_resumable_media/default.nix
+@@ -1,30 +1,35 @@
+-{ stdenv
++{ lib
+ , buildPythonPackage
++, isPy3k
+ , fetchPypi
+ , six
+ , requests
+ , setuptools
+ , pytest
+ , mock
++, crcmod
++, google-crc32c
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "google-resumable-media";
+-  version = "0.7.1";
 +  version = "1.0.0";
-+
-+  disabled = !isPy3k;
-+
-+  src = fetchFromGitHub {
-+    owner = "googleapis";
-+    repo = "python-crc32c";
-+    rev = "v${version}";
-+    sha256 = "0n3ggsxmk1fhq0kz6p5rcj4gypfb05i26fcn7lsawakgl7fzxqyl";
-+  };
-+
-+  buildInputs = [ crc32c  ];
-+  propagatedBuildInputs = [ cffi ];
-+
-+  LDFLAGS = "-L${crc32c}/lib";
-+  CFLAGS = "-I${crc32c}/include";
-+
-+  checkInputs = [ pytestCheckHook crc32c ];
-+  pythonImportsCheck = [ "google_crc32c" ];
-+
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "57841f5e65fb285c01071f439724745b2549a72eb75e5fd979198eb518608ed0";
++    sha256 = "FzrMa63hSApSn6KcbCcXVDri3AnULpRh/bhvOVAu/PI=";
+   };
+ 
+   checkInputs = [ pytest mock ];
+-  propagatedBuildInputs = [ requests setuptools six ];
++  propagatedBuildInputs = [ requests setuptools six ]
++    ++ lib.optional isPy3k google-crc32c
++    ++ lib.optional (!isPy3k) crcmod;
+ 
+   checkPhase = ''
+     py.test tests/unit
+   '';
+ 
+-  meta = with stdenv.lib; {
 +  meta = with lib; {
-+    homepage = "https://github.com/googleapis/python-crc32c";
-+    description = "Wrapper the google/crc32c hardware-based implementation of the CRC32C hashing algorithm";
-+    license = with licenses; [ asl20 ];
-+    maintainers = with maintainers; [ freezeboy ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 90d4646dfb4a..be028c653f49 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2452,6 +2452,10 @@ in {
- 
-   google-compute-engine = callPackage ../tools/virtualization/google-compute-engine { };
- 
-+  google-crc32c = callPackage ../development/python-modules/google-crc32c {
-+    inherit (pkgs) crc32c;
-+  };
-+
-   google-i18n-address = callPackage ../development/python-modules/google-i18n-address { };
- 
-   google-music = callPackage ../development/python-modules/google-music { };
+     description = "Utilities for Google Media Downloads and Resumable Uploads";
+     homepage = "https://github.com/GoogleCloudPlatform/google-resumable-media-python";
+     license = licenses.asl20;
