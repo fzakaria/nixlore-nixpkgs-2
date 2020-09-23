@@ -1,23 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tests.haskell-shellFor: get compiling again [backport to 20.09]
-Date: Wed, 23 Sep 2020 06:05:24 +0000
-Message-ID: <98518.r494203191@nixpkgs.nixlore.dev>
-In-Reply-To: <98518@nixpkgs.nixlore.dev>
-References: <98518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metals: 0.9.3 -> 0.9.4
+Date: Wed, 23 Sep 2020 06:05:56 +0000
+Message-ID: <98447.merged.1600841156@nixpkgs.nixlore.dev>
+In-Reply-To: <98447@nixpkgs.nixlore.dev>
+References: <98447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98518#pullrequestreview-494203191
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98447
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 98518 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- tests.haskell-shellFor
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as 5948bdd25b935140da032636b3bad89c749032d2.
