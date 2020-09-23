@@ -1,38 +1,20 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fet-sh: 1.5 -> 1.7
-Date: Wed, 23 Sep 2020 02:59:51 +0000
-Message-ID: <98515.patch.02208801c23c@nixpkgs.nixlore.dev>
-In-Reply-To: <98515@nixpkgs.nixlore.dev>
-References: <98515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dconf2nix: 0.0.5 -> 0.0.6
+Date: Wed, 23 Sep 2020 03:18:35 +0000
+Message-ID: <98382.c697109376@nixpkgs.nixlore.dev>
+In-Reply-To: <98382@nixpkgs.nixlore.dev>
+References: <98382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98515/commits/02208801c23c003e82833c75d0b4001e64c6334f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98382#issuecomment-697109376
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/fet-sh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 98382` [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/fet-sh/default.nix b/pkgs/tools/misc/fet-sh/default.nix
-index 3419a8d2850b..4041a9abdbad 100644
---- a/pkgs/tools/misc/fet-sh/default.nix
-+++ b/pkgs/tools/misc/fet-sh/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "fet-sh";
--  version = "1.5";
-+  version = "1.7";
- 
-   src = fetchFromGitHub {
-     owner = "6gk";
-     repo = "fet.sh";
-     rev = "v${version}";
--    sha256 = "15336cayv3rb79y7f0v0qvn6nhr5aqr8479ayp0r0sihn5mkfg35";
-+    sha256 = "02izkwfph4i62adwns4q4w1pfcmdsczm8ghagx5yb9315ww3adzn";
-   };
- 
-   dontBuild = true;
+  2 packages built:
+- dconf2nix
+
+- haskellPackages.dconf2nix
