@@ -1,15 +1,19 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging] rust: 1.45 -> 1.46.0
-Date: Wed, 23 Sep 2020 14:41:37 +0000
-Message-ID: <96890.merged.1600872097@nixpkgs.nixlore.dev>
-In-Reply-To: <96890@nixpkgs.nixlore.dev>
-References: <96890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] [Reverted] Module-builtin assertions, disabling assertions and submodule assertions
+Date: Wed, 23 Sep 2020 15:36:19 +0000
+Message-ID: <97023.c697556363@nixpkgs.nixlore.dev>
+In-Reply-To: <97023@nixpkgs.nixlore.dev>
+References: <97023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96890
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97023#issuecomment-697556363
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b5e48847068f26b2100e885b89db748443df7f70.
+> The problem is that if a module is just `{ assertions = ...; }` this becomes ambiguous:
+
+Do we have any modules that are only assertions? In that case we can migrate it manually; it seems low-chance enough that we can do a breaking change here (provided we have a good error message and migration documentation in the NixOS release notes).
+
+Is it currently possible to define a module that has only e.g. `options` defined? I was under the impression that it will check for `config`s existence and based on that use the shortcut or not.
