@@ -1,15 +1,15 @@
-From: "samuelgrf" <samuelgrf@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [20.09] plasma5: printer dialog not working
-Date: Wed, 23 Sep 2020 14:29:57 +0000
-Message-ID: <98536.c697448103@nixpkgs.nixlore.dev>
-In-Reply-To: <98536@nixpkgs.nixlore.dev>
-References: <98536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvorbis: 1.3.6 -> 1.3.7
+Date: Wed, 23 Sep 2020 14:31:04 +0000
+Message-ID: <98457.c697449803@nixpkgs.nixlore.dev>
+In-Reply-To: <98457@nixpkgs.nixlore.dev>
+References: <98457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98536#issuecomment-697448103
-X-GitHub-Login: samuelgrf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98457#issuecomment-697449803
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran git bisect on nixpkgs, the culprit is ce4eb0b79b3b8e830d40345fb6457fac6ca9a9ec (plasma5: pin to qt512) from https://github.com/NixOS/nixpkgs/pull/97524.
+I'd better put this into staging
