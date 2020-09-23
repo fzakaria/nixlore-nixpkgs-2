@@ -1,17 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ursi" <ursi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: now beta
-Date: Wed, 23 Sep 2020 16:40:16 +0000
-Message-ID: <98524.c697665406@nixpkgs.nixlore.dev>
-In-Reply-To: <98524@nixpkgs.nixlore.dev>
-References: <98524@nixpkgs.nixlore.dev>
+Subject: Re: Missing last type in type signature
+Date: Wed, 23 Sep 2020 16:42:21 +0000
+Message-ID: <98531.c697669029@nixpkgs.nixlore.dev>
+In-Reply-To: <98531@nixpkgs.nixlore.dev>
+References: <98531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98524#issuecomment-697665406
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98531#issuecomment-697669029
+X-GitHub-Login: ursi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @worldofpeace 
-
-EDIT: Guess i forgot to delete the opening comment tag on the PR body
+@garbas thanks for the correction 👍
