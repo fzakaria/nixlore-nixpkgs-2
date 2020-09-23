@@ -1,47 +1,35 @@
-From: "freezeboy" <freezeboy@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fluent-logger: relax version for msgpack
-Date: Wed, 23 Sep 2020 10:08:23 +0000
-Message-ID: <98549.patch.fbf1226824f5@nixpkgs.nixlore.dev>
-In-Reply-To: <98549@nixpkgs.nixlore.dev>
-References: <98549@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/codimd: add option `environmentFile` for injecting secrets
+Date: Wed, 23 Sep 2020 10:17:22 +0000
+Message-ID: <98550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98549/commits/fbf1226824f58c99b0ecf0ce29dece7b3b786b2d
-X-GitHub-Login: freezeboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98550
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also add imports tests as we can't do more using the pip release
+###### Motivation for this change
+Currently the upstream module is missing a way to pass secrets to the service without adding them to the Nix store.
 
-(cherry picked from commit e3c1b8782a24286f8778baa784d9fbfd061cd1d5)
+###### Things done
+Secrets are injected from the environment into the rendered
+configuration before each startup using envsubst.
+The test now makes use of this feature for the db password.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- .../python-modules/fluent-logger/default.nix          | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/pkgs/development/python-modules/fluent-logger/default.nix b/pkgs/development/python-modules/fluent-logger/default.nix
-index e99ececc24e1..70c9173f4d50 100644
---- a/pkgs/development/python-modules/fluent-logger/default.nix
-+++ b/pkgs/development/python-modules/fluent-logger/default.nix
-@@ -9,10 +9,21 @@ buildPythonPackage rec {
-     sha256 = "a7d47eae4d2a11c8cb0df10ae3d034d95b0b8cef9d060e59e7519ad1f82ffa73";
-   };
- 
-+  prePatch = ''
-+    substituteInPlace setup.py \
-+      --replace "msgpack<1.0.0" "msgpack"
-+  '';
-+
-   propagatedBuildInputs = [ msgpack ];
- 
-   # Tests fail because absent in package
-   doCheck = false;
-+  pythonImportsCheck = [
-+    "fluent"
-+    "fluent.event"
-+    "fluent.handler"
-+    "fluent.sender"
-+  ];
- 
-   meta = with lib; {
-     description = "A structured logger for Fluentd (Python)";
+GitHub: https://github.com/NixOS/nixpkgs/pull/98550
+base-commit: 5bfe6004e1784b703202ad63b73e6c8bac2d146c
