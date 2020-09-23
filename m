@@ -1,27 +1,21 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cri-o: add `networkDir` option
-Date: Wed, 23 Sep 2020 13:16:48 +0000
-Message-ID: <98086.rc493576002@nixpkgs.nixlore.dev>
-In-Reply-To: <98086.rc493234854@nixpkgs.nixlore.dev>
-References: <98086@nixpkgs.nixlore.dev> <98086.rc493234854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] programs.neovim: init
+Date: Wed, 23 Sep 2020 13:18:00 +0000
+Message-ID: <98506.c697358207@nixpkgs.nixlore.dev>
+In-Reply-To: <98506@nixpkgs.nixlore.dev>
+References: <98506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98086#discussion_r493576002
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98506#issuecomment-697358207
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/cri-o.nix b/nixos/modules/virtualisation/cri-o.nix
-> @@ -80,60 +85,67 @@ in
-> [...]
-> +        ''}
-> +      '';
-> +
-> +      # Enable common /etc/containers configuration
-> +      virtualisation.containers.enable = true;
-> +
-> +      # Loopback should be always added independently if a custom network dir is used or not
-> +      environment.etc."cni/net.d/99-loopback.conf".source = copyFile "${pkgs.cri-o-unwrapped.src}/contrib/cni/99-loopback.conf";
+I think an editor would be best configured on a per-basis project too but right now that's too hard. The `configure` attrset is a mess etc.
+The module system provides:
+- type checking/ discoveribility as you mentioned
+- it makes the ability to compose a proper runtime with the filehierarchy supported by (neo)vim. For instance I have this hierarchy https://github.com/teto/home/tree/master/config/nvim (and it's missing treesitter queries / parsers that are not versioned). You can 
+have several `runtime."ftplugin/c.vim".text = ''` that will be concatenated and all.
 
-Indeed, thank you! :pray: Changed as suggested.
+I've been frustrated long enough with the nix vim configuration system and this is the smallest PR I could put that fixed it. I have tried to build the runtime in vim-utils but it was just too hard and not as powerful as the module system. I do plan to improve the vim-utils.nix file (I have some local changes too) but little by little.
