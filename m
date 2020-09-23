@@ -1,34 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos: now beta
-Date: Wed, 23 Sep 2020 05:00:27 +0000
-Message-ID: <98524@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos: now beta
+Date: Wed, 23 Sep 2020 05:00:28 +0000
+Message-ID: <98524.patch.cc9d3bf73fa5@nixpkgs.nixlore.dev>
+In-Reply-To: <98524@nixpkgs.nixlore.dev>
+References: <98524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98524/commits/cc9d3bf73fa5d019a6972c6d61033601f10875a8
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I'll tag it once it gets merged.
-
-cc @worldofpeace
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98524
-base-commit: 9214e9509bc1662b2c9d6a87af1609373bdb610c
+ nixos/release.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/release.nix b/nixos/release.nix
+index 602aad8018c9..45693ba52289 100644
+--- a/nixos/release.nix
++++ b/nixos/release.nix
+@@ -12,7 +12,7 @@ let
+ 
+   version = fileContents ../.version;
+   versionSuffix =
+-    (if stableBranch then "." else "alpha") + "${toString (nixpkgs.revCount - 242760)}.${nixpkgs.shortRev}";
++    (if stableBranch then "." else "beta") + "${toString (nixpkgs.revCount - 242760)}.${nixpkgs.shortRev}";
+ 
+   # Run the tests for each platform.  You can run a test by doing
+   # e.g. ‘nix-build -A tests.login.x86_64-linux’, or equivalently,
