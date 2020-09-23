@@ -1,38 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hiredis: 0.14.1 -> 1.0.0
-Date: Wed, 23 Sep 2020 23:14:21 +0000
-Message-ID: <98600.patch.88bb04c88fdd@nixpkgs.nixlore.dev>
-In-Reply-To: <98600@nixpkgs.nixlore.dev>
-References: <98600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] pony-corral_init at 0.4.0 - Will not compile until ponyc 0.37.0 is committed #98598
+Date: Wed, 23 Sep 2020 23:31:32 +0000
+Message-ID: <98601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98600/commits/88bb04c88fddc05861a36fb6dd609587cadfdb57
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98601
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/hiredis/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/hiredis/default.nix b/pkgs/development/libraries/hiredis/default.nix
-index 4055cb8eb71e..2f7fe184845d 100644
---- a/pkgs/development/libraries/hiredis/default.nix
-+++ b/pkgs/development/libraries/hiredis/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "hiredis";
--  version = "0.14.1";
-+  version = "1.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "redis";
-     repo = "hiredis";
-     rev = "v${version}";
--    sha256 = "1r93ssniiv610pj6d78i1cngism0cdv2k8cmzy7jf9klf76jiwfq";
-+    sha256 = "01xnynm9d56a0alb5wxbfayakybm5pnr12icj9mqkn4xxihbnbgr";
-   };
- 
-   PREFIX = "\${out}";
+###### Motivation for this change
+
+Ponylang has deprecated pony-stable and is replacing it with corral.  This is Pony's package manager.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+<3
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98601
+base-commit: 09eb860c995d4b8d875c6322fe573cc01918e357
