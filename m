@@ -1,15 +1,19 @@
-From: "golddranks" <golddranks@users.noreply.github.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pandoc doesn't build on Raspberry Pi 4
-Date: Wed, 23 Sep 2020 19:08:29 +0000
-Message-ID: <96154.c697907817@nixpkgs.nixlore.dev>
-In-Reply-To: <96154@nixpkgs.nixlore.dev>
-References: <96154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitstatus: fix zsh integration
+Date: Wed, 23 Sep 2020 21:38:22 +0000
+Message-ID: <96136.c697986457@nixpkgs.nixlore.dev>
+In-Reply-To: <96136@nixpkgs.nixlore.dev>
+References: <96136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96154#issuecomment-697907817
-X-GitHub-Login: golddranks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96136#issuecomment-697986457
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just for the future reference: the supposed root cause (https://gitlab.haskell.org/ghc/ghc/-/issues/15275), a linking? bug in GHC isn't fixed, but it seems that no fix is to be expected in near future.
+Yep, I'm not part of the org (not sure how to get into it actually...).
+
+@bdesham I don't use the zsh integration so am not really set up to test this. The diff looks good to me, the test makes sense too. That along with @ryneeverett's input I'd give this a :shipit:.
+
+@mweinelt can you hit the merge button?
