@@ -1,72 +1,68 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] pythonPackages.pytabix: init at 0.1
-Date: Wed, 23 Sep 2020 20:33:05 +0000
-Message-ID: <98589.patch.c1489fa47648@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] pythonPackages.acebinf: init at 1.0.2
+Date: Wed, 23 Sep 2020 20:33:06 +0000
+Message-ID: <98589.patch.beb2e6220bd3@nixpkgs.nixlore.dev>
 In-Reply-To: <98589@nixpkgs.nixlore.dev>
 References: <98589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98589/commits/c1489fa4764860a7595eadc5e4a89897a84971ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98589/commits/beb2e6220bd31f36f6ffb8192cfd22cabb18b740
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4543e549918e15195ddf304236c8b76307b80490)
+(cherry picked from commit e61102d5c24b103d7eb075efa9c36f064c19d82d)
 ---
- .../python-modules/pytabix/default.nix        | 32 +++++++++++++++++++
+ .../python-modules/acebinf/default.nix        | 28 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytabix/default.nix
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/acebinf/default.nix
 
-diff --git a/pkgs/development/python-modules/pytabix/default.nix b/pkgs/development/python-modules/pytabix/default.nix
+diff --git a/pkgs/development/python-modules/acebinf/default.nix b/pkgs/development/python-modules/acebinf/default.nix
 new file mode 100644
-index 000000000000..eb21ca198180
+index 000000000000..78810de1740d
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytabix/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/python-modules/acebinf/default.nix
+@@ -0,0 +1,28 @@
 +{ stdenv
 +, buildPythonPackage
-+, isPy3k
 +, fetchPypi
-+, zlib
++, pyvcf
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pytabix";
-+  version = "0.1";
++  pname = "ACEBinf";
++  version = "1.0.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1ldp5r4ggskji6qx4bp2qxy2vrvb3fam03ksn0gq2hdxgrlg2x07";
++    sha256 = "1168pny671l6zfm2vv1pwspnflmzi7f4v8yldjl7zlz0b9cm5zlz";
 +  };
 +
-+  buildInputs = [ zlib ];
++  buildInputs = [ pyvcf ];
 +
-+  doCheck = !isPy3k;
-+  preCheck = ''
-+    substituteInPlace test/test.py \
-+      --replace 'test_remote_file' 'dont_test_remote_file'
-+  '';
-+  pythonImportsCheck = [ "tabix" ];
++  # no tests
++  doCheck = false;
++  pythonImportsCheck = [ "acebinf" ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = "https://github.com/slowkow/pytabix";
-+    description = "Python interface for tabix";
-+    license = licenses.mit;
++    homepage = "https://github.com/ACEnglish/acebinf";
++    description = "Collection of simple utilities used when building bioinformatics tools";
++    license = licenses.unlicense;
 +    maintainers = with maintainers; [ ris ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index db8688addb38..1f346c8bae0c 100644
+index 1f346c8bae0c..22c183550770 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5408,6 +5408,8 @@ in {
+@@ -150,6 +150,8 @@ in {
  
-   pysvn = callPackage ../development/python-modules/pysvn { };
+   accupy = callPackage ../development/python-modules/accupy { };
  
-+  pytabix = callPackage ../development/python-modules/pytabix { };
++  acebinf = callPackage ../development/python-modules/acebinf { };
 +
-   pytado = callPackage ../development/python-modules/pytado { };
+   acme = callPackage ../development/python-modules/acme { };
  
-   pytaglib = callPackage ../development/python-modules/pytaglib { };
+   acme-tiny = callPackage ../development/python-modules/acme-tiny { };
