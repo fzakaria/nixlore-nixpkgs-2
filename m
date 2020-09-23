@@ -1,21 +1,37 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Lucus16" <Lucus16@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bayesian-optimization: disable broken test
-Date: Wed, 23 Sep 2020 21:29:47 +0000
-Message-ID: <98583.r495062567@nixpkgs.nixlore.dev>
-In-Reply-To: <98583@nixpkgs.nixlore.dev>
-References: <98583@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] gnat: fix build
+Date: Wed, 23 Sep 2020 21:31:55 +0000
+Message-ID: <98596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98583#pullrequestreview-495062567
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98596
+X-GitHub-Login: Lucus16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+(cherry picked from commit 7ea5b08cfcc5a4bdd206395f7f5922041df6178c)
 
-Looks sensible.
+###### Motivation for this change
 
-WFM macos 10.14, non-nixos linux x86_64
+backport of https://github.com/NixOS/nixpkgs/pull/98274
 
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+ZHF: #97479
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98596
+base-commit: c8e389d512bf97b04fcba697b415a9857b8b44fe
