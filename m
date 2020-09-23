@@ -1,37 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ggreif" <ggreif@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jamulus: 3.5.9 -> 3.5.10
-Date: Wed, 23 Sep 2020 21:19:17 +0000
-Message-ID: <98593.patch.5ae7f857204d@nixpkgs.nixlore.dev>
-In-Reply-To: <98593@nixpkgs.nixlore.dev>
-References: <98593@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] llvm_11: 11.0.0rc2 -> 11.0.0rc5
+Date: Wed, 23 Sep 2020 21:22:36 +0000
+Message-ID: <98594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98593/commits/5ae7f857204d49d7f699bc8dd4cdececc9cff527
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98594
+X-GitHub-Login: ggreif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/jamulus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/jamulus/default.nix b/pkgs/applications/audio/jamulus/default.nix
-index b8763f07b45b..7a5887d4f92b 100644
---- a/pkgs/applications/audio/jamulus/default.nix
-+++ b/pkgs/applications/audio/jamulus/default.nix
-@@ -3,12 +3,12 @@
- 
- mkDerivation rec {
-   pname = "jamulus";
--  version = "3.5.9";
-+  version = "3.5.10";
-   src = fetchFromGitHub {
-     owner = "corrados";
-     repo = "jamulus";
-     rev = "r${stdenv.lib.replaceStrings [ "." ] [ "_" ] version}";
--    sha256 = "0h2m1sahi8cg15k6wa9m2d38va2cs3nvi0q8rpr9vak8g8d3p460";
-+    sha256 = "0bw2v40csjmlkvkhr3dh0g1a7mfqrs1xkqjsii61yfzy2ckbsi82";
-   };
- 
-   nativeBuildInputs = [ pkg-config qmake ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review pr 98594"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98594
+base-commit: a115901f722c8e61bc19882bfac2cdc79503498b
