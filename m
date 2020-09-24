@@ -1,35 +1,42 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Thomas Tuegel" <thomas.tuegel@runtimeverification.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/21] [20.09] Build some KDE Applications with Qt 5.15
-Date: Thu, 24 Sep 2020 14:31:36 +0000
-Message-ID: <98657@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/21] kdiagram: 2.6.0 -> 2.7.0
+Date: Thu, 24 Sep 2020 14:31:37 +0000
+Message-ID: <98657.patch.b3c7e3f41f19@nixpkgs.nixlore.dev>
+In-Reply-To: <98657@nixpkgs.nixlore.dev>
+References: <98657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98657/commits/b3c7e3f41f19e1baabd6b835f6a43c7efed90d90
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Some KDE PIM Applications are broken without Qt 5.15.
-
-Fixes #98834
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98657
-base-commit: 3826d7590403a54d3e342ead4e9e1e2acd70a043
+ pkgs/development/libraries/kdiagram/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/kdiagram/default.nix b/pkgs/development/libraries/kdiagram/default.nix
+index 50f3e6a6c025..4e854e445c6d 100644
+--- a/pkgs/development/libraries/kdiagram/default.nix
++++ b/pkgs/development/libraries/kdiagram/default.nix
+@@ -4,11 +4,16 @@
+   qtbase, qtsvg,
+ }:
+ 
++let
++  pname = "kdiagram";
++  version = "2.7.0";
++in
++
+ mkDerivation {
+-  name = "kdiagram-2.6.0";
++  inherit pname version;
+   src = fetchurl {
+-    url = "https://download.kde.org/stable/kdiagram/2.6.0/src/kdiagram-2.6.0.tar.xz";
+-    sha256 = "10hqk12wwgbiq4q5145s8v7v96j621ckq1yil9s4pihmgsnqsy02";
++    url = "https://download.kde.org/stable/${pname}/${version}/${pname}-${version}.tar.xz";
++    sha256 = "sha256:1pgvf2q8b59hw0jg5ajmj5nrn4q8cgnifpvdd0fynk2ml6zym8k3";
+   };
+   nativeBuildInputs = [ extra-cmake-modules qttools ];
+   propagatedBuildInputs = [ qtbase qtsvg ];
