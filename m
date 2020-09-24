@@ -1,25 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "graham33" <graham33@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bacnet-stack: init at 1.0.0
-Date: Thu, 24 Sep 2020 03:13:25 +0000
-Message-ID: <96872.c698085403@nixpkgs.nixlore.dev>
-In-Reply-To: <96872@nixpkgs.nixlore.dev>
-References: <96872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] octave: use qt-5 mkDerivation for wrapQtAppsHook
+Date: Thu, 24 Sep 2020 09:02:19 +0000
+Message-ID: <96985.c698216102@nixpkgs.nixlore.dev>
+In-Reply-To: <96985@nixpkgs.nixlore.dev>
+References: <96985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96872#issuecomment-698085403
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96985#issuecomment-698216102
+X-GitHub-Login: graham33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please follow [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md) and [manual#submitting-changes-making-patches ](https://nixos.org/nixpkgs/manual/#submitting-changes-making-patches) and squash the fix-up commits.
+I've tested this briefly on Darwin (also on NixOS) and I get a working Octave.  For Darwin I had to cherry-pick 8e4e38cdcdc5f2be6875e6506d0789e9e5411ea6 from staging to get a working build (it hasn't made it to master yet).
 
-This can be done without `git rebase -i` by doing:
-```
-git reset HEAD~1                    # move fix-up commits into unstaged
-git add -- pkgs/                    # move changes into staged
-git commit --amend --no-edit        # add changes to previous commit
-git push ... ... --force            # modify current PR branch
-```
-
-However, `git rebase -i` is a more powerful alternative, I created a small video demonstrating it's use [here](https://www.youtube.com/watch?v=OR8Q-4PLalc). A more indepth text tutorial can be found [here](https://www.atlassian.com/git/tutorials/rewriting-history/git-rebase)
+Just to briefly summarise the state of Octave on Darwin (at least from my brief testing, I don't use Darwin day-to-day): with the above fix the GUI works as long as you run with `octave --force-gui`, and as I mentioned basic editing/calculations/plotting seem to work.  There are issues with the system menus sometimes not working, and it tends to hang/crash on exit.  I imagine these issues might be improved via a Qt upgrade, but I haven't tried that.
