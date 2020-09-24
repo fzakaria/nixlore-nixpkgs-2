@@ -1,64 +1,64 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pythonPackages.sseclient-py: init at 1.7
-Date: Thu, 24 Sep 2020 12:02:21 +0000
-Message-ID: <98641.patch.4e1b0f54e477@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pythonPackages.python-nest: init at 4.1.0
+Date: Thu, 24 Sep 2020 12:02:22 +0000
+Message-ID: <98641.patch.e0107315e404@nixpkgs.nixlore.dev>
 In-Reply-To: <98641@nixpkgs.nixlore.dev>
 References: <98641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98641/commits/4e1b0f54e477462aa0fda917e97f724e49460bb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98641/commits/e0107315e4047255f41b8965a9a8f0774c2c6671
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sseclient-py/default.nix   | 25 +++++++++++++++++++
+ .../python-modules/python-nest/default.nix    | 25 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
  2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/sseclient-py/default.nix
+ create mode 100644 pkgs/development/python-modules/python-nest/default.nix
 
-diff --git a/pkgs/development/python-modules/sseclient-py/default.nix b/pkgs/development/python-modules/sseclient-py/default.nix
+diff --git a/pkgs/development/python-modules/python-nest/default.nix b/pkgs/development/python-modules/python-nest/default.nix
 new file mode 100644
-index 000000000000..05c3fc807465
+index 000000000000..c894654e41e6
 --- /dev/null
-+++ b/pkgs/development/python-modules/sseclient-py/default.nix
++++ b/pkgs/development/python-modules/python-nest/default.nix
 @@ -0,0 +1,25 @@
-+{ buildPythonPackage, fetchFromGitHub, lib, python }:
++{ buildPythonPackage, fetchPypi, lib, python, python-dateutil, requests
++, six, sseclient-py }:
 +
 +buildPythonPackage rec {
-+  pname = "sseclient-py";
-+  version = "1.7";
++  pname = "python-nest";
++  version = "4.1.0";
 +
-+  src = fetchFromGitHub {
-+    owner = "mpetazzoni";
-+    repo = "sseclient";
-+    rev = "sseclient-py-${version}";
-+    sha256 = "0iar4w8gryhjzqwy5k95q9gsv6xpmnwxkpz33418nw8hxlp86wfl";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "12iyypbl92ybh8w1bf4z0c2g0sb9id2c07c89vzvnlxgjylw3wbi";
 +  };
 +
-+  # based on tox.ini
-+  checkPhase = ''
-+    ${python.interpreter} tests/unittests.py
-+  '';
++  propagatedBuildInputs = [ python-dateutil requests six sseclient-py ];
++  # has no tests
++  doCheck = false;
++  pythonImportsCheck = [ "nest" ];
 +
 +  meta = with lib; {
-+    description = "Pure-Python Server Side Events (SSE) client";
-+    homepage = "https://github.com/mpetazzoni/sseclient";
-+    license = licenses.asl20;
++    description =
++      "Python API and command line tool for talking to the Nest™ Thermostat";
++    homepage = "https://github.com/jkoelker/python-nest";
++    license = licenses.cc-by-nc-sa-40;
 +    maintainers = with maintainers; [ jamiemagee ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a3643200d1ee..515ac348eb26 100644
+index 515ac348eb26..0d3e3a7e2617 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6762,6 +6762,8 @@ in {
+@@ -5756,6 +5756,8 @@ in {
  
-   sseclient = callPackage ../development/python-modules/sseclient { };
+   python-multipart = callPackage ../development/python-modules/python-multipart { };
  
-+  sseclient-py = callPackage ../development/python-modules/sseclient-py { };
++  python-nest = callPackage ../development/python-modules/python-nest { };
 +
-   sshpubkeys = callPackage ../development/python-modules/sshpubkeys { };
- 
-   sshtunnel = callPackage ../development/python-modules/sshtunnel { };
+   pythonnet = callPackage
+     ../development/python-modules/pythonnet { # `mono >= 4.6` required to prevent crashes encountered with earlier versions.
+       mono = pkgs.mono4;
