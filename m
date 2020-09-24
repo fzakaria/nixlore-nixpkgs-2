@@ -1,33 +1,31 @@
-From: "meithecatte" <meithecatte@users.noreply.github.com>
+From: =?utf-8?q?Jakub_K=C4=85dzio=C5=82ka?= <kuba@kadziolka.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rgbds: add NieDzejkob as maintainer
-Date: Thu, 24 Sep 2020 07:41:41 +0000
-Message-ID: <98624@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rgbds: add NieDzejkob as maintainer
+Date: Thu, 24 Sep 2020 07:41:42 +0000
+Message-ID: <98624.patch.522400ed19f7@nixpkgs.nixlore.dev>
+In-Reply-To: <98624@nixpkgs.nixlore.dev>
+References: <98624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98624/commits/522400ed19f72c02b6cea2f29ded402b94990055
 X-GitHub-Login: meithecatte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I'd like to help maintain the package!
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS (output still fetched from cache after change)
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98624
-base-commit: 0765b507f9f177fda7bec3a576181b9437f0cd34
+ pkgs/development/compilers/rgbds/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/rgbds/default.nix b/pkgs/development/compilers/rgbds/default.nix
+index d1a9a7742a86..499a0a5f9369 100644
+--- a/pkgs/development/compilers/rgbds/default.nix
++++ b/pkgs/development/compilers/rgbds/default.nix
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+ 
+         This is a fork of the original RGBDS which aims to make the programs more like other UNIX tools.
+       '';
+-    maintainers = with maintainers; [ matthewbauer ];
++    maintainers = with maintainers; [ matthewbauer NieDzejkob ];
+     platforms = platforms.all;
+   };
+ }
