@@ -1,48 +1,32 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] buildGoPackage: move buildPhase to unpackPhase
-Date: Thu, 24 Sep 2020 09:30:39 +0000
-Message-ID: <98632.patch.406284b9df5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] buildGoPackage: re-add unpackCmd
+Date: Thu, 24 Sep 2020 09:30:40 +0000
+Message-ID: <98632.patch.baa9726c0579@nixpkgs.nixlore.dev>
 In-Reply-To: <98632@nixpkgs.nixlore.dev>
 References: <98632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98632/commits/406284b9df5a0bcfebc4ddbd1ea501af9c5c381e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98632/commits/baa9726c05797e678f90c01e4655d4210eb781b4
 X-GitHub-Login: yihuang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems semantically more correct
+my previous commit removed it, but I guess it is used after all
 ---
- pkgs/development/go-packages/generic/default.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ pkgs/development/go-packages/generic/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/go-packages/generic/default.nix b/pkgs/development/go-packages/generic/default.nix
-index 5ddd873e0167..6391d527a5d8 100644
+index 6391d527a5d8..5c1fee2a4faf 100644
 --- a/pkgs/development/go-packages/generic/default.nix
 +++ b/pkgs/development/go-packages/generic/default.nix
-@@ -79,19 +79,17 @@ let
+@@ -79,6 +79,8 @@ let
        combined = stdenv.mkDerivation {
          inherit (main) name;
  
--        unpackPhase = "true";
--
--        unpackCmd = "cp -r $curSrc/* ./";
--
--        buildPhase = ''
-+        unpackPhase = ''
++        unpackCmd = "cp -r $curSrc/* ./";
++
+         unpackPhase = ''
            unpackFile "${main}"
          '' + lib.flip lib.concatMapStrings otherMajorVersions (drv: ''
-           mkdir ./${drv.majorVersion}
--          cd ./${drv.majorVersion}
-+          pushd ./${drv.majorVersion}
-           unpackFile "${drv.src}"
--          cd ..
-+          popd
-         '');
- 
-+        dontBuild = true;
-+
-         installPhase =''
-           mkdir $out
-           cp -r ./* $out/
