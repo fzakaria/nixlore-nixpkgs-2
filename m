@@ -1,121 +1,37 @@
-From: "Astro" <astro@spaceboyz.net>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wargus: init at 2.4.3
-Date: Thu, 24 Sep 2020 17:25:25 +0000
-Message-ID: <98665.patch.50847e0b174a@nixpkgs.nixlore.dev>
-In-Reply-To: <98665@nixpkgs.nixlore.dev>
-References: <98665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] kismet: 2020-04-R2 -> 2020-09-R2
+Date: Thu, 24 Sep 2020 17:31:24 +0000
+Message-ID: <98666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98665/commits/50847e0b174a879ca09dbf31bb8cc4729b82327c
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98666
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/wargus/default.nix   | 39 +++++++++++++++++++++++++++++++++
- pkgs/games/wargus/stratagus.nix | 35 +++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 ++
- 3 files changed, 76 insertions(+)
- create mode 100644 pkgs/games/wargus/default.nix
- create mode 100644 pkgs/games/wargus/stratagus.nix
+###### Motivation for this change
 
-diff --git a/pkgs/games/wargus/default.nix b/pkgs/games/wargus/default.nix
-new file mode 100644
-index 000000000000..fda4f792c7b2
---- /dev/null
-+++ b/pkgs/games/wargus/default.nix
-@@ -0,0 +1,39 @@
-+{ stdenv, lib, callPackage, fetchFromGitHub
-+, cmake, pkg-config, makeWrapper
-+, zlib, bzip2, libpng
-+, dialog, python3, cdparanoia
-+}:
-+
-+let
-+  stratagus = callPackage ./stratagus.nix {};
-+in
-+stdenv.mkDerivation rec {
-+  pname = "wargus";
-+  inherit (stratagus) version;
-+
-+  src = fetchFromGitHub {
-+    owner = "wargus";
-+    repo = "wargus";
-+    rev = "v${version}";
-+    sha256 = "0dibm68jxaqzgzcyblfj2bmwyz9v5ax0njnnbvak7xjk1zlh11sx";
-+  };
-+
-+  nativeBuildInputs = [ cmake pkg-config makeWrapper ];
-+  buildInputs = [ zlib bzip2 libpng ];
-+  cmakeFlags = [
-+    "-DSTRATAGUS=${stratagus}/games/stratagus"
-+    "-DSTRATAGUS_INCLUDE_DIR=${stratagus.src}/gameheaders"
-+  ];
-+  postInstall = ''
-+    makeWrapper $out/games/wargus $out/bin/wargus \
-+      --prefix PATH : ${lib.makeBinPath [ "$out" cdparanoia python3 ]}
-+  '';
-+
-+  meta = with lib; {
-+    description = "Importer and scripts for Warcraft II: Tides of Darkness, the expansion Beyond the Dark Portal, and Aleonas Tales";
-+    homepage = "https://wargus.github.io/";
-+    license = licenses.gpl2Only;
-+    maintainers = [ maintainers.astro ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/games/wargus/stratagus.nix b/pkgs/games/wargus/stratagus.nix
-new file mode 100644
-index 000000000000..f029e284f336
---- /dev/null
-+++ b/pkgs/games/wargus/stratagus.nix
-@@ -0,0 +1,35 @@
-+{ lib, stdenv, fetchFromGitHub
-+, cmake, pkg-config, makeWrapper
-+, zlib, bzip2, libpng, lua5_1, toluapp
-+, SDL, SDL_mixer, SDL_image, libGL
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "stratagus";
-+  version = "2.4.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "wargus";
-+    repo = "stratagus";
-+    rev = "v${version}";
-+    sha256 = "128m5n9axq007xi8a002ig7d4dyw8j060542x220ld66ibfprhcn";
-+  };
-+
-+  nativeBuildInputs = [ cmake pkg-config ];
-+  buildInputs = [
-+    zlib bzip2 libpng
-+    lua5_1 toluapp
-+    SDL.dev SDL_image SDL_mixer libGL
-+  ];
-+  cmakeFlags = [
-+    "-DCMAKE_CXX_FLAGS=-Wno-error=format-overflow"
-+  ];
-+
-+  meta = with lib; {
-+    description = "strategy game engine";
-+    homepage = "https://wargus.github.io/stratagus.html";
-+    license = licenses.gpl2Only;
-+    maintainers = [ maintainers.astro ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6e511e1e24f6..73ab31328120 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -27429,6 +27429,8 @@ in
-     libpng = libpng12;
-   };
- 
-+  wargus = callPackage ../games/wargus { };
-+
-   warmux = callPackage ../games/warmux { };
- 
-   warsow-engine = callPackage ../games/warsow/engine.nix { };
+Backport of #97928
+
+ZHF: #97479
+
+cc @NixOS/nixos-release-managers
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98666
+base-commit: 1c6dc9e98c666e1c2a4159502ecd484041813943
