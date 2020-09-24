@@ -1,42 +1,46 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] duf: 0.1.0 -> 0.3.0
-Date: Thu, 24 Sep 2020 21:01:46 +0000
-Message-ID: <98683.patch.b2916c9be975@nixpkgs.nixlore.dev>
-In-Reply-To: <98683@nixpkgs.nixlore.dev>
-References: <98683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/update-users-groups: /etc/shadow owned by root:shadow
+Date: Thu, 24 Sep 2020 21:09:58 +0000
+Message-ID: <98676.c698590030@nixpkgs.nixlore.dev>
+In-Reply-To: <98676@nixpkgs.nixlore.dev>
+References: <98676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98683/commits/b2916c9be975cb515db4f84af85864f28c4b2a0d
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98676#issuecomment-698590030
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/duf/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> ```perl
+> chown getpwnam "root", getgrnam "shadow", "/etc/shadow";
+> ```
 
-diff --git a/pkgs/tools/misc/duf/default.nix b/pkgs/tools/misc/duf/default.nix
-index 70316399e974..2ed6f0ef7cbb 100644
---- a/pkgs/tools/misc/duf/default.nix
-+++ b/pkgs/tools/misc/duf/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "duf";
--  version = "0.1.0";
-+  version = "0.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "muesli";
-     repo = "duf";
-     rev = "v${version}";
--    sha256 = "1akziaa5wjszflyylvnw284pz1aqngl40civzfabjz94pvyjkp76";
-+    sha256 = "08vmhcvqn9g86iqwk42bj0i09lmchhdgha1xaj1jw1ci4k7s9vrf";
-   };
- 
--  vendorSha256 = "1aj7rxlylgvxdnnfnfzh20v2jvs8falvjjishxd8rdk1jgfpipl8";
-+  vendorSha256 = "1jmj46yami37r2wmiprpwyljcmj7dir9mcccx5is1jbiai6sx79i";
- 
-   meta = with lib; {
-     homepage = "https://github.com/muesli/duf/";
+This might be because `getpwnam` and `getgrnam` are called in list context sending a list of 10 items to chown:
+
+```
+perl -MData::Dumper -E 'say Dumper getpwnam "root", getgrnam "shadow", "/etc/shadow"'
+$VAR1 = 'root';
+$VAR2 = 'x';
+$VAR3 = 0;
+$VAR4 = 0;
+$VAR5 = '';
+$VAR6 = '';
+$VAR7 = 'System administrator';
+$VAR8 = '/root';
+$VAR9 = '/run/current-system/sw/bin/bash';
+$VAR10 = '/etc/shadow';
+```
+
+As you point out, the patch with `my $uid = getpwnam "root";` calls it in scalar context which returns what's expected. :) 
+
+```
+$ perldoc -f getpwnam
+[..]        
+            In scalar context, you get the name, unless the function was a
+            lookup by name, in which case you get the other thing, whatever
+            it is. (If the entry doesn't exist you get the undefined value.)
+[..]
+```
+
+ADD: Scoping `$uid` and `$gid` is reasonable, since it makes it clear that the variables are not used elsewhere.
