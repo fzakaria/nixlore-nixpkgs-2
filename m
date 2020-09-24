@@ -1,26 +1,17 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gnomeExtensions.appindicator: 33 -> 34
-Date: Thu, 24 Sep 2020 22:38:47 +0000
-Message-ID: <98343.r495997408@nixpkgs.nixlore.dev>
+Date: Thu, 24 Sep 2020 22:39:58 +0000
+Message-ID: <98343.c698624545@nixpkgs.nixlore.dev>
 In-Reply-To: <98343@nixpkgs.nixlore.dev>
 References: <98343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98343#pullrequestreview-495997408
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98343#issuecomment-698624545
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-##### Reviewed points
-
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] package build on x86_64-linux
-- [x] executables tested on x86_64-linux
-- [x] indicator functionality tested on nixos-unstable
-- [x] all depending packages build
-
-Reviewed-by: felschr <felschr@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/240
