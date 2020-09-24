@@ -1,65 +1,34 @@
-From: "yihuang" <yihuang@users.noreply.github.com>
+From: "unclechu" <unclechu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `buildGoPackage` don't support multiple major version of a package
-Date: Thu, 24 Sep 2020 00:42:09 +0000
-Message-ID: <98604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update neovim-qt from 0.2.15 to 0.2.16.1
+Date: Thu, 24 Sep 2020 00:50:48 +0000
+Message-ID: <98605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98604
-X-GitHub-Login: yihuang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98605
+X-GitHub-Login: unclechu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Test case: https://github.com/nix-community/vgo2nix/pull/42#issuecomment-694672184
-`vgo2nix` generates something like this:
-```
-  {
-    goPackagePath = "github.com/cespare/xxhash";
-    fetch = {
-      type = "git";
-      url = "https://github.com/cespare/xxhash";
-      rev = "v1.1.0";
-      sha256 = "1qyzlcdcayavfazvi03izx83fvip8h36kis44zr2sg7xf6sx6l4x";
-    };
-  }
-  {
-    goPackagePath = "github.com/cespare/xxhash/v2";
-    fetch = {
-      type = "git";
-      url = "https://github.com/cespare/xxhash";
-      rev = "v2.1.1";
-      sha256 = "0rl5rs8546zj1vzggv38w93wx0b5dvav7yy5hzxa8kw7iikv1cgr";
-    };
-  }
-```
+###### Motivation for this change
 
-In the [shell hook](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/go-packages/generic/default.nix#L238), it tries to create symbolic link into `GOPATH`, the v2 version will cause error like this:
-```
-ln: failed to create symbolic link '/var/folders/4p/d9t4y4tn1xzdw_bdjbbdv_m40000gq/T/tmp.eYNogYmXpS-test-mod-0.0.1/src/github.com/cespare/xxhash/v2': Permission denied
-```
+It didn’t update for quite a while (since 2019).
 
-The solution might be support something like this:
-```
-  {
-    goPackagePath = "github.com/cespare/xxhash";
-    fetch = {
-      type = "git";
-      url = "https://github.com/cespare/xxhash";
-      rev = "v1.1.0";
-      sha256 = "1qyzlcdcayavfazvi03izx83fvip8h36kis44zr2sg7xf6sx6l4x";
-    };
-    otherMajorVersions = {
-      v2 = {
-        type = "git";
-        url = "https://github.com/cespare/xxhash";
-        rev = "v2.1.1";
-        sha256 = "0rl5rs8546zj1vzggv38w93wx0b5dvav7yy5hzxa8kw7iikv1cgr";
-      };
-    };
-  }
-```
+###### Things done
 
-In the [`configurePhrase`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/go-packages/generic/default.nix#L116), it's using `unpackFile`, so no issue with `nix-build`, except `unpackFile` is quite slow.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+      *Set via `config` argument in this command: `nix-shell --pure -E 'let p=import ./. {config.useSandbox=true;}; in p.mkShell {buildInputs=[p.neovim-qt];}' --run nvim-qt`*
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/98604
+GitHub: https://github.com/NixOS/nixpkgs/pull/98605
+base-commit: 262103717e4d8a8de27b82938e32633423b1358d
