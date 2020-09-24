@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.cozy: fix build
-Date: Thu, 24 Sep 2020 03:12:27 +0000
-Message-ID: <98595.r495189916@nixpkgs.nixlore.dev>
-In-Reply-To: <98595@nixpkgs.nixlore.dev>
-References: <98595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdiff3: 1.8.3 -> 1.8.4
+Date: Thu, 24 Sep 2020 03:16:15 +0000
+Message-ID: <98608.r495190976@nixpkgs.nixlore.dev>
+In-Reply-To: <98608@nixpkgs.nixlore.dev>
+References: <98608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98595#pullrequestreview-495189916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98608#pullrequestreview-495190976
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,9 +16,8 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 98595 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+Result of nixpkgs-review pr 98608 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
 
-- python37Packages.cozy
-- python38Packages.cozy
+- kdiff3
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
