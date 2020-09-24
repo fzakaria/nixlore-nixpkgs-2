@@ -1,54 +1,40 @@
-From: "claudiiii" <claudi+github@grimm.link>
+From: "Andrew Fontaine" <andrew@afontaine.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nextcloud-client: 2.6.5 -> 3.0.0
-Date: Thu, 24 Sep 2020 22:04:00 +0000
-Message-ID: <98685.patch.5703813f7886@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nextcloud-client: 3.0.0 -> 3.0.2
+Date: Thu, 24 Sep 2020 22:04:01 +0000
+Message-ID: <98685.patch.57883eea4a4d@nixpkgs.nixlore.dev>
 In-Reply-To: <98685@nixpkgs.nixlore.dev>
 References: <98685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98685/commits/5703813f78863b5dfcb782e6d1a8b4c3e7778f8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98685/commits/57883eea4a4d8fad22261c11820df6b8abc53f16
 X-GitHub-Login: afontaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Contains upstream fix for maintaining folder links when upgrading from
+2.x to 3.x.
 ---
- pkgs/applications/networking/nextcloud-client/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/nextcloud-client/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/nextcloud-client/default.nix b/pkgs/applications/networking/nextcloud-client/default.nix
-index bc678cd1644d..d5b384e0ddac 100644
+index d5b384e0ddac..ed670be08a65 100644
 --- a/pkgs/applications/networking/nextcloud-client/default.nix
 +++ b/pkgs/applications/networking/nextcloud-client/default.nix
-@@ -12,18 +12,20 @@
- , qtkeychain
- , qttools
- , qtwebengine
-+, qtquickcontrols2
-+, qtgraphicaleffects
- , sqlite
- }:
+@@ -19,13 +19,13 @@
  
  mkDerivation rec {
    pname = "nextcloud-client";
--  version = "2.6.5";
-+  version = "3.0.0";
+-  version = "3.0.0";
++  version = "3.0.2";
  
    src = fetchFromGitHub {
      owner = "nextcloud";
      repo = "desktop";
      rev = "v${version}";
--    sha256 = "0r2n9l383drnnzbyywnbqljh9kxm3kz4g0mv7bnrp6b10b2ma3pg";
-+    sha256 = "0ikya1s3zrh16hm2cmrqvd2vsxcllyg0grl37k6n9v5lygz3li4h";
+-    sha256 = "0ikya1s3zrh16hm2cmrqvd2vsxcllyg0grl37k6n9v5lygz3li4h";
++    sha256 = "ROzaiRa9Odq4lXuHL7nbE0S49d0wxmDgm01qI1WM+WM=";
    };
  
    patches = [
-@@ -44,6 +46,8 @@ mkDerivation rec {
-     qtkeychain
-     qttools
-     qtwebengine
-+    qtquickcontrols2
-+    qtgraphicaleffects
-     sqlite
-   ];
- 
