@@ -1,46 +1,19 @@
-From: "yoctocell" <attocell.name@protonmail.com>
+From: "arnarg" <arnarg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tor-browser-bundle-bin: 9.5.4 -> 10.0
-Date: Thu, 24 Sep 2020 20:15:46 +0000
-Message-ID: <98680.patch.c483a7264220@nixpkgs.nixlore.dev>
-In-Reply-To: <98680@nixpkgs.nixlore.dev>
-References: <98680@nixpkgs.nixlore.dev>
+Subject: Re: Terraform 0.13 providers update strategy
+Date: Thu, 24 Sep 2020 20:19:45 +0000
+Message-ID: <98652.c698567685@nixpkgs.nixlore.dev>
+In-Reply-To: <98652@nixpkgs.nixlore.dev>
+References: <98652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98680/commits/c483a72642203f951ad7a5865180d37e80fdf3ce
-X-GitHub-Login: yoctocell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98652#issuecomment-698567685
+X-GitHub-Login: arnarg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 281f44fb76b6b95ec4cc04772f21605e8cb131a0)
----
- .../networking/browsers/tor-browser-bundle-bin/default.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+>     1. Since there is now an official provider registry. We can rewrite the update script to use that as a data source instead of GitHub. This would also give us with the provider source address.
 
-diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-index c65fbcddc59b..9b8ea2429d71 100644
---- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-@@ -91,19 +91,19 @@ let
-   fteLibPath = makeLibraryPath [ stdenv.cc.cc gmp ];
- 
-   # Upstream source
--  version = "9.5.4";
-+  version = "10.0";
- 
-   lang = "en-US";
- 
-   srcs = {
-     x86_64-linux = fetchurl {
-       url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz";
--      sha256 = "sha256-XW2B2wTgqMU2w9XhPJNcUjGLrHykQIngMcG/fFTWb04=";
-+      sha256 = "1l2rfknffnh6hsi16dzps1wav5s723vyk57fzv9y5vjmbcbf7l2l";
-     };
- 
-     i686-linux = fetchurl {
-       url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz";
--      sha256 = "sha256-EyDyAxB5Og1Cn04tuBF9ob8BxqULy2Ur07BuDxZlmqQ=";
-+      sha256 = "0x80w02ckb6mznrm1gjdpkxk9yf2rdcl16ljjglivq358a309cl2";
-     };
-   };
- in
+Be aware that not all currently packaged providers are present in the registry, see terraform-providers.libvirt.
+
+https://github.com/dmacvicar/terraform-provider-libvirt/issues/747
