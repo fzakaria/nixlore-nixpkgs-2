@@ -1,35 +1,40 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] bind: 9.14.12 -> 9.16.7
-Date: Thu, 24 Sep 2020 16:24:30 +0000
-Message-ID: <98663@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] dnsperf: 2.3.1 -> 2.3.4
+Date: Thu, 24 Sep 2020 16:24:31 +0000
+Message-ID: <98663.patch.ce615a5c3288@nixpkgs.nixlore.dev>
+In-Reply-To: <98663@nixpkgs.nixlore.dev>
+References: <98663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98663/commits/ce615a5c32883eeca4a0819218a37a0336eee31a
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-bind 9.14.12 was released 5 months ago and is the last release on the EOL 9.14 branch. 9.16 is pretty stable at this point, and most distros have already upgraded long ago.
-
-Also bump dnsperf at the same time since the old version currently packaged cannot deal with Bind 9.16.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Required for newer Bind versions support without isc-config.sh.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98663
-base-commit: 264e9f5570a6a287e7cb52468bb50523277dab41
+ pkgs/tools/networking/dnsperf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/dnsperf/default.nix b/pkgs/tools/networking/dnsperf/default.nix
+index 63e19e924fca..a3d819e8dcfe 100644
+--- a/pkgs/tools/networking/dnsperf/default.nix
++++ b/pkgs/tools/networking/dnsperf/default.nix
+@@ -4,14 +4,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "dnsperf";
+-  version = "2.3.1";
++  version = "2.3.4";
+ 
+   # The same as the initial commit of the new GitHub repo (only readme changed).
+   src = fetchFromGitHub {
+     owner = "DNS-OARC";
+     repo = "dnsperf";
+     rev = "v${version}";
+-    sha256 = "0yxwm5xi9ry154ayzn2h27bnwwc202bsna8h6i4a65pn76nrn81w";
++    sha256 = "1lyci2vdl6g0s5pqs7dkq7pxdahcpkzh614wmy5fwi2f3334y0d1";
+   };
+ 
+   outputs = [ "out" "man" "doc" ];
