@@ -1,62 +1,33 @@
-From: "bcc32" <bcc32@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Emacs source code is missing despite `withCsrc = true`
-Date: Thu, 24 Sep 2020 05:24:12 +0000
-Message-ID: <98615@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.fpath:_0.7.2_=E2=86=92_0.7.3?=
+Date: Thu, 24 Sep 2020 05:32:22 +0000
+Message-ID: <98616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98615
-X-GitHub-Login: bcc32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98616
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The Emacs variable `find-function-C-source-directory` points to a directory in the nix store which does not exist, even though it should based on the default value of `withCsrc` set to true.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Install emacs with `nix-env -iA nixos.emacs`
-2. Start emacs
-3. Press `M-x find-function RET set-buffer RET`
-4. Observe that the following error message is produced:
+Support for OCaml 4.12: https://github.com/dbuenzli/fpath/blob/master/CHANGES.md#v073-2020-09-08-zagreb
 
-> find-function-C-source: The C source file buffer.c is not available
+###### Things done
 
-**Expected behavior**
-Emacs should find the C file named `buffer.c` and display the following function:
-```
-DEFUN ("set-buffer", Fset_buffer, Sset_buffer, 1, 1, 0,
-       doc: /* Make buffer BUFFER-OR-NAME current for editing operations.
-BUFFER-OR-NAME may be a buffer or the name of an existing buffer.
-See also `with-current-buffer' when you want to make a buffer current
-temporarily.  This function does not display the buffer, so its effect
-ends when the current command terminates.  Use `switch-to-buffer' or
-`pop-to-buffer' to switch buffers permanently.
-The return value is the buffer made current.  */)
-```
-**Notify maintainers**
-
-@lovek323 @peti @jwiegley @adisbladis
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.54, NixOS, 20.03.3014.6ec10fc77e5 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.6`
- - channels(root): `"nixos-20.03.3014.6ec10fc77e5, nixos-unstable-21.03pre244045.1179840f9a8"`
- - channels(aaron): `"nixpkgs-21.03pre243353.6d4b93323e7"`
- - nixpkgs: `/home/aaron/.nix-defexpr/channels/nixpkgs`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/98615
+GitHub: https://github.com/NixOS/nixpkgs/pull/98616
+base-commit: 8409bdf80ab40a9002d41a24660f39df73a763a2
