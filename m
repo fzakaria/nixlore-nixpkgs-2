@@ -1,38 +1,20 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libgdata: 0.17.12 -> 0.17.13
-Date: Thu, 24 Sep 2020 11:42:53 +0000
-Message-ID: <98639.patch.77d36cdbcd4c@nixpkgs.nixlore.dev>
-In-Reply-To: <98639@nixpkgs.nixlore.dev>
-References: <98639@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: rename guide to 'Nixpkgs Manual'
+Date: Thu, 24 Sep 2020 11:59:11 +0000
+Message-ID: <98640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98639/commits/77d36cdbcd4c78898648c57bf97457d0c55e838d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98640
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libgdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+For consistency with 'NixOS Manual', to better match what it's often called
+in practice, and to match its URL and HTML title.
 
-diff --git a/pkgs/development/libraries/libgdata/default.nix b/pkgs/development/libraries/libgdata/default.nix
-index 162b5d233951..50eac4057062 100644
---- a/pkgs/development/libraries/libgdata/default.nix
-+++ b/pkgs/development/libraries/libgdata/default.nix
-@@ -21,13 +21,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libgdata";
--  version = "0.17.12";
-+  version = "0.17.13";
- 
-   outputs = [ "out" "dev" "installedTests" ];
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0613nihsvwvdnmlbjnwi8zqxgmpwyxdapzznq4cy1fp84246zzd0";
-+    sha256 = "0bj7ij6k3lxjn62jgh8vabr8vfjs48aylnnl3779warw5iwyzfga";
-   };
- 
-   patches = [
+(Also related to https://github.com/NixOS/nixos-homepage/pull/570)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98640
+base-commit: 7e4b7ecd00e76d3f12c511e593d0189246b6323d
