@@ -1,27 +1,15 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "unclechu" <unclechu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] verilog: cleanup & test
-Date: Thu, 24 Sep 2020 15:24:27 +0000
-Message-ID: <97613.rc494408425@nixpkgs.nixlore.dev>
-In-Reply-To: <97613.rc494023998@nixpkgs.nixlore.dev>
-References: <97613@nixpkgs.nixlore.dev> <97613.rc494023998@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_adwaita-qt:_dark_theme_for_Qt_applications_doesn=E2=80=99t_?= =?utf-8?q?work_on_NixOS_20.09?=
+Date: Thu, 24 Sep 2020 15:48:08 +0000
+Message-ID: <98009.c698429735@nixpkgs.nixlore.dev>
+In-Reply-To: <98009@nixpkgs.nixlore.dev>
+References: <98009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97613#discussion_r494408425
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98009#issuecomment-698429735
+X-GitHub-Login: unclechu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/verilog/default.nix b/pkgs/applications/science/electronics/verilog/default.nix
-> @@ -29,11 +34,32 @@ stdenv.mkDerivation rec {
-> [...]
-> +  '';
-> +
->    meta = with stdenv.lib; {
->      description = "Icarus Verilog compiler";
-> -    repositories.git = "https://github.com/steveicarus/iverilog.git";
->      homepage = "http://iverilog.icarus.com/";
-> -    license = licenses.lgpl21;
-> +    license = licenses.lgpl21Plus;
-
-Thanks for the catch, I guess I didn't look closely enough.
+According to this https://bugreports.qt.io/browse/QTBUG-85469 bug report it’s fixed in Qt `5.15.1` so maybe updating Qt version would be enough to fix this?
