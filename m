@@ -1,32 +1,15 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aragorn: fix build on darwin
-Date: Thu, 24 Sep 2020 03:51:11 +0000
-Message-ID: <98614.patch.6cc2d3e6f267@nixpkgs.nixlore.dev>
-In-Reply-To: <98614@nixpkgs.nixlore.dev>
-References: <98614@nixpkgs.nixlore.dev>
+Subject: Re: CDuce
+Date: Thu, 24 Sep 2020 04:09:38 +0000
+Message-ID: <98602.c698099617@nixpkgs.nixlore.dev>
+In-Reply-To: <98602@nixpkgs.nixlore.dev>
+References: <98602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98614/commits/6cc2d3e6f267ccc7c1a51a6ef3c63dc95f9482ce
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98602#issuecomment-698099617
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use environment-specified $CC for C compiler
----
- pkgs/applications/science/biology/aragorn/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/science/biology/aragorn/default.nix b/pkgs/applications/science/biology/aragorn/default.nix
-index 956e4d884531..168bd5c6aa68 100644
---- a/pkgs/applications/science/biology/aragorn/default.nix
-+++ b/pkgs/applications/science/biology/aragorn/default.nix
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   buildPhase = ''
--    gcc -O3 -ffast-math -finline-functions -o aragorn aragorn${version}.c
-+    $CC -O3 -ffast-math -finline-functions -o aragorn aragorn${version}.c
-   '';
- 
-   installPhase = ''
+Well, I've always wanted to take a look at OCAML, so this looks like a decent excuse...  Let me check on the package and I'll reach back if I have any questions.
