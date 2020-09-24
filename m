@@ -1,36 +1,39 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitwarden_rs-vault: 2.15.1 -> 2.16.0b
-Date: Thu, 24 Sep 2020 19:22:48 +0000
-Message-ID: <98675.patch.60445243ff4e@nixpkgs.nixlore.dev>
-In-Reply-To: <98675@nixpkgs.nixlore.dev>
-References: <98675@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/update-users-groups: /etc/shadow owned by root:shadow
+Date: Thu, 24 Sep 2020 19:33:13 +0000
+Message-ID: <98676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98675/commits/60445243ff4ede209c054bc3818e5e0a95cc7f4a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98676
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/bitwarden_rs/vault.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/security/bitwarden_rs/vault.nix b/pkgs/tools/security/bitwarden_rs/vault.nix
-index 2ac50912c056..8efa1e4bfd3b 100644
---- a/pkgs/tools/security/bitwarden_rs/vault.nix
-+++ b/pkgs/tools/security/bitwarden_rs/vault.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bitwarden_rs-vault";
--  version = "2.15.1";
-+  version = "2.16.0b";
- 
-   src = fetchurl {
-     url = "https://github.com/dani-garcia/bw_web_builds/releases/download/v${version}/bw_web_v${version}.tar.gz";
--    sha256 = "1wvpg2awdbpbzhxhrf1iv1mjjc1ah54kswnznc7w5zbh9512dyx8";
-+    sha256 = "1p10a5rp2ymx675sbigwrkkfjvpk1lz3d43l2p2i1vbw153py3p1";
-   };
- 
-   buildCommand = ''
+Closes https://github.com/NixOS/nixpkgs/issues/93580.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+~~I tried using Perl's `chown` with `getpwnam`/`getgrnam`, but `getpwnam "root"` and `getgrnam "shadow"` didn't work... So, I had to use `system` and call out to the `chown` binary.~~
+
+cc @NixOS/nixos-release-managers (since this is on the 20.09 blockers list).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98676
+base-commit: b8883134be4dd088116267556a5152cdbf7ac61f
