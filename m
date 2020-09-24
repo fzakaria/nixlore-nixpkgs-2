@@ -1,129 +1,33 @@
-From: "cw" <789@webuhu.at>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elixir_1_6: remove
-Date: Thu, 24 Sep 2020 13:22:03 +0000
-Message-ID: <98649.patch.3c379af10b8a@nixpkgs.nixlore.dev>
-In-Reply-To: <98649@nixpkgs.nixlore.dev>
-References: <98649@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] [20.03] firefox: 80.0 -> 81.0, firefox-bin: 79.0 -> 81.0, firefox-esr: 78.2.0esr -> 78.3.0esr
+Date: Thu, 24 Sep 2020 13:25:34 +0000
+Message-ID: <98650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98649/commits/3c379af10b8a5f75b1d7561d951aa49d628adf00
-X-GitHub-Login: cw789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98650
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Additionally removed the now obsolete rebar build dependency for elixir.
----
- pkgs/development/beam-modules/default.nix           | 13 ++++---------
- pkgs/development/interpreters/elixir/1.6.nix        |  7 -------
- .../interpreters/elixir/generic-builder.nix         |  8 ++------
- pkgs/top-level/all-packages.nix                     |  2 +-
- pkgs/top-level/beam-packages.nix                    |  2 +-
- 5 files changed, 8 insertions(+), 24 deletions(-)
- delete mode 100644 pkgs/development/interpreters/elixir/1.6.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/beam-modules/default.nix b/pkgs/development/beam-modules/default.nix
-index efd68988c9b2..7fbec79cbd46 100644
---- a/pkgs/development/beam-modules/default.nix
-+++ b/pkgs/development/beam-modules/default.nix
-@@ -39,27 +39,22 @@ let
-         elixir = elixir_1_10;
- 
-         elixir_1_10 = lib.callElixir ../interpreters/elixir/1.10.nix {
--          inherit rebar erlang;
-+          inherit erlang;
-           debugInfo = true;
-         };
- 
-         elixir_1_9 = lib.callElixir ../interpreters/elixir/1.9.nix {
--          inherit rebar erlang;
-+          inherit erlang;
-           debugInfo = true;
-         };
- 
-         elixir_1_8 = lib.callElixir ../interpreters/elixir/1.8.nix {
--          inherit rebar erlang;
-+          inherit erlang;
-           debugInfo = true;
-         };
- 
-         elixir_1_7 = lib.callElixir ../interpreters/elixir/1.7.nix {
--          inherit rebar erlang;
--          debugInfo = true;
--        };
--
--        elixir_1_6 = lib.callElixir ../interpreters/elixir/1.6.nix {
--          inherit rebar erlang;
-+          inherit erlang;
-           debugInfo = true;
-         };
- 
-diff --git a/pkgs/development/interpreters/elixir/1.6.nix b/pkgs/development/interpreters/elixir/1.6.nix
-deleted file mode 100644
-index 94dffd1f763d..000000000000
---- a/pkgs/development/interpreters/elixir/1.6.nix
-+++ /dev/null
-@@ -1,7 +0,0 @@
--{ mkDerivation }:
--
--mkDerivation {
--  version = "1.6.6";
--  sha256 = "1wl8rfpw0dxacq4f7xf6wjr8v2ww5691d0cfw9pzw7phd19vazgl";
--  minimumOTPVersion = "19";
--}
-diff --git a/pkgs/development/interpreters/elixir/generic-builder.nix b/pkgs/development/interpreters/elixir/generic-builder.nix
-index 54b046beaab2..f821baf66c5d 100644
---- a/pkgs/development/interpreters/elixir/generic-builder.nix
-+++ b/pkgs/development/interpreters/elixir/generic-builder.nix
-@@ -1,4 +1,4 @@
--{ pkgs, stdenv, fetchFromGitHub, erlang, rebar, makeWrapper,
-+{ pkgs, stdenv, fetchFromGitHub, erlang, makeWrapper,
-   coreutils, curl, bash, debugInfo ? false }:
- 
- { baseName ? "elixir"
-@@ -20,7 +20,7 @@ in
- 
-     inherit src version;
- 
--    buildInputs = [ erlang rebar makeWrapper ];
-+    buildInputs = [ erlang makeWrapper ];
- 
-     LANG = "C.UTF-8";
-     LC_TYPE = "C.UTF-8";
-@@ -32,10 +32,6 @@ in
-     buildFlags = optional debugInfo "ERL_COMPILER_OPTIONS=debug_info";
- 
-     preBuild = ''
--      # The build process uses ./rebar. Link it to the nixpkgs rebar
--      rm -vf rebar
--      ln -s ${rebar}/bin/rebar rebar
--
-       patchShebangs lib/elixir/generate_app.escript || true
- 
-       substituteInPlace Makefile \
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 220b3d436595..b5537d4ee4b2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9627,7 +9627,7 @@ in
-   inherit (beam.interpreters)
-     erlang erlangR23 erlangR22 erlangR21 erlangR20 erlangR19 erlangR18
-     erlang_odbc erlang_javac erlang_odbc_javac erlang_nox erlang_basho_R16B02
--    elixir elixir_1_10 elixir_1_9 elixir_1_8 elixir_1_7 elixir_1_6;
-+    elixir elixir_1_10 elixir_1_9 elixir_1_8 elixir_1_7;
- 
-   inherit (beam.packages.erlang)
-     rebar rebar3
-diff --git a/pkgs/top-level/beam-packages.nix b/pkgs/top-level/beam-packages.nix
-index 84d2a4e31169..139749e7d39b 100644
---- a/pkgs/top-level/beam-packages.nix
-+++ b/pkgs/top-level/beam-packages.nix
-@@ -97,7 +97,7 @@ rec {
-     # Other Beam languages. These are built with `beam.interpreters.erlang`. To
-     # access for example elixir built with different version of Erlang, use
-     # `beam.packages.erlangR22.elixir`.
--    inherit (packages.erlang) elixir elixir_1_10 elixir_1_9 elixir_1_8 elixir_1_7 elixir_1_6;
-+    inherit (packages.erlang) elixir elixir_1_10 elixir_1_9 elixir_1_8 elixir_1_7;
- 
-     inherit (packages.erlang) lfe lfe_1_2 lfe_1_3;
-   };
+#98469 for 20.03
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98650
+base-commit: 623fe4b26b47ff199b598706cab19956dd98149a
