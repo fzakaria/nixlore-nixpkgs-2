@@ -1,57 +1,33 @@
-From: "Hannes Weisbach" <hannes.weisbach@gmail.com>
+From: "jojosch" <jojosch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kicad: use the same wxGTK version for KiCad and for wxPython
-Date: Thu, 24 Sep 2020 09:42:42 +0000
-Message-ID: <98634.patch.fa72841d944a@nixpkgs.nixlore.dev>
-In-Reply-To: <98634@nixpkgs.nixlore.dev>
-References: <98634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dbeaver: 7.2.0 -> 7.2.1
+Date: Thu, 24 Sep 2020 09:46:13 +0000
+Message-ID: <98635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98634/commits/fa72841d944a9969a2f0d8725792adab7172bba7
-X-GitHub-Login: hannesweisbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98635
+X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since wxPython is used in KiCad to enable scripting via Python I think the
-right thing to do is to use the same version of wxGTK for both KiCad and
-wxPython.
----
- .../science/electronics/kicad/default.nix            | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/electronics/kicad/default.nix b/pkgs/applications/science/electronics/kicad/default.nix
-index e5ce1f0092e2..c7ec3f351860 100644
---- a/pkgs/applications/science/electronics/kicad/default.nix
-+++ b/pkgs/applications/science/electronics/kicad/default.nix
-@@ -16,6 +16,7 @@
- }:
- 
- assert ngspiceSupport -> libngspice != null;
-+assert scriptingSupport -> stable;
- 
- with lib;
- let
-@@ -25,16 +26,19 @@ let
-   versions =  import ./versions.nix;
-   versionConfig = versions.${baseName};
- 
--  wxGTK = if (stable)
-+  python = python3;
-+  wxPython = python.pkgs.wxPython_4_0;
-+
-+  wxGTK = if (scriptingSupport)
-+    # build Kicad with same wxWidgets as wxPython, see #98634
-+    then wxPython.wxGTK
-+    else if (stable)
-     # wxGTK3x may default to withGtk2 = false, see #73145
-     then wxGTK30.override { withGtk2 = false; }
-     # wxGTK31 currently introduces an issue with opening the python interpreter in pcbnew
-     # but brings high DPI support?
-     else wxGTK31.override { withGtk2 = false; };
- 
--  python = python3;
--  wxPython = python.pkgs.wxPython_4_0;
--
- in
- stdenv.mkDerivation rec {
- 
+New upstream release https://dbeaver.io/2020/09/20/dbeaver-7-2-1/
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98635
+base-commit: 5f9475d3ef2ce6aacb3fc568b1f212a8c84239da
