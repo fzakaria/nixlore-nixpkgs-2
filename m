@@ -1,15 +1,18 @@
-From: "TheDelus" <TheDelus@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.black: 19.10b0 -> 20.8b1
-Date: Thu, 24 Sep 2020 07:54:08 +0000
-Message-ID: <96456.c698180683@nixpkgs.nixlore.dev>
-In-Reply-To: <96456@nixpkgs.nixlore.dev>
-References: <96456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kubernetes: replace docker shim with CRI-O
+Date: Thu, 24 Sep 2020 08:24:59 +0000
+Message-ID: <96084.c698196623@nixpkgs.nixlore.dev>
+In-Reply-To: <96084@nixpkgs.nixlore.dev>
+References: <96084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96456#issuecomment-698180683
-X-GitHub-Login: TheDelus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96084#issuecomment-698196623
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Shall I do something about the errors that occured while running `nix-review`? And if yes, what can I do about it?
+This is ready for testing and review. PTAL @NixOS/podman @johanot @srhb 
+
+@GrahamcOfBorg test kubernetes.dns
+@GrahamcOfBorg test kubernetes.rbac
