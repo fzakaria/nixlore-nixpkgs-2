@@ -1,50 +1,38 @@
-From: "taku0" <mxxouy6x3m_github@tatapa.org>
+From: "hannesweisbach" <hannesweisbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] firefox: 80.0.1 -> 81.0
-Date: Thu, 24 Sep 2020 13:25:41 +0000
-Message-ID: <98650.patch.fd6a66f882a6@nixpkgs.nixlore.dev>
-In-Reply-To: <98650@nixpkgs.nixlore.dev>
-References: <98650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad: use the same wxGTK version for KiCad and for wxPython
+Date: Thu, 24 Sep 2020 13:37:59 +0000
+Message-ID: <98634.rc494323504@nixpkgs.nixlore.dev>
+In-Reply-To: <98634.rc494299490@nixpkgs.nixlore.dev>
+References: <98634@nixpkgs.nixlore.dev> <98634.rc494299490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98650/commits/fd6a66f882a6e718f58bfccf03b041da8bb71e88
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98634#discussion_r494323504
+X-GitHub-Login: hannesweisbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0669cd9d3f34e78c214892aec7ab40e514556857)
----
- pkgs/applications/networking/browsers/firefox/common.nix   | 2 ++
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 2 files changed, 4 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/science/electronics/kicad/default.nix b/pkgs/applications/science/electronics/kicad/default.nix
+> @@ -27,13 +27,19 @@ let
+> [...]
+> +    else wxGTK31.override {
+> +      withGtk2 = false;
+> +      withWebKit = true;
+> +    };
+>  
+>    python = python3;
+> -  wxPython = python.pkgs.wxPython_4_0;
+> +  wxPython = python.pkgs.wxPython_4_0.override { wxGTK = wxGTK; };
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index b9d95f6d49a9..bcc5ee132bbd 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -159,6 +159,8 @@ stdenv.mkDerivation ({
-   ++ lib.optional (pname == "firefox-esr" && lib.versionOlder ffversion "69")
-     "-Wno-error=format-security");
- 
-+  MACH_USE_SYSTEM_PYTHON = "1";
-+
-   postPatch = ''
-     rm -rf obj-x86_64-pc-linux-gnu
-   '' + lib.optionalString (lib.versionAtLeast ffversion "80") ''
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index b05414150666..77c739b1d5b6 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -7,10 +7,10 @@ in
- rec {
-   firefox = common rec {
-     pname = "firefox";
--    ffversion = "80.0.1";
-+    ffversion = "81.0";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
--      sha512 = "081sf41r7ickjij3kfrdq29a0d6wz7qv8950kx116kakh8qxgjy8ahk2mfwlcp6digrl4mimi8rl7ns1wjngsmrjh4lvqzh1xglx9cp";
-+      sha512 = "1dnxn754vb99mccqrj3wr3pg2scjy42rvs5xc6bw022gh6n8kgipx9pbkapwfivkglynxmmbw1k11ak34zhr1g6p31m3550ad6azq19";
-     };
- 
-     patches = [
+Hm? wxPython just uses wxGTK30, same as KiCad in the `stable = true` configuration.
+Or do you mean that `stable = false` implies also `scripting = false`, so that KiCad would not depend on wxPython when KiCad is built with a newer wxGTK, i.e. 3.1.x, that does not build/work with wxPython 4.0?
+#95460 is about wxGTK31, not wxGTK30, which is used for KiCad on macOS (at least currently).
+#95462 is about wxPython 4.1, not 4.0, as used here.
+
+Anyway, KiCad requires a specially patched version of wxWidgets, at least for 3.0.4., so a stock wxWidget won't work.
+
+The "linear" way of doing things would be either wxPython checks for the correct version of wxWidgets or KiCad gets the wxWidgets version from wxPython (if scripting for KiCad is enabled).
+
+Do you agree that the wxWidgets versions in KiCad and wxPython should match?
+
+At least on macOS everything here builds, I don't know yet if the scripting interface of KiCad is actually working.
