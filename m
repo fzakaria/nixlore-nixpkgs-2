@@ -1,36 +1,44 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pciutils: fix build on darwin
-Date: Thu, 24 Sep 2020 02:03:46 +0000
-Message-ID: <98609@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pciutils: fix build on darwin
+Date: Thu, 24 Sep 2020 02:03:47 +0000
+Message-ID: <98609.patch.00bf15f23c6d@nixpkgs.nixlore.dev>
+In-Reply-To: <98609@nixpkgs.nixlore.dev>
+References: <98609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98609/commits/00bf15f23c6d8e2f79dcd0a9f607065e6f0d9fab
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makefile assumes CC=gcc, so we should use our own CC. To avoid affecting currently working derivations, this is only done when `!stdenv.cc.isGNU`.
-Darwin also requires IOKit framework.
-~~I'm adding preConfigure via optionalAttrs to avoid affecting any non-darwin derivations. Let me know if there's a clearer way to achieve this.~~
-
-###### Motivation for this change
-ZHF 20.09 https://github.com/NixOS/nixpkgs/issues/97479
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions (Ubuntu x86_64)
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Add IOKit to macOS prereqs, and patch Makefile to use $CC
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98609
-base-commit: 5f9475d3ef2ce6aacb3fc568b1f212a8c84239da
+ pkgs/tools/system/pciutils/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/system/pciutils/default.nix b/pkgs/tools/system/pciutils/default.nix
+index 1814d4b9765f..cf6616417ed0 100644
+--- a/pkgs/tools/system/pciutils/default.nix
++++ b/pkgs/tools/system/pciutils/default.nix
+@@ -1,5 +1,6 @@
+ { stdenv, fetchurl, pkgconfig, zlib, kmod, which
+ , static ? stdenv.targetPlatform.isStatic
++, darwin ? null
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -11,7 +12,12 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ zlib kmod which ];
++  buildInputs = [ zlib kmod which ] ++
++    stdenv.lib.optional stdenv.hostPlatform.isDarwin darwin.apple_sdk.frameworks.IOKit;
++
++  preConfigure = if stdenv.cc.isGNU then null else ''
++    substituteInPlace Makefile --replace 'CC=$(CROSS_COMPILE)gcc' ""
++  '';
+ 
+   makeFlags = [
+     "SHARED=${if static then "no" else "yes"}"
