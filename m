@@ -1,17 +1,17 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wtf: 0.31.0 -> 0.32.0
-Date: Thu, 24 Sep 2020 12:34:34 +0000
-Message-ID: <98622.c698315072@nixpkgs.nixlore.dev>
-In-Reply-To: <98622@nixpkgs.nixlore.dev>
-References: <98622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: rename guide to 'Nixpkgs Manual'
+Date: Thu, 24 Sep 2020 12:35:46 +0000
+Message-ID: <98640.r495523195@nixpkgs.nixlore.dev>
+In-Reply-To: <98640@nixpkgs.nixlore.dev>
+References: <98640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98622#issuecomment-698315072
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98640#pullrequestreview-495523195
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Build OK on `x64 linux`, but build FAILS on `x64 darwin`:
+Approved.
 
-Do you know why this happens? Is package resolution platform dependent in Go?
+Reviewed-by: garbas <garbas@users.noreply.github.com>
