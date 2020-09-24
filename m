@@ -1,34 +1,42 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kopia: 0.7.0 -> 0.7.1
-Date: Thu, 24 Sep 2020 14:31:46 +0000
-Message-ID: <98658@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/21] akregator: Build with Qt 5.15
+Date: Thu, 24 Sep 2020 14:31:47 +0000
+Message-ID: <98657.patch.f39b9bba74d8@nixpkgs.nixlore.dev>
+In-Reply-To: <98657@nixpkgs.nixlore.dev>
+References: <98657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98658
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98657/commits/f39b9bba74d8c42e3c1dd0d08c4bab4931a339f0
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-/nix/store/j55m9nm3fjh2azwqmhx1xlykh0pps809-kopia-0.7.0   60.0M
-/nix/store/rzvv7j81r0nzqddj0z2miwbqhfsrjyma-kopia-0.7.1   60.6M
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98658
-base-commit: f5061117b2b1b4df42190238d8d496337d8d9fd3
+ pkgs/top-level/all-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 301d65d5879c..0111d482819a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21323,7 +21323,7 @@ in
+         };
+       default = {
+         inherit (forQt512)
+-          akregator ark
++          ark
+           bomber bovo
+           dolphin dragon
+           ffmpegthumbs filelight
+@@ -21354,8 +21354,8 @@ in
+       };
+       overrides = {
+         inherit (forQt515)
+-          akonadi elisa kgpg kitinerary kleopatra kmail kontact korganizer
+-          kpkpass;
++          akonadi akregator elisa kgpg kitinerary kleopatra kmail kontact
++          korganizer kpkpass;
+       };
+       compat = {
+         # Okteta was removed from kde applications and will now be released independently
