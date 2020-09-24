@@ -1,15 +1,17 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui: 0.8.6-2 -> 0.8.7
-Date: Thu, 24 Sep 2020 06:20:02 +0000
-Message-ID: <98482.merged.1600928402@nixpkgs.nixlore.dev>
-In-Reply-To: <98482@nixpkgs.nixlore.dev>
-References: <98482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages.{pure-python-adb,adb-shell,androidtv}: init
+Date: Thu, 24 Sep 2020 08:36:18 +0000
+Message-ID: <98452.c698202369@nixpkgs.nixlore.dev>
+In-Reply-To: <98452@nixpkgs.nixlore.dev>
+References: <98452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98482
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98452#issuecomment-698202369
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf6075fc89b76e54c8b71bf9f9797c3ff161f7df.
+I've added all the required packages.
+
+I'll make the changes to home-assistant in a followup PR. Home assistant needs a version bump anyway as `0.115.x` has been released.
