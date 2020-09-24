@@ -1,34 +1,54 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] pythonPackages.cozy: fix build
-Date: Thu, 24 Sep 2020 23:28:57 +0000
-Message-ID: <98692@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.cozy: fix build
+Date: Thu, 24 Sep 2020 23:28:58 +0000
+Message-ID: <98692.patch.ddcffff45532@nixpkgs.nixlore.dev>
+In-Reply-To: <98692@nixpkgs.nixlore.dev>
+References: <98692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98692/commits/ddcffff455328b77fd0d4e158a7ab1c0238f1190
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHF: #97479
+to allow building with dictionaries 0.0.2
 
-Backport of  #98595
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 7486a8d5870b6b22f3e6675649aa9395569229b3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98692
-base-commit: c9b329cdf9fdde79a0e36d519a4d86c778d810f7
+ pkgs/development/python-modules/cozy/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cozy/default.nix b/pkgs/development/python-modules/cozy/default.nix
+index c55c85c3dfd7..39f2d1227e7c 100644
+--- a/pkgs/development/python-modules/cozy/default.nix
++++ b/pkgs/development/python-modules/cozy/default.nix
+@@ -4,6 +4,7 @@
+ buildPythonPackage {
+   pname = "cozy";
+   version = "2.0a1";
++  disabled = !isPy3k;
+ 
+   propagatedBuildInputs = [
+     z3 ply python-igraph oset ordered-set dictionaries
+@@ -18,18 +19,18 @@ buildPythonPackage {
+ 
+   # Yoink the Z3 dependency name, because our Z3 package doesn't provide it.
+   postPatch = ''
+-    sed -i -e '/z3-solver/d' requirements.txt
++    sed -i -e '/z3-solver/d' -e 's/^dictionaries.*$/dictionaries/' requirements.txt
+   '';
+ 
+   # Tests are not correctly set up in the source tree.
+   doCheck = false;
++  pythonImportsCheck = [ "cozy" ];
+ 
+   # There is some first-time-run codegen that we will force to happen.
+   postInstall = ''
+     $out/bin/cozy --help
+   '';
+ 
+-  disabled = !isPy3k;
+ 
+   meta = {
+     description = "The collection synthesizer";
