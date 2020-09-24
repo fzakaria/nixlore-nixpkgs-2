@@ -1,33 +1,33 @@
-From: "Arnout Engelen" <arnout@bzzt.net>
+From: "cw789" <cw789@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc: rename guide to 'Nixpkgs Manual'
-Date: Thu, 24 Sep 2020 12:54:58 +0000
-Message-ID: <98645.patch.1549e1e3eef5@nixpkgs.nixlore.dev>
-In-Reply-To: <98645@nixpkgs.nixlore.dev>
-References: <98645@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] erlangR23: 23.0.3 -> 23.1
+Date: Thu, 24 Sep 2020 12:55:22 +0000
+Message-ID: <98646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98645/commits/1549e1e3eef514139d2ad36e8f580776eedc662b
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98646
+X-GitHub-Login: cw789
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For consistency with 'NixOS Manual' and 'Nix Manual', to better match what it's
-often called in practice, and to match its URL and HTML title.
----
- doc/manual.xml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/doc/manual.xml b/doc/manual.xml
-index de2c70eaf352..255be7161def 100644
---- a/doc/manual.xml
-+++ b/doc/manual.xml
-@@ -1,7 +1,7 @@
- <book xmlns="http://docbook.org/ns/docbook"
-       xmlns:xi="http://www.w3.org/2001/XInclude">
-  <info>
--  <title>Nixpkgs Users and Contributors Guide</title>
-+  <title>Nixpkgs Manual</title>
-   <subtitle>Version <xi:include href=".version" parse="text" />
-   </subtitle>
-  </info>
+Keeping nixpkgs up-to-date.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98646
+base-commit: 882b95802f330bd84bf8332c77c848cb0235d3d4
