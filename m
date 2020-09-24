@@ -1,15 +1,36 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "afontaine" <afontaine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fontconfig: disable by default
-Date: Thu, 24 Sep 2020 20:31:09 +0000
-Message-ID: <98629.c698572894@nixpkgs.nixlore.dev>
-In-Reply-To: <98629@nixpkgs.nixlore.dev>
-References: <98629@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plexamp: 3.1.1 -> 3.2.0
+Date: Thu, 24 Sep 2020 20:31:30 +0000
+Message-ID: <98682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98629#issuecomment-698572894
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98682
+X-GitHub-Login: afontaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's interesting that `profiles/minimal.nix` contains `environment.noXlibs = mkDefault true;` but `profiles/headless.nix` does not. Perhaps this PR should instead be the introduction of that option assignment to `headless.nix`?
+###### Motivation for this change
+
+Adds remote control support for other plex players, as well as other
+changes.
+
+Release notes: https://forums.plex.tv/t/plexamp-release-notes/221280/16
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98682
+base-commit: 2f3cee6250ac4c805fb003d9313cd6efc99d069a
