@@ -1,15 +1,15 @@
-From: "mlvzk" <mlvzk@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brotli: fix patch URL
-Date: Thu, 24 Sep 2020 21:42:34 +0000
-Message-ID: <98684.c698604572@nixpkgs.nixlore.dev>
-In-Reply-To: <98684@nixpkgs.nixlore.dev>
-References: <98684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden: 1.20.1 -> 1.22.1
+Date: Thu, 24 Sep 2020 21:43:14 +0000
+Message-ID: <98674.merged.1600983794@nixpkgs.nixlore.dev>
+In-Reply-To: <98674@nixpkgs.nixlore.dev>
+References: <98674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98684#issuecomment-698604572
-X-GitHub-Login: mlvzk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98674
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping for the maintainer: @vcunat
+Merged into master as fd7141afa30066ef3866decd993e5f3f3e373fe6.
