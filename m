@@ -1,35 +1,38 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tpm2-tss: 2.4.1 -> 3.0.1
-Date: Thu, 24 Sep 2020 18:17:40 +0000
-Message-ID: <98670@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tpm2-tss: 2.4.1 -> 3.0.1
+Date: Thu, 24 Sep 2020 18:17:41 +0000
+Message-ID: <98670.patch.d134095d673d@nixpkgs.nixlore.dev>
+In-Reply-To: <98670@nixpkgs.nixlore.dev>
+References: <98670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98670/commits/d134095d673ddcb96c1db92bd675f6e36f357040
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Regular version update.
-
-Tested that tpm2-tools still builds and runs.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98670
-base-commit: 207e962c96457484c9c869480f1b02a8c29ed373
+ pkgs/development/libraries/tpm2-tss/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/tpm2-tss/default.nix b/pkgs/development/libraries/tpm2-tss/default.nix
+index 2421d3f88990..c9160083d60f 100644
+--- a/pkgs/development/libraries/tpm2-tss/default.nix
++++ b/pkgs/development/libraries/tpm2-tss/default.nix
+@@ -6,13 +6,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "tpm2-tss";
+-  version = "2.4.1";
++  version = "3.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "tpm2-software";
+     repo = pname;
+     rev = version;
+-    sha256 = "09x5czaj4a8cyf8cxavcasx3yy1kik1s45a90c7zvxb7y1kfp9zs";
++    sha256 = "10wayqk7h1v3hdyd09rkjjs9989r968dpgf8m0xjqgn7q3y78n61";
+   };
+ 
+   nativeBuildInputs = [
