@@ -1,81 +1,65 @@
-From: "Hongchang Wu" <wuhc85@gmail.com>
+From: "yihuang" <yihuang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.dot-merlin-reader: init at 3.4.0
-Date: Thu, 24 Sep 2020 00:41:45 +0000
-Message-ID: <98603.patch.147018f1309d@nixpkgs.nixlore.dev>
-In-Reply-To: <98603@nixpkgs.nixlore.dev>
-References: <98603@nixpkgs.nixlore.dev>
+Subject: `buildGoPackage` don't support multiple major version of a package
+Date: Thu, 24 Sep 2020 00:42:09 +0000
+Message-ID: <98604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98603/commits/147018f1309d3add32f9306bab40e1dfa5e96910
-X-GitHub-Login: hongchangwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98604
+X-GitHub-Login: yihuang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix               |  6 +++++
- .../tools/ocaml/merlin/dot-merlin-reader.nix  | 24 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 3 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/tools/ocaml/merlin/dot-merlin-reader.nix
+Test case: https://github.com/nix-community/vgo2nix/pull/42#issuecomment-694672184
+`vgo2nix` generates something like this:
+```
+  {
+    goPackagePath = "github.com/cespare/xxhash";
+    fetch = {
+      type = "git";
+      url = "https://github.com/cespare/xxhash";
+      rev = "v1.1.0";
+      sha256 = "1qyzlcdcayavfazvi03izx83fvip8h36kis44zr2sg7xf6sx6l4x";
+    };
+  }
+  {
+    goPackagePath = "github.com/cespare/xxhash/v2";
+    fetch = {
+      type = "git";
+      url = "https://github.com/cespare/xxhash";
+      rev = "v2.1.1";
+      sha256 = "0rl5rs8546zj1vzggv38w93wx0b5dvav7yy5hzxa8kw7iikv1cgr";
+    };
+  }
+```
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 7928b6d2ab5e..cbff5670550c 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3467,6 +3467,12 @@
-     githubId = 896431;
-     name = "Chris Hodapp";
-   };
-+  hongchangwu = {
-+    email = "wuhc85@gmail.com";
-+    github = "hongchangwu";
-+    githubId = 362833;
-+    name = "Hongchang Wu";
-+  };
-   hrdinka = {
-     email = "c.nix@hrdinka.at";
-     github = "hrdinka";
-diff --git a/pkgs/development/tools/ocaml/merlin/dot-merlin-reader.nix b/pkgs/development/tools/ocaml/merlin/dot-merlin-reader.nix
-new file mode 100644
-index 000000000000..7af1b4513a85
---- /dev/null
-+++ b/pkgs/development/tools/ocaml/merlin/dot-merlin-reader.nix
-@@ -0,0 +1,24 @@
-+{ lib, fetchurl, ocamlPackages }:
-+
-+with ocamlPackages;
-+
-+buildDunePackage rec {
-+  pname = "dot-merlin-reader";
-+  version = "3.4.0";
-+
-+  minimumOCamlVersion = "4.02.1";
-+
-+  src = fetchurl {
-+    url = "https://github.com/ocaml/merlin/releases/download/v${version}/merlin-v${version}.tbz";
-+    sha256 = "048rkpbvayksv8mgmkgi17vv0y9xplv7v2ww4d1hs7bkm5zzsvg2";
-+  };
-+
-+  buildInputs = [ yojson csexp result ];
-+
-+  meta = with lib; {
-+    description = "Reads config files for merlin";
-+    homepage = "https://github.com/ocaml/merlin";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.hongchangwu ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8e13f2fe6d43..55f7d1f78374 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1842,6 +1842,8 @@ in
- 
-   dosage = callPackage ../applications/graphics/dosage { };
- 
-+  dot-merlin-reader = callPackage ../development/tools/ocaml/merlin/dot-merlin-reader.nix { };
-+
-   dozenal = callPackage ../applications/misc/dozenal { };
- 
-   dpic = callPackage ../tools/graphics/dpic { };
+In the [shell hook](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/go-packages/generic/default.nix#L238), it tries to create symbolic link into `GOPATH`, the v2 version will cause error like this:
+```
+ln: failed to create symbolic link '/var/folders/4p/d9t4y4tn1xzdw_bdjbbdv_m40000gq/T/tmp.eYNogYmXpS-test-mod-0.0.1/src/github.com/cespare/xxhash/v2': Permission denied
+```
+
+The solution might be support something like this:
+```
+  {
+    goPackagePath = "github.com/cespare/xxhash";
+    fetch = {
+      type = "git";
+      url = "https://github.com/cespare/xxhash";
+      rev = "v1.1.0";
+      sha256 = "1qyzlcdcayavfazvi03izx83fvip8h36kis44zr2sg7xf6sx6l4x";
+    };
+    otherMajorVersions = {
+      v2 = {
+        type = "git";
+        url = "https://github.com/cespare/xxhash";
+        rev = "v2.1.1";
+        sha256 = "0rl5rs8546zj1vzggv38w93wx0b5dvav7yy5hzxa8kw7iikv1cgr";
+      };
+    };
+  }
+```
+
+In the [`configurePhrase`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/go-packages/generic/default.nix#L116), it's using `unpackFile`, so no issue with `nix-build`, except `unpackFile` is quite slow.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/98604
