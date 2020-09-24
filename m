@@ -1,33 +1,24 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libkml: fix tests on darwin
-Date: Thu, 24 Sep 2020 02:43:29 +0000
-Message-ID: <98610.patch.357014e09c37@nixpkgs.nixlore.dev>
-In-Reply-To: <98610@nixpkgs.nixlore.dev>
-References: <98610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.cozy: fix build
+Date: Thu, 24 Sep 2020 03:12:27 +0000
+Message-ID: <98595.r495189916@nixpkgs.nixlore.dev>
+In-Reply-To: <98595@nixpkgs.nixlore.dev>
+References: <98595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98610/commits/357014e09c37776283b7dd6e2662c6f102e1b68b
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98595#pullrequestreview-495189916
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Darwin tests require rpath setup for libs in build dir
----
- pkgs/development/libraries/libkml/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/libraries/libkml/default.nix b/pkgs/development/libraries/libkml/default.nix
-index d619101c2331..690d9b9801ca 100644
---- a/pkgs/development/libraries/libkml/default.nix
-+++ b/pkgs/development/libraries/libkml/default.nix
-@@ -26,6 +26,9 @@ stdenv.mkDerivation rec {
- 
-   cmakeFlags = [
-     "-DBUILD_TESTING=ON"
-+  # Darwin tests require rpath for libs in build dir
-+  ] ++ stdenv.lib.optional stdenv.isDarwin [
-+    "-DCMAKE_SKIP_BUILD_RPATH=OFF"
-   ];
- 
-   buildInputs = [
+LGTM
+
+Result of nixpkgs-review pr 98595 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- python37Packages.cozy
+- python38Packages.cozy
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
