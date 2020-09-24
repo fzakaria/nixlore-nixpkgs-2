@@ -1,12 +1,12 @@
 From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] firefox-bin: 80.0.1 -> 81.0
+Subject: [PATCH 2/3] firefox-bin: 80.0.1 -> 81.0
 Date: Thu, 24 Sep 2020 13:25:38 +0000
-Message-ID: <98650.patch.9515a3751f4c@nixpkgs.nixlore.dev>
-In-Reply-To: <98650@nixpkgs.nixlore.dev>
-References: <98650@nixpkgs.nixlore.dev>
+Message-ID: <98651.patch.676742ed6e0b@nixpkgs.nixlore.dev>
+In-Reply-To: <98651@nixpkgs.nixlore.dev>
+References: <98651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98650/commits/9515a3751f4c25d1448c34c3d5a54c8fff0838ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98651/commits/676742ed6e0b0f65e9e80540b58f5900c8241853
 X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
