@@ -1,96 +1,36 @@
-From: "sohalt" <sohalt@sohalt.net>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zombietrackergps: init at 1.01
-Date: Thu, 24 Sep 2020 23:16:46 +0000
-Message-ID: <98689.patch.4436869de3e6@nixpkgs.nixlore.dev>
-In-Reply-To: <98689@nixpkgs.nixlore.dev>
-References: <98689@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "syncthing: pin to go 1.14"
+Date: Thu, 24 Sep 2020 23:23:14 +0000
+Message-ID: <98690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98689/commits/4436869de3e613db65f55d2a467cb5ba1ecfc0c9
-X-GitHub-Login: Sohalt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98690
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../gis/zombietrackergps/default.nix          | 57 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/applications/gis/zombietrackergps/default.nix
+This reverts commit 384e56bbaac9938ede50fa45989a8f594ebf293f.
 
-diff --git a/pkgs/applications/gis/zombietrackergps/default.nix b/pkgs/applications/gis/zombietrackergps/default.nix
-new file mode 100644
-index 000000000000..4db60e53ad2a
---- /dev/null
-+++ b/pkgs/applications/gis/zombietrackergps/default.nix
-@@ -0,0 +1,57 @@
-+{ mkDerivation
-+, lib
-+, fetchFromGitLab
-+, qmake
-+, qtbase
-+, qtcharts
-+, qtsvg
-+, marble
-+, qtwebengine
-+, ldutils
-+}:
-+
-+mkDerivation rec {
-+  pname = "zombietrackergps";
-+  version = "1.01";
-+
-+  src = fetchFromGitLab {
-+    owner = "ldutils-projects";
-+    repo = pname;
-+    rev = "v_${version}";
-+    sha256 = "0h354ydbahy8rpkmzh5ym5bddbl6irjzklpcg6nbkv6apry84d48";
-+  };
-+
-+  buildInputs = [
-+    ldutils
-+    qtbase
-+    qtcharts
-+    qtsvg
-+    marble.dev
-+    qtwebengine
-+  ];
-+
-+  nativeBuildInputs = [
-+    qmake
-+  ];
-+
-+  prePatch = ''
-+    sed -ie "s,INCLUDEPATH += /usr/include/libldutils,INCLUDEPATH += ${ldutils}," ZombieTrackerGPS.pro
-+  '';
-+
-+  preConfigure = ''
-+    export LANG=en_US.UTF-8
-+    export INSTALL_ROOT=$out
-+  '';
-+
-+  postConfigure = ''
-+    substituteInPlace Makefile --replace '$(INSTALL_ROOT)' ""
-+  '';
-+
-+  meta = with lib; {
-+    description = "GPS track manager for Qt using KDE Marble maps";
-+    homepage = "https://gitlab.com/ldutils-projects/zombietrackergps";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ sohalt ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f297e98e5f23..3458cafa844b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24604,6 +24604,8 @@ in
-     inherit (darwin.apple_sdk.frameworks) CoreServices;
-   };
- 
-+  zombietrackergps = libsForQt514.callPackage ../applications/gis/zombietrackergps { };
-+
-   zoom-us = libsForQt514.callPackage ../applications/networking/instant-messengers/zoom-us { };
- 
-   zotero = callPackage ../applications/office/zotero { };
+Fixed in the 1.9.0 release.
+https://github.com/syncthing/syncthing/releases/tag/v1.9.0
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98690
+base-commit: 7bfde4b33400c1a9b5655a5b13960011a0d6740c
