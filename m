@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeipmi: 1.6.5 -> 1.6.6
-Date: Thu, 24 Sep 2020 03:49:43 +0000
-Message-ID: <98512.r495199853@nixpkgs.nixlore.dev>
-In-Reply-To: <98512@nixpkgs.nixlore.dev>
-References: <98512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] findomain: 2.1.1 -> 2.1.3
+Date: Thu, 24 Sep 2020 03:50:23 +0000
+Message-ID: <98508.r495200027@nixpkgs.nixlore.dev>
+In-Reply-To: <98508@nixpkgs.nixlore.dev>
+References: <98508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98512#pullrequestreview-495199853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98508#pullrequestreview-495200027
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,8 @@ Approved.
 
 LGTM
 
-failures are broken on target branch
-```
-https://github.com/NixOS/nixpkgs/pull/98512
-3 packages failed to build:
-python27Packages.pyslurm python37Packages.pyslurm python38Packages.pyslurm
+Result of nixpkgs-review pr 98508 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
 
-5 packages built:
-freeipmi netdata nut slurm slurm-spank-x11
-```
+- findomain
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
