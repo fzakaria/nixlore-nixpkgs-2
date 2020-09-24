@@ -1,15 +1,26 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kopia: 0.6.4 -> 0.7.0
-Date: Thu, 24 Sep 2020 04:13:35 +0000
-Message-ID: <98372.merged.1600920815@nixpkgs.nixlore.dev>
-In-Reply-To: <98372@nixpkgs.nixlore.dev>
-References: <98372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] freeoffice: 976 -> 978
+Date: Thu, 24 Sep 2020 04:30:04 +0000
+Message-ID: <98411.r495211315@nixpkgs.nixlore.dev>
+In-Reply-To: <98411@nixpkgs.nixlore.dev>
+References: <98411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98372
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98411#pullrequestreview-495211315
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92a322a009c9a39977f0ad75ad0307dab785aaf8.
+Approved.
+
+Diff LGTM and `freeoffice-textmaker` starts up fine.
+
+```
+[3 built, 6 copied (424.4 MiB), 108.9 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/98411
+1 package built:
+freeoffice
+```
+
+Reviewed-by: cole-h <cole-h@users.noreply.github.com>
