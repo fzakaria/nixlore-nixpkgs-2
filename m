@@ -1,33 +1,46 @@
-From: "yoctocell" <yoctocell@users.noreply.github.com>
+From: "yoctocell" <attocell.name@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] tor-browser-bundle-bin: 9.5.4 -> 10.0
-Date: Thu, 24 Sep 2020 20:24:59 +0000
-Message-ID: <98681@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tor-browser-bundle-bin: 9.5.4 -> 10.0
+Date: Thu, 24 Sep 2020 20:25:00 +0000
+Message-ID: <98681.patch.1adb2e8b2bc9@nixpkgs.nixlore.dev>
+In-Reply-To: <98681@nixpkgs.nixlore.dev>
+References: <98681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98681/commits/1adb2e8b2bc91d1f98f0fa72f3decb37e63f2b9c
 X-GitHub-Login: yoctocell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-Backport of #98564.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 281f44fb76b6b95ec4cc04772f21605e8cb131a0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98681
-base-commit: f5ee72eef6d7e411614c13e1a0b5b13fc51ad616
+ .../networking/browsers/tor-browser-bundle-bin/default.nix  | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
+index ab528a2c1cb8..d8a2e0429938 100644
+--- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
++++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
+@@ -91,19 +91,19 @@ let
+   fteLibPath = makeLibraryPath [ stdenv.cc.cc gmp ];
+ 
+   # Upstream source
+-  version = "9.5.4";
++  version = "10.0";
+ 
+   lang = "en-US";
+ 
+   srcs = {
+     x86_64-linux = fetchurl {
+       url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz";
+-      sha256 = "sha256-XW2B2wTgqMU2w9XhPJNcUjGLrHykQIngMcG/fFTWb04=";
++      sha256 = "1l2rfknffnh6hsi16dzps1wav5s723vyk57fzv9y5vjmbcbf7l2l";
+     };
+ 
+     i686-linux = fetchurl {
+       url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz";
+-      sha256 = "sha256-EyDyAxB5Og1Cn04tuBF9ob8BxqULy2Ur07BuDxZlmqQ=";
++      sha256 = "0x80w02ckb6mznrm1gjdpkxk9yf2rdcl16ljjglivq358a309cl2";
+     };
+   };
+ in
