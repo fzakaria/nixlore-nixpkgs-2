@@ -1,38 +1,26 @@
-From: "Pierre Bourdon" <delroth@gmail.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tpm2-tss: 2.4.1 -> 3.0.1
-Date: Thu, 24 Sep 2020 18:17:41 +0000
-Message-ID: <98670.patch.d134095d673d@nixpkgs.nixlore.dev>
-In-Reply-To: <98670@nixpkgs.nixlore.dev>
-References: <98670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad: use the same wxGTK version for KiCad and for wxPython
+Date: Thu, 24 Sep 2020 18:38:21 +0000
+Message-ID: <98634.rc494533226@nixpkgs.nixlore.dev>
+In-Reply-To: <98634.rc494300781@nixpkgs.nixlore.dev>
+References: <98634@nixpkgs.nixlore.dev> <98634.rc494300781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98670/commits/d134095d673ddcb96c1db92bd675f6e36f357040
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98634#discussion_r494533226
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/tpm2-tss/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/science/electronics/kicad/default.nix b/pkgs/applications/science/electronics/kicad/default.nix
+> @@ -27,13 +27,19 @@ let
+>  
+>    wxGTK = if (stable)
+>      # wxGTK3x may default to withGtk2 = false, see #73145
+> -    then wxGTK30.override { withGtk2 = false; }
+> +    then wxGTK30.override {
+> +      withGtk2 = false;
+> +      withWebKit = true;
 
-diff --git a/pkgs/development/libraries/tpm2-tss/default.nix b/pkgs/development/libraries/tpm2-tss/default.nix
-index 2421d3f88990..c9160083d60f 100644
---- a/pkgs/development/libraries/tpm2-tss/default.nix
-+++ b/pkgs/development/libraries/tpm2-tss/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tpm2-tss";
--  version = "2.4.1";
-+  version = "3.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "tpm2-software";
-     repo = pname;
-     rev = version;
--    sha256 = "09x5czaj4a8cyf8cxavcasx3yy1kik1s45a90c7zvxb7y1kfp9zs";
-+    sha256 = "10wayqk7h1v3hdyd09rkjjs9989r968dpgf8m0xjqgn7q3y78n61";
-   };
- 
-   nativeBuildInputs = [
+i suspect the closest to wxPython checking its wxGTK(wxWidgets) dependency is "does it compile with this"
+having wxPython build its specific wxWidgets and passing it through (and maybe, somehow, preferring that if both wxPython and wxGTK are passed into a package) is probably a fair solution
