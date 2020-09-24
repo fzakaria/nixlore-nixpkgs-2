@@ -1,17 +1,15 @@
-From: "evenbrenden" <evenbrenden@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] virtualbox: 6.1.10 -> 6.1.14
-Date: Thu, 24 Sep 2020 15:14:19 +0000
-Message-ID: <97411.c698409638@nixpkgs.nixlore.dev>
-In-Reply-To: <97411@nixpkgs.nixlore.dev>
-References: <97411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rabbitmq-server: 3.8.5 -> 3.8.8
+Date: Thu, 24 Sep 2020 16:06:01 +0000
+Message-ID: <97240.merged.1600963561@nixpkgs.nixlore.dev>
+In-Reply-To: <97240@nixpkgs.nixlore.dev>
+References: <97240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97411#issuecomment-698409638
-X-GitHub-Login: evenbrenden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97240
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No problems here. Been using it with a couple of VMs (Windows and Linux). Running NixOS at `a5931fa6e3` with this PR on top and `linux-5.8.9`.
-
-EDIT: Added kernel version.
+Merged into master as 264e9f5570a6a287e7cb52468bb50523277dab41.
