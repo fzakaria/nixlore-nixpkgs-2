@@ -1,32 +1,51 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "Vladimir Serov" <me@cab404.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] super-slicer: 2.2.53.1 -> 2.2.53.2
-Date: Thu, 24 Sep 2020 22:50:21 +0000
-Message-ID: <98686@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] super-slicer: 2.2.53.1 -> 2.2.53.2
+Date: Thu, 24 Sep 2020 22:50:22 +0000
+Message-ID: <98686.patch.34995e68bcae@nixpkgs.nixlore.dev>
+In-Reply-To: <98686@nixpkgs.nixlore.dev>
+References: <98686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98686/commits/34995e68bcae5ade32a5d9549e0530e7423ac7eb
 X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New release.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Vladimir Serov <me@cab404.ru>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98686
-base-commit: 7bfde4b33400c1a9b5655a5b13960011a0d6740c
+ pkgs/applications/misc/prusa-slicer/super-slicer.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/prusa-slicer/super-slicer.nix b/pkgs/applications/misc/prusa-slicer/super-slicer.nix
+index e2ef645e70aa..3cd8bbbb87cb 100644
+--- a/pkgs/applications/misc/prusa-slicer/super-slicer.nix
++++ b/pkgs/applications/misc/prusa-slicer/super-slicer.nix
+@@ -3,7 +3,7 @@
+ }:
+ let
+   appname = "SuperSlicer";
+-  version = "2.2.53.1";
++  version = "2.2.53.2";
+   pname = "super-slicer";
+   description = "PrusaSlicer fork with more features and faster development cycle";
+   override = super: {
+@@ -12,7 +12,7 @@ let
+     src = fetchFromGitHub {
+       owner = "supermerill";
+       repo = "SuperSlicer";
+-      sha256 = "sha256-CAhwmQ63N/XJYToTnIV84lNnjDGNbkmYPzNKNL/wVxs=";
++      sha256 = "sha256-s4e2FoC1YuAgyNVbsZK3yVtS9d9vx2UCFnrclHBR4rw=";
+       rev = version;
+     };
+ 
+@@ -23,8 +23,7 @@ let
+ 
+     postInstall = ''
+       mkdir -p "$out/share/pixmaps/"
+-      # Change slic3r++ to SuperSlicer at the next release!
+-      ln -s "$out/share/slic3r++/icons/Slic3r.png" "$out/share/pixmaps/${appname}.png"
++      ln -s "$out/share/SuperSlicer/icons/Slic3r.png" "$out/share/pixmaps/${appname}.png"
+       mkdir -p "$out/share/applications"
+       cp "$desktopItem"/share/applications/* "$out/share/applications/"
+     '';
