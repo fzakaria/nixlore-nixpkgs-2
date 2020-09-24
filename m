@@ -1,42 +1,39 @@
 From: "Thomas Tuegel" <thomas.tuegel@runtimeverification.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/21] kdiagram: 2.6.0 -> 2.7.0
-Date: Thu, 24 Sep 2020 14:31:37 +0000
-Message-ID: <98657.patch.b3c7e3f41f19@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/21] mkLibsForQt5: import more libraries from kdeApplications
+Date: Thu, 24 Sep 2020 14:31:38 +0000
+Message-ID: <98657.patch.e36eae29fca8@nixpkgs.nixlore.dev>
 In-Reply-To: <98657@nixpkgs.nixlore.dev>
 References: <98657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98657/commits/b3c7e3f41f19e1baabd6b835f6a43c7efed90d90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98657/commits/e36eae29fca82224fee3422a4d5c330c7f8371bf
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/kdiagram/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/kdiagram/default.nix b/pkgs/development/libraries/kdiagram/default.nix
-index 50f3e6a6c025..4e854e445c6d 100644
---- a/pkgs/development/libraries/kdiagram/default.nix
-+++ b/pkgs/development/libraries/kdiagram/default.nix
-@@ -4,11 +4,16 @@
-   qtbase, qtsvg,
- }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a91df57f0031..559d513b76cd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14890,7 +14890,15 @@ in
+     ### KDE APPLICATIONS
  
-+let
-+  pname = "kdiagram";
-+  version = "2.7.0";
-+in
-+
- mkDerivation {
--  name = "kdiagram-2.6.0";
-+  inherit pname version;
-   src = fetchurl {
--    url = "https://download.kde.org/stable/kdiagram/2.6.0/src/kdiagram-2.6.0.tar.xz";
--    sha256 = "10hqk12wwgbiq4q5145s8v7v96j621ckq1yil9s4pihmgsnqsy02";
-+    url = "https://download.kde.org/stable/${pname}/${version}/${pname}-${version}.tar.xz";
-+    sha256 = "sha256:1pgvf2q8b59hw0jg5ajmj5nrn4q8cgnifpvdd0fynk2ml6zym8k3";
-   };
-   nativeBuildInputs = [ extra-cmake-modules qttools ];
-   propagatedBuildInputs = [ qtbase qtsvg ];
+     inherit (kdeApplications.override { libsForQt5 = self; })
+-      libkdcraw libkexiv2 libkipi libkomparediff2 libksane;
++      akonadi-calendar akonadi-contacts akonadi-import-wizard akonadi-mime
++      akonadi-notes akonadi-search baloo-widgets calendarsupport eventviews
++      grantleetheme incidenceeditor kalarmcal kcalutils kdegraphics-mobipocket
++      kdepim-addons kdepim-apps-libs kdepim-runtime kidentitymanagement kimap
++      kipi-plugins kitinerary kldap kmail-account-wizard kmailtransport kmbox
++      kmime kontactinterface kpimtextedit kpkpass kqtquickcharts ksmtp ktnef
++      libgravatar libkcddb libkdcraw libkdegames libkdepim libkexiv2 libkgapi
++      libkipi libkleo libkmahjongg libkomparediff2 libksane libksieve mailcommon
++      mailimporter messagelib pim-sieve-editor pimcommon;
+ 
+     ### LIBRARIES
+ 
