@@ -1,13 +1,13 @@
-From: "Sohalt" <Sohalt@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fritzing: 0.9.3b -> 0.9.4
-Date: Thu, 24 Sep 2020 12:13:32 +0000
-Message-ID: <98381.rc494264522@nixpkgs.nixlore.dev>
+Date: Thu, 24 Sep 2020 13:39:47 +0000
+Message-ID: <98381.rc494324831@nixpkgs.nixlore.dev>
 In-Reply-To: <98381.rc494204994@nixpkgs.nixlore.dev>
 References: <98381@nixpkgs.nixlore.dev> <98381.rc494204994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98381#discussion_r494264522
-X-GitHub-Login: Sohalt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98381#discussion_r494324831
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    url = "https://github.com/fritzing/fritzing-parts.git";
 > +    branchName = "master";
 
-But I think `develop` might have broken part descriptions. `master` is basically guaranteed to be stable/working.
+You are totally right. That's also what the README says. Sorry.. perhaps I should have read it more carefully.
