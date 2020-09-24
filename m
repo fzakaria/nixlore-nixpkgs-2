@@ -1,24 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fontconfig: disable by default
-Date: Thu, 24 Sep 2020 16:40:17 +0000
-Message-ID: <98629.rc494460598@nixpkgs.nixlore.dev>
-In-Reply-To: <98629.patch.12075cee2100@nixpkgs.nixlore.dev>
-References: <98629@nixpkgs.nixlore.dev> <98629.patch.12075cee2100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad: use the same wxGTK version for KiCad and for wxPython
+Date: Thu, 24 Sep 2020 17:03:05 +0000
+Message-ID: <98634.c698469574@nixpkgs.nixlore.dev>
+In-Reply-To: <98634@nixpkgs.nixlore.dev>
+References: <98634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98629#discussion_r494460598
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98634#issuecomment-698469574
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/fontconfig-default-fonts.nix b/nixos/tests/fontconfig-default-fonts.nix
-> @@ -8,6 +8,7 @@ import ./make-test-python.nix ({ lib, ... }:
->    ];
->  
->    machine = { config, pkgs, ... }: {
-> +    fonts.fontconfig.enable = true;
->      fonts.enableDefaultFonts = true; # Background fonts
->      fonts.fonts = with pkgs; [
+> KiCad uses/requires a specially patched version of wxWidgets, which currently is at 3.0.4. KiCad themselves maintain a fork of wxWidgets with all patches required at https://gitlab.com/kicad/code/wxWidgets
 
-I wonder what happens when you use `fonts.fonts` or `enableDefaultFonts` but maybe `fonts.fontconfig.enable` isn't `true`? Would it be worth making sure that doesn't happen?
+as i understand it, kicad is (at least in linux) expected to work with upstream wxWidgets
+and it indeed works with 3.0, 3.1.3, 3.1.4
+(with the caveat of kicad issue 4431 which isn't resolved by using wxPython 4.1 and wxWidgets 3.1.4)
