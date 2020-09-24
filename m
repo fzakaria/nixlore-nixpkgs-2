@@ -1,27 +1,30 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Use U-Boot for the Raspberry Pi 4-specific image
-Date: Thu, 24 Sep 2020 01:39:01 +0000
-Message-ID: <97883.rc493989773@nixpkgs.nixlore.dev>
-In-Reply-To: <97883.rc488361830@nixpkgs.nixlore.dev>
-References: <97883@nixpkgs.nixlore.dev> <97883.rc488361830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] verilog: cleanup & test
+Date: Thu, 24 Sep 2020 03:59:13 +0000
+Message-ID: <97613.rc494023998@nixpkgs.nixlore.dev>
+In-Reply-To: <97613.patch.ba886f7b1a7f@nixpkgs.nixlore.dev>
+References: <97613@nixpkgs.nixlore.dev> <97613.patch.ba886f7b1a7f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97883#discussion_r493989773
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97613#discussion_r494023998
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-> @@ -816,6 +816,12 @@ let
+> diff --git a/pkgs/applications/science/electronics/verilog/default.nix b/pkgs/applications/science/electronics/verilog/default.nix
+> @@ -29,11 +34,32 @@ stdenv.mkDerivation rec {
 > [...]
->        # See comments on https://github.com/NixOS/nixpkgs/commit/9b67ea9106102d882f53d62890468071900b9647
->        CRYPTO_AEGIS128_SIMD = whenAtLeast "5.4" no;
+> +  '';
 > +
-> +      # Distros should configure the default as a kernel option.
-> +      # We previously defined it on the kernel command line as cma=
-> +      # The kernel command line will override a platform-specific configuration from its device tree.
-> +      # https://github.com/torvalds/linux/blob/856deb866d16e29bd65952e0289066f6078af773/kernel/dma/contiguous.c#L35-L44
-> +      CMA_SIZE_MBYTES = freeform "32";
+>    meta = with stdenv.lib; {
+>      description = "Icarus Verilog compiler";
+> -    repositories.git = "https://github.com/steveicarus/iverilog.git";
+>      homepage = "http://iverilog.icarus.com/";
+> -    license = licenses.lgpl21;
+> +    license = licenses.lgpl21Plus;
 
-Adding another note about `cma`. Through the device tree it's entirely possible that *multiple* CMA ranges are allocated, and needed for some devices. I haven't looked at it in details, but I saw that transpire in a Mobile NixOS device.
+```suggestion
+    license = with licenses; [ gpl2Plus lgpl21Plus ] ;
+```
+I found only one mention of LGPL in tgt-vlog95/logic_lpm.c used for auto-generated files. The iverilog itself seems to be GPL2+.
