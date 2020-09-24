@@ -1,27 +1,42 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fritzing: 0.9.3b -> 0.9.4
-Date: Thu, 24 Sep 2020 13:39:47 +0000
-Message-ID: <98381.rc494324831@nixpkgs.nixlore.dev>
-In-Reply-To: <98381.rc494204994@nixpkgs.nixlore.dev>
-References: <98381@nixpkgs.nixlore.dev> <98381.rc494204994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages.{pure-python-adb,adb-shell,androidtv}: init
+Date: Thu, 24 Sep 2020 14:03:55 +0000
+Message-ID: <98452.rc494346884@nixpkgs.nixlore.dev>
+In-Reply-To: <98452.patch.ce18187e34b0@nixpkgs.nixlore.dev>
+References: <98452@nixpkgs.nixlore.dev> <98452.patch.ce18187e34b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98381#discussion_r494324831
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98452#discussion_r494346884
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/fritzing/default.nix b/pkgs/applications/science/electronics/fritzing/default.nix
-> @@ -1,41 +1,75 @@
-> [...]
-> -  parts = fetchFromGitHub {
-> -    owner = "fritzing";
-> -    repo = "fritzing-parts";
-> -    rev = version;
-> -    sha256 = "1d2v8k7p176j0lczx4vx9n9gbg3vw09n2c4b6w0wj5wqmifywhc1";
-> +  parts = fetchgit {
-> +    url = "https://github.com/fritzing/fritzing-parts.git";
-> +    branchName = "master";
+> diff --git a/pkgs/development/python-modules/adb-shell/default.nix b/pkgs/development/python-modules/adb-shell/default.nix
+> @@ -0,0 +1,31 @@
+> +{ aiofiles, buildPythonPackage, cryptography, fetchFromGitHub, isPy3k, lib
+> +, libusb1, mock, pyasn1, python, pycryptodome, rsa }:
+> +
+> +buildPythonPackage rec {
+> +  pname = "adb-shell";
+> +  version = "0.2.2";
+> +
 
-You are totally right. That's also what the README says. Sorry.. perhaps I should have read it more carefully.
+The tests fail on Python 2.7, so let's disable it for that version.
+
+```
+builder for '/nix/store/1fshwl0k0yz59rbwvdj0rlk0hkz6mx38-python2.7-adb-shell-0.2.2.drv' failed with exit code 1; last 10 log lines:
+      async def test_adb_connection_error(self):
+          ^
+  SyntaxError: invalid syntax
+  
+  
+  ----------------------------------------------------------------------
+  Ran 66 tests in 4.088s
+  
+  FAILED (errors=2)
+  builder for '/nix/store/1fshwl0k0yz59rbwvdj0rlk0hkz6mx38-python2.7-adb-shell-0.2.2.drv' failed with exit code 1
+cannot build derivation '/nix/store/mjqwh7j0h2qin8f4qhwgivwwkabz0iqg-env.drv': 1 dependencies couldn't be built
+[8 built (1 failed), 45 copied (96.3 MiB), 23.6 MiB DL]
+error: build of '/nix/store/mjqwh7j0h2qin8f4qhwgivwwkabz0iqg-env.drv' failed
+```
