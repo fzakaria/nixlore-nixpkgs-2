@@ -1,36 +1,40 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bcftools: 1.10.2 -> 1.11
-Date: Thu, 24 Sep 2020 18:55:03 +0000
-Message-ID: <98672.patch.f4d320448666@nixpkgs.nixlore.dev>
-In-Reply-To: <98672@nixpkgs.nixlore.dev>
-References: <98672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacs: fix paths for native compilation
+Date: Thu, 24 Sep 2020 18:57:27 +0000
+Message-ID: <98673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98672/commits/f4d3204486661c200b9b1843e7f4c45110dffe53
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98673
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/bcftools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The given paths gives rise to errors such as,
+```
+x86_64-unknown-linux-gnu-gcc-9.3.0: fatal error: cannot execute ‘as’: execvp: No such file or directory
+compilation terminated.
+```
+in the `*Async-native-compile-log*` buffer.
 
-diff --git a/pkgs/applications/science/biology/bcftools/default.nix b/pkgs/applications/science/biology/bcftools/default.nix
-index b847fd8b5fe4..d1b033dc4e23 100644
---- a/pkgs/applications/science/biology/bcftools/default.nix
-+++ b/pkgs/applications/science/biology/bcftools/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bcftools";
--  version = "1.10.2";
-+  version = "1.11";
- 
-   src = fetchurl {
-     url = "https://github.com/samtools/bcftools/releases/download/${version}/${pname}-${version}.tar.bz2";
--    sha256 = "0b2f6lqhxdlrvfjqxv7a4nzqj68c1j4avn16iqxwwm80kn302wzm";
-+    sha256 = "0r508mp15pqzf8r1269kb4v5naw9zsvbwd3cz8s1yj7carsf9viw";
-   };
- 
-   buildInputs = [ htslib zlib bzip2 lzma curl perl python ];
+Fixes <https://github.com/nix-community/emacs-overlay/issues/69>
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98673
+base-commit: 04ecdc60e8b6cbc03dfeb6510c93a1a8ba7993a3
