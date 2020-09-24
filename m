@@ -1,15 +1,19 @@
-From: "unclechu" <unclechu@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_adwaita-qt:_dark_theme_for_Qt_applications_doesn=E2=80=99t_?= =?utf-8?q?work_on_NixOS_20.09?=
-Date: Thu, 24 Sep 2020 15:48:08 +0000
-Message-ID: <98009.c698429735@nixpkgs.nixlore.dev>
-In-Reply-To: <98009@nixpkgs.nixlore.dev>
-References: <98009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] verilog: cleanup & test
+Date: Thu, 24 Sep 2020 18:07:54 +0000
+Message-ID: <97613.r495825787@nixpkgs.nixlore.dev>
+In-Reply-To: <97613@nixpkgs.nixlore.dev>
+References: <97613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98009#issuecomment-698429735
-X-GitHub-Login: unclechu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97613#pullrequestreview-495825787
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to this https://bugreports.qt.io/browse/QTBUG-85469 bug report it’s fixed in Qt `5.15.1` so maybe updating Qt version would be enough to fix this?
+Approved.
+
+LGTM
+
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
