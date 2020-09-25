@@ -1,61 +1,31 @@
-From: "pniedzwiedzinski" <pniedzwiedzinski@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pinentry-gnome3 does not run as gui app
-Date: Fri, 25 Sep 2020 14:06:08 +0000
-Message-ID: <98759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nodePackages: init hsd, hs-airdrop, hs-client
+Date: Fri, 25 Sep 2020 14:06:47 +0000
+Message-ID: <98725.r496454525@nixpkgs.nixlore.dev>
+In-Reply-To: <98725@nixpkgs.nixlore.dev>
+References: <98725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98759
-X-GitHub-Login: pniedzwiedzinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98725#pullrequestreview-496454525
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Pinentry launches in the terminal, instead of GUI window. I'm using dwm. Here's part of `configuration.nix`:
-```nix
-programs.gnupg = {
-    agent = {
-      enable = true;
-      enableSSHSupport = true;
-      pinentryFlavor = "gnome3";
-    };
-  };
+Changes requested.
+
+The code looks good, but the commits should be separated for each new package you introduce to fit [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md). Since regenerating `nodePackages` would take a lot of time, you can just recreate the commits without changing the contents of this PR itself:
+
+```sh
+git reset --mixed HEAD~ # undos the commit without changing the working tree
+git add pkgs/development/node-packages/default.nix
+git add -p pkgs/development/node-packages/node-packages.json # add hsd
+git commit -m "nodePackages.hsd: init at 2.2.0"
+git add -p pkgs/development/node-packages/node-packages.json # add hs-airdrop
+git commit -m "nodePackages.hs-airdrop: init at 0.9.0"
+git add -p pkgs/development/node-packages/node-packages.json # add hs-client
+git commit -m "nodePackages.hs-client: init at 0.0.9"
+git add pkgs/development/node-packages/node-packages.nix
+git commit -m "nodePackages: update"
+git push -f
 ```
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Use this config
-2. `gpg --sign` some file
-
-**Expected behavior**
-I'm using gpg in some background scripts so I would like to be prompted about the passphrase.
-
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
-
-**Additional context**
-Add any other context about the problem here.
-
-**Notify maintainers**
-
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.62, NixOS, 20.03.2913.4bd1938e03e (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.6`
- - channels(pn): `"home-manager-20.03, nixos-21.03pre244045.1179840f9a8, nixpkgs-21.03pre244045.1179840f9a8, unstable"`
- - channels(root): `"nixos-20.03.2913.4bd1938e03e"`
- - nixpkgs: `/home/pn/.nix-defexpr/channels/nixpkgs`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
- - gnupg
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/98759
