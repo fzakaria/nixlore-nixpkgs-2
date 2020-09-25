@@ -1,39 +1,33 @@
-From: "freezeboy" <freezeboy@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rsibreak: 0.12.8 -> 0.12.13
-Date: Fri, 25 Sep 2020 20:31:12 +0000
-Message-ID: <98791.patch.1a9ecdf2401f@nixpkgs.nixlore.dev>
-In-Reply-To: <98791@nixpkgs.nixlore.dev>
-References: <98791@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] backblaze-b2: 1.3.8 -> 2.0.2
+Date: Fri, 25 Sep 2020 20:31:22 +0000
+Message-ID: <98792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98791/commits/1a9ecdf2401faba9af7589ce3fcb69636d49c1ba
-X-GitHub-Login: freezeboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98792
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 88c8a3c69f97b1dda4f1b8f4c47f07b11bd9f6d1)
----
- pkgs/applications/misc/rsibreak/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/rsibreak/default.nix b/pkgs/applications/misc/rsibreak/default.nix
-index eefc0a0c5772..432cbfb9b693 100644
---- a/pkgs/applications/misc/rsibreak/default.nix
-+++ b/pkgs/applications/misc/rsibreak/default.nix
-@@ -7,13 +7,13 @@
- let
-   pname = "rsibreak";
-   version = "0.12";
--  revision = ".8";
-+  revision = ".13";
- in mkDerivation rec {
-   name = "rsibreak-${version}${revision}";
- 
-   src = fetchurl {
-     url = "https://download.kde.org/stable/${pname}/${version}/${name}.tar.xz";
--    sha256 = "1qn9xdjx9zzw47jsj7f4nkqmrangfhdgafm2jxm7cm6z6kcvzr28";
-+    sha256 = "N0C+f788fq5yotSC54H2K4WDc6PnGi8Nh/vXL4v0fxo=";
-   };
- 
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+Update.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98792
+base-commit: a0563ded10c8ce20921d0abc7273395b656f185d
