@@ -1,17 +1,25 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raspberrypifw: 1.20200601 -> 1.20200902
-Date: Fri, 25 Sep 2020 15:29:40 +0000
-Message-ID: <98429.r496527657@nixpkgs.nixlore.dev>
-In-Reply-To: <98429@nixpkgs.nixlore.dev>
-References: <98429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] GNOME 3.38
+Date: Fri, 25 Sep 2020 15:55:04 +0000
+Message-ID: <98316.c699009409@nixpkgs.nixlore.dev>
+In-Reply-To: <98316@nixpkgs.nixlore.dev>
+References: <98316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98429#pullrequestreview-496527657
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316#issuecomment-699009409
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> Addressed some TODOs in the project. As for SOF / UCM support (#98470) I only tested the build to work, but I don't know if it'd actually work for those laptops' users.
 
-`sha256` needs to be updated.
+Yep,  thanks perfect :+1: 
+
+> As for this card, the last commit I pushed (e3c6822) should do it, but we should set the libexecdir? (@worldofpeace )
+
+I wanted to check what @jtojnar thought about https://github.com/NixOS/nixpkgs/projects/30#card-45843182.
+
+> As for gnome-tweaks BTW, it seems they have not tagged a new release at https://gitlab.gnome.org/GNOME/gnome-tweaks/-/tags and the master branch still looks like another meson project. (In response to this card)
+
+Yeah, not sure about that (might check the ML?), but using `buildPythonApplication` could still be done.
