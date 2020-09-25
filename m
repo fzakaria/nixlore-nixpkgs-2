@@ -1,19 +1,23 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libvirt hooks run without bash context
-Date: Fri, 25 Sep 2020 17:39:41 +0000
-Message-ID: <98448.c699061242@nixpkgs.nixlore.dev>
-In-Reply-To: <98448@nixpkgs.nixlore.dev>
-References: <98448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd: enable homed
+Date: Fri, 25 Sep 2020 17:42:34 +0000
+Message-ID: <98299.rc495139081@nixpkgs.nixlore.dev>
+In-Reply-To: <98299.rc495108855@nixpkgs.nixlore.dev>
+References: <98299@nixpkgs.nixlore.dev> <98299.rc495108855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98448#issuecomment-699061242
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98299#discussion_r495139081
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, I work around this by simply excluding the shebang(s):
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -12212,7 +12212,7 @@ in
+>  
+>    dbxml = callPackage ../development/libraries/dbxml { };
+>  
+> -  dbus = callPackage ../development/libraries/dbus { };
+> +  dbus = callPackage ../development/libraries/dbus { systemd = systemdMinimal; };
 
-https://github.com/cole-h/nixos-config/blob/69c1a768b210c3b8e29075a8c53ce741f475c0b9/hosts/scadrial/modules/libvirt/default.nix#L4
-
-Not really a solution, but a(nother) workaround for the time being.
+That would really surprise me. But I'm happy to be proven wrong.   All systemd services usually use the built-in [`sd-bus`](https://www.freedesktop.org/software/systemd/man/sd-bus.html) library for dbus support, for bootstrapping reasons.
