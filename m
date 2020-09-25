@@ -1,27 +1,25 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "NorfairKing" <NorfairKing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hotdoc: init at 0.12.2
-Date: Fri, 25 Sep 2020 15:59:49 +0000
-Message-ID: <98767.rc495084810@nixpkgs.nixlore.dev>
-In-Reply-To: <98767.rc495084521@nixpkgs.nixlore.dev>
-References: <98767@nixpkgs.nixlore.dev> <98767.rc495084521@nixpkgs.nixlore.dev>
+Subject: Deepspeech
+Date: Fri, 25 Sep 2020 16:03:01 +0000
+Message-ID: <98770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98767#discussion_r495084810
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98770
+X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/hotdoc/default.nix b/pkgs/development/tools/hotdoc/default.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +  buildInputs = [
-> +    glib
-> +    json-glib
-> +    libxml2
-> +  ];
-> +
-> +  checkInputs = [
-> +    python3Packages.networkx
+**Project description**
 
-use `with;`?
+DeepSpeech is an open source Speech-To-Text engine, using a model trained by machine learning techniques based on Baidu's Deep Speech research paper. Project DeepSpeech uses Google's TensorFlow to make the implementation easier.
+
+**Metadata**
+
+* homepage URL: https://github.com/mozilla/DeepSpeech
+* source URL: https://github.com/mozilla/DeepSpeech
+* license: Mozilla Public License https://github.com/mozilla/DeepSpeech/blob/master/LICENSE
+* platforms: Unsure
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/98770
