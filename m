@@ -1,34 +1,33 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libstrophe: enable on darwin
-Date: Fri, 25 Sep 2020 21:08:04 +0000
-Message-ID: <98798.patch.acb545cc884c@nixpkgs.nixlore.dev>
-In-Reply-To: <98798@nixpkgs.nixlore.dev>
-References: <98798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] podman: 2.1.0 -> 2.1.1
+Date: Fri, 25 Sep 2020 21:12:48 +0000
+Message-ID: <98799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98798/commits/acb545cc884cbbda62a82942e555159dee43b304
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98799
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libstrophe/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/containers/podman/releases/tag/v2.1.1
 
-diff --git a/pkgs/development/libraries/libstrophe/default.nix b/pkgs/development/libraries/libstrophe/default.nix
-index 330a33c164d5..428e23f33f51 100644
---- a/pkgs/development/libraries/libstrophe/default.nix
-+++ b/pkgs/development/libraries/libstrophe/default.nix
-@@ -27,9 +27,9 @@ stdenv.mkDerivation rec {
-       minimal dependencies and is configurable for various environments. It
-       runs well on both Linux, Unix, and Windows based platforms.
-     '';
--    homepage = "http://strophe.im/libstrophe/";
-+    homepage = "https://strophe.im/libstrophe/";
-     license = with stdenv.lib.licenses; [ gpl3 mit ];
--    platforms = stdenv.lib.platforms.linux;
-+    platforms = stdenv.lib.platforms.unix;
-     maintainers = with stdenv.lib.maintainers; [ devhell flosse ];
-   };
- }
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98799
+base-commit: 1e501a4c9b6cba7d09708a0b677be0649421fb1b
