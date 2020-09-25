@@ -1,42 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdbook: 0.4.2 -> 0.4.3
-Date: Fri, 25 Sep 2020 21:46:23 +0000
-Message-ID: <98806.patch.44f91f06235b@nixpkgs.nixlore.dev>
-In-Reply-To: <98806@nixpkgs.nixlore.dev>
-References: <98806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsibreak: 0.12.8 -> 0.12.13
+Date: Fri, 25 Sep 2020 21:50:48 +0000
+Message-ID: <98747.c699172864@nixpkgs.nixlore.dev>
+In-Reply-To: <98747@nixpkgs.nixlore.dev>
+References: <98747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98806/commits/44f91f06235b5c67d127d486df633868b0128480
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98747#issuecomment-699172864
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/mdbook/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/text/mdbook/default.nix b/pkgs/tools/text/mdbook/default.nix
-index 9cfdc9c9b7e7..0a5eae904736 100644
---- a/pkgs/tools/text/mdbook/default.nix
-+++ b/pkgs/tools/text/mdbook/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mdbook";
--  version = "0.4.2";
-+  version = "0.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "rust-lang-nursery";
-     repo = "mdBook";
-     rev = "v${version}";
--    sha256 = "0rkl5k7a9a0vx06jqvbgki2bwag0ar2pcbg3qi88xnjnnmphzpzj";
-+    sha256 = "1566jabmvafv6aiw5nvb6y2zcnxc7pbb9dl3s4vi6mx21kqp68ag";
-   };
- 
--  cargoSha256 = "1zhlb6wnjnayq833h62nm3ndlhiz1qajw8w5ccc88b8q8m4ipd7c";
-+  cargoSha256 = "0sa1h3qzdhgk2h3wrc0kg0ajq6zbkvn1ry4672gfn3j9gpgvy2bb";
- 
-   buildInputs = stdenv.lib.optionals stdenv.isDarwin [ CoreServices ];
- 
+That's it failing to build on `release-20.09` though. Committing to `master` isn't going to fix that.
