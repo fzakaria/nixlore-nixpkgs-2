@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "ahdyt" <ahdyt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] octave: use qt-5 mkDerivation for wrapQtAppsHook
-Date: Fri, 25 Sep 2020 06:58:19 +0000
-Message-ID: <96985.c698759060@nixpkgs.nixlore.dev>
-In-Reply-To: <96985@nixpkgs.nixlore.dev>
-References: <96985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Make slstatus able to patch from diff
+Date: Fri, 25 Sep 2020 11:51:29 +0000
+Message-ID: <96675.c698885878@nixpkgs.nixlore.dev>
+In-Reply-To: <96675@nixpkgs.nixlore.dev>
+References: <96675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96985#issuecomment-698759060
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96675#issuecomment-698885878
+X-GitHub-Login: ahdyt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks :)
+How is it going @oxzi ?
