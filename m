@@ -1,32 +1,28 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] generate-expr-from-tarballs.pl: quote URLs per RFC 0045
-Date: Fri, 25 Sep 2020 13:32:29 +0000
-Message-ID: <98751.patch.ec6b90623155@nixpkgs.nixlore.dev>
-In-Reply-To: <98751@nixpkgs.nixlore.dev>
-References: <98751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-container: re-enable `nixpkgs` option
+Date: Fri, 25 Sep 2020 13:33:09 +0000
+Message-ID: <98655.rc494990226@nixpkgs.nixlore.dev>
+In-Reply-To: <98655.rc494985178@nixpkgs.nixlore.dev>
+References: <98655@nixpkgs.nixlore.dev> <98655.rc494985178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98751/commits/ec6b90623155e034a73be6ed00113f3a79984143
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98655#discussion_r494990226
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/rfcs/pull/45
----
- pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
+> @@ -528,10 +529,12 @@ in
+>  
+>              pkgs = mkOption {
+>                type = types.nullOr types.attrs;
+> -              default = null;
+> -              example = literalExample "pkgs";
+> +              default = pkgs;
 
-diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index 21e61bc54d0e..8bed3fc6d09c 100755
---- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-+++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -307,7 +307,7 @@ foreach my $pkg (sort (keys %pkgURLs)) {
-     name = "$pkgNames{$pkg}";
-     builder = ./builder.sh;
-     src = fetchurl {
--      url = $pkgURLs{$pkg};
-+      url = "$pkgURLs{$pkg}";
-       sha256 = "$pkgHashes{$pkg}";
-     };
-     hardeningDisable = [ "bindnow" "relro" ];
+To quote myself:
+> The default behavior (including its performance benefits by re-using pkgs) is unchanged.
+
+You may have misread this change, for the reason that the current version of `nixos-containers.nix` is a bit flawed:
+The values `null` and `pkgs` for `containers.pkgs` are equivalent; the extra allowed value `null` is completely redundant. It is with this PR that `null` unlocks special behavior (namely container-configured pkgs).
