@@ -1,15 +1,27 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diskonaut: 0.9.0 -> 0.11.0
-Date: Fri, 25 Sep 2020 06:11:11 +0000
-Message-ID: <98710.merged.1601014271@nixpkgs.nixlore.dev>
-In-Reply-To: <98710@nixpkgs.nixlore.dev>
-References: <98710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amber: init at 2020-09-23
+Date: Fri, 25 Sep 2020 06:11:16 +0000
+Message-ID: <98630.rc494767775@nixpkgs.nixlore.dev>
+In-Reply-To: <98630.rc494640835@nixpkgs.nixlore.dev>
+References: <98630@nixpkgs.nixlore.dev> <98630.rc494640835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98710
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98630#discussion_r494767775
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52075a824dcbfed49092aeecc7c9d30263ec3f5f.
+> diff --git a/pkgs/tools/graphics/amber/default.nix b/pkgs/tools/graphics/amber/default.nix
+> @@ -0,0 +1,101 @@
+> [...]
+> +      --replace "-Werror" ""
+> +    substituteInPlace tools/update_build_version.py \
+> +      --replace "not os.path.exists(directory)" "True"
+> +  '';
+> +
+> +  installPhase = ''
+> +    pwd
+> +    ls -al
+
+Thanks, I forgot to clean that up
