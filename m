@@ -1,34 +1,45 @@
-From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] nixos/ibus: fix evaluation
-Date: Fri, 25 Sep 2020 22:33:08 +0000
-Message-ID: <98809.patch.b79747ead8fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] evcxr: 0.5.1 -> 0.5.3
+Date: Fri, 25 Sep 2020 22:33:09 +0000
+Message-ID: <98809.patch.209041180041@nixpkgs.nixlore.dev>
 In-Reply-To: <98809@nixpkgs.nixlore.dev>
 References: <98809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98809/commits/b79747ead8fa0d4ea2294c04dcdd50f1d9ef55a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98809/commits/20904118004113e400633f080e73f51ac6080e14
 X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Need to reference through `config` when checking what other modules have set.
-
-(cherry picked from commit c9d988b0e19a2c7203af3b74388c0b754ac17e39)
+https://github.com/google/evcxr/blob/v0.5.3/RELEASE_NOTES.md
+(cherry picked from commit de96815a2e527ac9767a5524afa50da5e3fe4224)
 ---
- nixos/modules/i18n/input-method/ibus.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/interpreters/evcxr/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/i18n/input-method/ibus.nix b/nixos/modules/i18n/input-method/ibus.nix
-index 437363d0ebd7..cf24ecf58631 100644
---- a/nixos/modules/i18n/input-method/ibus.nix
-+++ b/nixos/modules/i18n/input-method/ibus.nix
-@@ -76,7 +76,7 @@ in
-       XMODIFIERS = "@im=ibus";
-     };
+diff --git a/pkgs/development/interpreters/evcxr/default.nix b/pkgs/development/interpreters/evcxr/default.nix
+index 58932d81abc1..4a55f08239f5 100644
+--- a/pkgs/development/interpreters/evcxr/default.nix
++++ b/pkgs/development/interpreters/evcxr/default.nix
+@@ -2,16 +2,16 @@
  
--    xdg.portal.extraPortals = mkIf xdg.portal.enable [
-+    xdg.portal.extraPortals = mkIf config.xdg.portal.enable [
-       ibusPackage
-     ];
+ rustPlatform.buildRustPackage rec {
+   pname = "evcxr";
+-  version = "0.5.1";
++  version = "0.5.3";
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "evcxr";
+-    rev = "582ce09f216d4812f7d152f6eedf0b034fc4dbbd";
+-    sha256 = "12hlqgh74z8vmd7fkxh4vk3dqp8hlhzkxnbyywk6nphi562n6w5w";
++    rev = "v${version}";
++    sha256 = "144xqi19d2nj9qgmhpx6d1kfhx9vfkmk7rnq6nzybpx4mbbl3ki2";
    };
+ 
+-  cargoSha256 = "0xd8slrd19sy6z17x4x7mxqiwgyg89p7xnknp08bxkm8qxdn3c33";
++  cargoSha256 = "0p8qqjmynzhwp9k0rh2clng68i2sqaln6mkrd31cs5724igm4y6s";
+ 
+   nativeBuildInputs = [ pkgconfig makeWrapper cmake ];
+   buildInputs = stdenv.lib.optional stdenv.isDarwin Security;
