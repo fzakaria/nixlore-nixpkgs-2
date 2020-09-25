@@ -1,24 +1,37 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fontconfig: disable by default
-Date: Fri, 25 Sep 2020 15:58:06 +0000
-Message-ID: <98629.rc495083749@nixpkgs.nixlore.dev>
-In-Reply-To: <98629.rc494460598@nixpkgs.nixlore.dev>
-References: <98629@nixpkgs.nixlore.dev> <98629.rc494460598@nixpkgs.nixlore.dev>
+Subject: gstreamer 1.18.0: Build documentation?
+Date: Fri, 25 Sep 2020 15:58:23 +0000
+Message-ID: <98769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98629#discussion_r495083749
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98769
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/fontconfig-default-fonts.nix b/nixos/tests/fontconfig-default-fonts.nix
-> @@ -8,6 +8,7 @@ import ./make-test-python.nix ({ lib, ... }:
->    ];
->  
->    machine = { config, pkgs, ... }: {
-> +    fonts.fontconfig.enable = true;
->      fonts.enableDefaultFonts = true; # Background fonts
->      fonts.fonts = with pkgs; [
+I'm trying to update derivations in the `gst_all_1` attribute path. Apparantly, for documentation, the "core" plugin needs a new package `hotdoc` - https://github.com/NixOS/nixpkgs/pull/98767 . But even with it, a configure error appears:
 
-@lheckemann Yeah, I think throwing an error would be okay.
+```
+Program hotdoc found: YES
+Program hotdoc found: YES (/nix/store/4p6l8l5z1h4rh1zd7hlcrhcxcz136slr-hotdoc-0.12.2/bin/hotdoc)
+
+docs/meson.build:60:12: ERROR: Problem encountered: Documentation enabled but gi-extension missing
+```
+
+Hotdoc supposed to have builtin extensions according to: https://hotdoc.github.io/extensions.html
+
+And:
+
+```
+nix-store --read-log $(nix-build --no-out-link -A hotdoc) | grep extensions/gi/
+```
+
+(When run with https://github.com/NixOS/nixpkgs/pull/98767 merged, or from [this branch](https://github.com/doronbehar/nixpkgs/tree/pkg/gst_all_1/dirty)).
+
+My work is in https://github.com/doronbehar/nixpkgs/blob/pkg/gst_all_1/dirty/pkgs/development/libraries/gstreamer/core/default.nix#L52-L53 
+
+cc @ttuegel @matthewbauer .
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/98769
