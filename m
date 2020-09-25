@@ -1,24 +1,34 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix shebang for binaries in JRuby
-Date: Fri, 25 Sep 2020 00:57:59 +0000
-Message-ID: <98693.rc494689238@nixpkgs.nixlore.dev>
-In-Reply-To: <98693.patch.8da7bd63ca2b@nixpkgs.nixlore.dev>
-References: <98693@nixpkgs.nixlore.dev> <98693.patch.8da7bd63ca2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] postgresql_13: init at 13.0
+Date: Fri, 25 Sep 2020 01:11:23 +0000
+Message-ID: <98696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98693#discussion_r494689238
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98696
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/jruby/default.nix b/pkgs/development/interpreters/jruby/default.nix
-> @@ -40,6 +40,10 @@ jruby = stdenv.mkDerivation rec {
->       EOF
->    '';
->  
-> +  postFixup = ''
-> +    PATH=$out/bin:$PATH patchShebangs $out/bin
-> +  '';
 
-@Infinisil ty
+###### Motivation for this change
+https://www.postgresql.org/about/news/2077/
+https://www.postgresql.org/docs/13/release-13.html
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98696
+base-commit: 236eb73d1bd3bd734995c51acd2ec0611f5af64f
