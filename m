@@ -1,33 +1,71 @@
-From: "callahad" <callahad@users.noreply.github.com>
+From: "Dan Callahan" <dan.callahan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] digikam: 6.4.0 -> 7.1.0
-Date: Fri, 25 Sep 2020 08:11:16 +0000
-Message-ID: <98721@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] digikam: 6.4.0 -> 7.1.0
+Date: Fri, 25 Sep 2020 08:11:17 +0000
+Message-ID: <98721.patch.a9e0dd08d164@nixpkgs.nixlore.dev>
+In-Reply-To: <98721@nixpkgs.nixlore.dev>
+References: <98721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98721/commits/a9e0dd08d164e2c40d1c1e143f36c492b4301546
 X-GitHub-Login: callahad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Brings package up to date; 7.x adds major new features like working face detection.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98721
-base-commit: 7011d448ecbaba282bc039b15a29a6ac78ad290c
+ pkgs/applications/graphics/digikam/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/graphics/digikam/default.nix b/pkgs/applications/graphics/digikam/default.nix
+index 2c0dbd5f3f0a..4ac1a467b2ec 100644
+--- a/pkgs/applications/graphics/digikam/default.nix
++++ b/pkgs/applications/graphics/digikam/default.nix
+@@ -26,6 +26,8 @@
+ , exiv2
+ , ffmpeg
+ , flex
++, graphviz
++, imagemagick
+ , lcms2
+ , lensfun
+ , libgphoto2
+@@ -39,6 +41,7 @@
+ , opencv3
+ , pcre
+ , threadweaver
++, x265
+ 
+ # For panorama and focus stacking
+ , enblend-enfuse
+@@ -50,11 +53,11 @@
+ 
+ mkDerivation rec {
+   pname   = "digikam";
+-  version = "6.4.0";
++  version = "7.1.0";
+ 
+   src = fetchurl {
+-    url = "https://download.kde.org/stable/${pname}/${version}/${pname}-${version}.tar.xz";
+-    sha256 = "0vwd97zkxv30y8x0z76s4fsj4w9ysgsmpjclp2h2bpava7zi4l3p";
++    url = "mirror://kde/stable/${pname}/${version}/${pname}-${version}.tar.xz";
++    sha256 = "1gmblnsm0aida3yynyddm6jdh59hx3w177hrhfar616z793ch0xi";
+   };
+ 
+   nativeBuildInputs = [ cmake doxygen extra-cmake-modules kdoctools wrapGAppsHook ];
+@@ -66,6 +69,8 @@ mkDerivation rec {
+     exiv2
+     ffmpeg
+     flex
++    graphviz
++    imagemagick
+     lcms2
+     lensfun
+     libgphoto2
+@@ -77,6 +82,7 @@ mkDerivation rec {
+     libGLU
+     opencv3
+     pcre
++    x265
+ 
+     qtbase
+     qtxmlpatterns
