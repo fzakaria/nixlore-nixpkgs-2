@@ -1,49 +1,63 @@
-From: "Malte Brandy" <malte.brandy@maralorn.de>
+From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] haskellPackages: Fix eval errors
-Date: Fri, 25 Sep 2020 18:38:28 +0000
-Message-ID: <98777.patch.631899e7c13a@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] tests.haskell-shellFor: get compiling again
+Date: Fri, 25 Sep 2020 18:38:29 +0000
+Message-ID: <98777.patch.6bcfecbfa2aa@nixpkgs.nixlore.dev>
 In-Reply-To: <98777@nixpkgs.nixlore.dev>
 References: <98777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98777/commits/631899e7c13a10a988366c789050e5ad3a400dbf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98777/commits/6bcfecbfa2aa131a4645b0e18d716f2c2ccac1cb
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/test/haskell-shellFor/default.nix | 23 ++++++++++++++++-------
+ 1 file changed, 16 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 8d9feffc5ed4..a23306b8fa97 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1211,7 +1211,7 @@ self: super: {
-   # we need an override because ghcide is tracking haskell-lsp closely.
-   ghcide = dontCheck (super.ghcide.overrideScope (self: super: {
-     hie-bios = dontCheck super.hie-bios_0_7_1;
--    lsp-test = dontCheck self.lsp-test_0_11_0_5;
-+    lsp-test = dontCheck self.lsp-test_0_11_0_6;
-   }));
+diff --git a/pkgs/test/haskell-shellFor/default.nix b/pkgs/test/haskell-shellFor/default.nix
+index 1b3de999d228..05d09d6f39cf 100644
+--- a/pkgs/test/haskell-shellFor/default.nix
++++ b/pkgs/test/haskell-shellFor/default.nix
+@@ -1,7 +1,7 @@
+-{ stdenv, haskellPackages, cabal-install }:
++{ lib, stdenv, haskellPackages, cabal-install }:
  
-   # hasn‘t bumped upper bounds
-@@ -1461,7 +1461,7 @@ self: super: {
-   jira-wiki-markup = doDistribute self.jira-wiki-markup_1_3_2;
-   pandoc = doDistribute self.pandoc_2_10_1;
-   pandoc-citeproc = doDistribute self.pandoc-citeproc_0_17_0_2;
--  pandoc-types = doDistribute self.pandoc-types_1_21;
-+  pandoc-types = doDistribute self.pandoc-types_1_22;
-   rfc5051 = doDistribute self.rfc5051_0_2;
- 
-   # Upstream forgot to change the Cabal version bounds in the test suite.
-@@ -1481,7 +1481,7 @@ self: super: {
-     ghcide = dontCheck hls-ghcide;
-     # we are faster than stack here
-     hie-bios = dontCheck super.hie-bios_0_7_1;
--    lsp-test = dontCheck super.lsp-test_0_11_0_5;
-+    lsp-test = dontCheck super.lsp-test_0_11_0_6;
-     # fourmolu can‘t compile with an older aeson
-     aeson = dontCheck super.aeson_1_5_2_0;
-     # brittany has an aeson upper bound of 1.5
+-haskellPackages.shellFor {
+-  packages = p: [ p.database-id-class p.constraints-extras ];
++(haskellPackages.shellFor {
++  packages = p: [ p.database-id-class p.constraints ];
+   nativeBuildInputs = [ cabal-install ];
+   phases = [ "unpackPhase" "buildPhase" "installPhase" ];
+   unpackPhase = ''
+@@ -9,16 +9,25 @@ haskellPackages.shellFor {
+     mkdir -p "$sourceRoot"
+     cd "$sourceRoot"
+     tar -xf ${haskellPackages.database-id-class.src}
+-    tar -xf ${haskellPackages.constraints-extras.src}
+-    cp ${builtins.toFile "cabal.project" "packages: database-id-class* constraints-extras*"} cabal.project
++    tar -xf ${haskellPackages.constraints.src}
++    cp ${builtins.toFile "cabal.project" "packages: database-id-class* constraints*"} cabal.project
+   '';
+   buildPhase = ''
+     export HOME=$(mktemp -d)
+     mkdir -p $HOME/.cabal
+     touch $HOME/.cabal/config
+-    cabal v2-build --offline --verbose database-id-class constraints-extras --ghc-options="-O0 -j$NIX_BUILD_CORES"
++    cabal v2-build --offline --verbose database-id-class constraints --ghc-options="-O0 -j$NIX_BUILD_CORES"
+   '';
+   installPhase = ''
+     touch $out
+   '';
+-}
++}).overrideAttrs (oldAttrs: {
++  meta =
++    let
++      oldMeta = oldAttrs.meta or {};
++      oldMaintainers = oldMeta.maintainers or [];
++      additionalMaintainers = with lib.maintainers; [ cdepillabout ];
++      allMaintainers = oldMaintainers ++ additionalMaintainers;
++    in
++    oldMeta // { maintainers = allMaintainers; };
++})
