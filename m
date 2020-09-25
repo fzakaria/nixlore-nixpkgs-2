@@ -1,109 +1,33 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "Uthar" <Uthar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] hotdoc: init at 0.12.2
+Subject: [PATCH 0/1] [20.03] linux-libre.scripts: 17537 -> 17624
 Date: Fri, 25 Sep 2020 15:44:00 +0000
-Message-ID: <98767.patch.fb2fc9552aac@nixpkgs.nixlore.dev>
-In-Reply-To: <98767@nixpkgs.nixlore.dev>
-References: <98767@nixpkgs.nixlore.dev>
+Message-ID: <98768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98767/commits/fb2fc9552aac7c11b2198a56d83c2cc07082fbf4
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98768
+X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/hotdoc/default.nix | 70 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 +
- 2 files changed, 72 insertions(+)
- create mode 100644 pkgs/development/tools/hotdoc/default.nix
+###### Motivation for this change
+Fix #98764
 
-diff --git a/pkgs/development/tools/hotdoc/default.nix b/pkgs/development/tools/hotdoc/default.nix
-new file mode 100644
-index 000000000000..5796b1efa15d
---- /dev/null
-+++ b/pkgs/development/tools/hotdoc/default.nix
-@@ -0,0 +1,70 @@
-+{ lib
-+, python3Packages
-+, pkg-config
-+, flex
-+, cmake
-+, glib
-+, json-glib
-+, libxml2
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "hotdoc";
-+  version = "0.12.2";
-+
-+  src = python3Packages.fetchPypi {
-+    inherit pname version;
-+    sha256 = "0nypvcqp4b0qfps35f7mz3d90zjh0v5wawpd06ra28q92nxblx17";
-+  };
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    flex
-+    cmake
-+  ];
-+
-+  # Cmake is needed to build a c extension CMARK, but the build system is still
-+  # python
-+  dontUseCmakeConfigure = true;
-+
-+  propagatedBuildInputs = with python3Packages; [
-+    pyyaml
-+    lxml
-+    schema
-+    appdirs
-+    wheezy-template
-+    toposort
-+    xdg
-+    dbus-deviation
-+    setuptools
-+    pkgconfig
-+    networkx
-+    cchardet
-+  ];
-+
-+  buildInputs = [
-+    glib
-+    json-glib
-+    libxml2
-+  ];
-+
-+  prePatch =
-+    # https://github.com/hotdoc/hotdoc/issues/210
-+  ''
-+    substituteInPlace setup.py \
-+      --replace wheezy.template==0.1.167 wheezy.template \
-+      --replace networkx==1.11 networkx \
-+      --replace pkgconfig==1.1.0 pkgconfig
-+  '';
-+
-+  # https://hotdoc.github.io/installing.html#build-options
-+  HOTDOC_BUILD_C_EXTENSION = "enabled";
-+
-+  meta = {
-+    description = "The tastiest API documentation system";
-+    homepage = "https://hotdoc.github.io/";
-+    license = with lib.licenses; [ lgpl21Plus ];
-+    maintainers = with lib.maintainers; [ doronbehar ];
-+  };
-+}
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7b1d6353b04f..6c83f4754e8f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4443,6 +4443,8 @@ in
- 
-   host = bind.host;
- 
-+  hotdoc = callPackage ../development/tools/hotdoc { };
-+
-   hotpatch = callPackage ../development/libraries/hotpatch { };
- 
-   hotspot = libsForQt5.callPackage ../development/tools/analysis/hotspot { };
+###### Things done
+updated rev of deblob scripts
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98768
+base-commit: 504f993df9a5ca63317fe9c859df19daad30aa14
