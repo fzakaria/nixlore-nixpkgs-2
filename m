@@ -1,39 +1,32 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hasura-graphql-engine: reduce closure size
-Date: Fri, 25 Sep 2020 21:53:52 +0000
-Message-ID: <98807@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hasura-graphql-engine: reduce closure size
+Date: Fri, 25 Sep 2020 21:53:53 +0000
+Message-ID: <98807.patch.86275af6e970@nixpkgs.nixlore.dev>
+In-Reply-To: <98807@nixpkgs.nixlore.dev>
+References: <98807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98807/commits/86275af6e970d5a4a1e2add8ceab452bd1804a00
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-4.3G to around 80MB closure size, around 98% closure reduction.
-
-Follow up to #95369
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-```
-https://github.com/NixOS/nixpkgs/pull/98807
-1 package built:
-hasura-graphql-engine
-```
-
+4.3G to around 80MB
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98807
-base-commit: 1e501a4c9b6cba7d09708a0b677be0649421fb1b
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7b1d6353b04f..9fc8ca55e846 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16527,7 +16527,7 @@ in
+ 
+   hashi-ui = callPackage ../servers/hashi-ui {};
+ 
+-  hasura-graphql-engine = haskellPackages.graphql-engine;
++  hasura-graphql-engine = haskell.lib.justStaticExecutables haskellPackages.graphql-engine;
+ 
+   hasura-cli = callPackage ../servers/hasura/cli.nix { };
+ 
