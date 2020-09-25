@@ -1,33 +1,70 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] thc-ipv6: init at 3.6
-Date: Fri, 25 Sep 2020 16:19:23 +0000
-Message-ID: <98771@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] thc-ipv6: init at 3.6
+Date: Fri, 25 Sep 2020 16:19:24 +0000
+Message-ID: <98771.patch.e81c9b78ff6e@nixpkgs.nixlore.dev>
+In-Reply-To: <98771@nixpkgs.nixlore.dev>
+References: <98771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98771/commits/e81c9b78ff6ee120e3995bd3f0686c5482e65da7
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-related: #81418
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98771
-base-commit: b8883134be4dd088116267556a5152cdbf7ac61f
+ pkgs/tools/security/thc-ipv6/default.nix | 31 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/tools/security/thc-ipv6/default.nix
+
+diff --git a/pkgs/tools/security/thc-ipv6/default.nix b/pkgs/tools/security/thc-ipv6/default.nix
+new file mode 100644
+index 000000000000..1bc7bc4ce6b7
+--- /dev/null
++++ b/pkgs/tools/security/thc-ipv6/default.nix
+@@ -0,0 +1,31 @@
++{ stdenv, fetchFromGitHub, libpcap, openssl, libnetfilter_queue, libnfnetlink }:
++stdenv.mkDerivation rec {
++  pname = "thc-ipv6";
++  version = "3.6";
++
++  src = fetchFromGitHub {
++    owner = "vanhauser-thc";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1xjg30z0wzm3xvccv9cgh000i1m79p3m8f0b3s741k0mzyrk8lln";
++  };
++
++  buildInputs = [
++    libpcap
++    openssl
++    libnetfilter_queue
++    libnfnetlink
++  ];
++
++  makeFlags = [
++    "PREFIX=$(out)"
++  ];
++
++  meta = with stdenv.lib; {
++    description = "IPv6 attack toolkit";
++    homepage = "https://github.com/vanhauser-thc/thc-ipv6";
++    maintainers = with maintainers; [ ajs124 ];
++    platforms = platforms.linux;
++    license = licenses.agpl3Only;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ae19e77cadb8..bb9704c92255 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7329,6 +7329,8 @@ in
+ 
+   thc-hydra = callPackage ../tools/security/thc-hydra { };
+ 
++  thc-ipv6 = callPackage ../tools/security/thc-ipv6 { };
++
+   theharvester = callPackage ../tools/security/theharvester { };
+ 
+   inherit (nodePackages) thelounge;
