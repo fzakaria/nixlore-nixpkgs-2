@@ -1,56 +1,35 @@
-From: "WilliButz" <wbutz@cyberfnord.de>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos/prometheus-postfix-exporter: set default group
-Date: Fri, 25 Sep 2020 12:31:34 +0000
-Message-ID: <98746.patch.f412df1f6bf9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] prometheus postfix exporter test: check showq
+Date: Fri, 25 Sep 2020 12:31:35 +0000
+Message-ID: <98746.patch.0e3f6318312f@nixpkgs.nixlore.dev>
 In-Reply-To: <98746@nixpkgs.nixlore.dev>
 References: <98746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98746/commits/f412df1f6bf9104e3444375946434fe3cd35de26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98746/commits/0e3f6318312f8510287b15f15b42823b0695883c
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The postfix exporter needs to access postfix's `queue/public/` directory
-to read the `showq` socket inside. Instead of making the public
-directory world accessible, this sets the postfix exporter's group to
-`postdrop` by default, when the postfix service is enabled.
 ---
- .../modules/services/monitoring/prometheus/exporters.nix | 2 ++
- .../services/monitoring/prometheus/exporters/postfix.nix | 9 +++++++++
- 2 files changed, 11 insertions(+)
+ nixos/tests/prometheus-exporters.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
-index cc71451bf206..4d15fb12ff73 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters.nix
-@@ -229,6 +229,8 @@ in
-   })] ++ [(mkIf config.services.nginx.enable {
-     systemd.services.prometheus-nginx-exporter.after = [ "nginx.service" ];
-     systemd.services.prometheus-nginx-exporter.requires = [ "nginx.service" ];
-+  })] ++ [(mkIf config.services.postfix.enable {
-+    services.prometheus.exporters.postfix.group = mkDefault config.services.postfix.setgidGroup;
-   })] ++ (mapAttrsToList (name: conf:
-     mkExporterConf {
-       inherit name;
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters/postfix.nix b/nixos/modules/services/monitoring/prometheus/exporters/postfix.nix
-index 3b6ef1631f89..e818b6e37b3f 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters/postfix.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters/postfix.nix
-@@ -8,6 +8,15 @@ in
- {
-   port = 9154;
-   extraOpts = {
-+    group = mkOption {
-+      type = types.str;
-+      description = ''
-+        Group under which the postfix exporter shall be run.
-+        It should match the group that is allowed to access the
-+        <literal>showq</literal> socket in the <literal>queue/public/</literal> directory.
-+        Defaults to <literal>services.postfix.setgidGroup</literal> when postfix is enabled.
-+      '';
-+    };
-     telemetryPath = mkOption {
-       type = types.str;
-       default = "/metrics";
+diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
+index fdcc40721324..5b9fff5a4f2f 100644
+--- a/nixos/tests/prometheus-exporters.nix
++++ b/nixos/tests/prometheus-exporters.nix
+@@ -466,10 +466,12 @@ let
+       };
+       exporterTest = ''
+         wait_for_unit("prometheus-postfix-exporter.service")
++        wait_for_file("/var/lib/postfix/queue/public/showq")
+         wait_for_open_port(9154)
+         succeed(
+             "curl -sSf http://localhost:9154/metrics | grep -q 'postfix_smtpd_connects_total 0'"
+         )
++        succeed("curl -sSf http://localhost:9154/metrics | grep -q 'postfix_up{.*} 1'")
+       '';
+     };
+ 
