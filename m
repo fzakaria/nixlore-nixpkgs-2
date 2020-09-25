@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.appindicator: 33 -> 34
-Date: Fri, 25 Sep 2020 03:25:29 +0000
-Message-ID: <98343.merged.1601004329@nixpkgs.nixlore.dev>
-In-Reply-To: <98343@nixpkgs.nixlore.dev>
-References: <98343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghc865Binary: disable stripping once again on ARMv8
+Date: Fri, 25 Sep 2020 04:59:16 +0000
+Message-ID: <98265.c698720309@nixpkgs.nixlore.dev>
+In-Reply-To: <98265@nixpkgs.nixlore.dev>
+References: <98265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98343
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98265#issuecomment-698720309
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd6fa2e4a0084dc205eefcc2cfe585c738ffa57d.
+I'm still not sure why this seems to completely solve the problem when building on my ec2 aarch64 builder but not elsewhere... I'll close this PR for now and will focus on trying to actually fix patchelf instead of working around the issue.
