@@ -1,20 +1,17 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] [20.09] Build some KDE Applications with Qt 5.15
-Date: Fri, 25 Sep 2020 23:00:55 +0000
-Message-ID: <98657.r496905555@nixpkgs.nixlore.dev>
-In-Reply-To: <98657@nixpkgs.nixlore.dev>
-References: <98657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fs: fix tests on darwin
+Date: Fri, 25 Sep 2020 23:02:41 +0000
+Message-ID: <98619.c699203282@nixpkgs.nixlore.dev>
+In-Reply-To: <98619@nixpkgs.nixlore.dev>
+References: <98619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98657#pullrequestreview-496905555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98619#issuecomment-699203282
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-all-packages.nix still needs cantata to be updated:
-```
-error: while evaluating 'callPackageWith' at /home/jon/.cache/nixpkgs-review/pr-98657/nixpkgs/lib/customisation.nix:117:35, called from /home/jon/.cache/nixpkgs-review/pr-98657/nixpkgs/pkgs/top-level/all-packages.nix:2600:13:
-while evaluating 'makeOverridable' at /home/jon/.cache/nixpkgs-review/pr-98657/nixpkgs/lib/customisation.nix:67:24, called from /home/jon/.cache/nixpkgs-review/pr-98657/nixpkgs/lib/customisation.nix:121:8:
-anonymous function at /home/jon/.cache/nixpkgs-review/pr-98657/nixpkgs/pkgs/applications/audio/cantata/default.nix:1:1 called with unexpected argument 'vlc', at /home/jon/.cache/nixpkgs-review/pr-98657/nixpkgs/lib/customisation.nix:69:16
-```
+@risicle you should be able to see that "builder for '......drv' failed" if you pass the drv path to `nix log` it will show you the build logs.
+
+unless you're running these on a remote machine, then that's a little more complicated, but do-able
