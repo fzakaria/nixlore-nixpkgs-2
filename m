@@ -1,27 +1,15 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hotdoc: init at 0.12.2
-Date: Fri, 25 Sep 2020 16:25:37 +0000
-Message-ID: <98767.rc495099253@nixpkgs.nixlore.dev>
-In-Reply-To: <98767.rc495095448@nixpkgs.nixlore.dev>
-References: <98767@nixpkgs.nixlore.dev> <98767.rc495095448@nixpkgs.nixlore.dev>
+Subject: Re: gstreamer 1.18.0: Build documentation?
+Date: Fri, 25 Sep 2020 16:28:12 +0000
+Message-ID: <98769.c699026422@nixpkgs.nixlore.dev>
+In-Reply-To: <98769@nixpkgs.nixlore.dev>
+References: <98769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98767#discussion_r495099253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98769#issuecomment-699026422
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/hotdoc/default.nix b/pkgs/development/tools/hotdoc/default.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +    pkg-config
-> +    flex
-> +    cmake
-> +  ];
-> +
-> +  # Cmake is needed to build a c extension CMARK, that's found inside the
-> +  # source tarball. We add cmake to PATH here, and not in nativeBuildInputs,
-> +  # since it's not as the main build system of the project.
-
-Rephrased it.
+In fact, I can't see any documentation when `devdoc` output is disabled. Maybe `devdoc` should really be removed.
