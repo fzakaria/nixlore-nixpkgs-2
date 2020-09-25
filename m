@@ -1,47 +1,34 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lv2bm: git-2015-11-29 -> 1.1
-Date: Fri, 25 Sep 2020 13:59:40 +0000
-Message-ID: <98756.patch.29ac9620232f@nixpkgs.nixlore.dev>
-In-Reply-To: <98756@nixpkgs.nixlore.dev>
-References: <98756@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] tuxpaint: install desktop file
+Date: Fri, 25 Sep 2020 14:00:50 +0000
+Message-ID: <98757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98756/commits/29ac9620232fbed09245a4954c6ef242153f18c5
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98757
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/lv2bm/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+(cherry picked from commit faec169f0d0beb660ec6a2cea452c38e5430cdf8)
 
-diff --git a/pkgs/applications/audio/lv2bm/default.nix b/pkgs/applications/audio/lv2bm/default.nix
-index aee910f56eb6..99a2665bc129 100644
---- a/pkgs/applications/audio/lv2bm/default.nix
-+++ b/pkgs/applications/audio/lv2bm/default.nix
-@@ -1,18 +1,18 @@
--{ stdenv, fetchFromGitHub, glib, lilv, lv2, pkgconfig, serd, sord, sratom }:
-+{ stdenv, fetchFromGitHub, glib, libsndfile, lilv, lv2, pkgconfig, serd, sord, sratom }:
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   pname = "lv2bm";
--  version = "git-2015-11-29";
-+  version = "1.1";
- 
-   src = fetchFromGitHub {
-     owner = "moddevices";
-     repo = "lv2bm";
--    rev = "e844931503b7597f45da6d61ff506bb9fca2e9ca";
--    sha256 = "1rrz5sp04zjal6v34ldkl6fjj9xqidb8xm1iscjyljf6z4l516cx";
-+    rev = "v${version}";
-+    sha256 = "0vlppxfb9zbmffazs1kiyb79py66s8x9hihj36m2vz86zsq7ybl0";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ glib lilv lv2 serd sord sratom ];
-+  buildInputs = [ glib libsndfile lilv lv2 serd sord sratom ];
- 
-   installPhase = ''
-     make install PREFIX=$out
+###### Motivation for this change
+backport #86829
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98757
+base-commit: f3d099fb1d75a2bc3786724c42d0bac1904ca656
