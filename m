@@ -1,27 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] programs.neovim: init
-Date: Thu, 24 Sep 2020 23:48:49 +0000
-Message-ID: <98506.rc494670563@nixpkgs.nixlore.dev>
-In-Reply-To: <98506.rc493699092@nixpkgs.nixlore.dev>
-References: <98506@nixpkgs.nixlore.dev> <98506.rc493699092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wxwidgets-kicad-macos init at 3.0.4
+Date: Fri, 25 Sep 2020 00:04:26 +0000
+Message-ID: <98538.c698648072@nixpkgs.nixlore.dev>
+In-Reply-To: <98538@nixpkgs.nixlore.dev>
+References: <98538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98506#discussion_r494670563
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98538#issuecomment-698648072
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/neovim.nix b/nixos/modules/programs/neovim.nix
-> @@ -0,0 +1,183 @@
-> [...]
-> +              # manually loadable by calling `:packadd $plugin-name`
-> +              opt = [ ];
-> +            };
-> +          };
-> +      '';
-> +      description = ''
-> +        Generate your init file from your list of plugins and custom commands,
-> +        and loads it from the store via <command>nvim -u /nix/store/hash-vimrc</command>
+Seems like #97101 is aimed at the same goal of providing kicad on macOS and does not require a new package.
 
-Not sure I got this, I updated the description though.
+cc @fricklerhandwerk
