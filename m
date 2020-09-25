@@ -1,32 +1,31 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "DavHau" <hsngrmpf+github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/k3s: add ip_conntrack to kernel modules
-Date: Fri, 25 Sep 2020 12:14:02 +0000
-Message-ID: <98743@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/k3s: add ip_conntrack to kernel modules
+Date: Fri, 25 Sep 2020 12:14:03 +0000
+Message-ID: <98743.patch.72948af0a007@nixpkgs.nixlore.dev>
+In-Reply-To: <98743@nixpkgs.nixlore.dev>
+References: <98743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98743/commits/72948af0a007d8697d203d607fd6f666010469ed
 X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If `networking.firewall.enable = false`, the k3s service crashes, because the `ip_conntrack` kernel module is not loaded.
-
-Things done:
-add `ip_conntrack` too `boot.kernelModules`
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98743
-base-commit: 6b0794caa5b73704080d91aa2b16111159d1e120
+ nixos/modules/services/cluster/k3s/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/services/cluster/k3s/default.nix b/nixos/modules/services/cluster/k3s/default.nix
+index 2e8bf20a68fc..e9460ca32761 100644
+--- a/nixos/modules/services/cluster/k3s/default.nix
++++ b/nixos/modules/services/cluster/k3s/default.nix
+@@ -75,6 +75,8 @@ in
+     virtualisation.docker = mkIf cfg.docker {
+       enable = mkDefault true;
+     };
++    
++    boot.kernelModules = [ "ip_conntrack" ];
+ 
+     systemd.services.k3s = {
+       description = "k3s service";
