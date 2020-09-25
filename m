@@ -1,34 +1,39 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tfsec: 0.25.0 -> 0.27.0
-Date: Fri, 25 Sep 2020 01:23:33 +0000
-Message-ID: <98697@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tfsec: 0.25.0 -> 0.27.0
+Date: Fri, 25 Sep 2020 01:23:34 +0000
+Message-ID: <98697.patch.b61855498e9a@nixpkgs.nixlore.dev>
+In-Reply-To: <98697@nixpkgs.nixlore.dev>
+References: <98697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98697/commits/b61855498e9a7e71af6c2648348dcfa3559626ba
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 https://github.com/liamg/tfsec/releases/tag/v0.27.0
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98697
-base-commit: 7bfde4b33400c1a9b5655a5b13960011a0d6740c
+ pkgs/development/tools/analysis/tfsec/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/tfsec/default.nix b/pkgs/development/tools/analysis/tfsec/default.nix
+index 61ed0e07af5c..e10052203edb 100644
+--- a/pkgs/development/tools/analysis/tfsec/default.nix
++++ b/pkgs/development/tools/analysis/tfsec/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoPackage rec {
+   pname = "tfsec";
+-  version = "0.25.0";
++  version = "0.27.0";
+ 
+   src = fetchFromGitHub {
+     owner = "liamg";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "06sr20zrbhyj35cyw64bk6sjj9q9lh52kc8wg1ryaimr3dc6lrn1";
++    sha256 = "12n6l18g0kg28clzyzwc2lq9rnch3vshp07isgvfp7193bhf8hyv";
+   };
+ 
+   goPackagePath = "github.com/liamg/tfsec";
