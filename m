@@ -1,13 +1,13 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] purple-slack: 2019-08-19 - 2020-09-22
-Date: Fri, 25 Sep 2020 08:59:19 +0000
-Message-ID: <98451.rc494848467@nixpkgs.nixlore.dev>
-In-Reply-To: <98451.patch.c3fdf0282cbd@nixpkgs.nixlore.dev>
-References: <98451@nixpkgs.nixlore.dev> <98451.patch.c3fdf0282cbd@nixpkgs.nixlore.dev>
+Date: Fri, 25 Sep 2020 09:06:29 +0000
+Message-ID: <98451.rc494852421@nixpkgs.nixlore.dev>
+In-Reply-To: <98451.rc494848467@nixpkgs.nixlore.dev>
+References: <98451@nixpkgs.nixlore.dev> <98451.rc494848467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98451#discussion_r494848467
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98451#discussion_r494852421
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  stdenv.mkDerivation {
 > -  pname = "purple-slack-unstable";
 
-`pname` shouldn't be removed.
+Didn't notice that at all. Fixed in latest commit
