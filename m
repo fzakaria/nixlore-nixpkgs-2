@@ -1,25 +1,15 @@
-From: "NorfairKing" <NorfairKing@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Deepspeech
-Date: Fri, 25 Sep 2020 16:03:01 +0000
-Message-ID: <98770@nixpkgs.nixlore.dev>
+Subject: Re: gstreamer 1.18.0: Build documentation?
+Date: Fri, 25 Sep 2020 16:05:21 +0000
+Message-ID: <98769.c699014972@nixpkgs.nixlore.dev>
+In-Reply-To: <98769@nixpkgs.nixlore.dev>
+References: <98769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98770
-X-GitHub-Login: NorfairKing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98769#issuecomment-699014972
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-DeepSpeech is an open source Speech-To-Text engine, using a model trained by machine learning techniques based on Baidu's Deep Speech research paper. Project DeepSpeech uses Google's TensorFlow to make the implementation easier.
-
-**Metadata**
-
-* homepage URL: https://github.com/mozilla/DeepSpeech
-* source URL: https://github.com/mozilla/DeepSpeech
-* license: Mozilla Public License https://github.com/mozilla/DeepSpeech/blob/master/LICENSE
-* platforms: Unsure
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/98770
+Yeah, the gi extension looks like it needs flex (see setup.py). We should probably set `HOTDOC_BUILD_C_EXTENSION` environment variable to `enabled`.
