@@ -1,15 +1,15 @@
-From: "tfmoraes" <tfmoraes@users.noreply.github.com>
+From: "datakurre" <datakurre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wxpython_4_1: init at 4.1.0
-Date: Thu, 24 Sep 2020 21:58:05 +0000
-Message-ID: <95462.c698610440@nixpkgs.nixlore.dev>
-In-Reply-To: <95462@nixpkgs.nixlore.dev>
-References: <95462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hasura: 1.2.1 -> 1.3.1-beta.1
+Date: Fri, 25 Sep 2020 04:34:18 +0000
+Message-ID: <95369.c698714553@nixpkgs.nixlore.dev>
+In-Reply-To: <95369@nixpkgs.nixlore.dev>
+References: <95369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95462#issuecomment-698610440
-X-GitHub-Login: tfmoraes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95369#issuecomment-698714553
+X-GitHub-Login: datakurre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@evils I was thinking in package that git-committed version of wxpython, but it's a bad idea. But I managed to compile wxPython-4.1.0 with wxWidgets-3.1.4 in my branch here https://github.com/tfmoraes/nixpkgs/tree/wxgtk314_wxpython411 . Maybe if fix your problem.
+@ingenieroariel @maralorn Something happened to the closure size of hasura-graphql-engine in this merge. A xz packaged closure at piens/nixpkgs:2b0b078a64162ab193f2aeb1c88bd2e92f42e90c was about 20MB. Now, at nixos/nixpkgs-channels:nixos-20.09 (d447429cc2407f7e76b09299439991d777914f4e) it is above 400MB.
