@@ -1,10 +1,12 @@
-From: "bwolf" <bwolf@users.noreply.github.com>
+From: "Marcus Geiger" <git013@teufelsgraben.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix Openfortivpn on Darwin Part 2
-Date: Fri, 25 Sep 2020 21:34:03 +0000
-Message-ID: <98805@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix Openfortivpn on Darwin Part 2
+Date: Fri, 25 Sep 2020 21:34:04 +0000
+Message-ID: <98805.patch.24c781b64388@nixpkgs.nixlore.dev>
+In-Reply-To: <98805@nixpkgs.nixlore.dev>
+References: <98805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98805/commits/24c781b643886c6cbeb5a7c1b13e6f06914bae66
 X-GitHub-Login: bwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,23 +17,27 @@ Darwin machine using the system pppd with success (this is how
 openfortivpn is designed how to work). This PR changes the pppd used
 on Darwin to be the system pppd and sets up the configure arguments
 accordingly.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98805
-base-commit: 1e501a4c9b6cba7d09708a0b677be0649421fb1b
+ pkgs/tools/networking/openfortivpn/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/openfortivpn/default.nix b/pkgs/tools/networking/openfortivpn/default.nix
+index 40fc9e906625..e7fd23fe2ecf 100644
+--- a/pkgs/tools/networking/openfortivpn/default.nix
++++ b/pkgs/tools/networking/openfortivpn/default.nix
+@@ -16,11 +16,13 @@ in stdenv.mkDerivation {
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+-  buildInputs = [ openssl ppp ];
++
++  buildInputs = (if pkgs.stdenv.isDarwin then [ openssl ] else [ openssl ppp ]);
+ 
+   NIX_CFLAGS_COMPILE = "-Wno-error=unused-function";
+ 
+-  configureFlags = [ "--with-pppd=${ppp}/bin/pppd" ];
++  configureFlags = (if pkgs.stdenv.isDarwin then [ "--with-pppd=/usr/sbin/pppd" ]
++                    else [ "--with-pppd=${ppp}/bin/pppd" ] );
+ 
+   enableParallelBuilding = true;
+ 
