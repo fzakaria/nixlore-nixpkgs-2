@@ -1,15 +1,15 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] generate-expr-from-tarballs.pl: quote URLs per RFC 0045
-Date: Fri, 25 Sep 2020 15:28:20 +0000
-Message-ID: <98751.c698994927@nixpkgs.nixlore.dev>
-In-Reply-To: <98751@nixpkgs.nixlore.dev>
-References: <98751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextcloud-client: 2.6.5 -> 3.0.2
+Date: Fri, 25 Sep 2020 15:35:57 +0000
+Message-ID: <98685.c698999113@nixpkgs.nixlore.dev>
+In-Reply-To: <98685@nixpkgs.nixlore.dev>
+References: <98685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98751#issuecomment-698994927
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98685#issuecomment-698999113
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Not necessary.](https://github.com/NixOS/nixpkgs/commit/84cf00f98031e93f389f1eb93c4a7374a33cc0a9#diff-2fd626ee35b39907f52656ccf65a99fa)
+Ported to 20.09 as 35709c0ebd56ec8db34e766c1bc0ae1355178917, 8fe375c0b6d92d579ad7b274837729537ec3657f.
