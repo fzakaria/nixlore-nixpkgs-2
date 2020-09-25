@@ -1,17 +1,15 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgpiod: 1.5.1 -> 1.5.2
-Date: Fri, 25 Sep 2020 02:54:45 +0000
-Message-ID: <98653.r496077320@nixpkgs.nixlore.dev>
-In-Reply-To: <98653@nixpkgs.nixlore.dev>
-References: <98653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtr: 0.93 -> 0.94
+Date: Fri, 25 Sep 2020 03:04:07 +0000
+Message-ID: <98701.c698694084@nixpkgs.nixlore.dev>
+In-Reply-To: <98701@nixpkgs.nixlore.dev>
+References: <98701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98653#pullrequestreview-496077320
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98701#issuecomment-698694084
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: expipiplus1 <expipiplus1@users.noreply.github.com>
+Did you test `withGtk`? The changelog suggests that it uses gtk3 now.
