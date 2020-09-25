@@ -1,53 +1,40 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] EmptyEpsilon: 2020-04-09 -> 2020-08-07
-Date: Fri, 25 Sep 2020 22:32:30 +0000
-Message-ID: <98809.patch.be7e7e0f53b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] python3Packages.dlib: 19.20 -> 19.21
+Date: Fri, 25 Sep 2020 22:32:31 +0000
+Message-ID: <98809.patch.d3a1eb06ba4b@nixpkgs.nixlore.dev>
 In-Reply-To: <98809@nixpkgs.nixlore.dev>
 References: <98809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98809/commits/be7e7e0f53b54f99e59a94a4030c87308650092f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98809/commits/d3a1eb06ba4b4dba29b613af0f1cf3d94daca421
 X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/daid/EmptyEpsilon/releases/tag/EE-2020.08.07
-(cherry picked from commit be9676bda179c7c4a7f046a1ee52d8125a21f4f5)
+https://github.com/davisking/dlib/releases/tag/v19.21
+(cherry picked from commit 3c7fe5bb6a93d6290b9169a5ffc24ed8c721c2d4)
 ---
- pkgs/games/empty-epsilon/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/dlib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/games/empty-epsilon/default.nix b/pkgs/games/empty-epsilon/default.nix
-index e6e14ceba893..a7d17af4bc59 100644
---- a/pkgs/games/empty-epsilon/default.nix
-+++ b/pkgs/games/empty-epsilon/default.nix
-@@ -3,8 +3,8 @@
- let
+diff --git a/pkgs/development/libraries/dlib/default.nix b/pkgs/development/libraries/dlib/default.nix
+index 2d00fce82893..edea478ba1ce 100644
+--- a/pkgs/development/libraries/dlib/default.nix
++++ b/pkgs/development/libraries/dlib/default.nix
+@@ -7,13 +7,13 @@
  
-   major = "2020";
--  minor = "04";
--  patch = "09";
-+  minor = "08";
-+  patch = "07";
+ stdenv.mkDerivation rec {
+   pname = "dlib";
+-  version = "19.20";
++  version = "19.21";
  
-   version = "${major}.${minor}.${patch}";
- 
-@@ -16,7 +16,7 @@ let
-       owner = "daid";
-       repo = "SeriousProton";
-       rev = "EE-${version}";
--      sha256 = "0blqsii8pgxajargd1idry2zakhnvl7j309yjmddarpvafg73blj";
-+      sha256 = "1mfizhmwh6xgb5n34l3wrbxm21f7gsvsyacsmnxw9rkz0ya7ch30";
-     };
- 
-     nativeBuildInputs = [ cmake ];
-@@ -42,7 +42,7 @@ stdenv.mkDerivation {
-     owner = "daid";
-     repo = "EmptyEpsilon";
-     rev = "EE-${version}";
--    sha256 = "1hdni8m6m7bgx11scqqqzhcjrmrl0jsxb6cr6rvjbqnahzi23slr";
-+    sha256 = "0p41wx9yk09xjmfkjpdgi3b2999ps2am3xqwd866q11f6ci7viv5";
+   src = fetchFromGitHub {
+     owner = "davisking";
+     repo = "dlib";
+     rev ="v${version}";
+-    sha256 = "10b5hrprlls0nhljx18ys8cms7bgqirvhxlx6gbvbprbi6q16f9r";
++    sha256 = "00jwklnl21l3hlvb0bjc6rl3hgi88vxb41dsn4m0kh436c9v0rl3";
    };
  
-   nativeBuildInputs = [ cmake ];
+   postPatch = ''
