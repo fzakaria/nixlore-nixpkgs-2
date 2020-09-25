@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aragorn: fix build on darwin
-Date: Fri, 25 Sep 2020 19:14:00 +0000
-Message-ID: <98614.c699106685@nixpkgs.nixlore.dev>
-In-Reply-To: <98614@nixpkgs.nixlore.dev>
-References: <98614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc8102Binary: init, enable armv7l
+Date: Fri, 25 Sep 2020 19:15:55 +0000
+Message-ID: <98656.c699107552@nixpkgs.nixlore.dev>
+In-Reply-To: <98656@nixpkgs.nixlore.dev>
+References: <98656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98614#issuecomment-699106685
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98656#issuecomment-699107552
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thankyou @r-burns, darwin help always appreciated!
+@GrahamcOfBorg build ghc8102Binary.ghc ghc8102Binary.hscolour
