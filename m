@@ -1,38 +1,39 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] apacheHttpd: 2.4.43 -> 2.4.46
-Date: Fri, 25 Sep 2020 22:32:18 +0000
-Message-ID: <98809.patch.a0057fc0108d@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] linux: 4.14.192 -> 4.14.193
+Date: Fri, 25 Sep 2020 22:32:19 +0000
+Message-ID: <98809.patch.9e0f049162d4@nixpkgs.nixlore.dev>
 In-Reply-To: <98809@nixpkgs.nixlore.dev>
 References: <98809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98809/commits/a0057fc0108ddc8396f3149524a1a655cf068599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98809/commits/9e0f049162d48e902c9d37e1896987046cf0c8c2
 X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6302eb2bfb7796dc93d5943000ea91d9eb4277a4)
 ---
- pkgs/servers/http/apache-httpd/2.4.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-4.14.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/http/apache-httpd/2.4.nix b/pkgs/servers/http/apache-httpd/2.4.nix
-index 2fba3c03e707..0aa172a0310d 100644
---- a/pkgs/servers/http/apache-httpd/2.4.nix
-+++ b/pkgs/servers/http/apache-httpd/2.4.nix
-@@ -16,12 +16,12 @@ assert ldapSupport -> aprutil.ldapSupport && openldap != null;
- assert http2Support -> nghttp2 != null;
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.14.nix b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+index 0a35cc20680c..12e55cab2bc0 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.14.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+@@ -3,7 +3,7 @@
+ with stdenv.lib;
  
- stdenv.mkDerivation rec {
--  version = "2.4.43";
-+  version = "2.4.46";
-   pname = "apache-httpd";
+ buildLinux (args // rec {
+-  version = "4.14.192";
++  version = "4.14.193";
+ 
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
  
    src = fetchurl {
-     url = "mirror://apache/httpd/httpd-${version}.tar.bz2";
--    sha256 = "0hqgw47r3p3521ygkkqs8s30s5crm683081avj6330gwncm6b5x4";
-+    sha256 = "1sj1rwgbcjgkzac3ybjy7j68c9b3dv3ap71m48mrjhf6w7vds3kl";
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "1lgrs3mx89v9n7d3d2k8gvln62mjfpqhz9bd2iqgqn8mkxrv1dfj";
++    sha256 = "00wziff12xphafyspb02rnjim5a15zywnhdk70ks9q9h8hfv83qb";
    };
- 
-   # FIXME: -dev depends on -doc
+ } // (args.argsOverride or {}))
