@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnunet_git: remove
-Date: Fri, 25 Sep 2020 07:29:56 +0000
-Message-ID: <95413.merged.1601018996@nixpkgs.nixlore.dev>
-In-Reply-To: <95413@nixpkgs.nixlore.dev>
-References: <95413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wxpython_4_1: init at 4.1.0
+Date: Fri, 25 Sep 2020 08:00:12 +0000
+Message-ID: <95462.c698785095@nixpkgs.nixlore.dev>
+In-Reply-To: <95462@nixpkgs.nixlore.dev>
+References: <95462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95413
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95462#issuecomment-698785095
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c8e51bd8c33f15d117da64baef2dbc84f5c7241.
+@tfmoraes your wxPython 4.1.0 with wxWidgets 3.1.4 branch solves kicad issue 4431 :D
