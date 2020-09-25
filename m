@@ -1,17 +1,19 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.19.3 -> 1.20.1
-Date: Fri, 25 Sep 2020 23:37:39 +0000
-Message-ID: <98476.r496913555@nixpkgs.nixlore.dev>
-In-Reply-To: <98476@nixpkgs.nixlore.dev>
-References: <98476@nixpkgs.nixlore.dev>
+Subject: Re: KDE "Switch User" menu item and lock screen button no longer present after systemd 246 update
+Date: Fri, 25 Sep 2020 23:45:26 +0000
+Message-ID: <98141.c699222086@nixpkgs.nixlore.dev>
+In-Reply-To: <98141@nixpkgs.nixlore.dev>
+References: <98141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98476#pullrequestreview-496913555
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98141#issuecomment-699222086
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Just as a reminder, the 20.09 release is scheduled to happen this monday, the 28th.
 
-Reviewed-by: Ekleog <Ekleog@users.noreply.github.com>
+If this is still relevant to blocking the release, then there should be some forward movement.
+
+A blocker meeting has still yet to be scheduled. But, if you consider this item to still warrant blocking the entirety of the nixos-20.09 release, the please do so on the [Feature freeze discussion issue](https://github.com/NixOS/nixpkgs/issues/95475). A template for proposing an item can be found https://github.com/NixOS/nixpkgs/issues/95475#issuecomment-699218336
