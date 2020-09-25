@@ -1,32 +1,38 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "Frank Doepper" <github@woffs.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] youtube-viewer: 3.7.5 -> 3.7.9
-Date: Fri, 25 Sep 2020 14:47:44 +0000
-Message-ID: <98763@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] youtube-viewer: 3.7.5 -> 3.7.9
+Date: Fri, 25 Sep 2020 14:47:45 +0000
+Message-ID: <98763.patch.2ab6756314b6@nixpkgs.nixlore.dev>
+In-Reply-To: <98763@nixpkgs.nixlore.dev>
+References: <98763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98763/commits/2ab6756314b6df55030c6a43535299fb060c5ba3
 X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-let youtube-viewer work with youtube api v3
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98763
-base-commit: 7867aafa51ce9ffddebc98f0d475c241dc97ca01
+ pkgs/development/perl-modules/WWW-YoutubeViewer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/perl-modules/WWW-YoutubeViewer/default.nix b/pkgs/development/perl-modules/WWW-YoutubeViewer/default.nix
+index dc48c9931a8d..ccc59980dd1d 100644
+--- a/pkgs/development/perl-modules/WWW-YoutubeViewer/default.nix
++++ b/pkgs/development/perl-modules/WWW-YoutubeViewer/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildPerlPackage rec {
+   pname = "WWW-YoutubeViewer";
+-  version = "3.7.5";
++  version = "3.7.9";
+ 
+   src = fetchFromGitHub {
+     owner  = "trizen";
+     repo   = "youtube-viewer";
+     rev    = version;
+-    sha256 = "1caz56sxy554avz2vdv9gm7gyqcq0gyixzrh5v9ixmg6vxif5d4f";
++    sha256 = "16p0sa91h0zpqdpqmy348g6b9qj5f6qrbzrljn157vk00cg6mx18";
+   };
+ 
+   nativeBuildInputs = stdenv.lib.optional stdenv.isDarwin shortenPerlShebang;
