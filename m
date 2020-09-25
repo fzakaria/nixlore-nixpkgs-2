@@ -1,36 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] drawio: 13.6.2 -> 13.7.3
-Date: Fri, 25 Sep 2020 05:28:56 +0000
-Message-ID: <98711.patch.9962661ef367@nixpkgs.nixlore.dev>
-In-Reply-To: <98711@nixpkgs.nixlore.dev>
-References: <98711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amber: init at 2020-09-23
+Date: Fri, 25 Sep 2020 05:36:17 +0000
+Message-ID: <98630.rc494757415@nixpkgs.nixlore.dev>
+In-Reply-To: <98630.patch.179360d4196f@nixpkgs.nixlore.dev>
+References: <98630@nixpkgs.nixlore.dev> <98630.patch.179360d4196f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98711/commits/9962661ef3674245862ccf81a8b0fdf58112441c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98630#discussion_r494757415
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/drawio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/graphics/amber/default.nix b/pkgs/tools/graphics/amber/default.nix
+> @@ -0,0 +1,101 @@
+> [...]
+> +    rev = "fd3cabd8b5fc43ce83884ac06486c283b9902b4f";
+> +    sha256 = "1h3smicw5gzpa17syb30085zccydzs4f41fl30bcmiipdn2xfpjr";
+> +  };
+> +
+> +in
+> +stdenv.mkDerivation rec {
+> +  pname = "amber";
+> +  version = "2020-09-23";
 
-diff --git a/pkgs/applications/graphics/drawio/default.nix b/pkgs/applications/graphics/drawio/default.nix
-index 5d037bba5ba5..5a5ce5d8b210 100644
---- a/pkgs/applications/graphics/drawio/default.nix
-+++ b/pkgs/applications/graphics/drawio/default.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "drawio";
--  version = "13.6.2";
-+  version = "13.7.3";
- 
-   src = fetchurl {
-     url = "https://github.com/jgraph/drawio-desktop/releases/download/v${version}/draw.io-x86_64-${version}.rpm";
--    sha256 = "17nahdv06d41vyqkcqflf652wjp410i3hn4rhlv5cnd3jcr5vgih";
-+    sha256 = "14wcj9jbpv1rg0g7djihzzq088aj96mwys4rc9540ajbkbbm9d36";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+  version = "unstable-2020-09-23";
+```
