@@ -1,40 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cliquer: 1.21 -> 1.22
-Date: Fri, 25 Sep 2020 03:38:26 +0000
-Message-ID: <98702.patch.ced2c4a0ec8e@nixpkgs.nixlore.dev>
-In-Reply-To: <98702@nixpkgs.nixlore.dev>
-References: <98702@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] traefik: 2.2.11 -> 2.3.1
+Date: Fri, 25 Sep 2020 03:39:45 +0000
+Message-ID: <98703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98702/commits/ced2c4a0ec8ef04d13ab8cd532151ef8ae689c35
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98703
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/science/math/cliquer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/traefik/traefik/releases/tag/v2.3.0
+https://github.com/traefik/traefik/releases/tag/v2.3.1
 
-diff --git a/pkgs/development/libraries/science/math/cliquer/default.nix b/pkgs/development/libraries/science/math/cliquer/default.nix
-index c473fcedde3a..e56952abcb28 100644
---- a/pkgs/development/libraries/science/math/cliquer/default.nix
-+++ b/pkgs/development/libraries/science/math/cliquer/default.nix
-@@ -4,7 +4,7 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "1.21";
-+  version = "1.22";
-   pname = "cliquer";
- 
-   # autotoolized version of the original cliquer
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
-     owner = "dimpase";
-     repo = "autocliquer";
-     rev = "v${version}";
--    sha256 = "180i4qj1a25qfp75ig2d3144xfpb1dgcgpha0iqqghd7di4awg7z";
-+    sha256 = "00gcmrhi2fjn8b246w5a3b0pl7p6haxy5wjvd9kcqib1xanz59z4";
-   };
- 
-   doCheck = true;
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+`nixosTests.traefik` ~~seems to be broken on master even after fixing the warnings.~~ Apparently it works on ofborg.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98703
+base-commit: 703f052de185c3dd1218165e62b105a68e05e15f
