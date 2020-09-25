@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] fierce: fix build
-Date: Fri, 25 Sep 2020 18:38:13 +0000
-Message-ID: <98579.merged.1601059093@nixpkgs.nixlore.dev>
-In-Reply-To: <98579@nixpkgs.nixlore.dev>
-References: <98579@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] Update Haskell package set
+Date: Fri, 25 Sep 2020 18:38:22 +0000
+Message-ID: <98777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98579
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98777
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as 883b3406392523b870008604e39685b0aef32f0d.
+This PR is test-built by Hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. I'll fix up the remaining errors and merge it on Friday, 2020-09-25 20:00 +02:00. You can watch this live on Twitch at https://www.twitch.tv/peti343. In addition to the chat features offered by Twitch, there is also a voice conference at https://discord.gg/YTEa3XR that viewers can use to chat with me and with each other.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98777
+base-commit: 8db3ea1ef16467325c83ca2c5407e5bab55fbd2d
