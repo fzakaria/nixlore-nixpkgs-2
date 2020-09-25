@@ -1,15 +1,22 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [20.09] firefox, firefox-bin: 80.0.1 -> 81.0, firefox-esr: 78.2.0esr -> 78.3.0esr
-Date: Fri, 25 Sep 2020 13:32:11 +0000
-Message-ID: <98651.c698930594@nixpkgs.nixlore.dev>
-In-Reply-To: <98651@nixpkgs.nixlore.dev>
-References: <98651@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] generate-expr-from-tarballs.pl: quote URLs per RFC 0045
+Date: Fri, 25 Sep 2020 13:32:28 +0000
+Message-ID: <98751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98651#issuecomment-698930594
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98751
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cc @NixOS/nixos-release-managers
+###### Motivation for this change
+https://github.com/NixOS/rfcs/pull/45
+
+###### Things done
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98751
+base-commit: 91c74eeae3330a42b3d825a588a598440ec2802f
