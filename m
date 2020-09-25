@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireshark: 3.2.5 -> 3.2.7
-Date: Fri, 25 Sep 2020 18:56:55 +0000
-Message-ID: <98758.c699098438@nixpkgs.nixlore.dev>
-In-Reply-To: <98758@nixpkgs.nixlore.dev>
-References: <98758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aragorn: fix build on darwin
+Date: Fri, 25 Sep 2020 18:58:04 +0000
+Message-ID: <98614.c699098999@nixpkgs.nixlore.dev>
+In-Reply-To: <98614@nixpkgs.nixlore.dev>
+References: <98614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98758#issuecomment-699098438
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98614#issuecomment-699098999
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Also pushed to 20.09 as 82eb36951193be00191c494cfce136fcfbae6a48.
+WFM macos 10.14, linux x86_64
