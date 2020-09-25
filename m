@@ -1,15 +1,41 @@
-From: "rapenne-s" <rapenne-s@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] Merge pull request #94749 from worldofpeace/vala-update-20.03
-Date: Fri, 25 Sep 2020 22:32:56 +0000
-Message-ID: <98809.patch.f2825d2ccad7@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] gobject-introspection: Ensure the giDiscoverSelf is run before gappsWrapperArgsHook
+Date: Fri, 25 Sep 2020 22:32:57 +0000
+Message-ID: <98809.patch.4af94d338425@nixpkgs.nixlore.dev>
 In-Reply-To: <98809@nixpkgs.nixlore.dev>
 References: <98809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98809/commits/f2825d2ccad78335de700fed751053125b487425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98809/commits/4af94d33842555d2446f0c2ac1905d32667b1210
 X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f2825d2ccad78335de700fed751053125b487425 is a merge and has no patch of its own.]
+gappsWrapperArgsHook tries to collect GI_TYPELIB_PATH environment variable so if we want it to see the path giDiscoverSelf adds, we need to force the order.
+
+(cherry picked from commit 8f7387f2195da33dd0886a7b7dbcae0518725542)
+---
+ .../libraries/gobject-introspection/setup-hook.sh        | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/gobject-introspection/setup-hook.sh b/pkgs/development/libraries/gobject-introspection/setup-hook.sh
+index a68d544cfbe5..6bee47aeb096 100644
+--- a/pkgs/development/libraries/gobject-introspection/setup-hook.sh
++++ b/pkgs/development/libraries/gobject-introspection/setup-hook.sh
+@@ -18,7 +18,14 @@ giDiscoverSelf() {
+     fi
+ }
+ 
+-preFixupHooks+=(giDiscoverSelf)
++# gappsWrapperArgsHook expects GI_TYPELIB_PATH variable to be set by this.
++# Until we have dependency mechanism in generic builder, we need to use this ugly hack.
++if [[ " ${preFixupPhases:-} " =~ " gappsWrapperArgsHook " ]]; then
++    preFixupPhases+=" "
++    preFixupPhases="${preFixupPhases/ gappsWrapperArgsHook / giDiscoverSelf gappsWrapperArgsHook }"
++else
++    preFixupPhases+=" giDiscoverSelf"
++fi
+ 
+ _multioutMoveGlibGir() {
+   moveToOutput share/gir-1.0 "${!outputDev}"
