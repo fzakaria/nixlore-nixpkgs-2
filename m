@@ -1,33 +1,74 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] hotdoc: init at 0.12.2
-Date: Fri, 25 Sep 2020 15:43:56 +0000
-Message-ID: <98767@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3.pkgs.dbus-deviation: init at 0.6.0
+Date: Fri, 25 Sep 2020 15:43:57 +0000
+Message-ID: <98767.patch.395154b214ef@nixpkgs.nixlore.dev>
+In-Reply-To: <98767@nixpkgs.nixlore.dev>
+References: <98767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98767/commits/395154b214eff62450ad673deedd5755f1638e2f
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix https://github.com/NixOS/nixpkgs/issues/98762 .
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98767
-base-commit: 1cf738a9937f2e72b2343578f51650b84bc5eee0
+ .../python-modules/dbus-deviation/default.nix | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dbus-deviation/default.nix
+
+diff --git a/pkgs/development/python-modules/dbus-deviation/default.nix b/pkgs/development/python-modules/dbus-deviation/default.nix
+new file mode 100644
+index 000000000000..2e0d51ff54de
+--- /dev/null
++++ b/pkgs/development/python-modules/dbus-deviation/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, lxml
++, setuptools-git
++, setuptools-pep8
++, sphinx
++}:
++
++buildPythonPackage rec {
++  pname = "dbus-deviation";
++  version = "0.6.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "023lkfvbrz3zv68p0qy0xk6r46d7nf4wifwqwmm3gn07d283rfyg";
++  };
++
++  propagatedBuildInputs = [
++    lxml
++  ];
++
++  nativeBuildInputs = [
++    setuptools-git
++    setuptools-pep8
++    sphinx
++  ];
++
++  meta = {
++    homepage = "https://pypi.org/project/dbus-deviation/";
++    description = "a project for parsing D-Bus introspection XML and processing it in various ways";
++    license = lib.licenses.lgpl21Plus;
++    maintainers = with lib.maintainers; [ doronbehar ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index af2ec27f733b..37f80f00f00b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1474,6 +1474,8 @@ in {
+ 
+   dbus-python = callPackage ../development/python-modules/dbus { inherit (pkgs) dbus pkgconfig; };
+ 
++  dbus-deviation = callPackage ../development/python-modules/dbus-deviation { };
++
+   dcmstack = callPackage ../development/python-modules/dcmstack { };
+ 
+   ddt = callPackage ../development/python-modules/ddt { };
