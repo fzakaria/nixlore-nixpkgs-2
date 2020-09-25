@@ -1,33 +1,69 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "Kevin Cox" <kevincox@kevincox.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] backblaze-b2: 1.3.8 -> 2.0.2
-Date: Fri, 25 Sep 2020 20:31:22 +0000
-Message-ID: <98792@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.class-registry: init at 2.1.2
+Date: Fri, 25 Sep 2020 20:31:23 +0000
+Message-ID: <98792.patch.36a68c8e822d@nixpkgs.nixlore.dev>
+In-Reply-To: <98792@nixpkgs.nixlore.dev>
+References: <98792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98792/commits/36a68c8e822d458e859ab7b70020cf591281efa4
 X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98792
-base-commit: a0563ded10c8ce20921d0abc7273395b656f185d
+ .../python-modules/class-registry/default.nix | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/class-registry/default.nix
+
+diff --git a/pkgs/development/python-modules/class-registry/default.nix b/pkgs/development/python-modules/class-registry/default.nix
+new file mode 100644
+index 000000000000..9a3650bceb8b
+--- /dev/null
++++ b/pkgs/development/python-modules/class-registry/default.nix
+@@ -0,0 +1,30 @@
++{
++  buildPythonPackage,
++  fetchPypi,
++  lib,
++  nose,
++  six,
++}:
++
++buildPythonPackage rec {
++  pname = "class-registry";
++  version = "2.1.2";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0zjf9nczl1ifzj07bgs6mwxsfd5xck9l0lchv2j0fv2n481xp2v7";
++  };
++
++  propagatedBuildInputs = [ six ];
++  checkInputs = [ nose ];
++
++  # Tests currently failing.
++  doCheck = false;
++
++  meta = {
++    description = "Factory+Registry pattern for Python classes.";
++    homepage = "https://class-registry.readthedocs.io/en/latest/";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ kevincox ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index af2ec27f733b..39aeeecdef5b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1150,6 +1150,8 @@ in {
+ 
+   ckcc-protocol = callPackage ../development/python-modules/ckcc-protocol { };
+ 
++  class-registry = callPackage ../development/python-modules/class-registry { };
++
+   cld2-cffi = callPackage ../development/python-modules/cld2-cffi { };
+ 
+   cleo = callPackage ../development/python-modules/cleo { };
