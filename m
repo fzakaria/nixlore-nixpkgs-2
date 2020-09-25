@@ -1,32 +1,42 @@
-From: "ento" <ento@users.noreply.github.com>
+From: "ento" <ento+github@i.pearlwaffles.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aws-vault: 6.0.0 -> 6.2.0
-Date: Fri, 25 Sep 2020 18:07:55 +0000
-Message-ID: <98775@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aws-vault: 6.0.0 -> 6.2.0
+Date: Fri, 25 Sep 2020 18:07:56 +0000
+Message-ID: <98775.patch.1edd1b6170a6@nixpkgs.nixlore.dev>
+In-Reply-To: <98775@nixpkgs.nixlore.dev>
+References: <98775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98775/commits/1edd1b6170a6cf02e8ecf380dc0197dbe5987962
 X-GitHub-Login: ento
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[v6.2.0](https://github.com/99designs/aws-vault/releases/tag/v6.2.0) has a critical fix for the file backend.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98775
-base-commit: 20354545819d0e315923b67563c789687bccbc6d
+ pkgs/tools/admin/aws-vault/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/admin/aws-vault/default.nix b/pkgs/tools/admin/aws-vault/default.nix
+index 1efbff221a6f..d55b90f3b84d 100644
+--- a/pkgs/tools/admin/aws-vault/default.nix
++++ b/pkgs/tools/admin/aws-vault/default.nix
+@@ -1,16 +1,16 @@
+ { buildGoModule, lib, fetchFromGitHub }:
+ buildGoModule rec {
+   pname = "aws-vault";
+-  version = "6.0.0";
++  version = "6.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "99designs";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0ssm58ksk5jb28w1ipa57spzf6wixjy1m7flw61ls8k86cy7qb7c";
++    sha256 = "0892fhjmxnms09bfbjnngnnnli2d4nkwq44fw98yb3d5lbpa1j1j";
+   };
+ 
+-  vendorSha256 = "0lxm7nkzf9j9id7m46gqn26prb1jfl34gy1fycr0578absdvsrjd";
++  vendorSha256 = "18lmxx784377x1v0gr6fkdx5flhcajsqlzyjx508z0kih6ammc0z";
+ 
+   doCheck = false;
+ 
