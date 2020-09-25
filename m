@@ -1,15 +1,17 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catimg: 2.6.0 -> 2.7.0
-Date: Fri, 25 Sep 2020 03:24:14 +0000
-Message-ID: <98695.merged.1601004254@nixpkgs.nixlore.dev>
-In-Reply-To: <98695@nixpkgs.nixlore.dev>
-References: <98695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtr: 0.93 -> 0.94
+Date: Fri, 25 Sep 2020 03:28:19 +0000
+Message-ID: <98701.c698699725@nixpkgs.nixlore.dev>
+In-Reply-To: <98701@nixpkgs.nixlore.dev>
+References: <98701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98695
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98701#issuecomment-698699725
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0598821f9549e56c2fc73e183bfbb79d04c49669.
+> Did you test `withGtk`? The changelog suggests that it uses gtk3 now.
+
+Yes, it works with both `gtk2` and `gtk3`.
