@@ -1,35 +1,36 @@
 From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] prometheus postfix exporter test: check showq
-Date: Fri, 25 Sep 2020 12:31:35 +0000
-Message-ID: <98746.patch.0e3f6318312f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/prometheus/postfix: correct default showqPath
+Date: Fri, 25 Sep 2020 12:31:36 +0000
+Message-ID: <98746.patch.e80fa2796882@nixpkgs.nixlore.dev>
 In-Reply-To: <98746@nixpkgs.nixlore.dev>
 References: <98746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98746/commits/0e3f6318312f8510287b15f15b42823b0695883c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98746/commits/e80fa279688262b3c3d390ba8e55eaed598eac24
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/prometheus-exporters.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../services/monitoring/prometheus/exporters/postfix.nix    | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
-index fdcc40721324..5b9fff5a4f2f 100644
---- a/nixos/tests/prometheus-exporters.nix
-+++ b/nixos/tests/prometheus-exporters.nix
-@@ -466,10 +466,12 @@ let
-       };
-       exporterTest = ''
-         wait_for_unit("prometheus-postfix-exporter.service")
-+        wait_for_file("/var/lib/postfix/queue/public/showq")
-         wait_for_open_port(9154)
-         succeed(
-             "curl -sSf http://localhost:9154/metrics | grep -q 'postfix_smtpd_connects_total 0'"
-         )
-+        succeed("curl -sSf http://localhost:9154/metrics | grep -q 'postfix_up{.*} 1'")
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/postfix.nix b/nixos/modules/services/monitoring/prometheus/exporters/postfix.nix
+index e818b6e37b3f..237620a6220d 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters/postfix.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters/postfix.nix
+@@ -35,10 +35,10 @@ in
+     };
+     showqPath = mkOption {
+       type = types.path;
+-      default = "/var/spool/postfix/public/showq";
+-      example = "/var/lib/postfix/queue/public/showq";
++      default = "/var/lib/postfix/queue/public/showq";
++      example = "/var/spool/postfix/public/showq";
+       description = ''
+-        Path where Postfix places it's showq socket.
++        Path where Postfix places its showq socket.
        '';
      };
- 
+     systemd = {
