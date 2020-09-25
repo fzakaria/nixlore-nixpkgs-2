@@ -1,34 +1,36 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "Ingo Blechschmidt" <iblech@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] tuxpaint: install desktop file
-Date: Fri, 25 Sep 2020 14:00:50 +0000
-Message-ID: <98757@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tuxpaint: install desktop file
+Date: Fri, 25 Sep 2020 14:00:51 +0000
+Message-ID: <98757.patch.b9b0217474f1@nixpkgs.nixlore.dev>
+In-Reply-To: <98757@nixpkgs.nixlore.dev>
+References: <98757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98757/commits/b9b0217474f1b6f6ef7e37aa80d0f3481435bc3a
 X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 (cherry picked from commit faec169f0d0beb660ec6a2cea452c38e5430cdf8)
-
-###### Motivation for this change
-backport #86829
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98757
-base-commit: f3d099fb1d75a2bc3786724c42d0bac1904ca656
+ pkgs/games/tuxpaint/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/games/tuxpaint/default.nix b/pkgs/games/tuxpaint/default.nix
+index ea37ded6b6cd..a5bea42d04e5 100644
+--- a/pkgs/games/tuxpaint/default.nix
++++ b/pkgs/games/tuxpaint/default.nix
+@@ -30,6 +30,12 @@ stdenv.mkDerivation rec {
+   };
+ 
+   postInstall = ''
++    # Install desktop file
++    mkdir -p $out/share/applications
++    cp hildon/tuxpaint.xpm $out/share/pixmaps
++    sed -e "s+Exec=tuxpaint+Exec=$out/bin/tuxpaint+" < src/tuxpaint.desktop > $out/share/applications/tuxpaint.desktop
++ 
++    # Install stamps
+     tar xzf $stamps
+     cd tuxpaint-stamps-2014.08.23
+     make install-all PREFIX=$out
