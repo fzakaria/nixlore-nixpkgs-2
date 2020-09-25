@@ -1,20 +1,39 @@
-From: "svend" <svend@users.noreply.github.com>
+From: "vyp" <vyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] dual-function-keys: init at 1.1.0
-Date: Thu, 24 Sep 2020 17:02:08 +0000
-Message-ID: <94097.c698469074@nixpkgs.nixlore.dev>
+Date: Fri, 25 Sep 2020 03:04:26 +0000
+Message-ID: <94097.c698694176@nixpkgs.nixlore.dev>
 In-Reply-To: <94097@nixpkgs.nixlore.dev>
 References: <94097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94097#issuecomment-698469074
-X-GitHub-Login: svend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94097#issuecomment-698694176
+X-GitHub-Login: vyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review!
+Say you have a overlay.nix:
 
-> Looks like you already figured it out :)
-> Btw I think you could have also used a nixos overlay where you point to dual-function-keys.nix in it.
+```nix
+self: super:
+{
+  interception-tools-plugins = {
+    dual-function-keys = super.callPackage /path/to/dual-function-keys.nix { };
+  };
+}
+```
 
-Do you have an example on how to use overlays with a nixos configuration?
+In your nixos configuration.nix:
+
+```nix
+{
+  nixpkgs.overlays = [
+    (import /path/to/overlay.nix)
+  ];
+  services.interception-tools = {
+    enable = true;
+    plugins = [ pkgs.interception-tools-plugins.dual-function-keys ];
+    udevmonConfig = "...";
+  }
+}
+```
