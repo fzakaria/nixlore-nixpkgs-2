@@ -1,17 +1,19 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zynaddsubfx: use zyn-fusion as default gui module
-Date: Fri, 25 Sep 2020 23:12:42 +0000
-Message-ID: <91674.c699207915@nixpkgs.nixlore.dev>
-In-Reply-To: <91674@nixpkgs.nixlore.dev>
-References: <91674@nixpkgs.nixlore.dev>
+Subject: Re: Swap file created by the module not compatible with Linux 5.7
+Date: Fri, 25 Sep 2020 23:43:39 +0000
+Message-ID: <91986.c699221276@nixpkgs.nixlore.dev>
+In-Reply-To: <91986@nixpkgs.nixlore.dev>
+References: <91986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91674#issuecomment-699207915
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91986#issuecomment-699221276
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Sohalt I'm also using an AMD graphics card (Radeon RX 590) and I haven't run into this issue with Zyn-Fusion, but I've seen this issue before on blender. I fixed it by using the same nixpkgs for NixOS that I used to build blender. I assume there are some ABI incompatibilities with AMD OpenGL drivers between different versions?
+Just as a reminder, the 20.09 release is scheduled to happen this monday, the 28th.
 
-I'm sure you would be able to get it to work if you used my [NUR](https://github.com/nix-community/NUR) package instead: `nur.repos.metadark.zyn-fusion`.
+If this is still relevant to blocking the release, then there should be some forward movement.
+
+A blocker meeting has still yet to be scheduled. But, if you consider this item to still warrant blocking the entirety of the nixos-20.09 release, then please post on the [Feature freeze discussion issue](https://github.com/NixOS/nixpkgs/issues/95475). A template for proposing an item can be found https://github.com/NixOS/nixpkgs/issues/95475#issuecomment-699218336
