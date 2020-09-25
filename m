@@ -1,46 +1,39 @@
-From: "f4814n" <me@f4814n.de>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] chromium: Add missing dependency on coreutils (#94578)
-Date: Fri, 25 Sep 2020 22:32:50 +0000
-Message-ID: <98809.patch.1d1d585f9960@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] linux: 4.19.138 -> 4.19.139
+Date: Fri, 25 Sep 2020 22:32:51 +0000
+Message-ID: <98809.patch.7f99680f8f53@nixpkgs.nixlore.dev>
 In-Reply-To: <98809@nixpkgs.nixlore.dev>
 References: <98809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98809/commits/1d1d585f9960b6ff27a0c347ff8350d84bc2ed88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98809/commits/7f99680f8f53bad2e8cb6dbfb621894d17eccb66
 X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The script that runs chromium calls tr from coreutils - however
-it just assumed that coreutils are in PATH.
-
-With missing coreutils chromium did still launch (at least with
-d433839007c27d3102ea78abac69bacefdc4bfc0 applied) but emitted
-`line 15: tr: command not found` error messages.
-
-(cherry picked from commit 6e4d33a0019282c1d3c1bcd5c2fb2a0dba43bb46)
 ---
- pkgs/applications/networking/browsers/chromium/default.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-4.19.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
-index 4e8b8b391a68..e95076affebe 100644
---- a/pkgs/applications/networking/browsers/chromium/default.nix
-+++ b/pkgs/applications/networking/browsers/chromium/default.nix
-@@ -1,5 +1,5 @@
- { newScope, config, stdenv, llvmPackages_9, llvmPackages_10
--, makeWrapper, ed, gnugrep
-+, makeWrapper, ed, gnugrep, coreutils
- , glib, gtk3, gnome3, gsettings-desktop-schemas, gn, fetchgit
- , libva ? null
- , gcc, nspr, nss, patchelfUnstable, runCommand
-@@ -197,7 +197,7 @@ in stdenv.mkDerivation {
-   '' + ''
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.19.nix b/pkgs/os-specific/linux/kernel/linux-4.19.nix
+index c05b621ff9fb..ff3699a5cbaf 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.19.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.19.nix
+@@ -3,7 +3,7 @@
+ with stdenv.lib;
  
-     # libredirect causes chromium to deadlock on startup
--    export LD_PRELOAD="\$(echo -n "\$LD_PRELOAD" | tr ':' '\n' | ${gnugrep}/bin/grep -v /lib/libredirect\\\\.so$ | tr '\n' ':')"
-+    export LD_PRELOAD="\$(echo -n "\$LD_PRELOAD" | ${coreutils}/bin/tr ':' '\n' | ${gnugrep}/bin/grep -v /lib/libredirect\\\\.so$ | ${coreutils}/bin/tr '\n' ':')"
+ buildLinux (args // rec {
+-  version = "4.19.138";
++  version = "4.19.139";
  
-     export XDG_DATA_DIRS=$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH\''${XDG_DATA_DIRS:+:}\$XDG_DATA_DIRS
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
  
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "00jy3lxzx95smgc0mq7741byaj17jxrcqc2vnxlp4lkcbz82fp6i";
++    sha256 = "01anspwh3vskmcqf4xclx0jx6h0h33zfgmmvrzxq17wlzqhvyklw";
+   };
+ } // (args.argsOverride or {}))
