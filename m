@@ -1,29 +1,24 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hotdoc: init at 0.12.2
-Date: Fri, 25 Sep 2020 15:57:09 +0000
-Message-ID: <98767.rc495083068@nixpkgs.nixlore.dev>
-In-Reply-To: <98767.patch.fb2fc9552aac@nixpkgs.nixlore.dev>
-References: <98767@nixpkgs.nixlore.dev> <98767.patch.fb2fc9552aac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fontconfig: disable by default
+Date: Fri, 25 Sep 2020 15:58:06 +0000
+Message-ID: <98629.rc495083749@nixpkgs.nixlore.dev>
+In-Reply-To: <98629.rc494460598@nixpkgs.nixlore.dev>
+References: <98629@nixpkgs.nixlore.dev> <98629.rc494460598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98767#discussion_r495083068
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98629#discussion_r495083749
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/hotdoc/default.nix b/pkgs/development/tools/hotdoc/default.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +  checkInputs = [
-> +    python3Packages.networkx
-> +  ];
-> +
-> +  meta = {
-> +    description = "HotDoc: the tastiest API documentation system";
-> +    homepage = "https://hotdoc.github.io/";
-> +    license = with lib.licenses; [ lgpl2Plus ];
+> diff --git a/nixos/tests/fontconfig-default-fonts.nix b/nixos/tests/fontconfig-default-fonts.nix
+> @@ -8,6 +8,7 @@ import ./make-test-python.nix ({ lib, ... }:
+>    ];
+>  
+>    machine = { config, pkgs, ... }: {
+> +    fonts.fontconfig.enable = true;
+>      fonts.enableDefaultFonts = true; # Background fonts
+>      fonts.fonts = with pkgs; [
 
-```suggestion
-    license = with lib.licenses; [ lgpl21Plus ];
-```
+@lheckemann Yeah, I think throwing an error would be okay.
