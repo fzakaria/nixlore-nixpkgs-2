@@ -1,25 +1,15 @@
-From: "hannesweisbach" <hannesweisbach@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.wxPython_4_0: build on darwin
-Date: Fri, 25 Sep 2020 07:00:50 +0000
-Message-ID: <97101.rc494787078@nixpkgs.nixlore.dev>
-In-Reply-To: <97101.rc489251863@nixpkgs.nixlore.dev>
-References: <97101@nixpkgs.nixlore.dev> <97101.rc489251863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] virtualbox: 6.1.10 -> 6.1.14
+Date: Fri, 25 Sep 2020 10:39:57 +0000
+Message-ID: <97411.c698858354@nixpkgs.nixlore.dev>
+In-Reply-To: <97411@nixpkgs.nixlore.dev>
+References: <97411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97101#discussion_r494787078
-X-GitHub-Login: hannesweisbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97411#issuecomment-698858354
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/wxPython/4.0.nix b/pkgs/development/python-modules/wxPython/4.0.nix
-> @@ -26,8 +29,16 @@ buildPythonPackage rec {
->  
->    doCheck = false;
->  
-> -  nativeBuildInputs = [ pkgconfig which doxygen wxGTK ];
-> -  buildInputs = [ ncurses wxGTK.gtk ];
-> +  nativeBuildInputs = [ pkgconfig which doxygen ]
-> +  ++ (if !stdenv.isDarwin then [ wxGTK ] else [ wxmac ]);
-
-I'm not sure I follow ;) I just wanted to bring up that wxGTK builds on macOS too, and that wxmac is not necessarily required.
+Just fixed the `virtio` support that was originally disabled by @Magicloud due to a misconfigured tarball from upstream. Currently running the VM test locally, after that I'll merge!
