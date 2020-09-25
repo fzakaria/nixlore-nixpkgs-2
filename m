@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] lefthook: use go 1.14 to build
-Date: Fri, 25 Sep 2020 15:19:25 +0000
-Message-ID: <97963.merged.1601047165@nixpkgs.nixlore.dev>
-In-Reply-To: <97963@nixpkgs.nixlore.dev>
-References: <97963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] verilog: cleanup & test
+Date: Fri, 25 Sep 2020 16:43:29 +0000
+Message-ID: <97613.c699033585@nixpkgs.nixlore.dev>
+In-Reply-To: <97613@nixpkgs.nixlore.dev>
+References: <97613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97963
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97613#issuecomment-699033585
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as 53eac87c8d42620e8eb032cce89c58d8a706848b.
+@veprbl are you saying you want me to backport these tests to the ``release-20.09`` branch? That wasn't my original intention since it's building fine on that channel currently.
