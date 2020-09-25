@@ -1,27 +1,33 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hotdoc: init at 0.12.2
-Date: Fri, 25 Sep 2020 16:18:53 +0000
-Message-ID: <98767.rc495095448@nixpkgs.nixlore.dev>
-In-Reply-To: <98767.patch.fb2fc9552aac@nixpkgs.nixlore.dev>
-References: <98767@nixpkgs.nixlore.dev> <98767.patch.fb2fc9552aac@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] thc-ipv6: init at 3.6
+Date: Fri, 25 Sep 2020 16:19:23 +0000
+Message-ID: <98771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98767#discussion_r495095448
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98771
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/hotdoc/default.nix b/pkgs/development/tools/hotdoc/default.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +    pkg-config
-> +    flex
-> +    cmake
-> +  ];
-> +
-> +  # Cmake is needed to build a c extension CMARK, that's found inside the
-> +  # source tarball. We add cmake to PATH here, and not in nativeBuildInputs,
-> +  # since it's not as the main build system of the project.
+###### Motivation for this change
 
-This sentence is no longer relevant.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+related: #81418
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98771
+base-commit: b8883134be4dd088116267556a5152cdbf7ac61f
