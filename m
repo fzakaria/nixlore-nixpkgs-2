@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] minio: support building on darwin
-Date: Thu, 24 Sep 2020 22:08:26 +0000
-Message-ID: <94873.c698614218@nixpkgs.nixlore.dev>
+Date: Fri, 25 Sep 2020 03:24:54 +0000
+Message-ID: <94873.merged.1601004294@nixpkgs.nixlore.dev>
 In-Reply-To: <94873@nixpkgs.nixlore.dev>
 References: <94873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94873#issuecomment-698614218
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94873
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/239
+Merged into master as 67d2fd6e1dc53ac4e17e3b47384f3e45d817f117.
