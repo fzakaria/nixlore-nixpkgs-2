@@ -1,10 +1,12 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/datadog: Don't recommend dd_url for sites, add proper option
-Date: Fri, 25 Sep 2020 20:34:12 +0000
-Message-ID: <98793@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/datadog: Don't recommend dd_url for sites, add proper option
+Date: Fri, 25 Sep 2020 20:34:13 +0000
+Message-ID: <98793.patch.8d52cf501f07@nixpkgs.nixlore.dev>
+In-Reply-To: <98793@nixpkgs.nixlore.dev>
+References: <98793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98793/commits/8d52cf501f0796294b30ddf17f5b0ea8ccb8918b
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,24 +17,59 @@ datadog to their EU endpoint - `site` should be used for that.
 
 The `dd_url` setting doesn't affect APM, Logs or Live Process intake
 which have their own "*_dd_url" settings.
-
-###### Motivation for this change
-Using `dd_url` from https://github.com/NixOS/nixpkgs/pull/97775 only worked for the main agent, but not the Process Agent, for example.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98793
-base-commit: a0563ded10c8ce20921d0abc7273395b656f185d
+ .../services/monitoring/datadog-agent.nix     | 26 +++++++++++++------
+ 1 file changed, 18 insertions(+), 8 deletions(-)
+
+diff --git a/nixos/modules/services/monitoring/datadog-agent.nix b/nixos/modules/services/monitoring/datadog-agent.nix
+index 673bc7b02b26..d97565f15d6c 100644
+--- a/nixos/modules/services/monitoring/datadog-agent.nix
++++ b/nixos/modules/services/monitoring/datadog-agent.nix
+@@ -6,7 +6,6 @@ let
+   cfg = config.services.datadog-agent;
+ 
+   ddConf = {
+-    dd_url              = cfg.ddUrl;
+     skip_ssl_validation = false;
+     confd_path          = "/etc/datadog-agent/conf.d";
+     additional_checksd  = "/etc/datadog-agent/checks.d";
+@@ -14,6 +13,8 @@ let
+   }
+   // optionalAttrs (cfg.logLevel != null) { log_level = cfg.logLevel; }
+   // optionalAttrs (cfg.hostname != null) { inherit (cfg) hostname; }
++  // optionalAttrs (cfg.ddUrl != null) { dd_url = cfg.ddUrl; }
++  // optionalAttrs (cfg.site != null) { site = cfg.site; }
+   // optionalAttrs (cfg.tags != null ) { tags = concatStringsSep ", " cfg.tags; }
+   // optionalAttrs (cfg.enableLiveProcessCollection) { process_config = { enabled = "true"; }; }
+   // optionalAttrs (cfg.enableTraceAgent) { apm_config = { enabled = true; }; }
+@@ -79,14 +80,23 @@ in {
+ 
+     ddUrl = mkOption {
+       description = ''
+-        Custom dd_url to configure the agent with.
+-        Useful when you want to point datadog to another endpoint, either
+-        because you need a proxy to send out data, or because you use their EU
+-        endpoint.
++        Custom dd_url to configure the agent with. Useful if traffic to datadog
++        needs to go through a proxy.
++        Don't use this to point to another datadog site (EU) - use site instead.
+       '';
+-      default = "https://app.datadoghq.com";
+-      example = "https://app.datadoghq.eu";
+-      type = types.str;
++      default = null;
++      example = "http://haproxy.example.com:3834";
++      type = types.nullOr types.str;
++    };
++
++    site = mkOption {
++      description = ''
++        The datadog site to point the agent towards.
++        Set to datadoghq.eu to point it to their EU site.
++      '';
++      default = null;
++      example = "datadoghq.eu";
++      type = types.nullOr types.str;
+     };
+ 
+     tags = mkOption {
