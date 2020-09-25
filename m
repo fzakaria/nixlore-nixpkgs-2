@@ -1,63 +1,29 @@
-From: "ajs124" <git@ajs124.de>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] git-privacy: init at 2.0.0
-Date: Fri, 25 Sep 2020 17:47:14 +0000
-Message-ID: <98773.patch.ef6aa9c3db39@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] Update pkgs/development/python-modules/git-filter-repo/default.nix
+Date: Fri, 25 Sep 2020 17:47:15 +0000
+Message-ID: <98773.patch.9412a2fe3715@nixpkgs.nixlore.dev>
 In-Reply-To: <98773@nixpkgs.nixlore.dev>
 References: <98773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98773/commits/ef6aa9c3db390d7b58f8792fc5be38e5aaee24cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98773/commits/9412a2fe37157122d5c19881c4300b77f4f5f697
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Jon <jonringer@users.noreply.github.com>
 ---
- pkgs/tools/misc/git-privacy/default.nix | 24 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/tools/misc/git-privacy/default.nix
+ pkgs/development/python-modules/git-filter-repo/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/git-privacy/default.nix b/pkgs/tools/misc/git-privacy/default.nix
-new file mode 100644
-index 000000000000..90199741e8b0
---- /dev/null
-+++ b/pkgs/tools/misc/git-privacy/default.nix
-@@ -0,0 +1,24 @@
-+{ lib, buildPythonApplication, fetchPypi, pynacl, GitPython, git-filter-repo}:
-+
-+buildPythonApplication rec {
-+  pname = "gitprivacy";
-+  version = "2.0.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1djrhyxssv44cyakjx1cvy3agif1b1jzd0kgf4wh3dgsbwa4x3nn";
-+  };
-+
-+  propagatedBuildInputs = [
-+    git-filter-repo
-+    GitPython
-+    pynacl
-+  ];
-+
-+  meta = with lib; {
-+    description = "Redact Git author and committer dates to keep committing behaviour more private.";
-+    license = licenses.bsd2;
-+    homepage = "https://github.com/EMPRI-DEVOPS/git-privacy";
-+    maintainers = with maintainers; [ ajs124 ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7b1d6353b04f..d314167ee6cc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1059,6 +1059,8 @@ in
+diff --git a/pkgs/development/python-modules/git-filter-repo/default.nix b/pkgs/development/python-modules/git-filter-repo/default.nix
+index 2f327d651d80..2029b3b3c634 100644
+--- a/pkgs/development/python-modules/git-filter-repo/default.nix
++++ b/pkgs/development/python-modules/git-filter-repo/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildPythonPackage, fetchPypi, setuptools_scm, click }:
++{ lib, buildPythonPackage, fetchPypi, isPy27, setuptools_scm, click }:
  
-   git-fire = callPackage ../tools/misc/git-fire { };
- 
-+  git-privacy = python3.pkgs.callPackage ../tools/misc/git-privacy { };
-+
-   git-repo-updater = python3Packages.callPackage ../development/tools/git-repo-updater { };
- 
-   git-revise = with python3Packages; toPythonApplication git-revise;
+ buildPythonPackage rec {
+   pname = "git-filter-repo";
