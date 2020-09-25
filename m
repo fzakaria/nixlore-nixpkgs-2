@@ -1,38 +1,21 @@
-From: "Frank Doepper" <github@woffs.de>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] youtube-viewer: 3.7.5 -> 3.7.9
-Date: Fri, 25 Sep 2020 14:47:45 +0000
-Message-ID: <98763.patch.2ab6756314b6@nixpkgs.nixlore.dev>
-In-Reply-To: <98763@nixpkgs.nixlore.dev>
-References: <98763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [20.03] firefox: 80.0 -> 81.0, firefox-bin: 79.0 -> 81.0, firefox-esr: 78.2.0esr -> 78.3.0esr
+Date: Fri, 25 Sep 2020 14:52:11 +0000
+Message-ID: <98650.c698975343@nixpkgs.nixlore.dev>
+In-Reply-To: <98650@nixpkgs.nixlore.dev>
+References: <98650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98763/commits/2ab6756314b6df55030c6a43535299fb060c5ba3
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98650#issuecomment-698975343
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/perl-modules/WWW-YoutubeViewer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/perl-modules/WWW-YoutubeViewer/default.nix b/pkgs/development/perl-modules/WWW-YoutubeViewer/default.nix
-index dc48c9931a8d..ccc59980dd1d 100644
---- a/pkgs/development/perl-modules/WWW-YoutubeViewer/default.nix
-+++ b/pkgs/development/perl-modules/WWW-YoutubeViewer/default.nix
-@@ -2,13 +2,13 @@
- 
- buildPerlPackage rec {
-   pname = "WWW-YoutubeViewer";
--  version = "3.7.5";
-+  version = "3.7.9";
- 
-   src = fetchFromGitHub {
-     owner  = "trizen";
-     repo   = "youtube-viewer";
-     rev    = version;
--    sha256 = "1caz56sxy554avz2vdv9gm7gyqcq0gyixzrh5v9ixmg6vxif5d4f";
-+    sha256 = "16p0sa91h0zpqdpqmy348g6b9qj5f6qrbzrljn157vk00cg6mx18";
-   };
- 
-   nativeBuildInputs = stdenv.lib.optional stdenv.isDarwin shortenPerlShebang;
+When building `firefox` on this PR I get:
+```
+ 0:08.69(B ERROR: Requested 'nss >= 3.56' but version of NSS is 3.55.0(B
+ 0:08.73(B *** Fix above errors and then restart with\(B
+ 0:08.73(B                "./mach build"(B
+ 0:08.73(B make: *** [client.mk:115: configure] Error 1(B
+```
