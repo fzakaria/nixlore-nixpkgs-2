@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libkml: fix tests on darwin
-Date: Fri, 25 Sep 2020 18:54:55 +0000
-Message-ID: <98610.merged.1601060095@nixpkgs.nixlore.dev>
-In-Reply-To: <98610@nixpkgs.nixlore.dev>
-References: <98610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireshark: 3.2.5 -> 3.2.7
+Date: Fri, 25 Sep 2020 18:56:55 +0000
+Message-ID: <98758.c699098438@nixpkgs.nixlore.dev>
+In-Reply-To: <98758@nixpkgs.nixlore.dev>
+References: <98758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98610
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98758#issuecomment-699098438
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 452a9b3af20fe1c82c5f858654fad2638d301d9c.
+Thanks! Also pushed to 20.09 as 82eb36951193be00191c494cfce136fcfbae6a48.
