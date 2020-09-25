@@ -1,13 +1,13 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] hotdoc: init at 0.12.2
-Date: Fri, 25 Sep 2020 15:59:23 +0000
-Message-ID: <98767.rc495084521@nixpkgs.nixlore.dev>
-In-Reply-To: <98767.patch.fb2fc9552aac@nixpkgs.nixlore.dev>
-References: <98767@nixpkgs.nixlore.dev> <98767.patch.fb2fc9552aac@nixpkgs.nixlore.dev>
+Date: Fri, 25 Sep 2020 15:59:49 +0000
+Message-ID: <98767.rc495084810@nixpkgs.nixlore.dev>
+In-Reply-To: <98767.rc495084521@nixpkgs.nixlore.dev>
+References: <98767@nixpkgs.nixlore.dev> <98767.rc495084521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98767#discussion_r495084521
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98767#discussion_r495084810
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  checkInputs = [
 > +    python3Packages.networkx
 
-remove python3Packages
+use `with;`?
