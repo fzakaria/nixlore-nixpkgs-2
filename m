@@ -1,24 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-container: re-enable `nixpkgs` option
-Date: Fri, 25 Sep 2020 13:25:10 +0000
-Message-ID: <98655.rc494985178@nixpkgs.nixlore.dev>
-In-Reply-To: <98655.patch.64ec8409f98b@nixpkgs.nixlore.dev>
-References: <98655@nixpkgs.nixlore.dev> <98655.patch.64ec8409f98b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k9s: 0.21.7 -> 0.22.1
+Date: Fri, 25 Sep 2020 13:27:28 +0000
+Message-ID: <98737.r496417653@nixpkgs.nixlore.dev>
+In-Reply-To: <98737@nixpkgs.nixlore.dev>
+References: <98737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98655#discussion_r494985178
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98737#pullrequestreview-496417653
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
-> @@ -528,10 +529,12 @@ in
->  
->              pkgs = mkOption {
->                type = types.nullOr types.attrs;
-> -              default = null;
-> -              example = literalExample "pkgs";
-> +              default = pkgs;
+Approved.
 
-Any reason you changed the default here? Isn't `null` the better default as this means that by default, overlays in existing configs from 20.03 still apply?
+LGTM
+
+Reviewed-by: markus1189 <markus1189@users.noreply.github.com>
