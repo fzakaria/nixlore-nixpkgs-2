@@ -1,51 +1,63 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] wrapGAppsHook: add comments
-Date: Fri, 25 Sep 2020 22:33:00 +0000
-Message-ID: <98809.patch.572b49b1470f@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] ibus: fix generation of 00-upstream-settings
+Date: Fri, 25 Sep 2020 22:33:01 +0000
+Message-ID: <98809.patch.c61471dde9fb@nixpkgs.nixlore.dev>
 In-Reply-To: <98809@nixpkgs.nixlore.dev>
 References: <98809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98809/commits/572b49b1470fc1b3369927c59ec8c11da40f098b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98809/commits/c61471dde9fb4d9e646adbae53d396e54b3ae1cd
 X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0be3b18d3e172549b25acf504d31daea541acc84)
+(cherry picked from commit bd6c12ba32b1b076baee6cfc0f1fc80b22e04987)
 ---
- .../setup-hooks/wrap-gapps-hook/default.nix   | 19 ++++++++++++++++++-
- 1 file changed, 18 insertions(+), 1 deletion(-)
+ pkgs/tools/inputmethods/ibus/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix b/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
-index 50ef9b0f70d0..5a87893d9726 100644
---- a/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
-+++ b/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
-@@ -12,9 +12,26 @@
- }:
+diff --git a/pkgs/tools/inputmethods/ibus/default.nix b/pkgs/tools/inputmethods/ibus/default.nix
+index 4951074bc43a..ff775a53e6b7 100644
+--- a/pkgs/tools/inputmethods/ibus/default.nix
++++ b/pkgs/tools/inputmethods/ibus/default.nix
+@@ -16,6 +16,7 @@
+ , gtk2
+ , gtk3
+ , gtk-doc
++, runCommand
+ , isocodes
+ , cldr-emoji-annotation
+ , unicode-character-database
+@@ -47,6 +48,14 @@ let
+       makeWrapper ${glib.dev}/bin/glib-mkenums $out/bin/glib-mkenums --unset PYTHONPATH
+     '';
+   };
++  # make-dconf-override-db.sh needs to execute dbus-launch in the sandbox,
++  # it will fail to read /etc/dbus-1/session.conf unless we add this flag
++  dbus-launch = runCommand "sandbox-dbus-launch" {
++    nativeBuildInputs = [ makeWrapper ];
++  } ''
++      makeWrapper ${dbus}/bin/dbus-launch $out/bin/dbus-launch \
++        --add-flags --config-file=${dbus.daemon}/share/dbus-1/session.conf
++  '';
+ in
  
- makeSetupHook {
--  deps = lib.optional (!stdenv.isDarwin) dconf.lib ++ [
-+  deps = lib.optionals (!stdenv.isDarwin) [
-+    # It is highly probable that a program will use GSettings,
-+    # at minimum through GTK file chooser dialogue.
-+    # Let’s add a GIO module for “dconf” GSettings backend
-+    # to avoid falling back to “memory” backend. This is
-+    # required for GSettings-based settings to be persisted.
-+    # Unfortunately, it also requires the user to have dconf
-+    # D-Bus service enabled globally (e.g. through a NixOS module).
-+    dconf.lib
-+  ] ++ [
-+    # TODO: remove this, packages should depend on GTK explicitly.
-     gtk3
-+
-+    # librsvg provides a module for gdk-pixbuf to allow rendering
-+    # SVG icons. Most icon themes are SVG-based and so are some
-+    # graphics in GTK (e.g. cross for closing window in window title bar)
-+    # so it is pretty much required for applications using GTK.
-     librsvg
-+
-+    # We use the wrapProgram function.
-     makeWrapper
+ stdenv.mkDerivation rec {
+@@ -71,7 +80,7 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "dev" "installedTests" ];
+ 
+   postPatch = ''
+-    echo \#!${runtimeShell} > data/dconf/make-dconf-override-db.sh
++    patchShebangs --build data/dconf/make-dconf-override-db.sh
+     cp ${buildPackages.gtk-doc}/share/gtk-doc/data/gtk-doc.make .
+   '';
+ 
+@@ -105,6 +114,7 @@ stdenv.mkDerivation rec {
+     python3BuildEnv
+     vala
+     wrapGAppsHook
++    dbus-launch
    ];
-   substitutions = {
+ 
+   propagatedBuildInputs = [
