@@ -1,46 +1,35 @@
-From: "David Terry" <me@xwvvvvwx.com>
+From: "Sohalt" <Sohalt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tor: allow onion only clients
-Date: Fri, 25 Sep 2020 21:18:11 +0000
-Message-ID: <98801.patch.c4b1f21d02a1@nixpkgs.nixlore.dev>
-In-Reply-To: <98801@nixpkgs.nixlore.dev>
-References: <98801@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dust3d: init at 1.0.0-rc.6
+Date: Fri, 25 Sep 2020 21:18:57 +0000
+Message-ID: <98802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98801/commits/c4b1f21d02a1f6af69ae0083cb81f663cd85d49c
-X-GitHub-Login: d-xo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98802
+X-GitHub-Login: Sohalt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/security/tor.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/security/tor.nix b/nixos/modules/services/security/tor.nix
-index 38dc378887a8..0a30497064e1 100644
---- a/nixos/modules/services/security/tor.nix
-+++ b/nixos/modules/services/security/tor.nix
-@@ -43,8 +43,8 @@ let
-   ''
-   # Client connection config
-   + optionalString cfg.client.enable ''
--    SOCKSPort ${cfg.client.socksListenAddress} ${toString cfg.client.socksIsolationOptions}
--    SOCKSPort ${cfg.client.socksListenAddressFaster}
-+    SOCKSPort ${cfg.client.socksListenAddress} ${optionalString cfg.client.onionOnly "OnionTrafficOnly"} ${toString cfg.client.socksIsolationOptions}
-+    SOCKSPort ${cfg.client.socksListenAddressFaster} ${optionalString cfg.client.onionOnly "OnionTrafficOnly"}
-     ${opt "SocksPolicy" cfg.client.socksPolicy}
- 
-     ${optionalString cfg.client.transparentProxy.enable ''
-@@ -222,6 +222,12 @@ in
-           '';
-         };
- 
-+        onionOnly = mkOption {
-+          type = types.bool;
-+          default = false;
-+          description = "Tell the tor client to only connect to .onion addresses in response to SOCKS5 requests";
-+        };
-+
-         socksIsolationOptions = mkOption (isolationOptions // {
-           default = ["IsolateDestAddr"];
-         });
+Closes #90231
+
+I'm using i3, so I cannot confirm if the `.desktop` file is working correctly. Also not sure about the license situation (see #90231 for discussion).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98802
+base-commit: a1aec6be0b7fc5ba9ff296557c28b4f2224be76d
