@@ -1,31 +1,35 @@
-From: "freezeboy" <freezeboy@users.noreply.github.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] moodle: change maintainer
-Date: Fri, 25 Sep 2020 19:39:09 +0000
-Message-ID: <98788.patch.acfc94405dc5@nixpkgs.nixlore.dev>
-In-Reply-To: <98788@nixpkgs.nixlore.dev>
-References: <98788@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] youtube-viewer: 3.7.5 -> 3.7.9
+Date: Fri, 25 Sep 2020 19:40:22 +0000
+Message-ID: <98789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98788/commits/acfc94405dc5b67d3bdc5447c01297cfa028a84f
-X-GitHub-Login: freezeboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98789
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/moodle/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+backport #98763
+(cherry picked from commit 2ab6756314b6df55030c6a43535299fb060c5ba3)
 
-diff --git a/pkgs/servers/web-apps/moodle/default.nix b/pkgs/servers/web-apps/moodle/default.nix
-index d7ee17ccdcce..b9f11b5c1798 100644
---- a/pkgs/servers/web-apps/moodle/default.nix
-+++ b/pkgs/servers/web-apps/moodle/default.nix
-@@ -57,7 +57,7 @@ in stdenv.mkDerivation rec {
-       "Free and open-source learning management system (LMS) written in PHP";
-     license = licenses.gpl3Plus;
-     homepage = "https://moodle.org/";
--    maintainers = with maintainers; [ aanderse ];
-+    maintainers = with maintainers; [ freezeboy ];
-     platforms = platforms.all;
-   };
- }
+###### Motivation for this change
+make it work with youtube api v3. Works. Lists and plays videos (if you provide an API key).
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98789
+base-commit: 82eb36951193be00191c494cfce136fcfbae6a48
