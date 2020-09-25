@@ -1,15 +1,15 @@
-From: "rapenne-s" <rapenne-s@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] Merge pull request #95583 from risicle/ris-sigil-0.9.16-r20.03
-Date: Fri, 25 Sep 2020 22:33:54 +0000
-Message-ID: <98809.patch.666d3103bb7c@nixpkgs.nixlore.dev>
-In-Reply-To: <98809@nixpkgs.nixlore.dev>
-References: <98809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] moodle: 3.9.1 -> 3.9.2
+Date: Fri, 25 Sep 2020 22:34:10 +0000
+Message-ID: <98788.c699190860@nixpkgs.nixlore.dev>
+In-Reply-To: <98788@nixpkgs.nixlore.dev>
+References: <98788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98809/commits/666d3103bb7cc0a21b3e37e45b0c314ec1c59c8b
-X-GitHub-Login: rapenne-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98788#issuecomment-699190860
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 666d3103bb7cc0a21b3e37e45b0c314ec1c59c8b is a merge and has no patch of its own.]
+@GrahamcOfBorg eval
