@@ -1,19 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libinsane: 1.0.4 -> 1.0.7
-Date: Fri, 25 Sep 2020 13:03:15 +0000
-Message-ID: <98627.r496398304@nixpkgs.nixlore.dev>
-In-Reply-To: <98627@nixpkgs.nixlore.dev>
-References: <98627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dot-merlin-reader: init at 3.4.0
+Date: Fri, 25 Sep 2020 13:09:33 +0000
+Message-ID: <98603.c698918772@nixpkgs.nixlore.dev>
+In-Reply-To: <98603@nixpkgs.nixlore.dev>
+References: <98603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98627#pullrequestreview-496398304
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98603#issuecomment-698918772
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested with nix-review, and by scanning something into paperwork.
-
-Reviewed-by: symphorien <symphorien@users.noreply.github.com>
+@GrahamcOfBorg build dot-merlin-reader
