@@ -1,19 +1,27 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] generate-expr-from-tarballs.pl: quote URLs per RFC 0045
-Date: Fri, 25 Sep 2020 15:14:19 +0000
-Message-ID: <98751.r496515038@nixpkgs.nixlore.dev>
-In-Reply-To: <98751@nixpkgs.nixlore.dev>
-References: <98751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/nixos: Explain better NixOS specific Systemd stuff
+Date: Fri, 25 Sep 2020 15:15:55 +0000
+Message-ID: <98661.rc495057554@nixpkgs.nixlore.dev>
+In-Reply-To: <98661.patch.8716b71ea632@nixpkgs.nixlore.dev>
+References: <98661@nixpkgs.nixlore.dev> <98661.patch.8716b71ea632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98751#pullrequestreview-496515038
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98661#discussion_r495057554
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/doc/manual/administration/service-mgmt.xml b/nixos/doc/manual/administration/service-mgmt.xml
+> @@ -62,11 +69,63 @@ Jan 07 15:55:57 hagbard systemd[1]: Started PostgreSQL Server.
+> [...]
+> +   that has a Systemd file at <literal>#pkg-out#/lib/systemd/user/</literal>, you
+> +   don't have to write a NixOS module, or configure a
+> +   <link linkend="opt-systemd.user.services">
+> +   <literal>systemd.user.services</literal></link>. You can imperatively enable it
+> +   by adding the package's attribute to <link linkend="opt-environment.systemPackages">
+> +   <literal>systemd.packages</literal></link> and then do this (e.g):
+> +<screen>
+> +<prompt>$ </prompt>mkdir -p ~/.config/systemd/user/default.target.wants
 
-Can you also re-generate all of the files that are emitted by this script?
-
-Reviewed-by: zimbatm <zimbatm@users.noreply.github.com>
+Do you really have to create that dir manually or isn't that done by the `systemctl --user enable …` below?
