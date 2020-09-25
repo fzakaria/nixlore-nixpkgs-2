@@ -1,39 +1,25 @@
-From: "freezeboy" <freezeboy@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] skanlite: 2.0.1 -> 2.2.0
-Date: Fri, 25 Sep 2020 13:22:58 +0000
-Message-ID: <98750.patch.24e869be1060@nixpkgs.nixlore.dev>
-In-Reply-To: <98750@nixpkgs.nixlore.dev>
-References: <98750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-container: re-enable `nixpkgs` option
+Date: Fri, 25 Sep 2020 13:24:05 +0000
+Message-ID: <98655.rc494984496@nixpkgs.nixlore.dev>
+In-Reply-To: <98655.patch.64ec8409f98b@nixpkgs.nixlore.dev>
+References: <98655@nixpkgs.nixlore.dev> <98655.patch.64ec8409f98b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98750/commits/24e869be1060b80cbd7f47882b13ecd10944e916
-X-GitHub-Login: freezeboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98655#discussion_r494984496
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/skanlite/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
+> @@ -471,13 +471,14 @@ in
+>                '';
+>                type = let
+>                  confPkgs = if config.pkgs == null then pkgs else config.pkgs;
+> +                evalConfigArgs = optionalAttrs (config.pkgs != null) {
+> +                  pkgs = confPkgs;
+> +                  inherit (confPkgs) lib;
+> +                };
 
-diff --git a/pkgs/applications/office/skanlite/default.nix b/pkgs/applications/office/skanlite/default.nix
-index 3c97c145c74b..8e583f99a1a4 100644
---- a/pkgs/applications/office/skanlite/default.nix
-+++ b/pkgs/applications/office/skanlite/default.nix
-@@ -4,13 +4,13 @@
- }:
- 
- let
--  minorVersion = "2.0";
-+  minorVersion = "2.2";
- in mkDerivation rec {
--  name = "skanlite-2.0.1";
-+  name = "skanlite-2.2.0";
- 
-   src = fetchurl {
-     url    = "mirror://kde/stable/skanlite/${minorVersion}/${name}.tar.xz";
--    sha256 = "0dh2v8029gkhcf3pndcxz1zk2jgpihgd30lmplgirilxdq9l2i9v";
-+    sha256 = "VP7MOZdUe64XIVr3r0aKIl1IPds3vjBTZzOS3N3VhOQ=";
-   };
- 
-   nativeBuildInputs = [ cmake kdoctools extra-cmake-modules ];
+We should probably write some code to warn users that when defining your own `pkgs` for a container, no overlays will apply.
