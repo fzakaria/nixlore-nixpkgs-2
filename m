@@ -1,70 +1,92 @@
-From: "Tristan Helmich (omniIT)" <tristan.helmich@omniit.de>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] graylog: 3.3.3 -> 3.3.4
-Date: Fri, 25 Sep 2020 22:32:46 +0000
-Message-ID: <98809.patch.d84d3632abb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] chromium{Beta,Dev}: M84 -> M85 -> M86 (broken)
+Date: Fri, 25 Sep 2020 22:32:47 +0000
+Message-ID: <98809.patch.46fccc51db16@nixpkgs.nixlore.dev>
 In-Reply-To: <98809@nixpkgs.nixlore.dev>
 References: <98809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98809/commits/d84d3632abb628ce768cec6809fb1c2c915d96d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98809/commits/46fccc51db16fadcd806a099386171ef07a714a7
 X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps Graylog and integration plugins to version 3.3.4
+Mark chromiumDev as broken since the build requires LLVM 11 which is not
+yet in Nixpkgs (due to the lack of an RC, see #93324). Build error:
+clang (LLVM option parsing): Unknown command line argument '-basic-aa-recphi=0'.  Try: 'clang (LLVM option parsing) --help'
+clang (LLVM option parsing): Did you mean '--basicaa-recphi=0'?
+ninja: build stopped: subcommand failed.
 
-(cherry picked from commit f797bed266a9f25f708e0c19ab2d8ec3260400c5)
+(cherry picked from commit 11fbe9781065c0f0b64f7086ee879ed17ef986e9)
 ---
- pkgs/tools/misc/graylog/default.nix | 4 ++--
- pkgs/tools/misc/graylog/plugins.nix | 8 ++++----
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ .../networking/browsers/chromium/browser.nix         |  1 +
+ .../networking/browsers/chromium/default.nix         | 11 ++++++++++-
+ .../networking/browsers/chromium/upstream-info.nix   | 12 ++++++------
+ 3 files changed, 17 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/tools/misc/graylog/default.nix b/pkgs/tools/misc/graylog/default.nix
-index 2785255092b9..cb7adf795d34 100644
---- a/pkgs/tools/misc/graylog/default.nix
-+++ b/pkgs/tools/misc/graylog/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "graylog";
--  version = "3.3.3";
-+  version = "3.3.4";
- 
-   src = fetchurl {
-     url = "https://packages.graylog2.org/releases/graylog/graylog-${version}.tgz";
--    sha256 = "1yc2rirbdydirs1kph60acz06ciqnjbf115p3q4vhh15l84lg3sg";
-+    sha256 = "0wynnb56plch61pzjl46jx5q94c5hclzyrr8567fc1jhnqycfngs";
+diff --git a/pkgs/applications/networking/browsers/chromium/browser.nix b/pkgs/applications/networking/browsers/chromium/browser.nix
+index 7c0609730c24..51e3fb032f2b 100644
+--- a/pkgs/applications/networking/browsers/chromium/browser.nix
++++ b/pkgs/applications/networking/browsers/chromium/browser.nix
+@@ -90,5 +90,6 @@ mkChromiumDerivation (base: rec {
+     platforms = platforms.linux;
+     hydraPlatforms = if channel == "stable" then ["aarch64-linux" "x86_64-linux"] else [];
+     timeout = 172800; # 48 hours
++    broken = channel == "dev"; # Requires LLVM 11
    };
+ })
+diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
+index 9e46d061a308..3d60d311e1f7 100644
+--- a/pkgs/applications/networking/browsers/chromium/default.nix
++++ b/pkgs/applications/networking/browsers/chromium/default.nix
+@@ -43,7 +43,7 @@ let
+           sha256 = "00y2d35wvqmx9glaqhfb62wdgbfpwr77v0934nnvh9ks71vnsjqy";
+         };
+       });
+-    } // lib.optionalAttrs (channel == "dev") {
++    } // lib.optionalAttrs (channel == "beta") {
+       gnChromium = gn.overrideAttrs (oldAttrs: {
+         version = "2020-05-19";
+         src = fetchgit {
+@@ -52,6 +52,15 @@ let
+           sha256 = "0197msabskgfbxvhzq73gc3wlr3n9cr4bzrhy5z5irbvy05lxk17";
+         };
+       });
++    } // lib.optionalAttrs (channel == "dev") {
++      gnChromium = gn.overrideAttrs (oldAttrs: {
++        version = "2020-07-20";
++        src = fetchgit {
++          url = "https://gn.googlesource.com/gn";
++          rev = "3028c6a426a4aaf6da91c4ebafe716ae370225fe";
++          sha256 = "0h3wf4152zdvrbb0jbj49q6814lfl3rcy5mj8b2pl9s0ahvkbc6q";
++        };
++      });
+     });
  
-   dontBuild = true;
-diff --git a/pkgs/tools/misc/graylog/plugins.nix b/pkgs/tools/misc/graylog/plugins.nix
-index 119ba395706e..23b62f723302 100644
---- a/pkgs/tools/misc/graylog/plugins.nix
-+++ b/pkgs/tools/misc/graylog/plugins.nix
-@@ -64,10 +64,10 @@ in {
-   enterprise-integrations = glPlugin rec {
-     name = "graylog-enterprise-integrations-${version}";
-     pluginName = "graylog-plugin-enterprise-integrations";
--    version = "3.3.3";
-+    version = "3.3.4";
-     src = fetchurl {
-       url = "https://downloads.graylog.org/releases/graylog-enterprise-integrations/graylog-enterprise-integrations-plugins-${version}.tgz";
--      sha256 = "14b8whgvx8lzil09gjjxhps5syw3slwbh3gswrgc9kh1sqmdhl85";
-+      sha256 = "0ln0vmnfgxg6hdq7sh58xdqn14bl86qrgy3923f3q3hx209v6vn9";
-     };
-     installPhase = ''
-       mkdir -p $out/bin
-@@ -96,10 +96,10 @@ in {
-   integrations = glPlugin rec {
-     name = "graylog-integrations-${version}";
-     pluginName = "graylog-plugin-integrations";
--    version = "3.3.3";
-+    version = "3.3.4";
-     src = fetchurl {
-       url = "https://downloads.graylog.org/releases/graylog-integrations/graylog-integrations-plugins-${version}.tgz";
--      sha256 = "1zf97q8xm81z6q2s7c3nwvpl1m6pc6w7zjm4hmd7ds1br6pg4bdh";
-+      sha256 = "14g6vdyibp3rva8bwss7vjbi9fpxvgp2gbk1r8divbhhpiwsjyxc";
-     };
-     installPhase = ''
-       mkdir -p $out/bin
+     browser = callPackage ./browser.nix { inherit channel enableWideVine; };
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+index 91954376d1a3..81cc31aacc8f 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+@@ -1,14 +1,14 @@
+ # This file is autogenerated from update.sh in the same directory.
+ {
+   beta = {
+-    sha256 = "0yf6j0459qzr677zsa2apmfz0x0ndlscvwj1a5v40nqjijchv5qp";
+-    sha256bin64 = "017ix9a74f2gzlg6in0x6fqgiw8bpk0rypr6wsqqkslywprypjd0";
+-    version = "84.0.4147.89";
++    sha256 = "06cl77yi7cb6r7n8mn38d61zmgwxi690qxrkd56hg2773hn06wq5";
++    sha256bin64 = "0a6c44qb0n2hdc42p5xqybnbhgdxd51lyygkqz42fmym6id65v88";
++    version = "85.0.4183.39";
+   };
+   dev = {
+-    sha256 = "1dbbr7s8vbhxd0sk4k2yqp630zp1r4gzkkd2a86pzlzq2mjhsk8a";
+-    sha256bin64 = "0bphfwi6nkj9nzrjjaffiv27xfblgdikyifsbjl6vv2pawkh335q";
+-    version = "85.0.4183.15";
++    sha256 = "1l2d3gk7si1djxn3901fjgykv7nzc8g970m3fb9pjflfrr8f17v6";
++    sha256bin64 = "0flsmy5blrc9gs6cikag7mdlvgkm6mzm745kcq0shfmhanvlkykn";
++    version = "86.0.4209.2";
+   };
+   stable = {
+     sha256 = "1b6cqnwx76pp4y5hvz3qm8lm1ayaxr5578k76164acr35bmypx6a";
