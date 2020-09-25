@@ -1,80 +1,31 @@
-From: "Malte Brandy" <malte.brandy@maralorn.de>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] haskellPackages.pandoc: Fix build
-Date: Fri, 25 Sep 2020 18:38:31 +0000
-Message-ID: <98777.patch.c430824a0695@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] all-cabal-hashes: update to Hackage at 2020-09-25T08:31:15Z
+Date: Fri, 25 Sep 2020 18:38:32 +0000
+Message-ID: <98777.patch.ae183ba4f7f2@nixpkgs.nixlore.dev>
 In-Reply-To: <98777@nixpkgs.nixlore.dev>
 References: <98777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98777/commits/c430824a0695d95416c7477f05657a8ba0fcbf8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98777/commits/ae183ba4f7f2b187c37adc82081170eecbbbff2e
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-common.nix  |  2 +-
- .../configuration-hackage2nix.yaml            |  1 +
- .../haskell-modules/hackage-packages.nix      | 24 +++++++++++++++++++
- 3 files changed, 26 insertions(+), 1 deletion(-)
+ pkgs/data/misc/hackage/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index a23306b8fa97..0d170f0e1e47 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1461,7 +1461,7 @@ self: super: {
-   jira-wiki-markup = doDistribute self.jira-wiki-markup_1_3_2;
-   pandoc = doDistribute self.pandoc_2_10_1;
-   pandoc-citeproc = doDistribute self.pandoc-citeproc_0_17_0_2;
--  pandoc-types = doDistribute self.pandoc-types_1_22;
-+  pandoc-types = doDistribute self.pandoc-types_1_21;
-   rfc5051 = doDistribute self.rfc5051_0_2;
+diff --git a/pkgs/data/misc/hackage/default.nix b/pkgs/data/misc/hackage/default.nix
+index b1b8d6ce9026..7089ca52a3c0 100644
+--- a/pkgs/data/misc/hackage/default.nix
++++ b/pkgs/data/misc/hackage/default.nix
+@@ -1,6 +1,6 @@
+ { fetchurl }:
  
-   # Upstream forgot to change the Cabal version bounds in the test suite.
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 40776fb73eb4..d474d45d7aaf 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -2589,6 +2589,7 @@ extra-packages:
-   - network == 2.6.3.1                  # newer versions don't compile with GHC 7.4.x and below
-   - network == 3.0.*                    # required by network-bsd, HTTP, and many others (2019-04-30)
-   - ormolu == 0.0.5.0                   # required by haskell-language-server
-+  - pandoc-types == 1.21                # required by for pandoc_2_10_1
-   - pantry == 0.2.0.0                   # required by stack-2.1.3.1
-   - parallel == 3.2.0.3                 # newer versions don't work with GHC 6.12.3
-   - patience ^>= 0.1                    # required by chell-0.4.x
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 88da4767fbb2..82eaebd4d032 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -190768,6 +190768,30 @@ self: {
-        license = stdenv.lib.licenses.bsd3;
-      }) {};
- 
-+  "pandoc-types_1_21" = callPackage
-+    ({ mkDerivation, aeson, base, bytestring, containers, criterion
-+     , deepseq, ghc-prim, HUnit, QuickCheck, string-qq, syb
-+     , test-framework, test-framework-hunit, test-framework-quickcheck2
-+     , text, transformers
-+     }:
-+     mkDerivation {
-+       pname = "pandoc-types";
-+       version = "1.21";
-+       sha256 = "1wbb0hhjiw0b66kj1ck3qipwgdac5v7qvjaqszsz5fll3cqp4sna";
-+       libraryHaskellDepends = [
-+         aeson base bytestring containers deepseq ghc-prim QuickCheck syb
-+         text transformers
-+       ];
-+       testHaskellDepends = [
-+         aeson base bytestring containers HUnit QuickCheck string-qq syb
-+         test-framework test-framework-hunit test-framework-quickcheck2 text
-+       ];
-+       benchmarkHaskellDepends = [ base criterion text ];
-+       description = "Types for representing a structured document";
-+       license = stdenv.lib.licenses.bsd3;
-+       hydraPlatforms = stdenv.lib.platforms.none;
-+     }) {};
-+
-   "pandoc-types_1_22" = callPackage
-     ({ mkDerivation, aeson, base, bytestring, containers, criterion
-      , deepseq, ghc-prim, HUnit, QuickCheck, string-qq, syb
+ fetchurl {
+-  url = "https://github.com/commercialhaskell/all-cabal-hashes/archive/edb0920a8dbbd592d67a781d0b905728515ab623.tar.gz";
+-  sha256 = "08yvpwzw7c3xw3w970ysykj44vglqfiq057kx0axk81s68v83rcy";
++  url = "https://github.com/commercialhaskell/all-cabal-hashes/archive/513c2f50baa5338bbe40a93cb328e1fe973df09c.tar.gz";
++  sha256 = "1j5lch66x82ysqfq97jq5sm0f58cdm0vjvy4wpkcm1akgnkkycq3";
+ }
