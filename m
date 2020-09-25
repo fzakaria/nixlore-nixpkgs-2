@@ -1,27 +1,15 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hotdoc: init at 0.12.2
-Date: Fri, 25 Sep 2020 16:12:59 +0000
-Message-ID: <98767.rc495092291@nixpkgs.nixlore.dev>
-In-Reply-To: <98767.rc495084127@nixpkgs.nixlore.dev>
-References: <98767@nixpkgs.nixlore.dev> <98767.rc495084127@nixpkgs.nixlore.dev>
+Subject: Re: gstreamer 1.18.0: Build documentation?
+Date: Fri, 25 Sep 2020 16:16:00 +0000
+Message-ID: <98769.c699020317@nixpkgs.nixlore.dev>
+In-Reply-To: <98769@nixpkgs.nixlore.dev>
+References: <98769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98767#discussion_r495092291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98769#issuecomment-699020317
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dbus-deviation/default.nix b/pkgs/development/python-modules/dbus-deviation/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +    setuptools-pep8
-> +    sphinx
-> +  ];
-> +
-> +  meta = {
-> +    homepage = "https://pypi.org/project/dbus-deviation/";
-> +    description = "a project for parsing D-Bus introspection XML and processing it in various ways";
-> +    license = lib.licenses.lgpl2Plus;
-
-:+1:.
+You were right that was it.
