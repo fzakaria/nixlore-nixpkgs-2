@@ -1,17 +1,19 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 20.09 Release notes
-Date: Fri, 25 Sep 2020 23:39:07 +0000
-Message-ID: <95765.c699219253@nixpkgs.nixlore.dev>
-In-Reply-To: <95765@nixpkgs.nixlore.dev>
-References: <95765@nixpkgs.nixlore.dev>
+Subject: Re: pantheon: log out stalls from wingpanel-indicator-session
+Date: Fri, 25 Sep 2020 23:42:18 +0000
+Message-ID: <95658.c699220641@nixpkgs.nixlore.dev>
+In-Reply-To: <95658@nixpkgs.nixlore.dev>
+References: <95658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95765#issuecomment-699219253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95658#issuecomment-699220641
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I plan to write the release notes this weekend.
+Just as a reminder, the 20.09 release is scheduled to happen this monday, the 28th.
 
-Unpinning to give "spotlight" to release blocking discussion in #95475
+If this is still relevant to blocking the release, then there should be some forward movement.
+
+A blocker meeting has still yet to be scheduled. But, if you consider this item to still warrant blocking the entirety of the nixos-20.09 release, the please do so on the [Feature freeze discussion issue](https://github.com/NixOS/nixpkgs/issues/95475). A template for proposing an item can be found https://github.com/NixOS/nixpkgs/issues/95475#issuecomment-699218336
