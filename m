@@ -1,74 +1,66 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3.pkgs.dbus-deviation: init at 0.6.0
-Date: Fri, 25 Sep 2020 15:43:57 +0000
-Message-ID: <98767.patch.395154b214ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python.pkgs.setuptools-pep8: init at 0.9.0
+Date: Fri, 25 Sep 2020 15:43:58 +0000
+Message-ID: <98767.patch.a07fd55968ef@nixpkgs.nixlore.dev>
 In-Reply-To: <98767@nixpkgs.nixlore.dev>
 References: <98767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98767/commits/395154b214eff62450ad673deedd5755f1638e2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98767/commits/a07fd55968ef36fd71090d1dbc6e2b7bea8ae21a
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dbus-deviation/default.nix | 35 +++++++++++++++++++
+ .../setuptools-pep8/default.nix               | 27 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/dbus-deviation/default.nix
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/setuptools-pep8/default.nix
 
-diff --git a/pkgs/development/python-modules/dbus-deviation/default.nix b/pkgs/development/python-modules/dbus-deviation/default.nix
+diff --git a/pkgs/development/python-modules/setuptools-pep8/default.nix b/pkgs/development/python-modules/setuptools-pep8/default.nix
 new file mode 100644
-index 000000000000..2e0d51ff54de
+index 000000000000..b8387aaa6a90
 --- /dev/null
-+++ b/pkgs/development/python-modules/dbus-deviation/default.nix
-@@ -0,0 +1,35 @@
-+{ lib
++++ b/pkgs/development/python-modules/setuptools-pep8/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, lxml
-+, setuptools-git
-+, setuptools-pep8
-+, sphinx
++, pep8
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "dbus-deviation";
-+  version = "0.6.0";
++  pname = "setuptools-pep8";
++  version = "0.9.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "023lkfvbrz3zv68p0qy0xk6r46d7nf4wifwqwmm3gn07d283rfyg";
++    sha256 = "03084wkc6i5i3w2ldpr7mgkdc029p74n0wnskcj2jmq1jiscs87n";
 +  };
 +
 +  propagatedBuildInputs = [
-+    lxml
++    pep8
 +  ];
 +
-+  nativeBuildInputs = [
-+    setuptools-git
-+    setuptools-pep8
-+    sphinx
-+  ];
-+
-+  meta = {
-+    homepage = "https://pypi.org/project/dbus-deviation/";
-+    description = "a project for parsing D-Bus introspection XML and processing it in various ways";
-+    license = lib.licenses.lgpl21Plus;
-+    maintainers = with lib.maintainers; [ doronbehar ];
++  meta = with stdenv.lib; {
++    description = "This package exposes the pep8 style guide checker as a sub-command of setup.py";
++    homepage = "https://pypi.python.org/pypi/setuptools-pep8";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ doronbehar ];
 +  };
++
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index af2ec27f733b..37f80f00f00b 100644
+index 37f80f00f00b..53a0fc8797b1 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1474,6 +1474,8 @@ in {
+@@ -6424,6 +6424,8 @@ in {
  
-   dbus-python = callPackage ../development/python-modules/dbus { inherit (pkgs) dbus pkgconfig; };
+   setuptools_scm = callPackage ../development/python-modules/setuptools_scm { };
  
-+  dbus-deviation = callPackage ../development/python-modules/dbus-deviation { };
++  setuptools-pep8 = callPackage ../development/python-modules/setuptools-pep8 { };
 +
-   dcmstack = callPackage ../development/python-modules/dcmstack { };
+   setuptools-scm-git-archive = callPackage ../development/python-modules/setuptools-scm-git-archive { };
  
-   ddt = callPackage ../development/python-modules/ddt { };
+   setuptoolsTrial = callPackage ../development/python-modules/setuptoolstrial { };
