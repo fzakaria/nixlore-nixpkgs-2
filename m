@@ -1,65 +1,33 @@
-From: =?utf-8?q?=D0=A1=D1=83=D1=85=D0=B0=D1=80=D0=B8=D0=BA?= <65870+suhr@users.noreply.github.com>
+From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libcyaml: init at 1.1.0
-Date: Sat, 26 Sep 2020 16:22:08 +0000
-Message-ID: <98872.patch.c86127cd0319@nixpkgs.nixlore.dev>
-In-Reply-To: <98872@nixpkgs.nixlore.dev>
-References: <98872@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] reproc: init at 14.1.0
+Date: Sat, 26 Sep 2020 16:29:22 +0000
+Message-ID: <98873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98872/commits/c86127cd0319ae224ec3d449ecb57e4be6e0b510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98873
 X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/libcyaml/default.nix            | 26 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/libraries/libcyaml/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libcyaml/default.nix b/pkgs/development/libraries/libcyaml/default.nix
-new file mode 100644
-index 000000000000..b316b6b63956
---- /dev/null
-+++ b/pkgs/development/libraries/libcyaml/default.nix
-@@ -0,0 +1,26 @@
-+{ stdenv, lib, fetchFromGitHub
-+, libyaml
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "libcyaml";
-+  version = "1.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "tlsa";
-+    repo = "libcyaml";
-+    rev = "v${version}";
-+    sha256 = "0428p0rwq71nhh5nzcbapsbrjxa0x5l6h6ns32nxv7j624f0zd93";
-+  };
-+
-+  buildInputs = [ libyaml ];
-+
-+  makeFlags = [ "VARIANT=release" "PREFIX=$(out)" ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/tlsa/libcyaml";
-+    description = "C library for reading and writing YAML";
-+    license = licenses.isc;
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 11b24dfc3f77..fc2be66c82ed 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14341,6 +14341,8 @@ in
- 
-   libyamlcpp = callPackage ../development/libraries/libyaml-cpp { };
- 
-+  libcyaml = callPackage ../development/libraries/libcyaml { };
-+
-   rang = callPackage ../development/libraries/rang { };
- 
-   libyamlcpp_0_3 = pkgs.libyamlcpp.overrideAttrs (oldAttrs: {
+A part of #98871.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98873
+base-commit: b0a1efd8bb5b7972ec01cf6dbe50182329382992
