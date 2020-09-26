@@ -1,15 +1,33 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xonotic: init
-Date: Sat, 26 Sep 2020 12:25:34 +0000
-Message-ID: <98739.r497000685@nixpkgs.nixlore.dev>
-In-Reply-To: <98739@nixpkgs.nixlore.dev>
-References: <98739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] marwaita: 7.6.1 -> 7.7
+Date: Sat, 26 Sep 2020 12:26:36 +0000
+Message-ID: <98857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98739#pullrequestreview-497000685
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98857
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here are some comments I hope you find useful.
+###### Motivation for this change
+
+Update to version [7.7](https://github.com/darkomarko42/Marwaita/releases/tag/7.7)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98857
+base-commit: 740f01413b5874a34803795124f51b57b9d7975d
