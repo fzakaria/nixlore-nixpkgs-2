@@ -1,10 +1,12 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] samba: 4.12.5 -> 4.12.6, fix build on darwin
-Date: Sat, 26 Sep 2020 22:54:27 +0000
-Message-ID: <98891@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] samba: 4.12.5 -> 4.12.6, fix build on darwin
+Date: Sat, 26 Sep 2020 22:54:28 +0000
+Message-ID: <98891.patch.103028665dd9@nixpkgs.nixlore.dev>
+In-Reply-To: <98891@nixpkgs.nixlore.dev>
+References: <98891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98891/commits/103028665dd980cdc07d621bcbdc8f346934c127
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,25 +15,26 @@ Content-Transfer-Encoding: 8bit
 Upstream commit https://gitlab.com/samba-team/devel/samba/-/commit/6e263432
 fixes compilation on BSD/macOS.
 
-(cherry picked from commit 680bdea2f0a573a598f9b5714623043fa3724e3e, https://github.com/NixOS/nixpkgs/pull/98877)
-
-###### Motivation for this change
-ZHF 20.09 https://github.com/NixOS/nixpkgs/issues/97479
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 680bdea2f0a573a598f9b5714623043fa3724e3e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98891
-base-commit: a90e5950688b5f02a0cef98cbac1d21e8e3bc83e
+ pkgs/servers/samba/4.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
+index 7ed1a72de0e4..bfc8566f363f 100644
+--- a/pkgs/servers/samba/4.x.nix
++++ b/pkgs/servers/samba/4.x.nix
+@@ -42,11 +42,11 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "samba";
+-  version = "4.12.5";
++  version = "4.12.6";
+ 
+   src = fetchurl {
+     url = "mirror://samba/pub/samba/stable/${pname}-${version}.tar.gz";
+-    sha256 = "05dqj5l3spa8ggw0agxa5rf8fwgiizbmbfjms46y5jla6z31rd2l";
++    sha256 = "1v3cmw40csmi3jd8mhlx4bm7bk4m0426zkyin7kq11skwnsrna02";
+   };
+ 
+   outputs = [ "out" "dev" "man" ];
