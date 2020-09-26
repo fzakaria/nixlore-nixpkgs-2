@@ -1,41 +1,39 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] chromiumDev: Fix "patchShebangs ."
-Date: Sat, 26 Sep 2020 12:15:16 +0000
-Message-ID: <98856.patch.f6a84a223aa6@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] chromiumBeta: Fix the build by using LLVM 11
+Date: Sat, 26 Sep 2020 12:15:17 +0000
+Message-ID: <98856.patch.fdb4b8f9acc6@nixpkgs.nixlore.dev>
 In-Reply-To: <98856@nixpkgs.nixlore.dev>
 References: <98856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98856/commits/f6a84a223aa6ddf0af9f29bf8c59c51b279bfcb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98856/commits/fdb4b8f9acc6ec3bdb8972ab3600d72fe5696c2b
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: The following might also need to be updated:
-substituteStream(): WARNING: pattern '/usr/share/xcb' doesn't match anything in file 'ui/gfx/x/BUILD.gn'
-
-(cherry picked from commit 8815c9e1866d656594bd2576c59d7a83183fbd4b)
+We'll need a working build of Chromium M86 for NixOS 20.03 to provide
+security updates for 30 days after the release of 20.09.
 ---
- pkgs/applications/networking/browsers/chromium/common.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/applications/networking/browsers/chromium/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index d92044421de4..6447ce53942a 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -167,7 +167,13 @@ let
-       ./patches/enable-video-acceleration-on-linux.patch # Can be controlled at runtime (i.e. without rebuilding Chromium)
-     ];
- 
--    postPatch = ''
-+    postPatch = optionalString (!versionRange "0" "86") ''
-+      # Required for patchShebangs (unsupported interpreter directive, basename: invalid option -- '*', etc.):
-+      substituteInPlace native_client/SConstruct \
-+        --replace "#! -*- python -*-" ""
-+      substituteInPlace third_party/harfbuzz-ng/src/src/update-unicode-tables.make \
-+        --replace "/usr/bin/env -S make -f" "/usr/bin/make -f"
-+    '' + ''
-       # We want to be able to specify where the sandbox is via CHROME_DEVEL_SANDBOX
-       substituteInPlace sandbox/linux/suid/client/setuid_sandbox_host.cc \
-         --replace \
+diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
+index 7beac6f2b139..802d5b244dbd 100644
+--- a/pkgs/applications/networking/browsers/chromium/default.nix
++++ b/pkgs/applications/networking/browsers/chromium/default.nix
+@@ -1,5 +1,5 @@
+ { newScope, config, stdenv, fetchurl, makeWrapper
+-, llvmPackages_10, ed, gnugrep, coreutils, xdg_utils
++, llvmPackages_10, llvmPackages_11, ed, gnugrep, coreutils, xdg_utils
+ , glib, gtk3, gnome3, gsettings-desktop-schemas, gn, fetchgit
+ , libva ? null
+ , gcc, nspr, nss, patchelfUnstable, runCommand
+@@ -45,6 +45,7 @@ let
+         };
+       });
+     } // lib.optionalAttrs (lib.versionAtLeast upstream-info.version "86") {
++      llvmPackages = llvmPackages_11;
+       gnChromium = gn.overrideAttrs (oldAttrs: {
+         version = "2020-07-20";
+         src = fetchgit {
