@@ -1,31 +1,31 @@
-From: "ento" <ento@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zerobin: update to v1.0.5
-Date: Sat, 26 Sep 2020 22:47:18 +0000
-Message-ID: <98734.rc495503025@nixpkgs.nixlore.dev>
-In-Reply-To: <98734.patch.a9ce4c4a0ea0@nixpkgs.nixlore.dev>
-References: <98734@nixpkgs.nixlore.dev> <98734.patch.a9ce4c4a0ea0@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafana: remove scripts/go to fix go 1.15 build failure
+Date: Sat, 26 Sep 2020 22:48:12 +0000
+Message-ID: <98890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98734#discussion_r495503025
-X-GitHub-Login: ento
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98890
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/zerobin/default.nix b/pkgs/development/python-modules/zerobin/default.nix
-> @@ -1,24 +1,28 @@
-> [...]
->    src = fetchFromGitHub {
->      owner = "sametmax";
->      repo = "0bin";
-> -    rev = "7da1615";
-> -    sha256 = "1pzcwy454kn5216pvwjqzz311s6jbh7viw9s6kw4xps6f5h44bid";
-> +    rev = "v1.0.5";
-> +    sha256 = "sha256-JvgPWkycHJApHZJcvf3Oxm0fq625jr0FJ5/6IRAc3rU";
->    };
+###### Motivation for this change
 
-Might want to disable the package if Python is older than 3.7. The readme says "0bin requires Python 3.7 or higher."
+###### Things done
 
-```
-disabled = pythonOlder "3.7";
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98890
+base-commit: 3b1ee7b0110932bd2fbc76e04a5fe9787ac8e058
