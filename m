@@ -1,68 +1,24 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audacity: 2.4.1 -> 2.4.2
-Date: Sat, 26 Sep 2020 08:14:00 +0000
-Message-ID: <97370.c699456517@nixpkgs.nixlore.dev>
-In-Reply-To: <97370@nixpkgs.nixlore.dev>
-References: <97370@nixpkgs.nixlore.dev>
+Subject: Re: ZERO Hydra Failures 20.09
+Date: Sat, 26 Sep 2020 15:25:19 +0000
+Message-ID: <97479.c699509677@nixpkgs.nixlore.dev>
+In-Reply-To: <97479@nixpkgs.nixlore.dev>
+References: <97479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97370#issuecomment-699456517
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97479#issuecomment-699509677
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When I start it, I'm getting
-<pre>
-Fontconfig warning: "/etc/fonts/fonts.conf", line 86: unknown element "blank"
-ALSA lib pcm_dsnoop.c:642:(snd_pcm_dsnoop_open) unable to open slave
-ALSA lib pcm_dmix.c:1090:(snd_pcm_dmix_open) unable to open slave
-ALSA lib pcm.c:2731:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.rear
-ALSA lib pcm.c:2731:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.center_lfe
-ALSA lib pcm.c:2731:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.side
-ALSA lib pcm_dmix.c:1090:(snd_pcm_dmix_open) unable to open slave
-Cannot connect to server socket err = No such file or directory
-Cannot connect to server request channel
-jack server is not running or cannot be started
-JackShmReadWritePtr::~JackShmReadWritePtr - Init not done for -1, skipping unlock
-JackShmReadWritePtr::~JackShmReadWritePtr - Init not done for -1, skipping unlock
-Expression 'stream->playback.pcm' failed in '/build/source/lib-src/portaudio-v19/src/hostapi/alsa/pa_linux_alsa.c', line: 4628
-Expression 'stream->playback.pcm' failed in '/build/source/lib-src/portaudio-v19/src/hostapi/alsa/pa_linux_alsa.c', line: 4628
-Expression 'stream->playback.pcm' failed in '/build/source/lib-src/portaudio-v19/src/hostapi/alsa/pa_linux_alsa.c', line: 4628
-
-(audacity:13315): Pango-CRITICAL **: 10:09:25.200: pango_font_map_load_fontset: assertion 'fontmap != NULL' failed
-
-(audacity:13315): GLib-GObject-CRITICAL **: 10:09:25.200: g_object_get_qdata: assertion 'G_IS_OBJECT (object)' failed
-
-(audacity:13315): GLib-GObject-CRITICAL **: 10:09:25.200: g_object_replace_qdata: assertion 'G_IS_OBJECT (object)' failed
-</pre>
-
-with the last pair of errors repeating very fast.  The UI doesn't react.  On one start it got further (shown a dialog) and segfaulted immediately.
-
-EDIT: that's with log
-<pre>
-Attempting to connect to Audacity failed...retrying
-Fontconfig warning: "/etc/fonts/fonts.conf", line 86: unknown element "blank"
-ALSA lib pcm_dsnoop.c:642:(snd_pcm_dsnoop_open) unable to open slave
-ALSA lib pcm_dmix.c:1090:(snd_pcm_dmix_open) unable to open slave
-ALSA lib pcm.c:2731:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.rear
-ALSA lib pcm.c:2731:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.center_lfe
-ALSA lib pcm.c:2731:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.side
-ALSA lib pcm_dmix.c:1090:(snd_pcm_dmix_open) unable to open slave
-Cannot connect to server socket err = No such file or directory
-Cannot connect to server request channel
-jack server is not running or cannot be started
-JackShmReadWritePtr::~JackShmReadWritePtr - Init not done for -1, skipping unlock
-JackShmReadWritePtr::~JackShmReadWritePtr - Init not done for -1, skipping unlock
-Expression 'stream->playback.pcm' failed in '/build/source/lib-src/portaudio-v19/src/hostapi/alsa/pa_linux_alsa.c', line: 4628
-Expression 'stream->playback.pcm' failed in '/build/source/lib-src/portaudio-v19/src/hostapi/alsa/pa_linux_alsa.c', line: 4628
-Expression 'stream->playback.pcm' failed in '/build/source/lib-src/portaudio-v19/src/hostapi/alsa/pa_linux_alsa.c', line: 4628
-
-(audacity:14333): Pango-CRITICAL **: 10:15:19.472: pango_attr_iterator_get_font: assertion 'desc != NULL' failed
-
-(audacity:14333): Pango-CRITICAL **: 10:15:19.472: pango_font_description_get_set_fields: assertion 'desc != NULL' failed
-
-(audacity:14333): Pango-CRITICAL **: 10:15:19.623: pango_attr_iterator_get_font: assertion 'desc != NULL' failed
-
-(audacity:14333): Pango-CRITICAL **: 10:15:19.623: pango_font_description_get_set_fields: assertion 'desc != NULL' failed
-</pre>
+I am a bit late and don't know if this is the right place as I am new to ZHF but I had a look at some darwin packages with the help of `nixpkgs-review-tools`:
+| Name |Count |Builds Locally|Builds on Hydra |Action Needed|
+|:---:|:---:|:---:|:---:|:---:|
+| python38-curio-1.2  | 112  | :heavy_check_mark: | :heavy_check_mark:  | :white_check_mark: #98927 |
+| qtbase-5.14.2  | 95  | :x: | :x: [Cannot find feature sdk](https://hydra.nixos.org/build/127852566/nixlog/1)  | @eqyiel https://github.com/eqyiel/nixpkgs/commit/50c2b5fd030459ff9508f65e9ffdebad0de36a63 has a WIP that removes the `usr/bin/xcodebuild` impurities. Unfortunately it needs at least the 10.13 sdk. See https://github.com/NixOS/nixpkgs/issues/95199 for more details. @matthewbauer Would now be a good time to upgrade the sdk? Probably that is too much work but is it possible to have multiple apple sdk versions?  |
+| qtbase-5.15.0  | 47 |  :x:  | [use of undeclared identifier](https://hydra.nixos.org/build/127852456/nixlog/1) | not looked at maybe the 5.14.2 actions fix this too |
+| python3.7-notebook-6.1.3 | 40 | :heavy_check_mark: | :heavy_check_mark: |  :white_check_mark: #98621 |
+| python3.8-notebook-6.1.3 | 38 | :heavy_check_mark: | :heavy_check_mark: | :white_check_mark: #98621 |
+| python3.8-fsspec-0.7.4 | 27  | :heavy_check_mark:  | :x: [def test_modified fails](https://hydra.nixos.org/build/127616561/nixlog/1)  | I disabled the one failing test in this backport #98987 for review |
+| python3.8-fs-2.4.11 | 18 | :x: | :x: [resource tracker cannot free resource](https://hydra.nixos.org/build/127596705/nixlog/1) | Seems to be a multiprocessing issue with python 3.8.5 on macosx as it works with python37. I opened an issue here https://github.com/PyFilesystem/pyfilesystem2/issues/430 and disabled the tests in this pr https://github.com/NixOS/nixpkgs/pull/98619 which is open for review too. |
