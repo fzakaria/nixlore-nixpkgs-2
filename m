@@ -1,19 +1,18 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE "Switch User" menu item and lock screen button no longer present after systemd 246 update
-Date: Fri, 25 Sep 2020 23:45:26 +0000
-Message-ID: <98141.c699222086@nixpkgs.nixlore.dev>
-In-Reply-To: <98141@nixpkgs.nixlore.dev>
-References: <98141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] GNOME 3.38
+Date: Sat, 26 Sep 2020 00:03:43 +0000
+Message-ID: <98316.c699229942@nixpkgs.nixlore.dev>
+In-Reply-To: <98316@nixpkgs.nixlore.dev>
+References: <98316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98141#issuecomment-699222086
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316#issuecomment-699229942
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just as a reminder, the 20.09 release is scheduled to happen this monday, the 28th.
+I decided to split out gnome-session-ctl into its own project https://github.com/nix-community/gnome-session-ctl.
+It would be nice if upstream could do this too (it's one executable).
 
-If this is still relevant to blocking the release, then there should be some forward movement.
-
-A blocker meeting has still yet to be scheduled. But, if you consider this item to still warrant blocking the entirety of the nixos-20.09 release, the please do so on the [Feature freeze discussion issue](https://github.com/NixOS/nixpkgs/issues/95475). A template for proposing an item can be found https://github.com/NixOS/nixpkgs/issues/95475#issuecomment-699218336
+Also updated https://gitlab.gnome.org/GNOME/gnome-settings-daemon/-/merge_requests/202 to be a `gnome_session_ctl_path` option as @jtojnar suggested.
