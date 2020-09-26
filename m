@@ -1,50 +1,84 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Johannes Rosenberger" <johannes@jorsn.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] fix passing qt5 version to pythonInterpreters
-Date: Sat, 26 Sep 2020 12:04:51 +0000
-Message-ID: <98854@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fix passing qt5 version to pythonInterpreters
+Date: Sat, 26 Sep 2020 12:04:52 +0000
+Message-ID: <98854.patch.5624f8d4dab0@nixpkgs.nixlore.dev>
+In-Reply-To: <98854@nixpkgs.nixlore.dev>
+References: <98854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98854/commits/5624f8d4dab0fdf64f0abc6c9d827af3a49f191f
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+fixes c88f3adb1793cd3b007baff0292cf1fa8d0ab1e6, which resulted in
+qt 5.15 being used in pythonPackages, despite 5.14 being
+declared, and adapts qutebrowser accordingly.
 
-My `qutebrowser` stopped working on `nixos-20.09`:
-```
-$ qutebrowser 
-13:27:27 INFO: Could not load the Qt platform plugin "xcb" in "" even though it was found.
-13:27:27 CRITICAL: This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+'callPackage { pkgs = pkgs // { … }; }' does not work, because
+it does not take into account the recursive evaluation of nixpkgs:
 
-Available platform plugins are: wayland-egl, wayland, wayland-xcomposite-egl, wayland-xcomposite-glx, eglfs, linuxfb, minimal, minimalegl, offscreen, vnc, xcb.
+`pkgs/development/interpreters/python/default.nix` calls
+`pkgs/top-level/python-packages.nix` with `callPackage`.
+Thus, even if the former gets passed the updated `pkgs`,
+the latter always gets passed `pkgs.pkgs`.
 
-Fatal Python error: Aborted
+For the change in the qt5 version to apply consistently, 'pkgs.extend'
+must be used.
 
-Current thread 0x00007f3bbd085f40 (most recent call first):
-  File "/nix/store/3fvywg6zzkbp1kcjy0zxkx4yllr9d9xk-qutebrowser-1.13.1/lib/python3.8/site-packages/qutebrowser/app.py", line 508 in __init__
-  File "/nix/store/3fvywg6zzkbp1kcjy0zxkx4yllr9d9xk-qutebrowser-1.13.1/lib/python3.8/site-packages/qutebrowser/app.py", line 92 in run
-  File "/nix/store/3fvywg6zzkbp1kcjy0zxkx4yllr9d9xk-qutebrowser-1.13.1/lib/python3.8/site-packages/qutebrowser/qutebrowser.py", line 202 in main
-  File "/nix/store/3fvywg6zzkbp1kcjy0zxkx4yllr9d9xk-qutebrowser-1.13.1/bin/.qutebrowser-wrapped", line 9 in <module>
-Aborted (core dumped)
-```
-###### Things done
+qutebrowser only used the right qt5 version (5.15) because all
+pythonPackages used it anyway.
 
-This is a backport of #98197. I tested that this makes qutebrowser work again for me, but nothing more.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 626ce32e9fd52b8b73e499d29363e610be55c91e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98854
-base-commit: 40c9bae6c37d321be52faa66548892cf8441fb2d
+ .../interpreters/python/default.nix            |  2 +-
+ pkgs/top-level/all-packages.nix                | 18 +++++++++++++-----
+ 2 files changed, 14 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index e4230093e9c3..94422518b255 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -1,4 +1,4 @@
+-{ pkgs, lib }:
++{ pkgs }:
+ 
+ with pkgs;
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3a076f766791..57fab666bda7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10117,10 +10117,10 @@ in
+ 
+   pythonInterpreters = callPackage ./../development/interpreters/python {
+     # Overrides that apply to all Python interpreters
+-    pkgs = pkgs // {
+-      qt5 = pkgs.qt514;
+-      libsForQt5 = pkgs.libsForQt514;
+-    };
++    pkgs = pkgs.extend (final: _: {
++      qt5 = final.qt514;
++      libsForQt5 = final.libsForQt514;
++    });
+   };
+   inherit (pythonInterpreters) python27 python36 python37 python38 python39 python3Minimal pypy27 pypy36;
+ 
+@@ -22769,7 +22769,15 @@ in
+ 
+   quodlibet-xine-full = quodlibet-full.override { xineBackend = true; tag = "-xine-full"; };
+ 
+-  qutebrowser = libsForQt514.callPackage ../applications/networking/browsers/qutebrowser { };
++  qutebrowser = let
++    pkgs_ = pkgs.extend(_: prev: {
++      pythonInterpreters = prev.pythonInterpreters.override(oldAttrs: {
++        pkgs = oldAttrs.pkgs.extend(_: _: {
++          inherit (pkgs) qt5 libsForQt5;
++        });
++      });
++    });
++  in pkgs_.libsForQt5.callPackage ../applications/networking/browsers/qutebrowser { };
+ 
+   rabbitvcs = callPackage ../applications/version-management/rabbitvcs {};
+ 
