@@ -1,34 +1,60 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [20.09] pythonPackages.snowflake-connector-python: 2.2.10 -> 2.3.2, fix build
-Date: Sat, 26 Sep 2020 23:23:38 +0000
-Message-ID: <98897@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.snowflake-connector-python: 2.2.10 -> 2.3.2, fix build
+Date: Sat, 26 Sep 2020 23:23:39 +0000
+Message-ID: <98897.patch.612303df1fb2@nixpkgs.nixlore.dev>
+In-Reply-To: <98897@nixpkgs.nixlore.dev>
+References: <98897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98897/commits/612303df1fb2515130df84a945c60452ee48eaae
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHF: #97479
+the relaxed version constraints don't seem to be specific avoidance of
+buggy versions, just upstream cautiously prohibiting untested versions
 
-Backport of #98868
+if there *are* specific reasons, they're hidden away in upstream's jira
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 96f034655fcaa35f7f21f907c356c6569c186c96)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98897
-base-commit: e7c26a78e640d2a8032665c1f8d8e3f6078ddae5
+ .../snowflake-connector-python/default.nix               | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/snowflake-connector-python/default.nix b/pkgs/development/python-modules/snowflake-connector-python/default.nix
+index ae280eb96cc7..bdedfc0ed4b4 100644
+--- a/pkgs/development/python-modules/snowflake-connector-python/default.nix
++++ b/pkgs/development/python-modules/snowflake-connector-python/default.nix
+@@ -25,12 +25,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "snowflake-connector-python";
+-  version = "2.2.10";
++  version = "2.3.2";
+   disabled = isPy27;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0beba8eb9c1dec2782d52491d058256e1f5d9e010114a80ff3b8e3905be655fd";
++    sha256 = "0as7m736wgx684wssnvhvixjkqidnhxn9i98rcdgagr67s3akfdy";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -57,12 +57,15 @@ buildPythonPackage rec {
+ 
+   postPatch = ''
+     substituteInPlace setup.py \
+-      --replace "'cffi>=1.9,<1.14'," "'cffi~=1.9',"
++      --replace "'cryptography>=2.5.0,<3.0.0'," "'cryptography'," \
++      --replace "'idna<2.10'," "'idna'," \
++      --replace "'requests<2.24.0'," "'requests',"
+   '';
+ 
+   # tests are not working
+   # XXX: fix the tests
+   doCheck = false;
++  pythonImportsCheck = [ "snowflake" "snowflake.connector" ];
+ 
+   meta = with lib; {
+     description = "Snowflake Connector for Python";
