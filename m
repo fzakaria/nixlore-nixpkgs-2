@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] thunderbird, thunderbird-bin: 78.2.2 -> 78.3.0 [High security fix]
-Date: Sat, 26 Sep 2020 07:43:30 +0000
-Message-ID: <98628.c699451377@nixpkgs.nixlore.dev>
-In-Reply-To: <98628@nixpkgs.nixlore.dev>
-References: <98628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hotdoc: init at 0.12.2
+Date: Sat, 26 Sep 2020 07:47:13 +0000
+Message-ID: <98767.rc495428740@nixpkgs.nixlore.dev>
+In-Reply-To: <98767.rc495340185@nixpkgs.nixlore.dev>
+References: <98767@nixpkgs.nixlore.dev> <98767.rc495340185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98628#issuecomment-699451377
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98767#discussion_r495428740
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's [78.3.1](https://www.thunderbird.net/en-US/thunderbird/78.3.1/releasenotes/) now, so I suppose we skip to that directly.
+> diff --git a/pkgs/development/python-modules/setuptools-pep8/default.nix b/pkgs/development/python-modules/setuptools-pep8/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    pep8
+> +  ];
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "This package exposes the pep8 style guide checker as a sub-command of setup.py";
+> +    homepage = "https://pypi.python.org/pypi/setuptools-pep8";
+> +    license = licenses.bsd3;
+> +    maintainers = with lib.maintainers; [ doronbehar ];
+
+Done.
