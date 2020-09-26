@@ -1,27 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.requests-hawk: init at 1.0.1
-Date: Sat, 26 Sep 2020 19:35:33 +0000
-Message-ID: <98881.rc495488283@nixpkgs.nixlore.dev>
-In-Reply-To: <98881.rc495487027@nixpkgs.nixlore.dev>
-References: <98881@nixpkgs.nixlore.dev> <98881.rc495487027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/update-users-groups: /etc/shadow owned by root:shadow
+Date: Sat, 26 Sep 2020 19:37:58 +0000
+Message-ID: <98676.merged.1601149078@nixpkgs.nixlore.dev>
+In-Reply-To: <98676@nixpkgs.nixlore.dev>
+References: <98676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98881#discussion_r495488283
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98676
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/requests-hawk/default.nix b/pkgs/development/python-modules/requests-hawk/default.nix
-> @@ -0,0 +1,21 @@
-> [...]
-> +
-> +  propagatedBuildInputs = [ mohawk requests ];
-> +
-> +  meta = {
-> +    description = "Hawk authentication strategy for the requests python library.";
-> +    homepage = "https://github.com/sam-washington/requests-hawk";
-> +    license = licenses.asl20;
-> +    maintainers = [ ];
-
-There's over 3000 python packages in nixpkgs, it's nice to have other have context on a package.
+Merged into master as c4d016a28b268e7b79044e647890830eaac047cb.
