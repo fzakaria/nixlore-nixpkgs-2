@@ -1,36 +1,69 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] pythonPackages.accupy: remove perfplot from checkInputs, fixing build
-Date: Sat, 26 Sep 2020 23:01:25 +0000
-Message-ID: <98893@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.accupy: remove perfplot from checkInputs
+Date: Sat, 26 Sep 2020 23:01:26 +0000
+Message-ID: <98893.patch.9f7fe03412e0@nixpkgs.nixlore.dev>
+In-Reply-To: <98893@nixpkgs.nixlore.dev>
+References: <98893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98893/commits/9f7fe03412e033ab61f6b4988179ec0fabe1d8dc
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHF: #97479
+they were only used for performance tests that aren't useful to us -
+disabling these tests allows us to decouple from an unnecessary build
+dependency.
 
-Backport of #98860
+convert to pytestCheckHook.
 
-Again, still broken on darwin for now.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 99175cfbf6c75f85ac7b4c7d17a28d0b7e1e2fad)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98893
-base-commit: a90e5950688b5f02a0cef98cbac1d21e8e3bc83e
+ .../python-modules/accupy/default.nix            | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/accupy/default.nix b/pkgs/development/python-modules/accupy/default.nix
+index f8d56159cc59..f36e12b365ab 100644
+--- a/pkgs/development/python-modules/accupy/default.nix
++++ b/pkgs/development/python-modules/accupy/default.nix
+@@ -7,9 +7,8 @@
+ , pybind11
+ , pyfma
+ , eigen
+-, pytest
++, pytestCheckHook
+ , matplotlib
+-, perfplot
+ , isPy27
+ }:
+ 
+@@ -35,9 +34,8 @@ buildPythonPackage rec {
+   ];
+ 
+   checkInputs = [
+-    pytest
++    pytestCheckHook
+     matplotlib
+-    perfplot
+   ];
+ 
+   postConfigure = ''
+@@ -49,9 +47,15 @@ buildPythonPackage rec {
+     export HOME=$(mktemp -d)
+   '';
+ 
+-  checkPhase = ''
+-    pytest test
++  # performance tests aren't useful to us and disabling them allows us to
++  # decouple ourselves from an unnecessary build dep
++  preCheck = ''
++    for f in test/test*.py ; do
++      substituteInPlace $f --replace 'import perfplot' ""
++    done
+   '';
++  disabledTests = [ "test_speed_comparison1" "test_speed_comparison2" ];
++  pythonImportsCheck = [ "accupy" ];
+ 
+   meta = with lib; {
+     description = "Accurate sums and dot products for Python";
