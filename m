@@ -1,38 +1,29 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] marwaita: 7.6.1 -> 7.7
-Date: Sat, 26 Sep 2020 12:26:37 +0000
-Message-ID: <98857.patch.e8100d9fef65@nixpkgs.nixlore.dev>
-In-Reply-To: <98857@nixpkgs.nixlore.dev>
-References: <98857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform: Allow impure cache.
+Date: Sat, 26 Sep 2020 12:28:38 +0000
+Message-ID: <98813.rc495452026@nixpkgs.nixlore.dev>
+In-Reply-To: <98813.patch.f7745fd1c0e6@nixpkgs.nixlore.dev>
+References: <98813@nixpkgs.nixlore.dev> <98813.patch.f7745fd1c0e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98857/commits/e8100d9fef65f113dcdf0175340d9d89f6bc597b
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98813#discussion_r495452026
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/marwaita/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
+> @@ -75,8 +80,17 @@ let
+> [...]
+> +
+> +  releaseDirPrefix = if impureCacheDir == null
+> +    then "target"
+> +    else
+> +      assert
+> +        stdenv.lib.assertMsg (stdenv.lib.hasPrefix "/" impureCacheDir)
+> +        "impureCacheDir must be an absolute path.";
+> +      impureCacheDir;
 
-diff --git a/pkgs/data/themes/marwaita/default.nix b/pkgs/data/themes/marwaita/default.nix
-index 291f437c3ea5..b50eb855a969 100644
---- a/pkgs/data/themes/marwaita/default.nix
-+++ b/pkgs/data/themes/marwaita/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "marwaita";
--  version = "7.6.1";
-+  version = "7.7";
- 
-   src = fetchFromGitHub {
-     owner = "darkomarko42";
-     repo = pname;
-     rev = version;
--    sha256 = "1n7flwrngwh6gmh72j40apf8qk52162m93hsfhgxzrivkhg37zi0";
-+    sha256 = "09r9ggngskazddhcm9c2n0cjc4qs9215vyri4i02cbp1jl82kwvg";
-   };
- 
-   buildInputs = [
+Maybe `impureCacheDir` could just be renamed `cacheDir` (or perhaps `targetDir`) with the default set to `"target"`? Then this absolute path check is not necessary.
+
+I think this would be a good compromise, because then the derivation does not encourage impure use, but anyone who is willing to disable the Nix sandbox could still set it to an absolute directory. I guess setting `CARGO_TARGET_DIR` to `target` as a result does not have a negative impact, except for causing a lot of rebuilds ;).
