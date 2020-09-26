@@ -1,17 +1,15 @@
-From: "redvers" <redvers@users.noreply.github.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ponyc: update 0.38.1
-Date: Sat, 26 Sep 2020 19:41:56 +0000
-Message-ID: <98598.c699539492@nixpkgs.nixlore.dev>
-In-Reply-To: <98598@nixpkgs.nixlore.dev>
-References: <98598@nixpkgs.nixlore.dev>
+Subject: Re: [20.09] qutebrowser does not start
+Date: Sat, 26 Sep 2020 19:42:26 +0000
+Message-ID: <98885.c699539543@nixpkgs.nixlore.dev>
+In-Reply-To: <98885@nixpkgs.nixlore.dev>
+References: <98885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98598#issuecomment-699539492
-X-GitHub-Login: redvers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98885#issuecomment-699539543
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Emergency Release as mentioned above.
-
-Fixes a double-free bug.
+maintainers are @jagajaga @rnhmjoj @ebzzry
