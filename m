@@ -1,42 +1,37 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] vlc: do not build with every Qt version
-Date: Sat, 26 Sep 2020 10:47:33 +0000
-Message-ID: <98846.patch.9eb4c70c74e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] phonon-backend-vlc: use libvlc
+Date: Sat, 26 Sep 2020 10:47:34 +0000
+Message-ID: <98846.patch.fff4504bc9b4@nixpkgs.nixlore.dev>
 In-Reply-To: <98846@nixpkgs.nixlore.dev>
 References: <98846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98846/commits/9eb4c70c74e6cc22bf59a1157eb23e4e9d7bfb84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98846/commits/fff4504bc9b4d4a9e487b56c8f73b77eb98ae519
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is no longer necessary to build vlc with every Qt version now that we have a
-Qt-less libvlc.
 ---
- pkgs/top-level/all-packages.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/development/libraries/phonon/backends/vlc.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 068ddee1f883..4d1bd25da338 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15144,8 +15144,6 @@ in
+diff --git a/pkgs/development/libraries/phonon/backends/vlc.nix b/pkgs/development/libraries/phonon/backends/vlc.nix
+index d152afd45340..d54ee6e56304 100644
+--- a/pkgs/development/libraries/phonon/backends/vlc.nix
++++ b/pkgs/development/libraries/phonon/backends/vlc.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, cmake, phonon, pkgconfig, vlc
++{ stdenv, lib, fetchurl, cmake, phonon, pkgconfig, libvlc
+ , extra-cmake-modules, qttools, qtbase, qtx11extras
+ , debug ? false
+ }:
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
  
-     telepathy = callPackage ../development/libraries/telepathy/qt { };
- 
--    vlc = callPackage ../applications/video/vlc {};
--
-     qtwebkit-plugins = callPackage ../development/libraries/qtwebkit-plugins { };
- 
-   };
-@@ -23926,7 +23924,7 @@ in
- 
-   vkeybd = callPackage ../applications/audio/vkeybd {};
- 
--  vlc = libsForQt514.vlc;
-+  vlc = libsForQt514.callPackage ../applications/video/vlc {};
- 
-   vlc_qt5 = vlc;
- 
+   buildInputs = [
+     phonon
+-    vlc
++    libvlc
+     qtbase
+     qtx11extras
+   ];
