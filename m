@@ -1,33 +1,31 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "Richard Marko" <srk@48.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ghc8102Binary integer simple fix
-Date: Sat, 26 Sep 2020 12:38:01 +0000
-Message-ID: <98859@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Revert "haskell.ghc8102Binary: fix extra inputs"
+Date: Sat, 26 Sep 2020 12:38:02 +0000
+Message-ID: <98859.patch.48f7d5f4497c@nixpkgs.nixlore.dev>
+In-Reply-To: <98859@nixpkgs.nixlore.dev>
+References: <98859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98859/commits/48f7d5f4497c83667558b4af9ce6d90f43a89486
 X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Follow-up to #98808. CC @jonringer
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This reverts commit fb719d957f9addd3adf01ec44c0adaf68eb20282.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98859
-base-commit: b50431ffb2d19433240fd0953c8f0a69959e6e89
+ pkgs/development/compilers/ghc/8.10.2-binary.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/ghc/8.10.2-binary.nix b/pkgs/development/compilers/ghc/8.10.2-binary.nix
+index 87d341a10f1f..8dbe6bdae1a0 100644
+--- a/pkgs/development/compilers/ghc/8.10.2-binary.nix
++++ b/pkgs/development/compilers/ghc/8.10.2-binary.nix
+@@ -2,7 +2,6 @@
+ , fetchurl, perl, gcc
+ , ncurses6, gmp, glibc, libiconv
+ , llvmPackages
+-, ...
+ }:
+ 
+ # Prebuilt only does native
