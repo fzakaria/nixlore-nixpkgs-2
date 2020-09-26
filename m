@@ -1,60 +1,39 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] libsForQt5.soqt: 1.6.0a -> 1.6.0
-Date: Sat, 26 Sep 2020 10:32:14 +0000
-Message-ID: <98845.patch.0b536960acc8@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python3Packages.pivy: 0.6.5a2 -> 0.6.5
+Date: Sat, 26 Sep 2020 10:32:15 +0000
+Message-ID: <98845.patch.96dfa21d37d1@nixpkgs.nixlore.dev>
 In-Reply-To: <98845@nixpkgs.nixlore.dev>
 References: <98845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98845/commits/0b536960acc8389dd54e63389afbe1982688fc52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98845/commits/96dfa21d37d1e29bfee1057571c7546c8b0684df
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/soqt/default.nix | 25 +++++++++------------
- 1 file changed, 11 insertions(+), 14 deletions(-)
+ pkgs/development/python-modules/pivy/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/soqt/default.nix b/pkgs/development/libraries/soqt/default.nix
-index 7a4e6c45cf2e..de11407e12b9 100644
---- a/pkgs/development/libraries/soqt/default.nix
-+++ b/pkgs/development/libraries/soqt/default.nix
-@@ -1,26 +1,23 @@
--{ fetchhg, stdenv, coin3d, qtbase, cmake, pkgconfig }:
-+{ fetchurl, stdenv, coin3d, qtbase, cmake, pkgconfig }:
+diff --git a/pkgs/development/python-modules/pivy/default.nix b/pkgs/development/python-modules/pivy/default.nix
+index 8f1b7de92b9c..3d3f93f21a27 100644
+--- a/pkgs/development/python-modules/pivy/default.nix
++++ b/pkgs/development/python-modules/pivy/default.nix
+@@ -2,13 +2,13 @@
  
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   pname = "soqt";
--  version = "1.6.0a";
-+  version = "1.6.0";
+ buildPythonPackage rec {
+   pname = "pivy";
+-  version = "0.6.5a2";
++  version = "0.6.5";
  
--  src = fetchhg {
--    url = "https://bitbucket.org/Coin3D/soqt";
--    rev = "5f2afb4890e0059eb27e1671f980d10ebfb9e762";
--    sha256 = "0j9lsci4cx95v16l0jaky0vzh4lbdliwz7wc17442ihjaqiqmv8m";
--    fetchSubrepos = true;
-+  src = fetchurl {
-+    url = "https://github.com/coin3d/soqt/releases/download/SoQt-${version}/soqt-${version}-src.tar.gz";
-+    sha256 = "07qfljy286vb7y1p93205zn9sp1lpn0rcrqm5010gj87kzsmllwz";
+   src = fetchFromGitHub {
+-    owner = "FreeCAD";
++    owner = "coin3d";
+     repo = "pivy";
+     rev = version;
+-    sha256 = "1w03jaha36bjyfaz8hchnv8yrkm5715w15crhd3qrlagz8fs38hm";
++    sha256 = "0vids7sxk8w5vr73xdnf8xdci71a7syl6cd35aiisppbqyyfmykx";
    };
  
-   buildInputs = [ coin3d qtbase ];
- 
-   nativeBuildInputs = [ cmake pkgconfig ];
- 
--  meta = {
--    homepage = "https://bitbucket.org/Coin3D/coin/wiki/Home";
--    license = stdenv.lib.licenses.gpl2Plus;
-+  meta = with stdenv.lib; {
-+    homepage = "https://github.com/coin3d/soqt";
-+    license = licenses.bsd3;
-     description = "Glue between Coin high-level 3D visualization library and Qt";
--
--    maintainers = [ stdenv.lib.maintainers.viric ];
--    platforms = stdenv.lib.platforms.linux;
-+    maintainers = with maintainers; [ gebner viric ];
-+    platforms = platforms.linux;
-   };
- }
+   nativeBuildInputs = with pkgs; [
