@@ -1,58 +1,57 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] coin3d: unstable-2019-06-12 -> 4.0.0
-Date: Sat, 26 Sep 2020 10:32:13 +0000
-Message-ID: <98845.patch.11dd6f4584da@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] libsForQt5.soqt: 1.6.0a -> 1.6.0
+Date: Sat, 26 Sep 2020 10:32:14 +0000
+Message-ID: <98845.patch.0b536960acc8@nixpkgs.nixlore.dev>
 In-Reply-To: <98845@nixpkgs.nixlore.dev>
 References: <98845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98845/commits/11dd6f4584da61c336c83b046aab54b5f8b59398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98845/commits/0b536960acc8389dd54e63389afbe1982688fc52
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/coin3d/default.nix | 24 +++++++++----------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+ pkgs/development/libraries/soqt/default.nix | 25 +++++++++------------
+ 1 file changed, 11 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/libraries/coin3d/default.nix b/pkgs/development/libraries/coin3d/default.nix
-index 634ac27058bb..7fd676372534 100644
---- a/pkgs/development/libraries/coin3d/default.nix
-+++ b/pkgs/development/libraries/coin3d/default.nix
-@@ -1,14 +1,14 @@
--{ fetchFromBitbucket, stdenv, boost, cmake, libGL, libGLU }:
-+{ fetchFromGitHub, stdenv, boost, cmake, libGL, libGLU }:
+diff --git a/pkgs/development/libraries/soqt/default.nix b/pkgs/development/libraries/soqt/default.nix
+index 7a4e6c45cf2e..de11407e12b9 100644
+--- a/pkgs/development/libraries/soqt/default.nix
++++ b/pkgs/development/libraries/soqt/default.nix
+@@ -1,26 +1,23 @@
+-{ fetchhg, stdenv, coin3d, qtbase, cmake, pkgconfig }:
++{ fetchurl, stdenv, coin3d, qtbase, cmake, pkgconfig }:
  
 -stdenv.mkDerivation {
 +stdenv.mkDerivation rec {
-   pname = "coin";
--  version = "unstable-2019-06-12";
-+  version = "4.0.0";
+   pname = "soqt";
+-  version = "1.6.0a";
++  version = "1.6.0";
  
--  src = fetchFromBitbucket {
--    owner = "Coin3D";
-+  src = fetchFromGitHub {
-+    owner = "coin3d";
-     repo = "coin";
--    rev = "8d860d7ba112b22c4e9b289268fd8b3625ab81d3";
--    sha256 = "1cpncljqvw28k5wvpgchv593nayhby5gwpvbnyllc9hb9ms816xn";
-+    rev = "Coin-${version}";
-+    sha256 = "1ayg0hl8wanhadahm5xbghghxw1qjwqbrs3dl3ngnff027hsyf8p";
+-  src = fetchhg {
+-    url = "https://bitbucket.org/Coin3D/soqt";
+-    rev = "5f2afb4890e0059eb27e1671f980d10ebfb9e762";
+-    sha256 = "0j9lsci4cx95v16l0jaky0vzh4lbdliwz7wc17442ihjaqiqmv8m";
+-    fetchSubrepos = true;
++  src = fetchurl {
++    url = "https://github.com/coin3d/soqt/releases/download/SoQt-${version}/soqt-${version}-src.tar.gz";
++    sha256 = "07qfljy286vb7y1p93205zn9sp1lpn0rcrqm5010gj87kzsmllwz";
    };
  
-   postPatch = ''
-@@ -18,11 +18,11 @@ stdenv.mkDerivation {
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [ boost libGL libGLU ];
+   buildInputs = [ coin3d qtbase ];
+ 
+   nativeBuildInputs = [ cmake pkgconfig ];
  
 -  meta = {
 -    homepage = "https://bitbucket.org/Coin3D/coin/wiki/Home";
 -    license = stdenv.lib.licenses.gpl2Plus;
 +  meta = with stdenv.lib; {
-+    homepage = "https://github.com/coin3d/coin";
++    homepage = "https://github.com/coin3d/soqt";
 +    license = licenses.bsd3;
-     description = "High-level, retained-mode toolkit for effective 3D graphics development";
+     description = "Glue between Coin high-level 3D visualization library and Qt";
+-
 -    maintainers = [ stdenv.lib.maintainers.viric ];
 -    platforms = stdenv.lib.platforms.linux;
 +    maintainers = with maintainers; [ gebner viric ];
