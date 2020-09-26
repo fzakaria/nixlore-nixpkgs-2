@@ -1,34 +1,29 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.snowflake-sqlalchemy: add pythonImportsCheck
-Date: Sat, 26 Sep 2020 23:23:40 +0000
-Message-ID: <98897.patch.4fb8141281e9@nixpkgs.nixlore.dev>
-In-Reply-To: <98897@nixpkgs.nixlore.dev>
-References: <98897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ponyc: update 0.38.1
+Date: Sat, 26 Sep 2020 23:24:02 +0000
+Message-ID: <98598.rc495505412@nixpkgs.nixlore.dev>
+In-Reply-To: <98598.patch.4646ca81d285@nixpkgs.nixlore.dev>
+References: <98598@nixpkgs.nixlore.dev> <98598.patch.4646ca81d285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98897/commits/4fb8141281e9cd4ae182e69a4db6bcb42b93968f
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98598#discussion_r495505412
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-better than nothing
+> diff --git a/pkgs/development/compilers/ponyc/default.nix b/pkgs/development/compilers/ponyc/default.nix
+> @@ -1,85 +1,114 @@
+> [...]
+> -    # Remove impure system refs
+> +    # Patching CMakeList to remove all the download code which will fail inside
+> +    # the sandbox.
+> +    sed -i -e '31,99d' lib/CMakeLists.txt
+> +    substituteInPlace lib/CMakeLists.txt \
+> +        --replace 'URL https://github.com/google/benchmark/archive/v1.5.0.tar.gz' \
+> +                  'SOURCE_DIR gbenchmark-prefix/src/benchmark' \
+> +        --replace 'https://github.com/google/googletest/archive/release-1.8.1.tar.gz' '${googletest}'
 
-(cherry picked from commit 70ae442fcfcb5eaf21ed1c2c82c17f11eedfa13e)
----
- .../development/python-modules/snowflake-sqlalchemy/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/python-modules/snowflake-sqlalchemy/default.nix b/pkgs/development/python-modules/snowflake-sqlalchemy/default.nix
-index 4a44c3207058..0eb0b6bebec6 100644
---- a/pkgs/development/python-modules/snowflake-sqlalchemy/default.nix
-+++ b/pkgs/development/python-modules/snowflake-sqlalchemy/default.nix
-@@ -19,6 +19,8 @@ buildPythonPackage rec {
-     snowflake-connector-python
-   ];
- 
-+  pythonImportsCheck = [ "snowflake.sqlalchemy" ];
-+
-   meta = with lib; {
-     description = "Snowflake SQLAlchemy Dialect";
-     homepage = "https://www.snowflake.net/";
+```suggestion
+        --replace 'https://github.com/google/googletest/archive/release-1.8.1.tar.gz' "$googletest"
+```
