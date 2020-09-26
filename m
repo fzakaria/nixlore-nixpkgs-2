@@ -1,29 +1,24 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.requests-hawk: init at 1.0.1
-Date: Sat, 26 Sep 2020 19:20:42 +0000
-Message-ID: <98881.rc495487069@nixpkgs.nixlore.dev>
-In-Reply-To: <98881.patch.6919039d750c@nixpkgs.nixlore.dev>
-References: <98881@nixpkgs.nixlore.dev> <98881.patch.6919039d750c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.accupy: remove perfplot from checkInputs, fixing build
+Date: Sat, 26 Sep 2020 19:22:15 +0000
+Message-ID: <98860.r497025846@nixpkgs.nixlore.dev>
+In-Reply-To: <98860@nixpkgs.nixlore.dev>
+References: <98860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98881#discussion_r495487069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98860#pullrequestreview-497025846
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/requests-hawk/default.nix b/pkgs/development/python-modules/requests-hawk/default.nix
-> @@ -0,0 +1,21 @@
-> [...]
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "1qcga289yr6qlkmc6fjk0ia6l5cg0galklpdzpslf1y8ky9zb7rl";
-> +  };
-> +
-> +  propagatedBuildInputs = [ mohawk requests ];
-> +
-> +  meta = {
+Approved.
 
-```suggestion
-  meta = with lib; {
-```
+LGTM
+
+Result of nixpkgs-review pr 98860 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- python37Packages.accupy
+- python38Packages.accupy
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
