@@ -1,35 +1,37 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/25] [20.09] mate: update stable packages
-Date: Sat, 26 Sep 2020 14:51:32 +0000
-Message-ID: <98867@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/25] mate.caja-extensions: 1.24.0 -> 1.24.1
+Date: Sat, 26 Sep 2020 14:51:33 +0000
+Message-ID: <98867.patch.40c952f6e6b7@nixpkgs.nixlore.dev>
+In-Reply-To: <98867@nixpkgs.nixlore.dev>
+References: <98867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98867/commits/40c952f6e6b7514cd5264033584dd8128052df7e
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport of https://github.com/NixOS/nixpkgs/pull/98225
-
-cc @worldofpeace
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 3a7d037416374fad91b2decc8950745798188935)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98867
-base-commit: aba5f002d180f811929840710ba0d414e36bb3b5
+ pkgs/desktops/mate/caja-extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/caja-extensions/default.nix b/pkgs/desktops/mate/caja-extensions/default.nix
+index 89191dc302b1..d71d72ce1886 100644
+--- a/pkgs/desktops/mate/caja-extensions/default.nix
++++ b/pkgs/desktops/mate/caja-extensions/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "caja-extensions";
+-  version = "1.24.0";
++  version = "1.24.1";
+ 
+   src = fetchurl {
+     url = "https://pub.mate-desktop.org/releases/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "175v5c05nrdliya23rbqma49alldq67dklmvpq18nq71sfry4pp6";
++    sha256 = "13jkynanqj8snys0if8lv6yx1y0jrm778s2152n4x65hsghc6cw5";
+   };
+ 
+   nativeBuildInputs = [
