@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] thunderbird, thunderbird-bin: 78.2.2 -> 78.3.0 [High security fix]
-Date: Sat, 26 Sep 2020 11:25:18 +0000
-Message-ID: <98628.c699482596@nixpkgs.nixlore.dev>
-In-Reply-To: <98628@nixpkgs.nixlore.dev>
-References: <98628@nixpkgs.nixlore.dev>
+Subject: Re: Terraform 0.13 providers update strategy
+Date: Sat, 26 Sep 2020 11:39:24 +0000
+Message-ID: <98652.c699484032@nixpkgs.nixlore.dev>
+In-Reply-To: <98652@nixpkgs.nixlore.dev>
+References: <98652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98628#issuecomment-699482596
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98652#issuecomment-699484032
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll be now trying them out when backported to 20.0x.
+Since it's a big refactor, I think it's okay to drop non-standard providers. Those can be re-added later by extending the set of providers using purely nix code.
