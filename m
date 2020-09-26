@@ -1,20 +1,33 @@
-From: "ento" <ento@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zerobin: update to v1.0.5
-Date: Sat, 26 Sep 2020 23:18:39 +0000
-Message-ID: <98734.r497034299@nixpkgs.nixlore.dev>
-In-Reply-To: <98734@nixpkgs.nixlore.dev>
-References: <98734@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.entrypoint2: init at 0.2.1
+Date: Sat, 26 Sep 2020 23:18:54 +0000
+Message-ID: <98895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98734#pullrequestreview-497034299
-X-GitHub-Login: ento
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98895
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(I'm following the PR template's suggestion to review open PRs to pay back/forward the work of reviewing, and this is my first time reviewing a nixpkgs PR. I'll defer to experienced reviewers regarding best practices followed in this repo.)
+###### Motivation for this change
 
-Reviewed points:
-* Ensure that the commit text fits the guidelines.
-* Built the package locally on Debian/x86_64.
-* Executable runs on Debian/x86_64. (Failed with an error; commented with a diff that made it run)
+ZHF: `pyscreenshot` failing due to missing this dependency.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98895
+base-commit: 40efae06a7f90fb418b2b8d88518507213c72435
