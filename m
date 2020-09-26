@@ -1,15 +1,27 @@
-From: "hugolgst" <hugolgst@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hugolgst/vimsence: Init at 2020-06-30
-Date: Sat, 26 Sep 2020 19:47:04 +0000
-Message-ID: <98874.c699540014@nixpkgs.nixlore.dev>
-In-Reply-To: <98874@nixpkgs.nixlore.dev>
-References: <98874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.requests-hawk: init at 1.0.1
+Date: Sat, 26 Sep 2020 19:50:53 +0000
+Message-ID: <98881.rc495489489@nixpkgs.nixlore.dev>
+In-Reply-To: <98881.rc495487027@nixpkgs.nixlore.dev>
+References: <98881@nixpkgs.nixlore.dev> <98881.rc495487027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98874#issuecomment-699540014
-X-GitHub-Login: hugolgst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98881#discussion_r495489489
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All done @jonringer, thanks for the tips.
+> diff --git a/pkgs/development/python-modules/requests-hawk/default.nix b/pkgs/development/python-modules/requests-hawk/default.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +
+> +  propagatedBuildInputs = [ mohawk requests ];
+> +
+> +  meta = {
+> +    description = "Hawk authentication strategy for the requests python library.";
+> +    homepage = "https://github.com/sam-washington/requests-hawk";
+> +    license = licenses.asl20;
+> +    maintainers = [ ];
+
+Done!
