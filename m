@@ -1,15 +1,27 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icewm: 1.7.0 -> 1.8.1
-Date: Sat, 26 Sep 2020 00:47:34 +0000
-Message-ID: <98555.merged.1601081254@nixpkgs.nixlore.dev>
-In-Reply-To: <98555@nixpkgs.nixlore.dev>
-References: <98555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] GNOME 3.38
+Date: Sat, 26 Sep 2020 01:24:54 +0000
+Message-ID: <98316.rc495364315@nixpkgs.nixlore.dev>
+In-Reply-To: <98316@nixpkgs.nixlore.dev>
+References: <98316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98555
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316#discussion_r495364315
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f0531eb99b450d54c3d4808364fe3d691db20b8.
+> diff --git a/pkgs/desktops/gnome-3/core/mutter/3.34/default.nix b/pkgs/desktops/gnome-3/core/mutter/3.34/default.nix
+> @@ -105,47 +104,14 @@ stdenv.mkDerivation rec {
+> [...]
+> +    ./0001-EGL-Include-EGL-eglmesaext.h.patch
+> +    ./0002-drop-inheritable.patch
+> +    ./0003-Fix-glitches-in-gala.patch
+> +    ./0004-build-use-get_pkgconfig_variable-for-sysprof-dbusdir.patch
+> +    ./0005-profiler-track-changes-in-GLib-and-Sysprof.patch
+> +    ./0006-meta-Add-missing-display.h-to-meta-workspace-manager.h.patch
+> +    ./0007-build-bump-ABI-to-sysprof-capture-4.patch
+> +    ./0008-fix-paths.patch
+
+This seems to be missing `substituteAll`.
