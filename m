@@ -1,10 +1,12 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] boost: fix segfaults on ppc64
-Date: Sat, 26 Sep 2020 03:37:30 +0000
-Message-ID: <98822@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] boost: fix segfaults on ppc64
+Date: Sat, 26 Sep 2020 03:37:31 +0000
+Message-ID: <98822.patch.969afc43f4c1@nixpkgs.nixlore.dev>
+In-Reply-To: <98822@nixpkgs.nixlore.dev>
+References: <98822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98822/commits/969afc43f4c1fd4503d20467f89b4660b5065fe1
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,23 +26,33 @@ which is merged into boost as of v1.71.0.
 This feature was introduced (with the bug) in
 boost v1.61 and was fixed in v1.71. So we apply
 the patch to all versions in that range.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions - non-NixOS ppc64le, x86_64 (no change)
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after) (should have NO IMPACT on non-ppc64 platforms)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98822
-base-commit: b542b692e899eea946b670bf6090b12d714c2ba4
+ pkgs/development/libraries/boost/generic.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
+index 8295be238fc5..3d005ff22194 100644
+--- a/pkgs/development/libraries/boost/generic.nix
++++ b/pkgs/development/libraries/boost/generic.nix
+@@ -1,4 +1,5 @@
+ { stdenv, icu, expat, zlib, bzip2, python, fixDarwinDylibNames, libiconv
++, fetchpatch
+ , which
+ , buildPackages
+ , toolset ? /**/ if stdenv.cc.isClang  then "clang"
+@@ -113,6 +114,15 @@ stdenv.mkDerivation {
+     if version == "1.55.0"
+     then ./darwin-1.55-no-system-python.patch
+     else ./darwin-no-system-python.patch)
++  # Fix boost-context segmentation faults on ppc64 due to ABI violation
++  ++ optional (with stdenv.hostPlatform; isPower && is64bit &&
++               versionAtLeast version "1.61" && # feature + bug introduced here
++               versionOlder version "1.71") (fetchpatch {
++    url = https://github.com/boostorg/context/commit/2354eca9b776a6739112833f64754108cc0d1dc5.patch;
++    sha256 = "067m4bjpmcanqvg28djax9a10avmdwhlpfx6gn73kbqqq70dnz29";
++    stripLen = 1;
++    extraPrefix = "libs/context/";
++  })
+   ++ optional (and (versionAtLeast version "1.70") (!versionAtLeast version "1.73")) ./cmake-paths.patch
+   ++ optional (versionAtLeast version "1.73") ./cmake-paths-173.patch;
+ 
