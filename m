@@ -1,33 +1,31 @@
-From: "rapenne-s" <rapenne-s@users.noreply.github.com>
+From: =?utf-8?q?Sol=C3=A8ne_Rapenne?= <solene@perso.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sacc: 1.01 -> 1.02
-Date: Sat, 26 Sep 2020 11:18:24 +0000
-Message-ID: <98850@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sacc: 1.01 -> 1.02
+Date: Sat, 26 Sep 2020 11:18:25 +0000
+Message-ID: <98850.patch.cd0b6314e7db@nixpkgs.nixlore.dev>
+In-Reply-To: <98850@nixpkgs.nixlore.dev>
+References: <98850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98850/commits/cd0b6314e7db6d72cbdf6185b5250985dfe4110c
 X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Software update
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98850
-base-commit: b10e170cb381a488e10d317f8ff90eeec2a1e371
+ pkgs/applications/networking/gopher/sacc/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/gopher/sacc/default.nix b/pkgs/applications/networking/gopher/sacc/default.nix
+index 71726056a554..b12e53284f23 100644
+--- a/pkgs/applications/networking/gopher/sacc/default.nix
++++ b/pkgs/applications/networking/gopher/sacc/default.nix
+@@ -4,7 +4,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "sacc";
+-  version = "1.01";
++  version = "1.02";
+ 
+   src = fetchgit {
+     url = "git://bitreich.org/sacc";
