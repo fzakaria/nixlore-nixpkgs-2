@@ -1,43 +1,83 @@
-From: "ikervagyok" <ikervagyok@users.noreply.github.com>
+From: "Balazs Lengyel" <ikervagyok@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linux-next: new function to ease testing the newest kernels
-Date: Sat, 26 Sep 2020 14:10:47 +0000
-Message-ID: <98865@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linux_next: new function to ease testing the newest kernels
+Date: Sat, 26 Sep 2020 14:10:48 +0000
+Message-ID: <98865.patch.25ffbb973bfc@nixpkgs.nixlore.dev>
+In-Reply-To: <98865@nixpkgs.nixlore.dev>
+References: <98865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98865/commits/25ffbb973bfcc3b75f73987ceffe5bbad03b15b7
 X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Getting some tests done with the newest upstream patches without a lot of fiddling around.
-
-###### Things done
-Added a new function `linux_next` and a corresponding `linuxPackages_next`. These take a as an argument a set containing a date, a hash and maybe a version string (if `linux_testing` and the upstream RC version differ).
-
-usage:
-```
-  boot.kernelPackages = pkgs.linuxPackages_next {
-#   date = "20200924";
-#   sha256 = "0r0vpa7k7pw6kq5200p9bf0xnmlya14lirdlbf6zmb9l04lcxxd3";
-    date = "20200925";
-    sha256 = "08kna2qn32ds8fs45gh74i0n9l8nx7ng3gj8rk58v4sip69snzgh";
-#  version = "5.9.0-rc6-next";
-  };
-```
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98865
-base-commit: 89b4d1741bf4c8ccc091923fe44bb4ffee30e600
+ pkgs/os-specific/linux/kernel/linux-next.nix | 17 +++++++++++++++
+ pkgs/top-level/all-packages.nix              | 22 ++++++++++++++++++++
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/kernel/linux-next.nix
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-next.nix b/pkgs/os-specific/linux/kernel/linux-next.nix
+new file mode 100644
+index 000000000000..7c9a84e064b1
+--- /dev/null
++++ b/pkgs/os-specific/linux/kernel/linux-next.nix
+@@ -0,0 +1,17 @@
++{ stdenv, buildPackages, fetchurl, perl, buildLinux, modDirVersionArg ? null, lib, date, version, sha256, ... } @ args:
++
++with stdenv.lib;
++
++buildLinux (args // rec {
++  inherit version;
++
++  modDirVersion = if modDirVersionArg == null
++    then lib.strings.concatStringsSep "-" [ version date ]
++    else modDirVersionArg;
++
++  src = fetchurl {
++    url = "https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/snapshot/linux-next-next-${date}.tar.gz";
++    inherit sha256;
++  };
++
++} // (args.argsOverride or {}))
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bec49463f9d0..2d48020c252b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19040,6 +19040,27 @@ in
+     ];
+   };
+ 
++  # Needs a `date` and a `sha256` argument. If version differs from `linux_testing` it also needs
++  # `extraMeta.branch` and `extraMeta.rc`.
++  linux_next = args: with lib;
++    let
++      defaultArgs = {
++        extraMeta.branch = linux_testing.meta.branch;
++        extraMeta.rc = last (splitString "-" linux_testing.version);
++        kernelPatches = linux_testing.kernelPatches;
++        sha256 = fakeSha256;
++      };
++      combined = recursiveUpdate defaultArgs args;
++      realArgs = { inherit version; } // combined;
++      version =
++        let branch = combined.extraMeta.branch + ".0";
++            rc = combined.extraMeta.rc;
++        in concatStringsSep "-" (
++          # X.Y.0-rcZ-next
++          [branch] ++ optional (rc != "") rc ++ ["next"]
++        );
++    in callPackage ../os-specific/linux/kernel/linux-next.nix realArgs;
++
+   /* Linux kernel modules are inherently tied to a specific kernel.  So
+      rather than provide specific instances of those packages for a
+      specific kernel, we have a function that builds those packages
+@@ -19285,6 +19306,7 @@ in
+ 
+   # Intentionally lacks recurseIntoAttrs, as -rc kernels will quite likely break out-of-tree modules and cause failed Hydra builds.
+   linuxPackages_testing = linuxPackagesFor pkgs.linux_testing;
++  linuxPackages_next = args: linuxPackagesFor (pkgs.linux_next args);
+ 
+   linuxPackages_custom = { version, src, configfile, allowImportFromDerivation ? true }:
+     recurseIntoAttrs (linuxPackagesFor (pkgs.linuxManualConfig {
