@@ -1,37 +1,47 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] freecad: 0.18.4 -> unstable-2020-09-25
-Date: Sat, 26 Sep 2020 10:32:10 +0000
-Message-ID: <98845@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] opencascade-occt: 7.3.0p3 -> 7.4.0p1
+Date: Sat, 26 Sep 2020 10:32:11 +0000
+Message-ID: <98845.patch.650cb981406f@nixpkgs.nixlore.dev>
+In-Reply-To: <98845@nixpkgs.nixlore.dev>
+References: <98845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98845/commits/650cb981406f84925f35c6895c15aab3af3c2472
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-We should be packaging the git version of FreeCAD instead of the latest "official" release.  AFAICT almost everybody else is using the nightlies anyhow.  [Upstream doesn't even accept bug reports for 0.18.4](https://tracker.freecadweb.org/my_view_page.php).
-
-As a side effect, we can finally upgrade opencascade-occt and get rid of one more qtwebkit dependency.
-
-Fixes #98821
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98845
-base-commit: 4212f719bb2e370d806311ac6b96874f18fcc27a
+ pkgs/development/libraries/opencascade-occt/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/opencascade-occt/default.nix b/pkgs/development/libraries/opencascade-occt/default.nix
+index 83b1cfc2addf..f0016555c046 100644
+--- a/pkgs/development/libraries/opencascade-occt/default.nix
++++ b/pkgs/development/libraries/opencascade-occt/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "opencascade-occt";
+-  version = "7.3.0p3";
++  version = "7.4.0p1";
+   commit = "V${builtins.replaceStrings ["."] ["_"] version}";
+ 
+   src = fetchurl {
+     name = "occt-${commit}.tar.gz";
+     url = "https://git.dev.opencascade.org/gitweb/?p=occt.git;a=snapshot;h=${commit};sf=tgz";
+-    sha256 = "0k9c3ypcnjcilq1dhsf6xxbd52gyq4h5rchvp30k3c8ph4ris5pz";
++    sha256 = "0b9hs3akx1f3hhg4zdip6qdv04ssqqcf9kk12amkidgvsl73z2hs";
+   };
+ 
+   nativeBuildInputs = [ cmake ninja ];
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+     license = licenses.lgpl21;  # essentially...
+     # The special exception defined in the file OCCT_LGPL_EXCEPTION.txt
+     # are basically about making the license a little less share-alike.
+-    maintainers = with maintainers; [ amiloradovsky ];
++    maintainers = with maintainers; [ amiloradovsky gebner ];
+     platforms = platforms.all;
+   };
+ 
