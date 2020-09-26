@@ -1,25 +1,33 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux-next: new function to ease testing the newest kernels
-Date: Sat, 26 Sep 2020 17:13:22 +0000
-Message-ID: <98865.rc495476531@nixpkgs.nixlore.dev>
-In-Reply-To: <98865.patch.67031d3c9f74@nixpkgs.nixlore.dev>
-References: <98865@nixpkgs.nixlore.dev> <98865.patch.67031d3c9f74@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.topkg:_1.0.0_=E2=86=92_1.0.3?=
+Date: Sat, 26 Sep 2020 17:16:29 +0000
+Message-ID: <98878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98865#discussion_r495476531
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98878
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -17848,6 +17848,19 @@ in
->      ];
->    };
->  
-> +  # Needs a `date` and a `sha256` argument.
-> +  # Sometimes the version doesn't align with `linux_testing`. In that case specify version by hand.
-> +  linux_next = args: callPackage ../os-specific/linux/kernel/linux-next.nix ({
-> +    sha256 = "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee";
+###### Motivation for this change
 
-you could use `lib.fakeSha256`
+Support for OCaml 4.12: https://github.com/dbuenzli/topkg/blob/master/CHANGES.md#v103-2020-09-19-zagreb
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98878
+base-commit: db06536e15cbd7d5b1be8859277b952e8d455f8a
