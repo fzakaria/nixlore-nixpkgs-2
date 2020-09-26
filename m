@@ -1,26 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.snowflake-connector-python: 2.2.10 -> 2.3.2, fix build
-Date: Sat, 26 Sep 2020 19:22:38 +0000
-Message-ID: <98868.r497025866@nixpkgs.nixlore.dev>
-In-Reply-To: <98868@nixpkgs.nixlore.dev>
-References: <98868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.requests-hawk: init at 1.0.1
+Date: Sat, 26 Sep 2020 19:25:08 +0000
+Message-ID: <98881.rc495487390@nixpkgs.nixlore.dev>
+In-Reply-To: <98881.rc495487027@nixpkgs.nixlore.dev>
+References: <98881@nixpkgs.nixlore.dev> <98881.rc495487027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98868#pullrequestreview-497025866
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98881#discussion_r495487390
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/requests-hawk/default.nix b/pkgs/development/python-modules/requests-hawk/default.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +
+> +  propagatedBuildInputs = [ mohawk requests ];
+> +
+> +  meta = {
+> +    description = "Hawk authentication strategy for the requests python library.";
+> +    homepage = "https://github.com/sam-washington/requests-hawk";
+> +    license = licenses.asl20;
+> +    maintainers = [ ];
 
-LGTM
-
-Result of nixpkgs-review pr 98868 [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
-
-- python37Packages.snowflake-connector-python
-- python37Packages.snowflake-sqlalchemy
-- python38Packages.snowflake-connector-python
-- python38Packages.snowflake-sqlalchemy
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Same conversation as last week :smile: : https://github.com/NixOS/nixpkgs/pull/98336#discussion_r491759482.
