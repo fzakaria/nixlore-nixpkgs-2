@@ -1,69 +1,36 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.accupy: remove perfplot from checkInputs
-Date: Sat, 26 Sep 2020 23:01:26 +0000
-Message-ID: <98893.patch.9f7fe03412e0@nixpkgs.nixlore.dev>
-In-Reply-To: <98893@nixpkgs.nixlore.dev>
-References: <98893@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.alerta: add missing dependency
+Date: Sat, 26 Sep 2020 23:06:41 +0000
+Message-ID: <98894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98893/commits/9f7fe03412e033ab61f6b4988179ec0fabe1d8dc
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98894
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-they were only used for performance tests that aren't useful to us -
-disabling these tests allows us to decouple from an unnecessary build
-dependency.
+###### Motivation for this change
 
-convert to pytestCheckHook.
+Following from https://github.com/NixOS/nixpkgs/pull/98881, this finally fixes the Alerta Hydra failure.
 
-(cherry picked from commit 99175cfbf6c75f85ac7b4c7d17a28d0b7e1e2fad)
+ZHF: #97479
+https://hydra.nixos.org/build/127654289
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- .../python-modules/accupy/default.nix            | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/development/python-modules/accupy/default.nix b/pkgs/development/python-modules/accupy/default.nix
-index f8d56159cc59..f36e12b365ab 100644
---- a/pkgs/development/python-modules/accupy/default.nix
-+++ b/pkgs/development/python-modules/accupy/default.nix
-@@ -7,9 +7,8 @@
- , pybind11
- , pyfma
- , eigen
--, pytest
-+, pytestCheckHook
- , matplotlib
--, perfplot
- , isPy27
- }:
- 
-@@ -35,9 +34,8 @@ buildPythonPackage rec {
-   ];
- 
-   checkInputs = [
--    pytest
-+    pytestCheckHook
-     matplotlib
--    perfplot
-   ];
- 
-   postConfigure = ''
-@@ -49,9 +47,15 @@ buildPythonPackage rec {
-     export HOME=$(mktemp -d)
-   '';
- 
--  checkPhase = ''
--    pytest test
-+  # performance tests aren't useful to us and disabling them allows us to
-+  # decouple ourselves from an unnecessary build dep
-+  preCheck = ''
-+    for f in test/test*.py ; do
-+      substituteInPlace $f --replace 'import perfplot' ""
-+    done
-   '';
-+  disabledTests = [ "test_speed_comparison1" "test_speed_comparison2" ];
-+  pythonImportsCheck = [ "accupy" ];
- 
-   meta = with lib; {
-     description = "Accurate sums and dot products for Python";
+GitHub: https://github.com/NixOS/nixpkgs/pull/98894
+base-commit: 004676ce9c8275598182884c9e5a823a34eaa173
