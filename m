@@ -1,24 +1,20 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "ento" <ento@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tlp: Add support for non-x86 platforms
-Date: Sat, 26 Sep 2020 23:15:46 +0000
-Message-ID: <98618.rc495504933@nixpkgs.nixlore.dev>
-In-Reply-To: <98618.rc494569907@nixpkgs.nixlore.dev>
-References: <98618@nixpkgs.nixlore.dev> <98618.rc494569907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zerobin: update to v1.0.5
+Date: Sat, 26 Sep 2020 23:18:39 +0000
+Message-ID: <98734.r497034299@nixpkgs.nixlore.dev>
+In-Reply-To: <98734@nixpkgs.nixlore.dev>
+References: <98734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98618#discussion_r495504933
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98734#pullrequestreview-497034299
+X-GitHub-Login: ento
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/tlp/default.nix b/pkgs/tools/misc/tlp/default.nix
-> @@ -87,8 +87,8 @@
->          smartmontools
->          systemd
->          utillinux
-> -        x86_energy_perf_policy
->        ] ++ lib.optional enableRDW networkmanager
-> +        ++ lib.optional (lib.any (lib.meta.platformMatch stdenv.hostPlatform) x86_energy_perf_policy.meta.platforms) x86_energy_perf_policy
+(I'm following the PR template's suggestion to review open PRs to pay back/forward the work of reviewing, and this is my first time reviewing a nixpkgs PR. I'll defer to experienced reviewers regarding best practices followed in this repo.)
 
-Understood, approved!
+Reviewed points:
+* Ensure that the commit text fits the guidelines.
+* Built the package locally on Debian/x86_64.
+* Executable runs on Debian/x86_64. (Failed with an error; commented with a diff that made it run)
