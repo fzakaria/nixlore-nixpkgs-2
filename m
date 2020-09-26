@@ -1,15 +1,19 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shotcut: 20.07.11 -> 20.09.13, mlt: 6.20.0 -> 6.22.1
-Date: Sat, 26 Sep 2020 07:12:53 +0000
-Message-ID: <98786.merged.1601104373@nixpkgs.nixlore.dev>
-In-Reply-To: <98786@nixpkgs.nixlore.dev>
-References: <98786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [20.09] firefox, firefox-bin: 80.0.1 -> 81.0, firefox-esr: 78.2.0esr -> 78.3.0esr
+Date: Sat, 26 Sep 2020 07:15:31 +0000
+Message-ID: <98651.r496948943@nixpkgs.nixlore.dev>
+In-Reply-To: <98651@nixpkgs.nixlore.dev>
+References: <98651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98786
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98651#pullrequestreview-496948943
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 502845c3e31ef3de0e424f3fcb09217df2ce6df6.
+Approved.
+
+I used all three for a few minutes.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
