@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] [20.09] Build some KDE Applications with Qt 5.15
-Date: Sat, 26 Sep 2020 17:07:27 +0000
-Message-ID: <98657.c699521802@nixpkgs.nixlore.dev>
-In-Reply-To: <98657@nixpkgs.nixlore.dev>
-References: <98657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc8102Binary: add numactl to libPath on aarch64
+Date: Sat, 26 Sep 2020 17:09:47 +0000
+Message-ID: <98870.merged.1601140187@nixpkgs.nixlore.dev>
+In-Reply-To: <98870@nixpkgs.nixlore.dev>
+References: <98870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98657#issuecomment-699521802
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98870
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ttuegel Merged. Please rebase.
+Merged into master as db06536e15cbd7d5b1be8859277b952e8d455f8a.
