@@ -1,53 +1,37 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana: remove scripts/go to fix go 1.15 build failure
-Date: Sat, 26 Sep 2020 22:48:13 +0000
-Message-ID: <98890.patch.904ee9be5113@nixpkgs.nixlore.dev>
-In-Reply-To: <98890@nixpkgs.nixlore.dev>
-References: <98890@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] samba: 4.12.5 -> 4.12.6, fix build on darwin
+Date: Sat, 26 Sep 2020 22:54:27 +0000
+Message-ID: <98891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98890/commits/904ee9be5113feaba56c42e9df77b6c49222143b
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98891
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using subPackages to avoid building this directory would be more
-idiomatic but then we would lose the majority of the go tests.
----
- pkgs/servers/monitoring/grafana/default.nix | 6 ++++++
- pkgs/top-level/all-packages.nix             | 4 +---
- 2 files changed, 7 insertions(+), 3 deletions(-)
+Upstream commit https://gitlab.com/samba-team/devel/samba/-/commit/6e263432
+fixes compilation on BSD/macOS.
 
-diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
-index 975c09225101..ed9c579d9c38 100644
---- a/pkgs/servers/monitoring/grafana/default.nix
-+++ b/pkgs/servers/monitoring/grafana/default.nix
-@@ -25,6 +25,12 @@ buildGoModule rec {
-       --replace 'var version = "5.0.0"'  'var version = "${version}"'
-   '';
- 
-+  # fixes build failure with go 1.15:
-+  # main module (github.com/grafana/grafana) does not contain package github.com/grafana/grafana/scripts/go
-+  preBuild = ''
-+    rm -rf scripts/go
-+  '';
-+
-   postInstall = ''
-     tar -xvf $srcStatic
-     mkdir -p $out/share/grafana
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 11b24dfc3f77..1b968ac765b6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16509,9 +16509,7 @@ in
- 
-   gofish = callPackage ../servers/gopher/gofish { };
- 
--  grafana = callPackage ../servers/monitoring/grafana {
--    buildGoModule = buildGo114Module;
--  };
-+  grafana = callPackage ../servers/monitoring/grafana { };
- 
-   grafana-loki = callPackage ../servers/monitoring/loki {
-     buildGoPackage = buildGo114Package;
+(cherry picked from commit 680bdea2f0a573a598f9b5714623043fa3724e3e, https://github.com/NixOS/nixpkgs/pull/98877)
+
+###### Motivation for this change
+ZHF 20.09 https://github.com/NixOS/nixpkgs/issues/97479
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98891
+base-commit: a90e5950688b5f02a0cef98cbac1d21e8e3bc83e
