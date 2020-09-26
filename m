@@ -1,27 +1,15 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.requests-hawk: init at 1.0.1
-Date: Sat, 26 Sep 2020 21:06:57 +0000
-Message-ID: <98881.rc495495734@nixpkgs.nixlore.dev>
-In-Reply-To: <98881.rc495491016@nixpkgs.nixlore.dev>
-References: <98881@nixpkgs.nixlore.dev> <98881.rc495491016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] archiver: 3.3.0 -> 3.3.1
+Date: Sat, 26 Sep 2020 21:33:57 +0000
+Message-ID: <98817.merged.1601156037@nixpkgs.nixlore.dev>
+In-Reply-To: <98817@nixpkgs.nixlore.dev>
+References: <98817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98881#discussion_r495495734
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98817
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -806,6 +806,12 @@
-> [...]
->      name = "Jonathan Glines";
->    };
-> +  austinbutler = {
-> +    email = "austinabutler@gmail.com";
-> +    github = "austinbutler";
-> +    githubId = 354741;
-> +    name = "Austin Butler";
-> +  };
-
-Done.
+Merged into master as 7045401699ecfe94648f7d4bfeb188db74a6ca2f.
