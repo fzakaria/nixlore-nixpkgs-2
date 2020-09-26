@@ -1,81 +1,33 @@
-From: "sneak" <sneak@users.noreply.github.com>
+From: "hongchangwu" <hongchangwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: byobu can't find greadlink or tmux on macOS, needs coreutils-prefixed and tmux as deps to work right
-Date: Sat, 26 Sep 2020 01:23:48 +0000
-Message-ID: <98815@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.merlin: 3.3.9 -> 3.4.0
+Date: Sat, 26 Sep 2020 01:27:17 +0000
+Message-ID: <98816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98815
-X-GitHub-Login: sneak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98816
+X-GitHub-Login: hongchangwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-byobu expects `readlink` to be gnu readlink, which it isn't on macOS, will try `greadlink` if it's there (and will succeed in that case).
+https://discuss.ocaml.org/t/ann-merlin-3-4-0-introducing-external-configuration-readers/6446
 
-It's also missing `tmux` as a dependency, installing that manually fixes it.
+###### Things done
 
-This is very similar to #85066 I believe.
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix-env -i byobu ; byobu`
-
-**Expected behavior**
-
-`byobu` starts
-
-**Actual behavior**
-
-```
-nostromo:~$ byobu
-readlink: illegal option -- f
-usage: readlink [-n] [file ...]
-usage: dirname path
-usage: dirname path
-nostromo:~$
-```
-**Screenshots**
-
-```
-nostromo:~$ nix-env -i byobu
-installing 'byobu-5.133'
-these paths will be fetched (0.32 MiB download, 1.00 MiB unpacked):
-  /nix/store/3lns0kf91spdy3zrfnavchnqmij73hm3-byobu-5.133
-  /nix/store/ipsnqi5sv7hgx9gys585g2f2071llrjc-tmux-3.1b
-copying path '/nix/store/ipsnqi5sv7hgx9gys585g2f2071llrjc-tmux-3.1b' from 'https://cache.nixos.org'...
-copying path '/nix/store/3lns0kf91spdy3zrfnavchnqmij73hm3-byobu-5.133' from 'https://cache.nixos.org'...
-building '/nix/store/b5k1c60wx1cmzd8078knd34jvfw0q99r-user-environment.drv'...
-created 5205 symlinks in user environment
-nostromo:~$ byobu
-readlink: illegal option -- f
-usage: readlink [-n] [file ...]
-usage: dirname path
-usage: dirname path
-nostromo:~$
-```
-
-**Additional context**
-
-can be fixed with:
-
-`nix-env -i nixpkgs.coreutils-prefixed`
-`nix-env -i tmux`
-
-**Notify maintainers**
-
-@dotlambda I think?  (Sorry, not sure. New to Nix.)
-
-**Metadata**
-
- - system: `"x86_64-darwin"`
- - host os: `Darwin 19.6.0, macOS 10.15.6`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3.7`
- - channels(sneak): `"nixpkgs-20.09pre242495.3c0e3697520"`
- - nixpkgs: `/Users/sneak/.nix-defexpr/channels/nixpkgs`
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] other Linux distributions: Ubuntu
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after): 407972720 -> 419151640
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/98815
+GitHub: https://github.com/NixOS/nixpkgs/pull/98816
+base-commit: 61616535b9462902d2a6f19a0899f3509b7acbf8
