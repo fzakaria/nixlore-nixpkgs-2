@@ -1,34 +1,40 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gammy: 0.9.58 -> 0.9.58a
-Date: Sat, 26 Sep 2020 13:50:34 +0000
-Message-ID: <98864@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gammy: 0.9.58 -> 0.9.58a
+Date: Sat, 26 Sep 2020 13:50:35 +0000
+Message-ID: <98864.patch.9f93da5771bf@nixpkgs.nixlore.dev>
+In-Reply-To: <98864@nixpkgs.nixlore.dev>
+References: <98864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98864/commits/9f93da5771bf2d2da63410319d4bcf0815d9587f
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #98718
-
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/pull/98718#pullrequestreview-496507279
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98864
-base-commit: 40d389028c6ddbd8f2af45f483c4a9f312959fb7
+ pkgs/tools/misc/gammy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/gammy/default.nix b/pkgs/tools/misc/gammy/default.nix
+index 61430c3e41ed..db897b200e51 100644
+--- a/pkgs/tools/misc/gammy/default.nix
++++ b/pkgs/tools/misc/gammy/default.nix
+@@ -2,7 +2,7 @@
+ 
+ let
+   pname = "gammy";
+-  version = "0.9.58";
++  version = "0.9.58a";
+ in
+ 
+ stdenv.mkDerivation {
+@@ -12,7 +12,7 @@ stdenv.mkDerivation {
+     owner = "Fushko";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "02f19b7acrzip4kbfjgqk06xv1c257rq77khpdg5gz0ai6ayvwm8";
++    sha256 = "02kwfzh7h2dbsfb6b3qlsc7zga1hq21qvg45wf22vm03mahc28za";
+   };
+ 
+   nativeBuildInputs = [ qmake wrapQtAppsHook ];
