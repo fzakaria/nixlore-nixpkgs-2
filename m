@@ -1,31 +1,34 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.blessed: 1.15.0 -> 1.17.10
-Date: Sat, 26 Sep 2020 22:43:44 +0000
-Message-ID: <98886.rc495502754@nixpkgs.nixlore.dev>
-In-Reply-To: <98886.patch.44cb5ca1f6c1@nixpkgs.nixlore.dev>
-References: <98886@nixpkgs.nixlore.dev> <98886.patch.44cb5ca1f6c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.git-annex-adapter: 0.2.1 -> 0.2.2, fix build
+Date: Sat, 26 Sep 2020 22:46:18 +0000
+Message-ID: <98889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98886#discussion_r495502754
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98889
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/blessed/default.nix b/pkgs/development/python-modules/blessed/default.nix
-> @@ -2,35 +2,22 @@
-> [...]
->    checkInputs = [ pytest mock glibcLocales ];
->  
-> +  # Default tox.ini parameters don't work with pytest
->    checkPhase = ''
-> -    LANG=en_US.utf-8 py.test blessed/tests
-> +    mv tox.ini ignore.ini
-> +    pytest
-> +    mv ignore.ini tox.ini
+###### Motivation for this change
+ZHF: #97479
 
-it's common for tox.ini to interfer with the sandbox environment, i would just remove it. It doesn't get installed, so you dont have to worry about restoring it.
-```suggestion
-    rm tox.ini
-    pytest
-```
+Bump, along with `cacert` in `checkPhase` fixes build.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98889
+base-commit: 67350486e02300fabd6c05e6870e1a5a317dfc50
