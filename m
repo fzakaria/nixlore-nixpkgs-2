@@ -1,42 +1,64 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "lennartmueh" <lennartmueh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pwsafe: 3.52.0 -> 3.53.0
-Date: Sat, 26 Sep 2020 09:55:45 +0000
-Message-ID: <98841.patch.70c76eb3768e@nixpkgs.nixlore.dev>
-In-Reply-To: <98841@nixpkgs.nixlore.dev>
-References: <98841@nixpkgs.nixlore.dev>
+Subject: sshd: Unable to load host key, empty file
+Date: Sat, 26 Sep 2020 10:00:14 +0000
+Message-ID: <98842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98841/commits/70c76eb3768e5c89c3838ddccadb2a9b82c52485
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98842
+X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/pwsafe/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Describe the bug**
+New, clean install of NixOS, `sshd` did not start automatically, because this bug. The host key files were empty. The bug was already [mentioned in Discourse](https://discourse.nixos.org/t/cant-start-ssh-daemon/8486/2).
 
-diff --git a/pkgs/applications/misc/pwsafe/default.nix b/pkgs/applications/misc/pwsafe/default.nix
-index 43197c6bf276..26bc6cc0a0bb 100644
---- a/pkgs/applications/misc/pwsafe/default.nix
-+++ b/pkgs/applications/misc/pwsafe/default.nix
-@@ -6,16 +6,16 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pwsafe";
--  version = "3.52.0";
-+  version = "3.53.0";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "${version}";
--    sha256 = "1ka7xsl63v0559fzf3pwc1iqr37gwr4vq5iaxa2hzar2g28hsxvh";
-+    sha256 = "0nh5jnf5yls2qv5hpfhm6i854zsknyh7d93c987a0cg14sg820fv";
-   };
- 
--  nativeBuildInputs = [ 
-+  nativeBuildInputs = [
-     cmake gettext perl pkgconfig zip
-   ];
-   buildInputs = [
+Following command fixed the bug for me: `ssh-keygen -A`
+
+The log:
+```
+sshd[781]: Unable to load host key "/etc/ssh/ssh_host_rsa_key": invalid format
+sshd[781]: Unable to load host key "/etc/ssh/ssh_host_rsa_key": invalid format
+sshd[781]: Unable to load host key: /etc/ssh/ssh_host_rsa_key
+sshd[781]: Unable to load host key "/etc/ssh/ssh_host_ed25519_key": invalid format
+sshd[781]: Unable to load host key: /etc/ssh/ssh_host_ed25519_key
+sshd[781]: sshd: no hostkeys available -- exiting.
+systemd[1]: sshd.service: Main process exited, code=exited, status=1/FAILURE
+systemd[1]: sshd.service: Failed with result 'exit-code'.
+```
+My `ssh`-config:
+```
+  services.openssh.enable = true;
+  services.openssh.ports = [ $port ];
+  services.openssh.passwordAuthentication = false;
+```
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Initial install
+2. `sshd` did not start.
+
+**Expected behavior**
+`sshd` starts and host key files get generated.
+
+**Notify maintainers**
+
+**Metadata**
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.67, NixOS, 20.03.3021.5659cb448e9 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.6`
+ - channels(root): `"nixos-20.03.3021.5659cb448e9"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module: sshd
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/98842
