@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/datadog: Don't recommend dd_url for sites, add proper option
-Date: Sat, 26 Sep 2020 10:27:15 +0000
-Message-ID: <98793.merged.1601116035@nixpkgs.nixlore.dev>
-In-Reply-To: <98793@nixpkgs.nixlore.dev>
-References: <98793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [20.09] python3Packages.parse: 1.16.0 -> 1.18.0, python-docx: run behave tests
+Date: Sat, 26 Sep 2020 10:30:43 +0000
+Message-ID: <98569.c699476485@nixpkgs.nixlore.dev>
+In-Reply-To: <98569@nixpkgs.nixlore.dev>
+References: <98569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98793
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98569#issuecomment-699476485
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ecad9348f658faf61f789c7cbfd717cc9be8a1a6.
+WFM non-nixos linux x86_64, macos 10.14.
