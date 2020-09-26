@@ -1,109 +1,35 @@
-From: "ccellado" <annplague@gmail.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyvips: init at 2.1.12
-Date: Sat, 26 Sep 2020 14:46:07 +0000
-Message-ID: <98866.patch.9742486e845b@nixpkgs.nixlore.dev>
-In-Reply-To: <98866@nixpkgs.nixlore.dev>
-References: <98866@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/25] [20.09] mate: update stable packages
+Date: Sat, 26 Sep 2020 14:51:32 +0000
+Message-ID: <98867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98866/commits/9742486e845b02f8e0282c35db5336f7222efa92
-X-GitHub-Login: ccellado
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98867
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pyvips: init at 2.1.12
+###### Motivation for this change
 
-pyvips: init at 2.1.12
+Backport of https://github.com/NixOS/nixpkgs/pull/98225
 
-Update pkgs/development/python-modules/pyvips/default.nix
+cc @worldofpeace
 
-Co-authored-by: Jon <jonringer@users.noreply.github.com>
+###### Things done
 
-Update pkgs/development/python-modules/pyvips/default.nix
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Co-authored-by: Jon <jonringer@users.noreply.github.com>
-
-Update pkgs/development/python-modules/pyvips/default.nix
-
-Co-authored-by: Jon <jonringer@users.noreply.github.com>
-
-Update pkgs/development/python-modules/pyvips/default.nix
-
-Co-authored-by: Jon <jonringer@users.noreply.github.com>
-
-Update pkgs/development/python-modules/pyvips/default.nix
-
-Co-authored-by: Jon <jonringer@users.noreply.github.com>
-
-Update pkgs/top-level/python-packages.nix
-
-Co-authored-by: Jon <jonringer@users.noreply.github.com>
-
-Update pkgs/development/python-modules/pyvips/default.nix
-
-Co-authored-by: Jon <jonringer@users.noreply.github.com>
-
-pyvips: init at 2.1.12
-
-Update pkgs/development/python-modules/pyvips/default.nix
-
-Co-authored-by: Jon <jonringer@users.noreply.github.com>
 ---
- .../python-modules/pyvips/default.nix         | 31 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 +++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyvips/default.nix
-
-diff --git a/pkgs/development/python-modules/pyvips/default.nix b/pkgs/development/python-modules/pyvips/default.nix
-new file mode 100644
-index 000000000000..0f5f9a4b43ad
---- /dev/null
-+++ b/pkgs/development/python-modules/pyvips/default.nix
-@@ -0,0 +1,31 @@
-+{ buildPythonPackage, fetchPypi, pytestrunner, pytestCheckHook, glib, vips, cffi
-+, pkg-config, pkgconfig, lib }:
-+
-+buildPythonPackage rec {
-+  pname = "pyvips";
-+  version = "2.1.12";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0pg0dxhxgi2m7bb5bi5wpx9hgnbi8ws1bz6w2dldbhi52pizghl4";
-+  };
-+
-+  nativeBuildInputs = [ pytestrunner pkgconfig pkg-config ];
-+
-+  buildInputs = [ glib vips ];
-+
-+  propagatedBuildInputs = [ cffi ];
-+
-+  # tests are not included in pypi tarball
-+  doCheck = false;
-+  checkInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "pyvips" ];
-+
-+  meta = with lib; {
-+    description = "A python wrapper for libvips";
-+    homepage = "https://github.com/libvips/pyvips";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ ccellado ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index af2ec27f733b..2a5bb82d9e6e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5892,6 +5892,10 @@ in {
- 
-   pyviz-comms = callPackage ../development/python-modules/pyviz-comms { };
- 
-+  pyvips = callPackage ../development/python-modules/pyvips {
-+    inherit (pkgs) pkg-config vips glib;
-+  };
-+
-   pyvmomi = callPackage ../development/python-modules/pyvmomi { };
- 
-   pyvoro = callPackage ../development/python-modules/pyvoro { };
+GitHub: https://github.com/NixOS/nixpkgs/pull/98867
+base-commit: aba5f002d180f811929840710ba0d414e36bb3b5
