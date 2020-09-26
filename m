@@ -1,43 +1,35 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gnome3.epiphany frequently crashes in webprocess
-Date: Sat, 26 Sep 2020 02:30:30 +0000
-Message-ID: <98819@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] skopeo: fix wrapper
+Date: Sat, 26 Sep 2020 02:43:48 +0000
+Message-ID: <98820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98819
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98820
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Since GNOME 3.36 (which enabled sandboxing in epiphany) I would often see this crash in epiphany 
-```
-Cannot get default EGL display: EGL_BAD_PARAMETER
-Cannot create EGL context: invalid display (last error: EGL_SUCCESS)
+###### Motivation for this change
 
-** (epiphany:26790): WARNING **: 22:25:48.939: Web process crashed
-```
+Seems the wrapper stopped working for some reason.
 
-and I can still reproduce this in GNOME 3.38.
+Using `postInstall` is unnecessary anyway.
 
-Quite honestly epiphany in NixOS is broken. And it seems to be related to sandboxing and probably an issue in webkitgtk itself.
+###### Things done
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Use epiphany for a period of time
-2. After a certain amount of activity on any sites it will crash
-
-**Notify maintainers**
-@NixOS/gnome 
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: gnome3.epiphany
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/98819
+GitHub: https://github.com/NixOS/nixpkgs/pull/98820
+base-commit: 5f0531eb99b450d54c3d4808364fe3d691db20b8
