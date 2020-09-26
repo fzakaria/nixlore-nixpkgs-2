@@ -1,17 +1,33 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Freecad 0.19
-Date: Sat, 26 Sep 2020 09:35:43 +0000
-Message-ID: <98821.c699469752@nixpkgs.nixlore.dev>
-In-Reply-To: <98821@nixpkgs.nixlore.dev>
-References: <98821@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scummvm: 2.1.2 -> 2.2.0
+Date: Sat, 26 Sep 2020 09:36:44 +0000
+Message-ID: <98839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98821#issuecomment-699469752
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98839
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please note that there is no 0.19 release yet.  I don't really understand why freecad seemingly wants everybody to use nightlies but doesn't make an official 0.19 release.  Personally, I would also prefer to have the git version in nixpkgs.  This would also allow us to upgrade opencascade to 7.4.0 and get rid of the qtwebkit dependency.
+###### Motivation for this change
 
-cc @viric
+Software update
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98839
+base-commit: b7b89a6272dd077bcc30e040c867a557229d34f3
