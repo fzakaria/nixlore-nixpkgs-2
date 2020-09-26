@@ -1,27 +1,34 @@
-From: "redvers" <redvers@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] freecad: 0.18.4 -> unstable-2020-09-25
-Date: Sat, 26 Sep 2020 13:50:25 +0000
-Message-ID: <98845.c699498070@nixpkgs.nixlore.dev>
-In-Reply-To: <98845@nixpkgs.nixlore.dev>
-References: <98845@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gammy: 0.9.58 -> 0.9.58a
+Date: Sat, 26 Sep 2020 13:50:34 +0000
+Message-ID: <98864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98845#issuecomment-699498070
-X-GitHub-Login: redvers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98864
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fair warning, you're likely you be asked to squash these commits.  The general rule is one commit per PR.
+Closes #98718
 
-We may also want to have a conversation about directly tracking their master.
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/pull/98718#pullrequestreview-496507279
 
-My concern is two-fold:
-1. If a user includes freecad in their systemPackages and one day it ceases to compile due to say, a change in dependencies or their buildsystem then those users stuck with a system that won't build or, if they remove it - no way to install freecad until it is updated.
-2. It's going to make caching near-useless.
+###### Things done
 
-I suggest instead of tracking master directly, specify a hash and version it with the date.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-For example, the current would have a rev of 7616153b3c31ace006169cdc2fdafab484498858, and a version of "unstable-2020-09-25".
-
-Does that make sense?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98864
+base-commit: 40d389028c6ddbd8f2af45f483c4a9f312959fb7
