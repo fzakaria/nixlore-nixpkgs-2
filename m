@@ -1,45 +1,45 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "Richard Marko" <srk@48.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghc8102Binary: add numactl to libPath on aarch64
-Date: Sat, 26 Sep 2020 16:10:37 +0000
-Message-ID: <98870@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghc8102Binary: add numactl to libPath on aarch64
+Date: Sat, 26 Sep 2020 16:10:38 +0000
+Message-ID: <98870.patch.b9377e0950ac@nixpkgs.nixlore.dev>
+In-Reply-To: <98870@nixpkgs.nixlore.dev>
+References: <98870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98870/commits/b9377e0950ac24f5c50cc431e76985d2250c9a3a
 X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 Fixes:
-```
+
 utils/ghc-cabal/dist-install/build/tmp/ghc-cabal:
   error while loading shared libraries: libnuma.so.1:
     cannot open shared object file: No such file or directory
-```
-Found by @peti @ https://github.com/NixOS/nixpkgs/pull/98656#issuecomment-699127803
-
-It seems to be affected by the same patchelf issue as GHC 8.6.5 (#97407) - it segfaults instantly on install tests:
-```
-running install tests
-/nix/store/k832pghqg9z887j8py47ddhwzrn4yj1f-stdenv-linux/setup: line 1310:  3474 Segmentation fault      (core dumped) $out/bin/ghc --make main.hs
-```
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98870
-base-commit: c4bc8f2cc4867f3282298b10ca1d5d01345c03a8
+ pkgs/development/compilers/ghc/8.10.2-binary.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/ghc/8.10.2-binary.nix b/pkgs/development/compilers/ghc/8.10.2-binary.nix
+index 87d341a10f1f..26017c28fd0e 100644
+--- a/pkgs/development/compilers/ghc/8.10.2-binary.nix
++++ b/pkgs/development/compilers/ghc/8.10.2-binary.nix
+@@ -1,6 +1,6 @@
+ { stdenv
+ , fetchurl, perl, gcc
+-, ncurses6, gmp, glibc, libiconv
++, ncurses6, gmp, glibc, libiconv, numactl
+ , llvmPackages
+ , ...
+ }:
+@@ -13,7 +13,8 @@ let
+ 
+   libPath = stdenv.lib.makeLibraryPath ([
+     ncurses6 gmp
+-  ] ++ stdenv.lib.optional (stdenv.hostPlatform.isDarwin) libiconv);
++  ] ++ stdenv.lib.optional (stdenv.hostPlatform.isDarwin) libiconv
++    ++ stdenv.lib.optional (stdenv.hostPlatform.isAarch64) numactl);
+ 
+   libEnvVar = stdenv.lib.optionalString stdenv.hostPlatform.isDarwin "DY"
+     + "LD_LIBRARY_PATH";
