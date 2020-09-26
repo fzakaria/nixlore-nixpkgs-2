@@ -1,18 +1,15 @@
-From: "rapenne-s" <rapenne-s@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpxsee: 7.31 -> 7.32
-Date: Sat, 26 Sep 2020 13:10:45 +0000
-Message-ID: <98533.c699493890@nixpkgs.nixlore.dev>
-In-Reply-To: <98533@nixpkgs.nixlore.dev>
-References: <98533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] mate: update stable packages
+Date: Sat, 26 Sep 2020 13:42:04 +0000
+Message-ID: <98225.merged.1601127724@nixpkgs.nixlore.dev>
+In-Reply-To: <98225@nixpkgs.nixlore.dev>
+References: <98225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98533#issuecomment-699493890
-X-GitHub-Login: rapenne-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98225
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build and works fine on NixOS amd64.
-I have a French locale and the localization is fine.
-
-From my really small experience into Nixpkgs, the changes looks good.
+Merged into master as d45b3f99f523d8cbe05b275b059cad2c9a956ab4.
