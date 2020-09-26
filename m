@@ -1,15 +1,26 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Sorixelle" <Sorixelle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Swap file created by the module not compatible with Linux 5.7
-Date: Sat, 26 Sep 2020 00:22:44 +0000
-Message-ID: <91986.c699238409@nixpkgs.nixlore.dev>
-In-Reply-To: <91986@nixpkgs.nixlore.dev>
-References: <91986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zynaddsubfx: use zyn-fusion as default gui module
+Date: Sat, 26 Sep 2020 09:27:43 +0000
+Message-ID: <91674.c699468670@nixpkgs.nixlore.dev>
+In-Reply-To: <91674@nixpkgs.nixlore.dev>
+References: <91674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91986#issuecomment-699238409
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91674#issuecomment-699468670
+X-GitHub-Login: Sorixelle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like `linuxPackages_latest` → `linuxPackages_5_7` bump [also happened in 20.03](https://github.com/NixOS/nixpkgs/commit/86a9689852f6e867d364e62f98b2ce0c50621c39) so people using swap created by the module and running `linuxPackages_latest` already encountered the bug. People using regular `linuxPackages` will not be affected in 20.09 since it still points to `linuxPackages_5_4`. Moving this to 21.03 Blockers.
+I was having issues running this with the zest ui under Ardour. The issue is that when using the zest ui, the ZynAddSubFx plugin does a `dlopen` to `libzest.so`. The standalone binary works around this with some `LD_LIBRARY_PATH` trickery, but Ardour falls flat trying to load the plugin, since the `dlopen` fails.
+
+I was able to resolve the issue by forcing `libzest.so` into the rpath of the plugin shared objects with something similar to the snippet below (VST untested, although I'd assume it needs the same fix), although I'm not sure if this is the best way to resolve this issue:
+```nix
+postFixup = ''
+  rp=$(patchelf --print-rpath $out/lib/lv2/ZynAddSubFX.lv2/ZynAddSubFX_ui.so)
+  patchelf --set-rpath ${mruby-zest}:$rp $out/lib/lv2/ZynAddSubFX.lv2/ZynAddSubFX_ui.so
+
+  rp=$(patchelf --print-rpath $out/lib/vst/ZynAddSubFX.so)
+  patchelf --set-rpath ${mruby-zest}:$rp $out/lib/vst/ZynAddSubFX.so
+'';
+```
