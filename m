@@ -1,84 +1,32 @@
-From: "Johannes Rosenberger" <johannes@jorsn.eu>
+From: "malte-v" <malte-v@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fix passing qt5 version to pythonInterpreters
-Date: Sat, 26 Sep 2020 12:04:52 +0000
-Message-ID: <98854.patch.5624f8d4dab0@nixpkgs.nixlore.dev>
-In-Reply-To: <98854@nixpkgs.nixlore.dev>
-References: <98854@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libobjc2: unmark aarch64 as bad platform
+Date: Sat, 26 Sep 2020 12:05:38 +0000
+Message-ID: <98855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98854/commits/5624f8d4dab0fdf64f0abc6c9d827af3a49f191f
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98855
+X-GitHub-Login: malte-v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes c88f3adb1793cd3b007baff0292cf1fa8d0ab1e6, which resulted in
-qt 5.15 being used in pythonPackages, despite 5.14 being
-declared, and adapts qutebrowser accordingly.
+###### Motivation for this change
+libobjc2 compiles and runs (through SOGo) on my Raspberry Pi 4. Apparently the issue was fixed 5 years ago: https://github.com/gnustep/libobjc2/commit/b952a21abe8b0f9878b1ec5161ea530058512f4a#diff-e49aa4e60f8ccec1be46afc5e6ffcee5
 
-'callPackage { pkgs = pkgs // { … }; }' does not work, because
-it does not take into account the recursive evaluation of nixpkgs:
+###### Things done
 
-`pkgs/development/interpreters/python/default.nix` calls
-`pkgs/top-level/python-packages.nix` with `callPackage`.
-Thus, even if the former gets passed the updated `pkgs`,
-the latter always gets passed `pkgs.pkgs`.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-For the change in the qt5 version to apply consistently, 'pkgs.extend'
-must be used.
-
-qutebrowser only used the right qt5 version (5.15) because all
-pythonPackages used it anyway.
-
-(cherry picked from commit 626ce32e9fd52b8b73e499d29363e610be55c91e)
 ---
- .../interpreters/python/default.nix            |  2 +-
- pkgs/top-level/all-packages.nix                | 18 +++++++++++++-----
- 2 files changed, 14 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index e4230093e9c3..94422518b255 100644
---- a/pkgs/development/interpreters/python/default.nix
-+++ b/pkgs/development/interpreters/python/default.nix
-@@ -1,4 +1,4 @@
--{ pkgs, lib }:
-+{ pkgs }:
- 
- with pkgs;
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3a076f766791..57fab666bda7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10117,10 +10117,10 @@ in
- 
-   pythonInterpreters = callPackage ./../development/interpreters/python {
-     # Overrides that apply to all Python interpreters
--    pkgs = pkgs // {
--      qt5 = pkgs.qt514;
--      libsForQt5 = pkgs.libsForQt514;
--    };
-+    pkgs = pkgs.extend (final: _: {
-+      qt5 = final.qt514;
-+      libsForQt5 = final.libsForQt514;
-+    });
-   };
-   inherit (pythonInterpreters) python27 python36 python37 python38 python39 python3Minimal pypy27 pypy36;
- 
-@@ -22769,7 +22769,15 @@ in
- 
-   quodlibet-xine-full = quodlibet-full.override { xineBackend = true; tag = "-xine-full"; };
- 
--  qutebrowser = libsForQt514.callPackage ../applications/networking/browsers/qutebrowser { };
-+  qutebrowser = let
-+    pkgs_ = pkgs.extend(_: prev: {
-+      pythonInterpreters = prev.pythonInterpreters.override(oldAttrs: {
-+        pkgs = oldAttrs.pkgs.extend(_: _: {
-+          inherit (pkgs) qt5 libsForQt5;
-+        });
-+      });
-+    });
-+  in pkgs_.libsForQt5.callPackage ../applications/networking/browsers/qutebrowser { };
- 
-   rabbitvcs = callPackage ../applications/version-management/rabbitvcs {};
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/98855
+base-commit: 740f01413b5874a34803795124f51b57b9d7975d
