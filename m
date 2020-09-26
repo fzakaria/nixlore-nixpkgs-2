@@ -1,79 +1,17 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.ruffus: 2.8.1 -> 2.8.4, fix build
-Date: Sat, 26 Sep 2020 00:59:03 +0000
-Message-ID: <98814.patch.5d0f6f627cd8@nixpkgs.nixlore.dev>
-In-Reply-To: <98814@nixpkgs.nixlore.dev>
-References: <98814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform: Allow impure cache.
+Date: Sat, 26 Sep 2020 01:03:53 +0000
+Message-ID: <98813.c699255056@nixpkgs.nixlore.dev>
+In-Reply-To: <98813@nixpkgs.nixlore.dev>
+References: <98813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98814/commits/5d0f6f627cd8963139cb5e47e35d76208b37b0c6
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98813#issuecomment-699255056
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-simplify test execution by skipping their makefile entirely. disable tests
-on darwin as they are very flaky & hang often. this is probably ok because
-we're not hacking this package's source to get it installed, and the user
-is probably getting something very similar as they would get using a
-regular pip installation.
----
- .../python-modules/ruffus/default.nix         | 29 ++++++++-----------
- 1 file changed, 12 insertions(+), 17 deletions(-)
+I didn't know about https://github.com/edolstra/import-cargo and all the rest require generating files instead just just using the regular cargo setup for development.  I guess I'll have to check out the status of flakes to see if that one will work well.
 
-diff --git a/pkgs/development/python-modules/ruffus/default.nix b/pkgs/development/python-modules/ruffus/default.nix
-index b3f09ee88ffa..da905f7ab477 100644
---- a/pkgs/development/python-modules/ruffus/default.nix
-+++ b/pkgs/development/python-modules/ruffus/default.nix
-@@ -9,39 +9,34 @@
- 
- buildPythonPackage rec {
-   pname = "ruffus";
--  version = "2.8.1";
-+  version = "2.8.4";
- 
-   src = fetchFromGitHub {
-     owner = "cgat-developers";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1gyabqafq4s2sy0prh3k1m8859shzjmfxr7fimx10liflvki96a9";
-+    sha256 = "0fnzpchwwqsy5h18fs0n90s51w25n0dx0l74j0ka6lvhjl5sxn4c";
-   };
- 
-   propagatedBuildInputs = [ gevent ];
- 
--  postPatch = ''
--    sed -i -e 's|/bin/bash|${stdenv.shell}|'          ruffus/test/Makefile
--    sed -i -e 's|\tpytest|\t${pytest}/bin/pytest|'    ruffus/test/Makefile
--    sed -i -e 's|\tpython|\t${python.interpreter}|'   ruffus/test/Makefile
--    sed -i -e 's|/usr/bin/env bash|${stdenv.shell}|'  ruffus/test/run_all_unit_tests.cmd
--    sed -i -e 's|python3|${python.interpreter}|'      ruffus/test/run_all_unit_tests3.cmd
--    sed -i -e 's|python %s|${python.interpreter} %s|' ruffus/test/test_drmaa_wrapper_run_job_locally.py
--  '';
--
--  makefile = "ruffus/test/Makefile";
--
-   checkInputs = [
--    gevent
-     hostname
-     pytest
-   ];
- 
-+  # tests very flaky & hang often on darwin
-+  doCheck = !stdenv.isDarwin;
-+  # test files do indeed need to be executed separately
-   checkPhase = ''
--    export HOME=$TMPDIR
--    cd ruffus/test
--    make all PYTEST_OPTIONS="-q --disable-warnings"
-+    pushd ruffus/test
-+    rm test_with_logger.py  # spawns 500 processes
-+    for f in test_*.py ; do
-+      HOME=$TMPDIR pytest -v --disable-warnings $f
-+    done
-+    popd
-   '';
-+  pythonImportsCheck = [ "ruffus" ];
- 
-   meta = with stdenv.lib; {
-     description = "Light-weight Python Computational Pipeline Management";
+However IIUC even in that case it won't cache the incremental build of the crate itself. However as long as I don't need to rebuild dependencies it will be fast enough for my CI.
