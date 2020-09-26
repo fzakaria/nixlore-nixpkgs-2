@@ -1,29 +1,27 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] polkadot: 0.2.17 -> 0.8.24
-Date: Sat, 26 Sep 2020 19:33:23 +0000
-Message-ID: <98785.rc495488093@nixpkgs.nixlore.dev>
-In-Reply-To: <98785.patch.5bafcbf7c184@nixpkgs.nixlore.dev>
-References: <98785@nixpkgs.nixlore.dev> <98785.patch.5bafcbf7c184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.requests-hawk: init at 1.0.1
+Date: Sat, 26 Sep 2020 19:35:33 +0000
+Message-ID: <98881.rc495488283@nixpkgs.nixlore.dev>
+In-Reply-To: <98881.rc495487027@nixpkgs.nixlore.dev>
+References: <98881@nixpkgs.nixlore.dev> <98881.rc495487027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98785#discussion_r495488093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98881#discussion_r495488283
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/polkadot/default.nix b/pkgs/applications/blockchains/polkadot/default.nix
-> @@ -1,37 +1,43 @@
+> diff --git a/pkgs/development/python-modules/requests-hawk/default.nix b/pkgs/development/python-modules/requests-hawk/default.nix
+> @@ -0,0 +1,21 @@
 > [...]
-> +  doCheck = false;
->  
->    meta = with stdenv.lib; {
->      description = "Polkadot Node Implementation";
->      homepage = "https://polkadot.network";
->      license = licenses.gpl3;
-> -    maintainers = [ maintainers.akru ];
-> +    maintainers = [ maintainers.akru maintainers.andresilva ];
+> +
+> +  propagatedBuildInputs = [ mohawk requests ];
+> +
+> +  meta = {
+> +    description = "Hawk authentication strategy for the requests python library.";
+> +    homepage = "https://github.com/sam-washington/requests-hawk";
+> +    license = licenses.asl20;
+> +    maintainers = [ ];
 
-```suggestion
-    maintainers = with maintainers; [ akru andresilva ];
-```
+There's over 3000 python packages in nixpkgs, it's nice to have other have context on a package.
