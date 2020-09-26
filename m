@@ -1,56 +1,37 @@
-From: "Thomas Tuegel" <ttuegel@mailbox.org>
+From: "Thomas Tuegel" <thomas.tuegel@runtimeverification.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] cantata: use libvlc
-Date: Sat, 26 Sep 2020 10:47:37 +0000
-Message-ID: <98846.patch.e1b7af630fb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] megaglest: use libvlc
+Date: Sat, 26 Sep 2020 10:47:38 +0000
+Message-ID: <98846.patch.ebe4cc8870c4@nixpkgs.nixlore.dev>
 In-Reply-To: <98846@nixpkgs.nixlore.dev>
 References: <98846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98846/commits/e1b7af630fb864311f8e21d517179780b3bb0ccb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98846/commits/ebe4cc8870c460c1fc7f34c7a74d1fb308278c0a
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/cantata/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix             | 4 +---
- 2 files changed, 3 insertions(+), 5 deletions(-)
+ pkgs/games/megaglest/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/cantata/default.nix b/pkgs/applications/audio/cantata/default.nix
-index 95b7dd18425b..df19ac942288 100644
---- a/pkgs/applications/audio/cantata/default.nix
-+++ b/pkgs/applications/audio/cantata/default.nix
-@@ -16,7 +16,7 @@
- , withDevices ? true, udisks2
- , withDynamic ? true
- , withHttpServer ? true
--, withLibVlc ? false, vlc
-+, withLibVlc ? false, libvlc
- , withStreams ? true
- }:
+diff --git a/pkgs/games/megaglest/default.nix b/pkgs/games/megaglest/default.nix
+index d5129818cb23..c34ca5dee957 100644
+--- a/pkgs/games/megaglest/default.nix
++++ b/pkgs/games/megaglest/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, cmake, pkgconfig, git, curl, SDL2, xercesc, openal, lua, vlc
++{ stdenv, cmake, pkgconfig, git, curl, SDL2, xercesc, openal, lua, libvlc
+ , libjpeg, wxGTK, cppunit, ftgl, glew, libogg, libvorbis, buildEnv, libpng
+ , fontconfig, freetype, xorg, makeWrapper, bash, which, gnome3, libGLU, glib
+ , fetchFromGitHub
+@@ -29,7 +29,7 @@ stdenv.mkDerivation {
+   };
  
-@@ -71,7 +71,7 @@ in mkDerivation {
-     ++ lib.optional  withMtp libmtp
-     ++ lib.optional  withMusicbrainz libmusicbrainz5
-     ++ lib.optional  withUdisks udisks2
--    ++ lib.optional  withLibVlc vlc;
-+    ++ lib.optional  withLibVlc libvlc;
+   nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ cmake git curl SDL2 xercesc openal lua libpng libjpeg vlc wxGTK
++  buildInputs = [ cmake git curl SDL2 xercesc openal lua libpng libjpeg libvlc wxGTK
+     glib cppunit fontconfig freetype ftgl glew libogg libvorbis makeWrapper libGLU ];
  
-   nativeBuildInputs = [ cmake pkgconfig qttools ];
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4d1bd25da338..2fc82e4c12be 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2634,9 +2634,7 @@ in
- 
-   davix = callPackage ../tools/networking/davix { };
- 
--  cantata = libsForQt5.callPackage ../applications/audio/cantata {
--    inherit vlc;
--  };
-+  cantata = libsForQt5.callPackage ../applications/audio/cantata { };
- 
-   can-utils = callPackage ../os-specific/linux/can-utils { };
- 
+   configurePhase = ''
