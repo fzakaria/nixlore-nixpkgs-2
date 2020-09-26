@@ -1,84 +1,61 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] freecad: 0.18.4 -> unstable-2020-09-25
-Date: Sat, 26 Sep 2020 10:32:12 +0000
-Message-ID: <98845.patch.22301b66cd7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] coin3d: unstable-2019-06-12 -> 4.0.0
+Date: Sat, 26 Sep 2020 10:32:13 +0000
+Message-ID: <98845.patch.11dd6f4584da@nixpkgs.nixlore.dev>
 In-Reply-To: <98845@nixpkgs.nixlore.dev>
 References: <98845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98845/commits/22301b66cd7aef888f46cdaa4dfe5042a06fcb38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98845/commits/11dd6f4584da61c336c83b046aab54b5f8b59398
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/graphics/freecad/default.nix | 21 ++++++-------------
- pkgs/top-level/all-packages.nix               |  2 --
- 2 files changed, 6 insertions(+), 17 deletions(-)
+ pkgs/development/libraries/coin3d/default.nix | 24 +++++++++----------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/applications/graphics/freecad/default.nix b/pkgs/applications/graphics/freecad/default.nix
-index 657caeca8b3d..f9322add5c09 100644
---- a/pkgs/applications/graphics/freecad/default.nix
-+++ b/pkgs/applications/graphics/freecad/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, mkDerivation, fetchFromGitHub, fetchpatch, cmake, ninja, coin3d,
--xercesc, ode, eigen, qtbase, qttools, qtwebkit, wrapQtAppsHook,
-+xercesc, ode, eigen, qtbase, qttools, qtwebengine, qtxmlpatterns, wrapQtAppsHook,
- opencascade-occt, gts, hdf5, vtk, medfile, zlib, python3Packages, swig,
- gfortran, libXmu, soqt, libf2c, libGLU, makeWrapper, pkgconfig, mpi ? null }:
+diff --git a/pkgs/development/libraries/coin3d/default.nix b/pkgs/development/libraries/coin3d/default.nix
+index 634ac27058bb..7fd676372534 100644
+--- a/pkgs/development/libraries/coin3d/default.nix
++++ b/pkgs/development/libraries/coin3d/default.nix
+@@ -1,14 +1,14 @@
+-{ fetchFromBitbucket, stdenv, boost, cmake, libGL, libGLU }:
++{ fetchFromGitHub, stdenv, boost, cmake, libGL, libGLU }:
  
-@@ -8,14 +8,14 @@ assert mpi != null;
- let
-   pythonPackages = python3Packages;
- in mkDerivation rec {
--  pname = "freecad";
--  version = "0.18.4";
-+  pname = "freecad-unstable";
-+  version = "2020-09-25";
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "coin";
+-  version = "unstable-2019-06-12";
++  version = "4.0.0";
  
-   src = fetchFromGitHub {
-     owner = "FreeCAD";
-     repo = "FreeCAD";
--    rev = version;
--    sha256 = "1phs9a0px5fnzpyx930cz39p5dis0f0yajxzii3c3sazgkzrd55s";
-+    rev = "7616153b3c31ace006169cdc2fdafab484498858";
-+    sha256 = "1vffvzv3gkndfj2k8ik0afyk9rgngnr4aai5py66qd63qd7kmxch";
+-  src = fetchFromBitbucket {
+-    owner = "Coin3D";
++  src = fetchFromGitHub {
++    owner = "coin3d";
+     repo = "coin";
+-    rev = "8d860d7ba112b22c4e9b289268fd8b3625ab81d3";
+-    sha256 = "1cpncljqvw28k5wvpgchv593nayhby5gwpvbnyllc9hb9ms816xn";
++    rev = "Coin-${version}";
++    sha256 = "1ayg0hl8wanhadahm5xbghghxw1qjwqbrs3dl3ngnff027hsyf8p";
    };
  
-   nativeBuildInputs = [
-@@ -29,20 +29,11 @@ in mkDerivation rec {
-   buildInputs = [
-     cmake coin3d xercesc ode eigen opencascade-occt gts
-     zlib swig gfortran soqt libf2c makeWrapper mpi vtk hdf5 medfile
--    libGLU libXmu qtbase qttools qtwebkit
-+    libGLU libXmu qtbase qttools qtwebengine qtxmlpatterns
-   ] ++ (with pythonPackages; [
-     matplotlib pycollada shiboken2 pyside2 pyside2-tools pivy python boost
-   ]);
+   postPatch = ''
+@@ -18,11 +18,11 @@ stdenv.mkDerivation {
+   nativeBuildInputs = [ cmake ];
+   buildInputs = [ boost libGL libGLU ];
  
--  # Fix missing app icon on Wayland. Has been upstreamed and should be safe to
--  # remove in versions >= 0.19
--  patches = [
--    (fetchpatch {
--      url = "https://github.com/FreeCAD/FreeCAD/commit/c4d2a358ca125d51d059dfd72dcbfba326196dfc.patch";
--      sha256 = "0yqc9zrxgi2c2xcidm8wh7a9yznkphqvjqm9742qm5fl20p8gl4h";
--    })
--  ];
--
-   cmakeFlags = [
-     "-DBUILD_QT5=ON"
-     "-DSHIBOKEN_INCLUDE_DIR=${pythonPackages.shiboken2}/include"
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 010309f9d0d7..48a307f17b3e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20803,8 +20803,6 @@ in
- 
-   freecad = libsForQt514.callPackage ../applications/graphics/freecad {
-     mpi = openmpi;
--    # pyside2 5.12 is broken under python 3.8
--    python3Packages = python37Packages;
+-  meta = {
+-    homepage = "https://bitbucket.org/Coin3D/coin/wiki/Home";
+-    license = stdenv.lib.licenses.gpl2Plus;
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/coin3d/coin";
++    license = licenses.bsd3;
+     description = "High-level, retained-mode toolkit for effective 3D graphics development";
+-    maintainers = [ stdenv.lib.maintainers.viric ];
+-    platforms = stdenv.lib.platforms.linux;
++    maintainers = with maintainers; [ gebner viric ];
++    platforms = platforms.linux;
    };
- 
-   freemind = callPackage ../applications/misc/freemind {
+ }
