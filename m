@@ -1,38 +1,25 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] numactl: 2.0.13 -> 2.0.14
-Date: Sat, 26 Sep 2020 06:01:04 +0000
-Message-ID: <98828.patch.9015f06673d9@nixpkgs.nixlore.dev>
-In-Reply-To: <98828@nixpkgs.nixlore.dev>
-References: <98828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform: Allow impure cache.
+Date: Sat, 26 Sep 2020 06:20:17 +0000
+Message-ID: <98813.c699437248@nixpkgs.nixlore.dev>
+In-Reply-To: <98813@nixpkgs.nixlore.dev>
+References: <98813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98828/commits/9015f06673d9c2c549bfe1e0cf9f6d0fe0c1bd75
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98813#issuecomment-699437248
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/numactl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> * I think executables that have been removed from the source will be grabbed by the installPhase so might not be removed from the package output.
 
-diff --git a/pkgs/os-specific/linux/numactl/default.nix b/pkgs/os-specific/linux/numactl/default.nix
-index 8505fbc750f3..6e16ecabba2d 100644
---- a/pkgs/os-specific/linux/numactl/default.nix
-+++ b/pkgs/os-specific/linux/numactl/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "numactl";
--  version = "2.0.13";
-+  version = "2.0.14";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "08xj0n27qh0ly8hjallnx774gicz15nfq0yyxz8zhgy6pq8l33vv";
-+    sha256 = "0hahpdp5xqy9cbg251bdxqkml341djn2h856g435h4ngz63sr9fs";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook ];
+`cargo clean -p SPEC` could be used to (only) clean the main package, which would avoid such left-overs.
+
+> I hope this isn't too controversial. Right now if you make any change to your rust source (including any non-source files)
+
+I don't know. This feels like an invitation for people to disable sandboxing, which will lead to more breakage of Nix' model [1] and potentially more incorrect PR submissions. As @zowoq says, there are proper solutions to this. E.g. `buildRustCrate`+`crate2nix` build every transitive (crate) dependency as a Nix derivation, giving you fully incremental builds. As a bonus, build outputs are shared between projects. We have been using `crate2nix` with a binary cache in CI over year and it works great.
+
+I would prefer to see crate2nix added to nixpkgs (ping @kolloch, any objections?) and steering people who need incremental builds in that direction.
+
+[1] Which `buildRustPackage` already is, since it doesn't use proper fixed-output derivations.
