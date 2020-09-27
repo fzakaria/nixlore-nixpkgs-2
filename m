@@ -1,45 +1,32 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] projectm: fix build on darwin
-Date: Sun, 27 Sep 2020 19:19:37 +0000
-Message-ID: <98963.patch.7703bfa8270e@nixpkgs.nixlore.dev>
-In-Reply-To: <98963@nixpkgs.nixlore.dev>
-References: <98963@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shotcut: 20.09.13 -> 20.10.31
+Date: Sun, 27 Sep 2020 19:24:45 +0000
+Message-ID: <98964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98963/commits/7703bfa8270e0f0f6eba0d43e8df42d197bcb3d6
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98964
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d10d6dfa4af8c8c729595002a96d0dc9d0688f50)
----
- pkgs/applications/audio/projectm/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+###### Motivation for this change
+see https://github.com/mltframework/shotcut/releases/
 
-diff --git a/pkgs/applications/audio/projectm/default.nix b/pkgs/applications/audio/projectm/default.nix
-index 83952c271bec..d55b79ece595 100644
---- a/pkgs/applications/audio/projectm/default.nix
-+++ b/pkgs/applications/audio/projectm/default.nix
-@@ -1,4 +1,5 @@
--{ mkDerivation
-+{ stdenv
-+, mkDerivation
- , lib
- , fetchFromGitHub
- , autoreconfHook
-@@ -39,12 +40,13 @@ mkDerivation rec {
-     "--enable-sdl"
-   ];
- 
--  fixupPhase = ''
-+  fixupPhase = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
-     # NOTE: 2019-10-05: Upstream inserts the src path buring build into ELF rpath, so must delete it out
-     # upstream report: https://github.com/projectM-visualizer/projectm/issues/245
-     for entry in $out/bin/* ; do
-       patchelf --set-rpath "$(patchelf --print-rpath $entry | tr ':' '\n' | grep -v 'src/libprojectM' | tr '\n' ':')" "$entry"
-     done
-+  '' + ''
-     wrapQtApp $out/bin/projectM-pulseaudio
-     rm $out/bin/projectM-unittest
-   '';
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98964
+base-commit: dd67766f543441efa13771fdcdac258554ac9d14
