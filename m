@@ -1,60 +1,39 @@
 From: "Austin Butler" <austinabutler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] pythonPackages.requests-hawk: init at 1.0.1
-Date: Sun, 27 Sep 2020 06:39:35 +0000
-Message-ID: <98920.patch.312eeb8822ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.alerta: add missing dependency
+Date: Sun, 27 Sep 2020 06:39:36 +0000
+Message-ID: <98920.patch.3ad693cf6e6d@nixpkgs.nixlore.dev>
 In-Reply-To: <98920@nixpkgs.nixlore.dev>
 References: <98920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98920/commits/312eeb8822ff0ae3f2d5361a294849076628a3b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98920/commits/3ad693cf6e6de96ef84120175c3a15317cb9bc2e
 X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3b1ee7b0110932bd2fbc76e04a5fe9787ac8e058)
+(cherry picked from commit c0b1d136c5c43f842f0644361f70e52d64889cc4)
 ---
- .../python-modules/requests-hawk/default.nix  | 20 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/python-modules/requests-hawk/default.nix
+ pkgs/development/python-modules/alerta/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/requests-hawk/default.nix b/pkgs/development/python-modules/requests-hawk/default.nix
-new file mode 100644
-index 000000000000..9641ee9d12ce
---- /dev/null
-+++ b/pkgs/development/python-modules/requests-hawk/default.nix
-@@ -0,0 +1,20 @@
-+{ lib, buildPythonPackage, fetchPypi, python, mohawk, requests }:
-+
-+buildPythonPackage rec {
-+  pname = "requests-hawk";
-+  version = "1.0.1";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1qcga289yr6qlkmc6fjk0ia6l5cg0galklpdzpslf1y8ky9zb7rl";
-+  };
-+
-+  propagatedBuildInputs = [ mohawk requests ];
-+
-+  meta = with lib; {
-+    description = "Hawk authentication strategy for the requests python library.";
-+    homepage = "https://github.com/sam-washington/requests-hawk";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ austinbutler ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 35b955a0ede5..6fc773d573ca 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6043,6 +6043,8 @@ in {
+diff --git a/pkgs/development/python-modules/alerta/default.nix b/pkgs/development/python-modules/alerta/default.nix
+index a024592b4ede..579f0178729b 100644
+--- a/pkgs/development/python-modules/alerta/default.nix
++++ b/pkgs/development/python-modules/alerta/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, buildPythonPackage, fetchPypi
+-, six, click, requests, pytz, tabulate, pythonOlder
++, six, click, requests, requests-hawk, pytz, tabulate, pythonOlder
+ }:
  
-   requests-cache = callPackage ../development/python-modules/requests-cache { };
+ buildPythonPackage rec {
+@@ -11,7 +11,7 @@ buildPythonPackage rec {
+     sha256 = "49e0862c756d644e9349f5040dd59d135cd871ffeaea5fc288eb3a2e818cf61a";
+   };
  
-+  requests-hawk = callPackage ../development/python-modules/requests-hawk { };
-+
-   requests = callPackage ../development/python-modules/requests { };
+-  propagatedBuildInputs = [ six click requests pytz tabulate ];
++  propagatedBuildInputs = [ six click requests requests-hawk pytz tabulate ];
  
-   requests_download = callPackage ../development/python-modules/requests_download { };
+   doCheck = false;
+ 
