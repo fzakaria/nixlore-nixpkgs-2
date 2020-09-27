@@ -1,27 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "justinlovinger" <justinlovinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ponyc: update 0.38.1
-Date: Sun, 27 Sep 2020 22:24:27 +0000
-Message-ID: <98598.rc495623406@nixpkgs.nixlore.dev>
-In-Reply-To: <98598.patch.4646ca81d285@nixpkgs.nixlore.dev>
-References: <98598@nixpkgs.nixlore.dev> <98598.patch.4646ca81d285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rofimoji: init at 4.3.0, wtype: init at 2020-09-14
+Date: Sun, 27 Sep 2020 22:24:44 +0000
+Message-ID: <98972.rc495623426@nixpkgs.nixlore.dev>
+In-Reply-To: <98972.rc495622472@nixpkgs.nixlore.dev>
+References: <98972@nixpkgs.nixlore.dev> <98972.rc495622472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98598#discussion_r495623406
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98972#discussion_r495623426
+X-GitHub-Login: justinlovinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ponyc/default.nix b/pkgs/development/compilers/ponyc/default.nix
-> @@ -1,85 +1,115 @@
+> diff --git a/pkgs/tools/wayland/wtype/default.nix b/pkgs/tools/wayland/wtype/default.nix
+> @@ -0,0 +1,34 @@
 > [...]
-> +# https://reviews.llvm.org/rG9f4f237e29e7150dfcf04ae78fa287d2dc8d48e2
+> +    owner = "atx";
+> +    repo = "wtype";
+> +    rev = "74071228dea4047157ae82960a2541ecc431e4a1";
+> +    sha256 = "1ncspxpnbwv1vkfmxs58q7aykjb6skaa1pg5sw5h798pss5j80rd";
+> +  };
 > +
-> +    fetchSubmodules = true;
->    };
->  
-> -  buildInputs = [ llvm makeWrapper which libxml2 ];
-> +# build time dependencies for the patched LLVM also need patches
-> +#  googletest = fetchurl {
+> +  nativeBuildInputs = [ meson ninja pkg-config ];
+> +  buildInputs = [ libxkbcommon wayland ];
 
-This is not needed anymore
+Done.
