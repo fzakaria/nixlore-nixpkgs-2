@@ -1,27 +1,20 @@
 From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openlp: init at 2.4.6
-Date: Wed, 23 Sep 2020 12:52:19 +0000
-Message-ID: <91291.rc493552318@nixpkgs.nixlore.dev>
-In-Reply-To: <91291.rc493509034@nixpkgs.nixlore.dev>
-References: <91291@nixpkgs.nixlore.dev> <91291.rc493509034@nixpkgs.nixlore.dev>
+Date: Sun, 27 Sep 2020 09:24:09 +0000
+Message-ID: <91291.r497066662@nixpkgs.nixlore.dev>
+In-Reply-To: <91291@nixpkgs.nixlore.dev>
+References: <91291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91291#discussion_r493552318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91291#pullrequestreview-497066662
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/openlp/default.nix b/pkgs/applications/misc/openlp/default.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +assert pdfSupport -> (mupdf != null || ghostscript != null);
-> +assert presentationSupport -> libreoffice-unwrapped != null;
-> +assert enableVlc -> python3Packages.python-vlc or null != null;
-> +assert gstreamerSupport -> (gst_all_1 != null && gstPlugins gst_all_1 != null);
-> +
-> +let
-> +  # optional packages
-> +  pdfViewer = if isNull null then mupdf else ghostscript;
+Approved.
 
-Oh, yeah, right.
+I don't see any other issue with the expression. I built the packages with `nixpkgs-review` and tested the application: to check the full functionality someone familiar with it should try it, but the program seem packaged and wrapped correctly.
+To me it's all good for inclusion in Nixpkgs.
+
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
