@@ -1,27 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.ruffus: 2.8.1 -> 2.8.4, fix build
-Date: Sun, 27 Sep 2020 18:50:59 +0000
-Message-ID: <98814.rc495602968@nixpkgs.nixlore.dev>
-In-Reply-To: <98814.rc495515647@nixpkgs.nixlore.dev>
-References: <98814@nixpkgs.nixlore.dev> <98814.rc495515647@nixpkgs.nixlore.dev>
+Subject: Re: [20.09] qutebrowser does not start
+Date: Sun, 27 Sep 2020 18:51:56 +0000
+Message-ID: <98885.c699673279@nixpkgs.nixlore.dev>
+In-Reply-To: <98885@nixpkgs.nixlore.dev>
+References: <98885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98814#discussion_r495602968
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98885#issuecomment-699673279
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ruffus/default.nix b/pkgs/development/python-modules/ruffus/default.nix
-> @@ -9,45 +9,39 @@
-> [...]
->  
->    meta = with stdenv.lib; {
->      description = "Light-weight Python Computational Pipeline Management";
->      homepage = "http://www.ruffus.org.uk";
->      license = licenses.mit;
->      maintainers = [ maintainers.kiwi ];
-> +    # tests very flaky & hang often
-> +    broken = stdenv.isDarwin;
-
-I would say enable it, and just disable tests on darwin. If a darwin user does have an issue, hopefully they will create an issue with steps to reproduce error.
+fixed by https://github.com/NixOS/nixpkgs/commit/54ef32d2c6e70f1084d10628713bc196b4c4c968
