@@ -1,15 +1,29 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] fix passing qt5 version to pythonInterpreters
-Date: Sun, 27 Sep 2020 15:06:07 +0000
-Message-ID: <98854.c699646924@nixpkgs.nixlore.dev>
-In-Reply-To: <98854@nixpkgs.nixlore.dev>
-References: <98854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.datatable: 0.10.1 -> 0.11.0, fix build
+Date: Sun, 27 Sep 2020 15:16:45 +0000
+Message-ID: <98688.rc495583127@nixpkgs.nixlore.dev>
+In-Reply-To: <98688.patch.33f1c60829a8@nixpkgs.nixlore.dev>
+References: <98688@nixpkgs.nixlore.dev> <98688.patch.33f1c60829a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98854#issuecomment-699646924
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98688#discussion_r495583127
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Applying this to release-20.09 results in a qutebrowser with qt-5.15 on my machine. Shouldn't this rather result in qutebrowser with qt-5.14?!
+> diff --git a/pkgs/development/python-modules/datatable/default.nix b/pkgs/development/python-modules/datatable/default.nix
+> @@ -1,45 +1,59 @@
+> [...]
+> +  buildPhase = ''
+> +    python ci/ext.py wheel
+> +  '';
+>  
+>    propagatedBuildInputs = [ typesentry blessed ];
+> -  buildInputs = [ llvm ] ++ lib.optionals stdenv.isDarwin [ openmp ];
+> +  buildInputs = [ llvm pipInstallHook ];
+>    checkInputs = [ docutils pytest ];
+
+```suggestion
+  checkInputs = [ docutils pytestCheckHook ];
+```
