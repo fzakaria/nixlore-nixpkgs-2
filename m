@@ -1,43 +1,51 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hydra-unstable: 2020-09-02 -> 2020-10-20
-Date: Sun, 27 Sep 2020 21:57:04 +0000
-Message-ID: <98973@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] hydra-unstable: 2020-09-02 -> 2020-10-20
+Date: Sun, 27 Sep 2020 21:57:05 +0000
+Message-ID: <98973.patch.1bb8808e1a26@nixpkgs.nixlore.dev>
+In-Reply-To: <98973@nixpkgs.nixlore.dev>
+References: <98973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98973/commits/1bb8808e1a2679df18ca1ce3822272901064bfb1
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-* Updates `nixUnstable` and `hydra-unstable` to their latest revisions:
-
-  `hydra-unstable` would require at least https://github.com/NixOS/hydra/pull/815 to fix declarative jobsets. Also applying https://github.com/NixOS/hydra/pull/818 to get it working with the very latest `nixUnstable` (instead of just the one in hydra's `flake.lock`)
-
-* Removed the upgrade path from older Hydra versions due to a schema change:
-
-   Originally implemented in https://github.com/NixOS/nixpkgs/pull/83600 this was used to guide users of Hydra through the DB migration that was necessary after some changes back in February.
-
-  (**Note:** this should **NOT** be backported to 20.09!)
-
-**Note:** I didn't add support for LDAP authentication for Hydra yet, if someone wants to help out, that would be great :)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98973
-base-commit: c4b26e702044dbf40f8236136c099d8ab6778514
+ pkgs/development/tools/misc/hydra/common.nix  | 1 +
+ pkgs/development/tools/misc/hydra/default.nix | 6 +++---
+ 2 files changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/hydra/common.nix b/pkgs/development/tools/misc/hydra/common.nix
+index 4e9daab9bf1c..4af9fe045874 100644
+--- a/pkgs/development/tools/misc/hydra/common.nix
++++ b/pkgs/development/tools/misc/hydra/common.nix
+@@ -66,6 +66,7 @@ let
+         TextDiff
+         TextTable
+         XMLSimple
++        YAML
+         nix
+         nix.perl-bindings
+         git
+diff --git a/pkgs/development/tools/misc/hydra/default.nix b/pkgs/development/tools/misc/hydra/default.nix
+index a6b0383d54f7..75f6ac56624b 100644
+--- a/pkgs/development/tools/misc/hydra/default.nix
++++ b/pkgs/development/tools/misc/hydra/default.nix
+@@ -24,12 +24,12 @@
+   # so when having an older version, `pkgs.hydra-migration` should be deployed first.
+ 
+   hydra-unstable = callPackage ./common.nix {
+-    version = "2020-09-02";
++    version = "2020-10-20";
+     src = fetchFromGitHub {
+       owner = "NixOS";
+       repo = "hydra";
+-      rev = "e707990e2d6afab203c7ef1d769d49c564eff151";
+-      sha256 = "0iilf953f6s58szzyd1hzc9b2b2yw8lhbsb8xrb08szpfz7ifwqa";
++      rev = "79d34ed7c93af2daf32cf44ee0e3e0768f13f97c";
++      sha256 = "1lql899430137l6ghnhyz0ivkayy83fdr087ck2wq3gf1jv8pccj";
+     };
+     nix = nixFlakes;
+ 
