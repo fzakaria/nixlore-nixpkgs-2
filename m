@@ -1,20 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "thall" <thall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [20.09] python3Packages.alerta: add missing dependency
-Date: Sun, 27 Sep 2020 13:17:28 +0000
-Message-ID: <98920.r497080839@nixpkgs.nixlore.dev>
-In-Reply-To: <98920@nixpkgs.nixlore.dev>
-References: <98920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.lmtpd: upgrade to Python 3
+Date: Sun, 27 Sep 2020 13:28:00 +0000
+Message-ID: <98928.c699635673@nixpkgs.nixlore.dev>
+In-Reply-To: <98928@nixpkgs.nixlore.dev>
+References: <98928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98920#pullrequestreview-497080839
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98928#issuecomment-699635673
+X-GitHub-Login: thall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I can confirm this fixes the build on 20.09. 
-ofBorg seems pretty unresponsive today, I run the eval [command](https://github.com/NixOS/ofborg) manually and it passes.
-
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+updated
