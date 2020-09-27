@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "CajuM" <CajuM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] Update Vulkan, SPIR-V, glslang and shaderc
-Date: Sun, 27 Sep 2020 08:42:44 +0000
-Message-ID: <94049.rc495547320@nixpkgs.nixlore.dev>
+Date: Sun, 27 Sep 2020 13:42:12 +0000
+Message-ID: <94049.rc495574380@nixpkgs.nixlore.dev>
 In-Reply-To: <94049.rc494293215@nixpkgs.nixlore.dev>
 References: <94049@nixpkgs.nixlore.dev> <94049.rc494293215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94049#discussion_r495547320
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94049#discussion_r495574380
+X-GitHub-Login: CajuM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,47 +16,72 @@ Content-Transfer-Encoding: 8bit
 > @@ -15824,24 +15824,24 @@ in
 >          src = fetchFromGitHub {
 
-This is what I was thinking of:
-
+how about?
 ```diff
-diff --git i/pkgs/development/compilers/glslang/default.nix w/pkgs/development/compilers/glslang/default.nix
-index dee3f488ecc..135eb94dd70 100644
---- i/pkgs/development/compilers/glslang/default.nix
-+++ w/pkgs/development/compilers/glslang/default.nix
-@@ -3,9 +3,27 @@
- , cmake
- , jq
+diff --git a/pkgs/development/compilers/glslang/default.nix b/pkgs/development/compilers/glslang/default.nix
+index dee3f488ecc..183d0f4df02 100644
+--- a/pkgs/development/compilers/glslang/default.nix
++++ b/pkgs/development/compilers/glslang/default.nix
+@@ -5,7 +5,28 @@
  , python3
--, spirv-headers
--, spirv-tools
-+, spirv-headers'
-+, spirv-tools'
+ , spirv-headers
+ , spirv-tools
++, argSpirv-tools ? null
++, argSpirv-headers ? null
  }:
 +let
-+  spirv-tools = spirv-tools'.overrideAttrs (_: {
++  localSpirv-tools = ({ argSpirv-tools ? spirv-tools.overrideAttrs (_: {
 +    src = fetchFromGitHub {
 +      owner = "KhronosGroup";
 +      repo = "SPIRV-Tools";
 +      rev = "fd8e130510a6b002b28eee5885a9505040a9bdc9";
 +      sha256 = "00b7xgyrcb2qq63pp3cnw5q1xqx2d9rfn65lai6n6r89s1vh3vg6";
 +    };
-+  });
-+  spirv-headers = spirv-headers'.overrideAttrs (_: {
++  }) }: argSpirv-tools) { argSpirv-tools = argSpirv-tools; };
++
++  localSpirv-headers = ({ argSpirv-headers ? spirv-headers.overrideAttrs (_: {
 +    src = fetchFromGitHub {
 +      owner = "KhronosGroup";
 +      repo = "SPIRV-Headers";
 +      rev = "f8bf11a0253a32375c32cad92c841237b96696c0";
 +      sha256 = "1znwjy02dl9rshqzl87rqsv9mfczw7gvwfhcirbl81idahgp4p6l";
 +    };
-+  });
++  }) }: argSpirv-headers) { argSpirv-headers = argSpirv-headers; };
 +in
  
  stdenv.mkDerivation rec {
    pname = "glslang";
-diff --git i/pkgs/development/tools/vulkan-validation-layers/default.nix w/pkgs/development/tools/vulkan-validation-layers/default.nix
-index 0d3c227291f..0bd9dd0a662 100644
---- i/pkgs/development/tools/vulkan-validation-layers/default.nix
-+++ w/pkgs/development/tools/vulkan-validation-layers/default.nix
+@@ -20,22 +41,22 @@ stdenv.mkDerivation rec {
+ 
+   # These get set at all-packages, keep onto them for child drvs
+   passthru = {
+-    inherit spirv-tools spirv-headers;
++    inherit localSpirv-tools localSpirv-headers;
+   };
+ 
+   nativeBuildInputs = [ cmake python3 bison jq ];
+   enableParallelBuilding = true;
+ 
+   postPatch = ''
+-    cp --no-preserve=mode -r "${spirv-tools.src}" External/spirv-tools
+-    ln -s "${spirv-headers.src}" External/spirv-tools/external/spirv-headers
++    cp --no-preserve=mode -r "${localSpirv-tools.src}" External/spirv-tools
++    ln -s "${localSpirv-headers.src}" External/spirv-tools/external/spirv-headers
+   '';
+ 
+   # Ensure spirv-headers and spirv-tools match exactly to what is expected
+   preConfigure = ''
+     HEADERS_COMMIT=$(jq -r < known_good.json '.commits|map(select(.name=="spirv-tools/external/spirv-headers"))[0].commit')
+     TOOLS_COMMIT=$(jq -r < known_good.json '.commits|map(select(.name=="spirv-tools"))[0].commit')
+-    if [ "$HEADERS_COMMIT" != "${spirv-headers.src.rev}" ] || [ "$TOOLS_COMMIT" != "${spirv-tools.src.rev}" ]; then
++    if [ "$HEADERS_COMMIT" != "${localSpirv-headers.src.rev}" ] || [ "$TOOLS_COMMIT" != "${localSpirv-tools.src.rev}" ]; then
+       echo "ERROR: spirv-tools commits do not match expected versions: expected tools at $TOOLS_COMMIT, headers at $HEADERS_COMMIT";
+       exit 1;
+     fi
+diff --git a/pkgs/development/tools/vulkan-validation-layers/default.nix b/pkgs/development/tools/vulkan-validation-layers/default.nix
+index 0d3c227291f..9c8490f7277 100644
+--- a/pkgs/development/tools/vulkan-validation-layers/default.nix
++++ b/pkgs/development/tools/vulkan-validation-layers/default.nix
 @@ -1,6 +1,46 @@
 -{ stdenv, fetchFromGitHub, cmake, writeText, python3
 -, vulkan-headers, vulkan-loader, glslang, spirv-headers
@@ -70,7 +95,7 @@ index 0d3c227291f..0bd9dd0a662 100644
 +, spirv-tools
 +, vulkan-headers
 +, vulkan-loader
-+, glslang'
++, glslang
 +, pkgconfig
 +, xlibsWrapper
 +, libxcb
@@ -78,8 +103,8 @@ index 0d3c227291f..0bd9dd0a662 100644
 +, wayland
 +}:
 +let
-+  glslang = (glslang'.override {
-+    spirv-tools' = spirv-tools.overrideAttrs (_: {
++  localGlslang = (glslang.override {
++    argSpirv-tools = spirv-tools.overrideAttrs (_: {
 +      src = fetchFromGitHub {
 +        owner = "KhronosGroup";
 +        repo = "SPIRV-Tools";
@@ -87,7 +112,7 @@ index 0d3c227291f..0bd9dd0a662 100644
 +        sha256 = "0jj8zrl3dh9fq71jc8msx3f3ifb2vjcb37nl0w4sa8sdhfff74pv";
 +      };
 +    });
-+    spirv-headers' = spirv-headers.overrideAttrs (_: {
++    argSpirv-headers = spirv-headers.overrideAttrs (_: {
 +      src = fetchFromGitHub {
 +        owner = "KhronosGroup";
 +        repo = "SPIRV-Headers";
@@ -107,23 +132,35 @@ index 0d3c227291f..0bd9dd0a662 100644
  
  stdenv.mkDerivation rec {
    pname = "vulkan-validation-layers";
-@@ -21,7 +61,7 @@ stdenv.mkDerivation rec {
+@@ -20,8 +60,8 @@ stdenv.mkDerivation rec {
+   ];
  
    buildInputs = [
-     glslang
+-    glslang
 -    spirv-headers
-+    glslang.spirv-headers
++    localGlslang
++    localGlslang.localSpirv-headers
      vulkan-headers
      vulkan-loader
      libxcb
-diff --git i/pkgs/top-level/all-packages.nix w/pkgs/top-level/all-packages.nix
-index f4b0ae7dc31..fbf6f625e0c 100644
---- i/pkgs/top-level/all-packages.nix
-+++ w/pkgs/top-level/all-packages.nix
-@@ -9095,22 +9095,8 @@ in
+@@ -32,7 +72,7 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
+ 
+   cmakeFlags = [
+-    "-DGLSLANG_INSTALL_DIR=${glslang}"
++    "-DGLSLANG_INSTALL_DIR=${localGlslang}"
+   ];
+ 
+   # Help vulkan-loader find the validation layers
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f4b0ae7dc31..7ee745abe9f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9094,24 +9094,7 @@ in
+ 
    dotnetPackages = recurseIntoAttrs (callPackage ./dotnet-packages.nix {});
  
-   glslang = callPackage ../development/compilers/glslang {
+-  glslang = callPackage ../development/compilers/glslang {
 -    spirv-tools = spirv-tools.overrideAttrs (_: {
 -      src = fetchFromGitHub {
 -        owner = "KhronosGroup";
@@ -140,15 +177,16 @@ index f4b0ae7dc31..fbf6f625e0c 100644
 -        sha256 = "1znwjy02dl9rshqzl87rqsv9mfczw7gvwfhcirbl81idahgp4p6l";
 -      };
 -    });
-+    spirv-headers' = spirv-headers;
-+    spirv-tools' = spirv-tools;
-   };
+-  };
++  glslang = callPackage ../development/compilers/glslang { };
  
    go_bootstrap = if stdenv.isAarch64 then
-@@ -15819,31 +15805,7 @@ in
+     srcOnly {
+@@ -15818,33 +15801,7 @@ in
+   vulkan-headers = callPackage ../development/libraries/vulkan-headers { };
    vulkan-loader = callPackage ../development/libraries/vulkan-loader { };
    vulkan-tools = callPackage ../tools/graphics/vulkan-tools { };
-   vulkan-validation-layers = callPackage ../development/tools/vulkan-validation-layers {
+-  vulkan-validation-layers = callPackage ../development/tools/vulkan-validation-layers {
 -    glslang = (glslang.override {
 -      spirv-tools = spirv-tools.overrideAttrs (_: {
 -        src = fetchFromGitHub {
@@ -174,10 +212,10 @@ index f4b0ae7dc31..fbf6f625e0c 100644
 -        sha256 = "00lzvzk613gpm1vsdxffmx52z3c52ijwvzk4sfhh95p71kdydhgv";
 -      };
 -    });
-+    glslang' = glslang;
-   };
+-  };
++  vulkan-validation-layers = callPackage ../development/tools/vulkan-validation-layers { };
  
    vtkWithQt5 = vtk.override { qtLib = qt514; };
-```
+ 
 
-The diff doesn't change the inputs of glslang at all, from the version of the current PR, but it does change them for `vulkan-validation-layers`. I think it's unavoidable if [the typo](https://github.com/NixOS/nixpkgs/pull/94049#discussion_r495547019) is to be fixed.
+```
