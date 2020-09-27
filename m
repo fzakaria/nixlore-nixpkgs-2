@@ -1,23 +1,28 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.datatable: 0.10.1 -> 0.11.0, fix build
-Date: Sun, 27 Sep 2020 17:15:07 +0000
-Message-ID: <98688.rc495594330@nixpkgs.nixlore.dev>
-In-Reply-To: <98688.rc495593006@nixpkgs.nixlore.dev>
-References: <98688@nixpkgs.nixlore.dev> <98688.rc495593006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] [20.09] Build some KDE Applications with Qt 5.15
+Date: Sun, 27 Sep 2020 17:16:57 +0000
+Message-ID: <98657.rc495594506@nixpkgs.nixlore.dev>
+In-Reply-To: <98657.patch.8209ea2b95c0@nixpkgs.nixlore.dev>
+References: <98657@nixpkgs.nixlore.dev> <98657.patch.8209ea2b95c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98688#discussion_r495594330
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98657#discussion_r495594506
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -1460,7 +1460,7 @@ in {
->    datashape = callPackage ../development/python-modules/datashape { };
->  
->    datatable =
-> -    callPackage ../development/python-modules/datatable { inherit (pkgs.llvmPackages) openmp libcxx libcxxabi; };
-> +    callPackage ../development/python-modules/datatable { inherit (pkgs.llvmPackages) libcxx; };
+> diff --git a/pkgs/applications/misc/tellico/default.nix b/pkgs/applications/misc/tellico/default.nix
+> @@ -53,7 +52,7 @@ mkDerivation rec {
+>      exempi
+>      extra-cmake-modules
+>      libcdio
+> -    kdeApplications.libkcddb
+> +    libkcddb
 
-Agreed.
+```
+$ nix-env -f /home/jon/.cache/nixpkgs-review/pr-98657-1/nixpkgs -qaP --xml --out-path --show-trace --meta
+error: while evaluating 'callPackageWith' at /home/jon/.cache/nixpkgs-review/pr-98657-1/nixpkgs/lib/customisation.nix:117:35, called from /home/jon/.cache/nixpkgs-review/pr-98657-1/nixpkgs/pkgs/top-level/all-packages.nix:27371:13:
+while evaluating 'makeOverridable' at /home/jon/.cache/nixpkgs-review/pr-98657-1/nixpkgs/lib/customisation.nix:67:24, called from /home/jon/.cache/nixpkgs-review/pr-98657-1/nixpkgs/lib/customisation.nix:121:8:
+undefined variable 'libkcddb' at /home/jon/.cache/nixpkgs-review/pr-98657-1/nixpkgs/pkgs/applications/misc/tellico/default.nix:55:5
+```
