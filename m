@@ -1,38 +1,41 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yad: 6.0 -> 7.2
-Date: Sun, 27 Sep 2020 03:51:39 +0000
-Message-ID: <98912.patch.a42129513d5b@nixpkgs.nixlore.dev>
-In-Reply-To: <98912@nixpkgs.nixlore.dev>
-References: <98912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ponyc: update 0.38.1
+Date: Sun, 27 Sep 2020 04:01:50 +0000
+Message-ID: <98598.rc495524946@nixpkgs.nixlore.dev>
+In-Reply-To: <98598.patch.cc68f840de86@nixpkgs.nixlore.dev>
+References: <98598@nixpkgs.nixlore.dev> <98598.patch.cc68f840de86@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98912/commits/a42129513d5b923c70a462406062b79f8230ea52
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98598#discussion_r495524946
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/yad/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/ponyc/make-safe-for-sandbox.patch b/pkgs/development/compilers/ponyc/make-safe-for-sandbox.patch
+> @@ -0,0 +1,93 @@
+> [...]
+> +-    URL https://github.com/google/benchmark/archive/v1.5.0.tar.gz
+> ++    SOURCE_DIR gbenchmark-prefix/src/benchmark
+> +     CMAKE_ARGS -DCMAKE_BUILD_TYPE=${PONYC_LIBS_BUILD_TYPE} -DCMAKE_INSTALL_PREFIX=${CMAKE_INSTALL_PREFIX} -DBENCHMARK_ENABLE_GTEST_TESTS=OFF -DCMAKE_CXX_FLAGS=-fpic --no-warn-unused-cli
+> + )
+> + 
+> + ExternalProject_Add(googletest
+> +-    URL https://github.com/google/googletest/archive/release-1.8.1.tar.gz
+> ++    URL /nix/store/pasaddah8gabrvws74lvr9szc4l82hw9-release-1.8.1.tar.gz
 
-diff --git a/pkgs/tools/misc/yad/default.nix b/pkgs/tools/misc/yad/default.nix
-index d00d737c17ce..889c266d28e2 100644
---- a/pkgs/tools/misc/yad/default.nix
-+++ b/pkgs/tools/misc/yad/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "yad";
--  version = "6.0";
-+  version = "7.2";
- 
-   src = fetchFromGitHub {
-     owner = "v1cont";
-     repo = "yad";
-     rev = "v${version}";
--    sha256 = "07myjv0g0iwgclc6q9wkj25myhlc86ahy2lqma8vgv9i3rgy03p7";
-+    sha256 = "0ih97hrcra2bg8q19b8819hip1p424z1vj61cl1ym5p477rp37yx";
-   };
- 
-   configureFlags = [
+This will break on systems where store is not located at /nix/store. You might want to do
+```suggestion
++    URL @googletest@
+```
+and then use
+```nix
+substituteAll {
+  src = ./make-safe-for-sandbox.patch;
+  googletest = fetchurl {
+    url = https://github.com/google/googletest/archive/release-1.8.1.tar.gz;
+    sha256 = "17147961i01fl099ygxjx4asvjanwdd446nwbq9v8156h98zxwcv";
+    name = "release-1.8.1.tar.gz";
+  };
+}
+```
