@@ -1,36 +1,67 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "Austin Butler" <austinabutler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [20.09] python3Packages.alerta: add missing dependency
-Date: Sun, 27 Sep 2020 06:39:32 +0000
-Message-ID: <98920@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pythonPackages.mohawk: init at 1.1.0
+Date: Sun, 27 Sep 2020 06:39:33 +0000
+Message-ID: <98920.patch.22d7ac76e437@nixpkgs.nixlore.dev>
+In-Reply-To: <98920@nixpkgs.nixlore.dev>
+References: <98920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98920/commits/22d7ac76e437eddb5f1560e02e99696993adf122
 X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport of: https://github.com/NixOS/nixpkgs/pull/98894
-
-ZHF: https://github.com/NixOS/nixpkgs/issues/97479
-https://hydra.nixos.org/build/127654289
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 8be7347e2b7c3f0dd54413b613d782bfcb3741b6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98920
-base-commit: ddb27d84962ffad8857acedf6675c6e787912d35
+ .../python-modules/mohawk/default.nix         | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mohawk/default.nix
+
+diff --git a/pkgs/development/python-modules/mohawk/default.nix b/pkgs/development/python-modules/mohawk/default.nix
+new file mode 100644
+index 000000000000..e260bb7b54a3
+--- /dev/null
++++ b/pkgs/development/python-modules/mohawk/default.nix
+@@ -0,0 +1,27 @@
++{ lib, buildPythonPackage, fetchPypi, python, mock, nose, pytest, six }:
++
++with lib;
++buildPythonPackage rec {
++  pname = "mohawk";
++  version = "1.1.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "08wppsv65yd0gdxy5zwq37yp6jmxakfz4a2yx5wwq2d222my786j";
++  };
++
++  propagatedBuildInputs = [ six ];
++
++  checkInputs = [ mock nose pytest ];
++
++  checkPhase = ''
++    pytest mohawk/tests.py
++  '';
++
++  meta = {
++    description = "Python library for Hawk HTTP authorization.";
++    homepage = "https://github.com/kumar303/mohawk";
++    license = licenses.mpl20;
++    maintainers = [ ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 18bbbba5d0a8..35b955a0ede5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3705,6 +3705,8 @@ in {
+ 
+   modestmaps = callPackage ../development/python-modules/modestmaps { };
+ 
++  mohawk = callPackage ../development/python-modules/mohawk { };
++
+   moinmoin = callPackage ../development/python-modules/moinmoin
+     { }; # Needed here because moinmoin is loaded as a Python library.
+ 
