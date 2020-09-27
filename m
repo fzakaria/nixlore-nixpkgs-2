@@ -1,36 +1,15 @@
-From: "WilliButz" <wbutz@cyberfnord.de>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] atlassian-confluence: 7.7.3 -> 7.7.4
-Date: Sun, 27 Sep 2020 07:57:16 +0000
-Message-ID: <98923.patch.c68f14d36933@nixpkgs.nixlore.dev>
-In-Reply-To: <98923@nixpkgs.nixlore.dev>
-References: <98923@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.topkg:_1.0.0_=E2=86=92_1.0.3?=
+Date: Sun, 27 Sep 2020 07:58:02 +0000
+Message-ID: <98878.c699600688@nixpkgs.nixlore.dev>
+In-Reply-To: <98878@nixpkgs.nixlore.dev>
+References: <98878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98923/commits/c68f14d36933a06f87ed79d51f868f353bd56348
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98878#issuecomment-699600688
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/atlassian/confluence.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/atlassian/confluence.nix b/pkgs/servers/atlassian/confluence.nix
-index c67efef8e335..2475c6c5aa6d 100644
---- a/pkgs/servers/atlassian/confluence.nix
-+++ b/pkgs/servers/atlassian/confluence.nix
-@@ -8,11 +8,11 @@ assert withMysql -> (mysql_jdbc != null);
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "atlassian-confluence";
--  version = "7.7.3";
-+  version = "7.7.4";
- 
-   src = fetchurl {
-     url = "https://product-downloads.atlassian.com/software/confluence/downloads/${pname}-${version}.tar.gz";
--    sha256 = "02dyakvrsgvl2ccppdm7yla0s7c16qrakpdyydi2pidg907r8047";
-+    sha256 = "1j9lr181ama7rfv76ikkvr0jkmc26ln1daqvspnsyamqwd03vh48";
-   };
- 
-   buildPhase = ''
+@GrahamcOfBorg build acgtk dune-release eff flow framac google-drive-ocamlfuse jackline liquidsoap ocaml-crunch ocamlformat ocamlformat_0_11_0 ocamlformat_0_12 ocamlformat_0_13_0 ocamlformat_0_14_0 ocamlformat_0_14_1 ocamlformat_0_14_2 ocamlformat_0_15_0 ocaml-top patdiff reason satysfi stog
