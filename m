@@ -1,37 +1,54 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "Thibault Gagnaux" <thibault@gagnaux.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.fsspec: fix tests on darwin, 0.7.4 -> 0.8.3
-Date: Sun, 27 Sep 2020 10:04:33 +0000
-Message-ID: <98932@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.fsspec: fix tests on darwin, 0.7.4 -> 0.8.3
+Date: Sun, 27 Sep 2020 10:04:34 +0000
+Message-ID: <98932.patch.b8bc9d366166@nixpkgs.nixlore.dev>
+In-Reply-To: <98932@nixpkgs.nixlore.dev>
+References: <98932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98932/commits/b8bc9d366166c39286f839d4e8a2841e0c162af7
 X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ZHF: #97479
-
-I disabled one failing tests on darwin.
-
-cc: @NixOS/nixos-release-managers
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98932
-base-commit: 74f3e9cce1770c19e35f3e4e2559a49dce22f8c6
+ pkgs/development/python-modules/fsspec/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/fsspec/default.nix b/pkgs/development/python-modules/fsspec/default.nix
+index a20b00087b79..3f866c291218 100644
+--- a/pkgs/development/python-modules/fsspec/default.nix
++++ b/pkgs/development/python-modules/fsspec/default.nix
+@@ -4,18 +4,20 @@
+ , pythonOlder
+ , pytestCheckHook
+ , numpy
++, stdenv
++, isPy38
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "fsspec";
+-  version = "0.7.4";
++  version = "0.8.3";
+   disabled = pythonOlder "3.5";
+ 
+   src = fetchFromGitHub {
+     owner = "intake";
+     repo = "filesystem_spec";
+     rev = version;
+-    sha256 = "0ylslmkzc803050yh8dl6cagabb9vrygz6w2zsmglzn4v9sz6jgd";
++    sha256 = "0mfy0wxjfwwnp5q2afhhfbampf0fk71wsv512pi9yvrkzzfi1hga";
+   };
+ 
+   checkInputs = [
+@@ -27,6 +29,8 @@ buildPythonPackage rec {
+     # Test assumes user name is part of $HOME
+     # AssertionError: assert 'nixbld' in '/homeless-shelter/foo/bar'
+     "test_strip_protocol_expanduser"
++  ] ++ lib.optionals (stdenv.isDarwin && isPy38) [
++    "test_modified" # fails on hydra, works locally
+   ];
+ 
+   meta = with lib; {
