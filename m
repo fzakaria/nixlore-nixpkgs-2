@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.mss: init at 6.0.0
-Date: Sun, 27 Sep 2020 00:46:57 +0000
-Message-ID: <98898.rc495511031@nixpkgs.nixlore.dev>
+Date: Sun, 27 Sep 2020 00:47:54 +0000
+Message-ID: <98898.rc495511089@nixpkgs.nixlore.dev>
 In-Reply-To: <98898.patch.3a1ffcdc1e38@nixpkgs.nixlore.dev>
 References: <98898@nixpkgs.nixlore.dev> <98898.patch.3a1ffcdc1e38@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98898#discussion_r495511031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98898#discussion_r495511089
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,17 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/mss/default.nix b/pkgs/development/python-modules/mss/default.nix
 > @@ -0,0 +1,29 @@
 > [...]
-> +    rm mss/windows.py
-> +  '';
+> +    inherit pname version;
+> +    sha256 = "0dicp55adbqxb7hqlck95hngb1klv5s26lszw3xim30k18bwqaxl";
+> +  };
 > +
-> +  # Skipping tests due to most relying on DISPLAY being set
-> +  pythonImportsCheck = [ "mss" ];
+> +  propagatedBuildInputs = [ ];
 > +
-> +  meta = with lib; {
-> +    description = "An ultra fast cross-platform multiple screenshots module in pure Python using ctypes.  ";
+> +  prePatch = ''
+> +    # By default it attempts to build Windows-only functionality
 
-description should be concise.
+please put comments outside of code blocks as much as possible. Helps to reduce rebuilds when editing comments.
 ```suggestion
-    description = "Cross-platform multiple screenshots module in pure Python";
+  # By default it attempts to build Windows-only functionality
+  prePatch = ''
 ```
