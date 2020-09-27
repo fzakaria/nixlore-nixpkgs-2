@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpython: fix cross-compiling extension modules
-Date: Sun, 27 Sep 2020 08:29:46 +0000
-Message-ID: <98915.r497062262@nixpkgs.nixlore.dev>
-In-Reply-To: <98915@nixpkgs.nixlore.dev>
-References: <98915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/ncdns: more tests and disable DNSSEC
+Date: Sun, 27 Sep 2020 08:33:22 +0000
+Message-ID: <98620.c699604592@nixpkgs.nixlore.dev>
+In-Reply-To: <98620@nixpkgs.nixlore.dev>
+References: <98620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98915#pullrequestreview-497062262
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98620#issuecomment-699604592
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Backported to 20.09 in be95370a8cd.
