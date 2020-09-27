@@ -1,15 +1,34 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] fix passing qt5 version to pythonInterpreters
-Date: Sun, 27 Sep 2020 17:49:49 +0000
-Message-ID: <98854.c699665979@nixpkgs.nixlore.dev>
-In-Reply-To: <98854@nixpkgs.nixlore.dev>
-References: <98854@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] pythonPackages.datatable: 0.10.1 -> 0.11.0, fix build
+Date: Sun, 27 Sep 2020 17:51:45 +0000
+Message-ID: <98958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98854#issuecomment-699665979
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98958
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-qutebrowser has [issues](https://github.com/qutebrowser/qutebrowser/search?q=5.15&type=issues) with 5.15 and to have a 5.15 qutebrowser you can simply use libsForQt5.callPackage without the python part of that patch. I do not understand fully what's happening.
+###### Motivation for this change
+ZHF: #97479
+
+Backport of #98688
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98958
+base-commit: 3826d7590403a54d3e342ead4e9e1e2acd70a043
