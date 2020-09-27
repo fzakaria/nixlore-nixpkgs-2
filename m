@@ -1,26 +1,15 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nextcloud: 19.0.1 -> 19.0.3, deprecate/remove older versions
-Date: Sun, 27 Sep 2020 16:54:27 +0000
-Message-ID: <98333.rc495592363@nixpkgs.nixlore.dev>
-In-Reply-To: <98333.rc495590833@nixpkgs.nixlore.dev>
-References: <98333@nixpkgs.nixlore.dev> <98333.rc495590833@nixpkgs.nixlore.dev>
+Date: Sun, 27 Sep 2020 17:00:43 +0000
+Message-ID: <98333.c699660453@nixpkgs.nixlore.dev>
+In-Reply-To: <98333@nixpkgs.nixlore.dev>
+References: <98333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98333#discussion_r495592363
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98333#issuecomment-699660453
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
-> @@ -834,6 +834,31 @@ CREATE ROLE postgres LOGIN SUPERUSER;
->       functionally redundent.
->      </para>
->     </listitem>
-> +   <listitem>
-> +    <para>
-> +     The package <package>nextcloud17</package> has been removed and <package>nextcloud18</package> was marked as insecure
-> +     since both of them will <link xlink:href="https://docs.nextcloud.com/server/19/admin_manual/release_schedule.html">get out
-> +     of maintenance</link> within the lifetime of 20.09.
-
-Even just `s/get/be/` would make this sound less awkward.
+@worldofpeace @cole-h thanks, fixed :)
