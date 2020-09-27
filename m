@@ -1,36 +1,27 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfsUnstable: 2.0.0-rc1 -> 2.0.0-rc2
-Date: Sun, 27 Sep 2020 16:47:40 +0000
-Message-ID: <98956.c699658891@nixpkgs.nixlore.dev>
-In-Reply-To: <98956@nixpkgs.nixlore.dev>
-References: <98956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.chameleon: fix tests by switching to github source
+Date: Sun, 27 Sep 2020 17:00:20 +0000
+Message-ID: <98947.r497095288@nixpkgs.nixlore.dev>
+In-Reply-To: <98947@nixpkgs.nixlore.dev>
+References: <98947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98956#issuecomment-699658891
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98947#pullrequestreview-497095288
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 98956` [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  18 packages built:
+* [x] Diff LGTM
+* [x] Commits LGTM
+* [x] Builds via ``nix-review``:
 
-- linuxPackages-libre.zfsUnstable
-- linuxPackages.zfsUnstable
-- linuxPackages_4_14.zfsUnstable
-- linuxPackages_4_19.zfsUnstable
-- linuxPackages_4_4.zfsUnstable
-- linuxPackages_4_9.zfsUnstable
-- linuxPackages_5_7.zfsUnstable
-- linuxPackages_5_8.zfsUnstable
-- linuxPackages_hardened.zfsUnstable
-- linuxPackages_latest-libre.zfsUnstable
-- linuxPackages_latest_hardened.zfsUnstable
-- linuxPackages_latest_xen_dom0.zfsUnstable
-- linuxPackages_latest_xen_dom0_hardened.zfsUnstable
-- linuxPackages_testing_bcachefs.zfsUnstable
-- linuxPackages_xen_dom0.zfsUnstable
-- linuxPackages_xen_dom0_hardened.zfsUnstable
-- linuxPackages_zen.zfsUnstable
-- zfsUnstable
+```
+https://github.com/NixOS/nixpkgs/pull/98947
+8 packages built:
+python27Packages.chameleon python27Packages.deform python37Packages.chameleon python37Packages.deform python37Packages.pyramid_chameleon python38Packages.chameleon python38Packages.deform python38Packages.pyramid_chameleon
+```
+
+Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
