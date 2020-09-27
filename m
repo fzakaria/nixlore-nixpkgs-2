@@ -1,37 +1,61 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "Thibault Gagnaux" <thibault@gagnaux.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] python3Packages.curio: fix tests on darwin
-Date: Sun, 27 Sep 2020 09:20:55 +0000
-Message-ID: <98927@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.curio: fix tests on darwin
+Date: Sun, 27 Sep 2020 09:20:56 +0000
+Message-ID: <98927.patch.fb4b2e5ce445@nixpkgs.nixlore.dev>
+In-Reply-To: <98927@nixpkgs.nixlore.dev>
+References: <98927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98927/commits/fb4b2e5ce445351761b8bbd2e5804ac9f1d0560d
 X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Refactors to pytestCheckHook.
 
-Backport of: 22cd2a23bf8437fc9025239b2beba8d8519c401f
-
-ZHF: #97479
-
-cc @NixOS/nixos-release-managers
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 22cd2a23bf8437fc9025239b2beba8d8519c401f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98927
-base-commit: be95370a8cd2b2285fdd4fcd7799ab1c88450297
+ .../python-modules/curio/default.nix           | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/curio/default.nix b/pkgs/development/python-modules/curio/default.nix
+index 5852f518ab52..0ffd66d6d012 100644
+--- a/pkgs/development/python-modules/curio/default.nix
++++ b/pkgs/development/python-modules/curio/default.nix
+@@ -2,8 +2,9 @@
+ , buildPythonPackage
+ , fetchPypi
+ , isPy3k
+-, pytest
++, pytestCheckHook
+ , sphinx
++, stdenv
+ }:
+ 
+ buildPythonPackage rec {
+@@ -17,15 +18,18 @@ buildPythonPackage rec {
+ 
+   disabled = !isPy3k;
+ 
+-  checkInputs = [ pytest sphinx ];
++  checkInputs = [ pytestCheckHook sphinx ];
+ 
+   __darwinAllowLocalNetworking = true;
+ 
+-  # test_aside_basic times out,
+-  # test_aside_cancel fails because modifies PYTHONPATH and cant find pytest
+-  checkPhase = ''
+-    pytest --deselect tests/test_task.py::test_aside_basic --deselect tests/test_task.py::test_aside_cancel -k "not test_ssl_outgoing"
+-  '';
++  disabledTests = [
++     "test_aside_basic" # times out
++     "test_aside_cancel" # fails because modifies PYTHONPATH and cant find pytest
++     "test_ssl_outgoing" # touches network
++   ] ++ lib.optionals (stdenv.isDarwin) [
++     "test_unix_echo" # socket bind error on hydra when built with other packages
++     "test_unix_ssl_server" # socket bind error on hydra when built with other packages
++   ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/dabeaz/curio";
