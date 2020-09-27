@@ -1,15 +1,37 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libobjc2: unmark aarch64 as bad platform
-Date: Sun, 27 Sep 2020 09:14:57 +0000
-Message-ID: <98855.merged.1601198097@nixpkgs.nixlore.dev>
-In-Reply-To: <98855@nixpkgs.nixlore.dev>
-References: <98855@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] python3Packages.curio: fix tests on darwin
+Date: Sun, 27 Sep 2020 09:20:55 +0000
+Message-ID: <98927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98855
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98927
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc6e00eed4711b67ac31285d5684c7af1015e34b.
+###### Motivation for this change
+
+Backport of: 22cd2a23bf8437fc9025239b2beba8d8519c401f
+
+ZHF: #97479
+
+cc @NixOS/nixos-release-managers
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98927
+base-commit: be95370a8cd2b2285fdd4fcd7799ab1c88450297
