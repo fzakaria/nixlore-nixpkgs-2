@@ -1,22 +1,26 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.clifford: fix tests
-Date: Sun, 27 Sep 2020 15:14:03 +0000
-Message-ID: <98404.c699647870@nixpkgs.nixlore.dev>
-In-Reply-To: <98404@nixpkgs.nixlore.dev>
-References: <98404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nextcloud: 19.0.1 -> 19.0.3, deprecate/remove older versions
+Date: Sun, 27 Sep 2020 16:38:29 +0000
+Message-ID: <98333.rc495590833@nixpkgs.nixlore.dev>
+In-Reply-To: <98333.patch.6b48deee5485@nixpkgs.nixlore.dev>
+References: <98333@nixpkgs.nixlore.dev> <98333.patch.6b48deee5485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98404#issuecomment-699647870
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98333#discussion_r495590833
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebuilt this on Friday via ``nix-review`` on Linux x86_64 (Windows Subsystem for Linux), and got a clean build. Not sure why this failed. Would anyone be able to try rebuilding?
+> diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+> @@ -834,6 +834,31 @@ CREATE ROLE postgres LOGIN SUPERUSER;
+>       functionally redundent.
+>      </para>
+>     </listitem>
+> +   <listitem>
+> +    <para>
+> +     The package <package>nextcloud17</package> has been removed and <package>nextcloud18</package> was marked as insecure
+> +     since both of them will <link xlink:href="https://docs.nextcloud.com/server/19/admin_manual/release_schedule.html">get out
+> +     of maintenance</link> within the lifetime of 20.09.
 
-```
-1 package built:
-python37Packages.clifford
-```
-
-EDIT: whoops, apparently must have missed the scroll up to get the python38Package.
+how about `will be EOL (end of life) within the lifetime of 20.09`?
