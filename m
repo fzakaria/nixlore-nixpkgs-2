@@ -1,33 +1,38 @@
-From: "tfmoraes" <tfmoraes@users.noreply.github.com>
+From: "Thiago Franco de Moraes" <totonixsame@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] wxGTK31: 3.1.3 -> 3.1.4 + python3Packages.wxpython_4_1: init at 4.1.0
-Date: Sun, 27 Sep 2020 15:24:46 +0000
-Message-ID: <98951@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pwsafe: use wxGTK30
+Date: Sun, 27 Sep 2020 15:24:47 +0000
+Message-ID: <98951.patch.6f2046a53d64@nixpkgs.nixlore.dev>
+In-Reply-To: <98951@nixpkgs.nixlore.dev>
+References: <98951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98951/commits/6f2046a53d64a68f36a4d3f2358dec235d0d41d9
 X-GitHub-Login: tfmoraes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update wxWidgets to 3.1.4 and add wxPython-4.1.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98951
-base-commit: a28d3553a8cf2fb3dc63697b183b802f3c17d69c
+ pkgs/applications/misc/pwsafe/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/pwsafe/default.nix b/pkgs/applications/misc/pwsafe/default.nix
+index 26bc6cc0a0bb..5932125935f2 100644
+--- a/pkgs/applications/misc/pwsafe/default.nix
++++ b/pkgs/applications/misc/pwsafe/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchFromGitHub, cmake, pkgconfig, zip, gettext, perl
+-, wxGTK31, libXext, libXi, libXt, libXtst, xercesc
++, wxGTK30, libXext, libXi, libXt, libXtst, xercesc
+ , qrencode, libuuid, libyubikey, yubikey-personalization
+ , curl, openssl, file
+ }:
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+     cmake gettext perl pkgconfig zip
+   ];
+   buildInputs = [
+-    libXext libXi libXt libXtst wxGTK31
++    libXext libXi libXt libXtst wxGTK30
+     curl qrencode libuuid openssl xercesc
+     libyubikey yubikey-personalization
+     file
