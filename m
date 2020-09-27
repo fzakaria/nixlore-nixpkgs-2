@@ -1,34 +1,36 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] darwin backports
-Date: Sun, 27 Sep 2020 15:32:11 +0000
-Message-ID: <98953@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] exiv2: fix build on darwin
+Date: Sun, 27 Sep 2020 15:32:12 +0000
+Message-ID: <98953.patch.c3057eac58ce@nixpkgs.nixlore.dev>
+In-Reply-To: <98953@nixpkgs.nixlore.dev>
+References: <98953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98953/commits/c3057eac58ce14c9d4f117d877ada5e05786c247
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Various fixed merged to master since the branchoff. Most notably https://github.com/NixOS/nixpkgs/pull/97897 awhich fixes part of the last blocker for darwin-tested.
-
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit de7719a240b276547d8940a9712009d3bda83468)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98953
-base-commit: da9dc616759846cfcf8563d9dd16342947b577f3
+ pkgs/development/libraries/exiv2/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/libraries/exiv2/default.nix b/pkgs/development/libraries/exiv2/default.nix
+index e7c41bcedc5e..58a351461157 100644
+--- a/pkgs/development/libraries/exiv2/default.nix
++++ b/pkgs/development/libraries/exiv2/default.nix
+@@ -85,10 +85,12 @@ stdenv.mkDerivation rec {
+     ''}
+ 
+     ${stdenv.lib.optionalString stdenv.isDarwin ''
++      export DYLD_LIBRARY_PATH=$DYLD_LIBRARY_PATH''${DYLD_LIBRARY_PATH:+:}$PWD/lib
+       # Removing tests depending on charset conversion
+       substituteInPlace ../test/Makefile --replace "conversions.sh" ""
+       rm -f ../tests/bugfixes/redmine/test_issue_460.py
+       rm -f ../tests/bugfixes/redmine/test_issue_662.py
++      rm -f ../tests/bugfixes/github/test_issue_1046.py
+      ''}
+   '';
+ 
