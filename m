@@ -1,27 +1,31 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.chameleon: fix tests by switching to github source
-Date: Sun, 27 Sep 2020 17:00:20 +0000
-Message-ID: <98947.r497095288@nixpkgs.nixlore.dev>
-In-Reply-To: <98947@nixpkgs.nixlore.dev>
-References: <98947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] klipper: init at 0.8.0
+Date: Sun, 27 Sep 2020 17:00:33 +0000
+Message-ID: <98917.rc495592979@nixpkgs.nixlore.dev>
+In-Reply-To: <98917.patch.97eadef0c38c@nixpkgs.nixlore.dev>
+References: <98917@nixpkgs.nixlore.dev> <98917.patch.97eadef0c38c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98947#pullrequestreview-497095288
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98917#discussion_r495592979
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/misc/klipper.nix b/nixos/modules/services/misc/klipper.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +        description = ''
+> +          Configuration for Klipper. See <documentation xlink:href="https://www.klipper3d.org/Overview.html#configuration-and-tuning-guides"/>
+> +          for supported values.
+> +        '';
+> +      };
+> +
+> +      logDir = mkOption {
+> +        type = types.path;
 
-* [x] Diff LGTM
-* [x] Commits LGTM
-* [x] Builds via ``nix-review``:
+I think this should be `types.str` so that the log dir isn't imported into the store.
 
+```suggestion
+        type = types.str;
 ```
-https://github.com/NixOS/nixpkgs/pull/98947
-8 packages built:
-python27Packages.chameleon python27Packages.deform python37Packages.chameleon python37Packages.deform python37Packages.pyramid_chameleon python38Packages.chameleon python38Packages.deform python38Packages.pyramid_chameleon
-```
-
-Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
