@@ -1,13 +1,13 @@
-From: "justinlovinger" <justinlovinger@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] rofimoji: init at 4.3.0, wtype: init at 2020-09-14
-Date: Sun, 27 Sep 2020 22:26:41 +0000
-Message-ID: <98972.rc495623640@nixpkgs.nixlore.dev>
+Date: Sun, 27 Sep 2020 22:28:34 +0000
+Message-ID: <98972.rc495623796@nixpkgs.nixlore.dev>
 In-Reply-To: <98972.rc495622904@nixpkgs.nixlore.dev>
 References: <98972@nixpkgs.nixlore.dev> <98972.rc495622904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98972#discussion_r495623640
-X-GitHub-Login: justinlovinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98972#discussion_r495623796
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +
 
-Does this comment look good?
+Yep, perfect
