@@ -1,10 +1,12 @@
-From: "yihuang" <yihuang@users.noreply.github.com>
+From: "yihuang" <yi.codeplayer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildGoPackage: support go modules
-Date: Sun, 27 Sep 2020 01:50:19 +0000
-Message-ID: <98903@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildGoPackage: support go modules
+Date: Sun, 27 Sep 2020 01:50:20 +0000
+Message-ID: <98903.patch.19641e0e98da@nixpkgs.nixlore.dev>
+In-Reply-To: <98903@nixpkgs.nixlore.dev>
+References: <98903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98903/commits/19641e0e98dac6e1a533c48e7e959de25909f023
 X-GitHub-Login: yihuang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,27 +19,119 @@ so it's backward compatible. When new behaviour enabled, it will:
 
 make shellHook work with multiple major versions
 
-###### Motivation for this change
-
-To make `vgo2nix` work with go modules better, we find `buildGoPackage` need to handle some go modules rules:
-- omit submodules
-- fetch a specific submodule in a repo
-- change nix-shell to work with submodules or major versions.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fix #98848
+Fix #98604
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98903
-base-commit: 84d74ae9c9cbed73274b8e4e00be14688ffc93fe
+ .../go-packages/generic/default.nix           | 78 ++++++++++++-------
+ 1 file changed, 48 insertions(+), 30 deletions(-)
+
+diff --git a/pkgs/development/go-packages/generic/default.nix b/pkgs/development/go-packages/generic/default.nix
+index 5c54e04652f7..bcdc54bf40f9 100644
+--- a/pkgs/development/go-packages/generic/default.nix
++++ b/pkgs/development/go-packages/generic/default.nix
+@@ -1,5 +1,5 @@
+ { go, govers, lib, fetchgit, fetchhg, fetchbzr, rsync
+-, removeReferencesTo, fetchFromGitHub, stdenv }:
++, removeReferencesTo, fetchFromGitHub, stdenv, stdenvNoCC }:
+ 
+ { buildInputs ? []
+ , nativeBuildInputs ? []
+@@ -48,28 +48,51 @@ let
+ 
+   removeExpr = refs: ''remove-references-to ${lib.concatMapStrings (ref: " -t ${ref}") refs}'';
+ 
+-  dep2src = goDep:
+-    {
+-      inherit (goDep) goPackagePath;
+-      src = if goDep.fetch.type == "git" then
+-        fetchgit {
+-          inherit (goDep.fetch) url rev sha256;
+-        }
+-      else if goDep.fetch.type == "hg" then
+-        fetchhg {
+-          inherit (goDep.fetch) url rev sha256;
+-        }
+-      else if goDep.fetch.type == "bzr" then
+-        fetchbzr {
+-          inherit (goDep.fetch) url rev sha256;
+-        }
+-      else if goDep.fetch.type == "FromGitHub" then
+-        fetchFromGitHub {
+-          inherit (goDep.fetch) owner repo rev sha256;
+-        }
+-      else abort "Unrecognized package fetch type: ${goDep.fetch.type}";
++  fetchrepo = fetch:
++    if fetch.type == "git" then
++      fetchgit {
++        inherit (fetch) url rev sha256;
++      }
++    else if fetch.type == "hg" then
++      fetchhg {
++        inherit (fetch) url rev sha256;
++      }
++    else if fetch.type == "bzr" then
++      fetchbzr {
++        inherit (fetch) url rev sha256;
++      }
++    else if fetch.type == "FromGitHub" then
++      fetchFromGitHub {
++        inherit (fetch) owner repo rev sha256;
++      }
++    else abort "Unrecognized package fetch type: ${fetch.type}";
++
++  # treat moduleDir(empty string for root) as go module, omit subdirectories which contains go.mod
++  fetchmod = repo: moduleDir:
++    stdenvNoCC.mkDerivation {
++      inherit (repo) name;
++      unpackPhase = ''
++        mkdir $out
++        prefix=${repo}/${moduleDir}
++        for path in $prefix/*; do
++          if [ ! -f $path/go.mod ]; then
++            ln -s $path $out/
++          fi;
++        done
++      '';
++      dontBuild = true;
++      installPhase = "true";
+     };
+ 
++    dep2src = goDep:
++      {
++        inherit (goDep) goPackagePath;
++        src = let repo = fetchrepo goDep.fetch;
++              in if goDep.fetch ? moduleDir
++                then fetchmod repo goDep.fetch.moduleDir
++                else repo;
++      };
++
+   importGodeps = { depsFile }:
+     map dep2src (import depsFile);
+ 
+@@ -112,13 +135,8 @@ let
+         exit 10
+       fi
+     '' + lib.flip lib.concatMapStrings goPath ({ src, goPackagePath }: ''
+-      mkdir goPath
+-      (cd goPath; unpackFile "${src}")
+-      mkdir -p "go/src/$(dirname "${goPackagePath}")"
+-      chmod -R u+w goPath/*
+-      mv goPath/* "go/src/${goPackagePath}"
+-      rmdir goPath
+-
++      mkdir -p "go/src/${goPackagePath}"
++      cp -RP ${src}/* "go/src/${goPackagePath}/"
+     '') + (lib.optionalString (extraSrcPaths != []) ''
+       ${rsync}/bin/rsync -a ${lib.concatMapStringsSep " " (p: "${p}/src") extraSrcPaths} go
+ 
+@@ -234,8 +252,8 @@ let
+     shellHook = ''
+       d=$(mktemp -d "--suffix=-$name")
+     '' + toString (map (dep: ''
+-       mkdir -p "$d/src/$(dirname "${dep.goPackagePath}")"
+-       ln -s "${dep.src}" "$d/src/${dep.goPackagePath}"
++       mkdir -p "$d/src/${dep.goPackagePath}"
++       cp -RP ${dep.src}/* "$d/src/${dep.goPackagePath}/"
+     ''
+     ) goPath) + ''
+       export GOPATH=${lib.concatStringsSep ":" ( ["$d"] ++ ["$GOPATH"] ++ ["$PWD"] ++ extraSrcPaths)}
