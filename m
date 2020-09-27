@@ -1,27 +1,36 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] polkadot: 0.2.17 -> 0.8.24
-Date: Sun, 27 Sep 2020 11:33:21 +0000
-Message-ID: <98785.rc495563386@nixpkgs.nixlore.dev>
-In-Reply-To: <98785.rc495488057@nixpkgs.nixlore.dev>
-References: <98785@nixpkgs.nixlore.dev> <98785.rc495488057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libvirt: 6.3.0 -> 6.6.0
+Date: Sun, 27 Sep 2020 11:36:25 +0000
+Message-ID: <98937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98785#discussion_r495563386
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98937
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/polkadot/default.nix b/pkgs/applications/blockchains/polkadot/default.nix
-> @@ -1,37 +1,43 @@
-> [...]
-> +{ clang
->  , fetchFromGitHub
-> +, llvmPackages
-> +, protobuf
->  , rustPlatform
-> -, pkgconfig
-> -, openssl
-> +, stdenv
+###### Motivation for this change
 
-Updated and rebased.
+https://github.com/libvirt/libvirt/blob/master/NEWS.rst#v660-2020-08-02
+
+###### Things done
+
+Also upgrades `python3Packages.libvirt`
+and patches the `rpcgen` tool from Apple's `developer_cmds` package.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98937
+base-commit: d2f65bfe8fc8067b0b34c53bb9986a065de1c9ec
