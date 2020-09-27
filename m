@@ -1,32 +1,34 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "matthias-t" <matthias-t@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sshping: fix build on darwin
-Date: Sun, 27 Sep 2020 20:07:22 +0000
-Message-ID: <98965.patch.e1d834aa09f3@nixpkgs.nixlore.dev>
-In-Reply-To: <98965@nixpkgs.nixlore.dev>
-References: <98965@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zola: 0.12.0 -> 0.12.1
+Date: Sun, 27 Sep 2020 20:10:27 +0000
+Message-ID: <98966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98965/commits/e1d834aa09f315894244422c7759268f32f3e3b4
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98966
+X-GitHub-Login: matthias-t
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix hardcoded C++ compiler
----
- pkgs/tools/networking/sshping/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/sshping/default.nix b/pkgs/tools/networking/sshping/default.nix
-index 20f0eaa7e471..aa3e57d53f88 100644
---- a/pkgs/tools/networking/sshping/default.nix
-+++ b/pkgs/tools/networking/sshping/default.nix
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [ libssh ];
- 
-   buildPhase = ''
--      g++ -Wall -I ext/ -o bin/sshping src/sshping.cxx -lssh
-+      $CXX -Wall -I ext/ -o bin/sshping src/sshping.cxx -lssh
-     '';
- 
-   installPhase = ''
+https://github.com/getzola/zola/releases/tag/v0.12.1
+https://github.com/getzola/zola/blob/master/CHANGELOG.md#0121-2020-09-27
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98966
+base-commit: b8d1e39a2891ab87662180c638bde1cb1d61b96b
