@@ -1,15 +1,27 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pybase64: Upgrade to python 3
-Date: Sun, 27 Sep 2020 16:10:20 +0000
-Message-ID: <98939.merged.1601223020@nixpkgs.nixlore.dev>
-In-Reply-To: <98939@nixpkgs.nixlore.dev>
-References: <98939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.datatable: 0.10.1 -> 0.11.0, fix build
+Date: Sun, 27 Sep 2020 16:13:19 +0000
+Message-ID: <98688.rc495588417@nixpkgs.nixlore.dev>
+In-Reply-To: <98688.rc495583304@nixpkgs.nixlore.dev>
+References: <98688@nixpkgs.nixlore.dev> <98688.rc495583304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98688#discussion_r495588417
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61563633d8aed627eecdcbb697a73937c7dc4eb2.
+> diff --git a/pkgs/development/python-modules/datatable/default.nix b/pkgs/development/python-modules/datatable/default.nix
+> @@ -1,45 +1,59 @@
+> [...]
+> +      python_files = test_*.py test-*.py
+> +    '';
+> +  in ''
+> +    # skip tests which are irrelevant to our installation or use way too much memory
+> +    pytest -c ${pytestIni} \
+> +      -k 'not (test_xfunction_paths or test_fread_from_cmd2 or test_cast_huge_to_str or test_create_large_string_column)' \
+> +      tests/
+>    '';
+
+Nice one. Integrated.
