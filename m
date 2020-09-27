@@ -1,29 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-manual: link to sources
-Date: Sun, 27 Sep 2020 07:56:00 +0000
-Message-ID: <98563.rc495542889@nixpkgs.nixlore.dev>
-In-Reply-To: <98563.rc495469885@nixpkgs.nixlore.dev>
-References: <98563@nixpkgs.nixlore.dev> <98563.rc495469885@nixpkgs.nixlore.dev>
+Subject: Re: Problem with Qt5 applications in 20.09
+Date: Sun, 27 Sep 2020 07:56:45 +0000
+Message-ID: <98834.c699600544@nixpkgs.nixlore.dev>
+In-Reply-To: <98834@nixpkgs.nixlore.dev>
+References: <98834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98563#discussion_r495542889
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98834#issuecomment-699600544
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/manual-contrib/manual-contrib.xml b/nixos/doc/manual/manual-contrib/manual-contrib.xml
-> @@ -0,0 +1,13 @@
-> [...]
-> +          version="5.0"
-> +          xml:id="ch-manual-contrib">
-> + <title>Contributing to this manual</title>
-> + <para>
-> +  The NixOS manual is maintained as part of the
-> +  <link xlink:href="https://github.com/nixos/nixpkgs">nixpkgs</link> collection.
-> +  You can find the sources and documentation on how to build them in
-> +  the <link xlink:href="https://github.com/nixos/nixpkgs/tree/master/nixos/doc/manual">nixos/doc/manual</link> directory.
-
-I understand the argument. I think we should make it inline with:
-
-https://nixos.org/manual/nixpkgs/stable/#chap-contributing
+Ok then we can close this one
