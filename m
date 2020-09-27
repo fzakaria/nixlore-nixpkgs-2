@@ -1,36 +1,32 @@
 From: "Raphael Borun Das Gupta" <git@raphael.dasgupta.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.namedlist: 1.7 -> 1.8
-Date: Sun, 27 Sep 2020 20:28:42 +0000
-Message-ID: <98967.patch.421d056bb537@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.namedlist: bitbucket -> gitlab.com
+Date: Sun, 27 Sep 2020 20:28:43 +0000
+Message-ID: <98967.patch.b73fe58d77f6@nixpkgs.nixlore.dev>
 In-Reply-To: <98967@nixpkgs.nixlore.dev>
 References: <98967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98967/commits/421d056bb537d2b66a1e547b43792d67fef8cc2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98967/commits/b73fe58d77f6869ca11bc741b9cf823b68d8cfc7
 X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+adapt meta.homepage, as upstream has moved to gitlab.com
 ---
- pkgs/development/python-modules/namedlist/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/namedlist/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/namedlist/default.nix b/pkgs/development/python-modules/namedlist/default.nix
-index b66ecb6210c5..a180372c18de 100644
+index a180372c18de..874b1e177d27 100644
 --- a/pkgs/development/python-modules/namedlist/default.nix
 +++ b/pkgs/development/python-modules/namedlist/default.nix
-@@ -6,11 +6,11 @@
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-   pname = "namedlist";
--  version = "1.7";
-+  version = "1.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "11n9c4a5ak9971awkf1g92m6mcmiprhrw98ik2cmjsqxmz73j2qr";
-+    sha256 = "34f89fc992592c80b39a709e136edcf41ea17f24ba31eaf84a314a02c8b9bcef";
+   meta = {
+     description = "Similar to namedtuple, but instances are mutable";
+-    homepage = "https://bitbucket.org/ericvsmith/namedlist";
++    homepage = "https://gitlab.com/ericvsmith/namedlist";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ ivan ];
    };
- 
-   # Test file has a `unittest.main()` at the bottom that fails the tests;
