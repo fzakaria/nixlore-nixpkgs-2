@@ -1,22 +1,18 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "cyphase" <cyphase@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpython: fix cross-compiling extension modules
-Date: Sun, 27 Sep 2020 05:11:05 +0000
-Message-ID: <98915.rc495529784@nixpkgs.nixlore.dev>
-In-Reply-To: <98915@nixpkgs.nixlore.dev>
-References: <98915@nixpkgs.nixlore.dev>
+Subject: zulip: Update from 5.4.0 -> 5.4.3 (security fix w/ CVE)
+Date: Sun, 27 Sep 2020 05:16:54 +0000
+Message-ID: <98916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98915#discussion_r495529784
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98916
+X-GitHub-Login: cyphase
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
-> @@ -31,6 +32,7 @@ buildPythonPackage rec {
->  
->    outputs = [ "out" "dev" ];
->  
-> +  nativeBuildInputs = stdenv.lib.optional (!isPyPy) python.pythonForBuild.pkgs.cffi;
+The Zulip desktop app package ([latest commit](https://github.com/NixOS/nixpkgs/blob/84d74ae9c9cbed73274b8e4e00be14688ffc93fe/pkgs/applications/networking/instant-messengers/zulip/default.nix), [master](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/instant-messengers/zulip/default.nix)) is currently packaging version 5.4.0. [5.4.3](https://github.com/zulip/zulip-desktop/releases/tag/v5.4.3) was released 2020-09-09 and fixes CVE-2020-24582 ([announcement](https://blog.zulip.com/2020/09/10/zulip-desktop-5-4-3-security-release/)).
 
-Splicing doesn't seem to work here. Anyone know why?
+CC @jonafato (maintainer)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/98916
