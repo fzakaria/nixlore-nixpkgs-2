@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "lukego" <lukego@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wxpython_4_1: init at 4.1.0
-Date: Sun, 27 Sep 2020 01:10:24 +0000
-Message-ID: <95462.c699568419@nixpkgs.nixlore.dev>
-In-Reply-To: <95462@nixpkgs.nixlore.dev>
-References: <95462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openems: init at unstable-2020-02-15
+Date: Sun, 27 Sep 2020 11:17:22 +0000
+Message-ID: <95196.c699621652@nixpkgs.nixlore.dev>
+In-Reply-To: <95196@nixpkgs.nixlore.dev>
+References: <95196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95462#issuecomment-699568419
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95196#issuecomment-699621652
+X-GitHub-Login: lukego
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would just combine the two PRs, you can use either, just make a comment saying what you decide
+I'm merging this into my own nixpkgs tree for get openems. Curious how come it didn't land upstream though?
