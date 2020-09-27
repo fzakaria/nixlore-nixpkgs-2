@@ -1,19 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pantheon: log out stalls from wingpanel-indicator-session
-Date: Fri, 25 Sep 2020 23:42:18 +0000
-Message-ID: <95658.c699220641@nixpkgs.nixlore.dev>
-In-Reply-To: <95658@nixpkgs.nixlore.dev>
-References: <95658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cloud-init: 0.7.9 -> 20.2 (python3!)
+Date: Sun, 27 Sep 2020 14:16:52 +0000
+Message-ID: <95746.c699641156@nixpkgs.nixlore.dev>
+In-Reply-To: <95746@nixpkgs.nixlore.dev>
+References: <95746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95658#issuecomment-699220641
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95746#issuecomment-699641156
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just as a reminder, the 20.09 release is scheduled to happen this monday, the 28th.
+@Mic92 I just stubled over some old work from me in January on this (which I never pushed, boo).
 
-If this is still relevant to blocking the release, then there should be some forward movement.
+I just rebased and pushed it to https://github.com/flokli/nixpkgs/commits/cloud-init.
 
-A blocker meeting has still yet to be scheduled. But, if you consider this item to still warrant blocking the entirety of the nixos-20.09 release, the please do so on the [Feature freeze discussion issue](https://github.com/NixOS/nixpkgs/issues/95475). A template for proposing an item can be found https://github.com/NixOS/nixpkgs/issues/95475#issuecomment-699218336
+At least https://github.com/flokli/nixpkgs/commit/b19bcea4089f6292be44c6266eca18d95fb6d533 seems to be a good addition for more test coverage, and maybe the `hostnamectl` patch as well, if applicable to the more recent `20.2` version (given NixOS now support setting transient ones).
