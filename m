@@ -1,17 +1,37 @@
 From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.tensorflow: 1.15.2 -> 1.15.4
-Date: Sun, 27 Sep 2020 06:45:36 +0000
-Message-ID: <98883.c699594067@nixpkgs.nixlore.dev>
-In-Reply-To: <98883@nixpkgs.nixlore.dev>
-References: <98883@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python37Packages.tensorflow: 1.15.2 -> 1.15.4
+Date: Sun, 27 Sep 2020 06:46:52 +0000
+Message-ID: <98921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98883#issuecomment-699594067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98921
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I really wish python packaging wasn't a hot mess
+###### Motivation for this change
 
-Yeah, the most fun part is checking version constraints when the build itself is already done.
+Changes:
+
+https://github.com/tensorflow/tensorflow/releases/tag/v1.15.4
+
+Tested CUDA build, successfully trains on MNIST.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98921
+base-commit: 84d74ae9c9cbed73274b8e4e00be14688ffc93fe
