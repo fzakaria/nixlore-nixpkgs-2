@@ -1,34 +1,27 @@
-From: "Alexandre Macabies" <web+oss@zopieux.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/snapserver: add AF_NETLINK to allowed address families
-Date: Sun, 27 Sep 2020 19:03:14 +0000
-Message-ID: <98962.patch.255882fbcc64@nixpkgs.nixlore.dev>
-In-Reply-To: <98962@nixpkgs.nixlore.dev>
-References: <98962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.ruffus: 2.8.1 -> 2.8.4, fix build
+Date: Sun, 27 Sep 2020 19:03:51 +0000
+Message-ID: <98814.rc495604202@nixpkgs.nixlore.dev>
+In-Reply-To: <98814.rc495515647@nixpkgs.nixlore.dev>
+References: <98814@nixpkgs.nixlore.dev> <98814.rc495515647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98962/commits/255882fbcc64a9c210d5b1bba78a0ddba7ed352d
-X-GitHub-Login: zopieux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98814#discussion_r495604202
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is necessary for Librespot, which is spawned by snapserver in the
-same cgroup. Librespot requires querying local ip links and addresses
-for MDNS (Zeroconf/Avahi), and does so through NETLINK interface.
----
- nixos/modules/services/audio/snapserver.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/ruffus/default.nix b/pkgs/development/python-modules/ruffus/default.nix
+> @@ -9,45 +9,39 @@
+> [...]
+>  
+>    meta = with stdenv.lib; {
+>      description = "Light-weight Python Computational Pipeline Management";
+>      homepage = "http://www.ruffus.org.uk";
+>      license = licenses.mit;
+>      maintainers = [ maintainers.kiwi ];
+> +    # tests very flaky & hang often
+> +    broken = stdenv.isDarwin;
 
-diff --git a/nixos/modules/services/audio/snapserver.nix b/nixos/modules/services/audio/snapserver.nix
-index b207fd30e222..0acaccfd3ca9 100644
---- a/nixos/modules/services/audio/snapserver.nix
-+++ b/nixos/modules/services/audio/snapserver.nix
-@@ -286,7 +286,7 @@ in {
-         ProtectKernelTunables = true;
-         ProtectControlGroups = true;
-         ProtectKernelModules = true;
--        RestrictAddressFamilies = "AF_INET AF_INET6 AF_UNIX";
-+        RestrictAddressFamilies = "AF_INET AF_INET6 AF_UNIX AF_NETLINK";
-         RestrictNamespaces = true;
-         RuntimeDirectory = name;
-         StateDirectory = name;
+Ok. Suppose it's not so bad here because we're not really hacking this package to get it installed and the user is getting something very similar to what they would get if they installed using `pip`.
