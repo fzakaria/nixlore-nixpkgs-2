@@ -1,27 +1,23 @@
-From: "justinlovinger" <justinlovinger@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] rofimoji: init at 4.3.0, wtype: init at 2020-09-14
-Date: Sun, 27 Sep 2020 22:29:15 +0000
-Message-ID: <98972.rc495623872@nixpkgs.nixlore.dev>
-In-Reply-To: <98972.rc495623202@nixpkgs.nixlore.dev>
-References: <98972@nixpkgs.nixlore.dev> <98972.rc495623202@nixpkgs.nixlore.dev>
+Date: Sun, 27 Sep 2020 22:31:12 +0000
+Message-ID: <98972.c699696375@nixpkgs.nixlore.dev>
+In-Reply-To: <98972@nixpkgs.nixlore.dev>
+References: <98972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98972#discussion_r495623872
-X-GitHub-Login: justinlovinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98972#issuecomment-699696375
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/wayland/wtype/default.nix b/pkgs/tools/wayland/wtype/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "atx";
-> +    repo = "wtype";
-> +    rev = "74071228dea4047157ae82960a2541ecc431e4a1";
-> +    sha256 = "1ncspxpnbwv1vkfmxs58q7aykjb6skaa1pg5sw5h798pss5j80rd";
-> +  };
-> +
-> +  nativeBuildInputs = [ meson ninja pkg-config wayland ];
+Okay, these expressions look all good. The issue now is we need to adhere with the commit policy.
+The headers of the commits are good, it's just they need to be individual like
+```
+maintainers: add JustinLovinger
+rofimoji: ...
+wtype: ...
+```
 
-No problem. Fixed.
+Could you fix this by doing a `git reset @~1 --soft` and re staging and committing them separate?
