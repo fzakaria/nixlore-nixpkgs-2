@@ -1,33 +1,45 @@
-From: "hongchangwu" <hongchangwu@users.noreply.github.com>
+From: "Hongchang Wu" <wuhc85@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.csexp: fix minimum OCaml version
-Date: Sun, 27 Sep 2020 17:42:09 +0000
-Message-ID: <98957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.csexp: fix minimum OCaml version
+Date: Sun, 27 Sep 2020 17:42:10 +0000
+Message-ID: <98957.patch.b9780c92646b@nixpkgs.nixlore.dev>
+In-Reply-To: <98957@nixpkgs.nixlore.dev>
+References: <98957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98957/commits/b9780c92646b5b8da8fa923e0b4159aef0fe645e
 X-GitHub-Login: hongchangwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Source: https://opam.ocaml.org/packages/csexp/csexp.1.3.2/
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions: Ubuntu
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98957
-base-commit: e7fe577d9803885d1191c6612b95c246cb605dde
+ pkgs/development/ocaml-modules/csexp/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/csexp/default.nix b/pkgs/development/ocaml-modules/csexp/default.nix
+index 610de2cb8ada..0ca094382228 100644
+--- a/pkgs/development/ocaml-modules/csexp/default.nix
++++ b/pkgs/development/ocaml-modules/csexp/default.nix
+@@ -1,19 +1,17 @@
+-{ lib, fetchurl, buildDunePackage }:
++{ lib, fetchurl, buildDunePackage, result }:
+ 
+ buildDunePackage rec {
+   pname = "csexp";
+   version = "1.3.2";
+ 
+-  minimumOCamlVersion = "4.08";
++  minimumOCamlVersion = "4.02.3";
+ 
+   src = fetchurl {
+     url = "https://github.com/ocaml-dune/csexp/releases/download/${version}/csexp-${version}.tbz";
+     sha256 = "0jhwrxfjb0x31xj4g4b89fzw34sq19j0rq2hs2zyh1vz4xxl47zj";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace src/csexp.ml --replace Result.result Result.t
+-  '';
++  propagatedBuildInputs = [ result ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/ocaml-dune/csexp";
