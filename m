@@ -1,19 +1,31 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] Update Vulkan, SPIR-V, glslang and shaderc
-Date: Sun, 27 Sep 2020 06:06:34 +0000
-Message-ID: <94049.rc495533875@nixpkgs.nixlore.dev>
-In-Reply-To: <94049.rc494293215@nixpkgs.nixlore.dev>
-References: <94049@nixpkgs.nixlore.dev> <94049.rc494293215@nixpkgs.nixlore.dev>
+Date: Sun, 27 Sep 2020 08:39:39 +0000
+Message-ID: <94049.rc495547019@nixpkgs.nixlore.dev>
+In-Reply-To: <94049.patch.00946dc283ad@nixpkgs.nixlore.dev>
+References: <94049@nixpkgs.nixlore.dev> <94049.patch.00946dc283ad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94049#discussion_r495533875
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94049#discussion_r495547019
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
 > @@ -15824,24 +15824,24 @@ in
->          src = fetchFromGitHub {
+> [...]
+>            repo = "SPIRV-Tools";
+> -          rev = "323a81fc5e30e43a04e5e22af4cba98ca2a161e6";
+> -          sha256 = "1kwyh95l02w3v1ra55c836wayzw8d0m14ab7wf0ynhhyp3k2p9hv";
+> +          rev = "e128ab0d624ce7beb08eb9656bb260c597a46d0a";
+> +          sha256 = "0jj8zrl3dh9fq71jc8msx3f3ifb2vjcb37nl0w4sa8sdhfff74pv";
+>          };
+>        });
+>        spirv-headers = spirv-tools.overrideAttrs (_: {
 
-The general issue is that upstream only advertises support for specific revisions, and every package that depends on glslang/spirv-tools seems to have its own unique vetted revision. Using a different revision than the one supported by upstream seems like asking for trouble. No opinion on the proper place/mechanism to encode the information, though; I can't keep up with the latest nixpkgs tricks.
+This is a typo right? It should be:
+
+```suggestion
+      spirv-headers = spirv-headers.overrideAttrs (_: {
+```
