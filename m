@@ -1,27 +1,34 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/nixos: Explain better NixOS specific Systemd stuff
-Date: Sun, 27 Sep 2020 12:11:11 +0000
-Message-ID: <98661.rc495566545@nixpkgs.nixlore.dev>
-In-Reply-To: <98661.rc495550117@nixpkgs.nixlore.dev>
-References: <98661@nixpkgs.nixlore.dev> <98661.rc495550117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] pythonPackages.git-annex-adapter: 0.2.1 -> 0.2.2, fix build
+Date: Sun, 27 Sep 2020 12:14:55 +0000
+Message-ID: <98940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98661#discussion_r495566545
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98940
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/administration/service-mgmt.xml b/nixos/doc/manual/administration/service-mgmt.xml
-> @@ -62,11 +69,63 @@ Jan 07 15:55:57 hagbard systemd[1]: Started PostgreSQL Server.
-> [...]
-> +  <para>
-> +   Packages in Nixpkgs sometimes provide Systemd units with them, usually in
-> +   e.g <literal>#pkg-out#/lib/systemd/</literal>. Putting such a package in
-> +   <literal>environment.systemPackages</literal> doesn't make the service
-> +   available to users or the system. Usually system services are defined using
-> +   NixOS modules written by the community. These services are defined in Nixpkgs'
-> +   <link xlink:href="https://github.com/NixOS/nixpkgs/tree/master/nixos/modules">
-> +   <literal>nixos/modules/</literal> directory </link>. We prefer to not rely on
+###### Motivation for this change
+ZHF: #97479
 
-You are correct. What confused me is that `systemd.packages` enables and starts system service, but not user services on boot. I've documented this after thorough testings.
+Backport of  #98889
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98940
+base-commit: 0e49dc93066808a6345a50c9e17154123c2ef22e
