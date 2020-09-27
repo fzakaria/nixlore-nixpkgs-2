@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc/manual: add link to nixos-generators
-Date: Sun, 27 Sep 2020 19:59:54 +0000
-Message-ID: <98925.merged.1601236794@nixpkgs.nixlore.dev>
-In-Reply-To: <98925@nixpkgs.nixlore.dev>
-References: <98925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fs: fix tests on darwin
+Date: Sun, 27 Sep 2020 20:00:14 +0000
+Message-ID: <98619.c699681208@nixpkgs.nixlore.dev>
+In-Reply-To: <98619@nixpkgs.nixlore.dev>
+References: <98619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98925
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98619#issuecomment-699681208
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31dff5cab8a6b30f90d65b8dc56dbb148ba628cf.
+@jonringer @risicle Ready to merge or do you want me to change something?
