@@ -1,27 +1,27 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] klipper: init at 0.8.0
-Date: Sun, 27 Sep 2020 07:31:23 +0000
-Message-ID: <98917.rc495540760@nixpkgs.nixlore.dev>
-In-Reply-To: <98917.rc495538508@nixpkgs.nixlore.dev>
-References: <98917@nixpkgs.nixlore.dev> <98917.rc495538508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-manual: link to sources
+Date: Sun, 27 Sep 2020 07:34:55 +0000
+Message-ID: <98563.rc495541052@nixpkgs.nixlore.dev>
+In-Reply-To: <98563.rc495469885@nixpkgs.nixlore.dev>
+References: <98563@nixpkgs.nixlore.dev> <98563.rc495469885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98917#discussion_r495540760
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98563#discussion_r495541052
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/klipper.nix b/nixos/modules/services/misc/klipper.nix
-> @@ -0,0 +1,70 @@
+> diff --git a/nixos/doc/manual/manual-contrib/manual-contrib.xml b/nixos/doc/manual/manual-contrib/manual-contrib.xml
+> @@ -0,0 +1,13 @@
 > [...]
-> +
-> +      logDir = mkOption {
-> +        type = types.path;
-> +        default = "/var/log/klipper";
-> +        description = "Log directory of the daemon.";
-> +      };
-> +
-> +      extraConfig = mkOption {
+> +          version="5.0"
+> +          xml:id="ch-manual-contrib">
+> + <title>Contributing to this manual</title>
+> + <para>
+> +  The NixOS manual is maintained as part of the
+> +  <link xlink:href="https://github.com/nixos/nixpkgs">nixpkgs</link> collection.
+> +  You can find the sources and documentation on how to build them in
+> +  the <link xlink:href="https://github.com/nixos/nixpkgs/tree/master/nixos/doc/manual">nixos/doc/manual</link> directory.
 
-I tried to convert it to this format. Please check :)
+I think it's nice to keep it in the README - to make a contribution you'll have to check out the nixpkgs collection anyway, and once you know where to find it having the exact command right there instead of having to look at the docs themselves is more convenient.
