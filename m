@@ -1,19 +1,35 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [20.09] OVA deliverable fails to produce from failed virtualbox build
-Date: Sun, 27 Sep 2020 16:35:49 +0000
-Message-ID: <98949.c699657517@nixpkgs.nixlore.dev>
-In-Reply-To: <98949@nixpkgs.nixlore.dev>
-References: <98949@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zfsUnstable: 2.0.0-rc1 -> 2.0.0-rc2
+Date: Sun, 27 Sep 2020 16:36:15 +0000
+Message-ID: <98956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98949#issuecomment-699657517
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98956
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @worldofpeace I'm actually able to build `/nix/store/lvmriizvbjr28nszdc516g933ngk3d7n-nixos-ova-20.09beta-111781.gfedcba-x86_64-linux` from `nix-build nixos/release.nix -A ova` on `release-20.09` ([da9dc61](https://github.com/NixOS/nixpkgs/commit/da9dc616759846cfcf8563d9dd16342947b577f3)).
-> 
-> Is it possible that this was due to some impurity and the build failure got cached by Hydra?
+###### Motivation for this change
 
-That is possible. I will restart it and see if that solves it easily (it didn't bother at first because of all the subsequent evaluations)
+New release.
+Mostly bugfixes.
+Changelog: https://github.com/openzfs/zfs/releases/tag/zfs-2.0.0-rc2
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98956
+base-commit: 61563633d8aed627eecdcbb697a73937c7dc4eb2
