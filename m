@@ -1,19 +1,30 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.datatable: 0.10.1 -> 0.11.0, fix build
-Date: Sun, 27 Sep 2020 15:28:50 +0000
-Message-ID: <98688.r497085664@nixpkgs.nixlore.dev>
-In-Reply-To: <98688@nixpkgs.nixlore.dev>
-References: <98688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Allow submodules to use custom `lib`/`evalModules`
+Date: Sun, 27 Sep 2020 15:29:55 +0000
+Message-ID: <98952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98688#pullrequestreview-497085664
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98952
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
+This allows submodules to use a custom `evalModules` function, which is useful when the modules aren't compatible with the default version, especially for the `lib` module argument.
 
-* [x] Diff LGTM minus potentially using ``pytestCheckHook``
-* [x] Commits LGTM
-* [x] Build in progress, only failure so far is ``python37Packages.cma`` which is broken on ``master``
+Note that previously it was possible to pass a custom `lib` argument using `specialArgs.lib`. However that still evaluated the modules using the standard `lib.evalModules`, which causes problems when e.g. `specialArgs.lib.mkOption` uses a newer nixpkgs version that adds another `mkOption` attribute (like https://github.com/NixOS/nixpkgs/pull/97114) but the standard `lib.evalModules` can't handle that attribute yet.
+
+This allows fixing of https://github.com/Infinisil/nixus/issues/34
+This is an extension of https://github.com/NixOS/nixpkgs/pull/75031
+
+Ping @roberth @bqv
+
+###### Things done
+
+- [x] Added tests for all relevant features
+- [x] Added docs
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98952
+base-commit: 31a4e2e28bf29fc5ab1f70d28b5dbc2205a638a0
