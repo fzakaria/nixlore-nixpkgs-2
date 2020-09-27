@@ -1,42 +1,44 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Andrew Fontaine" <andrew@afontaine.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] bettercap: build on darwin
-Date: Sun, 27 Sep 2020 15:32:16 +0000
-Message-ID: <98953.patch.9b7d1bf53ca5@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] minio: support building on darwin
+Date: Sun, 27 Sep 2020 15:32:17 +0000
+Message-ID: <98953.patch.c6f53210b804@nixpkgs.nixlore.dev>
 In-Reply-To: <98953@nixpkgs.nixlore.dev>
 References: <98953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98953/commits/9b7d1bf53ca50b61c6c23b93b13931ef3c47e18c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98953/commits/c6f53210b8041949892865b81262de8e1f393c2d
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2e30e228b716f5b9982e2598c7047e9e041ee605)
----
- pkgs/tools/security/bettercap/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Modified build command and flags to allow successful build on Darwin
+systems. Based on flags in GitHub issue from minio project [0]
 
-diff --git a/pkgs/tools/security/bettercap/default.nix b/pkgs/tools/security/bettercap/default.nix
-index a8ca38e1f1dc..17cb0308a168 100644
---- a/pkgs/tools/security/bettercap/default.nix
-+++ b/pkgs/tools/security/bettercap/default.nix
-@@ -1,4 +1,4 @@
--{ lib
-+{ stdenv
- , buildGoModule
- , fetchFromGitHub
- , pkg-config
-@@ -24,9 +24,10 @@ buildGoModule rec {
-   doCheck = false;
+[0]: https://github.com/minio/minio/issues/10188#issuecomment-668223207
+
+(cherry picked from commit 5e1cb57bf89d6bb087b5c74207a747d46ede7add)
+---
+ pkgs/servers/minio/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/servers/minio/default.nix b/pkgs/servers/minio/default.nix
+index 19e228b1624c..4a14dca660b3 100644
+--- a/pkgs/servers/minio/default.nix
++++ b/pkgs/servers/minio/default.nix
+@@ -23,6 +23,15 @@ buildGoModule rec {
+     sed -i "s/CommitID.*/CommitID = \"${src.rev}\"/g" cmd/build-constants.go
+   '';
  
-   nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ libpcap libnfnetlink libnetfilter_queue libusb1 ];
-+  buildInputs = [ libpcap libusb1 ]
-+    ++ stdenv.lib.optionals stdenv.isLinux [ libnfnetlink libnetfilter_queue ];
++  postConfigure = ''
++    export CGO_ENABLED=0
++  '';
++
++  buildFlagsArray = [
++    "-tags=kqueue"
++    "-trimpath"
++  ];
++
+   passthru.tests.minio = nixosTests.minio;
  
--  meta = with lib; {
-+  meta = with stdenv.lib; {
-     description = "A man in the middle tool";
-     longDescription = ''
-       BetterCAP is a powerful, flexible and portable tool created to perform various types of MITM attacks against a network, manipulate HTTP, HTTPS and TCP traffic in realtime, sniff for credentials and much more.
+   meta = with stdenv.lib; {
