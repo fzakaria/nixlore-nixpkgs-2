@@ -1,27 +1,37 @@
-From: "redvers" <redvers@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ponyc: update 0.38.1
-Date: Sun, 27 Sep 2020 23:41:02 +0000
-Message-ID: <98598.rc495633644@nixpkgs.nixlore.dev>
-In-Reply-To: <98598.rc495623406@nixpkgs.nixlore.dev>
-References: <98598@nixpkgs.nixlore.dev> <98598.rc495623406@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] rakudo: 2020.08.2 -> 2020.09
+Date: Sun, 27 Sep 2020 23:49:08 +0000
+Message-ID: <98977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98598#discussion_r495633644
-X-GitHub-Login: redvers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98977
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ponyc/default.nix b/pkgs/development/compilers/ponyc/default.nix
-> @@ -1,85 +1,115 @@
-> [...]
-> +# https://reviews.llvm.org/rG9f4f237e29e7150dfcf04ae78fa287d2dc8d48e2
-> +
-> +    fetchSubmodules = true;
->    };
->  
-> -  buildInputs = [ llvm makeWrapper which libxml2 ];
-> +# build time dependencies for the patched LLVM also need patches
-> +#  googletest = fetchurl {
+###### Motivation for this change
 
-Thank you!
+https://github.com/rakudo/rakudo/releases/tag/2020.09
+
+dependencies:
+moarvm: 2020.08 -> 2020.09
+nqp: 2020.08.2 -> 2020.09
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98977
+base-commit: 9f4962392aaddffde0c5c7fd4a941a676c89a514
