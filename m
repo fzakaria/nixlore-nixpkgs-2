@@ -1,15 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] fix passing qt5 version to pythonInterpreters
-Date: Sun, 27 Sep 2020 16:34:04 +0000
-Message-ID: <98854.merged.1601224444@nixpkgs.nixlore.dev>
-In-Reply-To: <98854@nixpkgs.nixlore.dev>
-References: <98854@nixpkgs.nixlore.dev>
+Subject: Re: [20.09] OVA deliverable fails to produce from failed virtualbox build
+Date: Sun, 27 Sep 2020 16:35:49 +0000
+Message-ID: <98949.c699657517@nixpkgs.nixlore.dev>
+In-Reply-To: <98949@nixpkgs.nixlore.dev>
+References: <98949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98854
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98949#issuecomment-699657517
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as 54ef32d2c6e70f1084d10628713bc196b4c4c968.
+> @worldofpeace I'm actually able to build `/nix/store/lvmriizvbjr28nszdc516g933ngk3d7n-nixos-ova-20.09beta-111781.gfedcba-x86_64-linux` from `nix-build nixos/release.nix -A ova` on `release-20.09` ([da9dc61](https://github.com/NixOS/nixpkgs/commit/da9dc616759846cfcf8563d9dd16342947b577f3)).
+> 
+> Is it possible that this was due to some impurity and the build failure got cached by Hydra?
+
+That is possible. I will restart it and see if that solves it easily (it didn't bother at first because of all the subsequent evaluations)
