@@ -1,35 +1,34 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/doc/manual: add link to nixos-generators
-Date: Sun, 27 Sep 2020 08:16:28 +0000
-Message-ID: <98925@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/doc/manual: add link to nixos-generators
+Date: Sun, 27 Sep 2020 08:16:29 +0000
+Message-ID: <98925.patch.0cb8b1b2d19b@nixpkgs.nixlore.dev>
+In-Reply-To: <98925@nixpkgs.nixlore.dev>
+References: <98925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98925/commits/0cb8b1b2d19b99224bb2b71d076baabd88eae5e0
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 From the 'Building your Own NixOS CD' section
-
-###### Motivation for this change
-
-This is likely to be relevant to people reading this section of the documentation.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98925
-base-commit: adfe1d8d8d2c203c2718d03db60d71494d99defd
+ nixos/doc/manual/development/building-nixos.xml | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/nixos/doc/manual/development/building-nixos.xml b/nixos/doc/manual/development/building-nixos.xml
+index 56a596baed00..d58b6354d1d3 100644
+--- a/nixos/doc/manual/development/building-nixos.xml
++++ b/nixos/doc/manual/development/building-nixos.xml
+@@ -24,4 +24,10 @@
+ <screen>
+ <prompt># </prompt>mount -o loop -t iso9660 ./result/iso/cd.iso /mnt/iso</screen>
+  </para>
++ <para>
++ If you want to customize your NixOS CD in more detail, or generate other kinds
++ of images, you might want to check out <link
++ xlink:href="https://github.com/nix-community/nixos-generators">nixos-generators</link>. This can also be a good starting point when you want to use Nix to build a
++ 'minimal' image that doesn't include a NixOS installation.
++ </para>
+ </chapter>
