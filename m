@@ -1,24 +1,25 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [20.09] python3Packages.alerta: add missing dependency
-Date: Sun, 27 Sep 2020 18:33:16 +0000
-Message-ID: <98920.r497101032@nixpkgs.nixlore.dev>
-In-Reply-To: <98920@nixpkgs.nixlore.dev>
-References: <98920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] pythonPackages.git-annex-adapter: 0.2.1 -> 0.2.2, fix build
+Date: Sun, 27 Sep 2020 18:34:04 +0000
+Message-ID: <98940.r497101093@nixpkgs.nixlore.dev>
+In-Reply-To: <98940@nixpkgs.nixlore.dev>
+References: <98940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98920#pullrequestreview-497101032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98940#pullrequestreview-497101093
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also need to backport maintainer commit
+Approved.
 
-```
-error: while evaluating anonymous function at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/packet-spot-eval-1/.gc-of-borg-outpaths.nix:44:12, called from undefined position:
-while evaluating anonymous function at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/packet-spot-eval-1/pkgs/top-level/release-lib.nix:121:6, called from /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/packet-spot-eval-1/lib/attrsets.nix:292:43:
-while evaluating 'hydraJob' at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/packet-spot-eval-1/lib/customisation.nix:171:14, called from /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/packet-spot-eval-1/pkgs/top-level/release-lib.nix:121:14:
-while evaluating the attribute 'meta' at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/packet-spot-eval-1/lib/customisation.nix:176:24:
-while evaluating the attribute 'maintainers' at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/packet-spot-eval-1/pkgs/development/python-modules/requests-hawk/default.nix:18:5:
-undefined variable 'austinbutler' at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/packet-spot-eval-1/pkgs/development/python-modules/requests-hawk/default.nix:18:39
-```
+LGTM
+
+Result of nixpkgs-review pr 98940 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+
+- gitAndTools.git-annex-metadata-gui
+- python37Packages.git-annex-adapter
+- python38Packages.git-annex-adapter
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
