@@ -1,37 +1,78 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/plymouth: Add label plugin and a font to the initrd
-Date: Mon, 28 Sep 2020 14:03:41 +0000
-Message-ID: <99011@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/plymouth: Add label plugin and a font to the initrd
+Date: Mon, 28 Sep 2020 14:03:42 +0000
+Message-ID: <99011.patch.9d21f1dfabe0@nixpkgs.nixlore.dev>
+In-Reply-To: <99011@nixpkgs.nixlore.dev>
+References: <99011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99011/commits/9d21f1dfabe0d9be680c1b923c42155f482df30d
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This allows Plymouth to show the “NixOS 21.03” label under the logo at startup like it already does at shutdown.
+This allows Plymouth to show the “NixOS 21.03” label under the logo at
+startup like it already does at shutdown.
 
 Fixes #59992.
 
-Increases the compressed initrd size by about 5 MB when Plymouth is enabled, since `/etc/plymouth/plugins/label.so` depends on rather more libraries than you’d like. Maybe this is fine since Plymouth is opt-in. We might be able to trim this by using a copy of Cairo compiled against fewer backends? A more minimal version of the label plugin was proposed at https://gitlab.freedesktop.org/plymouth/plymouth/-/issues/45.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99011
-base-commit: d3800053c635dec45bfb6e88e45ed38f3ff30fcc
+ nixos/modules/system/boot/plymouth.nix | 22 +++++++++++++++++++++-
+ 1 file changed, 21 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/system/boot/plymouth.nix b/nixos/modules/system/boot/plymouth.nix
+index 55e5b07ed615..d6d3f7a3b44c 100644
+--- a/nixos/modules/system/boot/plymouth.nix
++++ b/nixos/modules/system/boot/plymouth.nix
+@@ -38,6 +38,14 @@ in
+ 
+       enable = mkEnableOption "Plymouth boot splash screen";
+ 
++      font = mkOption {
++        default = "${pkgs.dejavu_fonts.minimal}/share/fonts/truetype/DejaVuSans.ttf";
++        type = types.path;
++        description = ''
++          Font file made available for displaying text on the splash screen.
++        '';
++      };
++
+       themePackages = mkOption {
+         default = [ nixosBreezePlymouth ];
+         type = types.listOf types.package;
+@@ -113,7 +121,7 @@ in
+ 
+       mkdir -p $out/lib/plymouth/renderers
+       # module might come from a theme
+-      cp ${themesEnv}/lib/plymouth/{text,details,$moduleName}.so $out/lib/plymouth
++      cp ${themesEnv}/lib/plymouth/{text,details,label,$moduleName}.so $out/lib/plymouth
+       cp ${plymouth}/lib/plymouth/renderers/{drm,frame-buffer}.so $out/lib/plymouth/renderers
+ 
+       mkdir -p $out/share/plymouth/themes
+@@ -133,6 +141,17 @@ in
+ 
+       cp -r themes/* $out/share/plymouth/themes
+       cp ${cfg.logo} $out/share/plymouth/logo.png
++
++      mkdir -p $out/share/fonts
++      cp ${cfg.font} $out/share/fonts
++      mkdir -p $out/etc/fonts
++      cat > $out/etc/fonts/fonts.conf <<EOF
++      <?xml version="1.0"?>
++      <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
++      <fontconfig>
++          <dir>$out/share/fonts</dir>
++      </fontconfig>
++      EOF
+     '';
+ 
+     boot.initrd.extraUtilsCommandsTest = ''
+@@ -154,6 +173,7 @@ in
+       ln -s $extraUtils/share/plymouth/logo.png /etc/plymouth/logo.png
+       ln -s $extraUtils/share/plymouth/themes /etc/plymouth/themes
+       ln -s $extraUtils/lib/plymouth /etc/plymouth/plugins
++      ln -s $extraUtils/etc/fonts /etc/fonts
+ 
+       plymouthd --mode=boot --pid-file=/run/plymouth/pid --attach-to-session
+       plymouth show-splash
