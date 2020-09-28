@@ -1,54 +1,33 @@
-From: "srid" <srid@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Kernel 5.9-rc6 fails to build on nixos-unstable-small
-Date: Mon, 28 Sep 2020 21:06:34 +0000
-Message-ID: <99035@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] coqPackages.VST: init at 2.6
+Date: Mon, 28 Sep 2020 21:18:07 +0000
+Message-ID: <99036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99035
-X-GitHub-Login: srid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99036
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-Linux kernel 5.9-rc6 fails to build when making `drivers/gpu/built-in.a`.
+Yet another cool Coq package.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Use nixos-unstable-small channel at rev fc3766140c4b
-2. Use `pkgs.linuxPackages_testing`
-3. `nixos-rebuild switch --upgrade`
+###### Things done
 
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
-![image](https://user-images.githubusercontent.com/3998/94485946-b2c21a80-01ac-11eb-9b66-fc75f28ef7e8.png)
-
-**Additional context**
-Add any other context about the problem here.
-
-**Notify maintainers**
-@NeQuissimus 
-
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.9.0-rc5, NixOS, 21.03pre244416.daaa0e33505 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.7`
- - channels(root): `"nixos-21.03pre244817.fc3766140c4, home-manager, nixos-hardware"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: [pkgs.linuxPackages_testing]
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/99035
+GitHub: https://github.com/NixOS/nixpkgs/pull/99036
+base-commit: 9630d5c07fbdb264fec79f428b0c65366a356a72
