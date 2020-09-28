@@ -1,22 +1,20 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "Dominique Martinet" <asmadeus@codewreck.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] confinement: fix assert for serviceConfig.ProtectSystem
-Date: Mon, 28 Sep 2020 11:33:15 +0000
-Message-ID: <99000@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] confinement: fix assert for serviceConfig.ProtectSystem
+Date: Mon, 28 Sep 2020 11:33:16 +0000
+Message-ID: <99000.patch.a5f7dd23f7d0@nixpkgs.nixlore.dev>
+In-Reply-To: <99000@nixpkgs.nixlore.dev>
+References: <99000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99000/commits/a5f7dd23f7d04a0dc8296d2a4a26e16618b65692
 X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 serviceConfig.ProtectSystem is usually a string so if set, the assert
-itself would error out leaving no useable trace
-(I had this error upgrading to 20.09, good luck finding what service changed!)
+itself would error out leaving no useable trace:
 
-```
   # nixos-rebuild switch --show-trace
   building Nix...
   building the system configuration...
@@ -26,27 +24,23 @@ itself would error out leaving no useable trace
   while evaluating anonymous function at /nix/var/nix/profiles/per-user/root/channels/nixos/nixos/modules/system/activation/top-level.nix:121:50, called from undefined position:
   while evaluating the attribute 'assertion' at /nix/var/nix/profiles/per-user/root/channels/nixos/nixos/modules/security/systemd-confinement.nix:163:7:
   value is a string while a Boolean was expected
-```
-
-###### Things done
 
 Fix the check to give a sensible assert message instead; the attribute
 should either be not set or false bool to pass.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @aszlig @flokli
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99000
-base-commit: 13c56577007d0b767c5fe057b668c0590a480c0a
+ nixos/modules/security/systemd-confinement.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/security/systemd-confinement.nix b/nixos/modules/security/systemd-confinement.nix
+index 2927d424a8a2..afb81a2b56be 100644
+--- a/nixos/modules/security/systemd-confinement.nix
++++ b/nixos/modules/security/systemd-confinement.nix
+@@ -160,7 +160,7 @@ in {
+               + " the 'users.users' option instead as this combination is"
+               + " currently not supported.";
+     }
+-    { assertion = !cfg.serviceConfig.ProtectSystem or false;
++    { assertion = cfg.serviceConfig ? ProtectSystem -> cfg.serviceConfig.ProtectSystem == false;
+       message = "${whatOpt "ProtectSystem"}. ProtectSystem is not compatible"
+               + " with service confinement as it fails to remount /usr within"
+               + " our chroot. Please disable the option.";
