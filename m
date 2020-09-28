@@ -1,10 +1,12 @@
-From: "asbachb" <asbachb@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.03] roundcube: 1.4.8 -> 1.4.9
-Date: Mon, 28 Sep 2020 23:58:39 +0000
-Message-ID: <99048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] roundcube: 1.4.8 -> 1.4.9
+Date: Mon, 28 Sep 2020 23:58:40 +0000
+Message-ID: <99048.patch.6b80a3d38d93@nixpkgs.nixlore.dev>
+In-Reply-To: <99048@nixpkgs.nixlore.dev>
+References: <99048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99048/commits/6b80a3d38d93a0cf8d23a2ea9777cb8b89a7484e
 X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,24 +15,25 @@ Content-Transfer-Encoding: 8bit
 https://github.com/roundcube/roundcubemail/releases/tag/1.4.9
 (cherry picked from commit f09ae7e371257daad29ecdf1c5e041f09e4acd2f)
 (cherry picked from commit f8bd03c7fd6cf43e2b416a5f4043c0bfb76e091f)
-
-###### Motivation for this change
-Bugfix release.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99048
-base-commit: f646148ba713e85ea2539fd3069ca31d93dd4774
+ pkgs/servers/roundcube/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/roundcube/default.nix b/pkgs/servers/roundcube/default.nix
+index d46972eae21f..98ce4f25a2e4 100644
+--- a/pkgs/servers/roundcube/default.nix
++++ b/pkgs/servers/roundcube/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "roundcube";
+-  version = "1.4.8";
++  version = "1.4.9";
+ 
+   src = fetchurl {
+     url = "https://github.com/roundcube/roundcubemail/releases/download/${version}/roundcubemail-${version}-complete.tar.gz";
+-    sha256 = "0jkas28k7px95sm3zix86ggraxc9vyy66271sgpr2wrmbg2r056r";
++    sha256 = "1cpcr3abjq1f2af0ca571y976yni48z3rh3x146c6ninl5ip9b4z";
+   };
+ 
+   patches = [ ./0001-Don-t-resolve-symlinks-when-trying-to-find-INSTALL_P.patch ];
