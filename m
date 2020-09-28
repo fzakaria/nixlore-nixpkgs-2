@@ -1,48 +1,43 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: "Luka Blaskovic" <lblasc@tvbeat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terraform-provider-libvirt: base volume snapshot or copy
-Date: Mon, 28 Sep 2020 07:19:22 +0000
-Message-ID: <98992@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terraform-provider-libvirt: base volume snapshot or copy
+Date: Mon, 28 Sep 2020 07:19:23 +0000
+Message-ID: <98992.patch.bbdad5fa1953@nixpkgs.nixlore.dev>
+In-Reply-To: <98992@nixpkgs.nixlore.dev>
+References: <98992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98992/commits/bbdad5fa19532d596a55feaf28021f55e856c89c
 X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#### Motivation for this change
-
-When using LVM pool `size` field in `libvirt_volume` resource will be ignored because snapshot of base image is COW and cannot be resized. This patch solves this by adding extra parameter `base_volume_copy`, for more information see: https://github.com/dmacvicar/terraform-provider-libvirt/pull/675
-
-Part of working example (ubuntu container on nixos with libvirt):
-```
- resource "libvirt_volume" "ubuntu_focal_image" {
-  name = "ubuntu_focal_image"
-  pool = "default"
-  source = "/var/lib/libvirt/focal-server-cloudimg-amd64-disk-kvm.raw"
-}
-
-resource "libvirt_volume" "disk" {
-  name = "u1-root"
-  base_volume_id = libvirt_volume.ubuntu_focal_image.id
-  base_volume_copy = true
-  size = 100 * 1024 * 1024 * 1024
-}
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98992
-base-commit: 3b2ef0493a234ad880cc8b38483b233c0869d249
+ .../cluster/terraform-providers/libvirt/default.nix    | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/libvirt/default.nix b/pkgs/applications/networking/cluster/terraform-providers/libvirt/default.nix
+index 6efdf77bfce1..6a1f895c053b 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/libvirt/default.nix
++++ b/pkgs/applications/networking/cluster/terraform-providers/libvirt/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, buildGoPackage, fetchFromGitHub, libvirt, pkg-config, makeWrapper, cdrtools }:
++{ lib, stdenv, buildGoPackage, fetchFromGitHub, fetchpatch, libvirt, pkg-config, makeWrapper, cdrtools }:
+ 
+ # USAGE:
+ # install the following package globally or in nix-shell:
+@@ -23,6 +23,14 @@ buildGoPackage rec {
+ 
+   goPackagePath = "github.com/dmacvicar/terraform-provider-libvirt";
+ 
++  patches = [
++    (fetchpatch {
++      name = "base_volume_copy.patch";
++      url = "https://github.com/cyril-s/terraform-provider-libvirt/commit/52df264e8a28c40ce26e2b614ee3daea882931c3.patch";
++      sha256 = "1fg7ii2fi4c93hl41nhcncy9bpw3avbh6yiq99p1vkf87hhrw72n";
++    })
++  ];
++
+   src = fetchFromGitHub {
+     owner = "dmacvicar";
+     repo = "terraform-provider-libvirt";
