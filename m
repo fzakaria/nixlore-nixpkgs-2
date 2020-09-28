@@ -1,15 +1,15 @@
-From: "Sohalt" <Sohalt@users.noreply.github.com>
+From: "nviets" <nviets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Photoprism
-Date: Mon, 28 Sep 2020 16:51:16 +0000
-Message-ID: <96043.c700155256@nixpkgs.nixlore.dev>
-In-Reply-To: <96043@nixpkgs.nixlore.dev>
-References: <96043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rstudio-server: Initial commit for rstudio-server and associated wrapper
+Date: Mon, 28 Sep 2020 21:24:14 +0000
+Message-ID: <95831.c700289250@nixpkgs.nixlore.dev>
+In-Reply-To: <95831@nixpkgs.nixlore.dev>
+References: <95831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96043#issuecomment-700155256
-X-GitHub-Login: Sohalt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95831#issuecomment-700289250
+X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Welp. Didn't see that :/
+Any update on this PR?
