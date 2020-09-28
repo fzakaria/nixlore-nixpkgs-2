@@ -1,33 +1,93 @@
-From: "justinlovinger" <justinlovinger@users.noreply.github.com>
+From: "Justin Lovinger" <git@justinlovinger.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nfs: add idmapd.settings option
-Date: Mon, 28 Sep 2020 01:54:31 +0000
-Message-ID: <98980@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nfs: add idmapd.settings option
+Date: Mon, 28 Sep 2020 01:54:32 +0000
+Message-ID: <98980.patch.1168e13bb0f3@nixpkgs.nixlore.dev>
+In-Reply-To: <98980@nixpkgs.nixlore.dev>
+References: <98980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98980/commits/1168e13bb0f38c06f09b1431b741179d067cc659
 X-GitHub-Login: justinlovinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes #97616
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Co-authored-by: Aaron Andersen <aaron@fosslib.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98980
-base-commit: b542b692e899eea946b670bf6090b12d714c2ba4
+ nixos/modules/tasks/filesystems/nfs.nix | 48 ++++++++++++++++++-------
+ 1 file changed, 35 insertions(+), 13 deletions(-)
+
+diff --git a/nixos/modules/tasks/filesystems/nfs.nix b/nixos/modules/tasks/filesystems/nfs.nix
+index ddcc0ed8f5a4..fd35c35d32ad 100644
+--- a/nixos/modules/tasks/filesystems/nfs.nix
++++ b/nixos/modules/tasks/filesystems/nfs.nix
+@@ -10,20 +10,9 @@ let
+ 
+   rpcMountpoint = "${nfsStateDir}/rpc_pipefs";
+ 
+-  idmapdConfFile = pkgs.writeText "idmapd.conf" ''
+-    [General]
+-    Pipefs-Directory = ${rpcMountpoint}
+-    ${optionalString (config.networking.domain != null)
+-      "Domain = ${config.networking.domain}"}
+-
+-    [Mapping]
+-    Nobody-User = nobody
+-    Nobody-Group = nogroup
+-
+-    [Translation]
+-    Method = nsswitch
+-  '';
++  format = pkgs.formats.ini {};
+ 
++  idmapdConfFile = format.generate "idmapd.conf" cfg.idmapd.settings;
+   nfsConfFile = pkgs.writeText "nfs.conf" cfg.extraConfig;
+   requestKeyConfFile = pkgs.writeText "request-key.conf" ''
+     create id_resolver * * ${pkgs.nfs-utils}/bin/nfsidmap -t 600 %k %d
+@@ -38,6 +27,25 @@ in
+ 
+   options = {
+     services.nfs = {
++      idmapd.settings = mkOption {
++        type = format.type;
++        default = {};
++        description = ''
++          libnfsidmap configuration. Refer to
++          <link xlink:href="https://linux.die.net/man/5/idmapd.conf"/>
++          for details.
++        '';
++        example = literalExample ''
++          {
++            Translation = {
++              GSS-Methods = "static,nsswitch";
++            };
++            Static = {
++              "root/hostname.domain.com@REALM.COM" = "root";
++            };
++          }
++        '';
++      };
+       extraConfig = mkOption {
+         type = types.lines;
+         default = "";
+@@ -54,6 +62,20 @@ in
+ 
+     services.rpcbind.enable = true;
+ 
++    services.nfs.idmapd.settings = {
++      General = mkMerge [
++        { Pipefs-Directory = rpcMountpoint; }
++        (mkIf (config.networking.domain != null) { Domain = config.networking.domain; })
++      ];
++      Mapping = {
++        Nobody-User = "nobody";
++        Nobody-Group = "nogroup";
++      };
++      Translation = {
++        Method = "nsswitch";
++      };
++    };
++
+     system.fsPackages = [ pkgs.nfs-utils ];
+ 
+     boot.initrd.kernelModules = mkIf inInitrd [ "nfs" ];
