@@ -1,51 +1,15 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minizinc: fix build against bison 3.7
-Date: Mon, 28 Sep 2020 20:42:13 +0000
-Message-ID: <99034.patch.3834b3479071@nixpkgs.nixlore.dev>
-In-Reply-To: <99034@nixpkgs.nixlore.dev>
-References: <99034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] programs.neovim: fix documentation
+Date: Mon, 28 Sep 2020 20:42:18 +0000
+Message-ID: <99023.merged.1601325738@nixpkgs.nixlore.dev>
+In-Reply-To: <99023@nixpkgs.nixlore.dev>
+References: <99023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99034/commits/3834b3479071e9c4cb531685606022872472a833
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99023
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixed in upstream development branch
-
-enable for darwin
----
- pkgs/development/tools/minizinc/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/tools/minizinc/default.nix b/pkgs/development/tools/minizinc/default.nix
-index 308343c1ec6f..8cd4fc9f7f4b 100644
---- a/pkgs/development/tools/minizinc/default.nix
-+++ b/pkgs/development/tools/minizinc/default.nix
-@@ -22,6 +22,16 @@ stdenv.mkDerivation {
-       url = "https://github.com/MiniZinc/libminizinc/commit/d3136f6f198d3081943c17ac6890dbe14a81d112.diff";
-       sha256 = "1f4wxn9422ndgq6dd0vqdxm2313srm7gn9nh82aas2xijdxlmz2c";
-     })
-+    (fetchpatch {
-+      name = "bison-3.7-compat-1.patch";
-+      url = "https://github.com/MiniZinc/libminizinc/commit/8d4dcf302e78231f7c2665150e8178cacd06f91c.patch";
-+      sha256 = "1wgciyrqijv7b4wqha94is5skji8j7b9wq6fkdsnsimfd3xpxhqw";
-+    })
-+    (fetchpatch {
-+      name = "bison-3.7-compat-2.patch";
-+      url = "https://github.com/MiniZinc/libminizinc/commit/952ffda0bd23dc21f83d3e3f080ea5b3a414e8e0.patch";
-+      sha256 = "0cnsfqw0hwm7rmazqnb99725rm2vdwab75vdpr5x5l3kjwsn76rj";
-+    })
-   ];
- 
-   meta = with stdenv.lib; {
-@@ -37,7 +47,7 @@ stdenv.mkDerivation {
-     '';
- 
-     license = licenses.mpl20;
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-     maintainers = [ maintainers.sheenobu ];
-   };
- }
+Merged into master as cd7db06935196264f72d7b4041f22d46dce16ecb.
