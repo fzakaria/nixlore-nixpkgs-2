@@ -1,19 +1,25 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] klipper: init at 0.8.0
-Date: Mon, 28 Sep 2020 02:43:13 +0000
-Message-ID: <98917.r497155730@nixpkgs.nixlore.dev>
-In-Reply-To: <98917@nixpkgs.nixlore.dev>
-References: <98917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyvips: init at 2.1.12
+Date: Mon, 28 Sep 2020 03:00:30 +0000
+Message-ID: <98866.r497159979@nixpkgs.nixlore.dev>
+In-Reply-To: <98866@nixpkgs.nixlore.dev>
+References: <98866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98917#pullrequestreview-497155730
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98866#pullrequestreview-497159979
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Last nit I have is: I would separate this into two commits: `klipper: init at 0.8.0`, and `nixos/klipper: init`.
+LGTM
 
-(Brownie points for using `lib` instead of `stdenv.lib` :) )
+Result of nixpkgs-review pr 98866 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+
+- python27Packages.pyvips
+- python37Packages.pyvips
+- python38Packages.pyvips
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
