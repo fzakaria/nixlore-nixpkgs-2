@@ -1,15 +1,33 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] wpsoffice: revert ffmpeg version
-Date: Mon, 28 Sep 2020 06:24:42 +0000
-Message-ID: <98989.merged.1601274282@nixpkgs.nixlore.dev>
-In-Reply-To: <98989@nixpkgs.nixlore.dev>
-References: <98989@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.z3: init at 4.8.9
+Date: Mon, 28 Sep 2020 06:43:04 +0000
+Message-ID: <98990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98989
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98990
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as 2f9ab67618d780d9b92a25176a520738d35f561d.
+###### Motivation for this change
+
+OCaml bindings to the Z3 theorem prover. This is a dependency of BAP.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`: `petrinizer` and `solc` fail to build, but that is already the case without this change.
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98990
+base-commit: 692f58d16fab6aaa1f2b1adc5913e1ee9a88439b
