@@ -1,38 +1,35 @@
-From: "Philip Nelson" <me@pnelson.ca>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextdns: 1.8.3 -> 1.8.6
-Date: Mon, 28 Sep 2020 12:55:09 +0000
-Message-ID: <99006.patch.285e4cffdc0c@nixpkgs.nixlore.dev>
-In-Reply-To: <99006@nixpkgs.nixlore.dev>
-References: <99006@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.asn1-combinators:_0.2.2_=E2=86=92_0.2?= =?utf-8?q?.3?=
+Date: Mon, 28 Sep 2020 12:55:56 +0000
+Message-ID: <99007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99006/commits/285e4cffdc0cb1cca67404ab2b35f6931a9627f5
-X-GitHub-Login: pnelson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99007
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/nextdns/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/nextdns/default.nix b/pkgs/applications/networking/nextdns/default.nix
-index 8cdacf6d8380..9e69a5b44c28 100644
---- a/pkgs/applications/networking/nextdns/default.nix
-+++ b/pkgs/applications/networking/nextdns/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "nextdns";
--  version = "1.8.3";
-+  version = "1.8.6";
- 
-   src = fetchFromGitHub {
-     owner = "nextdns";
-     repo = "nextdns";
-     rev = "v${version}";
--    sha256 = "1bl6ky258hnai4v7d0gskn6nf5sdsc3xlwl959iwzqhpp0j3q9xg";
-+    sha256 = "0n71wy0x4r46kjhq013d3rry55lr253ilm8c676w4z0fkw7dwk49";
-   };
- 
-   vendorSha256 = "09whpzsn16znyrknfm5zlhla253r69j6d751czza4c83m4r36swj";
+<https://github.com/mirleft/ocaml-asn1-combinators/releases/tag/v0.2.3>
+
+Compatibility for a future upgrade of Cstruct to 6.0.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99007
+base-commit: 575bed7987f3175292f3b0e6188806dbdb8e4681
