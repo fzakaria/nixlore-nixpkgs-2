@@ -1,15 +1,15 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "hongchangwu" <hongchangwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvirt: 6.3.0 -> 6.6.0
-Date: Mon, 28 Sep 2020 22:20:54 +0000
-Message-ID: <98937.closed.1601331654@nixpkgs.nixlore.dev>
-In-Reply-To: <98937@nixpkgs.nixlore.dev>
-References: <98937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.result: 1.2 -> 1.5
+Date: Mon, 28 Sep 2020 22:20:55 +0000
+Message-ID: <99042.c700314534@nixpkgs.nixlore.dev>
+In-Reply-To: <99042@nixpkgs.nixlore.dev>
+References: <99042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98937
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99042#issuecomment-700314534
+X-GitHub-Login: hongchangwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@GrahamcOfBorg build ocaml-ng.ocamlPackages_4_02.result ocaml-ng.ocamlPackages_4_08.result
