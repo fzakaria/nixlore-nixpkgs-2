@@ -1,37 +1,38 @@
 From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] perlPackages.SysVirt: fetch source from CPAN
-Date: Mon, 28 Sep 2020 22:20:39 +0000
-Message-ID: <99043.patch.54de740a87a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] python3Packages.libvirt: fetch source using fetchFromGitLab
+Date: Mon, 28 Sep 2020 22:20:40 +0000
+Message-ID: <99043.patch.e366ad9684ca@nixpkgs.nixlore.dev>
 In-Reply-To: <99043@nixpkgs.nixlore.dev>
 References: <99043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99043/commits/54de740a87a301fb4f98bd45728a1132bbb1574b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99043/commits/e366ad9684cad681069df4e243b346e4b2cd4352
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Stig P <stig@stig.io>
 ---
- pkgs/top-level/perl-packages.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/libvirt/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index e1f6a4ef2de2..42789c9c710d 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -18419,10 +18419,9 @@ let
-   SysVirt = buildPerlModule rec {
-     pname = "Sys-Virt";
-     version = "6.3.0";
--    src = fetchgit {
--      url = "https://gitlab.com/libvirt/libvirt-perl.git";
--      rev = "v${version}";
--      sha256 = "0m75g0kf2dmllx5c1wxzszm1zakiqjighcsjbgq66674pvqf5mk7";
-+   src = fetchurl {
-+      url = "mirror://cpan/authors/id/D/DA/DANBERR/Sys-Virt-v6.3.0.tar.gz";
-+      sha256 = "6333fe3c554322fec5a3e1890b08a4ea4f39b0fbb506b3592688a5785a488f39";
-     };
-     nativeBuildInputs = [ pkgs.pkgconfig ];
-     buildInputs = [ pkgs.libvirt CPANChanges TestPod TestPodCoverage XMLXPath ];
+diff --git a/pkgs/development/python-modules/libvirt/default.nix b/pkgs/development/python-modules/libvirt/default.nix
+index e84dd1fbc24a..4c0e730f7d57 100644
+--- a/pkgs/development/python-modules/libvirt/default.nix
++++ b/pkgs/development/python-modules/libvirt/default.nix
+@@ -1,11 +1,12 @@
+-{ stdenv, buildPythonPackage, fetchgit, pkgconfig, lxml, libvirt, nose }:
++{ stdenv, buildPythonPackage, fetchFromGitLab, pkgconfig, lxml, libvirt, nose }:
+ 
+ buildPythonPackage rec {
+   pname = "libvirt";
+   version = "6.6.0";
+ 
+-  src = assert version == libvirt.version; fetchgit {
+-    url = "https://gitlab.com/libvirt/libvirt-python.git";
++  src = assert version == libvirt.version; fetchFromGitLab {
++    owner = "libvirt";
++    repo = "libvirt-python";
+     rev = "v${version}";
+     sha256 = "0jj6b2nlx7qldwbvixz74abn3p0sq4lkf6ak74vynrv5xvlycb9v";
+   };
