@@ -1,17 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [20.09] plasma5: printer dialog not working
-Date: Mon, 28 Sep 2020 10:34:49 +0000
-Message-ID: <98536.c699925482@nixpkgs.nixlore.dev>
-In-Reply-To: <98536@nixpkgs.nixlore.dev>
-References: <98536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Tree sitter update
+Date: Mon, 28 Sep 2020 11:30:19 +0000
+Message-ID: <98465.c699949598@nixpkgs.nixlore.dev>
+In-Reply-To: <98465@nixpkgs.nixlore.dev>
+References: <98465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98536#issuecomment-699925482
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98465#issuecomment-699949598
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm investigating.
-
-I wouldn't block on this because there is a workaround: the user can point their browser at `localhost:631` and use the CUPS web interface.
+I've had no issues thus far, merging.
