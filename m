@@ -1,17 +1,15 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libical: fix cross-compilation
-Date: Mon, 28 Sep 2020 23:09:35 +0000
-Message-ID: <98818.c700329821@nixpkgs.nixlore.dev>
-In-Reply-To: <98818@nixpkgs.nixlore.dev>
-References: <98818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] libvirt: 6.3.0 -> 6.6.0
+Date: Mon, 28 Sep 2020 23:13:40 +0000
+Message-ID: <99043.c700331160@nixpkgs.nixlore.dev>
+In-Reply-To: <99043@nixpkgs.nixlore.dev>
+References: <99043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98818#issuecomment-700329821
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99043#issuecomment-700331160
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I created an upstream PR to fix the glib issue, and added it to this PR: https://github.com/libical/libical/pull/439
-
-@ofborg build pkgsCross.armv7l-hf-multiplatform.libical
+The reason for going to 6.6.0 instead of 6.7.0 (which has been out for nearly a month) is that 6.7 uses meson, I assume?
