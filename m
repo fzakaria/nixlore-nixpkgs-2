@@ -1,32 +1,33 @@
-From: "ento" <ento@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zerobin: update to v1.0.5
-Date: Mon, 28 Sep 2020 10:21:01 +0000
-Message-ID: <98734.rc495836406@nixpkgs.nixlore.dev>
-In-Reply-To: <98734@nixpkgs.nixlore.dev>
-References: <98734@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/dnscrypt-proxy2: version the example file
+Date: Mon, 28 Sep 2020 10:29:02 +0000
+Message-ID: <98996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98734#discussion_r495836406
-X-GitHub-Login: ento
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98996
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/zerobin/default.nix b/pkgs/applications/misc/zerobin/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +buildPythonApplication rec {
-> +  pname = "zerobin";
-> +  version = "1.0.5";
-> +  src = fetchFromGitHub {
-> +    owner = "Tygs";
-> +    repo = "0bin";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-JvgPWkycHJApHZJcvf3Oxm0fq625jr0FJ5/6IRAc3rU";
+I've frequently used the master version that has non backwards compatible keys.
 
-Another SRI hash has snuck in
+###### Motivation for this change
 
-```
-$ nix to-base32 "sha256-JvgPWkycHJApHZJcvf3Oxm0fq625jr0FJ5/6IRAc3rU"
-1dfy3h823ylz4w2vv3mrmnmiyvf6rvyvsp4j3llr074w9id0zy16
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98996
+base-commit: 27f084d817d6486ab0c2c23aff4305404646c2fa
