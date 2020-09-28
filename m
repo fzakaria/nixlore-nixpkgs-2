@@ -1,15 +1,17 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skypeforlinux: 8.63.0.76 -> 8.64.0.81
-Date: Mon, 28 Sep 2020 12:11:25 +0000
-Message-ID: <98535.merged.1601295085@nixpkgs.nixlore.dev>
-In-Reply-To: <98535@nixpkgs.nixlore.dev>
-References: <98535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perldevel: 5.33.1 -> 5.33.2, perl-cross: 15ca535 -> f59d2b6
+Date: Mon, 28 Sep 2020 14:39:08 +0000
+Message-ID: <98454.c700050246@nixpkgs.nixlore.dev>
+In-Reply-To: <98454@nixpkgs.nixlore.dev>
+References: <98454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98535
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98454#issuecomment-700050246
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 575bed7987f3175292f3b0e6188806dbdb8e4681.
+@GrahamcOfBorg build pkgsMusl.perldevel
+@GrahamcOfBorg build pkgsi686Linux.perldevel
+@GrahamcOfBorg build perldevel
