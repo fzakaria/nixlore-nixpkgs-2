@@ -1,36 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.biopython: 1.77 -> 1.78
-Date: Mon, 28 Sep 2020 20:02:40 +0000
-Message-ID: <99029.patch.9039f6c56f57@nixpkgs.nixlore.dev>
-In-Reply-To: <99029@nixpkgs.nixlore.dev>
-References: <99029@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.skein: mark broken, maven repo unstable
+Date: Mon, 28 Sep 2020 20:03:43 +0000
+Message-ID: <99030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99029/commits/9039f6c56f57725c01b0d0d11b4e9bc4c3cb40e6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99030
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/biopython/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+seen it fail many times in the past few weeks when reviewing other packages
 
-diff --git a/pkgs/development/python-modules/biopython/default.nix b/pkgs/development/python-modules/biopython/default.nix
-index f96b8447e8a8..43b48aa03a49 100644
---- a/pkgs/development/python-modules/biopython/default.nix
-+++ b/pkgs/development/python-modules/biopython/default.nix
-@@ -7,11 +7,11 @@
- 
- buildPythonPackage rec {
-   pname = "biopython";
--  version = "1.77";
-+  version = "1.78";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "fb1936e9ca9e7af8de1050e84375f23328e04b801063edf0ad73733494d8ec42";
-+    sha256 = "1ee0a0b6c2376680fea6642d5080baa419fd73df104a62d58a8baf7a8bbe4564";
-   };
- 
-   disabled = !isPy3k;
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+```
+$ nix-env -f /home/jon/.cache/nixpkgs-review/pr-99030/nixpkgs -qaP --xml --out-path --show-trace --meta
+Nothing to be built.
+https://github.com/NixOS/nixpkgs/pull/99030
+$ nix-shell /home/jon/.cache/nixpkgs-review/pr-99030/shell.nix
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99030
+base-commit: d42e6e2e04d26d6a005d67f40f0abb8e9d2b5a86
