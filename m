@@ -1,36 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.dash-html-components: 1.0.3 -> 1.1.1
-Date: Mon, 28 Sep 2020 19:48:11 +0000
-Message-ID: <99025.patch.ba38bb18101c@nixpkgs.nixlore.dev>
-In-Reply-To: <99025@nixpkgs.nixlore.dev>
-References: <99025@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.mirage-runtime:_3.8.0_=E2=86=92_3.8.1?=
+Date: Mon, 28 Sep 2020 19:50:28 +0000
+Message-ID: <99026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99025/commits/ba38bb18101c39f9b6f4b1b1d76403c09cbb6f7c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99026
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/dash-html-components/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/dash-html-components/default.nix b/pkgs/development/python-modules/dash-html-components/default.nix
-index 901a67024923..69eb4de2a237 100644
---- a/pkgs/development/python-modules/dash-html-components/default.nix
-+++ b/pkgs/development/python-modules/dash-html-components/default.nix
-@@ -5,11 +5,11 @@
- 
- buildPythonPackage rec {
-   pname = "dash_html_components";
--  version = "1.0.3";
-+  version = "1.1.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1fj5wlh6x9nngmz1rzb5xazc5pl34yrp4kf7a3zgy0dniap59yys";
-+    sha256 = "2c662e640528c890aaa0fa23d48e51c4d13ce69a97841d856ddcaaf2c6a47be3";
-   };
- 
-   # No tests in archive
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99026
+base-commit: a10e457b636ae8ce2ebb2877f9c316b45ad736a6
