@@ -1,40 +1,15 @@
-From: "Sridhar Ratnakumar" <srid@srid.ca>
+From: "srid" <srid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux: 5.9-rc6 -> 5.9-rc7
-Date: Mon, 28 Sep 2020 22:14:54 +0000
-Message-ID: <99041.patch.6fb67d3e83b6@nixpkgs.nixlore.dev>
-In-Reply-To: <99041@nixpkgs.nixlore.dev>
-References: <99041@nixpkgs.nixlore.dev>
+Subject: Re: Kernel 5.9-rc6 fails to build on nixos-unstable-small
+Date: Mon, 28 Sep 2020 22:15:15 +0000
+Message-ID: <99035.c700312431@nixpkgs.nixlore.dev>
+In-Reply-To: <99035@nixpkgs.nixlore.dev>
+References: <99035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99041/commits/6fb67d3e83b6a9699108140e8c7f20818cd19f64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99035#issuecomment-700312431
 X-GitHub-Login: srid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-testing.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/linux-testing.nix b/pkgs/os-specific/linux/kernel/linux-testing.nix
-index 3a96013abdf9..9fa48c2539db 100644
---- a/pkgs/os-specific/linux/kernel/linux-testing.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-testing.nix
-@@ -3,7 +3,7 @@
- with stdenv.lib;
- 
- buildLinux (args // rec {
--  version = "5.9-rc6";
-+  version = "5.9-rc7";
-   extraMeta.branch = "5.9";
- 
-   # modDirVersion needs to be x.y.z, will always add .0
-@@ -11,7 +11,7 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "https://git.kernel.org/torvalds/t/linux-${version}.tar.gz";
--    sha256 = "1zg93k1fl73qd46kbvz2y4ahsm208d63dj89jdlnb64gfpppf373";
-+    sha256 = "19ma3bbr8k85nkchm9n7b1zxv5wsk4h7g6br0xs2fsp3mx2s3ngs";
-   };
- 
-   # Should the testing kernels ever be built on Hydra?
+Indirectly resolved by upgrading to rc7 in #99041
