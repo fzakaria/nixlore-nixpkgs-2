@@ -1,15 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild: add impure
-Date: Mon, 28 Sep 2020 23:49:21 +0000
-Message-ID: <99038.c700341503@nixpkgs.nixlore.dev>
-In-Reply-To: <99038@nixpkgs.nixlore.dev>
-References: <99038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] git-privacy: init at 2.0.0
+Date: Mon, 28 Sep 2020 23:49:23 +0000
+Message-ID: <98773.c700341509@nixpkgs.nixlore.dev>
+In-Reply-To: <98773@nixpkgs.nixlore.dev>
+References: <98773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99038#issuecomment-700341503
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98773#issuecomment-700341509
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay docs added.
+Please follow [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md) and [manual#submitting-changes-making-patches ](https://nixos.org/nixpkgs/manual/#submitting-changes-making-patches) and squash the fix-up commits.
+
+I would use `git rebase -i`, I created a small video demonstrating it's use [here](https://www.youtube.com/watch?v=OR8Q-4PLalc). A more indepth text tutorial can be found [here](https://www.atlassian.com/git/tutorials/rewriting-history/git-rebase)
