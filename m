@@ -1,21 +1,19 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raspberrypifw: 1.20200601 -> 1.20200902
-Date: Mon, 28 Sep 2020 00:38:53 +0000
-Message-ID: <98429.c699712565@nixpkgs.nixlore.dev>
-In-Reply-To: <98429@nixpkgs.nixlore.dev>
-References: <98429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vcv-rack: fix broken pffft reference
+Date: Mon, 28 Sep 2020 01:33:36 +0000
+Message-ID: <98237.c699723279@nixpkgs.nixlore.dev>
+In-Reply-To: <98237@nixpkgs.nixlore.dev>
+References: <98237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98429#issuecomment-699712565
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98237#issuecomment-699723279
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yeah, it prevents building on x86. I can open another issue/PR about this.
-> 
-> I just noticed it here, because building it for reviewing on x86 requires setting `allowUnsupportedSystem` and this package doesn't really build anything.
-> 
-> This package is also also on other architectures, if you want to access these files, e.g. to serve them via PXE or just to copy them onto an SD card for a raspberry pi.
+There's a few things wrong with this:
+1. it needs to go into release-20.09, not nixos-20.09
+2. it includes the wrong commits, 2865a88/be92e21 is completely unrelated and 5096b51/f2a5a20 is the merge instead of the actual change.
 
-Right, I did `NIXPKGS_ALLOW_UNSUPPORTED=1 nix-build ...`
+See https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#backporting-changes for more details on how to backport changes.
