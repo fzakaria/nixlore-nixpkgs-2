@@ -1,37 +1,36 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python3Packages.dash*: bump
-Date: Mon, 28 Sep 2020 20:13:48 +0000
-Message-ID: <99031@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.dash_core_components: 1.10.2 -> 1.12.1
+Date: Mon, 28 Sep 2020 20:13:49 +0000
+Message-ID: <99031.patch.b1801825be4c@nixpkgs.nixlore.dev>
+In-Reply-To: <99031@nixpkgs.nixlore.dev>
+References: <99031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99031/commits/b1801825be4cbc3def719c225819dde520cac085
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-closes #99025
-closes #99072
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-```
-https://github.com/NixOS/nixpkgs/pull/99031
-15 packages built:
-python27Packages.dash python27Packages.dash-core-components python27Packages.dash-html-components python27Packages.dash-renderer python27Packages.dash-table python37Packages.dash python37Packages.dash-core-components python37Packages.dash-html-components python37Packages.dash-renderer python37Packages.dash-table python38Packages.dash python38Packages.dash-core-components python38Packages.dash-html-components python38Packages.dash-renderer python38Packages.dash-table
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99031
-base-commit: 76dbece8e8240a911fcc5722f813a8453f90406f
+ .../python-modules/dash-core-components/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dash-core-components/default.nix b/pkgs/development/python-modules/dash-core-components/default.nix
+index b3f2ed0629f3..30f747d7fa37 100644
+--- a/pkgs/development/python-modules/dash-core-components/default.nix
++++ b/pkgs/development/python-modules/dash-core-components/default.nix
+@@ -5,11 +5,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "dash_core_components";
+-  version = "1.10.2";
++  version = "1.12.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "6152346ff2ac8a7fcdb76c8b8acbf3ee4e72f3822cd2a02a9f3a963db66f94a3";
++    sha256 = "27f2ac612f5574dcd0d645f9302ceca5975bbdac6791865692e3ac51d0aec7f4";
+   };
+ 
+   # No tests in archive
