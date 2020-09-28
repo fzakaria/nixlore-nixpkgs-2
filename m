@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] rstudio-server: Initial commit for rstudio-server and associated wrapper
-Date: Mon, 28 Sep 2020 22:06:51 +0000
-Message-ID: <95831.c700309534@nixpkgs.nixlore.dev>
+Date: Mon, 28 Sep 2020 23:14:03 +0000
+Message-ID: <95831.rc496285586@nixpkgs.nixlore.dev>
 In-Reply-To: <95831@nixpkgs.nixlore.dev>
 References: <95831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95831#issuecomment-700309534
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95831#discussion_r496285586
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/r-modules/wrapper-rstudio-server.nix b/pkgs/development/r-modules/wrapper-rstudio-server.nix
+> @@ -0,0 +1,40 @@
+> +{ lib, runCommand, R, fontconfig, rstudio-server, wrapQtAppsHook, recommendedPackages, packages, qtbase }:
+> +
+> +let
+> +  qtVersion = with lib.versions; "${major qtbase.version}.${minor qtbase.version}";
+> +in
+> +runCommand (rstudio-server.name + "-wrapper") {
 
-https://discourse.nixos.org/t/adding-rstudio-server-r/8644/7
+although this is related to R, does it belong in r-modules? It's not really a package containing r code
