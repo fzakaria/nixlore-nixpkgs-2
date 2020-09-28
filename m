@@ -1,38 +1,33 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python3Packages.dash: 1.14.0 -> 1.16.2
-Date: Mon, 28 Sep 2020 20:13:53 +0000
-Message-ID: <99031.patch.b0b0a6d63dc3@nixpkgs.nixlore.dev>
-In-Reply-To: <99031@nixpkgs.nixlore.dev>
-References: <99031@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] marwaita-manjaro: 1.5 -> 1.6
+Date: Mon, 28 Sep 2020 20:22:04 +0000
+Message-ID: <99032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99031/commits/b0b0a6d63dc36ecf40b7f32512680d7235f7ff4f
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99032
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dash/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/dash/default.nix b/pkgs/development/python-modules/dash/default.nix
-index eed9864d5c8f..b07836a098a4 100644
---- a/pkgs/development/python-modules/dash/default.nix
-+++ b/pkgs/development/python-modules/dash/default.nix
-@@ -16,13 +16,13 @@
- 
- buildPythonPackage rec {
-   pname = "dash";
--  version = "1.14.0";
-+  version = "1.16.2";
- 
-   src = fetchFromGitHub {
-     owner = "plotly";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1f7gal9x0bjsmwxlbvlkwfwz1cyyg5d0n6jh4399wkjilpd966d5";
-+    sha256 = "1krhwxlz8kpaklf5ii3h339id6c3139xzxxkq7mvvag330j6nbgg";
-   };
- 
-   propagatedBuildInputs = [
+Update to version [1.6](https://github.com/darkomarko42/Marwaita-manjaro/releases/tag/1.6)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99032
+base-commit: 76dbece8e8240a911fcc5722f813a8453f90406f
