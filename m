@@ -1,15 +1,37 @@
-From: "qoelet" <qoelet@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnu-pw-mgr: 2.4.2 -> 2.7
-Date: Mon, 28 Sep 2020 04:59:12 +0000
-Message-ID: <98662.c699769772@nixpkgs.nixlore.dev>
-In-Reply-To: <98662@nixpkgs.nixlore.dev>
-References: <98662@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] python3Packages.fsspec: fix tests on darwin, 0.7.4 -> 0.8.3
+Date: Mon, 28 Sep 2020 05:16:48 +0000
+Message-ID: <98987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98662#issuecomment-699769772
-X-GitHub-Login: qoelet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98987
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lsix looks like 2.7.1 was released, do you want to bump the PR?
+###### Motivation for this change
+
+Backport: 4dbd770f30633762a4f2a55cf61f00c837213357
+
+ZHF: #97479
+
+cc: @NixOS/nixos-release-managers
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98987
+base-commit: ddb27d84962ffad8857acedf6675c6e787912d35
