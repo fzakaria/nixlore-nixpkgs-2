@@ -1,32 +1,36 @@
-From: "valencik" <valencik@users.noreply.github.com>
+From: "Andrew Valencik" <andrew.valencik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] blender: 2.90.0 -> 2.90.1
-Date: Mon, 28 Sep 2020 02:42:57 +0000
-Message-ID: <98982@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] blender: 2.90.0 -> 2.90.1
+Date: Mon, 28 Sep 2020 02:42:58 +0000
+Message-ID: <98982.patch.075014385ed0@nixpkgs.nixlore.dev>
+In-Reply-To: <98982@nixpkgs.nixlore.dev>
+References: <98982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98982/commits/075014385ed0e04c4450a6c07768187b1717f506
 X-GitHub-Login: valencik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Updates to latest blender 2.90.1
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/98982
-base-commit: 684d5d27136f154775c95005dcce2d32943c7c9e
+ pkgs/applications/misc/blender/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
+index 2a28a4edc4f5..17f0ffdb92cd 100644
+--- a/pkgs/applications/misc/blender/default.nix
++++ b/pkgs/applications/misc/blender/default.nix
+@@ -18,11 +18,11 @@ let python = python3Packages.python; in
+ 
+ stdenv.mkDerivation rec {
+   pname = "blender";
+-  version = "2.90.0";
++  version = "2.90.1";
+ 
+   src = fetchurl {
+     url = "https://download.blender.org/source/${pname}-${version}.tar.xz";
+-    sha256 = "08qkvgdfrqh4ljqw5m64bbki1dsfcs4xnwzq6829z3ddhiwrxw84";
++    sha256 = "169xcmm1zkvab14qdxggqc758xdkqs7r7imwi6yx2fl2djacr3g7";
+   };
+ 
+   patches = lib.optional stdenv.isDarwin ./darwin.patch;
