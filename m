@@ -1,31 +1,38 @@
 From: "Johannes Arnold" <johannes.arnold@stud.uni-hannover.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] octoprint.python.pkgs.octoprint-dashboard: update maintainer
-Date: Mon, 28 Sep 2020 14:00:03 +0000
-Message-ID: <99010.patch.1d1960b78306@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] octoprint.python.pkgs.displaylayerprogress: 1.23.2 -> 1.23.3
+Date: Mon, 28 Sep 2020 14:00:04 +0000
+Message-ID: <99010.patch.414a31878f0f@nixpkgs.nixlore.dev>
 In-Reply-To: <99010@nixpkgs.nixlore.dev>
 References: <99010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99010/commits/1d1960b783067a5c922d4205293c4e1bb6b28e7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99010/commits/414a31878f0f6d2bec9271601cd53eb6d2a23189
 X-GitHub-Login: j0hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/octoprint/plugins.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/misc/octoprint/plugins.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/misc/octoprint/plugins.nix b/pkgs/applications/misc/octoprint/plugins.nix
-index ddf68b6f7c38..ae16210c770c 100644
+index ae16210c770c..d251570fbce3 100644
 --- a/pkgs/applications/misc/octoprint/plugins.nix
 +++ b/pkgs/applications/misc/octoprint/plugins.nix
-@@ -277,7 +277,7 @@ in {
-     version = "1.13.0";
+@@ -255,13 +255,13 @@ in {
+ 
+   displaylayerprogress = buildPlugin rec {
+     pname = "OctoPrint-DisplayLayerProgress";
+-    version = "1.23.2";
++    version = "1.23.3";
  
      src = fetchFromGitHub {
--      owner = "StefanCohen";
-+      owner = "j7126";
+       owner = "OllisGit";
        repo = pname;
        rev = version;
-       sha256 = "1879l05gkkryvhxkmhr3xvd10d4m7i0cr3jk1gdcv47xwyr6q9pf";
+-      sha256 = "0yv8gy5dq0rl7zxkvqa98az391aiixl8wbzkyvbmpjar9r6whdzm";
++      sha256 = "1nnh2nlwfia8mcm78qk93x8c0flzsyjbal9088x0ghjyr51174fg";
+     };
+ 
+     meta = with stdenv.lib; {
