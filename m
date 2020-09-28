@@ -1,37 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.azure-mgmt-containerservice: 9.3.0 -> 9.4.0
-Date: Mon, 28 Sep 2020 19:55:17 +0000
-Message-ID: <99028.patch.16207c71df92@nixpkgs.nixlore.dev>
-In-Reply-To: <99028@nixpkgs.nixlore.dev>
-References: <99028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vault: 1.5.3 -> 1.5.4
+Date: Mon, 28 Sep 2020 19:55:54 +0000
+Message-ID: <98984.r497849826@nixpkgs.nixlore.dev>
+In-Reply-To: <98984@nixpkgs.nixlore.dev>
+References: <98984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99028/commits/16207c71df92e6cf1d499c05ae0ac09943e0ffb1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98984#pullrequestreview-497849826
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/azure-mgmt-containerservice/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix b/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix
-index 603bd81ad1cb..d500ba0df8f1 100644
---- a/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix
-@@ -10,12 +10,12 @@
- 
- buildPythonPackage rec {
-   pname = "azure-mgmt-containerservice";
--  version = "9.3.0";
-+  version = "9.4.0";
- 
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    sha256 = "04ca071d1d6af854b6a5947c5aed803924ccbd2ea0d240285b6fa68dc4ab75a9";
-+    sha256 = "d90684106c70779450b82067be4d3e449c799ca1f47d941e45f6d2b5c016dac9";
-   };
- 
-   propagatedBuildInputs = [
+Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
