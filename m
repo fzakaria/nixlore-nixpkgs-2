@@ -1,37 +1,36 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/23] python3Packages.azure-storage-blob: 12.4.0 -> 12.5.0
-Date: Mon, 28 Sep 2020 18:14:37 +0000
-Message-ID: <99020.patch.2aa952b28d55@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/23] python3Packages.azure-synapse-accesscontrol: 0.2.0 -> 0.3.0
+Date: Mon, 28 Sep 2020 18:14:38 +0000
+Message-ID: <99020.patch.ebacb7eb8de5@nixpkgs.nixlore.dev>
 In-Reply-To: <99020@nixpkgs.nixlore.dev>
 References: <99020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99020/commits/2aa952b28d55cf8c50745a2f6d2a6dd499f04a45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99020/commits/ebacb7eb8de53fea7a87645ac7847219bf15e70a
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/azure-storage-blob/default.nix | 4 ++--
+ .../python-modules/azure-synapse-accesscontrol/default.nix    | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-storage-blob/default.nix b/pkgs/development/python-modules/azure-storage-blob/default.nix
-index 964ec3c0d13d..20d0248cc416 100644
---- a/pkgs/development/python-modules/azure-storage-blob/default.nix
-+++ b/pkgs/development/python-modules/azure-storage-blob/default.nix
-@@ -11,12 +11,12 @@
+diff --git a/pkgs/development/python-modules/azure-synapse-accesscontrol/default.nix b/pkgs/development/python-modules/azure-synapse-accesscontrol/default.nix
+index d9d0941abde0..a46202b6f180 100644
+--- a/pkgs/development/python-modules/azure-synapse-accesscontrol/default.nix
++++ b/pkgs/development/python-modules/azure-synapse-accesscontrol/default.nix
+@@ -6,11 +6,11 @@
  
  buildPythonPackage rec {
-   pname = "azure-storage-blob";
--  version = "12.4.0";
-+  version = "12.5.0";
+   pname = "azure-synapse-accesscontrol";
+-  version = "0.2.0";
++  version = "0.3.0";
  
    src = fetchPypi {
      inherit pname version;
+-    sha256 = "1rsdqrhrgy09kbw6c7krb4hlaxs1ldb6lilwrbxgp3zqybxxnh5b";
++    sha256 = "5cead7051df3816a3382a74033efa0b8774cb7f8cdf5871c6825dd1638289189";
      extension = "zip";
--    sha256 = "1s03daq5mxh9acbv8qpa55c2wmjvdf8jq071cwv65mrly8prp84n";
-+    sha256 = "1469a5a0410296fb5ff96c326618d939c9cb0c0ea45eb931c89c98fa742d8daa";
    };
  
-   propagatedBuildInputs = [
