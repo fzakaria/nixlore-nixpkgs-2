@@ -1,43 +1,36 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sudo-font: 0.50 -> 0.51
-Date: Mon, 28 Sep 2020 23:51:37 +0000
-Message-ID: <99047.patch.02fff7fff90a@nixpkgs.nixlore.dev>
-In-Reply-To: <99047@nixpkgs.nixlore.dev>
-References: <99047@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.03] roundcube: 1.4.8 -> 1.4.9
+Date: Mon, 28 Sep 2020 23:58:39 +0000
+Message-ID: <99048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99047/commits/02fff7fff90ac95138a7382b3e821ecfa8e2cdf7
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99048
+X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jenskutilek/sudo-font/releases/tag/v0.51
----
- pkgs/data/fonts/sudo/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+https://github.com/roundcube/roundcubemail/releases/tag/1.4.9
+(cherry picked from commit f09ae7e371257daad29ecdf1c5e041f09e4acd2f)
+(cherry picked from commit f8bd03c7fd6cf43e2b416a5f4043c0bfb76e091f)
 
-diff --git a/pkgs/data/fonts/sudo/default.nix b/pkgs/data/fonts/sudo/default.nix
-index 48ca0fea1e42..fab252af458b 100644
---- a/pkgs/data/fonts/sudo/default.nix
-+++ b/pkgs/data/fonts/sudo/default.nix
-@@ -1,11 +1,11 @@
- { lib, fetchzip }:
- 
- let
--  version = "0.50";
-+  version = "0.51";
- in fetchzip {
-   name = "sudo-font-${version}";
--  url = "https://github.com/jenskutilek/sudo-font/raw/v${version}/dist/sudo.zip";
--  sha256 = "1mk81r9p7ks6av3rj06c6n9vx2qv2hwx6zfbc2mk1filxjirk1ll";
-+  url = "https://github.com/jenskutilek/sudo-font/releases/download/v${version}/sudo.zip";
-+  sha256 = "19m132183w5hrc5qvlb6cj38hir2302cqiljlfc72qdlb8al6fwi";
- 
-   postFetch = ''
-     mkdir -p $out/share/fonts/
-@@ -21,4 +21,3 @@ in fetchzip {
-     platforms = platforms.all;
-   };
- }
--
+###### Motivation for this change
+Bugfix release.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99048
+base-commit: f646148ba713e85ea2539fd3069ca31d93dd4774
