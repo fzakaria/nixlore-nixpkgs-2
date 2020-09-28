@@ -1,30 +1,25 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.skein: mark broken, maven repo unstable
-Date: Mon, 28 Sep 2020 20:03:44 +0000
-Message-ID: <99030.patch.30a90dcf10c4@nixpkgs.nixlore.dev>
-In-Reply-To: <99030@nixpkgs.nixlore.dev>
-References: <99030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [20.09] python3Packages.alerta: add missing dependency
+Date: Mon, 28 Sep 2020 20:06:57 +0000
+Message-ID: <98920.r497857276@nixpkgs.nixlore.dev>
+In-Reply-To: <98920@nixpkgs.nixlore.dev>
+References: <98920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99030/commits/30a90dcf10c49943f23f061fa880d5c20b72d502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98920#pullrequestreview-497857276
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/skein/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/skein/default.nix b/pkgs/development/python-modules/skein/default.nix
-index 630c4370a87d..32320c5042fc 100644
---- a/pkgs/development/python-modules/skein/default.nix
-+++ b/pkgs/development/python-modules/skein/default.nix
-@@ -34,6 +34,7 @@ buildPythonPackage rec {
-     description = "A tool and library for easily deploying applications on Apache YARN";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ alexbiehl ];
-+    broken = true; # maven repo src isn't stable
-   };
- 
- }
+LGTM
+
+```
+https://github.com/NixOS/nixpkgs/pull/98920
+8 packages built:
+python27Packages.mohawk python27Packages.requests-hawk python37Packages.alerta python37Packages.mohawk python37Packages.requests-hawk python38Packages.alerta python38Packages.mohawk python38Packages.requests-hawk
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
