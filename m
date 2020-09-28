@@ -1,31 +1,43 @@
 From: "WORLDofPEACE" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos-rebuild: add impure
-Date: Mon, 28 Sep 2020 21:29:28 +0000
-Message-ID: <99038.patch.1343164249a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] doc/nixos-rebuild(8): add Nix --impure option to summary
+Date: Mon, 28 Sep 2020 21:29:29 +0000
+Message-ID: <99038.patch.3ad3041918cd@nixpkgs.nixlore.dev>
 In-Reply-To: <99038@nixpkgs.nixlore.dev>
 References: <99038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99038/commits/1343164249a4caaf6f7c982f6e768539b33ddb0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99038/commits/3ad3041918cdde96ddda60fc0950a13c7d48f954
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/installer/tools/nixos-rebuild.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/doc/manual/man-nixos-rebuild.xml | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/installer/tools/nixos-rebuild.sh b/nixos/modules/installer/tools/nixos-rebuild.sh
-index 08813d17ff99..e452e24d263d 100644
---- a/nixos/modules/installer/tools/nixos-rebuild.sh
-+++ b/nixos/modules/installer/tools/nixos-rebuild.sh
-@@ -68,7 +68,7 @@ while [ "$#" -gt 0 ]; do
-         j="$1"; shift 1
-         extraBuildFlags+=("$i" "$j")
-         ;;
--      --show-trace|--keep-failed|-K|--keep-going|-k|--verbose|-v|-vv|-vvv|-vvvv|-vvvvv|--fallback|--repair|--no-build-output|-Q|-j*|-L|--refresh|--no-net)
-+      --show-trace|--keep-failed|-K|--keep-going|-k|--verbose|-v|-vv|-vvv|-vvvv|-vvvvv|--fallback|--repair|--no-build-output|-Q|-j*|-L|--refresh|--no-net|--impure)
-         extraBuildFlags+=("$i")
-         ;;
-       --option)
+diff --git a/nixos/doc/manual/man-nixos-rebuild.xml b/nixos/doc/manual/man-nixos-rebuild.xml
+index 1fd3a1c56648..d0ff81c1dbb3 100644
+--- a/nixos/doc/manual/man-nixos-rebuild.xml
++++ b/nixos/doc/manual/man-nixos-rebuild.xml
+@@ -118,6 +118,11 @@
+      <arg choice='plain'><option>-v</option></arg>
+     </group>
+    </arg>
++   <arg>
++    <group choice='req'>
++     <arg choice='plain'><option>--impure</option></arg>
++    </group>
++   </arg>
+    <arg>
+     <group choice='req'>
+      <arg choice='plain'><option>--max-jobs</option></arg>
+@@ -564,7 +569,7 @@
+    In addition, <command>nixos-rebuild</command> accepts various Nix-related
+    flags, including <option>--max-jobs</option> / <option>-j</option>,
+    <option>--show-trace</option>, <option>--keep-failed</option>,
+-   <option>--keep-going</option> and <option>--verbose</option> /
++   <option>--keep-going</option>, <option>--impure</option>, and <option>--verbose</option> /
+    <option>-v</option>. See the Nix manual for details.
+   </para>
+  </refsection>
