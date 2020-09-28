@@ -1,30 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_pythonPackages.psautohint:_2.1.0_=E2=86=92_2.1.?= =?utf-8?q?1?=
-Date: Mon, 28 Sep 2020 19:10:35 +0000
-Message-ID: <99013.r497820003@nixpkgs.nixlore.dev>
-In-Reply-To: <99013@nixpkgs.nixlore.dev>
-References: <99013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] klipper: init at 0.8.0
+Date: Mon, 28 Sep 2020 19:13:28 +0000
+Message-ID: <98917.c700228023@nixpkgs.nixlore.dev>
+In-Reply-To: <98917@nixpkgs.nixlore.dev>
+References: <98917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99013#pullrequestreview-497820003
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98917#issuecomment-700228023
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Last nit I have is: I would separate this into two commits: `klipper: init at 0.8.0`, and `nixos/klipper: init`.
+> 
+> (Brownie points for using `lib` instead of `stdenv.lib` :) )
 
-LGTM
-
-Result of nixpkgs-review pr 99013 [1](https://github.com/Mic92/nixpkgs-review)  8 packages built:
-
-- noto-fonts-emoji
-- python37Packages.afdko
-- python37Packages.nototools
-- python37Packages.psautohint
-- python38Packages.afdko
-- python38Packages.nototools
-- python38Packages.psautohint
-- twitter-color-emoji
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Done!
