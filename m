@@ -1,57 +1,17 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oq: fix build
-Date: Mon, 28 Sep 2020 22:01:30 +0000
-Message-ID: <99040.patch.892712e26052@nixpkgs.nixlore.dev>
-In-Reply-To: <99040@nixpkgs.nixlore.dev>
-References: <99040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvirt: 6.3.0 -> 6.6.0
+Date: Mon, 28 Sep 2020 22:03:29 +0000
+Message-ID: <98937.c700308313@nixpkgs.nixlore.dev>
+In-Reply-To: <98937@nixpkgs.nixlore.dev>
+References: <98937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99040/commits/892712e26052114ec46b786ce69f405d44d20ce2
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98937#issuecomment-700308313
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this patch is actually included in the already-released oq 1.1.2, but we
-can't upgrade to that because it requires crystal 0.35, which we don't
-seem to have yet
+@jonringer thanks for checking! I see that `virt-manager-qt` was [already failing on master](https://hydra.nixos.org/job/nixpkgs/trunk/virt-manager-qt.x86_64-linux).
 
-enable for darwin
----
- pkgs/development/tools/oq/default.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/oq/default.nix b/pkgs/development/tools/oq/default.nix
-index ca9c648adfbd..04526eb70b6e 100644
---- a/pkgs/development/tools/oq/default.nix
-+++ b/pkgs/development/tools/oq/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchFromGitHub, crystal, jq, libxml2, makeWrapper }:
-+{ lib, fetchFromGitHub, crystal, jq, libxml2, makeWrapper, fetchpatch }:
- 
- crystal.buildCrystalPackage rec {
-   pname = "oq";
-@@ -11,6 +11,15 @@ crystal.buildCrystalPackage rec {
-     sha256 = "1zg4kxpfi3sap4cwp42zg46j5dv0nf926qdqm7k22ncm6jdrgpgw";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+        # remove once we have upgraded to oq 1.1.2+
-+        name = "yaml-test-leniency.patch";
-+        url = "https://github.com/Blacksmoke16/oq/commit/93ed2fe50c9ce3fd8d35427e007790ddaaafce60.patch";
-+        sha256 = "1iyz0c0w0ykz268bkrlqwvh1jnnrja0mqip6y89sbpa14lp0l37n";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ makeWrapper ];
-   buildInputs = [ jq libxml2 ];
- 
-@@ -32,6 +41,6 @@ crystal.buildCrystalPackage rec {
-     homepage = "https://blacksmoke16.github.io/oq/";
-     license = licenses.mit;
-     maintainers = with maintainers; [ filalex77 ];
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-   };
- }
+I do see ofborg reporting between 500 and 1000 packages on darwin need to be rebuild (likely due to the `darwin.developer_cmds` change). So I think it's better to retarget this to `staging`.
