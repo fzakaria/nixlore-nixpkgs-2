@@ -1,36 +1,50 @@
-From: "kquick" <kquick@users.noreply.github.com>
+From: "Kevin Quick" <kquick@galois.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] gnat-wrapper/cc-wrapper cleanup and fixes
-Date: Mon, 28 Sep 2020 19:51:31 +0000
-Message-ID: <99027@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] Quote comment reference to shellcheck to avoid shellcheck error.
+Date: Mon, 28 Sep 2020 19:51:32 +0000
+Message-ID: <99027.patch.e1e2cdc5f186@nixpkgs.nixlore.dev>
+In-Reply-To: <99027@nixpkgs.nixlore.dev>
+References: <99027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99027/commits/e1e2cdc5f1865ef39d97f5d5da3037ca1d201223
 X-GitHub-Login: kquick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Observation of #98274 which fixed the gnat issue I also encountered led to some additional cleanup and corner-case fixes in both the gnat-wrapper, the cc-wrapper, and the role.bash setup hook.
-
-Re-submitted version of https://github.com/NixOS/nixpkgs/pull/98369 to build against staging instead of master.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-     - Since this changes the core stdenv wrappers, everything rebuilds. I've run several hundred package rebuilds, along with gcc/gnat builds, but don't have the machine power or time to wait for every package to rebuild. :-)
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The shellcheck utility looks for lines starting with "# shellcheck"
+and treats those as directives controlling it's use.  These lines
+start that way, but are not actual shellcheck directives, causing it
+to emit errors and fail.  This patch adjusts the comments so that
+shellcheck does not perceive them as directives.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99027
-base-commit: a7218d691483260bbf2ed726196f17481e2f9500
+ pkgs/build-support/cc-wrapper/cc-wrapper.sh   | 2 +-
+ pkgs/build-support/cc-wrapper/gnat-wrapper.sh | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
+index 7e734f57773e..9430262b11f6 100644
+--- a/pkgs/build-support/cc-wrapper/cc-wrapper.sh
++++ b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
+@@ -9,7 +9,7 @@ fi
+ path_backup="$PATH"
+ 
+ # That @-vars are substituted separately from bash evaluation makes
+-# shellcheck think this, and others like it, are useless conditionals.
++# "shellcheck" think this, and others like it, are useless conditionals.
+ # shellcheck disable=SC2157
+ if [[ -n "@coreutils_bin@" && -n "@gnugrep_bin@" ]]; then
+     PATH="@coreutils_bin@/bin:@gnugrep_bin@/bin"
+diff --git a/pkgs/build-support/cc-wrapper/gnat-wrapper.sh b/pkgs/build-support/cc-wrapper/gnat-wrapper.sh
+index 5714b228c595..1cfbe0f9a0aa 100644
+--- a/pkgs/build-support/cc-wrapper/gnat-wrapper.sh
++++ b/pkgs/build-support/cc-wrapper/gnat-wrapper.sh
+@@ -9,7 +9,7 @@ fi
+ path_backup="$PATH"
+ 
+ # That @-vars are substituted separately from bash evaluation makes
+-# shellcheck think this, and others like it, are useless conditionals.
++# "shellcheck" think this, and others like it, are useless conditionals.
+ # shellcheck disable=SC2157
+ if [[ -n "@coreutils_bin@" && -n "@gnugrep_bin@" ]]; then
+     PATH="@coreutils_bin@/bin:@gnugrep_bin@/bin"
