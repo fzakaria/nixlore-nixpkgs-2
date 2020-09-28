@@ -1,30 +1,34 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Allow submodules to use custom `lib`/`evalModules`
-Date: Mon, 28 Sep 2020 00:46:38 +0000
-Message-ID: <98952.c699713973@nixpkgs.nixlore.dev>
-In-Reply-To: <98952@nixpkgs.nixlore.dev>
-References: <98952@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresqlPackages.tds_fdw: 2.0.1 -> 2.0.2
+Date: Mon, 28 Sep 2020 00:57:46 +0000
+Message-ID: <98979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98952#issuecomment-699713973
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98979
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm I see what you mean. I think we can organize the problem like this:
-1. Reliance on `evalModule`s input API, which is:
-  a. Trivial arguments `specialArgs`, `args` and `prefix`
-  b. The `modules` argument, which needs to contain compatible modules
-2. Reliance on `evalModule`'s output API, which is:
-  a. `.config` exists
-  b. `.options` is an nested attribute set of options, suitable for doc generation with `lib.optionAttrSetToDocList`, which relies on some option properties like `.loc`, `.description`, etc.
 
-My opinions:
-- 1.a This is probably fine, those args won't be removed
-- 1.b Could be problematic with e.g. `{ lib }: { some.submodule.value = lib.mkDefault true; }`, since the submodule receives a `mkDefault` constructed with the `lib` from the parent module evaluation.
-- 2.a Not problematic. The value can be arbitrary, there's no API about it
-- 2.b This could be very problematic. We could "fix" this by just not exposing any sub options if `evalModules` is set
-- In addition, future versions of `submoduleWith` might want to rely on more of `evalModule`'s API
+###### Motivation for this change
 
-So in conclusion: it's not ideal.
+https://github.com/tds-fdw/tds_fdw/releases/tag/v2.0.2
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98979
+base-commit: 684d5d27136f154775c95005dcce2d32943c7c9e
