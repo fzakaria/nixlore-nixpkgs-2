@@ -1,79 +1,94 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/17] NetSurf: refactor
-Date: Mon, 28 Sep 2020 06:56:27 +0000
-Message-ID: <98991.patch.9438b0412628@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/17] Netsurf buildysstem: 1.8 -> 1.9
+Date: Mon, 28 Sep 2020 06:56:28 +0000
+Message-ID: <98991.patch.b055ec84fcf3@nixpkgs.nixlore.dev>
 In-Reply-To: <98991@nixpkgs.nixlore.dev>
 References: <98991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98991/commits/9438b0412628b4855aa929b3435a7597c2bab51a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98991/commits/b055ec84fcf30729743fcc4649cc64b4e9753c8b
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will refactor NetSurf to make it more understandable and discoverable.
-
-- First, it will be moved from misc/ to networking/browsers/, with all its
-  related libraries;
-- Second, the expressions will be arranged in a flat directory.
 ---
- pkgs/top-level/all-packages.nix | 45 ++-------------------------------
- 1 file changed, 2 insertions(+), 43 deletions(-)
+ .../misc/netsurf/buildsystem/default.nix      | 24 -------------------
+ .../browsers/netsurf/buildsystem.nix          | 24 +++++++++++++++++++
+ .../networking/browsers/netsurf/default.nix   |  5 ++++
+ 3 files changed, 29 insertions(+), 24 deletions(-)
+ delete mode 100644 pkgs/applications/misc/netsurf/buildsystem/default.nix
+ create mode 100644 pkgs/applications/networking/browsers/netsurf/buildsystem.nix
+ create mode 100644 pkgs/applications/networking/browsers/netsurf/default.nix
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f410dac26863..c96371c83fb1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5047,49 +5047,8 @@ in
-     inherit (darwin.apple_sdk.frameworks) CoreFoundation IOKit;
-   };
- 
--  netsurf = recurseIntoAttrs (let callPackage = newScope pkgs.netsurf; in rec {
--    # ui could be gtk, sixel or framebuffer. Note that console display (sixel)
--    # requires a terminal that supports `sixel` capabilities such as mlterm
--    # or xterm -ti 340
--    ui = "sixel";
+diff --git a/pkgs/applications/misc/netsurf/buildsystem/default.nix b/pkgs/applications/misc/netsurf/buildsystem/default.nix
+deleted file mode 100644
+index 9d690546102a..000000000000
+--- a/pkgs/applications/misc/netsurf/buildsystem/default.nix
++++ /dev/null
+@@ -1,24 +0,0 @@
+-{ stdenv, fetchurl }:
 -
--    uilib = if ui == "gtk" then "gtk" else "framebuffer";
+-stdenv.mkDerivation rec {
 -
--    SDL = if ui == "gtk" then null else if ui == "sixel" then SDL_sixel else SDL;
+-  pname = "netsurf-buildsystem";
+-  version = "1.8";
 -
--    buildsystem = callPackage ../applications/misc/netsurf/buildsystem { };
+-  src = fetchurl {
+-    url = "http://download.netsurf-browser.org/libs/releases/buildsystem-${version}.tar.gz";
+-    sha256 = "0ffdjwskxlnh8sk40qqfgksbb1nrdzfxsshrscra0p4nqpkj98z6";
+-  };
 -
--    libwapcaplet = callPackage ../applications/misc/netsurf/libwapcaplet { };
+-  makeFlags = [
+-    "PREFIX=$(out)"
+-  ];
 -
--    nsgenbind = callPackage ../applications/misc/netsurf/nsgenbind { };
--
--    libparserutils = callPackage ../applications/misc/netsurf/libparserutils { };
--
--    libnslog = callPackage ../applications/misc/netsurf/libnslog { };
--
--    libcss = callPackage ../applications/misc/netsurf/libcss { };
--
--    libhubbub = callPackage ../applications/misc/netsurf/libhubbub { };
--
--    libdom = callPackage ../applications/misc/netsurf/libdom { };
--
--    libnsbmp = callPackage ../applications/misc/netsurf/libnsbmp { };
--
--    libnsgif = callPackage ../applications/misc/netsurf/libnsgif { };
--
--    libnsfb = callPackage ../applications/misc/netsurf/libnsfb { };
--
--    libnsutils = callPackage ../applications/misc/netsurf/libnsutils { };
--
--    libsvgtiny = callPackage ../applications/misc/netsurf/libsvgtiny { };
--
--    libnspsl = callPackage ../applications/misc/netsurf/libnspsl { };
--
--    libutf8proc = callPackage ../applications/misc/netsurf/libutf8proc { };
--
--    browser = callPackage ../applications/misc/netsurf/browser { };
--
--  });
-+  netsurf = recurseIntoAttrs (callPackage ../applications/networking/browsers/netsurf { });
-+  netsurf-browser = netsurf.browser;
- 
-   netperf = callPackage ../applications/networking/netperf { };
- 
+-  meta = with stdenv.lib; {
+-    homepage = "http://www.netsurf-browser.org/";
+-    description = "Build system for netsurf browser";
+-    license = licenses.gpl2;
+-    maintainers = [ maintainers.vrthra ];
+-    platforms = platforms.unix;
+-  };
+-}
+diff --git a/pkgs/applications/networking/browsers/netsurf/buildsystem.nix b/pkgs/applications/networking/browsers/netsurf/buildsystem.nix
+new file mode 100644
+index 000000000000..2d625b725446
+--- /dev/null
++++ b/pkgs/applications/networking/browsers/netsurf/buildsystem.nix
+@@ -0,0 +1,24 @@
++{ stdenv, fetchurl }:
++
++stdenv.mkDerivation rec {
++  pname = "netsurf-${libname}";
++  libname = "buildsystem";
++  version = "1.9";
++
++  src = fetchurl {
++    url = "http://download.netsurf-browser.org/libs/releases/${libname}-${version}.tar.gz";
++    sha256 = "sha256-k4QeMUpoggmiC4dF8GU5PzqQ8Bvmj0Xpa8jS9KKqmio=";
++  };
++
++  makeFlags = [
++    "PREFIX=$(out)"
++  ];
++
++  meta = with stdenv.lib; {
++    homepage = "https://www.netsurf-browser.org/";
++    description = "NetSurf browser shared build system";
++    license = licenses.mit;
++    maintainers = [ maintainers.vrthra maintainers.AndersonTorres ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/applications/networking/browsers/netsurf/default.nix b/pkgs/applications/networking/browsers/netsurf/default.nix
+new file mode 100644
+index 000000000000..338fc58146a9
+--- /dev/null
++++ b/pkgs/applications/networking/browsers/netsurf/default.nix
+@@ -0,0 +1,5 @@
++{ lib, pkgs }:
++
++lib.makeScope pkgs.newScope (self: with self; {
++  buildsystem    = callPackage ./buildsystem.nix { };
++})
