@@ -1,59 +1,48 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/23] python3Packages.azure-mgmt-appconfiguration: 0.6.0 -> 1.0.1
-Date: Mon, 28 Sep 2020 18:14:23 +0000
-Message-ID: <99020.patch.0a094090c663@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/23] python3Packages.azure-mgmt-compute: 13.0.0 -> 17.0.0
+Date: Mon, 28 Sep 2020 18:14:24 +0000
+Message-ID: <99020.patch.4f073b168252@nixpkgs.nixlore.dev>
 In-Reply-To: <99020@nixpkgs.nixlore.dev>
 References: <99020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99020/commits/0a094090c6636defc3e8f72a462d54af9e57ddde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99020/commits/4f073b16825229eaf68763e98aff3b41ae27c23a
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../azure-mgmt-appconfiguration/default.nix        | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ .../python-modules/azure-mgmt-compute/default.nix           | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-appconfiguration/default.nix b/pkgs/development/python-modules/azure-mgmt-appconfiguration/default.nix
-index 3c019cdf31ea..9fea2cf87d06 100644
---- a/pkgs/development/python-modules/azure-mgmt-appconfiguration/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-appconfiguration/default.nix
-@@ -1,25 +1,33 @@
- { lib, buildPythonPackage, fetchPypi, isPy27
- , azure-common
+diff --git a/pkgs/development/python-modules/azure-mgmt-compute/default.nix b/pkgs/development/python-modules/azure-mgmt-compute/default.nix
+index 5d80bace33f8..9acf4ddadc40 100644
+--- a/pkgs/development/python-modules/azure-mgmt-compute/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-compute/default.nix
+@@ -3,21 +3,23 @@
+ , fetchPypi
+ , python
+ , azure-mgmt-common
 +, azure-mgmt-core
- , msrest
- , msrestazure
+ , isPy3k
  }:
  
  buildPythonPackage rec {
--  version = "0.6.0";
-+  version = "1.0.1";
-   pname = "azure-mgmt-appconfiguration";
-   disabled = isPy27;
+-  version = "13.0.0";
++  version = "17.0.0";
+   pname = "azure-mgmt-compute";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "fe6e216ce7293219b7d8d1cbcca7cf2f4511f134c2bf0b3455078bf086436c5f";
-+    sha256 = "b58bbe82a7429ba589292024896b58d96fe9fa732c578569cac349928dc2ca5f";
      extension = "zip";
+-    sha256 = "7f331bafcbedf25d65aa42038f7553747dab18d7f10a5af3297192d31c45339e";
++    sha256 = "c7350b404e5d10a548ceddb034394c8fad6c852ce33a3d3b211065813c1da404";
    };
  
--  propagatedBuildInputs = [ azure-common msrest msrestazure ];
-+  propagatedBuildInputs = [
-+    azure-common
+   propagatedBuildInputs = [
+     azure-mgmt-common
 +    azure-mgmt-core
-+    msrest
-+    msrestazure
-+  ];
+   ];
  
-   # no tests included
-   doCheck = false;
- 
-+  pythonNamespaces = [ "azure.mgmt" ];
-+
-   pythonImportsCheck = [ "azure.common" "azure.mgmt.appconfiguration" ];
- 
-   meta = with lib; {
+   pythonNamespaces = [ "azure.mgmt" ];
