@@ -1,31 +1,31 @@
 From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] libvirt: update autoconf 1.70 comment to 2.70
-Date: Mon, 28 Sep 2020 22:20:34 +0000
-Message-ID: <99043.patch.de15287183a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] libvirt: remove -fno-stack-protector because it builds without it
+Date: Mon, 28 Sep 2020 22:20:35 +0000
+Message-ID: <99043.patch.8d995c440de2@nixpkgs.nixlore.dev>
 In-Reply-To: <99043@nixpkgs.nixlore.dev>
 References: <99043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99043/commits/de15287183a2b6b930b7354c7e589f57310debee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99043/commits/8d995c440de231b1f78f7ad96a296639584ad8ff
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libvirt/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/libvirt/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
 diff --git a/pkgs/development/libraries/libvirt/default.nix b/pkgs/development/libraries/libvirt/default.nix
-index 4af71876179d..c045585bc366 100644
+index c045585bc366..b8edf1168a28 100644
 --- a/pkgs/development/libraries/libvirt/default.nix
 +++ b/pkgs/development/libraries/libvirt/default.nix
-@@ -74,7 +74,7 @@ in stdenv.mkDerivation rec {
-   dontAddDisableDepTrack = true;
+@@ -134,8 +134,6 @@ in stdenv.mkDerivation rec {
  
-   configureFlags = [
--    "--with-runstatedir=/run" # TODO: remove when autoconf 1.70 is released
-+    "--with-runstatedir=/run" # TODO: remove when autoconf 2.70 is released
-     "--localstatedir=/var"
-     "--sysconfdir=/var/lib"
-     "--with-libpcap"
+   enableParallelBuilding = true;
+ 
+-  NIX_CFLAGS_COMPILE = "-fno-stack-protector";
+-
+   meta = {
+     homepage = "https://libvirt.org/";
+     repositories.git = "git://libvirt.org/libvirt.git";
