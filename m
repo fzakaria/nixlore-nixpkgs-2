@@ -1,55 +1,39 @@
 From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] libvirt: fetch sources from gitlab
-Date: Mon, 28 Sep 2020 22:20:37 +0000
-Message-ID: <99043.patch.af8409fc0a7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] perlPackages.SysVirt: remove assert version == pkgs.libvirt.version
+Date: Mon, 28 Sep 2020 22:20:38 +0000
+Message-ID: <99043.patch.934cd8c32245@nixpkgs.nixlore.dev>
 In-Reply-To: <99043@nixpkgs.nixlore.dev>
 References: <99043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99043/commits/af8409fc0a7bfe21241d18185f7b3e0523e703c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99043/commits/934cd8c322459cbb373d6b82eeff91c37870bafe
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That seems to be the official repository now.
----
- pkgs/development/libraries/libvirt/default.nix      | 2 +-
- pkgs/development/python-modules/libvirt/default.nix | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+SysVirt-6.3.0 should build correctly against libvirt-6.6.0 and also
+libvirt-6.7.0 since their were no API changes.
 
-diff --git a/pkgs/development/libraries/libvirt/default.nix b/pkgs/development/libraries/libvirt/default.nix
-index c89679ed6fa6..642baba43767 100644
---- a/pkgs/development/libraries/libvirt/default.nix
-+++ b/pkgs/development/libraries/libvirt/default.nix
-@@ -27,7 +27,7 @@ in stdenv.mkDerivation rec {
-       }
-     else
-       fetchgit {
--        url = "https://libvirt.org/git/libvirt.git";
-+        url = "https://gitlab.com/libvirt/libvirt.git";
-         rev = "v${version}";
-         sha256 = "09hsbm2qmx0jfmm418rf5lx374g85bwgg0kzlga62x5180jhsssn";
-         fetchSubmodules = true;
-diff --git a/pkgs/development/python-modules/libvirt/default.nix b/pkgs/development/python-modules/libvirt/default.nix
-index fd9127c8a693..e84dd1fbc24a 100644
---- a/pkgs/development/python-modules/libvirt/default.nix
-+++ b/pkgs/development/python-modules/libvirt/default.nix
-@@ -5,7 +5,7 @@ buildPythonPackage rec {
-   version = "6.6.0";
- 
-   src = assert version == libvirt.version; fetchgit {
--    url = "git://libvirt.org/libvirt-python.git";
-+    url = "https://gitlab.com/libvirt/libvirt-python.git";
-     rev = "v${version}";
-     sha256 = "0jj6b2nlx7qldwbvixz74abn3p0sq4lkf6ak74vynrv5xvlycb9v";
-   };
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-   '';
- 
-   meta = with stdenv.lib; {
--    homepage = "http://www.libvirt.org/";
-+    homepage = "https://libvirt.org/python.html";
-     description = "libvirt Python bindings";
-     license = licenses.lgpl2;
-     maintainers = [ maintainers.fpletz ];
+Also note that because of this there's no SysVirt-6.6.0 release.
+
+So this removes the `assert version == pkgs.libvirt.version` protection.
+---
+ pkgs/top-level/perl-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index d7abe0ecd30a..e1f6a4ef2de2 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -18419,8 +18419,8 @@ let
+   SysVirt = buildPerlModule rec {
+     pname = "Sys-Virt";
+     version = "6.3.0";
+-    src = assert version == pkgs.libvirt.version; fetchgit {
+-      url = "git://libvirt.org/libvirt-perl.git";
++    src = fetchgit {
++      url = "https://gitlab.com/libvirt/libvirt-perl.git";
+       rev = "v${version}";
+       sha256 = "0m75g0kf2dmllx5c1wxzszm1zakiqjighcsjbgq66674pvqf5mk7";
+     };
