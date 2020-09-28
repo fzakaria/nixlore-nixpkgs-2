@@ -1,33 +1,32 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mcoudron@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] programs.neovim: fix documentation
-Date: Mon, 28 Sep 2020 18:48:35 +0000
-Message-ID: <99023@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] programs.neovim: fix documentation
+Date: Mon, 28 Sep 2020 18:48:36 +0000
+Message-ID: <99023.patch.1749397fb175@nixpkgs.nixlore.dev>
+In-Reply-To: <99023@nixpkgs.nixlore.dev>
+References: <99023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99023/commits/1749397fb17580df41575b37a52e9ee0fadfaba8
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-brackets broke doc generation on master see https://github.com/NixOS/nixpkgs/pull/98506
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+brackets broke doc generation on master
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99023
-base-commit: 55dc3b76f0ca1dd62d158b92a637fe484df5227d
+ nixos/modules/programs/neovim.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/programs/neovim.nix b/nixos/modules/programs/neovim.nix
+index eaf049010ee9..0a1a2ac2b752 100644
+--- a/nixos/modules/programs/neovim.nix
++++ b/nixos/modules/programs/neovim.nix
+@@ -73,7 +73,7 @@ in {
+       '';
+       description = ''
+         Generate your init file from your list of plugins and custom commands.
+-        Neovim will then be wrapped to load <command>nvim -u /nix/store/<hash>-vimrc</command>
++        Neovim will then be wrapped to load <command>nvim -u /nix/store/<replaceable>hash</replaceable>-vimrc</command>
+       '';
+     };
+ 
