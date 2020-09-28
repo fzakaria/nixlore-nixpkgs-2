@@ -1,31 +1,48 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wtf: 0.31.0 -> 0.32.0
-Date: Mon, 28 Sep 2020 07:08:59 +0000
-Message-ID: <98622.c699822386@nixpkgs.nixlore.dev>
-In-Reply-To: <98622@nixpkgs.nixlore.dev>
-References: <98622@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform-provider-libvirt: base volume snapshot or copy
+Date: Mon, 28 Sep 2020 07:19:22 +0000
+Message-ID: <98992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98622#issuecomment-699822386
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98992
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Build OK on `x64 linux`, but build FAILS on `x64 darwin`:
-> 
-> ```
-> go: downloading github.com/huandu/xstrings v1.2.0
-> go: downloading github.com/fatih/color v1.7.0
-> go: downloading github.com/mndrix/tap-go v0.0.0-20170113192335-56cca451570b
-> go: downloading github.com/hashicorp/hcl v1.0.0
-> go: downloading github.com/smartystreets/assertions v0.0.0-20180927180507-b2de0cb4f26d
-> installing
-> hash mismatch in fixed-output derivation '/nix/store/cbn96y1r2h21a9zrsrr1ffgm25nlbcgg-wtf-0.32.0-go-modules':
->   wanted: sha256:0l1q29mdb13ir7n1x65jfnrmy1lamlsa6hm2jagf6yjbm6wf1kw4
->   got:    sha256:0p4cy7snxkx5in7c0nsy6bm0f1gn297rzwalm5rdfvhgdlb102nw
-> cannot build derivation '/nix/store/hfkjz60aksbgy7x9xmrbbbi30rjmzmp7-wtf-0.32.0.drv': 1 dependencies couldn't be built
-> error: build of '/nix/store/hfkjz60aksbgy7x9xmrbbbi30rjmzmp7-wtf-0.32.0.drv' failed
-> ```
+#### Motivation for this change
 
-I have no idea whether this is the right thing to do (it feels wrong...), but I changed the vendor SHA based on the platform.
+When using LVM pool `size` field in `libvirt_volume` resource will be ignored because snapshot of base image is COW and cannot be resized. This patch solves this by adding extra parameter `base_volume_copy`, for more information see: https://github.com/dmacvicar/terraform-provider-libvirt/pull/675
+
+Part of working example (ubuntu container on nixos with libvirt):
+```
+ resource "libvirt_volume" "ubuntu_focal_image" {
+  name = "ubuntu_focal_image"
+  pool = "default"
+  source = "/var/lib/libvirt/focal-server-cloudimg-amd64-disk-kvm.raw"
+}
+
+resource "libvirt_volume" "disk" {
+  name = "u1-root"
+  base_volume_id = libvirt_volume.ubuntu_focal_image.id
+  base_volume_copy = true
+  size = 100 * 1024 * 1024 * 1024
+}
+```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/98992
+base-commit: 3b2ef0493a234ad880cc8b38483b233c0869d249
