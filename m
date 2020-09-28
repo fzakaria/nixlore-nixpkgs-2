@@ -1,31 +1,39 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_pythonPackages.fonttools:_4.14.0_=E2=86=92_4.16.1?=
-Date: Mon, 28 Sep 2020 14:04:36 +0000
-Message-ID: <99012@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_pythonPackages.fonttools:_4.14.0_=E2=86=92_4.16.1?=
+Date: Mon, 28 Sep 2020 14:04:37 +0000
+Message-ID: <99012.patch.f90cd7cd5a28@nixpkgs.nixlore.dev>
+In-Reply-To: <99012@nixpkgs.nixlore.dev>
+References: <99012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99012/commits/f90cd7cd5a28d6342183e9bd5f2a04784d8c3a82
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99012
-base-commit: d3b2419f1f4d62c87f0ad055b6f970be42ce68bb
+ pkgs/development/python-modules/fonttools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/fonttools/default.nix b/pkgs/development/python-modules/fonttools/default.nix
+index a1433d08bd04..d7573aecee7c 100644
+--- a/pkgs/development/python-modules/fonttools/default.nix
++++ b/pkgs/development/python-modules/fonttools/default.nix
+@@ -19,14 +19,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "fonttools";
+-  version = "4.14.0";
++  version = "4.16.1";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner  = pname;
+     repo   = pname;
+     rev    = version;
+-    sha256 = "0aiaxjg2v2391gxnhp4nvmgfb3ygm6x7n080s5mnkfjq2bq319in";
++    sha256 = "01rk9cm7ihp4lld3wg9py327d9vixqq7dxzr4b8fyv69krpr64d8";
+   };
+ 
+   # all dependencies are optional, but
