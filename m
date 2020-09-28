@@ -1,23 +1,17 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systemd: enable homed
-Date: Mon, 28 Sep 2020 09:33:15 +0000
-Message-ID: <98299.rc495809323@nixpkgs.nixlore.dev>
-In-Reply-To: <98299.rc495803079@nixpkgs.nixlore.dev>
-References: <98299@nixpkgs.nixlore.dev> <98299.rc495803079@nixpkgs.nixlore.dev>
+Subject: Re: [20.09] plasma5: printer dialog not working
+Date: Mon, 28 Sep 2020 10:34:49 +0000
+Message-ID: <98536.c699925482@nixpkgs.nixlore.dev>
+In-Reply-To: <98536@nixpkgs.nixlore.dev>
+References: <98536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98299#discussion_r495809323
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98536#issuecomment-699925482
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
-> @@ -419,6 +431,8 @@ let
->  
->            # Password management.
->            password sufficient pam_unix.so nullok sha512
-> +          ${optionalString cfg.enableHomed
-> +          "-password [success=1 default=ignore] ${pkgs.systemd}/lib/security/pam_systemd_home.so"}
+I'm investigating.
 
-I took this from an arch vm. Not exactly sure how it works, but it seems to work under arch
+I wouldn't block on this because there is a workaround: the user can point their browser at `localhost:631` and use the CUPS web interface.
