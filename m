@@ -1,38 +1,36 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "kquick" <kquick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.mirage-runtime:_3.8.0_=E2=86=92_3.8.1?=
-Date: Mon, 28 Sep 2020 19:50:29 +0000
-Message-ID: <99026.patch.b90908aead3a@nixpkgs.nixlore.dev>
-In-Reply-To: <99026@nixpkgs.nixlore.dev>
-References: <99026@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] gnat-wrapper/cc-wrapper cleanup and fixes
+Date: Mon, 28 Sep 2020 19:51:31 +0000
+Message-ID: <99027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99026/commits/b90908aead3a4bad4d122b3f1d2bfacd0cfd1677
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99027
+X-GitHub-Login: kquick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/mirage/runtime.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/ocaml-modules/mirage/runtime.nix b/pkgs/development/ocaml-modules/mirage/runtime.nix
-index ea346479a0cd..816e85d3c9ac 100644
---- a/pkgs/development/ocaml-modules/mirage/runtime.nix
-+++ b/pkgs/development/ocaml-modules/mirage/runtime.nix
-@@ -3,13 +3,13 @@
- 
- buildDunePackage rec {
-   pname = "mirage-runtime";
--  version = "3.8.0";
-+  version = "3.8.1";
- 
-   minimumOCamlVersion = "4.06";
- 
-   src = fetchurl {
-     url = "https://github.com/mirage/mirage/releases/download/v${version}/mirage-v${version}.tbz";
--    sha256 = "18v37arzy7gkz5qcy34k0l8g69146nysjv0h1jcym0h4xxy0bxir";
-+    sha256 = "1sx9df041jb2rdrsibybifhml6h6kpzw9d2bw6vvv0ml500070ww";
-   };
- 
-   propagatedBuildInputs = [ ipaddr functoria-runtime fmt logs ocaml_lwt ];
+Observation of #98274 which fixed the gnat issue I also encountered led to some additional cleanup and corner-case fixes in both the gnat-wrapper, the cc-wrapper, and the role.bash setup hook.
+
+Re-submitted version of https://github.com/NixOS/nixpkgs/pull/98369 to build against staging instead of master.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+     - Since this changes the core stdenv wrappers, everything rebuilds. I've run several hundred package rebuilds, along with gcc/gnat builds, but don't have the machine power or time to wait for every package to rebuild. :-)
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99027
+base-commit: a7218d691483260bbf2ed726196f17481e2f9500
