@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] Bump gcc to gcc10 and binutils to 2.34
-Date: Fri, 25 Sep 2020 20:32:24 +0000
-Message-ID: <89793.c699141194@nixpkgs.nixlore.dev>
-In-Reply-To: <89793@nixpkgs.nixlore.dev>
-References: <89793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minio-client: 2020-04-25T00-43-23Z -> 2020-05-28T23-43-36Z
+Date: Mon, 28 Sep 2020 04:27:00 +0000
+Message-ID: <89851.c699762369@nixpkgs.nixlore.dev>
+In-Reply-To: <89851@nixpkgs.nixlore.dev>
+References: <89851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89793#issuecomment-699141194
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89851#issuecomment-699762369
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding `-fcommon` to _individual_ packages certainly seems OK in cases there's no other easy fix.
+addressed by https://github.com/NixOS/nixpkgs/pull/95111
