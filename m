@@ -1,27 +1,38 @@
-From: "solson" <solson@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbus: build manpages from xml
-Date: Mon, 28 Sep 2020 22:00:01 +0000
-Message-ID: <99018.rc496260379@nixpkgs.nixlore.dev>
-In-Reply-To: <99018.rc496244895@nixpkgs.nixlore.dev>
-References: <99018@nixpkgs.nixlore.dev> <99018.rc496244895@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oq: fix build
+Date: Mon, 28 Sep 2020 22:01:29 +0000
+Message-ID: <99040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99018#discussion_r496260379
-X-GitHub-Login: solson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99040
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/dbus/default.nix b/pkgs/development/libraries/dbus/default.nix
-> @@ -43,10 +46,22 @@ stdenv.mkDerivation rec {
-> [...]
-> +    for file in doc/*.xml doc/*.xml.in; do
-> +      substituteInPlace "$file" --replace "http://www.oasis-open.org/docbook/xml/4.4/docbookx.dtd" \
-> +        "${docbook_xml_dtd_44}/xml/dtd/docbook/docbookx.dtd"
-> +    done
-> +  '';
-> +
-> +  preBuild = ''
-> +    makeFlagsArray+=XMLTO="${xmlto}/bin/xmlto -x ${docbook_xsl}/xml/xsl/docbook/manpages/docbook.xsl"
+###### Motivation for this change
+ZHF: #97479
 
-Done, thanks! I wasn't sure how to deal with this and that is much cleaner.
+A `libyaml` upgrade broke some overly strict tests in `oq`. Add a patch from upstream to make these more lenient.
+
+This patch is actually included in the already-released oq 1.1.2, but we can't upgrade to that because it requires crystal 0.35, which we don't seem to have yet.
+
+Also enable for darwin because it WFM macos 10.14.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99040
+base-commit: 372884ffa528ad5c6eaf9b09afd10e46d1e152f4
