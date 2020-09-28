@@ -1,126 +1,130 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/17] Netsurf libsvgtiny: 0.1.7 -> 0.1.7
-Date: Mon, 28 Sep 2020 06:56:41 +0000
-Message-ID: <98991.patch.a5c9ce767b1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/17] Netsurf libnsfb: 0.2.1 -> 0.2.2
+Date: Mon, 28 Sep 2020 06:56:42 +0000
+Message-ID: <98991.patch.66fac9a0bf59@nixpkgs.nixlore.dev>
 In-Reply-To: <98991@nixpkgs.nixlore.dev>
 References: <98991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98991/commits/a5c9ce767b1eba17da40a7cf952831fd3448329b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98991/commits/66fac9a0bf59b64f8a6c6b3ad2974bd824e9e9ba
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../misc/netsurf/libsvgtiny/default.nix       | 41 -------------------
- .../networking/browsers/netsurf/default.nix   |  1 +
- .../browsers/netsurf/libsvgtiny.nix           | 39 ++++++++++++++++++
- 3 files changed, 40 insertions(+), 41 deletions(-)
- delete mode 100644 pkgs/applications/misc/netsurf/libsvgtiny/default.nix
- create mode 100644 pkgs/applications/networking/browsers/netsurf/libsvgtiny.nix
+ .../misc/netsurf/libnsfb/default.nix          | 32 -------------------
+ .../networking/browsers/netsurf/default.nix   | 16 ++++++++++
+ .../networking/browsers/netsurf/libnsfb.nix   | 32 +++++++++++++++++++
+ 3 files changed, 48 insertions(+), 32 deletions(-)
+ delete mode 100644 pkgs/applications/misc/netsurf/libnsfb/default.nix
+ create mode 100644 pkgs/applications/networking/browsers/netsurf/libnsfb.nix
 
-diff --git a/pkgs/applications/misc/netsurf/libsvgtiny/default.nix b/pkgs/applications/misc/netsurf/libsvgtiny/default.nix
+diff --git a/pkgs/applications/misc/netsurf/libnsfb/default.nix b/pkgs/applications/misc/netsurf/libnsfb/default.nix
 deleted file mode 100644
-index b6e1b5a1667e..000000000000
---- a/pkgs/applications/misc/netsurf/libsvgtiny/default.nix
+index 4e56ce7f5a12..000000000000
+--- a/pkgs/applications/misc/netsurf/libnsfb/default.nix
 +++ /dev/null
-@@ -1,41 +0,0 @@
--{ stdenv, fetchurl, pkgconfig, gperf
+@@ -1,32 +0,0 @@
+-{ stdenv, fetchurl, pkgconfig, uilib? "framebuffer", SDL
 -, buildsystem
--, libdom
--, libhubbub
--, libparserutils
--, libwapcaplet
 -}:
 -
 -stdenv.mkDerivation rec {
 -
 -  name = "netsurf-${libname}-${version}";
--  libname = "libsvgtiny";
--  version = "0.1.7";
+-  libname = "libnsfb";
+-  version = "0.2.1";
 -
 -  src = fetchurl {
 -    url = "http://download.netsurf-browser.org/libs/releases/${libname}-${version}-src.tar.gz";
--    sha256 = "10bpkmvfpydj74im3r6kqm9vnvgib6afy0alx71q5n0w5yawy39c";
+-    sha256 = "09qag9lgn5ahanbcyf2rvfmsz15vazfwnl8xpn8f1iczd44b0bv0";
 -  };
 -
--  nativeBuildInputs = [ pkgconfig gperf ];
--  buildInputs = [
--    buildsystem
--    libdom
--    libhubbub
--    libparserutils
--    libwapcaplet
--  ];
+-  nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ buildsystem SDL ];
 -
 -  makeFlags = [
 -    "PREFIX=$(out)"
 -    "NSSHARED=${buildsystem}/share/netsurf-buildsystem"
+-    "TARGET=${uilib}"
 -  ];
 -
 -  meta = with stdenv.lib; {
 -    homepage = "http://www.netsurf-browser.org/";
--    description = "NetSurf SVG decoder";
--    license = licenses.mit;
--    maintainers = [ maintainers.samueldr ];
+-    description = "CSS parser and selection library for netsurf browser";
+-    license = licenses.gpl2;
+-    maintainers = [ maintainers.vrthra ];
 -    platforms = platforms.linux;
 -  };
 -}
 diff --git a/pkgs/applications/networking/browsers/netsurf/default.nix b/pkgs/applications/networking/browsers/netsurf/default.nix
-index 0698642af00d..6f2569548ed5 100644
+index 6f2569548ed5..627a84df2be5 100644
 --- a/pkgs/applications/networking/browsers/netsurf/default.nix
 +++ b/pkgs/applications/networking/browsers/netsurf/default.nix
-@@ -11,6 +11,7 @@ lib.makeScope pkgs.newScope (self: with self; {
+@@ -1,11 +1,27 @@
+ { lib, pkgs }:
+ 
+ lib.makeScope pkgs.newScope (self: with self; {
++  # ui can be: gtk2, gtk3, sixel, framebuffer. Note that console display (sixel)
++  # requires a terminal that supports `sixel` capabilities, such as mlterm
++  # or xterm -ti 340
++  ui = "gtk3";
++  uilib =
++    if ui == "gtk2" ||
++       ui == "gtk3" ||
++       ui == "framebuffer" then ui
++    else if ui == "sixel" then "framebuffer"
++    else null; # Never will happen
++  SDL =
++    if ui == "sixel" then pkgs.SDL_sixel
++    else if ui == "framebuffer" then pkgs.SDL
++    else null;
++
+   buildsystem    = callPackage ./buildsystem.nix { };
+   libcss         = callPackage ./libcss.nix { };
+   libdom         = callPackage ./libdom.nix { };
+   libhubbub      = callPackage ./libhubbub.nix { };
+   libnsbmp       = callPackage ./libnsbmp.nix { };
++  libnsfb        = callPackage ./libnsfb.nix { };
+   libnsgif       = callPackage ./libnsgif.nix { };
+   libnslog       = callPackage ./libnslog.nix { };
    libnspsl       = callPackage ./libnspsl.nix { };
-   libnsutils     = callPackage ./libnsutils.nix { };
-   libparserutils = callPackage ./libparserutils.nix { };
-+  libsvgtiny     = callPackage ./libsvgtiny.nix { };
-   libutf8proc    = callPackage ./libutf8proc.nix { };
-   libwapcaplet   = callPackage ./libwapcaplet.nix { };
-   nsgenbind      = callPackage ./nsgenbind.nix { };
-diff --git a/pkgs/applications/networking/browsers/netsurf/libsvgtiny.nix b/pkgs/applications/networking/browsers/netsurf/libsvgtiny.nix
+diff --git a/pkgs/applications/networking/browsers/netsurf/libnsfb.nix b/pkgs/applications/networking/browsers/netsurf/libnsfb.nix
 new file mode 100644
-index 000000000000..aef154bbc17c
+index 000000000000..d37766f5330f
 --- /dev/null
-+++ b/pkgs/applications/networking/browsers/netsurf/libsvgtiny.nix
-@@ -0,0 +1,39 @@
-+{ stdenv, fetchurl, pkgconfig, gperf
++++ b/pkgs/applications/networking/browsers/netsurf/libnsfb.nix
+@@ -0,0 +1,32 @@
++{ stdenv, fetchurl, pkgconfig
++, uilib, SDL
 +, buildsystem
-+, libdom
-+, libhubbub
-+, libparserutils
-+, libwapcaplet
 +}:
 +
 +stdenv.mkDerivation rec {
 +  pname = "netsurf-${libname}";
-+  libname = "libsvgtiny";
-+  version = "0.1.7";
++  libname = "libnsfb";
++  version = "0.2.2";
 +
 +  src = fetchurl {
 +    url = "http://download.netsurf-browser.org/libs/releases/${libname}-${version}-src.tar.gz";
-+    sha256 = "sha256-LA3PlS8c2ILD6VQB75RZ8W27U8XT5FEjObL563add4E=";
++    sha256 = "sha256-vkRso+tU35A/LamDEdEH11dM0R9awHE+YZFW1NGeo5o=";
 +  };
 +
-+  nativeBuildInputs = [ pkgconfig gperf ];
-+  buildInputs = [
-+    libdom
-+    libhubbub
-+    libparserutils
-+    libwapcaplet
-+    buildsystem ];
++  nativeBuildInputs = [ pkgconfig ];
++  buildInputs = [ SDL buildsystem ];
 +
 +  makeFlags = [
 +    "PREFIX=$(out)"
 +    "NSSHARED=${buildsystem}/share/netsurf-buildsystem"
++    "TARGET=${uilib}"
 +  ];
 +
 +  meta = with stdenv.lib; {
 +    homepage = "https://www.netsurf-browser.org/projects/${libname}/";
-+    description = "NetSurf SVG decoder";
++    description = "Netsurf framebuffer abstraction library";
 +    license = licenses.mit;
-+    maintainers = [ maintainers.samueldr maintainers.AndersonTorres ];
++    maintainers = [ maintainers.vrthra maintainers.AndersonTorres ];
 +    platforms = platforms.linux;
 +  };
 +}
