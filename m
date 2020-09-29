@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picom: 8 -> 8.1
-Date: Tue, 29 Sep 2020 16:15:55 +0000
-Message-ID: <99107.c700813888@nixpkgs.nixlore.dev>
-In-Reply-To: <99107@nixpkgs.nixlore.dev>
-References: <99107@nixpkgs.nixlore.dev>
+Subject: Re: doas: fails with a "doas: not installed setuid" error
+Date: Tue, 29 Sep 2020 16:24:12 +0000
+Message-ID: <99101.c700818737@nixpkgs.nixlore.dev>
+In-Reply-To: <99101@nixpkgs.nixlore.dev>
+References: <99101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99107#issuecomment-700813888
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99101#issuecomment-700818737
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this should probably be backported to 20.09, as the stuttering issues were really annoying
+Closing this, as there's nothing that can be done that wouldn't have far-reaching security implications (like the ability to store suid binaries in the store). Sorry about that :(
