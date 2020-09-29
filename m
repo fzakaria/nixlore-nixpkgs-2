@@ -1,21 +1,17 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Waybar 0.9.3 looks for it's configuration in the wrong directory
-Date: Tue, 29 Sep 2020 19:45:49 +0000
-Message-ID: <99057.c700946131@nixpkgs.nixlore.dev>
-In-Reply-To: <99057@nixpkgs.nixlore.dev>
-References: <99057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gegl_0_4: make vapi dependencies explicit
+Date: Tue, 29 Sep 2020 19:48:58 +0000
+Message-ID: <99112.c700947889@nixpkgs.nixlore.dev>
+In-Reply-To: <99112@nixpkgs.nixlore.dev>
+References: <99112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99057#issuecomment-700946131
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99112#issuecomment-700947889
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the report! I wouldn't have found that by myself.
+The bot won't help, I believe.  There's been no darwin builder in there for weeks and the queue has skyrocketed: https://monitoring.nix.ci/d/000000002/ofborg?refresh=10s&orgId=1&from=now-30d&to=now&fullscreen&panelId=9  It's sad, as I'm not aware of how you can get e.g. a darwin VM for free (contrary to all other platforms here).
 
-This is a hard question, though. We cannot simply set `-Dsysconfdir=/etc` in `mesonFlags` because it installs a default configuration and will try to copy in `/etc/xdg/waybar`.
-
-From my point of view, as a package manager, I'm not sure we should patch waybar to read from `/etc/xdg/waybar` because it will prevent users from accessing the default waybar configuration.
-
-What could solve our problem is to change the config loading mechanism from just reading `<prefix>/etc/xdg/waybar` to reading *both* `<prefix>/etc/xdg/waybar` and `/etc/xdg/waybar`, the latter having a higher priority. This seems to me like a beneficial change for people outside of nix/nixos, so I'd suggest asking the waybar devs, and maybe take action once we have their responses.
+So... /cc @NixOS/darwin-maintainers?
