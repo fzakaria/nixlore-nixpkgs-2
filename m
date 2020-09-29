@@ -1,15 +1,15 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libical: fix cross-compilation
-Date: Tue, 29 Sep 2020 21:52:22 +0000
-Message-ID: <98818.c701011368@nixpkgs.nixlore.dev>
-In-Reply-To: <98818@nixpkgs.nixlore.dev>
-References: <98818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] material-shell: init at v6
+Date: Tue, 29 Sep 2020 22:38:17 +0000
+Message-ID: <98899.c701029000@nixpkgs.nixlore.dev>
+In-Reply-To: <98899@nixpkgs.nixlore.dev>
+References: <98899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98818#issuecomment-701011368
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98899#issuecomment-701029000
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch has been merged upstream.
+I've been using this for the past several days with no issues, and this is a pretty straightforward PR so I'm just gonna merge it at this point
