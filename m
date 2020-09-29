@@ -1,17 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ghc won't bootstrap on aarch64-linux anymore
-Date: Mon, 28 Sep 2020 16:14:44 +0000
-Message-ID: <97407.c700135616@nixpkgs.nixlore.dev>
-In-Reply-To: <97407@nixpkgs.nixlore.dev>
-References: <97407@nixpkgs.nixlore.dev>
+Subject: Re: ZERO Hydra Failures 20.09
+Date: Tue, 29 Sep 2020 11:49:59 +0000
+Message-ID: <97479.c700650871@nixpkgs.nixlore.dev>
+In-Reply-To: <97479@nixpkgs.nixlore.dev>
+References: <97479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97407#issuecomment-700135616
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97479#issuecomment-700650871
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is how we (@NixOS/nixos-release-managers ) are tracking blocking items. We will have a go/no-go meeting to review the blocking items and make a determine on whether we will move forward with the release. Related meeting post is here: https://discourse.nixos.org/t/go-no-go-meeting-nixos-20-09-nightingale/9169/3 . Given your input above, it's likely we will move forward and just make a note that aarch64 ghc is in a bad state right now. 
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-A backport to correct the issue can always be done later.
+https://discourse.nixos.org/t/is-there-a-feasible-way-to-debug-test-hydra-darwin-failures-quickly/9201/1
