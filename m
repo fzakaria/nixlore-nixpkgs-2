@@ -1,35 +1,36 @@
-From: =?utf-8?q?Milan_P=C3=A4ssler?= <milan@petabyte.dev>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] nixos/tests/gitlab: add 32 byte secrets
-Date: Tue, 29 Sep 2020 20:52:10 +0000
-Message-ID: <99116.patch.d6e0d38b84a0@nixpkgs.nixlore.dev>
-In-Reply-To: <99116@nixpkgs.nixlore.dev>
-References: <99116@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [20.09] macvim: 8.2.539 -> 8.2.1719
+Date: Tue, 29 Sep 2020 20:56:11 +0000
+Message-ID: <99117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99116/commits/d6e0d38b84a00b2ab05324b69e3253d956bb5be7
-X-GitHub-Login: jslight90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99117
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/gitlab.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+backport of #99045
 
-diff --git a/nixos/tests/gitlab.nix b/nixos/tests/gitlab.nix
-index 7e4e8bcef92d..1214cddd0937 100644
---- a/nixos/tests/gitlab.nix
-+++ b/nixos/tests/gitlab.nix
-@@ -33,9 +33,9 @@ import ./make-test-python.nix ({ pkgs, lib, ...} : with lib; {
-         initialRootPasswordFile = pkgs.writeText "rootPassword" initialRootPassword;
-         smtp.enable = true;
-         secrets = {
--          secretFile = pkgs.writeText "secret" "Aig5zaic";
--          otpFile = pkgs.writeText "otpsecret" "Riew9mue";
--          dbFile = pkgs.writeText "dbsecret" "we2quaeZ";
-+          secretFile = pkgs.writeText "secret" "r8X9keSKynU7p4aKlh4GO1Bo77g5a7vj";
-+          otpFile = pkgs.writeText "otpsecret" "Zu5hGx3YvQx40DvI8WoZJQpX2paSDOlG";
-+          dbFile = pkgs.writeText "dbsecret" "lsGltKWTejOf6JxCVa7nLDenzkO9wPLR";
-           jwsFile = pkgs.runCommand "oidcKeyBase" {} "${pkgs.openssl}/bin/openssl genrsa 2048 > $out";
-         };
-       };
+Without this version bump the package is broken due to a recent perl update. However it doesn't build on Hydra so it's not showing up as a Hydra failure.
+
+ZHF: #97479
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99117
+base-commit: cb0c38404c4644422064d022b308dcd84c868334
