@@ -1,17 +1,33 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "alypeng" <alypeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gegl_0_4: make vapi dependencies explicit
-Date: Tue, 29 Sep 2020 19:48:58 +0000
-Message-ID: <99112.c700947889@nixpkgs.nixlore.dev>
-In-Reply-To: <99112@nixpkgs.nixlore.dev>
-References: <99112@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodePackages.stylelint: init at 13.7.2
+Date: Tue, 29 Sep 2020 20:23:39 +0000
+Message-ID: <99113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99112#issuecomment-700947889
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99113
+X-GitHub-Login: alypeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The bot won't help, I believe.  There's been no darwin builder in there for weeks and the queue has skyrocketed: https://monitoring.nix.ci/d/000000002/ofborg?refresh=10s&orgId=1&from=now-30d&to=now&fullscreen&panelId=9  It's sad, as I'm not aware of how you can get e.g. a darwin VM for free (contrary to all other platforms here).
+###### Motivation for this change
 
-So... /cc @NixOS/darwin-maintainers?
+This adds [stylelint](https://github.com/stylelint/stylelint) using `generate.sh`
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS Linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99113
+base-commit: 1781e11061e7d5db308d093f84002d0d521935d9
