@@ -1,33 +1,25 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.bidict: 0.20.0 -> 0.21.2
-Date: Tue, 29 Sep 2020 13:11:25 +0000
-Message-ID: <99084.r498451161@nixpkgs.nixlore.dev>
-In-Reply-To: <99084@nixpkgs.nixlore.dev>
-References: <99084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dupeguru: Fix build
+Date: Tue, 29 Sep 2020 13:13:14 +0000
+Message-ID: <99076.c700693279@nixpkgs.nixlore.dev>
+In-Reply-To: <99076@nixpkgs.nixlore.dev>
+References: <99076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99084#pullrequestreview-498451161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99076#issuecomment-700693279
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Please follow [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md) and [manual#submitting-changes-making-patches ](https://nixos.org/nixpkgs/manual/#submitting-changes-making-patches) and squash the fix-up commits.
 
-LGTM
+This can be done without `git rebase -i` by doing:
+```
+git reset HEAD~1                    # move fix-up commits into unstaged
+git add -- pkgs/                    # move changes into staged
+git commit --amend --no-edit        # add changes to previous commit
+git push ... ... --force            # modify current PR branch
+```
 
-Result of nixpkgs-review pr 99084 [1](https://github.com/Mic92/nixpkgs-review)  11 packages built:
-
-- google-music-scripts
-- python37Packages.audio-metadata
-- python37Packages.bidict
-- python37Packages.google-music
-- python37Packages.google-music-proto
-- python37Packages.google-music-utils
-- python38Packages.audio-metadata
-- python38Packages.bidict
-- python38Packages.google-music
-- python38Packages.google-music-proto
-- python38Packages.google-music-utils
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+However, `git rebase -i` is a more powerful alternative, I created a small video demonstrating it's use [here](https://www.youtube.com/watch?v=OR8Q-4PLalc). A more indepth text tutorial can be found [here](https://www.atlassian.com/git/tutorials/rewriting-history/git-rebase)
