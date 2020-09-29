@@ -1,17 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gegl_0_4 fails to build on darwin blocking the gimp test in nixpkgs-20.09-darwin
-Date: Tue, 29 Sep 2020 19:07:13 +0000
-Message-ID: <99108.c700921965@nixpkgs.nixlore.dev>
-In-Reply-To: <99108@nixpkgs.nixlore.dev>
-References: <99108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildRustCrate: fix target config environment variables on 32-bit ARM
+Date: Tue, 29 Sep 2020 19:08:32 +0000
+Message-ID: <99066.c700922696@nixpkgs.nixlore.dev>
+In-Reply-To: <99066@nixpkgs.nixlore.dev>
+References: <99066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99108#issuecomment-700921965
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99066#issuecomment-700922696
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`gimp` on Hydra trunk shows _Last successful build 2020-06-10 08:16:17_, so I think we could "safely" drop it from channel-blocking packages for nixpkgs-20.09-darwin (and even newer).
+The test failure looks like a transient ofborg issue. I'll try to run it again.
 
-EDIT: still, if applying the linked patch fixes it by itself...
+@ofborg build buildRustCrateTests pkgsCross.armv7l-hf-multiplatform.buildRustCrateTests
