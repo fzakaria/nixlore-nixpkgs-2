@@ -1,33 +1,46 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_ocamlPackages.angstrom:_0.14.1_=E2=86=92_0.15.0?=
-Date: Tue, 29 Sep 2020 13:03:31 +0000
-Message-ID: <99096@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_ocamlPackages.angstrom:_0.14.1_=E2=86=92_0.15.0?=
+Date: Tue, 29 Sep 2020 13:03:32 +0000
+Message-ID: <99096.patch.d0753f8a80ae@nixpkgs.nixlore.dev>
+In-Reply-To: <99096@nixpkgs.nixlore.dev>
+References: <99096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99096/commits/d0753f8a80ae6857657f9577afc7f36c98af1f2c
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-<https://github.com/inhabitedtype/angstrom/releases/tag/0.15.0>
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99096
-base-commit: f89469957dcd2ca1c897325228ff9023f99a5725
+ pkgs/development/ocaml-modules/angstrom/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/angstrom/default.nix b/pkgs/development/ocaml-modules/angstrom/default.nix
+index 3aecfde8a7d6..75eb2255ee78 100644
+--- a/pkgs/development/ocaml-modules/angstrom/default.nix
++++ b/pkgs/development/ocaml-modules/angstrom/default.nix
+@@ -1,8 +1,8 @@
+-{ lib, fetchFromGitHub, buildDunePackage, ocaml, alcotest, result, bigstringaf }:
++{ lib, fetchFromGitHub, buildDunePackage, ocaml, alcotest, result, bigstringaf, ppx_let }:
+ 
+ buildDunePackage rec {
+   pname = "angstrom";
+-  version = "0.14.1";
++  version = "0.15.0";
+ 
+   minimumOCamlVersion = "4.04";
+ 
+@@ -10,10 +10,10 @@ buildDunePackage rec {
+     owner  = "inhabitedtype";
+     repo   = pname;
+     rev    = version;
+-    sha256 = "1l69y0qspgi7kgrphyh7718hjb2sml1a9lljkp65bkqmmmi6ybly";
++    sha256 = "1hmrkdcdlkwy7rxhngf3cv3sa61cznnd9p5lmqhx20664gx2ibrh";
+   };
+ 
+-  checkInputs = [ alcotest ];
++  checkInputs = [ alcotest ppx_let ];
+   propagatedBuildInputs = [ bigstringaf result ];
+   doCheck = lib.versionAtLeast ocaml.version "4.05";
+ 
