@@ -1,22 +1,31 @@
-From: "x61s" <x61s@users.noreply.github.com>
+From: "kfollesdal" <kfollesdal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Baloo on plasma5 indexes /nix and exclude list is not preserved
-Date: Tue, 29 Sep 2020 09:24:07 +0000
-Message-ID: <99120@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.databricks-connect: 7.1.0 -> 7.1.1
+Date: Tue, 29 Sep 2020 09:26:37 +0000
+Message-ID: <99082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99120
-X-GitHub-Login: x61s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99082
+X-GitHub-Login: kfollesdal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Default KDE installation has Search indexer enabled by default. Every time I rebuild my installation, Baloo (indexer) trying to index the /nix directory. Every time I add /nix to exclude list in File Search - System Settings, the next reboot completely wipes this exclude list.
+###### Motivation for this change
 
-The problem: it works even on Battery power and takes 12-35% CPU load on T580.
+###### Things done
 
-Indexer may be useful, but /nix directory must be excluded by default and this settings must be permanent for KDE.
-
-![Screenshot_20200929_152551](https://user-images.githubusercontent.com/198153/94540348-2d03a500-0268-11eb-962d-f71104a9d64e.png)
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/99120
+GitHub: https://github.com/NixOS/nixpkgs/pull/99082
+base-commit: 5542b84aeef0099159e096f838a5d1c171d4772d
