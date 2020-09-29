@@ -1,15 +1,34 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.xkeyboardconfig: build man pages
-Date: Tue, 29 Sep 2020 15:11:39 +0000
-Message-ID: <99097.c700772891@nixpkgs.nixlore.dev>
-In-Reply-To: <99097@nixpkgs.nixlore.dev>
-References: <99097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rust-analyzer: 2020-09-21 -> 2020-09-28
+Date: Tue, 29 Sep 2020 15:22:47 +0000
+Message-ID: <99104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99097#issuecomment-700772891
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99104
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-was able to build, and scanned some of the failiures from staging, none seemed to be related to these changes.
+###### Motivation for this change
+Bump version.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+r? @danieldk
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99104
+base-commit: a7f375d3354af159eab45896e012fb9e856b93cb
