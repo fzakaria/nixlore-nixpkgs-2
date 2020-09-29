@@ -1,15 +1,29 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "astrojhgu" <astrojhgu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild: add impure
-Date: Tue, 29 Sep 2020 02:23:30 +0000
-Message-ID: <99038.merged.1601346210@nixpkgs.nixlore.dev>
-In-Reply-To: <99038@nixpkgs.nixlore.dev>
-References: <99038@nixpkgs.nixlore.dev>
+Subject: Re: NFS seems to be not able to restrict IPV6 address range
+Date: Tue, 29 Sep 2020 02:46:50 +0000
+Message-ID: <98567.c700393010@nixpkgs.nixlore.dev>
+In-Reply-To: <98567@nixpkgs.nixlore.dev>
+References: <98567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99038
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98567#issuecomment-700393010
+X-GitHub-Login: astrojhgu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4065a45638da05ccbd877e095cf0787a2e9a9a8c.
+```
+/export/data1                 192.168.1.0/24 (rw,insecure,no_subtree_check)
+```
+
+I finally find that the space between the subnet address and the options is the root of everything!
+
+I remove this space so that this line becomes
+```
+/export/data1                 192.168.1.0/24(rw,insecure,no_subtree_check)
+```
+Then everything is OK now.
+
+So dangerous this tricky is!
+
+> What happens if you specify an ipv6 network from which to limit access?
