@@ -1,17 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Package.aionotify: init at 0.2.0
-Date: Tue, 29 Sep 2020 16:41:27 +0000
-Message-ID: <98406.r498681463@nixpkgs.nixlore.dev>
-In-Reply-To: <98406@nixpkgs.nixlore.dev>
-References: <98406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rustscan: 1.8.0 -> 1.10.1
+Date: Tue, 29 Sep 2020 19:16:18 +0000
+Message-ID: <98410.c700926868@nixpkgs.nixlore.dev>
+In-Reply-To: <98410@nixpkgs.nixlore.dev>
+References: <98410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98406#pullrequestreview-498681463
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98410#issuecomment-700926868
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the `v${version}` paradigm is just help distinguish tags in version control. The version shouldn't have the prefix
-
-also allows for the bot to update this package
+@NieDzejkob Could you maybe take another look if it still builds/passes tests on nixOS? (I should setup some VM...)
