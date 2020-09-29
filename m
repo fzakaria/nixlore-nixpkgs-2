@@ -1,40 +1,17 @@
-From: "Michiel Leenaars" <ml.software@leenaa.rs>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Sylk: 2.8.4 -> 2.9.0
-Date: Tue, 29 Sep 2020 12:21:03 +0000
-Message-ID: <99095.patch.40b677759581@nixpkgs.nixlore.dev>
-In-Reply-To: <99095@nixpkgs.nixlore.dev>
-References: <99095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] iptraf: mark as broken
+Date: Tue, 29 Sep 2020 12:41:23 +0000
+Message-ID: <99089.c700675665@nixpkgs.nixlore.dev>
+In-Reply-To: <99089@nixpkgs.nixlore.dev>
+References: <99089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99095/commits/40b6777595817f5c1acced98fc62db9f3bd1a2fd
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99089#issuecomment-700675665
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/Sylk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+When backporting changes, please follow https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#backporting-changes.
 
-diff --git a/pkgs/applications/networking/Sylk/default.nix b/pkgs/applications/networking/Sylk/default.nix
-index 1ab7a0da5dc6..37addb66730b 100644
---- a/pkgs/applications/networking/Sylk/default.nix
-+++ b/pkgs/applications/networking/Sylk/default.nix
-@@ -2,7 +2,7 @@
- 
- let
-   pname = "Sylk";
--  version = "2.8.4";
-+  version = "2.9.0";
- in
- 
- appimageTools.wrapType2 rec {
-@@ -10,7 +10,7 @@ appimageTools.wrapType2 rec {
- 
-   src = fetchurl {
-     url = "http://download.ag-projects.com/Sylk/Sylk-${version}-x86_64.AppImage";
--    hash = "sha256-2s4ezyszNZD9YBj69f62aqtJWwFeida6G/fOA1exu2M=";
-+    hash = "sha256-vhLZkU4MNAlITsJD+xYPDxeimGw6nHn/Rb5nu35uOfQ=";
-   };
- 
-   profile = ''
+Namely, you should be doing `git cherry-pick -x <rev>` from a commit that has already landed in master. If the branches have diverged, you may alter the commit or add another commit to ensure that the package is able to still evaluate and build
