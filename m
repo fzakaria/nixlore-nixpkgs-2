@@ -1,29 +1,33 @@
-From: "Enno Richter" <enno@nerdworks.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iptraf: mark as broken
-Date: Tue, 29 Sep 2020 10:54:10 +0000
-Message-ID: <99087.patch.376ee6dbcdbc@nixpkgs.nixlore.dev>
-In-Reply-To: <99087@nixpkgs.nixlore.dev>
-References: <99087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] SSH audit 2.3.0
+Date: Tue, 29 Sep 2020 10:54:59 +0000
+Message-ID: <99088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99087/commits/376ee6dbcdbc26e3b6aa64fd18f18566969d5b1d
-X-GitHub-Login: elohmeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99088
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/iptraf/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/iptraf/default.nix b/pkgs/applications/networking/iptraf/default.nix
-index 83d9a019e48b..e57c8bbae0fe 100644
---- a/pkgs/applications/networking/iptraf/default.nix
-+++ b/pkgs/applications/networking/iptraf/default.nix
-@@ -28,5 +28,6 @@ stdenv.mkDerivation {
-     license = stdenv.lib.licenses.gpl2Plus;
-     description = "Console-based network statistics utility for Linux";
-     platforms = stdenv.lib.platforms.linux;
-+    broken = true; # required isdn headers have been removed from the linux kernel
-   };
- }
+Keep it up to date.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99088
+base-commit: 93b593ae53d061abf07930a08f883b4fdaa4afa5
