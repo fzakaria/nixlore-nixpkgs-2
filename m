@@ -1,18 +1,15 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `nixos-install` doesn't support `--impure` flakes
-Date: Tue, 29 Sep 2020 20:35:58 +0000
-Message-ID: <99114@nixpkgs.nixlore.dev>
+Subject: Re: Waybar 0.9.3 looks for it's configuration in the wrong directory
+Date: Tue, 29 Sep 2020 20:37:29 +0000
+Message-ID: <99057.c700972556@nixpkgs.nixlore.dev>
+In-Reply-To: <99057@nixpkgs.nixlore.dev>
+References: <99057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99114
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99057#issuecomment-700972556
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This would negatively affect users who rely on impurities and want to re-install their flakes-based system.
-
-See https://github.com/NixOS/nixpkgs/pull/99038 for inspiration using `nixos-rebuild`.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/99114
+Added a PR that should hopefully be a fix for your needs @Kazimazi
