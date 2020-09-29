@@ -1,15 +1,15 @@
-From: "matthuszagh" <matthuszagh@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openems: init at unstable-2020-02-15
-Date: Sun, 27 Sep 2020 19:33:50 +0000
-Message-ID: <95196.c699678275@nixpkgs.nixlore.dev>
-In-Reply-To: <95196@nixpkgs.nixlore.dev>
-References: <95196@nixpkgs.nixlore.dev>
+Subject: Re: 20.09 Feature freeze items
+Date: Tue, 29 Sep 2020 09:02:33 +0000
+Message-ID: <95475.c700569287@nixpkgs.nixlore.dev>
+In-Reply-To: <95475@nixpkgs.nixlore.dev>
+References: <95475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95196#issuecomment-699678275
-X-GitHub-Login: matthuszagh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95475#issuecomment-700569287
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cool. Yeah there's a bit of a learning curve but it definitely pays off in my opinion. Also worth mentioning that since you're new to octave if you'd prefer to use python I'll have the PRs for the python interface in soon (they're all written and that's what I use, but was just waiting on this PR to submit them).
+Unsure where to mention this, but would `clangMultiStdenv` / `cc-multilib-test` on Hydra being broken since July be a blocker or otherwise noteworthy for the release notes? See https://github.com/NixOS/nixpkgs/issues/94023, https://hydra.nixos.org/job/nixpkgs/staging-next/tests.cc-multilib-clang.x86_64-linux/
