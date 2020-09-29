@@ -1,10 +1,12 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnugrep: 3.4 -> 3.5
-Date: Tue, 29 Sep 2020 10:30:42 +0000
-Message-ID: <99086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnugrep: 3.4 -> 3.5
+Date: Tue, 29 Sep 2020 10:30:43 +0000
+Message-ID: <99086.patch.843eb623759f@nixpkgs.nixlore.dev>
+In-Reply-To: <99086@nixpkgs.nixlore.dev>
+References: <99086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99086/commits/843eb623759fefa78ac635c25d0cb4ab30b9532f
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,23 +14,29 @@ Content-Transfer-Encoding: 8bit
 
 See https://lists.gnu.org/archive/html/info-gnu/2020-09/msg00009.html
 for release announcement
-
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99086
-base-commit: 32b4375f107315edc9066de21bf2de030d90c43d
+ pkgs/tools/text/gnugrep/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/text/gnugrep/default.nix b/pkgs/tools/text/gnugrep/default.nix
+index f7e3cd42a9b2..19ef3aacc6b2 100644
+--- a/pkgs/tools/text/gnugrep/default.nix
++++ b/pkgs/tools/text/gnugrep/default.nix
+@@ -5,7 +5,7 @@
+ # cgit) that are needed here should be included directly in Nixpkgs as
+ # files.
+ 
+-let version = "3.4"; in
++let version = "3.5"; in
+ 
+ stdenv.mkDerivation {
+   pname = "gnugrep";
+@@ -13,7 +13,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "mirror://gnu/grep/grep-${version}.tar.xz";
+-    sha256 = "1yy33kiwrxrwj2nxa4fg15bvmwyghqbs8qwkdvy5phm784f7brjq";
++    sha256 = "0jm4hynsqf32rw1j3kv239wzg47qm6glqh6841ar9ay20xvwfamq";
+   };
+ 
+   # Perl is needed for testing
