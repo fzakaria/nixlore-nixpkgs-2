@@ -1,19 +1,26 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: doas: fails with a "doas: not installed setuid" error
-Date: Tue, 29 Sep 2020 16:08:44 +0000
-Message-ID: <99101.c700809365@nixpkgs.nixlore.dev>
-In-Reply-To: <99101@nixpkgs.nixlore.dev>
-References: <99101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.libcloud: 3.1.0 -> 3.2.0
+Date: Tue, 29 Sep 2020 16:14:59 +0000
+Message-ID: <99105.r498660023@nixpkgs.nixlore.dev>
+In-Reply-To: <99105@nixpkgs.nixlore.dev>
+References: <99105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99101#issuecomment-700809365
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99105#pullrequestreview-498660023
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is because we can only suid the doas binary declaratively using `security.wrappers` -- you cannot use doas (or even sudo) from a nix-shell if they have not been wrapped by that NixOS module.
+Approved.
 
-It is not possible (AFAIK) to install a suid binary to the store, which is why `security.wrappers` is necessary. To use doas, you need to enable the module (`security.doas.enable`), which sets up the wrapper for you.
+LGTM
 
-Unfortunately, to the best of my knowledge, there's nothing that can be done to get a suid binary inside a nix-shell.
+Result of nixpkgs-review pr 99105 [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
+
+- fdroidserver
+- kargo
+- python37Packages.libcloud
+- python38Packages.libcloud
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
