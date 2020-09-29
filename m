@@ -1,59 +1,60 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] texlive: move chktex from texlive.bin.core to texlive.bin.chktex
-Date: Tue, 29 Sep 2020 12:04:52 +0000
-Message-ID: <99093.patch.0f564014b608@nixpkgs.nixlore.dev>
-In-Reply-To: <99093@nixpkgs.nixlore.dev>
-References: <99093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.fsspec: fix tests on darwin
+Date: Tue, 29 Sep 2020 12:09:39 +0000
+Message-ID: <99094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99093/commits/0f564014b60862d494f713c858c1b9e1d3f81ef4
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99094
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-chktex binary doesn't work without its global resource file which
-comes in its tlType="run" package. This commit moves chktex into a
-separate tlType="bin" package so it is only used along with its
-tlType="run" counterpart.
----
- pkgs/tools/typesetting/tex/texlive/bin.nix | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
-index 1a71ae04d49a..098ecb76d7a8 100644
---- a/pkgs/tools/typesetting/tex/texlive/bin.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/bin.nix
-@@ -145,6 +145,7 @@ core = stdenv.mkDerivation rec {
-   configureFlags = common.configureFlags
-     ++ [ "--without-x" ] # disable xdvik and xpdfopen
-     ++ map (what: "--disable-${what}") ([
-+      "chktex"
-       "dvisvgm" "dvipng" # ghostscript dependency
-       "luatex" "luajittex" "mp" "pmp" "upmp" "mf" # cairo would bring in X and more
-       "xetex" "bibtexu" "bibtex8" "bibtex-x" "upmendex" # ICU isn't small
-@@ -271,6 +272,24 @@ core-big = stdenv.mkDerivation { #TODO: upmendex
- };
- 
- 
-+chktex = stdenv.mkDerivation {
-+  pname = "texlive-chktex.bin";
-+  inherit version;
-+
-+  inherit (common) src;
-+
-+  nativeBuildInputs = [ pkgconfig ];
-+  buildInputs = [ core/*kpathsea*/ ];
-+
-+  preConfigure = "cd texk/chktex";
-+
-+  configureFlags = common.configureFlags
-+    ++ [ "--with-system-kpathsea" ];
-+
-+  enableParallelBuilding = true;
-+};
-+
-+
- dvisvgm = stdenv.mkDerivation {
-   pname = "texlive-dvisvgm.bin";
-   inherit version;
+ZHF: #97479
+
+cc: @NixOS/nixos-release-managers
+
+Also see: https://discourse.nixos.org/t/is-there-a-feasible-way-to-debug-test-hydra-darwin-failures-quickly/9201
+
+Disables the `test_touch` test which fails with the following assertion error on hydra darwin only:
+```
+tmpdir = local('/private/tmp/nix-build-python3.8-fsspec-0.8.3.drv-0/pytest-of-nixbld3/pytest-0/test_touch0')
+
+    def test_touch(tmpdir):
+        import time
+
+        fn = tmpdir + "/in/file"
+        fs = fsspec.filesystem("file", auto_mkdir=False)
+        with pytest.raises(OSError):
+            fs.touch(fn)
+        fs = fsspec.filesystem("file", auto_mkdir=True)
+        fs.touch(fn)
+        info = fs.info(fn)
+        time.sleep(0.2)
+        fs.touch(fn)
+        info2 = fs.info(fn)
+        if not WIN:
+>           assert info2["mtime"] > info["mtime"]
+E           assert 1601358357.0 > 1601358357.0
+
+fsspec/implementations/tests/test_local.py:322: AssertionError
+```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99094
+base-commit: 7201e03a07339bdaac3e37ba6221b86743032712
