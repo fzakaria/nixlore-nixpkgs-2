@@ -1,44 +1,34 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.ct: 0.5.0 -> 0.6.1
-Date: Tue, 29 Sep 2020 07:30:30 +0000
-Message-ID: <99073.patch.8cdc34cc75ce@nixpkgs.nixlore.dev>
-In-Reply-To: <99073@nixpkgs.nixlore.dev>
-References: <99073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] matrix-corporal: init at 2.0.1
+Date: Tue, 29 Sep 2020 07:35:11 +0000
+Message-ID: <99074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99073/commits/8cdc34cc75ce2594dca8adac84f92423abea0fa2
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99074
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0.6.0 added support for Fedora CoreOS Config v1.1.0.
+###### Motivation for this change
+matrix-corporal is a proxy and reconciliator for matrix-synapse letting you allow/deny API endpoints, and automatically join users to rooms/communities according to a configuration policy
 
- - Add Fedora CoreOS Config v1.1.0 support (#63)
- -  - Accept FCC v1.1.0 and output Ignition v3.1.0
- -  - Continue to support FCC v1.0.0 and output Ignition v3.0.0
- -  - Support merging FCC snippets into v1.0.0 or v1.1.0 FCC content
- -  - Note: Version skew among snippets and content is not supported
- - Change Container Linux Config to render Ignition v2.3.0 (#60)
- - Add zip archive format with signed checksum
+###### Things done
+
+Only adds a package, I might make a module in the future, but settings and secrets was a little hard in #93777
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- .../networking/cluster/terraform-providers/data.nix         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/data.nix b/pkgs/applications/networking/cluster/terraform-providers/data.nix
-index 117fb874bc02..4ffe4305441e 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/data.nix
-+++ b/pkgs/applications/networking/cluster/terraform-providers/data.nix
-@@ -244,9 +244,9 @@
-     {
-       owner   = "poseidon";
-       repo    = "terraform-provider-ct";
--      rev     = "v0.5.0";
--      version = "0.5.0";
--      sha256  = "1zqfaxlyhr9vpqj2qqpfyh1f1nfpynb7c5ris6mdmy9zin55ppni";
-+      rev     = "v0.6.1";
-+      version = "0.6.1";
-+      sha256  = "0hh3hvi8lwb0h8x9viz5p991w94gn7354nw95b51rdmir9qi2x89";
-     };
-   datadog =
-     {
+GitHub: https://github.com/NixOS/nixpkgs/pull/99074
+base-commit: 50cbe8b51767bb8d3ce61c8c7f9fcffec657c92f
