@@ -1,54 +1,37 @@
-From: "Claudio Bley" <cbley@exa-online.de>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dupeguru: Fix build and unmark as broken
-Date: Tue, 29 Sep 2020 08:25:40 +0000
-Message-ID: <99076.patch.9ecd266e92b8@nixpkgs.nixlore.dev>
-In-Reply-To: <99076@nixpkgs.nixlore.dev>
-References: <99076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] graylog: 3.3.4 -> 3.3.6
+Date: Tue, 29 Sep 2020 08:28:57 +0000
+Message-ID: <99077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99076/commits/9ecd266e92b8de614862f927d6efc6906018d623
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99077
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: the patch should be removed when the next version is released.
+Bumps Graylog and integration plugins to version 3.3.6.
+Fixes wrong description of aggregates plugin.
 
-Co-authored-by: Jon <jonringer@users.noreply.github.com>
+I prepare a backport PR once my testing is complete.
+
+###### Motivation for this change
+New Graylog release ( https://www.graylog.org/post/announcing-graylog-v3-3-6 ) containing security and bug fixes.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/applications/misc/dupeguru/default.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/dupeguru/default.nix b/pkgs/applications/misc/dupeguru/default.nix
-index 3347567b88b4..41bfdb3fc5d9 100644
---- a/pkgs/applications/misc/dupeguru/default.nix
-+++ b/pkgs/applications/misc/dupeguru/default.nix
-@@ -1,4 +1,4 @@
--{stdenv, python3Packages, gettext, qt5, fetchFromGitHub}:
-+{stdenv, python3Packages, fetchpatch, gettext, qt5, fetchFromGitHub}:
- 
- python3Packages.buildPythonApplication rec {
-   pname = "dupeguru";
-@@ -14,6 +14,15 @@ python3Packages.buildPythonApplication rec {
-     fetchSubmodules = true;
-   };
- 
-+  patches = [
-+    # already merged to master, remove next version bump
-+    (fetchpatch {
-+      name = "remove-m-from-so-var.patch";
-+      url = "https://github.com/arsenetar/dupeguru/commit/bd0f53bcbe463c48fe141b73af13542da36d82ba.patch";
-+      sha256 = "07iisz8kcr7v8lb21inzj1avlpfhh9k8wcivbd33w49cr3mmnr26";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     gettext
-     python3Packages.pyqt5
-@@ -58,6 +67,5 @@ python3Packages.buildPythonApplication rec {
-     license = licenses.bsd3;
-     platforms = platforms.linux;
-     maintainers = [ maintainers.novoxudonoser ];
--    broken = true; # mv: cannot stat '_block.cpython-38m*.so': No such file or directory
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/99077
+base-commit: 5542b84aeef0099159e096f838a5d1c171d4772d
