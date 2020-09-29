@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] act: 0.2.13 -> 0.2.15
-Date: Tue, 29 Sep 2020 10:14:12 +0000
-Message-ID: <99055.merged.1601374452@nixpkgs.nixlore.dev>
-In-Reply-To: <99055@nixpkgs.nixlore.dev>
-References: <99055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zerobin: update to v1.0.5
+Date: Tue, 29 Sep 2020 10:28:32 +0000
+Message-ID: <98734.rc496610200@nixpkgs.nixlore.dev>
+In-Reply-To: <98734.rc495833950@nixpkgs.nixlore.dev>
+References: <98734@nixpkgs.nixlore.dev> <98734.rc495833950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99055
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98734#discussion_r496610200
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1148801cd04057bd136d1706c20589128bc5829.
+> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+> @@ -1482,29 +1482,29 @@ If you need to change a package's attribute(s) from `configuration.nix` you coul
+> [...]
+>          });
+>        };
+>      };
+>    };
+>  ```
+>  
+> -`pythonPackages.zerobin` is now globally overridden. All packages and also the
+> -`zerobin` NixOS service use the new definition. Note that `python-super` refers
+
+@ento I've replaced `scipy` by `twisted` as you suggested.
