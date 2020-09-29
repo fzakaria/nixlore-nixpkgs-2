@@ -1,17 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbus: build manpages from xml
-Date: Tue, 29 Sep 2020 06:55:31 +0000
-Message-ID: <99018.c700491059@nixpkgs.nixlore.dev>
-In-Reply-To: <99018@nixpkgs.nixlore.dev>
-References: <99018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Cjs upgrade
+Date: Tue, 29 Sep 2020 07:16:10 +0000
+Message-ID: <99008.rc496469007@nixpkgs.nixlore.dev>
+In-Reply-To: <99008.patch.b77e830d9e94@nixpkgs.nixlore.dev>
+References: <99008@nixpkgs.nixlore.dev> <99008.patch.b77e830d9e94@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99018#issuecomment-700491059
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99008#discussion_r496469007
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't think my machine is powerful enough to run the `nixpkgs-review` for this change, given the sheer number of packages that depend on `dbus`. I confirmed the manpages were generated correctly and that simple binaries like `dbus-send`, `dbus-monitor`, and `dbus-uuidgen` work (I'm not sure how to use or test the others).
+> diff --git a/pkgs/desktops/cinnamon/cjs/default.nix b/pkgs/desktops/cinnamon/cjs/default.nix
+> @@ -17,26 +15,51 @@
+> [...]
+>  stdenv.mkDerivation rec {
+>    pname = "cjs";
+> -  version = "4.6.0";
+> +  version = "4.6.0-gjs-1.66.0";
+>  
+>    src = fetchFromGitHub {
+> -    owner = "linuxmint";
+> +    owner = "leigh123linux";
 
-This is what staging-next is for. I would just ensure that the package you're affecting has the intended changes in it.
+What's wrong with upstream?
