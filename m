@@ -1,10 +1,12 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "Aneesh Agrawal" <aneeshusa@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] samba: 4.12.6 -> 4.13.0
-Date: Tue, 29 Sep 2020 03:31:06 +0000
-Message-ID: <99059@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] samba: 4.12.6 -> 4.13.0
+Date: Tue, 29 Sep 2020 03:31:07 +0000
+Message-ID: <99059.patch.60425b0f13af@nixpkgs.nixlore.dev>
+In-Reply-To: <99059@nixpkgs.nixlore.dev>
+References: <99059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99059/commits/60425b0f13af81e4ba0580fd3b217de1500b3364
 X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,27 +20,45 @@ Checking for dbus: not found
 vfs_snapper is enabled but prerequisite dbus-1 package not found. Use
 --with-shared-modules=!vfs_snapper to disable vfs_snapper support.
 ```
+
 We could pass `--with-shared-modules=!vfs_snapper` to disable it,
 but currently pass `--with-shared-modules=ALL`,
 so add dbus as a dependency instead.
-
-###### Motivation for this change
-https://www.samba.org/samba/history/samba-4.13.0.html
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99059
-base-commit: 4065a45638da05ccbd877e095cf0787a2e9a9a8c
+ pkgs/servers/samba/4.x.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
+index bfc8566f363f..6e6a847baff5 100644
+--- a/pkgs/servers/samba/4.x.nix
++++ b/pkgs/servers/samba/4.x.nix
+@@ -12,6 +12,7 @@
+ , docbook_xml_dtd_45
+ , readline
+ , popt
++, dbus
+ , libbsd
+ , libarchive
+ , zlib
+@@ -42,11 +43,11 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "samba";
+-  version = "4.12.6";
++  version = "4.13.0";
+ 
+   src = fetchurl {
+     url = "mirror://samba/pub/samba/stable/${pname}-${version}.tar.gz";
+-    sha256 = "1v3cmw40csmi3jd8mhlx4bm7bk4m0426zkyin7kq11skwnsrna02";
++    sha256 = "1xp7mmy5a892g5c56n7zz3l2kbgyrqn3y50lqq5aa2nvx2p547gi";
+   };
+ 
+   outputs = [ "out" "dev" "man" ];
+@@ -77,6 +78,7 @@ stdenv.mkDerivation rec {
+     python
+     readline
+     popt
++    dbus
+     jansson
+     libbsd
+     libarchive
