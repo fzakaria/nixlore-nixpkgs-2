@@ -1,36 +1,44 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.braintree: 4.3.0 -> 4.4.0
-Date: Tue, 29 Sep 2020 03:12:58 +0000
-Message-ID: <99058.patch.fad061d72d0a@nixpkgs.nixlore.dev>
-In-Reply-To: <99058@nixpkgs.nixlore.dev>
-References: <99058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] samba: 4.12.6 -> 4.13.0
+Date: Tue, 29 Sep 2020 03:31:06 +0000
+Message-ID: <99059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99058/commits/fad061d72d0ac6fc200d3e18fb3dbc9793f54004
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99059
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/braintree/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Previously, `vfs_snapper` was only built if `dbus` was found.
+Now, `vfs_snapper` is enabled by default (on Linux)
+and it requires dbus to be available:
+```
+Checking for dbus: not found
+vfs_snapper is enabled but prerequisite dbus-1 package not found. Use
+--with-shared-modules=!vfs_snapper to disable vfs_snapper support.
+```
+We could pass `--with-shared-modules=!vfs_snapper` to disable it,
+but currently pass `--with-shared-modules=ALL`,
+so add dbus as a dependency instead.
 
-diff --git a/pkgs/development/python-modules/braintree/default.nix b/pkgs/development/python-modules/braintree/default.nix
-index 1965d256fdf7..2c05d646827c 100644
---- a/pkgs/development/python-modules/braintree/default.nix
-+++ b/pkgs/development/python-modules/braintree/default.nix
-@@ -6,11 +6,11 @@
- 
- buildPythonPackage rec {
-   pname = "braintree";
--  version = "4.3.0";
-+  version = "4.4.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "d2b5ead45dbfe98b6099d387c7f12b7d2994ae0efb60679e6bb0929a06027e16";
-+    sha256 = "79ddadaa9db60b81762a10af0c0d994fd60d21616c7d9229d6f7ce1930f8d343";
-   };
- 
-   propagatedBuildInputs = [ requests ];
+###### Motivation for this change
+https://www.samba.org/samba/history/samba-4.13.0.html
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99059
+base-commit: 4065a45638da05ccbd877e095cf0787a2e9a9a8c
