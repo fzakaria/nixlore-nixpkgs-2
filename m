@@ -1,45 +1,53 @@
-From: "Silvan Mosberger" <contact@infinisil.com>
+From: "jslight90" <jslight90@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib/modules: Make sure to not import module _file's into the store
+Subject: [PATCH 0/7] GitLab 13.0.14 -> 13.6.0
 Date: Tue, 29 Sep 2020 20:52:03 +0000
-Message-ID: <99115.patch.769eac074045@nixpkgs.nixlore.dev>
-In-Reply-To: <99115@nixpkgs.nixlore.dev>
-References: <99115@nixpkgs.nixlore.dev>
+Message-ID: <99116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99115/commits/769eac074045b86fd4a6e4b492959bb514befd3d
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99116
+X-GitHub-Login: jslight90
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously if `_file` was specified by a module:
-  trace: warning: The type `types.string' of option `foo' defined in `/nix/store/yxhm2il5yrb92fldgriw0wyqh2kk9qyc-bug.nix' is deprecated. See https://github.com/NixOS/nixpkgs/pull/66346 for better alternative types.
+###### Motivation for this change
 
-With this change:
-  trace: warning: The type `types.string' of option `foo' defined in `/home/infinisil/src/nixpkgs/bug.nix' is deprecated. See https://github.com/NixOS/nixpkgs/pull/66346 for better alternative types.
+Upgrade GitLab to latest version
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Besides the version changes for GitLab and its dependencies, the other changes included are:
+- GitLab package:
+  - update patch files for changes to GitLab code:
+    - [gitlab/remove-hardcoded-locations.patch](https://github.com/NixOS/nixpkgs/pull/99116/files#diff-55b1972d258e2de5928511e45c3ddba7)
+    - [gitlab/gitaly/fix-executable-check.patch](https://github.com/NixOS/nixpkgs/pull/99116/files#diff-dfffdf744fb57ef418c3f37d6da17f61)
+    - [gitlab/gitlab-shell/remove-hardcoded-locations.patch](https://github.com/NixOS/nixpkgs/pull/99116/files#diff-1d9e427ec27348a3f8cd52043ec8819c)
+  - remove duplicate Go dependencies from vendor directories before build:
+    - [gitlab/gitaly/default.nix](https://github.com/NixOS/nixpkgs/pull/99116/files#diff-a7780142640d1079f5033c815094551cL47-R47)
+    - [gitlab/gitlab-shell/default.nix](https://github.com/NixOS/nixpkgs/pull/99116/files#diff-4cb81df288767c7a74685cbd0303c4e9R21)
+  - add dependency for openssl gem
+    - [gitlab/default.nix](https://github.com/NixOS/nixpkgs/pull/99116/files#diff-0c101fc5429e2575d64c90df35442981)
+  - add missing new line at end of data.json file:
+    - [gitlab/update.py](https://github.com/NixOS/nixpkgs/pull/99116/files#diff-e8f8af88c7b2537de05e9e8bbcd945ccR120)
+- NixOS module:
+  - [update gitaly.toml configuration file](https://github.com/NixOS/nixpkgs/pull/99116/files#diff-a8187202c46aeec728e5b8818fdce3c8R46-R52)
+  - [set path for new required Kubernetes Agent Server secret](https://github.com/NixOS/nixpkgs/pull/99116/files#diff-a8187202c46aeec728e5b8818fdce3c8R121)
+    - randomly generated if non-existent
+    - overwritable for actual use (either manually or with something like NixOps deployment keys)
+  - [enable btree_gist extension for PostgreSQL](https://github.com/NixOS/nixpkgs/pull/99116/files#diff-a8187202c46aeec728e5b8818fdce3c8R658)
+
 ---
- lib/modules.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/lib/modules.nix b/lib/modules.nix
-index 02a669df6593..5a3a268cafa3 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -224,7 +224,7 @@ rec {
-       if badAttrs != {} then
-         throw "Module `${key}' has an unsupported attribute `${head (attrNames badAttrs)}'. This is caused by introducing a top-level `config' or `options' attribute. Add configuration attributes immediately on the top level instead, or move all of them (namely: ${toString (attrNames badAttrs)}) into the explicit `config' attribute."
-       else
--        { _file = m._file or file;
-+        { _file = toString m._file or file;
-           key = toString m.key or key;
-           disabledModules = m.disabledModules or [];
-           imports = m.imports or [];
-@@ -232,7 +232,7 @@ rec {
-           config = addFreeformType (addMeta (m.config or {}));
-         }
-     else
--      { _file = m._file or file;
-+      { _file = toString m._file or file;
-         key = toString m.key or key;
-         disabledModules = m.disabledModules or [];
-         imports = m.require or [] ++ m.imports or [];
+GitHub: https://github.com/NixOS/nixpkgs/pull/99116
+base-commit: 79ce317395df96fcfe4b665a4780c0299134c698
