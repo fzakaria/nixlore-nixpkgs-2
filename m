@@ -1,32 +1,38 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "WORLDofPEACE" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gegl_0_4: make vapi dependencies explicit
-Date: Tue, 29 Sep 2020 19:40:52 +0000
-Message-ID: <99112@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gegl_0_4: make vapi dependencies explicit
+Date: Tue, 29 Sep 2020 19:40:53 +0000
+Message-ID: <99112.patch.6f35dac541b1@nixpkgs.nixlore.dev>
+In-Reply-To: <99112@nixpkgs.nixlore.dev>
+References: <99112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99112/commits/6f35dac541b1cb134de75a6e06041e3ef26159ec
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Hopefully address https://github.com/NixOS/nixpkgs/issues/99108
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99112
-base-commit: 9f973593c81e4bbd78afe8e72394e2eb47a85c8d
+ pkgs/development/libraries/gegl/4.0.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/development/libraries/gegl/4.0.nix b/pkgs/development/libraries/gegl/4.0.nix
+index 66bbd55ec457..6b38251a6806 100644
+--- a/pkgs/development/libraries/gegl/4.0.nix
++++ b/pkgs/development/libraries/gegl/4.0.nix
+@@ -45,6 +45,15 @@ stdenv.mkDerivation rec {
+     sha256 = "097427icgpgvcx40019b3dm8m84cchz79pixzpz648drs8p1wdqg";
+   };
+ 
++  patches = [
++    # fix build with darwin: https://github.com/NixOS/nixpkgs/issues/99108
++    # https://gitlab.gnome.org/GNOME/gegl/-/merge_requests/83
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/gegl/-/merge_requests/83.patch";
++      sha256 = "CSBYbJ2xnEN23xrla1qqr244jxOR5vNK8ljBSXdg4yE=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     pkgconfig
+     gettext
