@@ -1,27 +1,19 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "AluisioASG" <AluisioASG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] klipper: init at 0.8.0
-Date: Tue, 29 Sep 2020 19:11:34 +0000
-Message-ID: <98917.rc496975213@nixpkgs.nixlore.dev>
-In-Reply-To: <98917.rc496923602@nixpkgs.nixlore.dev>
-References: <98917@nixpkgs.nixlore.dev> <98917.rc496923602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] iosevka: 3.2.2 -> 3.7.1
+Date: Tue, 29 Sep 2020 19:53:08 +0000
+Message-ID: <99004.rc497005328@nixpkgs.nixlore.dev>
+In-Reply-To: <99004.rc495985629@nixpkgs.nixlore.dev>
+References: <99004@nixpkgs.nixlore.dev> <99004.rc495985629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98917#discussion_r496975213
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99004#discussion_r497005328
+X-GitHub-Login: AluisioASG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/klipper/default.nix b/pkgs/servers/klipper/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +    rev = "v${version}";
-> +    sha256 = "1ijy2ij9yii5hms10914i614wkjpsy0k4rbgnm6l594gphivdfm7";
-> +  } + "/klippy";
-> +
-> +  nativeBuildInputs = [ (python2.withPackages (p: with p; [ cffi pyserial greenlet jinja2 ])) ];
-> +
-> +  # mark the main entrypoint as an executable
-> +  postPatch = "chmod 755 ./klippy.py";
+> diff --git a/pkgs/data/fonts/iosevka/package.json b/pkgs/data/fonts/iosevka/package.json
+> @@ -1,28 +1,27 @@
+>  {
 
-Oh, actually, I need it there otherwise the shebang doesn't get fixed automatically
+The latest push includes an `update.sh` script that does it.
