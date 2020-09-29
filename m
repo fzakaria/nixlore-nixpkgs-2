@@ -1,36 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.dash-core-components: 1.10.2 -> 1.12.1
-Date: Tue, 29 Sep 2020 10:14:08 +0000
-Message-ID: <99085.patch.d0c688a5ffc3@nixpkgs.nixlore.dev>
-In-Reply-To: <99085@nixpkgs.nixlore.dev>
-References: <99085@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnugrep: 3.4 -> 3.5
+Date: Tue, 29 Sep 2020 10:30:42 +0000
+Message-ID: <99086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99085/commits/d0c688a5ffc3df36e0462a4226d7c210b1fe9feb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99086
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/dash-core-components/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+See https://lists.gnu.org/archive/html/info-gnu/2020-09/msg00009.html
+for release announcement
 
-diff --git a/pkgs/development/python-modules/dash-core-components/default.nix b/pkgs/development/python-modules/dash-core-components/default.nix
-index b3f2ed0629f3..30f747d7fa37 100644
---- a/pkgs/development/python-modules/dash-core-components/default.nix
-+++ b/pkgs/development/python-modules/dash-core-components/default.nix
-@@ -5,11 +5,11 @@
- 
- buildPythonPackage rec {
-   pname = "dash_core_components";
--  version = "1.10.2";
-+  version = "1.12.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "6152346ff2ac8a7fcdb76c8b8acbf3ee4e72f3822cd2a02a9f3a963db66f94a3";
-+    sha256 = "27f2ac612f5574dcd0d645f9302ceca5975bbdac6791865692e3ac51d0aec7f4";
-   };
- 
-   # No tests in archive
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99086
+base-commit: 32b4375f107315edc9066de21bf2de030d90c43d
