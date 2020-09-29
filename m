@@ -1,15 +1,15 @@
-From: "berbiche" <berbiche@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bottom: init at 0.4.7
-Date: Tue, 29 Sep 2020 23:40:29 +0000
-Message-ID: <99126.c701049455@nixpkgs.nixlore.dev>
-In-Reply-To: <99126@nixpkgs.nixlore.dev>
-References: <99126@nixpkgs.nixlore.dev>
+Subject: Re: sshd.socket fails after some disconnections.
+Date: Tue, 29 Sep 2020 23:43:13 +0000
+Message-ID: <99127.c701050374@nixpkgs.nixlore.dev>
+In-Reply-To: <99127@nixpkgs.nixlore.dev>
+References: <99127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99126#issuecomment-701049455
-X-GitHub-Login: berbiche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99127#issuecomment-701050374
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ccing `ytop`'s maintainer: @sikmir
+Actually thinking back I rebooted after the update so it probably isn't that.
