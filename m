@@ -1,54 +1,31 @@
 From: =?utf-8?q?Vojt=C4=9Bch_K=C3=A1n=C4=9B?= <vojtech.kane@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] mirage: 0.5.2 -> 0.6.4
-Date: Tue, 29 Sep 2020 22:15:06 +0000
-Message-ID: <99121.patch.191f7fa333bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] mirage: Use qtquickcompiler to prevent QML cache problems
+Date: Tue, 29 Sep 2020 22:15:07 +0000
+Message-ID: <99121.patch.9fad7ecea705@nixpkgs.nixlore.dev>
 In-Reply-To: <99121@nixpkgs.nixlore.dev>
 References: <99121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99121/commits/191f7fa333bc2f61ab3c9c44b5773cc9008a63ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99121/commits/9fad7ecea7054f8d65f11c034735e11fbcc9b3a0
 X-GitHub-Login: vojta001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/instant-messengers/mirage/default.nix        | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../networking/instant-messengers/mirage/default.nix            | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/mirage/default.nix b/pkgs/applications/networking/instant-messengers/mirage/default.nix
-index 0aa2dbf889bb..cb0d610d122e 100644
+index cb0d610d122e..ad0d6f35d980 100644
 --- a/pkgs/applications/networking/instant-messengers/mirage/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/mirage/default.nix
-@@ -2,6 +2,7 @@
- , qmake, pkgconfig, olm, wrapQtAppsHook
- , qtbase, qtquickcontrols2, qtkeychain, qtmultimedia, qttools, qtgraphicaleffects
- , python3Packages, pyotherside
-+, libXScrnSaver
- }:
+@@ -38,7 +38,7 @@ mkDerivation rec {
  
- let
-@@ -13,13 +14,13 @@ let
- in
- mkDerivation rec {
-   pname = "mirage";
--  version = "0.5.2";
-+  version = "0.6.4";
+   pythonPath = pypkgs;
  
-   src = fetchFromGitHub {
-     owner = "mirukana";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0i891fafdncdz1xg6nji80jb86agsrbdvai9nwf1yy126q7piryv";
-+    sha256 = "15x0x2rf4fzsd0zr84fq3j3ddzkgc5il8s54jpxk8wl4ah03g4nv";
-     fetchSubmodules = true;
-   };
+-  qmakeFlags = [ "PREFIX=${placeholder "out"}" ];
++  qmakeFlags = [ "PREFIX=${placeholder "out"}" "CONFIG+=qtquickcompiler" ];
  
-@@ -30,6 +31,7 @@ mkDerivation rec {
-     qtquickcontrols2
-     qtkeychain qtgraphicaleffects
-     olm pyotherside
-+    libXScrnSaver
-   ];
- 
-   propagatedBuildInputs = pypkgs;
+   dontWrapQtApps = true;
+   postInstall = ''
