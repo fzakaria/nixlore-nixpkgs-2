@@ -1,15 +1,25 @@
-From: "RemiDesgrange" <RemiDesgrange@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Waybar 0.9.3 looks for it's configuration in the wrong directory
-Date: Tue, 29 Sep 2020 06:41:33 +0000
-Message-ID: <99057.c700485248@nixpkgs.nixlore.dev>
-In-Reply-To: <99057@nixpkgs.nixlore.dev>
-References: <99057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.braintree: 4.3.0 -> 4.4.0
+Date: Tue, 29 Sep 2020 06:53:16 +0000
+Message-ID: <99058.r498144273@nixpkgs.nixlore.dev>
+In-Reply-To: <99058@nixpkgs.nixlore.dev>
+References: <99058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99057#issuecomment-700485248
-X-GitHub-Login: RemiDesgrange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99058#pullrequestreview-498144273
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, but I have no idea what waybar is doing or what it is :sweat_smile:
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 99058 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+
+- python27Packages.braintree
+- python37Packages.braintree
+- python38Packages.braintree
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
