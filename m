@@ -1,15 +1,24 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fs: fix tests on darwin
+Subject: Re: [PATCH 0/1] paco: init at 1.0
 Date: Tue, 29 Sep 2020 13:01:45 +0000
-Message-ID: <98619.c700686798@nixpkgs.nixlore.dev>
-In-Reply-To: <98619@nixpkgs.nixlore.dev>
-References: <98619@nixpkgs.nixlore.dev>
+Message-ID: <98946.rc496697231@nixpkgs.nixlore.dev>
+In-Reply-To: <98946.patch.2dc68c3e768d@nixpkgs.nixlore.dev>
+References: <98946@nixpkgs.nixlore.dev> <98946.patch.2dc68c3e768d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98619#issuecomment-700686798
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98946#discussion_r496697231
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer I rebased and fixuped the last commit.
+> diff --git a/pkgs/development/compilers/paco/default.nix b/pkgs/development/compilers/paco/default.nix
+> @@ -0,0 +1,23 @@
+> +{ lib, buildGoPackage, fetchFromGitHub }:
+> +
+> +buildGoPackage rec {
+> +  name = "paco";
+
+```suggestion
+  pname = "paco";
+```
