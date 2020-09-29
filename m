@@ -1,15 +1,16 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildRustCrate: support cross compilation
-Date: Tue, 29 Sep 2020 04:13:53 +0000
-Message-ID: <99050.c700415158@nixpkgs.nixlore.dev>
-In-Reply-To: <99050@nixpkgs.nixlore.dev>
-References: <99050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pony-corral: init 0.4.0
+Date: Tue, 29 Sep 2020 04:18:39 +0000
+Message-ID: <99054.c700416427@nixpkgs.nixlore.dev>
+In-Reply-To: <99054@nixpkgs.nixlore.dev>
+References: <99054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99050#issuecomment-700415158
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99054#issuecomment-700416427
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping me in the create2nix patch too please!
+@ryantm - I think that's it?
+It skipped aarch64 I assume because I didn't tag it as being available for arm.
