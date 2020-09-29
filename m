@@ -1,20 +1,37 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Overlay/overriding improvement plan
+Subject: [PATCH 1/1] python37Packages.canonicaljson: 1.3.0 -> 1.4.0
 Date: Tue, 29 Sep 2020 22:44:56 +0000
-Message-ID: <99100.c701031114@nixpkgs.nixlore.dev>
-In-Reply-To: <99100@nixpkgs.nixlore.dev>
-References: <99100@nixpkgs.nixlore.dev>
+Message-ID: <99122.patch.12784f55cefe@nixpkgs.nixlore.dev>
+In-Reply-To: <99122@nixpkgs.nixlore.dev>
+References: <99122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99100#issuecomment-701031114
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99122/commits/12784f55cefed826ab74644d5e5e0dea0a216ad1
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's just a big mess!
+---
+ pkgs/development/python-modules/canonicaljson/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-I totally agree, there's way to many things to get wrong and little corners. When I first started using nix there were overlays and I had a pretty confused time. 
-
-I will also add that on nixUnstable there isn't `self: super:` anymore.
-It's `final: prev:`, which I think makes it a bit more obvious with the proper documentation.
+diff --git a/pkgs/development/python-modules/canonicaljson/default.nix b/pkgs/development/python-modules/canonicaljson/default.nix
+index 8edd8d05500b..31daad18bdc8 100644
+--- a/pkgs/development/python-modules/canonicaljson/default.nix
++++ b/pkgs/development/python-modules/canonicaljson/default.nix
+@@ -4,12 +4,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "canonicaljson";
+-  version = "1.3.0";
++  version = "1.4.0";
+   disabled = isPy27;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "b4763db06a2e8553293c5edaa4bda05605c3307179a7ddfb30273a24ac384b6c";
++    sha256 = "899b7604f5a6a8a92109115d9250142cdf0b1dfdcb62cdb21d8fb5bf37780631";
+   };
+ 
+   propagatedBuildInputs = [
