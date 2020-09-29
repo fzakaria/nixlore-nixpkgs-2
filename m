@@ -1,22 +1,16 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "Thibault Gagnaux" <thibault@gagnaux.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.fsspec: fix tests on darwin
-Date: Tue, 29 Sep 2020 12:09:39 +0000
-Message-ID: <99094@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.fsspec: fix tests on darwin
+Date: Tue, 29 Sep 2020 12:09:40 +0000
+Message-ID: <99094.patch.accb9fa6b4fb@nixpkgs.nixlore.dev>
+In-Reply-To: <99094@nixpkgs.nixlore.dev>
+References: <99094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99094/commits/accb9fa6b4fb51f46ed6d4a701b078d90c503f49
 X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
-
-ZHF: #97479
-
-cc: @NixOS/nixos-release-managers
-
-Also see: https://discourse.nixos.org/t/is-there-a-feasible-way-to-debug-test-hydra-darwin-failures-quickly/9201
 
 Disables the `test_touch` test which fails with the following assertion error on hydra darwin only:
 ```
@@ -41,20 +35,30 @@ E           assert 1601358357.0 > 1601358357.0
 
 fsspec/implementations/tests/test_local.py:322: AssertionError
 ```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99094
-base-commit: 7201e03a07339bdaac3e37ba6221b86743032712
+ pkgs/development/python-modules/fsspec/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/fsspec/default.nix b/pkgs/development/python-modules/fsspec/default.nix
+index 3f866c291218..4eac7983943d 100644
+--- a/pkgs/development/python-modules/fsspec/default.nix
++++ b/pkgs/development/python-modules/fsspec/default.nix
+@@ -5,7 +5,6 @@
+ , pytestCheckHook
+ , numpy
+ , stdenv
+-, isPy38
+ }:
+ 
+ buildPythonPackage rec {
+@@ -29,8 +28,9 @@ buildPythonPackage rec {
+     # Test assumes user name is part of $HOME
+     # AssertionError: assert 'nixbld' in '/homeless-shelter/foo/bar'
+     "test_strip_protocol_expanduser"
+-  ] ++ lib.optionals (stdenv.isDarwin && isPy38) [
++  ] ++ lib.optionals (stdenv.isDarwin) [
+     "test_modified" # fails on hydra, works locally
++    "test_touch" # fails on hydra, works locally
+   ];
+ 
+   meta = with lib; {
