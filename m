@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] Netsurf: a huge rewrite+update!
-Date: Tue, 29 Sep 2020 04:35:41 +0000
-Message-ID: <98991.c700420739@nixpkgs.nixlore.dev>
-In-Reply-To: <98991@nixpkgs.nixlore.dev>
-References: <98991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.git-absorb: 0.6.3 -> 0.6.4
+Date: Tue, 29 Sep 2020 04:47:11 +0000
+Message-ID: <99046.merged.1601354831@nixpkgs.nixlore.dev>
+In-Reply-To: <99046@nixpkgs.nixlore.dev>
+References: <99046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98991#issuecomment-700420739
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99046
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samueldr ping :)
+Merged into master as 2f1d44bf07a8504e50ea409eb136e27b1b8ac1e2.
