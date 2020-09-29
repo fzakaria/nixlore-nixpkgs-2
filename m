@@ -1,12 +1,12 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] klipper: init at 0.8.0
-Date: Tue, 29 Sep 2020 17:41:33 +0000
-Message-ID: <98917.rc496922948@nixpkgs.nixlore.dev>
+Date: Tue, 29 Sep 2020 17:42:34 +0000
+Message-ID: <98917.rc496923602@nixpkgs.nixlore.dev>
 In-Reply-To: <98917.patch.85c15c4ccbd9@nixpkgs.nixlore.dev>
 References: <98917@nixpkgs.nixlore.dev> <98917.patch.85c15c4ccbd9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98917#discussion_r496922948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98917#discussion_r496923602
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,13 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/servers/klipper/default.nix b/pkgs/servers/klipper/default.nix
 > @@ -0,0 +1,37 @@
-> +{ stdenv
-> +, lib
-> +, fetchFromGitHub
-> +, python2
-> +}: stdenv.mkDerivation rec {
+> [...]
+> +    rev = "v${version}";
+> +    sha256 = "1ijy2ij9yii5hms10914i614wkjpsy0k4rbgnm6l594gphivdfm7";
+> +  } + "/klippy";
+> +
+> +  nativeBuildInputs = [ (python2.withPackages (p: with p; [ cffi pyserial greenlet jinja2 ])) ];
+> +
+> +  # mark the main entrypoint as an executable
+> +  postPatch = "chmod 755 ./klippy.py";
 
-```suggestion
-}:
-stdenv.mkDerivation rec {
-```
+Can this be added to `installPhase`? Or is it invoked during build?
