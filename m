@@ -1,27 +1,15 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zerobin: update to v1.0.5
-Date: Tue, 29 Sep 2020 10:30:45 +0000
-Message-ID: <98734.rc496611437@nixpkgs.nixlore.dev>
-In-Reply-To: <98734.rc495500932@nixpkgs.nixlore.dev>
-References: <98734@nixpkgs.nixlore.dev> <98734.rc495500932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] polkadot: 0.2.17 -> 0.8.24
+Date: Tue, 29 Sep 2020 10:35:57 +0000
+Message-ID: <98785.c700617668@nixpkgs.nixlore.dev>
+In-Reply-To: <98785@nixpkgs.nixlore.dev>
+References: <98785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98734#discussion_r496611437
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98785#issuecomment-700617668
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/zerobin/default.nix b/pkgs/development/python-modules/zerobin/default.nix
-> @@ -1,24 +1,28 @@
-> [...]
-> +    rev = "v1.0.5";
-> +    sha256 = "sha256-JvgPWkycHJApHZJcvf3Oxm0fq625jr0FJ5/6IRAc3rU";
->    };
->  
-> -  propagatedBuildInputs = [ cherrypy bottle lockfile clize ];
-> +  propagatedBuildInputs = [ appdirs beaker bleach bottle cherrypy clize lockfile paste ];
->  
->    # zerobin doesn't have any tests, but includes a copy of cherrypy which
-
-@ento, ok I'm leaving `doCheck = false`, thanks!
+Just adding in that I've synced a full, archival node to be in sync with the network - works fine
