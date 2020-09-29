@@ -1,28 +1,41 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.09] pythonPackages.namedlist: 1.7 -> 1.8
-Date: Tue, 29 Sep 2020 21:46:31 +0000
-Message-ID: <99109.r498917230@nixpkgs.nixlore.dev>
-In-Reply-To: <99109@nixpkgs.nixlore.dev>
-References: <99109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] noto-fonts-emoji: Work around Hydra silence timeouts on AArch64 by being noisy
+Date: Tue, 29 Sep 2020 21:51:16 +0000
+Message-ID: <99119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99109#pullrequestreview-498917230
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99119
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-LGTM
+This package is timing out with the current situation of AArch64 builds on the organization's Hydra.
+```
+building of '/nix/store/m2ks0z3wgixmwq0xrjl9nmxinv1l15qn-noto-fonts-emoji-unstable-2020-08-20' timed out after 7200 seconds of silence
+```
+It seems to always be out of being silent. I have not **observed** a failure due to exhausting all its build time yet. My assumption is that file I/O is problematic on the somewhat overloaded AArch64 builders, and churning silently through thousands of files is breaking an assumption from Hydra: "silent builds are failing".
 
-Result of nixpkgs-review pr 99109 [1](https://github.com/Mic92/nixpkgs-review)  1 package marked as broken and skipped:
+cc @worldofpeace @jonringer for a backport.
 
-- python37Packages.ludios_wpull    4 packages built:
+###### Things done
 
-- grab-site
-- python27Packages.namedlist
-- python37Packages.namedlist
-- python38Packages.namedlist
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+~~(Currently building on my machine, I believe it'll end up building just fine.)~~ Took fifteen minutes to build, was noisy.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99119
+base-commit: 9a43f55bb02dc76b2f977dca0c75997111d0b1f0
