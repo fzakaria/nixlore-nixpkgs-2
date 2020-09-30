@@ -1,15 +1,25 @@
-From: "andrew-d" <andrew-d@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rsync: 3.1.3 -> 3.2.3; add additional dependencies
-Date: Wed, 30 Sep 2020 03:56:08 +0000
-Message-ID: <99061.c701141904@nixpkgs.nixlore.dev>
-In-Reply-To: <99061@nixpkgs.nixlore.dev>
-References: <99061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.jug: 2.0.2 -> 2.0.3
+Date: Wed, 30 Sep 2020 04:04:39 +0000
+Message-ID: <99135.r499069913@nixpkgs.nixlore.dev>
+In-Reply-To: <99135@nixpkgs.nixlore.dev>
+References: <99135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99061#issuecomment-701141904
-X-GitHub-Login: andrew-d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99135#pullrequestreview-499069913
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar - Done!
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 99135 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+
+- python27Packages.jug
+- python37Packages.jug
+- python38Packages.jug
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
