@@ -1,19 +1,35 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spidermonkey: remove spidermonkey_38 -> spidermonkey alias
-Date: Wed, 30 Sep 2020 16:26:13 +0000
-Message-ID: <99172.r499608694@nixpkgs.nixlore.dev>
-In-Reply-To: <99172@nixpkgs.nixlore.dev>
-References: <99172@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.graspy: rename to python3Packages.graspologic
+Date: Wed, 30 Sep 2020 16:28:14 +0000
+Message-ID: <99183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99172#pullrequestreview-499608694
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99183
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+neurodata/graspy has merged with microsoft/topologic and now redirects to microsoft/graspologic.
 
-In my understanding, the aliases are there primarily for end-users, eg. if someone needs a JavaScript interpreter. There are more complete choices available (gjs or nodejs) so I doubt anybody uses it but the cost of keeping an alias in `aliases.nix` is low so we tend to create them these days.
+There hasn't been a new release since the merger, so this is only a metadata change (note the source hash is the same).
 
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99183
+base-commit: 813676331ff97129d19a4a266aa19b6f268d5a10
