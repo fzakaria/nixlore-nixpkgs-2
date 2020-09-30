@@ -1,25 +1,26 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.funcy: 1.14 -> 1.15
-Date: Wed, 30 Sep 2020 15:46:41 +0000
-Message-ID: <99165.r499572749@nixpkgs.nixlore.dev>
-In-Reply-To: <99165@nixpkgs.nixlore.dev>
-References: <99165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starship: 0.44.0 -> 0.45.0
+Date: Wed, 30 Sep 2020 15:48:24 +0000
+Message-ID: <99138.c701477695@nixpkgs.nixlore.dev>
+In-Reply-To: <99138@nixpkgs.nixlore.dev>
+References: <99138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99165#pullrequestreview-499572749
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99138#issuecomment-701477695
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+You have this problem?
 
-LGTM
+```
+  failures:
+      modules::directory::tests::directory_in_home
+      modules::directory::tests::fish_directory_in_home
+      modules::directory::tests::truncated_directory_in_home
 
-Result of nixpkgs-review pr 99165 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+  test result: FAILED. 447 passed; 3 failed; 26 ignored; 0 measured; 0 filtered out
+```
 
-- python27Packages.funcy
-- python37Packages.funcy
-- python38Packages.funcy
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I spent hours yesterday trying to figure it out. (well while doing other things between rebuilds)
