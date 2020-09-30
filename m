@@ -1,15 +1,15 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tdm: The Dark Mod fails to start on NixOS 20.09
-Date: Wed, 30 Sep 2020 01:21:23 +0000
-Message-ID: <98936.c701103526@nixpkgs.nixlore.dev>
-In-Reply-To: <98936@nixpkgs.nixlore.dev>
-References: <98936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conftest: 0.20.0 -> 0.21.0
+Date: Wed, 30 Sep 2020 03:12:32 +0000
+Message-ID: <98704.c701131143@nixpkgs.nixlore.dev>
+In-Reply-To: <98704@nixpkgs.nixlore.dev>
+References: <98704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98936#issuecomment-701103526
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98704#issuecomment-701131143
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The comments on https://aur.archlinux.org/packages/thedarkmod-bin/ suggest The Dark Mod stores save games in its installation directory. https://bugs.thedarkmod.com/view.php?id=3567 tracks this issue.
+I'm not using conftest much these days, and should probably remove myself as maintainer.. I can run this through our suite tomorrow though.
