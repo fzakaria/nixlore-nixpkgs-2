@@ -1,48 +1,46 @@
-From: "sohalt" <sohalt@sohalt.net>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] electricsheep: 2.7b33-2017-10-20 -> 3.0.2-2019-10-05, fix build
-Date: Wed, 30 Sep 2020 00:19:09 +0000
-Message-ID: <99131.patch.3718d52f26c5@nixpkgs.nixlore.dev>
-In-Reply-To: <99131@nixpkgs.nixlore.dev>
-References: <99131@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Recursive type deprecation
+Date: Wed, 30 Sep 2020 00:41:52 +0000
+Message-ID: <99132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99131/commits/3718d52f26c5fabf4cf00204d0b7409692b0eaa2
-X-GitHub-Login: Sohalt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99132
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/screensavers/electricsheep/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+### Motivation for this change
+In https://github.com/NixOS/nixpkgs/pull/97114 better type deprecation messages were introduced. However they didn't trigger for nested types. So for example
+```nix
+attrsOf string
+```
 
-diff --git a/pkgs/misc/screensavers/electricsheep/default.nix b/pkgs/misc/screensavers/electricsheep/default.nix
-index 71a248bcfa12..0d772da67905 100644
---- a/pkgs/misc/screensavers/electricsheep/default.nix
-+++ b/pkgs/misc/screensavers/electricsheep/default.nix
-@@ -4,12 +4,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "electricsheep";
--  version = "2.7b33-2017-10-20";
-+  version = "3.0.2-2019-10-05";
- 
-   src = fetchFromGitHub {
-     owner = "scottdraves";
-     repo = pname;
--    rev = "c02c19b9364733fc73826e105fc983a89a8b4f40";
-+    rev = "37ba0fd692d6581f8fe009ed11c9650cd8174123";
-     sha256 = "1z49l53j1lhk7ahdy96lm9r0pklwpf2i5s6y2l2rn6l4z8dxkjmk";
-   };
- 
-@@ -29,6 +29,10 @@ stdenv.mkDerivation rec {
-     "CPPFLAGS=-I${glee}/include/GL"
-   ];
- 
-+  makeFlags = [
-+    ''CXXFLAGS+="-DGL_GLEXT_PROTOTYPES"''
-+  ];
-+
-   preBuild = ''
-     sed -i "s|/usr|$out|" Makefile
-   '';
+wouldn't warn about `string` being deprecated, which is no good! This PR fixes this, you will get the proper warning now:
+
+```
+trace: warning: The type `types.string' of option `value' defined in `/home/infinisil/src/nixpkgs/config.nix'
+  is deprecated. See https://github.com/NixOS/nixpkgs/pull/66346 for better alternative types.
+```
+
+---
+
+To be able to get this working properly, these steps were necessary:
+- The option types newly expose their subtypes directly. In addition to making this PR possible, this now also allows easy aliasing of partial options. E.g. you can use `options.foo.type.elemType` as an option type and propagate its value as an attribute of the `foo` option.
+  Note: For some types, `.functor.wrapped` contains subtypes as well. This however can't be reused because that doesn't contain all the subtypes. And justifiably so, because `.functor` is only necessary for type merging.
+- The type deprecation messages are issued recursively for all subtypes of a type as well. To break infinite recursion, we essentially do a breadth-first-search over the subtype graph, with type names being the node identifiers. We track the visited graph nodes with a set of type names, and don't recurse if we've already visited a node.
+
+This does make option evaluation a bit more strict, because to be able to issue deprecation warnings, you need to evaluate all subtypes. This shouldn't be a problem in practice though. If anything, it exposes some errors. Performance will get a little worse, almost not significantly so in my testing though.
+
+Note that https://github.com/NixOS/nixpkgs/commit/0bf115eaf6db00f26a5120e582be3c92c115b6fe doesn't really have anything to do with this PR, other than this PR being a trigger for it.
+
+Ping @roberth @rnhmjoj @rycee @Profpatsch 
+
+### Things done
+
+- [x] Added tests for deprecation message functionality
+- [x] Do a quick performance measurement -> Doesn't change it much.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99132
+base-commit: 3ec6977d306b330e17743a6a49383ffac3c806fd
