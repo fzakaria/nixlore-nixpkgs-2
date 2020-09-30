@@ -1,18 +1,22 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] .github/workflows: add auto label merge conflicts
-Date: Wed, 30 Sep 2020 03:27:38 +0000
-Message-ID: <99064.c701135110@nixpkgs.nixlore.dev>
-In-Reply-To: <99064@nixpkgs.nixlore.dev>
-References: <99064@nixpkgs.nixlore.dev>
+Date: Wed, 30 Sep 2020 03:27:53 +0000
+Message-ID: <99064.rc497222100@nixpkgs.nixlore.dev>
+In-Reply-To: <99064.rc497191233@nixpkgs.nixlore.dev>
+References: <99064@nixpkgs.nixlore.dev> <99064.rc497191233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99064#issuecomment-701135110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99064#discussion_r497222100
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks like this checks the 100 most recent PRs so we might want to run this a couple of times a day.
+> diff --git a/.github/workflows/auto-label-merge-conflicts.yml b/.github/workflows/auto-label-merge-conflicts.yml
+> @@ -0,0 +1,13 @@
+> +on:
+> +  schedule:
+> +    # daily
+> +    - cron:  '0 0 * * * *'
 
-@zowoq I'm pretty sure it tries to fetch all the PRs, not just the most recent ones:
-https://github.com/mschilde/auto-label-merge-conflicts/blob/2f64072651aa21e322975df6125041d5421a5864/lib/queries.ts#L78
+Fixed, thanks!
