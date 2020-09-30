@@ -1,35 +1,34 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.tensorflow_2: update CUDA capabilities
-Date: Wed, 30 Sep 2020 12:00:28 +0000
-Message-ID: <99164@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.tensorflow_2: update CUDA capabilities
+Date: Wed, 30 Sep 2020 12:00:29 +0000
+Message-ID: <99164.patch.7fb2cc17251d@nixpkgs.nixlore.dev>
+In-Reply-To: <99164@nixpkgs.nixlore.dev>
+References: <99164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99164/commits/7fb2cc17251d9bc8c0879ba98dd2dd91f24c2b08
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Sync CUDA capabilities with upstream:
 
 https://github.com/tensorflow/tensorflow/blob/b0c3b5bdd768a1410a498642aec6de842692d857/.bazelrc#L584
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99164
-base-commit: 1cbec3b6dfa5c3304918daad8ed5ce3e55e0b39c
+ pkgs/development/python-modules/tensorflow/2/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/tensorflow/2/default.nix b/pkgs/development/python-modules/tensorflow/2/default.nix
+index bd049a9a2ca6..7925cb15f03b 100644
+--- a/pkgs/development/python-modules/tensorflow/2/default.nix
++++ b/pkgs/development/python-modules/tensorflow/2/default.nix
+@@ -22,7 +22,7 @@
+ # XLA without CUDA is broken
+ , xlaSupport ? cudaSupport
+ # Default from ./configure script
+-, cudaCapabilities ? [ "3.5" "5.2" ]
++, cudaCapabilities ? [ "sm_35" "sm_50" "sm_60" "sm_70" "sm_75" "compute_80" ]
+ , sse42Support ? stdenv.hostPlatform.sse4_2Support
+ , avx2Support  ? stdenv.hostPlatform.avx2Support
+ , fmaSupport   ? stdenv.hostPlatform.fmaSupport
