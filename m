@@ -1,15 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spidermonkey: remove spidermonkey_38 -> spidermonkey alias
-Date: Wed, 30 Sep 2020 16:35:44 +0000
-Message-ID: <99172.c701505089@nixpkgs.nixlore.dev>
-In-Reply-To: <99172@nixpkgs.nixlore.dev>
-References: <99172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] precice: fix build, 2.0.2 -> 2.1.0, enable for darwin
+Date: Wed, 30 Sep 2020 16:42:39 +0000
+Message-ID: <99118.r499622217@nixpkgs.nixlore.dev>
+In-Reply-To: <99118@nixpkgs.nixlore.dev>
+References: <99118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99172#issuecomment-701505089
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99118#pullrequestreview-499622217
+X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Setting it to latest version would be nice too.
+Approved.
+
+lgtm
+
+Reviewed-by: Scriptkiddi <Scriptkiddi@users.noreply.github.com>
