@@ -1,32 +1,31 @@
-From: "tbenst" <tbenst@users.noreply.github.com>
+From: "tbenst" <lensman@tylerbenster.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencv: allow other blas/lapack
-Date: Wed, 30 Sep 2020 00:06:15 +0000
-Message-ID: <99129@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opencv: allow other blas/lapack
+Date: Wed, 30 Sep 2020 00:06:16 +0000
+Message-ID: <99129.patch.cfdba7a28d9d@nixpkgs.nixlore.dev>
+In-Reply-To: <99129@nixpkgs.nixlore.dev>
+References: <99129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99129/commits/cfdba7a28d9dcae20fa6fdc08505ea63df4a9fae
 X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I believe this assert statement was added 5 years ago by @bjornfor. It is no longer necessary as MKL passes tests just fine
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99129
-base-commit: 663ff8739c59c492d215f3a6e65968a16a7df8a8
+ pkgs/development/libraries/opencv/4.x.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
+index 3a59dc6be8ab..ff7f89f43300 100644
+--- a/pkgs/development/libraries/opencv/4.x.nix
++++ b/pkgs/development/libraries/opencv/4.x.nix
+@@ -35,8 +35,6 @@
+ , AVFoundation, Cocoa, VideoDecodeAcceleration, CoreMedia, MediaToolbox, bzip2
+ }:
+ 
+-assert blas.implementation == "openblas" && lapack.implementation == "openblas";
+-
+ let
+   version = "4.3.0";
+ 
