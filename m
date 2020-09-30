@@ -1,82 +1,54 @@
 From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] lib/tests: Add type deprecation tests
-Date: Wed, 30 Sep 2020 00:41:56 +0000
-Message-ID: <99132.patch.8b957e3b301d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixos/treewide: Remove usages of deprecated types.string
+Date: Wed, 30 Sep 2020 00:41:57 +0000
+Message-ID: <99132.patch.0a377f11a5da@nixpkgs.nixlore.dev>
 In-Reply-To: <99132@nixpkgs.nixlore.dev>
 References: <99132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99132/commits/8b957e3b301d748e6fbbed806d82bd9d4b9d4ac4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99132/commits/0a377f11a5dabcb5eb75adc9aa8b9b10f687a963
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/tests/modules.sh                   |  6 ++++
- lib/tests/modules/type-deprecation.nix | 39 ++++++++++++++++++++++++++
- 2 files changed, 45 insertions(+)
- create mode 100644 lib/tests/modules/type-deprecation.nix
+ nixos/modules/services/misc/disnix.nix                   | 2 +-
+ nixos/modules/services/monitoring/prometheus/default.nix | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
-index 2e57c2f8e2a1..4259c538bb43 100755
---- a/lib/tests/modules.sh
-+++ b/lib/tests/modules.sh
-@@ -272,6 +272,12 @@ checkConfigError 'A definition for option .fun.\[function body\]. is not of type
- checkConfigOutput "b a" config.result ./functionTo/list-order.nix
- checkConfigOutput "a c" config.result ./functionTo/merging-attrs.nix
+diff --git a/nixos/modules/services/misc/disnix.nix b/nixos/modules/services/misc/disnix.nix
+index 41483d80a2dd..aea49511327d 100644
+--- a/nixos/modules/services/misc/disnix.nix
++++ b/nixos/modules/services/misc/disnix.nix
+@@ -37,7 +37,7 @@ in
+       enableProfilePath = mkEnableOption "exposing the Disnix profiles in the system's PATH";
  
-+## Type deprecation
-+checkConfigError 'The type `types.simple'\'' of option `simple'\'' defined in .* is deprecated. simple shall not be used' config.simple ./type-deprecation.nix
-+checkConfigError 'The type `types.infinite'\'' of option `infinite'\'' defined in .* is deprecated. infinite shall not be used' config.infinite ./type-deprecation.nix
-+checkConfigError 'The type `types.left'\'' of option `nested'\'' defined in .* is deprecated. left shall not be used' config.nested ./type-deprecation.nix
-+checkConfigError 'The type `types.right'\'' of option `nested'\'' defined in .* is deprecated. right shall not be used' config.nested ./type-deprecation.nix
-+
- cat <<EOF
- ====== module tests ======
- $pass Pass
-diff --git a/lib/tests/modules/type-deprecation.nix b/lib/tests/modules/type-deprecation.nix
-new file mode 100644
-index 000000000000..2d7a1fc9aca5
---- /dev/null
-+++ b/lib/tests/modules/type-deprecation.nix
-@@ -0,0 +1,39 @@
-+{ lib, ... }: {
-+
-+  options.simple = lib.mkOption {
-+    type = lib.mkOptionType {
-+      name = "simple";
-+      deprecationMessage = "simple shall not be used";
-+    };
-+    default = throw "";
-+  };
-+
-+  options.infinite = lib.mkOption {
-+    type =
-+      let
-+        t = lib.mkOptionType {
-+          name = "infinite";
-+          deprecationMessage = "infinite shall not be used";
-+        };
-+        r = lib.types.either t (lib.types.attrsOf r);
-+      in r;
-+    default = throw "";
-+  };
-+
-+  options.nested = lib.mkOption {
-+    type =
-+      let
-+        left = lib.mkOptionType {
-+          name = "left";
-+          deprecationMessage = "left shall not be used";
-+        };
-+        right = lib.mkOptionType {
-+          name = "right";
-+          deprecationMessage = "right shall not be used";
-+        };
-+      in lib.types.either left right;
-+
-+    default = throw "";
-+  };
-+
-+}
+       profiles = mkOption {
+-        type = types.listOf types.string;
++        type = types.listOf types.str;
+         default = [ "default" ];
+         example = [ "default" ];
+         description = "Names of the Disnix profiles to expose in the system's PATH";
+diff --git a/nixos/modules/services/monitoring/prometheus/default.nix b/nixos/modules/services/monitoring/prometheus/default.nix
+index bd74e1a9cdb5..1d483627e9e2 100644
+--- a/nixos/modules/services/monitoring/prometheus/default.nix
++++ b/nixos/modules/services/monitoring/prometheus/default.nix
+@@ -112,7 +112,7 @@ let
+           http://tools.ietf.org/html/rfc4366#section-3.1
+         '';
+       };
+-      name = mkOpt types.string ''
++      name = mkOpt types.str ''
+         Name of the remote read config, which if specified must be unique among remote read configs.
+         The name will be used in metrics and logging in place of a generated value to help users distinguish between
+         remote read configs.
+@@ -174,7 +174,7 @@ let
+       write_relabel_configs = mkOpt (types.listOf promTypes.relabel_config) ''
+         List of remote write relabel configurations.
+       '';
+-      name = mkOpt types.string ''
++      name = mkOpt types.str ''
+         Name of the remote write config, which if specified must be unique among remote write configs.
+         The name will be used in metrics and logging in place of a generated value to help users distinguish between
+         remote write configs.
