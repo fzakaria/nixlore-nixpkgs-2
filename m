@@ -1,35 +1,145 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.graspy: rename to python3Packages.graspologic
-Date: Wed, 30 Sep 2020 16:28:14 +0000
-Message-ID: <99183@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] graspy: rename to graspologic
+Date: Wed, 30 Sep 2020 16:28:15 +0000
+Message-ID: <99183.patch.06d66d5efc39@nixpkgs.nixlore.dev>
+In-Reply-To: <99183@nixpkgs.nixlore.dev>
+References: <99183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99183/commits/06d66d5efc39a439241f63b8d5eebafaf178b9a1
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-neurodata/graspy has merged with microsoft/topologic and now redirects to microsoft/graspologic.
-
-There hasn't been a new release since the merger, so this is only a metadata change (note the source hash is the same).
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99183
-base-commit: 813676331ff97129d19a4a266aa19b6f268d5a10
+ .../python-modules/graspologic/default.nix    | 49 +++++++++++++++++++
+ .../python-modules/graspy/default.nix         | 49 -------------------
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 3 files changed, 50 insertions(+), 50 deletions(-)
+ create mode 100644 pkgs/development/python-modules/graspologic/default.nix
+ delete mode 100644 pkgs/development/python-modules/graspy/default.nix
+
+diff --git a/pkgs/development/python-modules/graspologic/default.nix b/pkgs/development/python-modules/graspologic/default.nix
+new file mode 100644
+index 000000000000..4fd6ccf19c57
+--- /dev/null
++++ b/pkgs/development/python-modules/graspologic/default.nix
+@@ -0,0 +1,49 @@
++{ lib
++, buildPythonPackage
++, isPy27
++, fetchFromGitHub
++, pytestCheckHook
++, pytestcov
++, hyppo
++, matplotlib
++, networkx
++, numpy
++, scikitlearn
++, scipy
++, seaborn
++}:
++
++buildPythonPackage rec {
++  pname = "graspologic";
++  version = "0.3";
++
++  disabled = isPy27;
++
++  src = fetchFromGitHub {
++    owner = "microsoft";
++    repo = "graspologic";
++    rev = "v${version}";
++    sha256 = "0lab76qiryxvwl6zrcikhnxil1xywl0wkkm2vzi4v9mdzpa7w29r";
++  };
++
++  propagatedBuildInputs = [
++    hyppo
++    matplotlib
++    networkx
++    numpy
++    scikitlearn
++    scipy
++    seaborn
++  ];
++
++  checkInputs = [ pytestCheckHook pytestcov ];
++  pytestFlagsArray = [ "tests" "--ignore=docs" ];
++  disabledTests = [ "gridplot_outputs" ];
++
++  meta = with lib; {
++    homepage = "https://graspy.neurodata.io";
++    description = "A package for graph statistical algorithms";
++    license = licenses.asl20;  # changing to `licenses.mit` in next release
++    maintainers = with maintainers; [ bcdarwin ];
++  };
++}
+diff --git a/pkgs/development/python-modules/graspy/default.nix b/pkgs/development/python-modules/graspy/default.nix
+deleted file mode 100644
+index 0281e6a97341..000000000000
+--- a/pkgs/development/python-modules/graspy/default.nix
++++ /dev/null
+@@ -1,49 +0,0 @@
+-{ lib
+-, buildPythonPackage
+-, isPy27
+-, fetchFromGitHub
+-, pytestCheckHook
+-, pytestcov
+-, hyppo
+-, matplotlib
+-, networkx
+-, numpy
+-, scikitlearn
+-, scipy
+-, seaborn
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "graspy";
+-  version = "0.3";
+-
+-  disabled = isPy27;
+-
+-  src = fetchFromGitHub {
+-    owner = "neurodata";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "0lab76qiryxvwl6zrcikhnxil1xywl0wkkm2vzi4v9mdzpa7w29r";
+-  };
+-
+-  propagatedBuildInputs = [
+-    hyppo
+-    matplotlib
+-    networkx
+-    numpy
+-    scikitlearn
+-    scipy
+-    seaborn
+-  ];
+-
+-  checkInputs = [ pytestCheckHook pytestcov ];
+-  pytestFlagsArray = [ "tests" "--ignore=docs" ];
+-  disabledTests = [ "gridplot_outputs" ];
+-
+-  meta = with lib; {
+-    homepage = "https://graspy.neurodata.io";
+-    description = "A package for graph statistical algorithms";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ bcdarwin ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 83df9f6a7993..95e819d96277 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2544,7 +2544,7 @@ in {
+ 
+   grappelli_safe = callPackage ../development/python-modules/grappelli_safe { };
+ 
+-  graspy = callPackage ../development/python-modules/graspy { };
++  graspologic = callPackage ../development/python-modules/graspologic { };
+ 
+   greatfet = callPackage ../development/python-modules/greatfet { };
+ 
