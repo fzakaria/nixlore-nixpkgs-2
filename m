@@ -1,23 +1,15 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: create options for smaller derivation
-Date: Wed, 30 Sep 2020 16:14:07 +0000
-Message-ID: <98998.rc497634633@nixpkgs.nixlore.dev>
-In-Reply-To: <98998.rc497621429@nixpkgs.nixlore.dev>
-References: <98998@nixpkgs.nixlore.dev> <98998.rc497621429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] thunderbird, thunderbird-bin: 78.2.2 -> 78.3.0 [High security fix]
+Date: Wed, 30 Sep 2020 16:14:22 +0000
+Message-ID: <98628.c701493202@nixpkgs.nixlore.dev>
+In-Reply-To: <98628@nixpkgs.nixlore.dev>
+References: <98628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98998#discussion_r497634633
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98628#issuecomment-701493202
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -12944,7 +12944,7 @@ in
->  
->    herqq = libsForQt514.callPackage ../development/libraries/herqq { };
->  
-> -  hidapi = callPackage ../development/libraries/hidapi { };
-> +  hidapi = callPackage ../development/libraries/hidapi { systemd = systemdMinimal; };
-
-IIRC its a dependecy of libfido2, which is needed for homed. So I removed it
+Default branch switched in 2be22836b1b.
