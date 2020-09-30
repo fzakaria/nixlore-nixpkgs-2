@@ -1,25 +1,15 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "ahdyt" <ahdyt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Make slstatus able to patch from diff
-Date: Wed, 30 Sep 2020 10:27:03 +0000
-Message-ID: <96675.c701304365@nixpkgs.nixlore.dev>
+Date: Wed, 30 Sep 2020 11:04:43 +0000
+Message-ID: <96675.c701320757@nixpkgs.nixlore.dev>
 In-Reply-To: <96675@nixpkgs.nixlore.dev>
 References: <96675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96675#issuecomment-701304365
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96675#issuecomment-701320757
+X-GitHub-Login: ahdyt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please excuse the delay on my side. This PR slipped under my radar.
-
-> postpatch just patch the "inherit" patch given so the order here matter.
-
-I'm not sure if I understood you correctly, but botch `patches` and `postPatch` are [part of the `patch` phase](https://nixos.org/manual/nixpkgs/unstable/#ssec-patch-phase). These two are processed almost independently of each other. Thus, at first all `patches` will be applied. Afterwards the `postPatch` hook will be executed. Their only connection is the order: `patches` first, `postPatch` second.
-
-However, the current state is to use `preBuild` instead of `postPatch` to create the configuration file. Between the `patch` and `build` phase is the `configuration` phase, as the [documentation](https://nixos.org/manual/nixpkgs/unstable/#ssec-controlling-phases) says. This phase handles the execution of [`./configure` or the like](https://nixos.org/manual/nixpkgs/unstable/#ssec-configure-phase).
-
-Nevertheless this `configuration` phase does nothing for `slstatus`. There is no `configure` file in [the source](https://git.suckless.org/slstatus/files.html) and afaik suckless' philosophy considers this as bloat. If you look at a [recent build](https://hydra.nixos.org/build/126624932/nixlog/1), there is "no configure script, doing nothing" for the `configure` phase. This leaves us with `patches` (`patch` phase), nothing to do (`configure` phase), `preBuild` (`build` phase).
-
-Thus, the execution order is the same: `patches` first, `postPatch`/`preBuild` second; and nothing in between. I do not see the change your Pull Request tries to introduce. Perhaps I am missing something, sorry. Could you please show a real example (one or two patches) which does not work currently, but will work after your changes are introduced.
+Dear @oxzi, as I said before, according to st which [you can look here](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/misc/st/default.nix) and dwm [here](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/window-managers/dwm/default.nix) both do use postpatch and was able to patch if i give an input diff there, in nix.config.st.patches = [ diff here ]  or nix.config.dwm.patches = [ diff here ], based on both apps i'll do the same here to slstatus and hoped it able to patch, and of course those are not using the ./configure thingy cause yes you mention the philosopy, honestly i still don't know how to like 'sandboxing' this thing, if you were know how, just let me know.
