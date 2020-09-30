@@ -1,30 +1,19 @@
-From: "Nicolas Berbiche" <nicolas@normie.dev>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fractal: mark broken on Darwin
-Date: Wed, 30 Sep 2020 19:50:40 +0000
-Message-ID: <99195.patch.43b32e6f4876@nixpkgs.nixlore.dev>
-In-Reply-To: <99195@nixpkgs.nixlore.dev>
-References: <99195@nixpkgs.nixlore.dev>
+Subject: Re: GDM start failed, possibly related to wpa_supplicant
+Date: Wed, 30 Sep 2020 19:52:49 +0000
+Message-ID: <99184.c701609415@nixpkgs.nixlore.dev>
+In-Reply-To: <99184@nixpkgs.nixlore.dev>
+References: <99184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99195/commits/43b32e6f487619a916f71d30dff8d66eacda236a
-X-GitHub-Login: berbiche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99184#issuecomment-701609415
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/fractal/default.nix            | 1 +
- 1 file changed, 1 insertion(+)
+So if you change to iwd, which basically axes wpa_supplicant, it's likely that the problem isn't one with wpa_supplicant but common to both. I think gdm (the display-manager) not starting is really weird. It could be that it seems in the codebase there wasn't a good understanding on properly requiring networking https://www.freedesktop.org/wiki/Software/systemd/NetworkTarget/ (ref https://github.com/NixOS/nixpkgs/issues/60900). Anyways, that's probably another issue we just crossed paths with. 
 
-diff --git a/pkgs/applications/networking/instant-messengers/fractal/default.nix b/pkgs/applications/networking/instant-messengers/fractal/default.nix
-index 68e7282870ba..67a40b1dc33c 100644
---- a/pkgs/applications/networking/instant-messengers/fractal/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/fractal/default.nix
-@@ -92,6 +92,7 @@ rustPlatform.buildRustPackage rec {
-     description = "Matrix group messaging app";
-     homepage = "https://gitlab.gnome.org/GNOME/fractal";
-     license = licenses.gpl3;
-+    broken = stdenv.isDarwin;
-     maintainers = with maintainers; [ dtzWill worldofpeace ];
-   };
- }
+> sometimes
+
+This makes this issue a lot more difficult. ATM I don't think I have anything else to add as I'm short on bandwidth :frowning: Sorry about that.
