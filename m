@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dnscrypt-proxy2: harden and improve service
-Date: Wed, 30 Sep 2020 19:50:20 +0000
-Message-ID: <99039.c701608149@nixpkgs.nixlore.dev>
-In-Reply-To: <99039@nixpkgs.nixlore.dev>
-References: <99039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.z3: init at 4.8.9
+Date: Wed, 30 Sep 2020 20:03:18 +0000
+Message-ID: <98990.merged.1601496198@nixpkgs.nixlore.dev>
+In-Reply-To: <98990@nixpkgs.nixlore.dev>
+References: <98990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99039#issuecomment-701608149
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98990
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's also important that this just goes for network-online.target and not network.target https://www.freedesktop.org/wiki/Software/systemd/NetworkTarget/
+Merged into master as cc739e1c67c31fec7483137f352d32e093e40b28.
