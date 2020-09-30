@@ -1,15 +1,32 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "JoeLancaster" <JoeLancaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starship: 0.44.0 -> 0.45.0
-Date: Wed, 30 Sep 2020 16:59:59 +0000
-Message-ID: <99138.c701518190@nixpkgs.nixlore.dev>
-In-Reply-To: <99138@nixpkgs.nixlore.dev>
-References: <99138@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixadd: init at 1.0.0
+Date: Wed, 30 Sep 2020 17:04:42 +0000
+Message-ID: <99185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99138#issuecomment-701518190
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99185
+X-GitHub-Login: JoeLancaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also please update to v0.45.1
+###### Motivation for this change
+I wanted a tool to add NixOS packages with a single command (nix-env -i style) that still works declaratively and leaves my system congruent to my configuration.nix
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99185
+base-commit: 1838227d81d7dd1234ccbe379bb11c7e006d8c28
