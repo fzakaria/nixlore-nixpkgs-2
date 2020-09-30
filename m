@@ -1,34 +1,38 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libcoap: 4.2.0 -> 4.2.1
-Date: Wed, 30 Sep 2020 14:14:07 +0000
-Message-ID: <99175@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libcoap: 4.2.0 -> 4.2.1
+Date: Wed, 30 Sep 2020 14:14:08 +0000
+Message-ID: <99175.patch.54b39480732e@nixpkgs.nixlore.dev>
+In-Reply-To: <99175@nixpkgs.nixlore.dev>
+References: <99175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99175/commits/54b39480732e861ddb3bf8275fabca8387bbe6d0
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upstream release.
-
-The [changelog](https://github.com/obgm/libcoap/blob/develop/ChangeLog) doesn't contain anything for this release, but it fixes a bug with `Uri-Query` options for me.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99175
-base-commit: fd28991cd7620d096e7868088bbc00016e3abf28
+ pkgs/applications/networking/libcoap/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/libcoap/default.nix b/pkgs/applications/networking/libcoap/default.nix
+index d3a3dd6e29af..2448e8a76f35 100644
+--- a/pkgs/applications/networking/libcoap/default.nix
++++ b/pkgs/applications/networking/libcoap/default.nix
+@@ -1,13 +1,13 @@
+ { fetchFromGitHub, automake, autoconf, which, pkgconfig, libtool, stdenv }:
+ stdenv.mkDerivation rec {
+   pname = "libcoap";
+-  version = "4.2.0";
++  version = "4.2.1";
+   src = fetchFromGitHub {
+     repo = "libcoap";
+     owner = "obgm";
+     rev = "v${version}";
+     fetchSubmodules = true;
+-    sha256 = "0mmvkq72i4rda6b7g93qrwg2nwh2rvkq4xw70yppj51hsdrnpfl7";
++    sha256 = "1jkvha52lic13f13hnppizkl80bb2rciayb5hxici0gj6spphgha";
+   };
+   nativeBuildInputs = [
+     automake
