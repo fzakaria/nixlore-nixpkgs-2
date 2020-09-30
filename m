@@ -1,19 +1,27 @@
-From: "scalavision" <scalavision@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] delly: 0.8.2 -> 0.8.5
-Date: Wed, 30 Sep 2020 19:22:49 +0000
-Message-ID: <99128.r499741510@nixpkgs.nixlore.dev>
-In-Reply-To: <99128@nixpkgs.nixlore.dev>
-References: <99128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Giara init
+Date: Wed, 30 Sep 2020 19:25:16 +0000
+Message-ID: <99188.rc497747415@nixpkgs.nixlore.dev>
+In-Reply-To: <99188.patch.7a9c42d68656@nixpkgs.nixlore.dev>
+References: <99188@nixpkgs.nixlore.dev> <99188.patch.7a9c42d68656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99128#pullrequestreview-499741510
-X-GitHub-Login: scalavision
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99188#discussion_r497747415
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/networking/giara/default.nix b/pkgs/applications/networking/giara/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +  pythonPath = with pkgs.python3Packages; [
+> +    pygobject3 requests dateutil praw pillow mistune flask
+> +  ];
+> +
+> +  postInstall = ''
+> +    wrapPythonPrograms
+> +  '';
 
-Seems the license has changed from gpl3 to bsd2, @jbedo , could you update this as well?
-
-https://github.com/dellytools/delly/commit/06f0b0cf6f1301ec23b67fe36107541d7ce5ccdf#diff-04c6e90faac2675aa89e2176d2eec7d8R12
+The `meta` field missing.
