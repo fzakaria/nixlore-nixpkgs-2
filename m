@@ -1,15 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "bburdette" <bburdette@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencl-info: fix build
-Date: Wed, 30 Sep 2020 17:19:57 +0000
-Message-ID: <98054.merged.1601486397@nixpkgs.nixlore.dev>
-In-Reply-To: <98054@nixpkgs.nixlore.dev>
-References: <98054@nixpkgs.nixlore.dev>
+Subject: Re: gpg path of pinentry listed by nixos is not installed ...
+Date: Wed, 30 Sep 2020 17:57:19 +0000
+Message-ID: <97861.c701548472@nixpkgs.nixlore.dev>
+In-Reply-To: <97861@nixpkgs.nixlore.dev>
+References: <97861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98054
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97861#issuecomment-701548472
+X-GitHub-Login: bburdette
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a0672de18852d9e3af1c893bb2914769abad646.
+Ugh, just ran into this today.  A shame you have to google and rely on bug reports to get a workaround.
