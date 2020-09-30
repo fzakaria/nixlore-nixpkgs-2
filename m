@@ -1,34 +1,69 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "Pamplemousse" <xav.maso@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyelftools: 0.26 -> unstable-09-23
-Date: Wed, 30 Sep 2020 22:21:56 +0000
-Message-ID: <99202@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyelftools: 0.26 -> unstable-09-23
+Date: Wed, 30 Sep 2020 22:21:57 +0000
+Message-ID: <99202.patch.bfa1a7d80ed6@nixpkgs.nixlore.dev>
+In-Reply-To: <99202@nixpkgs.nixlore.dev>
+References: <99202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99202/commits/bfa1a7d80ed6b0ecca20ba559a4bd8c18413ff96
 X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
+And fix the tests.
 
-Last tagged version (dating from 12/2019) lack of several patches produced recently.
-And run the tests!
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] ~Ensured that relevant documentation is up to date~
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Pamplemousse <xav.maso@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99202
-base-commit: 1cf738a9937f2e72b2343578f51650b84bc5eee0
+ .../python-modules/pyelftools/default.nix     | 21 +++++++++++--------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyelftools/default.nix b/pkgs/development/python-modules/pyelftools/default.nix
+index 9e557668de06..08fba705aa85 100644
+--- a/pkgs/development/python-modules/pyelftools/default.nix
++++ b/pkgs/development/python-modules/pyelftools/default.nix
+@@ -1,31 +1,34 @@
+ { stdenv
+ , buildPythonPackage
+-, fetchPypi
++, fetchFromGitHub
+ , python
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pyelftools";
+-  version = "0.26";
++  version = "unstable-2020-09-23";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "86ac6cee19f6c945e8dedf78c6ee74f1112bd14da5a658d8c9d4103aed5756a2";
++  src = fetchFromGitHub {
++    owner = "eliben";
++    repo = pname;
++    rev = "ab84e68837113b2d700ad379d94c1dd4a73125ea";
++    sha256 = "sha256-O7l1kj0k8bOSOtZJVzS674oVnM+X3oP00Ybs0qjb64Q=";
+   };
+ 
++  doCheck = stdenv.is64bit;
++
+   checkPhase = ''
++    patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" test/external_tools/readelf
+     ${python.interpreter} test/all_tests.py
+   '';
+ 
+-  # Tests cannot pass against system-wide readelf
+-  # https://github.com/eliben/pyelftools/issues/65
+-  doCheck = false;
++  pythonImportsCheck = [ "elftools" ];
+ 
+   meta = with stdenv.lib; {
+     description = "A library for analyzing ELF files and DWARF debugging information";
+     homepage = "https://github.com/eliben/pyelftools";
+     license = licenses.publicDomain;
+-    maintainers = [ maintainers.igsha ];
++    maintainers = with maintainers; [ igsha pamplemousse ];
+   };
+ 
+ }
