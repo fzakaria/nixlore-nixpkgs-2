@@ -1,15 +1,15 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mpd: 0.21.25 -> 0.22
-Date: Wed, 30 Sep 2020 22:16:14 +0000
-Message-ID: <98869.c701675669@nixpkgs.nixlore.dev>
-In-Reply-To: <98869@nixpkgs.nixlore.dev>
-References: <98869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.result: 1.2 -> 1.5
+Date: Wed, 30 Sep 2020 22:39:09 +0000
+Message-ID: <99042.merged.1601505549@nixpkgs.nixlore.dev>
+In-Reply-To: <99042@nixpkgs.nixlore.dev>
+References: <99042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98869#issuecomment-701675669
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99042
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar I don't have anything to add here.
+Merged into master as 33ed2e9e548a001af545d8d9dabf16b34b3cd3b5.
