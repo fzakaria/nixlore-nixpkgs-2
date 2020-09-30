@@ -1,27 +1,29 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "tbenst" <tbenst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.loguru: 0.5.1 -> 0.5.3
-Date: Wed, 30 Sep 2020 05:16:00 +0000
-Message-ID: <99142.r499089656@nixpkgs.nixlore.dev>
-In-Reply-To: <99142@nixpkgs.nixlore.dev>
-References: <99142@nixpkgs.nixlore.dev>
+Subject: [20.09] Middle click broken
+Date: Wed, 30 Sep 2020 05:37:58 +0000
+Message-ID: <99143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99142#pullrequestreview-499089656
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99143
+X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Describe the bug**
+After upgrading from 20.03 to 20.09, middle click is no longer working for me using KDE.
 
-LGTM
+**To Reproduce**
+`xev` does capture an event during a middle click
+```
+PropertyNotify event, serial 39, synthetic NO, window 0x7200001,
+    atom 0x1c5 (_NET_WM_ICON_GEOMETRY), time 111099694, state PropertyNew96,1648),
+    state 0x0, keycode 36 (keysym 0xff0d, Return), same_screen YES,
+"   XLookupString gives 1 bytes: (0d) "
+    XFilterEvent returns: False
+```
 
-Result of nixpkgs-review pr 99142 [1](https://github.com/Mic92/nixpkgs-review)  5 packages built:
+But middle clicking links in firefox, yanking text, etc are not functional.
 
-- flexget
-- python37Packages.aria2p
-- python37Packages.loguru
-- python38Packages.aria2p
-- python38Packages.loguru
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/99143
