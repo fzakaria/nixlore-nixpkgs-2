@@ -1,31 +1,35 @@
-From: "Jonas Meurer" <jmpunkt@outlook.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/moodle: add missing PHP module
-Date: Wed, 30 Sep 2020 11:55:11 +0000
-Message-ID: <99163.patch.9e8fb415ff41@nixpkgs.nixlore.dev>
-In-Reply-To: <99163@nixpkgs.nixlore.dev>
-References: <99163@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.tensorflow_2: update CUDA capabilities
+Date: Wed, 30 Sep 2020 12:00:28 +0000
+Message-ID: <99164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99163/commits/9e8fb415ff41c8aae6134a282f2f9dacff428a1f
-X-GitHub-Login: jmpunkt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99164
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/moodle.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/web-apps/moodle.nix b/nixos/modules/services/web-apps/moodle.nix
-index f45eaa24d544..8887136ea5e7 100644
---- a/nixos/modules/services/web-apps/moodle.nix
-+++ b/nixos/modules/services/web-apps/moodle.nix
-@@ -57,7 +57,7 @@ let
-   pgsqlLocal = cfg.database.createLocally && cfg.database.type == "pgsql";
- 
-   phpExt = pkgs.php.withExtensions
--        ({ enabled, all }: with all; [ iconv mbstring curl openssl tokenizer xmlrpc soap ctype zip gd simplexml dom  intl json sqlite3 pgsql pdo_sqlite pdo_pgsql pdo_odbc pdo_mysql pdo mysqli session zlib xmlreader fileinfo ]);
-+        ({ enabled, all }: with all; [ iconv mbstring curl openssl tokenizer xmlrpc soap ctype zip gd simplexml dom  intl json sqlite3 pgsql pdo_sqlite pdo_pgsql pdo_odbc pdo_mysql pdo mysqli session zlib xmlreader fileinfo filter ]);
- in
- {
-   # interface
+Sync CUDA capabilities with upstream:
+
+https://github.com/tensorflow/tensorflow/blob/b0c3b5bdd768a1410a498642aec6de842692d857/.bazelrc#L584
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99164
+base-commit: 1cbec3b6dfa5c3304918daad8ed5ce3e55e0b39c
