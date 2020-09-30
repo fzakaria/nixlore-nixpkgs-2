@@ -1,16 +1,16 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] meson: Remove propagated native C compiler
-Date: Wed, 30 Sep 2020 14:32:55 +0000
-Message-ID: <99176@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] meson: Remove propagated native C compiler
+Date: Wed, 30 Sep 2020 14:32:56 +0000
+Message-ID: <99176.patch.f60fc7f61f6d@nixpkgs.nixlore.dev>
+In-Reply-To: <99176@nixpkgs.nixlore.dev>
+References: <99176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99176/commits/f60fc7f61f6dc0a1b4631e3c5f913d53d7863293
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 Now that we have a Meson release containting [1], Meson will work fine
 without a native compiler, so we don't need this trick anymore.
@@ -18,23 +18,30 @@ without a native compiler, so we don't need this trick anymore.
 Fixes #58831
 
 [1]: https://github.com/mesonbuild/meson/pull/6512
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-CC @leotaku
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99176
-base-commit: d686ded08ce6b38dbb8316c46f505907a2a2a3ad
+ pkgs/development/tools/build-managers/meson/default.nix | 5 -----
+ 1 file changed, 5 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
+index aa11ba7638bb..91d618113584 100644
+--- a/pkgs/development/tools/build-managers/meson/default.nix
++++ b/pkgs/development/tools/build-managers/meson/default.nix
+@@ -3,7 +3,6 @@
+ , stdenv
+ , writeTextDir
+ , substituteAll
+-, pkgsHostHost
+ , fetchpatch
+ }:
+ 
+@@ -63,10 +62,6 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   setupHook = ./setup-hook.sh;
+ 
+-  # Ensure there will always be a native C compiler when meson is used, as a
+-  # workaround until https://github.com/mesonbuild/meson/pull/6512 lands.
+-  depsHostHostPropagated = [ pkgsHostHost.stdenv.cc ];
+-
+   # 0.45 update enabled tests but they are failing
+   doCheck = false;
+   # checkInputs = [ ninja pkgconfig ];
