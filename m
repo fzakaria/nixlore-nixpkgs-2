@@ -1,26 +1,32 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starship: 0.44.0 -> 0.45.0
-Date: Wed, 30 Sep 2020 15:48:24 +0000
-Message-ID: <99138.c701477695@nixpkgs.nixlore.dev>
-In-Reply-To: <99138@nixpkgs.nixlore.dev>
-References: <99138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.eventlet: 0.26.1 -> 0.28.0
+Date: Wed, 30 Sep 2020 15:50:26 +0000
+Message-ID: <99157.r499576233@nixpkgs.nixlore.dev>
+In-Reply-To: <99157@nixpkgs.nixlore.dev>
+References: <99157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99138#issuecomment-701477695
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99157#pullrequestreview-499576233
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You have this problem?
+Approved.
 
+LGTM
+
+failures are broken on target branch
 ```
-  failures:
-      modules::directory::tests::directory_in_home
-      modules::directory::tests::fish_directory_in_home
-      modules::directory::tests::truncated_directory_in_home
+https://github.com/NixOS/nixpkgs/pull/99157
+3 packages marked as broken and skipped:
+python27Packages.zake python37Packages.zake python38Packages.zake
 
-  test result: FAILED. 447 passed; 3 failed; 26 ignored; 0 measured; 0 filtered out
+4 packages failed to build:
+patroni python27Packages.cassandra-driver python37Packages.cassandra-driver python38Packages.cassandra-driver
+
+16 packages built:
+appdaemon gdbgui python27Packages.aioeventlet python27Packages.eventlet python27Packages.kazoo python37Packages.eventlet python37Packages.flask-socketio python37Packages.kazoo python37Packages.python-engineio python37Packages.python-socketio python38Packages.eventlet python38Packages.flask-socketio python38Packages.kazoo python38Packages.python-engineio python38Packages.python-socketio zk-shell
 ```
 
-I spent hours yesterday trying to figure it out. (well while doing other things between rebuilds)
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
