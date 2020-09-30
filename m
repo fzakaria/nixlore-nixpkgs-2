@@ -1,33 +1,30 @@
-From: "berbiche" <berbiche@users.noreply.github.com>
+From: "Nicolas Berbiche" <nicolas@normie.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fractal: mark broken on Darwin
-Date: Wed, 30 Sep 2020 19:50:39 +0000
-Message-ID: <99195@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fractal: mark broken on Darwin
+Date: Wed, 30 Sep 2020 19:50:40 +0000
+Message-ID: <99195.patch.43b32e6f4876@nixpkgs.nixlore.dev>
+In-Reply-To: <99195@nixpkgs.nixlore.dev>
+References: <99195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99195/commits/43b32e6f487619a916f71d30dff8d66eacda236a
 X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I tried building Fractal on a Darwin machine and the `gspell` dependency would not build on Darwin; therefore, Fractal does not build on Darwin.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99195
-base-commit: f8f892254ac8b7413338c91c106c730d52496cd9
+ .../networking/instant-messengers/fractal/default.nix            | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/networking/instant-messengers/fractal/default.nix b/pkgs/applications/networking/instant-messengers/fractal/default.nix
+index 68e7282870ba..67a40b1dc33c 100644
+--- a/pkgs/applications/networking/instant-messengers/fractal/default.nix
++++ b/pkgs/applications/networking/instant-messengers/fractal/default.nix
+@@ -92,6 +92,7 @@ rustPlatform.buildRustPackage rec {
+     description = "Matrix group messaging app";
+     homepage = "https://gitlab.gnome.org/GNOME/fractal";
+     license = licenses.gpl3;
++    broken = stdenv.isDarwin;
+     maintainers = with maintainers; [ dtzWill worldofpeace ];
+   };
+ }
