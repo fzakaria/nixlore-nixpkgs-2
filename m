@@ -1,17 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/workflows: add auto label merge conflicts
-Date: Wed, 30 Sep 2020 05:12:58 +0000
-Message-ID: <99064.c701160049@nixpkgs.nixlore.dev>
-In-Reply-To: <99064@nixpkgs.nixlore.dev>
-References: <99064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.loguru: 0.5.1 -> 0.5.3
+Date: Wed, 30 Sep 2020 05:16:00 +0000
+Message-ID: <99142.r499089656@nixpkgs.nixlore.dev>
+In-Reply-To: <99142@nixpkgs.nixlore.dev>
+References: <99142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99064#issuecomment-701160049
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99142#pullrequestreview-499089656
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, TBH I stopped looking once I saw 100 as I assumed it would have a limit.
+Approved.
 
-If this is going to check all 2000+ PRs it might use up a bit of the API quota.
+LGTM
+
+Result of nixpkgs-review pr 99142 [1](https://github.com/Mic92/nixpkgs-review)  5 packages built:
+
+- flexget
+- python37Packages.aria2p
+- python37Packages.loguru
+- python38Packages.aria2p
+- python38Packages.loguru
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
