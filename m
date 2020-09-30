@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyznap: 1.5.0 -> 1.6.0
-Date: Wed, 30 Sep 2020 15:48:33 +0000
-Message-ID: <98843.r499574481@nixpkgs.nixlore.dev>
-In-Reply-To: <98843@nixpkgs.nixlore.dev>
-References: <98843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pwsafe: 3.52.0 -> 3.53.0
+Date: Wed, 30 Sep 2020 15:49:21 +0000
+Message-ID: <98841.r499575228@nixpkgs.nixlore.dev>
+In-Reply-To: <98841@nixpkgs.nixlore.dev>
+References: <98841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98843#pullrequestreview-499574481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98841#pullrequestreview-499575228
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,8 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 98843 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+Result of nixpkgs-review pr 98841 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
 
-- pyznap
+- pwsafe
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
