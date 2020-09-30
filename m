@@ -1,15 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python3 -m venv` creates virtualenv with read-only files that cannot be replaced
-Date: Wed, 30 Sep 2020 10:41:49 +0000
-Message-ID: <99156.c701310850@nixpkgs.nixlore.dev>
-In-Reply-To: <99156@nixpkgs.nixlore.dev>
-References: <99156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.stylelint: init at 13.7.2
+Date: Wed, 30 Sep 2020 10:43:54 +0000
+Message-ID: <99113.r499302479@nixpkgs.nixlore.dev>
+In-Reply-To: <99113@nixpkgs.nixlore.dev>
+References: <99113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99156#issuecomment-701310850
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99113#pullrequestreview-499302479
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Side note: at first I misinterpreted the issue and thought it's about symlinks to `/nix/store` which are expected to be created and to be read-only, but `python -m venv --copies venv` suffers too
+Approved.
+
+Reviewed-by: midchildan <midchildan@users.noreply.github.com>
