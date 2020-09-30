@@ -1,31 +1,28 @@
-From: "ajs124" <git@ajs124.de>
+From: "berbiche" <berbiche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nginxMainline: 1.19.2 -> 1.19.3
-Date: Wed, 30 Sep 2020 18:22:21 +0000
-Message-ID: <99189.patch.3b8220c74c83@nixpkgs.nixlore.dev>
-In-Reply-To: <99189@nixpkgs.nixlore.dev>
-References: <99189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starship: 0.44.0 -> 0.45.0
+Date: Wed, 30 Sep 2020 18:31:43 +0000
+Message-ID: <99138.c701567073@nixpkgs.nixlore.dev>
+In-Reply-To: <99138@nixpkgs.nixlore.dev>
+References: <99138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99189/commits/3b8220c74c83c57cde750b741117e33c22c2fd77
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99138#issuecomment-701567073
+X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/nginx/mainline.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> You have this problem?
+> 
+> ```
+>   failures:
+>       modules::directory::tests::directory_in_home
+>       modules::directory::tests::fish_directory_in_home
+>       modules::directory::tests::truncated_directory_in_home
+> 
+>   test result: FAILED. 447 passed; 3 failed; 26 ignored; 0 measured; 0 filtered out
+> ```
+> 
+> I spent hours yesterday trying to figure it out. (well while doing other things between rebuilds)
 
-diff --git a/pkgs/servers/http/nginx/mainline.nix b/pkgs/servers/http/nginx/mainline.nix
-index de74a72e7880..934506c45ca9 100644
---- a/pkgs/servers/http/nginx/mainline.nix
-+++ b/pkgs/servers/http/nginx/mainline.nix
-@@ -1,6 +1,6 @@
- { callPackage, ... }@args:
- 
- callPackage ./generic.nix args {
--  version = "1.19.2";
--  sha256 = "0wr4ss4gld7x717m4j3a6l6f7ijblrrd55y563lkwhvr7sqpn7vw";
-+  version = "1.19.3";
-+  sha256 = "1w4dkq7bl5gyix3x0ap3d9lndh7zyvc3mscl693d4ybql57vgrci";
- }
+Judging from the tests titles, writing to $HOME should result in a failure inside the build because of the sandbox.
