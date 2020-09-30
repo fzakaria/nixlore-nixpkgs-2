@@ -1,15 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "aaronjanse" <aaronjanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/22] buildRustPackage: support custom targets
-Date: Tue, 29 Sep 2020 19:06:20 +0000
-Message-ID: <95542.c700921445@nixpkgs.nixlore.dev>
-In-Reply-To: <95542@nixpkgs.nixlore.dev>
-References: <95542@nixpkgs.nixlore.dev>
+Date: Wed, 30 Sep 2020 21:10:47 +0000
+Message-ID: <95542.rc497802643@nixpkgs.nixlore.dev>
+In-Reply-To: <95542.rc492471954@nixpkgs.nixlore.dev>
+References: <95542@nixpkgs.nixlore.dev> <95542.rc492471954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95542#issuecomment-700921445
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95542#discussion_r497802643
+X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @lopsided98 you might be interested in this.
+> diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
+> @@ -66,14 +73,81 @@ let
+> [...]
+> +  #     path = "$RUST_SRC/liballoc/lib.rs"
+> +  #     [patch.crates-io.rustc-std-workspace-core]
+> +  #     path = "$RUST_SRC/tools/rustc-std-workspace-core"
+> +
+> +  #     ${sysrootProfileToml}
+> +  #     EOF
+> +  #   '';
+> +  # };
+
+Correct
