@@ -1,36 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.funcy: 1.14 -> 1.15
-Date: Wed, 30 Sep 2020 12:26:09 +0000
-Message-ID: <99165.patch.644617fd48da@nixpkgs.nixlore.dev>
-In-Reply-To: <99165@nixpkgs.nixlore.dev>
-References: <99165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libjpeg: 2.0.4 -> 2.0.5
+Date: Wed, 30 Sep 2020 12:27:36 +0000
+Message-ID: <99161.c701357753@nixpkgs.nixlore.dev>
+In-Reply-To: <99161@nixpkgs.nixlore.dev>
+References: <99161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99165/commits/644617fd48da392cc9368469e3a4de34a02daf35
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99161#issuecomment-701357753
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/funcy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/funcy/default.nix b/pkgs/development/python-modules/funcy/default.nix
-index 87a3b830bf83..96b12e631abf 100644
---- a/pkgs/development/python-modules/funcy/default.nix
-+++ b/pkgs/development/python-modules/funcy/default.nix
-@@ -5,11 +5,11 @@
- 
- buildPythonPackage rec {
-   pname = "funcy";
--  version = "1.14";
-+  version = "1.15";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1i55c5kjvkb3y2jqfnlx3iirrd512mxjdhjpm1l2xya6nk1q9vkm";
-+    sha256 = "65b746fed572b392d886810a98d56939c6e0d545abb750527a717c21ced21008";
-   };
- 
-   # No tests
+This should probably go into staging instead of master.
