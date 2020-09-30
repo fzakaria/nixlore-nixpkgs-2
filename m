@@ -1,54 +1,33 @@
-From: "Silvan Mosberger" <contact@infinisil.com>
+From: "Sohalt" <Sohalt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos/treewide: Remove usages of deprecated types.string
-Date: Wed, 30 Sep 2020 00:41:57 +0000
-Message-ID: <99132.patch.0a377f11a5da@nixpkgs.nixlore.dev>
-In-Reply-To: <99132@nixpkgs.nixlore.dev>
-References: <99132@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] folly: 2019.11.11.00 -> 2020.09.28.00, fix build
+Date: Wed, 30 Sep 2020 00:43:05 +0000
+Message-ID: <99133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99132/commits/0a377f11a5dabcb5eb75adc9aa8b9b10f687a963
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99133
+X-GitHub-Login: Sohalt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/disnix.nix                   | 2 +-
- nixos/modules/services/monitoring/prometheus/default.nix | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/misc/disnix.nix b/nixos/modules/services/misc/disnix.nix
-index 41483d80a2dd..aea49511327d 100644
---- a/nixos/modules/services/misc/disnix.nix
-+++ b/nixos/modules/services/misc/disnix.nix
-@@ -37,7 +37,7 @@ in
-       enableProfilePath = mkEnableOption "exposing the Disnix profiles in the system's PATH";
- 
-       profiles = mkOption {
--        type = types.listOf types.string;
-+        type = types.listOf types.str;
-         default = [ "default" ];
-         example = [ "default" ];
-         description = "Names of the Disnix profiles to expose in the system's PATH";
-diff --git a/nixos/modules/services/monitoring/prometheus/default.nix b/nixos/modules/services/monitoring/prometheus/default.nix
-index bd74e1a9cdb5..1d483627e9e2 100644
---- a/nixos/modules/services/monitoring/prometheus/default.nix
-+++ b/nixos/modules/services/monitoring/prometheus/default.nix
-@@ -112,7 +112,7 @@ let
-           http://tools.ietf.org/html/rfc4366#section-3.1
-         '';
-       };
--      name = mkOpt types.string ''
-+      name = mkOpt types.str ''
-         Name of the remote read config, which if specified must be unique among remote read configs.
-         The name will be used in metrics and logging in place of a generated value to help users distinguish between
-         remote read configs.
-@@ -174,7 +174,7 @@ let
-       write_relabel_configs = mkOpt (types.listOf promTypes.relabel_config) ''
-         List of remote write relabel configurations.
-       '';
--      name = mkOpt types.string ''
-+      name = mkOpt types.str ''
-         Name of the remote write config, which if specified must be unique among remote write configs.
-         The name will be used in metrics and logging in place of a generated value to help users distinguish between
-         remote write configs.
+ZHF: #97479
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99133
+base-commit: b3abbd61f52ec1acc08a0c49972c4a152e657f1f
