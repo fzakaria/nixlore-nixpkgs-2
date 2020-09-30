@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sshd.socket fails after some disconnections.
-Date: Wed, 30 Sep 2020 03:42:13 +0000
-Message-ID: <99127.c701138751@nixpkgs.nixlore.dev>
-In-Reply-To: <99127@nixpkgs.nixlore.dev>
-References: <99127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsync: 3.1.3 -> 3.2.3; add additional dependencies
+Date: Wed, 30 Sep 2020 03:55:35 +0000
+Message-ID: <99061.c701141789@nixpkgs.nixlore.dev>
+In-Reply-To: <99061@nixpkgs.nixlore.dev>
+References: <99061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99127#issuecomment-701138751
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99061#issuecomment-701141789
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-my server is also running unstable, and I haven't had any closures...
+@GrahamcOfBorg build rsync
