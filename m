@@ -1,17 +1,34 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/workflows: add auto label merge conflicts
-Date: Wed, 30 Sep 2020 23:12:52 +0000
-Message-ID: <99064.c701694393@nixpkgs.nixlore.dev>
-In-Reply-To: <99064@nixpkgs.nixlore.dev>
-References: <99064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.CppHeaderParser: init at 2.7.4
+Date: Wed, 30 Sep 2020 23:21:23 +0000
+Message-ID: <99206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99064#issuecomment-701694393
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99206
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zowoq I think it will be really useful for people to filter PRs for review, so I consider solving this a pretty high priority. Do we have a way to pay GitHub for more API quota? I'm personall willing to pay the costs to see how much it costs, and if it isn't crazy continue supporting it.
+##### Motivation for this change
 
-Maybe it is also possible to run it on my personal server, so I'll look into that as a backup option.
+Needed as a dependency for a NUR package;
+Figured it could be put here.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] ~Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))~
+- [ ] ~Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`~
+- [ ] ~Tested execution of all binary files (usually in `./result/bin/`)~
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] ~Ensured that relevant documentation is up to date~
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99206
+base-commit: e7fe577d9803885d1191c6612b95c246cb605dde
