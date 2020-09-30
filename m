@@ -1,17 +1,15 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] iosevka: 3.2.2 -> 3.7.1
-Date: Wed, 30 Sep 2020 05:01:27 +0000
-Message-ID: <99004.r499084524@nixpkgs.nixlore.dev>
-In-Reply-To: <99004@nixpkgs.nixlore.dev>
-References: <99004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-provider-libvirt: base volume snapshot or copy
+Date: Wed, 30 Sep 2020 05:20:45 +0000
+Message-ID: <98992.c701162081@nixpkgs.nixlore.dev>
+In-Reply-To: <98992@nixpkgs.nixlore.dev>
+References: <98992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99004#pullrequestreview-499084524
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98992#issuecomment-701162081
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Great work! There's a single typo that needs fixing, but otherwise looks good.
+This option was available in libvirt for a long time but not implemented in terraform provider. Hopefully this will get merged in upstream soon. I will do backport pull request when this get merged.
