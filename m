@@ -1,15 +1,15 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "hongchangwu" <hongchangwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conftest: 0.20.0 -> 0.21.0
-Date: Wed, 30 Sep 2020 03:12:32 +0000
-Message-ID: <98704.c701131143@nixpkgs.nixlore.dev>
-In-Reply-To: <98704@nixpkgs.nixlore.dev>
-References: <98704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.result: 1.2 -> 1.5
+Date: Wed, 30 Sep 2020 03:33:53 +0000
+Message-ID: <99042.c701136760@nixpkgs.nixlore.dev>
+In-Reply-To: <99042@nixpkgs.nixlore.dev>
+References: <99042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98704#issuecomment-701131143
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99042#issuecomment-701136760
+X-GitHub-Login: hongchangwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not using conftest much these days, and should probably remove myself as maintainer.. I can run this through our suite tomorrow though.
+I suspect this [commit](https://github.com/ocaml/opam-repository/commit/6815b427f8c9ec19c431af0166c77975cb19ef02) in `opam-repository` may give us some good indications.
