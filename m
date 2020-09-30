@@ -1,35 +1,39 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] _1password-gui: 0.8.7 -> 0.8.8-1
-Date: Wed, 30 Sep 2020 08:28:29 +0000
-Message-ID: <99149@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] _1password-gui: 0.8.7 -> 0.8.8-1
+Date: Wed, 30 Sep 2020 08:28:30 +0000
+Message-ID: <99149.patch.9f7b7bf7d8d0@nixpkgs.nixlore.dev>
+In-Reply-To: <99149@nixpkgs.nixlore.dev>
+References: <99149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99149/commits/9f7b7bf7d8d0b8908c7762dedd2090945510de8b
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Changes:
 
 https://1password.community/discussion/116041/1password-development-preview-0-8-8
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99149
-base-commit: e1773ee0bb99e6785e2e06c0931cc8ffa9341d2a
+ pkgs/tools/security/1password-gui/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/1password-gui/default.nix b/pkgs/tools/security/1password-gui/default.nix
+index ad3bb6eeb1b0..2d23da92c8ef 100644
+--- a/pkgs/tools/security/1password-gui/default.nix
++++ b/pkgs/tools/security/1password-gui/default.nix
+@@ -13,11 +13,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "1password";
+-  version = "0.8.7";
++  version = "0.8.8-1";
+ 
+   src = fetchurl {
+     url = "https://onepassword.s3.amazonaws.com/linux/appimage/${pname}-${version}.AppImage";
+-    sha256 = "1101q5yavzl8imf8gqa3h929gcyy6lh7dy2dw0zs52qdcrb4z49j";
++    sha256 = "0afx0sr2nrdayaxjhr0x2mx5mi92s781a6r2r9rpva9q4cdrf6w7";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
