@@ -1,36 +1,40 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.nodeenv: 1.3.5 -> 1.5.0
-Date: Wed, 30 Sep 2020 14:39:25 +0000
-Message-ID: <99177.patch.6ceaa4e7f46d@nixpkgs.nixlore.dev>
-In-Reply-To: <99177@nixpkgs.nixlore.dev>
-References: <99177@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.fsspec: fix tests on linux
+Date: Wed, 30 Sep 2020 14:55:31 +0000
+Message-ID: <99178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99177/commits/6ceaa4e7f46decbea9d1d2681ede1ba2dc3cd2d9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99178
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nodeenv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/nodeenv/default.nix b/pkgs/development/python-modules/nodeenv/default.nix
-index b4acefaeb6a0..821a2d1bccfe 100644
---- a/pkgs/development/python-modules/nodeenv/default.nix
-+++ b/pkgs/development/python-modules/nodeenv/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "nodeenv";
--  version = "1.3.5";
-+  version = "1.5.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "7389d06a7ea50c80ca51eda1b185db7b9ec38af1304d12d8b8299d6218486e91";
-+    sha256 = "ab45090ae383b716c4ef89e690c41ff8c2b257b85b309f01f3654df3d084bd7c";
-   };
- 
-   propagatedBuildInputs = [
+ZHF: #97479
+
+cc: @NixOS/nixos-release-managers
+
+Hydra fails with a `DirectoryError: [Errno 21] Is a directory: '/build/source/fsspec/tests/__pycache__'`.
+I suspect that both drvs `python37Packages.fsspec` and `python38Packages.fsspec` share the same folder/file
+`'/build/source/fsspec/tests/__pycache__'` which leads to problems. To fix it I just let each drvs run in a
+tmp directory using `pytestFlagsArray = [ "--rootdir=$(mktemp -d)" ];`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99178
+base-commit: 3b390e579c523478cb36983ee1f42e570f4a40c3
