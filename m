@@ -1,15 +1,19 @@
-From: "tbenst" <tbenst@users.noreply.github.com>
+From: "cmcaine" <cmcaine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Too many old Julia versions, 1.5 is not packaged, and all versions fail in tests
-Date: Tue, 29 Sep 2020 19:37:04 +0000
-Message-ID: <91930.c700940045@nixpkgs.nixlore.dev>
+Date: Wed, 30 Sep 2020 11:34:43 +0000
+Message-ID: <91930.c701333828@nixpkgs.nixlore.dev>
 In-Reply-To: <91930@nixpkgs.nixlore.dev>
 References: <91930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91930#issuecomment-700940045
-X-GitHub-Login: tbenst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91930#issuecomment-701333828
+X-GitHub-Login: cmcaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cmcaine I think this is quite doable. I would propose that we add a new package, [`julia-env` or similar](https://github.com/NixOS/nixpkgs/issues/70536#issuecomment-539146690), that is a "batteries included" build that contains system libraries for all common Julia packages. Would this approach work for BinaryBuilder? I haven't used this yet. If not, we could fall back to a FHSuserenv, but I'm reluctant to do so if at all avoidable as there are outstanding nix bugs ([ie this](https://github.com/NixOS/nix/issues/3597)) that create seg faults in some heavy data processing workflows.
+@tbenst I think that is a good proposal and I think it will work with BinaryBuilder packages (e.g. SDL2_jll). In any case, some approach that works with BinaryBuilder packages should be found because those are a critical part of the Julia environment now :)
+
+Some important packages (e.g. GR) still want to build and install their own software dynamically, and that doesn't work well in Nix, but most of those can plausibly move to the BinaryBuilder system (PR for GR [here](https://github.com/jheinen/GR.jl/pull/339)), so I think letting those be broken would be tolerable (and a big improvement over the status quo of Julia on nix).
+
+Perhaps we can get something working quickly by just patchelf'ing the official Julia builds for now? (I don't understand how all of this stuff works!)
