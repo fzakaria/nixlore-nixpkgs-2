@@ -1,32 +1,33 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.eventlet: 0.26.1 -> 0.28.0
-Date: Wed, 30 Sep 2020 15:50:26 +0000
-Message-ID: <99157.r499576233@nixpkgs.nixlore.dev>
-In-Reply-To: <99157@nixpkgs.nixlore.dev>
-References: <99157@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.{ipaddr,macaddr}*:_5.0.0_=E2=86=92_5.?= =?utf-8?q?0.1?=
+Date: Wed, 30 Sep 2020 15:55:24 +0000
+Message-ID: <99181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99157#pullrequestreview-499576233
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99181
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-LGTM
+[bug fix release](https://github.com/mirage/ocaml-ipaddr/releases/tag/v5.0.1)
 
-failures are broken on target branch
-```
-https://github.com/NixOS/nixpkgs/pull/99157
-3 packages marked as broken and skipped:
-python27Packages.zake python37Packages.zake python38Packages.zake
+###### Things done
 
-4 packages failed to build:
-patroni python27Packages.cassandra-driver python37Packages.cassandra-driver python38Packages.cassandra-driver
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-16 packages built:
-appdaemon gdbgui python27Packages.aioeventlet python27Packages.eventlet python27Packages.kazoo python37Packages.eventlet python37Packages.flask-socketio python37Packages.kazoo python37Packages.python-engineio python37Packages.python-socketio python38Packages.eventlet python38Packages.flask-socketio python38Packages.kazoo python38Packages.python-engineio python38Packages.python-socketio zk-shell
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99181
+base-commit: 115aac4c7df1dcedada7c7a7d5b5984984ec548c
