@@ -1,37 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.ptpython: 3.0.5 -> 3.0.7
-Date: Wed, 30 Sep 2020 13:08:50 +0000
-Message-ID: <99170.patch.b3ee0f21ff49@nixpkgs.nixlore.dev>
-In-Reply-To: <99170@nixpkgs.nixlore.dev>
-References: <99170@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] meli: alpha-0.6.1 -> alpha-0.6.2
+Date: Wed, 30 Sep 2020 13:22:17 +0000
+Message-ID: <99171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99170/commits/b3ee0f21ff49a0ffae1d127543329b91b6be3859
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99171
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ptpython/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Upgrade to [alpha-0.6.2](https://git.meli.delivery/meli/meli/releases/tag/alpha-0.6.2)
 
-diff --git a/pkgs/development/python-modules/ptpython/default.nix b/pkgs/development/python-modules/ptpython/default.nix
-index e92a99d9989e..85ba8838f667 100644
---- a/pkgs/development/python-modules/ptpython/default.nix
-+++ b/pkgs/development/python-modules/ptpython/default.nix
-@@ -3,12 +3,12 @@
- 
- buildPythonPackage rec {
-   pname = "ptpython";
--  version = "3.0.5";
-+  version = "3.0.7";
-   disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "5094e7e4daa77453d3c33eb7b7ebbf1060be4446521865a94e698bc85ff15930";
-+    sha256 = "34814eb410f854c823be4c4a34124e1dc8ca696da1c1fa611f9da606c5a8a609";
-   };
- 
-   propagatedBuildInputs = [ appdirs prompt_toolkit docopt jedi pygments ]
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99171
+base-commit: ae94ce8ee3dd5873d8aa31854a2734ca28ad5e9c
