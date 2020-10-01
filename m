@@ -1,35 +1,33 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add TabNine cli and completion-tabnine vim plugin
-Date: Thu, 01 Oct 2020 17:08:42 +0000
-Message-ID: <99264.r500552240@nixpkgs.nixlore.dev>
-In-Reply-To: <99264@nixpkgs.nixlore.dev>
-References: <99264@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] theme-obsidian2: 2.14 -> 2.15
+Date: Thu, 01 Oct 2020 17:08:53 +0000
+Message-ID: <99307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99264#pullrequestreview-500552240
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99307
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-missing update commit
+###### Motivation for this change
 
-When adding new vim plugins, please follow [directions for adding new vim plugins](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/vim.section.md#adding-new-plugins-to-nixpkgs).
+Update to version [2.15](https://github.com/madmaxms/theme-obsidian-2/releases/tag/v2.15)
 
-The steps should roughly be:
-```
-git checkout -b <branch-name>
-GITHUB_API_TOKEN=[personal token] ./pkgs/misc/vim-plugins/update.py --add "[owner]/[name]"
-git push <fork> <branch>
-```
-you should see the following in your commit history:
-```
-vimPlugins: update
-vimPlugins.[name]: init at <date>
-```
-If the package needs additional patching or you want to include a meta section, please put the related changes in `pkgs/misc/vim-plugins/overrides.nix`. Do not edit the generated.nix, as those changes will be lost next update.
+###### Things done
 
-Why GITHUB_API_TOKEN?
-Github limits github queries to 100/hr if you're a guest, but if you have a personal token, it will raise it to 5000/hr. The vim plugin update script will query the repositories to see what the latest release was, which will exceed the unauthenticated query limit.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-For documentation on creating a token, please refer [to the official docs](https://docs.github.com/en/free-pro-team@latest/github/authenticating-to-github/creating-a-personal-access-token#creating-a-token)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99307
+base-commit: 1cf738a9937f2e72b2343578f51650b84bc5eee0
