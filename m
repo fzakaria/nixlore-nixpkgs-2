@@ -1,65 +1,36 @@
-From: "MetaDark" <kira.bruneau@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.pygls: 0.9.0 -> 0.9.1
-Date: Thu, 01 Oct 2020 02:40:28 +0000
-Message-ID: <99216.patch.e96420d654d7@nixpkgs.nixlore.dev>
-In-Reply-To: <99216@nixpkgs.nixlore.dev>
-References: <99216@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] homeassistant: 0.114.4 -> 0.115.6
+Date: Thu, 01 Oct 2020 03:08:35 +0000
+Message-ID: <99217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99216/commits/e96420d654d77320de164e7b8ee3f1e7da000d61
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99217
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pygls/default.nix          | 25 +++++++++----------
- 1 file changed, 12 insertions(+), 13 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pygls/default.nix b/pkgs/development/python-modules/pygls/default.nix
-index d563fa27669e..edd5d9bc3100 100644
---- a/pkgs/development/python-modules/pygls/default.nix
-+++ b/pkgs/development/python-modules/pygls/default.nix
-@@ -1,30 +1,29 @@
--{ stdenv, buildPythonPackage, isPy3k, fetchFromGitHub
--, mock, pytest, pytest-asyncio
-+{ lib
-+, buildPythonPackage
-+, isPy3k
-+, fetchFromGitHub
-+, mock
-+, pytest-asyncio
-+, pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "pygls";
--  version = "0.9.0";
-+  version = "0.9.1";
-   disabled = !isPy3k;
- 
-   src = fetchFromGitHub {
-     owner = "openlawlibrary";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1wfp4hjin1mb6nkzhpfh5v8q8rwvn9zh0mwwj4dlxkqx5lp272hl";
-+    sha256 = "1v7x5598d6jg8ya0spqjma56y062rznwimsrp8nq6fkskqgfm0ds";
-   };
- 
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace "pytest==4.5.0" "pytest"
--  '';
-+  checkInputs = [ mock pytest-asyncio pytestCheckHook ];
- 
--  checkInputs = [ mock pytest pytest-asyncio ];
--  checkPhase = "pytest";
--
--  meta = with stdenv.lib; {
--    homepage = "https://github.com/openlawlibrary/pygls";
-+  meta = with lib; {
-     description = "Pythonic generic implementation of the Language Server Protocol";
-+    homepage = "https://github.com/openlawlibrary/pygls";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ metadark ];
-   };
+The image component is now part of the default_config dependency tree,
+which is why we now require pillow by default.
+
+The tests expect `/usr` to exist as their `mymedia` dir. That's not the case in our build environment, so patch it to and create `/build/media`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99217
+base-commit: 6aadae67de6a6241beaba46a606bf9aed49a055d
