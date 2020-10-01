@@ -1,31 +1,38 @@
-From: "invokesus" <invokesus@users.noreply.github.com>
+From: "Souvik Sen" <nixpkgs-commits@deshaw.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] victoriametrics: 1.40.0 -> 1.42.0
-Date: Thu, 01 Oct 2020 08:25:33 +0000
-Message-ID: <99241@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] victoriametrics: 1.40.0 -> 1.42.0
+Date: Thu, 01 Oct 2020 08:25:34 +0000
+Message-ID: <99241.patch.0efc4ac41380@nixpkgs.nixlore.dev>
+In-Reply-To: <99241@nixpkgs.nixlore.dev>
+References: <99241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99241/commits/0efc4ac413809e95282e369b1e5a18326ca44b19
 X-GitHub-Login: invokesus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99241
-base-commit: 302ef60620d277fc87a8aa58c5c561b62c925651
+ pkgs/servers/nosql/victoriametrics/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/nosql/victoriametrics/default.nix b/pkgs/servers/nosql/victoriametrics/default.nix
+index b41861768d86..53d009b644f5 100644
+--- a/pkgs/servers/nosql/victoriametrics/default.nix
++++ b/pkgs/servers/nosql/victoriametrics/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoPackage rec {
+   pname = "VictoriaMetrics";
+-  version = "1.40.0";
++  version = "1.42.0";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0dnzc7yrd91g67wkx0g1b0gi7918pi1hqv4mjlxi2ccs8phxkk7l";
++    sha256 = "10da15i3rn11dxnh82czaa2f9a4c3vf1d8kgfayp0dl7xs1xqhsd";
+   };
+ 
+   goPackagePath = "github.com/VictoriaMetrics/VictoriaMetrics";
