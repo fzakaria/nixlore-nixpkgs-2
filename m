@@ -1,17 +1,35 @@
-From: "Munksgaard" <Munksgaard@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] obs-studio: Add builtin support for browser source
-Date: Thu, 01 Oct 2020 14:54:13 +0000
-Message-ID: <99284.c702191574@nixpkgs.nixlore.dev>
-In-Reply-To: <99284@nixpkgs.nixlore.dev>
-References: <99284@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildah: 1.16.2 -> 1.16.3
+Date: Thu, 01 Oct 2020 14:56:08 +0000
+Message-ID: <99285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99284#issuecomment-702191574
-X-GitHub-Login: Munksgaard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99285
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh damn, I'm late to the party! https://github.com/NixOS/nixpkgs/pull/99242
 
-I'll update my PR to only add support for the browser source.
+###### Motivation for this change
+Update to the latest release.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @NixOS/podman
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99285
+base-commit: b3f8d3b80dd23bda34fae767bd63f1eaea54e164
