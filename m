@@ -1,44 +1,35 @@
-From: "Stig Palmquist" <stig@stig.io>
+From: "fehnomenal" <fehnomenal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.ImagerQRCode: init at 0.035
-Date: Thu, 01 Oct 2020 09:01:12 +0000
-Message-ID: <99245.patch.a72101bfbcc8@nixpkgs.nixlore.dev>
-In-Reply-To: <99245@nixpkgs.nixlore.dev>
-References: <99245@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.ifcopenshell: init at 0.6.0b
+Date: Thu, 01 Oct 2020 09:04:11 +0000
+Message-ID: <99246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99245/commits/a72101bfbcc8afbc58a32d18c4ae2cdaf2a3d5f2
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99246
+X-GitHub-Login: fehnomenal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 643ad059202b..ae758f94cd86 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -9669,6 +9669,21 @@ let
-     };
-   };
- 
-+  ImagerQRCode = buildPerlPackage {
-+    pname = "Imager-QRCode";
-+    version = "0.035";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/K/KU/KURIHARA/Imager-QRCode-0.035.tar.gz";
-+      sha256 = "2a848deba29eb3942c44709a6853e318acab0c468cbfedbb9baae54760032513";
-+    };
-+    propagatedBuildInputs = [ Imager ];
-+    meta = {
-+      description = "Generate QR Code with Imager using libqrencode";
-+      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
-+      maintainers = with maintainers; [ sgo ];
-+    };
-+  };
-+
-   ImageInfo = buildPerlPackage {
-     pname = "Image-Info";
-     version = "1.42";
+ifcopenshell is missing.
+
+Fixes #72468
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99246
+base-commit: aeb8726683e6bc5e7532648eece1fe0a23cfa175
