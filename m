@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "anka-213" <anka-213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esphome: 1.14.5 -> 1.15.0
-Date: Thu, 01 Oct 2020 14:35:54 +0000
-Message-ID: <98070.r500413821@nixpkgs.nixlore.dev>
-In-Reply-To: <98070@nixpkgs.nixlore.dev>
-References: <98070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wordnet: Fix darwin build
+Date: Thu, 01 Oct 2020 15:09:21 +0000
+Message-ID: <98415.c702202019@nixpkgs.nixlore.dev>
+In-Reply-To: <98415@nixpkgs.nixlore.dev>
+References: <98415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98070#pullrequestreview-500413821
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98415#issuecomment-702202019
+X-GitHub-Login: anka-213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+Btw, should I add myself as a maintainer, since there is none currently?
