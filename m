@@ -1,32 +1,38 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "Benjamin Staffin" <benley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] material-shell: 6 -> 7
-Date: Thu, 01 Oct 2020 17:44:40 +0000
-Message-ID: <99309@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] material-shell: 6 -> 7
+Date: Thu, 01 Oct 2020 17:44:41 +0000
+Message-ID: <99309.patch.b7b268081a09@nixpkgs.nixlore.dev>
+In-Reply-To: <99309@nixpkgs.nixlore.dev>
+References: <99309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99309/commits/b7b268081a098387cfc1e4771bfce2a28a5ef980
 X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version bump.
-
-###### Things done
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99309
-base-commit: ebb5b9ab2e38afb58abd4723a407b39198675754
+ pkgs/desktops/gnome-3/extensions/material-shell/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/gnome-3/extensions/material-shell/default.nix b/pkgs/desktops/gnome-3/extensions/material-shell/default.nix
+index d23fd5d4e45b..b31df473da6f 100644
+--- a/pkgs/desktops/gnome-3/extensions/material-shell/default.nix
++++ b/pkgs/desktops/gnome-3/extensions/material-shell/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnome-shell-extension-material-shell";
+-  version = "6";
++  version = "7";
+ 
+   src = fetchFromGitHub {
+     owner = "material-shell";
+     repo = "material-shell";
+     rev = version;
+-    sha256 = "1mvaiaszlwydwjfsbam4s60idww5g5fi63xazwjcakdid3gbq6cl";
++    sha256 = "076cv1l5qr5x71przjwvbzx0m91n4z0byc2gc3r48l8vsr2d0hwf";
+   };
+ 
+   # This package has a Makefile, but it's used for building a zip for
