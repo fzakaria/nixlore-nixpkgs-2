@@ -1,40 +1,41 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] precice: 2.0.2 -> 2.1.0
-Date: Thu, 01 Oct 2020 22:21:28 +0000
-Message-ID: <99338.patch.48b48f501575@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] precice: enable for darwin
+Date: Thu, 01 Oct 2020 22:21:29 +0000
+Message-ID: <99338.patch.6f3203bde2b0@nixpkgs.nixlore.dev>
 In-Reply-To: <99338@nixpkgs.nixlore.dev>
 References: <99338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99338/commits/48b48f501575d2a8973a1ba191f246a8e84e86cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99338/commits/6f3203bde2b0c44182c3c5e3db2da2080bbc02b5
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c943e6bc148691ac94f3be1d4fca90ce685e3c61)
+(cherry picked from commit 509208ea456d65354fc2e7b173dcfee3d15d6467)
 ---
- pkgs/development/libraries/precice/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/precice/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/precice/default.nix b/pkgs/development/libraries/precice/default.nix
-index ed46387a2142..e8a0698398f8 100644
+index e8a0698398f8..d8501428079b 100644
 --- a/pkgs/development/libraries/precice/default.nix
 +++ b/pkgs/development/libraries/precice/default.nix
-@@ -2,14 +2,13 @@
+@@ -18,6 +18,8 @@ stdenv.mkDerivation rec {
+     "-DPYTHON_INCLUDE_DIR=${python3}/include/${python3.libPrefix}m"
+   ];
  
- stdenv.mkDerivation rec {
-   pname = "precice";
--  version = "2.0.2";
--  # Todo next release switch back to versioning but for python3 support master is needed
-+  version = "2.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "precice";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1s41wv2077d2gqj0wsxls6wkgdk9cgzcbmk2q43ha08ccq5i3dav";
-+    sha256 = "1268dz39sx3gygnm7vpg59k1wdhy6rhf72i8i0kz4jckll0s9102";
++  NIX_CFLAGS_COMPILE = lib.optional stdenv.isDarwin [ "-D_GNU_SOURCE" ];
++
+   nativeBuildInputs = [ cmake gcc ];
+   buildInputs = [ boost eigen libxml2 openmpi python3 python3.pkgs.numpy ];
+   enableParallelBuilding = true;
+@@ -26,7 +28,7 @@ stdenv.mkDerivation rec {
+     description = "preCICE stands for Precise Code Interaction Coupling Environment";
+     license = with lib.licenses; [ gpl3 ];
+     homepage = "https://www.precice.org/";
+-    platforms = lib.platforms.linux;
++    platforms = lib.platforms.unix;
+     maintainers = with lib.maintainers; [ Scriptkiddi ];
    };
- 
-   cmakeFlags = [
+ }
