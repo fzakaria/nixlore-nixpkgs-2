@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlangR23: 23.0.3 -> 23.1
-Date: Thu, 01 Oct 2020 14:32:50 +0000
-Message-ID: <98646.c702177380@nixpkgs.nixlore.dev>
-In-Reply-To: <98646@nixpkgs.nixlore.dev>
-References: <98646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mpd: 0.21.25 -> 0.22
+Date: Thu, 01 Oct 2020 15:53:20 +0000
+Message-ID: <98869.c702230194@nixpkgs.nixlore.dev>
+In-Reply-To: <98869@nixpkgs.nixlore.dev>
+References: <98869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98646#issuecomment-702177380
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98869#issuecomment-702230194
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> @doronbehar I don't have anything to add here.
 
-https://discourse.nixos.org/t/state-of-the-beam-ecosystem-in-nix/4202/15
+Oh sorry for keeping us waiting :) I was hoping to get your approval on my changes but I wasn't clear.
