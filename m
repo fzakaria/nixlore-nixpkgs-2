@@ -1,23 +1,32 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyelftools: 0.26 -> unstable-09-23
-Date: Thu, 01 Oct 2020 17:42:50 +0000
-Message-ID: <99202.c702293307@nixpkgs.nixlore.dev>
-In-Reply-To: <99202@nixpkgs.nixlore.dev>
-References: <99202@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] material-shell: 6 -> 7
+Date: Thu, 01 Oct 2020 17:44:40 +0000
+Message-ID: <99309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99202#issuecomment-702293307
-X-GitHub-Login: Pamplemousse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99309
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer Thanks!
+###### Motivation for this change
 
-For the record, I considered using the `readelf` from `nixpkgs` but here is a comment in the test file upstream:
+Version bump.
 
-> Set the path for calling readelf. We carry our own version of readelf around, because binutils tend to change its output even between daily builds of the same minor release and keeping track is a headache.
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-https://github.com/eliben/pyelftools/blob/49ffaf4f956d87934bdf820284c313090a666720/test/run_readelf_tests.py#L31-L33
-
-So in the end, using a different version than their "hardcoded" one will probably trigger a lot of test failures.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99309
+base-commit: ebb5b9ab2e38afb58abd4723a407b39198675754
