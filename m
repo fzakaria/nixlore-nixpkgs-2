@@ -1,27 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyelftools: 0.26 -> unstable-09-23
-Date: Thu, 01 Oct 2020 17:14:07 +0000
-Message-ID: <99202.rc498398103@nixpkgs.nixlore.dev>
-In-Reply-To: <99202.rc498397883@nixpkgs.nixlore.dev>
-References: <99202@nixpkgs.nixlore.dev> <99202.rc498397883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renderdoc: 1.9 -> 1.10
+Date: Thu, 01 Oct 2020 17:16:07 +0000
+Message-ID: <99287.r500558831@nixpkgs.nixlore.dev>
+In-Reply-To: <99287@nixpkgs.nixlore.dev>
+References: <99287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99202#discussion_r498398103
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99287#pullrequestreview-500558831
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyelftools/default.nix b/pkgs/development/python-modules/pyelftools/default.nix
-> @@ -1,31 +1,34 @@
-> [...]
-> +    rev = "ab84e68837113b2d700ad379d94c1dd4a73125ea";
-> +    sha256 = "sha256-O7l1kj0k8bOSOtZJVzS674oVnM+X3oP00Ybs0qjb64Q=";
->    };
->  
-> +  doCheck = stdenv.is64bit;
-> +
->    checkPhase = ''
-> +    patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" test/external_tools/readelf
+Approved.
 
-meh, seems like more headache than it's worth
+Reviewed-by: Ralith <Ralith@users.noreply.github.com>
