@@ -1,15 +1,17 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bottom: init at 0.4.7
-Date: Thu, 01 Oct 2020 08:06:37 +0000
-Message-ID: <99126.merged.1601539597@nixpkgs.nixlore.dev>
-In-Reply-To: <99126@nixpkgs.nixlore.dev>
-References: <99126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] delly: 0.8.2 -> 0.8.5
+Date: Thu, 01 Oct 2020 08:11:42 +0000
+Message-ID: <99128.c701969191@nixpkgs.nixlore.dev>
+In-Reply-To: <99128@nixpkgs.nixlore.dev>
+References: <99128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99126
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99128#issuecomment-701969191
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 302ef60620d277fc87a8aa58c5c561b62c925651.
+> Hm... I think it is actually BSD3 isn't it, not mit? If you can change to bsd3 it would be nice :-)
+
+Not sure how I got that wrong, I meant to write bsd3.
