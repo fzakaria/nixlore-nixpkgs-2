@@ -1,15 +1,15 @@
-From: "hongchangwu" <hongchangwu@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.csexp: fix minimum OCaml version
-Date: Thu, 01 Oct 2020 12:52:13 +0000
-Message-ID: <98957.c702113007@nixpkgs.nixlore.dev>
-In-Reply-To: <98957@nixpkgs.nixlore.dev>
-References: <98957@nixpkgs.nixlore.dev>
+Subject: Re: Request: OpenJDK 15
+Date: Thu, 01 Oct 2020 13:11:59 +0000
+Message-ID: <98784.c702124539@nixpkgs.nixlore.dev>
+In-Reply-To: <98784@nixpkgs.nixlore.dev>
+References: <98784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98957#issuecomment-702113007
-X-GitHub-Login: hongchangwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98784#issuecomment-702124539
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, will fix in https://github.com/NixOS/nixpkgs/pull/99265
+cc folks who've worked on JDK updates recently: @asbachb @bachp @edwtjo @Ma27 @petabyteboy
