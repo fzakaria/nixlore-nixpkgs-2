@@ -1,33 +1,85 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] skeu: init at 0.5.1
-Date: Thu, 01 Oct 2020 16:58:01 +0000
-Message-ID: <99305@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] skeu: init at 0.5.1
+Date: Thu, 01 Oct 2020 16:58:02 +0000
+Message-ID: <99305.patch.b08ef823649b@nixpkgs.nixlore.dev>
+In-Reply-To: <99305@nixpkgs.nixlore.dev>
+References: <99305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99305/commits/b08ef823649b4f1ee5c45b6eccfdf736a9c20a9c
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add [Skeu](https://www.pling.com/p/1363834/), a GTK theme with skeuomorphism design.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99305
-base-commit: 1cf738a9937f2e72b2343578f51650b84bc5eee0
+ pkgs/data/themes/skeu/default.nix | 46 +++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 ++
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/data/themes/skeu/default.nix
+
+diff --git a/pkgs/data/themes/skeu/default.nix b/pkgs/data/themes/skeu/default.nix
+new file mode 100644
+index 000000000000..1f2f869364ec
+--- /dev/null
++++ b/pkgs/data/themes/skeu/default.nix
+@@ -0,0 +1,46 @@
++{ stdenv
++, fetchFromGitHub
++, gdk-pixbuf
++, gtk-engine-murrine
++, gtk_engines
++, librsvg
++}:
++
++stdenv.mkDerivation rec {
++  pname = "skeu";
++  version = "0.5.1";
++
++  src = fetchFromGitHub {
++    owner = "darkomarko42";
++    repo = pname;
++    rev = version;
++    sha256 = "0lbl09p0h493ya978fh7cib68qlmxfxahmbj0mpa3b65ynxda645";
++  };
++
++  buildInputs = [
++    gdk-pixbuf
++    gtk_engines
++    librsvg
++  ];
++
++  propagatedUserEnvPkgs = [
++    gtk-engine-murrine
++  ];
++
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/share/themes
++    cp -a Skeu* $out/share/themes
++    runHook postInstall
++  '';
++
++  meta = with stdenv.lib; {
++    description = "GTK theme with skeuomorphism design";
++    homepage = "https://www.pling.com/p/1363834/";
++    license = licenses.gpl3Only;
++    platforms = platforms.unix;
++    maintainers = [ maintainers.romildo ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f3b4ebdcb940..8f41c7f90996 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19303,6 +19303,8 @@ in
+ 
+   shades-of-gray-theme = callPackage ../data/themes/shades-of-gray { };
+ 
++  skeu = callPackage ../data/themes/skeu { };
++
+   sweet = callPackage ../data/themes/sweet { };
+ 
+   mime-types = callPackage ../data/misc/mime-types { };
