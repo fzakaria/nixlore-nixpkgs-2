@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams: remove rect-overlay -- causes desktop sharing to break without a composer
-Date: Thu, 01 Oct 2020 14:29:02 +0000
-Message-ID: <99279.c702174987@nixpkgs.nixlore.dev>
-In-Reply-To: <99279@nixpkgs.nixlore.dev>
-References: <99279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-corporal: init at 2.0.1
+Date: Thu, 01 Oct 2020 14:30:38 +0000
+Message-ID: <99074.c702176038@nixpkgs.nixlore.dev>
+In-Reply-To: <99074@nixpkgs.nixlore.dev>
+References: <99074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99279#issuecomment-702174987
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99074#issuecomment-702176038
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we include such a hack a comment in the package would go a long way.
-
-Also please recheck https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md, specifically with regard to commit messages.
+Wouldn't it make sense to add a module as well though?
