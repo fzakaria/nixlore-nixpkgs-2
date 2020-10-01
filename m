@@ -1,33 +1,32 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Chili-Man" <Chili-Man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.ldap3: 2.8 -> 2.8.1
-Date: Wed, 30 Sep 2020 23:44:45 +0000
-Message-ID: <99205.r499887414@nixpkgs.nixlore.dev>
-In-Reply-To: <99205@nixpkgs.nixlore.dev>
-References: <99205@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform_0_13: 0.13.3 -> 0.13.4
+Date: Thu, 01 Oct 2020 00:34:12 +0000
+Message-ID: <99209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99205#pullrequestreview-499887414
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99209
+X-GitHub-Login: Chili-Man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+https://github.com/hashicorp/terraform/blob/v0.13/CHANGELOG.md#0134-september-30-2020
 
-LGTM
+###### Things done
 
-Result of nixpkgs-review pr 99205 [1](https://github.com/Mic92/nixpkgs-review)  11 packages built:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- apache-airflow (python37Packages.apache-airflow)
-- matrix-synapse-plugins.matrix-synapse-ldap3
-- mitmproxy (python38Packages.mitmproxy)
-- python27Packages.ldap3
-- python37Packages.jupyterhub-ldapauthenticator
-- python37Packages.ldap3
-- python37Packages.mitmproxy
-- python37Packages.privacyidea
-- python38Packages.jupyterhub-ldapauthenticator
-- python38Packages.ldap3
-- python38Packages.privacyidea
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99209
+base-commit: e7fe577d9803885d1191c6612b95c246cb605dde
