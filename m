@@ -1,30 +1,35 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Add TabNine cli and completion-tabnine vim plugin
-Date: Thu, 01 Oct 2020 17:07:30 +0000
-Message-ID: <99264.rc498394501@nixpkgs.nixlore.dev>
-In-Reply-To: <99264.patch.1a64843a8494@nixpkgs.nixlore.dev>
-References: <99264@nixpkgs.nixlore.dev> <99264.patch.1a64843a8494@nixpkgs.nixlore.dev>
+Date: Thu, 01 Oct 2020 17:08:42 +0000
+Message-ID: <99264.r500552240@nixpkgs.nixlore.dev>
+In-Reply-To: <99264@nixpkgs.nixlore.dev>
+References: <99264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99264#discussion_r498394501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99264#pullrequestreview-500552240
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/tabnine/default.nix b/pkgs/development/tools/tabnine/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  version = "3.1.1";
-> +
-> +  src = fetchurl {
-> +    url = "https://update.tabnine.com/${version}/${target}/TabNine";
-> +    sha256 = "w+Ufy4pICfQmseKCeohEQIP0VD6YrkYTEn41HX40Zlw=";
-> +  };
-> +
-> +  phases = [ "installPhase" ];
+missing update commit
 
-specifying individual phases is deprecated
-```suggestion
-  dontBuild = true;
+When adding new vim plugins, please follow [directions for adding new vim plugins](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/vim.section.md#adding-new-plugins-to-nixpkgs).
+
+The steps should roughly be:
 ```
+git checkout -b <branch-name>
+GITHUB_API_TOKEN=[personal token] ./pkgs/misc/vim-plugins/update.py --add "[owner]/[name]"
+git push <fork> <branch>
+```
+you should see the following in your commit history:
+```
+vimPlugins: update
+vimPlugins.[name]: init at <date>
+```
+If the package needs additional patching or you want to include a meta section, please put the related changes in `pkgs/misc/vim-plugins/overrides.nix`. Do not edit the generated.nix, as those changes will be lost next update.
+
+Why GITHUB_API_TOKEN?
+Github limits github queries to 100/hr if you're a guest, but if you have a personal token, it will raise it to 5000/hr. The vim plugin update script will query the repositories to see what the latest release was, which will exceed the unauthenticated query limit.
+
+For documentation on creating a token, please refer [to the official docs](https://docs.github.com/en/free-pro-team@latest/github/authenticating-to-github/creating-a-personal-access-token#creating-a-token)
