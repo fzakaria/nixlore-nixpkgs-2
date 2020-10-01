@@ -1,34 +1,35 @@
-From: "clefru" <clefru@users.noreply.github.com>
+From: "Henri Menke" <henrimenke@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zfsUnstable: 2.0.0-rc1 -> 2.0.0-rc2
-Date: Thu, 01 Oct 2020 13:12:08 +0000
-Message-ID: <99271@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zfsUnstable: 2.0.0-rc1 -> 2.0.0-rc2
+Date: Thu, 01 Oct 2020 13:12:09 +0000
+Message-ID: <99271.patch.cda8bdcd8487@nixpkgs.nixlore.dev>
+In-Reply-To: <99271@nixpkgs.nixlore.dev>
+References: <99271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99271/commits/cda8bdcd84878931654c1b73473efe3cdf6c203a
 X-GitHub-Login: clefru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 (cherry picked from commit a115901f722c8e61bc19882bfac2cdc79503498b)
-
-###### Motivation for this change
-cherry-picking zfsUnstable from master.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99271
-base-commit: bfbe4de06db49ebcd028c48f8aa1d9a2d9435a81
+ pkgs/os-specific/linux/zfs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+index 27e26b13a533..2597e313d528 100644
+--- a/pkgs/os-specific/linux/zfs/default.nix
++++ b/pkgs/os-specific/linux/zfs/default.nix
+@@ -207,9 +207,9 @@ in {
+     # incompatibleKernelVersion = "4.19";
+ 
+     # this package should point to a version / git revision compatible with the latest kernel release
+-    version = "2.0.0-rc1";
++    version = "2.0.0-rc2";
+ 
+-    sha256 = "0d1m5zwgqzfwbscvb60zvzkjgl5nkbvas22vjsyci3xygz0qwjsb";
++    sha256 = "0zzq2gjxhzh9agb3hd2xdjgdsmlpids0frhqws2mgml0q176fyxy";
+     isUnstable = true;
+   };
+ }
