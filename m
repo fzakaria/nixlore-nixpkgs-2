@@ -1,15 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "umazalakain" <umazalakain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] perlPackages.TextDiffFormattedHTML: init at 0.08
-Date: Thu, 01 Oct 2020 14:36:35 +0000
-Message-ID: <99169.merged.1601562995@nixpkgs.nixlore.dev>
-In-Reply-To: <99169@nixpkgs.nixlore.dev>
-References: <99169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams: remove rect-overlay -- causes desktop sharing to break without a composer
+Date: Thu, 01 Oct 2020 14:36:40 +0000
+Message-ID: <99279.c702179805@nixpkgs.nixlore.dev>
+In-Reply-To: <99279@nixpkgs.nixlore.dev>
+References: <99279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99169
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99279#issuecomment-702179805
+X-GitHub-Login: umazalakain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 874cf0575bd6a52925c793607460d410a139f6cb.
+@mweinelt thanks for the review, how does that look?
