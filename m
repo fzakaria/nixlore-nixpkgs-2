@@ -1,85 +1,17 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] skeu: init at 0.5.1
-Date: Thu, 01 Oct 2020 16:58:02 +0000
-Message-ID: <99305.patch.b08ef823649b@nixpkgs.nixlore.dev>
-In-Reply-To: <99305@nixpkgs.nixlore.dev>
-References: <99305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dnadd: init at 1.0.0
+Date: Thu, 01 Oct 2020 16:58:50 +0000
+Message-ID: <99248.c702269137@nixpkgs.nixlore.dev>
+In-Reply-To: <99248@nixpkgs.nixlore.dev>
+References: <99248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99305/commits/b08ef823649b4f1ee5c45b6eccfdf736a9c20a9c
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99248#issuecomment-702269137
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/skeu/default.nix | 46 +++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 ++
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/data/themes/skeu/default.nix
+As a review of a package & Nix expression it looks :+1: ; as a tool I have somewhat the same feedback as @jonringer 
 
-diff --git a/pkgs/data/themes/skeu/default.nix b/pkgs/data/themes/skeu/default.nix
-new file mode 100644
-index 000000000000..1f2f869364ec
---- /dev/null
-+++ b/pkgs/data/themes/skeu/default.nix
-@@ -0,0 +1,46 @@
-+{ stdenv
-+, fetchFromGitHub
-+, gdk-pixbuf
-+, gtk-engine-murrine
-+, gtk_engines
-+, librsvg
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "skeu";
-+  version = "0.5.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "darkomarko42";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "0lbl09p0h493ya978fh7cib68qlmxfxahmbj0mpa3b65ynxda645";
-+  };
-+
-+  buildInputs = [
-+    gdk-pixbuf
-+    gtk_engines
-+    librsvg
-+  ];
-+
-+  propagatedUserEnvPkgs = [
-+    gtk-engine-murrine
-+  ];
-+
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/share/themes
-+    cp -a Skeu* $out/share/themes
-+    runHook postInstall
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "GTK theme with skeuomorphism design";
-+    homepage = "https://www.pling.com/p/1363834/";
-+    license = licenses.gpl3Only;
-+    platforms = platforms.unix;
-+    maintainers = [ maintainers.romildo ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f3b4ebdcb940..8f41c7f90996 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19303,6 +19303,8 @@ in
- 
-   shades-of-gray-theme = callPackage ../data/themes/shades-of-gray { };
- 
-+  skeu = callPackage ../data/themes/skeu { };
-+
-   sweet = callPackage ../data/themes/sweet { };
- 
-   mime-types = callPackage ../data/misc/mime-types { };
+I just worry about namespacing now in nixpkgs too with the number of pkgs present & how easy it's become for everyone to submit their own tool.
