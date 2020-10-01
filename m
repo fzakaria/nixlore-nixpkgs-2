@@ -1,47 +1,23 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.pyscreenshot: add missing pillow dependency
-Date: Thu, 01 Oct 2020 15:30:59 +0000
-Message-ID: <99292.patch.46159bcf20d0@nixpkgs.nixlore.dev>
-In-Reply-To: <99292@nixpkgs.nixlore.dev>
-References: <99292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] r128gain: 1.0.1 -> 1.0.3
+Date: Thu, 01 Oct 2020 15:31:08 +0000
+Message-ID: <99199.rc498335514@nixpkgs.nixlore.dev>
+In-Reply-To: <99199.patch.5fb64f9ab2a7@nixpkgs.nixlore.dev>
+References: <99199@nixpkgs.nixlore.dev> <99199.patch.5fb64f9ab2a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99292/commits/46159bcf20d0d748405d5a51550b1600127b6bf1
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99199#discussion_r498335514
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyscreenshot/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/pkgs/applications/audio/r128gain/ffmpeg-location.patch b/pkgs/applications/audio/r128gain/ffmpeg-location.patch
+> @@ -14,7 +12,7 @@ index 53fc3ef..f144e15 100755
+>  @@ -156,7 +156,7 @@ def get_r128_loudness(audio_filepaths, *, calc_peak=True, enable_ffmpeg_threadin
+>                                        os.devnull,
+>                                        **additional_ffmpeg_args,
+> -                                      f="null"),
+> +                                      f="null").global_args("-hide_banner", "-nostats"),
 
-diff --git a/pkgs/development/python-modules/pyscreenshot/default.nix b/pkgs/development/python-modules/pyscreenshot/default.nix
-index 7967caf61782..ec67b7649ea9 100644
---- a/pkgs/development/python-modules/pyscreenshot/default.nix
-+++ b/pkgs/development/python-modules/pyscreenshot/default.nix
-@@ -6,6 +6,7 @@
- , entrypoint2
- , jeepney
- , mss
-+, pillow
- }:
- 
- buildPythonPackage rec {
-@@ -20,6 +21,7 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [
-     EasyProcess
-     entrypoint2
-+    pillow
-   ] ++ lib.optionals (isPy3k) [
-     jeepney
-     mss
-@@ -28,6 +30,8 @@ buildPythonPackage rec {
-   # recursive dependency on pyvirtualdisplay
-   doCheck = false;
- 
-+  pythonImportsCheck = [ "pyscreenshot" ];
-+
-   meta = with lib; {
-     description = "python screenshot";
-     homepage = "https://github.com/ponty/pyscreenshot";
+Does the `-hide_banner` and `-nostats` belong here? Seems unrelated to the ffmpeg change, and if its not nixos-functionality related the patch probably doesn't belong here. Maybe its something to propose upstream?
