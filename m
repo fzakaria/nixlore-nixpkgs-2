@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] effitask: fix build
-Date: Thu, 01 Oct 2020 22:38:26 +0000
-Message-ID: <99238.merged.1601591906@nixpkgs.nixlore.dev>
-In-Reply-To: <99238@nixpkgs.nixlore.dev>
-References: <99238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams: remove rect-overlay -- causes desktop sharing to break without a composer
+Date: Thu, 01 Oct 2020 22:39:22 +0000
+Message-ID: <99279.c702433837@nixpkgs.nixlore.dev>
+In-Reply-To: <99279@nixpkgs.nixlore.dev>
+References: <99279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99238
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99279#issuecomment-702433837
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c2446f9aaf06e387db02dfa0923d82e85b22d2b.
+Yes please! This has been crippling for me the past week or two :scream:
