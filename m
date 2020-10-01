@@ -1,15 +1,15 @@
 From: "onsails" <onsails@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tabnine: fix build
-Date: Thu, 01 Oct 2020 20:03:38 +0000
-Message-ID: <99312.c702367333@nixpkgs.nixlore.dev>
+Date: Thu, 01 Oct 2020 20:04:18 +0000
+Message-ID: <99312.c702367653@nixpkgs.nixlore.dev>
 In-Reply-To: <99312@nixpkgs.nixlore.dev>
 References: <99312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99312#issuecomment-702367333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99312#issuecomment-702367653
 X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps nix store is read-only on NixOS only.
+@GrahamcOfBorg build tabnine
