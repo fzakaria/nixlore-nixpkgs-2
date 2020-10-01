@@ -1,36 +1,36 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] theme-obsidian2: 2.14 -> 2.15
-Date: Thu, 01 Oct 2020 17:08:54 +0000
-Message-ID: <99307.patch.bdf0ed3b87a7@nixpkgs.nixlore.dev>
-In-Reply-To: <99307@nixpkgs.nixlore.dev>
-References: <99307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyelftools: 0.26 -> unstable-09-23
+Date: Thu, 01 Oct 2020 17:13:45 +0000
+Message-ID: <99202.rc498397883@nixpkgs.nixlore.dev>
+In-Reply-To: <99202.patch.bfa1a7d80ed6@nixpkgs.nixlore.dev>
+References: <99202@nixpkgs.nixlore.dev> <99202.patch.bfa1a7d80ed6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99307/commits/bdf0ed3b87a73545b2d75320e33316d0dbb4985f
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99202#discussion_r498397883
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/obsidian2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/pyelftools/default.nix b/pkgs/development/python-modules/pyelftools/default.nix
+> @@ -1,31 +1,34 @@
+> [...]
+> +    rev = "ab84e68837113b2d700ad379d94c1dd4a73125ea";
+> +    sha256 = "sha256-O7l1kj0k8bOSOtZJVzS674oVnM+X3oP00Ybs0qjb64Q=";
+>    };
+>  
+> +  doCheck = stdenv.is64bit;
+> +
+>    checkPhase = ''
+> +    patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" test/external_tools/readelf
 
-diff --git a/pkgs/data/themes/obsidian2/default.nix b/pkgs/data/themes/obsidian2/default.nix
-index cb6cd686aca5..cb2660ed058c 100644
---- a/pkgs/data/themes/obsidian2/default.nix
-+++ b/pkgs/data/themes/obsidian2/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "theme-obsidian2";
--  version = "2.14";
-+  version = "2.15";
- 
-   src = fetchurl {
-     url = "https://github.com/madmaxms/theme-obsidian-2/releases/download/v${version}/obsidian-2-theme.tar.xz";
--    sha256 = "0q713s6fwdvbiirzkm91y9xdpc7x7ay432km0fx90vn4s24p718y";
-+    sha256 = "1d6h8jsg8r1jbv2izshhpvlwsrwpi2f2dm461kr1zpwcw5glf9jx";
-   };
- 
-   sourceRoot = ".";
+the other option would be to use nixpkgs readelf tool
+```suggestion
+    # use nixpkgs readelf to avoid platform/architecture differences
+    rm test/external_tools/readelf
+    ln -s ${binutils}/bin/readelf test/external_tools/readelf
+```
+
+not sure what your preference would be.
+
+Although, if the tests don't allow for architecture or platform changes, then the tests would be worthless...
