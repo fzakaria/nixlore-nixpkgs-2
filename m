@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pyelftools: 0.26 -> unstable-09-23
-Date: Thu, 01 Oct 2020 06:42:09 +0000
-Message-ID: <99202.rc498015214@nixpkgs.nixlore.dev>
-In-Reply-To: <99202.patch.bfa1a7d80ed6@nixpkgs.nixlore.dev>
-References: <99202@nixpkgs.nixlore.dev> <99202.patch.bfa1a7d80ed6@nixpkgs.nixlore.dev>
+Date: Thu, 01 Oct 2020 06:42:40 +0000
+Message-ID: <99202.rc498015442@nixpkgs.nixlore.dev>
+In-Reply-To: <99202.rc498015214@nixpkgs.nixlore.dev>
+References: <99202@nixpkgs.nixlore.dev> <99202.rc498015214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99202#discussion_r498015214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99202#discussion_r498015442
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" test/external_tools/readelf
 >      ${python.interpreter} test/all_tests.py
 
-looks like other packages are overriding this and pulling from pypi, in which this doesn exist:
-```suggestion
-    if [ -x test/external_tools/readelf ]; then
-       patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" test/external_tools/readelf
-       ${python.interpreter} test/all_tests.py
-    fi
-```
+I would also add a `pythonImportsCheck`
