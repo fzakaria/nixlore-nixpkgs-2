@@ -1,33 +1,44 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.MojoliciousPluginGravatar: init at 0.04
-Date: Thu, 01 Oct 2020 09:14:08 +0000
-Message-ID: <99247@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.MojoliciousPluginGravatar: init at 0.04
+Date: Thu, 01 Oct 2020 09:14:09 +0000
+Message-ID: <99247.patch.10db289ea144@nixpkgs.nixlore.dev>
+In-Reply-To: <99247@nixpkgs.nixlore.dev>
+References: <99247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99247/commits/10db289ea1443314a07257dbae65d14094674822
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds the `Mojolicious::Plugin::Gravatar` Perl module
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99247
-base-commit: 302ef60620d277fc87a8aa58c5c561b62c925651
+ pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 643ad059202b..105c899537f9 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -12950,6 +12950,21 @@ let
+     };
+   };
+ 
++  MojoliciousPluginGravatar = buildPerlPackage {
++    pname = "Mojolicious-Plugin-Gravatar";
++    version = "0.04";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/K/KO/KOORCHIK/Mojolicious-Plugin-Gravatar-0.04.tar.gz";
++      sha256 = "a49f970c6c70f9930b304a752163cb95f1d998712f79cb13640832e4b7b675dd";
++    };
++    propagatedBuildInputs = [ Mojolicious ];
++    meta = {
++      description = "Globally Recognized Avatars for Mojolicious";
++      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
++      maintainers = with maintainers; [ sgo ];
++    };
++  };
++
+   MojoliciousPluginMail = buildPerlModule {
+     pname = "Mojolicious-Plugin-Mail";
+     version = "1.5";
