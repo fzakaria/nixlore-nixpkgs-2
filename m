@@ -1,15 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] man-pages: Make it findable by manpages
-Date: Thu, 01 Oct 2020 22:56:08 +0000
-Message-ID: <99051.c702438702@nixpkgs.nixlore.dev>
-In-Reply-To: <99051@nixpkgs.nixlore.dev>
-References: <99051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wxGTK31: 3.1.3 -> 3.1.4 + python3Packages.wxpython_4_1: init at 4.1.0
+Date: Thu, 01 Oct 2020 23:54:19 +0000
+Message-ID: <98951.r500789896@nixpkgs.nixlore.dev>
+In-Reply-To: <98951@nixpkgs.nixlore.dev>
+References: <98951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99051#issuecomment-702438702
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98951#pullrequestreview-500789896
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for fixing this :+1:
+if you can get pwsafe to build, i will merge this. Looks like upstream doesn't support it yet, so you may have to do some overriding for that package.
+
+I would just feel bad for pwsafe users to have their tool broken
+
+cc @c0bw3b  @pjones
