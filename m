@@ -1,27 +1,37 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "yihuang" <yihuang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/workflows: add auto label merge conflicts
-Date: Thu, 01 Oct 2020 00:55:27 +0000
-Message-ID: <99064.c701723943@nixpkgs.nixlore.dev>
-In-Reply-To: <99064@nixpkgs.nixlore.dev>
-References: <99064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openethereum: linux -> unix, remove systemd from buildInputs
+Date: Thu, 01 Oct 2020 02:05:46 +0000
+Message-ID: <99212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99064#issuecomment-701723943
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99212
+X-GitHub-Login: yihuang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.github.com/en/free-pro-team@latest/actions/reference/usage-limits-billing-and-administration#usage-limits
+###### Motivation for this change
 
-> API requests - You can execute up to 1000 API requests in an hour across all actions within a repository. If exceeded, additional API calls will fail, which might cause jobs to fail.
+openethereum don't build on macos.
 
-https://docs.github.com/en/free-pro-team@latest/actions/hosting-your-own-runners/about-self-hosted-runners#usage-limits
+###### Things done
 
-~~Self-hosted seems to have the same limit but it it counted separately from github-hosted.~~
+remove the systemd dependency on mac, add `darwin.Security` dependency to fix link issue.
 
-Looks the 1000 does include self-hosted.
-___
-> Do we have a way to pay GitHub for more API quota?
+I'm not sure is the `systemd` dependency used at all, i don't have any issue to build on mac by removing it.
 
-No idea, sorry.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99212
+base-commit: e7fe577d9803885d1191c6612b95c246cb605dde
