@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rustscan: 1.8.0 -> 1.10.1
-Date: Thu, 01 Oct 2020 00:29:17 +0000
-Message-ID: <98410.c701716077@nixpkgs.nixlore.dev>
-In-Reply-To: <98410@nixpkgs.nixlore.dev>
-References: <98410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firmwareLinuxNonFree: 2020-05-19 -> 2020-09-18
+Date: Thu, 01 Oct 2020 06:43:34 +0000
+Message-ID: <98420.c701924221@nixpkgs.nixlore.dev>
+In-Reply-To: <98420@nixpkgs.nixlore.dev>
+References: <98420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98410#issuecomment-701716077
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98420#issuecomment-701924221
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I finally set up a Vagrant box to properly test with sandbox. :tada:
+@NeQuissimus, the maintainer of this package does not appear to be active. Since you update the Linux package, could you please consider merging this or point me towards the right person.
