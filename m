@@ -1,17 +1,22 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] delly: 0.8.2 -> 0.8.5
-Date: Thu, 01 Oct 2020 08:11:42 +0000
-Message-ID: <99128.c701969191@nixpkgs.nixlore.dev>
-In-Reply-To: <99128@nixpkgs.nixlore.dev>
-References: <99128@nixpkgs.nixlore.dev>
+Subject: systemd.lib was removed
+Date: Thu, 01 Oct 2020 08:23:08 +0000
+Message-ID: <99240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99128#issuecomment-701969191
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99240
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hm... I think it is actually BSD3 isn't it, not mit? If you can change to bsd3 it would be nice :-)
+**Describe the bug**
 
-Not sure how I got that wrong, I meant to write bsd3.
+#94354 removed `systemd.lib`. Thus anything that had `systemd.lib` in its closure now depends on `systemd`, which causes a significant closure size increase. For instance, the Emacs closure grew by 85 MiB, and `dbus.lib` (which many packages depend on) grew by 119 MiB. Making things worse, `systemd` currently depends on another copy of `systemd`.
+
+**Expected behavior**
+
+We should bring back `systemd.lib`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/99240
