@@ -1,15 +1,25 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] newsboat: 2.20.1 -> 2.21
-Date: Thu, 01 Oct 2020 16:49:18 +0000
-Message-ID: <98471.c702263910@nixpkgs.nixlore.dev>
-In-Reply-To: <98471@nixpkgs.nixlore.dev>
-References: <98471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] suitesparse: 5.7.2 -> 5.8.1
+Date: Thu, 01 Oct 2020 17:06:33 +0000
+Message-ID: <98485.rc498394032@nixpkgs.nixlore.dev>
+In-Reply-To: <98485.rc493032207@nixpkgs.nixlore.dev>
+References: <98485@nixpkgs.nixlore.dev> <98485.rc493032207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98471#issuecomment-702263910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98485#discussion_r498394032
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sikmir I couldn't find evidence for upstream issues with 2.21 and Darwin :/. Are you using actively this newsboat? If yes, maybe we should get help from upstream. If not, I think I'll mark it as broken for Darwin, if we won't find solution. I could also use some help with 2 TODOs in the current expression regarding seemingly old / not currently needed Darwin workarounds. Current version of the PR is marking it as broken, with an added comment for a Darwin specific thing.
+> diff --git a/pkgs/development/libraries/science/math/suitesparse/default.nix b/pkgs/development/libraries/science/math/suitesparse/default.nix
+> @@ -41,8 +44,6 @@ stdenv.mkDerivation rec {
+>      "INSTALL=${placeholder "out"}"
+>      "INSTALL_INCLUDE=${placeholder "dev"}/include"
+>      "JOBS=$(NIX_BUILD_CORES)"
+> -    "BLAS=-lblas"
+> -    "LAPACK=-llapack"
+>      "MY_METIS_LIB=-lmetis"
+>    ] ++ stdenv.lib.optionals blas.isILP64 [
+
+@danieldk the current PR uses `BLAS=-lblas` and `LAPACK=-llapack` as requested.
