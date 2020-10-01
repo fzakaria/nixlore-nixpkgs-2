@@ -1,38 +1,54 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "jerbaroo" <jerbaroo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] knightos-z80e: 0.5.0 -> 0.5.2
-Date: Thu, 01 Oct 2020 13:12:26 +0000
-Message-ID: <99272.patch.87aa20764c19@nixpkgs.nixlore.dev>
-In-Reply-To: <99272@nixpkgs.nixlore.dev>
-References: <99272@nixpkgs.nixlore.dev>
+Subject: Set displayManager wallpaper same as plymouth
+Date: Thu, 01 Oct 2020 13:14:14 +0000
+Message-ID: <99273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99272/commits/87aa20764c199c58729c7cd64c32ba8d1b275d11
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99273
+X-GitHub-Login: jerbaroo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/knightos/z80e/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+Currently the Plymouth splashscreen accepts a path to a logo for styling. While the lightdm accepts a path for a background wallpaper. This makes it very difficult to have a stable background image during the startup sequence.
 
-diff --git a/pkgs/development/tools/knightos/z80e/default.nix b/pkgs/development/tools/knightos/z80e/default.nix
-index 6aad8f687e70..d8f6a1274032 100644
---- a/pkgs/development/tools/knightos/z80e/default.nix
-+++ b/pkgs/development/tools/knightos/z80e/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "z80e";
--  version = "0.5.0";
-+  version = "0.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "KnightOS";
-     repo = "z80e";
-     rev = version;
--    sha256 = "18nnip6nv1pq19bxgd07fv7ci3c5yj8d9cip97a4zsfab7bmbq6k";
-+    sha256 = "0gdv17ynjd6zf3i4hkimd89xkrd8kxas3bf8d5sq54fdicapvkzc";
-   };
- 
-   nativeBuildInputs = [ cmake knightos-scas ];
+The goal is to have a stable background image during startup. Part of the problem is that plymouth does not start early enough (not this issue, see comments [here](https://discourse.nixos.org/t/how-can-i-set-up-silent-boot/4550/7)), and the second part of the problem is that the default display manager does allow for setting a wallpaper the same as Plymouth (this issue).
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. set `boot.plymouth.enable = true;`
+2. set `services.xserver.displayManager.lightdm.enable = true;` 
+3. load configuration and reboot
+
+**Expected behavior**
+a wallpaper that does not flicker or change until the password prompt is show.
+
+**Additional context**
+I could not find an issue related to starting Plymouth in stage 1 instead of stage 2 see comments [here](https://discourse.nixos.org/t/how-can-i-set-up-silent-boot/4550/7). Perhaps an issue should also be created for that.
+
+**Notify maintainers**
+@ElvishJerricco 
+
+**Metadata**
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.67, NixOS, 20.03.3087.b4db68ff563 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.6`
+ - channels(jeremy): `""`
+ - channels(root): `"nixos-20.03.3087.b4db68ff563, nixos-unstable-20.09pre239318.c59ea8b8a0e"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/99273
