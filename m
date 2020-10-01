@@ -1,21 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pillowfight: fix description
-Date: Thu, 01 Oct 2020 06:25:26 +0000
-Message-ID: <99218.r500038646@nixpkgs.nixlore.dev>
-In-Reply-To: <99218@nixpkgs.nixlore.dev>
-References: <99218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.rider: 2020.2.2 -> 2020.2.3
+Date: Thu, 01 Oct 2020 06:26:38 +0000
+Message-ID: <99234.c701916539@nixpkgs.nixlore.dev>
+In-Reply-To: <99234@nixpkgs.nixlore.dev>
+References: <99234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99218#pullrequestreview-500038646
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99234#issuecomment-701916539
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 99234` [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  1 package built:
 
-Result of nixpkgs-review pr 99218 [1](https://github.com/Mic92/nixpkgs-review)
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- jetbrains.rider
