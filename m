@@ -1,50 +1,33 @@
-From: "szlend" <simon@zlender.si>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zncModules.clientbuffer: 2015-08-27 -> 2020-04-24
-Date: Thu, 01 Oct 2020 15:10:54 +0000
-Message-ID: <99289.patch.41f6274c34c1@nixpkgs.nixlore.dev>
-In-Reply-To: <99289@nixpkgs.nixlore.dev>
-References: <99289@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] element-web, element-desktop: 1.7.7 -> 1.7.8
+Date: Thu, 01 Oct 2020 15:11:00 +0000
+Message-ID: <99290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99289/commits/41f6274c34c1d21c7dd5345f4a5113c8c0160483
-X-GitHub-Login: szlend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99290
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/znc/modules.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+###### Motivation for this change
+https://github.com/vector-im/element-desktop/compare/v1.7.7...v1.7.8
+https://github.com/vector-im/element-web/compare/v1.7.7...v1.7.8
 
-diff --git a/pkgs/applications/networking/znc/modules.nix b/pkgs/applications/networking/znc/modules.nix
-index 3fd447b8b096..c045598fc3b5 100644
---- a/pkgs/applications/networking/znc/modules.nix
-+++ b/pkgs/applications/networking/znc/modules.nix
-@@ -39,21 +39,21 @@ in {
- 
-   clientbuffer = zncDerivation rec {
-     name = "znc-clientbuffer-${version}";
--    version = "git-2015-08-27";
-+    version = "git-2020-04-24";
-     module_name = "clientbuffer";
- 
-     src = fetchFromGitHub {
--      owner = "jpnurmi";
-+      owner = "CyberShadow";
-       repo = "znc-clientbuffer";
--      rev = "fe0f368e1fcab2b89d5c94209822d9b616cea840";
--      sha256 = "1s8bqqlwy9kmcpmavil558rd2b0wigjlzp2lpqpcqrd1cg25g4a7";
-+      rev = "2e32d508aa975c0a307d09575a0198f8c56c11fa";
-+      sha256 = "1jaspnrbv3pzsnbysqygc8s8g3q07zx5nlrdpgwv9j8aryg0pcnh";
-     };
- 
-     meta = with stdenv.lib; {
-       description = "ZNC module for client specific buffers";
--      homepage = "https://github.com/jpnurmi/znc-clientbuffer";
-+      homepage = "https://github.com/CyberShadow/znc-clientbuffer";
-       license = licenses.asl20;
--      maintainers = with maintainers; [ hrdinka ];
-+      maintainers = with maintainers; [ hrdinka szlend ];
-     };
-   };
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99290
+base-commit: b3f8d3b80dd23bda34fae767bd63f1eaea54e164
