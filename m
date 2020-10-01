@@ -1,31 +1,37 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] victoriametrics: add passthru.tests
-Date: Thu, 01 Oct 2020 09:59:11 +0000
-Message-ID: <99250@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] victoriametrics: add passthru.tests
+Date: Thu, 01 Oct 2020 09:59:12 +0000
+Message-ID: <99250.patch.1ef22a5d1f98@nixpkgs.nixlore.dev>
+In-Reply-To: <99250@nixpkgs.nixlore.dev>
+References: <99250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99250/commits/1ef22a5d1f9839a2ade975e75b1661c1111d01c8
 X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99250
-base-commit: 33d21a2bff0e7a1e7cd4e0651c69524a24ca48d3
+ pkgs/servers/nosql/victoriametrics/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/nosql/victoriametrics/default.nix b/pkgs/servers/nosql/victoriametrics/default.nix
+index b41861768d86..d74a88474a6c 100644
+--- a/pkgs/servers/nosql/victoriametrics/default.nix
++++ b/pkgs/servers/nosql/victoriametrics/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildGoPackage, fetchFromGitHub }:
++{ lib, buildGoPackage, fetchFromGitHub, nixosTests }:
+ 
+ buildGoPackage rec {
+   pname = "VictoriaMetrics";
+@@ -15,6 +15,8 @@ buildGoPackage rec {
+ 
+   buildFlagsArray = [ "-ldflags=-s -w -X ${goPackagePath}/lib/buildinfo.Version=${version}" ];
+ 
++  passthru.tests = { inherit (nixosTests) victoriametrics; };
++
+   meta = with lib; {
+     homepage = "https://victoriametrics.com/";
+     description = "fast, cost-effective and scalable time series database, long-term remote storage for Prometheus";
