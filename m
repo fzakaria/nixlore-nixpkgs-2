@@ -1,31 +1,33 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] vscode-extensions: update-9
-Date: Thu, 01 Oct 2020 20:47:52 +0000
-Message-ID: <99324@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] vscode-extensions.WakaTime.vscode-wakatime: 4.0.0 -> 4.0.8
+Date: Thu, 01 Oct 2020 20:47:53 +0000
+Message-ID: <99324.patch.6dfc860b1a59@nixpkgs.nixlore.dev>
+In-Reply-To: <99324@nixpkgs.nixlore.dev>
+References: <99324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99324/commits/6dfc860b1a59db5365b42448b8cd10fd8666682b
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99324
-base-commit: c25f55e38b2a989e1dd2a698210ea252290a1645
+ pkgs/misc/vscode-extensions/wakatime/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/vscode-extensions/wakatime/default.nix b/pkgs/misc/vscode-extensions/wakatime/default.nix
+index 30b2f94f1a58..cec0448c346f 100644
+--- a/pkgs/misc/vscode-extensions/wakatime/default.nix
++++ b/pkgs/misc/vscode-extensions/wakatime/default.nix
+@@ -8,8 +8,8 @@ in
+     mktplcRef = {
+       name = "vscode-wakatime";
+       publisher = "WakaTime";
+-      version = "4.0.0";
+-      sha256 = "0bwxz8dg00k8frnvkvcngll5yaf9k7z13dg309vmw8xbdgkiyid4";
++      version = "4.0.8";
++      sha256 = "1yma86x5g8fip388afgg20k3sxpkf8bfn98d3850jg6b3zjlw19r";
+     };
+ 
+     postPatch = ''
