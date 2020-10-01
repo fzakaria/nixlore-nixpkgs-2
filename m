@@ -1,15 +1,15 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spidermonkey: remove spidermonkey_38 -> spidermonkey alias
-Date: Thu, 01 Oct 2020 14:39:10 +0000
-Message-ID: <99172.merged.1601563150@nixpkgs.nixlore.dev>
-In-Reply-To: <99172@nixpkgs.nixlore.dev>
-References: <99172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [20.09] pythonPackages.pyscreenshot: add missing dependencies
+Date: Thu, 01 Oct 2020 14:40:31 +0000
+Message-ID: <99244.c702182408@nixpkgs.nixlore.dev>
+In-Reply-To: <99244@nixpkgs.nixlore.dev>
+References: <99244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99172
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99244#issuecomment-702182408
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3f8d3b80dd23bda34fae767bd63f1eaea54e164.
+Yes, you are right. I’ll add a PR ASAP to `master` and backport it here once accepted. Meanwhile, I mark this pr as draft.
