@@ -1,17 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Create NixOS release criterias
-Date: Thu, 01 Oct 2020 21:42:39 +0000
-Message-ID: <99334.c702413738@nixpkgs.nixlore.dev>
-In-Reply-To: <99334@nixpkgs.nixlore.dev>
-References: <99334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] msglint: init at 1.04
+Date: Thu, 01 Oct 2020 21:42:53 +0000
+Message-ID: <99319.rc498527984@nixpkgs.nixlore.dev>
+In-Reply-To: <99319.patch.0df0d506de2f@nixpkgs.nixlore.dev>
+References: <99319@nixpkgs.nixlore.dev> <99319.patch.0df0d506de2f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99334#issuecomment-702413738
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99319#discussion_r498527984
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can also open a good discussion about what has been missing from NixOS releases for a while.
-One that has bugged me is artwork. The default wallpaper has been the same in desktops for way more than two releases.
-New wallpapers for the release would make having a mascot a lot more meaningful then just a new logo that isn't available in the OS.
+> diff --git a/pkgs/applications/misc/msglint/default.nix b/pkgs/applications/misc/msglint/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    mkdir -p $out/bin
+> +    cp msglint $out/bin/msglint
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description  = "RFC 822/MIME/DSN/MDN/Tracking-Status message validator.";
+> +    homepage     = "https://tools.ietf.org/tools/msglint/";
+> +    downloadPage = "https://tools.ietf.org/tools/msglint/";
+
+`downloadPage` next to `homepage` with the same target is unnecessary imho.
