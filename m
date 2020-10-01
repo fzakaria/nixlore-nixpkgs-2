@@ -1,38 +1,21 @@
-From: "Christian Kampka" <christian@kampka.net>
+From: "onsails" <onsails@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wesnoth: 1.14.13 -> 1.14.14
-Date: Thu, 01 Oct 2020 19:36:30 +0000
-Message-ID: <99320.patch.0954caa3481d@nixpkgs.nixlore.dev>
-In-Reply-To: <99320@nixpkgs.nixlore.dev>
-References: <99320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tabnine: fix build
+Date: Thu, 01 Oct 2020 19:37:19 +0000
+Message-ID: <99312.c702354382@nixpkgs.nixlore.dev>
+In-Reply-To: <99312@nixpkgs.nixlore.dev>
+References: <99312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99320/commits/0954caa3481d5c032a3162af82aec42e603bc0da
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99312#issuecomment-702354382
+X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/wesnoth/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/games/wesnoth/default.nix b/pkgs/games/wesnoth/default.nix
-index ce375392041e..2f971e12c9fd 100644
---- a/pkgs/games/wesnoth/default.nix
-+++ b/pkgs/games/wesnoth/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wesnoth";
--  version = "1.14.13";
-+  version = "1.14.14";
- 
-   src = fetchFromGitHub {
-     rev = version;
-     owner = "wesnoth";
-     repo = "wesnoth";
--    sha256 = "1ka07h4sgmbc24qbaz0pbryx0yk339l4jzg32hy01qdvl2n40w3h";
-+    sha256 = "0rawcm3d1qwf4wxqcbjipl6h30sfv7z70viji28q4givi5hysvka";
-   };
- 
-   nativeBuildInputs = [ cmake pkgconfig ];
+That's the same on debian with nix:
+```
+❯ nix-build ~/dev/os/nixpkgs -A tabnine
+/nix/store/zv71q7nx41x7l83lc8vll4ga844vaa22-tabnine-3.1.1
+❯ ls -l $(realpath ./result/bin/TabNine)
+-r-xr-xr-x 1 wb wb 15837160 Jan  1  1970 /nix/store/0l29blcimkb75b87r1xqlri6sqba198p-TabNine
+```
