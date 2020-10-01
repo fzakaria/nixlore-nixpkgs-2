@@ -1,31 +1,36 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yq: 2.11.0 -> 2.11.1
-Date: Thu, 01 Oct 2020 13:22:06 +0000
-Message-ID: <99275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yq: 2.11.0 -> 2.11.1
+Date: Thu, 01 Oct 2020 13:22:07 +0000
+Message-ID: <99275.patch.63271a09ec4c@nixpkgs.nixlore.dev>
+In-Reply-To: <99275@nixpkgs.nixlore.dev>
+References: <99275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99275/commits/63271a09ec4c1252eed79c685da2b80659381ba9
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99275
-base-commit: f12817d400262b84798c270e8884775f766dc0ea
+ pkgs/development/python-modules/yq/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/yq/default.nix b/pkgs/development/python-modules/yq/default.nix
+index f795a8fdfad6..05f608ff4e9c 100644
+--- a/pkgs/development/python-modules/yq/default.nix
++++ b/pkgs/development/python-modules/yq/default.nix
+@@ -16,11 +16,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "yq";
+-  version = "2.11.0";
++  version = "2.11.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1gp9q5w1bjbw7wmba5hm8ippwvkind0p02n07fqa9jlqglhxhm46";
++    sha256 = "1q4rky0a6n4izmq7slb91a54g8swry1xrbfqxwc8lkd3hhvlxxkl";
+   };
+ 
+   propagatedBuildInputs = [
