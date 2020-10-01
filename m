@@ -1,22 +1,21 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: create options for smaller derivation
-Date: Thu, 01 Oct 2020 08:58:11 +0000
-Message-ID: <98998.rc498089530@nixpkgs.nixlore.dev>
-In-Reply-To: <98998.patch.2e52fca7c81f@nixpkgs.nixlore.dev>
-References: <98998@nixpkgs.nixlore.dev> <98998.patch.2e52fca7c81f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] libvirt: 6.3.0 -> 6.6.0
+Date: Thu, 01 Oct 2020 09:52:44 +0000
+Message-ID: <99043.c702024109@nixpkgs.nixlore.dev>
+In-Reply-To: <99043@nixpkgs.nixlore.dev>
+References: <99043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98998#discussion_r498089530
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99043#issuecomment-702024109
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -18580,8 +18580,22 @@ in
->        bzip2 = null;
->      };
->    };
-> +  systemdMinimal = systemd.override {
+@TredwellGit there [doesn't seem to be a libvirt-6.6.0 release](https://gitlab.com/libvirt/libvirt-perl/-/tags).
 
-Could we also override the `name`  to be `systemd-minimal`?  This way people will be less confused when they see `systemd-v245` two times in their logs when downloading things from cache
+I just checked and `perlPackages.SysVirt` (6.3.0) does build correctly against `libvirt-6.6.0`. [Their commits](/nix/store/xr6566kc7yjgxlxhva7cqnh1kc8ls9yg-perl5.32.0-Sys-Virt-6.3.0) also indicate that the 6.3.0 perl bindings build against 6.6.0 and 6.7.0.  So I think the best course of action is to remove:
+
+```
+assert version == pkgs.libvirt.version; 
+```
