@@ -1,38 +1,19 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] intel-media-driver: 20.2.0 -> 20.3.0
-Date: Thu, 01 Oct 2020 16:02:30 +0000
-Message-ID: <99297.patch.2eddb4a63d3c@nixpkgs.nixlore.dev>
-In-Reply-To: <99297@nixpkgs.nixlore.dev>
-References: <99297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/workflows: add auto label merge conflicts
+Date: Thu, 01 Oct 2020 16:12:30 +0000
+Message-ID: <99064.c702242048@nixpkgs.nixlore.dev>
+In-Reply-To: <99064@nixpkgs.nixlore.dev>
+References: <99064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99297/commits/2eddb4a63d3c6a12485ecf05c3f8853f324fe424
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99064#issuecomment-702242048
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/intel-media-driver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> @zowoq I think it will be really useful for people to filter PRs for review, so I consider solving this a pretty high priority.
 
-diff --git a/pkgs/development/libraries/intel-media-driver/default.nix b/pkgs/development/libraries/intel-media-driver/default.nix
-index c43787c29dd0..cb8c0a1cb145 100644
---- a/pkgs/development/libraries/intel-media-driver/default.nix
-+++ b/pkgs/development/libraries/intel-media-driver/default.nix
-@@ -5,13 +5,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "intel-media-driver";
--  version = "20.2.0";
-+  version = "20.3.0";
- 
-   src = fetchFromGitHub {
-     owner  = "intel";
-     repo   = "media-driver";
-     rev    = "intel-media-${version}";
--    sha256 = "02a9wm7cz0nkpyfwic4a0dfm9bx1d2sybgh5rv0c618pl41mla33";
-+    sha256 = "0dy30g32iqyygap3cm1idbhwnm1p3qvf2j2nzcr9n5im287h5gcr";
-   };
- 
-   cmakeFlags = [
+@ryantm is the intention of this change to make reviewers know that there is a merge conflict, or that ther isn't? :) TBH I don't see how ofborg's labeling merge conflicts is not good enough. I'm not strictly against the idea, but considering our API quota, this will not use up ofborg's quota? I hope it won't.
+
+However, I would have been delighted if some bot would have _commented_ on PRs that there is a merge conflict, and hence notify subscribers of the issue, not only silently label there's a merge conflict.
