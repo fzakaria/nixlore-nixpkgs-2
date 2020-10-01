@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "414owen" <414owen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mpd: 0.21.25 -> 0.22
-Date: Thu, 01 Oct 2020 15:53:55 +0000
-Message-ID: <98869.c702230573@nixpkgs.nixlore.dev>
-In-Reply-To: <98869@nixpkgs.nixlore.dev>
-References: <98869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] iosevka: 3.2.2 -> 3.7.1
+Date: Thu, 01 Oct 2020 15:56:49 +0000
+Message-ID: <99004.r500495035@nixpkgs.nixlore.dev>
+In-Reply-To: <99004@nixpkgs.nixlore.dev>
+References: <99004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98869#issuecomment-702230573
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99004#pullrequestreview-500495035
+X-GitHub-Login: 414owen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also @thoughtpolice doesn't express any objection, so I think this is good to go.
+Approved.
+
+Reviewed-by: 414owen <414owen@users.noreply.github.com>
