@@ -1,15 +1,36 @@
-From: "onsails" <onsails@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tabnine: fix build
-Date: Thu, 01 Oct 2020 20:04:18 +0000
-Message-ID: <99312.c702367653@nixpkgs.nixlore.dev>
-In-Reply-To: <99312@nixpkgs.nixlore.dev>
-References: <99312@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [20.09] freecad: 0.18.4 -> unstable-2020-09-25
+Date: Thu, 01 Oct 2020 20:07:59 +0000
+Message-ID: <99321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99312#issuecomment-702367653
-X-GitHub-Login: onsails
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99321
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build tabnine
+###### Motivation for this change
+ZHF: #97479
+
+Backport of #98845
+
+Some failures on macos, because there are on `master` too, and if I'm going to fix them I should fix them there first and leave this as a straight backport.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99321
+base-commit: 11b4cc52db2af7af9ea5d4740019078a70bf4b09
