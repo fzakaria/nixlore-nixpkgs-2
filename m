@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.pysmb: 1.2.1 -> 1.2.2
-Date: Thu, 01 Oct 2020 04:29:23 +0000
-Message-ID: <99225.patch.3ecdb1f6f961@nixpkgs.nixlore.dev>
-In-Reply-To: <99225@nixpkgs.nixlore.dev>
-References: <99225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.debugpy: 1.0.0b12 -> 1.0.0
+Date: Thu, 01 Oct 2020 04:30:03 +0000
+Message-ID: <99213.rc497977348@nixpkgs.nixlore.dev>
+In-Reply-To: <99213.rc497976702@nixpkgs.nixlore.dev>
+References: <99213@nixpkgs.nixlore.dev> <99213.rc497976702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99225/commits/3ecdb1f6f9614234f00a85c0562fca8bd7e5a3f7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99213#discussion_r497977348
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pysmb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/debugpy/default.nix b/pkgs/development/python-modules/debugpy/default.nix
+> @@ -49,14 +59,23 @@ buildPythonPackage rec {
+> [...]
+>  
+>    # Override default arguments in pytest.ini
+>    checkPhase = "pytest --timeout 0 -n $NIX_BUILD_CORES"
+> -               # gevent fails to import zope.interface with Python 2.7
+> -               + stdenv.lib.optionalString isPy27 " -k 'not test_gevent'";
+> +    # django 1.11 is no longer supported (last version to support Python 2.7) &
+> +    # gevent fails to import zope.interface with Python 2.7
+> +    + stdenv.lib.optionalString isPy27 " -k 'not test_django and not test_gevent'";
 
-diff --git a/pkgs/development/python-modules/pysmb/default.nix b/pkgs/development/python-modules/pysmb/default.nix
-index 605c13c0c9c3..33bff0e39463 100644
---- a/pkgs/development/python-modules/pysmb/default.nix
-+++ b/pkgs/development/python-modules/pysmb/default.nix
-@@ -8,13 +8,13 @@
- 
- buildPythonPackage rec {
-   pname = "pysmb";
--  version = "1.2.1";
-+  version = "1.2.2";
- 
-   src = fetchPypi {
-     inherit pname version;
-     format = "setuptools";
-     extension = "zip";
--    sha256 = "1gkh28m74rf0ic51cxahiyw4sfz3sp3dz0iggsksi917ryyinwmb";
-+    sha256 = "59ccd07537fb2a630b0d8cccd78e80180bcca72150d7322c318e1bdae927e125";
-   };
- 
-   propagatedBuildInputs = [
+This is also a scenario where the `pytestCheckHook` and `disabledTests` could come in handy.
