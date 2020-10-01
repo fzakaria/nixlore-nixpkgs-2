@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pyelftools: 0.26 -> unstable-09-23
-Date: Thu, 01 Oct 2020 17:13:45 +0000
-Message-ID: <99202.rc498397883@nixpkgs.nixlore.dev>
-In-Reply-To: <99202.patch.bfa1a7d80ed6@nixpkgs.nixlore.dev>
-References: <99202@nixpkgs.nixlore.dev> <99202.patch.bfa1a7d80ed6@nixpkgs.nixlore.dev>
+Date: Thu, 01 Oct 2020 17:14:07 +0000
+Message-ID: <99202.rc498398103@nixpkgs.nixlore.dev>
+In-Reply-To: <99202.rc498397883@nixpkgs.nixlore.dev>
+References: <99202@nixpkgs.nixlore.dev> <99202.rc498397883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99202#discussion_r498397883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99202#discussion_r498398103
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,13 +24,4 @@ Content-Transfer-Encoding: 8bit
 >    checkPhase = ''
 > +    patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" test/external_tools/readelf
 
-the other option would be to use nixpkgs readelf tool
-```suggestion
-    # use nixpkgs readelf to avoid platform/architecture differences
-    rm test/external_tools/readelf
-    ln -s ${binutils}/bin/readelf test/external_tools/readelf
-```
-
-not sure what your preference would be.
-
-Although, if the tests don't allow for architecture or platform changes, then the tests would be worthless...
+meh, seems like more headache than it's worth
