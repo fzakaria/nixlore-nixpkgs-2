@@ -1,31 +1,33 @@
-From: "Andrey Kuznetsov" <fear@loathing.in>
+From: "hongchangwu" <hongchangwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] vimPlugins.vim-clap: updated cargoSha256
-Date: Thu, 01 Oct 2020 12:44:36 +0000
-Message-ID: <99264.patch.e50e22038173@nixpkgs.nixlore.dev>
-In-Reply-To: <99264@nixpkgs.nixlore.dev>
-References: <99264@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.dune-configurator: add minimumOCamlVersion
+Date: Thu, 01 Oct 2020 12:49:16 +0000
+Message-ID: <99265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99264/commits/e50e22038173c63cbde0fddbdc7d553a6d75a230
-X-GitHub-Login: onsails
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99265
+X-GitHub-Login: hongchangwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/overrides.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-index 97f506b7f7e7..a7fdc8b5a132 100644
---- a/pkgs/misc/vim-plugins/overrides.nix
-+++ b/pkgs/misc/vim-plugins/overrides.nix
-@@ -598,7 +598,7 @@ self: super: {
-           libiconv
-         ];
- 
--        cargoSha256 = "0qqys51slz85rnx6knjyivnmyq4rj6rrnz7w72kqcl8da8zjbx7b";
-+        cargoSha256 = "QUi3GyAsakAtDQkiVA7ez05s5CixqsVSp92svYmcWdQ=";
-       };
-     in ''
-       ln -s ${maple-bin}/bin/maple $target/bin/maple
+Source: https://github.com/ocaml/opam-repository/blob/master/packages/dune-configurator/dune-configurator.2.7.1/opam#L21
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions: Ubuntu
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99265
+base-commit: cded620f2c27b73e8014660513eb0907dd97613e
