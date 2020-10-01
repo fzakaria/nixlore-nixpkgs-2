@@ -1,31 +1,85 @@
-From: "hloeffler" <hloeffler@users.noreply.github.com>
+From: =?utf-8?q?Hauke_L=C3=B6ffler?= <hloeffler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] rgxg: Init at 0.1.2
-Date: Thu, 01 Oct 2020 16:45:49 +0000
-Message-ID: <99302@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] rgxg init
+Date: Thu, 01 Oct 2020 16:45:50 +0000
+Message-ID: <99302.patch.cc99f0daa966@nixpkgs.nixlore.dev>
+In-Reply-To: <99302@nixpkgs.nixlore.dev>
+References: <99302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99302/commits/cc99f0daa966af8d52c7e11797edaa1b6fa13716
 X-GitHub-Login: hloeffler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99302
-base-commit: 1cf738a9937f2e72b2343578f51650b84bc5eee0
+ maintainers/maintainer-list.nix  |  6 ++++++
+ pkgs/tools/text/rgxg/default.nix | 30 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix  |  2 ++
+ 3 files changed, 38 insertions(+)
+ create mode 100644 pkgs/tools/text/rgxg/default.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 33e34fbab333..8c1bd1c570f3 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9716,4 +9716,10 @@
+       fingerprint = "D446 E58D 87A0 31C7 EC15  88D7 B461 2924 45C6 E696";
+     }];
+   };
++  hloeffler = {
++    name = "Hauke Löffler";
++    email = "nix@hauke-loeffler.de";
++    github = "hloeffler";
++    githubId = 6627191;
++  };
+ }
+diff --git a/pkgs/tools/text/rgxg/default.nix b/pkgs/tools/text/rgxg/default.nix
+new file mode 100644
+index 000000000000..94bba3cbb350
+--- /dev/null
++++ b/pkgs/tools/text/rgxg/default.nix
+@@ -0,0 +1,30 @@
++{ stdenv, fetchurl }:
++
++stdenv.mkDerivation rec {
++  pname = "rgxg";
++  version = "0.1.2";
++
++  src = fetchurl {
++    url = "https://github.com/rgxg/rgxg/releases/download/v${version}/rgxg-${version}.tar.gz";
++    sha256 = "554741f95dcc320459875c248e2cc347b99f809d9555c957d763d3d844e917c6";
++  };
++
++  outputs = [ "bin" "doc" "man" "dev" "lib" "out" ];
++
++ doInstallCheck = true;
++ installCheckTarget = "check";
++
++ postInstallCheck = ''
++   $bin/bin/rgxg help >/dev/null
++ '';
++
++  meta = with stdenv.lib; {
++    description = ''rgxg (ReGular eXpression Generator) is a C library and a command-line tool
++    to generate (extended) regular expressions.'';
++    license = licenses.zlib;
++    maintainers = with maintainers; [ hloeffler ];
++    homepage = "https://rgxg.github.io/";
++    downloadPage = "https://github.com/rgxg/rgxg/releases";
++    inherit version;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f3b4ebdcb940..efec953e86c3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9581,6 +9581,8 @@ in
+ 
+   rgbds = callPackage ../development/compilers/rgbds { };
+ 
++  rgxg = callPackage ../tools/text/rgxg { };
++
+   rocclr = callPackage ../development/libraries/rocclr {
+     inherit (llvmPackages_rocm) clang;
+   };
