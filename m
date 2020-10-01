@@ -1,17 +1,35 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/httpd: remove unnecessary sendmail configuration
-Date: Thu, 01 Oct 2020 11:20:53 +0000
-Message-ID: <99251.r500246236@nixpkgs.nixlore.dev>
-In-Reply-To: <99251@nixpkgs.nixlore.dev>
-References: <99251@nixpkgs.nixlore.dev>
+Subject: services.xserver.wacom.enable is broken
+Date: Thu, 01 Oct 2020 11:21:04 +0000
+Message-ID: <99258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99251#pullrequestreview-500246236
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99258
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Describe the bug**
 
-Reviewed-by: aanderse <aanderse@users.noreply.github.com>
+In 20.09, setting
+```
+services.xserver.wacom.enable = true;
+```
+
+gives:
+
+```
+error: --- UndefinedVarError ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- nix
+at: (314:62) in file: /nix/store/j769v7iyzkkjgrc1gfqdvqb2qcyzpx4q-source/nixos/modules/services/x11/desktop-managers/plasma5.nix
+
+   313|         ++ lib.optionals config.services.samba.enable [ kdenetwork-filesharing pkgs.samba ]
+   314|         ++ lib.optional config.services.xserver.wacom.enable wacomtablet;
+      |                                                              ^
+   315| 
+
+undefined variable 'wacomtablet'
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/99258
