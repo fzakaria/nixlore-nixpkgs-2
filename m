@@ -1,38 +1,65 @@
-From: "georgewhewell" <georgewhewell@users.noreply.github.com>
+From: "georgewhewell" <georgerw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kodi: remove jre override, use jre_headless
-Date: Thu, 01 Oct 2020 10:50:57 +0000
-Message-ID: <99255@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kodi: remove jre override, use headless
+Date: Thu, 01 Oct 2020 10:50:58 +0000
+Message-ID: <99255.patch.7e55b0b95c6b@nixpkgs.nixlore.dev>
+In-Reply-To: <99255@nixpkgs.nixlore.dev>
+References: <99255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99255/commits/7e55b0b95c6b85feb36098920b6791f461957ef4
 X-GitHub-Login: georgewhewell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since https://github.com/NixOS/nixpkgs/pull/89731 is merged we can remove jre override on kodi builds.
-
-Also, we can use headless build which reduce dependency tree a bit, useful for ARM platforms
-
-tested on x86
-
-###### Motivation for this change
-reduce dependency tree on ARM
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99255
-base-commit: 6aa4df7f451934ee68f3a6329582a05e048a010a
+ pkgs/applications/video/kodi/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix          | 6 +-----
+ 2 files changed, 3 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/video/kodi/default.nix b/pkgs/applications/video/kodi/default.nix
+index 56788ae4f10e..fcbb546a1fa1 100644
+--- a/pkgs/applications/video/kodi/default.nix
++++ b/pkgs/applications/video/kodi/default.nix
+@@ -3,7 +3,7 @@
+ , libgcrypt, libgpgerror, libunistring
+ , boost, avahi, lame, autoreconfHook
+ , gettext, pcre-cpp, yajl, fribidi, which
+-, openssl, gperf, tinyxml2, taglib, libssh, swig, jre
++, openssl, gperf, tinyxml2, taglib, libssh, swig, jre_headless
+ , libxml2, systemd
+ , alsaLib, libGLU, libGL, glew, fontconfig, freetype, ftgl
+ , libjpeg, libpng, libtiff
+@@ -211,7 +211,7 @@ in stdenv.mkDerivation {
+       which
+       pkgconfig gnumake
+       autoconf automake libtool # still needed for some components. Check if that is the case with 19.0
+-      jre yasm gettext python2Packages.python flatbuffers
++      jre_headless yasm gettext python2Packages.python flatbuffers
+ 
+       # for TexturePacker
+       giflib zlib libpng libjpeg lzo
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 74d17ec44be2..7b9ac277f8ea 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24254,18 +24254,14 @@ in
+     gtk = gtk2;
+   };
+ 
+-  kodiPlain = callPackage ../applications/video/kodi {
+-    jre = jre8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
+-  };
++  kodiPlain = callPackage ../applications/video/kodi { };
+ 
+   kodiPlainWayland = callPackage ../applications/video/kodi {
+     useWayland = true;
+-    jre = jre8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
+   };
+ 
+   kodiGBM = callPackage ../applications/video/kodi {
+     useGbm = true;
+-    jre = jre8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
+   };
+ 
+   kodiPlugins = recurseIntoAttrs (callPackage ../applications/video/kodi/plugins.nix {});
