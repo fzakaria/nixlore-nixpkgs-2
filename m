@@ -1,33 +1,38 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mrtrix: 3.0.0 -> 3.0.2
-Date: Thu, 01 Oct 2020 02:23:31 +0000
-Message-ID: <99214@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mrtrix: 3.0.0 -> 3.0.2
+Date: Thu, 01 Oct 2020 02:23:32 +0000
+Message-ID: <99214.patch.a94d0fe67524@nixpkgs.nixlore.dev>
+In-Reply-To: <99214@nixpkgs.nixlore.dev>
+References: <99214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99214/commits/a94d0fe6752450ebef97adecbc13a6c343b2c8ba
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#### Motivation for this change
-
-Bugfix update.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [NA] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99214
-base-commit: e7fe577d9803885d1191c6612b95c246cb605dde
+ pkgs/applications/science/biology/mrtrix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/biology/mrtrix/default.nix b/pkgs/applications/science/biology/mrtrix/default.nix
+index 528277e05e38..e0b122778d1b 100644
+--- a/pkgs/applications/science/biology/mrtrix/default.nix
++++ b/pkgs/applications/science/biology/mrtrix/default.nix
+@@ -5,13 +5,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "mrtrix";
+-  version = "3.0.0";
++  version = "3.0.2";
+ 
+   src = fetchFromGitHub {
+     owner  = "MRtrix3";
+     repo   = "mrtrix3";
+     rev    = version;
+-    sha256 = "1vvmmbw3m0bdfwp4szr62ygzsvkj0ss91cx5zlkspsr1rff05f9b";
++    sha256 = "0p4d1230j6664rnb9l65cpyfj9ncbcm39yv1r9y77br9rkkv1za3";
+     fetchSubmodules = true;
+   };
+ 
