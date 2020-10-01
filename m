@@ -1,31 +1,31 @@
-From: "onsails" <onsails@users.noreply.github.com>
+From: "Andrey Kuznetsov" <fear@loathing.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.vim-clap: specify meta.platforms
-Date: Thu, 01 Oct 2020 12:57:45 +0000
-Message-ID: <99268@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.vim-clap: specify meta.platforms
+Date: Thu, 01 Oct 2020 12:57:46 +0000
+Message-ID: <99268.patch.7f30e2f092d3@nixpkgs.nixlore.dev>
+In-Reply-To: <99268@nixpkgs.nixlore.dev>
+References: <99268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99268/commits/7f30e2f092d3740bf862fa58007b8e0ebf8cdd0f
 X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99268
-base-commit: 5c18896aaf60fd665bc4f35a2fec2b7bc1e09cd2
+ pkgs/misc/vim-plugins/overrides.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+index 3874a85c191a..6f20df749b21 100644
+--- a/pkgs/misc/vim-plugins/overrides.nix
++++ b/pkgs/misc/vim-plugins/overrides.nix
+@@ -602,6 +602,8 @@ self: super: {
+     in ''
+       ln -s ${maple-bin}/bin/maple $target/bin/maple
+     '';
++
++    meta.platforms = stdenv.lib.platforms.all;
+   });
+ } // (
+   let
