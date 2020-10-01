@@ -1,37 +1,51 @@
-From: "yihuang" <yihuang@users.noreply.github.com>
+From: "yihuang" <yi.codeplayer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openethereum: linux -> unix, remove systemd from buildInputs
-Date: Thu, 01 Oct 2020 02:05:46 +0000
-Message-ID: <99212@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openethereum: linux -> unix, remove systemd from buildInputs
+Date: Thu, 01 Oct 2020 02:05:47 +0000
+Message-ID: <99212.patch.ce07fef9f4ca@nixpkgs.nixlore.dev>
+In-Reply-To: <99212@nixpkgs.nixlore.dev>
+References: <99212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99212/commits/ce07fef9f4cadd7fcc3adfc4b25ccdad187d1336
 X-GitHub-Login: yihuang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-openethereum don't build on macos.
-
-###### Things done
-
-remove the systemd dependency on mac, add `darwin.Security` dependency to fix link issue.
-
-I'm not sure is the `systemd` dependency used at all, i don't have any issue to build on mac by removing it.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99212
-base-commit: e7fe577d9803885d1191c6612b95c246cb605dde
+ pkgs/applications/blockchains/openethereum/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/openethereum/default.nix b/pkgs/applications/blockchains/openethereum/default.nix
+index 7d5acc62050d..8ff65ec92a9d 100644
+--- a/pkgs/applications/blockchains/openethereum/default.nix
++++ b/pkgs/applications/blockchains/openethereum/default.nix
+@@ -5,7 +5,9 @@
+ , llvmPackages
+ , openssl
+ , pkg-config
++, stdenv
+ , systemd
++, darwin
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -31,7 +33,9 @@ rustPlatform.buildRustPackage rec {
+     pkg-config
+   ];
+ 
+-  buildInputs = [ openssl systemd ];
++  buildInputs = [ openssl ]
++    ++ stdenv.lib.optionals stdenv.isLinux [ systemd ]
++    ++ stdenv.lib.optionals stdenv.isDarwin [ darwin.Security ];
+ 
+   cargoBuildFlags = [ "--features final" ];
+ 
+@@ -43,6 +47,6 @@ rustPlatform.buildRustPackage rec {
+     homepage = "http://parity.io/ethereum";
+     license = licenses.gpl3;
+     maintainers = with maintainers; [ akru xrelkd ];
+-    platforms = platforms.linux;
++    platforms = stdenv.lib.platforms.unix;
+   };
+ }
