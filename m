@@ -1,98 +1,32 @@
-From: "MetaDark" <kira.bruneau@gmail.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.debugpy: 1.0.0b12 -> 1.0.0
-Date: Thu, 01 Oct 2020 02:14:41 +0000
-Message-ID: <99213.patch.abfbca91e70e@nixpkgs.nixlore.dev>
-In-Reply-To: <99213@nixpkgs.nixlore.dev>
-References: <99213@nixpkgs.nixlore.dev>
+Subject: Re: RFP: Lomiri (Unity8) desktop environment
+Date: Thu, 01 Oct 2020 02:19:37 +0000
+Message-ID: <99090.c701748963@nixpkgs.nixlore.dev>
+In-Reply-To: <99090@nixpkgs.nixlore.dev>
+References: <99090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99213/commits/abfbca91e70eb797a22f70697251662c339fc8de
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99090#issuecomment-701748963
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also fixes the Python 2.7 build
----
- .../python-modules/debugpy/default.nix        | 50 ++++++++++++++-----
- 1 file changed, 38 insertions(+), 12 deletions(-)
+> - Lomiri? Or Unity8?
 
-diff --git a/pkgs/development/python-modules/debugpy/default.nix b/pkgs/development/python-modules/debugpy/default.nix
-index 2d11dee64a8b..52f23f437a60 100644
---- a/pkgs/development/python-modules/debugpy/default.nix
-+++ b/pkgs/development/python-modules/debugpy/default.nix
-@@ -1,19 +1,30 @@
--{ stdenv, buildPythonPackage, fetchFromGitHub
--, substituteAll, gdb
--, colorama, django, flask, gevent, psutil, pytest
--, pytest-timeout, pytest_xdist, requests
-+{ lib
-+, stdenv
-+, buildPythonPackage
-+, fetchFromGitHub
-+, substituteAll
-+, gdb
-+, colorama
-+, flask
-+, psutil
-+, pytest-timeout
-+, pytest_xdist
-+, pytestCheckHook
-+, requests
- , isPy27
-+, django
-+, gevent
- }:
- 
- buildPythonPackage rec {
-   pname = "debugpy";
--  version = "1.0.0b12";
-+  version = "1.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "Microsoft";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0sz33aq5qldl7kh4qjf5w3d08l9s77ipcj4i9wfklj8f6vf9w1wh";
-+    sha256 = "1cxwbq97n5pfmq0hji1ybbc6i1jg5bjy830dq23zqxbwxxwjx98m";
-   };
- 
-   patches = [
-@@ -49,16 +60,31 @@ buildPythonPackage rec {
-   )'';
- 
-   checkInputs = [
--    colorama django flask gevent psutil pytest
--    pytest-timeout pytest_xdist requests
-+    colorama
-+    flask
-+    psutil
-+    pytest-timeout
-+    pytest_xdist
-+    pytestCheckHook
-+    requests
-+  ] ++ lib.optionals (!isPy27) [
-+    django
-+    gevent
-   ];
- 
-   # Override default arguments in pytest.ini
--  checkPhase = "pytest --timeout 0 -n $NIX_BUILD_CORES"
--               # gevent fails to import zope.interface with Python 2.7
--               + stdenv.lib.optionalString isPy27 " -k 'not test_gevent'";
-+  pytestFlagsArray = [ "--timeout=0" "-n=$NIX_BUILD_CORES" ];
- 
--  meta = with stdenv.lib; {
-+  disabledTests = lib.optionals isPy27 [
-+    # django 1.11 is the last version to support Python 2.7
-+    # and is no longer built in nixpkgs
-+    "django"
-+
-+    # gevent fails to import zope.interface with Python 2.7
-+    "gevent"
-+  ];
-+
-+  meta = with lib; {
-     description = "An implementation of the Debug Adapter Protocol for Python";
-     homepage = "https://github.com/microsoft/debugpy";
-     license = licenses.mit;
+It was called "Unity8" when Canonical were still developing it (as the next version of Unity, the graphical shell of Ubuntu until LTS 18.04). It has been officially abandoned by Canonical and picked up by the UBports community in 2017. Earlier this year, it has been renamed to "Lomiri". From the repository description:
+
+> Now called Lomiri, but still developed in this repository.
+
+---
+
+> - Runs on Wayland *only* via Mir?
+>   - Is Mir some "Wayland implementation"?
+
+For the former, that seems to be the case yes. My understanding of Mir was that it's still an independent display server with some sort of Wayland support, but [MirServer/mir](https://github.com/MirServer/mir) sounds more like it's a Wayland compositor in general now?
+
+> **Mir - Wayland compositor**
+> 
+> Mir is a set of libraries for building Wayland based shells.
+
+I'm not *super* knowledgable about Wayland, Mir or Lomiri though, sorry.
