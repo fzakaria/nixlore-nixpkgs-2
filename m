@@ -1,27 +1,34 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "clefru" <clefru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] terraform-providers: Terraform 0.13 compatibility
-Date: Thu, 01 Oct 2020 13:10:40 +0000
-Message-ID: <99198.rc498231480@nixpkgs.nixlore.dev>
-In-Reply-To: <99198.patch.107707ad82ac@nixpkgs.nixlore.dev>
-References: <99198@nixpkgs.nixlore.dev> <99198.patch.107707ad82ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zfsUnstable: 2.0.0-rc1 -> 2.0.0-rc2
+Date: Thu, 01 Oct 2020 13:12:08 +0000
+Message-ID: <99271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99198#discussion_r498231480
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99271
+X-GitHub-Login: clefru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/terraform-providers/update-provider b/pkgs/applications/networking/cluster/terraform-providers/update-provider
-> @@ -0,0 +1,55 @@
-> [...]
-> +# shellcheck shell=bash
-> +#
-> +# Update a terraform provider to the latest version advertised at
-> +# the provider source address.
-> +set -euo pipefail
-> +
-> +# TODO: document usage
-> +provider_name="$1"
+(cherry picked from commit a115901f722c8e61bc19882bfac2cdc79503498b)
 
-Do you see an easy way to list and/or update all of the providers from the registry?
+###### Motivation for this change
+cherry-picking zfsUnstable from master.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99271
+base-commit: bfbe4de06db49ebcd028c48f8aa1d9a2d9435a81
