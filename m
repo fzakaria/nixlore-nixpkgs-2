@@ -1,19 +1,23 @@
-From: "justinlovinger" <justinlovinger@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Archive the nixpkgs-channels repository
-Date: Thu, 01 Oct 2020 20:28:35 +0000
-Message-ID: <99257.c702379171@nixpkgs.nixlore.dev>
-In-Reply-To: <99257@nixpkgs.nixlore.dev>
-References: <99257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] r128gain: 1.0.1 -> 1.0.3
+Date: Thu, 01 Oct 2020 20:33:45 +0000
+Message-ID: <99199.rc498498245@nixpkgs.nixlore.dev>
+In-Reply-To: <99199.rc498335514@nixpkgs.nixlore.dev>
+References: <99199@nixpkgs.nixlore.dev> <99199.rc498335514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99257#issuecomment-702379171
-X-GitHub-Login: justinlovinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99199#discussion_r498498245
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > stop mirroring NixOS >= 20.09. (Also delete the nixos-20.09 branches in nixpkgs-channels. It's not released yet so we can do that.)
-> 
-> This would mean we cannot release 20.09 without this repo being archived first. That makes this a blocker.
+> diff --git a/pkgs/applications/audio/r128gain/ffmpeg-location.patch b/pkgs/applications/audio/r128gain/ffmpeg-location.patch
+> @@ -14,7 +12,7 @@ index 53fc3ef..f144e15 100755
+>  @@ -156,7 +156,7 @@ def get_r128_loudness(audio_filepaths, *, calc_peak=True, enable_ffmpeg_threadin
+>                                        os.devnull,
+>                                        **additional_ffmpeg_args,
+> -                                      f="null"),
+> +                                      f="null").global_args("-hide_banner", "-nostats"),
 
-A compromise could be to keep 20.09 in nixpkgs-channels, but not put 21.03 in nixpkgs-channels. At least that would prevent this issue from being a 20.09 blocker.
+Oh I was confused by the diff of a diff. My bad.
