@@ -1,27 +1,33 @@
-From: "onsails" <onsails@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tabnine: fix build
-Date: Thu, 01 Oct 2020 17:48:16 +0000
-Message-ID: <99310.rc498416768@nixpkgs.nixlore.dev>
-In-Reply-To: <99310.patch.7a6faaec5926@nixpkgs.nixlore.dev>
-References: <99310@nixpkgs.nixlore.dev> <99310.patch.7a6faaec5926@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flat-remix-icon-theme: 20200116 -> 20200710
+Date: Thu, 01 Oct 2020 17:55:33 +0000
+Message-ID: <99311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99310#discussion_r498416768
-X-GitHub-Login: onsails
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99311
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/tabnine/default.nix b/pkgs/development/tools/tabnine/default.nix
-> @@ -13,22 +13,22 @@ in stdenv.mkDerivation rec {
-> [...]
->    dontBuild = true;
->    dontUnpack = true;
->  
->    installPhase = ''
-> -    chmod +x $src
->      mkdir -p $out/bin
-> -    ln -s $src $out/bin/TabNine
-> +    cp -r $src $out/bin/TabNine
+###### Motivation for this change
 
-$src here is a single binary, why `cp -r`?
+Update to version [20200710](https://github.com/daniruiz/flat-remix/releases)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99311
+base-commit: ebb5b9ab2e38afb58abd4723a407b39198675754
