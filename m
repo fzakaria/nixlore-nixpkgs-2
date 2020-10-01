@@ -1,36 +1,31 @@
-From: "Yorick" <yorick@yorickvanpelt.nl>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/victoriametrics: escape newlines in ExecStart
-Date: Thu, 01 Oct 2020 09:54:50 +0000
-Message-ID: <99249.patch.ff45b4b88396@nixpkgs.nixlore.dev>
-In-Reply-To: <99249@nixpkgs.nixlore.dev>
-References: <99249@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] victoriametrics: add passthru.tests
+Date: Thu, 01 Oct 2020 09:59:11 +0000
+Message-ID: <99250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99249/commits/ff45b4b88396068b906bdacfed7eb99d2f502782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99250
 X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #96206
+###### Motivation for this change
 
-(cherry picked from commit c1bef53ab5583487b2740132babe57b5c20c4e9e)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/databases/victoriametrics.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/services/databases/victoriametrics.nix b/nixos/modules/services/databases/victoriametrics.nix
-index cb6bf8508fb6..0af5d2adf372 100644
---- a/nixos/modules/services/databases/victoriametrics.nix
-+++ b/nixos/modules/services/databases/victoriametrics.nix
-@@ -49,8 +49,8 @@ let cfg = config.services.victoriametrics; in
-         ExecStart = ''
-           ${cfg.package}/bin/victoria-metrics \
-               -storageDataPath=/var/lib/victoriametrics \
--              -httpListenAddr ${cfg.listenAddress}
--              -retentionPeriod ${toString cfg.retentionPeriod}
-+              -httpListenAddr ${cfg.listenAddress} \
-+              -retentionPeriod ${toString cfg.retentionPeriod} \
-               ${lib.escapeShellArgs cfg.extraOptions}
-         '';
-       };
+GitHub: https://github.com/NixOS/nixpkgs/pull/99250
+base-commit: 33d21a2bff0e7a1e7cd4e0651c69524a24ca48d3
