@@ -1,17 +1,27 @@
-From: "toothbrush" <toothbrush@users.noreply.github.com>
+From: "solson" <solson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] asdf-vm: init at 0.7.8, fn-cli: init at 0.5.99
-Date: Tue, 29 Sep 2020 07:40:01 +0000
-Message-ID: <92924.c700511911@nixpkgs.nixlore.dev>
-In-Reply-To: <92924@nixpkgs.nixlore.dev>
-References: <92924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrapQtAppsHook: wrap binaries in all outputs
+Date: Thu, 01 Oct 2020 23:37:22 +0000
+Message-ID: <92710.c702450788@nixpkgs.nixlore.dev>
+In-Reply-To: <92710@nixpkgs.nixlore.dev>
+References: <92710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92924#issuecomment-700511911
-X-GitHub-Login: toothbrush
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92710#issuecomment-702450788
+X-GitHub-Login: solson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aha, in reference to my previous message where i couldn't figure out why i was getting `no such file or directory` while the file was definitely there, that was a case of very bad error reporting.  For context see https://unix.stackexchange.com/questions/18061/why-does-sh-say-not-found-when-its-definitely-there.  The thing is that a precompiled NodeJS binary was being downloaded which simply didn't work on NixOS, because of missing `/lib/...` that most Linuxes provide.
+`qdbusviewer` is still broken today. Can we move towards merging this or figuring out the correct fix for `qdbusviewer` and any similarly broken apps?
 
-I managed to find a workaround to force `asdf` to recompile NodeJS which i hope will work.  We'll see.  The workaround was found here: https://unix.stackexchange.com/questions/18061/why-does-sh-say-not-found-when-its-definitely-there
+For reference, `qdbusviewer` fails like this:
+
+```console
+$ qdbusviewer
+qt.qpa.plugin: Could not load the Qt platform plugin "xcb" in "" even though it was found.
+This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+
+Available platform plugins are: wayland-egl, wayland, wayland-xcomposite-egl, wayland-xcomposite-glx, eglfs, linuxfb, minimal, minimalegl, offscreen, vnc, xcb, wayland-org.kde.kwin.qpa.
+
+Aborted (core dumped)
+```
