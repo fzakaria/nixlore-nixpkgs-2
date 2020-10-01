@@ -1,30 +1,33 @@
-From: =?utf-8?q?Hauke_L=C3=B6ffler?= <hloeffler@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update pkgs/tools/text/rgxg/default.nix
-Date: Thu, 01 Oct 2020 16:45:52 +0000
-Message-ID: <99302.patch.d867f7a14b3b@nixpkgs.nixlore.dev>
-In-Reply-To: <99302@nixpkgs.nixlore.dev>
-References: <99302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyelftools: 0.26 -> unstable-09-23
+Date: Thu, 01 Oct 2020 16:49:06 +0000
+Message-ID: <99202.rc498384322@nixpkgs.nixlore.dev>
+In-Reply-To: <99202.patch.bfa1a7d80ed6@nixpkgs.nixlore.dev>
+References: <99202@nixpkgs.nixlore.dev> <99202.patch.bfa1a7d80ed6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99302/commits/d867f7a14b3bee8e760739add6c1c65be706fdb6
-X-GitHub-Login: hloeffler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99202#discussion_r498384322
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Doron Behar <doron.behar@gmail.com>
----
- pkgs/tools/text/rgxg/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/pyelftools/default.nix b/pkgs/development/python-modules/pyelftools/default.nix
+> @@ -1,31 +1,34 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "eliben";
+> +    repo = pname;
+> +    rev = "ab84e68837113b2d700ad379d94c1dd4a73125ea";
+> +    sha256 = "sha256-O7l1kj0k8bOSOtZJVzS674oVnM+X3oP00Ybs0qjb64Q=";
+>    };
+>  
+>    checkPhase = ''
 
-diff --git a/pkgs/tools/text/rgxg/default.nix b/pkgs/tools/text/rgxg/default.nix
-index b480e71b34b4..b5e10a883a41 100644
---- a/pkgs/tools/text/rgxg/default.nix
-+++ b/pkgs/tools/text/rgxg/default.nix
-@@ -24,6 +24,5 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ hloeffler ];
-     homepage = "https://rgxg.github.io/";
-     downloadPage = "https://github.com/rgxg/rgxg/releases";
--    inherit version;
-   };
- }
+to fix it
+```suggestion
+  doCheck = stdenv.is64bit;
+  checkPhase = ''
+```
+
+and please revert my previous suggestion
