@@ -1,76 +1,69 @@
 From: "Austin Butler" <austinabutler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pythonPackages.entrypoint2: init at 0.2.1
-Date: Thu, 01 Oct 2020 08:59:43 +0000
-Message-ID: <99244.patch.d69827990e4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.mss: init at 6.0.0
+Date: Thu, 01 Oct 2020 08:59:44 +0000
+Message-ID: <99244.patch.3dafa7e11a1f@nixpkgs.nixlore.dev>
 In-Reply-To: <99244@nixpkgs.nixlore.dev>
 References: <99244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99244/commits/d69827990e4db5dfb383a5e9cb725f0fa448f249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99244/commits/3dafa7e11a1f409a5be6cd614ae0896b33290292
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 84d74ae9c9cbed73274b8e4e00be14688ffc93fe)
+(cherry picked from commit af2dc4d401f87f96e752d14c0733681e30d30f43)
 ---
- .../python-modules/entrypoint2/default.nix    | 36 +++++++++++++++++++
+ .../python-modules/mss/default.nix            | 29 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/entrypoint2/default.nix
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mss/default.nix
 
-diff --git a/pkgs/development/python-modules/entrypoint2/default.nix b/pkgs/development/python-modules/entrypoint2/default.nix
+diff --git a/pkgs/development/python-modules/mss/default.nix b/pkgs/development/python-modules/mss/default.nix
 new file mode 100644
-index 000000000000..301de3e278f3
+index 000000000000..1604a006567e
 --- /dev/null
-+++ b/pkgs/development/python-modules/entrypoint2/default.nix
-@@ -0,0 +1,36 @@
-+{ lib, buildPythonPackage, fetchPypi, EasyProcess, pathpy, pytest }:
++++ b/pkgs/development/python-modules/mss/default.nix
+@@ -0,0 +1,29 @@
++{ lib, buildPythonPackage, fetchPypi, isPy3k }:
 +
 +buildPythonPackage rec {
-+  pname = "entrypoint2";
-+  version = "0.2.1";
++  pname = "mss";
++  version = "6.0.0";
++  disabled = !isPy3k;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "15dya04884armqjdyqz1jgachkqgh9dc3p25lvyz9afvg73k2qav";
++    sha256 = "0dicp55adbqxb7hqlck95hngb1klv5s26lszw3xim30k18bwqaxl";
 +  };
 +
 +  propagatedBuildInputs = [ ];
 +
-+  pythonImportsCheck = [ "entrypoint2" ];
-+
-+  # argparse is part of the standardlib
++  # By default it attempts to build Windows-only functionality
 +  prePatch = ''
-+    substituteInPlace setup.py --replace "argparse" ""
++    rm mss/windows.py
 +  '';
 +
-+  checkInputs = [ EasyProcess pathpy pytest ];
-+
-+  # 0.2.1 has incompatible pycache files included
-+  # https://github.com/ponty/entrypoint2/issues/8
-+  checkPhase = ''
-+    rm -rf tests/__pycache__
-+    pytest tests
-+  '';
++  # Skipping tests due to most relying on DISPLAY being set
++  pythonImportsCheck = [ "mss" ];
 +
 +  meta = with lib; {
-+    description = "Easy to use command-line interface for python modules";
-+    homepage = "https://github.com/ponty/entrypoint2/";
-+    license = licenses.bsd2;
++    description = "Cross-platform multiple screenshots module in pure Python";
++    homepage = "https://github.com/BoboTiG/mss/";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ austinbutler ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6fc773d573ca..9bcd606eaaec 100644
+index 9bcd606eaaec..cb25c1a45d97 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1858,6 +1858,8 @@ in {
+@@ -3798,6 +3798,8 @@ in {
  
-   entrance-with-router-features = callPackage ../development/python-modules/entrance { routerFeatures = true; };
+   msgpack-numpy = callPackage ../development/python-modules/msgpack-numpy { };
  
-+  entrypoint2 = callPackage ../development/python-modules/entrypoint2 { };
++  mss = callPackage ../development/python-modules/mss { };
 +
-   entrypoints = callPackage ../development/python-modules/entrypoints { };
+   msrestazure = callPackage ../development/python-modules/msrestazure { };
  
-   enum34 = callPackage ../development/python-modules/enum34 { };
+   msrest = callPackage ../development/python-modules/msrest { };
