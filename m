@@ -1,17 +1,22 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams: remove rect-overlay -- causes desktop sharing to break without a composer
-Date: Thu, 01 Oct 2020 22:52:38 +0000
-Message-ID: <99279.c702437740@nixpkgs.nixlore.dev>
-In-Reply-To: <99279@nixpkgs.nixlore.dev>
-References: <99279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.py-sonic: init at 0.7.7
+Date: Thu, 01 Oct 2020 22:54:05 +0000
+Message-ID: <99219.rc498550502@nixpkgs.nixlore.dev>
+In-Reply-To: <99219.patch.d1caa9bcaf24@nixpkgs.nixlore.dev>
+References: <99219@nixpkgs.nixlore.dev> <99219.patch.d1caa9bcaf24@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99279#issuecomment-702437740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99219#discussion_r498550502
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yes please! This has been crippling for me the past week or two scream
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -5408,6 +5408,8 @@ in {
+>  
+>    pysolr = callPackage ../development/python-modules/pysolr { };
+>  
+> +  pysonic = callPackage ../development/python-modules/pysonic { };
 
-I wish this issue was biting me. But on sway teams just collapses in on itself when I want to start sharing my screen. I wonder if this is related.
+Not sure why you named the path `pysonic` instead of `py-sonic`.
