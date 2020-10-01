@@ -1,46 +1,34 @@
-From: "Zeke Stephens" <zekestephens@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] add myself as a maintainer
-Date: Thu, 01 Oct 2020 03:21:25 +0000
-Message-ID: <99219.patch.2956f4ecc2bf@nixpkgs.nixlore.dev>
-In-Reply-To: <99219@nixpkgs.nixlore.dev>
-References: <99219@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lilypond: add patch to restrict embedded-{ps,svg} when -dsafe is used
+Date: Thu, 01 Oct 2020 03:32:22 +0000
+Message-ID: <99220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99219/commits/2956f4ecc2bf1ec0555333c2fe95eaa0e446c492
-X-GitHub-Login: zekestephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99220
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix                      | 6 ++++++
- pkgs/development/python-modules/py-sonic/default.nix | 2 +-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 33e34fbab333..e06e2d31d74d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -9716,4 +9716,10 @@
-       fingerprint = "D446 E58D 87A0 31C7 EC15  88D7 B461 2924 45C6 E696";
-     }];
-   };
-+  wenngle = {
-+    name = "Zeke Stephens";
-+    email = "zekestephens@gmail.com";
-+    github = "wenngle";
-+    githubId = 63376671;
-+  };
- }
-diff --git a/pkgs/development/python-modules/py-sonic/default.nix b/pkgs/development/python-modules/py-sonic/default.nix
-index 324d6027bc61..ebaf5f7f64f6 100644
---- a/pkgs/development/python-modules/py-sonic/default.nix
-+++ b/pkgs/development/python-modules/py-sonic/default.nix
-@@ -18,6 +18,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/crustymonkey/py-sonic";
-     description = "A python wrapper library for the Subsonic REST API";
-     license = licenses.gpl3;
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ wenngle ];
-   };
- }
+Fixes: CVE-2020-17353
+Closes: #96802
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99220
+base-commit: e7fe577d9803885d1191c6612b95c246cb605dde
