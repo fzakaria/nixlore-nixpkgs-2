@@ -1,33 +1,31 @@
-From: "callahad" <callahad@users.noreply.github.com>
+From: "onsails" <onsails@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: device files for Brother DS-620 scanner owned by group "disk" despite udev rules
-Date: Thu, 01 Oct 2020 12:35:24 +0000
-Message-ID: <99221.c702103947@nixpkgs.nixlore.dev>
-In-Reply-To: <99221@nixpkgs.nixlore.dev>
-References: <99221@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Add TabNine cli and completion-tabnine vim plugin
+Date: Thu, 01 Oct 2020 12:44:31 +0000
+Message-ID: <99264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99221#issuecomment-702103947
-X-GitHub-Login: callahad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99264
+X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nothing useful in `simple-scan --debug`
+###### Motivation for this change
 
-My scanner device appears as:
+###### Things done
 
-    $ ls -l /dev/sg0                                                                                             
-    crw-rw-rw-+ 1 root disk 21, 0 Oct  1 13:08 /dev/sg0
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I am not a member of the `disk` group:
-
-    $ id                                                                                                                 
-    uid=1000(dan) gid=100(users) groups=100(users),1(wheel),17(audio),26(video),57(networkmanager),59(scanner),62(systemd-journal),131(docker)
-
-Diffing the `env` for each terminal finds that when launched from a keyboard shortcut, the working environments have:
-
-    LD_LIBRARY_PATH=/nix/store/...-sane-config/lib/sane
-
-And indeed, injecting that into a broken terminal and launching simple-scan from in there works correctly.
-
-So now I guess the question is where that `LD_LIBRARY_PATH` value is coming from, and why it's not present in applications launched normally from gnome-shell.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99264
+base-commit: 32762b808f705074cfcc14126479662f53e0add6
