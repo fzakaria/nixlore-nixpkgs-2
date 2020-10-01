@@ -1,17 +1,17 @@
-From: "DieGoldeneEnte" <DieGoldeneEnte@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvm_11: 11.0.0rc2 -> 11.0.0rc5
-Date: Thu, 01 Oct 2020 13:17:43 +0000
-Message-ID: <98594.c702128104@nixpkgs.nixlore.dev>
-In-Reply-To: <98594@nixpkgs.nixlore.dev>
-References: <98594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlangR23: 23.0.3 -> 23.1
+Date: Thu, 01 Oct 2020 14:32:50 +0000
+Message-ID: <98646.c702177380@nixpkgs.nixlore.dev>
+In-Reply-To: <98646@nixpkgs.nixlore.dev>
+References: <98646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98594#issuecomment-702128104
-X-GitHub-Login: DieGoldeneEnte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98646#issuecomment-702177380
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I actually just wanted to take a look at llvm11, since it should be out soon :)
-nix-review only failed on faustlive (foo-yc20, purePackages.faust), but it uses llvm9 so we are not the reason (the others depend on faustlive).
-So this should be good.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/state-of-the-beam-ecosystem-in-nix/4202/15
