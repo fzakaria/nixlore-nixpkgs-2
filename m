@@ -1,50 +1,27 @@
-From: "gekoramy" <gekoramy@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: handbrake cli broken on x86_64-darwin
-Date: Thu, 01 Oct 2020 18:43:15 +0000
-Message-ID: <99317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastecdsa: init at 2.1.5
+Date: Thu, 01 Oct 2020 18:44:45 +0000
+Message-ID: <99194.rc498446477@nixpkgs.nixlore.dev>
+In-Reply-To: <99194.rc497988529@nixpkgs.nixlore.dev>
+References: <99194@nixpkgs.nixlore.dev> <99194.rc497988529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99317
-X-GitHub-Login: gekoramy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99194#discussion_r498446477
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-I am unable to install [handbrake cli](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/video/handbrake/default.nix) on macOS.
+> diff --git a/pkgs/development/python-modules/fastecdsa/default.nix b/pkgs/development/python-modules/fastecdsa/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    inherit pname version;
+> +    sha256 = "d0772f7fe243e8a82d33e95c542ea6cc0ef7f3cfcced7440d6defa71a35addfa";
+> +  };
+> +
+> +  buildInputs = [ gmp ];
+> +
+> +  # skip tests, most of them require being online to download test vectors
+> +  doCheck = false;
 
-**To Reproduce**
-```
-$ nix-env -iA nixpkgs.handbrake
-installing 'handbrake-1.3.3'
-error: Package ‘numactl-2.0.13’ in /nix/store/zwhn5hiv8y5cm2psrdb33xkwyzz52dh8-nixpkgs-21.03pre243895.72b9660dc18/nixpkgs/pkgs/os-specific/linux/numactl/default.nix:26 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-```
-
-**Additional context**
-https://github.com/NixOS/nixpkgs/blob/ebb5b9ab2e38afb58abd4723a407b39198675754/pkgs/applications/video/handbrake/default.nix#L5-L8
-
-From what I read, handbrake cli should work on macOS
-
-**Notify maintainers**
-- @Anton-Latukha 
-- @wmertens 
-
-**Metadata**
-- system: `"x86_64-darwin"`
-- host os: `Darwin 19.6.0, macOS 10.15.7`
-- multi-user?: `no`
-- sandbox: `no`
-- version: `nix-env (Nix) 2.3.7`
-- channels(gekoramy): `"home-manager, nixpkgs-21.03pre243895.72b9660dc18"`
-- nixpkgs: `/Users/gekoramy/.nix-defexpr/channels/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/99317
+I guess that's because you are not building this: https://github.com/AntonKueltz/fastecdsa/tree/master/src
