@@ -1,47 +1,33 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: suil-qt5: build failure, both in all-packages.nix and aliases.nix
-Date: Thu, 01 Oct 2020 15:07:05 +0000
-Message-ID: <99286@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] renderdoc: 1.9 -> 1.10
+Date: Thu, 01 Oct 2020 15:08:50 +0000
+Message-ID: <99287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99286
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99287
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-Cannot build suil-qt5, because it is listed both in all-packages.nix and aliases.nix. I could fix it, but I don't know which one to keep.
+Fairly straightforward upstream update
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix-build -A suil-qt5`
+###### Things done
 
-**Expected behavior**
-
-Builds derivation
-
-**Notify maintainers**
-@cillianderoiste 
-
-**Metadata**
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.0-47-lowlatency, Ubuntu, 20.04.1 LTS (Focal Fossa)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.6`
- - channel: `nixos-20.09.0cfe5377e8`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
- - suil-qt5
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/99286
+GitHub: https://github.com/NixOS/nixpkgs/pull/99287
+base-commit: b3f8d3b80dd23bda34fae767bd63f1eaea54e164
