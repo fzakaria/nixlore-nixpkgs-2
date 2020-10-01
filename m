@@ -1,28 +1,27 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "zekestephens" <zekestephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] msglint: init at 1.04
-Date: Thu, 01 Oct 2020 21:46:50 +0000
-Message-ID: <99319.rc498529537@nixpkgs.nixlore.dev>
-In-Reply-To: <99319.patch.0df0d506de2f@nixpkgs.nixlore.dev>
-References: <99319@nixpkgs.nixlore.dev> <99319.patch.0df0d506de2f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.py-sonic: init at 0.7.7
+Date: Thu, 01 Oct 2020 21:48:27 +0000
+Message-ID: <99219.rc498530109@nixpkgs.nixlore.dev>
+In-Reply-To: <99219.rc497966516@nixpkgs.nixlore.dev>
+References: <99219@nixpkgs.nixlore.dev> <99219.rc497966516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99319#discussion_r498529537
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99219#discussion_r498530109
+X-GitHub-Login: zekestephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/msglint/default.nix b/pkgs/applications/misc/msglint/default.nix
-> @@ -0,0 +1,28 @@
-> +{ stdenv, fetchurl }:
+> diff --git a/pkgs/development/python-modules/pysonic/default.nix b/pkgs/development/python-modules/pysonic/default.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +  disabled = pythonOlder "3";
 > +
-> +stdenv.mkDerivation {
-> +  name = "msglint-1.04";
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "4cea42a2b0dc2ed0fd8568d6bf0509cfa2675a8b1c347ce9364a00881ebc0272";
+> +  };
 > +
-> +  setSourceRoot = "sourceRoot=`pwd`";
+> +  doCheck = false;
 
-This is a very confusing way to set the `sourceRoot` to the current directory.
-
-```suggestion
-  sourceRoot = ".";
-```
+added `pythonImportsCheck` and a comment
