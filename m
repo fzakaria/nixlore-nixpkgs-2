@@ -1,23 +1,33 @@
-From: "callahad" <callahad@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: device files for Brother DS-620 scanner owned by group "disk" despite udev rules
-Date: Thu, 01 Oct 2020 13:22:50 +0000
-Message-ID: <99221.c702131381@nixpkgs.nixlore.dev>
-In-Reply-To: <99221@nixpkgs.nixlore.dev>
-References: <99221@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] awscli: 1.18.138 -> 1.18.150
+Date: Thu, 01 Oct 2020 13:29:20 +0000
+Message-ID: <99276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99221#issuecomment-702131381
-X-GitHub-Login: callahad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99276
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the `sane` module defines `LD_LIBRARY_PATH` here:
+###### Motivation for this change
+Updates
+These three usually need to be updated at the same time.
 
-https://github.com/NixOS/nixpkgs/blob/076860e0340a5e4a909b9a710e186508b14d1c90/nixos/modules/services/hardware/sane.nix#L29-L32
+###### Things done
 
-And then sets it as `config.environment.sessionVariables` here:
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-https://github.com/NixOS/nixpkgs/blob/076860e0340a5e4a909b9a710e186508b14d1c90/nixos/modules/services/hardware/sane.nix#L124
-
-...so why aren't those present in my Gnome session? (further help appreciated!)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99276
+base-commit: f12817d400262b84798c270e8884775f766dc0ea
