@@ -1,32 +1,54 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] knightos-scas: 0.4.6 -> 0.5.3, knightos-z80e: 0.5.0 -> 0.5.2
-Date: Thu, 01 Oct 2020 13:12:24 +0000
-Message-ID: <99272@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] knightos-scas: 0.4.6 -> 0.5.3
+Date: Thu, 01 Oct 2020 13:12:25 +0000
+Message-ID: <99272.patch.fbc7ad52fb69@nixpkgs.nixlore.dev>
+In-Reply-To: <99272@nixpkgs.nixlore.dev>
+References: <99272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99272/commits/fbc7ad52fb69120b97bebcb46ca82c5111f4a2a5
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update scas
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99272
-base-commit: aab02ab31647dd9b7c6b6993d9f7744156ae4b9b
+ pkgs/development/tools/knightos/scas/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/tools/knightos/scas/default.nix b/pkgs/development/tools/knightos/scas/default.nix
+index 2269c3781a53..b87650d5bf95 100644
+--- a/pkgs/development/tools/knightos/scas/default.nix
++++ b/pkgs/development/tools/knightos/scas/default.nix
+@@ -1,26 +1,26 @@
+ { fetchFromGitHub, stdenv, cmake }:
+ 
+-
+ stdenv.mkDerivation rec {
+   pname = "scas";
+ 
+-  version = "0.4.6";
++  version = "0.5.3";
+ 
+   src = fetchFromGitHub {
+     owner = "KnightOS";
+     repo = "scas";
+     rev = version;
+-    sha256 = "1c6s9nivbwgv0f8n7j73h54ydgqw5dcpq8l752dfrnqg3kv3nn0h";
++    sha256 = "0z6r07cl92kq860ddas5p88l990ih9cfqlzy5y4mk5hrmjzya60j";
+   };
+ 
+-  nativeBuildInputs = [ cmake ];
++  cmakeFlags = [ "-DSCAS_LIBRARY=1" ];
+ 
+-  hardeningDisable = [ "format" ];
++  nativeBuildInputs = [ cmake ];
+ 
+   meta = with stdenv.lib; {
+     homepage    = "https://knightos.org/";
+     description = "Assembler and linker for the Z80";
+     license     = licenses.mit;
+     maintainers = with maintainers; [ siraben ];
++    platforms   = platforms.unix;
+   };
+ }
