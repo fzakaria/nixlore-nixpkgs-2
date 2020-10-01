@@ -1,23 +1,29 @@
-From: "onsails" <onsails@users.noreply.github.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tabnine: fix build
-Date: Thu, 01 Oct 2020 19:32:20 +0000
-Message-ID: <99312.c702351959@nixpkgs.nixlore.dev>
-In-Reply-To: <99312@nixpkgs.nixlore.dev>
-References: <99312@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wesnoth: 1.14.13 -> 1.14.14
+Date: Thu, 01 Oct 2020 19:36:29 +0000
+Message-ID: <99320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99312#issuecomment-702351959
-X-GitHub-Login: onsails
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99320
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's for package version which does chmod $src and then ln -s on macos: 
-```
-❯ nix-build ~/dev/os/nixpkgs -A tabnine
-/nix/store/d7mc493ywdfq7acz5wd8papf5wsacnxl-tabnine-3.1.1
-❯ ls -l $(readlink ./result/bin/TabNine)
--r-xr-xr-x  1 wb  admin  12051528 Jan  1  1970 /nix/store/mkmysfrisxwz4dvl5cgyh4yrlcg05cm8-TabNine
-```
-https://github.com/onsails/nixpkgs/commit/7e9dc15faa76f5d62584b964bf977729489f181c
-https://github.com/onsails/nixpkgs/blob/fix-tabnine-chmod/pkgs/development/tools/tabnine/default.nix
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99320
+base-commit: 10516c253dc7813d64b799494cd52196c23a9c53
