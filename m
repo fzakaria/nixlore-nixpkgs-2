@@ -1,15 +1,22 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "zekestephens" <zekestephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams: remove rect-overlay -- causes desktop sharing to break without a composer
-Date: Thu, 01 Oct 2020 23:27:56 +0000
-Message-ID: <99279.c702448320@nixpkgs.nixlore.dev>
-In-Reply-To: <99279@nixpkgs.nixlore.dev>
-References: <99279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.py-sonic: init at 0.7.7
+Date: Thu, 01 Oct 2020 23:29:53 +0000
+Message-ID: <99219.rc498559760@nixpkgs.nixlore.dev>
+In-Reply-To: <99219.rc498550502@nixpkgs.nixlore.dev>
+References: <99219@nixpkgs.nixlore.dev> <99219.rc498550502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99279#issuecomment-702448320
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99219#discussion_r498559760
+X-GitHub-Login: zekestephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've noticed it too, and I was just using chromium + web.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -5408,6 +5408,8 @@ in {
+>  
+>    pysolr = callPackage ../development/python-modules/pysolr { };
+>  
+> +  pysonic = callPackage ../development/python-modules/pysonic { };
+
+You're right. Changed.
