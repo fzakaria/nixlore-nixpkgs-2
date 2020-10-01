@@ -1,15 +1,34 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyelftools: 0.26 -> unstable-09-23
-Date: Thu, 01 Oct 2020 16:50:52 +0000
-Message-ID: <99202.c702264782@nixpkgs.nixlore.dev>
-In-Reply-To: <99202@nixpkgs.nixlore.dev>
-References: <99202@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] btrbk: 0.29.1 -> 0.31.3
+Date: Thu, 01 Oct 2020 16:50:56 +0000
+Message-ID: <99303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99202#issuecomment-702264782
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99303
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the whole explanation, platformio passes our packages to `mutliPkgs` for `buildFHSUserEnv`, which means that a 32bit version is being built. However, the 32 vs 64 bit difference is causing it to fail in the scenario
+###### Motivation for this change
+- new: lsbtr
+- work around non-working --argv0 when wrapping perl or shell scripts
+- add updateScript
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99303
+base-commit: 92519b2f6404bb9c24ebde808936c3870328e6df
