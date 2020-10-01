@@ -1,39 +1,27 @@
-From: "Matthias Devlamynck" <matthias.devlamynck@mailoo.org>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] effitask: fix build
-Date: Thu, 01 Oct 2020 07:34:39 +0000
-Message-ID: <99238.patch.ab0e7bffa099@nixpkgs.nixlore.dev>
-In-Reply-To: <99238@nixpkgs.nixlore.dev>
-References: <99238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcoap: 4.2.0 -> 4.2.1
+Date: Thu, 01 Oct 2020 07:35:12 +0000
+Message-ID: <99175.r500078754@nixpkgs.nixlore.dev>
+In-Reply-To: <99175@nixpkgs.nixlore.dev>
+References: <99175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99238/commits/ab0e7bffa099277b64d0732079bd79e83a458271
-X-GitHub-Login: mdevlamynck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99175#pullrequestreview-500078754
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/effitask/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/applications/misc/effitask/default.nix b/pkgs/applications/misc/effitask/default.nix
-index f8adc7f61f6c..4f3255551c21 100644
---- a/pkgs/applications/misc/effitask/default.nix
-+++ b/pkgs/applications/misc/effitask/default.nix
-@@ -4,6 +4,7 @@
- , pkg-config
- , openssl
- , gtk3
-+, rust
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -29,7 +30,7 @@ rustPlatform.buildRustPackage rec {
-   # default installPhase don't install assets
-   installPhase = ''
-     runHook preInstall
--    make install PREFIX="$out"
-+    make install PREFIX="$out" TARGET="target/${rust.toRustTarget stdenv.hostPlatform}/release/effitask"
-     runHook postInstall
-   '';
- 
+LGTM
+
+Result of `nixpkgs-review pr 99175` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- libcoap
+
+Verified that the binaries work.
+
+Reviewed-by: danieldk <danieldk@users.noreply.github.com>
