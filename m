@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wordpress: 5.4.2 -> 5.5.1
-Date: Thu, 01 Oct 2020 22:49:54 +0000
-Message-ID: <98302.c702436950@nixpkgs.nixlore.dev>
-In-Reply-To: <98302@nixpkgs.nixlore.dev>
-References: <98302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] purple-slack: 2019-08-19 - 2020-09-22
+Date: Thu, 01 Oct 2020 23:35:02 +0000
+Message-ID: <98451.merged.1601595302@nixpkgs.nixlore.dev>
+In-Reply-To: <98451@nixpkgs.nixlore.dev>
+References: <98451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98302#issuecomment-702436950
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98451
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can add myself as a maintainer, we run probably a dozen or so WordPress instances on NixOS. We don't use the module etc from nixpkgs though, as far as I remember.
+Merged into master as 8aa575d6fd8089dff6cfdbe0e85c732976402501.
