@@ -1,31 +1,45 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mozwire: 0.5.1 -> 0.5.2
-Date: Thu, 01 Oct 2020 19:20:35 +0000
-Message-ID: <99318@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mozwire: 0.5.1 -> 0.5.2
+Date: Thu, 01 Oct 2020 19:20:36 +0000
+Message-ID: <99318.patch.5dc6f363cd3c@nixpkgs.nixlore.dev>
+In-Reply-To: <99318@nixpkgs.nixlore.dev>
+References: <99318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99318/commits/5dc6f363cd3c7572bf2a22f2f885718635c1b733
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99318
-base-commit: 10516c253dc7813d64b799494cd52196c23a9c53
+ pkgs/tools/networking/mozwire/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/networking/mozwire/default.nix b/pkgs/tools/networking/mozwire/default.nix
+index 6264672cfaa1..3f50ed41f49c 100644
+--- a/pkgs/tools/networking/mozwire/default.nix
++++ b/pkgs/tools/networking/mozwire/default.nix
+@@ -2,18 +2,18 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "MozWire";
+-  version = "0.5.1";
++  version = "0.5.2";
+ 
+   src = fetchFromGitHub {
+     owner = "NilsIrl";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "07icgswmfvrvlm3mkm78pbbk6m2hb73j7ffj7r77whzb11v027v1";
++    sha256 = "0r3x8y1qxxkkac9lqgd0s339zbrm9zmir1f6qs0r5f0bw3ngzqc4";
+   };
+ 
+   buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security ];
+-  
+-  cargoSha256 = "10lhz7bdlfqj7wgsqnsxdfskms33pvj176fhf4kwci7nb8vgai4b";
++
++  cargoSha256 = "0hyps2wi4wmpllfams3p59jpccwa0ylgzxq7qdn6g6zvf0cajpc0";
+ 
+   meta = with stdenv.lib; {
+     description = "MozillaVPN configuration manager giving Linux, macOS users (among others), access to MozillaVPN";
