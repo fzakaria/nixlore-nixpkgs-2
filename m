@@ -1,15 +1,17 @@
-From: "gdamjan" <gdamjan@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Fix compiling and linking the php plugin in uwsgi
-Date: Wed, 30 Sep 2020 22:15:10 +0000
-Message-ID: <97536.c701675326@nixpkgs.nixlore.dev>
-In-Reply-To: <97536@nixpkgs.nixlore.dev>
-References: <97536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elixir-ls: init at 0.5.0
+Date: Thu, 01 Oct 2020 14:32:49 +0000
+Message-ID: <97245.c702177372@nixpkgs.nixlore.dev>
+In-Reply-To: <97245@nixpkgs.nixlore.dev>
+References: <97245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97536#issuecomment-701675326
-X-GitHub-Login: gdamjan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97245#issuecomment-702177372
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can we get some reviews here please? :)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/state-of-the-beam-ecosystem-in-nix/4202/15
