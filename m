@@ -1,36 +1,36 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] awscli: 1.18.138 -> 1.18.150
-Date: Thu, 01 Oct 2020 13:29:21 +0000
-Message-ID: <99276.patch.94ce37ecef9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] botocore: 1.17.60 -> 1.18.9
+Date: Thu, 01 Oct 2020 13:29:22 +0000
+Message-ID: <99276.patch.69d1582a4441@nixpkgs.nixlore.dev>
 In-Reply-To: <99276@nixpkgs.nixlore.dev>
 References: <99276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99276/commits/94ce37ecef9f0b7825d4d3a660df39643f8d5cb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99276/commits/69d1582a4441ebe8b8aee181d2f73fa7aad358e2
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/awscli/default.nix | 4 ++--
+ pkgs/development/python-modules/botocore/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/admin/awscli/default.nix b/pkgs/tools/admin/awscli/default.nix
-index 6bc329628916..79d6f42628f3 100644
---- a/pkgs/tools/admin/awscli/default.nix
-+++ b/pkgs/tools/admin/awscli/default.nix
-@@ -19,11 +19,11 @@ let
+diff --git a/pkgs/development/python-modules/botocore/default.nix b/pkgs/development/python-modules/botocore/default.nix
+index 2593e3909e00..daa5897fefd0 100644
+--- a/pkgs/development/python-modules/botocore/default.nix
++++ b/pkgs/development/python-modules/botocore/default.nix
+@@ -12,11 +12,11 @@
  
- in with py.pkgs; buildPythonApplication rec {
-   pname = "awscli";
--  version = "1.18.137"; # N.B: if you change this, change botocore to a matching version too
-+  version = "1.18.150"; # N.B: if you change this, change botocore to a matching version too
+ buildPythonPackage rec {
+   pname = "botocore";
+-  version = "1.17.60"; # N.B: if you change this, change boto3 and awscli to a matching version
++  version = "1.18.9"; # N.B: if you change this, change boto3 and awscli to a matching version
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0g745lvmi30di3bbpbca2bkqqzk7g6l3ssmbpi8pvgy0wrfhij69";
-+    sha256 = "0jrxzr4dx2s6ychmrz19yz8i4kqcwj7f8ly82ydwvrr0ff62374g";
+-    sha256 = "0n3a0mhx00i2i99mcwdkk7nbqdpd50zdfkg14mki0ydccqx1jgqr";
++    sha256 = "0rb3in7n9hdhp3sklkw78l378103khgmhdfy13kxfbgb0646pc1m";
    };
  
-   postPatch = ''
+   propagatedBuildInputs = [
