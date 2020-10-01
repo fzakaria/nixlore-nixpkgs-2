@@ -1,17 +1,32 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "Preisschild" <Preisschild@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: 20.1.9 -> 20.2.1
-Date: Thu, 01 Oct 2020 22:02:59 +0000
-Message-ID: <99091.c702421421@nixpkgs.nixlore.dev>
-In-Reply-To: <99091@nixpkgs.nixlore.dev>
-References: <99091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] helmfile: 0.128.0 -> 0.130.0
+Date: Thu, 01 Oct 2020 22:04:44 +0000
+Message-ID: <99336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99091#issuecomment-702421421
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99336
+X-GitHub-Login: Preisschild
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have Alacritty running on my Pinebook Pro after building with this commit and launching it with `PAN_MESA_DEBUG=gl3 alacritty`. I ran out of disk space building for my desktop, however.
+###### Motivation for this change
+[New features and bugfixes](https://github.com/roboll/helmfile/releases)
 
-(btw, https://colemickens.cachix.org will have some cache hits for this PR on top of nixos-unstable, for aarch64 at least)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99336
+base-commit: 462a9bf9fbe978564433c061e8c854ff9ae5a98e
