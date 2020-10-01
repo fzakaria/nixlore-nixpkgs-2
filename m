@@ -1,33 +1,38 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] marwaita-peppermint: 0.3 -> 0.4
-Date: Thu, 01 Oct 2020 15:59:02 +0000
-Message-ID: <99296@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] marwaita-peppermint: 0.3 -> 0.4
+Date: Thu, 01 Oct 2020 15:59:03 +0000
+Message-ID: <99296.patch.389be1268795@nixpkgs.nixlore.dev>
+In-Reply-To: <99296@nixpkgs.nixlore.dev>
+References: <99296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99296/commits/389be1268795e002afd9a7e66296df5355b1eb5e
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [0.4](https://github.com/darkomarko42/Marwaita-peppermint/releases/tag/0.4)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99296
-base-commit: d83af32dd61bf60fe43de1c0e93cb20ba173eb9d
+ pkgs/data/themes/marwaita-peppermint/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/themes/marwaita-peppermint/default.nix b/pkgs/data/themes/marwaita-peppermint/default.nix
+index 1822c36f0770..3b92b143c7fd 100644
+--- a/pkgs/data/themes/marwaita-peppermint/default.nix
++++ b/pkgs/data/themes/marwaita-peppermint/default.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "marwaita-peppermint";
+-  version = "0.3";
++  version = "0.4";
+ 
+   src = fetchFromGitHub {
+     owner = "darkomarko42";
+     repo = pname;
+     rev = version;
+-    sha256 = "0g1n84px69wjjxclw76d59v8ccs4bkml71kzkvh12s9jcjw4zkc6";
++    sha256 = "16jrkdkkg8vrzzdv23zbpwk4gi740gn6gj92m0yqv7d6whrbkcvp";
+   };
+ 
+   buildInputs = [
