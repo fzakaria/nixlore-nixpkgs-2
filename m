@@ -1,13 +1,13 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "bdesham" <bdesham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] handbrake: fix Darwin build
-Date: Thu, 01 Oct 2020 21:34:26 +0000
-Message-ID: <89674.rc498524611@nixpkgs.nixlore.dev>
-In-Reply-To: <89674.patch.bf0c0323ea64@nixpkgs.nixlore.dev>
-References: <89674@nixpkgs.nixlore.dev> <89674.patch.bf0c0323ea64@nixpkgs.nixlore.dev>
+Date: Thu, 01 Oct 2020 22:48:04 +0000
+Message-ID: <89674.rc498548802@nixpkgs.nixlore.dev>
+In-Reply-To: <89674.rc498524611@nixpkgs.nixlore.dev>
+References: <89674@nixpkgs.nixlore.dev> <89674.rc498524611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89674#discussion_r498524611
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89674#discussion_r498548802
+X-GitHub-Login: bdesham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >         && VideoToolbox != null;
 > +assert !stdenv.isDarwin -> numactl != null;
 
-In my opinion, asserts like this don't prevent any mistake one could conceivably make, but may cause unnecessary headache when doing overrides (see #53487 for details)
+Is it your opinion that the statement before this one is also superfluous?
