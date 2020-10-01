@@ -1,23 +1,17 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] r128gain: 1.0.1 -> 1.0.3
-Date: Thu, 01 Oct 2020 20:33:45 +0000
-Message-ID: <99199.rc498498245@nixpkgs.nixlore.dev>
-In-Reply-To: <99199.rc498335514@nixpkgs.nixlore.dev>
-References: <99199@nixpkgs.nixlore.dev> <99199.rc498335514@nixpkgs.nixlore.dev>
+Subject: Re: Archive the nixpkgs-channels repository
+Date: Thu, 01 Oct 2020 20:39:54 +0000
+Message-ID: <99257.c702384920@nixpkgs.nixlore.dev>
+In-Reply-To: <99257@nixpkgs.nixlore.dev>
+References: <99257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99199#discussion_r498498245
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99257#issuecomment-702384920
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/r128gain/ffmpeg-location.patch b/pkgs/applications/audio/r128gain/ffmpeg-location.patch
-> @@ -14,7 +12,7 @@ index 53fc3ef..f144e15 100755
->  @@ -156,7 +156,7 @@ def get_r128_loudness(audio_filepaths, *, calc_peak=True, enable_ffmpeg_threadin
->                                        os.devnull,
->                                        **additional_ffmpeg_args,
-> -                                      f="null"),
-> +                                      f="null").global_args("-hide_banner", "-nostats"),
+> Once we stop updating NixOS < 20.09, archive the nixpkgs-channel repo.
 
-Oh I was confused by the diff of a diff. My bad.
+This will not prevent Hydra from advancing those channels because they are hosted on NixOS.org, right?
