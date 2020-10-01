@@ -1,33 +1,31 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.pillowfight: fix description
-Date: Thu, 01 Oct 2020 03:14:46 +0000
-Message-ID: <99218@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.pillowfight: fix description
+Date: Thu, 01 Oct 2020 03:14:47 +0000
+Message-ID: <99218.patch.c7f1df80a4c0@nixpkgs.nixlore.dev>
+In-Reply-To: <99218@nixpkgs.nixlore.dev>
+References: <99218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99218/commits/c7f1df80a4c0ccd0abbc10eb70d1c403fa90c92a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Noticed the description of the package was off (a useless self-reference), while researching pillow related packages for home-assistant.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99218
-base-commit: 45f7a707d130a1b2f83cb60af81cb8aeec546b97
+ pkgs/development/python-modules/pillowfight/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/pillowfight/default.nix b/pkgs/development/python-modules/pillowfight/default.nix
+index 879ebe252d7f..ed0daf123d46 100644
+--- a/pkgs/development/python-modules/pillowfight/default.nix
++++ b/pkgs/development/python-modules/pillowfight/default.nix
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
+   propagatedBuildInputs = [ pillow ];
+ 
+   meta = with stdenv.lib; {
+-    description = "Pillow Fight";
++    description = "Eases the transition from PIL to Pillow for Python packages";
+     homepage = "https://github.com/beanbaginc/pillowfight";
+     license = licenses.mit;
+   };
