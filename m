@@ -1,37 +1,66 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] theme-jade1: 1.8 -> 1.9
-Date: Thu, 01 Oct 2020 16:19:30 +0000
-Message-ID: <99300@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] theme-jade1: 1.8 -> 1.9
+Date: Thu, 01 Oct 2020 16:19:31 +0000
+Message-ID: <99300.patch.142da72096cc@nixpkgs.nixlore.dev>
+In-Reply-To: <99300@nixpkgs.nixlore.dev>
+References: <99300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99300/commits/142da72096ccc9b526cd3782224d2dea63e9d0b7
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- Update to version [1.9](https://github.com/madmaxms/theme-jade-1/releases/tag/v1.9)
+- Update to version 1.9
 - Include all the color variants
-- Use `.tar.xz` upstream source, as it includes all color variants,  otherwise available only as git branches
-- Run `preInstall` and `postInstall` hooks
-- Change license to `gpl3only`
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+- Use .tar.xz upstream source, as it includes all color variants,
+  otherwise available only as git branches
+- Run preInstall and postInstall hooks
+- Change license to gpl3only
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99300
-base-commit: 1cf738a9937f2e72b2343578f51650b84bc5eee0
+ pkgs/data/themes/jade1/default.nix | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/data/themes/jade1/default.nix b/pkgs/data/themes/jade1/default.nix
+index 47bb7242db32..c9a549462c15 100644
+--- a/pkgs/data/themes/jade1/default.nix
++++ b/pkgs/data/themes/jade1/default.nix
+@@ -1,27 +1,29 @@
+-{ stdenv, fetchFromGitHub, gtk-engine-murrine }:
++{ stdenv, fetchurl, gtk-engine-murrine }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "theme-jade1";
+-  version = "1.8";
++  version = "1.9";
+ 
+-  src = fetchFromGitHub {
+-    owner = "madmaxms";
+-    repo = "theme-jade-1";
+-    rev = "v${version}";
+-    sha256 = "1nvn2ghkdhilrsjpvl7r92aldvbs0nx0xc82jwrfaahi87dgfs8x";
++  src = fetchurl {
++    url = "https://github.com/madmaxms/theme-jade-1/releases/download/v${version}/jade-1-theme.tar.xz";
++    sha256 = "11fzd44ysy76iwyiwkshpf0vf6m3i3hcxyyihl0lg68nb3cv0g9y";
+   };
+ 
++  sourceRoot = ".";
++
+   propagatedUserEnvPkgs = [ gtk-engine-murrine ];
+ 
+   installPhase = ''
++    runHook preInstall
+     mkdir -p $out/share/themes
+     cp -a Jade* $out/share/themes
++    runHook postInstall
+   '';
+ 
+   meta = with stdenv.lib; {
+     description = "Based on Linux Mint theme with dark menus and more intensive green";
+     homepage = "https://github.com/madmaxms/theme-jade-1";
+-    license = with licenses; [ gpl3 ];
++    license = with licenses; [ gpl3Only ];
+     platforms = platforms.linux;
+     maintainers = [ maintainers.romildo ];
+   };
