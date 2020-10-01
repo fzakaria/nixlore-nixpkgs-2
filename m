@@ -1,41 +1,44 @@
-From: "Munksgaard" <Munksgaard@users.noreply.github.com>
+From: "Philip Munksgaard" <philip@munksgaard.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] obs-studio: Add builtin support for browser source
-Date: Thu, 01 Oct 2020 14:49:07 +0000
-Message-ID: <99284@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libcef: 74.1.14 -> 75.1.14
+Date: Thu, 01 Oct 2020 14:49:08 +0000
+Message-ID: <99284.patch.de5875a4d3f8@nixpkgs.nixlore.dev>
+In-Reply-To: <99284@nixpkgs.nixlore.dev>
+References: <99284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99284/commits/de5875a4d3f8dcf2ceb9dbc65baf9019fc1b49af
 X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Update libcef package to 75.1.14
 
-Bump obs-studio and enable builtin support for browser source.
-
-Since version 25, OBS Studio has shipped with a version of obs-browser that includes linux support (which means that we don't need the obs-linuxbrowser any more). However, previously, we didn't built obs-studio with that support enabled. This PR enables it.
-
-For some reason, I'm getting a `patchelf: open: Permission denied` at the end of my `nix-build -A obs-studio`, but I can run the binary manually, and I have confirmed that the browser source is present and working. Does anyone have an idea how I can fix the permission issue?
-
-This PR removes the need for the obs-linuxbrowser package (obs-linuxbrowser has also been archived and discontinued, as detailed [here](https://github.com/bazukas/obs-linuxbrowser))
-
-Fixes #98035
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This will allow us to enable browser source in the obs-studio build. It will
+also mean that obs-linuxbrowser probably doesn't work, but it's not needed any
+longer, so that shouldn't be a problem.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99284
-base-commit: ce3a2e6e493050c9f65f1f9544e2453f38fcd880
+ pkgs/development/libraries/libcef/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/libcef/default.nix b/pkgs/development/libraries/libcef/default.nix
+index 4d08c2ba1fb3..93aaebc110e2 100644
+--- a/pkgs/development/libraries/libcef/default.nix
++++ b/pkgs/development/libraries/libcef/default.nix
+@@ -15,12 +15,12 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "cef-binary";
+-  version = "74.1.14-g50c3c5c";
++  version = "75.1.14-gc81164e";
+ 
+   src = fetchurl {
+-    name = "cef_binary_74.1.14+g50c3c5c+chromium-74.0.3729.131_linux64_minimal.tar.bz2";
+-    url = "http://opensource.spotify.com/cefbuilds/cef_binary_74.1.19%2Bgb62bacf%2Bchromium-74.0.3729.157_linux64_minimal.tar.bz2";
+-    sha256 = "0v3540kq4y68gq7mb4d8a9issm363lm5ngrd6d96pcc7vckkw4wn";
++    name = "cef_binary_75.1.14+gc81164e+chromium-75.0.3770.100_linux64_minimal.tar.bz2";
++    url = "http://opensource.spotify.com/cefbuilds/cef_binary_75.1.14%2Bgc81164e%2Bchromium-75.0.3770.100_linux64_minimal.tar.bz2";
++    sha256 = "0985b2bx505j0q693hifjgidzb597wqf5idql5aqxs8lfxhc2pgg";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
