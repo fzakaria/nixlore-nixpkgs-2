@@ -1,36 +1,54 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] krusader: use specific license
-Date: Fri, 02 Oct 2020 01:14:18 +0000
-Message-ID: <99349@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] krusader: use specific license
+Date: Fri, 02 Oct 2020 01:14:19 +0000
+Message-ID: <99349.patch.72c5c94c4d78@nixpkgs.nixlore.dev>
+In-Reply-To: <99349@nixpkgs.nixlore.dev>
+References: <99349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99349/commits/72c5c94c4d78f190ec8c262e8e56ae22009ad4c6
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Judging by the license distributed with the source, it's GPLv2 only but
-I have opened a ticket with upstream requesting clarification.
-
-https://bugs.kde.org/show_bug.cgi?id=427110
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99349
-base-commit: 5b09b92a16f2bafbfcba4fbdfe7084a2b2d97d75
+ pkgs/applications/misc/krusader/default.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/misc/krusader/default.nix b/pkgs/applications/misc/krusader/default.nix
+index ab13c4989d9a..585dfe3e04f1 100644
+--- a/pkgs/applications/misc/krusader/default.nix
++++ b/pkgs/applications/misc/krusader/default.nix
+@@ -4,25 +4,23 @@
+   karchive, kconfig, kcrash, kguiaddons, kinit, kparts, kwindowsystem
+ }:
+ 
+-let
++mkDerivation rec {
+   pname = "krusader";
+   version = "2.7.2";
+-in mkDerivation rec {
+-  pname = "krusader";
+-  inherit version;
+ 
+   src = fetchurl {
+     url = "mirror://kde/stable/${pname}/${version}/${pname}-${version}.tar.xz";
+     sha256 = "02b1jz5a7cjr13v6c7fczrhs1xmg1krnva5fxk8x2bf4nd1rm8s1";
+   };
+ 
++  nativeBuildInputs = [ extra-cmake-modules kdoctools wrapGAppsHook ];
++
++  propagatedBuildInputs = [ karchive kconfig kcrash kguiaddons kinit kparts kwindowsystem ];
++
+   meta = with lib; {
+     description = "Norton/Total Commander clone for KDE";
+-    license = licenses.gpl2;
+     homepage = "http://www.krusader.org";
++    license = licenses.gpl2Only;
+     maintainers = with maintainers; [ sander turion ];
+   };
+-
+-  nativeBuildInputs = [ extra-cmake-modules kdoctools wrapGAppsHook ];
+-  propagatedBuildInputs = [ karchive kconfig kcrash kguiaddons kinit kparts kwindowsystem ];
+ }
