@@ -1,31 +1,40 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux_zen: 5.8.10 -> 5.8.13
-Date: Fri, 02 Oct 2020 13:37:19 +0000
-Message-ID: <99389@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux_zen: 5.8.10 -> 5.8.13
+Date: Fri, 02 Oct 2020 13:37:20 +0000
+Message-ID: <99389.patch.6bf8f90cfcb0@nixpkgs.nixlore.dev>
+In-Reply-To: <99389@nixpkgs.nixlore.dev>
+References: <99389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99389/commits/6bf8f90cfcb02a61da33a7dd89fb9a7d5577f245
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99389
-base-commit: 0ef1276d6800b737ffc1f04c5fc4b6536b6e9a82
+ pkgs/os-specific/linux/kernel/linux-zen.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-zen.nix b/pkgs/os-specific/linux/kernel/linux-zen.nix
+index ce90893586aa..947aa7c19ab3 100644
+--- a/pkgs/os-specific/linux/kernel/linux-zen.nix
++++ b/pkgs/os-specific/linux/kernel/linux-zen.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchFromGitHub, buildLinux, ... } @ args:
+ 
+ let
+-  version = "5.8.10";
++  version = "5.8.13";
+ in
+ 
+ buildLinux (args // {
+@@ -12,7 +12,7 @@ buildLinux (args // {
+     owner = "zen-kernel";
+     repo = "zen-kernel";
+     rev = "v${version}-zen1";
+-    sha256 = "1mm4x2amnpwixvi7q8pj9my75b08ps2mafgz4j2iszpylkdzi53d";
++    sha256 = "161bvrmic7gspkgkv0pqssk6dzv95vkxld69rir968khwlnpsnim";
+   };
+ 
+   extraMeta = {
