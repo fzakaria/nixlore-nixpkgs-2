@@ -1,27 +1,35 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rgxg: Init at 0.1.2
-Date: Fri, 02 Oct 2020 20:22:28 +0000
-Message-ID: <99302.rc499033348@nixpkgs.nixlore.dev>
-In-Reply-To: <99302.rc498835846@nixpkgs.nixlore.dev>
-References: <99302@nixpkgs.nixlore.dev> <99302.rc498835846@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luppp: 1.2.0 -> 1.2.1
+Date: Fri, 02 Oct 2020 20:25:56 +0000
+Message-ID: <99420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99302#discussion_r499033348
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99420
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/rgxg/default.nix b/pkgs/tools/text/rgxg/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    url = "https://github.com/rgxg/rgxg/releases/download/v${version}/rgxg-${version}.tar.gz";
-> +    sha256 = "554741f95dcc320459875c248e2cc347b99f809d9555c957d763d3d844e917c6";
-> +  };
-> +
-> +  outputs = [ "bin" "doc" "man" "dev" "lib" "out" ];
-> +
-> + doInstallCheck = true;
-> + installCheckTarget = "check";
+drop upstreamed patch
 
-I see you are new :) Welcome aboard. I don't know where you borrowed that from, but it's considered more common to use `doCheck = true`. `check` is the default check (make) target for `doCheck`, so you should spare yourself 1 line of from the expression. For more info, refer to https://nixos.org/nixpkgs/manual/#chap-stdenv .
+###### Motivation for this change
+
+Version update, drop upstreamed patch
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99420
+base-commit: 0e5158fa9da6ebc4ad4d2872eb43b78b3bbaba6e
