@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dnscrypt-proxy2: version the example file
-Date: Fri, 02 Oct 2020 04:32:46 +0000
-Message-ID: <98996.merged.1601613166@nixpkgs.nixlore.dev>
-In-Reply-To: <98996@nixpkgs.nixlore.dev>
-References: <98996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] iosevka: 3.2.2 -> 3.7.1
+Date: Fri, 02 Oct 2020 05:13:59 +0000
+Message-ID: <99004.r500826201@nixpkgs.nixlore.dev>
+In-Reply-To: <99004@nixpkgs.nixlore.dev>
+References: <99004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98996
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99004#pullrequestreview-500826201
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 332dcda646ef5e164054455031e60e10659d59b5.
+Changes requested.
