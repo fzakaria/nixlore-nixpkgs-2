@@ -1,23 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waybar: 0.9.3 -> 0.9.4
-Date: Fri, 02 Oct 2020 02:49:55 +0000
-Message-ID: <98797.r500833689@nixpkgs.nixlore.dev>
-In-Reply-To: <98797@nixpkgs.nixlore.dev>
-References: <98797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dnscrypt-proxy2: harden and improve service
+Date: Fri, 02 Oct 2020 04:01:24 +0000
+Message-ID: <99039.rc498609973@nixpkgs.nixlore.dev>
+In-Reply-To: <99039.rc496311950@nixpkgs.nixlore.dev>
+References: <99039@nixpkgs.nixlore.dev> <99039.rc496311950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98797#pullrequestreview-500833689
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99039#discussion_r498609973
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/networking/dnscrypt-proxy2.nix b/nixos/modules/services/networking/dnscrypt-proxy2.nix
+> @@ -49,13 +49,54 @@ in
+> [...]
+> +        SystemCallArchitectures = "native";
+> +        SystemCallFilter = [
+> +          "@system-service"
+> +          "@chown"
+> +          "~@resources"
+> +          "@privileged"
+> +        ];
+> +        restartTriggers = [
 
-LGTM
-
-Result of nixpkgs-review pr 98797 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- waybar
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I've dropped it. Thanks :+1:
