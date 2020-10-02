@@ -1,37 +1,37 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "Arian van Putten" <arian.vanputten@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Reintroduce lib output for systemd
-Date: Fri, 02 Oct 2020 12:05:07 +0000
-Message-ID: <99382@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] systemd: set rootprefix to /run/current-system/systemd
+Date: Fri, 02 Oct 2020 12:05:08 +0000
+Message-ID: <99382.patch.353fb8de7c86@nixpkgs.nixlore.dev>
+In-Reply-To: <99382@nixpkgs.nixlore.dev>
+References: <99382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99382/commits/353fb8de7c86c39403c4682afcffa349916fe451
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+sd_path_lookup_*  returns $rootprefix, which was making a cyclic
+dependency to $out and $lib
 
-###### Motivation for this change
-
-https://github.com/NixOS/nixpkgs/pull/94354 removed $lib output but this causes significant closure bloat
-See https://github.com/NixOS/nixpkgs/issues/98094
-
-This reintroduces $lib, by getting rid of the problematic cyclic dependency
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+We also patch systemd in  ./0014-add-rootprefix-to-lookup-dir-paths.patch
+to look for all config files (except unit files; they have their
+own lookup path logic) in rootprefix. This will keep working
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99382
-base-commit: 8626701b2d337b2439f40fbf6234e6ca83889ea9
+ pkgs/os-specific/linux/systemd/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 54060b156f26..99980c6a59da 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -96,7 +96,7 @@ in stdenv.mkDerivation {
+     "-Ddbussessionservicedir=${placeholder "out"}/share/dbus-1/services"
+     "-Ddbussystemservicedir=${placeholder "out"}/share/dbus-1/system-services"
+     "-Dpamconfdir=${placeholder "out"}/etc/pam.d"
+-    "-Drootprefix=${placeholder "out"}"
++    "-Drootprefix=/run/current-system/systemd"
+     "-Dpkgconfiglibdir=${placeholder "dev"}/lib/pkgconfig"
+     "-Dpkgconfigdatadir=${placeholder "dev"}/share/pkgconfig"
+     "-Dloadkeys-path=${kbd}/bin/loadkeys"
