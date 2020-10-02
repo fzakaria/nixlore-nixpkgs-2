@@ -1,90 +1,19 @@
-From: "codingkoi" <codingkoi@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 20.03: `nixos-rebuild --upgrade`failing due to fontforge-20200314 build failure
-Date: Fri, 02 Oct 2020 22:03:10 +0000
-Message-ID: <98475.c702976949@nixpkgs.nixlore.dev>
-In-Reply-To: <98475@nixpkgs.nixlore.dev>
-References: <98475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 1.19.3 -> 1.20.1
+Date: Fri, 02 Oct 2020 22:59:17 +0000
+Message-ID: <98476.c702991965@nixpkgs.nixlore.dev>
+In-Reply-To: <98476@nixpkgs.nixlore.dev>
+References: <98476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98475#issuecomment-702976949
-X-GitHub-Login: codingkoi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98476#issuecomment-702991965
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, thanks, those are places to start. It’s my work laptop so I’ll take a
-look at it tomorrow since I already shut down for the day.
+@dali99 What do you mean by “crashing the user directory”? I can't find this in the issue you linked.
 
-I do have a very small set of overlays so I’ll try removing them and see
-how that goes.
+As for the part about synapse spamming logs… my synapse instance, on which we are fewer than 5 users, logged ~375k log lines yesterday using more or less the nixos-default configuration, without this bug happening (tested by grepping for `InvalidTextRepresentation`). Would this bug make the behavior significantly worse? Having tracebacks in the logs is something I remember synapse regularly doing (though I guess it happens less nowadays), so unless it'd increase by an order of magnitude I'm not sure it's (by itself and not counting that “crashing the user directory” issue) worth risking backwards-compatibility breakage so close to 20.03 EOL?
 
-Thanks for the command for finding how it’s getting pulled in. I went
-looking for something like that but didn’t have much luck in my googling.
-
-I’ll let you know what I find. Now that you mention overlays I kinda
-suspect that.
-
-On Fri, Oct 2, 2020 at 16:51 Justin Humm <notifications@github.com> wrote:
-
->
->
->
->
->
->
-> I'm not sure how useful these steps will be given that it could be
-> dependent on some state that I'm not sure how to convey
->
->
->
->
->
->
-> Good thing about Nix is that build errors should be independent of your
-> systems *state*. But unfortunately they are dependent on your systems
-> *configuration*.
->
->
->
-> The question is how your configuration evaluates to a broken fontforge. I
-> tested both 21d8e70a69f704a6ab971b2d8265d40cc7bb69b1 (the Nixpkgs
-> revision your channel pointed at when you opened the bug) and
-> b4db68ff563895eea6aab4ff24fa04ef403dfe14 (the latest revision of
-> nixos-20.03) against nixpkgs.fontforge, nixpkgs.fontforge-gtk and
-> nixpkgs.fontforge-fonttools (the three Nixpkgs attributes that are most
-> likely meant by fontforge).
->
->
->
-> So as I see it the problem could be in lots of places. Lets start with
-> your config:
->
->
->
-> Do you have anything in nixpkgs.overlays in your system configuration?
->
->
->
-> Also it could be interesting to find out what exactly depends on
-> fontforge. For that you could run nix-store -q --tree /run/current-system,
-> search for fontforge and identify any parents of it in that tree. Fontforge
-> will very likely show up in that tree multiple times, as it is a reverse
-> dependency for lots of packages. Some fonts are built with it, and fonts
-> are everywhere…
->
->
->
->
->
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/98475#issuecomment-702973236>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AAAHCJUDBCVR5WBSQLFU72LSIZDOVANCNFSM4RV45A6A>
-> .
->
->
->
->
+Also anyway, thank you for the report, regardless of the end result it's great you reported this!
