@@ -1,15 +1,37 @@
-From: "szlend" <szlend@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zncModules.clientbuffer: 2015-08-27 -> 2020-04-24
-Date: Fri, 02 Oct 2020 12:00:11 +0000
-Message-ID: <99289.c702694372@nixpkgs.nixlore.dev>
-In-Reply-To: <99289@nixpkgs.nixlore.dev>
-References: <99289@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Reintroduce lib output for systemd
+Date: Fri, 02 Oct 2020 12:05:07 +0000
+Message-ID: <99382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99289#issuecomment-702694372
-X-GitHub-Login: szlend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99382
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hrdinka Thank you, I would gladly help maintain this derivation. I'll go ahead and add myself to the maintainers. I already tried doing so but I reverted it after a failed build. Reading through it now, it looks as I forgot to add myself to the `maintainers-list.nix`.
+
+###### Motivation for this change
+
+https://github.com/NixOS/nixpkgs/pull/94354 removed $lib output but this causes significant closure bloat
+See https://github.com/NixOS/nixpkgs/issues/98094
+
+This reintroduces $lib, by getting rid of the problematic cyclic dependency
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99382
+base-commit: 8626701b2d337b2439f40fbf6234e6ca83889ea9
