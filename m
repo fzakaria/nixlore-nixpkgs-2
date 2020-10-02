@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] purple-slack: 2019-08-19 - 2020-09-22
-Date: Thu, 01 Oct 2020 23:35:02 +0000
-Message-ID: <98451.merged.1601595302@nixpkgs.nixlore.dev>
-In-Reply-To: <98451@nixpkgs.nixlore.dev>
-References: <98451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] maintainers/scripts/update.nix: Add support for auto-commiting changes
+Date: Fri, 02 Oct 2020 04:05:48 +0000
+Message-ID: <98304.c702514275@nixpkgs.nixlore.dev>
+In-Reply-To: <98304@nixpkgs.nixlore.dev>
+References: <98304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98451
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98304#issuecomment-702514275
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8aa575d6fd8089dff6cfdbe0e85c732976402501.
+I tried https://github.com/NixOS/nixpkgs/pull/98304#issuecomment-695739462 and everything seems to work well :+1:
