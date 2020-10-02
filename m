@@ -1,15 +1,35 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "dlouzan" <dlouzan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Waybar 0.9.3 looks for it's configuration in the wrong directory
-Date: Fri, 02 Oct 2020 18:37:02 +0000
-Message-ID: <99057.c702894398@nixpkgs.nixlore.dev>
-In-Reply-To: <99057@nixpkgs.nixlore.dev>
-References: <99057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab-runner: 13.4.0 -> 13.4.1
+Date: Fri, 02 Oct 2020 18:42:15 +0000
+Message-ID: <99409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99057#issuecomment-702894398
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99409
+X-GitHub-Login: dlouzan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should now be fixed when the next version of waybar comes in
+###### Motivation for this change
+
+Bump to latest version: https://gitlab.com/gitlab-org/gitlab-runner/blob/v13.4.1/CHANGELOG.md
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+/cc @bachp @zimbatm @globin @max-wittig
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99409
+base-commit: 5473d0c5546fda085798637118d3494efdbdcc82
