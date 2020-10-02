@@ -1,55 +1,56 @@
-From: "talyz" <kim.lindberger@gmail.com>
+From: "Munksgaard" <Munksgaard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nomachine-client: 6.11.2 -> 6.12.3
-Date: Fri, 02 Oct 2020 14:59:52 +0000
-Message-ID: <99395.patch.e635dccfdde9@nixpkgs.nixlore.dev>
-In-Reply-To: <99395@nixpkgs.nixlore.dev>
-References: <99395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] obs-studio: Add builtin support for browser source
+Date: Fri, 02 Oct 2020 14:59:55 +0000
+Message-ID: <99284.c702784395@nixpkgs.nixlore.dev>
+In-Reply-To: <99284@nixpkgs.nixlore.dev>
+References: <99284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99395/commits/e635dccfdde9597e40bc3c11144bfbce85b41995
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99284#issuecomment-702784395
+X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/nomachine-client/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Thank you, I'll try it later tonight.
 
-diff --git a/pkgs/tools/admin/nomachine-client/default.nix b/pkgs/tools/admin/nomachine-client/default.nix
-index 4657c64d3307..50083535a2da 100644
---- a/pkgs/tools/admin/nomachine-client/default.nix
-+++ b/pkgs/tools/admin/nomachine-client/default.nix
-@@ -1,10 +1,10 @@
- { stdenv, file, fetchurl, makeWrapper,
-   autoPatchelfHook, jsoncpp, libpulseaudio }:
- let
--  versionMajor = "6.11";
--  versionMinor = "2";
--  versionBuild_x86_64 = "1";
--  versionBuild_i686 = "1";
-+  versionMajor = "6.12";
-+  versionMinor = "3";
-+  versionBuild_x86_64 = "7";
-+  versionBuild_i686 = "8";
- in
-   stdenv.mkDerivation rec {
-     pname = "nomachine-client";
-@@ -17,7 +17,7 @@ in
-             "https://download.nomachine.com/download/${versionMajor}/Linux/nomachine_${version}_${versionBuild_x86_64}_x86_64.tar.gz"
-             "https://web.archive.org/web/https://download.nomachine.com/download/${versionMajor}/Linux/nomachine_${version}_${versionBuild_x86_64}_x86_64.tar.gz"
-           ];
--          sha256 = "1b6r9bwkr8mhaljma19ikxpkmlx8iy5r1vf5hlv27bja2zz1r8xr";
-+          sha256 = "1dqsqwxbd77g6gc0hvjmmg4flm3vwwv5y98m8d9wxyybp37vkmgd";
-         }
-       else if stdenv.hostPlatform.system == "i686-linux" then
-         fetchurl {
-@@ -25,7 +25,7 @@ in
-             "https://download.nomachine.com/download/${versionMajor}/Linux/nomachine_${version}_${versionBuild_i686}_i686.tar.gz"
-             "https://web.archive.org/web/https://download.nomachine.com/download/${versionMajor}/Linux/nomachine_${version}_${versionBuild_i686}_i686.tar.gz"
-           ];
--          sha256 = "0dl138ry9n1qh651zh0zvp88qhgxrs2kvvnq329jw0py5v70b9pm";
-+          sha256 = "1q14hxjy66s5cpq19rshscsm679csb6p16c5p2agh5zd64cr4am6";
-         }
-       else
-         throw "NoMachine client is not supported on ${stdenv.hostPlatform.system}";
+On Fri, Oct 2, 2020, at 16:24, Moritz Hedtke wrote:
+>
+>
+> @Munksgaard <https://github.com/Munksgaard>
+> Also I fixed the patchelf thing by using the following patch
+>
+> diff --git a/pkgs/applications/video/obs-studio/default.nix
+> b/pkgs/applications/video/obs-studio/default.nix
+> index 35c7ce93c6d..93eecae8d5c 100644
+> --- a/pkgs/applications/video/obs-studio/default.nix
+> +++ b/pkgs/applications/video/obs-studio/default.nix
+> @@ -80,12 +80,13 @@ in mkDerivation rec {
+>    postUnpack = ''
+>      mkdir -p cef/Release cef/Resources cef/libcef_dll_wrapper/
+>      for i in ${libcef}/share/cef/*; do
+> -      ln -s $i cef/Release/
+> -      ln -s $i cef/Resources/
+> +      cp -r $i cef/Release/
+> +      cp -r $i cef/Resources/
+>      done
+> -    ln -s ${libcef}/lib/libcef.so cef/Release/
+> -    ln -s ${libcef}/lib/libcef_dll_wrapper.a cef/libcef_dll_wrapper/
+> -    ln -s ${libcef}/include cef/
+> +    cp -r ${libcef}/lib/libcef.so cef/Release/
+> +    cp -r ${libcef}/lib/libcef_dll_wrapper.a cef/libcef_dll_wrapper/
+> +    cp -r ${libcef}/include cef/
+> +    ls -R cef
+>    '';
+>
+>    # obs attempts to dlopen libobs-opengl, it fails unless we make sure
+> I don't know if this is a proper fix but this works. I think the
+> underlying issues is that obs-studio's findCEF.cmake is flawed.
+>
+> —
+> You are receiving this because you were mentioned.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/99284#issuecomment-702764095>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AABYJVK3RD5E7SQPBOHBWITSIXPDVANCNFSM4SARAOGQ>.
+>
