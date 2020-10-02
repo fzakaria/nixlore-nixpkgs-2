@@ -1,39 +1,36 @@
-From: "clefru" <clefru@users.noreply.github.com>
+From: "Clemens Fruhwirth" <clemens@endorphin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] avro-python3: Add missing dependencies
-Date: Fri, 02 Oct 2020 15:22:51 +0000
-Message-ID: <99397@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.avro-python3: Add missing dependencies
+Date: Fri, 02 Oct 2020 15:22:52 +0000
+Message-ID: <99397.patch.9afdac5f8992@nixpkgs.nixlore.dev>
+In-Reply-To: <99397@nixpkgs.nixlore.dev>
+References: <99397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99397/commits/9afdac5f8992b171325b2dc24b346122417ffa1a
 X-GitHub-Login: clefru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Without these dependencies:
-```
-nix-build -A python3Packages.avro-python3
-```
-fails with
-```
-WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.VerifiedHTTPSConnection object at 0x7ffff5da2430>: Failed to establish a new connection: [Errno -2] Name or service not known')': /simple/pycodestyle/
-```
-and the same for isort.
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99397
-base-commit: 6f90e1df4f27326c52b805cfd01fc79a49208e5c
+ pkgs/development/python-modules/avro-python3/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/avro-python3/default.nix b/pkgs/development/python-modules/avro-python3/default.nix
+index e6bd5acbbb89..332bcf4d4d13 100644
+--- a/pkgs/development/python-modules/avro-python3/default.nix
++++ b/pkgs/development/python-modules/avro-python3/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, buildPythonPackage, fetchPypi, isPy3k }:
++{ lib, stdenv, buildPythonPackage, fetchPypi, isPy3k, pycodestyle, isort }:
+ 
+ buildPythonPackage rec {
+   pname = "avro-python3";
+@@ -10,6 +10,7 @@ buildPythonPackage rec {
+     sha256 = "a455c215540b1fceb1823e2a918e94959b54cb363307c97869aa46b5b55bde05";
+   };
+ 
++  buildInputs = [ pycodestyle isort ];
+   doCheck = false;        # No such file or directory: './run_tests.py
+ 
+   meta = with lib; {
