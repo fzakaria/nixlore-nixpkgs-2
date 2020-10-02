@@ -1,19 +1,18 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vlc: change name for library only version
-Date: Fri, 02 Oct 2020 08:51:07 +0000
-Message-ID: <99346.c702608181@nixpkgs.nixlore.dev>
-In-Reply-To: <99346@nixpkgs.nixlore.dev>
-References: <99346@nixpkgs.nixlore.dev>
+Subject: Re: Archive the nixpkgs-channels repository
+Date: Fri, 02 Oct 2020 08:52:12 +0000
+Message-ID: <99257.c702608643@nixpkgs.nixlore.dev>
+In-Reply-To: <99257@nixpkgs.nixlore.dev>
+References: <99257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99346#issuecomment-702608181
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99257#issuecomment-702608643
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Absolutely - what on earth did I compile then....
-
-> Fixed.
-
-The archive isn't re-downloaded when the url changes; only when the sha256 changes.
+My understanding of the plan:
+1. Stop pushing 20.09 to nixpkgs-channels repo (without changing anything else) and remove those branches from it.  This step should be done **before** 20.09 is released, so it can be considered a blocker.
+2. Wait until 20.03 is officially unsupported and thus it (and all older) won't be getting many updates anymore.  (could be e.g. around the end of 2020 already)
+3. Archive the repo.
