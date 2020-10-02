@@ -1,33 +1,66 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pythonPackages.{abodepy,lomond}: init
-Date: Fri, 02 Oct 2020 11:49:46 +0000
-Message-ID: <99380@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pythonPackages.lomond: init at 0.3.3
+Date: Fri, 02 Oct 2020 11:49:47 +0000
+Message-ID: <99380.patch.e225634d7048@nixpkgs.nixlore.dev>
+In-Reply-To: <99380@nixpkgs.nixlore.dev>
+References: <99380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99380/commits/e225634d70481ecdadd2765bd1b76effc9edb1c1
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Support `abode` in home assistant
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99380
-base-commit: 9544c6078e12aacaf17abc9a13e740658b17e747
+ .../python-modules/lomond/default.nix         | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/lomond/default.nix
+
+diff --git a/pkgs/development/python-modules/lomond/default.nix b/pkgs/development/python-modules/lomond/default.nix
+new file mode 100644
+index 000000000000..669f16e5f928
+--- /dev/null
++++ b/pkgs/development/python-modules/lomond/default.nix
+@@ -0,0 +1,27 @@
++{ buildPythonPackage, freezegun, fetchFromGitHub, lib, pytestCheckHook
++, pytest-mock, pytestrunner, six, tornado_4 }:
++
++buildPythonPackage rec {
++  pname = "lomond";
++  version = "0.3.3";
++
++  src = fetchFromGitHub {
++    owner = "wildfoundry";
++    repo = "dataplicity-${pname}";
++    rev = "b30dad3cc38d5ff210c5dd01f8c3c76aa6c616d1";
++    sha256 = "0lydq0imala08wxdyg2iwhqa6gcdrn24ah14h91h2zcxjhjk4gv8";
++  };
++
++  nativeBuildInputs = [ pytestrunner ];
++  propagatedBuildInputs = [ six ];
++  checkInputs = [ pytestCheckHook freezegun pytest-mock tornado_4 ];
++  # Makes HTTP requests
++  disabledTests = [ "test_proxy" "test_live" ];
++
++  meta = with lib; {
++    description = "Websocket Client Library";
++    homepage = "https://github.com/wildfoundry/dataplicity-lomond";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ jamiemagee ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 67fe27f7dade..eed512389e2d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3498,6 +3498,8 @@ in {
+ 
+   logzero = callPackage ../development/python-modules/logzero { };
+ 
++  lomond = callPackage ../development/python-modules/lomond { };
++
+   loo-py = callPackage ../development/python-modules/loo-py { };
+ 
+   lpod = callPackage ../development/python-modules/lpod { };
