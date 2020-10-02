@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audacity: 2.4.1 -> 2.4.2
-Date: Fri, 02 Oct 2020 06:55:29 +0000
-Message-ID: <97370.c702561510@nixpkgs.nixlore.dev>
-In-Reply-To: <97370@nixpkgs.nixlore.dev>
-References: <97370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sd-local: init at 1.0.5
+Date: Fri, 02 Oct 2020 09:08:06 +0000
+Message-ID: <97237.merged.1601629686@nixpkgs.nixlore.dev>
+In-Reply-To: <97237@nixpkgs.nixlore.dev>
+References: <97237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97370#issuecomment-702561510
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97237
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I just used the plain `audacity` attribute.
+Merged into master as d832ca817846ab46537f42fec5fefb925efee2e0.
