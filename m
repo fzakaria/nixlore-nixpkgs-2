@@ -1,39 +1,37 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pytest_6: 6.0.1 -> 6.1.0
-Date: Fri, 02 Oct 2020 15:23:48 +0000
-Message-ID: <99398.patch.7831cc2ef6d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pytest_xdist_2: 2.0.0 -> 2.1.0
+Date: Fri, 02 Oct 2020 15:23:49 +0000
+Message-ID: <99398.patch.a027ad0bbc53@nixpkgs.nixlore.dev>
 In-Reply-To: <99398@nixpkgs.nixlore.dev>
 References: <99398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99398/commits/7831cc2ef6d197ee010159b686c08323705c5da5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99398/commits/a027ad0bbc53596dcf93594d8993bb4c518773f6
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytest/default.nix | 4 ++--
+ pkgs/development/python-modules/pytest-xdist/2.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest/default.nix b/pkgs/development/python-modules/pytest/default.nix
-index ce742d65ba2d..0ec63b8f469c 100644
---- a/pkgs/development/python-modules/pytest/default.nix
-+++ b/pkgs/development/python-modules/pytest/default.nix
-@@ -21,14 +21,14 @@
- }:
+diff --git a/pkgs/development/python-modules/pytest-xdist/2.nix b/pkgs/development/python-modules/pytest-xdist/2.nix
+index a3d80f940232..dd89b1810365 100644
+--- a/pkgs/development/python-modules/pytest-xdist/2.nix
++++ b/pkgs/development/python-modules/pytest-xdist/2.nix
+@@ -3,12 +3,12 @@
  
  buildPythonPackage rec {
--  version = "6.0.1";
-+  version = "6.1.0";
-   pname = "pytest";
- 
+   pname = "pytest-xdist";
+-  version = "2.0.0";
++  version = "2.1.0";
    disabled = !isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "85228d75db9f45e06e57ef9bf4429267f81ac7c0d742cc9ed63d09886a9fe6f4";
-+    sha256 = "1dq6516ma0vy7sz7fgrs4xn2nr45k01hnx28ryj3jns3cr3f446h";
+-    sha256 = "3217b1f40290570bf27b1f82714fc4ed44c3260ba9b2f6cde0372378fc707ad3";
++    sha256 = "0wh6pn66nncfs6ay0n863bgyriwsgppn8flx5l7551j1lbqkinc2";
    };
  
-   checkInputs = [ hypothesis pygments ];
+   nativeBuildInputs = [ setuptools_scm pytest_6 ];
