@@ -1,17 +1,33 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.py-sonic: init at 0.7.7
-Date: Fri, 02 Oct 2020 00:22:26 +0000
-Message-ID: <99219.c702463050@nixpkgs.nixlore.dev>
-In-Reply-To: <99219@nixpkgs.nixlore.dev>
-References: <99219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [20.09] freecad: 0.18.4 -> unstable-2020-09-25
+Date: Fri, 02 Oct 2020 00:29:27 +0000
+Message-ID: <99321.r500799775@nixpkgs.nixlore.dev>
+In-Reply-To: <99321@nixpkgs.nixlore.dev>
+References: <99321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99219#issuecomment-702463050
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99321#pullrequestreview-500799775
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit message does not fit https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md.
+Approved.
 
-Please move the maintainer-list change into it's own commit. Sorry, I forgot mention that.
+LGTM
+
+Result of nixpkgs-review pr 99321 [1](https://github.com/Mic92/nixpkgs-review)  11 packages built:
+
+- coin3d
+- freecad
+- freecadStable
+- libsForQt5.soqt
+- libsForQt512.soqt
+- libsForQt514.soqt
+- opencascade-occt730
+- python27Packages.pivy
+- python37Packages.pivy
+- python38Packages.pivy
+- soxt
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
