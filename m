@@ -1,15 +1,15 @@
-From: "cw789" <cw789@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlangR23: 23.0.3 -> 23.1
-Date: Fri, 02 Oct 2020 07:15:16 +0000
-Message-ID: <98646.c702568875@nixpkgs.nixlore.dev>
-In-Reply-To: <98646@nixpkgs.nixlore.dev>
-References: <98646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hydra-unstable: 2020-09-02 -> 2020-10-20
+Date: Fri, 02 Oct 2020 09:43:18 +0000
+Message-ID: <98973.c702631671@nixpkgs.nixlore.dev>
+In-Reply-To: <98973@nixpkgs.nixlore.dev>
+References: <98973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98646#issuecomment-702568875
-X-GitHub-Login: cw789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98973#issuecomment-702631671
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot @zimbatm!
+@worldofpeace @jonringer FYI while this PR itself doesn't have to land in 20.09, I'd like to point out that at least https://github.com/NixOS/hydra/pull/815 should be applied on top of current `hydra-unstable` to fix declarative jobsets.
