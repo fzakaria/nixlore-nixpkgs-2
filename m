@@ -1,27 +1,18 @@
-From: "jeremyschlatter" <jeremyschlatter@users.noreply.github.com>
+From: "InLaw" <InLaw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sandboxfs: init at 0.2.0
-Date: Fri, 02 Oct 2020 16:38:05 +0000
-Message-ID: <99353.rc498930143@nixpkgs.nixlore.dev>
-In-Reply-To: <99353.rc498633309@nixpkgs.nixlore.dev>
-References: <99353@nixpkgs.nixlore.dev> <99353.rc498633309@nixpkgs.nixlore.dev>
+Subject: Re: buildah from fedora - while pulling "fedora" as "localhost/fedora": error obtaining default signature policy: open /etc/containers/policy.json: no such file or directory
+Date: Fri, 02 Oct 2020 16:41:40 +0000
+Message-ID: <99400.c702837374@nixpkgs.nixlore.dev>
+In-Reply-To: <99400@nixpkgs.nixlore.dev>
+References: <99400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99353#discussion_r498930143
-X-GitHub-Login: jeremyschlatter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99400#issuecomment-702837374
+X-GitHub-Login: InLaw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/sandboxfs/default.nix b/pkgs/tools/filesystems/sandboxfs/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +    repo = pname;
-> +    rev = "sandboxfs-${version}";
-> +    sha256 = "Ia6rq6FN4abnvLXjlQh4Q+8ra5JThKnC86UXC7s9//U=";
-> +  };
-> +
-> +  cargoSha256 = "sha256-k303TjWG+n+/ZMmko84KJtYb7swuQ1ZJOc4Vq6aOhX0=";
-> +
-> +  cargoPatches = [ ./Cargo.lock.patch ];
+The option `virtualisation.containers' defined in `/etc/nixos/configuration.nix' does not exist.
 
-Done.
+that's a 20.09 option
+- a way to use buildah in 20.03?
