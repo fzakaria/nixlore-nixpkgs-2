@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dnscrypt-proxy2: version the example file
-Date: Fri, 02 Oct 2020 04:01:49 +0000
-Message-ID: <98996.c702513521@nixpkgs.nixlore.dev>
-In-Reply-To: <98996@nixpkgs.nixlore.dev>
-References: <98996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dnscrypt-proxy2: harden and improve service
+Date: Fri, 02 Oct 2020 04:02:02 +0000
+Message-ID: <99039.c702513557@nixpkgs.nixlore.dev>
+In-Reply-To: <99039@nixpkgs.nixlore.dev>
+References: <99039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98996#issuecomment-702513521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99039#issuecomment-702513557
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
