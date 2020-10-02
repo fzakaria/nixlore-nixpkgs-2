@@ -1,15 +1,29 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miniserve: 0.9.0 -> 0.10.0
-Date: Fri, 02 Oct 2020 13:56:08 +0000
-Message-ID: <99351.merged.1601646968@nixpkgs.nixlore.dev>
-In-Reply-To: <99351@nixpkgs.nixlore.dev>
-References: <99351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rgxg: Init at 0.1.2
+Date: Fri, 02 Oct 2020 13:56:19 +0000
+Message-ID: <99302.rc498837593@nixpkgs.nixlore.dev>
+In-Reply-To: <99302.patch.d867f7a14b3b@nixpkgs.nixlore.dev>
+References: <99302@nixpkgs.nixlore.dev> <99302.patch.d867f7a14b3b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99351
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99302#discussion_r498837593
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6dca3575f8886ed018c4334bc370f5c0ee60e02a.
+> diff --git a/pkgs/tools/text/rgxg/default.nix b/pkgs/tools/text/rgxg/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +
+> + postInstallCheck = ''
+> +   $bin/bin/rgxg help >/dev/null
+> + '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = ''rgxg (ReGular eXpression Generator) is a C library and a command-line tool
+> +    to generate (extended) regular expressions.'';
+
+```suggestion
+    description = "A C library and a command-line tool to generate (extended) regular expressions";
+```
