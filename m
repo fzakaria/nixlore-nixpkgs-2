@@ -1,48 +1,15 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "meithecatte" <meithecatte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cmake: Don't be target sensative
-Date: Fri, 02 Oct 2020 15:06:50 +0000
-Message-ID: <99396.patch.54b7d5266b5d@nixpkgs.nixlore.dev>
-In-Reply-To: <99396@nixpkgs.nixlore.dev>
-References: <99396@nixpkgs.nixlore.dev>
+Subject: Re: rustup does not work when installed through `environment.systemPackages`
+Date: Fri, 02 Oct 2020 15:11:36 +0000
+Message-ID: <99301.c702790758@nixpkgs.nixlore.dev>
+In-Reply-To: <99301@nixpkgs.nixlore.dev>
+References: <99301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99396/commits/54b7d5266b5dfea29d28a638f097a15cd2f8199b
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99301#issuecomment-702790758
+X-GitHub-Login: meithecatte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pkg-config now has a target-sensative wrapper. We shouldn't rebuild
-CMake because that wrapper changes. The setup hook should also be a
-build time dep.
-
-Fix #99325
----
- pkgs/development/tools/build-managers/cmake/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/tools/build-managers/cmake/default.nix b/pkgs/development/tools/build-managers/cmake/default.nix
-index 559a4c191b68..411f1ff17589 100644
---- a/pkgs/development/tools/build-managers/cmake/default.nix
-+++ b/pkgs/development/tools/build-managers/cmake/default.nix
-@@ -44,15 +44,16 @@ stdenv.mkDerivation rec {
- 
-   setupHook = ./setup-hook.sh;
- 
--  buildInputs =
--    [ setupHook pkgconfig ]
-+  depsBuildBuild = [ buildPackages.stdenv.cc ];
-+
-+  nativeBuildInputs = [ setupHook pkgconfig ];
-+
-+  buildInputs = []
-     ++ lib.optionals useSharedLibraries [ bzip2 curl expat libarchive xz zlib libuv rhash ]
-     ++ lib.optional useNcurses ncurses
-     ++ lib.optional useQt4 qt4
-     ++ lib.optional withQt5 qtbase;
- 
--  depsBuildBuild = [ buildPackages.stdenv.cc ];
--
-   propagatedBuildInputs = lib.optional stdenv.isDarwin ps;
- 
-   preConfigure = ''
+Does `realpath $(which rustup)` output the same path in both cases?
