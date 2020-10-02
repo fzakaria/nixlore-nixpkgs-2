@@ -1,17 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] GNOME 3.38
-Date: Fri, 02 Oct 2020 20:09:55 +0000
-Message-ID: <98316.c702935580@nixpkgs.nixlore.dev>
+Date: Fri, 02 Oct 2020 20:27:51 +0000
+Message-ID: <98316.c702942717@nixpkgs.nixlore.dev>
 In-Reply-To: <98316@nixpkgs.nixlore.dev>
 References: <98316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316#issuecomment-702935580
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316#issuecomment-702942717
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> gdm is getting better - it now builds with meson with most of the previously `configureFlags` set in `mesonFlags`. I assume it's not usable yet, and I haven't got to the bottom of the `gnome-session-ctl` and `gnome-settings-daemon` issue, but at least it's a good start.
+> Did you manage to make it install the configs to $out/etc but read them from /etc at runtime?
 
-It's fixed already. The only thing left to do was to get upstream to move this tool out. Currently I've made a project at nix-community https://github.com/nix-community/gnome-session-ctl documenting the issue in the README.md and created a buildsystem just for it. But I should move it to "nice to have" as it doesn't block this PR.
+No. Perhaps we should hard code `/etc/` here: https://gitlab.gnome.org/GNOME/gdm/blob/265b152f7a861946e0281e681bb02341b06af1a2/meson.build#L203 while the current sysconfdir is used for installing those files.
