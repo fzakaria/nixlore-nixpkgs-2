@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] nixos/victoriametrics: escape newlines in ExecStart
-Date: Fri, 02 Oct 2020 10:55:18 +0000
-Message-ID: <99249.merged.1601636118@nixpkgs.nixlore.dev>
-In-Reply-To: <99249@nixpkgs.nixlore.dev>
-References: <99249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zncModules.clientbuffer: 2015-08-27 -> 2020-04-24
+Date: Fri, 02 Oct 2020 10:56:03 +0000
+Message-ID: <99289.c702666055@nixpkgs.nixlore.dev>
+In-Reply-To: <99289@nixpkgs.nixlore.dev>
+References: <99289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99249
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99289#issuecomment-702666055
+X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as 0f47048fdd20b7014afe4c18fbdbadf44b25d5de.
+@ofborg eval
