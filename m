@@ -1,17 +1,23 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wxGTK31: 3.1.3 -> 3.1.4 + python3Packages.wxpython_4_1: init at 4.1.0
-Date: Fri, 02 Oct 2020 02:48:45 +0000
-Message-ID: <98951.c702498206@nixpkgs.nixlore.dev>
-In-Reply-To: <98951@nixpkgs.nixlore.dev>
-References: <98951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waybar: 0.9.3 -> 0.9.4
+Date: Fri, 02 Oct 2020 02:49:55 +0000
+Message-ID: <98797.r500833689@nixpkgs.nixlore.dev>
+In-Reply-To: <98797@nixpkgs.nixlore.dev>
+References: <98797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98951#issuecomment-702498206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98797#pullrequestreview-500833689
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think that's preferable over breaking the other packages. but we can also let the maintainers respond first. I would just like to point out that this PR has been going on for months 
+Approved.
 
-cc @c0bw3b @pjones
+LGTM
+
+Result of nixpkgs-review pr 98797 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- waybar
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
