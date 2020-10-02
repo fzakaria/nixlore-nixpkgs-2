@@ -1,29 +1,27 @@
 From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] iosevka: 3.2.2 -> 3.7.1
-Date: Fri, 02 Oct 2020 02:19:27 +0000
-Message-ID: <99004.rc498593363@nixpkgs.nixlore.dev>
-In-Reply-To: <99004.patch.e6bc641ef45e@nixpkgs.nixlore.dev>
-References: <99004@nixpkgs.nixlore.dev> <99004.patch.e6bc641ef45e@nixpkgs.nixlore.dev>
+Date: Fri, 02 Oct 2020 02:22:01 +0000
+Message-ID: <99004.rc498593835@nixpkgs.nixlore.dev>
+In-Reply-To: <99004.rc498593113@nixpkgs.nixlore.dev>
+References: <99004@nixpkgs.nixlore.dev> <99004.rc498593113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99004#discussion_r498593363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99004#discussion_r498593835
 X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/iosevka/package.json b/pkgs/data/fonts/iosevka/package.json
-> @@ -1,28 +1,24 @@
+> diff --git a/pkgs/data/fonts/iosevka/update.sh b/pkgs/data/fonts/iosevka/update.sh
+> @@ -0,0 +1,43 @@
 > [...]
-> -		"ttf2woff2": "^3.0.0",
-> -		"typo-geom": "^0.8.0",
-> -		"unicode-13.0.0": "^0.8.0",
-> -		"unorm": "^1.6.0",
-> -		"verda": "^1.0.1",
-> -		"which": "^2.0.2"
-> -	}
-> +  "name": "iosevka",
+> +src_hash=$(nix-prefetch-url --unpack "https://github.com/be5invis/Iosevka/archive/v$new_version.tar.gz")
+> +update_srcs "$new_version" "$src_hash" "0000000000000000000000000000000000000000000000000000"
+> +bin_hash=$({ nix-build "$nixpkgs" --no-out-link -A iosevka-bin 2>&1 || true; } | awk -F: '/got:/ { print $3; }')
+> +update_srcs "$new_version" "$src_hash" "$bin_hash"
+> +
+> +# Rebuild package.json for the new version.
+> +package_json=$(nix-build "$nixpkgs" --no-out-link -A iosevka.src)/package.json
+> +jq '{name, version, dependencies}' "$package_json" >package.json
 
-```suggestion
-  "name": "iosevka-build-deps",
-```
+Alternatively, we could change it all to plain `iosevka`, but I think `iosevka-build-deps` is better for clarity.
