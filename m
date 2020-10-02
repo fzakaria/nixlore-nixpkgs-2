@@ -1,32 +1,35 @@
-From: "omgbebebe" <omgbebebe@users.noreply.github.com>
+From: "omg" <omgbebebe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] photoflare: init at 1.6.5
-Date: Fri, 02 Oct 2020 14:40:17 +0000
-Message-ID: <99394@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add omgbebebe
+Date: Fri, 02 Oct 2020 14:40:18 +0000
+Message-ID: <99394.patch.1ee6cafaa00f@nixpkgs.nixlore.dev>
+In-Reply-To: <99394@nixpkgs.nixlore.dev>
+References: <99394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99394/commits/1ee6cafaa00fd6a829c5500a75f820e32d3b0c4e
 X-GitHub-Login: omgbebebe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-initial version of nice and lightweight image editor
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99394
-base-commit: 1d78dc8a8bfc928bcfa7c0aa5df076c6b8e677e8
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c73e499c26bc..f4547e9ed3a4 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6451,6 +6451,12 @@
+     githubId = 167209;
+     name = "Masanori Ogino";
+   };
++  omgbebebe = {
++    email = "omgbebebe@gmail.com";
++    github = "omgbebebe";
++    githubId = 588167;
++    name = "Sergey Bubnov";
++  };
+   omnipotententity = {
+     email = "omnipotententity@gmail.com";
+     github = "omnipotententity";
