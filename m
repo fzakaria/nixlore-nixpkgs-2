@@ -1,10 +1,12 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xsecurelock: Add missing libraries
-Date: Fri, 02 Oct 2020 23:59:47 +0000
-Message-ID: <99428@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xsecurelock: Add missing libraries
+Date: Fri, 02 Oct 2020 23:59:48 +0000
+Message-ID: <99428.patch.89582568333b@nixpkgs.nixlore.dev>
+In-Reply-To: <99428@nixpkgs.nixlore.dev>
+References: <99428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99428/commits/89582568333b9ca7d76d637b60eb60cddac3ebdd
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,27 +14,32 @@ Content-Transfer-Encoding: 8bit
 
 According to `configure.ac` from xsecurelock:
 
-- [The XFixes extension is used to work around possible weird leftover state from compositors.](https://github.com/google/xsecurelock/blob/master/configure.ac#L172-L176)
-- [This extension (Xxf86misc) doesn't really exist anymore, but served to counteract the (also no longer existing) AllowClosedownGrabs and similar X server settings.](https://github.com/google/xsecurelock/blob/master/configure.ac#L131-L135)
-
-I tried to add this to see if it would fix the `INCOMPATIBLE COMPOSITOR` error when using with `picom`. This didn't work, but since I already had the trouble of trying this and it does seem that this improve the program in some way, I decided to open this PR.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+- The XFixes extension is used to work around possible weird leftover state
+from compositors.
+- This extension (Xxf86misc) doesn't really exist anymore, but served to
+counteract the (also no longer existing) AllowClosedownGrabs and similar X
+server settings.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99428
-base-commit: 26108ada864e6e7ccc423bcd0e48fbb3c36c278c
+ pkgs/tools/X11/xsecurelock/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/X11/xsecurelock/default.nix b/pkgs/tools/X11/xsecurelock/default.nix
+index 99d695df2674..cea3880d349a 100644
+--- a/pkgs/tools/X11/xsecurelock/default.nix
++++ b/pkgs/tools/X11/xsecurelock/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchFromGitHub, autoreconfHook, pkgconfig
+-, libX11, libXcomposite, libXft, libXmu, libXrandr, libXext, libXScrnSaver
++, libX11, libXcomposite, libXft, libXmu, libXrandr, libXext, libXScrnSaver, libXfixes, libXxf86misc
+ , pam, apacheHttpd, pamtester, xscreensaver }:
+ 
+ stdenv.mkDerivation rec {
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+     autoreconfHook pkgconfig
+   ];
+   buildInputs = [
+-    libX11 libXcomposite libXft libXmu libXrandr libXext libXScrnSaver
++    libX11 libXcomposite libXft libXmu libXrandr libXext libXScrnSaver libXfixes libXxf86misc
+     pam apacheHttpd pamtester
+   ];
+ 
