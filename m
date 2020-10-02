@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rsync: 3.1.3 -> 3.2.3; add additional dependencies
-Date: Fri, 02 Oct 2020 08:41:19 +0000
-Message-ID: <99061.c702603896@nixpkgs.nixlore.dev>
-In-Reply-To: <99061@nixpkgs.nixlore.dev>
-References: <99061@nixpkgs.nixlore.dev>
+Subject: Re: Archive the nixpkgs-channels repository
+Date: Fri, 02 Oct 2020 08:43:38 +0000
+Message-ID: <99257.c702604906@nixpkgs.nixlore.dev>
+In-Reply-To: <99257@nixpkgs.nixlore.dev>
+References: <99257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99061#issuecomment-702603896
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99257#issuecomment-702604906
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar I don't have enough bandwith to rebuild on staging but I can evaluate the build.
+> This would mean we cannot release 20.09 without this repo being archived first. That makes this a blocker.
+
+I'm not following, why does it mean that?
