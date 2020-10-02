@@ -1,19 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Reintroduce lib output for systemd
-Date: Fri, 02 Oct 2020 12:06:13 +0000
-Message-ID: <99382.c702697070@nixpkgs.nixlore.dev>
-In-Reply-To: <99382@nixpkgs.nixlore.dev>
-References: <99382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mumble-overlay: fix outdated install phase
+Date: Fri, 02 Oct 2020 12:07:41 +0000
+Message-ID: <99337.merged.1601640461@nixpkgs.nixlore.dev>
+In-Reply-To: <99337@nixpkgs.nixlore.dev>
+References: <99337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99382#issuecomment-702697070
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99337
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra  PTAL.  I don't have time to make a backport PR to 20.09. Would love if somebody else could do this.
-
-We should also probably make the base-branch staging instead of master
-
-I didn't test yet if this works.
+Merged into master as c04277eb1ef39bda9d36fec489d86a5b833516d4.
