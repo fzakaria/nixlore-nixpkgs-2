@@ -1,32 +1,37 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "Soner Sayakci" <s.sayakci@shopware.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phpPackages.php-cs-fixer: 2.16.3 -> 2.16.4
-Date: Fri, 02 Oct 2020 20:04:42 +0000
-Message-ID: <99415@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpPackages.php-cs-fixer: 2.16.3 -> 2.16.4
+Date: Fri, 02 Oct 2020 20:04:43 +0000
+Message-ID: <99415.patch.2fb3644ad79c@nixpkgs.nixlore.dev>
+In-Reply-To: <99415@nixpkgs.nixlore.dev>
+References: <99415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99415/commits/2fb3644ad79c4dd4ee03d6026ad1b671fb09b483
 X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-There's a newer upstream release.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99415
-base-commit: 93178d471e43dd87c51f43c59af3867fc44a47eb
+ pkgs/top-level/php-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index 578dcaf761bf..caf0cf946726 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -86,12 +86,12 @@ in
+     };
+ 
+     php-cs-fixer = mkDerivation rec {
+-      version = "2.16.3";
++      version = "2.16.4";
+       pname = "php-cs-fixer";
+ 
+       src = pkgs.fetchurl {
+         url = "https://github.com/FriendsOfPHP/PHP-CS-Fixer/releases/download/v${version}/php-cs-fixer.phar";
+-        sha256 = "195j61qbgbdn5xi0l6030mklji8m7fan2kf3446a1m2n4df3f5hb";
++        sha256 = "05rdvypxc86hjs8b7id2csa7g1rf7dk2swzfvd5768abdgfasvr8";
+       };
+ 
+       phases = [ "installPhase" ];
