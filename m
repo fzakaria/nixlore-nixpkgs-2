@@ -1,37 +1,32 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pytest_xdist_2: 2.0.0 -> 2.1.0
-Date: Fri, 02 Oct 2020 15:23:49 +0000
-Message-ID: <99398.patch.a027ad0bbc53@nixpkgs.nixlore.dev>
-In-Reply-To: <99398@nixpkgs.nixlore.dev>
-References: <99398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Reintroduce lib output for systemd
+Date: Fri, 02 Oct 2020 15:30:31 +0000
+Message-ID: <99382.c702801091@nixpkgs.nixlore.dev>
+In-Reply-To: <99382@nixpkgs.nixlore.dev>
+References: <99382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99398/commits/a027ad0bbc53596dcf93594d8993bb4c518773f6
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99382#issuecomment-702801091
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytest-xdist/2.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The "problematic" patch that causes these issues is https://github.com/systemd/systemd/commit/9c5bb2033db0c0927593b929ff760b69295a9f70
 
-diff --git a/pkgs/development/python-modules/pytest-xdist/2.nix b/pkgs/development/python-modules/pytest-xdist/2.nix
-index a3d80f940232..dd89b1810365 100644
---- a/pkgs/development/python-modules/pytest-xdist/2.nix
-+++ b/pkgs/development/python-modules/pytest-xdist/2.nix
-@@ -3,12 +3,12 @@
- 
- buildPythonPackage rec {
-   pname = "pytest-xdist";
--  version = "2.0.0";
-+  version = "2.1.0";
-   disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "3217b1f40290570bf27b1f82714fc4ed44c3260ba9b2f6cde0372378fc707ad3";
-+    sha256 = "0wh6pn66nncfs6ay0n863bgyriwsgppn8flx5l7551j1lbqkinc2";
-   };
- 
-   nativeBuildInputs = [ setuptools_scm pytest_6 ];
+The systemd folks are refactoring the path-related code and AFAIK `sd-path` should be the source of truth of all path-prefix related things after that refactoring is complete. But it's not there yet.
+
+As it adds a reference to `src/basic/path-lookup.h` (which has references to both `PREFIX` and `ROOTPREFIX`, which we both set to `$out`)  to `libsystemd/sd-path/sd-path.c`
+it causes `systemd.lib` to depend on `systemd.out`
+
+It also directly pulls in `ROOTPREFIX` , `USER_DATA_UNIT_PATH` , `SYSTEM_DATA_UNIT_PATH` , `SYSTEM_GENERATOR_PATH` `USER_GENERATOR_PATH`,   which also all  refer to `$out` 
+
+Three ideas:
+
+1.  Revert https://github.com/systemd/systemd/commit/9c5bb2033db0c0927593b929ff760b69295a9f70 as non of these code paths are actively used in systemd as of 246. It's not sustainable but it will quickly fix our issues
+
+2.  Patch both `path-lookup.h/path-lookup.c` and `sd-path.c` to not refer to `PREFIX` and `ROOTPREFIX` but to `/run/current-system/systemd` consistently
+
+3. don't do anything. Simply return  the `lib` output without fixing the cycle, and fix https://github.com/NixOS/nix/issues/494 instead
+
+I honestly don't see upstream accommodating us here.  As they don't think it's problematic to have references between `libsystemd` and `systemd` proper.   So option 3 sounds very attractive as we do not have to keep playing cat and mouse with changes inside systemd.
