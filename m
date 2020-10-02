@@ -1,66 +1,65 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pythonPackages.lomond: init at 0.3.3
-Date: Fri, 02 Oct 2020 11:49:47 +0000
-Message-ID: <99380.patch.e225634d7048@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pythonPackages.abodepy: init at 1.2.0
+Date: Fri, 02 Oct 2020 11:49:48 +0000
+Message-ID: <99380.patch.51623fc40363@nixpkgs.nixlore.dev>
 In-Reply-To: <99380@nixpkgs.nixlore.dev>
 References: <99380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99380/commits/e225634d70481ecdadd2765bd1b76effc9edb1c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99380/commits/51623fc403636380c561bc64006c8e585df3d26a
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/lomond/default.nix         | 27 +++++++++++++++++++
+ .../python-modules/abodepy/default.nix        | 26 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/lomond/default.nix
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/abodepy/default.nix
 
-diff --git a/pkgs/development/python-modules/lomond/default.nix b/pkgs/development/python-modules/lomond/default.nix
+diff --git a/pkgs/development/python-modules/abodepy/default.nix b/pkgs/development/python-modules/abodepy/default.nix
 new file mode 100644
-index 000000000000..669f16e5f928
+index 000000000000..eb0de74e7911
 --- /dev/null
-+++ b/pkgs/development/python-modules/lomond/default.nix
-@@ -0,0 +1,27 @@
-+{ buildPythonPackage, freezegun, fetchFromGitHub, lib, pytestCheckHook
-+, pytest-mock, pytestrunner, six, tornado_4 }:
++++ b/pkgs/development/python-modules/abodepy/default.nix
+@@ -0,0 +1,26 @@
++{ lib, buildPythonPackage, fetchFromGitHub, pytestCheckHook, colorlog, lomond
++, requests, isPy3k, requests-mock }:
 +
 +buildPythonPackage rec {
-+  pname = "lomond";
-+  version = "0.3.3";
++  pname = "abodepy";
++  version = "1.2.0";
++
++  disabled = !isPy3k;
 +
 +  src = fetchFromGitHub {
-+    owner = "wildfoundry";
-+    repo = "dataplicity-${pname}";
-+    rev = "b30dad3cc38d5ff210c5dd01f8c3c76aa6c616d1";
-+    sha256 = "0lydq0imala08wxdyg2iwhqa6gcdrn24ah14h91h2zcxjhjk4gv8";
++    owner = "MisterWil";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0m2cm90yy7fq7yrjyd999m48gqri65ifi7f6hc0s3pv2hfj89yj0";
 +  };
 +
-+  nativeBuildInputs = [ pytestrunner ];
-+  propagatedBuildInputs = [ six ];
-+  checkInputs = [ pytestCheckHook freezegun pytest-mock tornado_4 ];
-+  # Makes HTTP requests
-+  disabledTests = [ "test_proxy" "test_live" ];
++  propagatedBuildInputs = [ colorlog lomond requests ];
++  checkInputs = [ pytestCheckHook requests-mock ];
 +
 +  meta = with lib; {
-+    description = "Websocket Client Library";
-+    homepage = "https://github.com/wildfoundry/dataplicity-lomond";
-+    license = licenses.bsd3;
++    homepage = "https://github.com/MisterWil/abodepy";
++    description = "An Abode alarm Python library running on Python 3";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ jamiemagee ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 67fe27f7dade..eed512389e2d 100644
+index eed512389e2d..e1df51e1a14e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3498,6 +3498,8 @@ in {
+@@ -146,6 +146,8 @@ in {
  
-   logzero = callPackage ../development/python-modules/logzero { };
+   aafigure = callPackage ../development/python-modules/aafigure { };
  
-+  lomond = callPackage ../development/python-modules/lomond { };
++  abodepy = callPackage ../development/python-modules/abodepy { };
 +
-   loo-py = callPackage ../development/python-modules/loo-py { };
+   absl-py = callPackage ../development/python-modules/absl-py { };
  
-   lpod = callPackage ../development/python-modules/lpod { };
+   accupy = callPackage ../development/python-modules/accupy { };
