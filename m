@@ -1,15 +1,18 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Create NixOS release criterias
-Date: Fri, 02 Oct 2020 12:17:39 +0000
-Message-ID: <99334.c702701854@nixpkgs.nixlore.dev>
-In-Reply-To: <99334@nixpkgs.nixlore.dev>
-References: <99334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zncModules.clientbuffer: 2015-08-27 -> 2020-04-24
+Date: Fri, 02 Oct 2020 12:19:45 +0000
+Message-ID: <99289.c702702761@nixpkgs.nixlore.dev>
+In-Reply-To: <99289@nixpkgs.nixlore.dev>
+References: <99289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99334#issuecomment-702701854
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99289#issuecomment-702702761
+X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made a [PR](https://github.com/NixOS/nixpkgs/pull/70981) to check closure sizes in VM tests. This should help to catch unexpected closure size increases by turning them into a build-time error.
+Yes, that was definitely the problem. Just add another commit to this pull request and make sure to name both correct regarding https://nixos.org/manual/nixpkgs/stable/#chap-submitting-changes
+
+The actual commit containing the update should be name `zncModules.clientbuffer: 2015-08-27 -> 2020-04-24`
+and the first commit `maintainers: add szlend`. This way we keep our commit history nice and tidy :) Gits interactive rebase `git rebase -i …` comes in handy for such jobs.
