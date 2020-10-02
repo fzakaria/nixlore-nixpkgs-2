@@ -1,37 +1,48 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] cmake: Tighten deps
-Date: Fri, 02 Oct 2020 15:58:05 +0000
-Message-ID: <99401@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] cmake: Don't be target sensative
+Date: Fri, 02 Oct 2020 15:58:06 +0000
+Message-ID: <99401.patch.54b7d5266b5d@nixpkgs.nixlore.dev>
+In-Reply-To: <99401@nixpkgs.nixlore.dev>
+References: <99401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99401/commits/54b7d5266b5dfea29d28a638f097a15cd2f8199b
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+pkg-config now has a target-sensative wrapper. We shouldn't rebuild
+CMake because that wrapper changes. The setup hook should also be a
+build time dep.
 
- - OpenSSL is evidentally an optional dep. I guess pkg-config found it
-   before because it was a transitive dep?
-
- - `zstd` and cross-built CMake can get by with a `cmakeMinimal that we
-   use during bootstrapping, so let's restrict to that.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fix #99325
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99401
-base-commit: 820b25186bd20bbd1b32a3ae5e8fb8e0d784a9e2
+ pkgs/development/tools/build-managers/cmake/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/cmake/default.nix b/pkgs/development/tools/build-managers/cmake/default.nix
+index 559a4c191b68..411f1ff17589 100644
+--- a/pkgs/development/tools/build-managers/cmake/default.nix
++++ b/pkgs/development/tools/build-managers/cmake/default.nix
+@@ -44,15 +44,16 @@ stdenv.mkDerivation rec {
+ 
+   setupHook = ./setup-hook.sh;
+ 
+-  buildInputs =
+-    [ setupHook pkgconfig ]
++  depsBuildBuild = [ buildPackages.stdenv.cc ];
++
++  nativeBuildInputs = [ setupHook pkgconfig ];
++
++  buildInputs = []
+     ++ lib.optionals useSharedLibraries [ bzip2 curl expat libarchive xz zlib libuv rhash ]
+     ++ lib.optional useNcurses ncurses
+     ++ lib.optional useQt4 qt4
+     ++ lib.optional withQt5 qtbase;
+ 
+-  depsBuildBuild = [ buildPackages.stdenv.cc ];
+-
+   propagatedBuildInputs = lib.optional stdenv.isDarwin ps;
+ 
+   preConfigure = ''
