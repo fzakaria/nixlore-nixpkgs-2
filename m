@@ -1,33 +1,62 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] crudini: py2 -> py3
-Date: Fri, 02 Oct 2020 02:45:46 +0000
-Message-ID: <99352@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] crudini: py2 -> py3
+Date: Fri, 02 Oct 2020 02:45:47 +0000
+Message-ID: <99352.patch.f8d8564c3437@nixpkgs.nixlore.dev>
+In-Reply-To: <99352@nixpkgs.nixlore.dev>
+References: <99352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99352/commits/f8d8564c34378a490d0e5cae4d51d1c8f1062723
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-With a recent-ish python-iniparse update, crudini now supports py3.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99352
-base-commit: b038c232250ab5cebedf951c6dae6d39792f114d
+ pkgs/tools/misc/crudini/default.nix | 19 +++++++------------
+ 1 file changed, 7 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/tools/misc/crudini/default.nix b/pkgs/tools/misc/crudini/default.nix
+index f63cd0d32c9c..1a49446e9c01 100644
+--- a/pkgs/tools/misc/crudini/default.nix
++++ b/pkgs/tools/misc/crudini/default.nix
+@@ -1,24 +1,19 @@
+-{ stdenv, fetchFromGitHub, python2Packages, help2man, installShellFiles }:
++{ stdenv, fetchFromGitHub, python3Packages, help2man, installShellFiles }:
+ 
+-let
+-  # py3 is supposedly working in version 0.9.3 but the tests fail so stick to py2
+-  pypkgs = python2Packages;
+-
+-in
+-pypkgs.buildPythonApplication rec {
++python3Packages.buildPythonApplication rec {
+   pname = "crudini";
+   version = "0.9.3";
+ 
+   src = fetchFromGitHub {
+-    owner  = "pixelb";
+-    repo   = "crudini";
+-    rev    = version;
++    owner = "pixelb";
++    repo = "crudini";
++    rev = version;
+     sha256 = "0298hvg0fpk0m0bjpwryj3icksbckwqqsr9w1ain55wf5s0v24k3";
+   };
+ 
+   nativeBuildInputs = [ help2man installShellFiles ];
+ 
+-  propagatedBuildInputs = with pypkgs; [ iniparse ];
++  propagatedBuildInputs = with python3Packages; [ iniparse ];
+ 
+   postPatch = ''
+     substituteInPlace crudini-help \
+@@ -48,7 +43,7 @@ pypkgs.buildPythonApplication rec {
+   meta = with stdenv.lib; {
+     description = "A utility for manipulating ini files ";
+     homepage = "https://www.pixelbeat.org/programs/crudini/";
+-    license = licenses.gpl2;
++    license = licenses.gpl2Only;
+     maintainers = with maintainers; [ peterhoeg ];
+   };
+ }
