@@ -1,15 +1,18 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.rider: 2020.2.2 -> 2020.2.3
-Date: Fri, 02 Oct 2020 08:02:06 +0000
-Message-ID: <99234.c702587121@nixpkgs.nixlore.dev>
-In-Reply-To: <99234@nixpkgs.nixlore.dev>
-References: <99234@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lldb: default to latest version
+Date: Fri, 02 Oct 2020 08:04:04 +0000
+Message-ID: <99365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99234#issuecomment-702587121
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99365
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+Unlike llvm we don't use it for building software and rather
+want the latest and greatest.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99365
+base-commit: 6353c2dee299caa273a92bbcc05c5f5281410bbe
