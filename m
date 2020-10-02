@@ -1,51 +1,31 @@
-From: "jerbaroo" <jerbaroo@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Plymouth option still allows text during boot
-Date: Fri, 02 Oct 2020 21:38:53 +0000
-Message-ID: <99425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gomplate: init at 3.8.0
+Date: Fri, 02 Oct 2020 21:39:26 +0000
+Message-ID: <99402.c702969846@nixpkgs.nixlore.dev>
+In-Reply-To: <99402@nixpkgs.nixlore.dev>
+References: <99402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99425
-X-GitHub-Login: jerbaroo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99402#issuecomment-702969846
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Enabling the Plymouth boot option `boot.plymouth.enable = true;` still results in text message during boot. Furthermore the Plymouth image disappears for a moment and then reappears.
+I tried to make some suggestions using the built in code suggestions feature but it was pretty messy so I put them on another branch for you to look through:
+https://github.com/06kellyjac/nixpkgs/commits/ris-gomplate-init
 
-https://discourse.nixos.org/t/how-can-i-set-up-silent-boot/4550/12
+* gomplate: move vendorSha256 next to src
+I prefer the `vendorSha256` next to `src` and I always see them together.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Enable `boot.plymouth.enable = true;
-2. reboot
+* gomplate: clean up meta
+Can just do the `with stdenv.lib` on meta once to make things cleaner.
 
-**Expected behavior**
-Plymouth boot logo until the displayManager password entry form is shown
+* gomplate: add version info
+The `rev` was only useful in `src` so usually I'd move it in there, but it's actually useful for feeding gomplate it's version.
+Sets `github.com/hairyhenderson/gomplate/v3/version.Version=v3.8.0` using existing values
+
+![image](https://user-images.githubusercontent.com/9866621/94971840-e62fdc80-04ff-11eb-824c-93e7ffc81b33.png)
 
 
-**Notify maintainers**
-@ElvishJerricco 
-
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.67, NixOS, 20.03.3087.b4db68ff563 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.6`
- - channels(jeremy): `""`
- - channels(root): `"nixos-20.03.3087.b4db68ff563, nixos-unstable-20.09pre239318.c59ea8b8a0e"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/99425
+Feel free to cherrypick these commits or copy/paste :slightly_smiling_face:
