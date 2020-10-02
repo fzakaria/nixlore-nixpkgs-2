@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mumble-overlay: fix outdated install phase
-Date: Fri, 02 Oct 2020 12:07:41 +0000
-Message-ID: <99337.merged.1601640461@nixpkgs.nixlore.dev>
-In-Reply-To: <99337@nixpkgs.nixlore.dev>
-References: <99337@nixpkgs.nixlore.dev>
+Subject: Re: Create NixOS release criterias
+Date: Fri, 02 Oct 2020 12:08:20 +0000
+Message-ID: <99334.c702697988@nixpkgs.nixlore.dev>
+In-Reply-To: <99334@nixpkgs.nixlore.dev>
+References: <99334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99337
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99334#issuecomment-702697988
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c04277eb1ef39bda9d36fec489d86a5b833516d4.
+There are closure "tests" which don't have any hard limit IIRC but you can have a look at development of the value over time, e.g.: https://hydra.nixos.org/job/nixos/trunk-combined/nixos.closures.smallContainer.x86_64-linux#tabs-charts  (these take long time to load)  I think they're handy when you need to find what caused a closure size regression.
