@@ -1,27 +1,17 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] iosevka: 3.2.2 -> 3.7.1
-Date: Fri, 02 Oct 2020 02:22:01 +0000
-Message-ID: <99004.rc498593835@nixpkgs.nixlore.dev>
-In-Reply-To: <99004.rc498593113@nixpkgs.nixlore.dev>
-References: <99004@nixpkgs.nixlore.dev> <99004.rc498593113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wxGTK31: 3.1.3 -> 3.1.4 + python3Packages.wxpython_4_1: init at 4.1.0
+Date: Fri, 02 Oct 2020 02:48:45 +0000
+Message-ID: <98951.c702498206@nixpkgs.nixlore.dev>
+In-Reply-To: <98951@nixpkgs.nixlore.dev>
+References: <98951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99004#discussion_r498593835
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98951#issuecomment-702498206
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/iosevka/update.sh b/pkgs/data/fonts/iosevka/update.sh
-> @@ -0,0 +1,43 @@
-> [...]
-> +src_hash=$(nix-prefetch-url --unpack "https://github.com/be5invis/Iosevka/archive/v$new_version.tar.gz")
-> +update_srcs "$new_version" "$src_hash" "0000000000000000000000000000000000000000000000000000"
-> +bin_hash=$({ nix-build "$nixpkgs" --no-out-link -A iosevka-bin 2>&1 || true; } | awk -F: '/got:/ { print $3; }')
-> +update_srcs "$new_version" "$src_hash" "$bin_hash"
-> +
-> +# Rebuild package.json for the new version.
-> +package_json=$(nix-build "$nixpkgs" --no-out-link -A iosevka.src)/package.json
-> +jq '{name, version, dependencies}' "$package_json" >package.json
+I think that's preferable over breaking the other packages. but we can also let the maintainers respond first. I would just like to point out that this PR has been going on for months 
 
-Alternatively, we could change it all to plain `iosevka`, but I think `iosevka-build-deps` is better for clarity.
+cc @c0bw3b @pjones
