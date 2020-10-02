@@ -1,33 +1,38 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "Pablo Ovelleiro Corral" <github@pablo.tools>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] volctl: 0.6.3 -> 0.8.0
-Date: Fri, 02 Oct 2020 18:59:25 +0000
-Message-ID: <99410@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Update volctl package
+Date: Fri, 02 Oct 2020 18:59:26 +0000
+Message-ID: <99410.patch.624b5c4691f0@nixpkgs.nixlore.dev>
+In-Reply-To: <99410@nixpkgs.nixlore.dev>
+References: <99410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99410/commits/624b5c4691f0078cbef69d3fa63d0cb36eea1178
 X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to version [0.8.0](https://github.com/buzz/volctl/releases/tag/v0.8.0)
-
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99410
-base-commit: 6488d4489e71995078b6d4a7d4a6885cb38b3cab
+ pkgs/tools/audio/volctl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/audio/volctl/default.nix b/pkgs/tools/audio/volctl/default.nix
+index dd58671824db..cf2e72a95503 100644
+--- a/pkgs/tools/audio/volctl/default.nix
++++ b/pkgs/tools/audio/volctl/default.nix
+@@ -2,13 +2,13 @@
+ 
+ pythonPackages.buildPythonApplication rec {
+   pname = "volctl";
+-  version = "0.6.3";
++  version = "0.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "buzz";
+     repo = pname;
+     rev = version;
+-    sha256 = "0rppqc5wiqxd83z2mgvhi6gdx7yhy9wnav1dbbi1wvm7lzw6fnil";
++    sha256 = "02scfscf4mdrphzrd7cbwbhpig9bhvaws8qk4zc81z8vvf3mcfv2";
+   };
+ 
+   nativeBuildInputs = [
