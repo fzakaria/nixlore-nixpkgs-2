@@ -1,27 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "callahad" <callahad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] terraform-providers: Terraform 0.13 compatibility
-Date: Fri, 02 Oct 2020 12:48:28 +0000
-Message-ID: <99198.rc498799564@nixpkgs.nixlore.dev>
-In-Reply-To: <99198.rc498231480@nixpkgs.nixlore.dev>
-References: <99198@nixpkgs.nixlore.dev> <99198.rc498231480@nixpkgs.nixlore.dev>
+Subject: Re: device files for Brother DS-620 scanner owned by group "disk" despite udev rules
+Date: Fri, 02 Oct 2020 12:50:06 +0000
+Message-ID: <99221.c702715606@nixpkgs.nixlore.dev>
+In-Reply-To: <99221@nixpkgs.nixlore.dev>
+References: <99221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99198#discussion_r498799564
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99221#issuecomment-702715606
+X-GitHub-Login: callahad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/terraform-providers/update-provider b/pkgs/applications/networking/cluster/terraform-providers/update-provider
-> @@ -0,0 +1,55 @@
-> [...]
-> +# shellcheck shell=bash
-> +#
-> +# Update a terraform provider to the latest version advertised at
-> +# the provider source address.
-> +set -euo pipefail
-> +
-> +# TODO: document usage
-> +provider_name="$1"
+Looks like #86730 is the same root cause, and has further debugging.
 
-Everything you said sounds good to me!
+#90201 seems to be a duplicate of this issue.
