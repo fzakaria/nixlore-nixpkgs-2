@@ -1,41 +1,23 @@
-From: "Maxim Krivchikov" <maxim.krivchikov@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] odpic: 3.3.0 -> 4.0.2
-Date: Fri, 02 Oct 2020 12:50:52 +0000
-Message-ID: <99385.patch.5abf2b4f6860@nixpkgs.nixlore.dev>
-In-Reply-To: <99385@nixpkgs.nixlore.dev>
-References: <99385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] treewide: fix redirected urls
+Date: Fri, 02 Oct 2020 12:51:55 +0000
+Message-ID: <99369.rc498801400@nixpkgs.nixlore.dev>
+In-Reply-To: <99369.patch.b441b1bb4b1a@nixpkgs.nixlore.dev>
+References: <99369@nixpkgs.nixlore.dev> <99369.patch.b441b1bb4b1a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99385/commits/5abf2b4f6860be9411bb6a39fee66e19da149262
-X-GitHub-Login: maxxk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99369#discussion_r498801400
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python3Packages.cx-oracle is broken with current odpic version
----
- pkgs/development/libraries/odpic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/security/pcsc-scm-scl011/default.nix b/pkgs/tools/security/pcsc-scm-scl011/default.nix
+> @@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
+>  
+>    meta = with stdenv.lib; {
+>      description = "SCM Microsystems SCL011 chipcard reader user space driver";
+> -    homepage = "http://www.scm-pc-card.de/index.php?lang=en&page=product&function=show_product&product_id=630";
+> +    homepage = "https://www.scm-pc-card.de/index.php?lang=enhttp://www.scm-pc-card.de/index.php?lang=en&page=product&function=show_product&product_id=630page=producthttp://www.scm-pc-card.de/index.php?lang=en&page=product&function=show_product&product_id=630function=show_producthttp://www.scm-pc-card.de/index.php?lang=en&page=product&function=show_product&product_id=630product_id=630";
 
-diff --git a/pkgs/development/libraries/odpic/default.nix b/pkgs/development/libraries/odpic/default.nix
-index 52dbdc105750..6c3744493d21 100644
---- a/pkgs/development/libraries/odpic/default.nix
-+++ b/pkgs/development/libraries/odpic/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchFromGitHub, fixDarwinDylibNames, oracle-instantclient, libaio }:
- 
- let
--  version = "3.3.0";
-+  version = "4.0.2";
-   libPath = stdenv.lib.makeLibraryPath [ oracle-instantclient.lib ];
- 
- in stdenv.mkDerivation {
-@@ -13,7 +13,7 @@ in stdenv.mkDerivation {
-     owner = "oracle";
-     repo = "odpi";
-     rev = "v${version}";
--    sha256 = "0qyfpincifz2vgicjd4q3rk563sg7927xja53rz3l7zv54wp9k62";
-+    sha256 = "1g2wdchlwdihqj0ynx58nwyrpncxanghlnykgir97p0wimg3hnxl";
-   };
- 
-   nativeBuildInputs = stdenv.lib.optional stdenv.isDarwin [ fixDarwinDylibNames ];
+I think it failed here
