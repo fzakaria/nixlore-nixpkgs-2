@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Reintroduce lib output for systemd
-Date: Fri, 02 Oct 2020 12:14:56 +0000
-Message-ID: <99382.c702700774@nixpkgs.nixlore.dev>
-In-Reply-To: <99382@nixpkgs.nixlore.dev>
-References: <99382@nixpkgs.nixlore.dev>
+Subject: Re: Create NixOS release criterias
+Date: Fri, 02 Oct 2020 12:17:39 +0000
+Message-ID: <99334.c702701854@nixpkgs.nixlore.dev>
+In-Reply-To: <99334@nixpkgs.nixlore.dev>
+References: <99334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99382#issuecomment-702700774
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99334#issuecomment-702701854
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nevermind this doesn't work. As systemd tries to install files in `rootprefixdir` in `meson.build`.  we'd have to patch `sd_path_` instead so that it doesn't refer to `ROOTPREFIXDIR`
+I made a [PR](https://github.com/NixOS/nixpkgs/pull/70981) to check closure sizes in VM tests. This should help to catch unexpected closure size increases by turning them into a build-time error.
