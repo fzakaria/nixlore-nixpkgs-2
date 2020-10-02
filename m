@@ -1,31 +1,34 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "LEXUGE" <LEXUGE@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fix
-Date: Fri, 02 Oct 2020 01:02:42 +0000
-Message-ID: <99346.patch.1e4568dde9f9@nixpkgs.nixlore.dev>
-In-Reply-To: <99346@nixpkgs.nixlore.dev>
-References: <99346@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] smartdns: 30 -> 33
+Date: Fri, 02 Oct 2020 01:02:54 +0000
+Message-ID: <99347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99346/commits/1e4568dde9f9dcadf578403a5492cf4b04ba10d5
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99347
+X-GitHub-Login: LEXUGE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/vlc/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bump release from 30 to 33 for smartdns.
 
-diff --git a/pkgs/applications/video/vlc/default.nix b/pkgs/applications/video/vlc/default.nix
-index c1ca64211167..58df85332ea0 100644
---- a/pkgs/applications/video/vlc/default.nix
-+++ b/pkgs/applications/video/vlc/default.nix
-@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
-   version = "3.0.11.1";
- 
-   src = fetchurl {
--    url = "http://get.videolan.org/vlc/${version}/${pname}-${version}.tar.xz";
-+    url = "http://get.videolan.org/vlc/${version}/vlc-${version}.tar.xz";
-     sha256 = "1f46h0hv7fk35zg4iczlp7ib7h2jmh8m4r5klw3g2558ib9134qq";
-   };
- 
+###### Motivation for this change
+
+###### Things done
+Simply bump the version number
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99347
+base-commit: 5b09b92a16f2bafbfcba4fbdfe7084a2b2d97d75
