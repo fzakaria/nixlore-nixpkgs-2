@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvchecker: 1.7 -> 2.0
-Date: Fri, 02 Oct 2020 12:47:59 +0000
-Message-ID: <99358.merged.1601642879@nixpkgs.nixlore.dev>
-In-Reply-To: <99358@nixpkgs.nixlore.dev>
-References: <99358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] terraform-providers: Terraform 0.13 compatibility
+Date: Fri, 02 Oct 2020 12:48:28 +0000
+Message-ID: <99198.rc498799564@nixpkgs.nixlore.dev>
+In-Reply-To: <99198.rc498231480@nixpkgs.nixlore.dev>
+References: <99198@nixpkgs.nixlore.dev> <99198.rc498231480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99358
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99198#discussion_r498799564
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3429b8de2b94673a91ba0f6c475590cc1e791135.
+> diff --git a/pkgs/applications/networking/cluster/terraform-providers/update-provider b/pkgs/applications/networking/cluster/terraform-providers/update-provider
+> @@ -0,0 +1,55 @@
+> [...]
+> +# shellcheck shell=bash
+> +#
+> +# Update a terraform provider to the latest version advertised at
+> +# the provider source address.
+> +set -euo pipefail
+> +
+> +# TODO: document usage
+> +provider_name="$1"
+
+Everything you said sounds good to me!
