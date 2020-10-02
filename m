@@ -1,15 +1,31 @@
-From: "tfmoraes" <tfmoraes@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wxGTK31: 3.1.3 -> 3.1.4 + python3Packages.wxpython_4_1: init at 4.1.0
-Date: Fri, 02 Oct 2020 00:48:56 +0000
-Message-ID: <98951.c702469730@nixpkgs.nixlore.dev>
-In-Reply-To: <98951@nixpkgs.nixlore.dev>
-References: <98951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] iosevka: 3.2.2 -> 3.7.1
+Date: Fri, 02 Oct 2020 02:18:17 +0000
+Message-ID: <99004.rc498593113@nixpkgs.nixlore.dev>
+In-Reply-To: <99004.patch.e237f23b6afc@nixpkgs.nixlore.dev>
+References: <99004@nixpkgs.nixlore.dev> <99004.patch.e237f23b6afc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98951#issuecomment-702469730
-X-GitHub-Login: tfmoraes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99004#discussion_r498593113
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer If I change pwsafe to compile with wxWidgets 3.0 it compiles. Pwsafe Mac, Ubuntu and Debian packages are being created with wxWidgets 3.0 see https://github.com/pwsafe/pwsafe/blob/master/.github/workflows/main.yml and https://github.com/pwsafe/pwsafe/blob/master/Misc/setup-linux-dev-env.sh . Maybe we should use wxWidgets 3.0 too until they support 3.1. If you want, I add a commit in this PR with this change.
+> diff --git a/pkgs/data/fonts/iosevka/update.sh b/pkgs/data/fonts/iosevka/update.sh
+> @@ -0,0 +1,43 @@
+> [...]
+> +src_hash=$(nix-prefetch-url --unpack "https://github.com/be5invis/Iosevka/archive/v$new_version.tar.gz")
+> +update_srcs "$new_version" "$src_hash" "0000000000000000000000000000000000000000000000000000"
+> +bin_hash=$({ nix-build "$nixpkgs" --no-out-link -A iosevka-bin 2>&1 || true; } | awk -F: '/got:/ { print $3; }')
+> +update_srcs "$new_version" "$src_hash" "$bin_hash"
+> +
+> +# Rebuild package.json for the new version.
+> +package_json=$(nix-build "$nixpkgs" --no-out-link -A iosevka.src)/package.json
+> +jq '{name, version, dependencies}' "$package_json" >package.json
+
+Oops, I missed this. The `name` in `node-packages.nix` is currently `iosevka-build-deps`, so the update script would break this package the next time it's run.
+
+```suggestion
+jq '{name: "iosevka-build-deps", version, dependencies}' "$package_json" >package.json
+```
