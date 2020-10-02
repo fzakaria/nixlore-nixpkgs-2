@@ -1,19 +1,19 @@
-From: "hrdinka" <hrdinka@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zncModules.clientbuffer: 2015-08-27 -> 2020-04-24
-Date: Fri, 02 Oct 2020 11:16:14 +0000
-Message-ID: <99289.c702675110@nixpkgs.nixlore.dev>
-In-Reply-To: <99289@nixpkgs.nixlore.dev>
-References: <99289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] msglint: init at 1.04
+Date: Fri, 02 Oct 2020 11:22:35 +0000
+Message-ID: <99319.r501053520@nixpkgs.nixlore.dev>
+In-Reply-To: <99319@nixpkgs.nixlore.dev>
+References: <99319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99289#issuecomment-702675110
-X-GitHub-Login: hrdinka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99319#pullrequestreview-501053520
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@szlend I just noticed that you are a first time contributor. Thanks for the update, your work and welcome on board!
+Approved.
 
-In case you plan to stick around longer and make more contributions in the future, you can think about adding yourself as a maintainer for this derivation. More about this here https://nixos.wiki/wiki/Nixpkgs#Becoming_a_Nixpkgs_maintainer
+LGTM
 
-Have a nice day, Christoph
+Reviewed-by: oxzi <oxzi@users.noreply.github.com>
