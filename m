@@ -1,15 +1,15 @@
-From: "szlend" <szlend@users.noreply.github.com>
+From: "Munksgaard" <Munksgaard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zncModules.clientbuffer: 2015-08-27 -> 2020-04-24
-Date: Fri, 02 Oct 2020 18:42:57 +0000
-Message-ID: <99289.c702896986@nixpkgs.nixlore.dev>
-In-Reply-To: <99289@nixpkgs.nixlore.dev>
-References: <99289@nixpkgs.nixlore.dev>
+Subject: Re: rustup does not work when installed through `environment.systemPackages`
+Date: Fri, 02 Oct 2020 18:43:56 +0000
+Message-ID: <99301.c702897482@nixpkgs.nixlore.dev>
+In-Reply-To: <99301@nixpkgs.nixlore.dev>
+References: <99301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99289#issuecomment-702896986
-X-GitHub-Login: szlend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99301#issuecomment-702897482
+X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the help @hrdinka. Should be good to go now :)
+No, it doesn't. Without nix-shell I get `/nix/store/2syaznc6mbxyfhdds8fdq8svjwp8mx7z-rustup-1.21.1/bin/rustup`, inside `nix-shell -p rustup` I get `/nix/store/35q98pmgsh7h6kh9i0apmgwynyzsgql7-rustup-1.22.1/bin/rustup`. Why are they different?
