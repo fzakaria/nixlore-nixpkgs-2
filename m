@@ -1,27 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libetpan: 1.9.3 -> 1.9.4
-Date: Fri, 02 Oct 2020 10:24:11 +0000
-Message-ID: <99332.rc498739879@nixpkgs.nixlore.dev>
-In-Reply-To: <99332.rc498635854@nixpkgs.nixlore.dev>
-References: <99332@nixpkgs.nixlore.dev> <99332.rc498635854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfsUnstable: 2.0.0-rc2 -> 2.0.0-rc3
+Date: Fri, 02 Oct 2020 10:27:52 +0000
+Message-ID: <99361.c702653566@nixpkgs.nixlore.dev>
+In-Reply-To: <99361@nixpkgs.nixlore.dev>
+References: <99361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99332#discussion_r498739879
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99361#issuecomment-702653566
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libetpan/default.nix b/pkgs/development/libraries/libetpan/default.nix
-> @@ -1,31 +1,29 @@
-> [...]
->      repo = "libetpan";
->      rev = version;
-> -    sha256 = "19g4qskg71jv7sxfxsdkjmrxk9mk5kf9b6fhw06g6wvm3205n95f";
-> +    sha256 = "0g7an003simfdn7ihg9yjv7hl2czsmjsndjrp39i7cad8icixscn";
->    };
->  
-> -  nativeBuildInputs = [ libtool autoconf automake ];
-> +  nativeBuildInputs = [ autoconf automake libtool pkg-config ];
-
-Ack, thanks for trying!
+@ofborg test zfs.unstable
