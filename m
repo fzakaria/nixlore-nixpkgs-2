@@ -1,19 +1,17 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] msglint: init at 1.04
-Date: Fri, 02 Oct 2020 11:22:35 +0000
-Message-ID: <99319.r501053520@nixpkgs.nixlore.dev>
-In-Reply-To: <99319@nixpkgs.nixlore.dev>
-References: <99319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/device-tree: fix cross compilation for _rpi kernels
+Date: Fri, 02 Oct 2020 11:30:51 +0000
+Message-ID: <99378.c702681416@nixpkgs.nixlore.dev>
+In-Reply-To: <99378@nixpkgs.nixlore.dev>
+References: <99378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99319#pullrequestreview-501053520
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99378#issuecomment-702681416
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-LGTM
-
-Reviewed-by: oxzi <oxzi@users.noreply.github.com>
+https://discourse.nixos.org/t/cross-compiling-problem-with-devicetree-on-armv6/9254/2
