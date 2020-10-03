@@ -1,27 +1,22 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "Minoru" <Minoru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.19.3 -> 1.20.1
-Date: Sat, 03 Oct 2020 12:04:51 +0000
-Message-ID: <98476.c703092969@nixpkgs.nixlore.dev>
-In-Reply-To: <98476@nixpkgs.nixlore.dev>
-References: <98476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newsboat: 2.20.1 -> 2.21
+Date: Sat, 03 Oct 2020 13:00:55 +0000
+Message-ID: <98471.c703100014@nixpkgs.nixlore.dev>
+In-Reply-To: <98471@nixpkgs.nixlore.dev>
+References: <98471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98476#issuecomment-703092969
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98471#issuecomment-703100014
+X-GitHub-Login: Minoru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The user directory background process, crashes, and immediately retries, not processing any updates, of course immediately crashing again. repeat multiple times per second. When the user directory crashes that means _new_ users the server sees won't be processed, which means the user directory won't show them to you when you search for their usernames when you want to invite them or otherwise.
+Hi! Newsboat maintainer here :wave: As of recently, I also co-maintain gettext-rs and gettext-sys crates, so I guess I am responsible for these build failures no matter how you look at it :)
 
-@Ekleog in the past 24 hours my synapse has logged 10 027 118 lines.  And that is with a log level changed up from nixos default INFO to WARN. With this specific traceback occuring 2-4 times _per second_ at the error log level.
+`GETTEXT_SYSTEM=true` won't do anything on macOS, because unlike glibc, the macOS libc doesn't contain gettext functions. So on macOS, you have two options:
 
-Which is two orders of magnitude worse.
+1. let gettext-sys compile a copy of GNU gettext for you;
+2. install GNU gettext library and point at it with `GETTEXT_DIR` or `GETTEXT_{LIB,INCLUDE,BIN}_DIR`.
 
-I have a suspicion that this bug is also what's causing my synapse to idle at 70% CPU.
-
-As for where this is described in the issue I linked:
-
->User directory gets stuck
-
->The main issue is that the error path seems to continue throwing errors and stops making progress.
+Right now, option 1 takes effect (and fails). Can you please try option 2?
