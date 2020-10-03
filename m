@@ -1,55 +1,37 @@
 From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] gnome3.eog: 3.36.3 -> 3.38.0
-Date: Sat, 03 Oct 2020 18:18:25 +0000
-Message-ID: <99498.patch.4fa6fafe7b7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] gnome3.seahorse: 3.36.2 -> 3.37.1
+Date: Sat, 03 Oct 2020 18:18:26 +0000
+Message-ID: <99498.patch.4869eabd9353@nixpkgs.nixlore.dev>
 In-Reply-To: <99498@nixpkgs.nixlore.dev>
 References: <99498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99498/commits/4fa6fafe7b7b02655598a83d385d2b59ff827005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99498/commits/4869eabd935326fc8a9843f541d468a6f6f6e7f3
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* add libportal dependency
-
-https://gitlab.gnome.org/GNOME/eog/-/blob/3.38.0/NEWS
+https://gitlab.gnome.org/GNOME/seahorse/-/blob/3.37.1/NEWS
 ---
- pkgs/desktops/gnome-3/core/eog/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/desktops/gnome-3/apps/seahorse/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/eog/default.nix b/pkgs/desktops/gnome-3/core/eog/default.nix
-index 6ad0834724d1..1e965b80528d 100644
---- a/pkgs/desktops/gnome-3/core/eog/default.nix
-+++ b/pkgs/desktops/gnome-3/core/eog/default.nix
-@@ -8,6 +8,7 @@
- , libxml2
- , libjpeg
- , libpeas
-+, libportal
- , gnome3
- , gtk3
- , glib
-@@ -27,11 +28,11 @@
+diff --git a/pkgs/desktops/gnome-3/apps/seahorse/default.nix b/pkgs/desktops/gnome-3/apps/seahorse/default.nix
+index 3668fc171b36..c74e35da2e79 100644
+--- a/pkgs/desktops/gnome-3/apps/seahorse/default.nix
++++ b/pkgs/desktops/gnome-3/apps/seahorse/default.nix
+@@ -27,11 +27,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "eog";
--  version = "3.36.3";
-+  version = "3.38.0";
+   pname = "seahorse";
+-  version = "3.36.2";
++  version = "3.37.1";
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1p1lrnsgk5iyw7h02qzax4s74dqqsh5lk85b0qsj7hwx91qm61xp";
-+    sha256 = "0qyrs9cp4hsh64jfdpdi2v1hag8izw77qqnsvqwdb33871ya98z1";
+-    sha256 = "16wmxxppgcgfj8zkagcny5af1c81x32ysm9d6j9f2k7bmik21ss5";
++    sha256 = "0hzvfcn5askn5qhrjcwdqd0wz6fh2bqgd24mg7c1bgf8hyi7s6i3";
    };
  
-   nativeBuildInputs = [
-@@ -48,6 +49,7 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [
-     libjpeg
-+    libportal
-     gtk3
-     gdk-pixbuf
-     glib
+   doCheck = true;
