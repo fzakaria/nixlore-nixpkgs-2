@@ -1,64 +1,32 @@
-From: "sohalt" <sohalt@sohalt.net>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tarssh: init at 0.4.0
-Date: Sat, 03 Oct 2020 14:20:25 +0000
-Message-ID: <99480.patch.3ed0b84b883d@nixpkgs.nixlore.dev>
-In-Reply-To: <99480@nixpkgs.nixlore.dev>
-References: <99480@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixpkgs-review: 2.4.1 -> 2.4.2
+Date: Sat, 03 Oct 2020 14:26:27 +0000
+Message-ID: <99481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99480/commits/3ed0b84b883dfd68db33297c6dea3cb39afb2777
-X-GitHub-Login: Sohalt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99481
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/tarssh/default.nix | 25 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/servers/tarssh/default.nix
+###### Motivation for this change
+allow for unfree packages to be built as well
 
-diff --git a/pkgs/servers/tarssh/default.nix b/pkgs/servers/tarssh/default.nix
-new file mode 100644
-index 000000000000..72e636b303f1
---- /dev/null
-+++ b/pkgs/servers/tarssh/default.nix
-@@ -0,0 +1,25 @@
-+{ fetchFromGitHub, rustPlatform, stdenv }:
-+
-+with rustPlatform;
-+
-+buildRustPackage rec {
-+  pname = "tarssh";
-+  version = "0.4.0";
-+
-+  src = fetchFromGitHub {
-+    rev = "v${version}";
-+    owner = "Freaky";
-+    repo = pname;
-+    sha256 = "0fm0rwknhm39nhd6g0pnxby34i5gpmi5ri795d9ylsw0pqwz6kd0";
-+  };
-+
-+  cargoSha256 = "108xdpgfgfd4z455snif0mzbla0rv8gjqxci5qgwjzfyshwkprgv";
-+
-+  meta = with stdenv.lib; {
-+    description = "A simple SSH tarpit inspired by endlessh";
-+    homepage = "https://github.com/Freaky/tarssh";
-+    license = [ licenses.mit ];
-+    maintainers = with maintainers; [ sohalt ];
-+    platforms = platforms.unix ;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7b1d6353b04f..feff7c5b8aa0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7323,6 +7323,8 @@ in
- 
-   tarsnapper = callPackage ../tools/backup/tarsnapper { };
- 
-+  tarssh = callPackage ../servers/tarssh { };
-+
-   tartube = callPackage ../applications/video/tartube { };
- 
-   tayga = callPackage ../tools/networking/tayga { };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99481
+base-commit: d1614a3425c26e021edecf1cd72d6c60baae94a4
