@@ -1,15 +1,41 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "lostnet" <lostnet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: ghc won't bootstrap on aarch64-linux anymore
-Date: Sat, 03 Oct 2020 05:13:37 +0000
-Message-ID: <97407.c703048555@nixpkgs.nixlore.dev>
+Date: Sat, 03 Oct 2020 10:13:40 +0000
+Message-ID: <97407.c703080601@nixpkgs.nixlore.dev>
 In-Reply-To: <97407@nixpkgs.nixlore.dev>
 References: <97407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97407#issuecomment-703048555
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97407#issuecomment-703080601
+X-GitHub-Login: lostnet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to provision a raspberry pi 4 today off of unstable. This problem still exists, but I agree with @worldofpeace , this shouldn't be considered a blocker
+AFAIK everything seems consistent with [the patchelf issue](https://github.com/NixOS/patchelf/issues/244) having the description of the correct fix, but I think it is possible to workaround the issue for ghc bootstrap by making sure patchelf's change to the section is neutral or shrinking:
+
+```
+diff --git a/pkgs/development/compilers/ghc/8.6.5-binary.nix b/pkgs/development/compilers/ghc/8.6.5-binary.nix
+index 41af279e83f..2e0b5cd678b 100644
+--- a/pkgs/development/compilers/ghc/8.6.5-binary.nix
++++ b/pkgs/development/compilers/ghc/8.6.5-binary.nix
+@@ -120,10 +120,13 @@ stdenv.mkDerivation rec {
+   # On Linux, use patchelf to modify the executables so that they can
+   # find editline/gmp.
+   postFixup = stdenv.lib.optionalString stdenv.isLinux ''
++    for p in $(find "$out/lib" -type f -name "*\.so*"); do
++	(cd $out;ln -s $p `basename $p`)
++    done
+     for p in $(find "$out" -type f -executable); do
+       if isELF "$p"; then
+         echo "Patchelfing $p"
+-        patchelf --set-rpath "${libPath}:$(patchelf --print-rpath $p)" $p
++        patchelf --set-rpath "$out:${libPath}" $p
+       fi
+     done
+   '' + stdenv.lib.optionalString stdenv.isDarwin ''
+```
+
+On my rock64, this seems to get fix all the executables in ghc-binary (and go on to running out of memory linking cabal, which hopefully just means I need to add swap).
+
+Probably a workaround like this could be cleaner and would best be limited to aarch64, but might be a good interim option to unblock ghc on aarch64 until a new version of patchelf is ready?
