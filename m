@@ -1,35 +1,32 @@
-From: "ruuda" <ruuda@users.noreply.github.com>
+From: "Ruud van Asseldonk" <dev@veniogames.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libressl_3_1: 3.1.3 -> 3.1.4
-Date: Sat, 03 Oct 2020 08:40:01 +0000
-Message-ID: <99449@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libressl_3_1: 3.1.3 -> 3.1.4
+Date: Sat, 03 Oct 2020 08:40:02 +0000
+Message-ID: <99449.patch.b36dbcb23cdf@nixpkgs.nixlore.dev>
+In-Reply-To: <99449@nixpkgs.nixlore.dev>
+References: <99449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99449/commits/b36dbcb23cdf64c5bc316fb1a92cc1875a38808e
 X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version 3.1.4 was released upstream, [changelog](https://ftp.openbsd.org/pub/OpenBSD/LibreSSL/libressl-3.1.4-relnotes.txt).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-I also tested compiling Nginx against the new version and tested the binary.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99449
-base-commit: 755ebd12bc8c51589bed8913e2daa2248c97b88d
+ pkgs/development/libraries/libressl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libressl/default.nix b/pkgs/development/libraries/libressl/default.nix
+index bb9fb7772892..1f6313d8caab 100644
+--- a/pkgs/development/libraries/libressl/default.nix
++++ b/pkgs/development/libraries/libressl/default.nix
+@@ -69,7 +69,7 @@ in {
+   };
+ 
+   libressl_3_1 = generic {
+-    version = "3.1.3";
+-    sha256 = "184znscbkww65aavy2p4v4xncalp1ni19c2w5yvfq4pnmhb06sy7";
++    version = "3.1.4";
++    sha256 = "1dnbbnr43jashxivnafmh9gnn57c7ayva788ba03z633k6f18k21";
+   };
+ }
