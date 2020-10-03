@@ -1,38 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Zak B. Elep" <zakame@zakame.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/35] aws-sdk-cpp: 1.8.113 -> 1.8.121
-Date: Sat, 03 Oct 2020 08:10:50 +0000
-Message-ID: <99446.patch.aa61094aecb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/35] bpytop: 1.0.50 -> 1.0.59
+Date: Sat, 03 Oct 2020 08:10:51 +0000
+Message-ID: <99446.patch.cbff1ad15776@nixpkgs.nixlore.dev>
 In-Reply-To: <99446@nixpkgs.nixlore.dev>
 References: <99446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99446/commits/aa61094aecb857b61a6d8d765b8f100e4d3d3969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99446/commits/cbff1ad157763138977f5c18226e860aea888a8e
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/aws-sdk-cpp/default.nix | 4 ++--
+ pkgs/tools/system/bpytop/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/aws-sdk-cpp/default.nix b/pkgs/development/libraries/aws-sdk-cpp/default.nix
-index fc3f7896dbee..ffe15652a3d9 100644
---- a/pkgs/development/libraries/aws-sdk-cpp/default.nix
-+++ b/pkgs/development/libraries/aws-sdk-cpp/default.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/tools/system/bpytop/default.nix b/pkgs/tools/system/bpytop/default.nix
+index abcc15939884..b59222200c12 100644
+--- a/pkgs/tools/system/bpytop/default.nix
++++ b/pkgs/tools/system/bpytop/default.nix
+@@ -2,13 +2,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "aws-sdk-cpp";
--  version = "1.8.113";
-+  version = "1.8.121";
+   pname = "bpytop";
+-  version = "1.0.50";
++  version = "1.0.59";
  
    src = fetchFromGitHub {
-     owner = "awslabs";
-     repo = "aws-sdk-cpp";
-     rev = version;
--    sha256 = "0y784cjrxgrin3ck5f2lk0riyy9kv928kcb9y0gzka65imgma48c";
-+    sha256 = "sha256-uita3HPcerxH/bnSIL3ZNUp68QXtKJLYi0pcnV7OBkQ=";
+     owner = "aristocratos";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "10j2g19sh2hl5lzbcllr862hkzr0mc1z8n24afzaycn1sphri8fc";
++    sha256 = "sha256-RlrUUIbZRNTvxU8LVW0/ZcARlKDVvSMlkN0+6BgAink=";
    };
  
-   # FIXME: might be nice to put different APIs in different outputs
+   buildInputs = [ makeWrapper ];
