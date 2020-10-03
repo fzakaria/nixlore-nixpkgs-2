@@ -1,61 +1,82 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] gobject-introspection: 1.64.1 -> 1.66.0
-Date: Sat, 03 Oct 2020 18:17:46 +0000
-Message-ID: <99498.patch.8e0a735df93c@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] gtk3: 3.24.21 -> 3.24.23
+Date: Sat, 03 Oct 2020 18:17:47 +0000
+Message-ID: <99498.patch.25b255464c1c@nixpkgs.nixlore.dev>
 In-Reply-To: <99498@nixpkgs.nixlore.dev>
 References: <99498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99498/commits/8e0a735df93c605cd51875b6ae5166501b3bc6f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99498/commits/25b255464c1c6bf884a250a0f95031b3e44a2674
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Use xmllint in docs generation. Remove an old patch. Remove an old
+postPatch workaround.
 ---
- .../libraries/gobject-introspection/default.nix       | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/gtk/3.x.nix | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/libraries/gobject-introspection/default.nix b/pkgs/development/libraries/gobject-introspection/default.nix
-index 03b0d1767d9f..090c59801a3c 100644
---- a/pkgs/development/libraries/gobject-introspection/default.nix
-+++ b/pkgs/development/libraries/gobject-introspection/default.nix
-@@ -26,7 +26,7 @@
+diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
+index bf78d15d39c6..2cae9546b74c 100644
+--- a/pkgs/development/libraries/gtk/3.x.nix
++++ b/pkgs/development/libraries/gtk/3.x.nix
+@@ -25,6 +25,7 @@
+ , epoxy
+ , json-glib
+ , libxkbcommon
++, libxml2
+ , gmp
+ , gnome3
+ , gsettings-desktop-schemas
+@@ -48,7 +49,7 @@ with stdenv.lib;
  
  stdenv.mkDerivation rec {
-   pname = "gobject-introspection";
--  version = "1.64.1";
-+  version = "1.66.0";
+   pname = "gtk+3";
+-  version = "3.24.21";
++  version = "3.24.23";
  
-   # outputs TODO: share/gobject-introspection-1.0/tests is needed during build
-   # by pygobject3 (and maybe others), but it's only searched in $out
-@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "dev" ] ++ optional withGtkDoc "devdoc";
+   outputBin = "dev";
+@@ -60,7 +61,7 @@ stdenv.mkDerivation rec {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "19vz7vp10h0zj3f491yk72dp89bix6rgkzxg4qcm4d6151ksxgl0";
-+    sha256 = "0q00llz0p7qik19a9fxq4bf6mqqqivkv77fqhcgqygvwxhxflrix";
+     url = "mirror://gnome/sources/gtk+/${stdenv.lib.versions.majorMinor version}/gtk+-${version}.tar.xz";
+-    sha256 = "0llgq2adzn9p3bfq9rv2dhscmvzs35jp3glrfvy3vs1mrpknmsmf";
++    sha256 = "1cg2vbwbcp7bc84ky0b69ipgdr9djhspnf5k8lajb8jphcj4v1jx";
    };
  
    patches = [
-@@ -63,7 +63,6 @@ stdenv.mkDerivation rec {
-     bison
+@@ -71,8 +72,8 @@ stdenv.mkDerivation rec {
+       sha256 = "0g6fhqcv8spfy3mfmxpyji93k8d4p4q4fz1v9a1c1cgcwkz41d7p";
+     })
+ 
+-    # Fix path handling in pkg-config
+-    # https://gitlab.gnome.org/GNOME/gtk/merge_requests/1793
++    # Fix path handling in pkg-config. MR for the gtk-3-24 branch:
++    # https://gitlab.gnome.org/GNOME/gtk/-/merge_requests/2605
+     (fetchpatch {
+       url = "https://gitlab.gnome.org/GNOME/gtk/commit/6d9db8610eff8c12d594d53b7813d9eea1247801.patch";
+       sha256 = "0rd1kjh0m4mrj2hkcqlsq1j0d6ahn5c237fd211r158gd1jiwys0";
+@@ -97,11 +98,6 @@ stdenv.mkDerivation rec {
+   NIX_CFLAGS_COMPILE = "-DG_ENABLE_DEBUG -DG_DISABLE_CAST_CHECKS";
+ 
+   postPatch = ''
+-    # TODO: Remove in 3.24.21
+-    # https://gitlab.gnome.org/GNOME/gtk/issues/2669
+-    echo "${stdenv.shell}" > check-version.py
+-    chmod +x check-version.py
+-
+     files=(
+       build-aux/meson/post-install.py
+       demos/gtk-demo/geninclude.py
+@@ -130,6 +126,8 @@ stdenv.mkDerivation rec {
+     docbook_xml_dtd_43
+     docbook_xsl
      gtk-doc
-     docbook-xsl-nons
--    docbook_xml_dtd_43 # FIXME: remove in next release
-     docbook_xml_dtd_45
-     python3
-     setupHook # move .gir files
-@@ -73,6 +72,12 @@ stdenv.mkDerivation rec {
-     python3
++    # For xmllint
++    libxml2
    ];
  
-+  # During configurePhase, two python scripts are generated and need this. See
-+  # https://github.com/NixOS/nixpkgs/pull/98316#issuecomment-695785692
-+  postConfigure = ''
-+    patchShebangs tools/*
-+  '';
-+
-   checkInputs = stdenv.lib.optionals stdenv.isDarwin [
-     cctools # for otool
-   ];
+   buildInputs = [
