@@ -1,98 +1,72 @@
 From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] gnome3.gedit: 3.36.2 -> 3.38.0
-Date: Sat, 03 Oct 2020 18:18:45 +0000
-Message-ID: <99498.patch.255528ea601f@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] gnome3.gnome-boxes: 3.36.6 -> 3.38.0
+Date: Sat, 03 Oct 2020 18:18:46 +0000
+Message-ID: <99498.patch.af619bfa4c69@nixpkgs.nixlore.dev>
 In-Reply-To: <99498@nixpkgs.nixlore.dev>
 References: <99498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99498/commits/255528ea601f45c9f9299579ea085dab1df0a424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99498/commits/af619bfa4c69ad353e4bd0cef97caa07e6aacb37
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Add vala for vapigen
-* reformat
+https://gitlab.gnome.org/GNOME/gnome-boxes/-/blob/v3.38.0/NEWS
 
-https://gitlab.gnome.org/GNOME/gedit/-/blob/3.38.0/NEWS
+Add new dependencies:
 
-Co-authored-by: WORLDofPEACE <worldofpeace@protonmail.ch>
+- libhandy
+- gtksourceview4
 ---
- pkgs/desktops/gnome-3/apps/gedit/default.nix | 53 +++++++++++++++-----
- 1 file changed, 40 insertions(+), 13 deletions(-)
+ pkgs/desktops/gnome-3/apps/gnome-boxes/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/apps/gedit/default.nix b/pkgs/desktops/gnome-3/apps/gedit/default.nix
-index ea33bc29324f..78dc7623e34e 100644
---- a/pkgs/desktops/gnome-3/apps/gedit/default.nix
-+++ b/pkgs/desktops/gnome-3/apps/gedit/default.nix
-@@ -1,29 +1,56 @@
--{ stdenv, meson, fetchurl, python3
--, pkgconfig, gtk3, glib, adwaita-icon-theme
--, libpeas, gtksourceview4, gsettings-desktop-schemas
--, wrapGAppsHook, ninja, libsoup, tepl
--, gnome3, gspell, perl, itstool, desktop-file-utils
-+{ stdenv
-+, meson
-+, fetchurl
-+, python3
-+, pkgconfig
-+, gtk3
-+, glib
-+, adwaita-icon-theme
-+, libpeas
+diff --git a/pkgs/desktops/gnome-3/apps/gnome-boxes/default.nix b/pkgs/desktops/gnome-3/apps/gnome-boxes/default.nix
+index 4acc687da8ba..72b0dc32a716 100644
+--- a/pkgs/desktops/gnome-3/apps/gnome-boxes/default.nix
++++ b/pkgs/desktops/gnome-3/apps/gnome-boxes/default.nix
+@@ -11,12 +11,14 @@
+ , gobject-introspection
+ , libxml2
+ , gtk3
 +, gtksourceview4
-+, gsettings-desktop-schemas
-+, wrapGAppsHook
-+, ninja
-+, libsoup
-+, tepl
-+, gnome3
-+, gspell
-+, perl
-+, itstool
-+, desktop-file-utils
-+, vala
- }:
+ , gtk-vnc
+ , freerdp
+ , libvirt
+ , spice-gtk
+ , python3
+ , spice-protocol
++, libhandy
+ , libsoup
+ , libosinfo
+ , systemd
+@@ -51,11 +53,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "gedit";
--  version = "3.36.2";
+   pname = "gnome-boxes";
+-  version = "3.36.6";
 +  version = "3.38.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gedit/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "15s1almlhjlgl3m8lxg6jpzln8jhgdxxjr635a3b7cf58d35b1v8";
-+    sha256 = "1y2n3325qvfiaz526vdf7l5wbh5js25djkz3jmg6x3z5dn00dks6";
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0c3cw90xqqcpacc2z06ljs0gg8saxizfgjzg9alhpwgz3gl4c5pg";
++    sha256 = "12x38780j52bv46q2i6468va1zww28mmy83rasbl3y8sqagmjsv9";
    };
  
-   nativeBuildInputs = [
--    pkgconfig wrapGAppsHook meson ninja
--    python3 perl itstool desktop-file-utils
-+    desktop-file-utils
-+    itstool
-+    meson
-+    ninja
-+    perl
-+    pkgconfig
-+    python3
-+    vala
-+    wrapGAppsHook
-   ];
- 
-   buildInputs = [
--    gtk3 glib
--    adwaita-icon-theme libsoup
--    libpeas gtksourceview4
--    gsettings-desktop-schemas gspell
-+    adwaita-icon-theme
-+    glib
-+    gsettings-desktop-schemas
-+    gspell
-+    gtk3
+   doCheck = true;
+@@ -89,12 +91,14 @@ stdenv.mkDerivation rec {
+     gnome3.adwaita-icon-theme
+     gtk-vnc
+     gtk3
 +    gtksourceview4
-+    libpeas
-+    libsoup
-     tepl
-   ];
- 
+     json-glib
+     libapparmor
+     libarchive
+     libcap
+     libcap_ng
+     libgudev
++    libhandy
+     libosinfo
+     librsvg
+     libsecret
