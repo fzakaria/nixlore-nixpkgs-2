@@ -1,38 +1,39 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/35] halfempty: 0.30 -> 0.40
-Date: Sat, 03 Oct 2020 08:10:38 +0000
-Message-ID: <99446.patch.93da8aa55c0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/35] hebcal: 4.22 -> 4.24
+Date: Sat, 03 Oct 2020 08:10:39 +0000
+Message-ID: <99446.patch.0e1dedba4bb5@nixpkgs.nixlore.dev>
 In-Reply-To: <99446@nixpkgs.nixlore.dev>
 References: <99446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99446/commits/93da8aa55c0b84f338d4b1825c23bcdfbd01f93b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99446/commits/0e1dedba4bb5310fa5c938ebc9c05879c229a9b6
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/halfempty/default.nix | 4 ++--
+ pkgs/tools/misc/hebcal/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/halfempty/default.nix b/pkgs/development/tools/halfempty/default.nix
-index c8c267f91872..0e9e47c55673 100644
---- a/pkgs/development/tools/halfempty/default.nix
-+++ b/pkgs/development/tools/halfempty/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/tools/misc/hebcal/default.nix b/pkgs/tools/misc/hebcal/default.nix
+index e7a9ccd6358e..050cc63f6a5d 100644
+--- a/pkgs/tools/misc/hebcal/default.nix
++++ b/pkgs/tools/misc/hebcal/default.nix
+@@ -1,14 +1,14 @@
+ { lib, stdenv, fetchFromGitHub, autoreconfHook }:
  
  stdenv.mkDerivation rec {
-   pname = "halfempty";
--  version = "0.30";
-+  version = "0.40";
+-  version = "4.22";
++  version = "4.24";
+   pname = "hebcal";
  
    src = fetchFromGitHub {
-     owner = "googleprojectzero";
-     repo = pname;
+     owner = "hebcal";
+     repo = "hebcal";
      rev = "v${version}";
--    sha256 = "0838pw0ccjvlxmjygzrnppz1fx1a10vjzdgjbxgb4wgpqjr8v6vc";
-+    sha256 = "sha256-YGq6fneAMo2jCpLPrjzRJ0eeOsStKaK5L+lwQfqcfpY=";
+-    sha256 = "0bm29n51qi9q4vx4qsz3l9l1wvpvsk138zixfl5f5yz4kngzbx24";
++    sha256 = "sha256-iWp2S3s8z/y4dZ66Ogqu7Yf4gTUvSS1J5F7d0ifRbcY=";
    };
  
-   nativeBuildInputs = [ pkgconfig util-linux ];
+   nativeBuildInputs = [ autoreconfHook ];
