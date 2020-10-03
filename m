@@ -1,29 +1,35 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "ruuda" <ruuda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wally-cli: bump to 2.0.0
-Date: Sat, 03 Oct 2020 08:36:07 +0000
-Message-ID: <99405.rc499128922@nixpkgs.nixlore.dev>
-In-Reply-To: <99405.patch.aba8b0799eef@nixpkgs.nixlore.dev>
-References: <99405@nixpkgs.nixlore.dev> <99405.patch.aba8b0799eef@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libressl_3_1: 3.1.3 -> 3.1.4
+Date: Sat, 03 Oct 2020 08:40:01 +0000
+Message-ID: <99449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99405#discussion_r499128922
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99449
+X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/wally-cli/default.nix b/pkgs/development/tools/wally-cli/default.nix
-> @@ -1,28 +1,28 @@
-> -{ lib, buildGoPackage, fetchFromGitHub, pkg-config, libusb1 }:
-> +{ lib, buildGoModule, fetchFromGitHub, pkg-config, libusb1 }:
->  
-> -buildGoPackage rec {
-> +buildGoModule rec {
->    pname = "wally-cli";
-> -  version = "1.1.1";
-> +  version = "2.0.0-linux";
+###### Motivation for this change
 
-I find it a bit weird to have the platform in the version, but I see that they do that to their tags.
-```suggestion
-  version = "2.0.0";
-```
+Version 3.1.4 was released upstream, [changelog](https://ftp.openbsd.org/pub/OpenBSD/LibreSSL/libressl-3.1.4-relnotes.txt).
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+I also tested compiling Nginx against the new version and tested the binary.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99449
+base-commit: 755ebd12bc8c51589bed8913e2daa2248c97b88d
