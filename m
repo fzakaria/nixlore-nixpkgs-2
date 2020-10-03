@@ -1,42 +1,39 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/35] helmsman: 3.6.2 -> 3.6.3
-Date: Sat, 03 Oct 2020 08:10:42 +0000
-Message-ID: <99446.patch.41009ec5a212@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/35] i3lock-color: 2.12.c.5 -> 2.13.c.1
+Date: Sat, 03 Oct 2020 08:10:43 +0000
+Message-ID: <99446.patch.f0af99a20f9b@nixpkgs.nixlore.dev>
 In-Reply-To: <99446@nixpkgs.nixlore.dev>
 References: <99446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99446/commits/41009ec5a212b5ff906f0d1ffa6a77b2cedfeec3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99446/commits/f0af99a20f9bc2b9ce738d285afcdffd230df8f7
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/helmsman/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/window-managers/i3/lock-color.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/helmsman/default.nix b/pkgs/applications/networking/cluster/helmsman/default.nix
-index 21a9608db2c2..15ccd065e2f5 100644
---- a/pkgs/applications/networking/cluster/helmsman/default.nix
-+++ b/pkgs/applications/networking/cluster/helmsman/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/applications/window-managers/i3/lock-color.nix b/pkgs/applications/window-managers/i3/lock-color.nix
+index 7fe48189752c..bec4f58c33ef 100644
+--- a/pkgs/applications/window-managers/i3/lock-color.nix
++++ b/pkgs/applications/window-managers/i3/lock-color.nix
+@@ -4,14 +4,14 @@
+ }:
  
- buildGoModule rec {
-   pname = "helmsman";
--  version = "3.6.2";
-+  version = "3.6.3";
+ stdenv.mkDerivation rec {
+-  version = "2.12.c.5";
++  version = "2.13.c.1";
+   pname = "i3lock-color";
  
    src = fetchFromGitHub {
-     owner = "Praqma";
-     repo = "helmsman";
-     rev = "v${version}";
--    sha256 = "0a9f6745f17sws7fyhz0d8wnriv69d6nrci9j5nhysnzg97ky1np";
-+    sha256 = "sha256-CvepOpAI40eTS5p5gjtbzahn0tX/z4CId1DDqlaMSMw=";
+     owner = "PandorasFox";
+     repo = "i3lock-color";
+     rev = version;
+-    sha256 = "10h50a6p9ivqjz8hd5pn9l03vz6y9dxdx68bprqssfzdkzqnzaiv";
++    sha256 = "sha256-E+ejc26eyCJ0PnMpDgQrouaBIaUH0SWlzB08fQs8lDw=";
    };
  
--  vendorSha256 = "04csmw5zpansb30amr3i6vlwxc3z38q4g69cklh44cr37glm04sm";
-+  vendorSha256 = "sha256-VRNQ6TsjM0IgnSyZRzAaf7DO6TZx5KrAWNqq+wuvmhE=";
- 
-   doCheck = false;
- 
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
