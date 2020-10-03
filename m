@@ -1,39 +1,38 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/35] i3lock-color: 2.12.c.5 -> 2.13.c.1
-Date: Sat, 03 Oct 2020 08:10:43 +0000
-Message-ID: <99446.patch.f0af99a20f9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/35] igmpproxy: 0.2.1 -> 0.3
+Date: Sat, 03 Oct 2020 08:10:44 +0000
+Message-ID: <99446.patch.83370b5920bf@nixpkgs.nixlore.dev>
 In-Reply-To: <99446@nixpkgs.nixlore.dev>
 References: <99446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99446/commits/f0af99a20f9bc2b9ce738d285afcdffd230df8f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99446/commits/83370b5920bff3fb4a7e6eb20ff0e970dc88084f
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/window-managers/i3/lock-color.nix | 4 ++--
+ pkgs/tools/networking/igmpproxy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/i3/lock-color.nix b/pkgs/applications/window-managers/i3/lock-color.nix
-index 7fe48189752c..bec4f58c33ef 100644
---- a/pkgs/applications/window-managers/i3/lock-color.nix
-+++ b/pkgs/applications/window-managers/i3/lock-color.nix
-@@ -4,14 +4,14 @@
- }:
+diff --git a/pkgs/tools/networking/igmpproxy/default.nix b/pkgs/tools/networking/igmpproxy/default.nix
+index 0c4279b6f649..9f9249649078 100644
+--- a/pkgs/tools/networking/igmpproxy/default.nix
++++ b/pkgs/tools/networking/igmpproxy/default.nix
+@@ -2,13 +2,13 @@
  
  stdenv.mkDerivation rec {
--  version = "2.12.c.5";
-+  version = "2.13.c.1";
-   pname = "i3lock-color";
+   pname = "igmpproxy";
+-  version = "0.2.1";
++  version = "0.3";
  
    src = fetchFromGitHub {
-     owner = "PandorasFox";
-     repo = "i3lock-color";
+     owner = "pali";
+     repo = "igmpproxy";
      rev = version;
--    sha256 = "10h50a6p9ivqjz8hd5pn9l03vz6y9dxdx68bprqssfzdkzqnzaiv";
-+    sha256 = "sha256-E+ejc26eyCJ0PnMpDgQrouaBIaUH0SWlzB08fQs8lDw=";
+-    sha256 = "13zn4q24drbhpqmcmqh1jg7ind5iqn11wj3xvczlc8w35vyqssyf";
++    sha256 = "sha256-B7mq+5pKWMO4dJeFPB7tiyjDQjj90g/kmYB2ApBE3Ic=";
    };
  
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+   nativeBuildInputs = [ autoreconfHook ];
