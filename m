@@ -1,27 +1,26 @@
-From: "neonfuz" <neonfuz@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] crispy-doom: upgrade 5.8.0 -> 5.9.2 + add manpages
-Date: Sat, 03 Oct 2020 02:52:28 +0000
-Message-ID: <95996.rc499109357@nixpkgs.nixlore.dev>
-In-Reply-To: <95996.rc499069180@nixpkgs.nixlore.dev>
-References: <95996@nixpkgs.nixlore.dev> <95996.rc499069180@nixpkgs.nixlore.dev>
+Date: Sat, 03 Oct 2020 14:57:49 +0000
+Message-ID: <95996.c703116448@nixpkgs.nixlore.dev>
+In-Reply-To: <95996@nixpkgs.nixlore.dev>
+References: <95996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95996#discussion_r499109357
-X-GitHub-Login: neonfuz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95996#issuecomment-703116448
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/crispy-doom/default.nix b/pkgs/games/crispy-doom/default.nix
-> @@ -1,33 +1,22 @@
-> [...]
-> -      url = "https://github.com/chocolate-doom/chocolate-doom/commit/54fb12eeaa7d527defbe65e7e00e37d5feb7c597.diff";
-> -      sha256 = "0ww21jn02ld73rkp06f7fqy92jqv8c9q4d1mvsryag1gmvy57znj";
-> -    })
-> -  ];
-> -
->    postPatch = ''
->      sed -e 's#/games#/bin#g' -i src{,/setup}/Makefile.am
-> +    grep -lr '^#!/usr/bin/env python$' | xargs -d\\n sed -e 's_^#!.*$_#!${python}/bin/python_' -i
+Can you rebase this? I'm getting an odd error during nixpkgs-review.
 
-Good point, changed it.
+```
+builder for '/nix/store/61f1rkkvw1bnkx30nd4wilqyw9v3awkk-crispy-doom-5.9.2.drv' failed with exit code 1; last 6 log lines:
+  unpacking sources
+  unpacking source archive /nix/store/rpwp850rqim6c9b3wr4v5qrvjmlc6ca8-source
+  source root is source
+  patching sources
+  /nix/store/333six1faw9bhccsx9qw5718k6b1wiq2-stdenv-linux/setup: eval: line 83: syntax error: unexpected end of file
+  builder for '/nix/store/61f1rkkvw1bnkx30nd4wilqyw9v3awkk-crispy-doom-5.9.2.drv' failed with exit code 2
+cannot build derivation '/nix/store/6m02m5g1fa99a6rf8j9lj60416y7rv89-env.drv': 1 dependencies couldn't be built
+```
