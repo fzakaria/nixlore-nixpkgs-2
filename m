@@ -1,19 +1,17 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos-install: add support for flakes
-Date: Sat, 03 Oct 2020 12:48:49 +0000
-Message-ID: <95194.c703098495@nixpkgs.nixlore.dev>
+Date: Sat, 03 Oct 2020 17:05:47 +0000
+Message-ID: <95194.c703134010@nixpkgs.nixlore.dev>
 In-Reply-To: <95194@nixpkgs.nixlore.dev>
 References: <95194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95194#issuecomment-703098495
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95194#issuecomment-703134010
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/c8ccfdb5f4a59d371eb589308679b55783b393b8/nixos/modules/installer/tools/nixos-install.sh#L155-L157
+Actually, all `nix` commands have a `--store` flag, because `--store ...` is shorthand for `--option store ...`. I'll have a PR ready shortly.
 
-This builds the flake in `/nix` instead of `/mnt/nix`, which makes `nixos-install` run out of memory for me on a live CD.
-
-It doesn't seem like `nix build` has something like a `--store` flag, should I open a separate issue?
+EDIT: PR opened: https://github.com/NixOS/nixpkgs/pull/99493
