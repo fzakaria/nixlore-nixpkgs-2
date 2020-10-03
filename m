@@ -1,49 +1,103 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "WORLDofPEACE" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] libsoup: 2.70.0 -> 2.72.0
-Date: Sat, 03 Oct 2020 18:17:54 +0000
-Message-ID: <99498.patch.5a0b84f53f10@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] gnome-tour: 0.0.1 -> 3.38.0
+Date: Sat, 03 Oct 2020 18:17:55 +0000
+Message-ID: <99498.patch.5cf91b1bc1f0@nixpkgs.nixlore.dev>
 In-Reply-To: <99498@nixpkgs.nixlore.dev>
 References: <99498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99498/commits/5a0b84f53f10e4a8da93ff9aa0a747cd28445b13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99498/commits/5cf91b1bc1f0ce7f01505d99c1b8a5af6757591d
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+* updateScript
+* use rust vendor (there's actually no isuse with doing that)
+* add libhandy
 ---
- pkgs/development/libraries/libsoup/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../gnome-3/core/gnome-tour/default.nix       | 38 ++++++++-----------
+ 1 file changed, 16 insertions(+), 22 deletions(-)
 
-diff --git a/pkgs/development/libraries/libsoup/default.nix b/pkgs/development/libraries/libsoup/default.nix
-index a497661725b1..8cf05c8a0b1b 100644
---- a/pkgs/development/libraries/libsoup/default.nix
-+++ b/pkgs/development/libraries/libsoup/default.nix
-@@ -1,14 +1,14 @@
--{ stdenv, fetchurl, glib, libxml2, meson, ninja, pkgconfig, gnome3
-+{ stdenv, fetchurl, glib, libxml2, meson, ninja, pkgconfig, gnome3, sysprof
- , gnomeSupport ? true, sqlite, glib-networking, gobject-introspection, vala
- , libpsl, python3, brotli }:
+diff --git a/pkgs/desktops/gnome-3/core/gnome-tour/default.nix b/pkgs/desktops/gnome-3/core/gnome-tour/default.nix
+index 719e97647f7a..ec2007e0ee4a 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-tour/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-tour/default.nix
+@@ -3,7 +3,7 @@
+ , gettext
+ , meson
+ , ninja
+-, fetchFromGitLab
++, fetchurl
+ , pkg-config
+ , gtk3
+ , glib
+@@ -13,34 +13,26 @@
+ , wrapGAppsHook
+ , python3
+ , gnome3
+-, config
++, libhandy
++, librsvg
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "libsoup";
--  version = "2.70.0";
-+  version = "2.72.0";
+ rustPlatform.buildRustPackage rec {
+   pname = "gnome-tour";
+-  version = "0.0.1";
++  version = "3.38.0";
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0hjk9lgppc5435my0lyywbpmj7ib5vvcylwfin8ki97g9bvj1c2l";
-+    sha256 = "11skbyw2pw32178q3h8pi7xqa41b2x4k6q4k9f75zxmh8s23y30p";
+-  # We don't use the uploaded tar.xz because it comes pre-vendored
+-  src = fetchFromGitLab {
+-    domain = "gitlab.gnome.org";
+-    owner = "GNOME";
+-    repo = "gnome-tour";
+-    rev = version;
+-    sha256 = "0lbkspnlziq3z177071w3jpghmdwflzra1krdwchzmkfmrhy50ch";
++  src = fetchurl {
++    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
++    hash = "sha256-hV/C/Lyz6e9zhe3FRw4Sox5gMqThDP57wVCTgcekjng=";
    };
  
-   postPatch = ''
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+-  cargoSha256 = "0k1wp9wswr57fv2d9bysxn97fchd4vz29n5r8gfyp0gcm8rclmij";
+-
+-  mesonFlags = [
+-    "-Ddistro_name=NixOS"
+-    "-Ddistro_icon_name=nix-snowflake"
+-    "-Ddistro_version=20.09"
+-  ];
++  cargoVendorDir = "vendor";
  
-   outputs = [ "out" "dev" ];
+   nativeBuildInputs = [
+     appstream-glib
+     desktop-file-utils
+     gettext
++    glib # glib-compile-resources
+     meson
+     ninja
+     pkg-config
+@@ -52,6 +44,8 @@ rustPlatform.buildRustPackage rec {
+     gdk-pixbuf
+     glib
+     gtk3
++    libhandy
++    librsvg
+   ];
  
--  buildInputs = [ python3 sqlite libpsl brotli ];
-+  buildInputs = [ python3 sqlite libpsl brotli sysprof ];
-   nativeBuildInputs = [ meson ninja pkgconfig gobject-introspection vala glib ];
-   propagatedBuildInputs = [ glib libxml2 ];
+   # Don't use buildRustPackage phases, only use it for rust deps setup
+@@ -65,11 +59,11 @@ rustPlatform.buildRustPackage rec {
+     patchShebangs build-aux/meson_post_install.py
+   '';
  
+-  # passthru = {
+-  #   updateScript = gnome3.updateScript {
+-  #     packageName = pname;
+-  #   };
+-  # };
++  passthru = {
++    updateScript = gnome3.updateScript {
++      packageName = pname;
++    };
++  };
+ 
+   meta = with stdenv.lib; {
+     homepage = "https://gitlab.gnome.org/GNOME/gnome-tour";
