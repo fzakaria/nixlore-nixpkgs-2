@@ -1,39 +1,37 @@
 From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] gnome3.evolution-data-server: 3.36.5 -> 3.38.0
-Date: Sat, 03 Oct 2020 18:18:03 +0000
-Message-ID: <99498.patch.dc69c72896a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] gnome3.gnome-settings-daemon: 3.36.1 -> 3.38.0
+Date: Sat, 03 Oct 2020 18:18:04 +0000
+Message-ID: <99498.patch.460b726bfa01@nixpkgs.nixlore.dev>
 In-Reply-To: <99498@nixpkgs.nixlore.dev>
 References: <99498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99498/commits/dc69c72896a30b7eac0aa915220ae818c6e1018e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99498/commits/460b726bfa01f88e1f04e552a37c361ad660501f
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/evolution-data-server/-/blob/3.38.0/NEWS
+https://gitlab.gnome.org/GNOME/gnome-settings-daemon/-/blob/GNOME_SETTINGS_DAEMON_3_38_0/NEWS
 ---
- pkgs/desktops/gnome-3/core/evolution-data-server/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/core/gnome-settings-daemon/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/evolution-data-server/default.nix b/pkgs/desktops/gnome-3/core/evolution-data-server/default.nix
-index 721b38d85641..4c2b8fa2bc12 100644
---- a/pkgs/desktops/gnome-3/core/evolution-data-server/default.nix
-+++ b/pkgs/desktops/gnome-3/core/evolution-data-server/default.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/desktops/gnome-3/core/gnome-settings-daemon/default.nix b/pkgs/desktops/gnome-3/core/gnome-settings-daemon/default.nix
+index 2ee07fb09aa8..1dee170bd0a2 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-settings-daemon/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-settings-daemon/default.nix
+@@ -40,11 +40,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "evolution-data-server";
--  version = "3.36.5";
+   pname = "gnome-settings-daemon";
+-  version = "3.36.1";
 +  version = "3.38.0";
  
-   outputs = [ "out" "dev" ];
- 
    src = fetchurl {
-     url = "mirror://gnome/sources/evolution-data-server/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1nbzzqxlck3jz42wnxl281yfzpylcvbsbb0fvkh7nibdaj654mf5";
-+    sha256 = "1bxh2gdjr6nh5l629ncygfazj2sbqbv5xc7ksp20cn3namxrls0k";
+     url = "mirror://gnome/sources/gnome-settings-daemon/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0jzf2nznpcrjqq7fjwk66kw8a6x87kgbdjidc2msaqmm379xncry";
++    sha256 = "0bkrsqzyrxvnw2x1p2a67k3f692ih3i5pafnxqn1kbcsmdgmpvdp";
    };
  
    patches = [
