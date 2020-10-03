@@ -1,33 +1,56 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "Austin Butler" <austinabutler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.poetry: 1.0.10 -> 1.1.0
-Date: Sat, 03 Oct 2020 20:31:06 +0000
-Message-ID: <99507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.poetry-core: 1.0.0a9 -> 1.0.0
+Date: Sat, 03 Oct 2020 20:31:07 +0000
+Message-ID: <99507.patch.2d79405a528e@nixpkgs.nixlore.dev>
+In-Reply-To: <99507@nixpkgs.nixlore.dev>
+References: <99507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99507/commits/2d79405a528e5ab13db1dc5ba5351abfbb979639
 X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version bump.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99507
-base-commit: 98d2d8cfbed624ddcbb21e3d2ba2cec4ea3bd036
+ .../python-modules/poetry-core/default.nix           | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/poetry-core/default.nix b/pkgs/development/python-modules/poetry-core/default.nix
+index fb4ff8b2d8a2..6f96a611168c 100644
+--- a/pkgs/development/python-modules/poetry-core/default.nix
++++ b/pkgs/development/python-modules/poetry-core/default.nix
+@@ -13,22 +13,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "poetry-core";
+-  version = "1.0.0a9";
++  version = "1.0.0";
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "python-poetry";
+     repo = pname;
+     rev = version;
+-    sha256 = "1ln47x1bc1yvhdfwfnkqx4d2j7988a59v8vmcriw14whfgzfki75";
++    sha256 = "02pqkwzbg43xz2zsw8q7m0sfkj8wbw07in83gy0bk0znhljhp0vw";
+   };
+ 
+-  # avoid mass-rebuild of python packages
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace "^1.7.0" "^1.6.0"
+-  '';
+-
+   nativeBuildInputs = [
+     intreehooks
+   ];
+@@ -50,7 +44,7 @@ buildPythonPackage rec {
+   ];
+ 
+   # requires git history to work correctly
+-  disabledTests = [ "default_with_excluded_data" ];
++  disabledTests = [ "default_with_excluded_data" "default_src_with_excluded_data" ];
+ 
+   pythonImportsCheck = [ "poetry.core" ];
+ 
