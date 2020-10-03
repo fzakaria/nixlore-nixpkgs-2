@@ -1,33 +1,44 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitstatus: also install sh files
-Date: Sat, 03 Oct 2020 06:20:07 +0000
-Message-ID: <99440@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitstatus: also install sh files
+Date: Sat, 03 Oct 2020 06:20:08 +0000
+Message-ID: <99440.patch.61d1967ab08e@nixpkgs.nixlore.dev>
+In-Reply-To: <99440@nixpkgs.nixlore.dev>
+References: <99440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99440/commits/61d1967ab08ed938261aeef79e280bc8cd3de56d
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I am developing a shell prompt segment for bash which relies on those files.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99440
-base-commit: f832fead744be74871ee12efc9d90e80845b7e3d
+ .../version-management/git-and-tools/gitstatus/default.nix     | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix b/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix
+index cb41ae670573..5b7dbc521f6a 100644
+--- a/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix
+@@ -13,11 +13,13 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ (callPackage ./romkatv_libgit2.nix {}) ];
+   patchPhase = ''
++    sed -i '1i GITSTATUS_AUTO_INSTALL=''${GITSTATUS_AUTO_INSTALL-0}' gitstatus.plugin.sh
+     sed -i '1i GITSTATUS_AUTO_INSTALL=''${GITSTATUS_AUTO_INSTALL-0}' gitstatus.plugin.zsh
+     sed -i "1a GITSTATUS_DAEMON=$out/bin/gitstatusd" install
+   '';
+   installPhase = ''
+     install -Dm755 usrbin/gitstatusd $out/bin/gitstatusd
++    install -Dm444 gitstatus.plugin.sh $out
+     install -Dm444 gitstatus.plugin.zsh $out
+     install -Dm555 install $out
+     install -Dm444 build.info $out
+@@ -26,6 +28,7 @@ stdenv.mkDerivation rec {
+   # should not need to worry about.
+   pathsToLink = [
+     "/bin/gitstatusd"
++    "/gitstatus.plugin.sh"
+     "/gitstatus.plugin.zsh"
+   ];
+ 
