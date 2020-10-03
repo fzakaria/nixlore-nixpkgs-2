@@ -1,36 +1,17 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] p11-kit: fix tests when non-root
-Date: Sat, 03 Oct 2020 02:37:46 +0000
-Message-ID: <99437.patch.036ef044fd5b@nixpkgs.nixlore.dev>
-In-Reply-To: <99437@nixpkgs.nixlore.dev>
-References: <99437@nixpkgs.nixlore.dev>
+Subject: Re: `python3 -m venv` creates virtualenv with read-only files that cannot be replaced
+Date: Sat, 03 Oct 2020 02:56:20 +0000
+Message-ID: <99156.c703036340@nixpkgs.nixlore.dev>
+In-Reply-To: <99156@nixpkgs.nixlore.dev>
+References: <99156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99437/commits/036ef044fd5b7a604990e8fa76ff8a918fa786f4
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99156#issuecomment-703036340
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/p11-kit/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+> In this case I'm working with a legacy in-house build system for embedded devices, and trying to clean up and isolate the environment in which this build system is run. I'm using Nix to take control of the build environment, but Nix is not (yet) an acceptable requirement for the build system. (In other words, I can use Nix around this build system, but I cannot tell everybody else to use Nix). The build system in question manages and refreshes its own venv, and I can probably tweak the build system to work around this issue. That said, I wanted to raise it here, as it didn't seem right in general.
 
-diff --git a/pkgs/development/libraries/p11-kit/default.nix b/pkgs/development/libraries/p11-kit/default.nix
-index 46f520e41e4a..31a7e7e90867 100644
---- a/pkgs/development/libraries/p11-kit/default.nix
-+++ b/pkgs/development/libraries/p11-kit/default.nix
-@@ -36,6 +36,13 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
-+  # Tests run in fakeroot for non-root users
-+  preCheck = ''
-+    if [ "$(id -u)" != "0" ]; then
-+      export FAKED_MODE=1
-+    fi
-+  '';
-+
-   doCheck = !stdenv.isDarwin;
- 
-   installFlags = [
+ah this makes sense
