@@ -1,31 +1,15 @@
-From: "Jonas Meurer" <jmpunkt@outlook.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] [20.09] nixos/moodle: add missing PHP module
-Date: Sat, 03 Oct 2020 13:44:05 +0000
-Message-ID: <99476.patch.a617849d3ed8@nixpkgs.nixlore.dev>
-In-Reply-To: <99476@nixpkgs.nixlore.dev>
-References: <99476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscodium: 1.49.1 -> 1.49.3
+Date: Sat, 03 Oct 2020 13:44:54 +0000
+Message-ID: <99467.merged.1601732694@nixpkgs.nixlore.dev>
+In-Reply-To: <99467@nixpkgs.nixlore.dev>
+References: <99467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99476/commits/a617849d3ed88a0a951393f1878ccf3308f7cb54
-X-GitHub-Login: jmpunkt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99467
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/moodle.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/web-apps/moodle.nix b/nixos/modules/services/web-apps/moodle.nix
-index f45eaa24d544..8887136ea5e7 100644
---- a/nixos/modules/services/web-apps/moodle.nix
-+++ b/nixos/modules/services/web-apps/moodle.nix
-@@ -57,7 +57,7 @@ let
-   pgsqlLocal = cfg.database.createLocally && cfg.database.type == "pgsql";
- 
-   phpExt = pkgs.php.withExtensions
--        ({ enabled, all }: with all; [ iconv mbstring curl openssl tokenizer xmlrpc soap ctype zip gd simplexml dom  intl json sqlite3 pgsql pdo_sqlite pdo_pgsql pdo_odbc pdo_mysql pdo mysqli session zlib xmlreader fileinfo ]);
-+        ({ enabled, all }: with all; [ iconv mbstring curl openssl tokenizer xmlrpc soap ctype zip gd simplexml dom  intl json sqlite3 pgsql pdo_sqlite pdo_pgsql pdo_odbc pdo_mysql pdo mysqli session zlib xmlreader fileinfo filter ]);
- in
- {
-   # interface
+Merged into master as c73822d2985621eaaff2f5118e8167f3ff599b82.
