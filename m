@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "halturin" <halturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skaffold: 1.14.0 -> 1.15.0
-Date: Sat, 03 Oct 2020 11:35:50 +0000
-Message-ID: <99393.merged.1601724950@nixpkgs.nixlore.dev>
-In-Reply-To: <99393@nixpkgs.nixlore.dev>
-References: <99393@nixpkgs.nixlore.dev>
+Subject: Re: df location
+Date: Sat, 03 Oct 2020 11:40:25 +0000
+Message-ID: <99387.c703090028@nixpkgs.nixlore.dev>
+In-Reply-To: <99387@nixpkgs.nixlore.dev>
+References: <99387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99393
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99387#issuecomment-703090028
+X-GitHub-Login: halturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 247527719807df11efe5134d15da45942a1798c7.
+reported https://bugs.erlang.org/browse/ERL-1370
