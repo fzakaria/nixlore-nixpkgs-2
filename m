@@ -1,26 +1,30 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fix picard crash: use consistent qt5 version
-Date: Sat, 03 Oct 2020 18:54:46 +0000
-Message-ID: <99465.rc499172819@nixpkgs.nixlore.dev>
-In-Reply-To: <99465.rc499141701@nixpkgs.nixlore.dev>
-References: <99465@nixpkgs.nixlore.dev> <99465.rc499141701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-install: use mountpoint as store
+Date: Sat, 03 Oct 2020 19:01:54 +0000
+Message-ID: <99493.c703150389@nixpkgs.nixlore.dev>
+In-Reply-To: <99493@nixpkgs.nixlore.dev>
+References: <99493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99465#discussion_r499172819
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99493#issuecomment-703150389
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/picard/default.nix b/pkgs/applications/audio/picard/default.nix
-> @@ -1,16 +1,18 @@
-> -{ stdenv, python3Packages, fetchFromGitHub, gettext, chromaprint, qt5
-> +{ stdenv, fetchFromGitHub, gettext, chromaprint, qt5 # general deps
-> +, buildPythonApplication, mutagen, discid, dateutil  # python deps
-> +, pyqt5 ? null, pyqt5_with_qtmultimedia ? null       # optional python deps
->  , enablePlayback ? true
->  , gst_all_1
-> -}:
-> +}@args:
+> Please forgive my incompetence, but what's the simplest way to test this from the live CD?
+> 
+> EDIT: I figured it out, built a new ISO.
+> 
+> I now get the following error:
+> 
+> ```
+> [nixos@nixos:~]$ sudo nixos-install --flake github:ncfavier/config#wo
+> building the flake in github:ncfavier/config/3c42d9e9f22d86a8f0c3595751c892e5a5bcbf47...
+> error: --- InvalidPath ----------------------------------------------------- nix
+> path '/nix/store/nvmqjsr9nh3vy7w2p6bqqmrjs17q5dfc-nix-3.0pre20200829_f156513' is not valid
+> ```
+> 
+> I believe this is linked to [NixOS/nix#4081](https://github.com/NixOS/nix/issues/4081).
 
-Use `python3Packages` in the inputs, otherwise I'm not sure `.override` can work. \[citation needed\]
+as a workaround you can try with `--impure`
