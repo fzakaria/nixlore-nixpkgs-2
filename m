@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "Thra11" <Thra11@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flat-remix-gtk: init at 20201129
-Date: Sat, 03 Oct 2020 13:52:23 +0000
-Message-ID: <98637.r501545705@nixpkgs.nixlore.dev>
-In-Reply-To: <98637@nixpkgs.nixlore.dev>
-References: <98637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpython: fix cross-compiling extension modules
+Date: Sat, 03 Oct 2020 13:54:02 +0000
+Message-ID: <98915.c703107366@nixpkgs.nixlore.dev>
+In-Reply-To: <98915@nixpkgs.nixlore.dev>
+References: <98915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98637#pullrequestreview-501545705
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98915#issuecomment-703107366
+X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Thanks! I've confirmed that it does indeed work.
