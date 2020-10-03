@@ -1,37 +1,36 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.hidapi: fix build on darwin
-Date: Sat, 03 Oct 2020 14:11:07 +0000
-Message-ID: <99478@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.hidapi: fix build on darwin
+Date: Sat, 03 Oct 2020 14:11:08 +0000
+Message-ID: <99478.patch.bd55969cf971@nixpkgs.nixlore.dev>
+In-Reply-To: <99478@nixpkgs.nixlore.dev>
+References: <99478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99478/commits/bd55969cf971929212dc4b3785dd4d005930a5d9
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHF: #97479
-
-We have no need of this "`xcrun`" you speak of.
-
-There are still some reverse-dependencies broken on macos that are opened up by the fixing of this. May address separately.
-
-Also add `pythonImportsCheck`.
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+also add pythonImportsCheck
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99478
-base-commit: d1614a3425c26e021edecf1cd72d6c60baae94a4
+ pkgs/development/python-modules/hidapi/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/python-modules/hidapi/default.nix b/pkgs/development/python-modules/hidapi/default.nix
+index b1c21b106b56..9e9e965d3368 100644
+--- a/pkgs/development/python-modules/hidapi/default.nix
++++ b/pkgs/development/python-modules/hidapi/default.nix
+@@ -19,8 +19,12 @@ buildPythonPackage rec {
+     libusb=${libusb1.dev}/include/libusb-1.0
+     test -d $libusb || { echo "ERROR: $libusb doesn't exist, please update/fix this build expression."; exit 1; }
+     sed -i -e "s|/usr/include/libusb-1.0|$libusb|" setup.py
++  '' + stdenv.lib.optionalString stdenv.isDarwin ''
++    substituteInPlace setup.py --replace 'macos_sdk_path =' 'macos_sdk_path = "" #'
+   '';
+ 
++  pythonImportsCheck = [ "hid" ];
++
+   meta = with stdenv.lib; {
+     description = "A Cython interface to the hidapi from https://github.com/signal11/hidapi";
+     homepage = "https://github.com/trezor/cython-hidapi";
