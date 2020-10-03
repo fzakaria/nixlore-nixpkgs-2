@@ -1,15 +1,24 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "nature-0" <nature-0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/types: Fix type description of bool enum values
-Date: Sat, 03 Oct 2020 13:18:40 +0000
-Message-ID: <99471.c703102488@nixpkgs.nixlore.dev>
-In-Reply-To: <99471@nixpkgs.nixlore.dev>
-References: <99471@nixpkgs.nixlore.dev>
+Subject: nimlsp
+Date: Sat, 03 Oct 2020 13:22:56 +0000
+Message-ID: <99472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99471#issuecomment-703102488
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99472
+X-GitHub-Login: nature-0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice!
+**Project description**
+Language Server Protocol implementation for Nim
+
+**Metadata**
+
+* homepage URL: https://github.com/PMunch/nimlsp
+* source URL: https://github.com/PMunch/nimlsp
+* license: mit
+* platforms: unix
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/99472
