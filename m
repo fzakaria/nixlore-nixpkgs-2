@@ -1,31 +1,25 @@
 From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] volctl: 0.6.3 -> 0.8.0
-Date: Sat, 03 Oct 2020 08:20:44 +0000
-Message-ID: <99410.rc499127983@nixpkgs.nixlore.dev>
-In-Reply-To: <99410.patch.d3d6a67183dc@nixpkgs.nixlore.dev>
-References: <99410@nixpkgs.nixlore.dev> <99410.patch.d3d6a67183dc@nixpkgs.nixlore.dev>
+Date: Sat, 03 Oct 2020 08:22:41 +0000
+Message-ID: <99410.r501530160@nixpkgs.nixlore.dev>
+In-Reply-To: <99410@nixpkgs.nixlore.dev>
+References: <99410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99410#discussion_r499127983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99410#pullrequestreview-501530160
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/volctl/default.nix b/pkgs/tools/audio/volctl/default.nix
-> @@ -2,13 +2,13 @@
-> [...]
->    pname = "volctl";
-> -  version = "0.6.3";
-> +  version = "0.8.0";
->  
->    src = fetchFromGitHub {
->      owner = "buzz";
->      repo = pname;
->      rev = version;
+Changes requested.
 
-The tag names in the upstream repo starts with a `v` since version 0.7.0, so this download doesn't work. See the list of tags: https://github.com/buzz/volctl/releases
-
-```suggestion
-    rev = "v${version}";
+Even after fixing the download I get build errors about missing dependencies:
 ```
+ERROR: Could not find a version that satisfies the requirement PyYAML (from volctl==0.8.0) (from versions: none)
+ERROR: No matching distribution found for PyYAML (from volctl==0.8.0)
+```
+
+The commit message should also be formatted `volctl: 0.6.3 -> 0.8.0` on the first line of the message, not just the pull request. Amending the commit should solve that for you.
+
+Also, thank you for the pull request, just need to fix a couple of things and it should all be fine :)
