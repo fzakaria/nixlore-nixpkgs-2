@@ -1,40 +1,39 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/35] belcard: 4.4.13 -> 4.4.24
-Date: Sat, 03 Oct 2020 08:10:52 +0000
-Message-ID: <99446.patch.02f5e051391d@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/35] tangram: Use pkg-config instead of pkgconfig
+Date: Sat, 03 Oct 2020 08:10:53 +0000
+Message-ID: <99446.patch.c946e9c8db14@nixpkgs.nixlore.dev>
 In-Reply-To: <99446@nixpkgs.nixlore.dev>
 References: <99446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99446/commits/02f5e051391debbb3d06979e9c30c68d0c7204a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99446/commits/c946e9c8db1427ec30ed0356066545e3863f0c8e
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/belcard/default.nix | 4 ++--
+ .../networking/instant-messengers/tangram/default.nix         | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/belcard/default.nix b/pkgs/development/libraries/belcard/default.nix
-index 35de9fb93477..df4e5329018d 100644
---- a/pkgs/development/libraries/belcard/default.nix
-+++ b/pkgs/development/libraries/belcard/default.nix
-@@ -7,7 +7,7 @@
+diff --git a/pkgs/applications/networking/instant-messengers/tangram/default.nix b/pkgs/applications/networking/instant-messengers/tangram/default.nix
+index 0985f74b9157..e7ca8c320ac6 100644
+--- a/pkgs/applications/networking/instant-messengers/tangram/default.nix
++++ b/pkgs/applications/networking/instant-messengers/tangram/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, lib, fetchFromGitHub, appstream-glib, desktop-file-utils, gdk-pixbuf
+ , gettext, gjs, glib, gobject-introspection, gsettings-desktop-schemas, gtk3
+-, hicolor-icon-theme, meson, ninja, pkgconfig, python3, webkitgtk, wrapGAppsHook
++, hicolor-icon-theme, meson, ninja, pkg-config, python3, webkitgtk, wrapGAppsHook
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "belcard";
--  version = "4.4.13";
-+  version = "4.4.24";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.linphone.org";
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-     group = "BC";
-     repo = pname;
-     rev = version;
--    sha256 = "16x2xp8d0a115132zhy1kpxkyj86ia7vrsnpjdg78fnbvmvysc8m";
-+    sha256 = "sha256-FTHtd93LOnRek9fqvI+KBkk/+53Bwy9GKCEo0NDtops=";
-   };
- 
-   buildInputs = [ bctoolbox belr ];
+@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
+     hicolor-icon-theme
+     meson
+     ninja
+-    pkgconfig
++    pkg-config
+     python3
+     wrapGAppsHook
+   ];
