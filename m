@@ -1,38 +1,38 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/35] igmpproxy: 0.2.1 -> 0.3
-Date: Sat, 03 Oct 2020 08:10:44 +0000
-Message-ID: <99446.patch.83370b5920bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/35] indilib: 1.8.7 -> 1.8.8
+Date: Sat, 03 Oct 2020 08:10:45 +0000
+Message-ID: <99446.patch.fdb8bd5299cc@nixpkgs.nixlore.dev>
 In-Reply-To: <99446@nixpkgs.nixlore.dev>
 References: <99446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99446/commits/83370b5920bff3fb4a7e6eb20ff0e970dc88084f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99446/commits/fdb8bd5299ccd9c678858e55fc97355f5a39b06b
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/igmpproxy/default.nix | 4 ++--
+ pkgs/development/libraries/indilib/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/igmpproxy/default.nix b/pkgs/tools/networking/igmpproxy/default.nix
-index 0c4279b6f649..9f9249649078 100644
---- a/pkgs/tools/networking/igmpproxy/default.nix
-+++ b/pkgs/tools/networking/igmpproxy/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/libraries/indilib/default.nix b/pkgs/development/libraries/indilib/default.nix
+index 1635827340e2..1663542521c0 100644
+--- a/pkgs/development/libraries/indilib/default.nix
++++ b/pkgs/development/libraries/indilib/default.nix
+@@ -14,13 +14,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "igmpproxy";
--  version = "0.2.1";
-+  version = "0.3";
+   pname = "indilib";
+-  version = "1.8.7";
++  version = "1.8.8";
  
    src = fetchFromGitHub {
-     owner = "pali";
-     repo = "igmpproxy";
-     rev = version;
--    sha256 = "13zn4q24drbhpqmcmqh1jg7ind5iqn11wj3xvczlc8w35vyqssyf";
-+    sha256 = "sha256-B7mq+5pKWMO4dJeFPB7tiyjDQjj90g/kmYB2ApBE3Ic=";
+     owner = "indilib";
+     repo = "indi";
+     rev = "v${version}";
+-    sha256 = "0cy9l1vpsnfilxslvmn88hhq8iw8cnx3xpbnl78c0dgjyfv5xmhz";
++    sha256 = "sha256-WTRfV6f764tDGKnQVd1jeYN/qXa/VRTFK0mMalc+9aU=";
    };
  
-   nativeBuildInputs = [ autoreconfHook ];
+   patches = [
