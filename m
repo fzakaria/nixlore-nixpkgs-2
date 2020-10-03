@@ -1,41 +1,37 @@
 From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] gnome3.gnome-online-accounts: 3.36.0 -> 2.37.90
-Date: Sat, 03 Oct 2020 18:17:59 +0000
-Message-ID: <99498.patch.65d6120455ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] gnome3.adwaita-icon-theme: 3.36.1 -> 3.38.0
+Date: Sat, 03 Oct 2020 18:18:00 +0000
+Message-ID: <99498.patch.33ab557d1e63@nixpkgs.nixlore.dev>
 In-Reply-To: <99498@nixpkgs.nixlore.dev>
 References: <99498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99498/commits/65d6120455ef3c0f954be87f9d785502c3fb3c1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99498/commits/33ab557d1e6390b95e855f620b34832c299873a0
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-online-accounts/-/blob/3.37.90/NEWS
+https://gitlab.gnome.org/GNOME/adwaita-icon-theme/-/blob/3.38.0/NEWS
 ---
- pkgs/development/libraries/gnome-online-accounts/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/core/adwaita-icon-theme/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gnome-online-accounts/default.nix b/pkgs/development/libraries/gnome-online-accounts/default.nix
-index 7b254b922bcc..b8369db59fbc 100644
---- a/pkgs/development/libraries/gnome-online-accounts/default.nix
-+++ b/pkgs/development/libraries/gnome-online-accounts/default.nix
-@@ -30,7 +30,7 @@
+diff --git a/pkgs/desktops/gnome-3/core/adwaita-icon-theme/default.nix b/pkgs/desktops/gnome-3/core/adwaita-icon-theme/default.nix
+index 68c09cc9180c..fa489e7695c1 100644
+--- a/pkgs/desktops/gnome-3/core/adwaita-icon-theme/default.nix
++++ b/pkgs/desktops/gnome-3/core/adwaita-icon-theme/default.nix
+@@ -3,11 +3,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-online-accounts";
--  version = "3.36.0";
-+  version = "3.37.90";
+   pname = "adwaita-icon-theme";
+-  version = "3.36.1";
++  version = "3.38.0";
  
-   # https://gitlab.gnome.org/GNOME/gnome-online-accounts/issues/87
-   src = fetchFromGitLab {
-@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
-     owner = "GNOME";
-     repo = "gnome-online-accounts";
-     rev = version;
--    sha256 = "15j3xh93rqjphjw56j00g40m684nr4zy3hs7dsngm6a21l87fkfd";
-+    sha256 = "05ahib6bjbfyj2gbqjijzg9i7x1q0r67hyph0fbrgnnadlpk2cv8";
+   src = fetchurl {
+     url = "mirror://gnome/sources/adwaita-icon-theme/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0kgiq712lfidd81yzx0yk7qwlj3q8cymp6npnxyzsk844y353674";
++    sha256 = "15xgz9wzk07442x3s3052as95g0223z4pp9qlsgcs323yama30v6";
    };
  
-   outputs = [ "out" "man" "dev" "devdoc" ];
+   # For convenience, we can specify adwaita-icon-theme only in packages
