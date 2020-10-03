@@ -1,39 +1,15 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/35] tangram: Use pkg-config instead of pkgconfig
-Date: Sat, 03 Oct 2020 08:10:53 +0000
-Message-ID: <99446.patch.c946e9c8db14@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/35] Merge pull request #109959 from SFrijters/tangram-pkg-config
+Date: Sat, 03 Oct 2020 08:10:54 +0000
+Message-ID: <99446.patch.18fa3ee8deb2@nixpkgs.nixlore.dev>
 In-Reply-To: <99446@nixpkgs.nixlore.dev>
 References: <99446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99446/commits/c946e9c8db1427ec30ed0356066545e3863f0c8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99446/commits/18fa3ee8deb296d45e4c71b29bef127d242aade0
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/tangram/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/tangram/default.nix b/pkgs/applications/networking/instant-messengers/tangram/default.nix
-index 0985f74b9157..e7ca8c320ac6 100644
---- a/pkgs/applications/networking/instant-messengers/tangram/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/tangram/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, lib, fetchFromGitHub, appstream-glib, desktop-file-utils, gdk-pixbuf
- , gettext, gjs, glib, gobject-introspection, gsettings-desktop-schemas, gtk3
--, hicolor-icon-theme, meson, ninja, pkgconfig, python3, webkitgtk, wrapGAppsHook
-+, hicolor-icon-theme, meson, ninja, pkg-config, python3, webkitgtk, wrapGAppsHook
- }:
- 
- stdenv.mkDerivation rec {
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
-     hicolor-icon-theme
-     meson
-     ninja
--    pkgconfig
-+    pkg-config
-     python3
-     wrapGAppsHook
-   ];
+[nixlore: commit 18fa3ee8deb296d45e4c71b29bef127d242aade0 is a merge and has no patch of its own.]
