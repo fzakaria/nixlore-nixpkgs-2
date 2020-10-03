@@ -1,43 +1,32 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neomutt: Use w3m instead of elinks, since elinks is insecure
-Date: Sat, 03 Oct 2020 18:13:58 +0000
-Message-ID: <99497.patch.36578e75af4b@nixpkgs.nixlore.dev>
-In-Reply-To: <99497@nixpkgs.nixlore.dev>
-References: <99497@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] [gnome-3.38] libhandy fixes
+Date: Sat, 03 Oct 2020 18:17:42 +0000
+Message-ID: <99498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99497/commits/36578e75af4bd55ec3e5af64e56f608e15ab0915
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99498
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ever since 5ad43894f2af987ac02ea2a6c8bb9e5f4e49068d, elinks won't
-evaluate (by default) hence it makes neomutt not evaluate as well, due
-to elinks marked as insecure. This change makes neomutt generate
-manual.txt out of manual.html with w3m instead of elinks.
----
- pkgs/applications/networking/mailreaders/neomutt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+The libhandy update broke a few packages, this puts them back on _0.
 
-diff --git a/pkgs/applications/networking/mailreaders/neomutt/default.nix b/pkgs/applications/networking/mailreaders/neomutt/default.nix
-index 96ca3db79f64..8d3fb26b06c4 100644
---- a/pkgs/applications/networking/mailreaders/neomutt/default.nix
-+++ b/pkgs/applications/networking/mailreaders/neomutt/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchFromGitHub, gettext, makeWrapper, tcl, which, writeScript
- , ncurses, perl , cyrus_sasl, gss, gpgme, kerberos, libidn, libxml2, notmuch, openssl
--, lmdb, libxslt, docbook_xsl, docbook_xml_dtd_42, elinks, mailcap, runtimeShell, sqlite, zlib
-+, lmdb, libxslt, docbook_xsl, docbook_xml_dtd_42, w3m, mailcap, runtimeShell, sqlite, zlib
- , glibcLocales
- , fetchpatch
- }:
-@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   nativeBuildInputs = [
--    docbook_xsl docbook_xml_dtd_42 gettext libxml2 libxslt.bin makeWrapper tcl which zlib elinks
-+    docbook_xsl docbook_xml_dtd_42 gettext libxml2 libxslt.bin makeWrapper tcl which zlib w3m
-   ];
- 
-   enableParallelBuilding = true;
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99498
+base-commit: 81a6702734cc11ccba3f81fd6adb1020311a18b9
