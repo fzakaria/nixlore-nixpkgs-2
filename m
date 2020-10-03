@@ -1,31 +1,38 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] php.extensions.maxminddb: 1.6.0 -> 1.7.0
-Date: Sat, 03 Oct 2020 06:31:41 +0000
-Message-ID: <99442@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] php.extensions.maxminddb: 1.6.0 -> 1.7.0
+Date: Sat, 03 Oct 2020 06:31:42 +0000
+Message-ID: <99442.patch.b560e8984839@nixpkgs.nixlore.dev>
+In-Reply-To: <99442@nixpkgs.nixlore.dev>
+References: <99442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99442/commits/b560e89848399083d38f12ee6e9cd8f97eaaf339
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99442
-base-commit: 87278e9f8784c82d64d0def75c046229a9ae65f1
+ pkgs/top-level/php-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index 59edef683f53..8f052ee87b8c 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -521,13 +521,13 @@ in
+ 
+     maxminddb = buildPecl rec {
+       pname = "maxminddb";
+-      version = "1.6.0";
++      version = "1.7.0";
+ 
+       src = pkgs.fetchFromGitHub {
+         owner = "maxmind";
+         repo = "MaxMind-DB-Reader-php";
+         rev = "v${version}";
+-        sha256 = "0sa943ij9pgz55aik93lllb8lh063bvr66ibn77p3y3p41vdiabz";
++        sha256 = "16msc9s15y43lxw89kj51aldlkd57dc8gms199i51jc984b68ljc";
+       };
+ 
+       buildInputs = [ pkgs.libmaxminddb ];
