@@ -1,15 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kapowbang: rename from kapow
-Date: Sat, 03 Oct 2020 22:30:07 +0000
-Message-ID: <99427.merged.1601764207@nixpkgs.nixlore.dev>
-In-Reply-To: <99427@nixpkgs.nixlore.dev>
-References: <99427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] volctl: 0.6.3 -> 0.8.0
+Date: Sat, 03 Oct 2020 22:30:43 +0000
+Message-ID: <99410.c703172541@nixpkgs.nixlore.dev>
+In-Reply-To: <99410@nixpkgs.nixlore.dev>
+References: <99410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99427
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99410#issuecomment-703172541
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d191ee22f0b0c91070f9f4c79210d4e398df0b93.
+> > Also explicitly use `python3Packages`, as it is not compatible with Pyton 2 anymore.
+> 
+> Sorry, I don't know how to do that, this is my first nix package contribution
+
+Just replace `pythonPackages` with `python3Packages`.
