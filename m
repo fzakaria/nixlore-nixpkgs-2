@@ -1,65 +1,38 @@
 From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] [WIP] gnome3.epiphany: 3.36.4 -> 3.38.0
-Date: Sat, 03 Oct 2020 18:18:42 +0000
-Message-ID: <99498.patch.ed8bf528f654@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] amtk: add gobject-introspection to generate the bindings
+Date: Sat, 03 Oct 2020 18:18:43 +0000
+Message-ID: <99498.patch.3994415c3fb5@nixpkgs.nixlore.dev>
 In-Reply-To: <99498@nixpkgs.nixlore.dev>
 References: <99498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99498/commits/ed8bf528f654ed39c6d525129d423646cdfa70ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99498/commits/3994415c3fb5dbbdaabda67ba61b6d82f54c2fb4
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/epiphany/-/blob/3.38.0/NEWS
-
-Currently broken :-(, loading google.com shows:
-
-Cannot get default EGL display: EGL_BAD_PARAMETER
-Cannot create EGL context: invalid display (last error: EGL_SUCCESS)
-
-This might be related to:
-
-- https://bugs.webkit.org/show_bug.cgi?id=202362
-- https://bugs.webkit.org/show_bug.cgi?id=201507
-
-Also this seems to happen to me even before the package update.
+This is now needed by the development version of tepl.
 ---
- pkgs/desktops/gnome-3/core/epiphany/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/amtk/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/epiphany/default.nix b/pkgs/desktops/gnome-3/core/epiphany/default.nix
-index ad2d67972a97..9b99cb0b91f5 100644
---- a/pkgs/desktops/gnome-3/core/epiphany/default.nix
-+++ b/pkgs/desktops/gnome-3/core/epiphany/default.nix
-@@ -9,6 +9,7 @@
- , icu
- , wrapGAppsHook
- , gnome3
-+, libportal
- , libxml2
- , libxslt
- , itstool
-@@ -35,11 +36,11 @@
+diff --git a/pkgs/development/libraries/amtk/default.nix b/pkgs/development/libraries/amtk/default.nix
+index b33c45adb41c..db97b0aa6f55 100644
+--- a/pkgs/development/libraries/amtk/default.nix
++++ b/pkgs/development/libraries/amtk/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, gtk3
+-, pkgconfig, gnome3, dbus, xvfb_run }:
++, pkgconfig, gobject-introspection, gnome3, dbus, xvfb_run }:
+ let
+   version = "5.1.1";
+   pname = "amtk";
+@@ -14,6 +14,7 @@ in stdenv.mkDerivation {
+   nativeBuildInputs = [
+     pkgconfig
+     dbus
++    gobject-introspection
+   ];
  
- stdenv.mkDerivation rec {
-   pname = "epiphany";
--  version = "3.36.4";
-+  version = "3.38.0";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1gs2a94fzpciv58rljgbirsc2kqgiaiyc2yg6ff50nlgb2qpb2jq";
-+    sha256 = "0ln5i5wnyi1qbx5awz513sdxx2x8nn0nrk2yvgj431bzgh6q53i2";
-   };
- 
-   # Tests need an X display
-@@ -80,6 +81,7 @@ stdenv.mkDerivation rec {
-     json-glib
-     libdazzle
-     libhandy
-+    libportal
-     libnotify
-     libsecret
-     libsoup
+   buildInputs = [
