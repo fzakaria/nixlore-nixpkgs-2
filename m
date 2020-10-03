@@ -1,35 +1,96 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] digikam: 6.4.0 -> 7.1.0
-Date: Sat, 03 Oct 2020 13:30:09 +0000
-Message-ID: <99473@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] digikam: 6.4.0 -> 7.1.0
+Date: Sat, 03 Oct 2020 13:30:10 +0000
+Message-ID: <99473.patch.a4fea834cb73@nixpkgs.nixlore.dev>
+In-Reply-To: <99473@nixpkgs.nixlore.dev>
+References: <99473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99473/commits/a4fea834cb7397c76c1e611c1f320a9c70eef367
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to digikam 7.1.0 and fix dependencies.
-
-Fixes: #98879
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit b10e170cb381a488e10d317f8ff90eeec2a1e371)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99473
-base-commit: 9d31d9ab083764c99fd33c84d7cb1e29a4be13b6
+ pkgs/applications/graphics/digikam/default.nix | 12 +++++++++---
+ pkgs/top-level/all-packages.nix                |  5 ++---
+ 2 files changed, 11 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/graphics/digikam/default.nix b/pkgs/applications/graphics/digikam/default.nix
+index b2a039656017..c1d488b77e24 100644
+--- a/pkgs/applications/graphics/digikam/default.nix
++++ b/pkgs/applications/graphics/digikam/default.nix
+@@ -27,6 +27,8 @@
+ , ffmpeg
+ , flex
+ , jasper ? null, withJpeg2k ? false  # disable JPEG2000 support, jasper has unfixed CVE
++, graphviz
++, imagemagick
+ , lcms2
+ , lensfun
+ , libgphoto2
+@@ -40,6 +42,7 @@
+ , opencv3
+ , pcre
+ , threadweaver
++, x265
+ 
+ # For panorama and focus stacking
+ , enblend-enfuse
+@@ -51,11 +54,11 @@
+ 
+ mkDerivation rec {
+   pname   = "digikam";
+-  version = "6.4.0";
++  version = "7.1.0";
+ 
+   src = fetchurl {
+-    url = "https://download.kde.org/stable/${pname}/${version}/${pname}-${version}.tar.xz";
+-    sha256 = "0vwd97zkxv30y8x0z76s4fsj4w9ysgsmpjclp2h2bpava7zi4l3p";
++    url = "mirror://kde/stable/${pname}/${version}/${pname}-${version}.tar.xz";
++    sha256 = "1gmblnsm0aida3yynyddm6jdh59hx3w177hrhfar616z793ch0xi";
+   };
+ 
+   nativeBuildInputs = [ cmake doxygen extra-cmake-modules kdoctools wrapGAppsHook ];
+@@ -67,6 +70,8 @@ mkDerivation rec {
+     exiv2
+     ffmpeg
+     flex
++    graphviz
++    imagemagick
+     lcms2
+     lensfun
+     libgphoto2
+@@ -78,6 +83,7 @@ mkDerivation rec {
+     libGLU
+     opencv3
+     pcre
++    x265
+ 
+     qtbase
+     qtxmlpatterns
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 25733de851c4..0eba2629e9e9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14900,8 +14900,8 @@ in
+       kmime kontactinterface kpimtextedit kpkpass kqtquickcharts ksmtp ktnef
+       libgravatar libkcddb libkdcraw libkdegames libkdepim libkexiv2 libkgapi
+       libkipi libkleo libkmahjongg libkomparediff2 libksane libksieve mailcommon
+-      mailimporter messagelib pim-sieve-editor pimcommon kdegraphics-thumbnailers
+-      kio-extras print-manager;
++      mailimporter marble messagelib pim-sieve-editor pimcommon
++      kdegraphics-thumbnailers kio-extras print-manager;
+ 
+     ### LIBRARIES
+ 
+@@ -24688,7 +24688,6 @@ in
+   dhewm3 = callPackage ../games/dhewm3 {};
+ 
+   digikam = libsForQt514.callPackage ../applications/graphics/digikam {
+-    inherit (plasma5) oxygen;
+     opencv3 = opencv3WithoutCuda;
+   };
+ 
