@@ -1,13 +1,13 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bat: 0.15.4 -> 0.16.0
-Date: Sat, 03 Oct 2020 22:56:31 +0000
-Message-ID: <99429.rc499188444@nixpkgs.nixlore.dev>
-In-Reply-To: <99429.patch.02594b3aed2d@nixpkgs.nixlore.dev>
-References: <99429@nixpkgs.nixlore.dev> <99429.patch.02594b3aed2d@nixpkgs.nixlore.dev>
+Date: Sat, 03 Oct 2020 23:15:40 +0000
+Message-ID: <99429.rc499189524@nixpkgs.nixlore.dev>
+In-Reply-To: <99429.rc499188444@nixpkgs.nixlore.dev>
+References: <99429@nixpkgs.nixlore.dev> <99429.rc499188444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99429#discussion_r499188444
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99429#discussion_r499189524
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >    buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security libiconv ];
 
-you can fix the darwin build with:
-```
-  # Remove after https://github.com/NixOS/nixpkgs/pull/97000 lands into master
-  preConfigure = stdenv.lib.optionalString stdenv.isDarwin ''
-    unset SDKROOT
-  '';
-```
+Thanks!
