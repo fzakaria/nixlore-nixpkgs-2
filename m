@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jftui: 0.3.0 -> 0.4.0
-Date: Sat, 03 Oct 2020 04:40:19 +0000
-Message-ID: <98733.merged.1601700019@nixpkgs.nixlore.dev>
-In-Reply-To: <98733@nixpkgs.nixlore.dev>
-References: <98733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osu-lazer: 2020.903.0 -> 2020.923.0
+Date: Sat, 03 Oct 2020 04:49:06 +0000
+Message-ID: <98660.c703046245@nixpkgs.nixlore.dev>
+In-Reply-To: <98660@nixpkgs.nixlore.dev>
+References: <98660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98733
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98660#issuecomment-703046245
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc60d40d3468c2270d496e765a4fd5ebc8fd6025.
+Dup of #98833
