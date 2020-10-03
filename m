@@ -1,20 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openlp: init at 2.4.6
-Date: Sun, 27 Sep 2020 09:24:09 +0000
-Message-ID: <91291.r497066662@nixpkgs.nixlore.dev>
-In-Reply-To: <91291@nixpkgs.nixlore.dev>
-References: <91291@nixpkgs.nixlore.dev>
+Subject: Re: Theano package not working once installed
+Date: Sat, 03 Oct 2020 21:37:37 +0000
+Message-ID: <91431.c703167886@nixpkgs.nixlore.dev>
+In-Reply-To: <91431@nixpkgs.nixlore.dev>
+References: <91431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91291#pullrequestreview-497066662
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91431#issuecomment-703167886
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@krtab nah, you just create a PR and the discussion happens there. If people don't like it in the end, they don't merge it.
 
-I don't see any other issue with the expression. I built the packages with `nixpkgs-review` and tested the application: to check the full functionality someone familiar with it should try it, but the program seem packaged and wrapped correctly.
-To me it's all good for inclusion in Nixpkgs.
+Further to this issue, I think any dependence on an environment variable should be avoided. Environment variables are somewhat controllable through wrapping when the package is a binary/executable, but for a python module we have no way of knowing/controlling what the env is going to look like when theano is used. And we shouldn't expect people using a nix-provided theano to have to make any special provisions env-wise to make their application work.
 
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+To me it seems we should be trying to avoid using a wrapped compiler at all in this package.
