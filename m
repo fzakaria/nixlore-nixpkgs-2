@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] GNOME 3.38
-Date: Sat, 03 Oct 2020 23:34:38 +0000
-Message-ID: <98316.rc499190593@nixpkgs.nixlore.dev>
+Date: Sat, 03 Oct 2020 23:43:46 +0000
+Message-ID: <98316.rc499191066@nixpkgs.nixlore.dev>
 In-Reply-To: <98316.rc499173914@nixpkgs.nixlore.dev>
 References: <98316@nixpkgs.nixlore.dev> <98316.rc499173914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316#discussion_r499190593
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316#discussion_r499191066
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,13 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +  ''
 > +    substituteInPlace data/meson.build \
 
-It won't apply:
-
-```
-applying patch /nix/store/ch0748yx0lm6q8a05nsqirw7iwqm729m-a798460abcba6e3257bf83441dd2b5aa53491646.diff
-patching file data/meson.build
-Reversed (or previously applied) patch detected!  Assume -R? [n]
-Apply anyway? [n]
-```
-
-No idea why...
+Looks like the patch is already in 3.38.0.
