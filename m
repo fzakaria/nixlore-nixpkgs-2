@@ -1,39 +1,38 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/35] hebcal: 4.22 -> 4.24
-Date: Sat, 03 Oct 2020 08:10:39 +0000
-Message-ID: <99446.patch.0e1dedba4bb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/35] heimer: 2.0.0 -> 2.2.0
+Date: Sat, 03 Oct 2020 08:10:40 +0000
+Message-ID: <99446.patch.359c01e90d3d@nixpkgs.nixlore.dev>
 In-Reply-To: <99446@nixpkgs.nixlore.dev>
 References: <99446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99446/commits/0e1dedba4bb5310fa5c938ebc9c05879c229a9b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99446/commits/359c01e90d3df825f5a94b43c15d84688b84cf49
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/hebcal/default.nix | 4 ++--
+ pkgs/applications/misc/heimer/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/hebcal/default.nix b/pkgs/tools/misc/hebcal/default.nix
-index e7a9ccd6358e..050cc63f6a5d 100644
---- a/pkgs/tools/misc/hebcal/default.nix
-+++ b/pkgs/tools/misc/hebcal/default.nix
-@@ -1,14 +1,14 @@
- { lib, stdenv, fetchFromGitHub, autoreconfHook }:
+diff --git a/pkgs/applications/misc/heimer/default.nix b/pkgs/applications/misc/heimer/default.nix
+index 079077524789..9d8dc1eaa03d 100644
+--- a/pkgs/applications/misc/heimer/default.nix
++++ b/pkgs/applications/misc/heimer/default.nix
+@@ -2,13 +2,13 @@
  
- stdenv.mkDerivation rec {
--  version = "4.22";
-+  version = "4.24";
-   pname = "hebcal";
+ mkDerivation rec {
+   pname = "heimer";
+-  version = "2.0.0";
++  version = "2.2.0";
  
    src = fetchFromGitHub {
-     owner = "hebcal";
-     repo = "hebcal";
-     rev = "v${version}";
--    sha256 = "0bm29n51qi9q4vx4qsz3l9l1wvpvsk138zixfl5f5yz4kngzbx24";
-+    sha256 = "sha256-iWp2S3s8z/y4dZ66Ogqu7Yf4gTUvSS1J5F7d0ifRbcY=";
+     owner = "juzzlin";
+     repo = pname;
+     rev = version;
+-    sha256 = "0lxypgwgl64d4sw9kn0ncyik3whpq8iif0sbvi4r5kasx6wgs4qz";
++    sha256 = "sha256-upsOmf46bCO8sVp5dBHPLUBZYZP3JyXa7H5KXbd76qo=";
    };
  
-   nativeBuildInputs = [ autoreconfHook ];
+   nativeBuildInputs = [ cmake ];
