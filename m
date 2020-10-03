@@ -1,15 +1,16 @@
-From: "DiegoAlbertoTorres" <DiegoAlbertoTorres@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 20.03: `nixos-rebuild --upgrade`failing due to fontforge-20200314 build failure
-Date: Sat, 03 Oct 2020 16:15:24 +0000
-Message-ID: <98475.c703127290@nixpkgs.nixlore.dev>
-In-Reply-To: <98475@nixpkgs.nixlore.dev>
-References: <98475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildFHSUserEnvBubblewrap: use arrays for constructing argument list
+Date: Sat, 03 Oct 2020 16:17:19 +0000
+Message-ID: <98325.c703127549@nixpkgs.nixlore.dev>
+In-Reply-To: <98325@nixpkgs.nixlore.dev>
+References: <98325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98475#issuecomment-703127290
-X-GitHub-Login: DiegoAlbertoTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98325#issuecomment-703127549
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In my case, this was caused by the `monoid` font: https://github.com/NixOS/nixpkgs/blob/master/pkgs/data/fonts/monoid/default.nix
+/marvin opt-in
+/status needs_reviewer
