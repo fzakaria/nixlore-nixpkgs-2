@@ -1,17 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python3 -m venv` creates virtualenv with read-only files that cannot be replaced
-Date: Sat, 03 Oct 2020 02:56:20 +0000
-Message-ID: <99156.c703036340@nixpkgs.nixlore.dev>
-In-Reply-To: <99156@nixpkgs.nixlore.dev>
-References: <99156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godot: 3.2.2 -> 3.2.3
+Date: Sat, 03 Oct 2020 03:39:37 +0000
+Message-ID: <99411.merged.1601696377@nixpkgs.nixlore.dev>
+In-Reply-To: <99411@nixpkgs.nixlore.dev>
+References: <99411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99156#issuecomment-703036340
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99411
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> In this case I'm working with a legacy in-house build system for embedded devices, and trying to clean up and isolate the environment in which this build system is run. I'm using Nix to take control of the build environment, but Nix is not (yet) an acceptable requirement for the build system. (In other words, I can use Nix around this build system, but I cannot tell everybody else to use Nix). The build system in question manages and refreshes its own venv, and I can probably tweak the build system to work around this issue. That said, I wanted to raise it here, as it didn't seem right in general.
-
-ah this makes sense
+Merged into master as bbc13f8d394b353de174e232b73b09fbb01d6d17.
