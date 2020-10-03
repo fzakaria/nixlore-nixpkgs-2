@@ -1,38 +1,40 @@
-From: "Zak B. Elep" <zakame@zakame.net>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/35] bpytop: 1.0.50 -> 1.0.59
-Date: Sat, 03 Oct 2020 08:10:51 +0000
-Message-ID: <99446.patch.cbff1ad15776@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/35] belcard: 4.4.13 -> 4.4.24
+Date: Sat, 03 Oct 2020 08:10:52 +0000
+Message-ID: <99446.patch.02f5e051391d@nixpkgs.nixlore.dev>
 In-Reply-To: <99446@nixpkgs.nixlore.dev>
 References: <99446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99446/commits/cbff1ad157763138977f5c18226e860aea888a8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99446/commits/02f5e051391debbb3d06979e9c30c68d0c7204a7
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/bpytop/default.nix | 4 ++--
+ pkgs/development/libraries/belcard/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/system/bpytop/default.nix b/pkgs/tools/system/bpytop/default.nix
-index abcc15939884..b59222200c12 100644
---- a/pkgs/tools/system/bpytop/default.nix
-+++ b/pkgs/tools/system/bpytop/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/libraries/belcard/default.nix b/pkgs/development/libraries/belcard/default.nix
+index 35de9fb93477..df4e5329018d 100644
+--- a/pkgs/development/libraries/belcard/default.nix
++++ b/pkgs/development/libraries/belcard/default.nix
+@@ -7,7 +7,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "bpytop";
--  version = "1.0.50";
-+  version = "1.0.59";
+   pname = "belcard";
+-  version = "4.4.13";
++  version = "4.4.24";
  
-   src = fetchFromGitHub {
-     owner = "aristocratos";
+   src = fetchFromGitLab {
+     domain = "gitlab.linphone.org";
+@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+     group = "BC";
      repo = pname;
-     rev = "v${version}";
--    sha256 = "10j2g19sh2hl5lzbcllr862hkzr0mc1z8n24afzaycn1sphri8fc";
-+    sha256 = "sha256-RlrUUIbZRNTvxU8LVW0/ZcARlKDVvSMlkN0+6BgAink=";
+     rev = version;
+-    sha256 = "16x2xp8d0a115132zhy1kpxkyj86ia7vrsnpjdg78fnbvmvysc8m";
++    sha256 = "sha256-FTHtd93LOnRek9fqvI+KBkk/+53Bwy9GKCEo0NDtops=";
    };
  
-   buildInputs = [ makeWrapper ];
+   buildInputs = [ bctoolbox belr ];
