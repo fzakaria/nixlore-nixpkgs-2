@@ -1,20 +1,17 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeroc-mcpp: decouple from original mcpp
-Date: Sat, 03 Oct 2020 12:14:56 +0000
-Message-ID: <99017.c703094233@nixpkgs.nixlore.dev>
-In-Reply-To: <99017@nixpkgs.nixlore.dev>
-References: <99017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.accuweather: init at 0.0.11
+Date: Sat, 03 Oct 2020 12:17:47 +0000
+Message-ID: <98644.c703094582@nixpkgs.nixlore.dev>
+In-Reply-To: <98644@nixpkgs.nixlore.dev>
+References: <98644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99017#issuecomment-703094233
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98644#issuecomment-703094582
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, the security patch is already applied on the fork. See
+Thanks! Still getting familiar with contributing to nixpkgs.
 
-- https://github.com/zeroc-ice/mcpp/blob/65b088cc7802d0fd46838f5b94fd319d71d56dcd/support.c#L168
-- https://github.com/zeroc-ice/mcpp/blob/65b088cc7802d0fd46838f5b94fd319d71d56dcd/support.c#L1125
-
-I do think it's relevant for mumble (which is currently broken).
+I've made the required changes and set the minimum python version at 3.8. The project doesn't list a specific Python version, only Python 3. However, the tests fail on anything less than Python 3.8, and given the module is only 3 months old, it's not a surprise.
