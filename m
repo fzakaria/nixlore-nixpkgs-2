@@ -1,25 +1,31 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: Enable ANGLE
-Date: Sat, 03 Oct 2020 08:03:55 +0000
-Message-ID: <99343.c703065281@nixpkgs.nixlore.dev>
-In-Reply-To: <99343@nixpkgs.nixlore.dev>
-References: <99343@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/35] python3Packages.crccheck: 0.6 -> 1.0
+Date: Sat, 03 Oct 2020 08:10:36 +0000
+Message-ID: <99446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99343#issuecomment-703065281
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99446
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->Did you happen to test this with VA-API?
+###### Motivation for this change
 
-No, I never managed to get VA-API working in the first place. 
+###### Things done
 
->Could you note in a comment which shared objects this installs (would make the review easier)?
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-It is probably not necessary to copy all the files it that currently does, but I will fix that in a later pull request.
-
->Looking forward to your other changes (Chromium needs more love and maintainers).
-
-I am going to wait until this is merged.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99446
+base-commit: 30aa2baca272d001a1bfee599a5bd79cb2c34ab7
