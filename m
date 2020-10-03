@@ -1,42 +1,17 @@
-From: "upkeep-bot" <foo@bar.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode: 1.49.1 -> 1.49.3
-Date: Sat, 03 Oct 2020 00:09:16 +0000
-Message-ID: <99430.patch.234f8fb217c4@nixpkgs.nixlore.dev>
-In-Reply-To: <99430@nixpkgs.nixlore.dev>
-References: <99430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mplayer: allow enabling v4l2 driver for e.g webcams
+Date: Sat, 03 Oct 2020 00:15:11 +0000
+Message-ID: <99210.c703009812@nixpkgs.nixlore.dev>
+In-Reply-To: <99210@nixpkgs.nixlore.dev>
+References: <99210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99430/commits/234f8fb217c42ae814d43a74f65a5dc171a722d7
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99210#issuecomment-703009812
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/vscode.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
-index a99cba67d3cf..73fc1d3752d6 100644
---- a/pkgs/applications/editors/vscode/vscode.nix
-+++ b/pkgs/applications/editors/vscode/vscode.nix
-@@ -11,8 +11,8 @@ let
-   archive_fmt = if system == "x86_64-darwin" then "zip" else "tar.gz";
- 
-   sha256 = {
--    x86_64-linux = "1kgvwcwkdvywsiyg86srfzcq6jcas6hyi9ds4qvndsnd64j0fgkn";
--    x86_64-darwin = "03jci05psxkknpjrrgjpdxsii2xyf5cfpkhrp5nnfafb5acfvs1x";
-+    x86_64-linux = "103p0daf13zsqz2481pw6zpr6n0vaf57dq89i4djcm449i9c959i";
-+    x86_64-darwin = "0bxggvi0wzsy801iylszqp8rv6kij6j2v05b6qyf6af7j3cmd1qf";
-   }.${system};
- in
-   callPackage ./generic.nix rec {
-@@ -21,7 +21,7 @@ in
- 
-     # Please backport all compatible updates to the stable release.
-     # This is important for the extension ecosystem.
--    version = "1.49.1";
-+    version = "1.49.3";
-     pname = "vscode";
- 
-     executableName = "code" + lib.optionalString isInsiders "-insiders";
+https://discourse.nixos.org/t/prs-ready-for-review/3032/314
