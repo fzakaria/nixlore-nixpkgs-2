@@ -1,37 +1,43 @@
 From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] gnome3.evolution: 3.36.5 -> 3.38.0
-Date: Sat, 03 Oct 2020 18:18:32 +0000
-Message-ID: <99498.patch.1a8fb377c9aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] gnome3.gnome-notes: 3.36.3 -> 3.37.90
+Date: Sat, 03 Oct 2020 18:18:33 +0000
+Message-ID: <99498.patch.47a7e6408170@nixpkgs.nixlore.dev>
 In-Reply-To: <99498@nixpkgs.nixlore.dev>
 References: <99498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99498/commits/1a8fb377c9aa2fda3fcbb84cf6dcad197545b966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99498/commits/47a7e640817045ac54cd8d63b5cb9672fbf95a02
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/evolution/-/blob/3.38.0/NEWS
+https://gitlab.gnome.org/GNOME/gnome-notes/-/blob/BIJIBEN_3_37_90/NEWS
 ---
- pkgs/desktops/gnome-3/apps/evolution/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/gnome-3/apps/gnome-notes/default.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/apps/evolution/default.nix b/pkgs/desktops/gnome-3/apps/evolution/default.nix
-index f27050cd68f7..9587e992ad5c 100644
---- a/pkgs/desktops/gnome-3/apps/evolution/default.nix
-+++ b/pkgs/desktops/gnome-3/apps/evolution/default.nix
-@@ -43,11 +43,11 @@
+diff --git a/pkgs/desktops/gnome-3/apps/gnome-notes/default.nix b/pkgs/desktops/gnome-3/apps/gnome-notes/default.nix
+index c32289d70d79..2b77c564db3e 100644
+--- a/pkgs/desktops/gnome-3/apps/gnome-notes/default.nix
++++ b/pkgs/desktops/gnome-3/apps/gnome-notes/default.nix
+@@ -22,16 +22,13 @@
+ , tracker
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "evolution";
--  version = "3.36.5";
-+  version = "3.38.0";
+-let
+-  version = "3.36.3";
+-in
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "gnome-notes";
+-  inherit version;
++  version = "3.37.90";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/evolution/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1hpjd5d3z52xcjcc1hg5z8ypnx2y6ml9snyrlpflg9bx16yhxm1x";
-+    sha256 = "0pbwjp4bk5bqr90lm5vc609ibs32jfq4xagkljfhabdaah7w877q";
+     url = "mirror://gnome/sources/bijiben/${stdenv.lib.versions.majorMinor version}/bijiben-${version}.tar.xz";
+-    sha256 = "1midnphyg038s94ahhzv0pvbzzzn62ccky28c9nazxqvw4hvdsbh";
++    sha256 = "0zy3gp24w0cd5nxwpz9s27cvpqsi9jn2y8dn3d771fin45hmhnr6";
    };
  
-   nativeBuildInputs = [
+   doCheck = true;
