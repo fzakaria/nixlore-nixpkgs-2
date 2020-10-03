@@ -1,36 +1,37 @@
 From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] gnome3.gnome-backgrounds: 3.36.0 -> 3.38.0
-Date: Sat, 03 Oct 2020 18:18:35 +0000
-Message-ID: <99498.patch.8fb3c4761113@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] gnome3.devhelp: 3.36.2 -> 3.38.0
+Date: Sat, 03 Oct 2020 18:18:36 +0000
+Message-ID: <99498.patch.756015936cf6@nixpkgs.nixlore.dev>
 In-Reply-To: <99498@nixpkgs.nixlore.dev>
 References: <99498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99498/commits/8fb3c4761113e2088e367603eb121b7d5bbdff04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99498/commits/756015936cf6cc884c8e26dc7b5bf2b691520df7
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://gitlab.gnome.org/GNOME/devhelp/-/blob/3.38.0/NEWS
 ---
- pkgs/desktops/gnome-3/core/gnome-backgrounds/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/devtools/devhelp/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-backgrounds/default.nix b/pkgs/desktops/gnome-3/core/gnome-backgrounds/default.nix
-index e8463c5b704e..8df32a1486eb 100644
---- a/pkgs/desktops/gnome-3/core/gnome-backgrounds/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-backgrounds/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/desktops/gnome-3/devtools/devhelp/default.nix b/pkgs/desktops/gnome-3/devtools/devhelp/default.nix
+index 11bad7b89d1d..52d0cefdc872 100644
+--- a/pkgs/desktops/gnome-3/devtools/devhelp/default.nix
++++ b/pkgs/desktops/gnome-3/devtools/devhelp/default.nix
+@@ -20,11 +20,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-backgrounds";
--  version = "3.36.0";
+   pname = "devhelp";
+-  version = "3.36.2";
 +  version = "3.38.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-backgrounds/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "02xvfwfi3133mjljl731z2hj9hfmjas3a1jl4fxmy24xrzj83jxq";
-+    sha256 = "1qqygm15rcdgm36vz2iy7b9axndjzvpi29lmygyakjc07a3jlwgp";
+     url = "mirror://gnome/sources/devhelp/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0phcjdxnwgg0a0z9kyidp977jy365pny6bh2qhdyzcpvkqqq8nlb";
++    sha256 = "0s938p1snkskn8np5xh5fzp3zrjrnsh99haiz92nvci264bzp3li";
    };
  
-   passthru = {
+   nativeBuildInputs = [
