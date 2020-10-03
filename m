@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starboard: init at 0.4.0
-Date: Sat, 03 Oct 2020 21:57:06 +0000
-Message-ID: <99412.c703169547@nixpkgs.nixlore.dev>
-In-Reply-To: <99412@nixpkgs.nixlore.dev>
-References: <99412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kapowbang: rename from kapow
+Date: Sat, 03 Oct 2020 22:30:07 +0000
+Message-ID: <99427.merged.1601764207@nixpkgs.nixlore.dev>
+In-Reply-To: <99427@nixpkgs.nixlore.dev>
+References: <99427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99412#issuecomment-703169547
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99427
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/316
+Merged into master as d191ee22f0b0c91070f9f4c79210d4e398df0b93.
