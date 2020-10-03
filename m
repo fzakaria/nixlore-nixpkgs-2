@@ -1,34 +1,54 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "Finn Behrens" <me@kloenk.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] onefetch: 2.2.0 -> 2.4.0
-Date: Sat, 03 Oct 2020 19:46:40 +0000
-Message-ID: <99504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] onefetch: 2.2.0 -> 2.4.0
+Date: Sat, 03 Oct 2020 19:46:41 +0000
+Message-ID: <99504.patch.fe9a4da7ee0e@nixpkgs.nixlore.dev>
+In-Reply-To: <99504@nixpkgs.nixlore.dev>
+References: <99504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99504/commits/fe9a4da7ee0e18d005215174f28c43d4596b573d
 X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update onefetch to 2.4.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-CC: @filalex77(@Br1ght0ne)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99504
-base-commit: c1127c61fd33d7c36dfcd09938e144365c3eaeef
+ pkgs/tools/misc/onefetch/default.nix | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/tools/misc/onefetch/default.nix b/pkgs/tools/misc/onefetch/default.nix
+index 58abf6f72f8c..518ce223ed04 100644
+--- a/pkgs/tools/misc/onefetch/default.nix
++++ b/pkgs/tools/misc/onefetch/default.nix
+@@ -3,28 +3,20 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "onefetch";
+-  version = "2.2.0";
++  version = "2.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "o2sh";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1sgpai3gx3w7w3ilmbnmzgdxdim6klkfiqaqxmffpyap6qgksfqs";
++    sha256 = "sha256-3bERQ480SuvrjyqlBd9wnE4iIJAbN8HODUj0X+Uxrvs=";
+   };
+ 
+-  cargoSha256 = "18z887mklynxpjci6va4i5zhg90j824avykym24vbz9w97nqpdd5";
++  cargoSha256 = "sha256-Bq2ytwbdhYeXIUM4tYSfUamhckraH5w34sAQ96ayJxI=";
+ 
+   buildInputs = with stdenv;
+     lib.optionals isDarwin [ CoreFoundation libiconv libresolv Security ];
+ 
+-  cargoPatches = [
+-    # fix wrong version in Cargo.lock
+-    (fetchpatch {
+-      url = "https://github.com/o2sh/onefetch/commit/b69fe660d72b65d7efac99ac5db3b03a82d8667f.patch";
+-      sha256 = "14przkdyd4yd11xpdgyscs70w9gpnh02j3xdzxf6h895w3mn84lx";
+-    })
+-  ];
+-
+   meta = with stdenv.lib; {
+     description = "Git repository summary on your terminal";
+     homepage = "https://github.com/o2sh/onefetch";
