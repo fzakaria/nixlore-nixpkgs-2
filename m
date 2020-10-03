@@ -1,34 +1,82 @@
-From: "meithecatte" <meithecatte@users.noreply.github.com>
+From: =?utf-8?q?Jakub_K=C4=85dzio=C5=82ka?= <kuba@kadziolka.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Build Isabelle with old Z3
-Date: Sat, 03 Oct 2020 19:38:30 +0000
-Message-ID: <99503@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] z3_4_4_0: add old version for Isabelle
+Date: Sat, 03 Oct 2020 19:38:31 +0000
+Message-ID: <99503.patch.8205e12a453f@nixpkgs.nixlore.dev>
+In-Reply-To: <99503@nixpkgs.nixlore.dev>
+References: <99503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99503/commits/8205e12a453fc941cebc33e6ca9e40a5677406aa
 X-GitHub-Login: meithecatte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes #99399.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-  - [x] Tested some of them
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99503
-base-commit: c1127c61fd33d7c36dfcd09938e144365c3eaeef
+ pkgs/applications/science/logic/z3/4.4.0.nix | 41 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  4 ++
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/applications/science/logic/z3/4.4.0.nix
+
+diff --git a/pkgs/applications/science/logic/z3/4.4.0.nix b/pkgs/applications/science/logic/z3/4.4.0.nix
+new file mode 100644
+index 000000000000..1e3bcea42ef7
+--- /dev/null
++++ b/pkgs/applications/science/logic/z3/4.4.0.nix
+@@ -0,0 +1,41 @@
++{ stdenv, fetchFromGitHub, python }:
++
++stdenv.mkDerivation rec {
++  name = "z3-${version}";
++  version = "4.4.0";
++
++  src = fetchFromGitHub {
++    owner  = "Z3Prover";
++    repo   = "z3";
++    rev    = "7f6ef0b6c0813f2e9e8f993d45722c0e5b99e152";
++    sha256 = "1xllvq9fcj4cz34biq2a9dn2sj33bdgrzyzkj26hqw70wkzv1kzx";
++  };
++
++  buildInputs = [ python ];
++  enableParallelBuilding = true;
++
++  configurePhase = "python scripts/mk_make.py --prefix=$out && cd build";
++
++  # z3's install phase is stupid because it tries to calculate the
++  # python package store location itself, meaning it'll attempt to
++  # write files into the nix store, and fail.
++  soext = if stdenv.system == "x86_64-darwin" then ".dylib" else ".so";
++  installPhase = ''
++    mkdir -p $out/bin $out/lib/${python.libPrefix}/site-packages $out/include
++    cp ../src/api/z3*.h       $out/include
++    cp ../src/api/c++/z3*.h   $out/include
++    cp z3                     $out/bin
++    cp libz3${soext}          $out/lib
++    cp libz3${soext}          $out/lib/${python.libPrefix}/site-packages
++    cp z3*.pyc                $out/lib/${python.libPrefix}/site-packages
++    cp ../src/api/python/*.py $out/lib/${python.libPrefix}/site-packages
++  '';
++
++  meta = {
++    description = "A high-performance theorem prover and SMT solver";
++    homepage    = "http://github.com/Z3Prover/z3";
++    license     = stdenv.lib.licenses.mit;
++    platforms   = stdenv.lib.platforms.x86_64;
++    maintainers = with stdenv.lib.maintainers; [ thoughtpolice ttuegel ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 96fead21bfab..c1e75cadc83f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26440,6 +26440,10 @@ in
+   };
+ 
+   z3 = callPackage ../applications/science/logic/z3 { python = python2; };
++  z3_4_4_0 = callPackage ../applications/science/logic/z3/4.4.0.nix {
++    python = python2;
++    stdenv = gcc49Stdenv;
++  };
+   z3-tptp = callPackage ../applications/science/logic/z3/tptp.nix {};
+ 
+   tlaplus = callPackage ../applications/science/logic/tlaplus {
