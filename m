@@ -1,33 +1,47 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "Vladyslav M" <dywedir@gra.red>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] strace: 5.8 -> 5.9
-Date: Sat, 03 Oct 2020 19:59:40 +0000
-Message-ID: <99505@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] strace: 5.8 -> 5.9
+Date: Sat, 03 Oct 2020 19:59:41 +0000
+Message-ID: <99505.patch.3f01bf51e78e@nixpkgs.nixlore.dev>
+In-Reply-To: <99505@nixpkgs.nixlore.dev>
+References: <99505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99505/commits/3f01bf51e78efc59d445bf792d29b2dd535c2acf
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/strace/strace/releases/tag/v5.9
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99505
-base-commit: 5bfedbff0c85c824d81748ddfea0163898635a62
+ pkgs/development/tools/misc/strace/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/strace/default.nix b/pkgs/development/tools/misc/strace/default.nix
+index ccbed6d430af..14f4d5ef12e1 100644
+--- a/pkgs/development/tools/misc/strace/default.nix
++++ b/pkgs/development/tools/misc/strace/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "strace";
+-  version = "5.8";
++  version = "5.9";
+ 
+   src = fetchurl {
+     url = "https://strace.io/files/${version}/${pname}-${version}.tar.xz";
+-    sha256 = "1abs3svkg9985f4jrxx34sj1dcpsf95vv1a0g01c777zgygncjnz";
++    sha256 = "1nb6bm6ll6cxd6a2fc67c0qn39gbh6rkqrpv83lw6ijm8sw3wirr";
+   };
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+@@ -18,10 +18,6 @@ stdenv.mkDerivation rec {
+ 
+   configureFlags = stdenv.lib.optional (!stdenv.hostPlatform.isx86) "--enable-mpers=check";
+ 
+-  # fails 1 out of 523 tests with
+-  # "strace-k.test: failed test: ../../strace -e getpid -k ../stack-fcall output mismatch"
+-  doCheck = false;
+-
+   meta = with stdenv.lib; {
+     homepage = "https://strace.io/";
+     description = "A system call tracer for Linux";
