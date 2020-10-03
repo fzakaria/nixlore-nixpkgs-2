@@ -1,15 +1,17 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.blessed: 1.15.0 -> 1.17.10
-Date: Sat, 03 Oct 2020 20:53:19 +0000
-Message-ID: <98886.c703163420@nixpkgs.nixlore.dev>
-In-Reply-To: <98886@nixpkgs.nixlore.dev>
-References: <98886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] tor-browser-bundle-bin: 9.5.4 -> 10.0
+Date: Sat, 03 Oct 2020 20:55:55 +0000
+Message-ID: <98681.r501573700@nixpkgs.nixlore.dev>
+In-Reply-To: <98681@nixpkgs.nixlore.dev>
+References: <98681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98886#issuecomment-703163420
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98681#pullrequestreview-501573700
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer I'm waiting on this PR for fixing https://hydra.nixos.org/build/128023281 and I think possibly it got lost in the shuffle.
+Approved.
+
+Reviewed-by: prusnak <prusnak@users.noreply.github.com>
