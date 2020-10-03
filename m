@@ -1,39 +1,27 @@
-From: "Matthias Devlamynck" <matthias.devlamynck@mailoo.org>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sawfish: fix build by replacing gdk-pixbuf with gdk-pixbuf-xlib
-Date: Sat, 03 Oct 2020 14:38:44 +0000
-Message-ID: <99483.patch.5dba52e6ce1f@nixpkgs.nixlore.dev>
-In-Reply-To: <99483@nixpkgs.nixlore.dev>
-References: <99483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tarssh: init at 0.4.0
+Date: Sat, 03 Oct 2020 14:49:36 +0000
+Message-ID: <99480.rc499154204@nixpkgs.nixlore.dev>
+In-Reply-To: <99480.patch.3ed0b84b883d@nixpkgs.nixlore.dev>
+References: <99480@nixpkgs.nixlore.dev> <99480.patch.3ed0b84b883d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99483/commits/5dba52e6ce1f6cce2818702adb5284529ece1202
-X-GitHub-Login: mdevlamynck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99480#discussion_r499154204
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/sawfish/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/tarssh/default.nix b/pkgs/servers/tarssh/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +    sha256 = "0fm0rwknhm39nhd6g0pnxby34i5gpmi5ri795d9ylsw0pqwz6kd0";
+> +  };
+> +
+> +  cargoSha256 = "108xdpgfgfd4z455snif0mzbla0rv8gjqxci5qgwjzfyshwkprgv";
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "A simple SSH tarpit inspired by endlessh";
+> +    homepage = "https://github.com/databricks/click";
 
-diff --git a/pkgs/applications/window-managers/sawfish/default.nix b/pkgs/applications/window-managers/sawfish/default.nix
-index 18c3d22f944e..f163715456c4 100644
---- a/pkgs/applications/window-managers/sawfish/default.nix
-+++ b/pkgs/applications/window-managers/sawfish/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchurl
- , pkgconfig, which, autoreconfHook
--, rep-gtk, pango, gdk-pixbuf
-+, rep-gtk, pango, gdk-pixbuf-xlib
- , imlib, gettext, texinfo
- , libXinerama, libXrandr, libXtst, libICE, libSM
- , makeWrapper
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
-   buildInputs = [ which
--    rep-gtk pango gdk-pixbuf imlib gettext texinfo
-+    rep-gtk pango gdk-pixbuf-xlib imlib gettext texinfo
-     libXinerama libXrandr libXtst libICE libSM
-     makeWrapper ];
- 
+Are you sure that's the right homepage?
