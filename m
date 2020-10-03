@@ -1,15 +1,34 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "yihuang" <yihuang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/types: Fix type description of bool enum values
-Date: Sat, 03 Oct 2020 15:59:13 +0000
-Message-ID: <99471.merged.1601740753@nixpkgs.nixlore.dev>
-In-Reply-To: <99471@nixpkgs.nixlore.dev>
-References: <99471@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] poetry2nix: fix "invalid Git revision 'master'"
+Date: Sat, 03 Oct 2020 16:04:46 +0000
+Message-ID: <99486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99471
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99486
+X-GitHub-Login: yihuang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a366a1550c017db6a3c834f4a2e71d90db2ed1a.
+###### Motivation for this change
+
+When running `nix-shell` after added a git dependency, it complains `invalid Git revision 'master'`.
+I think it should always prefer `resolved_reference` to `reference`?
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99486
+base-commit: 8b8f61c41f2f597c8f5a24df49811a26d790a762
