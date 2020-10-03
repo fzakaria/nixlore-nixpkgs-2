@@ -1,35 +1,42 @@
-From: "kimat" <kimat@users.noreply.github.com>
+From: "Kimat Boven" <kimat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] espanso: 0.7.1 -> 0.7.2
-Date: Sat, 03 Oct 2020 16:32:02 +0000
-Message-ID: <99488@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] espanso: 0.7.1 -> 0.7.2
+Date: Sat, 03 Oct 2020 16:32:03 +0000
+Message-ID: <99488.patch.b53abf6fcc2d@nixpkgs.nixlore.dev>
+In-Reply-To: <99488@nixpkgs.nixlore.dev>
+References: <99488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99488/commits/b53abf6fcc2d64fa124eb3953cbf4efb578d678b
 X-GitHub-Login: kimat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/federico-terzi/espanso/compare/v0.7.1...v0.7.2
-
-https://github.com/federico-terzi/espanso/releases/tag/v0.7.2
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99488
-base-commit: 262103717e4d8a8de27b82938e32633423b1358d
+ pkgs/applications/office/espanso/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/office/espanso/default.nix b/pkgs/applications/office/espanso/default.nix
+index 86a2c961194e..942a0543d3c3 100644
+--- a/pkgs/applications/office/espanso/default.nix
++++ b/pkgs/applications/office/espanso/default.nix
+@@ -14,16 +14,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "espanso";
+-  version = "0.7.1";
++  version = "0.7.2";
+ 
+   src = fetchFromGitHub {
+     owner = "federico-terzi";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1yspycgmg7vwf4d86r6n24lvgn14aq73fl8sn00shxndramp46ib";
++    sha256 = "11b02i254dn5nwk8m2g21ixz22qcqgcf90vwll0n3yny78p40hn0";
+   };
+ 
+-  cargoSha256 = "0g0xf8j4yjayl7a5sqxm3piiif1hc7ws3i7q8vi7dk8nk609pbxr";
++  cargoSha256 = "1cnz6rbqbb08j67bw485qi22pi31b3l3yzgr6w1qx780ldf1zd54";
+ 
+   nativeBuildInputs = [
+     extra-cmake-modules
