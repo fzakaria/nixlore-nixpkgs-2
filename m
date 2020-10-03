@@ -1,17 +1,17 @@
-From: "InLaw" <InLaw@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs spyder - ERROR: Could not find a version that satisfies the requirement parso==0.7.0 (from spyder==4.1.4) (from versions: none)
-Date: Sat, 03 Oct 2020 13:58:24 +0000
-Message-ID: <99455.c703107987@nixpkgs.nixlore.dev>
-In-Reply-To: <99455@nixpkgs.nixlore.dev>
-References: <99455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ssm-agent: fix service configuration
+Date: Sat, 03 Oct 2020 14:07:33 +0000
+Message-ID: <99404.c703109253@nixpkgs.nixlore.dev>
+In-Reply-To: <99404@nixpkgs.nixlore.dev>
+References: <99404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99455#issuecomment-703107987
-X-GitHub-Login: InLaw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99404#issuecomment-703109253
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for the info
+This service is running as `root` and doesn't utilize the `ssm-user` user.
 
-i didn't relate the error and kite but I would be interested if you already integrated kite in spyder?
+@manveru do you know if this service is supposed to be running as `root`?
