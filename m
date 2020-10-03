@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] effitask: fix build
-Date: Sat, 03 Oct 2020 12:04:37 +0000
-Message-ID: <99362.merged.1601726677@nixpkgs.nixlore.dev>
-In-Reply-To: <99362@nixpkgs.nixlore.dev>
-References: <99362@nixpkgs.nixlore.dev>
+Subject: Re: handbrake cli broken on x86_64-darwin
+Date: Sat, 03 Oct 2020 12:13:51 +0000
+Message-ID: <99317.closed.1601727231@nixpkgs.nixlore.dev>
+In-Reply-To: <99317@nixpkgs.nixlore.dev>
+References: <99317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99362
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99317
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as 8d6f5beb3ee78bff6d3fd9ac424b66ee38e8b5ed.
+Closed.
