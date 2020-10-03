@@ -1,42 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] web-ext: 10.9.0 -> 10.10.0
-Date: Mon, 14 Dec 2026 01:58:20 +0000
-Message-ID: <602153.patch.737df30b3143@nixpkgs.nixlore.dev>
-In-Reply-To: <602153@nixpkgs.nixlore.dev>
-References: <602153@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qutebrowser: downgrade Qt to 5.14
+Date: Sat, 03 Oct 2020 10:19:24 +0000
+Message-ID: <99456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602153/commits/737df30b3143a4e7d8069eec22c959827ea3a013
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99456
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/web-ext/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/by-name/we/web-ext/package.nix b/pkgs/by-name/we/web-ext/package.nix
-index d4a34f872c0f..35e9c2186025 100644
---- a/pkgs/by-name/we/web-ext/package.nix
-+++ b/pkgs/by-name/we/web-ext/package.nix
-@@ -8,16 +8,16 @@
- 
- buildNpmPackage rec {
-   pname = "web-ext";
--  version = "10.9.0";
-+  version = "10.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "mozilla";
-     repo = "web-ext";
-     rev = version;
--    hash = "sha256-b/KmejL08ZgppvDr5K/AMABCoQn6MUW9RZDSA48/CPg=";
-+    hash = "sha256-Iu2V2/RQdffAGZOLJ1UTxZJCXrWR6PR11A82UzVsI8k=";
-   };
- 
--  npmDepsHash = "sha256-6Ru+jVIpHlCM0CIdgVqx3uZ7HuFDJxtpd5zne89phAo=";
-+  npmDepsHash = "sha256-svN0vOmkJVbY0dAhrBeIlghTv5NhNJrgLVSRQ6bAvmY=";
- 
-   npmBuildFlags = [ "--production" ];
- 
+There are a number of unresolved issues with Qt 5.15, the most
+important one being the inability to properly restore sessions[1].
+For now it's better to stay at the earlier version.
+
+[1]: https://github.com/qutebrowser/qutebrowser/issues/5359
+
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using (qutebrowser)
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99456
+base-commit: e85be54baae0df32fb98738027876fa22d75f4ed
