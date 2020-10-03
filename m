@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "steveej" <steveej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/moodle: add missing PHP module
-Date: Sat, 03 Oct 2020 11:47:09 +0000
-Message-ID: <99163.c703090785@nixpkgs.nixlore.dev>
-In-Reply-To: <99163@nixpkgs.nixlore.dev>
-References: <99163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wally-cli: bump to 2.0.0
+Date: Sat, 03 Oct 2020 11:58:46 +0000
+Message-ID: <99405.c703092186@nixpkgs.nixlore.dev>
+In-Reply-To: <99405@nixpkgs.nixlore.dev>
+References: <99405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99163#issuecomment-703090785
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99405#issuecomment-703092186
+X-GitHub-Login: steveej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Make sure to file a backport and mark it as ZHF!
+Thanks @etu 
+
+I incorporated your suggestions. For some reasons squashing your commits into my first one swallowed your co-authorship though :thinking:
