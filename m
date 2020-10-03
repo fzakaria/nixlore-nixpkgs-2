@@ -1,28 +1,47 @@
-From: "oyren" <oyren@users.noreply.github.com>
+From: "Moritz Scheuren" <m.scheuren@oyra.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gtg: unstable-2020-09-16 -> unstable-2020-10-03
-Date: Sat, 03 Oct 2020 08:52:23 +0000
-Message-ID: <99451@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gtg: unstable-2020-09-16 -> unstable-2020-10-18
+Date: Sat, 03 Oct 2020 08:52:24 +0000
+Message-ID: <99451.patch.6823c975e861@nixpkgs.nixlore.dev>
+In-Reply-To: <99451@nixpkgs.nixlore.dev>
+References: <99451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99451/commits/6823c975e861d46a84145e11370d2c9863b2693e
 X-GitHub-Login: oyren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99451
-base-commit: 2e67196d79fe0422fa5f4e519c7309e2103f029c
+ pkgs/applications/office/gtg/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/office/gtg/default.nix b/pkgs/applications/office/gtg/default.nix
+index 2cc3e8eb9221..6430a15c71ed 100644
+--- a/pkgs/applications/office/gtg/default.nix
++++ b/pkgs/applications/office/gtg/default.nix
+@@ -15,13 +15,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "gtg";
+-  version = "unstable-2020-09-16";
++  version = "unstable-2020-10-18";
+ 
+   src = fetchFromGitHub {
+     owner = "getting-things-gnome";
+     repo = "gtg";
+-    rev = "1be991c6d7f7b2e4b8ac16f82e8a07f9dce4272f";
+-    sha256 = "1f5acpjwnp08c78dds7xm22qjzcfnx2qs121yvm3rswkh27s4n23";
++    rev = "0c54594a7ddf302fdd0e19797936a950df16a614";
++    sha256 = "05947n56f4sygi3rkaasm6n3axzi6x34ad97i5z2lpfghvfq44ib";
+   };
+ 
+ 
+@@ -45,7 +45,6 @@ python3Packages.buildPythonApplication rec {
+     pycairo
+     pygobject3
+     lxml
+-    dbus-python
+     gst-python
+     liblarch
+   ];
