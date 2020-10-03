@@ -1,31 +1,40 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/35] python3Packages.crccheck: 0.6 -> 1.0
-Date: Sat, 03 Oct 2020 08:10:36 +0000
-Message-ID: <99446@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/35] gtk-layer-shell: 0.5.1 -> 0.5.2
+Date: Sat, 03 Oct 2020 08:10:37 +0000
+Message-ID: <99446.patch.4838079482df@nixpkgs.nixlore.dev>
+In-Reply-To: <99446@nixpkgs.nixlore.dev>
+References: <99446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99446/commits/4838079482df18db3b43f3e865b4dc5cea6b8d51
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99446
-base-commit: 30aa2baca272d001a1bfee599a5bd79cb2c34ab7
+ pkgs/development/libraries/gtk-layer-shell/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/gtk-layer-shell/default.nix b/pkgs/development/libraries/gtk-layer-shell/default.nix
+index 87f9698bec0a..1aef590bb92a 100644
+--- a/pkgs/development/libraries/gtk-layer-shell/default.nix
++++ b/pkgs/development/libraries/gtk-layer-shell/default.nix
+@@ -13,7 +13,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gtk-layer-shell";
+-  version = "0.5.1";
++  version = "0.5.2";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
+ 
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+     owner = "wmww";
+     repo = "gtk-layer-shell";
+     rev = "v${version}";
+-    sha256 = "1yfqfv3hn92cy9y5zgvz7qhq2ypill2z5857ki5snjimhjdz0cnw";
++    sha256 = "sha256-516N45q5EZTq5eLCqH/T/VV/AxgBsQhJ+yZdLOEeDUk=";
+   };
+ 
+   nativeBuildInputs = [
