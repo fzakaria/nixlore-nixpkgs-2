@@ -1,40 +1,72 @@
 From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] gnome3.libdazzle: 3.36.0 -> 3.38.0
-Date: Sat, 03 Oct 2020 18:18:07 +0000
-Message-ID: <99498.patch.cd351ef864a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] gnome3.mutter: 3.36.5 -> 3.38.0
+Date: Sat, 03 Oct 2020 18:18:08 +0000
+Message-ID: <99498.patch.beb14f9c8413@nixpkgs.nixlore.dev>
 In-Reply-To: <99498@nixpkgs.nixlore.dev>
 References: <99498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99498/commits/cd351ef864a57e408400d5feaca102dbe482b576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99498/commits/beb14f9c8413636b6df354e5b84f3afef53d90ca
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/libdazzle/-/blob/3.38.0/NEWS
+https://gitlab.gnome.org/GNOME/mutter/-/blob/3.38.0/NEWS
 ---
- pkgs/development/libraries/libdazzle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/gnome-3/core/mutter/default.nix  |  4 ++--
+ .../gnome-3/core/mutter/drop-inheritable.patch | 18 +++++++++---------
+ 2 files changed, 11 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/libraries/libdazzle/default.nix b/pkgs/development/libraries/libdazzle/default.nix
-index 5351b2c9fcbd..6c430682251f 100644
---- a/pkgs/development/libraries/libdazzle/default.nix
-+++ b/pkgs/development/libraries/libdazzle/default.nix
-@@ -3,14 +3,14 @@
+diff --git a/pkgs/desktops/gnome-3/core/mutter/default.nix b/pkgs/desktops/gnome-3/core/mutter/default.nix
+index 79cbbb9f5a8c..28e8608db4f4 100644
+--- a/pkgs/desktops/gnome-3/core/mutter/default.nix
++++ b/pkgs/desktops/gnome-3/core/mutter/default.nix
+@@ -42,13 +42,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "libdazzle";
--  version = "3.36.0";
+ let self = stdenv.mkDerivation rec {
+   pname = "mutter";
+-  version = "3.36.5";
 +  version = "3.38.0";
  
-   outputs = [ "out" "dev" "devdoc" ];
-   outputBin = "dev";
+   outputs = [ "out" "dev" "man" ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/libdazzle/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0n6r16a07in82cnzw91vl675pbjzbvazkxwbqxq2kihganzipcw2";
-+    sha256 = "13v7s46cgw135ycx0byn7am4inn33slrhljq0v0wwfwl2y1g52p1";
+     url = "mirror://gnome/sources/mutter/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1py7sqrpvg2qvswxclshysx7hd9jk65i6cwqsagd6rg6rnjhblp0";
++    sha256 = "1aqfv7f3vsjghjy5bk50ck1pi92hc3368mgsnvlx719020yx33h5";
    };
  
-   nativeBuildInputs = [ ninja meson pkgconfig vala gobject-introspection libxml2 gtk-doc docbook_xsl docbook_xml_dtd_43 dbus xvfb_run glib ];
+   patches = [
+diff --git a/pkgs/desktops/gnome-3/core/mutter/drop-inheritable.patch b/pkgs/desktops/gnome-3/core/mutter/drop-inheritable.patch
+index 1600db1e705b..dd6ace4b889b 100644
+--- a/pkgs/desktops/gnome-3/core/mutter/drop-inheritable.patch
++++ b/pkgs/desktops/gnome-3/core/mutter/drop-inheritable.patch
+@@ -102,18 +102,18 @@ index 7f4f666d2..b27968f13 100644
+  #if defined(HAVE_NATIVE_BACKEND) && defined(HAVE_WAYLAND)
+  #include <systemd/sd-login.h>
+  #endif /* HAVE_WAYLAND && HAVE_NATIVE_BACKEND */
+-@@ -673,6 +677,12 @@ meta_run (void)
+-   if (!meta_display_open ())
+-     meta_exit (META_EXIT_ERROR);
+- 
++@@ -670,5 +674,12 @@ int
++ meta_run (void)
++ {
++   meta_start ();
+++
+ +#ifdef HAVE_LIBCAPNG
+-+  capng_clear(CAPNG_SELECT_BOTH);
+-+  capng_update(CAPNG_ADD, CAPNG_EFFECTIVE|CAPNG_PERMITTED, CAP_SYS_NICE);
+-+  capng_apply(CAPNG_SELECT_BOTH);
+++    capng_clear(CAPNG_SELECT_BOTH);
+++    capng_update(CAPNG_ADD, CAPNG_EFFECTIVE|CAPNG_PERMITTED, CAP_SYS_NICE);
+++    capng_apply(CAPNG_SELECT_BOTH);
+ +#endif
+ +
+-   g_main_loop_run (meta_main_loop);
+- 
++   meta_run_main_loop ();
+    meta_finalize ();
+ diff --git a/src/meson.build b/src/meson.build
+ index 90d80734f..a9fffa2c2 100644
