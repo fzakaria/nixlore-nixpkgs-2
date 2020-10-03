@@ -1,46 +1,159 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] gusb: fix build by adding a proper pythonEnv
-Date: Sat, 03 Oct 2020 18:17:50 +0000
-Message-ID: <99498.patch.565c656ee411@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] libhandy: 0.0.13 -> 1.0.0
+Date: Sat, 03 Oct 2020 18:17:51 +0000
+Message-ID: <99498.patch.607e4723fe45@nixpkgs.nixlore.dev>
 In-Reply-To: <99498@nixpkgs.nixlore.dev>
 References: <99498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99498/commits/565c656ee411b9886cf72f8b8ffee4acd4807f58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99498/commits/607e4723fe45b48650a8df9367be6eb34ec4e4ea
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gusb/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+* adapt for the move under the gnome project
+The gnome team now maintains this
+* format
+* cleanup meson flags
+The auto features are enabled automatically
 
-diff --git a/pkgs/development/libraries/gusb/default.nix b/pkgs/development/libraries/gusb/default.nix
-index 4aa4c7cfc6a8..a2e157691459 100644
---- a/pkgs/development/libraries/gusb/default.nix
-+++ b/pkgs/development/libraries/gusb/default.nix
-@@ -1,7 +1,13 @@
- { stdenv, fetchurl, meson, ninja, pkgconfig, gettext, gobject-introspection
--, gtk-doc, docbook_xsl, docbook_xml_dtd_412, docbook_xml_dtd_44
-+, gtk-doc, docbook_xsl, docbook_xml_dtd_412, docbook_xml_dtd_44, python3
- , glib, systemd, libusb1, vala, hwdata
+https://gitlab.gnome.org/GNOME/libhandy/-/tags/v0.80.0
+https://gitlab.gnome.org/GNOME/libhandy/-/tags/0.81.0
+https://gitlab.gnome.org/GNOME/libhandy/-/tags/0.82.0
+https://gitlab.gnome.org/GNOME/libhandy/-/tags/0.83.0
+https://gitlab.gnome.org/GNOME/libhandy/-/tags/0.84.0
+https://gitlab.gnome.org/GNOME/libhandy/-/tags/0.85.0
+https://gitlab.gnome.org/GNOME/libhandy/-/tags/0.90.0
+https://gitlab.gnome.org/GNOME/libhandy/-/tags/0.91.0
+https://gitlab.gnome.org/GNOME/libhandy/-/tags/1.0.0
+---
+ .../libraries/libhandy/default.nix            | 86 ++++++++++++-------
+ 1 file changed, 55 insertions(+), 31 deletions(-)
+
+diff --git a/pkgs/development/libraries/libhandy/default.nix b/pkgs/development/libraries/libhandy/default.nix
+index 2923f2da25d0..da671d2ba3a3 100644
+--- a/pkgs/development/libraries/libhandy/default.nix
++++ b/pkgs/development/libraries/libhandy/default.nix
+@@ -1,66 +1,90 @@
+-{ stdenv, fetchFromGitLab, fetchpatch, meson, ninja, pkgconfig, gobject-introspection, vala
+-, gtk-doc, docbook_xsl, docbook_xml_dtd_43
+-, gtk3, gnome3, glade
+-, dbus, xvfb_run, libxml2
++{ stdenv
++, fetchurl
++, meson
++, ninja
++, pkgconfig
++, gobject-introspection
++, vala
++, gtk-doc
++, docbook_xsl
++, docbook_xml_dtd_43
++, gtk3
++, gnome3
++, glade
++, dbus
++, xvfb_run
++, libxml2
++, gdk-pixbuf
++, librsvg
+ , hicolor-icon-theme
  }:
-+
-+let
-+  pythonEnv = python3.withPackages(ps: with ps; [
-+    setuptools
-+  ]);
-+in
+ 
  stdenv.mkDerivation rec {
-   pname = "gusb";
-   version = "0.3.5";
-@@ -14,7 +20,7 @@ stdenv.mkDerivation rec {
+   pname = "libhandy";
+-  version = "0.0.13";
++  version = "1.0.0";
+ 
+   outputs = [ "out" "dev" "devdoc" "glade" ];
+   outputBin = "dev";
+ 
+-  src = fetchFromGitLab {
+-    domain = "source.puri.sm";
+-    owner = "Librem5";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "1y23k623sjkldfrdiwfarpchg5mg58smcy1pkgnwfwca15wm1ra5";
++  src = fetchurl {
++    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
++    hash = "sha256-qTmFgvR7fXKSBdbqwMBo/vNarySf3Vfuo3JPhRjSZpk=";
    };
  
-   nativeBuildInputs = [
--    meson ninja pkgconfig gettext
-+    meson ninja pkgconfig gettext pythonEnv
-     gtk-doc docbook_xsl docbook_xml_dtd_412 docbook_xml_dtd_44
-     gobject-introspection vala
+-  patches = [
+-    # Fix build with Glade 3.36.0
+-    # https://source.puri.sm/Librem5/libhandy/merge_requests/451
+-    (fetchpatch {
+-      url = "https://source.puri.sm/Librem5/libhandy/commit/887beedb467984ab5c7b91830181645fadef7849.patch";
+-      sha256 = "0qgh4i0l1028qxqmig4x2c10yj5s80skl70qnc5wnp71s45alvk5";
+-      excludes = [ "glade/glade-hdy-header-bar.c" ];
+-    })
++  nativeBuildInputs = [
++    docbook_xml_dtd_43
++    docbook_xsl
++    gobject-introspection
++    gtk-doc
++    libxml2
++    meson
++    ninja
++    pkgconfig
++    vala
    ];
+ 
+-  nativeBuildInputs = [
+-    meson ninja pkgconfig gobject-introspection vala libxml2
+-    gtk-doc docbook_xsl docbook_xml_dtd_43
++  buildInputs = [
++    gdk-pixbuf
++    glade
++    gnome3.gnome-desktop
++    gtk3
++    libxml2
++  ];
++
++  checkInputs = [
++    dbus
++    hicolor-icon-theme
++    xvfb_run
+   ];
+-  buildInputs = [ gnome3.gnome-desktop gtk3 glade libxml2 ];
+-  checkInputs = [ dbus xvfb_run hicolor-icon-theme ];
+ 
+   mesonFlags = [
+     "-Dgtk_doc=true"
+-    "-Dglade_catalog=enabled"
+-    "-Dintrospection=enabled"
+   ];
+ 
++  # Uses define_variable in pkgconfig, but we still need it to use the glade output
+   PKG_CONFIG_GLADEUI_2_0_MODULEDIR = "${placeholder "glade"}/lib/glade/modules";
+   PKG_CONFIG_GLADEUI_2_0_CATALOGDIR = "${placeholder "glade"}/share/glade/catalogs";
+ 
+-  doCheck = true;
++  # Bail out! dbind-FATAL-WARNING:
++  # AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown:
++  # The name org.a11y.Bus was not provided by any .service files
++  doCheck = false;
+ 
+   checkPhase = ''
+     NO_AT_BRIDGE=1 \
+-    XDG_DATA_DIRS="$XDG_DATA_DIRS:${hicolor-icon-theme}/share" \
++    XDG_DATA_DIRS="$XDG_DATA_DIRS:${hicolor-icon-theme}/share"
++    GDK_PIXBUF_MODULE_FILE="${librsvg.out}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache" \
+     xvfb-run -s '-screen 0 800x600x24' dbus-run-session \
+       --config-file=${dbus.daemon}/share/dbus-1/session.conf \
+       meson test --print-errorlogs
+   '';
+ 
+   meta = with stdenv.lib; {
+-    description = "A library full of GTK widgets for mobile phones";
+-    homepage = "https://source.puri.sm/Librem5/libhandy";
++    changelog = "https://gitlab.gnome.org/GNOME/libhandy/-/tags/${version}";
++    description = "Building blocks for modern adaptive GNOME apps";
++    homepage = "https://gitlab.gnome.org/GNOME/libhandy";
+     license = licenses.lgpl21Plus;
+-    maintainers = with maintainers; [ jtojnar ];
++    maintainers = teams.gnome.members;
+     platforms = platforms.linux;
+   };
+ }
