@@ -1,38 +1,33 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] gusb: 0.3.3 -> 0.3.5
-Date: Sat, 03 Oct 2020 18:17:48 +0000
-Message-ID: <99498.patch.1e3c606defbb@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] vala_0_48: 0.48.7 -> 0.48.9
+Date: Sat, 03 Oct 2020 18:17:49 +0000
+Message-ID: <99498.patch.abed1d74a7c5@nixpkgs.nixlore.dev>
 In-Reply-To: <99498@nixpkgs.nixlore.dev>
 References: <99498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99498/commits/1e3c606defbbc1a8411b1072a671dafce2f6eb56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99498/commits/abed1d74a7c520635433cd07c0a875f199ea5a81
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gusb/default.nix | 4 ++--
+ pkgs/development/compilers/vala/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gusb/default.nix b/pkgs/development/libraries/gusb/default.nix
-index 204c9d8dd743..4aa4c7cfc6a8 100644
---- a/pkgs/development/libraries/gusb/default.nix
-+++ b/pkgs/development/libraries/gusb/default.nix
-@@ -4,13 +4,13 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "gusb";
--  version = "0.3.3";
-+  version = "0.3.5";
- 
-   outputs = [ "bin" "out" "dev" "devdoc" ];
- 
-   src = fetchurl {
-     url = "https://people.freedesktop.org/~hughsient/releases/libgusb-${version}.tar.xz";
--    sha256 = "14pbd0812151ga7jrpzi88fcrwkckx6m07ay84l7dzkxbdc44fgr";
-+    sha256 = "1pv5ivbwxb9anq2j34i68r8fgs8nwsi4hmss7h9v1i3wk7300ajv";
+diff --git a/pkgs/development/compilers/vala/default.nix b/pkgs/development/compilers/vala/default.nix
+index 3b4cd1a5a790..1964d74cf3af 100644
+--- a/pkgs/development/compilers/vala/default.nix
++++ b/pkgs/development/compilers/vala/default.nix
+@@ -123,8 +123,8 @@ in rec {
    };
  
-   nativeBuildInputs = [
+   vala_0_48 = generic {
+-    version = "0.48.7";
+-    sha256 = "0lswkb7gj0chas9n3l3dbrm9l71hs77adhvm2v600id2ipi37pi8";
++    version = "0.48.9";
++    sha256 = "1agyrvslv2yh9ikiw7k5nw6j6il1l2zrzfan0pzdpb9xpg9idslw";
+   };
+ 
+   vala = vala_0_48;
