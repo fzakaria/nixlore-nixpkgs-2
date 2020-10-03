@@ -1,49 +1,31 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python38Packages.scrapy-fake-useragent: fix build
-Date: Sat, 03 Oct 2020 22:05:54 +0000
-Message-ID: <99513.patch.71e7f74ca669@nixpkgs.nixlore.dev>
-In-Reply-To: <99513@nixpkgs.nixlore.dev>
-References: <99513@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rbw: fix build on darwin
+Date: Sat, 03 Oct 2020 22:32:10 +0000
+Message-ID: <99514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99513/commits/71e7f74ca669e6ed16833a63201d98f70462219d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99514
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../scrapy-fake-useragent/default.nix             | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/scrapy-fake-useragent/default.nix b/pkgs/development/python-modules/scrapy-fake-useragent/default.nix
-index d3bf05b09655..a9199614f46d 100644
---- a/pkgs/development/python-modules/scrapy-fake-useragent/default.nix
-+++ b/pkgs/development/python-modules/scrapy-fake-useragent/default.nix
-@@ -1,17 +1,20 @@
--{ stdenv, fetchPypi, buildPythonPackage, pytest, fake-useragent, scrapy }:
-+{ stdenv, fetchFromGitHub, buildPythonPackage, pytestCheckHook, pytestcov, pytest-mock, fake-useragent, faker, scrapy }:
- 
- buildPythonPackage rec {
-   pname = "scrapy-fake-useragent";
-   version = "1.4.4";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "3b17e982e646918dc25080da0672812d07bfb7a92a58377c014c74e0182c665e";
-+  # PyPi tarball is corrupted
-+  src = fetchFromGitHub {
-+    owner = "alecxe";
-+    repo = pname;
-+    rev = "59c20d38c58c76618164760d546aa5b989a79b8b"; # no tags
-+    sha256 = "0yb7d51jws665rdfqkmi077w0pjxmb2ni7ysphj7lx7b18whq54j";
-   };
- 
--  propagatedBuildInputs = [ fake-useragent ];
-+  propagatedBuildInputs = [ fake-useragent faker ];
- 
--  checkInputs = [ pytest scrapy ];
-+  checkInputs = [ pytestCheckHook scrapy pytestcov pytest-mock ];
- 
-   meta = with stdenv.lib; {
-     description = "Random User-Agent middleware based on fake-useragent";
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99514
+base-commit: d191ee22f0b0c91070f9f4c79210d4e398df0b93
