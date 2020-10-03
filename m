@@ -1,41 +1,42 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/35] istioctl: 1.8.1 -> 1.8.2
-Date: Sat, 03 Oct 2020 08:10:46 +0000
-Message-ID: <99446.patch.6b2d7c11abe3@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/35] jx: 2.1.149 -> 2.1.155
+Date: Sat, 03 Oct 2020 08:10:47 +0000
+Message-ID: <99446.patch.77ccc6da3faa@nixpkgs.nixlore.dev>
 In-Reply-To: <99446@nixpkgs.nixlore.dev>
 References: <99446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99446/commits/6b2d7c11abe3ad0cf18d4b70469653a709fa40d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99446/commits/77ccc6da3faa9b2d3da1568ac83ec8c3bcc9040f
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/istioctl/default.nix | 6 +++---
+ pkgs/applications/networking/cluster/jx/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/istioctl/default.nix b/pkgs/applications/networking/cluster/istioctl/default.nix
-index 5d293df9157c..5f136fef8075 100644
---- a/pkgs/applications/networking/cluster/istioctl/default.nix
-+++ b/pkgs/applications/networking/cluster/istioctl/default.nix
-@@ -2,15 +2,15 @@
+diff --git a/pkgs/applications/networking/cluster/jx/default.nix b/pkgs/applications/networking/cluster/jx/default.nix
+index 1f1eb3e8548f..d7fc1cb22429 100644
+--- a/pkgs/applications/networking/cluster/jx/default.nix
++++ b/pkgs/applications/networking/cluster/jx/default.nix
+@@ -2,16 +2,16 @@
  
  buildGoModule rec {
-   pname = "istioctl";
--  version = "1.8.1";
-+  version = "1.8.2";
+   pname = "jx";
+-  version = "2.1.149";
++  version = "2.1.155";
  
    src = fetchFromGitHub {
-     owner = "istio";
-     repo = "istio";
-     rev = version;
--    sha256 = "1m97hszmw0hfzj3jvd1is7fa3mpqkm7jbq3ik337rb9yq1f0gasv";
-+    sha256 = "sha256-9mQYJvZU/Ra+LyzfDbWGfopkdGBD7DpS9/yvRvGHDKg=";
+     owner = "jenkins-x";
+     repo = "jx";
+     rev = "v${version}";
+-    sha256 = "0jgny09wpfab8mkxkhv9swp1baqx3lxsx75a5i78cypkj6xadc69";
++    sha256 = "sha256-kwcmZSOA26XuSgNSHitGaMohalnLobabXf4z3ybSJtk=";
    };
--  vendorSha256 = "0ividxxmil69vpvyjlgyzb2jzipmh9rpvk19kv7266d29ky3q7s6";
-+  vendorSha256 = "sha256-7LQY32hNXLxg/IUBbzzgb67yrbPGLCTNtmNvjE9tUno=";
+ 
+-  vendorSha256 = "1fswrf14nwjm0z8qqgdx236w7w1m451lyfinhx9pyp89fw2h5mv6";
++  vendorSha256 = "sha256-ZtcCBXcJXX9ThzY6T0MhNfDDzRC9PYzRB1VyS4LLXLs=";
  
    doCheck = false;
  
