@@ -1,106 +1,47 @@
-From: "WORLDofPEACE" <worldofpeace@protonmail.ch>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] libhandy_0: init at 0.0.13
-Date: Sat, 03 Oct 2020 18:17:52 +0000
-Message-ID: <99498.patch.cc268fd659b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] sysprof: 3.36.0 -> 3.38.0
+Date: Sat, 03 Oct 2020 18:17:53 +0000
+Message-ID: <99498.patch.b204527a951c@nixpkgs.nixlore.dev>
 In-Reply-To: <99498@nixpkgs.nixlore.dev>
 References: <99498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99498/commits/cc268fd659b8b5c047709372bd5f6f5c647b0f05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99498/commits/b204527a951c41bbc44dab66b730517eb352cca8
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libhandy/0.x.nix | 66 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  3 +
- 2 files changed, 69 insertions(+)
- create mode 100644 pkgs/development/libraries/libhandy/0.x.nix
+ pkgs/development/tools/profiling/sysprof/default.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/libraries/libhandy/0.x.nix b/pkgs/development/libraries/libhandy/0.x.nix
-new file mode 100644
-index 000000000000..2923f2da25d0
---- /dev/null
-+++ b/pkgs/development/libraries/libhandy/0.x.nix
-@@ -0,0 +1,66 @@
-+{ stdenv, fetchFromGitLab, fetchpatch, meson, ninja, pkgconfig, gobject-introspection, vala
-+, gtk-doc, docbook_xsl, docbook_xml_dtd_43
-+, gtk3, gnome3, glade
-+, dbus, xvfb_run, libxml2
-+, hicolor-icon-theme
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "libhandy";
-+  version = "0.0.13";
-+
-+  outputs = [ "out" "dev" "devdoc" "glade" ];
-+  outputBin = "dev";
-+
-+  src = fetchFromGitLab {
-+    domain = "source.puri.sm";
-+    owner = "Librem5";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1y23k623sjkldfrdiwfarpchg5mg58smcy1pkgnwfwca15wm1ra5";
-+  };
-+
-+  patches = [
-+    # Fix build with Glade 3.36.0
-+    # https://source.puri.sm/Librem5/libhandy/merge_requests/451
-+    (fetchpatch {
-+      url = "https://source.puri.sm/Librem5/libhandy/commit/887beedb467984ab5c7b91830181645fadef7849.patch";
-+      sha256 = "0qgh4i0l1028qxqmig4x2c10yj5s80skl70qnc5wnp71s45alvk5";
-+      excludes = [ "glade/glade-hdy-header-bar.c" ];
-+    })
-+  ];
-+
-+  nativeBuildInputs = [
-+    meson ninja pkgconfig gobject-introspection vala libxml2
-+    gtk-doc docbook_xsl docbook_xml_dtd_43
-+  ];
-+  buildInputs = [ gnome3.gnome-desktop gtk3 glade libxml2 ];
-+  checkInputs = [ dbus xvfb_run hicolor-icon-theme ];
-+
-+  mesonFlags = [
-+    "-Dgtk_doc=true"
-+    "-Dglade_catalog=enabled"
-+    "-Dintrospection=enabled"
-+  ];
-+
-+  PKG_CONFIG_GLADEUI_2_0_MODULEDIR = "${placeholder "glade"}/lib/glade/modules";
-+  PKG_CONFIG_GLADEUI_2_0_CATALOGDIR = "${placeholder "glade"}/share/glade/catalogs";
-+
-+  doCheck = true;
-+
-+  checkPhase = ''
-+    NO_AT_BRIDGE=1 \
-+    XDG_DATA_DIRS="$XDG_DATA_DIRS:${hicolor-icon-theme}/share" \
-+    xvfb-run -s '-screen 0 800x600x24' dbus-run-session \
-+      --config-file=${dbus.daemon}/share/dbus-1/session.conf \
-+      meson test --print-errorlogs
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "A library full of GTK widgets for mobile phones";
-+    homepage = "https://source.puri.sm/Librem5/libhandy";
-+    license = licenses.lgpl21Plus;
-+    maintainers = with maintainers; [ jtojnar ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a04b0b02f4a2..cf5226b2c0ca 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5172,6 +5172,9 @@ in
+diff --git a/pkgs/development/tools/profiling/sysprof/default.nix b/pkgs/development/tools/profiling/sysprof/default.nix
+index ce7313098822..31880ec8abae 100644
+--- a/pkgs/development/tools/profiling/sysprof/default.nix
++++ b/pkgs/development/tools/profiling/sysprof/default.nix
+@@ -21,22 +21,16 @@
  
-   libhandy = callPackage ../development/libraries/libhandy { };
+ stdenv.mkDerivation rec {
+   pname = "sysprof";
+-  version = "3.36.0";
++  version = "3.38.0";
  
-+  # Needed for apps that still depend on the unstable verison of the library (not libhandy-1)
-+  libhandy_0 = callPackage ../development/libraries/libhandy/0.x.nix { };
-+
-   libgumath = callPackage ../development/libraries/libgumath { };
+   outputs = [ "out" "lib" "dev" ];
  
-   libinsane = callPackage ../development/libraries/libinsane { };
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "024i0gzqnm79rpr4gqxdvcj6gvf82xdlcp2p1k9ikcppmi6xnw46";
++    sha256 = "1kj1yb7sfd874jm0666cnf5lc0c83gxhsdqhjic6ykppqa6p5kcb";
+   };
+ 
+   patches = [
+-    # Fix 32-bit builds
+-    # https://gitlab.gnome.org/GNOME/sysprof/merge_requests/24
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/GNOME/sysprof/commit/5dea152c7728f5a37370ad8a229115833e36b4f6.patch";
+-      sha256 = "0c76s7r329pbdlmgvm3grn89iylrxv5wg87craqp937nwk3wb80g";
+-    })
+   ];
+ 
+   nativeBuildInputs = [
