@@ -1,37 +1,23 @@
-From: "Malte Brandy" <malte.brandy@maralorn.de>
+From: "endgame" <endgame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] haskellPackages.haskell-language-server: Revert removing symlinks
-Date: Sun, 04 Oct 2020 00:27:11 +0000
-Message-ID: <99519.patch.97d78f8616d8@nixpkgs.nixlore.dev>
-In-Reply-To: <99519@nixpkgs.nixlore.dev>
-References: <99519@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ssm-agent: fix bad user declaration
+Date: Sun, 04 Oct 2020 00:31:07 +0000
+Message-ID: <99520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99519/commits/97d78f8616d8025ad9de65ed242048f45d35252d
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99520
+X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-nix.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index a1938de0ab37..9be625683732 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -782,4 +782,14 @@ self: super: builtins.intersectAttrs super {
-     testToolDepends = [ pkgs.git pkgs.mercurial ];
-   });
- 
-+  haskell-language-server = overrideCabal super.haskell-language-server (drv: {
-+    postInstall = let
-+      inherit (pkgs.lib) concatStringsSep take splitString;
-+      ghc_version = self.ghc.version;
-+      ghc_major_version = concatStringsSep "." (take 2 (splitString "." ghc_version));
-+    in ''
-+        ln -s $out/bin/haskell-language-server $out/bin/haskell-language-server-${ghc_version}
-+        ln -s $out/bin/haskell-language-server $out/bin/haskell-language-server-${ghc_major_version}
-+       '';
-+  });
- }
+Make `ssm-agent` service evaluate properly, and make Session Manager actually useful.
+
+###### Things done
+
+Built and run on an EC2 nixos image, and connected to the system through AWS Systems Manager > Session Manager.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99520
+base-commit: 86e6adc799ef0dd9019002f623f733973b6e46dd
