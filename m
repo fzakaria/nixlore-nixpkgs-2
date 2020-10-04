@@ -1,46 +1,47 @@
-From: "Santiago Calcagno" <santicalcagno@gmail.com>
+From: "StefanSchroeder" <StefanSchroeder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fbpanel: fix build by adding gdk-pixbuf-xlib
-Date: Sun, 04 Oct 2020 20:58:09 +0000
-Message-ID: <99591.patch.104017def054@nixpkgs.nixlore.dev>
-In-Reply-To: <99591@nixpkgs.nixlore.dev>
-References: <99591@nixpkgs.nixlore.dev>
+Subject: Handling of TeX-packages needs abstraction or better documentation
+Date: Sun, 04 Oct 2020 21:01:32 +0000
+Message-ID: <99592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99591/commits/104017def05448370517cd1bced7d945f60e5d71
-X-GitHub-Login: santicalcagno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99592
+X-GitHub-Login: StefanSchroeder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/fbpanel/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+As a new Nixos-user I find the relevant section for Texlive in the Nixos-Manual (https://nixos.org/manual/nixpkgs/stable/#sec-language-texlive) perplexingly complicated. At the same time, the Wiki at https://nixos.wiki/wiki/TexLive is horribly sparse.
 
-diff --git a/pkgs/applications/window-managers/fbpanel/default.nix b/pkgs/applications/window-managers/fbpanel/default.nix
-index cf45dfa86407..c44bf5f0bd88 100644
---- a/pkgs/applications/window-managers/fbpanel/default.nix
-+++ b/pkgs/applications/window-managers/fbpanel/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, pkgconfig
--, libX11, libXmu, libXpm, gtk2, libpng, libjpeg, libtiff, librsvg
-+, libX11, libXmu, libXpm, gtk2, libpng, libjpeg, libtiff, librsvg, gdk-pixbuf, gdk-pixbuf-xlib
- }:
+Let me lay out the use-cases that I personally have. As a long-time TeX-user I have a accumulated a variety of documents that use various packages. My ability to process them is like a test-bed to see if Nixos is for me.
+
+E.g.
+https://ctan.org/pkg/memoir (which is in TL)
+https://ctan.org/pkg/acrotex (which is not in TL)
+
+Although memoir is contained in TL, it cannot be found using https://search.nixos.org/packages?query=memoir.
+Thus it remains unclear what to do to install the memoir-package. I think installing Texlive-full, just to be sure is not a nice solution.
+
+The package acrotex is not in TL (although the license seems to be a free one, I guess: The LaTeX Project Public License).
+I have no clue how to adapt the recipe in the manual (15.22.2) to install it. 
+
+What I am looking for is 
+
+(a)    documentation that explains the usage of CTAN packages generically or
+(b)    wrapper functions for CTAN-package inclusion.
+
+for the three use-cases:
+- I want to use a self-made (self-hosted) package (=tex-package/sty)
+- I want to use a package from Texlive (and probably on CTAN) that is not in nixpkgs
+- I want to use a package that is on CTAN, but not in Texlive
+
+In the forums the typical response to these types of request is: Here is a link to the derivation that I made for this other package, you can adapt it to your use-case. 
+
+I kindly request (a) or (b) from the Texlive maintainers of nixpkgs. I am happy to assist with testing; though no Nix-skills available on my end.
+
+@veprbl
+@Mathnerd314 
  
- stdenv.mkDerivation rec {
-@@ -10,10 +10,15 @@ stdenv.mkDerivation rec {
-     sha256 = "e14542cc81ea06e64dd4708546f5fd3f5e01884c3e4617885c7ef22af8cf3965";
-   };
-   buildInputs =
--    [ pkgconfig libX11 libXmu libXpm gtk2 libpng libjpeg libtiff librsvg ];
-+    [ pkgconfig libX11 libXmu libXpm gtk2 libpng libjpeg libtiff librsvg gdk-pixbuf gdk-pixbuf-xlib.dev ];
- 
-   preConfigure = "patchShebangs .";
- 
-+  postConfigure = ''
-+    substituteInPlace config.mk \
-+      --replace "CFLAGSX =" "CFLAGSX = -I${gdk-pixbuf-xlib.dev}/include/gdk-pixbuf-2.0"
-+  '';
-+
-   NIX_LDFLAGS="-lX11";
- 
-   meta = with stdenv.lib; {
+#287
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/99592
