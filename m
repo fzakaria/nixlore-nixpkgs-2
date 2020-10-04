@@ -1,65 +1,42 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] enlightenment.efl: enable wayland client support
-Date: Sun, 04 Oct 2020 13:51:14 +0000
-Message-ID: <99556.patch.c98d83b15ca2@nixpkgs.nixlore.dev>
-In-Reply-To: <99556@nixpkgs.nixlore.dev>
-References: <99556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] conftest: fix version command
+Date: Sun, 04 Oct 2020 14:02:47 +0000
+Message-ID: <99557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99556/commits/c98d83b15ca2aa9baae86653d98d8cb14dceac5b
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99557
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/enlightenment/efl/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/desktops/enlightenment/efl/default.nix b/pkgs/desktops/enlightenment/efl/default.nix
-index 11b1c1eace46..0ba607524ab4 100644
---- a/pkgs/desktops/enlightenment/efl/default.nix
-+++ b/pkgs/desktops/enlightenment/efl/default.nix
-@@ -47,6 +47,8 @@
- , systemd
- , udev
- , utillinux
-+, wayland
-+, wayland-protocols
- , writeText
- , xorg
- , zlib
-@@ -89,6 +91,7 @@ stdenv.mkDerivation rec {
-     openssl
-     systemd
-     udev
-+    wayland-protocols
-     xorg.libX11
-     xorg.libXcursor
-     xorg.xorgproto
-@@ -123,6 +126,7 @@ stdenv.mkDerivation rec {
-     openjpeg
-     poppler
-     utillinux
-+    wayland
-     xorg.libXScrnSaver
-     xorg.libXcomposite
-     xorg.libXdamage
-@@ -141,7 +145,6 @@ stdenv.mkDerivation rec {
-   mesonFlags = [
-     "--buildtype=release"
-     "-D build-tests=false" # disable build tests, which are not working
--    "-D drm=true"
-     "-D ecore-imf-loaders-disabler=ibus,scim" # ibus is disabled by default, scim is not availabe in nixpkgs
-     "-D embedded-lz4=false"
-     "-D fb=true"
-@@ -149,6 +152,9 @@ stdenv.mkDerivation rec {
-     "-D sdl=true"
-     "-D elua=true"
-     "-D bindings=lua,cxx"
-+    # for wayland client support
-+    "-D wl=true"
-+    "-D drm=true"
-   ];
- 
-   patches = [
+Fix `conftest --version` so it outputs the version
+
+###### Things done
+
+Now outputs the following:
+```bash
+$ conftest --version
+Version: 0.21.0
+Commit:
+Date:
+```
+Also added a longDescription
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS (x86_64)
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99557
+base-commit: d27c8ab337afaaabd40c2aeeea0b3ace7ccb528a
