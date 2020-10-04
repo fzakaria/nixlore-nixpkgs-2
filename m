@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "twhitehead" <twhitehead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] gomplate: init at 3.8.0
-Date: Sun, 04 Oct 2020 15:46:19 +0000
-Message-ID: <99548.merged.1601826379@nixpkgs.nixlore.dev>
-In-Reply-To: <99548@nixpkgs.nixlore.dev>
-References: <99548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.Theano: set NIX_ENFORCE_PURITY=0 for invocation of wrapped compiler
+Date: Sun, 04 Oct 2020 15:53:03 +0000
+Message-ID: <99516.c703275157@nixpkgs.nixlore.dev>
+In-Reply-To: <99516@nixpkgs.nixlore.dev>
+References: <99516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99548
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99516#issuecomment-703275157
+X-GitHub-Login: twhitehead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as 54e4fdfe856a2bd295174dede21b7c5d3ba4d6d7.
+That is because #97597 was just recently merged into staging, so it hasn't yet landed in master
+
+https://github.com/NixOS/nixpkgs/compare/staging
