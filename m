@@ -1,83 +1,113 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python3Packages.async_stagger: init at 0.3.0
-Date: Sun, 04 Oct 2020 00:46:28 +0000
-Message-ID: <99521.patch.c70681f33429@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python3Packages.ircrobots: init at 0.3.3
+Date: Sun, 04 Oct 2020 00:46:29 +0000
+Message-ID: <99521.patch.f31f1020bc9b@nixpkgs.nixlore.dev>
 In-Reply-To: <99521@nixpkgs.nixlore.dev>
 References: <99521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99521/commits/c70681f33429c524210c6bfbd8d5337d679294f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99521/commits/f31f1020bc9b823dc54d8c5018c4e0454f5fe0c3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/async_stagger/default.nix  | 44 +++++++++++++++++++
+ .../python-modules/ircrobots/default.nix      | 52 +++++++++++++++++++
+ .../ircrobots/relax-dependencies.patch        | 14 +++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/async_stagger/default.nix
+ 3 files changed, 68 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ircrobots/default.nix
+ create mode 100644 pkgs/development/python-modules/ircrobots/relax-dependencies.patch
 
-diff --git a/pkgs/development/python-modules/async_stagger/default.nix b/pkgs/development/python-modules/async_stagger/default.nix
+diff --git a/pkgs/development/python-modules/ircrobots/default.nix b/pkgs/development/python-modules/ircrobots/default.nix
 new file mode 100644
-index 000000000000..034a8329b121
+index 000000000000..359cf3e6934f
 --- /dev/null
-+++ b/pkgs/development/python-modules/async_stagger/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/development/python-modules/ircrobots/default.nix
+@@ -0,0 +1,52 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
-+, fetchpatch
++, fetchFromGitHub
 +, pythonOlder
-+, pytestCheckHook
-+, pytest-asyncio
-+, pytest-mock
++, anyio
++, asyncio-throttle
++, dataclasses
++, ircstates
++, async_stagger
++, async-timeout
++, python
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "async_stagger";
-+  version = "0.3.0";
++  pname = "ircrobots";
++  version = "0.3.3";
 +  disabled = pythonOlder "3.6";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "007l54fbk2dfzv3vmqz98m1i37mzxkkva5r4fiwq2pg8nb61fy0w";
++  src = fetchFromGitHub {
++    owner = "jesopo";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0ykn6ch7aazv2cx13q2gr94arh6f96d8hwjwnrcjai3i3x4q2pkq";
 +  };
 +
 +  patches = [
-+    (fetchpatch {
-+      # Fix test failures on Python 3.8
-+      # https://github.com/twisteroidambassador/async_stagger/issues/4
-+      url = "https://github.com/twisteroidambassador/async_stagger/commit/736ab20ff9c172628d911f1e6f72420399ec9631.patch";
-+      sha256 = "1ygqd9n56sj83lvgmv6nrx3m0sp3646s5k7z697qx43xslixj731";
-+    })
++    ./relax-dependencies.patch
 +  ];
 +
-+  checkInputs = [
-+    pytestCheckHook
-+    pytest-asyncio
-+    pytest-mock
++  propagatedBuildInputs = [
++    anyio
++    asyncio-throttle
++    ircstates
++    async_stagger
++    async-timeout
++  ] ++ lib.optionals (pythonOlder "3.7") [
++    dataclasses
 +  ];
 +
-+  pythonImportsCheck = [ "async_stagger" ];
++  checkPhase = ''
++    ${python.interpreter} -m unittest test
++  '';
++
++  pythonImportsCheck = [ "ircrobots" ];
 +
 +  meta = with lib; {
-+    description = "Happy Eyeballs connection algorithm and underlying scheduling logic in asyncio";
-+    homepage = "https://github.com/twisteroidambassador/async_stagger";
++    description = "Asynchronous bare-bones IRC bot framework for python3";
 +    license = licenses.mit;
++    homepage = "https://github.com/jesopo/ircrobots";
 +    maintainers = with maintainers; [ hexa ];
 +  };
 +}
+diff --git a/pkgs/development/python-modules/ircrobots/relax-dependencies.patch b/pkgs/development/python-modules/ircrobots/relax-dependencies.patch
+new file mode 100644
+index 000000000000..9aed3577f63d
+--- /dev/null
++++ b/pkgs/development/python-modules/ircrobots/relax-dependencies.patch
+@@ -0,0 +1,14 @@
++diff --git a/requirements.txt b/requirements.txt
++index 87a2d31..4e0efb1 100644
++--- a/requirements.txt
+++++ b/requirements.txt
++@@ -1,6 +1,6 @@
++-anyio            ==1.3.0
+++anyio
++ asyncio-throttle ==1.0.1
++-dataclasses      ==0.6
++-ircstates        ==0.11.2
+++dataclasses; python_version < "3.7"
+++ircstates        >=0.11.2
++ async_stagger    ==0.3.0
++ async_timeout    ==3.0.1
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 86da89347193..1c8fee71e3e5 100644
+index 1c8fee71e3e5..e7ee2c82dda8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -432,6 +432,8 @@ in {
+@@ -2971,6 +2971,8 @@ in {
  
-   asyncssh = callPackage ../development/python-modules/asyncssh { };
+   irc = callPackage ../development/python-modules/irc { };
  
-+  async_stagger = callPackage ../development/python-modules/async_stagger { };
++  ircrobots = callPackage ../development/python-modules/ircrobots { };
 +
-   asynctest = callPackage ../development/python-modules/asynctest { };
+   ircstates = callPackage ../development/python-modules/ircstates { };
  
-   async-timeout = callPackage ../development/python-modules/async_timeout { };
+   irctokens = callPackage ../development/python-modules/irctokens { };
