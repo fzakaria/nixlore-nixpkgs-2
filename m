@@ -1,33 +1,65 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.zeroconf: enable tests
-Date: Sun, 04 Oct 2020 03:07:02 +0000
-Message-ID: <99529@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.zeroconf: enable tests
+Date: Sun, 04 Oct 2020 03:07:03 +0000
+Message-ID: <99529.patch.165595e92a0e@nixpkgs.nixlore.dev>
+In-Reply-To: <99529@nixpkgs.nixlore.dev>
+References: <99529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99529/commits/165595e92a0ea711a6625db0eafbe209c4e9c094
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/NixOS/nixpkgs/pull/99527 :raised_eyebrow:
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99529
-base-commit: 23c1374bd7c8e6d2522f51b517b56ec1b28fd26e
+ .../python-modules/zeroconf/default.nix       | 23 +++++++++++--------
+ 1 file changed, 14 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/zeroconf/default.nix b/pkgs/development/python-modules/zeroconf/default.nix
+index 9e8d0853ecf9..2b5e3bc02523 100644
+--- a/pkgs/development/python-modules/zeroconf/default.nix
++++ b/pkgs/development/python-modules/zeroconf/default.nix
+@@ -1,11 +1,11 @@
+-{ stdenv
++{ lib
+ , buildPythonPackage
+ , fetchPypi
+ , ifaddr
+ , typing
+ , isPy27
+ , pythonOlder
+-, python
++, pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+@@ -19,16 +19,21 @@ buildPythonPackage rec {
+   };
+ 
+   propagatedBuildInputs = [ ifaddr ]
+-    ++ stdenv.lib.optionals (pythonOlder "3.5") [ typing ];
++    ++ lib.optionals (pythonOlder "3.5") [ typing ];
+ 
+-  # tests not included with pypi release
+-  doCheck = false;
++  checkInputs = [ pytestCheckHook ];
++  pytestFlagsArray = [ "zeroconf/test.py" ];
++  disabledTests = [
++    # disable tests that expect some sort of networking in the build container
++    "test_launch_and_close"
++    "test_launch_and_close_v4_v6"
++    "test_launch_and_close_v6_only"
++    "test_integration_with_listener_ipv6"
++  ];
+ 
+-  checkPhase = ''
+-    ${python.interpreter} test_zeroconf.py
+-  '';
++  pythonImportsCheck = [ "zeroconf" ];
+ 
+-  meta = with stdenv.lib; {
++  meta = with lib; {
+     description = "A pure python implementation of multicast DNS service discovery";
+     homepage = "https://github.com/jstasiak/python-zeroconf";
+     license = licenses.lgpl21;
