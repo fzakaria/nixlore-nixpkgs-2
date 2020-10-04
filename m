@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jwm: fix gettext requirement
-Date: Sun, 04 Oct 2020 19:20:49 +0000
-Message-ID: <99554.merged.1601839249@nixpkgs.nixlore.dev>
-In-Reply-To: <99554@nixpkgs.nixlore.dev>
-References: <99554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nmap: 7.80 -> 7.90
+Date: Sun, 04 Oct 2020 19:45:51 +0000
+Message-ID: <99555.merged.1601840751@nixpkgs.nixlore.dev>
+In-Reply-To: <99555@nixpkgs.nixlore.dev>
+References: <99555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99554
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99555
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 788d609c89abb0188491bc41815503bf9811eed5.
+Merged into master as 8524c682f65036f5bdc7ec362eefb98abf87c495.
