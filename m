@@ -1,21 +1,33 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lexicon: fix build, ape: fix inheritance
-Date: Sun, 04 Oct 2020 16:10:25 +0000
-Message-ID: <99571.c703277768@nixpkgs.nixlore.dev>
-In-Reply-To: <99571@nixpkgs.nixlore.dev>
-References: <99571@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.jingoo:_1.3.4_=E2=86=92_1.4.1?=
+Date: Sun, 04 Oct 2020 16:10:35 +0000
+Message-ID: <99573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99571#issuecomment-703277768
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99573
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran ofborg checkMeta locally:
-```
-[09:06:42] jon@nixos ~/projects/nixpkgs (fix-lexicon)
-$ GC_INITIAL_HEAP_SIZE=16g nix-env -f ./outpaths.nix -qaP --no-name --out-path --arg checkMeta true > out-paths
-[09:09:37] jon@nixos ~/projects/nixpkgs (fix-lexicon)
-```
-NOTE: takes >=20GB of RAM to execute that now
+###### Motivation for this change
+
+New features: https://github.com/tategakibunko/jingoo/blob/v1.4.1/CHANGES
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99573
+base-commit: e7d8f334c92de19f11cd4e3fb606c28eb206d74e
