@@ -1,15 +1,23 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monoid: 2016-07-21 -> 2018-06-03, use python3
-Date: Sun, 04 Oct 2020 19:37:32 +0000
-Message-ID: <99561.merged.1601840252@nixpkgs.nixlore.dev>
-In-Reply-To: <99561@nixpkgs.nixlore.dev>
-References: <99561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma-workspace: add systementry sessionmanagement patch
+Date: Sun, 04 Oct 2020 19:38:49 +0000
+Message-ID: <99582.c703305233@nixpkgs.nixlore.dev>
+In-Reply-To: <99582@nixpkgs.nixlore.dev>
+References: <99582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99561
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99582#issuecomment-703305233
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73eeb77394faec51fd730f9f20b2a67be09f7ca4.
+> Does this also fix the lock screen?
+
+I did not check the lock screen, I only verified the item was appearing in the login screen and application launcher.
+
+I destroyed the VM and garbage collected the store. I think I'll call it a day for now.
+
+I'll check this tomorrow night CEST (if you cannot do it by then).
+
+PTAL.
