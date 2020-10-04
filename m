@@ -1,15 +1,35 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "adsr" <adsr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bmon: fix cross-compilation
-Date: Sun, 04 Oct 2020 17:23:28 +0000
-Message-ID: <99580.c703287554@nixpkgs.nixlore.dev>
-In-Reply-To: <99580@nixpkgs.nixlore.dev>
-References: <99580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] termbox: 1.1.2 -> 1.1.3
+Date: Sun, 04 Oct 2020 17:51:08 +0000
+Message-ID: <99581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99580#issuecomment-703287554
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99581
+X-GitHub-Login: adsr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build pkgsCross.armv7l-hf-multiplatform.bmon
+Repointing repo to termbox/termbox as nsf/termbox is no longer maintained.
+
+###### Motivation for this change
+
+Update version and repo location
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99581
+base-commit: 434138ed1c9910bab927b89e9b39930685bb3a29
