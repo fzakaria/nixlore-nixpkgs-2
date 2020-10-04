@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add 'environment.opt' (similar to 'environment.etc')
-Date: Sun, 04 Oct 2020 20:28:45 +0000
-Message-ID: <99574.closed.1601843325@nixpkgs.nixlore.dev>
-In-Reply-To: <99574@nixpkgs.nixlore.dev>
-References: <99574@nixpkgs.nixlore.dev>
+Subject: Re: borgbackup: Generated start script is broken
+Date: Sun, 04 Oct 2020 20:48:42 +0000
+Message-ID: <99588.c703313991@nixpkgs.nixlore.dev>
+In-Reply-To: <99588@nixpkgs.nixlore.dev>
+References: <99588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99574
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99588#issuecomment-703313991
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Great to hear that it works now! :)
