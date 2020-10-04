@@ -1,56 +1,41 @@
-From: "AstroSnail" <AstroSnail@users.noreply.github.com>
+From: "georgewhewell" <georgewhewell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [security/acme] Enabling OCSP Must-Staple causes Lego to fail
-Date: Sun, 04 Oct 2020 18:13:13 +0000
-Message-ID: <99584@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.python-miio: fix build
+Date: Sun, 04 Oct 2020 18:20:50 +0000
+Message-ID: <99585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99584
-X-GitHub-Login: AstroSnail
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99585
+X-GitHub-Login: georgewhewell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-`security.acme.certs.<name>.ocspMustStaple = true;` causes Lego to fail.
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. In `configuration.nix` set `security.acme.certs.<name>.ocspMustStaple = true;` on an enabled certificate.
-2. Switch to this configuration.
-3. Observe `acme-<name>.service` fail. Lego complains about an unrecognized (really misplaced) `-must-staple` flag.
-
-**Expected behavior**
-The certificate will be successfully fetched, with Must-Staple enabled.
-
-**Screenshots**
-~~If applicable, add screenshots to help explain your problem.~~
-
-**Additional context**
-I think the problematic code is here:
-https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/security/acme.nix#L124
-`--must-staple` should not be in commonOpts, it should instead be in runOpts and renewOpts. Lego runs successfully when `[ "--must-staple" ]` is added to `security.acme.certs.<name>.extraLegoRunFlags` and `extraLegoRenewFlags`.
-
-**Notify maintainers**
-@aanderse @andrew-d @arianvp @emilazy @flokli @m1cr0man (the acme team)
-
-**Metadata**
+###### Motivation for this change
+python-miio does not build-
 ```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.35, NixOS, 21.03.20200915.00bf6ab (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 3.0pre20200829_f156513`
- - channels(root): `"nixos-21.03pre244932.84d74ae9c9c"`
- - channels(astro): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+ERROR: No matching distribution found for pytz<2020.0,>=2019.3 (from python-miio==0.5.3)
 ```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module: security/acme.nix
-```
+###### Things done
+patch `setup.py` so any version is allowed
+add some new dependencies
+remove failing (broken?) test
+
+testing:
+- remaining tests pass on python3.8
+- exeutables seem to function correctly
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/99584
+GitHub: https://github.com/NixOS/nixpkgs/pull/99585
+base-commit: 77cdb1f64f9e365e41beb61f1683948e6261152c
