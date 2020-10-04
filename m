@@ -1,26 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go: fix cross, enable ppc64le
-Date: Sun, 04 Oct 2020 13:18:55 +0000
-Message-ID: <99511.rc499245919@nixpkgs.nixlore.dev>
-In-Reply-To: <99511.patch.8c5f66fbdfaa@nixpkgs.nixlore.dev>
-References: <99511@nixpkgs.nixlore.dev> <99511.patch.8c5f66fbdfaa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.pymysql: 0.10.0 -> 0.10.1
+Date: Sun, 04 Oct 2020 13:21:46 +0000
+Message-ID: <99515.merged.1601817706@nixpkgs.nixlore.dev>
+In-Reply-To: <99515@nixpkgs.nixlore.dev>
+References: <99515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99511#discussion_r499245919
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99515
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/go/1.14.nix b/pkgs/development/compilers/go/1.14.nix
-> @@ -25,8 +27,11 @@ let
->      "armv5tel" = "arm";
->      "armv6l" = "arm";
->      "armv7l" = "arm";
-> +    "powerpc64le" = "ppc64le";
->    }.${platform.parsed.cpu.name} or (throw "Unsupported system");
->  
-> +  targetCC = (if stdenv.hostPlatform == stdenv.targetPlatform
-> +              then pkgsHostTarget else pkgsTargetTarget).stdenv.cc;
-
-Please have a look: cc @Ericson2314
+Merged into master as 969c5d7fb2e8fc5af32626f3c7aa6718b8d6c2b7.
