@@ -1,22 +1,31 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nzbhydra2: init at 3.8.0
-Date: Sun, 04 Oct 2020 15:03:13 +0000
-Message-ID: <99559.rc499256017@nixpkgs.nixlore.dev>
-In-Reply-To: <99559.r501631647@nixpkgs.nixlore.dev>
-References: <99559@nixpkgs.nixlore.dev> <99559.r501631647@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "python3Packages.localzone: Use dnspython_1"
+Date: Sun, 04 Oct 2020 15:08:34 +0000
+Message-ID: <99567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99559#discussion_r499256017
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99567
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-> @@ -347,6 +347,7 @@ in
->        #mailman = 316;  # removed 2019-08-30
->        zigbee2mqtt = 317;
->        # shadow = 318; # unused
-> +      nzbhydra2 = 319;
+###### Motivation for this change
 
-Instead of this you should set `users.users.nzbhydra2.isSystemUser = true;`. See https://github.com/NixOS/rfcs/blob/master/rfcs/0052-dynamic-ids.md for a full explanation.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99567
+base-commit: 1d122a89cf5f70daa8caf996d543a0e71473eed5
