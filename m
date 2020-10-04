@@ -1,17 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] haskell-language-server: Init wrapper for multiple ghc versions at 0.5.0
-Date: Sun, 04 Oct 2020 23:17:18 +0000
-Message-ID: <99519.c703330175@nixpkgs.nixlore.dev>
-In-Reply-To: <99519@nixpkgs.nixlore.dev>
-References: <99519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] sawfish: fix build by replacing gdk-pixbuf with gdk-pixbuf-xlib
+Date: Sun, 04 Oct 2020 23:41:48 +0000
+Message-ID: <99537.c703332843@nixpkgs.nixlore.dev>
+In-Reply-To: <99537@nixpkgs.nixlore.dev>
+References: <99537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99519#issuecomment-703330175
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99537#issuecomment-703332843
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have reduced the closure size to a reasonable ~330 MB. One hls binary is about 95 MB.
-
-I am eager for feedback.
+I just have to say I've never seen a fandom wiki used for an opensource project homepage https://sawfish.fandom.com/wiki/Main_Page :grin:
