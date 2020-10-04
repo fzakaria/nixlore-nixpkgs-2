@@ -1,23 +1,21 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.{abodepy,lomond}: init
-Date: Sun, 04 Oct 2020 03:38:37 +0000
-Message-ID: <99380.c703196789@nixpkgs.nixlore.dev>
-In-Reply-To: <99380@nixpkgs.nixlore.dev>
-References: <99380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-mail-exporter: 2019-07-14 -> 2020-07-16
+Date: Sun, 04 Oct 2020 03:40:58 +0000
+Message-ID: <99368.c703196960@nixpkgs.nixlore.dev>
+In-Reply-To: <99368@nixpkgs.nixlore.dev>
+References: <99368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99380#issuecomment-703196789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99368#issuecomment-703196960
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 99380` [1](https://github.com/Mic92/nixpkgs-review)
+Executes up to usage. LGTM.
 
-  5 packages built:
+Result of `nixpkgs-review pr 99368` [1](https://github.com/Mic92/nixpkgs-review)
 
-- python27Packages.lomond
-- python37Packages.abodepy
-- python37Packages.lomond
-- python38Packages.abodepy
-- python38Packages.lomond
+  1 package built:
+
+- prometheus-mail-exporter
