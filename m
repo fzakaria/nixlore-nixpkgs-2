@@ -1,15 +1,17 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aribb25: init at 0.2.7
-Date: Sat, 03 Oct 2020 05:25:47 +0000
-Message-ID: <96553.c703049614@nixpkgs.nixlore.dev>
-In-Reply-To: <96553@nixpkgs.nixlore.dev>
-References: <96553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add rtl_433 Prometheus exporter
+Date: Sun, 04 Oct 2020 01:47:01 +0000
+Message-ID: <96511.c703187281@nixpkgs.nixlore.dev>
+In-Reply-To: <96511@nixpkgs.nixlore.dev>
+References: <96511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96553#issuecomment-703049614
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96511#issuecomment-703187281
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also fixed the build for macOS.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/317
