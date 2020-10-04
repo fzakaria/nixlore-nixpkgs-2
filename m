@@ -1,50 +1,86 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python3Packages.tensorly: disable resource intensive tests
-Date: Sun, 04 Oct 2020 16:54:04 +0000
-Message-ID: <99575.patch.473e5f14e8ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python3Packages.clifford: fix tests
+Date: Sun, 04 Oct 2020 16:54:05 +0000
+Message-ID: <99575.patch.93bf51f2ea0b@nixpkgs.nixlore.dev>
 In-Reply-To: <99575@nixpkgs.nixlore.dev>
 References: <99575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99575/commits/473e5f14e8cea71a064eabbee12279bfd47f2a0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99575/commits/93bf51f2ea0b65b801f46745076707683ab80344
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tensorly/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ .../python-modules/clifford/default.nix       | 33 ++++++++++++-------
+ 1 file changed, 21 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tensorly/default.nix b/pkgs/development/python-modules/tensorly/default.nix
-index 94acabe78d2d..54f32d182c0c 100644
---- a/pkgs/development/python-modules/tensorly/default.nix
-+++ b/pkgs/development/python-modules/tensorly/default.nix
-@@ -22,7 +22,9 @@ buildPythonPackage rec {
-     sha256 = "1ml91yaxwx4msisxbm92yf22qfrscvk58f3z2r1jhi96pw2k4i7x";
+diff --git a/pkgs/development/python-modules/clifford/default.nix b/pkgs/development/python-modules/clifford/default.nix
+index 99a2126ee986..9fe60ba55da8 100644
+--- a/pkgs/development/python-modules/clifford/default.nix
++++ b/pkgs/development/python-modules/clifford/default.nix
+@@ -1,14 +1,15 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
++, isPy27
++, future
++, h5py
++, ipython
++, numba
+ , numpy
++, pytestCheckHook
+ , scipy
+ , sparse
+-, numba
+-, future
+-, h5py
+-, nose
+-, isPy27
+ }:
+ 
+ buildPythonPackage rec {
+@@ -22,27 +23,35 @@ buildPythonPackage rec {
    };
  
--  propagatedBuildInputs = [ numpy scipy sparse ];
-+  propagatedBuildInputs = [ numpy scipy sparse ]
-+    ++ lib.optionals (!doCheck) [ nose ]; # upstream added nose to install_requires
-+
-   checkInputs = [ pytest nose pytorch ];
-   # also has a cupy backend, but the tests are currently broken
-   # (e.g. attempts to access cupy.qr instead of cupy.linalg.qr)
-@@ -30,12 +32,16 @@ buildPythonPackage rec {
-   # as well as tensorflow and mxnet backends, but the tests don't
-   # seem to exercise these backend by default
+   propagatedBuildInputs = [
++    future
++    h5py
++    numba
+     numpy
+     scipy
+     sparse
+-    numba
+-    future
+-    h5py
+   ];
  
-+  # uses >= 140GB of ram to test
-+  doCheck = false;
-   checkPhase = ''
-     runHook preCheck
-     nosetests -e "test_cupy"
-     runHook postCheck
+   checkInputs = [
+-    nose
++    pytestCheckHook
++    ipython
+   ];
+ 
+-  preConfigure = ''
++  postPatch = ''
+     substituteInPlace setup.py \
+       --replace "'numba==0.43'" "'numba'"
    '';
  
-+  pythonImportsCheck = [ "tensorly" ];
+-  checkPhase = ''
+-    nosetests
++  # avoid collecting local files
++  preCheck = ''
++    cd clifford/test
+   '';
+ 
++  pytestFlagsArray = [
++    "-m \"not veryslow\""
++    "--ignore=test_algebra_initialisation.py" # fails without JIT
++    "--ignore=test_cga.py"
++  ];
 +
    meta = with lib; {
-     description = "Tensor learning in Python";
-     homepage = "https://tensorly.org/";
+     description = "Numerical Geometric Algebra Module";
+     homepage = "https://clifford.readthedocs.io";
