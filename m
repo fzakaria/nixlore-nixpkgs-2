@@ -1,35 +1,32 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kitty: 0.18.3 -> 0.19.0
-Date: Sun, 04 Oct 2020 17:11:13 +0000
-Message-ID: <99577@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kitty: disable hardening feature based on more accurate condition
+Date: Sun, 04 Oct 2020 17:11:14 +0000
+Message-ID: <99577.patch.11deddb7c801@nixpkgs.nixlore.dev>
+In-Reply-To: <99577@nixpkgs.nixlore.dev>
+References: <99577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99577/commits/11deddb7c801bbfa89e1e2695194454a36740fb2
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/kovidgoyal/kitty/releases/tag/v0.19.0
-
-This release requires a new dependency.
-There is now a flag for the build system to disable LTO. This removes the need for a patch.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The `strictoverflow` hardening feature causes a build failure when using Clang as the compiler, not just on Darwin.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99577
-base-commit: 5d993eeb849fe4b90f8723291a4987b5d5a96173
+ pkgs/applications/misc/kitty/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/kitty/default.nix b/pkgs/applications/misc/kitty/default.nix
+index 65d7df72489f..362a5285685e 100644
+--- a/pkgs/applications/misc/kitty/default.nix
++++ b/pkgs/applications/misc/kitty/default.nix
+@@ -68,7 +68,7 @@ buildPythonApplication rec {
+   ];
+ 
+   # Causes build failure due to warning
+-  hardeningDisable = stdenv.lib.optional stdenv.isDarwin "strictoverflow";
++  hardeningDisable = stdenv.lib.optional stdenv.cc.isClang "strictoverflow";
+ 
+   dontConfigure = true;
+ 
