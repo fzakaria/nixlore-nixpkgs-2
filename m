@@ -1,29 +1,23 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] plasma-workspace: add systementry sessionmanagement patch
-Date: Sun, 04 Oct 2020 23:41:32 +0000
-Message-ID: <99582.rc499301167@nixpkgs.nixlore.dev>
-In-Reply-To: <99582.rc499300451@nixpkgs.nixlore.dev>
-References: <99582@nixpkgs.nixlore.dev> <99582.rc499300451@nixpkgs.nixlore.dev>
+Date: Sun, 04 Oct 2020 23:45:19 +0000
+Message-ID: <99582.c703333209@nixpkgs.nixlore.dev>
+In-Reply-To: <99582@nixpkgs.nixlore.dev>
+References: <99582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99582#discussion_r499301167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99582#issuecomment-703333209
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/plasma-5/plasma-workspace/default.nix b/pkgs/desktops/plasma-5/plasma-workspace/default.nix
-> @@ -46,6 +46,18 @@ mkDerivation {
-> [...]
-> +      # See https://github.com/NixOS/nixpkgs/issues/98141 for more
-> +      # details.
-> +      # /!\ Remove this patch for version >= v5.19.90
-> +      fetchpatch {
-> +      name = "0003-port-systementry-to-sessionmanagement-api.patch";
-> +      url = "https://invent.kde.org/plasma/plasma-workspace/-/commit/05414ed58d43d87d907326636faac53ae2e7bd60.patch";
-> +      sha256 = "16izfcwxjkdn99j777ywjkzl01iyl542h4hpsbpkckccj7hz8sin";
-> +    })
+seems like no regressions from a program standpoint. Haven't tested
+```
+https://github.com/NixOS/nixpkgs/pull/99582
+3 packages marked as broken and skipped:
+libsForQt5.khotkeys libsForQt512.khotkeys libsForQt515.khotkeys
 
-actually, the Qt PRs will probably visit this, and might not be necessary.
-
-Too much time spent doing python PRs :)
+16 packages built:
+kde-cli-tools kdeplasma-addons kdev-php kdev-python kdevelop kdevelop-unwrapped kmenuedit krohnkite kwin-dynamic-workspaces kwin-tiling plasma5.khotkeys plasma-desktop plasma-workspace powerdevil systemsettings wacomtablet
+```
