@@ -1,56 +1,35 @@
-From: "Justin Humm" <justin.humm@posteo.de>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] monoid: 2016-07-21 -> 2018-06-03
-Date: Sun, 04 Oct 2020 14:08:59 +0000
-Message-ID: <99558.patch.d6f46d2a91b7@nixpkgs.nixlore.dev>
-In-Reply-To: <99558@nixpkgs.nixlore.dev>
-References: <99558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nzbhydra2: init at 3.8.0
+Date: Sun, 04 Oct 2020 14:10:21 +0000
+Message-ID: <99559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99558/commits/d6f46d2a91b77d46abcbcc74861ff311d9df9741
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99559
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also applied a patch, so we can build with python3Packages.fontforge, as
-fontforge doesn't have python2 bindings anymore.
----
- pkgs/data/fonts/monoid/default.nix | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/data/fonts/monoid/default.nix b/pkgs/data/fonts/monoid/default.nix
-index 22714170fa4b..a4c6449f9179 100644
---- a/pkgs/data/fonts/monoid/default.nix
-+++ b/pkgs/data/fonts/monoid/default.nix
-@@ -1,19 +1,25 @@
--{ stdenv, fetchFromGitHub, python2 }:
--# Python 3 support requires https://github.com/larsenwork/monoid/pull/233 to be merged
-+{ stdenv, fetchFromGitHub, fetchpatch, python3 }:
- 
- stdenv.mkDerivation {
-   pname = "monoid";
--  version = "2016-07-21";
-+  version = "2018-06-03";
- 
-   src = fetchFromGitHub {
-     owner = "larsenwork";
-     repo = "monoid";
--    rev = "e9d77ec18c337dc78ceae787a673328615f0b120";
--    sha256 = "07h5q6cn6jjpmxp9vyag1bxx481waz344sr2kfs7d37bba8yjydj";
-+    rev = "a331c7c5f402c449f623e0d0895bd2fd8dc30ccf";
-+    sha256 = "sha256-RV6lxv5CjywTMcuPMj6rdjLKrap7zLJ7niaNeF//U1Y=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/larsenwork/monoid/pull/233/commits/f84f2ed61301ee84dadd16351314394f22ebed2f.patch";
-+      sha256 = "sha256-CxfFHlR7TB64pvrfzVfUDkPwuRO2UdGOhXwW98c+oQU=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
--    (python2.withPackages (pp: with pp; [
-+    (python3.withPackages (pp: with pp; [
-       fontforge
-     ]))
-   ];
+Closes #76878
+
+Use the [AUR package](https://aur.archlinux.org/packages/nzbhydra2/) and [jackett.nix](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/misc/jackett.nix) as guidance on how to package NZBHydra2.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99559
+base-commit: 7e63c97223525b4dbbce6a57bfde866555d31de4
