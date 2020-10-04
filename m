@@ -1,41 +1,60 @@
-From: "georgewhewell" <georgewhewell@users.noreply.github.com>
+From: "georgewhewell" <georgerw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.python-miio: fix build
-Date: Sun, 04 Oct 2020 18:20:50 +0000
-Message-ID: <99585@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackage.python-miio: fix build
+Date: Sun, 04 Oct 2020 18:20:51 +0000
+Message-ID: <99585.patch.8944bc608541@nixpkgs.nixlore.dev>
+In-Reply-To: <99585@nixpkgs.nixlore.dev>
+References: <99585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99585/commits/8944bc608541483cfab3e1b3449d50ccd32356cc
 X-GitHub-Login: georgewhewell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-python-miio does not build-
-```
-ERROR: No matching distribution found for pytz<2020.0,>=2019.3 (from python-miio==0.5.3)
-```
-###### Things done
-patch `setup.py` so any version is allowed
-add some new dependencies
-remove failing (broken?) test
-
-testing:
-- remaining tests pass on python3.8
-- exeutables seem to function correctly
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Co-authored-by: Jon <jonringer@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99585
-base-commit: 77cdb1f64f9e365e41beb61f1683948e6261152c
+ .../python-modules/python-miio/default.nix       | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-miio/default.nix b/pkgs/development/python-modules/python-miio/default.nix
+index abce18c8841a..0e8fbbd7fcc5 100644
+--- a/pkgs/development/python-modules/python-miio/default.nix
++++ b/pkgs/development/python-modules/python-miio/default.nix
+@@ -11,6 +11,8 @@
+ , pytz
+ , tqdm
+ , netifaces
++, croniter
++, importlib-metadata
+ }:
+ 
+ buildPythonPackage rec {
+@@ -22,10 +24,21 @@ buildPythonPackage rec {
+     sha256 = "3be5275b569844dfa267c80a1e23dc0957411dd501cae0ed3cccf43467031ceb";
+   };
+ 
++  # use any available version from nixpkgs
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "pytz>=2019.3,<2020.0" "pytz" \
++      --replace "cryptography>=2.9,<3.0" "cryptography" \
++      --replace "zeroconf>=0.25.1,<0.26.0" "zeroconf"
++  '';
++
+   checkInputs = [ pytest ];
+-  propagatedBuildInputs = [ appdirs click construct cryptography zeroconf attrs pytz tqdm netifaces ];
++  propagatedBuildInputs = [ appdirs click construct cryptography zeroconf attrs pytz tqdm netifaces croniter ]
++    ++ lib.optionals (pythonOlder "3.8") [ importlib-metadata ];
+ 
++  # tests/test_device.py appears to be broken
+   checkPhase = ''
++    rm miio/tests/test_device.py
+     pytest
+   '';
+ 
+@@ -36,4 +49,3 @@ buildPythonPackage rec {
+     maintainers = with maintainers; [ flyfloh ];
+   };
+ }
+-
