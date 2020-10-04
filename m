@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hime: init at unstable-2020-06-27
-Date: Sun, 04 Oct 2020 13:13:21 +0000
-Message-ID: <98163.merged.1601817201@nixpkgs.nixlore.dev>
-In-Reply-To: <98163@nixpkgs.nixlore.dev>
-References: <98163@nixpkgs.nixlore.dev>
+Subject: Re: 20.03: `nixos-rebuild --upgrade`failing due to fontforge-20200314 build failure
+Date: Sun, 04 Oct 2020 14:33:57 +0000
+Message-ID: <98475.c703264532@nixpkgs.nixlore.dev>
+In-Reply-To: <98475@nixpkgs.nixlore.dev>
+References: <98475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98163
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98475#issuecomment-703264532
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e940c41a9ca386ee904d3a419f01fbd72d6d70e9.
+@DiegoAlbertoTorres Thanks, I opened some PRs to fix `monoid` on `nixos-20.03`, `nixos-20.09` and `nixos-unstable`.
+
+@codingkoi Any chance that you were also affected by the `monoid` package? I think it's likely and if its the case we could close this issue.
