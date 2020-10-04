@@ -1,37 +1,51 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obsidian: 0.8.15 -> 0.9.1
-Date: Sun, 04 Oct 2020 23:37:37 +0000
-Message-ID: <99599.patch.23e5db915b3f@nixpkgs.nixlore.dev>
-In-Reply-To: <99599@nixpkgs.nixlore.dev>
-References: <99599@nixpkgs.nixlore.dev>
+Subject: [20.09] nixosTests.latestKernel.hardened fails
+Date: Sun, 04 Oct 2020 23:38:42 +0000
+Message-ID: <99600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99599/commits/23e5db915b3f33d4631f27e894dee20f31c6a297
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99600
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/obsidian/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+See https://hydra.nixos.org/build/128036443. Its done it several times so far https://hydra.nixos.org/job/nixos/release-20.09/nixos.tests.latestKernel.hardened.x86_64-linux.
+It fails very early in the test (20~ secs) at this step
+```
+hidepid=2 option is applied and works
+machine: must succeed: grep -Fq hidepid=2 /proc/mounts
+machine: output: 
+Test "hidepid=2 option is applied and works" failed with error: "command `grep -Fq hidepid=2 /proc/mounts` failed (exit code 1)"
+error: 
+Traceback (most recent call last):
+  File "/nix/store/rnf8h4jq33rgc1sczhchkksgxnykar0j-nixos-test-driver/bin/.nixos-test-driver-wrapped", line 901, in run_tests
+    exec(tests, globals())
+  File "<string>", line 1, in <module>
+  File "<string>", line 21, in <module>
+  File "/nix/store/rnf8h4jq33rgc1sczhchkksgxnykar0j-nixos-test-driver/bin/.nixos-test-driver-wrapped", line 423, in succeed
+    raise Exception(
+Exception: command `grep -Fq hidepid=2 /proc/mounts` failed (exit code 1)
+```
+The code in the test in question: https://github.com/NixOS/nixpkgs/blob/77cdb1f64f9e365e41beb61f1683948e6261152c/nixos/tests/hardened.nix#L68
 
-diff --git a/pkgs/applications/misc/obsidian/default.nix b/pkgs/applications/misc/obsidian/default.nix
-index 055fc70cae7c..4e53657a7474 100644
---- a/pkgs/applications/misc/obsidian/default.nix
-+++ b/pkgs/applications/misc/obsidian/default.nix
-@@ -30,12 +30,12 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "obsidian";
--  version = "0.8.15";
-+  version = "0.9.1";
- 
-   src = fetchurl {
-     url =
-       "https://github.com/obsidianmd/obsidian-releases/releases/download/v${version}/obsidian-${version}.asar.gz";
--    sha256 = "0cbgkdbfr7w4xixzwx80q9fzsv97lahfdsd8b26m2zvyby075qzj";
-+    sha256 = "1skilcqfawvvyj9dnacsmlls55cqq6a4hzz9is165cwkyab185c5";
-   };
- 
-   nativeBuildInputs = [ makeWrapper graphicsmagick ];
+Interestingly, the regular `hardened` test doesn't fail https://hydra.nixos.org/build/128029367. So it's an issue with `latestKernel` specifically.
+
+**Expected behavior**
+:green_circle:  not :red_circle:
+
+**Notify maintainers**
+
+@joachifm @emilazy @NeQuissimus
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: nixosTests.latestKernel.hardened
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/99600
