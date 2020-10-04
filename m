@@ -1,19 +1,33 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "idontgetoutmuch" <idontgetoutmuch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nzbhydra2: init at 3.8.0
-Date: Sun, 04 Oct 2020 15:16:54 +0000
-Message-ID: <99559.r501631647@nixpkgs.nixlore.dev>
-In-Reply-To: <99559@nixpkgs.nixlore.dev>
-References: <99559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix inline-r problem
+Date: Sun, 04 Oct 2020 15:20:35 +0000
+Message-ID: <99570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99559#pullrequestreview-501631647
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99570
+X-GitHub-Login: idontgetoutmuch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
 
-The service is looking good. I have left a few comments that I think would improve it. I hope you find my comments helpful.
+Fixes https://github.com/NixOS/nixpkgs/issues/99569
 
-I generally only review modules, not packages, so we'll need to have someone review the package as well.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99570
+base-commit: ec20ddd254fb9f7438f25cf153e48a870e2cbfd9
