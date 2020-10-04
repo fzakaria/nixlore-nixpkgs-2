@@ -1,17 +1,17 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-install: use mountpoint as store
-Date: Sun, 04 Oct 2020 10:22:51 +0000
-Message-ID: <99493.c703234269@nixpkgs.nixlore.dev>
-In-Reply-To: <99493@nixpkgs.nixlore.dev>
-References: <99493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qtile: add missing python package dependencies
+Date: Sun, 04 Oct 2020 10:28:52 +0000
+Message-ID: <99538.r501610266@nixpkgs.nixlore.dev>
+In-Reply-To: <99538@nixpkgs.nixlore.dev>
+References: <99538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99493#issuecomment-703234269
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99538#pullrequestreview-501610266
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @ncfavier Glad you got it sorted out. Just to make sure I'm understanding correctly: does this fix the issue you were having?
+Approved.
 
-Yes, I was able to install the flake after adding `--impure` to the `nix build` invocation.
+Reviewed-by: kamilchm <kamilchm@users.noreply.github.com>
