@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neomutt: enable on darwin
-Date: Sat, 03 Oct 2020 18:14:05 +0000
-Message-ID: <91637.c703143229@nixpkgs.nixlore.dev>
-In-Reply-To: <91637@nixpkgs.nixlore.dev>
-References: <91637@nixpkgs.nixlore.dev>
+Subject: Re: Too many old Julia versions, 1.5 is not packaged, and all versions fail in tests
+Date: Sun, 04 Oct 2020 07:06:04 +0000
+Message-ID: <91930.c703213293@nixpkgs.nixlore.dev>
+In-Reply-To: <91930@nixpkgs.nixlore.dev>
+References: <91930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91637#issuecomment-703143229
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91930#issuecomment-703213293
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI elinks is now insecure because it depends on spidermonkey_37 which is insecure now (ever since https://github.com/NixOS/nixpkgs/commit/5ad43894f2af987ac02ea2a6c8bb9e5f4e49068d ). Switch to w3m should be no problem at all and produce almost identical results (either lynx, w3m or elinks are used for generating manual.txt out of manual.html). PR: https://github.com/NixOS/nixpkgs/pull/99497
+Is there anything presently blocking just getting julia 1.5 into nixpkgs? I don't care about BinaryBuilder.jl/the Pkg.jl ecosystem working with nixpkgs, just a good ol' fashioned julia install.
