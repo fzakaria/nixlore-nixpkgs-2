@@ -1,87 +1,97 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python3Packages.ircstates: init at 0.11.3
-Date: Sun, 04 Oct 2020 00:46:25 +0000
-Message-ID: <99521.patch.11ce4d215d61@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python3Packages.anyio: init at 2.0.2
+Date: Sun, 04 Oct 2020 00:46:26 +0000
+Message-ID: <99521.patch.13d1db923c29@nixpkgs.nixlore.dev>
 In-Reply-To: <99521@nixpkgs.nixlore.dev>
 References: <99521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99521/commits/11ce4d215d619d6b0fc7a9f716a106fff2e38731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99521/commits/13d1db923c293ec76a1ad8c5251a4d4b9305f678
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ircstates/default.nix      | 48 +++++++++++++++++++
+ .../python-modules/anyio/default.nix          | 58 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/ircstates/default.nix
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/development/python-modules/anyio/default.nix
 
-diff --git a/pkgs/development/python-modules/ircstates/default.nix b/pkgs/development/python-modules/ircstates/default.nix
+diff --git a/pkgs/development/python-modules/anyio/default.nix b/pkgs/development/python-modules/anyio/default.nix
 new file mode 100644
-index 000000000000..857b0358aff2
+index 000000000000..516b8520f00e
 --- /dev/null
-+++ b/pkgs/development/python-modules/ircstates/default.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/development/python-modules/anyio/default.nix
+@@ -0,0 +1,58 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, fetchpatch
 +, pythonOlder
-+, irctokens
-+, pendulum
-+, python
++, idna
++, sniffio
++, typing-extensions
++, curio
++, hypothesis
++, pytestCheckHook
++, trio
++, trustme
++, uvloop
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "ircstates";
-+  version = "0.11.3";
-+  disabled = pythonOlder "3.6";  # f-strings
++  pname = "anyio";
++  version = "2.0.2";
++  format = "pyproject";
++  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "jesopo";
++    owner = "agronholm";
 +    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1v8r6ma8gzvn5ym3xx9qlb0rc4l67pxr3z8njzk1ffxn1x3mxd3i";
++    rev = version;
++    sha256 = "06nazfrm2sclp3lpgsn9wl8vmqxvx36s3gr2gnqz3zhjpf3glkxv";
 +  };
 +
-+  patches = [
-+    (fetchpatch {
-+      name = "relax-pendulum-version.patch";
-+      url = "https://github.com/jesopo/ircstates/commit/f51f1b689e592020d1c91ccab6c03927aadb9f94.patch";
-+      sha256 = "0qbp3b9hlqbbx7b474q1mcgnzzzwcm4g89x26iqgmlgxzmv3y5xp";
-+    })
-+  ];
-+
 +  propagatedBuildInputs = [
-+    irctokens
-+    pendulum
++    idna
++    sniffio
++  ] ++ lib.optionals (pythonOlder "3.8") [
++    typing-extensions
 +  ];
 +
-+  checkPhase = ''
-+    ${python.interpreter} -m unittest test
-+  '';
++  checkInputs = [
++    curio
++    hypothesis
++    pytestCheckHook
++    trio
++    trustme
++    uvloop
++  ];
 +
-+  pythonImportsCheck = [ "ircstates" ];
++  pytestFlagsArray = [
++    # lots of DNS lookups
++    "--ignore=tests/test_sockets.py"
++  ];
++
++  pythonImportsCheck = [ "anyio" ];
 +
 +  meta = with lib; {
-+    description = "sans-I/O IRC session state parsing library";
++    description = "High level compatibility layer for multiple asynchronous event loop implementations on Python";
++    homepage = "https://github.com/agronholm/anyio";
 +    license = licenses.mit;
-+    homepage = "https://github.com/jesopo/ircstates";
 +    maintainers = with maintainers; [ hexa ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8e7a9247edbd..aeec113524bb 100644
+index aeec113524bb..3f7524840f86 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2965,6 +2965,8 @@ in {
+@@ -320,6 +320,8 @@ in {
  
-   irc = callPackage ../development/python-modules/irc { };
+   antlr4-python3-runtime = callPackage ../development/python-modules/antlr4-python3-runtime { antlr4 = pkgs.antlr4; };
  
-+  ircstates = callPackage ../development/python-modules/ircstates { };
++  anyio = callPackage ../development/python-modules/anyio { };
 +
-   irctokens = callPackage ../development/python-modules/irctokens { };
+   anyjson = callPackage ../development/python-modules/anyjson { };
  
-   isbnlib = callPackage ../development/python-modules/isbnlib { };
+   anytree = callPackage ../development/python-modules/anytree { inherit (pkgs) graphviz; };
