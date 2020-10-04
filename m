@@ -1,57 +1,37 @@
-From: =?utf-8?q?F=C3=A9lix_Baylac-Jacqu=C3=A9?= <felix@alternativebit.fr>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plasma-workspace: add systementry sessionmanagement patch
-Date: Sun, 04 Oct 2020 18:03:36 +0000
-Message-ID: <99582.patch.a054b43e8d4b@nixpkgs.nixlore.dev>
-In-Reply-To: <99582@nixpkgs.nixlore.dev>
-References: <99582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lm_sensors: fix cross-compilation
+Date: Sun, 04 Oct 2020 18:03:37 +0000
+Message-ID: <99583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99582/commits/a054b43e8d4b048d7c124265e542d060de63f3ad
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99583
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Systemd v246 hides the interface used by KDE to fetch the user session
-details. We're applying this commit from 5.19.90 upgrading the
-systementry applet to use the new sessionmanagement API.
+###### Motivation for this change
 
-Because of this API breakage, the "Switch User" item was absent from
-the KDE application laucher.
+`CC` and `AR` need to be specified for cross-compilation to work.
 
-See the https://github.com/NixOS/nixpkgs/issues/98141 issue for the
-full story.
+@ofborg build pkgsCross.armv7l-hf-multiplatform.lm_sensors lm_sensors
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @dtzWill @Ericson2314
+
 ---
- .../desktops/plasma-5/plasma-workspace/default.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/desktops/plasma-5/plasma-workspace/default.nix b/pkgs/desktops/plasma-5/plasma-workspace/default.nix
-index 8df146068cf2..7cd0511d2a5d 100644
---- a/pkgs/desktops/plasma-5/plasma-workspace/default.nix
-+++ b/pkgs/desktops/plasma-5/plasma-workspace/default.nix
-@@ -1,5 +1,5 @@
- {
--  mkDerivation, lib,
-+  mkDerivation, lib, fetchpatch,
- 
-   extra-cmake-modules, kdoctools,
- 
-@@ -46,6 +46,18 @@ mkDerivation {
-   patches = [
-     ./0001-startkde.patch
-     ./0002-absolute-wallpaper-install-dir.patch
-+    ( # Systemd v246 hides the interface used by KDE to fetch the
-+      # user session details.
-+      # We're applying this commit from 5.19.90 upgrading the
-+      # systementry applet to use the new sessionmanagement API.
-+      # See https://github.com/NixOS/nixpkgs/issues/98141 for more
-+      # details.
-+      # /!\ Remove this patch for version >= v5.19.90
-+      fetchpatch {
-+      name = "0003-port-systementry-to-sessionmanagement-api.patch";
-+      url = "https://invent.kde.org/plasma/plasma-workspace/-/commit/05414ed58d43d87d907326636faac53ae2e7bd60.patch";
-+      sha256 = "16izfcwxjkdn99j777ywjkzl01iyl542h4hpsbpkckccj7hz8sin";
-+    })
-   ];
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/99583
+base-commit: e8a3c739bdb4224eb7658fc3bb0e97a777ad82c7
