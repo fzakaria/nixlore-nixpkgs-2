@@ -1,27 +1,26 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Julia: reinit at latest
-Date: Sun, 04 Oct 2020 20:40:15 +0000
-Message-ID: <98043.rc499286623@nixpkgs.nixlore.dev>
-In-Reply-To: <98043.patch.20f6afdc84cb@nixpkgs.nixlore.dev>
-References: <98043@nixpkgs.nixlore.dev> <98043.patch.20f6afdc84cb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cheesecutter: unstable-2019-12-06 -> unstable-2020-04-03
+Date: Sun, 04 Oct 2020 22:24:10 +0000
+Message-ID: <97939.r501664656@nixpkgs.nixlore.dev>
+In-Reply-To: <97939@nixpkgs.nixlore.dev>
+References: <97939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98043#discussion_r499286623
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97939#pullrequestreview-501664656
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/julia/1.0.nix b/pkgs/development/compilers/julia/1.0.nix
-> @@ -1,9 +1,210 @@
-> [...]
-> +    for i in backtrace cmdlineargs; do
-> +      mv test/$i.jl{,.off}
-> +      touch test/$i.jl
-> +    done
-> +    rm stdlib/Sockets/test/runtests.jl && touch stdlib/Sockets/test/runtests.jl
-> +    rm stdlib/Distributed/test/runtests.jl && touch stdlib/Distributed/test/runtests.jl
-> +    sed -e 's/Invalid Content-Type:/invalid Content-Type:/g' -i ./stdlib/LibGit2/test/libgit2.jl
-> +    sed -e 's/Failed to resolve /failed to resolve /g' -i ./stdlib/LibGit2/test/libgit2.jl
+Approved.
 
-It looks like we're removing a good number of tests here. Why is that necessary? Are these known failures that we have existing issues for? If so it would be good to mention them here.
+Improvement over master
+shows usage
+
+```
+https://github.com/NixOS/nixpkgs/pull/97939
+1 package built:
+cheesecutter
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
