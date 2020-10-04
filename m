@@ -1,32 +1,117 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tilem: init at 2.0
-Date: Sun, 04 Oct 2020 16:06:32 +0000
-Message-ID: <99572@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tilem: init at 2.0
+Date: Sun, 04 Oct 2020 16:06:33 +0000
+Message-ID: <99572.patch.81ef443d05db@nixpkgs.nixlore.dev>
+In-Reply-To: <99572@nixpkgs.nixlore.dev>
+References: <99572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99572/commits/81ef443d05db901e0105be0b4a91a883640b23ce
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add `tilem` emulator
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99572
-base-commit: 8cae8e54a144897c1e58d0f48c3f9bc6740e1dc1
+ pkgs/misc/emulators/tilem/default.nix | 78 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 +
+ 2 files changed, 80 insertions(+)
+ create mode 100644 pkgs/misc/emulators/tilem/default.nix
+
+diff --git a/pkgs/misc/emulators/tilem/default.nix b/pkgs/misc/emulators/tilem/default.nix
+new file mode 100644
+index 000000000000..8a6c5075c9b3
+--- /dev/null
++++ b/pkgs/misc/emulators/tilem/default.nix
+@@ -0,0 +1,78 @@
++{ stdenv
++, fetchurl
++, lib
++, libarchive
++, autoreconfHook
++, pkgconfig
++, glib
++, libusb1
++, darwin
++, acl
++, lzma
++, bzip2
++, gnome2
++}:
++let
++  libticonv = stdenv.mkDerivation rec {
++    pname = "libticonv";
++    version = "1.1.5";
++    src = fetchurl {
++      url = "mirror://sourceforge/tilp/${pname}-${version}.tar.bz2";
++      sha256 = "0y080v12bm81wgjm6fnw7q0yg7scphm8hhrls9njcszj7fkscv9i";
++    };
++    nativeBuildInputs = [ autoreconfHook pkgconfig ];
++    buildInputs = [ glib ];
++    configureFlags = [ "--enable-iconv" ];
++  };
++  libticables2 = stdenv.mkDerivation rec {
++    pname = "libticables2";
++    version = "1.3.5";
++    src = fetchurl {
++      url = "mirror://sourceforge/tilp/${pname}-${version}.tar.bz2";
++      sha256 = "08j5di0cgix9vcpdv7b8xhxdjkk9zz7fqfnv3l4apk3jdr8vcvqc";
++    };
++    nativeBuildInputs = [ autoreconfHook pkgconfig ];
++    buildInputs = [ glib libusb1 ];
++    configureFlags = [ "--enable-libusb10" ];
++  };
++  libticalcs2 = stdenv.mkDerivation rec {
++    pname = "libticalcs2";
++    version = "1.1.9";
++    src = fetchurl {
++      url = "mirror://sourceforge/tilp/${pname}-${version}.tar.bz2";
++      sha256 = "08c9wgrdnyqcs45mx1bjb8riqq81bzfkhgaijxzn96rhpj40fy3n";
++    };
++    nativeBuildInputs = [ autoreconfHook pkgconfig ];
++    buildInputs = [ glib libticables2 libticonv libtifiles2 lzma bzip2 ]
++      ++ lib.optionals stdenv.isLinux [ acl ]
++      ++ lib.optionals stdenv.isDarwin [ darwin.libobjc ];
++  };
++  libtifiles2 = stdenv.mkDerivation rec {
++    pname = "libtifiles2";
++    version = "1.1.7";
++    src = fetchurl {
++      url = "mirror://sourceforge/tilp/${pname}-${version}.tar.bz2";
++      sha256 = "10n9mhlabmaw3ha5ckllxfy6fygs2pmlmj5v6w5v62bvx54kpils";
++    };
++    nativeBuildInputs = [ autoreconfHook pkgconfig ];
++    buildInputs = [ glib libticonv libarchive lzma bzip2 ];
++  };
++in
++stdenv.mkDerivation rec {
++  pname = "tilem";
++  version = "2.0";
++  src = fetchurl {
++    url = "mirror://sourceforge/${pname}/${pname}-${version}.tar.bz2";
++    sha256 = "1ba38xzhp3yf21ip3cgql6jzy49jc34sfnjsl4syxyrd81d269zw";
++  };
++  nativeBuildInputs = [ pkgconfig ];
++  buildInputs = [ glib gnome2.gtk libticonv libtifiles2 libticables2 libticalcs2 ];
++  NIX_CFLAGS_COMPILE = [ "-lm" ];
++  meta = with stdenv.lib; {
++    homepage = "http://lpg.ticalc.org/prj_tilem/";
++    description = "Emulator and debugger for Texas Instruments Z80-based graphing calculators";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ siraben ];
++    platforms = platforms.linux ++ platforms.darwin;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 672c7e5a3da3..03b3cea91f1b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7365,6 +7365,8 @@ in
+ 
+   tiledb = callPackage ../development/libraries/tiledb { };
+ 
++  tilem = callPackage ../misc/emulators/tilem { };
++
+   timemachine = callPackage ../applications/audio/timemachine { };
+ 
+   timelapse-deflicker = callPackage ../applications/graphics/timelapse-deflicker { };
