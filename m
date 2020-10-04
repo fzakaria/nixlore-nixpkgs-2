@@ -1,38 +1,42 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [20.03] python.pkgs.fontforge: disable with Python 2
-Date: Sun, 04 Oct 2020 14:08:57 +0000
-Message-ID: <99558@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python.pkgs.fontforge: disable with Python 2
+Date: Sun, 04 Oct 2020 14:08:58 +0000
+Message-ID: <99558.patch.f8d4aa5c1cbf@nixpkgs.nixlore.dev>
+In-Reply-To: <99558@nixpkgs.nixlore.dev>
+References: <99558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99558/commits/f8d4aa5c1cbf53a46293df6b542610f961194246
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Since the latest update, fontforge no longer supports building with Python 2. Let's prevent failing builds.
 
-###### Motivation for this change
-
-Addresses https://github.com/NixOS/nixpkgs/issues/98475.
-
-###### Things done
-
-Backport https://github.com/NixOS/nixpkgs/pull/93674, as the problem of fontforge lacking python2 bindings also applies to `nixos-20.03`.
-
-Also I patched `monoid` with https://github.com/NixOS/nixpkgs/pull/93674 to make it build again. Afaict this is the only remaining package using `python2Packages.fontforge`.
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit ce55b09ad5d194368f71b0c2b92bffda794076fc)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99558
-base-commit: adc7650bf25d3efec8e82088f36f3c1ef7f96d0f
+ pkgs/top-level/python-packages.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f67d9f084403..134f6197ae6c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3605,14 +3605,10 @@ in {
+ 
+   folium = callPackage ../development/python-modules/folium { };
+ 
+-  fontforge = (toPythonModule (pkgs.fontforge.override {
++  fontforge = disabledIf (!isPy3k) (toPythonModule (pkgs.fontforge.override {
+     withPython = true;
+     inherit python;
+-  })).overrideAttrs (old: {
+-    meta = old.meta // {
+-      broken = isPy38;
+-    };
+-  });
++  }));
+ 
+   fonttools = callPackage ../development/python-modules/fonttools { };
+ 
