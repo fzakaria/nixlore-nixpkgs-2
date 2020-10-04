@@ -1,15 +1,33 @@
 From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coolreader: 3.2.45 -> 3.2.49
-Date: Sun, 04 Oct 2020 12:46:59 +0000
-Message-ID: <99545.merged.1601815619@nixpkgs.nixlore.dev>
-In-Reply-To: <99545@nixpkgs.nixlore.dev>
-References: <99545@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libheif: 1.8.0 -> 1.9.1
+Date: Sun, 04 Oct 2020 12:47:35 +0000
+Message-ID: <99549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99549
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82394cec87f8275ddd1583a2b3e52d1aae7ead6a.
+###### Motivation for this change
+
+New upstream version.  Also update dependency libde265 and enable AVIF codec support.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99549
+base-commit: d568cc170a7b2134671fa25438bbaee4fef2525f
