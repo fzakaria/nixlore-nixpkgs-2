@@ -1,18 +1,27 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Terminology fails to start on Wayland: Xlib: extension "DPMS" missing on display ":0"
-Date: Sun, 04 Oct 2020 13:54:20 +0000
-Message-ID: <98659.c703259269@nixpkgs.nixlore.dev>
-In-Reply-To: <98659@nixpkgs.nixlore.dev>
-References: <98659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.merlin: 3.3.9 -> 3.4.0
+Date: Sun, 04 Oct 2020 14:40:12 +0000
+Message-ID: <98816.rc499253644@nixpkgs.nixlore.dev>
+In-Reply-To: <98816.rc498752166@nixpkgs.nixlore.dev>
+References: <98816@nixpkgs.nixlore.dev> <98816.rc498752166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98659#issuecomment-703259269
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98816#discussion_r499253644
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR https://github.com/NixOS/nixpkgs/pull/99556 fixes this issue.
+> diff --git a/pkgs/development/tools/ocaml/merlin/default.nix b/pkgs/development/tools/ocaml/merlin/default.nix
+> @@ -1,17 +1,22 @@
+> [...]
+> +  minimumOCamlVersion = "4.02.3";
+> +
+> +  patches = [
+> +    (substituteAll {
+> +      src = ./fix-paths.patch;
+> +      dot_merlin_reader = "${dot-merlin-reader}/bin/dot-merlin-reader";
+> +      dune = "${dune_2}/bin/dune";
+> +    })
 
-Tested terminology with sway. The `DISPLAY` environment variable should not be set. In my test it was not needed to set `ELM_WAYLAND`.
-![Screenshot from 2020-10-04 10-38-26](https://user-images.githubusercontent.com/1217934/95017485-f1822580-062f-11eb-95c6-200e07f0c5b9.png)
+Thanks for your detailed and convincing answer.
