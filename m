@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] polkadot: 0.2.17 -> 0.8.24
-Date: Sun, 04 Oct 2020 16:37:54 +0000
-Message-ID: <98785.r501639345@nixpkgs.nixlore.dev>
-In-Reply-To: <98785@nixpkgs.nixlore.dev>
-References: <98785@nixpkgs.nixlore.dev>
+Subject: Re: FreeCAD does not compile on 20.09, seems to be related with pyside2
+Date: Sun, 04 Oct 2020 16:52:46 +0000
+Message-ID: <98955.c703283545@nixpkgs.nixlore.dev>
+In-Reply-To: <98955@nixpkgs.nixlore.dev>
+References: <98955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98785#pullrequestreview-501639345
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98955#issuecomment-703283545
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if https://github.com/paritytech/substrate ever gets a bump to master, this build will fail (cargoDeps hash will change). Please use an immutable source like a commit or tag
+I believe this was related to one of the qt version mismatches in the python packages.  Anyhow, 1) the version mismatches have been fixed now, 2) Jon has backported the freecad update to the release channel, and 3) both `freecad` and `freecadStable` build on the `release-20.09` branch.
