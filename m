@@ -1,61 +1,55 @@
-From: "deliciouslytyped" <47436522+deliciouslytyped@users.noreply.github.com>
+From: "eliasp" <eliasp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rr: 5.3.0 +> 9ff37581 add rr-unstable until a new rr release is made
-Date: Sun, 04 Oct 2020 17:14:04 +0000
-Message-ID: <99578.patch.eaf756639f1d@nixpkgs.nixlore.dev>
-In-Reply-To: <99578@nixpkgs.nixlore.dev>
-References: <99578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/restic: correct location of cache directory
+Date: Sun, 04 Oct 2020 17:21:36 +0000
+Message-ID: <99579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99578/commits/eaf756639f1da3028e6070f2ecc693e96188c3ee
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99579
+X-GitHub-Login: eliasp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/analysis/rr/unstable.nix            | 23 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/tools/analysis/rr/unstable.nix
+###### Motivation for this change
+By default, restic determines the location of the cache based on the XDG
+base dir specification, which is `~/.cache/restic` when the environment
+variable `$XDG_CACHE_HOME` isn't set.
+As restic is executed as root by default, this resulted in the cache being
+written to `/root/.cache/restic`, which is not quite right for a system
+service and also meant, multiple backup services would use the same cache
+directory - potentially causing issues with locking, data corruption,
+etc.
 
-diff --git a/pkgs/development/tools/analysis/rr/unstable.nix b/pkgs/development/tools/analysis/rr/unstable.nix
-new file mode 100644
-index 000000000000..82b644f76ae6
---- /dev/null
-+++ b/pkgs/development/tools/analysis/rr/unstable.nix
-@@ -0,0 +1,23 @@
-+# This is a temporary copy of the default.nix in this folder, with the version updated to the current tip of rr's master branch.
-+# This exists because rr has not had a release in a long time, but there have been a lot of improvements including UX.
-+# Some of the UX improvements help prevent foot shooting.
-+# Upstream has stated that it should be fine to use master.
-+# This file, and its attribute in all-packages, can be removed once rr makes a release.
-+# For further information, please see https://github.com/NixOS/nixpkgs/issues/99535 "Improve support for the rr debugger in nixos containers"
-+
-+{ callPackage, fetchFromGitHub }:
-+
-+let
-+  rr = callPackage ./. {};
-+in
-+
-+  rr.overrideAttrs (old: {
-+    version = "unstable-2020-10-04";
-+
-+    src = fetchFromGitHub {
-+      owner = "mozilla";
-+      repo = "rr";
-+      rev = "9ff375813a740a0a6ebcdfcebc58bd61ab68c667";
-+      sha256 = "0raifs6cg5ckpi2445inhy3hfhp4p89s1lkx9z17mcc2g1c1phf5";
-+    };
-+  })
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2b4682f5c555..bf32dea737d3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11523,6 +11523,7 @@ in
-   rolespec = callPackage ../development/tools/misc/rolespec { };
- 
-   rr = callPackage ../development/tools/analysis/rr { };
-+  rr-unstable = callPackage ../development/tools/analysis/rr/unstable.nix { }; # This is a temporary attribute, please see the corresponding file for details.
- 
-   samurai = callPackage ../development/tools/build-managers/samurai { };
- 
+The goal was to ensure, restic uses the correct cache location for a
+system service - one cache per backup specification, using `/var/cache`
+as the base directory for it.
+
+systemd sets the environment variable `$CACHE_DIRECTORY` once
+`CacheDirectory=` is defined, but restic doesn't change its behavior
+based on the presence of this environment variable.
+Instead, the specifier [1] `%C` can be used to point restic explicitly
+towards the correct cache location using the `--cache-dir` argument.
+
+Furthermore, the `CacheDirectoryMode=` was set to `0700`, as the default
+of `0755` is far too open in this case, as the cache might contain
+sensitive data.
+
+[1] https://www.freedesktop.org/software/systemd/man/systemd.unit.html#Specifiers
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99579
+base-commit: 2b66bbd84570fcccfae4bbce0fd101c723bb92a0
