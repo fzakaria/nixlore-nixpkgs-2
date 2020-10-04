@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.{abodepy,lomond}: init
-Date: Sun, 04 Oct 2020 14:42:03 +0000
-Message-ID: <99380.merged.1601822523@nixpkgs.nixlore.dev>
-In-Reply-To: <99380@nixpkgs.nixlore.dev>
-References: <99380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python37Packages.seaborn: 0.10.1 -> 0.11.0
+Date: Sun, 04 Oct 2020 15:41:58 +0000
+Message-ID: <99237.merged.1601826118@nixpkgs.nixlore.dev>
+In-Reply-To: <99237@nixpkgs.nixlore.dev>
+References: <99237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99380
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99237
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 12e5973c3f16666ca711a2dc1fa5732431d0b5cf.
+Merged into master as cc287b21a7d8c201e6bd2c415a29a0f9e40592bf.
