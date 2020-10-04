@@ -1,15 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [gnome-3.38] libhandy fixes
-Date: Sun, 04 Oct 2020 23:16:19 +0000
-Message-ID: <99498.closed.1601853379@nixpkgs.nixlore.dev>
-In-Reply-To: <99498@nixpkgs.nixlore.dev>
-References: <99498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] haskell-language-server: Init wrapper for multiple ghc versions at 0.5.0
+Date: Sun, 04 Oct 2020 23:17:18 +0000
+Message-ID: <99519.c703330175@nixpkgs.nixlore.dev>
+In-Reply-To: <99519@nixpkgs.nixlore.dev>
+References: <99519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99498
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99519#issuecomment-703330175
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I have reduced the closure size to a reasonable ~330 MB. One hls binary is about 95 MB.
+
+I am eager for feedback.
