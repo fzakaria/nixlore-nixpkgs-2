@@ -1,26 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cheesecutter: unstable-2019-12-06 -> unstable-2020-04-03
-Date: Sun, 04 Oct 2020 22:24:10 +0000
-Message-ID: <97939.r501664656@nixpkgs.nixlore.dev>
-In-Reply-To: <97939@nixpkgs.nixlore.dev>
-References: <97939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Julia: reinit at latest
+Date: Sun, 04 Oct 2020 22:35:28 +0000
+Message-ID: <98043.rc499296090@nixpkgs.nixlore.dev>
+In-Reply-To: <98043.patch.868324724260@nixpkgs.nixlore.dev>
+References: <98043@nixpkgs.nixlore.dev> <98043.patch.868324724260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97939#pullrequestreview-501664656
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98043#discussion_r499296090
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/julia/default.nix b/pkgs/development/compilers/julia/default.nix
+> @@ -0,0 +1,237 @@
+> [...]
+> +    src = fetchFromGitHub {
+> +      owner = "JuliaLang";
+> +      repo = "libuv";
+> +      # Taken from https://github.com/JuliaLang/julia/blob/v1.5.2/deps/libuv.version
+> +      rev = version;
+> +      sha256 = "040l7f1hk7xyza11sry5cj4fhw05na949865axqqhxnifdvnmfji";
+> +    };
+> +    # Tests fail with this branch
 
-Improvement over master
-shows usage
-
-```
-https://github.com/NixOS/nixpkgs/pull/97939
-1 package built:
-cheesecutter
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Is there an upstream issue for this?
