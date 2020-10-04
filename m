@@ -1,33 +1,42 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "Kevin Cox" <kevincox@kevincox.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-edit: 0.6.0 -> 0.7.0
-Date: Sun, 04 Oct 2020 01:36:02 +0000
-Message-ID: <99525@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-edit: 0.6.0 -> 0.7.0
+Date: Sun, 04 Oct 2020 01:36:03 +0000
+Message-ID: <99525.patch.8d5f158fe4a5@nixpkgs.nixlore.dev>
+In-Reply-To: <99525@nixpkgs.nixlore.dev>
+References: <99525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99525/commits/8d5f158fe4a56d3d4cc36af1986b0027aaff704b
 X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Get the sort-by-default behaviour in the new version :)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99525
-base-commit: c52cce03d3b960463ac474f58cc61e0fc80c7149
+ pkgs/tools/package-management/cargo-edit/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/package-management/cargo-edit/default.nix b/pkgs/tools/package-management/cargo-edit/default.nix
+index b3449566d458..3115b720b6b8 100644
+--- a/pkgs/tools/package-management/cargo-edit/default.nix
++++ b/pkgs/tools/package-management/cargo-edit/default.nix
+@@ -4,16 +4,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-edit";
+-  version = "0.6.0";
++  version = "0.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "killercup";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "19jnvsbddn52ibjv48jyfss25gg9mmvxzfhbr7s7bqyf3bq68jbm";
++    hash = "sha256:0fh1lq793k4ddpqsf2av447hcb74vcq53afkm3g4672k48mjjw1y";
+   };
+ 
+-  cargoSha256 = "0b06jsilj87rnr1qlarn29hnz0i9p455fdxg6nf6r2fli2xpv1f0";
++  cargoSha256 = "1h1sy54p7zxijydnhzvkxli90d72biv1inni17licb0vb9dihmnf";
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ libiconv darwin.apple_sdk.frameworks.Security ];
