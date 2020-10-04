@@ -1,17 +1,15 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "aaronjanse" <aaronjanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-install: add support for flakes
-Date: Sat, 03 Oct 2020 17:05:47 +0000
-Message-ID: <95194.c703134010@nixpkgs.nixlore.dev>
-In-Reply-To: <95194@nixpkgs.nixlore.dev>
-References: <95194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] buildRustPackage: support custom targets
+Date: Sun, 04 Oct 2020 05:45:57 +0000
+Message-ID: <95542.c703206599@nixpkgs.nixlore.dev>
+In-Reply-To: <95542@nixpkgs.nixlore.dev>
+References: <95542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95194#issuecomment-703134010
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95542#issuecomment-703206599
+X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, all `nix` commands have a `--store` flag, because `--store ...` is shorthand for `--option store ...`. I'll have a PR ready shortly.
-
-EDIT: PR opened: https://github.com/NixOS/nixpkgs/pull/99493
+I have midterms on Monday and Tuesday. I hope to be able to work on this again starting Wednesday. I hope to add the example OS described by https://os.phil-opp.com/ to the tests since following that tutorial is a very popular use of bare-metal Rust.
