@@ -1,40 +1,35 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] kube3d: increase discoverability
-Date: Sun, 04 Oct 2020 14:44:53 +0000
-Message-ID: <99563@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] kube3d: nixpkgs-fmt the file to fit contributing guidelines
+Date: Sun, 04 Oct 2020 14:44:54 +0000
+Message-ID: <99563.patch.c36b5d5799ca@nixpkgs.nixlore.dev>
+In-Reply-To: <99563@nixpkgs.nixlore.dev>
+References: <99563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99563/commits/c36b5d5799ca53519f3a8938eaa63863d27e32c7
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I've searched for "k3d" previously using https://search.nixos.org but `kube3d` didn't show up so I've been maitaining my own copy of it for months :sweat_smile:
-Mentioning "k3d" in the `description` and `longDescription` should make it easier to find.
-
-###### Things done
-
-`nixpkgs-fmt`ed the file to fit with contributing guidelines.
-
-Mentioned `k3d` in the `description` and `longDescription`
-
-https://search.nixos.org can find things from either description but `nix search` just looks at the short description.
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS (x86_64)
-   - ~[ ] macOS~ Not on the platforms list
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99563
-base-commit: 292468330173cda1ae0d6cb1473d53fc82c99e90
+ pkgs/applications/networking/cluster/kube3d/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/kube3d/default.nix b/pkgs/applications/networking/cluster/kube3d/default.nix
+index 9421951547cc..ee0c67c1d51d 100644
+--- a/pkgs/applications/networking/cluster/kube3d/default.nix
++++ b/pkgs/applications/networking/cluster/kube3d/default.nix
+@@ -8,9 +8,9 @@ buildGoModule rec {
+   excludedPackages = ''tools'';
+ 
+   src = fetchFromGitHub {
+-    owner  = "rancher";
+-    repo   = "k3d";
+-    rev    = "v${version}";
++    owner = "rancher";
++    repo = "k3d";
++    rev = "v${version}";
+     sha256 = "1pq5x4fyn98f01mzfjv335gx29c61zd85qc5vhx9rk27hi825ima";
+   };
+ 
