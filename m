@@ -1,33 +1,19 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: KDE "Switch User" menu item and lock screen button no longer present after systemd 246 update
-Date: Sun, 04 Oct 2020 16:51:08 +0000
-Message-ID: <98141.c703283335@nixpkgs.nixlore.dev>
+Date: Sun, 04 Oct 2020 17:26:14 +0000
+Message-ID: <98141.c703287889@nixpkgs.nixlore.dev>
 In-Reply-To: <98141@nixpkgs.nixlore.dev>
 References: <98141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98141#issuecomment-703283335
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98141#issuecomment-703287889
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NinjaTrappeur for the detailed analysis! :smiley:
+:+1: Thanks for stating the priorities, LGTM!
 
-> To me, on the long term, it's clear we want to rely on this upstream fix to future proof the KDE<->systemd interface rather than patching our systemd derivation to force-expose a now defunct interface.
+I think I managed to cherry pick https://invent.kde.org/plasma/plasma-workspace/-/commit/05414ed58d43d87d907326636faac53ae2e7bd60; at least the build did not fail. The option 3 is looking good so far. We now need to make sure it does fix the issue in practice :)
 
-The commit to systemd says,
-
-> Backwards-compat is retained.
-
-so it's not clear to me that the change is intentional. If my patch works for us, I would open an issue upstream, as backwards-compatibility was clearly not retained. In the long term (i.e. for the `master` branch) we will just update to Plasma 5.20 when that becomes available.
-
-> 2. Bump plasma-workspace to `5.19.90` to benefit from the upstream fix. (Again, I'm not sure we can do that in such a short notice, it's up to the KDE maintainers to tell us whether this is realistic or not).
-
-This is not an option, for several reasons:
-
-1. Our stable branch version policy prohibits major version bumps.
-2. Our stable branch version policy prohibits beta versions.
-2. It's likely that `plasma-workspace-5.19.90` can't be updated in isolation and we would probably have to bump the other Plasma packages on which it depends.
-
-My preferences in order would be (3), (1), then (4). I should know by the end of the day if (1) is viable, and @NinjaTrappeur should know sooner if (3) is viable.
+I'm building a virtuabox machine with this patch applied on top of the current nixpkgs master. It's taking a while. I'll let you know how it goes when it's done.
