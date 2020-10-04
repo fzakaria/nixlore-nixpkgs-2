@@ -1,58 +1,32 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ape: don't inherit lexicon from pkgs scope
-Date: Sun, 04 Oct 2020 16:02:50 +0000
-Message-ID: <99571.patch.2e9e2a181536@nixpkgs.nixlore.dev>
-In-Reply-To: <99571@nixpkgs.nixlore.dev>
-References: <99571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tilem: init at 2.0
+Date: Sun, 04 Oct 2020 16:06:32 +0000
+Message-ID: <99572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99571/commits/2e9e2a181536b5d132a0082bee70f844dc627584
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99572
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/ape/apeclex.nix | 2 +-
- pkgs/applications/misc/ape/default.nix | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
+Add `tilem` emulator
 
-diff --git a/pkgs/applications/misc/ape/apeclex.nix b/pkgs/applications/misc/ape/apeclex.nix
-index 710ddfec9942..8accc06fac26 100644
---- a/pkgs/applications/misc/ape/apeclex.nix
-+++ b/pkgs/applications/misc/ape/apeclex.nix
-@@ -2,7 +2,7 @@
- 
- callPackage ./. {
-   pname = "ape-clex";
--  lexicon = "${attemptoClex}/clex_lexicon.pl";
-+  lexiconPath = "${attemptoClex}/clex_lexicon.pl";
-   description = "Parser for Attempto Controlled English (ACE) with a large lexicon (~100,000 entries)";
-   license = with stdenv.lib; [ licenses.lgpl3 licenses.gpl3 ];
- }
-diff --git a/pkgs/applications/misc/ape/default.nix b/pkgs/applications/misc/ape/default.nix
-index 0d8ebccb3d02..dda6c812c8d8 100644
---- a/pkgs/applications/misc/ape/default.nix
-+++ b/pkgs/applications/misc/ape/default.nix
-@@ -1,10 +1,10 @@
- { stdenv, swiProlog, makeWrapper,
-   fetchFromGitHub,
--  lexicon ? "prolog/lexicon/clex_lexicon.pl",
-+  lexiconPath ? "prolog/lexicon/clex_lexicon.pl",
-   pname ? "ape",
-   description ? "Parser for Attempto Controlled English (ACE)",
-   license ? with stdenv.lib; licenses.lgpl3
--  }:
-+}:
- 
- stdenv.mkDerivation rec {
-   inherit pname;
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
- 
-   patchPhase = ''
-     # We move the file first to avoid "same file" error in the default case
--    cp ${lexicon} new_lexicon.pl
-+    cp ${lexiconPath} new_lexicon.pl
-     rm prolog/lexicon/clex_lexicon.pl
-     cp new_lexicon.pl prolog/lexicon/clex_lexicon.pl
-   '';
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99572
+base-commit: 8cae8e54a144897c1e58d0f48c3f9bc6740e1dc1
