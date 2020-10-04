@@ -1,15 +1,15 @@
-From: "yihuang" <yihuang@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poetry2nix: fix "invalid Git revision 'master'"
-Date: Sun, 04 Oct 2020 06:21:22 +0000
-Message-ID: <99486.closed.1601792482@nixpkgs.nixlore.dev>
-In-Reply-To: <99486@nixpkgs.nixlore.dev>
-References: <99486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-install: use mountpoint as store
+Date: Sun, 04 Oct 2020 06:39:52 +0000
+Message-ID: <99493.c703211070@nixpkgs.nixlore.dev>
+In-Reply-To: <99493@nixpkgs.nixlore.dev>
+References: <99493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99486
-X-GitHub-Login: yihuang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99493#issuecomment-703211070
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ncfavier Glad you got it sorted out. Just to make sure I'm understanding correctly: does this fix the issue you were having?
