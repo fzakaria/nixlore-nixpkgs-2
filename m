@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wineStable: 5.0.0 -> 5.0.2, wine{Unstable,Staging}: 5.16 -> 5.18, wine.vkd3d: 1.1 -> 1.2
-Date: Sun, 04 Oct 2020 15:28:07 +0000
-Message-ID: <98999.merged.1601825287@nixpkgs.nixlore.dev>
-In-Reply-To: <98999@nixpkgs.nixlore.dev>
-References: <98999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] polkadot: 0.2.17 -> 0.8.24
+Date: Sun, 04 Oct 2020 15:44:50 +0000
+Message-ID: <98785.c703274017@nixpkgs.nixlore.dev>
+In-Reply-To: <98785@nixpkgs.nixlore.dev>
+References: <98785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98999
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98785#issuecomment-703274017
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76b08542650efaa12c8ad9ee53a5aaab8c182ebe.
+@FlorianFranzen the initial version of this PR was also building the runtime, but this required pulling nightly rustc with wasm environment from Mozilla overlay, and I'm not sure if this would be accepted here. In the end anyone that cares about building the runtime should probably be building from source, this is mostly for regular users that just want to sync the chain.
