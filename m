@@ -1,47 +1,42 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zoom-us: 5.3.465578.0920 -> 5.3.469451.0927
-Date: Sun, 04 Oct 2020 14:15:20 +0000
-Message-ID: <99560.patch.fe35b97d91a2@nixpkgs.nixlore.dev>
-In-Reply-To: <99560@nixpkgs.nixlore.dev>
-References: <99560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] monoid: 2016-07-21 -> 2018-06-03, use python3
+Date: Sun, 04 Oct 2020 14:28:04 +0000
+Message-ID: <99561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99560/commits/fe35b97d91a2a89689f5c1ef06f950dedcf89617
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99561
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/zoom-us/default.nix     | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-index d176b66f7e5f..3109db89ff37 100644
---- a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-@@ -15,11 +15,11 @@ assert pulseaudioSupport -> libpulseaudio != null;
- let
-   inherit (stdenv.lib) concatStringsSep makeBinPath optional;
- 
--  version = "5.3.465578.0920";
-+  version = "5.3.469451.0927";
-   srcs = {
-     x86_64-linux = fetchurl {
-       url = "https://zoom.us/client/${version}/zoom_x86_64.tar.xz";
--      sha256 = "0gqpisbzyx2xic0drvyqfbd2x2a5qcizl355qkwwibq3v24mx7kp";
-+      sha256 = "0qb9jx2zd5p6jk1g0xmh1f6xlf4gfl38ns6ixpc653qfimy8b0av";
-     };
-   };
- 
-@@ -27,8 +27,8 @@ let
-   desktopIntegration = fetchFromGitHub {
-     owner = "flathub";
-     repo = "us.zoom.Zoom";
--    rev = "0d294e1fdd2a4ef4e05d414bc680511f24d835d7";
--    sha256 = "0rm188844a10v8d6zgl2pnwsliwknawj09b02iabrvjw5w1lp6wl";
-+    rev = "25e14f8141cdc682b4f7d9ebe15608619f5a19f2";
-+    sha256 = "0w3pdd5484r3nsb4iahi37jdlm37vm1053sb8k2zlqb9s554zjwp";
-   };
- 
- in mkDerivation {
+###### Motivation for this change
+
+`monoid` is broken, as fontforge doesn't supply python2 bindings anymore.
+
+Also address https://github.com/NixOS/nixpkgs/issues/98475.
+
+###### Things done
+
+Bumped version, applied https://github.com/larsenwork/monoid/pull/233, use `python3Packages.fontforge`.
+
+This needs to be backported to `nixos-20.09`. For `nixos-20.03` see https://github.com/NixOS/nixpkgs/pull/99558.
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Also pinging @romildo as the maintainer of the package.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99561
+base-commit: 263690c110127e5557bc7f1d112f43494f0f0942
