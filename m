@@ -1,15 +1,38 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "EuAndreh" <EuAndreh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-edit: 0.6.0 -> 0.7.0
-Date: Sun, 04 Oct 2020 11:46:59 +0000
-Message-ID: <99525.merged.1601812019@nixpkgs.nixlore.dev>
-In-Reply-To: <99525@nixpkgs.nixlore.dev>
-References: <99525@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sphinx-intl: init at 2.0.1
+Date: Sun, 04 Oct 2020 11:48:17 +0000
+Message-ID: <99544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99525
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99544
+X-GitHub-Login: EuAndreh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5267963ce7cfdd99d190e5b564a363eb07de40b.
+###### Motivation for this change
+
+Add `sphinx-intl` package.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Execution of binary tested with:
+```shell
+nix-shell -I nixpkgs=. -p 'python3.withPackages (p: [ p.sphinx-intl ])' --run sphinx-intl
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99544
+base-commit: 300966468e0c90caff076da46af303dda785a9c2
