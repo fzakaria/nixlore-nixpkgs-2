@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termius: 6.1.1 -> 6.4.1
-Date: Sun, 04 Oct 2020 13:53:48 +0000
-Message-ID: <96718.merged.1601819628@nixpkgs.nixlore.dev>
-In-Reply-To: <96718@nixpkgs.nixlore.dev>
-References: <96718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/samba: remove upstream deprecated syncPasswordsByPam option
+Date: Sun, 04 Oct 2020 18:43:52 +0000
+Message-ID: <96672.c703298129@nixpkgs.nixlore.dev>
+In-Reply-To: <96672@nixpkgs.nixlore.dev>
+References: <96672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96718
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96672#issuecomment-703298129
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3f11a3da4a03ee865b5b0e1fe47c5289ee3d752.
+You missed a section
+```
+      ${optionalString config.services.samba.syncPasswordsByPam
+        "mr ${pkgs.samba}/lib/security/pam_smbpass.so,"}
+```
