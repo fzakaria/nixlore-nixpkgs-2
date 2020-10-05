@@ -1,58 +1,33 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] ape: don't inherit lexicon from pkgs scope
-Date: Mon, 05 Oct 2020 20:32:59 +0000
-Message-ID: <99659.patch.2b44c1c0e631@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] nixos-install: use mountpoint as store
+Date: Mon, 05 Oct 2020 20:33:00 +0000
+Message-ID: <99659.patch.6dc9b94ecbe5@nixpkgs.nixlore.dev>
 In-Reply-To: <99659@nixpkgs.nixlore.dev>
 References: <99659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99659/commits/2b44c1c0e631bfbdd2bdf23732d1ff53f193e327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99659/commits/6dc9b94ecbe56d9b3b50a949174bf984ba620820
 X-GitHub-Login: Luz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Otherwise, it's possible building a flake may cause the live CD to run
+out of memory.
 ---
- pkgs/applications/misc/ape/apeclex.nix | 2 +-
- pkgs/applications/misc/ape/default.nix | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ nixos/modules/installer/tools/nixos-install.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/misc/ape/apeclex.nix b/pkgs/applications/misc/ape/apeclex.nix
-index 710ddfec9942..8accc06fac26 100644
---- a/pkgs/applications/misc/ape/apeclex.nix
-+++ b/pkgs/applications/misc/ape/apeclex.nix
-@@ -2,7 +2,7 @@
- 
- callPackage ./. {
-   pname = "ape-clex";
--  lexicon = "${attemptoClex}/clex_lexicon.pl";
-+  lexiconPath = "${attemptoClex}/clex_lexicon.pl";
-   description = "Parser for Attempto Controlled English (ACE) with a large lexicon (~100,000 entries)";
-   license = with stdenv.lib; [ licenses.lgpl3 licenses.gpl3 ];
- }
-diff --git a/pkgs/applications/misc/ape/default.nix b/pkgs/applications/misc/ape/default.nix
-index 0d8ebccb3d02..dda6c812c8d8 100644
---- a/pkgs/applications/misc/ape/default.nix
-+++ b/pkgs/applications/misc/ape/default.nix
-@@ -1,10 +1,10 @@
- { stdenv, swiProlog, makeWrapper,
-   fetchFromGitHub,
--  lexicon ? "prolog/lexicon/clex_lexicon.pl",
-+  lexiconPath ? "prolog/lexicon/clex_lexicon.pl",
-   pname ? "ape",
-   description ? "Parser for Attempto Controlled English (ACE)",
-   license ? with stdenv.lib; licenses.lgpl3
--  }:
-+}:
- 
- stdenv.mkDerivation rec {
-   inherit pname;
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
- 
-   patchPhase = ''
-     # We move the file first to avoid "same file" error in the default case
--    cp ${lexicon} new_lexicon.pl
-+    cp ${lexiconPath} new_lexicon.pl
-     rm prolog/lexicon/clex_lexicon.pl
-     cp new_lexicon.pl prolog/lexicon/clex_lexicon.pl
-   '';
+diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
+index a180d1bc4c19..90555f145803 100644
+--- a/nixos/modules/installer/tools/nixos-install.sh
++++ b/nixos/modules/installer/tools/nixos-install.sh
+@@ -153,7 +153,7 @@ if [[ -z $system ]]; then
+     else
+         echo "building the flake in $flake..."
+         nix "${flakeFlags[@]}" build "$flake#$flakeAttr.config.system.build.toplevel" \
+-            --extra-substituters "$sub" "${verbosity[@]}" \
++            --store "$mountPoint" --extra-substituters "$sub" "${verbosity[@]}" \
+             "${extraBuildFlags[@]}" "${lockFlags[@]}" --out-link "$outLink"
+     fi
+     system=$(readlink -f "$outLink")
