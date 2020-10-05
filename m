@@ -1,85 +1,43 @@
-From: "Matt Huszagh" <huszaghmatt@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.skidl: init at unstable-2020-09-15
-Date: Mon, 05 Oct 2020 17:01:29 +0000
-Message-ID: <99634.patch.fbb28d76ace9@nixpkgs.nixlore.dev>
-In-Reply-To: <99634@nixpkgs.nixlore.dev>
-References: <99634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] update-python-libraries: add github fetcher
+Date: Mon, 05 Oct 2020 17:15:20 +0000
+Message-ID: <99635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99634/commits/fbb28d76ace9889d59c707b2c77ba8f5e6194b0b
-X-GitHub-Login: matthuszagh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99635
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/skidl/default.nix          | 46 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/skidl/default.nix
+### Motivation for this change
+was tired of it only supporting pypi
 
-diff --git a/pkgs/development/python-modules/skidl/default.nix b/pkgs/development/python-modules/skidl/default.nix
-new file mode 100644
-index 000000000000..3d2007732e8c
---- /dev/null
-+++ b/pkgs/development/python-modules/skidl/default.nix
-@@ -0,0 +1,46 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, requests
-+, future
-+, kinparse
-+, enum34
-+, pyspice
-+, graphviz
-+, pillow
-+, cffi
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "skidl";
-+  version = "unstable-2020-09-15";
-+
-+  src = fetchFromGitHub {
-+    owner = "xesscorp";
-+    repo = "skidl";
-+    rev = "551bdb92a50c0894b0802c0a89b4cb62a5b4038f";
-+    sha256 = "1g65cyxpkqshgsggav2q3f76rbj5pzh7sacyhmhzvfz4zfarkcxk";
-+  };
-+
-+  propagatedBuildInputs = [
-+    requests
-+    future
-+    kinparse
-+    enum34
-+    pyspice
-+    graphviz
-+    pillow
-+    cffi
-+  ];
-+
-+  # Checks require availability of the kicad symbol libraries.
-+  doCheck = false;
-+  pythonImportsCheck = [ "skidl" ];
-+
-+  meta = with lib; {
-+    description = "SKiDL is a module that extends Python with the ability to design electronic circuits";
-+    homepage = "https://xesscorp.github.io/skidl/docs/_site/";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ matthuszagh ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cb12f1304114..e1ae539fb6f8 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6542,6 +6542,8 @@ in {
-     jre = pkgs.jre8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
-   };
- 
-+  skidl = callPackage ../development/python-modules/skidl { };
-+
-   sklearn-deap = callPackage ../development/python-modules/sklearn-deap { };
- 
-   skorch = callPackage ../development/python-modules/skorch { };
+I use the `nix eval -f <NIXPKGS_ROOT>/default.nix python3Packages.<package>.src.meta.homepage` to determine the owner and repo. NIXPKGS_ROOT is determined from script location, not an environment variable though.
+
+Some limitations:
+  - If the attr  name and directory name differ, it will fail the update
+  - can't handle "unstable" checkouts due to version logic not being able to handle it ('2018-08-22' vs '1.2.1')?
+  - If a package is disabled for python3, it will also fail due to the evaluation will throw the "<pname> is not supported for python3.8"
+    - Maybe this is a plus? a previously python2-only library will probably need some manual work to get working.
+  - If `GITHUB_API_TOKEN` (taken from vim plugin conventions) is not given, then user will be limited to 100 api requests; instead of 5000
+
+If an update does fail, the entire update job will still succeed, similar to existing behavior.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99635
+base-commit: 6bfc199531d12b716dd328765599930f5809dccb
