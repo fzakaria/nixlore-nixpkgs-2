@@ -1,27 +1,47 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "rapenne-s" <rapenne-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [No Merge] pythonPackages.*: bump minor versions
-Date: Mon, 05 Oct 2020 22:05:51 +0000
-Message-ID: <99636.rc499898459@nixpkgs.nixlore.dev>
-In-Reply-To: <99636.patch.b90ab189b8b0@nixpkgs.nixlore.dev>
-References: <99636@nixpkgs.nixlore.dev> <99636.patch.b90ab189b8b0@nixpkgs.nixlore.dev>
+Subject: Pantheon: can't login after suspend/resume
+Date: Mon, 05 Oct 2020 22:06:02 +0000
+Message-ID: <99668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99636#discussion_r499898459
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99668
+X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ipfsapi/default.nix b/pkgs/development/python-modules/ipfsapi/default.nix
-> @@ -8,14 +8,14 @@
-> [...]
->    disabled = isPy27;
->  
->    src = fetchFromGitHub {
->      owner = "ipfs";
->      repo = "py-ipfs-api";
->      rev = "0c485544a114f580c65e2ffbb5782efbf7fd9f61";
-> -    sha256 = "1v7f77cv95yv0v80gisdh71mj7jcq41xcfip6bqm57zfdbsa0xpn";
-> +    sha256 = "0asxl1wjp1g91an3s44rvma1xq2yxcdn94ridpjaazl6mghli9y2";
+**Describe the bug**
 
-hmm, this isn't right. should be `rev = version;`
+Using nixos-unstable channel, I can't log back into my pantheon session after a suspend/resume.
+I can reproduce this on 3 laptops.
+
+**To Reproduce**
+
+Define pantheon as the default desktop manager, don't enable lightdm or sddm (it's implied by pantheon)
+`services.xserver.desktopManager.pantheon.enable = true;`
+
+Log in your session, suspend computer and resume. On the login screen, when you type your password you get an error "Unable to Log In, starting the session has failed" with details "Session returned error code 1"
+
+**Expected behavior**
+
+User log back into their session
+
+**Screenshots**
+
+Can't take a picture because I can't log back.
+
+**Notify maintainers**
+@worldofpeace 
+
+**Metadata**
+
+- system: `"x86_64-linux"`
+- host os: `Linux 5.4.67, NixOS, 21.03pre244932.84d74ae9c9c (Okapi)`
+- multi-user?: `yes`
+- sandbox: `yes`
+- version: `nix-env (Nix) 2.3.7`
+- channels(root): `"nixos-21.03pre244932.84d74ae9c9c"`
+- nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/99668
