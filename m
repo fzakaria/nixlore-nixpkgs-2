@@ -1,17 +1,26 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "jerbaroo" <jerbaroo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/installer: use the configured nix package for nixos-install
-Date: Mon, 05 Oct 2020 17:27:33 +0000
-Message-ID: <99615.c703775454@nixpkgs.nixlore.dev>
-In-Reply-To: <99615@nixpkgs.nixlore.dev>
-References: <99615@nixpkgs.nixlore.dev>
+Subject: Add multilockscreen package
+Date: Mon, 05 Oct 2020 17:28:26 +0000
+Message-ID: <99637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99615#issuecomment-703775454
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99637
+X-GitHub-Login: jerbaroo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we made a conscious decision to use `pkgs.nixUnstable` rather than the configured Nix package.
+**Project description**
+Multilockscreen is a lock screen that is a fork of betterlockscreen but with much improved multi monitor support.
 
-Unless I'm mistaken (entirely possible), our ISOs don't use `nixUnstable`. This means users would have to create their own ISO in order to install their flakes-based config. By adding `pkgs.nixUnstable` to the PATH, it will always be possible to install a flakes-based machine.
+@kylesferrazza has already created a Nix package which should be the majority of the work: https://github.com/kylesferrazza/nix/blob/master/overlay/multilockscreen/default.nix
+
+**Metadata**
+
+* homepage URL: https://github.com/jeffmhubbard/multilockscreen
+* source URL: https://github.com/jeffmhubbard/multilockscreen
+* license: mit
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/99637
