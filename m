@@ -1,23 +1,32 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-workspace: add systementry sessionmanagement patch
-Date: Sun, 04 Oct 2020 23:45:19 +0000
-Message-ID: <99582.c703333209@nixpkgs.nixlore.dev>
-In-Reply-To: <99582@nixpkgs.nixlore.dev>
-References: <99582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] blackfire: init at 1.44.0
+Date: Mon, 05 Oct 2020 00:17:04 +0000
+Message-ID: <99601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99582#issuecomment-703333209
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99601
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-seems like no regressions from a program standpoint. Haven't tested
-```
-https://github.com/NixOS/nixpkgs/pull/99582
-3 packages marked as broken and skipped:
-libsForQt5.khotkeys libsForQt512.khotkeys libsForQt515.khotkeys
+###### Motivation for this change
+Adds [Blackfire](https://blackfire.io), a proprietary profiler for PHP and other languages.
 
-16 packages built:
-kde-cli-tools kdeplasma-addons kdev-php kdev-python kdevelop kdevelop-unwrapped kmenuedit krohnkite kwin-dynamic-workspaces kwin-tiling plasma5.khotkeys plasma-desktop plasma-workspace powerdevil systemsettings wacomtablet
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99601
+base-commit: c7f33a55b0d8dd977395323adc1a652ea866bf4a
