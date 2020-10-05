@@ -1,30 +1,32 @@
-From: "Sumner Evans" <me@sumnerevans.com>
+From: "matthuszagh" <matthuszagh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] sublime-music: add sumnerevans as maintainer
-Date: Mon, 05 Oct 2020 21:42:47 +0000
-Message-ID: <99663.patch.f5ae7e4dd77d@nixpkgs.nixlore.dev>
-In-Reply-To: <99663@nixpkgs.nixlore.dev>
-References: <99663@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ngspice: 31 -> 32
+Date: Mon, 05 Oct 2020 21:44:06 +0000
+Message-ID: <99664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99663/commits/f5ae7e4dd77dc08994d817c522f7b47200e2fb3c
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99664
+X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/sublime-music/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Updates ngspice to v32.
 
-diff --git a/pkgs/applications/audio/sublime-music/default.nix b/pkgs/applications/audio/sublime-music/default.nix
-index ec3956c5109b..f584b13a2922 100644
---- a/pkgs/applications/audio/sublime-music/default.nix
-+++ b/pkgs/applications/audio/sublime-music/default.nix
-@@ -71,6 +71,6 @@ python3Packages.buildPythonApplication rec {
-     description = "GTK3 Subsonic/Airsonic client";
-     homepage = "https://sublimemusic.app/";
-     license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ albakham ];
-+    maintainers = with maintainers; [ albakham sumnerevans ];
-   };
- }
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99664
+base-commit: e0c48efc170866a8889b6b758aac10e6d04a4d9b
