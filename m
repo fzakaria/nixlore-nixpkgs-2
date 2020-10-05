@@ -1,16 +1,15 @@
-From: "jorsn" <jorsn@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: picard crashes: Could not find the Qt platform plugin "xcb"
-Date: Mon, 05 Oct 2020 12:39:03 +0000
-Message-ID: <99458.c703604387@nixpkgs.nixlore.dev>
-In-Reply-To: <99458@nixpkgs.nixlore.dev>
-References: <99458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qutebrowser: downgrade Qt to 5.14
+Date: Mon, 05 Oct 2020 13:01:39 +0000
+Message-ID: <99456.c703616402@nixpkgs.nixlore.dev>
+In-Reply-To: <99456@nixpkgs.nixlore.dev>
+References: <99456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99458#issuecomment-703604387
-X-GitHub-Login: jorsn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99456#issuecomment-703616402
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TeXmacs is unrelated. The problem here is that the package uses another qt5 version than pyqt5.
-The TeXmacs package uses still qt4, which isn't overridden in `python*Packages`.
+Hi, thank you for chiming in. I didn't most of the issue were already resolved, I'll take a look at the patch and consider porting it.
