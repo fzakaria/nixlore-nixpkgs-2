@@ -1,21 +1,22 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/installer: use the configured nix package for nixos-install
-Date: Mon, 05 Oct 2020 18:09:21 +0000
-Message-ID: <99615.c703798516@nixpkgs.nixlore.dev>
-In-Reply-To: <99615@nixpkgs.nixlore.dev>
-References: <99615@nixpkgs.nixlore.dev>
+Date: Mon, 05 Oct 2020 18:10:15 +0000
+Message-ID: <99615.rc499781026@nixpkgs.nixlore.dev>
+In-Reply-To: <99615.rc499779090@nixpkgs.nixlore.dev>
+References: <99615@nixpkgs.nixlore.dev> <99615.rc499779090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99615#issuecomment-703798516
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99615#discussion_r499781026
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @ma27
-> I'm not a RM, but is there anything wrong with shipping another ISO with "experimental stuff" which uses e.g. nixUnstable by default?
+> diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
+> @@ -23,7 +23,7 @@ let
+>      inherit (pkgs) runtimeShell;
+>      nix = config.nix.package.out;
+>      path = makeBinPath [
+> -      pkgs.nixUnstable
 
-> @andir 
-> As far as I am concerned add as nixos-install-flaky command that can be enabled via a NixOS option and we enable that in the official install images. I just don't want a second version that'll never be used on my installed systems.
-
-I'd be fine with a `nixos-install-flake` in the installer ISO and an option.
+Yeah, I was wondering how that path thing there actually worked and didn't came to a conclusion.
