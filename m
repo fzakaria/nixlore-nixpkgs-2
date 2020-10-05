@@ -1,37 +1,36 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] python3Packages.ipython: 7.17.0 -> 7.18.1
-Date: Mon, 05 Oct 2020 17:23:45 +0000
-Message-ID: <99636.patch.e942b67d6be1@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] python3Packages.iso8601: 0.1.12 -> 0.1.13
+Date: Mon, 05 Oct 2020 17:23:46 +0000
+Message-ID: <99636.patch.19c91ae1ea49@nixpkgs.nixlore.dev>
 In-Reply-To: <99636@nixpkgs.nixlore.dev>
 References: <99636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99636/commits/e942b67d6be199eaafecc907505845689522f70b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99636/commits/19c91ae1ea492b76c587503f0f751ebd99bd37d4
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ipython/default.nix | 4 ++--
+ pkgs/development/python-modules/iso8601/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ipython/default.nix b/pkgs/development/python-modules/ipython/default.nix
-index 1f1a50363f9d..569bf3be6770 100644
---- a/pkgs/development/python-modules/ipython/default.nix
-+++ b/pkgs/development/python-modules/ipython/default.nix
-@@ -22,12 +22,12 @@
+diff --git a/pkgs/development/python-modules/iso8601/default.nix b/pkgs/development/python-modules/iso8601/default.nix
+index 28f8db12895a..b83374fff3e1 100644
+--- a/pkgs/development/python-modules/iso8601/default.nix
++++ b/pkgs/development/python-modules/iso8601/default.nix
+@@ -6,11 +6,11 @@
  
  buildPythonPackage rec {
-   pname = "ipython";
--  version = "7.17.0";
-+  version = "7.18.1";
-   disabled = pythonOlder "3.7";
+   pname = "iso8601";
+-  version = "0.1.12";
++  version = "0.1.13";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "b70974aaa2674b05eb86a910c02ed09956a33f2dd6c71afc60f0b128a77e7f28";
-+    sha256 = "a331e78086001931de9424940699691ad49dfb457cea31f5471eae7b78222d5e";
+-    sha256 = "49c4b20e1f38aa5cf109ddcd39647ac419f928512c869dc01d5c7098eddede82";
++    sha256 = "f7dec22af52025d4526be94cc1303c7d8f5379b746a3f54a8c8446384392eeb1";
    };
  
-   prePatch = lib.optionalString stdenv.isDarwin ''
+   checkInputs = [ pytest ];
