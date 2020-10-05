@@ -1,17 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "glittershark" <glittershark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitlab: Support pages
-Date: Mon, 05 Oct 2020 12:24:35 +0000
-Message-ID: <93426.r502000534@nixpkgs.nixlore.dev>
-In-Reply-To: <93426@nixpkgs.nixlore.dev>
-References: <93426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] graalvm{8,11}-ce: init at 20.1.0
+Date: Mon, 05 Oct 2020 13:49:03 +0000
+Message-ID: <93139.c703644738@nixpkgs.nixlore.dev>
+In-Reply-To: <93139@nixpkgs.nixlore.dev>
+References: <93139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93426#pullrequestreview-502000534
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93139#issuecomment-703644738
+X-GitHub-Login: glittershark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
+I'll just open a new one. thanks :smile:
