@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tests/hardened: Fix usage with 5.8
-Date: Mon, 05 Oct 2020 14:37:16 +0000
-Message-ID: <99622.c703674694@nixpkgs.nixlore.dev>
-In-Reply-To: <99622@nixpkgs.nixlore.dev>
-References: <99622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: show CanMultiSession again
+Date: Mon, 05 Oct 2020 14:49:37 +0000
+Message-ID: <99621.merged.1601909377@nixpkgs.nixlore.dev>
+In-Reply-To: <99621@nixpkgs.nixlore.dev>
+References: <99621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99622#issuecomment-703674694
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99621
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On master, the test should fail earlier actually, because of #99624
+Merged into staging as b8318e2e5a49228c6642de3c4e65b5d1620ea561.
