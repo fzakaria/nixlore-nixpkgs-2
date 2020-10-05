@@ -1,36 +1,21 @@
-From: "JesusMtnez" <jesusmartinez93@gmail.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coursier: 2.0.0-RC6-27 -> 2.0.0
-Date: Mon, 05 Oct 2020 09:32:19 +0000
-Message-ID: <99614.patch.d21f278bceb9@nixpkgs.nixlore.dev>
-In-Reply-To: <99614@nixpkgs.nixlore.dev>
-References: <99614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] termbox: 1.1.2 -> 1.1.3
+Date: Mon, 05 Oct 2020 09:48:19 +0000
+Message-ID: <99581.c703525208@nixpkgs.nixlore.dev>
+In-Reply-To: <99581@nixpkgs.nixlore.dev>
+References: <99581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99614/commits/d21f278bceb9784c3aa16d6827dfcf87aa5becbd
-X-GitHub-Login: JesusMtnez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99581#issuecomment-703525208
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/coursier/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I looked around a bit and
 
-diff --git a/pkgs/development/tools/coursier/default.nix b/pkgs/development/tools/coursier/default.nix
-index 62eec811f31a..46c57607a51e 100644
---- a/pkgs/development/tools/coursier/default.nix
-+++ b/pkgs/development/tools/coursier/default.nix
-@@ -8,11 +8,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "coursier";
--  version = "2.0.0-RC6-27";
-+  version = "2.0.0";
- 
-   src = fetchurl {
-     url = "https://github.com/coursier/coursier/releases/download/v${version}/coursier";
--    sha256 = "1f98gsbxpha54nplw6y9hf338alwj2aalgr59fl51zjg1axs6cv6";
-+    sha256 = "07j113cszd4wggm8js4jl1lhg88mfs46nl2xf1733icz7p5rvjim";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+* freebsd ports just moved it to the new repo: https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=249672
+* termbox-haskell was moved under github.com/termbox by its author
+* the new termbox/termbox maintainer already contributed to he project before the fork and maintains a text editor based on termbox that's packaged on many distros
+
+So I guess that's enough for trust, but it doesn't seem to be that established yet (for example of the two dependent packages in nixpkgs, only one points to the fork)
