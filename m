@@ -1,36 +1,38 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] python3Packages.elasticsearch-dsl: 7.2.1 -> 7.3.0
-Date: Mon, 05 Oct 2020 17:22:57 +0000
-Message-ID: <99636.patch.6acd982d9ecc@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] python3Packages.enamlx: 0.4.1 -> 0.4.3
+Date: Mon, 05 Oct 2020 17:22:58 +0000
+Message-ID: <99636.patch.4f37ed52b5e0@nixpkgs.nixlore.dev>
 In-Reply-To: <99636@nixpkgs.nixlore.dev>
 References: <99636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99636/commits/6acd982d9eccb97e16c25771a60bb0345eafd476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99636/commits/4f37ed52b5e086808e4afe3218926b6f4f054d45
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/elasticsearch-dsl/default.nix | 4 ++--
+ pkgs/development/python-modules/enamlx/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/elasticsearch-dsl/default.nix b/pkgs/development/python-modules/elasticsearch-dsl/default.nix
-index 68d658f4989e..06c4e4045ce1 100644
---- a/pkgs/development/python-modules/elasticsearch-dsl/default.nix
-+++ b/pkgs/development/python-modules/elasticsearch-dsl/default.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/development/python-modules/enamlx/default.nix b/pkgs/development/python-modules/enamlx/default.nix
+index dbf54aac40ed..a9cfafa020e2 100644
+--- a/pkgs/development/python-modules/enamlx/default.nix
++++ b/pkgs/development/python-modules/enamlx/default.nix
+@@ -8,13 +8,13 @@
  
  buildPythonPackage rec {
-   pname = "elasticsearch-dsl";
--  version = "7.2.1";
-+  version = "7.3.0";
+   pname = "enamlx";
+-  version = "0.4.1";
++  version = "0.4.3";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1e345535164cb684de4b825e1d0daf81b75554b30d3905446584a9e4af0cc3e7";
-+    sha256 = "0ed75f6ff037e36b2397a8e92cae0ddde79b83adc70a154b8946064cb62f7301";
+   src = fetchFromGitHub {
+     owner = "frmdstryr";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0yh7bw9ibk758bym5w2wk7sifghf1hkxa8sd719q8nsz279cpfc0";
++    sha256 = "1rlrx3cw6h1zl9svnqbzwdfy8469qa1y7w6576lbhdwpfhpipscy";
    };
  
-   propagatedBuildInputs = [ elasticsearch python-dateutil six ]
+   propagatedBuildInputs = [
