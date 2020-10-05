@@ -1,27 +1,17 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cagebreak: init at 1.4.2
-Date: Mon, 05 Oct 2020 02:46:55 +0000
-Message-ID: <99604.rc499323924@nixpkgs.nixlore.dev>
-In-Reply-To: <99604.patch.c9cea8264e5b@nixpkgs.nixlore.dev>
-References: <99604@nixpkgs.nixlore.dev> <99604.patch.c9cea8264e5b@nixpkgs.nixlore.dev>
+Date: Mon, 05 Oct 2020 02:49:36 +0000
+Message-ID: <99604.c703368193@nixpkgs.nixlore.dev>
+In-Reply-To: <99604@nixpkgs.nixlore.dev>
+References: <99604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99604#discussion_r499323924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99604#issuecomment-703368193
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/cagebreak.nix b/nixos/tests/cagebreak.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +  in ''
-> +    start_all()
-> +    machine.wait_for_unit("multi-user.target")
-> +    # with subtest("ensure cagebreak starts"):
-> +    machine.wait_for_file("/run/user/${toString user.uid}/wayland-0.lock")
-> +    # with subtest("ensure xwayland works with xterm"):
-> +    # machine.send_key("ctrl-t")
-> +    # machine.send_key("t")
+> In order to test the binary, the user MUST create the file $XDG_CONFIG_HOME/cagebreak/config otherwise the program segfaults.
 
-maybe it would be a good idea to test something that doesn't need xwayland as well
+That sounds like a bug. Ideally it could have a settings to default when there are none (and then write those out), but not segfault. We should open a bug.
