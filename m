@@ -1,27 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [No Merge] pythonPackages.*: bump minor versions
-Date: Mon, 05 Oct 2020 23:04:44 +0000
-Message-ID: <99636.rc499918339@nixpkgs.nixlore.dev>
-In-Reply-To: <99636.rc499914204@nixpkgs.nixlore.dev>
-References: <99636@nixpkgs.nixlore.dev> <99636.rc499914204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pineapple: init at 1174
+Date: Mon, 05 Oct 2020 23:06:56 +0000
+Message-ID: <99656.c703935760@nixpkgs.nixlore.dev>
+In-Reply-To: <99656@nixpkgs.nixlore.dev>
+References: <99656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99636#discussion_r499918339
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99656#issuecomment-703935760
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/azure-mgmt-commerce/default.nix b/pkgs/development/python-modules/azure-mgmt-commerce/default.nix
-> @@ -10,13 +10,13 @@
-> [...]
->    src = fetchFromGitHub {
->      owner = "Azure";
->      repo = "azure-sdk-for-python";
-> -    rev = "ee5b47525d6c1eae3b1fd5f65b0421eab62a6e6f";
-> -    sha256 = "0xzdn7da5c3q5knh033vbsqk36vwbm75cx8vf10x0yj58krb4kn4";
-> +    rev = "azure-core_${version}";
-> +    sha256 = "1nx0mwkvwy34dpmkp3gbbjxvz12cnj2xr8lrxg1hq9clqkrl9yl5";
->    };
+>  👍 
+>
+> A shame things didn't work out with #84117 yet. I assume at some point in the future the plan is to build from source, right?
 
-I'm leaning towards just using fetchpypi, as I don't think tests are ran anyway
+Yes, though for now i hope this is fine. Building from source has proven to be quite a bit of trouble, which i currently do not have the time to get working. I definitely plan to do this in the future.
+
+> This is normal, running official games requires dumping the keys from a Switch so yuzu can decrypt the game files. Homebrew applications may not need this, but I'm not 100% sure about that.
+
+Homebrew applications indeed do not need this. These fuses (or keys) are used to decrypt Nintendo's propietary formats for their games. For legal reasons, they are not provided with the emulator.
