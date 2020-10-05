@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify-tui: 0.21.0 -> 0.22.0
-Date: Mon, 05 Oct 2020 13:57:20 +0000
-Message-ID: <99626.merged.1601906240@nixpkgs.nixlore.dev>
-In-Reply-To: <99626@nixpkgs.nixlore.dev>
-References: <99626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nextcloud20: init
+Date: Mon, 05 Oct 2020 14:02:55 +0000
+Message-ID: <99596.rc499622385@nixpkgs.nixlore.dev>
+In-Reply-To: <99596.rc499380164@nixpkgs.nixlore.dev>
+References: <99596@nixpkgs.nixlore.dev> <99596.rc499380164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99626
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99596#discussion_r499622385
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2bb4af48d26ed091e5674394bacbf8d488c7939.
+> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+> @@ -330,37 +330,27 @@ in {
+> [...]
+> -
+> -          You're currently deploying an older version of Nextcloud. This may be needed
+> -          since Nextcloud doesn't allow major version upgrades that skip multiple
+> -          versions (i.e. an upgrade from 16 is possible to 17, but not 16 to 18).
+> -
+> -          It is assumed that Nextcloud will be upgraded from version 16 to 17.
+> +      warnings = let
+> +        upgradeWarning = major: latest: nixos:
+
+I think if we have `latest` that `major` would be better understandable as `current`.
