@@ -1,38 +1,21 @@
-From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-compliance: fix build
-Date: Mon, 05 Oct 2020 18:09:00 +0000
-Message-ID: <99643.patch.259f7224378a@nixpkgs.nixlore.dev>
-In-Reply-To: <99643@nixpkgs.nixlore.dev>
-References: <99643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/installer: use the configured nix package for nixos-install
+Date: Mon, 05 Oct 2020 18:09:21 +0000
+Message-ID: <99615.c703798516@nixpkgs.nixlore.dev>
+In-Reply-To: <99615@nixpkgs.nixlore.dev>
+References: <99615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99643/commits/259f7224378a2ed588d769027ead2e6b398c990b
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99615#issuecomment-703798516
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Disables lock of pythonPackages.ipython to allow
-    building with what's in nixpkgs
+> @ma27
+> I'm not a RM, but is there anything wrong with shipping another ISO with "experimental stuff" which uses e.g. nixUnstable by default?
 
-(cherry picked from commit 85ce3805647d12397969d87504493158d726ad1f)
----
- .../networking/cluster/terraform-compliance/default.nix      | 5 +++++
- 1 file changed, 5 insertions(+)
+> @andir 
+> As far as I am concerned add as nixos-install-flaky command that can be enabled via a NixOS option and we enable that in the official install images. I just don't want a second version that'll never be used on my installed systems.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-compliance/default.nix b/pkgs/applications/networking/cluster/terraform-compliance/default.nix
-index e906f035fda2..6205b3bf5fe5 100644
---- a/pkgs/applications/networking/cluster/terraform-compliance/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform-compliance/default.nix
-@@ -27,6 +27,11 @@ buildPythonApplication rec {
-     sha256 = "161mszmxqp3wypnda48ama2mmq8yjilkxahwc1mxjwzy1n19sn7v";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "IPython==7.16.1" "IPython"
-+  '';
-+
-   checkInputs = [ pytestCheckHook ];
- 
-   disabledTests = [
+I'd be fine with a `nixos-install-flake` in the installer ISO and an option.
