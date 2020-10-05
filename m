@@ -1,38 +1,36 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] python3Packages.nest_asyncio: 1.4.0 -> 1.4.1
-Date: Mon, 05 Oct 2020 17:24:19 +0000
-Message-ID: <99636.patch.c22f483f1ed6@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] python3Packages.networkx: 2.4 -> 2.5
+Date: Mon, 05 Oct 2020 17:24:20 +0000
+Message-ID: <99636.patch.c0266ebafd96@nixpkgs.nixlore.dev>
 In-Reply-To: <99636@nixpkgs.nixlore.dev>
 References: <99636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99636/commits/c22f483f1ed6c2f505283d76aca6c88a1a8bc81f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99636/commits/c0266ebafd96c54853490b345ed8750c33cdcb67
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nest-asyncio/default.nix | 4 ++--
+ pkgs/development/python-modules/networkx/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nest-asyncio/default.nix b/pkgs/development/python-modules/nest-asyncio/default.nix
-index 993e5e413e4c..c2291322d438 100644
---- a/pkgs/development/python-modules/nest-asyncio/default.nix
-+++ b/pkgs/development/python-modules/nest-asyncio/default.nix
-@@ -5,13 +5,13 @@
- }:
- 
+diff --git a/pkgs/development/python-modules/networkx/default.nix b/pkgs/development/python-modules/networkx/default.nix
+index 6075daf58467..27f6082ac568 100644
+--- a/pkgs/development/python-modules/networkx/default.nix
++++ b/pkgs/development/python-modules/networkx/default.nix
+@@ -10,11 +10,11 @@
  buildPythonPackage rec {
--  version = "1.4.0";
-+  version = "1.4.1";
-   pname = "nest_asyncio";
-   disabled = !(pythonAtLeast "3.5");
+   pname = "networkx";
+   # upgrade may break sage, please test the sage build or ping @timokau on upgrade
+-  version = "2.4";
++  version = "2.5";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1j2rbb31wdq9k15cmj2y0kypzvfc3v05py1n0809nmqlpi5hawsp";
-+    sha256 = "b86c3193abda5b2eeccf8c79894bc71c680369a178f4b068514ac00720b14e01";
+-    sha256 = "0r2wr7aqay9fwjrgk35fkjzk8lvvb4i4df7ndaqzkr4ndw5zzx7q";
++    sha256 = "7978955423fbc9639c10498878be59caf99b44dc304c2286162fd24b458c1602";
    };
  
-   # tests not packaged with source dist as of 1.3.2/1.3.2, and
+   propagatedBuildInputs = [ decorator setuptools ];
