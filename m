@@ -1,16 +1,33 @@
-From: "astrolemonade" <astrolemonade@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: How to find the oracle-xe default password for system admin ?
-Date: Mon, 05 Oct 2020 19:20:36 +0000
-Message-ID: <99649@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ena: 2.2.7 -> 2.2.11
+Date: Mon, 05 Oct 2020 19:22:10 +0000
+Message-ID: <99650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99649
-X-GitHub-Login: astrolemonade
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99650
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I installed oracle-xe but I cannot find the password ! How to find it ?
+###### Motivation for this change
+Updates
+Fix Hydra failures for 20.09 (#97479)
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/99649
+GitHub: https://github.com/NixOS/nixpkgs/pull/99650
+base-commit: 04670f8b3de20e94ad864b36ab1a746d5ed7107e
