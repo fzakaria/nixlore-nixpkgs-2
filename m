@@ -1,33 +1,38 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] monero{,-gui}: 0.16.0.3 -> 0.17.0.1
-Date: Mon, 05 Oct 2020 21:30:50 +0000
-Message-ID: <99662@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] monero: 0.16.0.3 -> 0.17.0.1
+Date: Mon, 05 Oct 2020 21:30:51 +0000
+Message-ID: <99662.patch.d6921aa4bf4b@nixpkgs.nixlore.dev>
+In-Reply-To: <99662@nixpkgs.nixlore.dev>
+References: <99662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99662/commits/d6921aa4bf4b5750a0ad54623534d82fe5006126
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version update to support the upcoming hard-fork (October 17th)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99662
-base-commit: a2e6852a6900f2b7136cc551c89052767d6dbe18
+ pkgs/applications/blockchains/monero/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/monero/default.nix b/pkgs/applications/blockchains/monero/default.nix
+index f1186564119f..02e781d271cf 100644
+--- a/pkgs/applications/blockchains/monero/default.nix
++++ b/pkgs/applications/blockchains/monero/default.nix
+@@ -10,13 +10,13 @@ assert stdenv.isDarwin -> IOKit != null;
+ 
+ stdenv.mkDerivation rec {
+   pname = "monero";
+-  version = "0.16.0.3";
++  version = "0.17.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "monero-project";
+     repo = "monero";
+     rev = "v${version}";
+-    sha256 = "1r9x3712vhb24dxxirfiwj5f9x0h4m7x0ngiiavf5983dfdlgz33";
++    sha256 = "1v0phvg5ralli4dr09a60nq032xqlci5d6v4zfq8304vgrn1ffgp";
+     fetchSubmodules = true;
+   };
+ 
