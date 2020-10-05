@@ -1,10 +1,10 @@
 From: "Sohalt" <Sohalt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Packaging request: SHADERed
-Date: Mon, 05 Oct 2020 17:31:44 +0000
-Message-ID: <99639@nixpkgs.nixlore.dev>
+Date: Mon, 05 Oct 2020 17:32:21 +0000
+Message-ID: <99640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99640
 X-GitHub-Login: Sohalt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,4 @@ Lightweight, cross-platform & full-featured shader IDE
 * platforms: linux, darwin
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/99639
+GitHub: https://github.com/NixOS/nixpkgs/issues/99640
