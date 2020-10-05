@@ -1,33 +1,34 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [20.03] top-level: ignore unexpected args
-Date: Mon, 05 Oct 2020 21:12:13 +0000
-Message-ID: <99661@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Revert "top-level: fix nix-shell eval w/nixUnstable"
+Date: Mon, 05 Oct 2020 21:12:14 +0000
+Message-ID: <99661.patch.0872da10808e@nixpkgs.nixlore.dev>
+In-Reply-To: <99661@nixpkgs.nixlore.dev>
+References: <99661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99661/commits/0872da10808ee370e64f747ab9fef38755c05549
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+This reverts commit fa6064ad86a020f52a75219bff044714f2a9ebbd.
 
-Backport https://github.com/NixOS/nixpkgs/pull/99316.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit d91cab87b14b0d3034ecadb4665d0fe6f723acfc)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99661
-base-commit: 0d0660fde3bb53a3d013b65e5e141eb11d1efb82
+ pkgs/top-level/impure.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/impure.nix b/pkgs/top-level/impure.nix
+index 88440f711d36..3ba6c08a140b 100644
+--- a/pkgs/top-level/impure.nix
++++ b/pkgs/top-level/impure.nix
+@@ -81,7 +81,7 @@ in
+ # not be passed.
+ assert args ? localSystem -> !(args ? system || args ? platform);
+ 
+-import ./. (builtins.removeAttrs args [ "system" "platform" "inNixShell" ] // {
++import ./. (builtins.removeAttrs args [ "system" "platform" ] // {
+   inherit config overlays crossSystem crossOverlays;
+   # Fallback: Assume we are building packages on the current (build, in GNU
+   # Autotools parlance) system.
