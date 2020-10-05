@@ -1,64 +1,33 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.islpy: fix build
-Date: Mon, 05 Oct 2020 21:09:52 +0000
-Message-ID: <99660.patch.461a77738e7b@nixpkgs.nixlore.dev>
-In-Reply-To: <99660@nixpkgs.nixlore.dev>
-References: <99660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [20.03] top-level: ignore unexpected args
+Date: Mon, 05 Oct 2020 21:12:13 +0000
+Message-ID: <99661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99660/commits/461a77738e7bead4dd8fd3928638aa2a4cef6a9b
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99661
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also convert to pytestCheckHook
----
- .../python-modules/islpy/default.nix          | 19 +++++++++----------
- 1 file changed, 9 insertions(+), 10 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/islpy/default.nix b/pkgs/development/python-modules/islpy/default.nix
-index 5b2a8e161469..1d32291dff10 100644
---- a/pkgs/development/python-modules/islpy/default.nix
-+++ b/pkgs/development/python-modules/islpy/default.nix
-@@ -2,7 +2,9 @@
- , buildPythonPackage
- , fetchPypi
- , isl
--, pytest
-+, pybind11
-+, pytestCheckHook
-+, pythonOlder
- , cffi
- , six
- }:
-@@ -10,6 +12,7 @@
- buildPythonPackage rec {
-   pname = "islpy";
-   version = "2020.2";
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
-@@ -21,16 +24,12 @@ buildPythonPackage rec {
-       --replace "\"pytest>=2\"," ""
-   '';
- 
--  buildInputs = [ isl ];
--  checkInputs = [ pytest ];
--  propagatedBuildInputs = [
--    cffi
--    six
--  ];
-+  buildInputs = [ isl pybind11 ];
-+  propagatedBuildInputs = [ six ];
- 
--  checkPhase = ''
--    pytest test
--  '';
-+  preCheck = "mv islpy islpy.hidden";
-+  checkInputs = [ pytestCheckHook ];
-+  pythonImportsCheck = [ "islpy" ];
- 
-   meta = with lib; {
-     description = "Python wrapper around isl, an integer set library";
+Backport https://github.com/NixOS/nixpkgs/pull/99316.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99661
+base-commit: 0d0660fde3bb53a3d013b65e5e141eb11d1efb82
