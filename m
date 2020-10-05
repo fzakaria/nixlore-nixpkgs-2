@@ -1,36 +1,39 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rtl8821cu: 2020-05-16 -> 2020-08-21
-Date: Mon, 05 Oct 2020 19:54:37 +0000
-Message-ID: <99653@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rtl8821cu: 2020-05-16 -> 2020-08-21
+Date: Mon, 05 Oct 2020 19:54:38 +0000
+Message-ID: <99653.patch.e4bc9f5ffd84@nixpkgs.nixlore.dev>
+In-Reply-To: <99653@nixpkgs.nixlore.dev>
+References: <99653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99653/commits/e4bc9f5ffd849953c401ba6ac284a8d3aab035cf
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHF: #97479
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-I do not have this hardware but the build works now :)
-
-Ping @NixOS/nixos-release-managers
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99653
-base-commit: 1687c719f87f1131a0865d623e1e2a010afb3eaa
+ pkgs/os-specific/linux/rtl8821cu/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/rtl8821cu/default.nix b/pkgs/os-specific/linux/rtl8821cu/default.nix
+index 62ea8aaaab5e..e45c70993a6d 100644
+--- a/pkgs/os-specific/linux/rtl8821cu/default.nix
++++ b/pkgs/os-specific/linux/rtl8821cu/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchFromGitHub, kernel, bc }:
+ stdenv.mkDerivation rec {
+   name = "rtl8821cu-${kernel.version}-${version}";
+-  version = "unstable-2020-05-16";
++  version = "unstable-2020-08-21";
+ 
+   src = fetchFromGitHub {
+     owner = "brektrou";
+     repo = "rtl8821cu";
+-    rev = "5c510c9f14352fed4906a10921040b9e46b58346";
+-    sha256 = "1n74h1m3l2dj35caswaghzcjwcv5qlv3gj6j1rqdddbyg5khl4ag";
++    rev = "45a8b4393e3281b969822c81bd93bdb731d58472";
++    sha256 = "1995zs1hvlxjhbh2w7zkwr824z19cgc91s00g7yhm5d7zjav14rd";
+   };
+ 
+   hardeningDisable = [ "pic" ];
