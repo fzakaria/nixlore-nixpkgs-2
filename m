@@ -1,36 +1,36 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] python3Packages.kmapper: 1.2.0 -> 1.4.0
-Date: Mon, 05 Oct 2020 17:23:59 +0000
-Message-ID: <99636.patch.f2a22d23ee67@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] python3Packages.labelbox: 2.4.4 -> 2.4.6
+Date: Mon, 05 Oct 2020 17:24:00 +0000
+Message-ID: <99636.patch.358964da3fde@nixpkgs.nixlore.dev>
 In-Reply-To: <99636@nixpkgs.nixlore.dev>
 References: <99636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99636/commits/f2a22d23ee67746fd0b8cdd7a31d45627dc2bc5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99636/commits/358964da3fde7214eace287a7a0b63b6b26ee96f
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/kmapper/default.nix | 4 ++--
+ pkgs/development/python-modules/labelbox/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/kmapper/default.nix b/pkgs/development/python-modules/kmapper/default.nix
-index f985a7e69652..aabd2acd7b83 100644
---- a/pkgs/development/python-modules/kmapper/default.nix
-+++ b/pkgs/development/python-modules/kmapper/default.nix
-@@ -15,11 +15,11 @@
+diff --git a/pkgs/development/python-modules/labelbox/default.nix b/pkgs/development/python-modules/labelbox/default.nix
+index ad8d2853b1d8..b761b7168533 100644
+--- a/pkgs/development/python-modules/labelbox/default.nix
++++ b/pkgs/development/python-modules/labelbox/default.nix
+@@ -10,11 +10,11 @@
  
  buildPythonPackage rec {
-   pname = "kmapper";
--  version = "1.2.0";
-+  version = "1.4.0";
+   pname = "labelbox";
+-  version = "2.4.4";
++  version = "2.4.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0879294680c5d01a928847b818a3c4e07eded3f602f96e510858e68e74fa3783";
-+    sha256 = "4bec945bffb0cee0503ef3c246fc5179523e874f86dd7769e987812f59ef973d";
+-    sha256 = "a455ae30ccb9328731fca7f7f4cefaa7da69a2fe3e43d1b742bae5ff4693c695";
++    sha256 = "2be6c03dafce0a786cfab5d120196efccaf300cab5aee4d2fdad644b7bee1aef";
    };
  
-   propagatedBuildInputs = [
+   propagatedBuildInputs = [ jinja2 requests pillow rasterio shapely ];
