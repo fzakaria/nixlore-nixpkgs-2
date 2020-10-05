@@ -1,33 +1,32 @@
 From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] nixos-install: use mountpoint as store
-Date: Mon, 05 Oct 2020 20:33:00 +0000
-Message-ID: <99659.patch.6dc9b94ecbe5@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] Revert "top-level: fix nix-shell eval w/nixUnstable"
+Date: Mon, 05 Oct 2020 20:33:01 +0000
+Message-ID: <99659.patch.712c11f70d5d@nixpkgs.nixlore.dev>
 In-Reply-To: <99659@nixpkgs.nixlore.dev>
 References: <99659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99659/commits/6dc9b94ecbe56d9b3b50a949174bf984ba620820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99659/commits/712c11f70d5d2296f7cc2560c1d992ba753f2a0f
 X-GitHub-Login: Luz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise, it's possible building a flake may cause the live CD to run
-out of memory.
+This reverts commit fa6064ad86a020f52a75219bff044714f2a9ebbd.
 ---
- nixos/modules/installer/tools/nixos-install.sh | 2 +-
+ pkgs/top-level/impure.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
-index a180d1bc4c19..90555f145803 100644
---- a/nixos/modules/installer/tools/nixos-install.sh
-+++ b/nixos/modules/installer/tools/nixos-install.sh
-@@ -153,7 +153,7 @@ if [[ -z $system ]]; then
-     else
-         echo "building the flake in $flake..."
-         nix "${flakeFlags[@]}" build "$flake#$flakeAttr.config.system.build.toplevel" \
--            --extra-substituters "$sub" "${verbosity[@]}" \
-+            --store "$mountPoint" --extra-substituters "$sub" "${verbosity[@]}" \
-             "${extraBuildFlags[@]}" "${lockFlags[@]}" --out-link "$outLink"
-     fi
-     system=$(readlink -f "$outLink")
+diff --git a/pkgs/top-level/impure.nix b/pkgs/top-level/impure.nix
+index 88440f711d36..3ba6c08a140b 100644
+--- a/pkgs/top-level/impure.nix
++++ b/pkgs/top-level/impure.nix
+@@ -81,7 +81,7 @@ in
+ # not be passed.
+ assert args ? localSystem -> !(args ? system || args ? platform);
+ 
+-import ./. (builtins.removeAttrs args [ "system" "platform" "inNixShell" ] // {
++import ./. (builtins.removeAttrs args [ "system" "platform" ] // {
+   inherit config overlays crossSystem crossOverlays;
+   # Fallback: Assume we are building packages on the current (build, in GNU
+   # Autotools parlance) system.
