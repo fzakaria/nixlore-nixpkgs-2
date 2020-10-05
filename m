@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] sawfish: fix build by replacing gdk-pixbuf with gdk-pixbuf-xlib
-Date: Sun, 04 Oct 2020 23:42:51 +0000
-Message-ID: <99537.merged.1601854971@nixpkgs.nixlore.dev>
-In-Reply-To: <99537@nixpkgs.nixlore.dev>
-References: <99537@nixpkgs.nixlore.dev>
+Subject: Re: nix-channel --update nixos removes nixos-20.09 channel
+Date: Mon, 05 Oct 2020 01:07:21 +0000
+Message-ID: <99552.c703346408@nixpkgs.nixlore.dev>
+In-Reply-To: <99552@nixpkgs.nixlore.dev>
+References: <99552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99537
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99552#issuecomment-703346408
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as b5ba70103b75a4d701aad364dbf3abcc3128deb7.
+It seems like this belongs to the NixOS/nix tracker
