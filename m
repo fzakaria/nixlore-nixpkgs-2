@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] polkadot: 0.2.17 -> 0.8.24
-Date: Sun, 04 Oct 2020 23:44:36 +0000
-Message-ID: <98785.c703333150@nixpkgs.nixlore.dev>
-In-Reply-To: <98785@nixpkgs.nixlore.dev>
-References: <98785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wxGTK31: 3.1.3 -> 3.1.4 + python3Packages.wxpython_4_1: init at 4.1.0
+Date: Mon, 05 Oct 2020 03:44:08 +0000
+Message-ID: <98951.c703380415@nixpkgs.nixlore.dev>
+In-Reply-To: <98951@nixpkgs.nixlore.dev>
+References: <98951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98785#issuecomment-703333150
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98951#issuecomment-703380415
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oh yea, forgot about the lock file nullifying the toml
+if you change the order of the commits so the pwsafe change applies first, then none of the commits have a breakage
