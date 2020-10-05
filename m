@@ -1,29 +1,26 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tilem: init at 2.0
-Date: Mon, 05 Oct 2020 08:35:11 +0000
-Message-ID: <99572.rc499430116@nixpkgs.nixlore.dev>
-In-Reply-To: <99572.patch.81ef443d05db@nixpkgs.nixlore.dev>
-References: <99572@nixpkgs.nixlore.dev> <99572.patch.81ef443d05db@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] iconnconfig: init at 0.5.2-beta
+Date: Mon, 05 Oct 2020 08:42:25 +0000
+Message-ID: <99598.rc499434155@nixpkgs.nixlore.dev>
+In-Reply-To: <99598.patch.553cf9640681@nixpkgs.nixlore.dev>
+References: <99598@nixpkgs.nixlore.dev> <99598.patch.553cf9640681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99572#discussion_r499430116
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99598#discussion_r499434155
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/emulators/tilem/default.nix b/pkgs/misc/emulators/tilem/default.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +    buildInputs = [ glib libticables libticonv libtifiles lzma bzip2 ]
-> +                  ++ lib.optionals stdenv.isLinux [ acl ]
-> +                  ++ lib.optionals stdenv.isDarwin [ darwin.libobjc ];
-> +  };
-> +  libtifiles = stdenv.mkDerivation {
-> +    pname = "libtifiles";
-> +    version = "1.1.7";
-> +    src = "${tilibs2}/libtifiles2-1.1.7.tar.bz2";
+> diff --git a/pkgs/applications/audio/iconnconfig/default.nix b/pkgs/applications/audio/iconnconfig/default.nix
+> @@ -0,0 +1,47 @@
+> +{ lib
+> +, fetchgit
+> +, qt512
+> +, alsaLib
+> +, libusb1
+> +}:
+> +
+> +with qt512;
 
-```suggestion
-    src = "${tilibs}/libtifiles2-1.1.7.tar.bz2";
-```
+please use the `libsForQt512.callPackage` function. And is there any specific reason why it needs to be that version? Also note, by using that callPackage function the attributes like `qtbase` are going to be in the lexical scope. So you will have to replace `qt512` with all the attributes in the scope of qt512 in the arguments above.
