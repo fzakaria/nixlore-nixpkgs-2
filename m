@@ -1,33 +1,56 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xmlsort: init at 1.01
-Date: Mon, 05 Oct 2020 03:42:09 +0000
-Message-ID: <99606@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xmlsort: init at 1.01
+Date: Mon, 05 Oct 2020 03:42:10 +0000
+Message-ID: <99606.patch.bc5d2cf39273@nixpkgs.nixlore.dev>
+In-Reply-To: <99606@nixpkgs.nixlore.dev>
+References: <99606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99606/commits/bc5d2cf39273e59480de4806118d15433b03b835
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I needed this.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99606
-base-commit: a28d3553a8cf2fb3dc63697b183b802f3c17d69c
+ pkgs/top-level/all-packages.nix  |  2 ++
+ pkgs/top-level/perl-packages.nix | 13 +++++++++++++
+ 2 files changed, 15 insertions(+)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 11b24dfc3f77..759f10178fba 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2466,6 +2466,8 @@ in
+     libmaxminddb = null;
+   };
+ 
++  xmlsort = perlPackages.XMLFilterSort;
++
+   xmousepasteblock = callPackage ../tools/X11/xmousepasteblock { };
+ 
+   mar1d = callPackage ../games/mar1d { } ;
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 643ad059202b..9098eb2e25fe 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -22148,6 +22148,19 @@ let
+     doCheck = false;
+   };
+ 
++  XMLFilterSort = buildPerlPackage {
++    pname = "XML-Filter-Sort";
++    version = "1.01";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/G/GR/GRANTM/XML-Filter-Sort-1.01.tar.gz";
++      sha256 = "sha256-UQWF85pJFszV+o1UXpYXnJHq9vx8l6QBp1aOhBFi+l8=";
++    };
++    propagatedBuildInputs = [
++      XMLSAX
++      XMLSAXWriter
++    ];
++  };
++
+   XMLGrove = buildPerlPackage {
+     pname = "XML-Grove";
+     version = "0.46alpha";
