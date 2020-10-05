@@ -1,15 +1,19 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/installer: use the configured nix package for nixos-install
-Date: Mon, 05 Oct 2020 18:04:47 +0000
-Message-ID: <99615.c703795971@nixpkgs.nixlore.dev>
-In-Reply-To: <99615@nixpkgs.nixlore.dev>
-References: <99615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] cheesecutter: unstable-2019-12-06 -> unstable-2020-04-03
+Date: Mon, 05 Oct 2020 18:06:07 +0000
+Message-ID: <99613.r502297534@nixpkgs.nixlore.dev>
+In-Reply-To: <99613@nixpkgs.nixlore.dev>
+References: <99613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99615#issuecomment-703795971
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99613#pullrequestreview-502297534
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as I am concerned add as nixos-install-flaky command that can be enabled via a NixOS option and we enable that in the official install images. I just don't want a second version that'll never be used on my installed systems.
+Approved.
+
+Perfect
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
