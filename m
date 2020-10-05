@@ -1,33 +1,25 @@
-From: "ndarwincorn" <ndarwincorn@users.noreply.github.com>
+From: "Darwin Corn" <me@ndarwincorn.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodePackages.cdktf-cli: init at 0.0.19
-Date: Mon, 05 Oct 2020 00:25:00 +0000
-Message-ID: <99602@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodePackages.cdktf-cli: init at 0.0.19
+Date: Mon, 05 Oct 2020 00:25:01 +0000
+Message-ID: <99602.patch.c3d0d5da18ef@nixpkgs.nixlore.dev>
+In-Reply-To: <99602@nixpkgs.nixlore.dev>
+References: <99602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99602/commits/c3d0d5da18efd6c930a51001d6ad0de1c1bf3aea
 X-GitHub-Login: ndarwincorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds [cdktf-cli](https://github.com/hashicorp/terraform-cdk) using `generate.sh`
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99602
-base-commit: 42cab08a5034d00fa11d755ac752c45185d76df5
+ .../node-packages/node-packages.json          |    1 +
+ .../node-packages/node-packages.nix           | 8113 +++++++++--------
+ 2 files changed, 4499 insertions(+), 3615 deletions(-)
+
+[nixlore: this patch is 718034 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
+diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/c3d0d5da18efd6c930a51001d6ad0de1c1bf3aea.patch
