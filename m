@@ -1,15 +1,17 @@
-From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: update
-Date: Mon, 05 Oct 2020 08:28:45 +0000
-Message-ID: <97213.closed.1601886525@nixpkgs.nixlore.dev>
-In-Reply-To: <97213@nixpkgs.nixlore.dev>
-References: <97213@nixpkgs.nixlore.dev>
+Subject: Re: systemd-boot-builder failing
+Date: Mon, 05 Oct 2020 11:51:35 +0000
+Message-ID: <97426.c703581671@nixpkgs.nixlore.dev>
+In-Reply-To: <97426@nixpkgs.nixlore.dev>
+References: <97426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97213
-X-GitHub-Login: siriobalmelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97426#issuecomment-703581671
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nixos-install-fails/9285/4
