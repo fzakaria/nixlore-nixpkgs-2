@@ -1,15 +1,15 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmux: malloc_trim memory after history is cleaned
-Date: Mon, 05 Oct 2020 17:54:02 +0000
-Message-ID: <99633.c703790044@nixpkgs.nixlore.dev>
-In-Reply-To: <99633@nixpkgs.nixlore.dev>
-References: <99633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] cheesecutter: unstable-2019-12-06 -> unstable-2020-04-03
+Date: Mon, 05 Oct 2020 17:59:24 +0000
+Message-ID: <99613.c703792868@nixpkgs.nixlore.dev>
+In-Reply-To: <99613@nixpkgs.nixlore.dev>
+References: <99613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99633#issuecomment-703790044
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99613#issuecomment-703792868
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IMHO, we should wait until the patch is merged upstream and then `fetchpatch` it.
+Whoops, apologies. This better?
