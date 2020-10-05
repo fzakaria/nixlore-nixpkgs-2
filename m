@@ -1,12 +1,12 @@
 From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tilem: init at 2.0
-Date: Mon, 05 Oct 2020 08:15:05 +0000
-Message-ID: <99572.rc499418904@nixpkgs.nixlore.dev>
+Date: Mon, 05 Oct 2020 08:16:39 +0000
+Message-ID: <99572.rc499419754@nixpkgs.nixlore.dev>
 In-Reply-To: <99572.patch.81ef443d05db@nixpkgs.nixlore.dev>
 References: <99572@nixpkgs.nixlore.dev> <99572.patch.81ef443d05db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99572#discussion_r499418904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99572#discussion_r499419754
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,66 @@
 > [...]
 > +  };
-> +in
-> +stdenv.mkDerivation {
-> +  pname = "tilem";
-> +  version = "2.0";
-> +  src = fetchurl {
-> +    url = "https://sourceforge.net/projects/tilem/files/tilem/2.0/tilem-2.0.tar.bz2/download";
-> +    name = "tilem-2.0.tar.bz2";
+> +  nativeBuildInputs = [ pkgconfig ];
+> +  buildInputs = [ glib gnome2.gtk libticonv libtifiles libticables libticalcs ];
+> +  NIX_CFLAGS_COMPILE = [ "-lm" ];
+> +  meta = with stdenv.lib; {
+> +    homepage    = "http://lpg.ticalc.org/prj_tilem/";
+> +    description = "Emulator and debugger for Texas Instruments Z80-based graphing calculators";
+> +    license     = licenses.gpl3;
 
-```suggestion
-    url = "mirror://sourceforge/${pname}/${pname}-${version}.tar.bz2";
-```
+`gpl3` is legacy, please clarify either `gpl3Only` or `gpl3Plus`.
