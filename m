@@ -1,33 +1,39 @@
-From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
+From: "JesusMtnez" <jesusmartinez93@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sbt: 1.3.13 -> 1.4.0
-Date: Mon, 05 Oct 2020 06:53:07 +0000
-Message-ID: <99612@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sbt: 1.3.13 -> 1.4.0
+Date: Mon, 05 Oct 2020 06:53:08 +0000
+Message-ID: <99612.patch.96a0a8349524@nixpkgs.nixlore.dev>
+In-Reply-To: <99612@nixpkgs.nixlore.dev>
+References: <99612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99612/commits/96a0a834952470f1b6f99e3ee30baec1aca3a2ec
 X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump `sbt` to 1.4.0
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99612
-base-commit: b55e4b764dbee941538aec1a5e33cc5fbf8b9be6
+ pkgs/development/tools/build-managers/sbt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/sbt/default.nix b/pkgs/development/tools/build-managers/sbt/default.nix
+index 2eb364344060..ebcd3247d66b 100644
+--- a/pkgs/development/tools/build-managers/sbt/default.nix
++++ b/pkgs/development/tools/build-managers/sbt/default.nix
+@@ -2,14 +2,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "sbt";
+-  version = "1.3.13";
++  version = "1.4.0";
+ 
+   src = fetchurl {
+     urls = [
+       "https://piccolo.link/sbt-${version}.tgz"
+       "https://github.com/sbt/sbt/releases/download/v${version}/sbt-${version}.tgz"
+     ];
+-    sha256 = "08mx84kzpm750zjxm225nh9wqm7js5y2k6hgb8xw3n574zg58hc5";
++    sha256 = "1ldjc05hl121qjy4qs089jywk8ms135h5w9iv8nlcmlrzzgicpas";
+   };
+ 
+   patchPhase = ''
