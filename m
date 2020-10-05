@@ -1,27 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Julia: reinit at latest
-Date: Sun, 04 Oct 2020 22:35:28 +0000
-Message-ID: <98043.rc499296090@nixpkgs.nixlore.dev>
-In-Reply-To: <98043.patch.868324724260@nixpkgs.nixlore.dev>
-References: <98043@nixpkgs.nixlore.dev> <98043.patch.868324724260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] systemd: 246.4 -> 246.6
+Date: Mon, 05 Oct 2020 13:02:40 +0000
+Message-ID: <97989.merged.1601902960@nixpkgs.nixlore.dev>
+In-Reply-To: <97989@nixpkgs.nixlore.dev>
+References: <97989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98043#discussion_r499296090
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97989
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/julia/default.nix b/pkgs/development/compilers/julia/default.nix
-> @@ -0,0 +1,237 @@
-> [...]
-> +    src = fetchFromGitHub {
-> +      owner = "JuliaLang";
-> +      repo = "libuv";
-> +      # Taken from https://github.com/JuliaLang/julia/blob/v1.5.2/deps/libuv.version
-> +      rev = version;
-> +      sha256 = "040l7f1hk7xyza11sry5cj4fhw05na949865axqqhxnifdvnmfji";
-> +    };
-> +    # Tests fail with this branch
-
-Is there an upstream issue for this?
+Merged into staging as 2d92e695ba2856e62b61937352e86492ed22786e.
