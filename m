@@ -1,15 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: picard crashes: Could not find the Qt platform plugin "xcb"
-Date: Mon, 05 Oct 2020 20:36:40 +0000
-Message-ID: <99458.c703874537@nixpkgs.nixlore.dev>
-In-Reply-To: <99458@nixpkgs.nixlore.dev>
-References: <99458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fsspec: fix tests on linux
+Date: Mon, 05 Oct 2020 21:13:21 +0000
+Message-ID: <99499.c703892127@nixpkgs.nixlore.dev>
+In-Reply-To: <99499@nixpkgs.nixlore.dev>
+References: <99499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99458#issuecomment-703874537
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99499#issuecomment-703892127
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Carla](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/audio/carla/default.nix) has the same issue.
+Are we merging this either way?
