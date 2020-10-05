@@ -1,27 +1,31 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-workspace: add systementry sessionmanagement patch
-Date: Mon, 05 Oct 2020 10:52:24 +0000
-Message-ID: <99582.c703555446@nixpkgs.nixlore.dev>
-In-Reply-To: <99582@nixpkgs.nixlore.dev>
-References: <99582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/grub-install: execute prepare commands earlier
+Date: Mon, 05 Oct 2020 10:58:37 +0000
+Message-ID: <99618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99582#issuecomment-703555446
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99618
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed, I can also reproduce the problem on the lockscreen. I don't see any fix upstream be it in code or as a related bugtracker ticket.
+###### Motivation for this change
+Previously the extraPrepareConfig commands where exectued after the grub
+entries were generated. With this new location we can run commands
+before the initrd appender scripts is executed. This is especially
+helpful with the recent change to the sshd host keys of openssh in the
+initrd. In the old setup you did not have to provision host keys (and
+you might not even have cared about them) but with the new setup you
+must always provide host keys even if you do not care about them.
 
-I need help here, there's a hole in my understanding of kde-workspace.
+In my personal setup I have everything encrypted except that initrd. The
+initrd is basically public knowledge as anyone (on the hosting provider)
+will be able to read that key from the initrd.
 
-As far I understand, the item visibility is defined at https://invent.kde.org/plasma/plasma-workspace/-/blob/master/lookandfeel/contents/lockscreen/LockScreenUi.qml#L277
 
-The `sessionsModel.canSwitchUser` is the right way to get the capability, I don't see anything wrong :/ 
+cc @mweinelt  #98100
 
-However, this action item is clearly not visible. Meaning either `sessionsModel.canStartNewSession` or `sessionsModel.canSwitchUser` is not verified in our context.
-
-Any idea what could happen here @ttuegel? Are you in contact with some upstream dev. They might be able to help here.
-
-I'd be interested to see if your systemd patch fixes this issue. If it is, I guess we should investigate the `sessionsModel.canSwitchUser` implementation.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99618
+base-commit: b26efd293a98e9a477f66b5344bb84965fafa920
