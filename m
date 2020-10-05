@@ -1,15 +1,17 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sshd.socket fails after some disconnections.
-Date: Mon, 05 Oct 2020 12:39:27 +0000
-Message-ID: <99127.c703604561@nixpkgs.nixlore.dev>
-In-Reply-To: <99127@nixpkgs.nixlore.dev>
-References: <99127@nixpkgs.nixlore.dev>
+Subject: Re: Archive the nixpkgs-channels repository
+Date: Mon, 05 Oct 2020 12:45:26 +0000
+Message-ID: <99257.c703607739@nixpkgs.nixlore.dev>
+In-Reply-To: <99257@nixpkgs.nixlore.dev>
+References: <99257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99127#issuecomment-703604561
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99257#issuecomment-703607739
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds similar to https://bugzilla.redhat.com/show_bug.cgi?id=783344 which was fixed in 2012 😕
+Step 1 is done. So nixpkgs-channels doesn't contain branches for nixos-20.09.
+
+I'll set the milestone for this issue to 21.03 as a reminder to archive the repo around then.
