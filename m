@@ -1,28 +1,27 @@
-From: "berbiche" <berbiche@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cagebreak: init at 1.4.2
-Date: Mon, 05 Oct 2020 22:41:10 +0000
-Message-ID: <99604.rc499910928@nixpkgs.nixlore.dev>
-In-Reply-To: <99604.rc499323544@nixpkgs.nixlore.dev>
-References: <99604@nixpkgs.nixlore.dev> <99604.rc499323544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [No Merge] pythonPackages.*: bump minor versions
+Date: Mon, 05 Oct 2020 22:51:25 +0000
+Message-ID: <99636.rc499914204@nixpkgs.nixlore.dev>
+In-Reply-To: <99636@nixpkgs.nixlore.dev>
+References: <99636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99604#discussion_r499910928
-X-GitHub-Login: berbiche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99636#discussion_r499914204
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/cagebreak/default.nix b/pkgs/applications/window-managers/cagebreak/default.nix
-> @@ -0,0 +1,54 @@
+> diff --git a/pkgs/development/python-modules/azure-mgmt-commerce/default.nix b/pkgs/development/python-modules/azure-mgmt-commerce/default.nix
+> @@ -10,13 +10,13 @@
 > [...]
-> +  mesonBuildType = "release";
-> +
-> +  postInstall = ''
-> +    mkdir -p $contrib/share/cagebreak
-> +    cp $src/examples/config $contrib/share/cagebreak/config
-> +  '';
-> +
-> +  postFixup = stdenv.lib.optionalString (xwayland != null) ''
+>    src = fetchFromGitHub {
+>      owner = "Azure";
+>      repo = "azure-sdk-for-python";
+> -    rev = "ee5b47525d6c1eae3b1fd5f65b0421eab62a6e6f";
+> -    sha256 = "0xzdn7da5c3q5knh033vbsqk36vwbm75cx8vf10x0yj58krb4kn4";
+> +    rev = "azure-core_${version}";
+> +    sha256 = "1nx0mwkvwy34dpmkp3gbbjxvz12cnj2xr8lrxg1hq9clqkrl9yl5";
+>    };
 
-The xwayland server is started by wlroots' libraries so no calls to the xserver binary take place in cagebreak.
-The sway module requires xwayland in its `extraPackages` otherwise it fails to start the xwayland backend.
+hmm, large mono repos....
