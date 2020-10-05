@@ -1,39 +1,40 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] python3Packages.livereload: 2.6.1 -> 2.6.3
-Date: Mon, 05 Oct 2020 17:24:05 +0000
-Message-ID: <99636.patch.afb04bef3c95@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] python3Packages.marshmallow: 3.7.1 -> 3.8.0
+Date: Mon, 05 Oct 2020 17:24:06 +0000
+Message-ID: <99636.patch.3ad8a29f2dce@nixpkgs.nixlore.dev>
 In-Reply-To: <99636@nixpkgs.nixlore.dev>
 References: <99636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99636/commits/afb04bef3c9520a1e768f63edab8d1a6263f0bd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99636/commits/3ad8a29f2dcefdf433fce26e18a97eb66d381889
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/livereload/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/marshmallow/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/livereload/default.nix b/pkgs/development/python-modules/livereload/default.nix
-index e329f36a7169..958236606c67 100644
---- a/pkgs/development/python-modules/livereload/default.nix
-+++ b/pkgs/development/python-modules/livereload/default.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/development/python-modules/marshmallow/default.nix b/pkgs/development/python-modules/marshmallow/default.nix
+index cf54e38385df..2f9f8619cb8d 100644
+--- a/pkgs/development/python-modules/marshmallow/default.nix
++++ b/pkgs/development/python-modules/marshmallow/default.nix
+@@ -4,7 +4,7 @@
  
  buildPythonPackage rec {
-   pname = "livereload";
--  version = "2.6.1";
-+  version = "2.6.3";
+   pname = "marshmallow";
+-  version = "3.7.1";
++  version = "3.8.0";
+   disabled = isPy27;
  
-   src = fetchFromGitHub {
-     owner = "lepture";
-     repo = "python-livereload";
--    rev = "v${version}";
--    sha256 = "15v2a0af897ijnsfjh2r8f7l5zi5i2jdm6z0xzlyyvp9pxd6mpfm";
-+    rev = version;
-+    sha256 = "1alp83h3l3771l915jqa1ylyllad7wxnmblayan0z0zj37jkp9n7";
+   meta = {
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "a2a5eefb4b75a3b43f05be1cca0b6686adf56af7465c3ca629e5ad8d1e1fe13d";
++    sha256 = "47911dd7c641a27160f0df5fd0fe94667160ffe97f70a42c3cc18388d86098cc";
    };
  
-   buildInputs = [ django ];
+   propagatedBuildInputs = [ dateutil simplejson ];
