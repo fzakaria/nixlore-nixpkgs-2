@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] [No Merge] pythonPackages.*: bump minor versions
-Date: Mon, 05 Oct 2020 22:56:22 +0000
-Message-ID: <99636.rc499915713@nixpkgs.nixlore.dev>
+Date: Mon, 05 Oct 2020 22:56:58 +0000
+Message-ID: <99636.rc499915896@nixpkgs.nixlore.dev>
 In-Reply-To: <99636.rc499914204@nixpkgs.nixlore.dev>
 References: <99636@nixpkgs.nixlore.dev> <99636.rc499914204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99636#discussion_r499915713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99636#discussion_r499915896
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    sha256 = "1nx0mwkvwy34dpmkp3gbbjxvz12cnj2xr8lrxg1hq9clqkrl9yl5";
 >    };
 
-easiest solution I could think of would be to blacklist the repo. Or instead of making a "one-off" exception, just convert these to using `fetchPypi`
+there's only this and one other azure-mgmt package which are affected by it
+
+thoughts? @FRidh
