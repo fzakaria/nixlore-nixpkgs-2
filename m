@@ -1,37 +1,33 @@
-From: "Cole Helbling" <cole.e.helbling@outlook.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] top-level: ignore unexpected args
-Date: Mon, 05 Oct 2020 20:28:17 +0000
-Message-ID: <99657.patch.c2c7a5cecd19@nixpkgs.nixlore.dev>
-In-Reply-To: <99657@nixpkgs.nixlore.dev>
-References: <99657@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nextcloud: fix nginx config to allow copy/move-operations again
+Date: Mon, 05 Oct 2020 20:28:29 +0000
+Message-ID: <99658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99657/commits/c2c7a5cecd19b316afa1531e43acf1958c7862cb
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99658
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes both `nix-shell` failing to eval with `nixUnstable`, as well
-as ofborg's failure to eval on aarch64 due to passing an "unexpected
-arg" (https://github.com/NixOS/ofborg/blob/1112e3a8c8621203fae71283d700e0383b5e1e80/ofborg/src/nix.rs#L334-L340).
+###### Motivation for this change
 
-(cherry picked from commit 11eddd61bcd2618563d8023bef4572be88c1f096)
+As reported in https://github.com/NixOS/nixpkgs/pull/97666#issuecomment-703660407.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/top-level/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/top-level/default.nix b/pkgs/top-level/default.nix
-index 904ef8d39796..dfa68ba31b84 100644
---- a/pkgs/top-level/default.nix
-+++ b/pkgs/top-level/default.nix
-@@ -38,6 +38,9 @@
-   # environment. See below for the arguments given to that function, the type of
-   # list it returns.
-   stdenvStages ? import ../stdenv
-+
-+, # Ignore unexpected args.
-+  ...
- } @ args:
- 
- let # Rename the function arguments
+GitHub: https://github.com/NixOS/nixpkgs/pull/99658
+base-commit: b0f40bef4fa81cd0d348cf6b9e9706c4efb130f7
