@@ -1,17 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alsa-utils: fix wrapper shebang when cross-compiling
-Date: Mon, 05 Oct 2020 16:03:08 +0000
-Message-ID: <99532.c703728148@nixpkgs.nixlore.dev>
-In-Reply-To: <99532@nixpkgs.nixlore.dev>
-References: <99532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svtplay-dl: 2.4 -> 2.6
+Date: Mon, 05 Oct 2020 16:14:49 +0000
+Message-ID: <99512.c703734939@nixpkgs.nixlore.dev>
+In-Reply-To: <99512@nixpkgs.nixlore.dev>
+References: <99512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99532#issuecomment-703728148
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99512#issuecomment-703734939
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Per https://github.com/NixOS/nixpkgs/blob/0794fb0419cb0bc1622905b281e0699b9c2f9e3c/pkgs/top-level/all-packages.nix#L458
-
-`nativeBuildInputs` should give you the true runtime shell, and `depsBuildBuild` should give you the build-time shell.
+Rebased to master in 579dfc56ac81f026d04dc7654521e04ba1d337c2.
