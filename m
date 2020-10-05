@@ -1,33 +1,38 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matcha-gtk-theme: 2020-09-28 -> 2020-10-05
-Date: Mon, 05 Oct 2020 12:12:15 +0000
-Message-ID: <99620@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matcha-gtk-theme: 2020-09-28 -> 2020-10-05
+Date: Mon, 05 Oct 2020 12:12:16 +0000
+Message-ID: <99620.patch.9fee3671039b@nixpkgs.nixlore.dev>
+In-Reply-To: <99620@nixpkgs.nixlore.dev>
+References: <99620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99620/commits/9fee3671039b5d962889a826e72fb3c258ccbcbc
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [2020-10-05](https://github.com/vinceliuice/Matcha-gtk-theme/releases/tag/2020-10-05)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99620
-base-commit: 9a284fc0c21beb11cbb8763cb927df31719b8ceb
+ pkgs/data/themes/matcha/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/themes/matcha/default.nix b/pkgs/data/themes/matcha/default.nix
+index be8bc3426e4f..bc0776695501 100644
+--- a/pkgs/data/themes/matcha/default.nix
++++ b/pkgs/data/themes/matcha/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "matcha-gtk-theme";
+-  version = "2020-09-28";
++  version = "2020-10-05";
+ 
+   src = fetchFromGitHub {
+     owner = "vinceliuice";
+     repo = pname;
+     rev = version;
+-    sha256 = "06ylja07snxcbz1cwaip1z3kqw7m7fdphmrkb4r1rdvan1i2widi";
++    sha256 = "0pkgpipffwxphn16p6r911mbhqhjyk60svirxzm2phlhxl0ddwpj";
+   };
+ 
+   buildInputs = [ gdk-pixbuf librsvg ];
