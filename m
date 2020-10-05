@@ -1,15 +1,15 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bmon: fix cross-compilation
-Date: Mon, 05 Oct 2020 04:42:55 +0000
-Message-ID: <99580.c703392548@nixpkgs.nixlore.dev>
-In-Reply-To: <99580@nixpkgs.nixlore.dev>
-References: <99580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rr: 5.3.0 +> 9ff37581 in rr-unstable add unstable until a new release is made
+Date: Mon, 05 Oct 2020 04:46:26 +0000
+Message-ID: <99578.c703393252@nixpkgs.nixlore.dev>
+In-Reply-To: <99578@nixpkgs.nixlore.dev>
+References: <99578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99580#issuecomment-703392548
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99578#issuecomment-703393252
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, done.
+@ofborg build rr-unstable
