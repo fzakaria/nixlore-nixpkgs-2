@@ -1,35 +1,30 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xmlsort: missing dependency
-Date: Mon, 05 Oct 2020 05:53:36 +0000
-Message-ID: <99610@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xmlsort: missing dependency
+Date: Mon, 05 Oct 2020 05:53:37 +0000
+Message-ID: <99610.patch.67029c888ced@nixpkgs.nixlore.dev>
+In-Reply-To: <99610@nixpkgs.nixlore.dev>
+References: <99610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99610/commits/67029c888cedd94048ecd601678da09c691e1be1
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-hot"fixes" are the absolutely worst....
-
-Cc: @stigtsp
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99610
-base-commit: d6684be621600b2dc36571456a7abe5c28a4c2a0
+ pkgs/top-level/perl-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 4b81020f6113..fc404da9e87d 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -22304,6 +22304,7 @@ let
+       url = "mirror://cpan/authors/id/G/GR/GRANTM/XML-Filter-Sort-1.01.tar.gz";
+       sha256 = "sha256-UQWF85pJFszV+o1UXpYXnJHq9vx8l6QBp1aOhBFi+l8=";
+     };
++    nativeBuildInputs = stdenv.lib.optional stdenv.isDarwin shortenPerlShebang;
+     propagatedBuildInputs = [
+       XMLSAX
+       XMLSAXWriter
