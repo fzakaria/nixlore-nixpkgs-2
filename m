@@ -1,17 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/installer: use the configured nix package for nixos-install
-Date: Mon, 05 Oct 2020 18:00:29 +0000
-Message-ID: <99615.c703793461@nixpkgs.nixlore.dev>
-In-Reply-To: <99615@nixpkgs.nixlore.dev>
-References: <99615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] update-python-libraries: add github fetcher
+Date: Mon, 05 Oct 2020 18:04:25 +0000
+Message-ID: <99635.c703795710@nixpkgs.nixlore.dev>
+In-Reply-To: <99635@nixpkgs.nixlore.dev>
+References: <99635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99615#issuecomment-703793461
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99635#issuecomment-703795710
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OTOH we now have two Nix versions and one of them contains *unstable* features hidden behind a feature flag, so I agree with @andir here. While I like playing around with flakes and I'm fairly happy that we start to support this in `nixpkgs`, I'm afraid that this would send some kind of a wrong message - especially to newcomers.
+ah, had to pass `--unpack` to the prefetcher, as `fetchFromGitHub` unpacks the tar.gz into a "source" directory.
 
-I'm not a RM, but is there anything wrong with shipping another ISO with "experimental stuff" which uses e.g. `nixUnstable` by default?
+The other option would be to change the sha into a known "bad" sha, and then see what nix-build complains about. This would be resilient to people passing "name" to `fetchFromGitHub` as well, but that's not a very common practice at all
