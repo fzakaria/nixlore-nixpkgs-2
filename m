@@ -1,45 +1,58 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] lexicon: 3.3.27 -> 3.4.3
-Date: Mon, 05 Oct 2020 20:32:58 +0000
-Message-ID: <99659.patch.e8a856c4df0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] ape: don't inherit lexicon from pkgs scope
+Date: Mon, 05 Oct 2020 20:32:59 +0000
+Message-ID: <99659.patch.2b44c1c0e631@nixpkgs.nixlore.dev>
 In-Reply-To: <99659@nixpkgs.nixlore.dev>
 References: <99659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99659/commits/e8a856c4df0f7ad3f9e6ecb1e5019b8459d1f5ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99659/commits/2b44c1c0e631bfbdd2bdf23732d1ff53f193e327
 X-GitHub-Login: Luz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/lexicon/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/ape/apeclex.nix | 2 +-
+ pkgs/applications/misc/ape/default.nix | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/admin/lexicon/default.nix b/pkgs/tools/admin/lexicon/default.nix
-index 31f4fec67f54..4f02615b4a2e 100644
---- a/pkgs/tools/admin/lexicon/default.nix
-+++ b/pkgs/tools/admin/lexicon/default.nix
-@@ -31,15 +31,20 @@ in
+diff --git a/pkgs/applications/misc/ape/apeclex.nix b/pkgs/applications/misc/ape/apeclex.nix
+index 710ddfec9942..8accc06fac26 100644
+--- a/pkgs/applications/misc/ape/apeclex.nix
++++ b/pkgs/applications/misc/ape/apeclex.nix
+@@ -2,7 +2,7 @@
  
- buildPythonApplication rec {
-   pname = "lexicon";
--  version = "3.3.27";
-+  version = "3.4.3";
-+  format = "pyproject";
+ callPackage ./. {
+   pname = "ape-clex";
+-  lexicon = "${attemptoClex}/clex_lexicon.pl";
++  lexiconPath = "${attemptoClex}/clex_lexicon.pl";
+   description = "Parser for Attempto Controlled English (ACE) with a large lexicon (~100,000 entries)";
+   license = with stdenv.lib; [ licenses.lgpl3 licenses.gpl3 ];
+ }
+diff --git a/pkgs/applications/misc/ape/default.nix b/pkgs/applications/misc/ape/default.nix
+index 0d8ebccb3d02..dda6c812c8d8 100644
+--- a/pkgs/applications/misc/ape/default.nix
++++ b/pkgs/applications/misc/ape/default.nix
+@@ -1,10 +1,10 @@
+ { stdenv, swiProlog, makeWrapper,
+   fetchFromGitHub,
+-  lexicon ? "prolog/lexicon/clex_lexicon.pl",
++  lexiconPath ? "prolog/lexicon/clex_lexicon.pl",
+   pname ? "ape",
+   description ? "Parser for Attempto Controlled English (ACE)",
+   license ? with stdenv.lib; licenses.lgpl3
+-  }:
++}:
  
-   src = fetchFromGitHub {
-     owner = "AnalogJ";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0i6grrpdwh7axhnsabb0pfjhpd3prc9ji1afivi7q3c0krgvncmc";
-+    sha256 = "1ym4gj4xyd69rsc5niilvcb72gys22rjxhj4qd574vyx3ryl34za";
-   };
+ stdenv.mkDerivation rec {
+   inherit pname;
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
  
-+  nativeBuildInputs = [
-+    poetry
-+  ];
-+
-   propagatedBuildInputs = [
-     beautifulsoup4
-     boto3
+   patchPhase = ''
+     # We move the file first to avoid "same file" error in the default case
+-    cp ${lexicon} new_lexicon.pl
++    cp ${lexiconPath} new_lexicon.pl
+     rm prolog/lexicon/clex_lexicon.pl
+     cp new_lexicon.pl prolog/lexicon/clex_lexicon.pl
+   '';
