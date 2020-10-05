@@ -1,37 +1,65 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "Sumner Evans" <me@sumnerevans.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] sublime-music: 0.11.7 -> 0.11.10
-Date: Mon, 05 Oct 2020 21:42:43 +0000
-Message-ID: <99663@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] sublime-music: 0.11.7 -> 0.11.10
+Date: Mon, 05 Oct 2020 21:42:44 +0000
+Message-ID: <99663.patch.535b5a0e69b1@nixpkgs.nixlore.dev>
+In-Reply-To: <99663@nixpkgs.nixlore.dev>
+References: <99663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99663/commits/535b5a0e69b155a50e7c3920d7b50a7b1ab4c620
 X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This PR
-
-* Updates Sublime Music to v0.11.10
-* Adds functionality to install the `.desktop` and `.metainfo.xml` files as well as the icon for Sublime Music. I had to change the source to use the `.tar.gz` from the Releases page instead of the source from PyPi because the tar file has those additional resources.
-* Adds me (@sumnerevans) as a maintainer for the `sublime-music` package. I'm the creator of Sublime Music, and I recently switched to NixOS, so I figured it would be good to add myself to the maintainers list.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Added the 'bleach' dependency and converted to using the
+tarball provided in the upstream release.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99663
-base-commit: 0263b16742a0580423b1dc4073db5fe08d2cc177
+ pkgs/applications/audio/sublime-music/default.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/audio/sublime-music/default.nix b/pkgs/applications/audio/sublime-music/default.nix
+index 1f74998166fb..be98fccf1978 100644
+--- a/pkgs/applications/audio/sublime-music/default.nix
++++ b/pkgs/applications/audio/sublime-music/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, python3Packages, gobject-introspection, gtk3, pango, wrapGAppsHook
++{ fetchFromGitLab, lib, python3Packages, gobject-introspection, gtk3, pango, wrapGAppsHook
+ , chromecastSupport ? false
+ , serverSupport ? false
+ , keyringSupport ? true
+@@ -8,11 +8,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "sublime-music";
+-  version = "0.11.7";
++  version = "0.11.10";
+ 
+-  src = python3Packages.fetchPypi {
+-    inherit pname version;
+-    sha256 = "1x6b02gw46gp6qcgv67j7k3gr1dpfczbyma6dxanag8pnpqrj8qi";
++  src = fetchFromGitLab {
++    owner = "sublime-music";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1g78gmiywg07kaywfc9q0yab2bzxs936vb3157ni1z0flbmcwrry";
+   };
+ 
+   nativeBuildInputs = [
+@@ -30,6 +32,7 @@ python3Packages.buildPythonApplication rec {
+   ;
+ 
+   propagatedBuildInputs = with python3Packages; [
++    bleach
+     dataclasses-json
+     deepdiff
+     fuzzywuzzy
+@@ -52,7 +55,7 @@ python3Packages.buildPythonApplication rec {
+ 
+   # no tests
+   doCheck = false;
+-  pythonImportsCheck = [ "sublime" ];
++  pythonImportsCheck = [ "sublime_music" ];
+ 
+   meta = with lib; {
+     description = "GTK3 Subsonic/Airsonic client";
