@@ -1,33 +1,36 @@
-From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
+From: "JesusMtnez" <jesusmartinez93@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coursier: 2.0.0-RC6-27 -> 2.0.0
-Date: Mon, 05 Oct 2020 09:32:18 +0000
-Message-ID: <99614@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coursier: 2.0.0-RC6-27 -> 2.0.0
+Date: Mon, 05 Oct 2020 09:32:19 +0000
+Message-ID: <99614.patch.d21f278bceb9@nixpkgs.nixlore.dev>
+In-Reply-To: <99614@nixpkgs.nixlore.dev>
+References: <99614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99614/commits/d21f278bceb9784c3aa16d6827dfcf87aa5becbd
 X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump to the latest version: 2.0.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99614
-base-commit: 5837509c6591ad9bbb321a87deff1d4d92f5d11e
+ pkgs/development/tools/coursier/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/coursier/default.nix b/pkgs/development/tools/coursier/default.nix
+index 62eec811f31a..46c57607a51e 100644
+--- a/pkgs/development/tools/coursier/default.nix
++++ b/pkgs/development/tools/coursier/default.nix
+@@ -8,11 +8,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "coursier";
+-  version = "2.0.0-RC6-27";
++  version = "2.0.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/coursier/coursier/releases/download/v${version}/coursier";
+-    sha256 = "1f98gsbxpha54nplw6y9hf338alwj2aalgr59fl51zjg1axs6cv6";
++    sha256 = "07j113cszd4wggm8js4jl1lhg88mfs46nl2xf1733icz7p5rvjim";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
