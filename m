@@ -1,36 +1,39 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] python3Packages.h3: 3.6.4 -> 3.7.0
-Date: Mon, 05 Oct 2020 17:23:32 +0000
-Message-ID: <99636.patch.68e317fb1ddc@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] python3Packages.habanero: 0.6.0 -> 0.7.4
+Date: Mon, 05 Oct 2020 17:23:33 +0000
+Message-ID: <99636.patch.e8cdd362691b@nixpkgs.nixlore.dev>
 In-Reply-To: <99636@nixpkgs.nixlore.dev>
 References: <99636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99636/commits/68e317fb1ddcec14602a5975bed68e954c331d90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99636/commits/e8cdd362691b8b1b4712f28234e0a9511c778816
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/h3/default.nix | 4 ++--
+ pkgs/development/python-modules/habanero/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/h3/default.nix b/pkgs/development/python-modules/h3/default.nix
-index a9a0944459a1..e0d6ffce6531 100644
---- a/pkgs/development/python-modules/h3/default.nix
-+++ b/pkgs/development/python-modules/h3/default.nix
-@@ -8,11 +8,11 @@
+diff --git a/pkgs/development/python-modules/habanero/default.nix b/pkgs/development/python-modules/habanero/default.nix
+index a7ec358ffd7b..cf3f80d7ed41 100644
+--- a/pkgs/development/python-modules/habanero/default.nix
++++ b/pkgs/development/python-modules/habanero/default.nix
+@@ -5,14 +5,14 @@
  
  buildPythonPackage rec {
-   pname = "h3";
--  version = "3.6.4";
-+  version = "3.7.0";
+   pname = "habanero";
+-  version = "0.6.0";
++  version = "0.7.4";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "416e35d736ef6ec9c1f73b9d4a9d5c696cc2a7561811f8bcfa08c8c4912f2289";
-+    sha256 = "cd27fc8ecd9183f93934079b7c986401f499030ff2e2171eace9de462fab561d";
+   # Install from Pypi is failing because of a missing file (Changelog.rst)
+   src = fetchFromGitHub {
+     owner = "sckott";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1l2cgl6iiq8jff2w2pib6w8dwaj8344crhwsni2zzq0p44dwi13d";
++    sha256 = "1d8yj9xz5qabcj57rpjzvg0jcscvzrpb0739mll29nijbsaimfr1";
    };
  
-   patches = [
+   propagatedBuildInputs = [ requests ];
