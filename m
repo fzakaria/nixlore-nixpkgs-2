@@ -1,15 +1,15 @@
 From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbt: 1.3.13 -> 1.4.0
-Date: Mon, 05 Oct 2020 13:24:18 +0000
-Message-ID: <99616.merged.1601904258@nixpkgs.nixlore.dev>
-In-Reply-To: <99616@nixpkgs.nixlore.dev>
-References: <99616@nixpkgs.nixlore.dev>
+Subject: Re: [20.09] nixosTests.latestKernel.hardened fails
+Date: Mon, 05 Oct 2020 13:26:16 +0000
+Message-ID: <99600.c703630793@nixpkgs.nixlore.dev>
+In-Reply-To: <99600@nixpkgs.nixlore.dev>
+References: <99600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99600#issuecomment-703630793
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41a6a77b9e5dd90150a593b25d55713585b4bb7e.
+Should be fixed in #99622
