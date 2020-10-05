@@ -1,31 +1,34 @@
-From: "Luz" <Luz@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] librepcb: 0.1.4 -> 0.1.5
-Date: Mon, 05 Oct 2020 20:32:55 +0000
-Message-ID: <99659@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] pam: Fix interaction with samba
+Date: Mon, 05 Oct 2020 20:32:56 +0000
+Message-ID: <99659.patch.0f2780a5f4e2@nixpkgs.nixlore.dev>
+In-Reply-To: <99659@nixpkgs.nixlore.dev>
+References: <99659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99659/commits/0f2780a5f4e21f47660cedee73d3a5a6402dc1b6
 X-GitHub-Login: Luz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ x ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ x ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ x ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+9544c6078e12aacaf17abc9a13e740658b17e747 / #96672 removed the samba option
+`syncPasswordsByPam`.
+Need to remove this option from the pam module, otherwise it will cause build errors
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99659
-base-commit: 820f3be9b49101f554054051bb84c678f445a46b
+ nixos/modules/security/pam.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+index 489f2a916f0f..4e1bec91ff32 100644
+--- a/nixos/modules/security/pam.nix
++++ b/nixos/modules/security/pam.nix
+@@ -877,8 +877,6 @@ in
+         "mr ${pkgs.ecryptfs}/lib/security/pam_ecryptfs.so,"}
+       ${optionalString (isEnabled (cfg: cfg.pamMount))
+         "mr ${pkgs.pam_mount}/lib/security/pam_mount.so,"}
+-      ${optionalString config.services.samba.syncPasswordsByPam
+-        "mr ${pkgs.samba}/lib/security/pam_smbpass.so,"}
+       ${optionalString (isEnabled (cfg: cfg.enableGnomeKeyring))
+         "mr ${pkgs.gnome3.gnome-keyring}/lib/security/pam_gnome_keyring.so,"}
+       ${optionalString (isEnabled (cfg: cfg.startSession))
