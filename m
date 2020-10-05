@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] crispy-doom: upgrade 5.8.0 -> 5.9.2 + add manpages
-Date: Sun, 04 Oct 2020 19:06:39 +0000
-Message-ID: <95996.merged.1601838399@nixpkgs.nixlore.dev>
-In-Reply-To: <95996@nixpkgs.nixlore.dev>
-References: <95996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.swspotify: init at 1.2.1, swaglyrics: init at 1.2.2
+Date: Mon, 05 Oct 2020 12:29:46 +0000
+Message-ID: <96051.c703599869@nixpkgs.nixlore.dev>
+In-Reply-To: <96051@nixpkgs.nixlore.dev>
+References: <96051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95996
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96051#issuecomment-703599869
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57a9fc1246be9295c3ee7cdef27eb59388cc6e1f.
+@jonringer I've updated the derivation to disable tests that require network access, need to do the same with the `python3Packages.swspotify` package.
