@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "vividn" <vividn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] sawfish: fix build by replacing gdk-pixbuf with gdk-pixbuf-xlib
-Date: Mon, 05 Oct 2020 05:42:10 +0000
-Message-ID: <99537.c703409018@nixpkgs.nixlore.dev>
-In-Reply-To: <99537@nixpkgs.nixlore.dev>
-References: <99537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qtile: add missing python package dependencies
+Date: Mon, 05 Oct 2020 06:36:53 +0000
+Message-ID: <99538.c703429918@nixpkgs.nixlore.dev>
+In-Reply-To: <99538@nixpkgs.nixlore.dev>
+References: <99538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99537#issuecomment-703409018
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99538#issuecomment-703429918
+X-GitHub-Login: vividn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace they didn't like the old SourceForge page :P
+Hey @kamilchm, this is my first PR on nixpkgs. Is there anything else I have to do here before this gets merged in?
