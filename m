@@ -1,43 +1,36 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_coqPackages.paco:_4.0.0_=E2=86=92_4.0.2?=
-Date: Mon, 05 Oct 2020 19:41:40 +0000
-Message-ID: <99652.patch.608f6a746781@nixpkgs.nixlore.dev>
-In-Reply-To: <99652@nixpkgs.nixlore.dev>
-References: <99652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rtl8821cu: 2020-05-16 -> 2020-08-21
+Date: Mon, 05 Oct 2020 19:54:37 +0000
+Message-ID: <99653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99652/commits/608f6a7467815bbc82aa3741f71e40b74c1e2433
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99653
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/coq-modules/paco/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+###### Motivation for this change
+ZHF: #97479
 
-diff --git a/pkgs/development/coq-modules/paco/default.nix b/pkgs/development/coq-modules/paco/default.nix
-index e8958fa1ada5..ac6eef2f3bd0 100644
---- a/pkgs/development/coq-modules/paco/default.nix
-+++ b/pkgs/development/coq-modules/paco/default.nix
-@@ -9,8 +9,8 @@ let
-     };
-     post_8_6 = rec {
-       rev = "v${version}";
--      version = "4.0.0";
--      sha256 = "1ncrdyijkgf0s2q4rg1s9r2nrcb17gq3jz63iqdlyjq3ylv8gyx0";
-+      version = "4.0.2";
-+      sha256 = "1q96bsxclqx84xn5vkid501jkwlc1p6fhb8szrlrp82zglj58b0b";
-     };
-   };
-   params = {
-@@ -36,8 +36,7 @@ stdenv.mkDerivation rec {
-     repo = "paco";
-   };
- 
--  buildInputs = with coq.ocamlPackages; [ ocaml camlp5 unzip ];
--  propagatedBuildInputs = [ coq ];
-+  buildInputs = [ coq ];
- 
-   preBuild = "cd src";
- 
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+I do not have this hardware but the build works now :)
+
+Ping @NixOS/nixos-release-managers
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99653
+base-commit: 1687c719f87f1131a0865d623e1e2a010afb3eaa
