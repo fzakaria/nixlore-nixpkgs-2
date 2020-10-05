@@ -1,15 +1,15 @@
-From: "hannesweisbach" <hannesweisbach@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad: use the same wxGTK version for KiCad and for wxPython
-Date: Mon, 05 Oct 2020 13:46:45 +0000
-Message-ID: <98634.reopened.1601905605@nixpkgs.nixlore.dev>
-In-Reply-To: <98634@nixpkgs.nixlore.dev>
-References: <98634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coqPackages.VST: init at 2.6
+Date: Mon, 05 Oct 2020 14:39:27 +0000
+Message-ID: <99036.merged.1601908767@nixpkgs.nixlore.dev>
+In-Reply-To: <99036@nixpkgs.nixlore.dev>
+References: <99036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98634
-X-GitHub-Login: hannesweisbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99036
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as d5f1dce6c8793220a5512557848d887005ae01f2.
