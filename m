@@ -1,15 +1,21 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fbpanel: fix build by adding gdk-pixbuf-xlib
-Date: Mon, 05 Oct 2020 05:10:15 +0000
-Message-ID: <99591.merged.1601874615@nixpkgs.nixlore.dev>
-In-Reply-To: <99591@nixpkgs.nixlore.dev>
-References: <99591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmlsort: init at 1.01
+Date: Mon, 05 Oct 2020 05:21:34 +0000
+Message-ID: <99606.c703402289@nixpkgs.nixlore.dev>
+In-Reply-To: <99606@nixpkgs.nixlore.dev>
+References: <99606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99591
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99606#issuecomment-703402289
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c35af7b345af0c0e88795fcb69eb369492c24f72.
+@peterhoeg Fails on `darwin x64`, `shortenPerlShebang $out/bin/xmlsort` is likely needed.
+
+```
+$ bin/xmlsort 
+zsh: /nix/store/gh8lgp7kc6fbr6hk57m58lkin92sjsmp-perl5.32.0-XML-Filter-Sort-1.01/bin/xmlsort: bad interpreter: /nix/store/rqpmnkzxh5kgiykg9ff9v9n467g3i2r1-perl-5.32.0/bin/perl -w -I/nix/store/rqpmnkzxh5kgiykg9ff9v9n467g3i2r1-perl-5.32.0/: exec format error
+
+```
