@@ -1,38 +1,37 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] python3Packages.munkres: 1.1.2 -> 1.1.4
-Date: Mon, 05 Oct 2020 17:24:16 +0000
-Message-ID: <99636.patch.9bf0139c81df@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] python3Packages.nbdime: 2.0.0 -> 2.1.0
+Date: Mon, 05 Oct 2020 17:24:17 +0000
+Message-ID: <99636.patch.29f47faf4d74@nixpkgs.nixlore.dev>
 In-Reply-To: <99636@nixpkgs.nixlore.dev>
 References: <99636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99636/commits/9bf0139c81df7e5aaefc223aa68a531e6e90979e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99636/commits/29f47faf4d74b42f65f56f1478c495fd8973054e
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/munkres/default.nix | 4 ++--
+ pkgs/development/python-modules/nbdime/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/munkres/default.nix b/pkgs/development/python-modules/munkres/default.nix
-index 93e0c27fcca1..a4c16ee066c8 100644
---- a/pkgs/development/python-modules/munkres/default.nix
-+++ b/pkgs/development/python-modules/munkres/default.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/development/python-modules/nbdime/default.nix b/pkgs/development/python-modules/nbdime/default.nix
+index 7e774eed2962..1de21f3511a4 100644
+--- a/pkgs/development/python-modules/nbdime/default.nix
++++ b/pkgs/development/python-modules/nbdime/default.nix
+@@ -24,12 +24,12 @@
  
  buildPythonPackage rec {
-   pname = "munkres";
--  version = "1.1.2";
-+  version = "1.1.4";
- 
+   pname = "nbdime";
+-  version = "2.0.0";
++  version = "2.1.0";
    disabled = !isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "81e9ced40c3d0ffc48be4b6da5cfdfaa49041faaaba8075b159974ec47926aea";
-+    sha256 = "fc44bf3c3979dada4b6b633ddeeb8ffbe8388ee9409e4d4e8310c2da1792db03";
+-    sha256 = "0pbi22mc5al29pvsw7bhai2d58i8n77gv09r7avr1wap6ni7jvw9";
++    sha256 = "4e3efdcfda31c3074cb565cd8e76e2e5421b1c4560c3a00c56f8679dd15590e5";
    };
  
-   checkInputs = [ nose ];
+   checkInputs = [
