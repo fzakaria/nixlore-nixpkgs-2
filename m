@@ -1,74 +1,58 @@
-From: =?utf-8?q?Josef_Kemetm=C3=BCller?= <josef.kemetmueller@gmail.com>
+From: "hazel-ocean" <hazel-ocean@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python.pkgs.scikit-optimize: 0.6 -> 0.8.1
-Date: Mon, 05 Oct 2020 23:20:30 +0000
-Message-ID: <99673.patch.f5c8b716287b@nixpkgs.nixlore.dev>
-In-Reply-To: <99673@nixpkgs.nixlore.dev>
-References: <99673@nixpkgs.nixlore.dev>
+Subject: Pantheon Desktop Environment: Gala crashes when logging in when using a device with a touchscreen
+Date: Mon, 05 Oct 2020 23:21:51 +0000
+Message-ID: <99674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99673/commits/f5c8b716287ba6bde6ffacb12c5cf9c89202cffd
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99674
+X-GitHub-Login: hazel-ocean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the build of scikit-optimize.
+**Describe the bug**
+I believe that the version of Mutter that Gala relies on does not include a patch that changes how the touchscreen display information is retrieved, resulting in an error like this: `GLib-GIO-ERROR **: 23:00:24.681: Settings schema 'org.gnome.desktop.peripherals.touchscreen' does not contain a key named 'display'`
 
-(cherry picked from commit b8f130e2b4083477f5a75ec372853821b14fe6e2)
+I've experienced this myself on my Thinkpad T490 that has a touchscreen and found people from the Gentoo and RedHat/Fedora communities experiencing similar issues [here](https://forums.gentoo.org/viewtopic-t-1101478-start-0.html) and [here](https://bugzilla.redhat.com/show_bug.cgi?id=1700337).
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Own a laptop with a touchscreen (in my case, a T490)
+2. Set it up with NixOS and the Pantheon Desktop Environment
+3. Log into a desktop session with either a regular user or root.
+
+**Expected behavior**
+Gala not to crash
+
+**Screenshots**
+N/A
+
+**Additional context**
+I'm not sure what context to add since this is my first installation of NixOS on actual hardware.
+
+**Notify maintainers**
+@worldofpeace 
+
+**Metadata**
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.68, NixOS, 20.03.3087.b4db68ff563 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.6`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Maintainer information:
+
+Affected packages (that I know of)
+```yaml
+- pantheon
+- gala
+- mutter
+```
+
+I realize this is hardware specific and you might not have access to anything with a touchscreen to verify any fixes are working, so I'm happy to do what I can to help out here. Feel free to contact me directly if that's something that would be helpful.
+
 ---
- .../python-modules/scikit-optimize/default.nix  | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/development/python-modules/scikit-optimize/default.nix b/pkgs/development/python-modules/scikit-optimize/default.nix
-index f8e30397189b..0a5171f22fbf 100644
---- a/pkgs/development/python-modules/scikit-optimize/default.nix
-+++ b/pkgs/development/python-modules/scikit-optimize/default.nix
-@@ -1,25 +1,29 @@
- { lib
-+, isPy27
- , buildPythonPackage
- , fetchFromGitHub
-+, matplotlib
- , numpy
- , scipy
- , scikitlearn
- , pyaml
--, pytest
-+, pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "scikit-optimize";
--  version = "0.6";
-+  version = "0.8.1";
-+  disabled = isPy27;
- 
-   src = fetchFromGitHub {
-     owner = "scikit-optimize";
-     repo = "scikit-optimize";
-     rev = "v${version}";
--    sha256 = "1srbb20k8ddhpcfxwdflapfh6xfyrd3dnclcg3bsfq1byrcmv0d4";
-+    sha256 = "1bz8gxccx8n99abw49j8h5zf3i568g5hcf8nz1yinma8jqhxjkjh";
-   };
- 
-   propagatedBuildInputs = [
-+    matplotlib
-     numpy
-     scipy
-     scikitlearn
-@@ -27,14 +31,9 @@ buildPythonPackage rec {
-   ];
- 
-   checkInputs = [
--    pytest
-+    pytestCheckHook
-   ];
- 
--  # remove --ignore at next release > 0.6
--  checkPhase = ''
--    pytest skopt --ignore skopt/tests/test_searchcv.py
--  '';
--
-   meta = with lib; {
-     description = "Sequential model-based optimization toolbox";
-     homepage = "https://scikit-optimize.github.io/";
+GitHub: https://github.com/NixOS/nixpkgs/issues/99674
