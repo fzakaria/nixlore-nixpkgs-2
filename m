@@ -1,40 +1,37 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] python3Packages.influxdb-client: 1.8.0 -> 1.11.0
-Date: Mon, 05 Oct 2020 17:23:41 +0000
-Message-ID: <99636.patch.a7fd1ea8febb@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] python3Packages.ipdb: 0.13.3 -> 0.13.4
+Date: Mon, 05 Oct 2020 17:23:42 +0000
+Message-ID: <99636.patch.e9bad54e3a63@nixpkgs.nixlore.dev>
 In-Reply-To: <99636@nixpkgs.nixlore.dev>
 References: <99636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99636/commits/a7fd1ea8febbd5d8cd319b6aea2fb045f6a3d86a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99636/commits/e9bad54e3a63e23c31c10d11e7ee055d5e3c3c9b
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/influxdb-client/default.nix | 4 ++--
+ pkgs/development/python-modules/ipdb/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/influxdb-client/default.nix b/pkgs/development/python-modules/influxdb-client/default.nix
-index 007ab25eb69b..1c7cd3050326 100644
---- a/pkgs/development/python-modules/influxdb-client/default.nix
-+++ b/pkgs/development/python-modules/influxdb-client/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/ipdb/default.nix b/pkgs/development/python-modules/ipdb/default.nix
+index c32726be7e47..8fd20290b0eb 100644
+--- a/pkgs/development/python-modules/ipdb/default.nix
++++ b/pkgs/development/python-modules/ipdb/default.nix
+@@ -7,12 +7,12 @@
  
  buildPythonPackage rec {
-   pname = "influxdb-client";
--  version = "1.8.0";
-+  version = "1.11.0";
+   pname = "ipdb";
+-  version = "0.13.3";
++  version = "0.13.4";
+   disabled = isPyPy;  # setupterm: could not find terminfo database
  
-   disabled = pythonOlder "3.6"; # requires python version >=3.6
- 
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "influxdata";
-     repo = "influxdb-client-python";
-     rev = "v${version}";
--    sha256 = "0gf0fjkd10yn1bb86rfapnd5diraivshn9mhzqxaxwlfah45q187";
-+    sha256 = "05f8x6qyc6jmq1k7dlnqr1qfs6i0392rda023rh7qvfxmwcrw2hr";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0y3yk5k2yszcwxsjinvf40b1wl8wi8l6kv7pl9jmx9j53hk6vx6n";
++    sha256 = "c85398b5fb82f82399fc38c44fe3532c0dde1754abee727d8f5cfcc74547b334";
    };
  
-   # makes test not reproducible
+   propagatedBuildInputs = [ ipython ];
