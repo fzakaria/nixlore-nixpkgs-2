@@ -1,45 +1,34 @@
-From: "Malte Voos" <voos.malte@gmail.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.domain-auth: disable test suite
-Date: Mon, 05 Oct 2020 17:35:24 +0000
-Message-ID: <99641.patch.6fe072108943@nixpkgs.nixlore.dev>
-In-Reply-To: <99641@nixpkgs.nixlore.dev>
-References: <99641@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] olsrd: 0.9.6.1 -> 0.9.8, fix build
+Date: Mon, 05 Oct 2020 17:40:12 +0000
+Message-ID: <99642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99641/commits/6fe072108943e66f45e1f6fa7ad4375299a4fd64
-X-GitHub-Login: malte-v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99642
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix      | 3 +++
- .../development/haskell-modules/configuration-hackage2nix.yaml | 1 -
- 2 files changed, 3 insertions(+), 1 deletion(-)
+###### Motivation for this change
+ZHF: #97479
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index bab419af2854..f3b48523fda2 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1471,6 +1471,9 @@ self: super: {
-     url = "https://github.com/jaspervdj/stylish-haskell/commit/9550aa1cd177aa6fe271d075177109d66a79e67f.patch";
-     sha256 = "1ffnbd2s4fx0ylnnlcyyag119yxb32p5r20b38l39lsa0jwv229f";
-   });
-+
-+  # The test suite attempts to read `/etc/resolv.conf`, which doesn't work in the sandbox.
-+  domain-auth = dontCheck super.domain-auth;
-   # INSERT NEW OVERRIDES ABOVE THIS LINE
- 
- } // (let
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index e95129167840..0e3aacf08c92 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -4576,7 +4576,6 @@ broken-packages:
-   - doi
-   - DOM
-   - dom-lt
--  - domain-auth
-   - domplate
-   - dot-linker
-   - dotfs
+Backport of  #99590
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99642
+base-commit: 1b40fb34fdb71760134f6da23c20e449a9a695b7
