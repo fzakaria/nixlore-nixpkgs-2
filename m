@@ -1,22 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmlsort: init at 1.01
-Date: Mon, 05 Oct 2020 04:48:41 +0000
-Message-ID: <99606.rc499344312@nixpkgs.nixlore.dev>
-In-Reply-To: <99606.patch.bc5d2cf39273@nixpkgs.nixlore.dev>
-References: <99606@nixpkgs.nixlore.dev> <99606.patch.bc5d2cf39273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rr: 5.3.0 +> 9ff37581 in rr-unstable add unstable until a new release is made
+Date: Mon, 05 Oct 2020 04:49:25 +0000
+Message-ID: <99578.merged.1601873365@nixpkgs.nixlore.dev>
+In-Reply-To: <99578@nixpkgs.nixlore.dev>
+References: <99578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99606#discussion_r499344312
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99578
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -2466,6 +2466,8 @@ in
->      libmaxminddb = null;
->    };
->  
-> +  xmlsort = perlPackages.XMLFilterSort;
-
-I thought aliases was meant for when stuff was deprecated - not for introducing a package into the top level.
+Merged into master as e456594413b8af03a9bef22c57f537f0f30d7a44.
