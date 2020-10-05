@@ -1,16 +1,16 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "jorsn" <jorsn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Improve support for the rr debugger in nixos containers
-Date: Mon, 05 Oct 2020 12:34:14 +0000
-Message-ID: <99535.c703602074@nixpkgs.nixlore.dev>
-In-Reply-To: <99535@nixpkgs.nixlore.dev>
-References: <99535@nixpkgs.nixlore.dev>
+Subject: Re: picard crashes: Could not find the Qt platform plugin "xcb"
+Date: Mon, 05 Oct 2020 12:39:03 +0000
+Message-ID: <99458.c703604387@nixpkgs.nixlore.dev>
+In-Reply-To: <99458@nixpkgs.nixlore.dev>
+References: <99458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99535#issuecomment-703602074
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99458#issuecomment-703604387
+X-GitHub-Login: jorsn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@khuey is there an enumaration of the syscalls rr needs, or should one expect to enable every syscall?
-It might be nice to tone down the shotgun approach a little.
+TeXmacs is unrelated. The problem here is that the package uses another qt5 version than pyqt5.
+The TeXmacs package uses still qt4, which isn't overridden in `python*Packages`.
