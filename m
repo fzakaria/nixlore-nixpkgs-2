@@ -1,24 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avro-python3: Add missing dependencies
-Date: Mon, 05 Oct 2020 18:37:17 +0000
-Message-ID: <99397.r502319688@nixpkgs.nixlore.dev>
-In-Reply-To: <99397@nixpkgs.nixlore.dev>
-References: <99397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] top-level: ignore unexpected args
+Date: Mon, 05 Oct 2020 19:09:25 +0000
+Message-ID: <99316.r502342646@nixpkgs.nixlore.dev>
+In-Reply-To: <99316@nixpkgs.nixlore.dev>
+References: <99316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99397#pullrequestreview-502319688
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99316#pullrequestreview-502342646
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To comply with [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes) please have the commit message name be of the format
-```
-<pkg-name>: <subject-line>
-```
-for more examples, please look at https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes
+Approved.
 
-in your case, the commit message should be:
-```
-python3Packages.avro-python3: Add missing dependencies
-```
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>
