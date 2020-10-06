@@ -1,31 +1,67 @@
-From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
+From: "Joshua Campbell" <jcampbell@nebulaworks.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] obs-ndi: 4.7.1 -> 4.9.1
-Date: Tue, 06 Oct 2020 01:29:01 +0000
-Message-ID: <99683@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update obs-ndi plugin to latest
+Date: Tue, 06 Oct 2020 01:29:02 +0000
+Message-ID: <99683.patch.c7bbc9b9f8fc@nixpkgs.nixlore.dev>
+In-Reply-To: <99683@nixpkgs.nixlore.dev>
+References: <99683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99683/commits/c7bbc9b9f8fc602e983319ff2f47fa3810f4bf4c
 X-GitHub-Login: jshcmpbll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99683
-base-commit: a280022c23e5a5beaf49595d4da149464db5e9b6
+ maintainers/maintainer-list.nix                | 6 ++++++
+ pkgs/applications/video/obs-studio/obs-ndi.nix | 6 +++---
+ 2 files changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 009d938554c5..d67f0aae12fb 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4216,6 +4216,12 @@
+     githubId = 1786438;
+     name = "Jonas Schievink";
+   };
++  jshcmpbll = {
++    email = "me@joshuadcampbell.com";
++    github = "jshcmpbll";
++    githubId = 16374374;
++    name = "Joshua Campbell";
++  };
+   jtcoolen = {
+     email = "jtcoolen@pm.me";
+     name = "Julien Coolen";
+diff --git a/pkgs/applications/video/obs-studio/obs-ndi.nix b/pkgs/applications/video/obs-studio/obs-ndi.nix
+index f22ddd39ee4b..a250a365ac63 100644
+--- a/pkgs/applications/video/obs-studio/obs-ndi.nix
++++ b/pkgs/applications/video/obs-studio/obs-ndi.nix
+@@ -9,7 +9,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "obs-ndi";
+-  version = "4.7.1";
++  version = "4.9.1";
+ 
+   nativeBuildInputs = [ cmake ];
+   buildInputs = [ obs-studio qtbase ndi ];
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+     owner = "Palakis";
+     repo = "obs-ndi";
+     rev = version;
+-    sha256 = "040fkbf3f3qgqcrd3072y3zrjb4fwga8zr10jym744xd7bgyylqh";
++    sha256 = "1y3xdqp55jayhg4sinwiwpk194zc4f4jf0abz647x2fprsk9jz7s";
+   };
+ 
+   patches = [ ./fix-search-path.patch ./hardcode-ndi-path.patch ];
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+   meta = with stdenv.lib; {
+     description = "Network A/V plugin for OBS Studio";
+     homepage = "https://github.com/Palakis/obs-ndi";
+-    maintainers = with maintainers; [ peti ];
++    maintainers = with maintainers; [ peti jshcmpbll ];
+     license = licenses.gpl2;
+     platforms = with platforms; linux;
+   };
