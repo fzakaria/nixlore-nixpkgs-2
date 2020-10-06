@@ -1,15 +1,36 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Sohalt" <Sohalt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] monero{,-gui}: 0.16.0.3 -> 0.17.0.1
-Date: Tue, 06 Oct 2020 21:17:55 +0000
-Message-ID: <99662.c704558074@nixpkgs.nixlore.dev>
-In-Reply-To: <99662@nixpkgs.nixlore.dev>
-References: <99662@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] electricsheep: 2.7b33-2017-10-20 -> 3.0.2-2019-10-05, fix build
+Date: Tue, 06 Oct 2020 21:18:15 +0000
+Message-ID: <99904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99662#issuecomment-704558074
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99904
+X-GitHub-Login: Sohalt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It took longer than expected due to the long compile time but it's done.
+
+###### Motivation for this change
+
+ZHF: #97479
+
+backport of https://github.com/NixOS/nixpkgs/pull/99131
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99904
+base-commit: e350a3327e5604a81752581fb81c91475bf4c29a
