@@ -1,17 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "hazel-ocean" <hazel-ocean@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to create screenshots in KDE
-Date: Tue, 06 Oct 2020 06:24:15 +0000
-Message-ID: <99680.c704057640@nixpkgs.nixlore.dev>
-In-Reply-To: <99680@nixpkgs.nixlore.dev>
-References: <99680@nixpkgs.nixlore.dev>
+Subject: Re: Pantheon Desktop Environment: Gala crashes when logging in when using a device with a touchscreen
+Date: Tue, 06 Oct 2020 06:25:06 +0000
+Message-ID: <99674.c704058024@nixpkgs.nixlore.dev>
+In-Reply-To: <99674@nixpkgs.nixlore.dev>
+References: <99674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99680#issuecomment-704057640
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99674#issuecomment-704058024
+X-GitHub-Login: hazel-ocean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ahh, I forgot to hit submit to my comment. I guess I'll put it anyways even though @xfix mentioned the fix
-
-@davidak I believe the in kdeApplications is spectacle. I don't think it's installed so there's no program to trigger with the shortcut. TBH, I think the defaults in plasma5 (it being so minimal) need to be rethought. In gnome we've completely redone it to support a wide array of users (the most average to the one who doesn't want anything installed default etc.).
+Ah, so I found a bug but attributed it to the wrong software 😆. I'm glad you have an understanding of this. Does this mean that g-s-d needs a similar patch and the issue will be more-or-less resolved for 20.03? I'm new to the Nix community so I don't really have perspective on what the right course of action would be, especially with a new release coming out so soon.
