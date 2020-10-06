@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "clefru" <clefru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-ethereum: 1.9.21 -> 1.9.22
-Date: Tue, 06 Oct 2020 13:20:28 +0000
-Message-ID: <99067.merged.1601990428@nixpkgs.nixlore.dev>
-In-Reply-To: <99067@nixpkgs.nixlore.dev>
-References: <99067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avro-python3: Add missing dependencies
+Date: Tue, 06 Oct 2020 15:51:05 +0000
+Message-ID: <99397.c704371616@nixpkgs.nixlore.dev>
+In-Reply-To: <99397@nixpkgs.nixlore.dev>
+References: <99397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99067
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99397#issuecomment-704371616
+X-GitHub-Login: clefru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cae6a13ac8e403ba12b67d6104f888170a879023.
+@jonringer : Sorry, I wasn't aware that python3Packages needs to be included. I updated the commit message.
