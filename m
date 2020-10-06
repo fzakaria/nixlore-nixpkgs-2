@@ -1,28 +1,27 @@
 From: "ardumont" <ardumont@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gerbera: init at 1.6.1
-Date: Tue, 06 Oct 2020 16:31:23 +0000
-Message-ID: <93226.rc500437047@nixpkgs.nixlore.dev>
-In-Reply-To: <93226.rc500109557@nixpkgs.nixlore.dev>
-References: <93226@nixpkgs.nixlore.dev> <93226.rc500109557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] mediatomb: Improve service + add gerbera support and tests
+Date: Tue, 06 Oct 2020 16:45:35 +0000
+Message-ID: <93450.rc500446271@nixpkgs.nixlore.dev>
+In-Reply-To: <93450.rc500101217@nixpkgs.nixlore.dev>
+References: <93450@nixpkgs.nixlore.dev> <93450.rc500101217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93226#discussion_r500437047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93450#discussion_r500446271
 X-GitHub-Login: ardumont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/gerbera/default.nix b/pkgs/servers/gerbera/default.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +  optionOnOff = option: if option then "on" else "off";
-> +in stdenv.mkDerivation rec {
-> +  pname = "gerbera";
-> +  version = "1.5.0";
-> +
-> +  src = fetchgit {
-> +    url = meta.repositories.git;
-> +    rev = "0c486fc53b097227db2443c738647690635bdf99";
+> diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+> @@ -195,7 +195,30 @@ GRANT ALL PRIVILEGES ON *.* TO 'mysql'@'localhost' WITH GRANT OPTION;
+>        The NixOS module system now supports freeform modules as a mix between <literal>types.attrsOf</literal> and <literal>types.submodule</literal>. These allow you to explicitly declare a subset of options while still permitting definitions without an associated option. See <xref linkend='sec-freeform-modules'/> for how to use them.
+>       </para>
+>     </listitem>
+> -  </itemizedlist>
+> +   <listitem>
+> +     <para>
+> +       The <link linked="opt-services.mediatomb">mediatomb service</link>
+> +       declares new and adapt some options so the configuration generation is
 
-That's a good question...
-I don't recall my reasoning there, i'll adapt.
+Thanks, it's off alright.
+Improving.
