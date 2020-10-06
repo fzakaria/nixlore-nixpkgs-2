@@ -1,38 +1,42 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] kube3d: 3.0.2 -> 3.1.0 -> 3.1.1 -> 3.1.2 -> 3.1.3 -> 3.1.4 -> 3.1.5
-Date: Tue, 06 Oct 2020 13:25:40 +0000
-Message-ID: <99725@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] kube3d: add completion for fish
+Date: Tue, 06 Oct 2020 13:25:41 +0000
+Message-ID: <99725.patch.4c812da8e5dd@nixpkgs.nixlore.dev>
+In-Reply-To: <99725@nixpkgs.nixlore.dev>
+References: <99725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99725/commits/4c812da8e5dd7d2615848f212eabbf7d4d9f6a33
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump kube3d/k3d to ~`3.1.0`~ ~`3.1.1`~ ~`3.1.2`~ ~`3.1.3`~ ~`3.1.4`~ `3.1.5`
-
-###### Things done
-
-Updated version, k3s version, and src sha256
-I matched the k3s version to the one output by the GH release binary, hopefully that's correct.
-
-@kuznero @jlesquembre @ngerstle
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS (x86_64)
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+fish completion was added in 3.0.2
+https://github.com/rancher/k3d/releases/tag/v3.0.2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99725
-base-commit: d210cbff49cb612fa1778e448b03fd47007d6161
+ .../applications/networking/cluster/kube3d/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/kube3d/default.nix b/pkgs/applications/networking/cluster/kube3d/default.nix
+index bb3b7aedd8a4..57a41d266e76 100644
+--- a/pkgs/applications/networking/cluster/kube3d/default.nix
++++ b/pkgs/applications/networking/cluster/kube3d/default.nix
+@@ -22,11 +22,13 @@ buildGoModule rec {
+   '';
+ 
+   nativeBuildInputs = [ installShellFiles ];
++
++  # TODO: Move to enhanced installShellCompletion when in master: PR #83630
+   postInstall = ''
+-   for shell in bash zsh; do
+-     $out/bin/k3d completion $shell > k3d.$shell
+-     installShellCompletion k3d.$shell
+-   done
++    $out/bin/k3d completion bash > k3d.bash
++    $out/bin/k3d completion fish > k3d.fish
++    $out/bin/k3d completion zsh  > _k3d
++    installShellCompletion k3d.{bash,fish} --zsh _k3d
+   '';
+ 
+   vendorSha256 = null;
