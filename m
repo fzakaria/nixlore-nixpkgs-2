@@ -1,17 +1,32 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: QA ISO images
-Date: Tue, 06 Oct 2020 21:17:16 +0000
-Message-ID: <99648.c704557791@nixpkgs.nixlore.dev>
-In-Reply-To: <99648@nixpkgs.nixlore.dev>
-References: <99648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] super-slicer: 2.2.53.1 -> 2.2.54.0
+Date: Tue, 06 Oct 2020 21:17:24 +0000
+Message-ID: <99903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99648#issuecomment-704557791
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99903
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->The only issue was that the initrd couldn't mount the root filesystem automatically because I didn't label the USB stick, but I think that's a long-standing issue.
+###### Motivation for this change
+Bump super-slicer to 2.2.54.0
 
-how have you created the stick? i think this don't happen when you follow the manual und use dd
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99903
+base-commit: e7ebd6be80d80000ea9efb62c589a827ba4c22dc
