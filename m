@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octant: init at 0.16.0
-Date: Tue, 06 Oct 2020 09:24:44 +0000
-Message-ID: <99546.c704145718@nixpkgs.nixlore.dev>
-In-Reply-To: <99546@nixpkgs.nixlore.dev>
-References: <99546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-install: use mountpoint as store
+Date: Tue, 06 Oct 2020 11:26:01 +0000
+Message-ID: <99493.c704204934@nixpkgs.nixlore.dev>
+In-Reply-To: <99493@nixpkgs.nixlore.dev>
+References: <99493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99546#issuecomment-704145718
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99493#issuecomment-704204934
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/321
+I'm confused, why are we merging/backporting this without `--impure`?
