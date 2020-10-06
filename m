@@ -1,15 +1,15 @@
-From: "rapenne-s" <rapenne-s@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geomyidae: init at 0.34
-Date: Tue, 06 Oct 2020 18:35:52 +0000
-Message-ID: <98851.reopened.1602009352@nixpkgs.nixlore.dev>
-In-Reply-To: <98851@nixpkgs.nixlore.dev>
-References: <98851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bayesian-optimization: disable broken test
+Date: Tue, 06 Oct 2020 18:50:34 +0000
+Message-ID: <98583.merged.1602010234@nixpkgs.nixlore.dev>
+In-Reply-To: <98583@nixpkgs.nixlore.dev>
+References: <98583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98851
-X-GitHub-Login: rapenne-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98583
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 88aff646c2bc0db55425d354fda4b0ef432dfd2d.
