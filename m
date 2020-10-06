@@ -1,23 +1,33 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gnome3: add realtime-scheduling option
-Date: Tue, 06 Oct 2020 16:25:46 +0000
-Message-ID: <99697.rc500433413@nixpkgs.nixlore.dev>
-In-Reply-To: <99697.rc500029093@nixpkgs.nixlore.dev>
-References: <99697@nixpkgs.nixlore.dev> <99697.rc500029093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kst: remove broken
+Date: Tue, 06 Oct 2020 16:26:35 +0000
+Message-ID: <99877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99697#discussion_r500433413
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99877
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-> @@ -68,6 +68,38 @@ in
->        core-shell.enable = mkEnableOption "GNOME Shell services";
->        core-utilities.enable = mkEnableOption "GNOME core utilities";
->        games.enable = mkEnableOption "GNOME games";
-> +
-> +      experimental-features = {
+###### Motivation for this change
 
-Ah, OK, fair enough. Carry on :)
+This package has been broken for many years.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99877
+base-commit: 6f90e1df4f27326c52b805cfd01fc79a49208e5c
