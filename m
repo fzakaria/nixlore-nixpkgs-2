@@ -1,72 +1,103 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] undo efc70eb6d7c3755ca7b6e6293439463f2c80b032
-Date: Tue, 06 Oct 2020 08:29:36 +0000
-Message-ID: <99709.patch.5481e02ebad0@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] perlPackages: group aliases
+Date: Tue, 06 Oct 2020 08:29:37 +0000
+Message-ID: <99709.patch.725a65545ece@nixpkgs.nixlore.dev>
 In-Reply-To: <99709@nixpkgs.nixlore.dev>
 References: <99709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99709/commits/5481e02ebad0425488697f15c21eb8dca28cb5d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99709/commits/725a65545ece5d948c002af2c61ab35877c8f9fc
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- ...01-HACK-Assumes-Expat-paths-are-good.patch | 40 +++++++++----------
- 1 file changed, 19 insertions(+), 21 deletions(-)
+ pkgs/top-level/perl-packages.nix | 25 +++++++++----------------
+ 1 file changed, 9 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/perl-modules/xml-parser-0001-HACK-Assumes-Expat-paths-are-good.patch b/pkgs/development/perl-modules/xml-parser-0001-HACK-Assumes-Expat-paths-are-good.patch
-index f66ed0dfe019..add6d9df3b7f 100644
---- a/pkgs/development/perl-modules/xml-parser-0001-HACK-Assumes-Expat-paths-are-good.patch
-+++ b/pkgs/development/perl-modules/xml-parser-0001-HACK-Assumes-Expat-paths-are-good.patch
-@@ -16,30 +16,28 @@ diff --git a/Makefile.PL b/Makefile.PL
- index 505d1df..fc38b76 100644
- --- a/Makefile.PL
- +++ b/Makefile.PL
--@@ -28,12 +28,18 @@ foreach (@ARGV) {
-+@@ -29,12 +29,17 @@ foreach (@ARGV) {
-  @ARGV = @replacement_args;
-  
-  unless (
---  check_lib(     # fill in what you prompted the user for here
---    lib => [qw(expat)],
---    header => ['expat.h'],
---    incpath => $expat_incpath,
---    ($expat_libpath?
---    (libpath => $expat_libpath):()),
---  )) {
--+  #check_lib(     # fill in what you prompted the user for here
--+  #  lib => [qw(expat)],
--+  #  header => ['expat.h'],
--+  #  incpath => $expat_incpath,
--+  #  ($expat_libpath?
--+  #  (libpath => $expat_libpath):()),
--+  #)
--+  # The check_lib implementation fails horribly with cross-compilation.
--+  # We are giving known good paths to expat.
--+  # And in all cases, the previous behaviour of not actually failing
--+  # seemed to work just fine :/.
--+  false
--+  ) {
-+-    check_lib(    # fill in what you prompted the user for here
-+-        lib     => [qw(expat)],
-+-        header  => ['expat.h'],
-+-        incpath => $expat_incpath,
-+-        ( $expat_libpath ? ( libpath => $expat_libpath ) : () ),
-+-    )
-++    #check_lib(    # fill in what you prompted the user for here
-++    #    lib     => [qw(expat)],
-++    #    header  => ['expat.h'],
-++    #    incpath => $expat_incpath,
-++    #    ( $expat_libpath ? ( libpath => $expat_libpath ) : () ),
-++    #)
-++    # The check_lib implementation fails horribly with cross-compilation.
-++    # We are giving known good paths to expat.
-++    # And in all cases, the previous behaviour of not actually failing
-++    # seemed to work just fine :/.
-++    false
-+ ) {
-      warn <<'Expat_Not_Installed;';
-  
- -- 
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index ccce5be70d9e..2d765d5081df 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -1189,8 +1189,6 @@ let
+     };
+   };
+ 
+-  bignum = null; # part of Perl 5.30.3, 5.32.0, 5.33.1
+-
+   BitVector = buildPerlPackage {
+     pname = "Bit-Vector";
+     version = "7.4";
+@@ -4348,8 +4346,6 @@ let
+     };
+   };
+ 
+-  DataDumper = null; # part of Perl 5.30.3, 5.32.0, 5.33.1
+-
+   DataDumperConcise = buildPerlPackage {
+     pname = "Data-Dumper-Concise";
+     version = "2.023";
+@@ -7216,8 +7212,6 @@ let
+      };
+   };
+ 
+-  ExtUtilsManifest = null; # part of Perl 5.30.3, 5.32.0, 5.33.1
+-
+   ExtUtilsPkgConfig = buildPerlPackage {
+     pname = "ExtUtils-PkgConfig";
+     version = "1.16";
+@@ -7935,8 +7929,6 @@ let
+     };
+   };
+ 
+-  FileTemp = null; # part of Perl 5.30.3, 5.32.0, 5.33.1
+-
+   FileTouch = buildPerlPackage {
+     pname = "File-Touch";
+     version = "0.11";
+@@ -11732,8 +11724,6 @@ let
+      };
+   };
+ 
+-  MathBigRat = null; # part of Perl 5.30.3, 5.32.0, 5.33.1
+-
+   MathClipper = buildPerlModule {
+     pname = "Math-Clipper";
+     version = "1.29";
+@@ -17676,8 +17666,6 @@ let
+     propagatedBuildInputs = [ StatisticsDescriptive StatisticsDistributions ];
+   };
+ 
+-  Storable = null; # part of Perl 5.30.3, 5.32.0, 5.33.1
+-
+   StreamBuffered = buildPerlPackage {
+     pname = "Stream-Buffered";
+     version = "0.03";
+@@ -20867,10 +20855,6 @@ let
+     buildInputs = [ TestDifferences ];
+   };
+ 
+-  threadsshared = null; # part of Perl 5.30.3, 5.32.0, 5.33.1
+-
+-  ThreadQueue = null; # part of Perl 5.30.3, 5.32.0, 5.33.1
+-
+   Throwable = buildPerlPackage {
+     pname = "Throwable";
+     version = "0.200013";
+@@ -22467,6 +22451,15 @@ let
+   UnicodeCollate = null; # part of Perl 5.28
+   ModuleCoreList = null; # part of Perl 5.28.2
+ 
++  bignum = null; # part of Perl 5.30.3
++  DataDumper = null; # part of Perl 5.30.3
++  ExtUtilsManifest = null; # part of Perl 5.30.3
++  FileTemp = null; # part of Perl 5.30.3
++  MathBigRat = null; # part of Perl 5.30.3
++  Storable = null; # part of Perl 5.30.3
++  threadsshared = null; # part of Perl 5.30.3
++  ThreadQueue = null; # part of Perl 5.30.3
++
+   ArchiveZip_1_53 = self.ArchiveZip;
+   Autobox = self.autobox;
+   CommonSense = self.commonsense; # For backwards compatibility.
