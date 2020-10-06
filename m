@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "endgame" <endgame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/plasma5: add spectacle default
-Date: Tue, 06 Oct 2020 05:29:27 +0000
-Message-ID: <99693.c704036625@nixpkgs.nixlore.dev>
-In-Reply-To: <99693@nixpkgs.nixlore.dev>
-References: <99693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.09] firefox: enable pipewire+webrtc for wayland users
+Date: Tue, 06 Oct 2020 05:31:19 +0000
+Message-ID: <99692.c704037232@nixpkgs.nixlore.dev>
+In-Reply-To: <99692@nixpkgs.nixlore.dev>
+References: <99692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99693#issuecomment-704036625
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99692#issuecomment-704037232
+X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This needs some sort of release note, I think.
+@worldofpeace Fair enough then.
