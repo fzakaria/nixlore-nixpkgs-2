@@ -1,24 +1,17 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "loskutov" <loskutov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amule: 2.3.2 -> unstable-20201006
-Date: Tue, 06 Oct 2020 19:46:48 +0000
-Message-ID: <99893.rc500553785@nixpkgs.nixlore.dev>
-In-Reply-To: <99893.patch.1f7cf9629180@nixpkgs.nixlore.dev>
-References: <99893@nixpkgs.nixlore.dev> <99893.patch.1f7cf9629180@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] datagrip: remove loskutov from maintainers
+Date: Tue, 06 Oct 2020 19:48:19 +0000
+Message-ID: <99894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99893#discussion_r500553785
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99894
+X-GitHub-Login: loskutov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/p2p/amule/default.nix b/pkgs/tools/networking/p2p/amule/default.nix
-> @@ -15,23 +15,10 @@ stdenv.mkDerivation rec {
->    src = fetchFromGitHub {
->      owner = "amule-project";
->      repo = "amule";
-> -    rev = version;
+I haven't been actively maintaining this derivation; provided that updates are made by scripts, it looks like it's time to finally abandon it.
 
-If you want to change to an unstable version, the convention is to set `version` to `unstable-<date-of-the-commit>` to indicate that.
-
-Have you tried just adding the necessary commit as a patch instead?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99894
+base-commit: 2927f3fb45be21d5811a88d1329b4d6795707b9e
