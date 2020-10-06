@@ -1,35 +1,37 @@
-From: "Cole Helbling" <cole.e.helbling@outlook.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos-install: use mountpoint as store
-Date: Tue, 06 Oct 2020 04:53:10 +0000
-Message-ID: <99690.patch.4798cb54a897@nixpkgs.nixlore.dev>
-In-Reply-To: <99690@nixpkgs.nixlore.dev>
-References: <99690@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [20.09] python3Packages.toggl-cli: 2.1.0 -> 2.2.1
+Date: Tue, 06 Oct 2020 04:53:54 +0000
+Message-ID: <99691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99690/commits/4798cb54a8974e10d2daa9b2cabd6cadb0b7f507
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99691
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise, it's possible building a flake may cause the live CD to run
-out of memory.
+###### Motivation for this change
 
-(cherry picked from commit 3bbe4c322a5bff9b7d69899c341b4d59a25fa56c)
+Backport of: https://github.com/NixOS/nixpkgs/pull/99607
+
+ZHF: #97479
+https://hydra.nixos.org/build/128023281
+https://hydra.nixos.org/build/127640071
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/modules/installer/tools/nixos-install.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
-index a180d1bc4c19..90555f145803 100644
---- a/nixos/modules/installer/tools/nixos-install.sh
-+++ b/nixos/modules/installer/tools/nixos-install.sh
-@@ -153,7 +153,7 @@ if [[ -z $system ]]; then
-     else
-         echo "building the flake in $flake..."
-         nix "${flakeFlags[@]}" build "$flake#$flakeAttr.config.system.build.toplevel" \
--            --extra-substituters "$sub" "${verbosity[@]}" \
-+            --store "$mountPoint" --extra-substituters "$sub" "${verbosity[@]}" \
-             "${extraBuildFlags[@]}" "${lockFlags[@]}" --out-link "$outLink"
-     fi
-     system=$(readlink -f "$outLink")
+GitHub: https://github.com/NixOS/nixpkgs/pull/99691
+base-commit: 17f578dad0f046153e5a759674f0a57b0dba2735
