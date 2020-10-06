@@ -1,36 +1,20 @@
-From: "gdamjan" <gdamjan@users.noreply.github.com>
+From: "angerman" <angerman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Fix compiling and linking the php plugin in uwsgi
-Date: Mon, 05 Oct 2020 15:34:42 +0000
-Message-ID: <97536.c703710975@nixpkgs.nixlore.dev>
-In-Reply-To: <97536@nixpkgs.nixlore.dev>
-References: <97536@nixpkgs.nixlore.dev>
+Subject: Re: ghc won't bootstrap on aarch64-linux anymore
+Date: Tue, 06 Oct 2020 04:41:34 +0000
+Message-ID: <97407.c704023085@nixpkgs.nixlore.dev>
+In-Reply-To: <97407@nixpkgs.nixlore.dev>
+References: <97407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97536#issuecomment-703710975
-X-GitHub-Login: gdamjan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97407#issuecomment-704023085
+X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-btw, I have this change in my tree too. not sure if I should add it to this PR, or to open a new one:
+Sorry if this will sound somewhat negative. But let's try to provide some insight:
+(a) ghc is very sensitive to any form of stripping or binary changes due to it's tables next to code feature, which essentially puts blobs of meta information right in front of function entry points.
+(b) ghc's rts on aarch64 has currently severe correctness issues due to the weak memory model. This will be rectified in HEAD soon'ish, and we may get around back porting those fixes; my advice would be to not use ghc on aarch64 for anything critical, unless you constrain yourself to use at most one core at any time.
+(c) we'll soon have a proper native code gen for aarch64, which will reduce closure size, and compilation time significantly at a minor runtime performance penalty. 
 
-```
-Date:   Thu Sep 10 21:03:19 2020 +0200
-
-    use systemd.lib if it exists or just systemd
-
-diff --git a/pkgs/servers/uwsgi/default.nix b/pkgs/servers/uwsgi/default.nix
-index 043b788673b..9ede8249f1c 100644
---- a/pkgs/servers/uwsgi/default.nix
-+++ b/pkgs/servers/uwsgi/default.nix
-@@ -71,7 +71,8 @@ stdenv.mkDerivation rec {
- 
-   buildInputs =  [ jansson pcre ]
-               ++ lib.optional withPAM pam
--              ++ lib.optional withSystemd systemd
-+              ++ lib.optional withSystemd (lib.getLib systemd)
-+              ++ lib.optional withSystemd (lib.getDev systemd)
-               ++ lib.concatMap (x: x.inputs) needed
-               ;
- 
-```
+For reference, here's the patchset for 8.6.5 that brings 8.6.5 to a somewhat acceptable state on aarch64: https://github.com/input-output-hk/ghc/compare/ghc-8.6...release/8.6.5-iohk
