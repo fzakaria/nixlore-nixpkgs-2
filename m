@@ -1,32 +1,83 @@
-From: "matthuszagh" <matthuszagh@users.noreply.github.com>
+From: "Matt Huszagh" <huszaghmatt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.python-csxcad: init at unstable-2020-02-18
-Date: Tue, 06 Oct 2020 05:47:43 +0000
-Message-ID: <99695@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.python-csxcad: init at unstable-2020-02-18
+Date: Tue, 06 Oct 2020 05:47:44 +0000
+Message-ID: <99695.patch.b13ae1a2ea2e@nixpkgs.nixlore.dev>
+In-Reply-To: <99695@nixpkgs.nixlore.dev>
+References: <99695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99695/commits/b13ae1a2ea2eb5b9d2223f33f387f0df3b5af00e
 X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Adds python bindings for [CSXCAD](https://github.com/thliebig/CSXCAD). @jonringer this is the 2nd last PR related to [this PR](https://github.com/NixOS/nixpkgs/pull/69262).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99695
-base-commit: 9050ae07cf1cced6b54d2279c47ca7cd72e6143d
+ .../python-modules/python-csxcad/default.nix  | 44 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-csxcad/default.nix
+
+diff --git a/pkgs/development/python-modules/python-csxcad/default.nix b/pkgs/development/python-modules/python-csxcad/default.nix
+new file mode 100644
+index 000000000000..885208e0e61c
+--- /dev/null
++++ b/pkgs/development/python-modules/python-csxcad/default.nix
+@@ -0,0 +1,44 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, cython
++, openems
++, csxcad
++, numpy
++, matplotlib
++}:
++
++buildPythonPackage rec {
++  pname = "python-csxcad";
++  version = "unstable-2020-02-18";
++
++  src = fetchFromGitHub {
++    owner = "thliebig";
++    repo = "CSXCAD";
++    rev = "ef6e40931dbd80e0959f37c8e9614c437bf7e518";
++    sha256 = "072s765jyzpdq8qqysdy0dld17m6sr9zfcs0ip2zk8c4imxaysnb";
++  };
++
++  sourceRoot = "source/python";
++
++  nativeBuildInputs = [
++    cython
++  ];
++
++  propagatedBuildInputs = [
++    openems
++    csxcad
++    numpy
++    matplotlib
++  ];
++
++  setupPyBuildFlags = "-I${openems}/include -L${openems}/lib -R${openems}/lib";
++
++  meta = with lib; {
++    description = "Python interface to CSXCAD";
++    homepage = http://openems.de/index.php/Main_Page.html;
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ matthuszagh ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e1ae539fb6f8..4928fdd7c16e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4498,6 +4498,8 @@ in {
+ 
+   pkuseg = callPackage ../development/python-modules/pkuseg { };
+ 
++  python-csxcad = callPackage ../development/python-modules/python-csxcad { };
++
+   pkutils = callPackage ../development/python-modules/pkutils { };
+ 
+   plac = callPackage ../development/python-modules/plac { };
