@@ -1,31 +1,36 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] [cpan2nix] perlPackages.CodeTidyAll: cleanup
-Date: Tue, 06 Oct 2020 08:29:07 +0000
-Message-ID: <99709.patch.d61ab730bbbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] [cpan2nix] perlPackages.DateTimeFormatBuilder: 0.82 -> 0.83
+Date: Tue, 06 Oct 2020 08:29:08 +0000
+Message-ID: <99709.patch.d80d5ee8c495@nixpkgs.nixlore.dev>
 In-Reply-To: <99709@nixpkgs.nixlore.dev>
 References: <99709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99709/commits/d61ab730bbbfd03ac62739326db7f96293c35552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99709/commits/d80d5ee8c4958457bdab2592566ea91f03cac3ec
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 5cfc59772a30..b04414b11c17 100644
+index b04414b11c17..dc5b9a820158 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -2969,7 +2969,7 @@ let
-      pname = "Code-TidyAll";
-      version = "0.78";
-      src = fetchurl {
--       url = mirror://cpan/authors/id/D/DR/DROLSKY/Code-TidyAll-0.78.tar.gz;
-+       url = "mirror://cpan/authors/id/D/DR/DROLSKY/Code-TidyAll-0.78.tar.gz";
-        sha256 = "1dmr6zkgcnc6cam204f00g5yly46cplbn9k45ginw02rv10vnpij";
-      };
-      propagatedBuildInputs = [ CaptureTiny ConfigINI FileWhich Filepushd IPCRun3 IPCSystemSimple ListCompare ListSomeUtils LogAny Moo ScopeGuard SpecioLibraryPathTiny TextDiff TimeDate TimeDurationParse ];
+@@ -4915,10 +4915,10 @@ let
+ 
+   DateTimeFormatBuilder = buildPerlPackage {
+     pname = "DateTime-Format-Builder";
+-    version = "0.82";
++    version = "0.83";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/D/DR/DROLSKY/DateTime-Format-Builder-0.82.tar.gz";
+-      sha256 = "383faeb22b992c77ca65a5257992dd2f6db91a7db73ea4601c512e1c6c2e1ca3";
++      url = "mirror://cpan/authors/id/D/DR/DROLSKY/DateTime-Format-Builder-0.83.tar.gz";
++      sha256 = "61ffb23d85b3ca1786b2da3289e99b57e0625fe0e49db02a6dc0cb62c689e2f2";
+     };
+     propagatedBuildInputs = [ DateTimeFormatStrptime ParamsValidate ];
+     meta = {
