@@ -1,24 +1,17 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "berbiche" <berbiche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.09] firefox: enable pipewire+webrtc for wayland users
-Date: Tue, 06 Oct 2020 21:06:10 +0000
-Message-ID: <99692.rc500595758@nixpkgs.nixlore.dev>
-In-Reply-To: <99692.rc500011624@nixpkgs.nixlore.dev>
-References: <99692@nixpkgs.nixlore.dev> <99692.rc500011624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cagebreak: init at 1.4.2
+Date: Tue, 06 Oct 2020 21:06:40 +0000
+Message-ID: <99604.c704552919@nixpkgs.nixlore.dev>
+In-Reply-To: <99604@nixpkgs.nixlore.dev>
+References: <99604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99692#discussion_r500595758
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99604#issuecomment-704552919
+X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-> @@ -137,6 +142,11 @@ stdenv.mkDerivation ({
->  
->    postPatch = ''
->      rm -rf obj-x86_64-pc-linux-gnu
-> +
-> +    # needed for enabling webrtc+pipewire
-> +    substituteInPlace \
+> @berbiche do you have an error log or something like that in order to fill a bug request for the Cagebreak maintainers?
 
-That is what I added.
+I'm not really a C/C++ programmer so I'll see what I can do. I was thinking about compiling with address sanitizer flags and without stripping the binary and debug from there.
