@@ -1,31 +1,33 @@
-From: "Konrad Borowski" <konrad@borowski.pw>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aqbanking: update homepage URL
-Date: Tue, 06 Oct 2020 07:00:07 +0000
-Message-ID: <99700.patch.965854da66ca@nixpkgs.nixlore.dev>
-In-Reply-To: <99700@nixpkgs.nixlore.dev>
-References: <99700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ansible: 2.10.0 -> 2.10.2
+Date: Tue, 06 Oct 2020 07:05:42 +0000
+Message-ID: <99701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99700/commits/965854da66caa98953f047fddf6392f974c3b626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99701
 X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/aqbanking/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Still not on releases.ansible.com.
 
-diff --git a/pkgs/development/libraries/aqbanking/default.nix b/pkgs/development/libraries/aqbanking/default.nix
-index c206630b57b0..37bc175fede0 100644
---- a/pkgs/development/libraries/aqbanking/default.nix
-+++ b/pkgs/development/libraries/aqbanking/default.nix
-@@ -29,7 +29,7 @@ in stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "An interface to banking tasks, file formats and country information";
--    homepage = "http://www2.aquamaniac.de/sites/download/packages.php?package=03&showall=1";
-+    homepage = "https://www.aquamaniac.de/";
-     hydraPlatforms = [];
-     license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ goibhniu ];
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99701
+base-commit: 3696bc0e893387a9e0c34c8570204d064aab774b
