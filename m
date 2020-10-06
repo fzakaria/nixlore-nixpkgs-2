@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.09] firefox: enable pipewire+webrtc for wayland users
-Date: Tue, 06 Oct 2020 09:09:22 +0000
-Message-ID: <99692.c704137454@nixpkgs.nixlore.dev>
-In-Reply-To: <99692@nixpkgs.nixlore.dev>
-References: <99692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ois: 1.3 -> 1.5
+Date: Tue, 06 Oct 2020 09:15:09 +0000
+Message-ID: <99703.merged.1601975709@nixpkgs.nixlore.dev>
+In-Reply-To: <99703@nixpkgs.nixlore.dev>
+References: <99703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99692#issuecomment-704137454
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99703
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch is actually being used in more distros than I thought, see https://github.com/emersion/xdg-desktop-portal-wlr/wiki/Screencast-Compatibility#webrtc-aka-firefoxchromium
+Merged into master as dcd2c25ba8b50885c019c6302942f6022ff3b6d2.
