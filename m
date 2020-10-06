@@ -1,22 +1,27 @@
 From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dracula-theme: 1.3.0 -> 2.0 and rename ant-dracula to dracula-theme
-Date: Tue, 06 Oct 2020 07:51:28 +0000
-Message-ID: <99704.rc500073954@nixpkgs.nixlore.dev>
-In-Reply-To: <99704.patch.8c5b1946bce7@nixpkgs.nixlore.dev>
-References: <99704@nixpkgs.nixlore.dev> <99704.patch.8c5b1946bce7@nixpkgs.nixlore.dev>
+Date: Tue, 06 Oct 2020 07:52:13 +0000
+Message-ID: <99704.rc500074380@nixpkgs.nixlore.dev>
+In-Reply-To: <99704.patch.0f1be681168c@nixpkgs.nixlore.dev>
+References: <99704@nixpkgs.nixlore.dev> <99704.patch.0f1be681168c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99704#discussion_r500073954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99704#discussion_r500074380
 X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -9088,6 +9088,12 @@
->      githubId = 508305;
->      name = "Jaroslavas Pocepko";
->    };
-> +  vonfry = {
+> diff --git a/pkgs/data/themes/dracula-theme/default.nix b/pkgs/data/themes/dracula-theme/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    owner = "dracula";
+> +    repo = "gtk";
+> +    rev = "v${version}";
+> +    sha256 = "10j706gnhdplhykdisp64vzzxpzgn48b5f1fkndcp340x7hf2mf3";
+> +  };
+> +
+> +  propagatedUserEnvPkgs = [
+> +    # gtk-engine-murrine
 
-Can the change to `maintainer-list.nix` be in a separate commit titled "maintainers: add vonfry"
+If this isn't needed this shouldn't be here
