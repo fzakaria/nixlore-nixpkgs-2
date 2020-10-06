@@ -1,15 +1,17 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] material-shell: add patch to fix font scaling
-Date: Tue, 06 Oct 2020 17:00:44 +0000
-Message-ID: <99878.merged.1602003644@nixpkgs.nixlore.dev>
-In-Reply-To: <99878@nixpkgs.nixlore.dev>
-References: <99878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] enlightenment.efl: enable wayland client support
+Date: Tue, 06 Oct 2020 17:02:36 +0000
+Message-ID: <99556.c704416680@nixpkgs.nixlore.dev>
+In-Reply-To: <99556@nixpkgs.nixlore.dev>
+References: <99556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99878
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99556#issuecomment-704416680
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2452fcddafcb6038866230ea15a83966a69252a8.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/322
