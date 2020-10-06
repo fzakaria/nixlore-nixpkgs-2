@@ -1,65 +1,19 @@
-From: "Thomas Tuegel" <thomas.tuegel@runtimeverification.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] mariadb-connector-c: separate .dev output
-Date: Tue, 06 Oct 2020 08:29:51 +0000
-Message-ID: <99709.patch.f72d7dcf777a@nixpkgs.nixlore.dev>
-In-Reply-To: <99709@nixpkgs.nixlore.dev>
-References: <99709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dracula-theme: 1.3.0 -> 2.0 and rename ant-dracula to dracula-theme
+Date: Tue, 06 Oct 2020 08:35:58 +0000
+Message-ID: <99704.r502706911@nixpkgs.nixlore.dev>
+In-Reply-To: <99704@nixpkgs.nixlore.dev>
+References: <99704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99709/commits/f72d7dcf777af3007a1f91916251d56904ec0af9
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99704#pullrequestreview-502706911
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../sql/mariadb/connector-c/default.nix       | 20 +++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/sql/mariadb/connector-c/default.nix b/pkgs/servers/sql/mariadb/connector-c/default.nix
-index fb41890d4328..8c71514dfba7 100644
---- a/pkgs/servers/sql/mariadb/connector-c/default.nix
-+++ b/pkgs/servers/sql/mariadb/connector-c/default.nix
-@@ -18,6 +18,8 @@ stdenv.mkDerivation {
-     inherit sha256;
-   };
- 
-+  outputs = [ "out" "dev" ];
-+
-   cmakeFlags = [
-     "-DMARIADB_UNIX_ADDR=/run/mysqld/mysqld.sock"
-     "-DWITH_CURL=ON"
-@@ -25,6 +27,12 @@ stdenv.mkDerivation {
-     "-DWITH_MYSQLCOMPAT=ON"
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace mariadb_config/mariadb_config.c.in \
-+      --replace '@CMAKE_SYSROOT@@CMAKE_INSTALL_PREFIX@/@INSTALL_INCLUDEDIR@' "$dev/include" \
-+      --replace '@CMAKE_SYSROOT@@CMAKE_INSTALL_PREFIX@/@INSTALL_LIBDIR@' "$out/lib/mariadb"
-+  '';
-+
-   # The cmake setup-hook uses $out/lib by default, this is not the case here.
-   preConfigure = optionalString stdenv.isDarwin ''
-     cmakeFlagsArray+=("-DCMAKE_INSTALL_NAME_DIR=$out/lib/mariadb")
-@@ -36,12 +44,16 @@ stdenv.mkDerivation {
- 
-   enableParallelBuilding = true;
- 
-+  postInstall = ''
-+    moveToOutput bin/mariadb_config "$dev"
-+  '';
-+
-   postFixup = ''
--    ln -sv mariadb_config $out/bin/mysql_config
-+    ln -sv mariadb_config $dev/bin/mysql_config
-     ln -sv mariadb $out/lib/mysql
--    ln -sv mariadb $out/include/mysql
--    ln -sv mariadb_version.h $out/include/mariadb/mysql_version.h
--    ln -sv libmariadb.pc $out/lib/pkgconfig/mysqlclient.pc
-+    ln -sv mariadb $dev/include/mysql
-+    ln -sv mariadb_version.h $dev/include/mariadb/mysql_version.h
-+    ln -sv libmariadb.pc $dev/lib/pkgconfig/mysqlclient.pc
-   '';
- 
-   meta = {
+Asked on irc and I don't think there's any need for release notes so should be good as is
+
+Reviewed-by: alexarice <alexarice@users.noreply.github.com>
