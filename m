@@ -1,15 +1,17 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] charm: init at 0.8.2
-Date: Tue, 06 Oct 2020 20:25:37 +0000
-Message-ID: <99890.merged.1602015937@nixpkgs.nixlore.dev>
-In-Reply-To: <99890@nixpkgs.nixlore.dev>
-References: <99890@nixpkgs.nixlore.dev>
+Subject: Re: Show NixOS short version in KDE info app
+Date: Tue, 06 Oct 2020 20:27:15 +0000
+Message-ID: <99677.c704533873@nixpkgs.nixlore.dev>
+In-Reply-To: <99677@nixpkgs.nixlore.dev>
+References: <99677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99890
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99677#issuecomment-704533873
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d01e3d54898937bbaec53da136aa6ed3c3aabec3.
+OK, maybe KDE users want that. upstream should decide.
+
+i think it looks messy but i also dislike KDE for being bloated and has too many options, so my opinion is not important here
