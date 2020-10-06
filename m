@@ -1,15 +1,34 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "avdv" <avdv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.09] firefox: enable pipewire+webrtc for wayland users
-Date: Tue, 06 Oct 2020 11:08:58 +0000
-Message-ID: <99692.c704196837@nixpkgs.nixlore.dev>
-In-Reply-To: <99692@nixpkgs.nixlore.dev>
-References: <99692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notmuch: 0.30.1c80020 -> 0.31
+Date: Tue, 06 Oct 2020 11:27:34 +0000
+Message-ID: <99712.c704205644@nixpkgs.nixlore.dev>
+In-Reply-To: <99712@nixpkgs.nixlore.dev>
+References: <99712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99692#issuecomment-704196837
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99712#issuecomment-704205644
+X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andir Could you also summarize your current stance on this? It seems you've taken a few and it's not clearly linear because some of it is in the review comments.
+Result of `nixpkgs-review pr 99712` [1](https://github.com/Mic92/nixpkgs-review)
+
+  16 packages built:
+
+- aerc
+- afew
+- alot (python38Packages.alot)
+- astroid
+- haskellPackages.notmuch
+- lieer
+- meli
+- muchsync
+- neomutt
+- notmuch
+- notmuch-addrlookup
+- notmuch-mutt
+- python27Packages.notmuch
+- python37Packages.alot
+- python37Packages.notmuch
+- python38Packages.notmuch
