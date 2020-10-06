@@ -1,44 +1,38 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] rl-2103: Mention gnuradio expressions changes.
-Date: Tue, 06 Oct 2020 01:44:22 +0000
-Message-ID: <99685.patch.44d041786b87@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] comedilib: 0.11.0 -> 0.12.0
+Date: Tue, 06 Oct 2020 01:44:23 +0000
+Message-ID: <99685.patch.3d55b9a8993a@nixpkgs.nixlore.dev>
 In-Reply-To: <99685@nixpkgs.nixlore.dev>
 References: <99685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99685/commits/44d041786b878ba6b37b86d3a86d01fdd66044fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99685/commits/3d55b9a8993ad34674acd1894b5fc7ba325b6a8b
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mention 3.8 and that it's now possible to override it and 3.7 to compile
-only certain features.
 ---
- nixos/doc/manual/release-notes/rl-2103.xml | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ pkgs/development/libraries/comedilib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2103.xml b/nixos/doc/manual/release-notes/rl-2103.xml
-index 96061e9ca597..87a99f9ac8e7 100644
---- a/nixos/doc/manual/release-notes/rl-2103.xml
-+++ b/nixos/doc/manual/release-notes/rl-2103.xml
-@@ -26,6 +26,19 @@
-    <listitem>
-     <para>GNOME desktop environment was upgraded to 3.38, see its <link xlink:href="https://help.gnome.org/misc/release-notes/3.38/">release notes</link>.</para>
-    </listitem>
-+   <listitem>
-+    <para>
-+     <link xlink:href="https://www.gnuradio.org/">GNURadio</link> 3.8 was
-+     <link xlink:href="https://github.com/NixOS/nixpkgs/issues/82263">finnally</link>
-+     packaged, along with a rewrite to the Nix expressions, allowing users to
-+     override the features upstream supports selecting to compile or not to.
-+     Additionally, the attribute <code>gnuradio<code> and <code>gnuradio3_7<code>
-+     now point to an externally wrapped by default derivations, that allow you to
-+     also add `extraPythonPackages` to the Python interpreter used by GNURadio.
-+     Missing environmental variables needed for operational GUI were also added
-+     (<link xlink:href="https://github.com/NixOS/nixpkgs/issues/75478">#7547</link>).
-+    </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
+diff --git a/pkgs/development/libraries/comedilib/default.nix b/pkgs/development/libraries/comedilib/default.nix
+index f011c04d8856..98811b97c87e 100644
+--- a/pkgs/development/libraries/comedilib/default.nix
++++ b/pkgs/development/libraries/comedilib/default.nix
+@@ -13,13 +13,13 @@
  
+ stdenv.mkDerivation rec {
+   pname = "comedilib";
+-  version = "0.11.0";
++  version = "0.12.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Linux-Comedi";
+     repo = "comedilib";
+     rev = "r${stdenv.lib.replaceStrings [ "." ] [ "_" ] version}";
+-    sha256 = "159sv4jdgmcaqz76vazkyxxb85ni7pg14p1qv7y94hib3kspc195";
++    sha256 = "0kfs2dw62vjz8j7fgsxq6ky8r8kca726gyklbm6kljvgfh47lyfw";
+   };
+ 
+   nativeBuildInputs = [
