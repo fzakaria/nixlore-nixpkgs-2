@@ -1,36 +1,31 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] [cpan2nix] perlPackages.AppClusterSSH: 4.15 -> 4.16
-Date: Tue, 06 Oct 2020 08:29:04 +0000
-Message-ID: <99709.patch.f59e3928cbe4@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] [cpan2nix] perlPackages.DateTime: cleanup
+Date: Tue, 06 Oct 2020 08:29:05 +0000
+Message-ID: <99709.patch.d08eb0bbb13f@nixpkgs.nixlore.dev>
 In-Reply-To: <99709@nixpkgs.nixlore.dev>
 References: <99709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99709/commits/f59e3928cbe40176404ac38ca52391542dc5c0f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99709/commits/d08eb0bbb13fd3e6fa7785dc9e486bc4f8d4a391
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 6fbb52223280..d702b6c69fe2 100644
+index d702b6c69fe2..d610242f29b1 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -502,10 +502,10 @@ let
- 
-   AppClusterSSH = buildPerlModule {
-     pname = "App-ClusterSSH";
--    version = "4.15";
-+    version = "4.16";
+@@ -4864,7 +4864,7 @@ let
+     pname = "DateTime";
+     version = "1.52";
      src = fetchurl {
--      url = mirror://cpan/authors/id/D/DU/DUNCS/App-ClusterSSH-4.15.tar.gz;
--      sha256 = "1apk4yi9wfxrvspsfxr74jl1zr5z56ghknnmx8k5648zga1mn9z1";
-+      url = "mirror://cpan/authors/id/D/DU/DUNCS/App-ClusterSSH-4.16.tar.gz";
-+      sha256 = "0y2mzprv47ff4sig2fkvd10jwz2h4x6srncbvx528mk8c2mvhz0v";
+-      url = mirror://cpan/authors/id/D/DR/DROLSKY/DateTime-1.52.tar.gz;
++      url = "mirror://cpan/authors/id/D/DR/DROLSKY/DateTime-1.52.tar.gz";
+       sha256 = "1z1xpifh2kpyw7rlc8ivg9rl0qmabjq979gjp0s9agdjf9hqp0k7";
      };
-     propagatedBuildInputs = [ ExceptionClass Tk X11ProtocolOther XMLSimple ];
-     buildInputs = [ DataDump FileWhich Readonly TestDifferences TestTrap ];
+     buildInputs = [ CPANMetaCheck TestFatal TestWarnings ];
