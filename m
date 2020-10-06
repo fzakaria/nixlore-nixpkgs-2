@@ -1,23 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "srid" <srid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GitHub Actions to replace grahamofborg-eval
-Date: Tue, 06 Oct 2020 13:48:47 +0000
-Message-ID: <99722.c704281646@nixpkgs.nixlore.dev>
-In-Reply-To: <99722@nixpkgs.nixlore.dev>
-References: <99722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-language-server: c476992f43 -> 93a3b53b6c
+Date: Tue, 06 Oct 2020 13:59:20 +0000
+Message-ID: <99723.c704288440@nixpkgs.nixlore.dev>
+In-Reply-To: <99723@nixpkgs.nixlore.dev>
+References: <99723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99722#issuecomment-704281646
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99723#issuecomment-704288440
+X-GitHub-Login: srid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm interested but I'm not familiar with the inner workings of ofborg. The readme does look very useful though and the rust is nice and readable.
-https://github.com/NixOS/ofborg#how-does-ofborg-call-nix-instantiate
-
-What's the vision here?
-Can the code in ofborg to pull out package names and safely evaluate (etc) be used as is or can it be pulled out to be used in an action?
-https://github.com/NixOS/ofborg/blob/released/ofborg/src/nix.rs#L170-L187
-Or would a bunch of this need re-implementing?
-
-Also what's the plan for the chat commands e.g. `@ofborg eval`?
+Dup? https://github.com/NixOS/nixpkgs/pull/99508/files
