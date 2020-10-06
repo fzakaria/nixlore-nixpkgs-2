@@ -1,15 +1,15 @@
 From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ois: 1.3 -> 1.5
-Date: Tue, 06 Oct 2020 09:15:09 +0000
-Message-ID: <99703.merged.1601975709@nixpkgs.nixlore.dev>
-In-Reply-To: <99703@nixpkgs.nixlore.dev>
-References: <99703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazarus-qt5: init at 2.0.10
+Date: Tue, 06 Oct 2020 09:18:21 +0000
+Message-ID: <99702.merged.1601975901@nixpkgs.nixlore.dev>
+In-Reply-To: <99702@nixpkgs.nixlore.dev>
+References: <99702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99702
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dcd2c25ba8b50885c019c6302942f6022ff3b6d2.
+Merged into master as 4214f76baabadda2fd0c13cb145ee022ef3af691.
