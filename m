@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] [cpan2nix] perlPackages.MojoPg: cleanup
-Date: Tue, 06 Oct 2020 08:28:38 +0000
-Message-ID: <99709.patch.ad3233999478@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] [cpan2nix] perlPackages.ApacheAuthCookie: cleanup
+Date: Tue, 06 Oct 2020 08:28:39 +0000
+Message-ID: <99709.patch.cdf9dccc6bed@nixpkgs.nixlore.dev>
 In-Reply-To: <99709@nixpkgs.nixlore.dev>
 References: <99709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99709/commits/ad3233999478b64182774e9bed8b37b336b0bde6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99709/commits/cdf9dccc6bedeedd47756ddd6a7f67646aff4596
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index dd1ac854ce19..2428e85ed3f0 100644
+index 2428e85ed3f0..2f4e13efa181 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -13019,7 +13019,7 @@ let
-     pname = "Mojo-Pg";
-     version = "4.19";
+@@ -426,7 +426,7 @@ let
+     pname = "Apache-AuthCookie";
+     version = "3.30";
      src = fetchurl {
--      url = mirror://cpan/authors/id/S/SR/SRI/Mojo-Pg-4.19.tar.gz;
-+      url = "mirror://cpan/authors/id/S/SR/SRI/Mojo-Pg-4.19.tar.gz";
-       sha256 = "5061eaddddb52c9daf2cbc34bb21e9aeea6ae58a22775fdf1ffa747905ebc992";
+-      url = mirror://cpan/authors/id/M/MS/MSCHOUT/Apache-AuthCookie-3.30.tar.gz;
++      url = "mirror://cpan/authors/id/M/MS/MSCHOUT/Apache-AuthCookie-3.30.tar.gz";
+       sha256 = "1f71b94d3d55a950a4b32dae4e90f6e76c8157508a7e2aee50621b179aadb1fb";
      };
-     propagatedBuildInputs = [ DBDPg Mojolicious SQLAbstract ];
+     buildInputs = [ ApacheTest ];
