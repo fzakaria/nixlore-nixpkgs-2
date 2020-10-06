@@ -1,33 +1,40 @@
-From: "lzmartinico" <lzmartinico@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] pidgin-skypeweb: 1.6 -> 1.7
-Date: Tue, 06 Oct 2020 12:31:34 +0000
-Message-ID: <99720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Merge pull request #97232 from r-ryantm/auto-update/pidgin-skypeweb
+Date: Tue, 06 Oct 2020 12:31:35 +0000
+Message-ID: <99720.patch.dd4e2249b73c@nixpkgs.nixlore.dev>
+In-Reply-To: <99720@nixpkgs.nixlore.dev>
+References: <99720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99720/commits/dd4e2249b73ccfd044456610a1327c93352c63bf
 X-GitHub-Login: lzmartinico
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-backport of #97232
+pidgin-skypeweb: 1.6 -> 1.7
 (cherry picked from commit 3aafbb6498badc83efd26b4864d86c74aed1f9a5)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99720
-base-commit: 7c5f35fc483b9a2864f4523545d38b14673a7137
+ .../pidgin-plugins/pidgin-skypeweb/default.nix                | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/pidgin-plugins/pidgin-skypeweb/default.nix b/pkgs/applications/networking/instant-messengers/pidgin-plugins/pidgin-skypeweb/default.nix
+index 7bb2517a1887..72309e3479fe 100644
+--- a/pkgs/applications/networking/instant-messengers/pidgin-plugins/pidgin-skypeweb/default.nix
++++ b/pkgs/applications/networking/instant-messengers/pidgin-plugins/pidgin-skypeweb/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "pidgin-skypeweb";
+-  version = "1.6";
++  version = "1.7";
+ 
+   src = fetchFromGitHub {
+     owner = "EionRobb";
+     repo = "skype4pidgin";
+     rev = version;
+-    sha256 = "1q3m8hyr77mxm4y0zify2xhjp9d8y4pgwvqyfly4zcpmyd2argi1";
++    sha256 = "11snyrjhm58gjvdmr5h5ajii3ah4a7c8zw3cavjv9xnnwrpfm5rb";
+   };
+ 
+   setSourceRoot = ''
