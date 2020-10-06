@@ -1,31 +1,32 @@
-From: "Tom Sydney Kerckhove" <syd@cs-syd.eu>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] add smos to all-packages as well
-Date: Tue, 06 Oct 2020 09:54:40 +0000
-Message-ID: <99713.patch.614441ec41f0@nixpkgs.nixlore.dev>
-In-Reply-To: <99713@nixpkgs.nixlore.dev>
-References: <99713@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kitty: 0.19.0 -> 0.19.1
+Date: Tue, 06 Oct 2020 09:55:40 +0000
+Message-ID: <99714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99713/commits/614441ec41f0af8869fb100e55ae9c92806659e9
-X-GitHub-Login: NorfairKing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99714
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
+https://github.com/kovidgoyal/kitty/releases/tag/v0.19.1
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 066ae06f22ad..a56ed5cab4cf 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21266,6 +21266,8 @@ in
- 
-   smallwm = callPackage ../applications/window-managers/smallwm { };
- 
-+  smos = callPackage ../applications/misc/smos { };
-+
-   spectrwm = callPackage ../applications/window-managers/spectrwm { };
- 
-   spectral = qt5.callPackage ../applications/networking/instant-messengers/spectral { };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99714
+base-commit: 4214f76baabadda2fd0c13cb145ee022ef3af691
