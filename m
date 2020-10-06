@@ -1,15 +1,33 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pantheon Desktop Environment: Gala crashes when logging in when using a device with a touchscreen
-Date: Tue, 06 Oct 2020 06:08:50 +0000
-Message-ID: <99674.c704050963@nixpkgs.nixlore.dev>
-In-Reply-To: <99674@nixpkgs.nixlore.dev>
-References: <99674@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zeromq: 4.3.2 -> 4.3.3
+Date: Tue, 06 Oct 2020 06:12:13 +0000
+Message-ID: <99698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99674#issuecomment-704050963
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99698
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's another thing I should mention, on 20.09 this is probably not an issue. We don't use mutter 3.28 anymore, but mutter 3.34. 20.03 is not EOL yet, but it will be once 20.09 is released which is very soon.
+###### Motivation for this change
+
+Release version bump. Note that 4.3.3 now requires pkg-config to find libsodium, otherwise it defaults to a statically linked vendored implementation.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99698
+base-commit: 7902256cfd1aeec4867e9f3f2fe30b05f6c151b1
