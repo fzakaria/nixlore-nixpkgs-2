@@ -1,71 +1,22 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kst: remove broken
-Date: Tue, 06 Oct 2020 16:26:36 +0000
-Message-ID: <99877.patch.c8beb0572798@nixpkgs.nixlore.dev>
-In-Reply-To: <99877@nixpkgs.nixlore.dev>
-References: <99877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] embree: 3.11.0 -> 3.12.0
+Date: Tue, 06 Oct 2020 16:27:24 +0000
+Message-ID: <99728.rc500434421@nixpkgs.nixlore.dev>
+In-Reply-To: <99728.patch.436be88e13fc@nixpkgs.nixlore.dev>
+References: <99728@nixpkgs.nixlore.dev> <99728.patch.436be88e13fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99877/commits/c8beb0572798a2e57dd1349dad703fdd5d6b941e
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99728#discussion_r500434421
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/kst/default.nix | 32 -----------------------------
- pkgs/top-level/all-packages.nix     |  2 --
- 2 files changed, 34 deletions(-)
- delete mode 100644 pkgs/tools/graphics/kst/default.nix
+> diff --git a/pkgs/development/libraries/embree/default.nix b/pkgs/development/libraries/embree/default.nix
+> @@ -24,8 +24,14 @@ stdenv.mkDerivation rec {
+>      "-DEMBREE_RAY_MASK=ON"
+>    ];
+>  
+> +  patchPhase = ''
 
-diff --git a/pkgs/tools/graphics/kst/default.nix b/pkgs/tools/graphics/kst/default.nix
-deleted file mode 100644
-index 9c0c8bae49b7..000000000000
---- a/pkgs/tools/graphics/kst/default.nix
-+++ /dev/null
-@@ -1,32 +0,0 @@
--{ stdenv, fetchurl, cmake, pkgconfig
--, qtbase, gsl, getdata, netcdf, muparser, matio
--}:
--stdenv.mkDerivation rec {
--  name = "Kst-2.0.8";
--  src = fetchurl {
--    url = "mirror://sourceforge/kst/${name}.tar.gz";
--    sha256 = "1ihqmwqw0h2p7hn5shd8iwb0gd4axybs60lgw22ijxqh6wzgvyyf";
--  };
--
--  nativeBuildInputs = [ cmake pkgconfig ];
--  buildInputs = [ qtbase gsl getdata netcdf muparser matio ];
--
--  cmakeFlags = [ "-Dkst_qt5=1" "-Dkst_release=1" ];
--
--  postInstall = ''
--    mkdir -p $out
--    for d in bin lib share
--    do
--      cp -r INSTALLED/$d $out/
--    done
--  '';
--
--  meta = with stdenv.lib; {
--    description = "Real-time large-dataset viewing and plotting tool";
--    homepage = "https://kst-plot.kde.org/";
--    license = licenses.gpl2;
--    platforms = platforms.all;
--    maintainers = [ maintainers.vbgl ];
--    broken = true;
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 60f13ff9ec37..9143246b6095 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4860,8 +4860,6 @@ in
- 
-   ksmoothdock = libsForQt514.callPackage ../applications/misc/ksmoothdock { };
- 
--  kst = libsForQt514.callPackage ../tools/graphics/kst { gsl = gsl_1; };
--
-   kstars = libsForQt514.callPackage ../applications/science/astronomy/kstars { };
- 
-   kytea = callPackage ../tools/text/kytea { };
+Please put this in the `postPatch` hook.  At the moment, it overrides `postPatch` and this breaks the blender build.
