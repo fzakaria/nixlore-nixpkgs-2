@@ -1,21 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zabbix: 4.0.24 -> 4.0.25, 5.0.3 -> 5.0.4
-Date: Tue, 06 Oct 2020 19:50:42 +0000
-Message-ID: <99719.c704515690@nixpkgs.nixlore.dev>
-In-Reply-To: <99719@nixpkgs.nixlore.dev>
-References: <99719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] matplotlib: Disable LTO on darwin.
+Date: Tue, 06 Oct 2020 19:52:51 +0000
+Message-ID: <99891.r503307599@nixpkgs.nixlore.dev>
+In-Reply-To: <99891@nixpkgs.nixlore.dev>
+References: <99891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99719#issuecomment-704515690
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99891#pullrequestreview-503307599
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build zabbix40.agent zabbix50.agent
-@GrahamcOfBorg build zabbix40.proxy-mysql zabbix50.proxy-mysql
-@GrahamcOfBorg build zabbix40.proxy-pgsql zabbix50.proxy-pgsql
-@GrahamcOfBorg build zabbix40.proxy-sqlite zabbix50.proxy-sqlite
-@GrahamcOfBorg build zabbix40.server-mysql zabbix50.server-mysql
-@GrahamcOfBorg build zabbix40.server-pgsql zabbix50.server-pgsql
-@GrahamcOfBorg build zabbix40.web zabbix50.web
+Approved.
+
+Builds on x86_64-darwin
+
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
