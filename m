@@ -1,12 +1,12 @@
 From: "endgame" <endgame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [20.09] firefox: enable pipewire+webrtc for wayland users
-Date: Tue, 06 Oct 2020 05:20:55 +0000
-Message-ID: <99692.rc500011624@nixpkgs.nixlore.dev>
+Date: Tue, 06 Oct 2020 05:21:15 +0000
+Message-ID: <99692.rc500011688@nixpkgs.nixlore.dev>
 In-Reply-To: <99692.patch.c9c0b90b62bb@nixpkgs.nixlore.dev>
 References: <99692@nixpkgs.nixlore.dev> <99692.patch.c9c0b90b62bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99692#discussion_r500011624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99692#discussion_r500011688
 X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,5 +20,7 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    # needed for enabling webrtc+pipewire
 > +    substituteInPlace \
+> +      media/webrtc/trunk/webrtc/modules/desktop_capture/desktop_capture_generic_gn/moz.build \
+> +      --replace /usr/include ${pipewire.dev}/include
 
-Should this only run if `waylandSupport`?
+Do other libraries need their include dirs listed here?
