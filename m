@@ -1,36 +1,31 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] [cpan2nix] perlPackages.PPIxQuoteLike: 0.011 -> 0.012
-Date: Tue, 06 Oct 2020 08:28:21 +0000
-Message-ID: <99709.patch.784fc27cfe5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] [cpan2nix] perlPackages.AlienLibxml2: cleanup
+Date: Tue, 06 Oct 2020 08:28:22 +0000
+Message-ID: <99709.patch.61f924a88708@nixpkgs.nixlore.dev>
 In-Reply-To: <99709@nixpkgs.nixlore.dev>
 References: <99709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99709/commits/784fc27cfe5a74ddfd31983542b87a11fe3f160c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99709/commits/61f924a88708805cd8ae7dde4be8a5c488ced2b0
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index c3c6a3b363bf..fe790e2caeef 100644
+index fe790e2caeef..b316c746ac14 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -16082,10 +16082,10 @@ let
- 
-   PPIxQuoteLike = buildPerlModule {
-     pname = "PPIx-QuoteLike";
--    version = "0.011";
-+    version = "0.012";
+@@ -194,7 +194,7 @@ let
+     pname = "Alien-Libxml2";
+     version = "0.16";
      src = fetchurl {
--      url = mirror://cpan/authors/id/W/WY/WYANT/PPIx-QuoteLike-0.011.tar.gz;
--      sha256 = "0yi0rx8nf3pz1g5d9z7mi6pzbd4y2kqj61vsgmyllk6rfyjcgmsf";
-+      url = "mirror://cpan/authors/id/W/WY/WYANT/PPIx-QuoteLike-0.012.tar.gz";
-+      sha256 = "0g69wgj3libxf03q2sp7wcs6m42yps38fi8ndwlz5saqxnwpdz27";
+-      url = mirror://cpan/authors/id/P/PL/PLICEASE/Alien-Libxml2-0.16.tar.gz;
++      url = "mirror://cpan/authors/id/P/PL/PLICEASE/Alien-Libxml2-0.16.tar.gz";
+       sha256 = "15rvllspikyr8412v8dpl2f2w5vxnjgnddnkz378sy2g0mc6mw2n";
      };
-     propagatedBuildInputs = [ PPI Readonly ];
-     meta = {
+     propagatedBuildInputs = [ AlienBuild ];
