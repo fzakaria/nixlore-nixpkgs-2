@@ -1,33 +1,30 @@
 From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Show NixOS short version in KDE info app
-Date: Tue, 06 Oct 2020 00:27:52 +0000
-Message-ID: <99677@nixpkgs.nixlore.dev>
+Subject: KDE contains emoji picker app, but no emojis
+Date: Tue, 06 Oct 2020 00:30:34 +0000
+Message-ID: <99678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99678
 X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 **Describe the bug**
-long version is shown
-
-![signal-2020-10-06-021234](https://user-images.githubusercontent.com/91113/95145276-1931d480-077b-11eb-91e0-349ea2f718af.jpeg)
+![signal-2020-10-06-021234](https://user-images.githubusercontent.com/91113/95145495-a412cf00-077b-11eb-9fda-748c74958ba9.jpeg)
 
 **To Reproduce**
 Steps to reproduce the behavior:
 1. boot graphical plasma iso
+2. open emoji app
 
 **Expected behavior**
-short version like in https://github.com/NixOS/nixpkgs/issues/74276
-
-this is more user friendly
-
-you still get the full version with `nixos-version` or `nix-info -m`
+have emojis to pick
 
 **Additional context**
-Came up in https://github.com/NixOS/nixpkgs/issues/99648
+we need full support for emojis to be a serious desktop distro in 2020
+
+in browsers, text editors and terminal!
 
 **Notify maintainers**
 
@@ -43,4 +40,4 @@ module:
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/99677
+GitHub: https://github.com/NixOS/nixpkgs/issues/99678
