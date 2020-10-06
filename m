@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] [cpan2nix] perlPackages.CatalystDevel: 1.40 -> 1.41
-Date: Tue, 06 Oct 2020 08:29:33 +0000
-Message-ID: <99709.patch.86d6c6826f76@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] [cpan2nix] perlPackages.Catmandu: 1.2012 -> 1.2013
+Date: Tue, 06 Oct 2020 08:29:34 +0000
+Message-ID: <99709.patch.25f2fde9134b@nixpkgs.nixlore.dev>
 In-Reply-To: <99709@nixpkgs.nixlore.dev>
 References: <99709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99709/commits/86d6c6826f76b9092c277b330d68f1e7a06c6992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99709/commits/25f2fde9134b5a7d9a3893f4fb044f2575fa89b9
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index c9f483c882f4..d500150a0f58 100644
+index d500150a0f58..9443e74ae285 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -1710,10 +1710,10 @@ let
+@@ -2179,10 +2179,10 @@ let
  
-   CatalystDevel = buildPerlPackage {
-     pname = "Catalyst-Devel";
--    version = "1.40";
-+    version = "1.41";
+   Catmandu = buildPerlModule {
+     pname = "Catmandu";
+-    version = "1.2012";
++    version = "1.2013";
      src = fetchurl {
--      url = mirror://cpan/authors/id/J/JJ/JJNAPIORK/Catalyst-Devel-1.40.tar.gz;
--      sha256 = "8c5f064b01fa58dce395ae46f33a0d37c4cb03472dde7c5076b6df1f99e116bb";
-+      url = "mirror://cpan/authors/id/H/HA/HAARG/Catalyst-Devel-1.41.tar.gz";
-+      sha256 = "9a4a7ab9266aed8b11f399e9859b7ff42615de1d6c7ee76505ed0cae0fce0ae5";
+-      url = mirror://cpan/authors/id/N/NI/NICS/Catmandu-1.2012.tar.gz;
+-      sha256 = "1dn5bqfg9vswwmvpgfziirqbjlm3gzswhknnmvg07igv1jcrk3d0";
++      url = "mirror://cpan/authors/id/N/NI/NICS/Catmandu-1.2013.tar.gz";
++      sha256 = "0sh4qqjh53rhqcpbvq3pyg0k1ybs8qxivhc1an6w5hjar2bihwiq";
      };
-     buildInputs = [ TestFatal ];
-     propagatedBuildInputs = [ CatalystActionRenderView CatalystPluginConfigLoader CatalystPluginStaticSimple ConfigGeneral FileChangeNotify FileCopyRecursive ModuleInstall TemplateToolkit ];
+     propagatedBuildInputs = [ AnyURIEscape AppCmd CGIExpand ConfigOnion CpanelJSONXS DataCompare DataUtil IOHandleUtil LWP ListMoreUtils LogAny MIMETypes ModuleInfo MooXAliases ParserMGC PathIteratorRule PathTiny StringCamelCase TextCSV TextHogan Throwable TryTinyByClass URITemplate UUIDTiny YAMLLibYAML namespaceclean ];
+     buildInputs = [ LogAnyAdapterLog4perl LogLog4perl TestDeep TestException TestLWPUserAgent TestPod ];
