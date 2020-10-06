@@ -1,13 +1,13 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "ardumont" <ardumont@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] amule: 2.3.2 -> unstable-20201006
-Date: Tue, 06 Oct 2020 19:56:18 +0000
-Message-ID: <99893.rc500558786@nixpkgs.nixlore.dev>
+Date: Tue, 06 Oct 2020 19:58:47 +0000
+Message-ID: <99893.rc500560075@nixpkgs.nixlore.dev>
 In-Reply-To: <99893.rc500553785@nixpkgs.nixlore.dev>
 References: <99893@nixpkgs.nixlore.dev> <99893.rc500553785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99893#discussion_r500558786
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99893#discussion_r500560075
+X-GitHub-Login: ardumont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,8 @@ Content-Transfer-Encoding: 8bit
 >      repo = "amule";
 > -    rev = version;
 
-You should change the commit message accordingly if you decide to stick the unstable version.
+Did not know the convention, thanks, i'll change accordingly.
+I suppose the title of the commit must match that convention as well then.
+
+No, i did not try. It did not cross my mind. 
+Plus it sounds like more work than just update to a more "recent" version.
