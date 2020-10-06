@@ -1,64 +1,75 @@
 From: "Austin Butler" <austinabutler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pythonPackages.blessed: 1.15.0 -> 1.17.10
-Date: Tue, 06 Oct 2020 04:53:55 +0000
-Message-ID: <99691.patch.9326e1a528f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.notify-py: init at 0.2.3
+Date: Tue, 06 Oct 2020 04:53:56 +0000
+Message-ID: <99691.patch.05f0c4151d5c@nixpkgs.nixlore.dev>
 In-Reply-To: <99691@nixpkgs.nixlore.dev>
 References: <99691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99691/commits/9326e1a528f49da39fcc3d2dc64b1a577273950b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99691/commits/05f0c4151d5c686cbd0a12c4d60be038f56b9c4b
 X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a231baa23728be700fdb5f913b86a789be802677)
+(cherry picked from commit dbf902b13d7d4524441b003dd41e7bb4eeafb7e6)
 ---
- .../python-modules/blessed/default.nix        | 24 ++++---------------
- 1 file changed, 5 insertions(+), 19 deletions(-)
+ .../python-modules/notify-py/default.nix      | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/notify-py/default.nix
 
-diff --git a/pkgs/development/python-modules/blessed/default.nix b/pkgs/development/python-modules/blessed/default.nix
-index 76394c5f85af..e2963eb51b15 100644
---- a/pkgs/development/python-modules/blessed/default.nix
-+++ b/pkgs/development/python-modules/blessed/default.nix
-@@ -2,35 +2,21 @@
- , wcwidth, pytest, mock, glibcLocales
- }:
- 
--let
--
--  fixTestSuiteFailure_1 = fetchpatch {
--    url = "https://github.com/jquast/blessed/pull/108/commits/76a54d39b0f58bfc71af04ee143459eefb0e1e7b.patch";
--    sha256 = "1higmv4c03ly7ywac1d7s71f3hrl531vj16nsfl9xh6zh9c47qcg";
--  };
--
--  fixTestSuiteFailure_2 = fetchpatch {
--    url = "https://github.com/jquast/blessed/pull/108/commits/aa94e01aed745715e667601fb674844b257cfcc9.patch";
--    sha256 = "1frygr6sc1vakdfx1hf6jj0dbwibiqz8hw9maf1b605cbslc9nay";
--  };
--
--in
--
- buildPythonPackage rec {
-   pname = "blessed";
--  version = "1.15.0";
-+  version = "1.17.10";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "777b0b6b5ce51f3832e498c22bc6a093b6b5f99148c7cbf866d26e2dec51ef21";
-+    sha256 = "09kcz6w87x34a3h4r142z3zgw0av19cxn9jrbz52wkpm1534dfaq";
-   };
- 
--  patches = [ fixTestSuiteFailure_1 fixTestSuiteFailure_2 ];
--
-   checkInputs = [ pytest mock glibcLocales ];
- 
-+  # Default tox.ini parameters not needed
-   checkPhase = ''
--    LANG=en_US.utf-8 py.test blessed/tests
-+    rm tox.ini
+diff --git a/pkgs/development/python-modules/notify-py/default.nix b/pkgs/development/python-modules/notify-py/default.nix
+new file mode 100644
+index 000000000000..fc2eda47beba
+--- /dev/null
++++ b/pkgs/development/python-modules/notify-py/default.nix
+@@ -0,0 +1,35 @@
++{ lib, buildPythonPackage, fetchPypi, isPy3k, alsaUtils, libnotify, which, loguru, pytest }:
++
++buildPythonPackage rec {
++  pname = "notify_py";
++  version = "0.2.3";
++
++  disabled = !isPy3k;
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1i209xsff54hipdk9cg6va60fl33swg126yfgkg3wsgjmi6s07ca";
++  };
++
++  postPatch = ''
++   substituteInPlace setup.py \
++     --replace "loguru==0.4.1" "loguru~=0.5.0"
++  '';
++
++  propagatedBuildInputs = [ alsaUtils libnotify loguru which ];
++
++  checkInputs = [ alsaUtils libnotify pytest which ];
++
++  checkPhase = ''
 +    pytest
-   '';
++  '';
++
++  pythonImportsCheck = [ "notifypy" ];
++
++  meta = with lib; {
++    description = " Python Module for sending cross-platform desktop notifications on Windows, macOS, and Linux.";
++    homepage = "https://github.com/ms7m/notify-py/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ austinbutler ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 24eecdd196ce..c67dd4f5c285 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4011,6 +4011,8 @@ in {
  
-   propagatedBuildInputs = [ wcwidth six ];
+   notify = callPackage ../development/python-modules/notify { };
+ 
++  notify-py = callPackage ../development/python-modules/notify-py { };
++
+   notmuch = callPackage ../development/python-modules/notmuch { inherit (pkgs) notmuch; };
+ 
+   nototools = callPackage ../data/fonts/noto-fonts/tools.nix { };
