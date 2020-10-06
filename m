@@ -1,39 +1,25 @@
-From: "Konrad Borowski" <konrad@borowski.pw>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ansible: 2.10.0 -> 2.10.2
-Date: Tue, 06 Oct 2020 07:05:43 +0000
-Message-ID: <99701.patch.82d829d47b1a@nixpkgs.nixlore.dev>
-In-Reply-To: <99701@nixpkgs.nixlore.dev>
-References: <99701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnome3: add realtime-scheduling option
+Date: Tue, 06 Oct 2020 07:15:59 +0000
+Message-ID: <99697.rc500054403@nixpkgs.nixlore.dev>
+In-Reply-To: <99697.rc500029093@nixpkgs.nixlore.dev>
+References: <99697@nixpkgs.nixlore.dev> <99697.rc500029093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99701/commits/82d829d47b1ad57ea1c7b878bcb466d4a16c0c8c
-X-GitHub-Login: sugar700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99697#discussion_r500054403
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/ansible/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+> @@ -68,6 +68,38 @@ in
+>        core-shell.enable = mkEnableOption "GNOME Shell services";
+>        core-utilities.enable = mkEnableOption "GNOME core utilities";
+>        games.enable = mkEnableOption "GNOME games";
+> +
+> +      experimental-features = {
 
-diff --git a/pkgs/tools/admin/ansible/default.nix b/pkgs/tools/admin/ansible/default.nix
-index 58b2852baca3..f87dc812e0c0 100644
---- a/pkgs/tools/admin/ansible/default.nix
-+++ b/pkgs/tools/admin/ansible/default.nix
-@@ -7,14 +7,14 @@ rec {
-   # for now.
-   ansible_2_10 = python3Packages.toPythonApplication (python3Packages.ansible.overridePythonAttrs (old: rec {
-     pname = "ansible";
--    version = "2.10.0";
-+    version = "2.10.2";
- 
-     # TODO: migrate to fetchurl, when release becomes available on releases.ansible.com
-     src = fetchFromGitHub {
-       owner = pname;
-       repo = pname;
-       rev = "v${version}";
--      sha256 = "0k9rs5ajx0chaq0xr1cj4x7fr5n8kd4y856miss6k01iv2m7yx42";
-+      sha256 = "0bj6kvi0mqgm866iax5mxy1pza07ip827czh952qrklpnqnnw3vn";
-     };
-   }));
- 
+The options above mimic the element names for GNOME OS from gnome-build-meta. The actual dconf key this setting operates on is `/org/gnome/mutter/experimental-features`, and they just throw whatever  feature in there. In the future it would be nice to have https://github.com/NixOS/nixpkgs/issues/54150 to extend with more experimental-feature options. (though I do see how it's named similar to how nix has experimental-features). I just happened to group it in services.gnome3 because that namespace made the most sense.
+
+Though, you're correct we mix casing for options. But for these ones it would be really ugly to read in camel.
