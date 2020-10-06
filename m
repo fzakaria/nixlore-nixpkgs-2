@@ -1,15 +1,20 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer: 2020-09-28 -> 2020-10-05
-Date: Tue, 06 Oct 2020 10:14:57 +0000
-Message-ID: <99710.merged.1601979297@nixpkgs.nixlore.dev>
-In-Reply-To: <99710@nixpkgs.nixlore.dev>
-References: <99710@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 93: SharpZipLib-0.86.0: 1 advisory [5.5]
+Date: Tue, 06 Oct 2020 10:27:41 +0000
+Message-ID: <99715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99710
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99715
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba8c117a81dac41807287368f19a0aa63239bc87.
+[search](https://search.nix.gsc.io/?q=SharpZipLib&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=SharpZipLib+in%3Apath&type=Code)
+
+* [ ] [CVE-2018-1002208](https://nvd.nist.gov/vuln/detail/CVE-2018-1002208) CVSSv3=5.5 (nixos-unstable)
+
+Scanned versions: nixos-unstable: 84d74ae9c9c.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/99715
