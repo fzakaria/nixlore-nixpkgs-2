@@ -1,15 +1,35 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support for Apple Silicon (aarch64-darwin)
-Date: Tue, 06 Oct 2020 05:57:50 +0000
-Message-ID: <95903.c704046252@nixpkgs.nixlore.dev>
-In-Reply-To: <95903@nixpkgs.nixlore.dev>
-References: <95903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.swspotify: init at 1.2.1, swaglyrics: init at 1.2.2
+Date: Tue, 06 Oct 2020 17:14:09 +0000
+Message-ID: <96051.rc500463955@nixpkgs.nixlore.dev>
+In-Reply-To: <96051.patch.56ae3c3f1196@nixpkgs.nixlore.dev>
+References: <96051@nixpkgs.nixlore.dev> <96051.patch.56ae3c3f1196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95903#issuecomment-704046252
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96051#discussion_r500463955
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've now thoroughly investigated ad-hoc signatures and implemented a minimal generator: [thefloweringash/sigtool](https://github.com/thefloweringash/sigtool). The short version is that it is a list of sha256 hashes of the binary contents up to the start of the embedded signature. I have a work in progress branch of nixpkgs that is able to cross compile and run a basic set of utilities on a dtk. I'm currently using this tool in a setup hook (adding to `fixupOutputHooks`) that signs every Mach-O file in the output.
+> diff --git a/pkgs/tools/misc/swaglyrics/default.nix b/pkgs/tools/misc/swaglyrics/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +
+> +  # Skip tests that require network access
+> +  patches = [ ./skip_network_test.patch ];
+> +  postPatch = ''
+> +     sed -i '/test_database_for_unsupported_song/i\\	@unittest.skip\("No network access during checkPhase"\)' tests/test_cli.py
+> +     sed -i '/test_that_lyrics_works_for_unsupported_songs/i\\	@unittest.skip\("No network access during checkPhase"\)' tests/test_cli.py
+> +     sed -i '/test_that_get_lyrics_works/i\\	@unittest.skip\("No network access during checkPhase"\)' tests/test_cli.py
+> +  '';
+
+since you're using pytestCheckHook, this should work
+```suggestion
+  # disable tests which touch network
+  disabledTests = [
+     "test_database_for_unsupported_song"
+     "test_that_lyrics_works_for_unsupported_songs"
+     "test_that_get_lyrics_works"
+  '';
+```
