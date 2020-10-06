@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos-install: use mountpoint as store
-Date: Tue, 06 Oct 2020 11:26:01 +0000
-Message-ID: <99493.c704204934@nixpkgs.nixlore.dev>
+Date: Tue, 06 Oct 2020 11:40:43 +0000
+Message-ID: <99493.c704211537@nixpkgs.nixlore.dev>
 In-Reply-To: <99493@nixpkgs.nixlore.dev>
 References: <99493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99493#issuecomment-704204934
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99493#issuecomment-704211537
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm confused, why are we merging/backporting this without `--impure`?
+We have to fix https://github.com/NixOS/nixpkgs/issues/99114
