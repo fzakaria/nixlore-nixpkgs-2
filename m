@@ -1,36 +1,49 @@
-From: "Sohalt" <Sohalt@users.noreply.github.com>
+From: "sohalt" <sohalt@sohalt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] electricsheep: 2.7b33-2017-10-20 -> 3.0.2-2019-10-05, fix build
-Date: Tue, 06 Oct 2020 21:18:15 +0000
-Message-ID: <99904@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] electricsheep: 2.7b33-2017-10-20 -> 3.0.2-2019-10-05, fix build
+Date: Tue, 06 Oct 2020 21:18:16 +0000
+Message-ID: <99904.patch.afa708a95190@nixpkgs.nixlore.dev>
+In-Reply-To: <99904@nixpkgs.nixlore.dev>
+References: <99904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99904/commits/afa708a95190aa0121be421c8570128697fe1981
 X-GitHub-Login: Sohalt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-ZHF: #97479
-
-backport of https://github.com/NixOS/nixpkgs/pull/99131
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 3718d52f26c5fabf4cf00204d0b7409692b0eaa2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99904
-base-commit: e350a3327e5604a81752581fb81c91475bf4c29a
+ pkgs/misc/screensavers/electricsheep/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/screensavers/electricsheep/default.nix b/pkgs/misc/screensavers/electricsheep/default.nix
+index 71a248bcfa12..0d772da67905 100644
+--- a/pkgs/misc/screensavers/electricsheep/default.nix
++++ b/pkgs/misc/screensavers/electricsheep/default.nix
+@@ -4,12 +4,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "electricsheep";
+-  version = "2.7b33-2017-10-20";
++  version = "3.0.2-2019-10-05";
+ 
+   src = fetchFromGitHub {
+     owner = "scottdraves";
+     repo = pname;
+-    rev = "c02c19b9364733fc73826e105fc983a89a8b4f40";
++    rev = "37ba0fd692d6581f8fe009ed11c9650cd8174123";
+     sha256 = "1z49l53j1lhk7ahdy96lm9r0pklwpf2i5s6y2l2rn6l4z8dxkjmk";
+   };
+ 
+@@ -29,6 +29,10 @@ stdenv.mkDerivation rec {
+     "CPPFLAGS=-I${glee}/include/GL"
+   ];
+ 
++  makeFlags = [
++    ''CXXFLAGS+="-DGL_GLEXT_PROTOTYPES"''
++  ];
++
+   preBuild = ''
+     sed -i "s|/usr|$out|" Makefile
+   '';
