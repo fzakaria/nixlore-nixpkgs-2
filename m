@@ -1,49 +1,23 @@
-From: "Shea Levy" <shea@shealevy.com>
+From: "avdv" <avdv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matplotlib: Disable LTO on darwin.
-Date: Tue, 06 Oct 2020 19:21:58 +0000
-Message-ID: <99891.patch.a4e6bf389d48@nixpkgs.nixlore.dev>
-In-Reply-To: <99891@nixpkgs.nixlore.dev>
-References: <99891@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 93: podman-1.8.0: 1 advisory [6.5]
+Date: Tue, 06 Oct 2020 19:24:02 +0000
+Message-ID: <99829.c704502258@nixpkgs.nixlore.dev>
+In-Reply-To: <99829@nixpkgs.nixlore.dev>
+References: <99829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99891/commits/a4e6bf389d48440b672dc87acec3d1093800cda8
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99829#issuecomment-704502258
+X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs #19312 or equivalent to work.
+According to the podman release notes, this CVE is fixed with version 2.1.0 only:
 
-(cherry picked from commit 31579c6b0a643742d6ac6157d002de1e730a83cb)
----
- pkgs/development/python-modules/matplotlib/default.nix     | 2 +-
- .../development/python-modules/matplotlib/setup-darwin.cfg | 7 +++++++
- 2 files changed, 8 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/python-modules/matplotlib/setup-darwin.cfg
+https://github.com/containers/podman/releases/tag/v2.1.0
 
-diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
-index 45f317397467..732a6c89f439 100644
---- a/pkgs/development/python-modules/matplotlib/default.nix
-+++ b/pkgs/development/python-modules/matplotlib/default.nix
-@@ -45,7 +45,7 @@ buildPythonPackage rec {
-     ++ stdenv.lib.optionals enableTk [ tcl tk tkinter libX11 ]
-     ++ stdenv.lib.optionals enableQt [ pyqt5 ];
- 
--  setup_cfg = ./setup.cfg;
-+  setup_cfg = if stdenv.isDarwin then ./setup-darwin.cfg else ./setup.cfg;
-   preBuild = ''
-     cp "$setup_cfg" ./setup.cfg
-   '';
-diff --git a/pkgs/development/python-modules/matplotlib/setup-darwin.cfg b/pkgs/development/python-modules/matplotlib/setup-darwin.cfg
-new file mode 100644
-index 000000000000..f6463d9c574a
---- /dev/null
-+++ b/pkgs/development/python-modules/matplotlib/setup-darwin.cfg
-@@ -0,0 +1,7 @@
-+[directories]
-+basedirlist = .
-+
-+[libs]
-+system_freetype = true
-+# LTO not working in darwin stdenv, see #19312
-+enable_lto = false
+> This release resolves CVE-2020-14370, in which environment variables could be leaked between containers created using the Varlink API.
+
+So, all versions before 2.1.0 need to be patched.
+
+edit: It seems the corresponding patch from 2.1.0 https://github.com/containers/podman/commit/a7e864e6e7de894d4edde4fff00e53dc6a0b5074 was indeed backported as https://github.com/containers/podman/commit/23348e7f313a570c513772a88db7f2741c8242ba and no action needs to be taken for 2.0.6 / release-20.09.
