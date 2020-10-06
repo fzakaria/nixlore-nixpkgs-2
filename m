@@ -1,44 +1,37 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zoneminder: fix CVE-2020-25729
-Date: Tue, 06 Oct 2020 23:03:09 +0000
-Message-ID: <99911.patch.776313e8d157@nixpkgs.nixlore.dev>
-In-Reply-To: <99911@nixpkgs.nixlore.dev>
-References: <99911@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/acme: Fix ocspMustStaple option and add test
+Date: Tue, 06 Oct 2020 23:21:17 +0000
+Message-ID: <99912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99911/commits/776313e8d157df6fee9710f53227335cce2eb0a0
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99912
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Relates to #99872
+Closes #99584 
 
-(cherry picked from commit fb963742337d0b4b471def8f8fb6d28437e09059)
+Some of the testing setup for OCSP checking was wrong and has been fixed too.
+
+This should probably be backported too.
+
+Ping @NixOS/acme 
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/servers/zoneminder/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/servers/zoneminder/default.nix b/pkgs/servers/zoneminder/default.nix
-index 93f22e77f870..33b89f67eac1 100644
---- a/pkgs/servers/zoneminder/default.nix
-+++ b/pkgs/servers/zoneminder/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchFromGitHub, fetchurl, substituteAll, cmake, makeWrapper, pkgconfig
-+{ stdenv, lib, fetchFromGitHub, fetchurl, fetchpatch, substituteAll, cmake, makeWrapper, pkgconfig
- , curl, ffmpeg, glib, libjpeg, libselinux, libsepol, mp4v2, libmysqlclient, mysql, pcre, perl, perlPackages
- , polkit, utillinuxMinimal, x264, zlib
- , coreutils, procps, psmisc }:
-@@ -90,6 +90,12 @@ in stdenv.mkDerivation rec {
-   patches = [
-     ./default-to-http-1dot1.patch
-     ./0001-Don-t-use-file-timestamp-in-cache-filename.patch
-+
-+    (fetchpatch {
-+      name = "CVE-2020-25729.patch";
-+      url = "https://github.com/ZoneMinder/zoneminder/commit/9268db14a79c4ccd444c2bf8d24e62b13207b413.patch";
-+      sha256 = "0ank49f66n4ssilwm86maqr8bkwk13g2hhx7iw6bn8b9ypp1pj5y";
-+    })
-   ];
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/99912
+base-commit: 86e6adc799ef0dd9019002f623f733973b6e46dd
