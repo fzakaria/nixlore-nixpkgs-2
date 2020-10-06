@@ -1,227 +1,43 @@
 From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] nixos/keycloak: Add documentation
-Date: Tue, 06 Oct 2020 22:21:20 +0000
-Message-ID: <99906.patch.c6e4388449a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] rl-2103: Note the addition of the Keycloak service
+Date: Tue, 06 Oct 2020 22:21:21 +0000
+Message-ID: <99906.patch.d1d3c86c70ca@nixpkgs.nixlore.dev>
 In-Reply-To: <99906@nixpkgs.nixlore.dev>
 References: <99906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99906/commits/c6e4388449a108ed5dcc64315111edb8d0f33cb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99906/commits/d1d3c86c70cad38944f50f7be544326133fff292
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/keycloak.nix |   2 +
- nixos/modules/services/web-apps/keycloak.xml | 190 +++++++++++++++++++
- 2 files changed, 192 insertions(+)
- create mode 100644 nixos/modules/services/web-apps/keycloak.xml
+ nixos/doc/manual/release-notes/rl-2103.xml | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/web-apps/keycloak.nix b/nixos/modules/services/web-apps/keycloak.nix
-index c1020690299e..9c6a5ca305cb 100644
---- a/nixos/modules/services/web-apps/keycloak.nix
-+++ b/nixos/modules/services/web-apps/keycloak.nix
-@@ -564,4 +564,6 @@ in
+diff --git a/nixos/doc/manual/release-notes/rl-2103.xml b/nixos/doc/manual/release-notes/rl-2103.xml
+index c160ab5783d3..76019e00dbec 100644
+--- a/nixos/doc/manual/release-notes/rl-2103.xml
++++ b/nixos/doc/manual/release-notes/rl-2103.xml
+@@ -39,7 +39,19 @@
  
-         services.postgresql.enable = lib.mkDefault databaseActuallyCreateLocally;
-       };
-+
-+  meta.doc = ./keycloak.xml;
- }
-diff --git a/nixos/modules/services/web-apps/keycloak.xml b/nixos/modules/services/web-apps/keycloak.xml
-new file mode 100644
-index 000000000000..6b97d48e0bd8
---- /dev/null
-+++ b/nixos/modules/services/web-apps/keycloak.xml
-@@ -0,0 +1,190 @@
-+<chapter xmlns="http://docbook.org/ns/docbook"
-+         xmlns:xlink="http://www.w3.org/1999/xlink"
-+         xmlns:xi="http://www.w3.org/2001/XInclude"
-+         version="5.0"
-+         xml:id="module-services-keycloak">
-+ <title>Keycloak</title>
-+ <para>
-+   <link xlink:href="https://www.keycloak.org/">Keycloak</link> is an
-+   open source identity and access management server with support for
-+   <link xlink:href="https://openid.net/connect/">OpenID
-+   Connect</link>, <link xlink:href="https://oauth.net/2/">OAUTH
-+   2.0</link> and <link
-+   xlink:href="https://en.wikipedia.org/wiki/SAML_2.0">SAML
-+   2.0</link>.
-+ </para>
-+   <section xml:id="module-services-keycloak-admin">
-+     <title>Administration</title>
+   <itemizedlist>
+    <listitem>
+-    <para />
 +     <para>
-+       An administrative user with the username
-+       <literal>admin</literal> is automatically created in the
-+       <literal>master</literal> realm. Its initial password can be
-+       configured by setting <xref linkend="opt-services.keycloak.initialAdminPassword" />
-+       and defaults to <literal>changeme</literal>. The password is
-+       not stored safely and should be changed immediately in the
-+       admin panel.
-+     </para>
-+
-+     <para>
-+       Refer to the <link
-+       xlink:href="https://www.keycloak.org/docs/latest/server_admin/index.html#admin-console">Admin
-+       Console section of the Keycloak Server Administration Guide</link> for
-+       information on how to administer your
-+       <productname>Keycloak</productname> instance.
-+     </para>
-+   </section>
-+
-+   <section xml:id="module-services-keycloak-database">
-+     <title>Database access</title>
-+     <para>
-+       <productname>Keycloak</productname> depends on
-+       <productname>PostgreSQL</productname> and will automatically
-+       enable it and create a database and role unless configured not
-+       to, either by changing <xref linkend="opt-services.keycloak.databaseHost" />
-+       from its default of <literal>localhost</literal> or setting
-+       <xref linkend="opt-services.keycloak.databaseCreateLocally" />
-+       to <literal>false</literal>.
-+     </para>
-+
-+     <para>
-+       <xref linkend="opt-services.keycloak.databasePasswordFile" />
-+       must be set to the path to a file containing the password used
-+       to log in to the database. If <xref linkend="opt-services.keycloak.databaseHost" />
-+       and <xref linkend="opt-services.keycloak.databaseCreateLocally" />
-+       are kept at their defaults, the database role
-+       <literal>keycloak</literal> with that password is provisioned
-+       on the local database instance.
-+     </para>
-+
-+     <warning>
-+       <para>
-+         The path should be provided as a string, not a Nix path, since Nix
-+         paths are copied into the world readable Nix store.
-+       </para>
-+     </warning>
-+   </section>
-+
-+   <section xml:id="module-services-keycloak-frontendurl">
-+     <title>Frontend URL</title>
-+     <para>
-+       The frontend URL is used as base for all frontend requests and
-+       must be configured through <xref linkend="opt-services.keycloak.frontendUrl" />.
-+       It should normally include a trailing <literal>/auth</literal>
-+       (the default web context).
-+     </para>
-+
-+     <para>
-+       <xref linkend="opt-services.keycloak.forceBackendUrlToFrontendUrl" />
-+       determines whether Keycloak should force all requests to go
-+       through the frontend URL. By default,
-+       <productname>Keycloak</productname> allows backend requests to
-+       instead use its local hostname or IP address and may also
-+       advertise it to clients through its OpenID Connect Discovery
-+       endpoint.
-+     </para>
-+
-+     <para>
-+       See the <link
-+       xlink:href="https://www.keycloak.org/docs/latest/server_installation/#_hostname">Hostname
-+       section of the Keycloak Server Installation and Configuration
-+       Guide</link> for more information.
-+     </para>
-+   </section>
-+
-+   <section xml:id="module-services-keycloak-tls">
-+     <title>Setting up TLS/SSL</title>
-+     <para>
-+       By default, <productname>Keycloak</productname> won't accept
-+       unsecured HTTP connections originating from outside its local
-+       network.
-+     </para>
-+
-+     <para>
-+       For HTTPS support, a TLS certificate and private key is
-+       required. They should be <link
-+       xlink:href="https://en.wikipedia.org/wiki/Privacy-Enhanced_Mail">PEM
-+       formatted</link> and concatenated into a single file. The path
-+       to this file should be configured in
-+       <xref linkend="opt-services.keycloak.certificatePrivateKeyBundle" />.
-+     </para>
-+
-+     <warning>
-+       <para>
-+         The path should be provided as a string, not a Nix path,
-+         since Nix paths are copied into the world readable Nix store.
-+       </para>
-+     </warning>
-+   </section>
-+
-+   <section xml:id="module-services-keycloak-extra-config">
-+     <title>Additional configuration</title>
-+     <para>
-+       Additional Keycloak configuration options, for which no
-+       explicit <productname>NixOS</productname> options are provided,
-+       can be set in <xref linkend="opt-services.keycloak.extraConfig" />.
-+     </para>
-+
-+     <para>
-+       Options are expressed as a Nix attribute set which matches the
-+       structure of the jboss-cli configuration. The configuration is
-+       effectively overlayed on top of the default configuration
-+       shipped with Keycloak. To remove existing nodes and undefine
-+       attributes from the default configuration, set them to
-+       <literal>null</literal>.
++       <link xlink:href="https://www.keycloak.org/">Keycloak</link>,
++       an open source identity and access management server with
++       support for <link
++       xlink:href="https://openid.net/connect/">OpenID Connect</link>,
++       <link xlink:href="https://oauth.net/2/">OAUTH 2.0</link> and
++       <link xlink:href="https://en.wikipedia.org/wiki/SAML_2.0">SAML
++       2.0</link>.
 +     </para>
 +     <para>
-+       For example, the following script, which removes the hostname
-+       provider <literal>default</literal>, adds the deprecated
-+       hostname provider <literal>fixed</literal> and defines it the
-+       default:
-+
-+<programlisting>
-+/subsystem=keycloak-server/spi=hostname/provider=default:remove()
-+/subsystem=keycloak-server/spi=hostname/provider=fixed:add(enabled = true, properties = { hostname = "keycloak.example.com" })
-+/subsystem=keycloak-server/spi=hostname:write-attribute(name=default-provider, value="fixed")
-+</programlisting>
-+
-+       would be expressed as
-+
-+<programlisting>
-+services.keycloak.extraConfig = {
-+  "subsystem=keycloak-server" = {
-+    "spi=hostname" = {
-+      "provider=default" = null;
-+      "provider=fixed" = {
-+        enabled = true;
-+        properties.hostname = "keycloak.example.com";
-+      };
-+      default-provider = "fixed";
-+    };
-+  };
-+};
-+</programlisting>
++       See the <link linkend="module-services-keycloak">Keycloak
++       section of the NixOS manual</link> for more information.
 +     </para>
-+     <para>
-+       You can discover available options by using the <link
-+       xlink:href="http://docs.wildfly.org/21/Admin_Guide.html#Command_Line_Interface">jboss-cli.sh</link>
-+       program and by referring to the <link
-+       xlink:href="https://www.keycloak.org/docs/latest/server_installation/index.html">Keycloak
-+       Server Installation and Configuration Guide</link>.
-+     </para>
-+   </section>
-+
-+   <section xml:id="module-services-keycloak-example-config">
-+     <title>Example configuration</title>
-+     <para>
-+       A basic configuration with some custom settings could look like this:
-+<programlisting>
-+services.keycloak = {
-+  <link linkend="opt-services.keycloak.enable">enable</link> = true;
-+  <link linkend="opt-services.keycloak.initialAdminPassword">initialAdminPassword</link> = "e6Wcm0RrtegMEHl";  # change on first login
-+  <link linkend="opt-services.keycloak.frontendUrl">frontendUrl</link> = "https://keycloak.example.com/auth";
-+  <link linkend="opt-services.keycloak.forceBackendUrlToFrontendUrl">forceBackendUrlToFrontendUrl</link> = true;
-+  <link linkend="opt-services.keycloak.certificatePrivateKeyBundle">certificatePrivateKeyBundle</link> = "/run/keys/ssl_cert";
-+  <link linkend="opt-services.keycloak.databasePasswordFile">databasePasswordFile</link> = "/run/keys/db_password";
-+};
-+</programlisting>
-+     </para>
-+
-+   </section>
-+ </chapter>
+    </listitem>
+   </itemizedlist>
+ 
