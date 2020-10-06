@@ -1,22 +1,36 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] embree: 3.11.0 -> 3.12.0
-Date: Tue, 06 Oct 2020 17:31:02 +0000
-Message-ID: <99728.rc500474637@nixpkgs.nixlore.dev>
-In-Reply-To: <99728.rc500464564@nixpkgs.nixlore.dev>
-References: <99728@nixpkgs.nixlore.dev> <99728.rc500464564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.python-openems: init at unstable-2020-02-15
+Date: Tue, 06 Oct 2020 17:31:19 +0000
+Message-ID: <99880.rc500474822@nixpkgs.nixlore.dev>
+In-Reply-To: <99880.patch.fd6fd28d1f48@nixpkgs.nixlore.dev>
+References: <99880@nixpkgs.nixlore.dev> <99880.patch.fd6fd28d1f48@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99728#discussion_r500474637
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99880#discussion_r500474822
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/embree/default.nix b/pkgs/development/libraries/embree/default.nix
-> @@ -24,8 +24,14 @@ stdenv.mkDerivation rec {
->      "-DEMBREE_RAY_MASK=ON"
->    ];
->  
-> +  postPatch = ''
+> diff --git a/pkgs/development/python-modules/python-openems/default.nix b/pkgs/development/python-modules/python-openems/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  };
+> +
+> +  sourceRoot = "source/python";
+> +
+> +  nativeBuildInputs = [
+> +    cython
+> +    boost
+> +  ];
 
-Oops! Thanks!
+boost is usually linked against, and should go into buildInputs
+```suggestion
+  nativeBuildInputs = [
+    cython
+  ];
+  
+  buildInputs = [
+    boost
+  ];
+```
