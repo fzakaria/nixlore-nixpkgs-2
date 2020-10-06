@@ -1,15 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui: 0.8.8-1 -> 0.8.9
-Date: Tue, 06 Oct 2020 18:03:23 +0000
-Message-ID: <99729.merged.1602007403@nixpkgs.nixlore.dev>
-In-Reply-To: <99729@nixpkgs.nixlore.dev>
-References: <99729@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 93: libX11-1.6.8: 2 advisories [7.8]
+Date: Tue, 06 Oct 2020 18:17:22 +0000
+Message-ID: <99796.c704459224@nixpkgs.nixlore.dev>
+In-Reply-To: <99796@nixpkgs.nixlore.dev>
+References: <99796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99729
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99796#issuecomment-704459224
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e1b68b5aa422ca79199b0b248574833556b7768.
+ #99158 should fix these. Although that should probably go into staging.
