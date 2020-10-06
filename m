@@ -1,27 +1,17 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] key: init at 2.6.3
-Date: Tue, 06 Oct 2020 15:38:12 +0000
-Message-ID: <99761.rc500399625@nixpkgs.nixlore.dev>
-In-Reply-To: <99761.patch.a3022613181f@nixpkgs.nixlore.dev>
-References: <99761@nixpkgs.nixlore.dev> <99761.patch.a3022613181f@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 93: php-calendar-7.3.20: 1 advisory [6.1]
+Date: Tue, 06 Oct 2020 15:45:44 +0000
+Message-ID: <99825.c704364896@nixpkgs.nixlore.dev>
+In-Reply-To: <99825@nixpkgs.nixlore.dev>
+References: <99825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99761#discussion_r500399625
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99825#issuecomment-704364896
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/key/default.nix b/pkgs/applications/science/logic/key/default.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +, fetchurl
-> +, unzip
-> +, jdk
-> +, ant
-> +, jre
-> +, makeWrapper
-> +, runCommand
-> +, key
+@ckauhaus this CVE is filed against https://github.com/jasonjoh/php-calendar but the package in nixpkgs you are mentioning is the `php` extension `calendar`, something entirely unrelated... just named similarly according to our conventions.
 
-Not sure if that's a good idea, but it gets the job done without a callPackage (which essentially does the same thing...)
+What can we do to prevent/fix this?
