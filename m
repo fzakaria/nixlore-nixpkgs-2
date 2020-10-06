@@ -1,39 +1,35 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zoneminder: 1.34.16 -> 1.34.22
-Date: Tue, 06 Oct 2020 22:58:50 +0000
-Message-ID: <99908.patch.d50bb39245c7@nixpkgs.nixlore.dev>
-In-Reply-To: <99908@nixpkgs.nixlore.dev>
-References: <99908@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] backport:netbeans: 12.0 -> 12.1 - fix CVE-2020-11986
+Date: Tue, 06 Oct 2020 23:00:32 +0000
+Message-ID: <99909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99908/commits/d50bb39245c72cf8b1be37e7c6d0d0590a119d44
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99909
+X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4d563ba7efc67d01664344b0c2e207e2bec38feb)
----
- pkgs/servers/zoneminder/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This fixes #99814
 
-diff --git a/pkgs/servers/zoneminder/default.nix b/pkgs/servers/zoneminder/default.nix
-index 935993b781ff..3325462e0c75 100644
---- a/pkgs/servers/zoneminder/default.nix
-+++ b/pkgs/servers/zoneminder/default.nix
-@@ -78,13 +78,13 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "zoneminder";
--  version = "1.34.16";
-+  version = "1.34.22";
- 
-   src = fetchFromGitHub {
-     owner  = "ZoneMinder";
-     repo   = "zoneminder";
-     rev    = version;
--    sha256 = "azQbm8EkbypBf2NjplDVCb6duEC476hhKDA0EGqxxWE=";
-+    sha256 = "1144j9crm0q5pwxnkmy3ahw1vbkddpbk2ys2m2pxxxiqifdhll83";
-   };
- 
-   patches = [
+(cherry picked from commit 69027b0c95f1c6573171e96acfee14bd1e9a46e1)
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99909
+base-commit: e350a3327e5604a81752581fb81c91475bf4c29a
