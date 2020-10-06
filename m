@@ -1,17 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "matthuszagh" <matthuszagh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] jwm: fix gettext requirement
-Date: Tue, 06 Oct 2020 17:11:07 +0000
-Message-ID: <99619.r503185293@nixpkgs.nixlore.dev>
-In-Reply-To: <99619@nixpkgs.nixlore.dev>
-References: <99619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.python-csxcad: init at unstable-2020-02-18
+Date: Tue, 06 Oct 2020 17:12:32 +0000
+Message-ID: <99695.c704422405@nixpkgs.nixlore.dev>
+In-Reply-To: <99695@nixpkgs.nixlore.dev>
+References: <99695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99619#pullrequestreview-503185293
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99695#issuecomment-704422405
+X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: romildo <romildo@users.noreply.github.com>
+Done, @jonringer.
