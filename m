@@ -1,10 +1,10 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 93: cassandra-3.0.17: 1 advisory [5.9]
-Date: Tue, 06 Oct 2020 14:25:26 +0000
-Message-ID: <99744@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 93: cassandra-3.11.4: 1 advisory [5.9]
+Date: Tue, 06 Oct 2020 14:25:27 +0000
+Message-ID: <99745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99745
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Scanned versions: nixos-20.03: 0d0660fde3b; nixos-20.09: ad3a5d5092e; nixos-unst
 Cc @cransom
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/99744
+GitHub: https://github.com/NixOS/nixpkgs/issues/99745
