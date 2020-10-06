@@ -1,21 +1,27 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 93: zziplib-0.13.69: 2 advisories [6.5]
-Date: Tue, 06 Oct 2020 15:23:40 +0000
-Message-ID: <99874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] key: init at 2.6.3
+Date: Tue, 06 Oct 2020 15:38:12 +0000
+Message-ID: <99761.rc500399625@nixpkgs.nixlore.dev>
+In-Reply-To: <99761.patch.a3022613181f@nixpkgs.nixlore.dev>
+References: <99761@nixpkgs.nixlore.dev> <99761.patch.a3022613181f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99874
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99761#discussion_r500399625
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=zziplib&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=zziplib+in%3Apath&type=Code)
+> diff --git a/pkgs/applications/science/logic/key/default.nix b/pkgs/applications/science/logic/key/default.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +, fetchurl
+> +, unzip
+> +, jdk
+> +, ant
+> +, jre
+> +, makeWrapper
+> +, runCommand
+> +, key
 
-* [x] [CVE-2018-16548](https://nvd.nist.gov/vuln/detail/CVE-2018-16548) CVSSv3=6.5 (nixos-20.03)
-* [x] [CVE-2018-17828](https://nvd.nist.gov/vuln/detail/CVE-2018-17828) CVSSv3=5.5 (nixos-20.03)
-
-Scanned versions: nixos-20.03: 0d0660fde3b.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/99874
+Not sure if that's a good idea, but it gets the job done without a callPackage (which essentially does the same thing...)
