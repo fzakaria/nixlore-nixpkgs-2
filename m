@@ -1,26 +1,15 @@
 From: "endgame" <endgame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [20.09] firefox: enable pipewire+webrtc for wayland users
-Date: Tue, 06 Oct 2020 05:21:15 +0000
-Message-ID: <99692.rc500011688@nixpkgs.nixlore.dev>
-In-Reply-To: <99692.patch.c9c0b90b62bb@nixpkgs.nixlore.dev>
-References: <99692@nixpkgs.nixlore.dev> <99692.patch.c9c0b90b62bb@nixpkgs.nixlore.dev>
+Date: Tue, 06 Oct 2020 05:21:45 +0000
+Message-ID: <99692.r502590215@nixpkgs.nixlore.dev>
+In-Reply-To: <99692@nixpkgs.nixlore.dev>
+References: <99692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99692#discussion_r500011688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99692#pullrequestreview-502590215
 X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-> @@ -137,6 +142,11 @@ stdenv.mkDerivation ({
->  
->    postPatch = ''
->      rm -rf obj-x86_64-pc-linux-gnu
-> +
-> +    # needed for enabling webrtc+pipewire
-> +    substituteInPlace \
-> +      media/webrtc/trunk/webrtc/modules/desktop_capture/desktop_capture_generic_gn/moz.build \
-> +      --replace /usr/include ${pipewire.dev}/include
-
-Do other libraries need their include dirs listed here?
+I don't know the firefox build system so some of these comments might be off-base.
