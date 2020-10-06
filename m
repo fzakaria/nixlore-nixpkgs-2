@@ -1,15 +1,35 @@
-From: "gsfordham" <gsfordham@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update UnityHub SHA
-Date: Tue, 06 Oct 2020 20:11:58 +0000
-Message-ID: <99895.c704526347@nixpkgs.nixlore.dev>
-In-Reply-To: <99895@nixpkgs.nixlore.dev>
-References: <99895@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.03] wordpress: 5.3.4 -> 5.5.1
+Date: Tue, 06 Oct 2020 20:14:40 +0000
+Message-ID: <99896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99895#issuecomment-704526347
-X-GitHub-Login: gsfordham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99896
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My bad. I had the wrong channel. It works under unstable
+##### Motivation for this change
+Backport of https://github.com/NixOS/nixpkgs/pull/98302
+Close https://github.com/NixOS/nixpkgs/issues/99868
+Close https://github.com/NixOS/nixpkgs/issues/92064
+Close https://github.com/NixOS/nixpkgs/issues/91304
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99896
+base-commit: 06ce0d954b659c60221ee1dda5270a083e52e681
