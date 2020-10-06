@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] [cpan2nix] perlPackages.CGIEmulatePSGI: cleanup
-Date: Tue, 06 Oct 2020 08:28:23 +0000
-Message-ID: <99709.patch.ebb6594fe852@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] [cpan2nix] perlPackages.GamesSolitaireVerify: cleanup
+Date: Tue, 06 Oct 2020 08:28:24 +0000
+Message-ID: <99709.patch.52e06fa0b21a@nixpkgs.nixlore.dev>
 In-Reply-To: <99709@nixpkgs.nixlore.dev>
 References: <99709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99709/commits/ebb6594fe85258dcedf5128108e117023e587b66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99709/commits/52e06fa0b21a37ae880d2a03f156021ec2e86bcf
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index b316c746ac14..9829dd0fe417 100644
+index 9829dd0fe417..9e4d356c0afc 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -2269,7 +2269,7 @@ let
-       sha256 = "dd5b6c353f08fba100dae09904284f7f73f8328d31f6a67b2c136fad728d158b";
+@@ -8142,7 +8142,7 @@ let
+     pname = "Games-Solitaire-Verify";
+     version = "0.2403";
+     src = fetchurl {
+-      url = mirror://cpan/authors/id/S/SH/SHLOMIF/Games-Solitaire-Verify-0.2403.tar.gz;
++      url = "mirror://cpan/authors/id/S/SH/SHLOMIF/Games-Solitaire-Verify-0.2403.tar.gz";
+       sha256 = "e5ab475c82ba1cb088ad28f423ca514d46944d6ae3c3eb55e9636e9e7f1dc893";
      };
-     buildInputs = [ TestRequires ];
--    propagatedBuildInputs = [ CGI HTTPMessage ];
-+    propagatedBuildInputs = [ CGI ];
-     meta = {
-       homepage = "https://github.com/tokuhirom/p5-cgi-emulate-psgi";
-       description = "PSGI adapter for CGI";
+     buildInputs = [ DirManifest TestDifferences ];
