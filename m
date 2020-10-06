@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] [cpan2nix] perlPackages.Moose: 2.2012 -> 2.2013
-Date: Tue, 06 Oct 2020 08:29:11 +0000
-Message-ID: <99709.patch.f1d61b92c374@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] [cpan2nix] perlPackages.DateTimeFormatNatural: 1.09 -> 1.10
+Date: Tue, 06 Oct 2020 08:29:12 +0000
+Message-ID: <99709.patch.80f509be0a38@nixpkgs.nixlore.dev>
 In-Reply-To: <99709@nixpkgs.nixlore.dev>
 References: <99709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99709/commits/f1d61b92c37460cb8025c0549d733aa2d97e3106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99709/commits/80f509be0a38e4e19d73999278463dea3d4c465d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index dfc5dee2309c..afebf8ad43c2 100644
+index afebf8ad43c2..2d7be4548832 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -13081,10 +13081,10 @@ let
+@@ -5015,10 +5015,10 @@ let
  
-   Moose = buildPerlPackage {
-     pname = "Moose";
--    version = "2.2012";
-+    version = "2.2013";
+   DateTimeFormatNatural = buildPerlModule {
+     pname = "DateTime-Format-Natural";
+-    version = "1.09";
++    version = "1.10";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/E/ET/ETHER/Moose-2.2012.tar.gz";
--      sha256 = "46bbe47a9d16379c355b3a263214eb69bf0edca6a0ef75499a012236f5153569";
-+      url = "mirror://cpan/authors/id/E/ET/ETHER/Moose-2.2013.tar.gz";
-+      sha256 = "df74dc78088921178edf72d827017d6c92737c986659f2dadc533ae24675e77c";
+-      url = mirror://cpan/authors/id/S/SC/SCHUBIGER/DateTime-Format-Natural-1.09.tar.gz;
+-      sha256 = "0mxhzib3wq408mqa8wgdlvxxjrmv2fn07ydbpyx6qny1867kczbc";
++      url = "mirror://cpan/authors/id/S/SC/SCHUBIGER/DateTime-Format-Natural-1.10.tar.gz";
++      sha256 = "0ahia58vs5f8ymskain1a6vl6b4fhkar1cmakq5q92zzhvmgx6z1";
      };
-     buildInputs = [ CPANMetaCheck TestCleanNamespaces TestFatal TestRequires ];
-     propagatedBuildInputs = [ ClassLoadXS DevelGlobalDestruction DevelOverloadInfo DevelStackTrace EvalClosure ModuleRuntimeConflicts PackageDeprecationManager PackageStashXS SubExporter ];
+     buildInputs = [ ModuleUtil TestMockTime ];
+     propagatedBuildInputs = [ Clone DateTime ListMoreUtils ParamsValidate boolean ];
