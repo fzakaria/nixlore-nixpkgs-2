@@ -1,15 +1,23 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.domain-auth: disable test suite
-Date: Tue, 06 Oct 2020 15:01:07 +0000
-Message-ID: <99641.merged.1601996467@nixpkgs.nixlore.dev>
-In-Reply-To: <99641@nixpkgs.nixlore.dev>
-References: <99641@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 93: fossil-2.10: 1 advisory [8.8]
+Date: Tue, 06 Oct 2020 15:03:58 +0000
+Message-ID: <99762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99641
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99762
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 277ace0b48689008e32e030e3ce284dfb98f7cf0.
+[search](https://search.nix.gsc.io/?q=fossil&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=fossil+in%3Apath&type=Code)
+
+* [ ] [CVE-2020-24614](https://nvd.nist.gov/vuln/detail/CVE-2020-24614) CVSSv3=8.8 (nixos-20.03)
+
+Scanned versions: nixos-20.03: 0d0660fde3b.
+
+Cc @maggesi
+Cc @viric
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/99762
