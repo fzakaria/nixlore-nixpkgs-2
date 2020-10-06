@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pantheon Desktop Environment: Gala crashes when logging in when using a device with a touchscreen
-Date: Tue, 06 Oct 2020 06:29:56 +0000
-Message-ID: <99674.c704060308@nixpkgs.nixlore.dev>
-In-Reply-To: <99674@nixpkgs.nixlore.dev>
-References: <99674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39: 3.9.0rc2 -> 3.9.0
+Date: Tue, 06 Oct 2020 06:32:38 +0000
+Message-ID: <99672.merged.1601965958@nixpkgs.nixlore.dev>
+In-Reply-To: <99672@nixpkgs.nixlore.dev>
+References: <99672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99674#issuecomment-704060308
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99672
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, if I backport this PR to g-s-d for pantheon https://gitlab.gnome.org/GNOME/gnome-settings-daemon/-/merge_requests/37 I think everything should work (since we already backported the stuff for mutter, just not g-s-d)
+Merged into master as 3696bc0e893387a9e0c34c8570204d064aab774b.
