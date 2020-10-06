@@ -1,36 +1,25 @@
-From: "mohe2015" <Moritz.Hedtke@t-online.de>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wordpress: 5.3.4 -> 5.5.1
-Date: Tue, 06 Oct 2020 20:14:41 +0000
-Message-ID: <99896.patch.eae3866f409b@nixpkgs.nixlore.dev>
-In-Reply-To: <99896@nixpkgs.nixlore.dev>
-References: <99896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] WIP: reintroduce the systemd lib output
+Date: Tue, 06 Oct 2020 20:18:30 +0000
+Message-ID: <99881.rc500570778@nixpkgs.nixlore.dev>
+In-Reply-To: <99881.rc500558673@nixpkgs.nixlore.dev>
+References: <99881@nixpkgs.nixlore.dev> <99881.rc500558673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99896/commits/eae3866f409bfcf496205ddd04105fe379ad01d1
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99881#discussion_r500570778
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/wordpress/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -266,10 +268,39 @@ in stdenv.mkDerivation {
+>  
+>      # "kernel-install" shouldn't be used on NixOS.
+>      find $out -name "*kernel-install*" -exec rm {} \;
+> +
+> +    # Keep only libudev and libsystemd in the lib output.
+> +    mkdir -p $out/lib
+> +    mv $lib/lib/security $lib/lib/libnss* $out/lib/
 
-diff --git a/pkgs/servers/web-apps/wordpress/default.nix b/pkgs/servers/web-apps/wordpress/default.nix
-index a16ecf2eeefc..019988093471 100644
---- a/pkgs/servers/web-apps/wordpress/default.nix
-+++ b/pkgs/servers/web-apps/wordpress/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wordpress";
--  version = "5.3.4";
-+  version = "5.5.1";
- 
-   src = fetchurl {
-     url = "https://wordpress.org/${pname}-${version}.tar.gz";
--    sha256 = "1zff0c8igcx045ikvy65zk34q5y8g5fq5ydsz3cxy7h5sqsyp3ja";
-+    sha256 = "15cjp48q23fw8ryy39mlxi4rd3rha2yqyrnk5mhx0h72ygawx8k6";
-   };
- 
-   installPhase = ''
+Yes, I agree. I've, in the past, often questioned what we moved to lib and what not. Eventually I think that even `lib` might not be granular enough. I could think of separating libraries for `udev`, runtime plugins (like nss) etc in their output so the closures of things that aren't really part of a NixOS system will not be present on systems that just use nixpkgs outside of NixOS.
