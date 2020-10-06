@@ -1,33 +1,49 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] matplotlib: Disable LTO on darwin.
-Date: Tue, 06 Oct 2020 19:21:57 +0000
-Message-ID: <99891@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matplotlib: Disable LTO on darwin.
+Date: Tue, 06 Oct 2020 19:21:58 +0000
+Message-ID: <99891.patch.a4e6bf389d48@nixpkgs.nixlore.dev>
+In-Reply-To: <99891@nixpkgs.nixlore.dev>
+References: <99891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99891/commits/a4e6bf389d48440b672dc87acec3d1093800cda8
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHF: #97479
+Needs #19312 or equivalent to work.
 
-This is a backport of 31579c6b0a643742d6ac6157d002de1e730a83cb that makes `matplotlib` actually _work_ again on darwin. This will also get e.g. `scikit-optimize`'s tests passing on darwin too.
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 31579c6b0a643742d6ac6157d002de1e730a83cb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99891
-base-commit: 695d9d3c8af1b19f84458bed9690ea4ebc385e07
+ pkgs/development/python-modules/matplotlib/default.nix     | 2 +-
+ .../development/python-modules/matplotlib/setup-darwin.cfg | 7 +++++++
+ 2 files changed, 8 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/matplotlib/setup-darwin.cfg
+
+diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
+index 45f317397467..732a6c89f439 100644
+--- a/pkgs/development/python-modules/matplotlib/default.nix
++++ b/pkgs/development/python-modules/matplotlib/default.nix
+@@ -45,7 +45,7 @@ buildPythonPackage rec {
+     ++ stdenv.lib.optionals enableTk [ tcl tk tkinter libX11 ]
+     ++ stdenv.lib.optionals enableQt [ pyqt5 ];
+ 
+-  setup_cfg = ./setup.cfg;
++  setup_cfg = if stdenv.isDarwin then ./setup-darwin.cfg else ./setup.cfg;
+   preBuild = ''
+     cp "$setup_cfg" ./setup.cfg
+   '';
+diff --git a/pkgs/development/python-modules/matplotlib/setup-darwin.cfg b/pkgs/development/python-modules/matplotlib/setup-darwin.cfg
+new file mode 100644
+index 000000000000..f6463d9c574a
+--- /dev/null
++++ b/pkgs/development/python-modules/matplotlib/setup-darwin.cfg
+@@ -0,0 +1,7 @@
++[directories]
++basedirlist = .
++
++[libs]
++system_freetype = true
++# LTO not working in darwin stdenv, see #19312
++enable_lto = false
