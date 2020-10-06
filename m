@@ -1,15 +1,33 @@
-From: "hazel-ocean" <hazel-ocean@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pantheon Desktop Environment: Gala crashes when logging in when using a device with a touchscreen
-Date: Tue, 06 Oct 2020 06:42:11 +0000
-Message-ID: <99674.c704065815@nixpkgs.nixlore.dev>
-In-Reply-To: <99674@nixpkgs.nixlore.dev>
-References: <99674@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aqbanking: update homepage URL
+Date: Tue, 06 Oct 2020 07:00:06 +0000
+Message-ID: <99700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99674#issuecomment-704065815
-X-GitHub-Login: hazel-ocean
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99700
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you do backport that PR, I'd love to give it a go and see if it works if that would be helpful - I might need some direction on applying those changes to a Nix system.
+###### Motivation for this change
+
+Fixing one of problems pointed out by https://repology.org/repository/nix_unstable/problems.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99700
+base-commit: 3696bc0e893387a9e0c34c8570204d064aab774b
