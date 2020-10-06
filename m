@@ -1,19 +1,26 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.09] firefox: enable pipewire+webrtc for wayland users
-Date: Tue, 06 Oct 2020 10:14:05 +0000
-Message-ID: <99692.c704171720@nixpkgs.nixlore.dev>
-In-Reply-To: <99692@nixpkgs.nixlore.dev>
-References: <99692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-analyzer: 2020-09-28 -> 2020-10-05
+Date: Tue, 06 Oct 2020 10:14:50 +0000
+Message-ID: <99710.r502787597@nixpkgs.nixlore.dev>
+In-Reply-To: <99710@nixpkgs.nixlore.dev>
+References: <99710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99692#issuecomment-704171720
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99710#pullrequestreview-502787597
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This patch is actually being used in more distros than I thought, see https://github.com/emersion/xdg-desktop-portal-wlr/wiki/Screencast-Compatibility#webrtc-aka-firefoxchromium
+Approved.
 
-Yeah but most of them hide it behind a feature flag and/or only provide a single build for their entire distribution. Here we are trying to allow users to customize the package but didn't bake that into the expression when this patch was added.
+LGTM and seems to function correctly.
 
-I just pushed c9c0b90b62bb863b56a7bdc356d38f7b143f2fa5 to this branch which does the required housekeeping for the added patch. I'll also add this to unstable once we agree on it.
+Result of `nixpkgs-review pr 99710` [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- rust-analyzer
+- rust-analyzer-unwrapped
+
+Reviewed-by: danieldk <danieldk@users.noreply.github.com>
