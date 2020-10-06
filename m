@@ -1,29 +1,90 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firefox: ensure pipewire is only enabled with wayland & webrtc
-Date: Tue, 06 Oct 2020 21:10:57 +0000
-Message-ID: <99902@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefox: ensure pipewire is only enabled with wayland & webrtc
+Date: Tue, 06 Oct 2020 21:10:58 +0000
+Message-ID: <99902.patch.a5a01d56a20e@nixpkgs.nixlore.dev>
+In-Reply-To: <99902@nixpkgs.nixlore.dev>
+References: <99902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99902/commits/a5a01d56a20ea7bfbc4c0e3b376f95d3de467a4d
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 This ensures that we aren't applying any of the experiemental pipewire
 patches when the dependencies aren't enabled. As of now pipewire only
 works with wayland and webrtc. If either of them are not activated we
 can't build with pipewireSupport and we should not.
-
-This is the follow-up to the changes I added to #99692.
-
-
-###### Things done
-
-- [X] built `firefox` with pipewire and without, ensured that wayland & webrtc must be on for eval to succeed
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99902
-base-commit: e7ebd6be80d80000ea9efb62c589a827ba4c22dc
+ .../networking/browsers/firefox/common.nix       | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index f76a108c7ff1..5837ddd7efc5 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -21,8 +21,9 @@
+ , pulseaudioSupport ? stdenv.isLinux, libpulseaudio
+ , ffmpegSupport ? true
+ , gtk3Support ? true, gtk2, gtk3, wrapGAppsHook
+-, waylandSupport ? true, libxkbcommon, pipewire
++, waylandSupport ? true, libxkbcommon
+ , gssSupport ? true, kerberos
++, pipewireSupport ? waylandSupport && webrtcSupport, pipewire
+ 
+ ## privacy-related options
+ 
+@@ -69,6 +70,7 @@
+ }:
+ 
+ assert stdenv.cc.libc or null != null;
++assert pipewireSupport -> !waylandSupport || !webrtcSupport -> throw "pipewireSupport requires both wayland and webrtc support.";
+ 
+ let
+   flag = tf: x: [(if tf then "--enable-${x}" else "--disable-${x}")];
+@@ -84,6 +86,7 @@ let
+   execdir = if stdenv.isDarwin
+             then "/Applications/${binaryNameCapitalized}.app/Contents/MacOS"
+             else "/bin";
++
+ in
+ 
+ stdenv.mkDerivation ({
+@@ -94,12 +97,12 @@ stdenv.mkDerivation ({
+ 
+   patches = [
+     ./env_var_for_system_dir.patch
++  ] ++ lib.optional pipewireSupport
+     (fetchpatch {
+       # https://src.fedoraproject.org/rpms/firefox/blob/master/f/firefox-pipewire-0-3.patch
+       url = "https://src.fedoraproject.org/rpms/firefox/raw/e99b683a352cf5b2c9ff198756859bae408b5d9d/f/firefox-pipewire-0-3.patch";
+       sha256 = "0qc62di5823r7ly2lxkclzj9rhg2z7ms81igz44nv0fzv3dszdab";
+     })
+-  ]
+   ++ patches;
+ 
+ 
+@@ -128,7 +131,8 @@ stdenv.mkDerivation ({
+   ++ lib.optional  pulseaudioSupport libpulseaudio # only headers are needed
+   ++ lib.optional  gtk3Support gtk3
+   ++ lib.optional  gssSupport kerberos
+-  ++ lib.optionals waylandSupport [ libxkbcommon pipewire ]
++  ++ lib.optionals waylandSupport [ libxkbcommon ]
++  ++ lib.optionals pipewireSupport [ pipewire ]
+   ++ lib.optionals stdenv.isDarwin [ CoreMedia ExceptionHandling Kerberos
+                                      AVFoundation MediaToolbox CoreLocation
+                                      Foundation libobjc AddressBook cups ];
+@@ -142,8 +146,10 @@ stdenv.mkDerivation ({
+ 
+   postPatch = ''
+     rm -rf obj-x86_64-pc-linux-gnu
+-
+-    # needed for enabling webrtc+pipewire
++  '' + lib.optionalString pipewireSupport ''
++    # substitute the /usr/include/ lines for the libraries that pipewire provides.
++    # The patch we pick from fedora only contains the generated moz.build files
++    # which hardcode the dependency paths instead of running pkg_config.
+     substituteInPlace \
+       media/webrtc/trunk/webrtc/modules/desktop_capture/desktop_capture_generic_gn/moz.build \
+       --replace /usr/include ${pipewire.dev}/include
