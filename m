@@ -1,28 +1,30 @@
-From: "kylesferrazza" <kylesferrazza@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multilockscreen: init at 1.0.0
-Date: Tue, 06 Oct 2020 03:30:40 +0000
-Message-ID: <99688.rc499986192@nixpkgs.nixlore.dev>
-In-Reply-To: <99688.rc499982320@nixpkgs.nixlore.dev>
-References: <99688@nixpkgs.nixlore.dev> <99688.rc499982320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lm_sensors: fix cross-compilation
+Date: Tue, 06 Oct 2020 03:35:31 +0000
+Message-ID: <99583.rc499987392@nixpkgs.nixlore.dev>
+In-Reply-To: <99583.patch.cba24b487e3b@nixpkgs.nixlore.dev>
+References: <99583@nixpkgs.nixlore.dev> <99583.patch.cba24b487e3b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99688#discussion_r499986192
-X-GitHub-Login: kylesferrazza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99583#discussion_r499987392
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/screensavers/multilockscreen/default.nix b/pkgs/misc/screensavers/multilockscreen/default.nix
-> @@ -0,0 +1,43 @@
+> diff --git a/pkgs/os-specific/linux/lm-sensors/default.nix b/pkgs/os-specific/linux/lm-sensors/default.nix
+> @@ -18,8 +18,12 @@ stdenv.mkDerivation rec {
 > [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "multilockscreen";
-> +  version = "3.0.1";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "jeffmhubbard";
-> +    repo = "multilockscreen";
-> +    rev = "869e17b134a3687e3147fa06a051b052820ece87";
+>     ++ stdenv.lib.optional sensord rrdtool;
+>  
+> -  makeFlags = [ "PREFIX=${placeholder "out"}" "ETCDIR=${placeholder "out"}/etc" ]
+> -    ++ stdenv.lib.optional sensord "PROG_EXTRA=sensord";
+> +  makeFlags = [
+> +    "PREFIX=${placeholder "out"}"
+> +    "ETCDIR=${placeholder "out"}/etc"
+> +    "CC=${stdenv.cc.targetPrefix}gcc"
 
-When I created this derivation, there were no tags.
-Looks like there is now a single tag for `v1.0.0`, so I have updated the derivation to use that.
+```suggestion
+    "CC=${stdenv.cc.targetPrefix}cc"
+```
+or it won't work with clang
