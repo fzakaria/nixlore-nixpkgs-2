@@ -1,83 +1,33 @@
-From: "Nicolas Martin" <penguwin@penguwin.eu>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] charm: init at 0.8.2
-Date: Tue, 06 Oct 2020 19:13:41 +0000
-Message-ID: <99890.patch.a4d21e43b980@nixpkgs.nixlore.dev>
-In-Reply-To: <99890@nixpkgs.nixlore.dev>
-References: <99890@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] matplotlib: Disable LTO on darwin.
+Date: Tue, 06 Oct 2020 19:21:57 +0000
+Message-ID: <99891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99890/commits/a4d21e43b9806326ba04b57a90858dc337ee315f
-X-GitHub-Login: penguwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99891
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix          |  6 ++++++
- pkgs/applications/misc/charm/default.nix | 26 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 3 files changed, 34 insertions(+)
- create mode 100644 pkgs/applications/misc/charm/default.nix
+###### Motivation for this change
+ZHF: #97479
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 33e34fbab333..29ec20dc922c 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6567,6 +6567,12 @@
-     githubId = 8641;
-     name = "Pierre Carrier";
-   };
-+  penguwin = {
-+    email = "penguwin@penguwin.eu";
-+    github = "penguwin";
-+    githubId = 13225611;
-+    name = "Nicolas Martin";
-+  };
-   periklis = {
-     email = "theopompos@gmail.com";
-     github = "periklis";
-diff --git a/pkgs/applications/misc/charm/default.nix b/pkgs/applications/misc/charm/default.nix
-new file mode 100644
-index 000000000000..5f6b443183c0
---- /dev/null
-+++ b/pkgs/applications/misc/charm/default.nix
-@@ -0,0 +1,26 @@
-+{ lib, buildGoModule, fetchFromGitHub }:
-+
-+buildGoModule rec {
-+  pname = "charm";
-+  version = "0.8.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "charmbracelet";
-+    repo = "charm";
-+    rev = "v${version}";
-+    sha256 =  "1hgw3sxh7ary75286051v5xmdcw70ns1fm7m5nkqz04cx113hlwj";
-+  };
-+
-+  vendorSha256 = "0lhml6m0j9ksn09j7z4d9pix5aszhndpyqajycwj3apvi3ic90il";
-+
-+  doCheck = false;
-+
-+  buildFlagsArray = [ "-ldflags=" "-X=main.Version=${version}" ];
-+
-+  meta = with lib; {
-+    description = "Manage your charm account on the CLI";
-+    homepage = "https://github.com/charmbracelet/charm";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ penguwin ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3d1f7f042558..199575f7ff33 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -845,6 +845,8 @@ in
- 
-   chamber = callPackage ../tools/admin/chamber {  };
- 
-+  charm = callPackage ../applications/misc/charm { };
-+
-   ec2_api_tools = callPackage ../tools/virtualization/ec2-api-tools { };
- 
-   ec2_ami_tools = callPackage ../tools/virtualization/ec2-ami-tools { };
+This is a backport of 31579c6b0a643742d6ac6157d002de1e730a83cb that makes `matplotlib` actually _work_ again on darwin. This will also get e.g. `scikit-optimize`'s tests passing on darwin too.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99891
+base-commit: 695d9d3c8af1b19f84458bed9690ea4ebc385e07
