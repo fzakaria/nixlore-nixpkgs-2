@@ -1,29 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.python-openems: init at unstable-2020-02-15
-Date: Tue, 06 Oct 2020 17:33:48 +0000
-Message-ID: <99880.rc500476315@nixpkgs.nixlore.dev>
-In-Reply-To: <99880.rc500474822@nixpkgs.nixlore.dev>
-References: <99880@nixpkgs.nixlore.dev> <99880.rc500474822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] embree: 3.11.0 -> 3.12.0
+Date: Tue, 06 Oct 2020 17:40:50 +0000
+Message-ID: <99728.merged.1602006050@nixpkgs.nixlore.dev>
+In-Reply-To: <99728@nixpkgs.nixlore.dev>
+References: <99728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99880#discussion_r500476315
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99728
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-openems/default.nix b/pkgs/development/python-modules/python-openems/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  };
-> +
-> +  sourceRoot = "source/python";
-> +
-> +  nativeBuildInputs = [
-> +    cython
-> +    boost
-> +  ];
-
-although this is refering to the python package, not actually sure about this case
-
-cc @FRidh
+Merged into master as 83eeeddad08e582daf12fe3ff354c671913502e8.
