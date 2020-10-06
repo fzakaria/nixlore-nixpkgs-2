@@ -1,39 +1,36 @@
-From: "Tyson Whitehead" <twhitehead@gmail.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] Accept $TMP, $TMPDIR, $TEMP, and $TEMPDIR paths in purity check
-Date: Tue, 06 Oct 2020 08:29:40 +0000
-Message-ID: <99709.patch.5796715bb707@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] at-spi2-core: 2.36.0 -> 2.36.1
+Date: Tue, 06 Oct 2020 08:29:41 +0000
+Message-ID: <99709.patch.e6f5583c6e0d@nixpkgs.nixlore.dev>
 In-Reply-To: <99709@nixpkgs.nixlore.dev>
 References: <99709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99709/commits/5796715bb707bf88738f04a531925d13ee4cf6e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99709/commits/e6f5583c6e0d8ea529ace71a1e1d146819a7aa9d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/wrapper-common/utils.bash | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/at-spi2-core/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/wrapper-common/utils.bash b/pkgs/build-support/wrapper-common/utils.bash
-index ce569ac2b8c4..d164982b4345 100644
---- a/pkgs/build-support/wrapper-common/utils.bash
-+++ b/pkgs/build-support/wrapper-common/utils.bash
-@@ -69,9 +69,13 @@ badPath() {
-     # directory (including the build directory).
-     test \
-         "$p" != "/dev/null" -a \
--        "${p#${NIX_STORE}}" = "$p" -a \
--        "${p#${TMP:-/tmp}}" = "$p" -a \
--        "${p#${NIX_BUILD_TOP}}" = "$p"
-+        "${p#${NIX_STORE}}"     = "$p" -a \
-+        "${p#${NIX_BUILD_TOP}}" = "$p" -a \
-+        "${p#/tmp}"             = "$p" -a \
-+        "${p#${TMP:-/tmp}}"     = "$p" -a \
-+        "${p#${TMPDIR:-/tmp}}"  = "$p" -a \
-+        "${p#${TEMP:-/tmp}}"    = "$p" -a \
-+        "${p#${TEMPDIR:-/tmp}}" = "$p"
- }
+diff --git a/pkgs/development/libraries/at-spi2-core/default.nix b/pkgs/development/libraries/at-spi2-core/default.nix
+index 32667bf66e0f..2c959434f01d 100644
+--- a/pkgs/development/libraries/at-spi2-core/default.nix
++++ b/pkgs/development/libraries/at-spi2-core/default.nix
+@@ -20,11 +20,11 @@
  
- expandResponseParams() {
+ stdenv.mkDerivation rec {
+   pname = "at-spi2-core";
+-  version = "2.36.0";
++  version = "2.36.1";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0nn0lnf07ayysq8c8irmvc91c2dszn04m5qs6jy60g3y1bg5gnl8";
++    sha256 = "0m3crrdbc9vdn9dr4lssdwrjmm8z5wxs2qhhnbkh1w5vkn87nhcp";
+   };
+ 
+   outputs = [ "out" "dev" ];
