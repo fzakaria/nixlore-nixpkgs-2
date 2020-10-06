@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 93: thunderbird-68.12.0: 12 advisories [8.8]
-Date: Tue, 06 Oct 2020 16:30:24 +0000
-Message-ID: <99860.c704398759@nixpkgs.nixlore.dev>
-In-Reply-To: <99860@nixpkgs.nixlore.dev>
-References: <99860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] epgstation: 1.7.4 -> 1.7.5
+Date: Tue, 06 Oct 2020 16:31:08 +0000
+Message-ID: <99632.c704399176@nixpkgs.nixlore.dev>
+In-Reply-To: <99632@nixpkgs.nixlore.dev>
+References: <99632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99860#issuecomment-704398759
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99632#issuecomment-704399176
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The default thunderbirds were switched to the 78 branch quite recently.  I expect we should mark 68 as insecure about now (on 20.03) or remove it.
+/marvin opt-in
+/status needs_reviewer
