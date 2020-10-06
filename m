@@ -1,31 +1,36 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] [cpan2nix] perlPackages.WWWMechanize: cleanup
-Date: Tue, 06 Oct 2020 08:28:49 +0000
-Message-ID: <99709.patch.582d13d5a630@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] [cpan2nix] perlPackages.MojoSQLite: 3.003 -> 3.004
+Date: Tue, 06 Oct 2020 08:28:50 +0000
+Message-ID: <99709.patch.749175428331@nixpkgs.nixlore.dev>
 In-Reply-To: <99709@nixpkgs.nixlore.dev>
 References: <99709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99709/commits/582d13d5a6307f821d785c44da43a4464a627a49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99709/commits/749175428331930892e3558385995fd288e99ed7
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index bf0735ecc21b..5ab121a7cd86 100644
+index 5ab121a7cd86..1a6213fb68f7 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -21737,7 +21737,7 @@ let
-     pname = "WWW-Mechanize";
-     version = "2.00";
+@@ -12952,10 +12952,10 @@ let
+ 
+   MojoSQLite = buildPerlModule {
+     pname = "Mojo-SQLite";
+-    version = "3.003";
++    version = "3.004";
      src = fetchurl {
--      url = mirror://cpan/authors/id/O/OA/OALDERS/WWW-Mechanize-2.00.tar.gz;
-+      url = "mirror://cpan/authors/id/O/OA/OALDERS/WWW-Mechanize-2.00.tar.gz";
-       sha256 = "0j5bzn9jwb8rclif776gax57jxxn108swmajiqi2cpjbmlwng0ki";
+-      url = "mirror://cpan/authors/id/D/DB/DBOOK/Mojo-SQLite-3.003.tar.gz";
+-      sha256 = "d96c00dcf45e2becc8e8181df074853d42616f2a660703455d0e0a2741478092";
++      url = "mirror://cpan/authors/id/D/DB/DBOOK/Mojo-SQLite-3.004.tar.gz";
++      sha256 = "d9ca9c1f3e8183611638e318b88ad3c0f8ab7e65f6ac72e48bffe51aea03b983";
      };
-     propagatedBuildInputs = [ HTMLForm HTMLTree LWP ];
+     buildInputs = [ ModuleBuildTiny ];
+     propagatedBuildInputs = [ DBDSQLite Mojolicious SQLAbstract URIdb ];
