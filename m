@@ -1,16 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] epgstation: 1.7.4 -> 1.7.5
-Date: Tue, 06 Oct 2020 16:31:10 +0000
-Message-ID: <99632.c704399194@nixpkgs.nixlore.dev>
-In-Reply-To: <99632@nixpkgs.nixlore.dev>
-References: <99632@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 93: netbeans-12.0: 1 advisory [9.8]
+Date: Tue, 06 Oct 2020 16:38:57 +0000
+Message-ID: <99814.c704403434@nixpkgs.nixlore.dev>
+In-Reply-To: <99814@nixpkgs.nixlore.dev>
+References: <99814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99632#issuecomment-704399194
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99814#issuecomment-704403434
+X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+@ckauhaus master is already in 12.1 I guess we can just backport it to 20.09.
