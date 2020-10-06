@@ -1,15 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/security/acme: order after nss-lookup.target
-Date: Tue, 06 Oct 2020 21:43:28 +0000
-Message-ID: <99901.c704569258@nixpkgs.nixlore.dev>
-In-Reply-To: <99901@nixpkgs.nixlore.dev>
-References: <99901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] promscale: 0.1.0-beta.5 -> 0.1.0
+Date: Tue, 06 Oct 2020 21:45:33 +0000
+Message-ID: <99875.c704570099@nixpkgs.nixlore.dev>
+In-Reply-To: <99875@nixpkgs.nixlore.dev>
+References: <99875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99901#issuecomment-704569258
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99875#issuecomment-704570099
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I approve of a backport of this
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/324
