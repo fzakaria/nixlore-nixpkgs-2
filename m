@@ -1,32 +1,21 @@
-From: "Ignat Loskutov" <ignat.loskutov@gmail.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] datagrip: remove loskutov from maintainers
-Date: Tue, 06 Oct 2020 19:48:20 +0000
-Message-ID: <99894.patch.b125b88783c6@nixpkgs.nixlore.dev>
-In-Reply-To: <99894@nixpkgs.nixlore.dev>
-References: <99894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zabbix: 4.0.24 -> 4.0.25, 5.0.3 -> 5.0.4
+Date: Tue, 06 Oct 2020 19:50:42 +0000
+Message-ID: <99719.c704515690@nixpkgs.nixlore.dev>
+In-Reply-To: <99719@nixpkgs.nixlore.dev>
+References: <99719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99894/commits/b125b88783c6d7aa39e98cd4d9d8f857c257c398
-X-GitHub-Login: loskutov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99719#issuecomment-704515690
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't been actively maintaining this derivation; provided that updates are made by scripts, it looks like it's time to finally abandon it.
----
- pkgs/applications/editors/jetbrains/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index d54513971a8a..ed2720ffa6ed 100644
---- a/pkgs/applications/editors/jetbrains/default.nix
-+++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -90,7 +90,7 @@ let
-           It allows you to quickly migrate and refactor relational databases,
-           construct efficient, statically checked SQL queries and much more.
-         '';
--        maintainers = with maintainers; [ loskutov ];
-+        maintainers = with maintainers; [ ];
-         platforms = platforms.linux;
-       };
-     });
+@GrahamcOfBorg build zabbix40.agent zabbix50.agent
+@GrahamcOfBorg build zabbix40.proxy-mysql zabbix50.proxy-mysql
+@GrahamcOfBorg build zabbix40.proxy-pgsql zabbix50.proxy-pgsql
+@GrahamcOfBorg build zabbix40.proxy-sqlite zabbix50.proxy-sqlite
+@GrahamcOfBorg build zabbix40.server-mysql zabbix50.server-mysql
+@GrahamcOfBorg build zabbix40.server-pgsql zabbix50.server-pgsql
+@GrahamcOfBorg build zabbix40.web zabbix50.web
