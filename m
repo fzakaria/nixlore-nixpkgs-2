@@ -1,40 +1,32 @@
 From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] kube3d: 3.1.4 -> 3.1.5
-Date: Tue, 06 Oct 2020 13:25:47 +0000
-Message-ID: <99725.patch.797a3421cd87@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] kube3d: add jk as a maintainer
+Date: Tue, 06 Oct 2020 13:25:48 +0000
+Message-ID: <99725.patch.aaa2cf6b267c@nixpkgs.nixlore.dev>
 In-Reply-To: <99725@nixpkgs.nixlore.dev>
 References: <99725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99725/commits/797a3421cd870d52fbe4244c9db5012b2a92ff77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99725/commits/aaa2cf6b267cf394bcd15e20c36abdc00fb8c43d
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Add jk (myself) as a maintainer to help keeping kube3d working and
+up-to-date.
 ---
- pkgs/applications/networking/cluster/kube3d/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/cluster/kube3d/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/cluster/kube3d/default.nix b/pkgs/applications/networking/cluster/kube3d/default.nix
-index c943a585b319..2d71960814ec 100644
+index 2d71960814ec..0f39fc5281ed 100644
 --- a/pkgs/applications/networking/cluster/kube3d/default.nix
 +++ b/pkgs/applications/networking/cluster/kube3d/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "kube3d";
--  version = "3.1.4";
-+  version = "3.1.5";
-   k3sVersion = "1.18.9-k3s1";
- 
-   excludedPackages = ''tools'';
-@@ -11,7 +11,7 @@ buildGoModule rec {
-     owner  = "rancher";
-     repo   = "k3d";
-     rev    = "v${version}";
--    sha256 = "05895wgikjqs8myn6qachwjapxbra0n4h5n8a05519hvmniv7fnv";
-+    sha256 = "0aspkar9im323d8117k48fvh1yylyspi2p2l2f5rdg1ilpa6hm53";
+@@ -40,6 +40,6 @@ buildGoModule rec {
+     description = "A helper to run k3s (Lightweight Kubernetes. 5 less than k8s) in a docker container";
+     license = licenses.mit;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ kuznero jlesquembre ngerstle ];
++    maintainers = with maintainers; [ kuznero jlesquembre ngerstle jk ];
    };
- 
-   buildFlagsArray = ''
+ }
