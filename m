@@ -1,19 +1,34 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raspberrypifw: 1.20200601 -> 1.20200902
-Date: Tue, 06 Oct 2020 18:50:04 +0000
-Message-ID: <99884.r503263514@nixpkgs.nixlore.dev>
-In-Reply-To: <99884@nixpkgs.nixlore.dev>
-References: <99884@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.localzone: 0.9.6 -> 0.9.7
+Date: Tue, 06 Oct 2020 18:51:38 +0000
+Message-ID: <99886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99884#pullrequestreview-503263514
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99886
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+fixes build with dnspython >= 2
 
-Sweet! CC'ing @samueldr for merging
+related: #99567 https://github.com/ags-slc/localzone/issues/1
 
-Reviewed-by: lovesegfault <lovesegfault@users.noreply.github.com>
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99886
+base-commit: 88aff646c2bc0db55425d354fda4b0ef432dfd2d
