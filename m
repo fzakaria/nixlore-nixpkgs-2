@@ -1,42 +1,43 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] perlPackages.FileCountLines: init at 0.0.3
-Date: Tue, 06 Oct 2020 08:19:23 +0000
-Message-ID: <99707.patch.89d04bfff0b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] perlPackages.DirSelf: init at 0.11
+Date: Tue, 06 Oct 2020 08:19:24 +0000
+Message-ID: <99707.patch.0b4f7f6186f0@nixpkgs.nixlore.dev>
 In-Reply-To: <99707@nixpkgs.nixlore.dev>
 References: <99707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99707/commits/89d04bfff0b5d2b59e1def96620c36567d9ee919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99707/commits/0b4f7f6186f0d2e27fd8601176654a01ee07dd1c
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ pkgs/top-level/perl-packages.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index fc404da9e87d..c9588b8b4800 100644
+index c9588b8b4800..ac754a53ab5e 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -7508,6 +7508,19 @@ let
-      };
+@@ -6140,6 +6140,20 @@ let
+     };
    };
  
-+  FileCountLines = buildPerlPackage {
-+    pname = "File-CountLines";
-+    version = "0.0.3";
++  DirSelf = buildPerlPackage {
++    pname = "Dir-Self";
++    version = "0.11";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/M/MO/MORITZ/File-CountLines-v0.0.3.tar.gz";
-+      sha256 = "cfd97cce7c9613e4e569d47874a2b5704f1be9eced2f0739c870725694382a62";
++      url = "mirror://cpan/authors/id/M/MA/MAUKE/Dir-Self-0.11.tar.gz";
++      sha256 = "e251a51abc7d9ba3e708f73c2aa208e09d47a0c528d6254710fa78cc8d6885b5";
 +    };
 +    meta = {
-+      description = "Efficiently count the number of line breaks in a file";
++      homepage = "https://github.com/mauke/Dir-Self";
++      description = "A __DIR__ constant for the directory your source file is in";
 +      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
 +    };
 +  };
 +
-   FileDesktopEntry = buildPerlPackage {
-     version = "0.22";
-     pname = "File-DesktopEntry";
+   DispatchClass = buildPerlPackage {
+     pname = "Dispatch-Class";
+     version = "0.02";
