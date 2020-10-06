@@ -1,26 +1,30 @@
 From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: The NixOS logo looks squashed
-Date: Tue, 06 Oct 2020 00:23:55 +0000
-Message-ID: <99676@nixpkgs.nixlore.dev>
+Subject: Show NixOS short version in KDE info app
+Date: Tue, 06 Oct 2020 00:27:52 +0000
+Message-ID: <99677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99677
 X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 **Describe the bug**
-![signal-2020-10-06-021234](https://user-images.githubusercontent.com/91113/95145072-87c26280-077a-11eb-8146-7f76f4f97e11.jpeg)
+long version is shown
 
-desktop icon, info app, menu item
+![signal-2020-10-06-021234](https://user-images.githubusercontent.com/91113/95145276-1931d480-077b-11eb-91e0-349ea2f718af.jpeg)
 
 **To Reproduce**
 Steps to reproduce the behavior:
 1. boot graphical plasma iso
 
 **Expected behavior**
-show logo with right dimensions
+short version like in https://github.com/NixOS/nixpkgs/issues/74276
+
+this is more user friendly
+
+you still get the full version with `nixos-version` or `nix-info -m`
 
 **Additional context**
 Came up in https://github.com/NixOS/nixpkgs/issues/99648
@@ -39,4 +43,4 @@ module:
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/99676
+GitHub: https://github.com/NixOS/nixpkgs/issues/99677
