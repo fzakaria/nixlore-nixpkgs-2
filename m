@@ -1,36 +1,31 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] [cpan2nix] perlPackages.TemplateToolkit: 3.008 -> 3.009
-Date: Tue, 06 Oct 2020 08:28:32 +0000
-Message-ID: <99709.patch.d3d24254623e@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] [cpan2nix] perlPackages.Alienpatch: cleanup
+Date: Tue, 06 Oct 2020 08:28:33 +0000
+Message-ID: <99709.patch.c234fce0e95a@nixpkgs.nixlore.dev>
 In-Reply-To: <99709@nixpkgs.nixlore.dev>
 References: <99709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99709/commits/d3d24254623eaba188e4006623b7842fc703415a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99709/commits/c234fce0e95a856bfabdb20b71f0d8be1d116bc5
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 63277a870136..07f7ccfed278 100644
+index 07f7ccfed278..13cc759ee6f3 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -18503,10 +18503,10 @@ let
- 
-   TemplateToolkit = buildPerlPackage {
-     pname = "Template-Toolkit";
--    version = "3.008";
-+    version = "3.009";
+@@ -292,7 +292,7 @@ let
+     pname = "Alien-patch";
+     version = "0.15";
      src = fetchurl {
--      url = mirror://cpan/authors/id/A/AT/ATOOMIC/Template-Toolkit-3.008.tar.gz;
--      sha256 = "14m6kl9zrs6ycr440an7zswrmcimv2747qq0r87inwznprl0yh2j";
-+      url = "mirror://cpan/authors/id/A/AT/ATOOMIC/Template-Toolkit-3.009.tar.gz";
-+      sha256 = "1dpmy62x1yshf7kwslj85sc8bcgw1m30dh0szmfrp99pysxj7bfn";
+-      url = mirror://cpan/authors/id/P/PL/PLICEASE/Alien-patch-0.15.tar.gz;
++      url = "mirror://cpan/authors/id/P/PL/PLICEASE/Alien-patch-0.15.tar.gz";
+       sha256 = "1l00mq56596wn09nn7fv552j2aa7sgh46bvx5xlncsnrn8jp5mpy";
      };
-     doCheck = !stdenv.isDarwin;
-     meta = {
+     propagatedBuildInputs = [ AlienBuild ];
