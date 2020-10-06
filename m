@@ -1,24 +1,17 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gmrender-resurrect: Make build against libupnp 1.14 ok
-Date: Tue, 06 Oct 2020 20:59:15 +0000
-Message-ID: <99899.rc500592089@nixpkgs.nixlore.dev>
-In-Reply-To: <99899.patch.98e5369bafac@nixpkgs.nixlore.dev>
-References: <99899@nixpkgs.nixlore.dev> <99899.patch.98e5369bafac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] wordpress: 5.3.4 -> 5.5.1
+Date: Tue, 06 Oct 2020 20:59:24 +0000
+Message-ID: <99896.c704549411@nixpkgs.nixlore.dev>
+In-Reply-To: <99896@nixpkgs.nixlore.dev>
+References: <99896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99899#discussion_r500592089
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99896#issuecomment-704549411
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/gmrender-resurrect/default.nix b/pkgs/tools/networking/gmrender-resurrect/default.nix
-> @@ -19,6 +19,14 @@ in
->        sha256 = "14i5jrry6qiap5l2x2jqj7arymllajl3wgnk29ccvr8d45zp4jn1";
->      };
->  
-> +    patches = [
-> +      (fetchpatch {
-> +        url = "https://patch-diff.githubusercontent.com/raw/hzeller/gmrender-resurrect/pull/214.patch";
+@pbogdan I agree with you that upstream seems to be backporting quite well. I will close this for now also considering that 20.03 is expected to get obsolete (hopefully soon). If a maintainer objects they can reopen of course.
 
-Links to PR-diffs are unstable. If someone pushes a change to the PR, the diff changes and thus `fetchpatch` fails. You should use a link to the [commit](https://github.com/hzeller/gmrender-resurrect/commit/dc8c4d4dc234311b3099e7f1efadf5d9733c81e9.patch) directly.
+Edit: I just don't like their policy: No guarantee for any older version but basically it's safe to use in practice.
