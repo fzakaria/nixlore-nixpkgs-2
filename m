@@ -1,28 +1,33 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] embree: 3.11.0 -> 3.12.0
-Date: Tue, 06 Oct 2020 14:31:31 +0000
-Message-ID: <99728.rc500336148@nixpkgs.nixlore.dev>
-In-Reply-To: <99728.patch.436be88e13fc@nixpkgs.nixlore.dev>
-References: <99728@nixpkgs.nixlore.dev> <99728.patch.436be88e13fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] key: init at 2.6.3
+Date: Tue, 06 Oct 2020 14:53:29 +0000
+Message-ID: <99761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99728#discussion_r500336148
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99761
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/embree/default.nix b/pkgs/development/libraries/embree/default.nix
-> @@ -24,8 +24,14 @@ stdenv.mkDerivation rec {
->      "-DEMBREE_RAY_MASK=ON"
->    ];
->  
-> +  patchPhase = ''
-> +    substituteInPlace common/math/math.h --replace 'defined(__MACOSX__) && !defined(__INTEL_COMPILER)' 0
-> +    substituteInPlace common/math/math.h --replace 'defined(__WIN32__) || defined(__FreeBSD__)' 1
+###### Motivation for this change
 
-```suggestion
-    substituteInPlace common/math/math.h --replace 'defined(__WIN32__) || defined(__FreeBSD__)' 'defined(__WIN32__) || defined(__FreeBSD__) || defined(__MACOSX__)'
-```
+Using this at uni. Looks established and maintained enough
 
-We have `sincosf` on linux.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99761
+base-commit: 6f90e1df4f27326c52b805cfd01fc79a49208e5c
