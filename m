@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] [cpan2nix] perlPackages.JSONValidator: 4.00 -> 4.02
-Date: Tue, 06 Oct 2020 08:28:16 +0000
-Message-ID: <99709.patch.fdee66ca750f@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] [cpan2nix] perlPackages.Redis: 1.996 -> 1.998
+Date: Tue, 06 Oct 2020 08:28:17 +0000
+Message-ID: <99709.patch.ba3700d32a24@nixpkgs.nixlore.dev>
 In-Reply-To: <99709@nixpkgs.nixlore.dev>
 References: <99709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99709/commits/fdee66ca750fce50d0f6f5f10d85efa50cb65146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99709/commits/ba3700d32a24866369f4f23cc3a8000e09f7068b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 47199f175a85..0c4f41e1a5f2 100644
+index 0c4f41e1a5f2..40064f454cf8 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -10304,10 +10304,10 @@ let
+@@ -16745,10 +16745,10 @@ let
  
-   JSONValidator = buildPerlPackage {
-     pname = "JSON-Validator";
--    version = "4.00";
-+    version = "4.02";
+   Redis = buildPerlModule {
+     pname = "Redis";
+-    version = "1.996";
++    version = "1.998";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/J/JH/JHTHORSEN/JSON-Validator-4.00.tar.gz";
--      sha256 = "09p6n5ahsa13fmxb01siz9hcmyswgb05ac2njbhzim6cnx9d6cwj";
-+      url = "mirror://cpan/authors/id/J/JH/JHTHORSEN/JSON-Validator-4.02.tar.gz";
-+      sha256 = "0ix6k7b7sawbfqsjfj2w9symfr6d7jvpjqc6c6ag8b5my8k932sy";
+-      url = mirror://cpan/authors/id/D/DA/DAMS/Redis-1.996.tar.gz;
+-      sha256 = "5c196d56a4d771abb2042fd52f252096497fc86f35910581e0956b5710ea74b6";
++      url = "mirror://cpan/authors/id/D/DA/DAMS/Redis-1.998.tar.gz";
++      sha256 = "59f3bb176c3a7a54cb3779497b89a7bae1fb217565c68711d585fc1f09d79c87";
      };
-     buildInputs = [ TestDeep ];
-     propagatedBuildInputs = [ DataValidateDomain DataValidateIP Mojolicious NetIDNEncode YAMLLibYAML ];
+     buildInputs = [ IOString ModuleBuildTiny TestDeep TestFatal TestSharedFork TestTCP ];
+     propagatedBuildInputs = [ IOSocketTimeout TryTiny ];
