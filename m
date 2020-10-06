@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skeu: init at 0.5.1
-Date: Tue, 06 Oct 2020 17:04:25 +0000
-Message-ID: <99305.c704417800@nixpkgs.nixlore.dev>
-In-Reply-To: <99305@nixpkgs.nixlore.dev>
-References: <99305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avro-python3: Add missing dependencies
+Date: Tue, 06 Oct 2020 17:06:20 +0000
+Message-ID: <99397.c704418892@nixpkgs.nixlore.dev>
+In-Reply-To: <99397@nixpkgs.nixlore.dev>
+References: <99397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99305#issuecomment-704417800
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99397#issuecomment-704418892
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/323
+for this package, python is in the name, but for others there's a `pkgconfig` and a `python3Packages.pkgconfig` and they do point to different packages
