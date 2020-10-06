@@ -1,12 +1,12 @@
 From: "berbiche" <berbiche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cagebreak: init at 1.4.2
-Date: Tue, 06 Oct 2020 02:20:30 +0000
-Message-ID: <99604.rc499969739@nixpkgs.nixlore.dev>
-In-Reply-To: <99604.rc499324701@nixpkgs.nixlore.dev>
-References: <99604@nixpkgs.nixlore.dev> <99604.rc499324701@nixpkgs.nixlore.dev>
+Date: Tue, 06 Oct 2020 02:21:06 +0000
+Message-ID: <99604.rc499969893@nixpkgs.nixlore.dev>
+In-Reply-To: <99604.rc499323166@nixpkgs.nixlore.dev>
+References: <99604@nixpkgs.nixlore.dev> <99604.rc499323166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99604#discussion_r499969739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99604#discussion_r499969893
 X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/window-managers/cagebreak/default.nix b/pkgs/applications/window-managers/cagebreak/default.nix
 > @@ -0,0 +1,54 @@
 > [...]
-> +    sha256 = "+Ww1rsUR7qe/BixLPR8GiRc3C6QmpLzWpT2wym8b4/M=";
-> +  };
+> +  passthru.tests.basic = nixosTests.cagebreak;
 > +
-> +  nativeBuildInputs = [ meson ninja pkg-config wayland scdoc makeWrapper ];
-> +
-> +  buildInputs = [
-> +    wlroots wayland wayland-protocols pixman libxkbcommon cairo
-> +    pango.dev fontconfig pandoc udev
+> +  meta = with stdenv.lib; {
+> +    description = "A Wayland tiling compositor inspired by ratpoison";
+> +    homepage    = "https://github.com/project-repo/cagebreak";
+> +    license     = licenses.mit;
+> +    platforms   = platforms.linux;
+> +    maintainers = with maintainers; [ berbiche ];
 
 Fixed
