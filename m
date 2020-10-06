@@ -1,15 +1,33 @@
-From: "hazel-ocean" <hazel-ocean@users.noreply.github.com>
+From: "Preisschild" <Preisschild@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pantheon Desktop Environment: Gala crashes when logging in when using a device with a touchscreen
-Date: Tue, 06 Oct 2020 06:25:06 +0000
-Message-ID: <99674.c704058024@nixpkgs.nixlore.dev>
-In-Reply-To: <99674@nixpkgs.nixlore.dev>
-References: <99674@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python38Packages.plexapi: 3.6.0 -> 4.1.2
+Date: Tue, 06 Oct 2020 06:26:44 +0000
+Message-ID: <99699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99674#issuecomment-704058024
-X-GitHub-Login: hazel-ocean
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99699
+X-GitHub-Login: Preisschild
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, so I found a bug but attributed it to the wrong software 😆. I'm glad you have an understanding of this. Does this mean that g-s-d needs a similar patch and the issue will be more-or-less resolved for 20.03? I'm new to the Nix community so I don't really have perspective on what the right course of action would be, especially with a new release coming out so soon.
+###### Motivation for this change
+- new bugfixes and features
+- plexapi-python is no longer compatible to python2
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99699
+base-commit: b0a8a175e57d45ead90903e6218ec68ae482be91
