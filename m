@@ -1,21 +1,22 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcbor: unstable-2019-07-25 -> 0.8.0
-Date: Tue, 06 Oct 2020 07:58:33 +0000
-Message-ID: <99021.rc500078047@nixpkgs.nixlore.dev>
-In-Reply-To: <99021.patch.e8ba9cd295e0@nixpkgs.nixlore.dev>
-References: <99021@nixpkgs.nixlore.dev> <99021.patch.e8ba9cd295e0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpython: fix cross-compiling extension modules
+Date: Tue, 06 Oct 2020 08:10:15 +0000
+Message-ID: <98915.rc500085043@nixpkgs.nixlore.dev>
+In-Reply-To: <98915.rc495529784@nixpkgs.nixlore.dev>
+References: <98915@nixpkgs.nixlore.dev> <98915.rc495529784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99021#discussion_r500078047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98915#discussion_r500085043
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libcbor/default.nix b/pkgs/development/libraries/libcbor/default.nix
-> @@ -1,14 +1,17 @@
-> -{ stdenv, fetchFromGitHub, cmake, cmocka }:
+> diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
+> @@ -31,6 +32,7 @@ buildPythonPackage rec {
+>  
+>    outputs = [ "out" "dev" ];
+>  
+> +  nativeBuildInputs = stdenv.lib.optional (!isPyPy) python.pythonForBuild.pkgs.cffi;
 
-Please don't change style; people have different preferences and unless there is a clear improvement it is just noise.
-
-(I personally don't consider this an improvement unless the final `}:` is on a separate line as well, as that makes it easier when resolving merge conflicts.)
+If this is always the case we are going to have a bit of a problem, because all the `nativeBuildInputs` in case of Python packages are then incorrect.
