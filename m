@@ -1,32 +1,64 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.rarfile: 3.0 -> 4.0
-Date: Tue, 06 Oct 2020 08:26:58 +0000
-Message-ID: <99708@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.rarfile: 3.0 -> 4.0
+Date: Tue, 06 Oct 2020 08:26:59 +0000
+Message-ID: <99708.patch.a8a3e17ccf28@nixpkgs.nixlore.dev>
+In-Reply-To: <99708@nixpkgs.nixlore.dev>
+References: <99708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99708/commits/a8a3e17ccf28a54152079db33e17f5feef2b20bf
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-as noted in #99636 (comment) , using the previous source would cause issues.
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99708
-base-commit: 433db454f3f6925addb1d7e26f134ef67567ac02
+ .../python-modules/rarfile/default.nix         | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/rarfile/default.nix b/pkgs/development/python-modules/rarfile/default.nix
+index 024d043c471b..6502d9f4ae6a 100644
+--- a/pkgs/development/python-modules/rarfile/default.nix
++++ b/pkgs/development/python-modules/rarfile/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, buildPythonPackage, fetchFromGitHub, pytest, nose, libarchive, glibcLocales
++{ stdenv, buildPythonPackage, fetchFromGitHub, pytestCheckHook, nose, libarchive, glibcLocales, isPy27
+ # unrar is non-free software
+ , useUnrar ? false, unrar
+ }:
+@@ -6,17 +6,19 @@
+ assert useUnrar -> unrar != null;
+ assert !useUnrar -> libarchive != null;
+ 
+-buildPythonPackage {
++buildPythonPackage rec {
+   pname = "rarfile";
+-  version = "3.0";
++  version = "4.0";
++  disabled = isPy27;
+ 
+   src = fetchFromGitHub {
+     owner = "markokr";
+     repo = "rarfile";
+-    rev = "rarfile_3_0";
+-    sha256 = "07yliz6p1bxzhipnrgz133gl8laic35gl4rqfay7f1vc384ch7sn";
++    rev = "v${version}";
++    sha256 = "0gpriqkvcb6bsccvq8b099xjv5fkjs0d7g4636d5jphy417jxk5m";
+   };
+-  buildInputs = [ pytest nose glibcLocales ];
++
++  checkInputs = [ pytestCheckHook nose glibcLocales ];
+ 
+   prePatch = ''
+     substituteInPlace rarfile.py \
+@@ -31,9 +33,7 @@ buildPythonPackage {
+   # the tests only work with the standard unrar package
+   doCheck = useUnrar;
+   LC_ALL = "en_US.UTF-8";
+-  checkPhase = ''
+-    py.test test -k "not test_printdir"
+-  '';
++  pythonImportsCheck = [ "rarfile" ];
+ 
+   meta = with stdenv.lib; {
+     description = "RAR archive reader for Python";
