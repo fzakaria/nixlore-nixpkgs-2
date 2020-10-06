@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gnome3: add realtime-scheduling option
-Date: Tue, 06 Oct 2020 20:31:06 +0000
-Message-ID: <99697.c704535747@nixpkgs.nixlore.dev>
-In-Reply-To: <99697@nixpkgs.nixlore.dev>
-References: <99697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] wordpress: 5.3.4 -> 5.5.1
+Date: Tue, 06 Oct 2020 20:31:39 +0000
+Message-ID: <99896.c704535988@nixpkgs.nixlore.dev>
+In-Reply-To: <99896@nixpkgs.nixlore.dev>
+References: <99896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99697#issuecomment-704535747
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99896#issuecomment-704535988
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported to 20.09 in 001334b47c6cdfc35e94805380484e75004cdbf5
+Is this actually necessary? Upstream doesn't seem to consider this a security issue but nevertheless backported the changes to mitigate it to 5.3.4 - https://make.wordpress.org/core/2020/06/09/wordpress-5-4-2-prevent-unmoderated-comments-from-search-engine-indexation/
