@@ -1,64 +1,35 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] embree: 3.11.0 -> 3.12.0
-Date: Tue, 06 Oct 2020 14:01:31 +0000
-Message-ID: <99728.patch.436be88e13fc@nixpkgs.nixlore.dev>
-In-Reply-To: <99728@nixpkgs.nixlore.dev>
-References: <99728@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] _1password-gui: 0.8.8-1 -> 0.8.9
+Date: Tue, 06 Oct 2020 14:10:42 +0000
+Message-ID: <99729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99728/commits/436be88e13fce0cc65d3dddeb17bd5d3a6e73f3f
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99729
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And fix build on darwin.
----
- pkgs/development/libraries/embree/default.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/embree/default.nix b/pkgs/development/libraries/embree/default.nix
-index 2d83b9bbfab8..60d6af94762c 100644
---- a/pkgs/development/libraries/embree/default.nix
-+++ b/pkgs/development/libraries/embree/default.nix
-@@ -1,15 +1,15 @@
--{ stdenv, fetchFromGitHub, cmake, pkgconfig, ispc, tbb, glfw,
--  openimageio, libjpeg, libpng, libpthreadstubs, libX11 }:
-+{ stdenv, lib, fetchFromGitHub, cmake, pkgconfig, ispc, tbb, glfw,
-+  openimageio, libjpeg, libpng, libpthreadstubs, libX11, glib }:
- 
- stdenv.mkDerivation rec {
-   pname = "embree";
--  version = "3.11.0";
-+  version = "3.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "embree";
-     repo = "embree";
-     rev = "v${version}";
--    sha256 = "0v5gqi8jp09xxcbyyknji83412bq4l0w35b6hnrqxycgdrnf7hkr";
-+    sha256 = "1q06fkfww8z8pcnhaqc4d2zi8hn620i9h9dmpnrfy3azalvizhkq";
-   };
- 
-   postPatch = ''
-@@ -17,6 +17,8 @@ stdenv.mkDerivation rec {
-     sed -i "s|SET(EMBREE_ROOT_DIR .*)|set(EMBREE_ROOT_DIR $out)|" \
-       common/cmake/embree-config.cmake
-     sed -i "s|$""{EMBREE_ROOT_DIR}/||" common/cmake/embree-config.cmake
-+    substituteInPlace common/math/math.h --replace 'defined(__MACOSX__) && !defined(__INTEL_COMPILER)' 0
-+    substituteInPlace common/math/math.h --replace 'defined(__WIN32__) || defined(__FreeBSD__)' 'defined(__WIN32__) || defined(__FreeBSD__) || defined(__MACOSX__)'
-   '';
- 
-   cmakeFlags = [
-@@ -24,8 +26,10 @@ stdenv.mkDerivation rec {
-     "-DEMBREE_RAY_MASK=ON"
-   ];
- 
-+
-   nativeBuildInputs = [ ispc pkgconfig cmake ];
--  buildInputs = [ tbb glfw openimageio libjpeg libpng libX11 libpthreadstubs ];
-+  buildInputs = [ tbb glfw openimageio libjpeg libpng libX11 libpthreadstubs ]
-+                ++ lib.optionals stdenv.isDarwin [ glib ];
- 
-   meta = with stdenv.lib; {
-     description = "High performance ray tracing kernels from Intel";
+Changelog:
+
+https://1password.community/discussion/116148/1password-development-preview-0-8-9
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99729
+base-commit: f26d6639f278bb03bf8dcde3b8fccc855f313154
