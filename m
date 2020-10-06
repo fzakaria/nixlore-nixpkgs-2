@@ -1,16 +1,15 @@
-From: "azirila" <azirila@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nextcloud: 17.0.6 -> 17.0.9, 18.0.7 -> 18.0.9, 19.0.1 -> 19.0.3
-Date: Tue, 06 Oct 2020 17:10:59 +0000
-Message-ID: <97751.c704421553@nixpkgs.nixlore.dev>
+Date: Tue, 06 Oct 2020 22:11:27 +0000
+Message-ID: <97751.c704580440@nixpkgs.nixlore.dev>
 In-Reply-To: <97751@nixpkgs.nixlore.dev>
 References: <97751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97751#issuecomment-704421553
-X-GitHub-Login: azirila
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97751#issuecomment-704580440
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![nixos](https://user-images.githubusercontent.com/36029993/95236752-a0c52500-0807-11eb-926b-e51fea44b0dd.GIF)
-i dont have nixos just ubuntu
+Are you sure that this is related to our repository then and not an Ubuntu bug?
