@@ -1,22 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.bap:_2.0.0_=E2=86=92_2.1.0?=
-Date: Tue, 06 Oct 2020 05:20:31 +0000
-Message-ID: <99360.rc500011513@nixpkgs.nixlore.dev>
-In-Reply-To: <99360.rc499981595@nixpkgs.nixlore.dev>
-References: <99360@nixpkgs.nixlore.dev> <99360.rc499981595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nixos/gnome3: launch gnome-shell wayland with RT scheduling"
+Date: Tue, 06 Oct 2020 06:00:12 +0000
+Message-ID: <99147.c704047247@nixpkgs.nixlore.dev>
+In-Reply-To: <99147@nixpkgs.nixlore.dev>
+References: <99147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99360#discussion_r500011513
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99147#issuecomment-704047247
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/bap/default.nix b/pkgs/development/ocaml-modules/bap/default.nix
-> @@ -36,6 +41,7 @@ stdenv.mkDerivation rec {
->  
->    buildInputs = [ ocaml findlib ocamlbuild ocaml_oasis
->                    llvm ppx_tools_versioned
-> +		  z3
-
-Indeed, there were some unwanted tabs there.
+this is superseded by https://github.com/NixOS/nixpkgs/pull/99697
