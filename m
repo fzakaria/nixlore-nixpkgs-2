@@ -1,42 +1,43 @@
 From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] kube3d: add completion for fish
-Date: Tue, 06 Oct 2020 13:25:41 +0000
-Message-ID: <99725.patch.4c812da8e5dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] kube3d: 3.0.2 -> 3.1.0
+Date: Tue, 06 Oct 2020 13:25:42 +0000
+Message-ID: <99725.patch.31ae30a93256@nixpkgs.nixlore.dev>
 In-Reply-To: <99725@nixpkgs.nixlore.dev>
 References: <99725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99725/commits/4c812da8e5dd7d2615848f212eabbf7d4d9f6a33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99725/commits/31ae30a93256f659f1a1dd97b0a63b0807c2d4fd
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fish completion was added in 3.0.2
-https://github.com/rancher/k3d/releases/tag/v3.0.2
+Also bumped k3sVersion
 ---
- .../applications/networking/cluster/kube3d/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/applications/networking/cluster/kube3d/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/kube3d/default.nix b/pkgs/applications/networking/cluster/kube3d/default.nix
-index bb3b7aedd8a4..57a41d266e76 100644
+index 57a41d266e76..d0ff42a82d9e 100644
 --- a/pkgs/applications/networking/cluster/kube3d/default.nix
 +++ b/pkgs/applications/networking/cluster/kube3d/default.nix
-@@ -22,11 +22,13 @@ buildGoModule rec {
-   '';
+@@ -2,8 +2,8 @@
  
-   nativeBuildInputs = [ installShellFiles ];
-+
-+  # TODO: Move to enhanced installShellCompletion when in master: PR #83630
-   postInstall = ''
--   for shell in bash zsh; do
--     $out/bin/k3d completion $shell > k3d.$shell
--     installShellCompletion k3d.$shell
--   done
-+    $out/bin/k3d completion bash > k3d.bash
-+    $out/bin/k3d completion fish > k3d.fish
-+    $out/bin/k3d completion zsh  > _k3d
-+    installShellCompletion k3d.{bash,fish} --zsh _k3d
-   '';
+ buildGoModule rec {
+   pname = "kube3d";
+-  version = "3.0.2";
+-  k3sVersion = "1.18.6-k3s1";
++  version = "3.1.0";
++  k3sVersion = "1.18.9-k3s1";
  
-   vendorSha256 = null;
+   excludedPackages = ''tools'';
+ 
+@@ -11,7 +11,7 @@ buildGoModule rec {
+     owner  = "rancher";
+     repo   = "k3d";
+     rev    = "v${version}";
+-    sha256 = "182n4kggwr6z75vsagfd0rl89ixcw5h13whf56jh4cd38dj8is5l";
++    sha256 = "1a3xspyyjp4vgh461q2l30i04ln2l2f7h46dxjrf25ysmlddq2za";
+   };
+ 
+   buildFlagsArray = ''
