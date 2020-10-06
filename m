@@ -1,22 +1,24 @@
 From: "endgame" <endgame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [20.09] firefox: enable pipewire+webrtc for wayland users
-Date: Tue, 06 Oct 2020 05:20:24 +0000
-Message-ID: <99692.rc500011486@nixpkgs.nixlore.dev>
+Date: Tue, 06 Oct 2020 05:20:55 +0000
+Message-ID: <99692.rc500011624@nixpkgs.nixlore.dev>
 In-Reply-To: <99692.patch.c9c0b90b62bb@nixpkgs.nixlore.dev>
 References: <99692@nixpkgs.nixlore.dev> <99692.patch.c9c0b90b62bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99692#discussion_r500011486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99692#discussion_r500011624
 X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-> @@ -94,6 +94,11 @@ stdenv.mkDerivation ({
+> @@ -137,6 +142,11 @@ stdenv.mkDerivation ({
 >  
->    patches = [
->      ./env_var_for_system_dir.patch
-> +    (fetchpatch {
+>    postPatch = ''
+>      rm -rf obj-x86_64-pc-linux-gnu
+> +
+> +    # needed for enabling webrtc+pipewire
+> +    substituteInPlace \
 
-Should this only be in `patches` if `waylandSupport`?
+Should this only run if `waylandSupport`?
