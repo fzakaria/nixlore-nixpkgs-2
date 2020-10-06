@@ -1,27 +1,22 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dracula-theme: 1.3.0 -> 2.0 and rename ant-dracula to dracula-theme
-Date: Tue, 06 Oct 2020 07:52:13 +0000
-Message-ID: <99704.rc500074380@nixpkgs.nixlore.dev>
-In-Reply-To: <99704.patch.0f1be681168c@nixpkgs.nixlore.dev>
-References: <99704@nixpkgs.nixlore.dev> <99704.patch.0f1be681168c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] update-python-libraries: add github fetcher
+Date: Tue, 06 Oct 2020 07:54:01 +0000
+Message-ID: <99635.rc500075355@nixpkgs.nixlore.dev>
+In-Reply-To: <99635.rc500066099@nixpkgs.nixlore.dev>
+References: <99635@nixpkgs.nixlore.dev> <99635.rc500066099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99704#discussion_r500074380
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99635#discussion_r500075355
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/dracula-theme/default.nix b/pkgs/data/themes/dracula-theme/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    owner = "dracula";
-> +    repo = "gtk";
-> +    rev = "v${version}";
-> +    sha256 = "10j706gnhdplhykdisp64vzzxpzgn48b5f1fkndcp340x7hf2mf3";
-> +  };
-> +
-> +  propagatedUserEnvPkgs = [
-> +    # gtk-engine-murrine
+> diff --git a/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py b/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py
+> @@ -34,6 +33,8 @@
+>  
+>  GIT = "git"
+>  
+> +NIXPGS_ROOT = str(pathlib.Path(__file__).absolute().parents[5])
 
-If this isn't needed this shouldn't be here
+fixed
