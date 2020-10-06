@@ -1,34 +1,90 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] WIP: reintroduce the systemd lib output
-Date: Tue, 06 Oct 2020 17:55:10 +0000
-Message-ID: <99881@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/tests: make the `driver` attribute use a rich qemu
+Date: Tue, 06 Oct 2020 17:55:11 +0000
+Message-ID: <99881.patch.74f9d954f720@nixpkgs.nixlore.dev>
+In-Reply-To: <99881@nixpkgs.nixlore.dev>
+References: <99881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99881/commits/74f9d954f720084d4c0f7553bdfa7830808d31c1
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
+Since we previously stripped down the features of `qemu_test` some of
+the features users are used to while running tests through the (impure)
+driver didn't work anymore. Most notably we lost support for graphical
+output and audio. With this change the `driver` attribute uses are more
+feature complete version of QEmu compared to the one used in the pure
+Nix builds.
 
-Yesterday I started hacking on some changes for systemd and I think the approach might be suitable for one of our current problems with closure bloat (due to not having a `lib` output) anymore.
-
-The basic idea is to distinguish between build-time and run-time paths in the meson world. There are paths where build results should be installed to but those aren't always the same during runtime.
-
-One concern, to this approach, was that we must always popluate `/run/current-system/systemd` before stage-2. That is currently the case and not a reason to worry. It will be more difficult once we migrate to initrd in stage-1 but for that to happen we should probably start cleaning up a lot of other things first.
-
-Right now I also have some changes in here that cut down on the test closure size of NixOS tests. I'm willing to file them as another PR if you do not want to mix these things.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-   - I did run the entire `small` release set and most of the "normal" NixOS tests. Haven't seen any new issues that do not look like normal test flakiness.
-- [ ] check if we still need the aarch64 hack
-
+This gives us the best of both worlds. Users are able to see the
+graphical windows of VMs while CI and regular nix builds do not have to
+download all the (unnecessary) dependencies.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99881
-base-commit: 692d219a9312fbe3f8b34858a7ca0e32fb72bd07
+ nixos/lib/testing-python.nix | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/lib/testing-python.nix b/nixos/lib/testing-python.nix
+index 498f97336c02..69cad8cdceb1 100644
+--- a/nixos/lib/testing-python.nix
++++ b/nixos/lib/testing-python.nix
+@@ -17,9 +17,9 @@ rec {
+   inherit pkgs;
+ 
+ 
+-  testDriver = let
++  mkTestDriver = let
+     testDriverScript = ./test-driver/test-driver.py;
+-  in stdenv.mkDerivation {
++  in qemu_pkg: stdenv.mkDerivation {
+     name = "nixos-test-driver";
+ 
+     nativeBuildInputs = [ makeWrapper ];
+@@ -47,10 +47,12 @@ rec {
+         # TODO: copy user script part into this file (append)
+ 
+         wrapProgram $out/bin/nixos-test-driver \
+-          --prefix PATH : "${lib.makeBinPath [ qemu_test vde2 netpbm coreutils ]}" \
++          --prefix PATH : "${lib.makeBinPath [ qemu_pkg vde2 netpbm coreutils ]}" \
+       '';
+   };
+ 
++  testDriver = mkTestDriver qemu_test;
++  testDriverInteractive = mkTestDriver qemu_kvm;
+ 
+   # Run an automated test suite in the given virtual network.
+   # `driver' is the script that runs the network.
+@@ -113,7 +115,11 @@ rec {
+       # Generate convenience wrappers for running the test driver
+       # interactively with the specified network, and for starting the
+       # VMs from the command line.
+-      driver = let warn = if skipLint then lib.warn "Linting is disabled!" else lib.id; in warn (runCommand testDriverName
++      driver = testDriver:
++        let
++          warn = if skipLint then lib.warn "Linting is disabled!" else lib.id;
++        in
++        warn (runCommand testDriverName
+         { buildInputs = [ makeWrapper];
+           testScript = testScript';
+           preferLocalBuild = true;
+@@ -148,7 +154,7 @@ rec {
+         meta = (drv.meta or {}) // t.meta;
+       };
+ 
+-      test = passMeta (runTests driver);
++      test = passMeta (runTests (driver testDriver));
+ 
+       nodeNames = builtins.attrNames nodes;
+       invalidNodeNames = lib.filter
+@@ -165,7 +171,8 @@ rec {
+         ''
+       else
+         test // {
+-          inherit nodes driver test;
++          inherit nodes test;
++          driver = driver testDriverInteractive;
+         };
+ 
+   runInMachine =
