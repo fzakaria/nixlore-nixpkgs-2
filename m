@@ -1,65 +1,36 @@
-From: "S. Nordin Abouzahra" <abouzahra.9@wright.edu>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] firefox: disable LTO on Darwin
-Date: Wed, 07 Oct 2020 04:11:40 +0000
-Message-ID: <99922.patch.aecd9ab1e474@nixpkgs.nixlore.dev>
-In-Reply-To: <99922@nixpkgs.nixlore.dev>
-References: <99922@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] python3Packages.alerta-server: fix build
+Date: Wed, 07 Oct 2020 04:37:19 +0000
+Message-ID: <99923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99922/commits/aecd9ab1e474d99fc32eb7298fe02ebd2e03f99d
-X-GitHub-Login: S-NA
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99923
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LTO in general is broken on Darwin (see #19312).
----
- .../networking/browsers/firefox/common.nix          | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index 67f8657739cf..85b43b387023 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -22,7 +22,7 @@
- , ffmpegSupport ? true
- , gtk3Support ? true, gtk2, gtk3, wrapGAppsHook
- , waylandSupport ? true, libxkbcommon
--, ltoSupport ? true, overrideCC, buildPackages
-+, ltoSupport ? stdenv.isLinux, overrideCC, buildPackages
- , gssSupport ? true, kerberos
- , pipewireSupport ? waylandSupport && webrtcSupport, pipewire
- 
-@@ -72,6 +72,7 @@
- 
- assert stdenv.cc.libc or null != null;
- assert pipewireSupport -> !waylandSupport || !webrtcSupport -> throw "pipewireSupport requires both wayland and webrtc support.";
-+assert ltoSupport -> stdenv.isDarwin -> throw "LTO is broken on Darwin (see PR#19312).";
- 
- let
-   flag = tf: x: [(if tf then "--enable-${x}" else "--disable-${x}")];
-@@ -88,8 +89,14 @@ let
-             then "/Applications/${binaryNameCapitalized}.app/Contents/MacOS"
-             else "/bin";
- 
--  llvmPackages = buildPackages.llvmPackages_10;
-+  # Darwin's stdenv provides the default llvmPackages version, match that since
-+  # clang LTO on Darwin is broken so the stdenv is not being changed.
-+  llvmPackages = if stdenv.isDarwin
-+                 then buildPackages.llvmPackages
-+                 else buildPackages.llvmPackages_10;
- 
-+  # When LTO for Darwin is fixed, the following will need updating as lld
-+  # doesn't work on it. For now it is fine since ltoSupport implies no Darwin.
-   buildStdenv = if ltoSupport
-                 then overrideCC stdenv llvmPackages.lldClang
-                 else stdenv;
-@@ -256,7 +263,7 @@ buildStdenv.mkDerivation ({
-   # LTO is done using clang and lld on Linux.
-   # Darwin needs to use the default linker as lld is not supported (yet?):
-   #   https://bugzilla.mozilla.org/show_bug.cgi?id=1538724
--  # elf-hack is broken when using clang:
-+  # elf-hack is broken when using clang+lld:
-   #   https://bugzilla.mozilla.org/show_bug.cgi?id=1482204
-   ++ lib.optionals ltoSupport [
-     "--enable-lto"
+Backport of: https://github.com/NixOS/nixpkgs/pull/99694
+
+ZHF: https://github.com/NixOS/nixpkgs/issues/97479
+https://hydra.nixos.org/build/127938022/nixlog/
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99923
+base-commit: de4dc6b447a67a46c195101359c508fb464ae1bd
