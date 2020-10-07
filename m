@@ -1,35 +1,75 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.nipype: disable neurdflib by default to avoid package collision
-Date: Wed, 07 Oct 2020 18:06:37 +0000
-Message-ID: <99971@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.nipype: remove Python 2 support (dependency nibabel already unsupported)
+Date: Wed, 07 Oct 2020 18:06:38 +0000
+Message-ID: <99971.patch.921b15efe75d@nixpkgs.nixlore.dev>
+In-Reply-To: <99971@nixpkgs.nixlore.dev>
+References: <99971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99971/commits/921b15efe75dbde8b6f2e3bb85fe648cba73f0db
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Prior to this change, any closure containing python3Packages.rdflib causes a conflict with NIpype.  Additionally, the patched rdflib (neurdflib) is an optional dependency of Nipype anyway (see https://github.com/nipy/nipype/issues/2888) and our policy is not to include optdepends by default.
-
-I also removed Python 2 support since Nipype doesn't support Python 2 (and python2Packages.nipype wouldn't even be attempted since dependency `nibabel` is disabled for that interpreter anyway).
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99971
-base-commit: 00e3a3a8552f844a82ddb56a9e96675bbea07739
+ pkgs/development/python-modules/nipype/default.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/nipype/default.nix b/pkgs/development/python-modules/nipype/default.nix
+index 80ee7691a1a5..c621341b2f8b 100644
+--- a/pkgs/development/python-modules/nipype/default.nix
++++ b/pkgs/development/python-modules/nipype/default.nix
+@@ -1,23 +1,19 @@
+ { stdenv
+ , buildPythonPackage
+ , fetchPypi
+-, isPy3k
+-, isPy38
++, isPy27
+ # python dependencies
+ , click
+-, configparser ? null
+ , dateutil
+ , etelemetry
+ , filelock
+ , funcsigs
+ , future
+-, futures
+ , mock
+ , networkx
+ , nibabel
+ , numpy
+ , packaging
+-, pathlib2
+ , prov
+ , psutil
+ , pybids
+@@ -39,8 +35,6 @@
+ , callPackage
+ }:
+ 
+-assert !isPy3k -> configparser != null;
+-
+ let
+ 
+  # This is a temporary convenience package for changes waiting to be merged into the primary rdflib repo.
+@@ -51,6 +45,7 @@ in
+ buildPythonPackage rec {
+   pname = "nipype";
+   version = "1.5.1";
++  disabled = isPy27;
+ 
+   src = fetchPypi {
+     inherit pname version;
+@@ -85,10 +80,6 @@ buildPythonPackage rec {
+     simplejson
+     traits
+     xvfbwrapper
+-  ] ++ stdenv.lib.optionals (!isPy3k) [
+-    configparser
+-    futures
+-    pathlib2 # darwin doesn't receive this transitively, but it is in install_requires
+   ];
+ 
+   checkInputs = [
