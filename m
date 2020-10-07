@@ -1,19 +1,23 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fix picard crash: use consistent qt5 version
-Date: Wed, 07 Oct 2020 09:48:26 +0000
-Message-ID: <99465.c704824026@nixpkgs.nixlore.dev>
-In-Reply-To: <99465@nixpkgs.nixlore.dev>
-References: <99465@nixpkgs.nixlore.dev>
+Date: Wed, 07 Oct 2020 11:10:58 +0000
+Message-ID: <99465.rc500928062@nixpkgs.nixlore.dev>
+In-Reply-To: <99465.patch.a0285a2a5abd@nixpkgs.nixlore.dev>
+References: <99465@nixpkgs.nixlore.dev> <99465.patch.a0285a2a5abd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99465#issuecomment-704824026
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99465#discussion_r500928062
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> picard used qt-5.15 while its dependency pyqt5 uses qt-5.14
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -22656,7 +22656,7 @@ in
+>  
+>    pianobooster = qt5.callPackage ../applications/audio/pianobooster { };
+>  
+> -  picard = callPackage ../applications/audio/picard { };
+> +  picard = python3Packages.callPackage ../applications/audio/picard { };
 
-Hey and thanks for the patch! I've just encountered a similar issue with gnuradio at https://github.com/NixOS/nixpkgs/pull/99685#issuecomment-704782836 . I'm a little bit confused. How does your patch regarding the `python3Packages` thing solve the issue? See also: https://github.com/NixOS/nixpkgs/issues/99937
-
-FYI pyqt5 needs update (done at https://github.com/NixOS/nixpkgs/pull/99933 ) but this won't solve https://github.com/NixOS/nixpkgs/issues/99937 .
+please don't use this pattern, it does not compose. If Qt has a set of packages, and Python, which `callPackage` to use?
