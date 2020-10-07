@@ -1,22 +1,21 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/45] pythonPackages: use latest qt version instead of 5.14
-Date: Wed, 07 Oct 2020 15:38:43 +0000
-Message-ID: <99956.rc501113517@nixpkgs.nixlore.dev>
-In-Reply-To: <99956.patch.15bfdf8e51e2@nixpkgs.nixlore.dev>
-References: <99956@nixpkgs.nixlore.dev> <99956.patch.15bfdf8e51e2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] termbox: 1.1.2 -> 1.1.3
+Date: Wed, 07 Oct 2020 15:50:29 +0000
+Message-ID: <99581.r504026257@nixpkgs.nixlore.dev>
+In-Reply-To: <99581@nixpkgs.nixlore.dev>
+References: <99581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99956#discussion_r501113517
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99581#pullrequestreview-504026257
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyqtwebengine/default.nix b/pkgs/development/python-modules/pyqtwebengine/default.nix
-> @@ -7,6 +7,12 @@ let
->  
->    inherit (pythonPackages) buildPythonPackage python isPy3k pyqt5 enum34;
->    inherit (pyqt5) sip;
-> +  patches = (if lib.hasPrefix "5.14" pyqt5.version then
+Approved.
 
-`lib.optional`
+LGTM
+
+Also @adsr I didn't even realize you also authored this pr, so that's the reason for my previous comments' weirdness like using third person :-P
+
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>
