@@ -1,15 +1,28 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-install: use mountpoint as store
-Date: Tue, 06 Oct 2020 20:29:39 +0000
-Message-ID: <99493.c704534986@nixpkgs.nixlore.dev>
-In-Reply-To: <99493@nixpkgs.nixlore.dev>
-References: <99493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.{irctokens,ircstates,ircrobots}: init
+Date: Wed, 07 Oct 2020 00:19:09 +0000
+Message-ID: <99521.rc500666953@nixpkgs.nixlore.dev>
+In-Reply-To: <99521.rc499264225@nixpkgs.nixlore.dev>
+References: <99521@nixpkgs.nixlore.dev> <99521.rc499264225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99493#issuecomment-704534986
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99521#discussion_r500666953
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is a bug opened in nix https://github.com/NixOS/nix/issues/4081, maybe leave your two cents there. As it is an experimental feature we're just figuring out issues like these.
+> diff --git a/pkgs/development/python-modules/async_stagger/default.nix b/pkgs/development/python-modules/async_stagger/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +
+> +  checkInputs = [
+> +    pytestCheckHook
+> +    pytest-asyncio
+> +    pytest-mock
+> +  ];
+> +
+> +  disabledTests = lib.optional (!pythonOlder "3.8") [
+
+optionals -> "many" -> an array
+optional   -> "one" -> singleton
