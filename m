@@ -1,39 +1,55 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging] openssh: 8.3p1 -> 8.4p1
-Date: Wed, 07 Oct 2020 15:11:37 +0000
-Message-ID: <99959@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openssh: 8.3p1 -> 8.4p1
+Date: Wed, 07 Oct 2020 15:11:38 +0000
+Message-ID: <99959.patch.02390ed7256d@nixpkgs.nixlore.dev>
+In-Reply-To: <99959@nixpkgs.nixlore.dev>
+References: <99959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99959/commits/02390ed7256d7a98449d368be9148be3ec5dd41f
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Neither the gssapi patches nor the hpn fork seem to be updated yet.
-Marked these as broken for now.
-
 Fixes CVE-2020-15778, CVE-2020-14145
-
-###### Motivation for this change
-
-- CVE-2020-15778
-- CVE-2020-14145
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99959
-base-commit: bc2b206f3a8cc5bd627f786fb76598e525335a24
+ pkgs/tools/networking/openssh/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
+index 64e6757891e3..1a96cc58d58a 100644
+--- a/pkgs/tools/networking/openssh/default.nix
++++ b/pkgs/tools/networking/openssh/default.nix
+@@ -19,13 +19,13 @@
+ 
+ let
+ 
+-  version = "8.3p1";
++  version = "8.4p1";
+ 
+   # **please** update this patch when you update to a new openssh release.
+   gssapiPatch = fetchpatch {
+     name = "openssh-gssapi.patch";
+-    url = "https://salsa.debian.org/ssh-team/openssh/raw/debian/1%25${version}-1/debian/patches/gssapi.patch";
+-    sha256 = "0j22ccg6msyi88mpsb6x0il5cg8v2b7qdah57ninbwx5isyld80l";
++    url = "https://salsa.debian.org/ssh-team/openssh/raw/debian/1%25${version}-2/debian/patches/gssapi.patch";
++    sha256 = "1z1ckzimlkm1dmr9f5fqjnjg28gsqcwx6xka0klak857548d2lp2";
+   };
+ 
+ in
+@@ -37,12 +37,12 @@ stdenv.mkDerivation rec {
+   src = if hpnSupport then
+       fetchurl {
+         url = "https://github.com/rapier1/openssh-portable/archive/hpn-KitchenSink-${replaceStrings [ "." "p" ] [ "_" "_P" ] version}.tar.gz";
+-        sha256 = "1ssdwgdxnvjwigisqi8c053znps5a4jf7bzsi99y0xyfzbw0x55k";
++        sha256 = "06mr2q8d9kbj145r7mzmpm3a4ilnssibwlbjyy0bjsqrqnrll3zl";
+       }
+     else
+       fetchurl {
+         url = "mirror://openbsd/OpenSSH/portable/${pname}-${version}.tar.gz";
+-        sha256 = "1cl74ghi9y21dc3f4xa0qamb7dhwacbynh1ks9syprrg8zhgpgpj";
++        sha256 = "091b3pxdlj47scxx6kkf4agkx8c8sdacdxx8m1dw1cby80pd40as";
+       };
+ 
+   patches =
