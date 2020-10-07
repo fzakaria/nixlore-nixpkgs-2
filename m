@@ -1,39 +1,21 @@
-From: "Shea Levy" <shea@shealevy.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zulip: Don't use buildFHSUserEnvBubblewrap.
-Date: Wed, 07 Oct 2020 08:43:20 +0000
-Message-ID: <99930.patch.c800d20b6783@nixpkgs.nixlore.dev>
-In-Reply-To: <99930@nixpkgs.nixlore.dev>
-References: <99930@nixpkgs.nixlore.dev>
+Subject: Re: GitHub Actions to replace grahamofborg-eval
+Date: Wed, 07 Oct 2020 08:54:40 +0000
+Message-ID: <99722.c704793942@nixpkgs.nixlore.dev>
+In-Reply-To: <99722@nixpkgs.nixlore.dev>
+References: <99722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99930/commits/c800d20b67838439215960db1bc74c777c7a44d0
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99722#issuecomment-704793942
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For as-yet unknown reasons, this causes zulip to launch with a grey screen.
+> Can the code in ofborg to pull out package names and safely evaluate (etc) be used as is or can it be pulled out to be used in an action?
 
-See https://github.com/NixOS/nixpkgs/pull/97264#issuecomment-704454645
----
- pkgs/top-level/all-packages.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+I'm not familiar with the code, so it can be factored out or rewritten, whatever is easiest.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1d198778dcea..1d76c26c4362 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9916,7 +9916,12 @@ in
- 
-   z88dk = callPackage ../development/compilers/z88dk { };
- 
--  zulip = callPackage ../applications/networking/instant-messengers/zulip { };
-+  zulip = callPackage ../applications/networking/instant-messengers/zulip {
-+    # Bubblewrap breaks zulip, see https://github.com/NixOS/nixpkgs/pull/97264#issuecomment-704454645
-+    appimageTools = pkgs.appimageTools.override {
-+      buildFHSUserEnv = pkgs.buildFHSUserEnv;
-+    };
-+  };
- 
-   zulip-term = callPackage ../applications/networking/instant-messengers/zulip-term { };
- 
+> Also what's the plan for the chat commands e.g. @ofborg eval?
+
+I don't see a need for those (yet?), we can just do these things given it's a trusted environment.
