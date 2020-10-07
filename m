@@ -1,38 +1,17 @@
-From: "Wael Nasreddine" <wael.nasreddine@gmail.com>
+From: "glittershark" <glittershark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mellowplayer: 3.6.5 -> 3.6.6
-Date: Wed, 07 Oct 2020 02:12:51 +0000
-Message-ID: <99919.patch.5f1ef0424fe7@nixpkgs.nixlore.dev>
-In-Reply-To: <99919@nixpkgs.nixlore.dev>
-References: <99919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graalvm{8,11}-ce: init at 20.2.0
+Date: Wed, 07 Oct 2020 02:33:37 +0000
+Message-ID: <99631.c704655897@nixpkgs.nixlore.dev>
+In-Reply-To: <99631@nixpkgs.nixlore.dev>
+References: <99631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99919/commits/5f1ef0424fe79f286231704e69de178f6c2ce41d
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99631#issuecomment-704655897
+X-GitHub-Login: glittershark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/mellowplayer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Could you have a look if you are able to compile to llvm bytecode with the bundled llvm toolchain?
 
-diff --git a/pkgs/applications/audio/mellowplayer/default.nix b/pkgs/applications/audio/mellowplayer/default.nix
-index 93c0b36bbb09..a117611fdfa2 100644
---- a/pkgs/applications/audio/mellowplayer/default.nix
-+++ b/pkgs/applications/audio/mellowplayer/default.nix
-@@ -14,13 +14,13 @@
- 
- mkDerivation rec {
-   pname = "MellowPlayer";
--  version = "3.6.5";
-+  version = "3.6.6";
- 
-   src = fetchFromGitLab {
-     owner = "ColinDuquesnoy";
-     repo = "MellowPlayer";
-     rev = version;
--    sha256 = "1fnfqyy52hnh9vwq4rcndcqwh0zsm1sd3vi4h5gzaj4zbniq5v2f";
-+    sha256 = "14y175fl6wg04fz0fhx553r8z3nwqrs2lr3rdls70bhwx5x6lavw";
-   };
- 
-   nativeBuildInputs = [ cmake pkgconfig ];
+I'm not sure how to do this really - I'm only using this for native-image compilation of clojure jars, which is working perfectly off of this branch.
