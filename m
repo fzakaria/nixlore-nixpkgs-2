@@ -1,85 +1,31 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] chromium: Fix and enable our ANGLE support
-Date: Wed, 07 Oct 2020 18:46:34 +0000
-Message-ID: <99975.patch.757bbdd94823@nixpkgs.nixlore.dev>
-In-Reply-To: <99975@nixpkgs.nixlore.dev>
-References: <99975@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging] tzdata: 2019c -> 2020c
+Date: Wed, 07 Oct 2020 19:37:12 +0000
+Message-ID: <99976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99975/commits/757bbdd948234710f6eabd58c80af1e7cd9bac14
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99976
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will additionally install the following files:
-libEGL.so libGLESv2.so
-libVkICD_mock_icd.so libvk_swiftshader.so libvulkan.so
+###### Motivation for this change
 
-libEGL.so and libGLESv2.so are required to fix our ANGLE support.
-The rest should help with the Vulkan support (currently an experimental
-feature that is disabled by default).
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- .../networking/browsers/chromium/browser.nix  |  2 +-
- .../networking/browsers/chromium/common.nix   |  1 -
- .../patches/dont-use-ANGLE-by-default.patch   | 26 -------------------
- 3 files changed, 1 insertion(+), 28 deletions(-)
- delete mode 100644 pkgs/applications/networking/browsers/chromium/patches/dont-use-ANGLE-by-default.patch
-
-diff --git a/pkgs/applications/networking/browsers/chromium/browser.nix b/pkgs/applications/networking/browsers/chromium/browser.nix
-index 7c0609730c24..3d87325984b4 100644
---- a/pkgs/applications/networking/browsers/chromium/browser.nix
-+++ b/pkgs/applications/networking/browsers/chromium/browser.nix
-@@ -13,7 +13,7 @@ mkChromiumDerivation (base: rec {
- 
-   installPhase = ''
-     mkdir -p "$libExecPath"
--    cp -v "$buildPath/"*.pak "$buildPath/"*.bin "$libExecPath/"
-+    cp -v "$buildPath/"*.so "$buildPath/"*.pak "$buildPath/"*.bin "$libExecPath/"
-     cp -v "$buildPath/icudtl.dat" "$libExecPath/"
-     cp -vLR "$buildPath/locales" "$buildPath/resources" "$libExecPath/"
-     cp -v "$buildPath/chrome" "$libExecPath/$packageName"
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index af2d27342f85..b9f6ef4a4b9e 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -152,7 +152,6 @@ let
-       ./patches/remove-webp-include-69.patch
-       ./patches/no-build-timestamps.patch
-       ./patches/widevine-79.patch
--      ./patches/dont-use-ANGLE-by-default.patch
-       # Unfortunately, chromium regularly breaks on major updates and
-       # then needs various patches backported in order to be compiled with GCC.
-       # Good sources for such patches and other hints:
-diff --git a/pkgs/applications/networking/browsers/chromium/patches/dont-use-ANGLE-by-default.patch b/pkgs/applications/networking/browsers/chromium/patches/dont-use-ANGLE-by-default.patch
-deleted file mode 100644
-index 9f14a304eb34..000000000000
---- a/pkgs/applications/networking/browsers/chromium/patches/dont-use-ANGLE-by-default.patch
-+++ /dev/null
-@@ -1,26 +0,0 @@
--A field trial currently enables the passthrough command decoder, which causes
--gl_factory.cc to try kGLImplementationEGLANGLE first, which causes Chromium to fail
--to load libGLESv2.so on NixOS.  It somehow does not try kGLImplementationDesktopGL,
--and so there is no GL support at all.
--
--Revert to using the validating command decoder, which prevents gl_factory.cc
--from touching allowed_impls, allowing it to successfully use kGLImplementationDesktopGL.
--
--diff --git a/ui/gl/gl_utils.cc b/ui/gl/gl_utils.cc
--index 697cbed5fe2d..8419bdb21a2f 100644
----- a/ui/gl/gl_utils.cc
--+++ b/ui/gl/gl_utils.cc
--@@ -71,9 +71,10 @@ bool UsePassthroughCommandDecoder(const base::CommandLine* command_line) {
--   } else if (switch_value == kCmdDecoderValidatingName) {
--     return false;
--   } else {
---    // Unrecognized or missing switch, use the default.
---    return base::FeatureList::IsEnabled(
---        features::kDefaultPassthroughCommandDecoder);
--+    // Ignore the field trial that enables it; disable it until
--+    // gl_factory.cc kGLImplementationEGLANGLE issues are sorted
--+    // out on NixOS.
--+    return false;
--   }
-- }
-- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/99976
+base-commit: b13615663c18d92c554c7304cf0398b415647562
