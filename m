@@ -1,36 +1,41 @@
-From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
+From: "ggreif" <ggreif@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.arrow: 0.15.8 -> 0.17.0
-Date: Wed, 07 Oct 2020 21:27:32 +0000
-Message-ID: <99983.patch.36c1862c3974@nixpkgs.nixlore.dev>
-In-Reply-To: <99983@nixpkgs.nixlore.dev>
-References: <99983@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] llvmPackages_11: 11.0.0rc5 -> 11.0.0, enable on Darwin
+Date: Wed, 07 Oct 2020 21:50:35 +0000
+Message-ID: <99984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99983/commits/36c1862c3974895a644b1931c9db72a635ddc9e6
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99984
+X-GitHub-Login: ggreif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/arrow/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/arrow/default.nix b/pkgs/development/python-modules/arrow/default.nix
-index bc3de37526a1..7dbe3b98fca3 100644
---- a/pkgs/development/python-modules/arrow/default.nix
-+++ b/pkgs/development/python-modules/arrow/default.nix
-@@ -6,11 +6,11 @@
- 
- buildPythonPackage rec {
-   pname = "arrow";
--  version = "0.15.8";
-+  version = "0.17.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "edc31dc051db12c95da9bac0271cd1027b8e36912daf6d4580af53b23e62721a";
-+    sha256 = "ff08d10cda1d36c68657d6ad20d74fbea493d980f8b2d45344e00d6ed2bf6ed4";
-   };
- 
-   propagatedBuildInputs = [ python-dateutil ]
+- `llvmPackages_11` doesn't compile on Darwin
+- `libcxx` (11.0.0rc) doesn't compile on Linux
+- port  #91293 to 11.0.0
+- anticipate #100388 (@LnL7, please check)
+- http://lists.llvm.org/pipermail/release-testers/2020-October/001382.html
+
+###### Things done
+
+- Added conditionals
+- `python3` now mandatory for building `libcxx` everywhere
+- Bumped to `v11.0.0` final
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99984
+base-commit: 8ba08bb26c86ae19989ac681ee45aebe620321de
