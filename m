@@ -1,16 +1,15 @@
-From: "StefanSchroeder" <StefanSchroeder@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Handling of TeX-packages needs abstraction or better documentation
-Date: Wed, 07 Oct 2020 12:48:58 +0000
-Message-ID: <99592.c704912313@nixpkgs.nixlore.dev>
-In-Reply-To: <99592@nixpkgs.nixlore.dev>
-References: <99592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raspberrypifw: 1.20200601 -> 1.20200902
+Date: Wed, 07 Oct 2020 12:53:54 +0000
+Message-ID: <99884.merged.1602075234@nixpkgs.nixlore.dev>
+In-Reply-To: <99884@nixpkgs.nixlore.dev>
+References: <99884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99592#issuecomment-704912313
-X-GitHub-Login: StefanSchroeder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99884
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have started a new Wiki page here: https://nixos.wiki/wiki/Tex.
-It's yet a stub, but I plan on adding more recipes there.
+Merged into master as 1426cabb5872cbe2862f3c79522f4117559bac0d.
