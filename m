@@ -1,42 +1,108 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/45] kdoctools, kapidox: Remove out of top-level scope
-Date: Wed, 07 Oct 2020 13:54:07 +0000
-Message-ID: <99956.patch.6b6f6808318d@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/45] kdeconnect: 1.3.5 -> 20.08.1
+Date: Wed, 07 Oct 2020 13:54:08 +0000
+Message-ID: <99956.patch.dfcde0341f57@nixpkgs.nixlore.dev>
 In-Reply-To: <99956@nixpkgs.nixlore.dev>
 References: <99956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99956/commits/6b6f6808318d4a445870048d1175fcb55b1b69aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99956/commits/dfcde0341f5718ee619fd721f712c887c9bc6ea4
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They do depend on qt5, and putting them in top level scope could cause
-qt5 incompatibilities errors.
+Update many dependencies. Add a patch that fixes a build. Use
+`libsForQt5` instead of `libsForQt514`.
 ---
- pkgs/top-level/all-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/kdeconnect/default.nix | 43 ++++++++++++++++---
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 38 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 49ed806c8076..80707504cee9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10834,7 +10834,7 @@ in
+diff --git a/pkgs/applications/misc/kdeconnect/default.nix b/pkgs/applications/misc/kdeconnect/default.nix
+index c3d2feb2fed7..31e919e37706 100644
+--- a/pkgs/applications/misc/kdeconnect/default.nix
++++ b/pkgs/applications/misc/kdeconnect/default.nix
+@@ -1,6 +1,7 @@
+ { mkDerivation
+ , lib
+ , fetchurl
++, fetchpatch
+ , extra-cmake-modules
+ , kcmutils
+ , kconfigwidgets
+@@ -13,25 +14,55 @@
+ , libfakekey
+ , libXtst
+ , qtx11extras
++, qtmultimedia
++, qtgraphicaleffects
+ , sshfs
+ , makeWrapper
+ , kwayland
+ , kio
++, kpeoplevcard
++, kpeople
++, kirigami2
++, pulseaudio-qt
+ }:
+ 
+ mkDerivation rec {
+   pname = "kdeconnect";
+-  version = "1.3.5";
++  version = "20.08.1";
+ 
+   src = fetchurl {
+-    url = "mirror://kde/stable/${pname}/${version}/${pname}-kde-${version}.tar.xz";
+-    sha256 = "02lr3xx5s2mgddac4n3lkgr7ppf1z5m6ajs90rjix0vs8a271kp5";
++    url = "https://download.kde.org/stable/release-service/${version}/src/${pname}-kde-${version}.tar.xz";
++    sha256 = "0s76djgpx08jfmh99c7kx18mnr3w7bv4hdra120nicq89mmy7gwf";
    };
  
-   # Does not actually depend on Qt 5
--  inherit (kdeFrameworks) extra-cmake-modules kapidox kdoctools;
-+  inherit (kdeFrameworks) extra-cmake-modules;
++  patches = [
++    # https://invent.kde.org/network/kdeconnect-kde/-/merge_requests/328
++    (fetchpatch {
++      url = "https://invent.kde.org/network/kdeconnect-kde/-/commit/6101ef3ad07d865958d58a3d2736f5536f1c5719.diff";
++      sha256 = "17mr7k13226vzcgxlmfs6q2mdc5j7vwp4iri9apmh6xlf6r591ac";
++    })
++  ];
++
+   buildInputs = [
+-    libfakekey libXtst
+-    ki18n kiconthemes kcmutils kconfigwidgets kdbusaddons knotifications
+-    qca-qt5 qtx11extras makeWrapper kwayland kio
++    libfakekey
++    libXtst
++    qtmultimedia
++    qtgraphicaleffects
++    pulseaudio-qt
++    kpeoplevcard
++    kpeople
++    kirigami2
++    ki18n
++    kiconthemes
++    kcmutils
++    kconfigwidgets
++    kdbusaddons
++    knotifications
++    qca-qt5
++    qtx11extras
++    makeWrapper
++    kwayland
++    kio
+   ];
  
-   coccinelle = callPackage ../development/tools/misc/coccinelle {
-     ocamlPackages = ocaml-ng.ocamlPackages_4_05;
-@@ -15043,7 +15043,7 @@ in
-       kwidgetsaddons kwindowsystem kxmlgui kxmlrpcclient modemmanager-qt
-       networkmanager-qt plasma-framework prison qqc2-desktop-style solid sonnet
-       syntax-highlighting syndication threadweaver kirigami2 kholidays kpurpose
--      kcontacts kquickcharts;
-+      kcontacts kquickcharts kdoctools kapidox;
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 80707504cee9..585a6cd6596a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21586,7 +21586,7 @@ in
  
-     ### KDE PLASMA 5
+   k4dirstat = libsForQt5.callPackage ../applications/misc/k4dirstat { };
+ 
+-  kdeconnect = libsForQt514.callPackage ../applications/misc/kdeconnect { };
++  kdeconnect = libsForQt5.callPackage ../applications/misc/kdeconnect { };
+ 
+   inherit (kdeFrameworks) kdesu;
  
