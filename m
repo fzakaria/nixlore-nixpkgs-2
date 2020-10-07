@@ -1,15 +1,15 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doas: add enablePAM option
-Date: Wed, 07 Oct 2020 06:42:33 +0000
-Message-ID: <94040.r503565674@nixpkgs.nixlore.dev>
-In-Reply-To: <94040@nixpkgs.nixlore.dev>
-References: <94040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] r-modules: add GitHub only r packages
+Date: Wed, 07 Oct 2020 17:16:19 +0000
+Message-ID: <93883.c705077685@nixpkgs.nixlore.dev>
+In-Reply-To: <93883@nixpkgs.nixlore.dev>
+References: <93883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94040#pullrequestreview-503565674
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93883#issuecomment-705077685
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@alexvorobiev It could, but I think we're basically waiting for some signal from @Peti that this will be merged at some point or what sort of modifications to make.  I think we need to split the CRAN package regeneration into a separate PR at least but other than that this should be ready to go.
