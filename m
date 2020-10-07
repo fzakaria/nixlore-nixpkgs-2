@@ -1,31 +1,38 @@
-From: "penguwin" <penguwin@users.noreply.github.com>
+From: "Nicolas Martin" <penguwin@penguwin.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] charm: 0.8.2 -> 0.8.3
-Date: Wed, 07 Oct 2020 16:19:54 +0000
-Message-ID: <99962@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] charm: 0.8.2 -> 0.8.3
+Date: Wed, 07 Oct 2020 16:19:55 +0000
+Message-ID: <99962.patch.2ec74f3c334a@nixpkgs.nixlore.dev>
+In-Reply-To: <99962@nixpkgs.nixlore.dev>
+References: <99962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99962/commits/2ec74f3c334a1c0b1b4f21c10592d25e8f7cd1ed
 X-GitHub-Login: penguwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99962
-base-commit: 2c0dc389b40c96b8763e2206f46dca7889220ca5
+ pkgs/applications/misc/charm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/charm/default.nix b/pkgs/applications/misc/charm/default.nix
+index 5f6b443183c0..98e04e81c124 100644
+--- a/pkgs/applications/misc/charm/default.nix
++++ b/pkgs/applications/misc/charm/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "charm";
+-  version = "0.8.2";
++  version = "0.8.3";
+ 
+   src = fetchFromGitHub {
+     owner = "charmbracelet";
+     repo = "charm";
+     rev = "v${version}";
+-    sha256 =  "1hgw3sxh7ary75286051v5xmdcw70ns1fm7m5nkqz04cx113hlwj";
++    sha256 = "1nbix7fi6g9jadak5zyx7fdz7d6367aly6fnrs0v98zsl1kxyvx3";
+   };
+ 
+   vendorSha256 = "0lhml6m0j9ksn09j7z4d9pix5aszhndpyqajycwj3apvi3ic90il";
