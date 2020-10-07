@@ -1,36 +1,29 @@
-From: "Daniel Schaefer" <daniel.schaefer@hpe.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hpmyroom: 12.0.0.0220 -> 12.1.1.0257
-Date: Wed, 07 Oct 2020 06:32:23 +0000
-Message-ID: <99927.patch.e007cf98eedf@nixpkgs.nixlore.dev>
-In-Reply-To: <99927@nixpkgs.nixlore.dev>
-References: <99927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Unbreak haskellPackages.hpack-dhall
+Date: Wed, 07 Oct 2020 07:07:39 +0000
+Message-ID: <99926.rc500783402@nixpkgs.nixlore.dev>
+In-Reply-To: <99926.patch.8c5302f58d73@nixpkgs.nixlore.dev>
+References: <99926@nixpkgs.nixlore.dev> <99926.patch.8c5302f58d73@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99927/commits/e007cf98eedf2e1156c7c46dc94405f2d969b84c
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99926#discussion_r500783402
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/hpmyroom/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -137,6 +137,11 @@ self: super: {
+>      then addBuildDepend super.halive pkgs.darwin.apple_sdk.frameworks.AppKit
+>      else super.halive;
+>  
+> +  # Test suite fails due golden tests checking text representation
+> +  # of normalized dhall expressions, and newer dhall versions format
+> +  # differently.
+> +  hpack-dhall = dontCheck super.hpack-dhall;
 
-diff --git a/pkgs/applications/networking/hpmyroom/default.nix b/pkgs/applications/networking/hpmyroom/default.nix
-index 59274f4105b2..63d0d0b2978b 100644
---- a/pkgs/applications/networking/hpmyroom/default.nix
-+++ b/pkgs/applications/networking/hpmyroom/default.nix
-@@ -4,11 +4,11 @@
- }:
- mkDerivation rec {
-   pname = "hpmyroom";
--  version = "12.0.0.0220";
-+  version = "12.1.1.0257";
- 
-   src = fetchurl {
-     url = "https://www.myroom.hpe.com/downloadfiles/${pname}-${version}.x86_64.rpm";
--    sha256 = "0gajj2s6l7jj8520agrv2dyisg7hhacbwzqlsp9a0xdxr0v71jhr";
-+    sha256 = "1xm41v324zq1x5awgb7fr238f7ml7vq6jrfh84358i5shgha1g2k";
-   };
- 
-   nativeBuildInputs = [
+Is this something you could report upstream?
+
+If so, please create an issue upstream, and link to it here in this commit right above the `hpack-dhall = ` line.
+
+We like to be able to have some way of tracking when these uses of `dontCheck` can be removed.
