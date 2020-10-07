@@ -1,33 +1,40 @@
-From: "omasanori" <omasanori@users.noreply.github.com>
+From: "Masanori Ogino" <167209+omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] beancount: 2.3.1 -> 2.3.2
-Date: Wed, 07 Oct 2020 11:02:15 +0000
-Message-ID: <99947@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] beancount: 2.3.1 -> 2.3.2
+Date: Wed, 07 Oct 2020 11:02:16 +0000
+Message-ID: <99947.patch.f588dc492b61@nixpkgs.nixlore.dev>
+In-Reply-To: <99947@nixpkgs.nixlore.dev>
+References: <99947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99947/commits/f588dc492b61e2ae3d15e9eabc1f826b4cc75c4f
 X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This change updates the `beancount` package to the latest release.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Masanori Ogino <167209+omasanori@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99947
-base-commit: d98e138f8d5a1dd9797d79474d1e8fd0bc843376
+ pkgs/development/python-modules/beancount/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/beancount/default.nix b/pkgs/development/python-modules/beancount/default.nix
+index adbf9a46ab40..b3232f8eca54 100644
+--- a/pkgs/development/python-modules/beancount/default.nix
++++ b/pkgs/development/python-modules/beancount/default.nix
+@@ -4,14 +4,14 @@
+ , ply, python_magic, pytest, requests }:
+ 
+ buildPythonPackage rec {
+-  version = "2.3.1";
++  version = "2.3.2";
+   pname = "beancount";
+ 
+   disabled = !isPy3k;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "e12abfe0a6b38ce3525adb471ca5b8e3fa4056ff712108de48da53405c518a11";
++    sha256 = "1wfpf2b0sha84rz0qgkanc82wharjqr2nr7xxg1rngrci2h0aqhd";
+   };
+ 
+   # Tests require files not included in the PyPI archive.
