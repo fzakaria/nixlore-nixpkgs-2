@@ -1,35 +1,43 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] home-assistant: 0.115.6 -> 0.116.2; python3Packages.voluptuous: 0.11.7 -> 0.12.0; pythonPackages.yeelight: 0.5.3 -> 0.5.4
-Date: Wed, 07 Oct 2020 23:34:46 +0000
-Message-ID: <99986@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] python3Packages.voluptuous: 0.11.7 -> 0.12.0
+Date: Wed, 07 Oct 2020 23:34:47 +0000
+Message-ID: <99986.patch.272144218705@nixpkgs.nixlore.dev>
+In-Reply-To: <99986@nixpkgs.nixlore.dev>
+References: <99986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99986/commits/272144218705aee3462408c1ad2ac450fcbd8105
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New upstream release. Bumped voluptuous, since they required a newer version released two weeks ago.
-
-Also enabled parallel testing using xdist, which cuts down the testPhase by a large margin.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Enable tests by running nosetests during checkPhase.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99986
-base-commit: 4da09d369baa2200edb9df27fe9c88453b0ea6cf
+ pkgs/development/python-modules/voluptuous/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/voluptuous/default.nix b/pkgs/development/python-modules/voluptuous/default.nix
+index 6dd8ab869389..4d5b5d48fda5 100644
+--- a/pkgs/development/python-modules/voluptuous/default.nix
++++ b/pkgs/development/python-modules/voluptuous/default.nix
+@@ -2,14 +2,17 @@
+ 
+ buildPythonPackage rec {
+   pname = "voluptuous";
+-  version = "0.11.7";
++  version = "0.12.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0mplkcpb5d8wjf8vk195fys4y6a3wbibiyf708imw33lphfk9g1a";
++    sha256 = "1p5j3fgbpqj31fajkaisdrz10ah9667sijz4kp3m0sbgw6ag4kis";
+   };
+ 
+   checkInputs = [ nose ];
++  checkPhase = ''
++    nosetests
++  '';
+ 
+   meta = with stdenv.lib; {
+     description = "Voluptuous is a Python data validation library";
