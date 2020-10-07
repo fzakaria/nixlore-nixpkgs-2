@@ -1,17 +1,33 @@
-From: "Dieken" <Dieken@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: noto-fonts-cjk doesn't include serif fonts
-Date: Wed, 07 Oct 2020 10:34:28 +0000
-Message-ID: <99940.c704848200@nixpkgs.nixlore.dev>
-In-Reply-To: <99940@nixpkgs.nixlore.dev>
-References: <99940@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Wire desktop bump
+Date: Wed, 07 Oct 2020 10:36:47 +0000
+Message-ID: <99941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99940#issuecomment-704848200
-X-GitHub-Login: Dieken
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99941
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The nix file should download 14 .ttc files and install to target directory in a loop, it's a simple logic, but sorry I'm not familiar with Nix language yet.
+###### Motivation for this change
 
-Mention more people involved in this file since 2020: @samueldr @sternenseemann @Lassulus @OmnipotentEntity @jonringer @Mic92 @rileyinman @emilazy @yegortimoshenko   hope this gets fixed soon, thanks!
+New release.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99941
+base-commit: 420f89ceb267b461eed5d025b6c3c0e57703cc5c
