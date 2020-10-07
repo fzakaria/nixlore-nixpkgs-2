@@ -1,39 +1,74 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] envchain: init at 1.0.1
-Date: Wed, 07 Oct 2020 20:37:38 +0000
-Message-ID: <99978@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] envchain: init at 1.0.1
+Date: Wed, 07 Oct 2020 20:37:39 +0000
+Message-ID: <99978.patch.dc83d21140cb@nixpkgs.nixlore.dev>
+In-Reply-To: <99978@nixpkgs.nixlore.dev>
+References: <99978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99978/commits/dc83d21140cbf390a3afc8c17fbf75d7a2388c56
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This tool is to avoid having sensible things in `.env` files.
-
-###### Things done
-
-Note that 1.0.1 is 4 years old.
-
-The last commit in the repo is about 5 months old.
-
-Tested saving a secret on Gnome. Didn't test it with envrc yet.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Co-authored-by: Jon <jonringer@users.noreply.github.com>
+Co-authored-by: r-burns <52847440+r-burns@users.noreply.github.com>
+Co-authored-by: Sandro Jäckel <sandro.jaeckel@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99978
-base-commit: 327338c74a3eb1b8917c6f4189c45ac90053e7a0
+ pkgs/tools/misc/envchain/default.nix | 32 ++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/tools/misc/envchain/default.nix
+
+diff --git a/pkgs/tools/misc/envchain/default.nix b/pkgs/tools/misc/envchain/default.nix
+new file mode 100644
+index 000000000000..1bafa4688ae8
+--- /dev/null
++++ b/pkgs/tools/misc/envchain/default.nix
+@@ -0,0 +1,32 @@
++{ stdenv, fetchFromGitHub, libedit, libsecret, ncurses, pkg-config, readline, Security }:
++
++stdenv.mkDerivation rec {
++  pname = "envchain";
++  version = "1.0.1";
++
++  src = fetchFromGitHub {
++    owner = "sorah";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0qxwiqhb8cg0zbn5p0mvnbyxx1xwvgiricrkjlvxz13sf2ngq87p";
++  };
++
++  postPatch = ''
++    sed -i -e "s|-ltermcap|-lncurses|" Makefile
++  '';
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ libsecret readline ]
++    ++ stdenv.lib.optionals stdenv.isDarwin [ libedit ncurses Security ];
++
++  makeFlags = [ "DESTDIR=$(out)" ];
++
++  meta = with stdenv.lib; {
++    description = "Set environment variables with macOS keychain or D-Bus secret service";
++    homepage = "https://github.com/sorah/envchain";
++    license = licenses.mit;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ bbigras ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ab0a1cf5c2f5..e990df6384bd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3510,6 +3510,8 @@ in
+ 
+   entr = callPackage ../tools/misc/entr { };
+ 
++  envchain = callPackage ../tools/misc/envchain { inherit (pkgs.darwin.apple_sdk.frameworks) Security; };
++
+   eot_utilities = callPackage ../tools/misc/eot-utilities { };
+ 
+   eplot = callPackage ../tools/graphics/eplot { };
