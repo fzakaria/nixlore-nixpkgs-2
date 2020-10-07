@@ -1,64 +1,110 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] buildFHSUserEnvBubblewrap: add dieWithParent option, and /etc/nix
-Date: Wed, 07 Oct 2020 17:49:04 +0000
-Message-ID: <99968.patch.6524bd87e04c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] vscod{e,ium}: Add fhs passthru
+Date: Wed, 07 Oct 2020 17:49:05 +0000
+Message-ID: <99968.patch.272344850644@nixpkgs.nixlore.dev>
 In-Reply-To: <99968@nixpkgs.nixlore.dev>
 References: <99968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99968/commits/6524bd87e04cc8890ce8c4d8bef046d30a9f9ae4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99968/commits/2723448506447b6786653c2057c56c70fc57b0f3
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allows for processes which fork to not be immediately
-killed when the parent process dies.
 ---
- .../build-fhs-userenv-bubblewrap/default.nix         | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/vscode/generic.nix | 65 ++++++++++++++++++--
+ 1 file changed, 61 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix b/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix
-index 1911d08d2a1c..868686bd5c01 100644
---- a/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix
-+++ b/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix
-@@ -14,6 +14,7 @@ args @ {
- , unshareNet ? false
- , unshareUts ? true
- , unshareCgroup ? true
-+, dieWithParent ? true
- , ...
- }:
+diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
+index 060078cd57b6..f47e31a32e77 100644
+--- a/pkgs/applications/editors/vscode/generic.nix
++++ b/pkgs/applications/editors/vscode/generic.nix
+@@ -1,7 +1,8 @@
+ { stdenv, lib, makeDesktopItem
+ , unzip, libsecret, libXScrnSaver, libxshmfence, wrapGAppsHook
+ , gtk2, atomEnv, at-spi2-atk, autoPatchelfHook
+-, systemd, fontconfig, libdbusmenu
++, systemd, fontconfig, libdbusmenu, buildFHSUserEnvBubblewrap
++, writeShellScriptBin
  
-@@ -22,7 +23,7 @@ let
-   buildFHSEnv = callPackage ./env.nix { };
+ # Populate passthru.tests
+ , tests
+@@ -13,13 +14,14 @@
  
-   env = buildFHSEnv (removeAttrs args [
--    "runScript" "extraInstallCommands" "meta" "passthru"
-+    "runScript" "extraInstallCommands" "meta" "passthru" "dieWithParent"
-     "unshareUser" "unshareCgroup" "unshareUts" "unshareNet" "unsharePid" "unshareIpc"
-   ]);
+ let
+   inherit (stdenv.hostPlatform) system;
+-in
+-  stdenv.mkDerivation {
++  unwrapped = stdenv.mkDerivation {
  
-@@ -30,6 +31,13 @@ let
-     files = [
-       # NixOS Compatibility
-       "static"
-+      "nix" # mainly for nixUnstable users, but also for access to nix/netrc
-+      # Shells
-+      "bashrc"
-+      "zshenv"
-+      "zshrc"
-+      "zinputrc"
-+      "zprofile"
-       # Users, Groups, NSS
-       "passwd"
-       "group"
-@@ -136,7 +144,7 @@ let
-       ${lib.optionalString unshareNet "--unshare-net"}
-       ${lib.optionalString unshareUts "--unshare-uts"}
-       ${lib.optionalString unshareCgroup "--unshare-cgroup"}
--      --die-with-parent
-+      ${lib.optionalString dieWithParent "--die-with-parent"}
-       --ro-bind /nix /nix
-       # Our glibc will look for the cache in its own path in `/nix/store`.
-       # As such, we need a cache to exist there, because pressure-vessel
+     inherit pname version src sourceRoot;
+ 
+     passthru = {
+       inherit executableName tests;
++      fhs = fhs {};
++      fhsWithPackages = f: fhs { additionalPkgs = f; };
+     };
+ 
+     desktopItem = makeDesktopItem {
+@@ -97,4 +99,59 @@ in
+     '';
+ 
+     inherit meta;
+-  }
++  };
++
++  # Vscode and variants allow for users to download and use extensions
++  # which often include the usage of pre-built binaries.
++  # This has been an on-going painpoint for many users, as
++  # a full extension update cycle has to be done through nixpkgs
++  # in order to create or update extensions.
++  # See: #83288 #91179 #73810 #41189
++  #
++  # buildFHSUserEnv allows for users to use the existing vscode
++  # extension tooling without significant pain.
++  fhs = { additionalPkgs ? pkgs: [] }: buildFHSUserEnvBubblewrap {
++    # also determines the name of the wrapped command
++    name = executableName;
++
++    # additional libraries which are commonly needed for extensions
++    targetPkgs = pkgs: (with pkgs; [
++      # ld-linux-x86-64-linux.so.2 and others
++      glibc
++
++      # dotnet
++      curl
++      icu
++      libunwind
++      libuuid
++      openssl
++      zlib
++
++      # mono
++      krb5
++    ]) ++ additionalPkgs pkgs;
++
++    # restore desktop item icons
++    extraInstallCommands = ''
++      mkdir -p $out/share/applications
++      for item in ${unwrapped}/share/applications/*.desktop; do
++        ln -s $item $out/share/applications/
++      done
++    '';
++
++    runScript = "${unwrapped}/bin/${executableName}";
++
++    # vscode likes to kill the parent so that the
++    # gui application isn't attached to the terminal session
++    dieWithParent = false;
++
++    passthru = {
++      inherit executableName;
++      inherit (unwrapped) pname version; # for home-manager module
++    };
++
++    inherit meta;
++  };
++in
++  unwrapped
++
