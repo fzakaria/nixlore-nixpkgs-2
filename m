@@ -1,30 +1,21 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zombietrackergps: init at 1.01
-Date: Wed, 07 Oct 2020 18:11:21 +0000
-Message-ID: <98689.r504142297@nixpkgs.nixlore.dev>
-In-Reply-To: <98689@nixpkgs.nixlore.dev>
-References: <98689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fs: fix tests on darwin
+Date: Wed, 07 Oct 2020 18:52:14 +0000
+Message-ID: <98619.r504174612@nixpkgs.nixlore.dev>
+In-Reply-To: <98619@nixpkgs.nixlore.dev>
+References: <98619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98689#pullrequestreview-504142297
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98619#pullrequestreview-504174612
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-##### Reviewed points
+Still WFM macos 10.14, non-nixos linux x86_64.
 
-- [x] package build on x86_64
-- [x] executables tested on x86_64
+You have merge rights yourself so I'll let you do the honors.
 
-```
-2 packages built:
-ldutils zombietrackergps
-```
-
-##### Comments
-Stumbled upon problem described in [eb6ac6a](https://github.com/NixOS/nixpkgs/commit/eb6ac6ab6836247463e02fc129fe3f278bcefead) during testing, but otherwise it runs fine.
-
-Reviewed-by: 0x4A6F <0x4A6F@users.noreply.github.com>
+Reviewed-by: risicle <risicle@users.noreply.github.com>
