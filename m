@@ -1,50 +1,49 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/45] flent: Use qt5.15 just like pyqt5 use in it (#99956)
-Date: Wed, 07 Oct 2020 13:53:40 +0000
-Message-ID: <99956.patch.3d8267ee883a@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/45] friture: Use qt5.15 just like pyqt5
+Date: Wed, 07 Oct 2020 13:53:41 +0000
+Message-ID: <99956.patch.62738d495cb7@nixpkgs.nixlore.dev>
 In-Reply-To: <99956@nixpkgs.nixlore.dev>
 References: <99956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99956/commits/3d8267ee883ab2627070da21df288614112b9000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99956/commits/62738d495cb7b6445e9959b56a9638b8dbdcdac2
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bonus: Spare double wrapping.
+Don't double wrap executables.
 ---
- pkgs/applications/networking/flent/default.nix | 6 ++----
- pkgs/top-level/all-packages.nix                | 2 +-
- 2 files changed, 3 insertions(+), 5 deletions(-)
+ pkgs/applications/audio/friture/default.nix | 5 ++---
+ pkgs/top-level/all-packages.nix             | 2 +-
+ 2 files changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/flent/default.nix b/pkgs/applications/networking/flent/default.nix
-index 19f813e5c758..319630ceff35 100644
---- a/pkgs/applications/networking/flent/default.nix
-+++ b/pkgs/applications/networking/flent/default.nix
-@@ -25,10 +25,8 @@ buildPythonApplication rec {
-     xvfb-run -s '-screen 0 800x600x24' ./test-runner
-   '';
+diff --git a/pkgs/applications/audio/friture/default.nix b/pkgs/applications/audio/friture/default.nix
+index b93ad14f55ee..e4bd79a08e31 100644
+--- a/pkgs/applications/audio/friture/default.nix
++++ b/pkgs/applications/audio/friture/default.nix
+@@ -32,9 +32,8 @@ in py.buildPythonApplication rec {
+     ./unlock_constraints.patch
+   ];
  
--  postInstall = ''
--    for program in $out/bin/*; do
--      wrapQtApp $program --prefix PYTHONPATH : $PYTHONPATH
--    done
+-  postFixup = ''
+-    wrapQtApp $out/bin/friture
+-    wrapQtApp $out/bin/.friture-wrapped
 +  preFixup = ''
 +    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
    '';
  
-   meta = with stdenv.lib; {
+   meta = with lib; {
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f4409fff16f0..082ac23f2150 100644
+index 082ac23f2150..4dd76312e44c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3703,7 +3703,7 @@ in
+@@ -20836,7 +20836,7 @@ in
  
-   flashrom = callPackage ../tools/misc/flashrom { };
+   freerdpUnstable = freerdp;
  
--  flent = python3Packages.callPackage ../applications/networking/flent { qt5 = qt514; };
-+  flent = python3Packages.callPackage ../applications/networking/flent { };
+-  friture = libsForQt514.callPackage ../applications/audio/friture { };
++  friture = libsForQt5.callPackage ../applications/audio/friture { };
  
-   flpsed = callPackage ../applications/editors/flpsed { };
+   fte = callPackage ../applications/editors/fte { };
  
