@@ -1,33 +1,63 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libcint: 3.1.1 -> 4.0.2
-Date: Wed, 07 Oct 2020 13:05:24 +0000
-Message-ID: <99954@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libcint: 3.1.1 -> 4.0.2
+Date: Wed, 07 Oct 2020 13:05:25 +0000
+Message-ID: <99954.patch.6e34b3e6fee8@nixpkgs.nixlore.dev>
+In-Reply-To: <99954@nixpkgs.nixlore.dev>
+References: <99954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99954/commits/6e34b3e6fee8e176a340763a0084a1b3354dcee5
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bump for new release: https://github.com/sunqm/libcint/releases/tag/v4.0.2
-Add changelog.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Add changelog
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99954
-base-commit: 1426cabb5872cbe2862f3c79522f4117559bac0d
+ pkgs/development/libraries/libcint/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/libcint/default.nix b/pkgs/development/libraries/libcint/default.nix
+index 55ba8d7b3017..b7dd32a056c4 100644
+--- a/pkgs/development/libraries/libcint/default.nix
++++ b/pkgs/development/libraries/libcint/default.nix
+@@ -4,18 +4,18 @@
+ , cmake
+ , blas
+   # Check Inputs
+-, python2
++, python
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libcint";
+-  version = "3.1.1";
++  version = "4.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "sunqm";
+     repo = "libcint";
+     rev = "v${version}";
+-    sha256 = "0z1gavi7aacx68fmyzy90vzv5kff844lnxc6habs6y377dr3rwwy";
++    sha256 = "0j8fkkp3vb1936qy80sc08c327b47qxh0x2aadd1225jjq6xqxmn";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+@@ -27,8 +27,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   doCheck = true;
+-  # Test syntax (like print statements) is written in python2. Fixed when #33 merged: https://github.com/sunqm/libcint/pull/33
+-  checkInputs = [ python2.pkgs.numpy ];
++  checkInputs = [ python.pkgs.numpy ];
+ 
+   meta = with lib; {
+     description = "General GTO integrals for quantum chemistry";
+@@ -39,6 +38,7 @@ stdenv.mkDerivation rec {
+     '';
+     homepage = "http://wiki.sunqm.net/libcint";
+     downloadPage = "https://github.com/sunqm/libcint";
++    changelog = "https://github.com/sunqm/libcint/blob/master/ChangeLog";
+     license = licenses.bsd2;
+     maintainers = with maintainers; [ drewrisinger ];
+   };
