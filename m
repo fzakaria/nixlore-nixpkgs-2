@@ -1,15 +1,21 @@
-From: "bqv" <bqv@users.noreply.github.com>
+From: "Wulfsta" <Wulfsta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lbry: init at 0.48.2
-Date: Mon, 05 Oct 2020 13:34:00 +0000
-Message-ID: <96368.c703635498@nixpkgs.nixlore.dev>
-In-Reply-To: <96368@nixpkgs.nixlore.dev>
-References: <96368@nixpkgs.nixlore.dev>
+Subject: Re: Mathematica 12.1.1 is broken
+Date: Wed, 07 Oct 2020 00:13:26 +0000
+Message-ID: <96490.c704618238@nixpkgs.nixlore.dev>
+In-Reply-To: <96490@nixpkgs.nixlore.dev>
+References: <96490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96368#issuecomment-703635498
-X-GitHub-Login: bqv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96490#issuecomment-704618238
+X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nevermind, I misread the title and thought it was an older version!
+Can we just use `wrapProgram` to set `USE_WOLFRAM_LD_LIBRARY_PATH=1`? Something like
+```
+installPhase = ''
+  ...
+  wrapProgram $out/libexec/Mathematica --set USE_WOLFRAM_LD_LIBRARY_PATH 1
+''
+```
