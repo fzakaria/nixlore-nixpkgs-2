@@ -1,52 +1,33 @@
-From: "Gabor Greif" <ggreif@gmail.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wasmtime: 0.19.0 -> 0.20.0
-Date: Wed, 07 Oct 2020 11:02:04 +0000
-Message-ID: <99946.patch.0243a18c8d37@nixpkgs.nixlore.dev>
-In-Reply-To: <99946@nixpkgs.nixlore.dev>
-References: <99946@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] beancount: 2.3.1 -> 2.3.2
+Date: Wed, 07 Oct 2020 11:02:15 +0000
+Message-ID: <99947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99946/commits/0243a18c8d374cd5ab779cfa16a2ed3e029fd4a1
-X-GitHub-Login: ggreif
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99947
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/wasmtime/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/interpreters/wasmtime/default.nix b/pkgs/development/interpreters/wasmtime/default.nix
-index f7ef111bc667..b725c3e6e503 100644
---- a/pkgs/development/interpreters/wasmtime/default.nix
-+++ b/pkgs/development/interpreters/wasmtime/default.nix
-@@ -2,17 +2,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "wasmtime";
--  version = "0.19.0";
-+  version = "0.20.0";
- 
-   src = fetchFromGitHub {
-     owner = "bytecodealliance";
-     repo = "${pname}";
-     rev = "v${version}";
--    sha256 = "0gb8xk27ych553b7knflbbks9q64m39v40sdirycm6prqfnfrnm8";
-+    sha256 = "01k1fpk2qp4kv0xr4f0xmrjkr98j5ws48r1aks8l80mffs4ynqfr";
-     fetchSubmodules = true;
-   };
- 
--  cargoSha256 = "1dqaxpwfm234yjwrhglzvsqhh2fr5nsx7bpk7bmycyk6lml8vxy7";
-+  cargoSha256 = "0vghcs1nbxlkmw9wfikzb1ndscx7fkmgv5q8dnfcisl05zpkj7si";
- 
-   nativeBuildInputs = [ python cmake clang ];
-   buildInputs = [ llvmPackages.libclang ] ++
-@@ -23,7 +23,7 @@ rustPlatform.buildRustPackage rec {
- 
-   meta = with lib; {
-     description = "Standalone JIT-style runtime for WebAssembly, using Cranelift";
--    homepage = "https://github.com/CraneStation/wasmtime";
-+    homepage = "https://github.com/bytecodealliance/wasmtime";
-     license = licenses.asl20;
-     maintainers = [ maintainers.matthewbauer ];
-     platforms = platforms.unix;
+This change updates the `beancount` package to the latest release.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99947
+base-commit: d98e138f8d5a1dd9797d79474d1e8fd0bc843376
