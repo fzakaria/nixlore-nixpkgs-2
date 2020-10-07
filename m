@@ -1,39 +1,35 @@
-From: "Samuel Ainsworth" <skainsworth@gmail.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Add missing mesa dependency
-Date: Wed, 07 Oct 2020 04:48:11 +0000
-Message-ID: <99924.patch.e771518ad0ff@nixpkgs.nixlore.dev>
-In-Reply-To: <99924@nixpkgs.nixlore.dev>
-References: <99924@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_orpie:_1.5.2_=E2=86=92_1.6.1?=
+Date: Wed, 07 Oct 2020 05:01:19 +0000
+Message-ID: <99925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99924/commits/e771518ad0ff9c60327336aa5ee699090ee62599
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99925
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/spotify/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/spotify/default.nix b/pkgs/applications/audio/spotify/default.nix
-index d2289a2291c2..6fd52834b007 100644
---- a/pkgs/applications/audio/spotify/default.nix
-+++ b/pkgs/applications/audio/spotify/default.nix
-@@ -1,7 +1,7 @@
- { fetchurl, stdenv, squashfsTools, xorg, alsaLib, makeWrapper, openssl, freetype
- , glib, pango, cairo, atk, gdk-pixbuf, gtk2, cups, nspr, nss, libpng, libnotify
- , libgcrypt, systemd, fontconfig, dbus, expat, ffmpeg_3, curl, zlib, gnome3
--, at-spi2-atk, at-spi2-core, libpulseaudio, libdrm
-+, at-spi2-atk, at-spi2-core, libpulseaudio, libdrm, mesa
- }:
- 
- let
-@@ -40,6 +40,7 @@ let
-     libnotify
-     libpng
-     libpulseaudio
-+    mesa
-     nss
-     pango
-     stdenv.cc.cc
+Compatibility with recent OCaml and GSL
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc/ @obadz maintainer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99925
+base-commit: 9ae60c874749f2bdbfb1ffb1249621f050410ad7
