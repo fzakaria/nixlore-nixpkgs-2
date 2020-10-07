@@ -1,12 +1,12 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/45] inkcut: Use qt5.15, as pyqt5 in it (#99956)
-Date: Wed, 07 Oct 2020 13:53:49 +0000
-Message-ID: <99956.patch.aa20203d3cf2@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/45] kcc: Use qt5.15, as pyqt5 in it (#99956)
+Date: Wed, 07 Oct 2020 13:53:50 +0000
+Message-ID: <99956.patch.36caf7ea26a6@nixpkgs.nixlore.dev>
 In-Reply-To: <99956@nixpkgs.nixlore.dev>
 References: <99956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99956/commits/aa20203d3cf25c1a83728aff877578166f65cd9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99956/commits/36caf7ea26a6b02edb121000dff54105ee6ae2ce
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8636ff3c36fc..d0d975753c5b 100644
+index d0d975753c5b..8a1dfe85b052 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -21399,7 +21399,7 @@ in
-   # Impressive, formerly known as "KeyJNote".
-   impressive = callPackage ../applications/office/impressive { };
+@@ -11218,7 +11218,7 @@ in
  
--  inkcut = libsForQt514.callPackage ../applications/misc/inkcut { };
-+  inkcut = libsForQt5.callPackage ../applications/misc/inkcut { };
+   kati = callPackage ../development/tools/build-managers/kati { };
  
-   inkscape = callPackage ../applications/graphics/inkscape {
-     lcms = lcms2;
+-  kcc = libsForQt514.callPackage ../applications/graphics/kcc { };
++  kcc = libsForQt5.callPackage ../applications/graphics/kcc { };
+ 
+   kconfig-frontends = callPackage ../development/tools/misc/kconfig-frontends {
+     gperf = gperf_3_0;
