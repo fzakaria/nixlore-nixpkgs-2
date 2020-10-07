@@ -1,18 +1,36 @@
-From: "jorsn" <jorsn@users.noreply.github.com>
+From: "jojosch" <jojosch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python packages depending on qt5, use qt514 while all-packages.nix defaults to qt515, causing incompatibilities.
-Date: Wed, 07 Oct 2020 10:38:59 +0000
-Message-ID: <99937.c704850218@nixpkgs.nixlore.dev>
-In-Reply-To: <99937@nixpkgs.nixlore.dev>
-References: <99937@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dbeaver: 7.2.1 -> 7.2.2
+Date: Wed, 07 Oct 2020 10:39:53 +0000
+Message-ID: <99943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99937#issuecomment-704850218
-X-GitHub-Login: jorsn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99943
+X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-qt5 is overridden for all python. I described what I know of the history here: https://github.com/NixOS/nixpkgs/issues/99458#issuecomment-703910777.
-I know of one reason to use qt514: qtwebkit is broken in qt515. But maybe @ttuegel can explain 282aadbd36c6f75cde7abf62562020f7d1c15341, 282aadbd36c6f75cde7abf62562020f7d1c15341 (why does pyqt5 need to have version 5.14)?
+###### Motivation for this change
+New upstream release https://dbeaver.io/2020/10/04/dbeaver-7-2-2/
 
-Anyway, I think packages shouldn't blindly expect any qt5 version in python. We should somehow add a test whether a package uses inconsistend qt5 versions, but in general, packages using pyqt5 should adapt to it or override it, since adapting is almost trivial. Unfortunately, overriding isn't: Look at qutebrowser here: #98197. Unfortunately, there is no check for inconsistent dependencies implemented, I think. Almost all python+qt5 packages that use inconsistent versions should fail.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+```
+/nix/store/a48w40sjjvvmwh81zjacl192nr054dhr-dbeaver-ce-7.2.1	 1480033616
+/nix/store/2j6vyr7vi8qgb0zy53cs02nv86kd8fp3-dbeaver-ce-7.2.2	 1480079600
+```
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99943
+base-commit: 420f89ceb267b461eed5d025b6c3c0e57703cc5c
