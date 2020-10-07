@@ -1,75 +1,58 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.nipype: remove Python 2 support (dependency nibabel already unsupported)
-Date: Wed, 07 Oct 2020 18:06:38 +0000
-Message-ID: <99971.patch.921b15efe75d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.nipype: avoid use of neurdflib by default since it causes a package collision when rdflib is in the closure
+Date: Wed, 07 Oct 2020 18:06:39 +0000
+Message-ID: <99971.patch.f31be2ec2576@nixpkgs.nixlore.dev>
 In-Reply-To: <99971@nixpkgs.nixlore.dev>
 References: <99971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99971/commits/921b15efe75dbde8b6f2e3bb85fe648cba73f0db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99971/commits/f31be2ec2576f787811ae1ddd900c322b84a5ab2
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nipype/default.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+ pkgs/development/python-modules/nipype/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/nipype/default.nix b/pkgs/development/python-modules/nipype/default.nix
-index 80ee7691a1a5..c621341b2f8b 100644
+index c621341b2f8b..2d8eaecf7753 100644
 --- a/pkgs/development/python-modules/nipype/default.nix
 +++ b/pkgs/development/python-modules/nipype/default.nix
-@@ -1,23 +1,19 @@
- { stdenv
- , buildPythonPackage
- , fetchPypi
--, isPy3k
--, isPy38
-+, isPy27
- # python dependencies
- , click
--, configparser ? null
- , dateutil
- , etelemetry
- , filelock
- , funcsigs
- , future
--, futures
- , mock
- , networkx
- , nibabel
- , numpy
- , packaging
--, pathlib2
- , prov
- , psutil
- , pybids
-@@ -39,8 +35,6 @@
+@@ -21,6 +21,7 @@
+ , pytest
+ , pytest_xdist
+ , pytest-forked
++, rdflib
+ , scipy
+ , simplejson
+ , traits
+@@ -33,6 +34,10 @@
+ , bash
+ , glibcLocales
  , callPackage
++# causes Python packaging conflict with any package requiring rdflib,
++# so use the unpatched rdflib by default (disables Nipype provenance tracking);
++# see https://github.com/nipy/nipype/issues/2888:
++, useNeurdflib ? false
  }:
  
--assert !isPy3k -> configparser != null;
--
  let
- 
-  # This is a temporary convenience package for changes waiting to be merged into the primary rdflib repo.
-@@ -51,6 +45,7 @@ in
- buildPythonPackage rec {
-   pname = "nipype";
-   version = "1.5.1";
-+  disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
-@@ -85,10 +80,6 @@ buildPythonPackage rec {
+@@ -69,7 +74,6 @@ buildPythonPackage rec {
+     funcsigs
+     future
+     networkx
+-    neurdflib
+     nibabel
+     numpy
+     packaging
+@@ -80,7 +84,7 @@ buildPythonPackage rec {
      simplejson
      traits
      xvfbwrapper
--  ] ++ stdenv.lib.optionals (!isPy3k) [
--    configparser
--    futures
--    pathlib2 # darwin doesn't receive this transitively, but it is in install_requires
-   ];
+-  ];
++  ] ++ [ (if useNeurdflib then neurdflib else rdflib) ];
  
    checkInputs = [
+     pybids
