@@ -1,31 +1,36 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] atlassian-confluence: 7.7.4 -> 7.8.0
-Date: Wed, 07 Oct 2020 13:00:42 +0000
-Message-ID: <99953@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] atlassian-confluence: 7.7.4 -> 7.8.0
+Date: Wed, 07 Oct 2020 13:00:43 +0000
+Message-ID: <99953.patch.28b60c1d06b8@nixpkgs.nixlore.dev>
+In-Reply-To: <99953@nixpkgs.nixlore.dev>
+References: <99953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99953/commits/28b60c1d06b8d5a504ea62468c9c9e31fc4a703d
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99953
-base-commit: 1426cabb5872cbe2862f3c79522f4117559bac0d
+ pkgs/servers/atlassian/confluence.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/atlassian/confluence.nix b/pkgs/servers/atlassian/confluence.nix
+index 2475c6c5aa6d..e6b0754639c5 100644
+--- a/pkgs/servers/atlassian/confluence.nix
++++ b/pkgs/servers/atlassian/confluence.nix
+@@ -8,11 +8,11 @@ assert withMysql -> (mysql_jdbc != null);
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "atlassian-confluence";
+-  version = "7.7.4";
++  version = "7.8.0";
+ 
+   src = fetchurl {
+     url = "https://product-downloads.atlassian.com/software/confluence/downloads/${pname}-${version}.tar.gz";
+-    sha256 = "1j9lr181ama7rfv76ikkvr0jkmc26ln1daqvspnsyamqwd03vh48";
++    sha256 = "0ivsbhb81v803dsx3c7vj4zbnhx8mr38nn9c45dfdp4lm6shsjq0";
+   };
+ 
+   buildPhase = ''
