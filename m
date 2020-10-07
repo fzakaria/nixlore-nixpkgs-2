@@ -1,39 +1,62 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "Pasquale" <p3dimaria@hotmail.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] gamehub: init at 0.16.0-1
-Date: Wed, 07 Oct 2020 14:03:50 +0000
-Message-ID: <99957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] gamehub: init at 0.16.0-1 [WIP]
+Date: Wed, 07 Oct 2020 14:03:51 +0000
+Message-ID: <99957.patch.8c94481c7076@nixpkgs.nixlore.dev>
+In-Reply-To: <99957@nixpkgs.nixlore.dev>
+References: <99957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99957/commits/8c94481c707603e7fb0c9f4621a610488b55e476
 X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-Gamehub is a game launcher supporting Steam,GOG and Humble Bundle
-
-###### Things done
-
-Compiles,but it cores dump with:
-```
-nix shell .#gamehub -c gamehub   
-Gtk-Message: 16:03:18.564: Failed to load module "appmenu-gtk-module"
-zsh: trace trap (core dumped)  nix shell .#gamehub -c gamehub
-```
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99957
-base-commit: 70a84cbb382e10decc2b7670350fb2b466ed0c16
+ pkgs/games/gamehub/default.nix  | 22 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/games/gamehub/default.nix
+
+diff --git a/pkgs/games/gamehub/default.nix b/pkgs/games/gamehub/default.nix
+new file mode 100644
+index 000000000000..0abcf97af811
+--- /dev/null
++++ b/pkgs/games/gamehub/default.nix
+@@ -0,0 +1,22 @@
++{ stdenv ,fetchFromGitHub ,
++  meson ,ninja ,vala ,pkg-config ,desktop-file-utils ,
++  glib ,gtk3 ,libgee ,libsoup ,json-glib ,sqlite ,webkitgtk ,libmanette ,libXtst
++}:
++stdenv.mkDerivation rec {
++  pname = "GameHub";
++  version = "0.16.0-1";
++  src = fetchFromGitHub {
++    owner = "tkashkin";
++    repo = pname;
++    rev = "${version}-master";
++    sha256 = "sha256-QcpqGydNkmAPrPxp/52+D6MS1I7k+CKHxr3/tpCukP8=";
++  };
++  nativeBuildInputs = [
++    meson ninja vala pkg-config desktop-file-utils
++
++  ];
++  propagatedBuildInputs = [
++    glib gtk3 libgee libsoup
++    json-glib sqlite webkitgtk libmanette libXtst
++  ];
++}
+\ No newline at end of file
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c38af6eced2d..9b41127b171f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18007,6 +18007,8 @@ in
+   };
+ 
+   fusionInventory = callPackage ../servers/monitoring/fusion-inventory { };
++  
++  gamehub = callPackage ../games/gamehub { };
+ 
+   gatling = callPackage ../servers/http/gatling { };
+ 
