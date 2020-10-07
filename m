@@ -1,86 +1,71 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "Dieken" <Dieken@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cyclone-scheme: init at 0.21
-Date: Wed, 07 Oct 2020 10:23:05 +0000
-Message-ID: <99939.patch.e3b083effc69@nixpkgs.nixlore.dev>
-In-Reply-To: <99939@nixpkgs.nixlore.dev>
-References: <99939@nixpkgs.nixlore.dev>
+Subject: noto-fonts-cjk doesn't include serif fonts
+Date: Wed, 07 Oct 2020 10:23:23 +0000
+Message-ID: <99940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99939/commits/e3b083effc69fa979760c97a0525ad090bb0adee
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99940
+X-GitHub-Login: Dieken
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../interpreters/cyclone/default.nix          | 47 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/interpreters/cyclone/default.nix
+**Describe the bug**
 
-diff --git a/pkgs/development/interpreters/cyclone/default.nix b/pkgs/development/interpreters/cyclone/default.nix
-new file mode 100644
-index 000000000000..5111cbeb2e3b
---- /dev/null
-+++ b/pkgs/development/interpreters/cyclone/default.nix
-@@ -0,0 +1,47 @@
-+{ stdenv, fetchFromGitHub, libck, darwin }:
-+
-+let
-+  version = "0.21";
-+  bootstrap = stdenv.mkDerivation {
-+    pname = "cyclone-bootstrap";
-+    inherit version;
-+
-+    src = fetchFromGitHub {
-+      owner = "justinethier";
-+      repo = "cyclone-bootstrap";
-+      rev = "v${version}";
-+      sha256 = "0bb3a7x7vzmdyhm4nilm8bcn4q50pwqryggnxz21n16v6xakwjmr";
-+    };
-+
-+    nativeBuildInputs = stdenv.lib.optionals stdenv.isDarwin [ darwin.cctools ];
-+
-+    buildInputs = [ libck ];
-+
-+    makeFlags = [ "PREFIX=${placeholder "out"}" ];
-+  };
-+in
-+stdenv.mkDerivation {
-+  pname = "cyclone";
-+  inherit version;
-+
-+  src = fetchFromGitHub {
-+    owner = "justinethier";
-+    repo = "cyclone";
-+    rev = "v${version}";
-+    sha256 = "1vb4yaprs2bwbxmxx2zkqvysxx8r9qww2q1nqkz8yps3ji715jw7";
-+  };
-+
-+  nativeBuildInputs = [ bootstrap ]
-+    ++ stdenv.lib.optionals stdenv.isDarwin [ darwin.cctools ];
-+
-+  buildInputs = [ libck ];
-+
-+  makeFlags = [ "PREFIX=${placeholder "out"}" ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = "https://justinethier.github.io/cyclone/";
-+    description = "A brand-new compiler that allows practical application development using R7RS Scheme";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ siraben ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b08c9fbfe0b3..b4231e264ab7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -979,6 +979,8 @@ in
- 
-   cue = callPackage ../development/tools/cue { };
- 
-+  cyclone-scheme = callPackage ../development/interpreters/cyclone { };
-+
-   deltachat-electron = callPackage
-     ../applications/networking/instant-messengers/deltachat-electron { };
- 
+According to https://packages.debian.org/sid/all/fonts-noto-cjk/filelist and https://packages.debian.org/sid/all/fonts-noto-cjk-extra/filelist,  noto-fonts-cjk should have 14 ttc files, but noto-fonts-cjk in nixpkgs downloads NotoSansCJK.ttc.zip from https://github.com/googlefonts/noto-cjk/tree/master, this zip files doesn't include serif fonts.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. nix-env -iA nixos.noto-fonts-cjk
+2. fc-list : family | grep 'Noto Serif CJK'
+
+**Expected behavior**
+
+It should output:
+```
+Noto Serif CJK KR,Noto Serif CJK KR Black
+Noto Serif CJK TC,Noto Serif CJK TC ExtraLight
+Noto Serif CJK JP,Noto Serif CJK JP Light
+Noto Serif CJK KR,Noto Serif CJK KR Medium
+Noto Serif CJK SC,Noto Serif CJK SC ExtraLight
+Noto Serif CJK JP
+Noto Serif CJK KR
+Noto Serif CJK TC,Noto Serif CJK TC Black
+Noto Serif CJK SC
+Noto Serif CJK TC
+Noto Serif CJK JP,Noto Serif CJK JP ExtraLight
+Noto Serif CJK SC,Noto Serif CJK SC SemiBold
+Noto Serif CJK SC,Noto Serif CJK SC Black
+Noto Serif CJK KR,Noto Serif CJK KR Light
+Noto Serif CJK TC,Noto Serif CJK TC Medium
+Noto Serif CJK TC,Noto Serif CJK TC Light
+Noto Serif CJK TC,Noto Serif CJK TC SemiBold
+Noto Serif CJK JP,Noto Serif CJK JP SemiBold
+Noto Serif CJK SC,Noto Serif CJK SC Medium
+Noto Serif CJK JP,Noto Serif CJK JP Black
+Noto Serif CJK SC,Noto Serif CJK SC Light
+Noto Serif CJK JP,Noto Serif CJK JP Medium
+Noto Serif CJK KR,Noto Serif CJK KR SemiBold
+Noto Serif CJK KR,Noto Serif CJK KR ExtraLight
+```
+
+**Notify maintainers**
+
+@mathnerd314 @emily 
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.68, NixOS, 20.03.3087.b4db68ff563 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.6`
+ - channels(root): `"nixos-20.03"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/99940
