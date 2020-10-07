@@ -1,37 +1,33 @@
-From: "toonn" <toonn@toonn.io>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wire-desktop: mac 3.18.3728 -> 3.20.3912
-Date: Wed, 07 Oct 2020 10:36:49 +0000
-Message-ID: <99941.patch.4448bd4e1068@nixpkgs.nixlore.dev>
-In-Reply-To: <99941@nixpkgs.nixlore.dev>
-References: <99941@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wire-desktop backport to release-20.09
+Date: Wed, 07 Oct 2020 10:37:25 +0000
+Message-ID: <99942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99941/commits/4448bd4e10687fe17c7aeeac16c2363695af2cbd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99942
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/wire-desktop/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-index df0d6356f73b..44aa3a6ac66f 100644
---- a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-@@ -22,12 +22,12 @@ let
-   pname = "wire-desktop";
- 
-   version = {
--    x86_64-darwin = "3.19.3799";
-+    x86_64-darwin = "3.20.3912";
-     x86_64-linux = "3.20.2934";
-   }.${system} or throwSystem;
- 
-   sha256 = {
--    x86_64-darwin = "1sv8n4g1pd4nwpwsg0m61zhrfjlh7sj29rnh46xjw1qg332g6cw9";
-+    x86_64-darwin = "1crkdqzq3iccxbrqlrar4ai43qzjsgd4hvcajgzmz2y33f30xgqr";
-     x86_64-linux = "0z6vrhzrhrrnl3swjbxrbl1dhk2fx86s45n2z2in2shdlv08dcx7";
-   }.${system} or throwSystem;
- 
+Backport of #99941.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99942
+base-commit: de4dc6b447a67a46c195101359c508fb464ae1bd
