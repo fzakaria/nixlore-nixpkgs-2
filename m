@@ -1,17 +1,15 @@
-From: "jorsn" <jorsn@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pyqt5: 5.14.2 -> 5.15.1
-Date: Wed, 07 Oct 2020 10:41:04 +0000
-Message-ID: <99933.c704851116@nixpkgs.nixlore.dev>
-In-Reply-To: <99933@nixpkgs.nixlore.dev>
-References: <99933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] firefox: add ltoSupport and enable it by default
+Date: Wed, 07 Oct 2020 10:49:58 +0000
+Message-ID: <99922.r503753974@nixpkgs.nixlore.dev>
+In-Reply-To: <99922@nixpkgs.nixlore.dev>
+References: <99922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99933#issuecomment-704851116
-X-GitHub-Login: jorsn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99922#pullrequestreview-503753974
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This does not solve #99937
-
-It cannot, because qt5 is overridden in `pythonInterpreters`.
+This actually looks good! I'll give it a test spin on our current firefox variants.
