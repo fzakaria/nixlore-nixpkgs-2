@@ -1,50 +1,34 @@
-From: "BK1603" <chouhan.shreyansh2702@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages_5_7: added ext4 swap fix patch to the kernel
-Date: Wed, 07 Oct 2020 01:07:16 +0000
-Message-ID: <99915.patch.cee5923348e6@nixpkgs.nixlore.dev>
-In-Reply-To: <99915@nixpkgs.nixlore.dev>
-References: <99915@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresqlPackages.pg_cron: 1.2.0 -> 1.3.0
+Date: Wed, 07 Oct 2020 01:07:52 +0000
+Message-ID: <99916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99915/commits/cee5923348e6f5c9466522fed7ada8b002fd5c09
-X-GitHub-Login: BK1603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99916
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/patches.nix | 10 ++++++++++
- pkgs/top-level/all-packages.nix           |  1 +
- 2 files changed, 11 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/kernel/patches.nix b/pkgs/os-specific/linux/kernel/patches.nix
-index 8ce1ac2b587c..9cc0a93b705e 100644
---- a/pkgs/os-specific/linux/kernel/patches.nix
-+++ b/pkgs/os-specific/linux/kernel/patches.nix
-@@ -92,4 +92,14 @@
-     name = "mac_nvme_t2";
-     patch = ./mac-nvme-t2.patch;
-   };
-+
-+  # https://github.com/NixOS/nixpkgs/issues/91986
-+  ext4_iomap_swap_activate = rec {
-+    name = "ext4_iomap_swap_activate";
-+    patch = fetchpatch {
-+      name = name + ".patch";
-+      url = "https://lore.kernel.org/lkml/20200904091653.1014334-1-riteshh@linux.ibm.com/raw";
-+      sha256 = "1fl34cx9nflnywmym118l7fbzbaz0g1b7q90hmaqm3w5apc8z235";
-+    };
-+  };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 60f13ff9ec37..a7f537f968d9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17804,6 +17804,7 @@ in
-       kernelPatches.bridge_stp_helper
-       kernelPatches.request_key_helper
-       kernelPatches.export_kernel_fpu_functions."5.3"
-+      kernelPatches.ext4_iomap_swap_activate
-     ];
-   };
- 
+###### Motivation for this change
+
+https://github.com/citusdata/pg_cron/releases/tag/v1.3.0
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99916
+base-commit: 86e6adc799ef0dd9019002f623f733973b6e46dd
