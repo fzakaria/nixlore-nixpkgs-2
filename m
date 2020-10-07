@@ -1,44 +1,65 @@
-From: "ryanorendorff" <ryanorendorff@users.noreply.github.com>
+From: "Ryan Orendorff" <12442942+ryanorendorff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pyopencl: enable package build for macOS
-Date: Wed, 07 Oct 2020 03:54:41 +0000
-Message-ID: <99921@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pyopencl: enable package build for macOS
+Date: Wed, 07 Oct 2020 03:54:42 +0000
+Message-ID: <99921.patch.26da0ea95ded@nixpkgs.nixlore.dev>
+In-Reply-To: <99921@nixpkgs.nixlore.dev>
+References: <99921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99921/commits/26da0ea95dedc32857ab9170c2578319cde2c8a7
 X-GitHub-Login: ryanorendorff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`pyopencl` can work on macOS (specifically Catalina), but did not build in nixpkgs due to a linux only optional dependency and missing header files. This PR enables pyopencl to be used on macOS.
-
-Tested using the following command from the root of the `nixpkgs` repo
-```
-nix-shell -E "with (import ./default.nix {}); (pkgs.python3.withPackages (p: with p; [numpy pyopencl setuptools])).env"
-```
-and then running the example on the front page of the `pyopencl` documentation: https://documen.tician.de/pyopencl/
-```
-wget https://documen.tician.de/pyopencl/_downloads/d058e815d3a1f246da550c694cce0c92/demo.py 
-python demo.py
-```
-Tested on macOS Catalina 10.15.5 and Nixos 20.03.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99921
-base-commit: 4022232b36d2f45828b24a2726e66ba7e210b1c5
+ pkgs/development/python-modules/pyopencl/default.nix | 9 +++++++--
+ pkgs/top-level/python-packages.nix                   | 4 +++-
+ 2 files changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyopencl/default.nix b/pkgs/development/python-modules/pyopencl/default.nix
+index b1e81140a906..d983e2bc14cc 100644
+--- a/pkgs/development/python-modules/pyopencl/default.nix
++++ b/pkgs/development/python-modules/pyopencl/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, stdenv
+ , fetchPypi
+ , buildPythonPackage
+ , Mako
+@@ -12,14 +13,18 @@
+ , opencl-headers
+ , ocl-icd
+ , pybind11
++, mesa_drivers
+ }:
+ 
+-buildPythonPackage rec {
++let
++  os-specific-buildInputs =
++    if stdenv.isDarwin then [ mesa_drivers.dev ] else [ ocl-icd ];
++in buildPythonPackage rec {
+   pname = "pyopencl";
+   version = "2021.1.4";
+ 
+   checkInputs = [ pytest ];
+-  buildInputs = [ opencl-headers ocl-icd pybind11 ];
++  buildInputs = [ opencl-headers pybind11 ] ++ os-specific-buildInputs;
+ 
+   propagatedBuildInputs = [ numpy cffi pytools decorator appdirs six Mako ];
+ 
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 39c7940c6102..3f71812e3860 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5837,7 +5837,9 @@ in {
+ 
+   phonemizer = callPackage ../development/python-modules/phonemizer { };
+ 
+-  pyopencl = callPackage ../development/python-modules/pyopencl { };
++  pyopencl = callPackage ../development/python-modules/pyopencl {
++    mesa_drivers = pkgs.mesa.drivers;
++  };
+ 
+   pyopengl = callPackage ../development/python-modules/pyopengl { };
+ 
