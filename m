@@ -1,31 +1,39 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pyqt5: 5.14.2 -> 5.15.1
-Date: Wed, 07 Oct 2020 09:33:29 +0000
-Message-ID: <99933@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3.pkgs.sip: 4.19.22 -> 4.19.24
+Date: Wed, 07 Oct 2020 09:33:30 +0000
+Message-ID: <99933.patch.8e41a44dc9b1@nixpkgs.nixlore.dev>
+In-Reply-To: <99933@nixpkgs.nixlore.dev>
+References: <99933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99933/commits/8e41a44dc9b1bc91f0d1129255e9d48b4e25f19c
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update pyqt and sip.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99933
-base-commit: 0504b01100c6a00e7c133ea8817806c80dca6388
+ pkgs/development/python-modules/sip/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/sip/default.nix b/pkgs/development/python-modules/sip/default.nix
+index 2bc8b70e4ca5..0027c1c0ba5f 100644
+--- a/pkgs/development/python-modules/sip/default.nix
++++ b/pkgs/development/python-modules/sip/default.nix
+@@ -2,14 +2,14 @@
+ 
+ buildPythonPackage rec {
+   pname = sip-module;
+-  version = "4.19.22";
++  version = "4.19.24";
+   format = "other";
+ 
+   disabled = isPyPy;
+ 
+   src = fetchurl {
+     url = "https://www.riverbankcomputing.com/static/Downloads/sip/${version}/sip-${version}.tar.gz";
+-    sha256 = "0idywc326l8v1m3maprg1aq2gph67mmnnsskvlwfx8n19s16idz1";
++    sha256 = "1ra15vb5i9gkg2vdvh16cq9x2mmzw1yi3xphxs8q34q1pf83gkgd";
+   };
+ 
+   configurePhase = ''
