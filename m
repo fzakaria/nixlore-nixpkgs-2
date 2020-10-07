@@ -1,24 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/45] pythonPackages: use latest qt version instead of 5.14
-Date: Wed, 07 Oct 2020 13:56:43 +0000
-Message-ID: <99956.rc501033525@nixpkgs.nixlore.dev>
-In-Reply-To: <99956.patch.dfcde0341f57@nixpkgs.nixlore.dev>
-References: <99956@nixpkgs.nixlore.dev> <99956.patch.dfcde0341f57@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] firefox: add ltoSupport and enable it by default
+Date: Wed, 07 Oct 2020 14:01:03 +0000
+Message-ID: <99922.c704956771@nixpkgs.nixlore.dev>
+In-Reply-To: <99922@nixpkgs.nixlore.dev>
+References: <99922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99956#discussion_r501033525
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99922#issuecomment-704956771
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -10213,10 +10213,9 @@ in
->    python3Packages = python3.pkgs;
->  
->    pythonInterpreters = callPackage ./../development/interpreters/python {
-> -    # Overrides that apply to all Python interpreters
-> +    # Overrides that apply to all Python interpreters and their packages
-> +    # Generally, this should be avoided.
-
-:green_heart:
+Each of the did build on my machine and appear to be working fine. I've not done any kind of benchmarks. The builds seem to take about 1 minute longer than usually on my 24 cores which is probably fine.
