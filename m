@@ -1,15 +1,17 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "wirew0rm" <wirew0rm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: show CanMultiSession again
-Date: Wed, 07 Oct 2020 11:54:29 +0000
-Message-ID: <99621.c704884101@nixpkgs.nixlore.dev>
-In-Reply-To: <99621@nixpkgs.nixlore.dev>
-References: <99621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] gnuradio: rewrite
+Date: Wed, 07 Oct 2020 11:56:17 +0000
+Message-ID: <99685.c704884963@nixpkgs.nixlore.dev>
+In-Reply-To: <99685@nixpkgs.nixlore.dev>
+References: <99685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99621#issuecomment-704884101
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99685#issuecomment-704884963
+X-GitHub-Login: wirew0rm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It might be good to know when we are able to drop this patch again and how to measure that. Simply adding more patches isn't going to sustainable on the long-run.
+Yep, I just made the same fix myself based on the information from the other referenced issues. So far everything seems to work, which is really great! Thanks for all the work you put into this.
+
+![image](https://user-images.githubusercontent.com/1202371/95327723-c5230f00-08a4-11eb-9b9a-f65b2872cbf8.png)
