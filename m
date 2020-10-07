@@ -1,62 +1,35 @@
-From: "pacien" <pacien.trangirard@pacien.net>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] i3status-rust: parameterise optional features (pulseaudio, notmuch)
-Date: Wed, 07 Oct 2020 18:38:34 +0000
-Message-ID: <99973.patch.91c93accfb44@nixpkgs.nixlore.dev>
-In-Reply-To: <99973@nixpkgs.nixlore.dev>
-References: <99973@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sogo: 5.0.0 -> 5.0.1
+Date: Wed, 07 Oct 2020 18:46:17 +0000
+Message-ID: <99974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99973/commits/91c93accfb44f982cc7ca93aa422550370233203
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99974
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../window-managers/i3/status-rust.nix        | 23 ++++++++++++++++---
- 1 file changed, 20 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/window-managers/i3/status-rust.nix b/pkgs/applications/window-managers/i3/status-rust.nix
-index 8bd3d581434e..6bb01ece0310 100644
---- a/pkgs/applications/window-managers/i3/status-rust.nix
-+++ b/pkgs/applications/window-managers/i3/status-rust.nix
-@@ -1,4 +1,11 @@
--{ stdenv, rustPlatform, fetchFromGitHub, pkgconfig, dbus, libpulseaudio }:
-+{ lib, rustPlatform, fetchFromGitHub, pkgconfig, dbus
-+, withPulseaudio ? true, libpulseaudio ? null
-+, withNotmuch ? false, notmuch ? null }:
-+
-+assert withPulseaudio -> libpulseaudio != null;
-+assert withNotmuch -> notmuch != null;
-+
-+with lib;
- 
- rustPlatform.buildRustPackage rec {
-   pname = "i3status-rust";
-@@ -13,14 +20,24 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoSha256 = "0jmmxld4rsjj6p5nazi3d8j1hh7r34q6kyfqq4wv0sjc77gcpaxd";
- 
-+  cargoBuildFlags = [
-+    "--no-default-features"
-+    "--features" (escapeShellArg (concatStringsSep " " (
-+      optional withPulseaudio "pulseaudio" ++
-+      optional withNotmuch "notmuch"
-+    )))
-+  ];
-+
-   nativeBuildInputs = [ pkgconfig ];
- 
--  buildInputs = [ dbus libpulseaudio ];
-+  buildInputs = [ dbus ]
-+    ++ optional withPulseaudio libpulseaudio
-+    ++ optional withNotmuch notmuch;
- 
-   # Currently no tests are implemented, so we avoid building the package twice
-   doCheck = false;
- 
--  meta = with stdenv.lib; {
-+  meta = {
-     description = "Very resource-friendly and feature-rich replacement for i3status";
-     homepage = "https://github.com/greshake/i3status-rust";
-     license = licenses.gpl3;
+Fixes the STARTTLS memory leak
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @ajs124 @herrwiese
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99974
+base-commit: 6545e9a69d5fb23bec0e1e1a2b546589e15b3b65
