@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wire-desktop backport to release-20.09
-Date: Wed, 07 Oct 2020 10:51:15 +0000
-Message-ID: <99942.c704855815@nixpkgs.nixlore.dev>
-In-Reply-To: <99942@nixpkgs.nixlore.dev>
-References: <99942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: ensure pipewire is only enabled with wayland & webrtc
+Date: Wed, 07 Oct 2020 10:51:47 +0000
+Message-ID: <99902.merged.1602067907@nixpkgs.nixlore.dev>
+In-Reply-To: <99902@nixpkgs.nixlore.dev>
+References: <99902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99942#issuecomment-704855815
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99902
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, this definitely needs to be merged into 20.09, as this release fixes a  security vulnerability
+Merged into master as bffeb5f0d37456fcf1bfebe2a928285bf9ab326a.
