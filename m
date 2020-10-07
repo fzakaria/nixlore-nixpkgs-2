@@ -1,33 +1,38 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "toonn" <toonn@toonn.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wire-desktop backport to release-20.09
-Date: Wed, 07 Oct 2020 10:37:25 +0000
-Message-ID: <99942@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wire-desktop: linux 3.18.2925 -> 3.20.2934
+Date: Wed, 07 Oct 2020 10:37:26 +0000
+Message-ID: <99942.patch.02743360a7e5@nixpkgs.nixlore.dev>
+In-Reply-To: <99942@nixpkgs.nixlore.dev>
+References: <99942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99942/commits/02743360a7e51a72063fbabbc6fc7d9a49d8f8b0
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport of #99941.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit ad9d115682b1ab97e435bc760eb37ee5a367fc23)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99942
-base-commit: de4dc6b447a67a46c195101359c508fb464ae1bd
+ .../networking/instant-messengers/wire-desktop/default.nix    | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
+index 48eb1ef202c0..a7b1d1fc1e04 100644
+--- a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
+@@ -22,12 +22,12 @@ let
+ 
+   version = {
+     x86_64-darwin = "3.19.3799";
+-    x86_64-linux = "3.19.2928";
++    x86_64-linux = "3.20.2934";
+   }.${system} or throwSystem;
+ 
+   sha256 = {
+     x86_64-darwin = "1sv8n4g1pd4nwpwsg0m61zhrfjlh7sj29rnh46xjw1qg332g6cw9";
+-    x86_64-linux = "038h1j59qfj5ckaxk823qpfflxay47v0jrqc0hmrdmnd2y59dpx7";
++    x86_64-linux = "0z6vrhzrhrrnl3swjbxrbl1dhk2fx86s45n2z2in2shdlv08dcx7";
+   }.${system} or throwSystem;
+ 
+   meta = with stdenv.lib; {
