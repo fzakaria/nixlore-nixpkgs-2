@@ -1,17 +1,35 @@
-From: "glittershark" <glittershark@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graalvm{8,11}-ce: init at 20.2.0
-Date: Wed, 07 Oct 2020 02:33:37 +0000
-Message-ID: <99631.c704655897@nixpkgs.nixlore.dev>
-In-Reply-To: <99631@nixpkgs.nixlore.dev>
-References: <99631@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flutter: Bump and add dart cache to flutter
+Date: Wed, 07 Oct 2020 02:58:59 +0000
+Message-ID: <99920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99631#issuecomment-704655897
-X-GitHub-Login: glittershark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99920
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you have a look if you are able to compile to llvm bytecode with the bundled llvm toolchain?
+###### Motivation for this change
+* Flutter requires dart-sdk cache to work propertly
+* bump flutter version to latest
 
-I'm not sure how to do this really - I'm only using this for native-image compilation of clojure jars, which is working perfectly off of this branch.
+Fixes #98405
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99920
+base-commit: ebe09a7ccc634bfad03d21e7a5f25923a451d875
