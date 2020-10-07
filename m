@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "gleber" <gleber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helio-workstation: 2.2 -> 3.1
-Date: Wed, 07 Oct 2020 14:01:09 +0000
-Message-ID: <94950.c704956826@nixpkgs.nixlore.dev>
-In-Reply-To: <94950@nixpkgs.nixlore.dev>
-References: <94950@nixpkgs.nixlore.dev>
+Subject: Re: erlang_odbc not building correctly on OSX/darwin
+Date: Wed, 07 Oct 2020 18:54:23 +0000
+Message-ID: <94644.c705129600@nixpkgs.nixlore.dev>
+In-Reply-To: <94644@nixpkgs.nixlore.dev>
+References: <94644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94950#issuecomment-704956826
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94644#issuecomment-705129600
+X-GitHub-Login: gleber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/328
+Sorry, I do not have macOS handy nowadays to test this stuff.
