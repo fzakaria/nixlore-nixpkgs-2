@@ -1,27 +1,27 @@
 From: "ardumont" <ardumont@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] mediatomb: Improve service + add gerbera support and tests
-Date: Wed, 07 Oct 2020 18:01:57 +0000
-Message-ID: <93450.rc501207379@nixpkgs.nixlore.dev>
-In-Reply-To: <93450.rc500955571@nixpkgs.nixlore.dev>
-References: <93450@nixpkgs.nixlore.dev> <93450.rc500955571@nixpkgs.nixlore.dev>
+Date: Wed, 07 Oct 2020 18:08:55 +0000
+Message-ID: <93450.rc501211438@nixpkgs.nixlore.dev>
+In-Reply-To: <93450.rc500956673@nixpkgs.nixlore.dev>
+References: <93450@nixpkgs.nixlore.dev> <93450.rc500956673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93450#discussion_r501207379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93450#discussion_r501211438
 X-GitHub-Login: ardumont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/misc/mediatomb.nix b/nixos/modules/services/misc/mediatomb.nix
-> @@ -108,46 +171,25 @@ let
-> [...]
-> -          <first-resource>yes</first-resource>
-> -          <accept-ogg-theora>yes</accept-ogg-theora>
-> -          <agent command="vlc" arguments="-I dummy %in --sout #transcode{venc=ffmpeg,vcodec=mp2v,vb=4096,fps=25,aenc=ffmpeg,acodec=mpga,ab=192,samplerate=44100,channels=2}:standard{access=file,mux=ps,dst=%out} vlc:quit"/>
-> -          <buffer size="14400000" chunk-size="512000" fill-size="120000"/>
-> -        </profile>
-> -      </profiles>
-> -    </transcoding>
-> +${transcodingConfig}
+> @@ -206,83 +257,129 @@ in {
+>  
+>        dataDir = mkOption {
+>          type = types.path;
+> -        default = "/var/lib/mediatomb";
+> +        default = "/var/lib/${name}";
+>          description = ''
+> -          The directory where mediatomb stores its state, data, etc.
+> +          The directory where ${name} stores its state, data, etc.
 
-Thanks for the link.
+I won't rename name because i don't want to change too much the existing part.
+I settled on using`{serverName}` in the description, does that sound good enough?
