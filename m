@@ -1,50 +1,15 @@
-From: "Dmitry Bogatov" <KAction@disroot.org>
+From: "ddennedy" <ddennedy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Unbreak haskellPackages.hpack-dhall
-Date: Wed, 07 Oct 2020 05:34:36 +0000
-Message-ID: <99926.patch.8c5302f58d73@nixpkgs.nixlore.dev>
-In-Reply-To: <99926@nixpkgs.nixlore.dev>
-References: <99926@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 93: shotcut-19.12.31: 1 advisory [5.9]
+Date: Wed, 07 Oct 2020 06:01:24 +0000
+Message-ID: <99851.c704713202@nixpkgs.nixlore.dev>
+In-Reply-To: <99851@nixpkgs.nixlore.dev>
+References: <99851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99926/commits/8c5302f58d73bb76f1137cda8f3ff7a2f89efd9a
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99851#issuecomment-704713202
+X-GitHub-Login: ddennedy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 8 ++++++++
- .../haskell-modules/configuration-hackage2nix.yaml        | 1 -
- 2 files changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 92319cc27f02..4fb510efed0b 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -137,6 +137,14 @@ self: super: {
-     then addBuildDepend super.halive pkgs.darwin.apple_sdk.frameworks.AppKit
-     else super.halive;
- 
-+  # Test suite fails due golden tests checking text representation
-+  # of normalized dhall expressions, and newer dhall versions format
-+  # differently.
-+  hpack-dhall =
-+    if pkgs.lib.versionOlder "0.5.2" super.hpack-dhall.version
-+    then throw "Drop dontCheck override for hpack-dhall > 0.5.2"
-+    else dontCheck super.hpack-dhall;
-+
-   barbly = addBuildDepend super.barbly pkgs.darwin.apple_sdk.frameworks.AppKit;
- 
-   # Hakyll's tests are broken on Darwin (3 failures); and they require util-linux
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index c77ce2f87421..59258182b994 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -6357,7 +6357,6 @@ broken-packages:
-   - hp2any-graph
-   - hp2any-manager
-   - hpack-convert
--  - hpack-dhall
-   - hpaco
-   - hpaco-lib
-   - hpage
+You can disable the upgrade prompt and corresponding Help menu item by defining `SHOTCUT_NOUPGRADE`, which you can by adding `DEFINES+=SHOTCUT_NOUPGRADE` to the qmake command line.
