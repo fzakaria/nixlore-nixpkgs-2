@@ -1,15 +1,25 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "hloeffler" <hloeffler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: suil-qt5: build failure, both in all-packages.nix and aliases.nix
-Date: Wed, 07 Oct 2020 15:11:46 +0000
-Message-ID: <99286.c705003146@nixpkgs.nixlore.dev>
-In-Reply-To: <99286@nixpkgs.nixlore.dev>
-References: <99286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Rgxg: init at 0.1.2
+Date: Wed, 07 Oct 2020 16:45:26 +0000
+Message-ID: <99422.rc501160022@nixpkgs.nixlore.dev>
+In-Reply-To: <99422.rc500621416@nixpkgs.nixlore.dev>
+References: <99422@nixpkgs.nixlore.dev> <99422.rc500621416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99286#issuecomment-705003146
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99422#discussion_r501160022
+X-GitHub-Login: hloeffler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we should get rid of the qt4 version and thus can have an attribute `suil` again?
+> diff --git a/pkgs/tools/text/rgxg/default.nix b/pkgs/tools/text/rgxg/default.nix
+> @@ -0,0 +1,19 @@
+> +{ stdenv, fetchurl }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "rgxg";
+> +  version = "0.1.2";
+> +
+> +  # fetchFromGitHub does not work because of how its build ( and leaveDotGit is considered bad )
+
+:-)
