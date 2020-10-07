@@ -1,38 +1,32 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.sphinx-argparse: reintroduce
-Date: Wed, 07 Oct 2020 21:16:13 +0000
-Message-ID: <99981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.sphinx-argparse: reintroduce
+Date: Wed, 07 Oct 2020 21:16:14 +0000
+Message-ID: <99981.patch.7621902c12b3@nixpkgs.nixlore.dev>
+In-Reply-To: <99981@nixpkgs.nixlore.dev>
+References: <99981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99981/commits/7621902c12b30438e0aa51892322ae290f2574bf
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 was accidently removed in 6b23dc8f965652ad7d246ae01d95c1d77eac904d
-
-closes: #99945
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-```
-https://github.com/NixOS/nixpkgs/pull/99981
-3 packages built:
-python27Packages.sphinx-argparse python37Packages.sphinx-argparse python38Packages.sphinx-argparse
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99981
-base-commit: 6545e9a69d5fb23bec0e1e1a2b546589e15b3b65
+ pkgs/top-level/python-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4928fdd7c16e..cda8e0237d80 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6718,6 +6718,8 @@ in {
+   else
+     callPackage ../development/python-modules/sphinx/2.nix { };
+ 
++  sphinx-argparse = callPackage ../development/python-modules/sphinx-argparse { };
++
+   sphinx-jinja = callPackage ../development/python-modules/sphinx-jinja { };
+ 
+   sphinx-navtree = callPackage ../development/python-modules/sphinx-navtree { };
