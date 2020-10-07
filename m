@@ -1,27 +1,33 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "alexbakker" <alexbakker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] draft: hunter: init at 1.3.5
-Date: Wed, 07 Oct 2020 09:40:34 +0000
-Message-ID: <99898.rc500876689@nixpkgs.nixlore.dev>
-In-Reply-To: <99898.rc500793048@nixpkgs.nixlore.dev>
-References: <99898@nixpkgs.nixlore.dev> <99898.rc500793048@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libsass-python: init at 0.20.1
+Date: Wed, 07 Oct 2020 09:45:40 +0000
+Message-ID: <99935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99898#discussion_r500876689
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99935
+X-GitHub-Login: alexbakker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/hunter/default.nix b/pkgs/applications/misc/hunter/default.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +    wrapProgram $out/bin/hunter --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0"
-> +  '';
-> +
-> +  cargoSha256 = "18ycj1f310s74gkjz2hh4dqzjb3bnxm683968l1cbxs7gq20jzx6";
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "The fastest file manager in the galaxy!";
-> +    homepage = https://github.com/rabite0/hunter;
+###### Motivation for this change
 
-Done.
+New package.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99935
+base-commit: 3b0886c9af7fadcb46fc04c28cf5b79280d38371
