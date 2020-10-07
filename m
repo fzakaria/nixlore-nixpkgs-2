@@ -1,15 +1,15 @@
-From: "bqv" <bqv@users.noreply.github.com>
+From: "NicolasGuilloux" <NicolasGuilloux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Giara init
-Date: Wed, 07 Oct 2020 22:43:14 +0000
-Message-ID: <99188.c705231564@nixpkgs.nixlore.dev>
-In-Reply-To: <99188@nixpkgs.nixlore.dev>
-References: <99188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Skipper: init at 3.2.25.1701
+Date: Wed, 07 Oct 2020 23:14:14 +0000
+Message-ID: <99233.c705241235@nixpkgs.nixlore.dev>
+In-Reply-To: <99233@nixpkgs.nixlore.dev>
+References: <99233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99188#issuecomment-705231564
-X-GitHub-Login: bqv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99233#issuecomment-705241235
+X-GitHub-Login: NicolasGuilloux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Atemu I see on your issue that you got this working, could you bump the rev?
+Do I have to ping somebody about this PR? I think the PR is ready to be merged.
