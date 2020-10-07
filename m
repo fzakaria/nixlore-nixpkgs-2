@@ -1,22 +1,31 @@
-From: "jorsn" <jorsn@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python packages depending on qt5, use qt514 while all-packages.nix defaults to qt515, causing incompatibilities.
-Date: Wed, 07 Oct 2020 12:08:38 +0000
-Message-ID: <99937.c704891240@nixpkgs.nixlore.dev>
-In-Reply-To: <99937@nixpkgs.nixlore.dev>
-References: <99937@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] micro: 2.0.7 -> 2.0.8
+Date: Wed, 07 Oct 2020 12:14:50 +0000
+Message-ID: <99949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99937#issuecomment-704891240
-X-GitHub-Login: jorsn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99949
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Applications can be overridden to use a different Qt, libraries cannot. – @FRidh 
+###### Motivation for this change
 
-Why? Because of Nixpkgs or because of the libraries themselves?
-I think, in Nixpkgs you can override the qt version python libraries use, but only cleanly by overriding python.
+###### Things done
 
-> If we think the libraries should be built with 5.15, and overridden for certain applications, then that is of course fine, and we should remove this override.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-If we think the libraries are compatible with 5.15. At least qtwebkit isn't, but this is a qt library anyway and it's probably best overridden for every application using it.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99949
+base-commit: 558303ba076e4affcc52a7d2f7d57308b29520f2
