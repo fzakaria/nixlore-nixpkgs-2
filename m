@@ -1,27 +1,31 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nzbhydra2: init at 3.8.0
-Date: Wed, 07 Oct 2020 14:23:57 +0000
-Message-ID: <99559.rc501055043@nixpkgs.nixlore.dev>
-In-Reply-To: <99559.rc499256940@nixpkgs.nixlore.dev>
-References: <99559@nixpkgs.nixlore.dev> <99559.rc499256940@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nano: 5.2 -> 5.3
+Date: Wed, 07 Oct 2020 14:24:29 +0000
+Message-ID: <99958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99559#discussion_r501055043
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99958
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/nzbhydra2.nix b/nixos/modules/services/misc/nzbhydra2.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +      [ "d '${cfg.dataDir}' 0700 ${cfg.user} ${cfg.group} - -" ];
-> +
-> +    systemd.services.nzbhydra2 = {
-> +      description = "NZBHydra2";
-> +      after = [ "network.target" ];
-> +      wantedBy = [ "multi-user.target" ];
-> +
-> +      serviceConfig = {
+###### Motivation for this change
 
-Thanks. I've applied the suggested starting point from that article
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99958
+base-commit: 9cc924a12a5c37cf9b19a927f399d66f94cf5588
