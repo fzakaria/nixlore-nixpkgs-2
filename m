@@ -1,31 +1,37 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/45] ffado: Use libsForQt5 (not 514)
-Date: Wed, 07 Oct 2020 13:53:32 +0000
-Message-ID: <99956.patch.5cbf0c1beb73@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/45] cura, curaLulzbot: Use qt5.15
+Date: Wed, 07 Oct 2020 13:53:33 +0000
+Message-ID: <99956.patch.f3e5c93d0309@nixpkgs.nixlore.dev>
 In-Reply-To: <99956@nixpkgs.nixlore.dev>
 References: <99956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99956/commits/5cbf0c1beb7307151809ed3cef2f43ef69324191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99956/commits/f3e5c93d03097b7d87d43fcceda330306ed4bc04
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Since now Python packages use qt5.15, this should too.
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 603d0828afc5..c5335fb17234 100644
+index c5335fb17234..30da6557018a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -17512,7 +17512,7 @@ in
+@@ -23325,11 +23325,11 @@ in
  
-   fatrace = callPackage ../os-specific/linux/fatrace { };
+   curaengine = callPackage ../applications/misc/curaengine { inherit (python3.pkgs) libarcus; };
  
--  ffado = libsForQt514.callPackage ../os-specific/linux/ffado {
-+  ffado = libsForQt5.callPackage ../os-specific/linux/ffado {
-     inherit (pkgs.linuxPackages) kernel;
-   };
-   libffado = ffado;
+-  cura = libsForQt514.callPackage ../applications/misc/cura { };
++  cura = libsForQt5.callPackage ../applications/misc/cura { };
+ 
+   curaPlugins = callPackage ../applications/misc/cura/plugins.nix { };
+ 
+-  curaLulzbot = libsForQt514.callPackage ../applications/misc/cura/lulzbot/default.nix { };
++  curaLulzbot = libsForQt5.callPackage ../applications/misc/cura/lulzbot/default.nix { };
+ 
+   curaByDagoma = callPackage ../applications/misc/curabydagoma { };
+ 
