@@ -1,32 +1,50 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "Dmitry Bogatov" <KAction@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Unbreak haskellPackages.hpack-dhall
-Date: Wed, 07 Oct 2020 05:34:35 +0000
-Message-ID: <99926@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Unbreak haskellPackages.hpack-dhall
+Date: Wed, 07 Oct 2020 05:34:36 +0000
+Message-ID: <99926.patch.8c5302f58d73@nixpkgs.nixlore.dev>
+In-Reply-To: <99926@nixpkgs.nixlore.dev>
+References: <99926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99926/commits/8c5302f58d73bb76f1137cda8f3ff7a2f89efd9a
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99926
-base-commit: c82027ce59a134c6d5c54df56ce1b0ba0e905d34
+ pkgs/development/haskell-modules/configuration-common.nix | 8 ++++++++
+ .../haskell-modules/configuration-hackage2nix.yaml        | 1 -
+ 2 files changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 92319cc27f02..4fb510efed0b 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -137,6 +137,14 @@ self: super: {
+     then addBuildDepend super.halive pkgs.darwin.apple_sdk.frameworks.AppKit
+     else super.halive;
+ 
++  # Test suite fails due golden tests checking text representation
++  # of normalized dhall expressions, and newer dhall versions format
++  # differently.
++  hpack-dhall =
++    if pkgs.lib.versionOlder "0.5.2" super.hpack-dhall.version
++    then throw "Drop dontCheck override for hpack-dhall > 0.5.2"
++    else dontCheck super.hpack-dhall;
++
+   barbly = addBuildDepend super.barbly pkgs.darwin.apple_sdk.frameworks.AppKit;
+ 
+   # Hakyll's tests are broken on Darwin (3 failures); and they require util-linux
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index c77ce2f87421..59258182b994 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -6357,7 +6357,6 @@ broken-packages:
+   - hp2any-graph
+   - hp2any-manager
+   - hpack-convert
+-  - hpack-dhall
+   - hpaco
+   - hpaco-lib
+   - hpage
