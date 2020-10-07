@@ -1,27 +1,22 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/keycloak: Init
-Date: Wed, 07 Oct 2020 17:04:50 +0000
-Message-ID: <99906.rc501172565@nixpkgs.nixlore.dev>
-In-Reply-To: <99906.rc500935349@nixpkgs.nixlore.dev>
-References: <99906@nixpkgs.nixlore.dev> <99906.rc500935349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asterisk: Bump all packages
+Date: Wed, 07 Oct 2020 17:04:51 +0000
+Message-ID: <99961.rc501172576@nixpkgs.nixlore.dev>
+In-Reply-To: <99961.patch.c5e8dbc4f1ee@nixpkgs.nixlore.dev>
+References: <99961@nixpkgs.nixlore.dev> <99961.patch.c5e8dbc4f1ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99906#discussion_r501172565
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99961#discussion_r501172576
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/keycloak.nix b/nixos/modules/services/web-apps/keycloak.nix
-> @@ -0,0 +1,441 @@
-> [...]
-> +            ExecStartPre = systemdPrefixScript "startPre" "+" (''
-> +              set -eu
-> +
-> +              if ! [[ -d /var/lib/keycloak/configuration ]]; then
-> +                  cp -r ${cfg.package}/standalone/configuration /var/lib/keycloak/
-> +              fi
-> +
-> +              if ! [[ -e ${cfg.databasePasswordFile} ]]; then
+> diff --git a/pkgs/servers/asterisk/default.nix b/pkgs/servers/asterisk/default.nix
+> @@ -78,14 +79,9 @@ let
+>      };
+>    };
+>  
+> -  pjproject_2_7_1 = fetchurl {
 
-I changed this for the `keycloak` unit, but I'm not sure that it's an improvement - instead of getting an error when the file doesn't exist you now get a silent error that looks like a success.
+why not just fetch this from github https://github.com/pjsip/pjproject/releases?
