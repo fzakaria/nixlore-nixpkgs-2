@@ -1,17 +1,32 @@
-From: "lihop" <lihop@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 93: shellinabox-2.20: 1 advisory [7.5]
-Date: Wed, 07 Oct 2020 05:02:32 +0000
-Message-ID: <99850.c704693301@nixpkgs.nixlore.dev>
-In-Reply-To: <99850@nixpkgs.nixlore.dev>
-References: <99850@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Unbreak haskellPackages.hpack-dhall
+Date: Wed, 07 Oct 2020 05:34:35 +0000
+Message-ID: <99926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99850#issuecomment-704693301
-X-GitHub-Login: lihop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99926
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This vulnerability was patched in https://github.com/NixOS/nixpkgs/pull/72620.
+###### Motivation for this change
 
-It appears that patch https://github.com/shellinabox/shellinabox/commit/4f0ecc31ac6f985e0dd3f5a52cbfc0e9251f6361 is version 2.21, however there is not yet a git tag or GitHub release for it and the `shellinaboxd --version` command still returns 2.20, which I have opened a PR for here: https://github.com/shellinabox/shellinabox/pull/489.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99926
+base-commit: c82027ce59a134c6d5c54df56ce1b0ba0e905d34
