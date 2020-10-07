@@ -1,15 +1,17 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "storvik" <storvik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.clifford: fix tests
-Date: Wed, 07 Oct 2020 13:10:14 +0000
-Message-ID: <98404.closed.1602076214@nixpkgs.nixlore.dev>
-In-Reply-To: <98404@nixpkgs.nixlore.dev>
-References: <98404@nixpkgs.nixlore.dev>
+Subject: Re: Should dart and cache be made available when installing Flutter?
+Date: Wed, 07 Oct 2020 20:04:06 +0000
+Message-ID: <98405.c705164027@nixpkgs.nixlore.dev>
+In-Reply-To: <98405@nixpkgs.nixlore.dev>
+References: <98405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98404
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98405#issuecomment-705164027
+X-GitHub-Login: storvik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Looks good @ericdallo, great work 👏 Closing this.
+
+Glad to see that you updated Flutter too. Out of curiosity, how much time does it usually take for changes to reach nixpkgs unstable?
