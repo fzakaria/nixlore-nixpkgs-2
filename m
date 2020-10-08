@@ -1,20 +1,34 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] spotify-unwrapped: 1.1.26.501.gbe11e53b-15 -> 1.1.42.622.gbd112320-37
-Date: Thu, 08 Oct 2020 21:35:47 +0000
-Message-ID: <99924.c705836571@nixpkgs.nixlore.dev>
-In-Reply-To: <99924@nixpkgs.nixlore.dev>
-References: <99924@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] pythonPackages.sievelib: fix build by adding patch
+Date: Thu, 08 Oct 2020 21:38:48 +0000
+Message-ID: <100054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99924#issuecomment-705836571
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100054
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@timokau Ok, noob question... I have this branch checked out but nix-shell is not doing what I'd expect:
-```
-nixpkgs on  upkeep-bot/spotify-unwrapped-1.1.42.622.gbd112320-37-1602046083 [?] took 27s 
-> nix-shell /home/skainswo/dev/nixpkgs -p spotify --pure         
-```
-gives me a shell with the old spotify version that still works. What's the right way to drop into a nix-shell with the development version?
+###### Motivation for this change
+ZHF: #97479
+
+Backport of #98016
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100054
+base-commit: 555375859b76416ffe42feecef738a4d153cc7dc
