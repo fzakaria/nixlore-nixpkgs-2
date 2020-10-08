@@ -1,34 +1,38 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] octoprint: assorted plugin maintenance
-Date: Thu, 08 Oct 2020 04:00:03 +0000
-Message-ID: <99998@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] octoprint.python.pkgs.displaylayerprogress: 1.23.2 -> 1.24.0
+Date: Thu, 08 Oct 2020 04:00:04 +0000
+Message-ID: <99998.patch.56c9f66a4281@nixpkgs.nixlore.dev>
+In-Reply-To: <99998@nixpkgs.nixlore.dev>
+References: <99998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99998/commits/56c9f66a4281ceade3dee035388dce58b4442989
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This was done while I was working on #98917, but didn't fit in that PR. I noticed a couple of the octoprint plugins were out of date, so I bumped them, and in the process added a new plugin that I need.
-
-All were tested and work.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99998
-base-commit: 8af4f1f3ea359acc93d767d97f2a6434140c38c4
+ pkgs/applications/misc/octoprint/plugins.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/octoprint/plugins.nix b/pkgs/applications/misc/octoprint/plugins.nix
+index ddf68b6f7c38..a7c70ccf7d3f 100644
+--- a/pkgs/applications/misc/octoprint/plugins.nix
++++ b/pkgs/applications/misc/octoprint/plugins.nix
+@@ -255,13 +255,13 @@ in {
+ 
+   displaylayerprogress = buildPlugin rec {
+     pname = "OctoPrint-DisplayLayerProgress";
+-    version = "1.23.2";
++    version = "1.24.0";
+ 
+     src = fetchFromGitHub {
+       owner = "OllisGit";
+       repo = pname;
+       rev = version;
+-      sha256 = "0yv8gy5dq0rl7zxkvqa98az391aiixl8wbzkyvbmpjar9r6whdzm";
++      sha256 = "1lbivg3rcjzv8zqvp8n8gcaczxdm7gvd5ihjb6jq0fgf958lv59n";
+     };
+ 
+     meta = with stdenv.lib; {
