@@ -1,15 +1,24 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] monero{,-gui}: 0.16.0.3 -> 0.17.0.1
-Date: Thu, 08 Oct 2020 15:34:42 +0000
-Message-ID: <99662.merged.1602171282@nixpkgs.nixlore.dev>
-In-Reply-To: <99662@nixpkgs.nixlore.dev>
-References: <99662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythia: 8.244 -> 8.303
+Date: Thu, 08 Oct 2020 15:38:26 +0000
+Message-ID: <99993.rc501819767@nixpkgs.nixlore.dev>
+In-Reply-To: <99993.rc501454968@nixpkgs.nixlore.dev>
+References: <99993@nixpkgs.nixlore.dev> <99993.rc501454968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99662
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99993#discussion_r501819767
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c9ffeeda141636e96c33aadbefa30c7c3ac681a.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -26755,7 +26755,9 @@ in
+>  
+>    nlojet = callPackage ../development/libraries/physics/nlojet { };
+>  
+> -  pythia = callPackage ../development/libraries/physics/pythia { };
+> +  pythia = callPackage ../development/libraries/physics/pythia {
+> +    hepmc = hepmc2;
+
+It's not restricted, just that the default is unchanged. `pythia.override { hepmc=hepmc3; }` will compile fine.
