@@ -1,17 +1,15 @@
-From: "dmjio" <dmjio@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] packetdrill: 1.0 -> unstable-2020-08-22, fix build
-Date: Thu, 08 Oct 2020 19:07:16 +0000
-Message-ID: <100044.r505085217@nixpkgs.nixlore.dev>
-In-Reply-To: <100044@nixpkgs.nixlore.dev>
-References: <100044@nixpkgs.nixlore.dev>
+Subject: Re: kdeconnect is broken in 20.09
+Date: Thu, 08 Oct 2020 19:09:16 +0000
+Message-ID: <99951.c705766420@nixpkgs.nixlore.dev>
+In-Reply-To: <99951@nixpkgs.nixlore.dev>
+References: <99951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100044#pullrequestreview-505085217
-X-GitHub-Login: dmjio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99951#issuecomment-705766420
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dmjio <dmjio@users.noreply.github.com>
+Fixed in https://invent.kde.org/network/kdeconnect-kde/-/merge_requests/328
