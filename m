@@ -1,15 +1,18 @@
-From: "ggreif" <ggreif@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages_11: 11.0.0rc5 -> 11.0.0, enable on Darwin
-Date: Thu, 08 Oct 2020 07:09:46 +0000
-Message-ID: <99984.c705378162@nixpkgs.nixlore.dev>
-In-Reply-To: <99984@nixpkgs.nixlore.dev>
-References: <99984@nixpkgs.nixlore.dev>
+Subject: Re: [20.09] electrum: qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
+Date: Thu, 08 Oct 2020 07:18:01 +0000
+Message-ID: <99982.c705381929@nixpkgs.nixlore.dev>
+In-Reply-To: <99982@nixpkgs.nixlore.dev>
+References: <99982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99984#issuecomment-705378162
-X-GitHub-Login: ggreif
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99982#issuecomment-705381929
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DieGoldeneEnte this builds now for Darwin, but stopped working for Linux. I have no clue why.
+```
+nix run nixpkgs.electrum --command electrum
+```
+Curiously, works for me on Wayland (sway)
