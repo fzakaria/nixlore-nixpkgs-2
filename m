@@ -1,23 +1,17 @@
-From: "trepetti" <trepetti@users.noreply.github.com>
+From: "jeremyschlatter" <jeremyschlatter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fujprog: 4.6 -> 4.8
-Date: Thu, 08 Oct 2020 17:32:57 +0000
-Message-ID: <99995.rc501893227@nixpkgs.nixlore.dev>
-In-Reply-To: <99995.rc501516030@nixpkgs.nixlore.dev>
-References: <99995@nixpkgs.nixlore.dev> <99995.rc501516030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pm2: init at 4.5.0
+Date: Thu, 08 Oct 2020 17:33:11 +0000
+Message-ID: <99992.c705718473@nixpkgs.nixlore.dev>
+In-Reply-To: <99992@nixpkgs.nixlore.dev>
+References: <99992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99995#discussion_r501893227
-X-GitHub-Login: trepetti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99992#issuecomment-705718473
+X-GitHub-Login: jeremyschlatter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/fujprog/default.nix b/pkgs/development/tools/misc/fujprog/default.nix
-> @@ -25,13 +26,13 @@ stdenv.mkDerivation rec {
->    buildInputs = [
->      libftdi1
->      libusb-compat-0_1
-> -  ];
-> +  ] ++ stdenv.lib.optionals stdenv.isDarwin darwin.apple_sdk.frameworks.IOKit;
+Whoops, I didn't notice those other pm2 PRs when I opened this. Thanks for linking them.
 
-Thank you! Fixed.
+Tempted to close this one, but I'll leave it open for now in case it's easier to merge. (The other two currently have merge conflicts.)
