@@ -1,15 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_Revert_"pythonPackages.afdko:_3.5.0_=E2=86=92_3?= =?utf-8?q?.5.1"?=
-Date: Thu, 08 Oct 2020 14:20:19 +0000
-Message-ID: <100035.merged.1602166819@nixpkgs.nixlore.dev>
-In-Reply-To: <100035@nixpkgs.nixlore.dev>
-References: <100035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnupg: put libexec tools (eg. gpg-preset-passphrase) in PATH
+Date: Thu, 08 Oct 2020 14:28:27 +0000
+Message-ID: <100031.c705608994@nixpkgs.nixlore.dev>
+In-Reply-To: <100031@nixpkgs.nixlore.dev>
+References: <100031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100031#issuecomment-705608994
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bed1a9ea5fe8f9730b49d3c8b0768a5b9ca0f7c2.
+Can we please add the motivation directly to the commit message? This is really helpful from looking back at things. Maybe also in the comment. Currently it seems un-intuitive to me why anyone should symlink libexec to bin in gnupg (by just reading the expression)
