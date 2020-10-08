@@ -1,15 +1,27 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Drop spidermonkey from aliases
-Date: Thu, 08 Oct 2020 12:16:57 +0000
-Message-ID: <100026.merged.1602159417@nixpkgs.nixlore.dev>
-In-Reply-To: <100026@nixpkgs.nixlore.dev>
-References: <100026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] feat/ Added nb
+Date: Thu, 08 Oct 2020 12:18:28 +0000
+Message-ID: <100019.rc501674486@nixpkgs.nixlore.dev>
+In-Reply-To: <100019.patch.a3bb8ff2eeb4@nixpkgs.nixlore.dev>
+References: <100019@nixpkgs.nixlore.dev> <100019.patch.a3bb8ff2eeb4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100026
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100019#discussion_r501674486
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b836d199bfd1643df7dc738cb3716105a1fe2556.
+> diff --git a/pkgs/tools/misc/nb/default.nix b/pkgs/tools/misc/nb/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  };
+> +
+> +  dontBuild = true;
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin ;
+> +    chmod +x nb ;
+> +    cp nb $out/bin/nb ;
+
+What is the reason for the spaces in front of the `;`?
