@@ -1,15 +1,15 @@
 From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] notmuch: 0.30.1c80020 -> 0.31
-Date: Thu, 08 Oct 2020 16:11:58 +0000
-Message-ID: <99712.merged.1602173518@nixpkgs.nixlore.dev>
+Date: Thu, 08 Oct 2020 16:12:50 +0000
+Message-ID: <99712.c705674240@nixpkgs.nixlore.dev>
 In-Reply-To: <99712@nixpkgs.nixlore.dev>
 References: <99712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99712#issuecomment-705674240
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02a318d3f3cc62ba3ef2cbe6ed7b484d2f185871.
+Backported as 31cf6ac8d8eb31baf341d6c66829f73789899d2e
