@@ -1,23 +1,15 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythia: 8.244 -> 8.303
-Date: Thu, 08 Oct 2020 05:24:34 +0000
-Message-ID: <99993.r504436477@nixpkgs.nixlore.dev>
-In-Reply-To: <99993@nixpkgs.nixlore.dev>
-References: <99993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cirq: 0.8.2 -> 0.9.1
+Date: Thu, 08 Oct 2020 05:27:11 +0000
+Message-ID: <100000.c705338179@nixpkgs.nixlore.dev>
+In-Reply-To: <100000@nixpkgs.nixlore.dev>
+References: <100000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99993#pullrequestreview-504436477
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100000#issuecomment-705338179
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* [x] Diff LGTM minus comment on hepmc version locking.
-* [x] Commits LGTM
-* [x] Builds via ``nix-review`` on ``x86_64-linux``:
-
-```
-https://github.com/NixOS/nixpkgs/pull/99993
-2 packages built:
-pythia sacrifice
-```
+congratulations! you're the 100,000th issue/PR :)
