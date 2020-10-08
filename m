@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] palemoon: 28.13.0 -> 28.14.2
-Date: Thu, 08 Oct 2020 04:17:05 +0000
-Message-ID: <99536.c705318708@nixpkgs.nixlore.dev>
-In-Reply-To: <99536@nixpkgs.nixlore.dev>
-References: <99536@nixpkgs.nixlore.dev>
+Subject: Re: picard crashes: Could not find the Qt platform plugin "xcb"
+Date: Thu, 08 Oct 2020 12:46:06 +0000
+Message-ID: <99458.c705543583@nixpkgs.nixlore.dev>
+In-Reply-To: <99458@nixpkgs.nixlore.dev>
+References: <99458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99536#issuecomment-705318708
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99458#issuecomment-705543583
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is the mainstream pointing to use GTK3 in the future?
+fix in https://github.com/NixOS/nixpkgs/pull/99956
