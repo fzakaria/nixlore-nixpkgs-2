@@ -1,23 +1,51 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "EuAndreh" <EuAndreh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] palemoon: 28.13.0 -> 28.14.2
-Date: Thu, 08 Oct 2020 17:37:20 +0000
-Message-ID: <99536.c705720553@nixpkgs.nixlore.dev>
-In-Reply-To: <99536@nixpkgs.nixlore.dev>
-References: <99536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sphinx-intl: init at 2.0.1
+Date: Thu, 08 Oct 2020 17:45:07 +0000
+Message-ID: <99544.c705724453@nixpkgs.nixlore.dev>
+In-Reply-To: <99544@nixpkgs.nixlore.dev>
+References: <99544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99536#issuecomment-705720553
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99544#issuecomment-705724453
+X-GitHub-Login: EuAndreh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is the mainstream pointing to use GTK3 in the future?
+Ivar <notifications@github.com> writes:
 
-There's a [tracking issue](https://github.com/MoonchildProductions/Pale-Moon/issues/1719) for an officially sanctioned GTK3 build for the 29.0.0 milestone, the current official build instructions already contain switches for enabling it. The (current) plan for the official releases are:
+> @IvarWithoutBones commented on this pull request.
+>
+>
+>
+>> +buildPythonPackage rec {
+> +  pname = "sphinx-intl";
+> +  version = "2.0.1";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "1d1q0sanjp4nkfvhsxi75zf3xjyyi8nzxvl3v7l0jy9ld70nwnmj";
+> +  };
+> +
+> +  propagatedBuildInputs = [ Babel click sphinx ];
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Translation support for Sphinx";
+> +    homepage = "https://github.com/sphinx-doc/sphinx-intl";
+> +    license = licenses.bsd2;
+> +    maintainers = with lib.maintainers; [ euandreh ];
+>
+> `lib` is not required here, as its already in scope due to the `with stdenv.lib;` above.
 
-> **Linux 32bit** / EL 6 build env / GCC 4.9 / GTK 2.24 / Minimum glibc 2.12 / Ends November 30th, 2020
-> **Current Linux 64bit (GTK2 Version)** / EL 7 build env / GCC 7 or 8 / GTK 2.24 / Minimum glibc 2.17 / Ends June 30th, 2024
-> **Future Linux 64bit GTK3 Version** / EL 8 build env / GCC 8+ / GTK 3.22 / Minimum glibc 2.28 / Ends whenever EL 8 does
+👍
 
-My plan was to switch our builds over to GCC8 and GTK3 once upstream ship an official GTK3 binary of their own, just to be safe. GTK2 is fine for me until then.
+I've rebased again.
+
+> ```suggestion
+>     maintainers = with maintainers; [ euandreh ];
+> ```
+>
+> --
+> You are receiving this because you authored the thread.
+> Reply to this email directly or view it on GitHub:
+> https://github.com/NixOS/nixpkgs/pull/99544#pullrequestreview-505007301
