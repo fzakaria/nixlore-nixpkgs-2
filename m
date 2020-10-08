@@ -1,68 +1,33 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythia: add hepmc3 support
-Date: Thu, 08 Oct 2020 02:41:59 +0000
-Message-ID: <99993.patch.72e7d87b01d5@nixpkgs.nixlore.dev>
-In-Reply-To: <99993@nixpkgs.nixlore.dev>
-References: <99993@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] arrow-cpp: 1.0.0 -> 1.0.1
+Date: Thu, 08 Oct 2020 02:43:35 +0000
+Message-ID: <99994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99993/commits/72e7d87b01d52968ca018e9b54f433abfb7994dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99994
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/physics/pythia/default.nix | 11 +++++++----
- pkgs/top-level/all-packages.nix                       |  4 +++-
- 2 files changed, 10 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/physics/pythia/default.nix b/pkgs/development/libraries/physics/pythia/default.nix
-index 3105476c8429..53b2889a25c8 100644
---- a/pkgs/development/libraries/physics/pythia/default.nix
-+++ b/pkgs/development/libraries/physics/pythia/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, boost, fastjet, hepmc2, lhapdf, rsync, zlib }:
-+{ stdenv, fetchurl, boost, fastjet, hepmc, lhapdf, rsync, zlib }:
- 
- stdenv.mkDerivation rec {
-   pname = "pythia";
-@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
-     sha256 = "0gli6zf8931i7kyminppisc9d0q69xxnalvhld5fgnkh4q82nz6d";
-   };
- 
--  buildInputs = [ boost fastjet hepmc2 zlib rsync lhapdf ];
-+  buildInputs = [ boost fastjet hepmc zlib rsync lhapdf ];
- 
-   preConfigure = ''
-     patchShebangs ./configure
-@@ -17,9 +17,12 @@ stdenv.mkDerivation rec {
- 
-   configureFlags = [
-     "--enable-shared"
--    "--with-hepmc2=${hepmc2}"
-     "--with-lhapdf6=${lhapdf}"
--  ];
-+  ] ++ (if stdenv.lib.versions.major hepmc.version == "3" then [
-+    "--with-hepmc3=${hepmc}"
-+  ] else [
-+    "--with-hepmc2=${hepmc}"
-+  ]);
- 
-   enableParallelBuilding = true;
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ab0a1cf5c2f5..c026c8b678c6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -26755,7 +26755,9 @@ in
- 
-   nlojet = callPackage ../development/libraries/physics/nlojet { };
- 
--  pythia = callPackage ../development/libraries/physics/pythia { };
-+  pythia = callPackage ../development/libraries/physics/pythia {
-+    hepmc = hepmc2;
-+  };
- 
-   rivet = callPackage ../development/libraries/physics/rivet {
-     hepmc = hepmc2;
+A bugfix release: https://github.com/apache/arrow/blob/apache-arrow-1.0.1/CHANGELOG.md
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/99994
+base-commit: c6a937ed222146f3397d77ec4507a2f7e40927a8
