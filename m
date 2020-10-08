@@ -1,31 +1,54 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] munt: 2.4.0 -> 2.4.1
-Date: Thu, 08 Oct 2020 05:59:37 +0000
-Message-ID: <100008@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] munt: 2.4.0 -> 2.4.1
+Date: Thu, 08 Oct 2020 05:59:38 +0000
+Message-ID: <100008.patch.5cd29482e439@nixpkgs.nixlore.dev>
+In-Reply-To: <100008@nixpkgs.nixlore.dev>
+References: <100008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100008/commits/5cd29482e43995db8761835dcf0c66933b342107
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100008
-base-commit: 4f36ce4affb13c8b165c6f8e3d2b1489698af35d
+ pkgs/applications/audio/munt/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/audio/munt/default.nix b/pkgs/applications/audio/munt/default.nix
+index bf9710fb17ee..2e072efe7991 100644
+--- a/pkgs/applications/audio/munt/default.nix
++++ b/pkgs/applications/audio/munt/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, mkDerivation, fetchFromGitHub, cmake, qtbase, alsaLib, makeDesktopItem }:
++{ stdenv, mkDerivation, fetchFromGitHub, cmake, qtbase, alsaLib, makeDesktopItem, libjack2 }:
+ 
+ let
+   desktopItem = makeDesktopItem rec {
+@@ -9,14 +9,14 @@ let
+     categories = "Audio;AudioVideo;";
+   };
+ in mkDerivation rec {
+-  version = "2.4.0";
++  version = "2.4.1";
+   pname = "munt";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = with stdenv.lib.versions; "libmt32emu_${major version}_${minor version}_${patch version}";
+-    sha256 = "0521i7js5imlsxj6n7181w5szfjikam0k4vq1d2ilkqgcwrkg6ln";
++    sha256 = "0bszhkbz24hhx32f973l6h5lkyn4lxhqrckiwmv765d1sba8n5bk";
+   };
+ 
+   postInstall = ''
+@@ -26,7 +26,7 @@ in mkDerivation rec {
+   dontFixCmake = true;
+ 
+   nativeBuildInputs = [ cmake ];
+-  buildInputs = [ qtbase alsaLib ];
++  buildInputs = [ qtbase alsaLib libjack2 ];
+ 
+   meta = with stdenv.lib; {
+     description = "Multi-platform software synthesiser emulating Roland MT-32, CM-32L, CM-64 and LAPC-I devices";
