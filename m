@@ -1,90 +1,77 @@
 From: "Austin Butler" <austinabutler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.libcst: 0.3.12 -> 0.3.13
-Date: Thu, 08 Oct 2020 06:25:57 +0000
-Message-ID: <100009.patch.2949855bc335@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.google_cloud_asset: fix build, 2.0.0 -> 2.1.0
+Date: Thu, 08 Oct 2020 06:25:58 +0000
+Message-ID: <100009.patch.f99d700e2dbe@nixpkgs.nixlore.dev>
 In-Reply-To: <100009@nixpkgs.nixlore.dev>
 References: <100009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100009/commits/2949855bc335de27185f03681c0cadb25d2def50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100009/commits/f99d700e2dbe9e4cc86688ce684faa54b96dc5c6
 X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/libcst/default.nix         | 55 +++++++++++--------
- 1 file changed, 31 insertions(+), 24 deletions(-)
+ .../google_cloud_asset/default.nix            | 39 +++++++++++--------
+ 1 file changed, 22 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/python-modules/libcst/default.nix b/pkgs/development/python-modules/libcst/default.nix
-index 5f4fec2612a0..e0ea0e332af6 100644
---- a/pkgs/development/python-modules/libcst/default.nix
-+++ b/pkgs/development/python-modules/libcst/default.nix
-@@ -1,36 +1,43 @@
+diff --git a/pkgs/development/python-modules/google_cloud_asset/default.nix b/pkgs/development/python-modules/google_cloud_asset/default.nix
+index 927ad94e78f1..b1366c0d35cf 100644
+--- a/pkgs/development/python-modules/google_cloud_asset/default.nix
++++ b/pkgs/development/python-modules/google_cloud_asset/default.nix
+@@ -1,32 +1,37 @@
 -{ stdenv
 -, buildPythonPackage
 -, fetchPypi
--, typing-inspect
--, pyyaml
--, isPy3k
+-, enum34
+-, grpc_google_iam_v1
+-, google_api_core
+-, pytest
+-, mock
 -}:
-+{ lib, buildPythonPackage, fetchFromGitHub, pythonOlder, black, isort
-+, pytestCheckHook, pyyaml, typing-extensions, typing-inspect }:
++{ stdenv, buildPythonPackage, fetchPypi, pythonOlder, grpc_google_iam_v1
++, google_api_core, google-cloud-access-context-manager, google-cloud-org-policy
++, libcst, proto-plus, pytest, pytest-asyncio, pytestCheckHook, mock }:
  
  buildPythonPackage rec {
-   pname = "libcst";
--  version = "0.3.12";
-+  version = "0.3.13";
+   pname = "google-cloud-asset";
+-  version = "2.0.0";
++  version = "2.1.0";
  
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "1zgwxdbhz2ljl0yzbrn1f4f464rjphx0j6r4qq0csax3m4wp50x1";
-+  # Some files for tests missing from PyPi
-+  # https://github.com/Instagram/LibCST/issues/331
-+  src = fetchFromGitHub {
-+    owner = "instagram";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0pbddjrsqj641mr6zijk2phfn15dampbx268zcws4bhhhnrxlj65";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "fd4c0f7f61a8a1c5907cd6cc27a028b16236bf3d982ff412df0d2c981cef5ae5";
++    sha256 = "14r77bcxy7bmqhmz2hzcf3km2y4vivf5sfzgqjwlyynaydhn4f6j";
    };
  
--  # The library uses type annotation syntax.
--  disabled = !isPy3k;
+-  checkInputs = [ pytest mock ];
+-  propagatedBuildInputs = [ enum34 grpc_google_iam_v1 google_api_core ];
 +  disabled = pythonOlder "3.6";
  
--  propagatedBuildInputs = [ typing-inspect pyyaml ];
-+  propagatedBuildInputs = [ pyyaml typing-inspect ];
+-  checkPhase = ''
+-    pytest tests/unit
++  checkInputs = [ mock pytest-asyncio pytestCheckHook ];
++  disabledTests = [ "asset_service_transport_auth_adc" ];
++  propagatedBuildInputs = [
++    grpc_google_iam_v1
++    google_api_core
++    google-cloud-access-context-manager
++    google-cloud-org-policy
++    libcst
++    proto-plus
++  ];
 +
-+  checkInputs = [ black isort pytestCheckHook ];
-+
-+  # https://github.com/Instagram/LibCST/issues/346
-+  # https://github.com/Instagram/LibCST/issues/347
++  # Remove tests intended to be run in VPC
 +  preCheck = ''
-+    python -m libcst.codegen.generate visitors
-+    python -m libcst.codegen.generate return_types
-+    rm libcst/tests/test_fuzz.py
-+    rm libcst/tests/test_pyre_integration.py
-+    rm libcst/metadata/tests/test_full_repo_manager.py
-+    rm libcst/metadata/tests/test_type_inference_provider.py
-+  '';
++    rm -rf tests/system
+   '';
  
--  # Test fails with ValueError: No data_provider tests were created for
--  # test_type_availability! Please double check your data.
--  # The tests appear to be doing some dynamic introspection, not sure what is
--  # going on there.
--  doCheck = false;
-   pythonImportsCheck = [ "libcst" ];
- 
--  meta = with stdenv.lib; {
--    description = "A concrete syntax tree parser and serializer library for Python that preserves many aspects of Python's abstract syntax tree";
--    homepage = "https://libcst.readthedocs.io/en/latest/";
--    license = with licenses; [mit asl20 psfl];
--    maintainers = [ maintainers.ruuda ];
-+  meta = with lib; {
-+    description =
-+      "A Concrete Syntax Tree (CST) parser and serializer library for Python.";
-+    homepage = "https://github.com/Instagram/libcst";
-+    license = with licenses; [ mit asl20 psfl ];
-+    maintainers = with maintainers; [ maintainers.ruuda ];
+   meta = with stdenv.lib; {
+-    description = "Cloud Asset API API client library";
+-    homepage = "https://github.com/GoogleCloudPlatform/google-cloud-python";
++    description = "Python Client for Google Cloud Asset API";
++    homepage = "https://github.com/googleapis/python-asset";
+     license = licenses.asl20;
+     maintainers = [ maintainers.costrouc ];
    };
- }
