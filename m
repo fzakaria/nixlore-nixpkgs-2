@@ -1,35 +1,33 @@
-From: "CreativeCactus" <CreativeCactus@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] fix/ Style
-Date: Thu, 08 Oct 2020 08:54:29 +0000
-Message-ID: <100019.patch.a3bb8ff2eeb4@nixpkgs.nixlore.dev>
-In-Reply-To: <100019@nixpkgs.nixlore.dev>
-References: <100019@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gpxsee: 7.32 -> 7.33
+Date: Thu, 08 Oct 2020 08:57:12 +0000
+Message-ID: <100020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100019/commits/a3bb8ff2eeb413eadee007df3595b8d14fca745a
-X-GitHub-Login: CreativeCactus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100020
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/nb/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+[Changelog](https://build.opensuse.org/package/view_file/home:tumic:GPXSee/gpxsee/gpxsee.changes):
 
-diff --git a/pkgs/tools/misc/nb/default.nix b/pkgs/tools/misc/nb/default.nix
-index b82e17b5a3ef..53e1d1450674 100644
---- a/pkgs/tools/misc/nb/default.nix
-+++ b/pkgs/tools/misc/nb/default.nix
-@@ -15,9 +15,9 @@ in stdenv.mkDerivation {
-   dontBuild = true;
- 
-   installPhase = ''
--    mkdir -p $out/bin ;
--    chmod +x nb ;
--    cp nb $out/bin/nb ;
-+    mkdir -p $out/bin;
-+    chmod +x nb;
-+    cp nb $out/bin/nb;
-   '';
- 
-   meta = with stdenv.lib; {
+> * Added PNG export.
+
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100020
+base-commit: afa12b1128d5f4d21bb9916132b0666bc1a1014d
