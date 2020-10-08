@@ -1,23 +1,15 @@
-From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-ndi: 4.7.1 -> 4.9.1
-Date: Thu, 08 Oct 2020 01:47:55 +0000
-Message-ID: <99683.rc501403182@nixpkgs.nixlore.dev>
-In-Reply-To: <99683.rc501392862@nixpkgs.nixlore.dev>
-References: <99683@nixpkgs.nixlore.dev> <99683.rc501392862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpcurl: 1.4.0 -> 1.7.0
+Date: Thu, 08 Oct 2020 02:21:58 +0000
+Message-ID: <99686.merged.1602123718@nixpkgs.nixlore.dev>
+In-Reply-To: <99686@nixpkgs.nixlore.dev>
+References: <99686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99683#discussion_r501403182
-X-GitHub-Login: jshcmpbll
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99686
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/obs-studio/obs-ndi.nix b/pkgs/applications/video/obs-studio/obs-ndi.nix
-> @@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
->    meta = with stdenv.lib; {
->      description = "Network A/V plugin for OBS Studio";
->      homepage = "https://github.com/Palakis/obs-ndi";
-> -    maintainers = with maintainers; [ peti ];
-> +    maintainers = with maintainers; [ peti jshcmpbll ];
-
-I did not! Thanks :D
+Merged into master as dbf63a9e328aaf620d9ec77b6ed4ccbd5bdec33f.
