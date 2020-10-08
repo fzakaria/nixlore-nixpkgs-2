@@ -1,74 +1,47 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.maestral: 1.2.0 -> 1.2.1
-Date: Thu, 08 Oct 2020 22:53:34 +0000
-Message-ID: <100059.patch.27d44e2c6400@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maestral-qt: 1.2.0 -> 1.2.1
+Date: Thu, 08 Oct 2020 22:53:35 +0000
+Message-ID: <100059.patch.cd8d1c4df406@nixpkgs.nixlore.dev>
 In-Reply-To: <100059@nixpkgs.nixlore.dev>
 References: <100059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100059/commits/27d44e2c6400062e6669b47ab4d17daab7272db2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100059/commits/cd8d1c4df406b9f05f80385e820d72f7f3e04ac5
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also match the dependencies with the dependencies in setup.py again.
 ---
- .../python-modules/maestral/default.nix       | 19 +++++++++----------
- 1 file changed, 9 insertions(+), 10 deletions(-)
+ pkgs/applications/networking/maestral-qt/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/maestral/default.nix b/pkgs/development/python-modules/maestral/default.nix
-index 99b7f304a9ef..125270ef1230 100644
---- a/pkgs/development/python-modules/maestral/default.nix
-+++ b/pkgs/development/python-modules/maestral/default.nix
-@@ -3,41 +3,40 @@
- , fetchFromGitHub
- , pythonOlder
- , python
--, blinker, bugsnag, click, dbus-next, dropbox, fasteners, keyring, keyrings-alt, pathspec, Pyro5, requests, sqlalchemy, u-msgpack-python, watchdog
--, sdnotify
--, systemd
-+, alembic, bugsnag, click, dropbox, fasteners, keyring, keyrings-alt, packaging, pathspec, Pyro5, requests, setuptools, sdnotify, sqlalchemy, watchdog
-+, dbus-next
- }:
+diff --git a/pkgs/applications/networking/maestral-qt/default.nix b/pkgs/applications/networking/maestral-qt/default.nix
+index d6a7705b19eb..d4cfd38c50dc 100644
+--- a/pkgs/applications/networking/maestral-qt/default.nix
++++ b/pkgs/applications/networking/maestral-qt/default.nix
+@@ -7,14 +7,14 @@
  
- buildPythonPackage rec {
-   pname = "maestral";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "maestral-qt";
 -  version = "1.2.0";
 +  version = "1.2.1";
-   disabled = pythonOlder "3.6";
+   disabled = python3.pkgs.pythonOlder "3.6";
  
    src = fetchFromGitHub {
      owner = "SamSchott";
-     repo = "maestral";
+     repo = "maestral-qt";
      rev = "v${version}";
--    sha256 = "sha256-/xm6sGios5N68X94GqFFzH1jNSMK1OnvQiEykU9IAZU=";
-+    sha256 = "sha256-kh3FYBSVOU4ywrYl6ONEIbLbkSuZmexNJC9dB+JtUjM=";
+-    sha256 = "sha256-bEVxtp2MqEsjQvcVXmrWcwys3AMg+lPcdYn4IlYhyqw=";
++    sha256 = "sha256-7qpVyQUbT+GChJl1TnKOONSyRDvzQ0M2z9RdN7PNl9U=";
    };
  
-   propagatedBuildInputs = [
--    blinker
-+    alembic
-     bugsnag
+   propagatedBuildInputs = with python3.pkgs; [
+@@ -22,6 +22,7 @@ python3.pkgs.buildPythonApplication rec {
      click
--    dbus-next
-     dropbox
-     fasteners
-     keyring
-     keyrings-alt
+     markdown2
+     maestral
 +    packaging
-     pathspec
-     Pyro5
-     requests
-+    setuptools
-+    sdnotify
-     sqlalchemy
--    u-msgpack-python
-     watchdog
-   ] ++ stdenv.lib.optionals stdenv.isLinux [
--    sdnotify
--    systemd
-+    dbus-next
+     pyqt5
    ];
  
-   makeWrapperArgs = [
