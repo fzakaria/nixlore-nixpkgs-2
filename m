@@ -1,17 +1,17 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] octoprint: assorted plugin maintenance
-Date: Thu, 08 Oct 2020 15:42:51 +0000
-Message-ID: <99998.r504916783@nixpkgs.nixlore.dev>
-In-Reply-To: <99998@nixpkgs.nixlore.dev>
-References: <99998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: 0.8.4 -> 0.8.5
+Date: Thu, 08 Oct 2020 15:47:29 +0000
+Message-ID: <99965.c705658883@nixpkgs.nixlore.dev>
+In-Reply-To: <99965@nixpkgs.nixlore.dev>
+References: <99965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99998#pullrequestreview-504916783
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99965#issuecomment-705658883
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@ofborg test zfs.stable zfs.unstable
 
-LGTM except for 1 minor problem.
+Testing unstable as well, because the change in `postInstall` theoretically affects it as well.
