@@ -1,82 +1,140 @@
 From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/15] python3Packages.qiskit-ignis: 0.4.0 -> 0.5.1
-Date: Thu, 08 Oct 2020 05:55:25 +0000
-Message-ID: <100007.patch.bd51185454e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/15] python3Packages.qiskit-aqua: 0.7.5 -> 0.8.1
+Date: Thu, 08 Oct 2020 05:55:26 +0000
+Message-ID: <100007.patch.c9c2d5dbf420@nixpkgs.nixlore.dev>
 In-Reply-To: <100007@nixpkgs.nixlore.dev>
 References: <100007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100007/commits/bd51185454e1d8da805c1bf5632a9709475a3a5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100007/commits/c9c2d5dbf4207682e99418a67900096a8d6b1d2f
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/qiskit-ignis/default.nix   | 25 +++++++++++++++----
- 1 file changed, 20 insertions(+), 5 deletions(-)
+ .../python-modules/qiskit-aqua/default.nix    | 46 +++++++++++--------
+ 1 file changed, 26 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qiskit-ignis/default.nix b/pkgs/development/python-modules/qiskit-ignis/default.nix
-index d40afe43f9e7..b5295dbd0411 100644
---- a/pkgs/development/python-modules/qiskit-ignis/default.nix
-+++ b/pkgs/development/python-modules/qiskit-ignis/default.nix
-@@ -8,6 +8,13 @@
- , qiskit-terra
+diff --git a/pkgs/development/python-modules/qiskit-aqua/default.nix b/pkgs/development/python-modules/qiskit-aqua/default.nix
+index c90f9ddf2e2c..f3918cddd3b2 100644
+--- a/pkgs/development/python-modules/qiskit-aqua/default.nix
++++ b/pkgs/development/python-modules/qiskit-aqua/default.nix
+@@ -2,8 +2,6 @@
+ , pythonOlder
+ , buildPythonPackage
+ , fetchFromGitHub
+-, fetchpatch
+-# , cplex
+ , cvxpy
+ , dlx
+ , docplex
+@@ -18,6 +16,15 @@
+ , quandl
  , scikitlearn
- , scipy
-+  # Optional package inputs
-+, withVisualization ? false
-+, matplotlib
-+, withCvx ? false
-+, cvxpy
-+, withJit ? false
-+, numba
+ , yfinance
++  # Optional inputs
++, withTorch ? false
++, pytorch
++, withPyscf ? false
++, pyscf ? null
++, withScikitQuant ? false
++, scikit-quant ? null
++, withCplex ? false
++, cplex ? null
    # Check Inputs
- , pytestCheckHook
  , ddt
-@@ -17,7 +24,7 @@
+ , pytestCheckHook
+@@ -26,30 +33,20 @@
  
  buildPythonPackage rec {
-   pname = "qiskit-ignis";
--  version = "0.4.0";
-+  version = "0.5.1";
+   pname = "qiskit-aqua";
+-  version = "0.7.5";
++  version = "0.8.1";
  
-   disabled = pythonOlder "3.6";
+-  disabled = pythonOlder "3.5";
++  disabled = pythonOlder "3.6";
  
-@@ -26,16 +33,24 @@ buildPythonPackage rec {
+   # Pypi's tarball doesn't contain tests
+   src = fetchFromGitHub {
      owner = "Qiskit";
-     repo = "qiskit-ignis";
+     repo = "qiskit-aqua";
      rev = version;
--    sha256 = "07mxhaknkp121xm6mgrpcrbj9qw6j924ra3k0s6vr8qgvfcxvh0y";
-+    sha256 = "17kplmi17axcbbgw35dzfr3d5bzfymxfni9sf6v14223c5674p4y";
+-    sha256 = "19sdv7lnc4b1c86rd1dv7pjpi8cmrpzbv7nav0fb899ki8ldqdwq";
++    sha256 = "11qyya3vyq50wpzrzzl8v46yx5p72rhpqhybwn47qgazxgg82r1b";
    };
  
-+  # hacky, fix https://github.com/Qiskit/qiskit-ignis/issues/532.
-+  # TODO: remove on qiskit-ignis v0.5.1
-+  postPatch = ''
-+    substituteInPlace qiskit/ignis/mitigation/expval/base_meas_mitigator.py --replace "plt.axes" "'plt.axes'"
-+  '';
-+
-   propagatedBuildInputs = [
-     numpy
-     qiskit-terra
-     scikitlearn
-     scipy
+-  # TODO: remove in next release
+-  patches = [
+-    (fetchpatch {
+-      name = "qiskit-aqua-fix-test-issue-1214.patch";
+-      url = "https://github.com/Qiskit/qiskit-aqua/commit/284a4323192ac85787b22cbe5f344996fae16f7d.patch";
+-      sha256 = "0zl8hqa2fq9ng793x4dhh0ny67nnbjcd8l1cdsaaab4ca1y0xcfr";
+-    })
 -  ];
--  postInstall = "rm -rf $out/${python.sitePackages}/docs";  # this dir can create conflicts
-+  ] ++ lib.optionals (withCvx) [ cvxpy ]
-+  ++ lib.optionals (withVisualization) [ matplotlib ]
-+  ++ lib.optionals (withJit) [ numba ];
-+  postInstall = "rm -rf $out/${python.sitePackages}/docs"; # this dir can create conflicts
+-
+   # Optional packages: pyscf (see below NOTE) & pytorch. Can install via pip/nix if needed.
+   propagatedBuildInputs = [
+-    # cplex
+     cvxpy
+     docplex
+     dlx # Python Dancing Links package
+@@ -63,7 +60,10 @@ buildPythonPackage rec {
+     quandl
+     scikitlearn
+     yfinance
+-  ];
++  ] ++ lib.optionals (withTorch) [ pytorch ]
++  ++ lib.optionals (withPyscf) [ pyscf ]
++  ++ lib.optionals (withScikitQuant) [ scikit-quant ]
++  ++ lib.optionals (withCplex) [ cplex ];
  
-   # Tests
-   pythonImportsCheck = [ "qiskit.ignis" ];
-@@ -49,7 +64,7 @@ buildPythonPackage rec {
+   # *** NOTE ***
+   # We make pyscf optional in this package, due to difficulties packaging it in Nix (test failures, complicated flags, etc).
+@@ -97,8 +97,11 @@ buildPythonPackage rec {
+ 
+   postInstall = "rm -rf $out/${python.sitePackages}/docs";  # Remove docs dir b/c it can cause conflicts.
+ 
+-  checkInputs = [ ddt qiskit-aer pytestCheckHook ];
+-  dontUseSetuptoolsCheck = true;
++  checkInputs = [
++    pytestCheckHook
++    ddt
++    qiskit-aer
++  ];
+   pythonImportsCheck = [
+     "qiskit.aqua"
+     "qiskit.aqua.algorithms"
+@@ -107,11 +110,11 @@ buildPythonPackage rec {
+     "qiskit.ml"
+     "qiskit.optimization"
+   ];
+-  pytestFlagsArray = [
+-    # Disabled b/c missing pyscf
++  pytestFlagsArray = lib.optionals (!withPyscf) [
+     "--ignore=test/chemistry/test_qeom_ee.py"
+     "--ignore=test/chemistry/test_qeom_vqe.py"
+     "--ignore=test/chemistry/test_vqe_uccsd_adapt.py"
++    "--ignore=test/chemistry/test_bopes_sampler.py"
    ];
    disabledTests = [
-     "test_tensored_meas_cal_on_circuit" # Flaky test, occasionally returns result outside bounds
--    "test_qv_fitter"  # execution hangs, ran for several minutes
-+    "test_qv_fitter" # execution hangs, ran for several minutes
+     # Disabled due to missing pyscf
+@@ -123,8 +126,10 @@ buildPythonPackage rec {
+ 
+     # Disabling slow tests > 10 seconds
+     "TestVQE"
++    "TestOOVQE"
+     "TestVQC"
+     "TestQSVM"
++    "TestOptimizerAQGD"
+     "test_graph_partition_vqe"
+     "TestLookupRotation"
+     "_vqe"
+@@ -151,6 +156,7 @@ buildPythonPackage rec {
+     "test_confidence_intervals_00001"
+     "test_eoh"
+     "test_qasm_5"
++    "test_uccsd_hf"
    ];
  
    meta = with lib; {
