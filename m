@@ -1,36 +1,100 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] packetdrill: 1.0 -> unstable-2020-08-22, fix build
-Date: Thu, 08 Oct 2020 18:54:06 +0000
-Message-ID: <100044@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] packetdrill: 1.0 -> unstable-2020-08-22, fix build
+Date: Thu, 08 Oct 2020 18:54:07 +0000
+Message-ID: <100044.patch.87fad4d39e32@nixpkgs.nixlore.dev>
+In-Reply-To: <100044@nixpkgs.nixlore.dev>
+References: <100044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100044/commits/87fad4d39e3202867441fea1be4326660d4d2fa2
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHF: #97479
-
-Build was broken by the glibc 2.30 switch. Upstream repo doesn't seem to have regular releases or tagging, but the latest `master` does build against glibc 2.30 and has grown `cmake` build support, which works without having to do the funny patching previously done by this package.
-
-Still have to cobble together our own `installPhase` though.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+also switch to cmake build
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100044
-base-commit: 553ec1bf727a95d33de0bf32a8510af346aa38f6
+ pkgs/tools/networking/packetdrill/default.nix | 28 +++++++++++++------
+ pkgs/tools/networking/packetdrill/nix.patch   | 24 ----------------
+ 2 files changed, 20 insertions(+), 32 deletions(-)
+ delete mode 100644 pkgs/tools/networking/packetdrill/nix.patch
+
+diff --git a/pkgs/tools/networking/packetdrill/default.nix b/pkgs/tools/networking/packetdrill/default.nix
+index e4322242e0b6..2b1467cd3485 100644
+--- a/pkgs/tools/networking/packetdrill/default.nix
++++ b/pkgs/tools/networking/packetdrill/default.nix
+@@ -1,24 +1,36 @@
+-{ stdenv, fetchFromGitHub, bison, flex }:
+-stdenv.mkDerivation {
+-  version = "1.0";
++{ stdenv, fetchFromGitHub, bison, flex, cmake, libpcap }:
++stdenv.mkDerivation rec {
+   pname = "packetdrill";
++  version = "unstable-2020-08-22";
++
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "packetdrill";
+-    rev = "58a7865c47e3a71e92ca0e4cc478c320e1c35f82";
+-    sha256 = "09sqiakmn63idfjhy2ddf1456sfhi8yhsbp8lxvc1yfjikjxwwbc";
++    rev = "68a34fa73cf221e5f52d6fa4f203bcd93062be1b";
++    sha256 = "0djkwb6l2959f44d98vwb092rghf0qmii8391vrpxqb99j6pv4h6";
+   };
+   setSourceRoot = ''
+     export sourceRoot=$(realpath */gtests/net/packetdrill)
+   '';
++
+   NIX_CFLAGS_COMPILE = [
+     "-Wno-error=unused-result"
+     "-Wno-error=stringop-truncation"
+     "-Wno-error=address-of-packed-member"
+   ];
+-  nativeBuildInputs = [ bison flex ];
+-  patches = [ ./nix.patch ];
+-  enableParallelBuilding = true;
++  nativeBuildInputs = [ bison flex cmake libpcap ];
++  buildInputs = [ libpcap ];
++
++  installPhase = ''
++    install -m 0755 -t $out/bin -D \
++      packetdrill \
++      packet_parser_test \
++      packet_to_string_test \
++      checksum_test
++    mkdir -p $out/share
++    cp -r ../tests $out/share/packetdrill-tests
++  '';
++
+   meta = {
+     description = "Quick, precise tests for entire TCP/UDP/IPv4/IPv6 network stacks";
+     homepage = "https://github.com/google/packetdrill";
+diff --git a/pkgs/tools/networking/packetdrill/nix.patch b/pkgs/tools/networking/packetdrill/nix.patch
+deleted file mode 100644
+index 6bad14421b98..000000000000
+--- a/pkgs/tools/networking/packetdrill/nix.patch
++++ /dev/null
+@@ -1,24 +0,0 @@
+-diff --git a/gtests/net/packetdrill/Makefile.common b/gtests/net/packetdrill/Makefile.common
+-index 0ec741f..bf1cbb1 100644
+---- a/Makefile.common
+-+++ b/Makefile.common
+-@@ -33,7 +33,7 @@ packetdrill-lib := \
+- packetdrill-objs := packetdrill.o $(packetdrill-lib)
+- 
+- packetdrill: $(packetdrill-objs)
+--	$(CC) -o packetdrill -g -static $(packetdrill-objs) $(packetdrill-ext-libs)
+-+	$(CC) -o packetdrill -g $(packetdrill-objs) $(packetdrill-ext-libs)
+- 
+- test-bins := checksum_test packet_parser_test packet_to_string_test
+- tests: $(test-bins)
+-@@ -43,6 +43,10 @@ tests: $(test-bins)
+- 
+- binaries: packetdrill $(test-bins)
+- 
+-+install: packetdrill $(test-bins)
+-+	mkdir -p ${out}/bin
+-+	cp -vi $^ ${out}/bin
+-+
+- checksum_test-objs := $(packetdrill-lib) checksum_test.o
+- checksum_test: $(checksum_test-objs)
+- 	$(CC) -o checksum_test $(checksum_test-objs) $(packetdrill-ext-libs)
