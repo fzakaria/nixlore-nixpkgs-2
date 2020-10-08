@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] expo-cli: init + implement overrideNodeAttrs
-Date: Wed, 07 Oct 2020 19:35:02 +0000
-Message-ID: <96509.merged.1602099302@nixpkgs.nixlore.dev>
-In-Reply-To: <96509@nixpkgs.nixlore.dev>
-References: <96509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailnag: Fix pluginDeps usage & comment
+Date: Thu, 08 Oct 2020 21:00:59 +0000
+Message-ID: <96091.c705820953@nixpkgs.nixlore.dev>
+In-Reply-To: <96091@nixpkgs.nixlore.dev>
+References: <96091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96509
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96091#issuecomment-705820953
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7620817f6a61cbe0a094477a1a53dd941dcdfd4.
+@jonringer I know you are busy. Back at the time I wrote this PR I hadn't merge permissions :), so with your permission, I'll merge this, taking it as a small fixup for https://github.com/NixOS/nixpkgs/pull/94202 . Without this PR, the whole "plugin system" doesn't work, and it's a shame we keep it that way.
