@@ -1,23 +1,33 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fujprog: 4.6 -> 4.8
-Date: Thu, 08 Oct 2020 19:46:10 +0000
-Message-ID: <99995.rc501971529@nixpkgs.nixlore.dev>
-In-Reply-To: <99995.patch.6db853ec6f05@nixpkgs.nixlore.dev>
-References: <99995@nixpkgs.nixlore.dev> <99995.patch.6db853ec6f05@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pam_u2f: 1.0.8 -> 1.1.0
+Date: Thu, 08 Oct 2020 19:46:11 +0000
+Message-ID: <100046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99995#discussion_r501971529
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100046
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/fujprog/default.nix b/pkgs/development/tools/misc/fujprog/default.nix
-> @@ -2,19 +2,21 @@
->  , fetchFromGitHub
->  , cmake
->  , pkgconfig
-> +, darwin
+This release switches to libfido2 and libcrypto instead of libu2f-host and libu2f-server.
 
-```suggestion
-```
+###### Motivation for this change
+New upstream release.
+
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100046
+base-commit: 8ef2c0e07afb6abb0097256085862b1463f3d0d6
