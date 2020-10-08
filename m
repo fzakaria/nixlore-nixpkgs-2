@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Rgxg: init at 0.1.2
-Date: Thu, 08 Oct 2020 02:56:34 +0000
-Message-ID: <99422.merged.1602125794@nixpkgs.nixlore.dev>
-In-Reply-To: <99422@nixpkgs.nixlore.dev>
-References: <99422@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.bap:_2.0.0_=E2=86=92_2.1.0?=
+Date: Thu, 08 Oct 2020 08:31:20 +0000
+Message-ID: <99360.merged.1602145880@nixpkgs.nixlore.dev>
+In-Reply-To: <99360@nixpkgs.nixlore.dev>
+References: <99360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99422
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99360
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cac0cfa27bbbee6bd5aa8e1d201aa2b3b090e486.
+Merged into master as afa12b1128d5f4d21bb9916132b0666bc1a1014d.
