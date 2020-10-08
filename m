@@ -1,27 +1,16 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vmware-horizon-client: init at 2006
-Date: Wed, 07 Oct 2020 22:03:18 +0000
-Message-ID: <96849.rc501335677@nixpkgs.nixlore.dev>
-In-Reply-To: <96849.patch.365368035c18@nixpkgs.nixlore.dev>
-References: <96849@nixpkgs.nixlore.dev> <96849.patch.365368035c18@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 92: routinator-0.7.1: 1 advisory [6.8]
+Date: Thu, 08 Oct 2020 04:04:45 +0000
+Message-ID: <96825.c705315956@nixpkgs.nixlore.dev>
+In-Reply-To: <96825@nixpkgs.nixlore.dev>
+References: <96825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96849#discussion_r501335677
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96825#issuecomment-705315956
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/remote/vmware-horizon-client/default.nix b/pkgs/applications/networking/remote/vmware-horizon-client/default.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +    '';
-> +  };
-> +
-> +  desktopItem = makeDesktopItem {
-> +    name = "vmware-view";
-> +    desktopName = "VMware Horizon Client";
-> +    icon = "${vmwareHorizonClientFiles}/share/icons/vmware-view.png";
-> +    exec = "vmware-view %u";
-
-I think this should be an absolute path.
+ #99999 includes fixes.
+Should I wait for a final release or should I [backport 0.8.0-rc1 to 20.09](https://github.com/NixOS/nixpkgs/compare/release-20.09...0x4A6F:release-20.09-routinator?expand=1)?
