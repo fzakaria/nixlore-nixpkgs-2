@@ -1,21 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/45] pythonPackages: use latest qt version instead of 5.14
-Date: Thu, 08 Oct 2020 12:42:21 +0000
-Message-ID: <99956.c705541653@nixpkgs.nixlore.dev>
-In-Reply-To: <99956@nixpkgs.nixlore.dev>
-References: <99956@nixpkgs.nixlore.dev>
+Subject: Re: Pantheon: "Something has gone wrong." (cannot login)
+Date: Thu, 08 Oct 2020 12:42:33 +0000
+Message-ID: <100030.c705541766@nixpkgs.nixlore.dev>
+In-Reply-To: <100030@nixpkgs.nixlore.dev>
+References: <100030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99956#issuecomment-705541653
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100030#issuecomment-705541766
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What if we'll put a pyqt5-py3 attribute in every libsForQt5 attrset? This way, in all-packages.nix you could simply libsForQt514.callPackage and then in the expression import pyqt5-py3 directly.
-
-No, definitely not that. That's regressing to the situation we had years ago, when we had Python libraries of different versions in the top-level. In that case I would be more in favor of having `python3` in `libsForQt5` with that version of Qt, but that's also not really a solution, because it would mean the entire dependency tree would use that `python` with Qt.
-
-Overriding, while a feature, is an ugly system. Often it seems fine, but here we see the limitation of the current implementation.
-
-But, so far, it does not seem like there are many packages that need the override, right?
+Can you try applying https://github.com/NixOS/nixpkgs/pull/98316/commits/7c95602001853cbd51213549eff7020cc50c46ba and https://github.com/NixOS/nixpkgs/pull/98316/commits/f6427b266b4016baea57fe1b6520d9bc5663f7fd locally.
