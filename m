@@ -1,38 +1,36 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] sudo: 1.8.31p1 -> 1.9.3p1 + adding myself as maintainer
-Date: Thu, 08 Oct 2020 10:24:08 +0000
-Message-ID: <100024@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] sudo: 1.8.31p1 -> 1.9.3p1
+Date: Thu, 08 Oct 2020 10:24:09 +0000
+Message-ID: <100024.patch.999fcba7ae8a@nixpkgs.nixlore.dev>
+In-Reply-To: <100024@nixpkgs.nixlore.dev>
+References: <100024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100024/commits/999fcba7ae8a557a751718672ba70628f27d4e18
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`sudo` in nixpkgs is currently lagging several versions behind, and it seems to be solely due to maintainer bandwidth (no reply on the last two pull requests bumping the package, #93100 and #88768). We're currently stuck on a release from 5 months ago, which isn't ideal for such a core package.
-
-This PR bumps to the newest release, and adds myself as a maintainer for `sudo` so I can help with keeping this up to date in the future.
-
-Closes #93100
-Closes #88768
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100024
-base-commit: b50ef4e3f226dde6c34817e3f92ca0aa3e18a72e
+ pkgs/tools/security/sudo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/sudo/default.nix b/pkgs/tools/security/sudo/default.nix
+index e05374575d24..3cc9039a8f03 100644
+--- a/pkgs/tools/security/sudo/default.nix
++++ b/pkgs/tools/security/sudo/default.nix
+@@ -6,11 +6,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "sudo";
+-  version = "1.8.31p1";
++  version = "1.9.3p1";
+ 
+   src = fetchurl {
+     url = "https://www.sudo.ws/dist/${pname}-${version}.tar.gz";
+-    sha256 = "1n0mdmgcs92af34xxsnsh1arrngymhdmwd9srjgjbk65q7xzsg67";
++    sha256 = "17mldsg5d08s23cskmjxfa81ibnqw3slgf3l4023j72ywi9xxffw";
+   };
+ 
+   prePatch = ''
