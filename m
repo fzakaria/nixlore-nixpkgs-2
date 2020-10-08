@@ -1,15 +1,15 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnupg: put libexec tools (eg. gpg-preset-passphrase) in PATH
-Date: Thu, 08 Oct 2020 14:38:27 +0000
-Message-ID: <100031.c705615812@nixpkgs.nixlore.dev>
-In-Reply-To: <100031@nixpkgs.nixlore.dev>
-References: <100031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next
+Date: Thu, 08 Oct 2020 14:43:21 +0000
+Message-ID: <99709.c705618902@nixpkgs.nixlore.dev>
+In-Reply-To: <99709@nixpkgs.nixlore.dev>
+References: <99709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100031#issuecomment-705615812
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99709#issuecomment-705618902
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace I've changed the commit and PR titles as you requested.
+The channel was updated to a day-old commit.
