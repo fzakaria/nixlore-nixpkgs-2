@@ -1,15 +1,15 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notmuch: 0.30.1c80020 -> 0.31
-Date: Thu, 08 Oct 2020 16:12:50 +0000
-Message-ID: <99712.c705674240@nixpkgs.nixlore.dev>
-In-Reply-To: <99712@nixpkgs.nixlore.dev>
-References: <99712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] monero{,-gui}: 0.16.0.3 -> 0.17.0.1
+Date: Thu, 08 Oct 2020 16:18:53 +0000
+Message-ID: <99662.c705677589@nixpkgs.nixlore.dev>
+In-Reply-To: <99662@nixpkgs.nixlore.dev>
+References: <99662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99712#issuecomment-705674240
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99662#issuecomment-705677589
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported as 31cf6ac8d8eb31baf341d6c66829f73789899d2e
+Backported to 20.09 (11b824181a..305ff0c4126)
