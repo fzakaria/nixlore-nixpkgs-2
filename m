@@ -1,36 +1,31 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unbound: 1.11.0 -> 1.12.0
-Date: Thu, 08 Oct 2020 22:48:41 +0000
-Message-ID: <100058.patch.7d2a6beb6ded@nixpkgs.nixlore.dev>
-In-Reply-To: <100058@nixpkgs.nixlore.dev>
-References: <100058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] maestral-gui: 1.2.0 -> 1.2.1
+Date: Thu, 08 Oct 2020 22:53:33 +0000
+Message-ID: <100059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100058/commits/7d2a6beb6ded8e175ff0cb7e5d5648a121c70354
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100059
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/unbound/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/unbound/default.nix b/pkgs/tools/networking/unbound/default.nix
-index 9b33d53e54f1..d2fa0deca007 100644
---- a/pkgs/tools/networking/unbound/default.nix
-+++ b/pkgs/tools/networking/unbound/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "unbound";
--  version = "1.11.0";
-+  version = "1.12.0";
- 
-   src = fetchurl {
-     url = "https://unbound.net/downloads/${pname}-${version}.tar.gz";
--    sha256 = "1xqywn2qdmjjq0csrqxh9p2rnizdrr1f99zdx87z7f3fyyc0fbwz";
-+    sha256 = "0daqxzvknvcz7sgag3wcrxhp4a39ik93lsrfpwcl9whjg2lm74jv";
-   };
- 
-   outputs = [ "out" "lib" "man" ]; # "dev" would only split ~20 kB
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100059
+base-commit: 6d755c6082e74df8dfe64ac3d6871799d83ad79a
