@@ -1,33 +1,64 @@
-From: "trepetti" <trepetti@users.noreply.github.com>
+From: "Tom Repetti" <trepetti@cs.columbia.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fujprog: 4.6 -> 4.8
-Date: Thu, 08 Oct 2020 02:46:15 +0000
-Message-ID: <99995@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fujprog: fix MacOS build by adding IOKit dependency and add changelog
+Date: Thu, 08 Oct 2020 02:46:16 +0000
+Message-ID: <99995.patch.eeb3c1f72677@nixpkgs.nixlore.dev>
+In-Reply-To: <99995@nixpkgs.nixlore.dev>
+References: <99995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99995/commits/eeb3c1f72677554d45fe8341f0748058862eb357
 X-GitHub-Login: trepetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Some fixes related to MacOS and packaging conventions and a version bump.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99995
-base-commit: 9b6fc07d15469c774873e75d9497a1bb00e97338
+ pkgs/development/tools/misc/fujprog/default.nix | 8 +++++---
+ pkgs/top-level/all-packages.nix                 | 4 +++-
+ 2 files changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/fujprog/default.nix b/pkgs/development/tools/misc/fujprog/default.nix
+index 61aeea9967d3..9a56daf5d37e 100644
+--- a/pkgs/development/tools/misc/fujprog/default.nix
++++ b/pkgs/development/tools/misc/fujprog/default.nix
+@@ -2,6 +2,7 @@
+ , fetchFromGitHub
+ , cmake
+ , pkgconfig
++, IOKit
+ , libftdi1
+ , libusb-compat-0_1
+ }:
+@@ -25,13 +26,14 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     libftdi1
+     libusb-compat-0_1
+-  ];
++  ] ++ stdenv.lib.optionals stdenv.isDarwin [ IOKit ];
+ 
+   meta = with stdenv.lib; {
+-    description = "JTAG programmer for the ULX3S and ULX2S open hardware FPGA development boards.";
++    description = "JTAG programmer for the ULX3S and ULX2S open hardware FPGA development boards";
+     homepage = "https://github.com/kost/fujprog";
+     license = licenses.bsd2;
+     maintainers = with maintainers; [ trepetti ];
+-    platforms = platforms.linux ++ platforms.darwin;
++    platforms = platforms.all;
++    changelog = "https://github.com/kost/fujprog/releases/tag/v${version}";
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ab0a1cf5c2f5..ec91bb18f2f2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11033,7 +11033,9 @@ in
+     inherit (darwin.apple_sdk.frameworks) CoreServices;
+   };
+ 
+-  fujprog = callPackage ../development/tools/misc/fujprog { };
++  fujprog = callPackage ../development/tools/misc/fujprog {
++    inherit (darwin.apple_sdk.frameworks) IOKit;
++  };
+ 
+   funnelweb = callPackage ../development/tools/literate-programming/funnelweb { };
+ 
