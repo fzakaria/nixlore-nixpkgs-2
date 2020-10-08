@@ -1,31 +1,68 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "Scriptkiddi" <fritz@otlinghaus.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackage.openrouteservice: init at 2.3.0
-Date: Thu, 08 Oct 2020 10:56:27 +0000
-Message-ID: <100028@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackage.openrouteservice: init at 2.3.0
+Date: Thu, 08 Oct 2020 10:56:28 +0000
+Message-ID: <100028.patch.b1073f27d9a9@nixpkgs.nixlore.dev>
+In-Reply-To: <100028@nixpkgs.nixlore.dev>
+References: <100028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100028/commits/b1073f27d9a9370c2c5e40a2e11144130f08624d
 X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100028
-base-commit: b50ef4e3f226dde6c34817e3f92ca0aa3e18a72e
+ .../openrouteservice/default.nix              | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/openrouteservice/default.nix
+
+diff --git a/pkgs/development/python-modules/openrouteservice/default.nix b/pkgs/development/python-modules/openrouteservice/default.nix
+new file mode 100644
+index 000000000000..c35405f417b2
+--- /dev/null
++++ b/pkgs/development/python-modules/openrouteservice/default.nix
+@@ -0,0 +1,29 @@
++{ lib, buildPythonPackage, fetchFromGitHub, requests, responses, pytestCheckHook }:
++
++buildPythonPackage rec {
++  pname = "openrouteservice";
++  version = "2.3.0";
++
++  src = fetchFromGitHub {
++    owner = "GIScience";
++    repo = "${pname}-py";
++    rev = "v${version}";
++    sha256 = "ySXzOQI9NcF1W/otbL7i3AY628/74ZkJjDMQ9ywVEPc=";
++  };
++
++  checkInputs = [ pytestCheckHook responses ];
++
++  disabledTests = [
++    # touches network
++    "test_optimized_waypoints"
++    "test_invalid_api_key"
++    "test_raise_timeout_retriable_requests"
++  ];
++
++  meta = with lib; {
++    homepage = "https://github.com/GIScience/openrouteservice-py";
++    description = "The Python API to consume openrouteservice(s) painlessly";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ Scriptkiddi ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3d8980eb8add..e0b6f81704db 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4191,6 +4191,8 @@ in {
+ 
+   openrazer-daemon = callPackage ../development/python-modules/openrazer/daemon.nix { };
+ 
++  openrouteservice = callPackage ../development/python-modules/openrouteservice/default.nix { };
++
+   opentimestamps = callPackage ../development/python-modules/opentimestamps { };
+ 
+   opentracing = callPackage ../development/python-modules/opentracing { };
