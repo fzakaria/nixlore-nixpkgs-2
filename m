@@ -1,38 +1,34 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] python3Packages.sphinx-argparse: reintroduce
-Date: Thu, 08 Oct 2020 00:32:18 +0000
-Message-ID: <99989@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.sphinx-argparse: reintroduce
+Date: Thu, 08 Oct 2020 00:32:19 +0000
+Message-ID: <99989.patch.461d86fc4758@nixpkgs.nixlore.dev>
+In-Reply-To: <99989@nixpkgs.nixlore.dev>
+References: <99989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99989/commits/461d86fc47581a8c1772946a0dc7b5c5fd6ec5c0
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 was accidently removed in 6b23dc8f965652ad7d246ae01d95c1d77eac904d
 
 (cherry picked from commit 7621902c12b30438e0aa51892322ae290f2574bf)
-
-Backport #99981
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/99989
-base-commit: 1e77c4225f85170e793c1f16f072a2f0b20a4594
+ pkgs/top-level/python-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index cb25c1a45d97..4d441a59f62e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6639,6 +6639,8 @@ in {
+   else
+     callPackage ../development/python-modules/sphinx/2.nix { };
+ 
++  sphinx-argparse = callPackage ../development/python-modules/sphinx-argparse { };
++
+   sphinx-jinja = callPackage ../development/python-modules/sphinx-jinja { };
+ 
+   sphinx-navtree = callPackage ../development/python-modules/sphinx-navtree { };
