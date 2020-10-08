@@ -1,15 +1,15 @@
-From: "NicolasGuilloux" <NicolasGuilloux@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Skipper: init at 3.2.25.1701
-Date: Wed, 07 Oct 2020 23:14:14 +0000
-Message-ID: <99233.c705241235@nixpkgs.nixlore.dev>
-In-Reply-To: <99233@nixpkgs.nixlore.dev>
-References: <99233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Rgxg: init at 0.1.2
+Date: Thu, 08 Oct 2020 02:56:23 +0000
+Message-ID: <99422.c705299628@nixpkgs.nixlore.dev>
+In-Reply-To: <99422@nixpkgs.nixlore.dev>
+References: <99422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99233#issuecomment-705241235
-X-GitHub-Login: NicolasGuilloux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99422#issuecomment-705299628
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do I have to ping somebody about this PR? I think the PR is ready to be merged.
+Now it is OK! Many thanks, guy! (or gal, I don't know :-) )
