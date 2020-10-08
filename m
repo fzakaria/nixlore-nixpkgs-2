@@ -1,27 +1,15 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] python3Packages.qiskit: 0.20.0 -> 0.23.1, update dependencies & subpackages
-Date: Thu, 08 Oct 2020 12:51:48 +0000
-Message-ID: <100007.rc501694769@nixpkgs.nixlore.dev>
-In-Reply-To: <100007.rc501480322@nixpkgs.nixlore.dev>
-References: <100007@nixpkgs.nixlore.dev> <100007.rc501480322@nixpkgs.nixlore.dev>
+Subject: Re: Ability to use free memtest86+ with systemd-boot
+Date: Thu, 08 Oct 2020 13:01:11 +0000
+Message-ID: <100014.c705551641@nixpkgs.nixlore.dev>
+In-Reply-To: <100014@nixpkgs.nixlore.dev>
+References: <100014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100007#discussion_r501694769
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100014#issuecomment-705551641
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/qiskit-ibmq-provider/default.nix b/pkgs/development/python-modules/qiskit-ibmq-provider/default.nix
-> @@ -44,31 +56,16 @@ buildPythonPackage rec {
-> [...]
->      pytestCheckHook
-> +    nbconvert
-> +    nbformat
->      pproxy
->      vcrpy
-> -  ];
-> -  dontUseSetuptoolsCheck = true;
-> +  ] ++ visualizationPackages;
-
-Ok, I assumed there was some sort of unique filter when adding packages, but I have no objection.
+memtest86+ doesn't support UEFI. systemd-boot is UEFI boot manager even on BIOS systems and as such cannot boot 16-bit programs. I don't think there is anything that could be done about this issue.
