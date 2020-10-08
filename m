@@ -1,27 +1,17 @@
 From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] mediatomb: Improve service + add gerbera support and tests
-Date: Thu, 08 Oct 2020 12:19:10 +0000
-Message-ID: <93450.rc501674845@nixpkgs.nixlore.dev>
-In-Reply-To: <93450.patch.3248506a002a@nixpkgs.nixlore.dev>
-References: <93450@nixpkgs.nixlore.dev> <93450.patch.3248506a002a@nixpkgs.nixlore.dev>
+Date: Thu, 08 Oct 2020 12:19:15 +0000
+Message-ID: <93450.r504720818@nixpkgs.nixlore.dev>
+In-Reply-To: <93450@nixpkgs.nixlore.dev>
+References: <93450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93450#discussion_r501674845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93450#pullrequestreview-504720818
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/mediatomb.nix b/nixos/modules/services/misc/mediatomb.nix
-> @@ -6,37 +6,97 @@ let
-> [...]
-> +    </transcoding>
-> +'' else ''
-> +    <transcoding enabled="no">
-> +    </transcoding>
-> +'';
-> +
-> +  configText = optionalString (! cfg.customCfg) ''
-> +<?xml version="1.0" encoding="UTF-8"?>
+Approved.
 
-Indentation is still a bit off here. But I seen no other issues and its not that important.
+Reviewed-by: timokau <timokau@users.noreply.github.com>
