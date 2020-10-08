@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "astrolemonade" <astrolemonade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] basex: 8.6.6 -> 9.4.3
-Date: Thu, 08 Oct 2020 17:56:20 +0000
-Message-ID: <100040.merged.1602179780@nixpkgs.nixlore.dev>
-In-Reply-To: <100040@nixpkgs.nixlore.dev>
-References: <100040@nixpkgs.nixlore.dev>
+Subject: Re: How to find the oracle-xe default password for system admin ?
+Date: Thu, 08 Oct 2020 18:00:04 +0000
+Message-ID: <99649.c705731847@nixpkgs.nixlore.dev>
+In-Reply-To: <99649@nixpkgs.nixlore.dev>
+References: <99649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100040
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99649#issuecomment-705731847
+X-GitHub-Login: astrolemonade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21b9c04a2c86e653955777377c4d1d743bf6660c.
+@aanderse I tried that but it doesn't work, it doesn't work at all, at least remove it from the repos
