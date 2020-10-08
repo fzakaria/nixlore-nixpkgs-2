@@ -1,22 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/45] pythonPackages: use latest qt version instead of 5.14
-Date: Thu, 08 Oct 2020 15:41:26 +0000
-Message-ID: <99956.c705655180@nixpkgs.nixlore.dev>
-In-Reply-To: <99956@nixpkgs.nixlore.dev>
-References: <99956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] octoprint: assorted plugin maintenance
+Date: Thu, 08 Oct 2020 15:42:51 +0000
+Message-ID: <99998.r504916783@nixpkgs.nixlore.dev>
+In-Reply-To: <99998@nixpkgs.nixlore.dev>
+References: <99998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99956#issuecomment-705655180
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99998#pullrequestreview-504916783
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build status as of several commits ago. Of course the real question is run-time.
-```
-41 packages failed to build:
-appleseed dupeguru freecadStable gnss-sdr gnuradio gr-ais gr-gsm gr-limesdr gr-nacl gr-osmosdr gr-rds gnuradio-with-packages gqrx ihaskell inspectrum koboredux nagstamon openshot-qt python27Packages.ovito python27Packages.pykdl python27Packages.pyqt5_with_qtwebkit python27Packages.qscintilla python27Packages.qscintilla-qt5 python37Packages.ovito python37Packages.pykdl python37Packages.pyqt5_with_qtwebkit python37Packages.qscintilla-qt5 python37Packages.skein python38Packages.ovito python38Packages.pykdl python38Packages.pyqt5_with_qtwebkit python38Packages.qscintilla-qt5 python38Packages.skein qgis qgis-unwrapped qradiolink qutebrowser scudcloud seexpr tortoisehg webbrowser                                            
+Changes requested.
 
-170 packages built:
-aj-snapshot anki ankisyncd asymptote audiality2 backintime cadence calibre calibre-py2 carla cde-gtk-theme cq-editor cura curaLulzbot curaengine electron-cash electrum electrum-ltc faust2jack faust2jaqt fdroidserver ffado flatcam flent freecad frescobaldi friture giada git-cola gitAndTools.git-annex-metadata-gui gmic-qt-krita gns3-gui hplip hplipWithPlugin hplipWithPlugin_3_16_11 hplipWithPlugin_3_18_5 hplip_3_16_11 hplip_3_18_5 inkcut jack1 jack2 jackmix_jack1 kcc kmymoney koboredux-free krita krop labelImg leo-editor littlegptracker lsp-plugins ltc-tools luppp maestral-gui manuskript mnemosyne mooSpace multibootusb onionshare onionshare-gui persepolis picard plover.dev puddletag pulseeffects python27Packages.androguard python27Packages.binwalk-full python27Packages.jupyter python27Packages.nose-timer python27Packages.pivy python27Packages.poppler-qt5 python27Packages.pyqt4 python27Packages.pyqt5 python27Packages.pyqt5_with_qtmultimedia python27Packages.pyqtgraph python27Packages.pyqtwebengine python27Packages.pyside2 python27Packages.pyside2-tools python27Packages.qtconsole python27Packages.shiboken2 python27Packages.sip python27Packages.subdownloader python37Packages.androguard python37Packages.ansible-kernel python37Packages.binwalk-full python37Packages.enaml python37Packages.enamlx python37Packages.jupyter python37Packages.libarcus python37Packages.libsavitar python37Packages.lightparam python37Packages.mayavi python37Packages.nose-timer python37Packages.pivy python37Packages.poppler-qt5 python37Packages.pyqt4 python37Packages.pyqt5 python37Packages.pyqt5_with_qtmultimedia python37Packages.pyqtgraph python37Packages.pyqtwebengine python37Packages.pyside2 python37Packages.pyside2-tools python37Packages.qimage2ndarray python37Packages.qreactor python37Packages.qtconsole python37Packages.quamash python37Packages.roboschool python37Packages.shiboken2 python37Packages.sip python37Packages.spyder python37Packages.spyder_3 python37Packages.stytra python37Packages.trezor_agent python37Packages.uranium python37Packages.vega python37Packages.weboob python38Packages.androguard python38Packages.ansible-kernel python38Packages.binwalk-full python38Packages.enaml python38Packages.enamlx python38Packages.jupyter python38Packages.libarcus python38Packages.libsavitar python38Packages.lightparam python38Packages.mayavi python38Packages.nose-timer python38Packages.pivy python38Packages.poppler-qt5 python38Packages.pyqt4 python38Packages.pyqt5 python38Packages.pyqt5_with_qtmultimedia python38Packages.pyqtgraph python38Packages.pyqtwebengine python38Packages.pyside2 python38Packages.pyside2-tools python38Packages.qimage2ndarray python38Packages.qreactor python38Packages.qtconsole python38Packages.quamash python38Packages.roboschool python38Packages.shiboken2 python38Packages.sip spyder python38Packages.spyder_3 python38Packages.stytra trezor_agent python38Packages.uranium python38Packages.vega python38Packages.weboob qarte qnotero qpaeq rapid-photo-downloader retext shotcut sl1-to-photon sonic-pi soundtracker sumorobot-manager syncplay tambura tetraproc tribler tuxguitar urh virtscreen vorta webcamoid webmacs
-```
+LGTM except for 1 minor problem.
