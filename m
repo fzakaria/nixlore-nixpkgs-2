@@ -1,19 +1,49 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/45] pythonPackages: use latest qt version instead of 5.14
-Date: Thu, 08 Oct 2020 13:45:51 +0000
-Message-ID: <99956.c705579176@nixpkgs.nixlore.dev>
-In-Reply-To: <99956@nixpkgs.nixlore.dev>
-References: <99956@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xsel: 2019-08-21 -> 2020-05-27
+Date: Thu, 08 Oct 2020 13:58:53 +0000
+Message-ID: <100032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99956#issuecomment-705579176
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100032
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > According to qutebrowser latest release notes, qt5.15 is supported. I'm confused now - #97586 tried to make it use qt5.15, why won't it use 5.15 now?
-> 
-> Indeed, see #97586. However.....see also [3fafb02](https://github.com/NixOS/nixpkgs/commit/3fafb021256bc594cecd949b3edc5bc480fc721f). So the sloppiness wasn't mine here ;)
+###### Motivation for this change
+Result of `nixpkgs-review pr 100032` [1](https://github.com/Mic92/nixpkgs-review)
 
-Note that the upstream author strongly recommends using Qt 5.15 for qutebrowser (because of the obvious security issues when using old browser engines): https://github.com/NixOS/nixpkgs/pull/99456#issuecomment-703523943
+  14 packages built:
+
+- _0x0
+- cht-sh
+- clipmenu
+- gnvim
+- imgurbash2
+- keepass
+- kitty
+- neovim-qt
+- neovim-unwrapped
+- pws
+- rofi-emoji
+- rofimoji
+- xsel
+- yank
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100032
+base-commit: 1cd650194f7b130fefe254311ae74e8c612add32
