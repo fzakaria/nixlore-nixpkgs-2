@@ -1,32 +1,48 @@
-From: "Wulfsta" <Wulfsta@users.noreply.github.com>
+From: "Wulfsta" <wulfstawulfsta@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mathematica: fix libQt errors
-Date: Thu, 08 Oct 2020 22:14:48 +0000
-Message-ID: <100056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mathematica: fix libQt errors
+Date: Thu, 08 Oct 2020 22:14:49 +0000
+Message-ID: <100056.patch.59e5183b0c40@nixpkgs.nixlore.dev>
+In-Reply-To: <100056@nixpkgs.nixlore.dev>
+References: <100056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100056/commits/59e5183b0c40b418c78aaf41b35add061e29be60
 X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix #96490
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100056
-base-commit: 9677cbc5b6f70101ca604fcf6e7be33923b4eac5
+ pkgs/applications/science/math/mathematica/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/applications/science/math/mathematica/default.nix b/pkgs/applications/science/math/mathematica/default.nix
+index 94d72eec6ae4..ace5ee55d7b1 100644
+--- a/pkgs/applications/science/math/mathematica/default.nix
++++ b/pkgs/applications/science/math/mathematica/default.nix
+@@ -3,6 +3,7 @@
+ , patchelf
+ , requireFile
+ , callPackage
++, makeWrapper
+ , alsaLib
+ , dbus
+ , fontconfig
+@@ -37,6 +38,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     coreutils
+     patchelf
++    makeWrapper
+     alsaLib
+     coreutils
+     dbus
+@@ -106,6 +108,9 @@ stdenv.mkDerivation rec {
+ 
+     # Remove some broken libraries
+     rm -f $out/libexec/Mathematica/SystemFiles/Libraries/Linux-x86-64/libz.so*
++
++    # Set environment variable to fix libQt errors - see https://github.com/NixOS/nixpkgs/issues/96490
++    wrapProgram $out/bin/mathematica --set USE_WOLFRAM_LD_LIBRARY_PATH 1
+   '';
+ 
+   preFixup = ''
