@@ -1,15 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging-next] Fix texinfo, ofborg, hydra
-Date: Thu, 08 Oct 2020 05:23:21 +0000
-Message-ID: <100003.c705336866@nixpkgs.nixlore.dev>
-In-Reply-To: <100003@nixpkgs.nixlore.dev>
-References: <100003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythia: 8.244 -> 8.303
+Date: Thu, 08 Oct 2020 05:24:34 +0000
+Message-ID: <99993.r504436477@nixpkgs.nixlore.dev>
+In-Reply-To: <99993@nixpkgs.nixlore.dev>
+References: <99993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100003#issuecomment-705336866
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99993#pullrequestreview-504436477
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorry for spam... wrong base branch
+* [x] Diff LGTM minus comment on hepmc version locking.
+* [x] Commits LGTM
+* [x] Builds via ``nix-review`` on ``x86_64-linux``:
+
+```
+https://github.com/NixOS/nixpkgs/pull/99993
+2 packages built:
+pythia sacrifice
+```
