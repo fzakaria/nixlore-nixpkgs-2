@@ -1,112 +1,68 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythia: 8.244 -> 8.303
-Date: Thu, 08 Oct 2020 02:41:58 +0000
-Message-ID: <99993.patch.b0486f317119@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythia: add hepmc3 support
+Date: Thu, 08 Oct 2020 02:41:59 +0000
+Message-ID: <99993.patch.72e7d87b01d5@nixpkgs.nixlore.dev>
 In-Reply-To: <99993@nixpkgs.nixlore.dev>
 References: <99993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99993/commits/b0486f317119a6135d9b50b500a898d5a822bf2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99993/commits/72e7d87b01d52968ca018e9b54f433abfb7994dd
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/physics/sacrifice/default.nix     |  1 +
- .../physics/sacrifice/pythia83xx.patch        | 55 +++++++++++++++++++
- .../libraries/physics/pythia/default.nix      |  4 +-
- 3 files changed, 58 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/applications/science/physics/sacrifice/pythia83xx.patch
+ pkgs/development/libraries/physics/pythia/default.nix | 11 +++++++----
+ pkgs/top-level/all-packages.nix                       |  4 +++-
+ 2 files changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/science/physics/sacrifice/default.nix b/pkgs/applications/science/physics/sacrifice/default.nix
-index 609fea9f7dca..2c4757d92e49 100644
---- a/pkgs/applications/science/physics/sacrifice/default.nix
-+++ b/pkgs/applications/science/physics/sacrifice/default.nix
-@@ -14,6 +14,7 @@ stdenv.mkDerivation {
- 
-   patches = [
-     ./compat.patch
-+    ./pythia83xx.patch
-   ];
- 
-   preConfigure = ''
-diff --git a/pkgs/applications/science/physics/sacrifice/pythia83xx.patch b/pkgs/applications/science/physics/sacrifice/pythia83xx.patch
-new file mode 100644
-index 000000000000..ea162e30c9a8
---- /dev/null
-+++ b/pkgs/applications/science/physics/sacrifice/pythia83xx.patch
-@@ -0,0 +1,55 @@
-+diff --git a/include/Sacrifice/UserHooksFactory.hh b/include/Sacrifice/UserHooksFactory.hh
-+index 04b105b..19f2b4f 100644
-+--- a/include/Sacrifice/UserHooksFactory.hh
-++++ b/include/Sacrifice/UserHooksFactory.hh
-+@@ -12,7 +12,7 @@
-+ 
-+ namespace Sacrifice{
-+ 
-+-  using Pythia8::UserHooks;
-++  using Pythia8::UserHooksPtr;
-+   using std::string;
-+   using std::map;
-+ 
-+@@ -21,7 +21,7 @@ namespace Sacrifice{
-+ 
-+   public:
-+ 
-+-    static UserHooks* create(const string &hookName);
-++    static UserHooksPtr create(const string &hookName);
-+ 
-+     /**
-+      *  Loads a library of UserHooks
-+@@ -39,7 +39,7 @@ namespace Sacrifice{
-+ 
-+     class ICreator{
-+     public:
-+-      virtual UserHooks *create() const = 0;
-++      virtual UserHooksPtr create() const = 0;
-+       virtual ~ICreator(){};
-+     };
-+ 
-+@@ -61,8 +61,8 @@ namespace Sacrifice{
-+         }
-+       }
-+ 
-+-      UserHooks *create()const{
-+-        return new T;
-++      UserHooksPtr create()const{
-++        return std::make_shared<T>();
-+       }
-+ 
-+     private:
-+diff --git a/src/UserHooksFactory.cxx b/src/UserHooksFactory.cxx
-+index 84a485b..5274119 100644
-+--- a/src/UserHooksFactory.cxx
-++++ b/src/UserHooksFactory.cxx
-+@@ -11,7 +11,7 @@ namespace Sacrifice{
-+   using std::ifstream;
-+ 
-+   //////////////////////////////////////////////////////////////////////////////
-+-  UserHooks *UserHooksFactory::create(const string &name){
-++  UserHooksPtr UserHooksFactory::create(const string &name){
-+     map<string, const ICreator*>::const_iterator it = s_creators().find(name);
-+     if(it == s_creators().end()){
-+       //eek!
 diff --git a/pkgs/development/libraries/physics/pythia/default.nix b/pkgs/development/libraries/physics/pythia/default.nix
-index c10e81b9a0e8..3105476c8429 100644
+index 3105476c8429..53b2889a25c8 100644
 --- a/pkgs/development/libraries/physics/pythia/default.nix
 +++ b/pkgs/development/libraries/physics/pythia/default.nix
-@@ -2,11 +2,11 @@
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, boost, fastjet, hepmc2, lhapdf, rsync, zlib }:
++{ stdenv, fetchurl, boost, fastjet, hepmc, lhapdf, rsync, zlib }:
  
  stdenv.mkDerivation rec {
    pname = "pythia";
--  version = "8.244";
-+  version = "8.303";
- 
-   src = fetchurl {
-     url = "http://home.thep.lu.se/~torbjorn/pythia8/pythia${builtins.replaceStrings ["."] [""] version}.tgz";
--    sha256 = "1jlj9hgmk2gcm5p0zqsiz0dpv9vvj8ip261si7frrwfsk7wq0j73";
-+    sha256 = "0gli6zf8931i7kyminppisc9d0q69xxnalvhld5fgnkh4q82nz6d";
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
+     sha256 = "0gli6zf8931i7kyminppisc9d0q69xxnalvhld5fgnkh4q82nz6d";
    };
  
-   buildInputs = [ boost fastjet hepmc2 zlib rsync lhapdf ];
+-  buildInputs = [ boost fastjet hepmc2 zlib rsync lhapdf ];
++  buildInputs = [ boost fastjet hepmc zlib rsync lhapdf ];
+ 
+   preConfigure = ''
+     patchShebangs ./configure
+@@ -17,9 +17,12 @@ stdenv.mkDerivation rec {
+ 
+   configureFlags = [
+     "--enable-shared"
+-    "--with-hepmc2=${hepmc2}"
+     "--with-lhapdf6=${lhapdf}"
+-  ];
++  ] ++ (if stdenv.lib.versions.major hepmc.version == "3" then [
++    "--with-hepmc3=${hepmc}"
++  ] else [
++    "--with-hepmc2=${hepmc}"
++  ]);
+ 
+   enableParallelBuilding = true;
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ab0a1cf5c2f5..c026c8b678c6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26755,7 +26755,9 @@ in
+ 
+   nlojet = callPackage ../development/libraries/physics/nlojet { };
+ 
+-  pythia = callPackage ../development/libraries/physics/pythia { };
++  pythia = callPackage ../development/libraries/physics/pythia {
++    hepmc = hepmc2;
++  };
+ 
+   rivet = callPackage ../development/libraries/physics/rivet {
+     hepmc = hepmc2;
