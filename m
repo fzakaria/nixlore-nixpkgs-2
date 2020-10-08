@@ -1,66 +1,33 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oberon-risc-emu: init at 2020-08-18
-Date: Thu, 08 Oct 2020 17:44:32 +0000
-Message-ID: <100042.patch.bf9162382878@nixpkgs.nixlore.dev>
-In-Reply-To: <100042@nixpkgs.nixlore.dev>
-References: <100042@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] starship: 0.45.2 -> 0.46.0
+Date: Thu, 08 Oct 2020 17:45:43 +0000
+Message-ID: <100043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100042/commits/bf916238287845fca51c7e6ae9e07370150cc7b5
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100043
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../emulators/oberon-risc-emu/default.nix     | 27 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/misc/emulators/oberon-risc-emu/default.nix
 
-diff --git a/pkgs/misc/emulators/oberon-risc-emu/default.nix b/pkgs/misc/emulators/oberon-risc-emu/default.nix
-new file mode 100644
-index 000000000000..14c213fcc0ae
---- /dev/null
-+++ b/pkgs/misc/emulators/oberon-risc-emu/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, fetchFromGitHub, SDL2 }:
-+
-+stdenv.mkDerivation {
-+  pname = "oberon-risc-emu";
-+  version = "unstable-2020-08-18";
-+
-+  src = fetchFromGitHub {
-+    owner = "pdewacht";
-+    repo = "oberon-risc-emu";
-+    rev = "26c8ac5737c71811803c87ad51f1f0d6e62e71fe";
-+    sha256 = "1iriix3cfcpbkjb5xjb4ysh592xppgprwzp3b6qhwcx44g7kdvxq";
-+  };
-+
-+  buildInputs = [ SDL2 ];
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    mv risc $out/bin
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage    = "https://github.com/pdewacht/oberon-risc-emu/";
-+    description = "Emulator for the Oberon RISC machine";
-+    license     = licenses.isc;
-+    maintainers = with maintainers; [ siraben ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 43ced1f6b2e5..aa46d43c5000 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22861,6 +22861,8 @@ in
-     inherit (gnome2) libglade;
-   };
- 
-+  oberon-risc-emu = callPackage ../misc/emulators/oberon-risc-emu { };
-+
-   obs-studio = libsForQt5.callPackage ../applications/video/obs-studio { };
- 
-   obs-wlrobs = callPackage ../applications/video/obs-studio/wlrobs.nix { };
+###### Motivation for this change
+https://github.com/starship/starship/releases/tag/v0.46.0
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100043
+base-commit: 3825e74193a6494996dd7f7cfb17f9942f0f2b86
