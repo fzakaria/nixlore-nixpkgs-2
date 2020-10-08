@@ -1,58 +1,78 @@
 From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/15] python3Packages.qiskit: 0.20.0 -> 0.23.1
-Date: Thu, 08 Oct 2020 05:55:27 +0000
-Message-ID: <100007.patch.ea0c933a897b@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/15] testing: timeout long tests
+Date: Thu, 08 Oct 2020 05:55:28 +0000
+Message-ID: <100007.patch.0c41408c720c@nixpkgs.nixlore.dev>
 In-Reply-To: <100007@nixpkgs.nixlore.dev>
 References: <100007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100007/commits/ea0c933a897b6aef69589cb81a4d99a85c1a40c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100007/commits/0c41408c720ccc0fb16796abd624d7250c243d2a
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/NixOS/nixpkgs/issues/102724
 ---
- pkgs/development/python-modules/qiskit/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/qiskit-aer/default.nix  | 6 ++++++
+ pkgs/development/python-modules/qiskit-aqua/default.nix | 7 ++++++-
+ 2 files changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/qiskit/default.nix b/pkgs/development/python-modules/qiskit/default.nix
-index 46fcf4985974..7c79d517ce5d 100644
---- a/pkgs/development/python-modules/qiskit/default.nix
-+++ b/pkgs/development/python-modules/qiskit/default.nix
-@@ -15,15 +15,15 @@
- buildPythonPackage rec {
-   pname = "qiskit";
-   # NOTE: This version denotes a specific set of subpackages. See https://qiskit.org/documentation/release_notes.html#version-history
--  version = "0.20.0";
-+  version = "0.23.1";
+diff --git a/pkgs/development/python-modules/qiskit-aer/default.nix b/pkgs/development/python-modules/qiskit-aer/default.nix
+index d92e759086de..57d89b557111 100644
+--- a/pkgs/development/python-modules/qiskit-aer/default.nix
++++ b/pkgs/development/python-modules/qiskit-aer/default.nix
+@@ -21,6 +21,7 @@
+ , pytestCheckHook
+ , ddt
+ , fixtures
++, pytest-timeout
+ , qiskit-terra
+ }:
  
--  disabled = pythonOlder "3.5";
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
--    owner = "Qiskit";
-+    owner = "qiskit";
-     repo = "qiskit";
-     rev = version;
--    sha256 = "1r23pjnql49gczf4k4m6ir5rr95gqdxjrks60p8a93d243mxx3c9";
-+    sha256 = "0x4cqx1wqqj7h5g3vdag694qjzsmvhpw25yrlcs70mh5ywdp28x1";
-   };
- 
-   propagatedBuildInputs = [
-@@ -35,7 +35,6 @@ buildPythonPackage rec {
+@@ -81,8 +82,13 @@ buildPythonPackage rec {
+     pytestCheckHook
+     ddt
+     fixtures
++    pytest-timeout
+     qiskit-terra
    ];
++  pytestFlagsArray = [
++    "--timeout=30"
++    "--durations=10"
++  ];
  
-   checkInputs = [ pytestCheckHook ];
--  dontUseSetuptoolsCheck = true;
+   preCheck = ''
+     # Tests include a compiled "circuit" which is auto-built in $HOME
+diff --git a/pkgs/development/python-modules/qiskit-aqua/default.nix b/pkgs/development/python-modules/qiskit-aqua/default.nix
+index f3918cddd3b2..11274c525f09 100644
+--- a/pkgs/development/python-modules/qiskit-aqua/default.nix
++++ b/pkgs/development/python-modules/qiskit-aqua/default.nix
+@@ -28,6 +28,7 @@
+   # Check Inputs
+ , ddt
+ , pytestCheckHook
++, pytest-timeout
+ , qiskit-aer
+ }:
  
+@@ -100,6 +101,7 @@ buildPythonPackage rec {
+   checkInputs = [
+     pytestCheckHook
+     ddt
++    pytest-timeout
+     qiskit-aer
+   ];
    pythonImportsCheck = [
-     "qiskit"
-@@ -43,6 +42,7 @@ buildPythonPackage rec {
-     "qiskit.circuit"
-     "qiskit.ignis"
-     "qiskit.providers.aer"
-+    "qiskit.providers.ibmq"
+@@ -110,7 +112,10 @@ buildPythonPackage rec {
+     "qiskit.ml"
+     "qiskit.optimization"
    ];
- 
-   meta = with lib; {
+-  pytestFlagsArray = lib.optionals (!withPyscf) [
++  pytestFlagsArray = [
++    "--timeout=30"
++    "--durations=10"
++  ] ++ lib.optionals (!withPyscf) [
+     "--ignore=test/chemistry/test_qeom_ee.py"
+     "--ignore=test/chemistry/test_qeom_vqe.py"
+     "--ignore=test/chemistry/test_vqe_uccsd_adapt.py"
