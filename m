@@ -1,20 +1,17 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makeRustPlatform: Put back in it's own file.
-Date: Thu, 08 Oct 2020 15:04:44 +0000
-Message-ID: <99335.r504882570@nixpkgs.nixlore.dev>
-In-Reply-To: <99335@nixpkgs.nixlore.dev>
-References: <99335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libressl_3_1: 3.1.3 -> 3.1.4
+Date: Thu, 08 Oct 2020 17:37:28 +0000
+Message-ID: <99449.r505015678@nixpkgs.nixlore.dev>
+In-Reply-To: <99449@nixpkgs.nixlore.dev>
+References: <99449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99335#pullrequestreview-504882570
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99449#pullrequestreview-505015678
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
-edit: did not see that ofborg does not eval, that probably should be fixed.
-
-Reviewed-by: kloenk <kloenk@users.noreply.github.com>
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
