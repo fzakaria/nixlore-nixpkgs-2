@@ -1,54 +1,36 @@
-From: "gnidorah" <gnidorah@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] munt: 2.4.0 -> 2.4.1
-Date: Thu, 08 Oct 2020 05:59:38 +0000
-Message-ID: <100008.patch.5cd29482e439@nixpkgs.nixlore.dev>
-In-Reply-To: <100008@nixpkgs.nixlore.dev>
-References: <100008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] home-assistant: 0.115.6 -> 0.116.2; python3Packages.voluptuous: 0.11.7 -> 0.12.0; pythonPackages.yeelight: 0.5.3 -> 0.5.4
+Date: Thu, 08 Oct 2020 06:00:31 +0000
+Message-ID: <99986.rc501466367@nixpkgs.nixlore.dev>
+In-Reply-To: <99986.patch.5a9a3143fc41@nixpkgs.nixlore.dev>
+References: <99986@nixpkgs.nixlore.dev> <99986.patch.5a9a3143fc41@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100008/commits/5cd29482e43995db8761835dcf0c66933b342107
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99986#discussion_r501466367
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/munt/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+> @@ -88,50 +81,80 @@ in with py.pkgs; buildPythonApplication rec {
+> [...]
+> +          and not test_create_default_config \
+> +          and not test_ensure_config_exists_creates_config \
+> +          and not test_ensure_config_exists_uses_existing_config \
+> +          and not test_load_yaml_config_converts_empty_files_to_dict \
+> +          and not test_load_yaml_config_preserves_key_order \
+> +          and not test_load_yaml_config_raises_error_if_malformed_yaml \
+> +          and not test_load_yaml_config_raises_error_if_not_dict \
+> +          and not test_load_yaml_config_raises_error_if_unsafe_yaml"
 
-diff --git a/pkgs/applications/audio/munt/default.nix b/pkgs/applications/audio/munt/default.nix
-index bf9710fb17ee..2e072efe7991 100644
---- a/pkgs/applications/audio/munt/default.nix
-+++ b/pkgs/applications/audio/munt/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, mkDerivation, fetchFromGitHub, cmake, qtbase, alsaLib, makeDesktopItem }:
-+{ stdenv, mkDerivation, fetchFromGitHub, cmake, qtbase, alsaLib, makeDesktopItem, libjack2 }:
- 
- let
-   desktopItem = makeDesktopItem rec {
-@@ -9,14 +9,14 @@ let
-     categories = "Audio;AudioVideo;";
-   };
- in mkDerivation rec {
--  version = "2.4.0";
-+  version = "2.4.1";
-   pname = "munt";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = with stdenv.lib.versions; "libmt32emu_${major version}_${minor version}_${patch version}";
--    sha256 = "0521i7js5imlsxj6n7181w5szfjikam0k4vq1d2ilkqgcwrkg6ln";
-+    sha256 = "0bszhkbz24hhx32f973l6h5lkyn4lxhqrckiwmv765d1sba8n5bk";
-   };
- 
-   postInstall = ''
-@@ -26,7 +26,7 @@ in mkDerivation rec {
-   dontFixCmake = true;
- 
-   nativeBuildInputs = [ cmake ];
--  buildInputs = [ qtbase alsaLib ];
-+  buildInputs = [ qtbase alsaLib libjack2 ];
- 
-   meta = with stdenv.lib; {
-     description = "Multi-platform software synthesiser emulating Roland MT-32, CM-32L, CM-64 and LAPC-I devices";
+using pytestCheckHook would make this look a less intimidating, not to mention you can use comments more effectively
+```suggestion
+  disabledTests = [
+          "test_load_yaml_config_converts_empty_files_to_dict"
+          "test_load_yaml_config_preserves_key_order"
+          "test_load_yaml_config_raises_error_if_malformed_yaml"
+          "test_load_yaml_config_raises_error_if_not_dict"
+          "test_load_yaml_config_raises_error_if_unsafe_yaml"
+        ];
+```
