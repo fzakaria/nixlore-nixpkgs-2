@@ -1,35 +1,88 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "Pasquale" <p3dimaria@hotmail.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nixos/plasma: use upstream xsession/wayland files
-Date: Thu, 08 Oct 2020 22:24:44 +0000
-Message-ID: <100057@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nixos/plasma: use upstream xsession/wayland files
+Date: Thu, 08 Oct 2020 22:24:45 +0000
+Message-ID: <100057.patch.ffe70d2e37ef@nixpkgs.nixlore.dev>
+In-Reply-To: <100057@nixpkgs.nixlore.dev>
+References: <100057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100057/commits/ffe70d2e37ef822eaa585f76cf353070c3c07744
 X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-An updated version of https://github.com/NixOS/nixpkgs/pull/56988
-Wayland still does not work and `~/.local/share/sddm/wayland-session.log` is empty after a failed Wayland login,as `journalctl -u display-manager`.
-
-I will fix the override after making Wayland work
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100057
-base-commit: 80d606efb79adc59caba44dc31706efc993a1878
+ .../modules/services/x11/desktop-managers/plasma5.nix | 11 +++--------
+ nixos/tests/plasma5.nix                               |  2 +-
+ pkgs/desktops/plasma-5/plasma-workspace/default.nix   |  1 +
+ 3 files changed, 5 insertions(+), 9 deletions(-)
+
+diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
+index e418195e1a74..e1a3cdbea04d 100644
+--- a/nixos/modules/services/x11/desktop-managers/plasma5.nix
++++ b/nixos/modules/services/x11/desktop-managers/plasma5.nix
+@@ -136,9 +136,6 @@ let
+           fi
+       fi
+ 
+-    ''
+-    + ''
+-      exec "${startplasma-x11}"
+     '';
+ 
+ in
+@@ -183,6 +180,7 @@ in
+ 
+   config = mkMerge [
+     (mkIf cfg.enable {
++
+       # Seed our configuration into nixos-generate-config
+       system.nixos-generate-config.desktopConfiguration = [''
+         # Enable the Plasma 5 Desktop Environment.
+@@ -190,11 +188,7 @@ in
+         services.xserver.desktopManager.plasma5.enable = true;
+       ''];
+ 
+-      services.xserver.desktopManager.session = singleton {
+-        name = "plasma5";
+-        bgSupport = true;
+-        start = startplasma;
+-      };
++      services.xserver.displayManager.sessionPackages = [ pkgs.libsForQt5.plasma5.plasma-workspace ];
+ 
+       security.wrappers = {
+         kcheckpass =
+@@ -389,6 +383,7 @@ in
+ 
+       # Update the start menu for each user that is currently logged in
+       system.userActivationScripts.plasmaSetup = activationScript;
++      services.xserver.displayManager.setupCommands = startplasma;
+ 
+       nixpkgs.config.firefox.enablePlasmaBrowserIntegration = true;
+     })
+diff --git a/nixos/tests/plasma5.nix b/nixos/tests/plasma5.nix
+index f09859a055d5..7a5b7db94629 100644
+--- a/nixos/tests/plasma5.nix
++++ b/nixos/tests/plasma5.nix
+@@ -12,7 +12,7 @@ import ./make-test-python.nix ({ pkgs, ...} :
+     imports = [ ./common/user-account.nix ];
+     services.xserver.enable = true;
+     services.xserver.displayManager.sddm.enable = true;
+-    services.xserver.displayManager.defaultSession = "plasma5";
++    services.xserver.displayManager.defaultSession = "plasma";
+     services.xserver.desktopManager.plasma5.enable = true;
+     services.xserver.displayManager.autoLogin = {
+       enable = true;
+diff --git a/pkgs/desktops/plasma-5/plasma-workspace/default.nix b/pkgs/desktops/plasma-5/plasma-workspace/default.nix
+index b65bc7df8ed8..fac10cf31d41 100644
+--- a/pkgs/desktops/plasma-5/plasma-workspace/default.nix
++++ b/pkgs/desktops/plasma-5/plasma-workspace/default.nix
+@@ -24,6 +24,7 @@ let inherit (lib) getBin getLib; in
+ 
+ mkDerivation {
+   name = "plasma-workspace";
++  passthru.providedSessions = [ "plasma" "plasmawayland" ];
+ 
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+   buildInputs = [
