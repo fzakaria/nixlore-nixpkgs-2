@@ -1,17 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] klipper: init at 0.8.0
-Date: Thu, 08 Oct 2020 07:40:20 +0000
-Message-ID: <98917.r504500449@nixpkgs.nixlore.dev>
-In-Reply-To: <98917@nixpkgs.nixlore.dev>
-References: <98917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: create options for smaller derivation
+Date: Thu, 08 Oct 2020 13:29:34 +0000
+Message-ID: <98998.c705569045@nixpkgs.nixlore.dev>
+In-Reply-To: <98998@nixpkgs.nixlore.dev>
+References: <98998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98917#pullrequestreview-504500449
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98998#issuecomment-705569045
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Just some minor comments but looks good otherwise.
+rebased, hopefully this fixes ofborg-eval
