@@ -1,32 +1,36 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxptp: 3.0 -> 3.1
-Date: Thu, 08 Oct 2020 20:36:33 +0000
-Message-ID: <100052@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxptp: 3.0 -> 3.1
+Date: Thu, 08 Oct 2020 20:36:34 +0000
+Message-ID: <100052.patch.173ebca876d4@nixpkgs.nixlore.dev>
+In-Reply-To: <100052@nixpkgs.nixlore.dev>
+References: <100052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100052/commits/173ebca876d40bdda80db2bdf0b5d32f1b6521e2
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bugfix update
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100052
-base-commit: 8484c442ed31f125b1e27a6d98f5903ee6c36c98
+ pkgs/os-specific/linux/linuxptp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/linuxptp/default.nix b/pkgs/os-specific/linux/linuxptp/default.nix
+index 79048064eccb..c836cfe5c433 100644
+--- a/pkgs/os-specific/linux/linuxptp/default.nix
++++ b/pkgs/os-specific/linux/linuxptp/default.nix
+@@ -3,11 +3,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "linuxptp";
+-  version = "3.0";
++  version = "3.1";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/linuxptp/${pname}-${version}.tgz";
+-    sha256 = "11aps4bc0maihldlb2d0yh2fnj6x4vwjad337kszyny74akyqk6p";
++    sha256 = "0zff502w3nlycgv2ad8cy8nd0hqf34kzpzcygi7prp0lrw8mp3zm";
+   };
+ 
+   postPatch = ''
