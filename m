@@ -1,19 +1,23 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/45] pythonPackages: use latest qt version instead of 5.14
-Date: Thu, 08 Oct 2020 18:03:38 +0000
-Message-ID: <99956.c705733742@nixpkgs.nixlore.dev>
-In-Reply-To: <99956@nixpkgs.nixlore.dev>
-References: <99956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] routinator: 0.7.1 -> 0.8.0
+Date: Thu, 08 Oct 2020 18:04:07 +0000
+Message-ID: <99999.rc501913221@nixpkgs.nixlore.dev>
+In-Reply-To: <99999.patch.b52ed6a1fe3d@nixpkgs.nixlore.dev>
+References: <99999@nixpkgs.nixlore.dev> <99999.patch.b52ed6a1fe3d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99956#issuecomment-705733742
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99999#discussion_r501913221
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Found the culprit: Both kapidox and kdoctools _do_ in fact depend and reference qt:
+> diff --git a/pkgs/servers/routinator/default.nix b/pkgs/servers/routinator/default.nix
+> @@ -2,16 +2,16 @@
+>  
+>  rustPlatform.buildRustPackage rec {
+>    pname = "routinator";
+> -  version = "0.7.1";
+> +  version = "0.8.0-rc1";
 
-https://github.com/NixOS/nixpkgs/blob/0790b3e4dc797a097175eb14361dab32217c1a00/pkgs/top-level/all-packages.nix#L10824-L10825
-
-And `kdeconnect` used them instead of their versions inside it's `libsForQt5` attribute set.
+Can we wait for a proper release?
