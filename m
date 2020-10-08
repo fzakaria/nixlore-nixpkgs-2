@@ -1,15 +1,17 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vscode.fhs: add buildFHSUserEnv wrapped version
-Date: Thu, 08 Oct 2020 19:12:24 +0000
-Message-ID: <99968.c705767883@nixpkgs.nixlore.dev>
-In-Reply-To: <99968@nixpkgs.nixlore.dev>
-References: <99968@nixpkgs.nixlore.dev>
+Subject: Re: [20.09] electrum: qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
+Date: Thu, 08 Oct 2020 19:28:30 +0000
+Message-ID: <99982.c705776153@nixpkgs.nixlore.dev>
+In-Reply-To: <99982@nixpkgs.nixlore.dev>
+References: <99982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99968#issuecomment-705767883
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99982#issuecomment-705776153
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This opens and mostly works for me, although unfortunately the UserEnv also applies to vscode's integrated terminal, which would basically break that feature for me. Not sure if that can be fixed.
+I'm using X (with Xmonad).
+
+For now, I'm using a pinned Nixpkgs to get it working again.
