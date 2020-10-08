@@ -1,19 +1,32 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Preisschild" <Preisschild@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.nipype: disable neurdflib by default to avoid package collision
-Date: Thu, 08 Oct 2020 06:40:00 +0000
-Message-ID: <99971.c705365410@nixpkgs.nixlore.dev>
-In-Reply-To: <99971@nixpkgs.nixlore.dev>
-References: <99971@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] helmsman: 3.4.4 -> 3.4.5
+Date: Thu, 08 Oct 2020 06:41:29 +0000
+Message-ID: <100011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99971#issuecomment-705365410
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100011
+X-GitHub-Login: Preisschild
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-https://github.com/NixOS/nixpkgs/pull/99971
-3 packages built:
-python37Packages.heudiconv python37Packages.nipype python38Packages.nipype
-```
+###### Motivation for this change
+Bugfixes and new features
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100011
+base-commit: fab168dbf75a8d40269119e39fbe909a25e86e62
