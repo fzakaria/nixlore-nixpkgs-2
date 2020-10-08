@@ -1,17 +1,30 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python packages depending on qt5, use qt514 while all-packages.nix defaults to qt515, causing incompatibilities.
-Date: Thu, 08 Oct 2020 10:36:25 +0000
-Message-ID: <99937.c705484199@nixpkgs.nixlore.dev>
-In-Reply-To: <99937@nixpkgs.nixlore.dev>
-References: <99937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] find-cursor: init at 1.6
+Date: Thu, 08 Oct 2020 10:38:51 +0000
+Message-ID: <100002.rc501620074@nixpkgs.nixlore.dev>
+In-Reply-To: <100002.patch.7e51cfadba87@nixpkgs.nixlore.dev>
+References: <100002@nixpkgs.nixlore.dev> <100002.patch.7e51cfadba87@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99937#issuecomment-705484199
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100002#discussion_r501620074
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you please explain a bit more how did you pick the packages to use `libsForQt514` in [22167ae](https://github.com/NixOS/nixpkgs/commit/22167ae45fb27fac1e6aec7d1bf6ce82516fcb12) ?
+> diff --git a/pkgs/tools/X11/find-cursor/default.nix b/pkgs/tools/X11/find-cursor/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  buildInputs = [ libX11 libXdamage libXrender libXcomposite libXext];
+> +  installFlags = "PREFIX=${placeholder "out"}";
+> +  postInstall = ''
+> +    installManPage find-cursor.1
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = ''Simple XLib program to highlight the cursor position.'';
 
-These packages didn't build with Qt 5.15, which we were about to make the default on `master`.
+Should be using regular quotes, and descriptions should not end with a period.
+```suggestion
+    description = "Simple XLib program to highlight the cursor position";
+```
