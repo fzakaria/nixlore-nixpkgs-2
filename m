@@ -1,21 +1,15 @@
-From: "DerTim1" <DerTim1@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asterisk: Bump all packages
-Date: Thu, 08 Oct 2020 12:23:58 +0000
-Message-ID: <99961.r504724799@nixpkgs.nixlore.dev>
-In-Reply-To: <99961@nixpkgs.nixlore.dev>
-References: <99961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] feat/ Added nb
+Date: Thu, 08 Oct 2020 12:23:59 +0000
+Message-ID: <100019.r504720259@nixpkgs.nixlore.dev>
+In-Reply-To: <100019@nixpkgs.nixlore.dev>
+References: <100019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99961#pullrequestreview-504724799
-X-GitHub-Login: DerTim1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100019#pullrequestreview-504720259
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Great!
-
-PR seems Ok. We may be able to test Asterisk 17 in a few weeks, but don't wait for it.
-
-Reviewed-by: DerTim1 <DerTim1@users.noreply.github.com>
+Other than the two inline comments LGTM (none of them seems like a real issue)
