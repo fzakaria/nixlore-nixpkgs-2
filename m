@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/45] pythonPackages: use latest qt version instead of 5.14
-Date: Thu, 08 Oct 2020 19:51:38 +0000
-Message-ID: <99956.c705787739@nixpkgs.nixlore.dev>
-In-Reply-To: <99956@nixpkgs.nixlore.dev>
-References: <99956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] packetdrill: 1.0 -> unstable-2020-08-22, fix build
+Date: Thu, 08 Oct 2020 19:55:03 +0000
+Message-ID: <100044.merged.1602186903@nixpkgs.nixlore.dev>
+In-Reply-To: <100044@nixpkgs.nixlore.dev>
+References: <100044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99956#issuecomment-705787739
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100044
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now we need to look into cherry-picking fixes to 20.09, depending on what Qt versions were used there.
+Merged into master as 8484c442ed31f125b1e27a6d98f5903ee6c36c98.
