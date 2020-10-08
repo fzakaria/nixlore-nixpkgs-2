@@ -1,15 +1,34 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tox-node: 0.0.8 -> 0.1.0
-Date: Thu, 08 Oct 2020 08:17:24 +0000
-Message-ID: <99979.c705410148@nixpkgs.nixlore.dev>
-In-Reply-To: <99979@nixpkgs.nixlore.dev>
-References: <99979@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging] python38Packages.importlib-metadata: return null
+Date: Thu, 08 Oct 2020 08:26:36 +0000
+Message-ID: <100017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99979#issuecomment-705410148
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100017
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`Cargo.toml` says this is `gpl3Plus`: https://github.com/tox-rs/tox-node/blob/master/Cargo.toml#L15
+###### Motivation for this change
+This is a backport, packages are discouraged not to use it
+
+wondering if this is feasible, it's about a 280K closure size saving in a few thousand packages
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100017
+base-commit: 66a2958c255e6f19808938d1056b6a97b969e8ad
