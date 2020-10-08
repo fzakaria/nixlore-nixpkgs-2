@@ -1,49 +1,85 @@
 From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/15] python3Packages.pylatexenc: 2.7 -> 2.8
-Date: Thu, 08 Oct 2020 05:55:17 +0000
-Message-ID: <100007.patch.b3a4acbfafe4@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/15] python3Packages.retworkx: 0.4.0 -> 0.6.0
+Date: Thu, 08 Oct 2020 05:55:18 +0000
+Message-ID: <100007.patch.e81ae92fe742@nixpkgs.nixlore.dev>
 In-Reply-To: <100007@nixpkgs.nixlore.dev>
 References: <100007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100007/commits/b3a4acbfafe495d39f3a537350a2ba73a13fb6ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100007/commits/e81ae92fe74257a92b51116e100888bac64f81dc
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pylatexenc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/retworkx/default.nix       | 23 +++++++------------
+ 1 file changed, 8 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylatexenc/default.nix b/pkgs/development/python-modules/pylatexenc/default.nix
-index 6b56a42246f1..e53472c6ead3 100644
---- a/pkgs/development/python-modules/pylatexenc/default.nix
-+++ b/pkgs/development/python-modules/pylatexenc/default.nix
-@@ -6,23 +6,23 @@
+diff --git a/pkgs/development/python-modules/retworkx/default.nix b/pkgs/development/python-modules/retworkx/default.nix
+index 49e4b1c2fc34..02a3ef64c573 100644
+--- a/pkgs/development/python-modules/retworkx/default.nix
++++ b/pkgs/development/python-modules/retworkx/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , rustPlatform
+ , python
+-, fetchpatch
+ , fetchFromGitHub
+ , pipInstallHook
+ , maturin
+@@ -13,35 +12,30 @@
  
- buildPythonPackage rec {
-   pname = "pylatexenc";
--  version = "2.7";
-+  version = "2.8";
+ rustPlatform.buildRustPackage rec {
+   pname = "retworkx";
+-  version = "0.4.0";
++  version = "0.6.0";
  
    src = fetchFromGitHub {
-     owner = "phfaist";
-     repo = "pylatexenc";
-     rev = "v${version}";
--    sha256 = "1hpcwbknfah3mky2m4asw15b9qdvv4k5ni0js764n1jpi83m1zgk";
-+    sha256 = "0m9vrbh1gmbgq6dqm7xzklar3accadw0pn896rqsdi5jbgd3w0mh";
+     owner = "Qiskit";
+     repo = "retworkx";
+     rev = version;
+-    sha256 = "1xqp6d39apkjvd0ad9vw81cp2iqzhpagfa4p171xqm3bwfn2imdc";
++    sha256 = "11n30ldg3y3y6qxg3hbj837pnbwjkqw3nxq6frds647mmmprrd20";
    };
  
-   pythonImportsCheck = [ "pylatexenc" ];
--  dontUseSetuptoolsCheck = true;
-   checkInputs = [ pytestCheckHook ];
+-  cargoSha256 = "0bma0l14jv5qhcsxck7vw3ak1w3c8v84cq4hii86i4iqk523zns5";
+-  cargoPatches = [
+-      ( fetchpatch {
+-        name = "retworkx-cargo-lock.patch";
+-        url = "https://github.com/Qiskit/retworkx/commit/a02fd33d357a92dbe9530696a6d85aa59fe8a5b9.patch";
+-        sha256 = "0gvxr1nqp9ll4skfks4p4d964pshal25kb1nbfzhpyipnzddizr5";
+-      } )
+-  ];
++  cargoSha256 = "1vg4yf0k6yypqf9z46zz818mz7fdrgxj7zl6zjf7pnm2r8mq3qw5";
  
-   meta = with lib; {
-     description = "Simple LaTeX parser providing latex-to-unicode and unicode-to-latex conversion";
-     homepage = "https://pylatexenc.readthedocs.io";
-     downloadPage = "https://www.github.com/phfaist/pylatexenc/releases";
-+    changelog = "https://pylatexenc.readthedocs.io/en/latest/changes/";
-     license = licenses.mit;
-     maintainers = with maintainers; [ drewrisinger ];
-   };
+   propagatedBuildInputs = [ python ];
+ 
+   nativeBuildInputs = [ pipInstallHook maturin pip ];
+ 
+-  # Need to check AFTER python wheel is installed (b/c using Rust Build, not buildPythonPackage)
++  # Needed b/c need to check AFTER python wheel is installed (using Rust Build, not buildPythonPackage)
+   doCheck = false;
+   doInstallCheck = true;
+ 
++  installCheckInputs = [ pytestCheckHook numpy ];
++
+   buildPhase = ''
+     runHook preBuild
+-    maturin build --release --manylinux off --strip --interpreter ${python.interpreter}
++    maturin build --release --manylinux off --strip
+     runHook postBuild
+   '';
+ 
+@@ -50,10 +44,9 @@ rustPlatform.buildRustPackage rec {
+     pipInstallPhase
+   '';
+ 
+-  installCheckInputs = [ pytestCheckHook numpy ];
+   preCheck = ''
+     export TESTDIR=$(mktemp -d)
+-    cp -r $TMP/$sourceRoot/tests $TESTDIR
++    cp -r tests/ $TESTDIR
+     pushd $TESTDIR
+   '';
+   postCheck = "popd";
