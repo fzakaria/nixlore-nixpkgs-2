@@ -1,23 +1,17 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] istioctl: 1.7.0 -> 1.7.3
-Date: Thu, 08 Oct 2020 11:01:54 +0000
-Message-ID: <100010.r504665590@nixpkgs.nixlore.dev>
-In-Reply-To: <100010@nixpkgs.nixlore.dev>
-References: <100010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notmuch: 0.30.1c80020 -> 0.31
+Date: Thu, 08 Oct 2020 11:06:57 +0000
+Message-ID: <99712.r504669085@nixpkgs.nixlore.dev>
+In-Reply-To: <99712@nixpkgs.nixlore.dev>
+References: <99712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100010#pullrequestreview-504665590
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99712#pullrequestreview-504669085
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Result of `nixpkgs-review pr 100010` [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- istioctl
-
-Reviewed-by: IvarWithoutBones <IvarWithoutBones@users.noreply.github.com>
+Reviewed-by: chvp <chvp@users.noreply.github.com>
