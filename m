@@ -1,48 +1,35 @@
-From: "Benjamin Staffin" <benley@gmail.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pam_u2f: 1.0.8 -> 1.1.0
-Date: Thu, 08 Oct 2020 19:46:12 +0000
-Message-ID: <100046.patch.cdda052544cc@nixpkgs.nixlore.dev>
-In-Reply-To: <100046@nixpkgs.nixlore.dev>
-References: <100046@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.secp256k1:_0.4.0_=E2=86=92_0.4.1?=
+Date: Thu, 08 Oct 2020 19:49:14 +0000
+Message-ID: <100047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100046/commits/cdda052544cc62299b4141cd8a11be9184e2233c
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100047
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This release switches to libfido2 and libcrypto instead of libu2f-host
-and libu2f-server.
----
- pkgs/os-specific/linux/pam_u2f/default.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/pam_u2f/default.nix b/pkgs/os-specific/linux/pam_u2f/default.nix
-index 30acb86d860e..d8d9a96652c4 100644
---- a/pkgs/os-specific/linux/pam_u2f/default.nix
-+++ b/pkgs/os-specific/linux/pam_u2f/default.nix
-@@ -1,19 +1,16 @@
--{ stdenv, fetchurl, pkgconfig, libu2f-host, libu2f-server, pam }:
-+{ stdenv, fetchurl, pkgconfig, libfido2, pam, openssl }:
- 
- stdenv.mkDerivation rec {
-   pname = "pam_u2f";
--  version = "1.0.8";
-+  version = "1.1.0";
- 
-   src     = fetchurl {
-     url = "https://developers.yubico.com/pam-u2f/Releases/${pname}-${version}.tar.gz";
--    sha256 = "16awjzx348imjz141fzzldy00qpdmw2g37rnq430w5mnzak078jj";
-+    sha256 = "01fwbrfnjkv93vvqm54jywdcxa1p7d4r32azicwnx75nxfbbzhqd";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ libu2f-host libu2f-server pam ];
--
--  # Fix the broken include in 1.0.1
--  CFLAGS = "-I${libu2f-host}/include/u2f-host";
-+  buildInputs = [ libfido2 pam openssl ];
- 
-   preConfigure = ''
-     configureFlagsArray+=("--with-pam-dir=$out/lib/security")
+Drop dependency on `configurator`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc/ maintainer @vyorkin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100047
+base-commit: f849b139780c4e759c3d578bcd5f8b1cb478a364
