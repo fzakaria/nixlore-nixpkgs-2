@@ -1,77 +1,29 @@
-From: "Austin Butler" <austinabutler@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.google_cloud_asset: fix build, 2.0.0 -> 2.1.0
-Date: Thu, 08 Oct 2020 06:25:58 +0000
-Message-ID: <100009.patch.f99d700e2dbe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.google_cloud_asset: fix build, 2.0.0 -> 2.1.0
+Date: Thu, 08 Oct 2020 06:30:07 +0000
+Message-ID: <100009.rc501476919@nixpkgs.nixlore.dev>
 In-Reply-To: <100009@nixpkgs.nixlore.dev>
 References: <100009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100009/commits/f99d700e2dbe9e4cc86688ce684faa54b96dc5c6
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100009#discussion_r501476919
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../google_cloud_asset/default.nix            | 39 +++++++++++--------
- 1 file changed, 22 insertions(+), 17 deletions(-)
+> diff --git a/pkgs/development/python-modules/google_cloud_org_policy/default.nix b/pkgs/development/python-modules/google_cloud_org_policy/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +    sha256 = "0ncgcnbvmgqph54yh2pjx2hh82gnkhsrw5yirp4wlf7jclh6j9xh";
+> +  };
+> +
+> +  disabled = pythonOlder "3.5";
+> +
+> +  propagatedBuildInputs = [ google_api_core ];
+> +
+> +  doCheck = false;
 
-diff --git a/pkgs/development/python-modules/google_cloud_asset/default.nix b/pkgs/development/python-modules/google_cloud_asset/default.nix
-index 927ad94e78f1..b1366c0d35cf 100644
---- a/pkgs/development/python-modules/google_cloud_asset/default.nix
-+++ b/pkgs/development/python-modules/google_cloud_asset/default.nix
-@@ -1,32 +1,37 @@
--{ stdenv
--, buildPythonPackage
--, fetchPypi
--, enum34
--, grpc_google_iam_v1
--, google_api_core
--, pytest
--, mock
--}:
-+{ stdenv, buildPythonPackage, fetchPypi, pythonOlder, grpc_google_iam_v1
-+, google_api_core, google-cloud-access-context-manager, google-cloud-org-policy
-+, libcst, proto-plus, pytest, pytest-asyncio, pytestCheckHook, mock }:
- 
- buildPythonPackage rec {
-   pname = "google-cloud-asset";
--  version = "2.0.0";
-+  version = "2.1.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "fd4c0f7f61a8a1c5907cd6cc27a028b16236bf3d982ff412df0d2c981cef5ae5";
-+    sha256 = "14r77bcxy7bmqhmz2hzcf3km2y4vivf5sfzgqjwlyynaydhn4f6j";
-   };
- 
--  checkInputs = [ pytest mock ];
--  propagatedBuildInputs = [ enum34 grpc_google_iam_v1 google_api_core ];
-+  disabled = pythonOlder "3.6";
- 
--  checkPhase = ''
--    pytest tests/unit
-+  checkInputs = [ mock pytest-asyncio pytestCheckHook ];
-+  disabledTests = [ "asset_service_transport_auth_adc" ];
-+  propagatedBuildInputs = [
-+    grpc_google_iam_v1
-+    google_api_core
-+    google-cloud-access-context-manager
-+    google-cloud-org-policy
-+    libcst
-+    proto-plus
-+  ];
-+
-+  # Remove tests intended to be run in VPC
-+  preCheck = ''
-+    rm -rf tests/system
-   '';
- 
-   meta = with stdenv.lib; {
--    description = "Cloud Asset API API client library";
--    homepage = "https://github.com/GoogleCloudPlatform/google-cloud-python";
-+    description = "Python Client for Google Cloud Asset API";
-+    homepage = "https://github.com/googleapis/python-asset";
-     license = licenses.asl20;
-     maintainers = [ maintainers.costrouc ];
-   };
+There are no tests included. Please try to checkout from source and check if they have unit tests, and try to run them. Unit tests give a good indication that they package has a high degree of validity and correctness given the python package set.
+
+If tests are not available, then please use `pythonImportsCheck` to import the most important modules. This isn't as good as unit tests, but will usually give a good indication of run-time errors. Please see [pythonImportsCheck documentation](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#using-pythonimportscheck) for more information.
