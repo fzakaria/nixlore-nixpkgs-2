@@ -1,27 +1,21 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "DerTim1" <DerTim1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] feat/ Added nb
-Date: Thu, 08 Oct 2020 12:22:43 +0000
-Message-ID: <100019.rc501676941@nixpkgs.nixlore.dev>
-In-Reply-To: <100019.patch.a3bb8ff2eeb4@nixpkgs.nixlore.dev>
-References: <100019@nixpkgs.nixlore.dev> <100019.patch.a3bb8ff2eeb4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asterisk: Bump all packages
+Date: Thu, 08 Oct 2020 12:23:58 +0000
+Message-ID: <99961.r504724799@nixpkgs.nixlore.dev>
+In-Reply-To: <99961@nixpkgs.nixlore.dev>
+References: <99961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100019#discussion_r501676941
-X-GitHub-Login: fadenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99961#pullrequestreview-504724799
+X-GitHub-Login: DerTim1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/nb/default.nix b/pkgs/tools/misc/nb/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +in stdenv.mkDerivation {
-> +  inherit name;
-> +
-> +  src = fetchgit {
-> +    url    = "https://github.com/xwmx/nb.git";
-> +    rev    = version;
-> +    sha256 = "LXgLzO+rPCalkWBF79U2Y8r+wtTfSMMuHRYlT/wKd3g=";
-> +  };
+Approved.
 
-I believe currently `fetchFromGitHub` is preferred over `fetchgit if no submodules are needed?
+Great!
+
+PR seems Ok. We may be able to test Asterisk 17 in a few weeks, but don't wait for it.
+
+Reviewed-by: DerTim1 <DerTim1@users.noreply.github.com>
