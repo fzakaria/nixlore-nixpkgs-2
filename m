@@ -1,15 +1,20 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildFlagsArray concatenated into single string for buildGoModule
-Date: Thu, 08 Oct 2020 20:44:04 +0000
-Message-ID: <99200.c705813046@nixpkgs.nixlore.dev>
-In-Reply-To: <99200@nixpkgs.nixlore.dev>
-References: <99200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] terraform-providers: Terraform 0.13 compatibility
+Date: Thu, 08 Oct 2020 20:57:31 +0000
+Message-ID: <99198.c705819224@nixpkgs.nixlore.dev>
+In-Reply-To: <99198@nixpkgs.nixlore.dev>
+References: <99198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99200#issuecomment-705813046
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99198#issuecomment-705819224
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yea that's an awful behavior. That's at least documented ever since https://github.com/NixOS/nixpkgs/pull/97856 but you are right, it's annoying. I think that until we'll have structuredAttrs we won't be able to do much.
+Result of `nixpkgs-review pr 99198` [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- terraform-providers.acme
+- terraform_plugins_test
