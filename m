@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] packetdrill: 1.0 -> unstable-2020-08-22, fix build
-Date: Thu, 08 Oct 2020 19:55:03 +0000
-Message-ID: <100044.merged.1602186903@nixpkgs.nixlore.dev>
-In-Reply-To: <100044@nixpkgs.nixlore.dev>
-References: <100044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/45] pythonPackages: use latest qt version instead of 5.14
+Date: Thu, 08 Oct 2020 19:55:58 +0000
+Message-ID: <99956.c705789821@nixpkgs.nixlore.dev>
+In-Reply-To: <99956@nixpkgs.nixlore.dev>
+References: <99956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100044
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99956#issuecomment-705789821
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8484c442ed31f125b1e27a6d98f5903ee6c36c98.
+I think all of the changes need to be cherry-picked because all of the commits removed the use of non defaults - i.e `libsForQt{514 -> 5}`. Hence whatever is the default on all-packages.nix and python-packages.nix on 20.09, should both fit each other.
