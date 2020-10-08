@@ -1,58 +1,27 @@
-From: "luxzeitlos" <luxzeitlos@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: kupfer does not build
-Date: Thu, 08 Oct 2020 14:45:05 +0000
-Message-ID: <100036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] home-assistant: 0.115.6 -> 0.116.2; python3Packages.voluptuous: 0.11.7 -> 0.12.0; pythonPackages.yeelight: 0.5.3 -> 0.5.4
+Date: Thu, 08 Oct 2020 14:48:31 +0000
+Message-ID: <99986.rc501782208@nixpkgs.nixlore.dev>
+In-Reply-To: <99986.rc501466367@nixpkgs.nixlore.dev>
+References: <99986@nixpkgs.nixlore.dev> <99986.rc501466367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100036
-X-GitHub-Login: luxzeitlos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99986#discussion_r501782208
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-When building kupfer it errors with
-```
-building
-Executing setuptoolsBuildPhase
-Traceback (most recent call last):
-  File "nix_run_setup", line 8, in <module>
-    exec(compile(getattr(tokenize, 'open', open)(__file__).read().replace('\\r\\n', '\\n'), __file__, 'exec'))
-  File "/nix/store/l0pzd5jxgg6hj23si7kf3cp9cpkj3r96-python3-3.6.12/lib/python3.6/tokenize.py", line 452, in open
-    buffer = _builtin_open(filename, 'rb')
-FileNotFoundError: [Errno 2] No such file or directory: 'setup.py'
-builder for '/nix/store/dvn4b4lybpjy69izbf66f8yv4ada3vn4-kupfer-319.drv' failed with exit code 1
-error: build of '/nix/store/dvn4b4lybpjy69izbf66f8yv4ada3vn4-kupfer-319.drv' failed
-```
-**To Reproduce**
-run `nix-build -A kupfer` on the `nixpkgs` repo
+> diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+> @@ -88,50 +81,80 @@ in with py.pkgs; buildPythonApplication rec {
+> [...]
+> +          and not test_create_default_config \
+> +          and not test_ensure_config_exists_creates_config \
+> +          and not test_ensure_config_exists_uses_existing_config \
+> +          and not test_load_yaml_config_converts_empty_files_to_dict \
+> +          and not test_load_yaml_config_preserves_key_order \
+> +          and not test_load_yaml_config_raises_error_if_malformed_yaml \
+> +          and not test_load_yaml_config_raises_error_if_not_dict \
+> +          and not test_load_yaml_config_raises_error_if_unsafe_yaml"
 
-**Expected behavior**
-It should build kupfer
-
-**Notify maintainers**
-@cobbal
-
-**Metadata**
-```
-these paths will be fetched (0.05 MiB download, 0.28 MiB unpacked):
-  /nix/store/rlknkw60sngvky1rkrdws0qik3scjcln-bash-interactive-4.4-p23-dev
-copying path '/nix/store/rlknkw60sngvky1rkrdws0qik3scjcln-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.69, NixOS, 20.09.git.7badbf18c45 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.7`
- - nixpkgs: `/var/src/nixpkgs`
-
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/100036
+Turns out: Yes, it is. WIP.
