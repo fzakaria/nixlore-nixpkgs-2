@@ -1,127 +1,82 @@
 From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/15] python3Packages.qiskit-aer: 0.6.1 -> 0.7.1
-Date: Thu, 08 Oct 2020 05:55:24 +0000
-Message-ID: <100007.patch.84716d9eaea1@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/15] python3Packages.qiskit-ignis: 0.4.0 -> 0.5.1
+Date: Thu, 08 Oct 2020 05:55:25 +0000
+Message-ID: <100007.patch.bd51185454e1@nixpkgs.nixlore.dev>
 In-Reply-To: <100007@nixpkgs.nixlore.dev>
 References: <100007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100007/commits/84716d9eaea1cd2a9b983ff345cd2f58eda0909f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100007/commits/bd51185454e1d8da805c1bf5632a9709475a3a5a
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/qiskit-aer/default.nix     | 46 ++++++++++---------
- 1 file changed, 25 insertions(+), 21 deletions(-)
+ .../python-modules/qiskit-ignis/default.nix   | 25 +++++++++++++++----
+ 1 file changed, 20 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qiskit-aer/default.nix b/pkgs/development/python-modules/qiskit-aer/default.nix
-index 8e73e942be92..d92e759086de 100644
---- a/pkgs/development/python-modules/qiskit-aer/default.nix
-+++ b/pkgs/development/python-modules/qiskit-aer/default.nix
-@@ -3,34 +3,38 @@
- , buildPythonPackage
- , fetchFromGitHub
- , fetchpatch
-+  # C Inputs
-+, blas
-+, catch2
- , cmake
--, cvxpy
- , cython
- , muparserx
- , ninja
- , nlohmann_json
-+, spdlog
-+  # Python Inputs
+diff --git a/pkgs/development/python-modules/qiskit-ignis/default.nix b/pkgs/development/python-modules/qiskit-ignis/default.nix
+index d40afe43f9e7..b5295dbd0411 100644
+--- a/pkgs/development/python-modules/qiskit-ignis/default.nix
++++ b/pkgs/development/python-modules/qiskit-ignis/default.nix
+@@ -8,6 +8,13 @@
+ , qiskit-terra
+ , scikitlearn
+ , scipy
++  # Optional package inputs
++, withVisualization ? false
++, matplotlib
++, withCvx ? false
 +, cvxpy
- , numpy
--, openblas
- , pybind11
- , scikit-build
--, spdlog
++, withJit ? false
++, numba
    # Check Inputs
--, qiskit-terra
  , pytestCheckHook
--, python
-+, ddt
-+, fixtures
-+, qiskit-terra
- }:
+ , ddt
+@@ -17,7 +24,7 @@
  
  buildPythonPackage rec {
-   pname = "qiskit-aer";
--  version = "0.6.1";
-+  version = "0.7.1";
+   pname = "qiskit-ignis";
+-  version = "0.4.0";
++  version = "0.5.1";
  
--  disabled = pythonOlder "3.5";
-+  disabled = pythonOlder "3.6";
+   disabled = pythonOlder "3.6";
  
-   src = fetchFromGitHub {
+@@ -26,16 +33,24 @@ buildPythonPackage rec {
      owner = "Qiskit";
-     repo = "qiskit-aer";
+     repo = "qiskit-ignis";
      rev = version;
--    sha256 = "1fnv11diis0as8zcc57mamz0gbjd6vj7nw3arxzvwa77ja803sr4";
-+    sha256 = "07l0wavdknx0y4vy0hwgw24365sg4nb6ygl3lpa098np85qgyn4y";
+-    sha256 = "07mxhaknkp121xm6mgrpcrbj9qw6j924ra3k0s6vr8qgvfcxvh0y";
++    sha256 = "17kplmi17axcbbgw35dzfr3d5bzfymxfni9sf6v14223c5674p4y";
    };
  
-   nativeBuildInputs = [
-@@ -40,10 +44,11 @@ buildPythonPackage rec {
-   ];
- 
-   buildInputs = [
--    openblas
--    spdlog
--    nlohmann_json
-+    blas
-+    catch2
-     muparserx
-+    nlohmann_json
-+    spdlog
-   ];
- 
++  # hacky, fix https://github.com/Qiskit/qiskit-ignis/issues/532.
++  # TODO: remove on qiskit-ignis v0.5.1
++  postPatch = ''
++    substituteInPlace qiskit/ignis/mitigation/expval/base_meas_mitigator.py --replace "plt.axes" "'plt.axes'"
++  '';
++
    propagatedBuildInputs = [
-@@ -60,11 +65,6 @@ buildPythonPackage rec {
- 
-   dontUseCmakeConfigure = true;
- 
--  cmakeFlags = [
--    "-DBUILD_TESTS=True"
--    "-DAER_THRUST_BACKEND=OMP"
+     numpy
+     qiskit-terra
+     scikitlearn
+     scipy
 -  ];
--
-   # *** Testing ***
+-  postInstall = "rm -rf $out/${python.sitePackages}/docs";  # this dir can create conflicts
++  ] ++ lib.optionals (withCvx) [ cvxpy ]
++  ++ lib.optionals (withVisualization) [ matplotlib ]
++  ++ lib.optionals (withJit) [ numba ];
++  postInstall = "rm -rf $out/${python.sitePackages}/docs"; # this dir can create conflicts
  
-   pythonImportsCheck = [
-@@ -72,11 +72,17 @@ buildPythonPackage rec {
-     "qiskit.providers.aer.backends.qasm_simulator"
-     "qiskit.providers.aer.backends.controller_wrappers" # Checks C++ files built correctly. Only exists if built & moved to output
+   # Tests
+   pythonImportsCheck = [ "qiskit.ignis" ];
+@@ -49,7 +64,7 @@ buildPythonPackage rec {
    ];
-+  # Slow tests
-+  disabledTests = [
-+    "test_paulis_1_and_2_qubits"
-+    "test_3d_oscillator"
-+  ];
-   checkInputs = [
--    qiskit-terra
-     pytestCheckHook
-+    ddt
-+    fixtures
-+    qiskit-terra
+   disabledTests = [
+     "test_tensored_meas_cal_on_circuit" # Flaky test, occasionally returns result outside bounds
+-    "test_qv_fitter"  # execution hangs, ran for several minutes
++    "test_qv_fitter" # execution hangs, ran for several minutes
    ];
--  dontUseSetuptoolsCheck = true;  # Otherwise runs tests twice
- 
-   preCheck = ''
-     # Tests include a compiled "circuit" which is auto-built in $HOME
-@@ -87,9 +93,7 @@ buildPythonPackage rec {
-     # Add qiskit-aer compiled files to cython include search
-     pushd $HOME
-   '';
--  postCheck = ''
--    popd
--  '';
-+  postCheck = "popd";
  
    meta = with lib; {
-     description = "High performance simulators for Qiskit";
