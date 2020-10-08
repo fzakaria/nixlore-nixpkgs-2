@@ -1,48 +1,35 @@
-From: "Michal Sojka" <michal.sojka@cvut.cz>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] ikiwiki: Fix docutils support
-Date: Thu, 08 Oct 2020 14:00:57 +0000
-Message-ID: <100033.patch.40a5a4c46ed5@nixpkgs.nixlore.dev>
-In-Reply-To: <100033@nixpkgs.nixlore.dev>
-References: <100033@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/mediatomb: fix doc errors
+Date: Thu, 08 Oct 2020 14:03:20 +0000
+Message-ID: <100034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100033/commits/40a5a4c46ed512423685f9ab8ae25ec88d675496
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100034
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this, the rst plugin complains as follows:
+###### Motivation for this change
 
-    cannot import docutils.core
+Fix the manual build.
 
-Also, python3 is needed for the rst plugin to work.
+https://github.com/NixOS/nixpkgs/pull/93450#issuecomment-705565019
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/applications/misc/ikiwiki/default.nix | 1 +
- pkgs/top-level/all-packages.nix            | 1 +
- 2 files changed, 2 insertions(+)
-
-diff --git a/pkgs/applications/misc/ikiwiki/default.nix b/pkgs/applications/misc/ikiwiki/default.nix
-index c940f824f37a..c97ea3d4b772 100644
---- a/pkgs/applications/misc/ikiwiki/default.nix
-+++ b/pkgs/applications/misc/ikiwiki/default.nix
-@@ -69,6 +69,7 @@ stdenv.mkDerivation {
-       ${lib.optionalString cvsSupport ''--prefix PATH : ${cvsps}/bin ''} \
-       ${lib.optionalString subversionSupport ''--prefix PATH : ${subversion.out}/bin ''} \
-       ${lib.optionalString mercurialSupport ''--prefix PATH : ${mercurial}/bin ''} \
-+      ${lib.optionalString docutilsSupport ''--prefix PYTHONPATH : "$(toPythonPath ${docutils})" ''} \
-       ${lib.concatMapStrings (x: "--prefix PATH : ${x}/bin ") extraUtils}
-     done
-   '';
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bc1ab0f1c081..f3eaa4536779 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21310,6 +21310,7 @@ in
-   ike = callPackage ../applications/networking/ike { };
- 
-   ikiwiki = callPackage ../applications/misc/ikiwiki {
-+    python = python3;
-     inherit (perlPackages.override { pkgs = pkgs // { imagemagick = imagemagickBig;}; }) PerlMagick;
-   };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/100034
+base-commit: fd2c495e972b614ff7303f30edd6c96928e5600e
