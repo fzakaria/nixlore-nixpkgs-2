@@ -1,15 +1,17 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asterisk-module-sccp: Init at 4.3.2-epsilon
-Date: Wed, 07 Oct 2020 13:30:10 +0000
-Message-ID: <95926.merged.1602077410@nixpkgs.nixlore.dev>
-In-Reply-To: <95926@nixpkgs.nixlore.dev>
-References: <95926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] makeBinaryWrapper: create binary wrappers
+Date: Thu, 08 Oct 2020 17:02:32 +0000
+Message-ID: <95569.c705701661@nixpkgs.nixlore.dev>
+In-Reply-To: <95569@nixpkgs.nixlore.dev>
+References: <95569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95926
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95569#issuecomment-705701661
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 301d04f3294a80a88039a55b6f6be719f0fb7edc.
+> We can of course still package it here as well. Will need to update this PR then.
+
+I would love to merge this.
