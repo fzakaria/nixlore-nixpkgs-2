@@ -1,25 +1,36 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] python3Packages.sphinx-argparse: reintroduce
-Date: Thu, 08 Oct 2020 00:40:38 +0000
-Message-ID: <99989.r504358267@nixpkgs.nixlore.dev>
-In-Reply-To: <99989@nixpkgs.nixlore.dev>
-References: <99989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gimp: 2.10.20 -> 2.10.22
+Date: Thu, 08 Oct 2020 00:57:32 +0000
+Message-ID: <99990.c705269790@nixpkgs.nixlore.dev>
+In-Reply-To: <99990@nixpkgs.nixlore.dev>
+References: <99990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99989#pullrequestreview-504358267
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99990#issuecomment-705269790
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 99990` [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  5 packages marked as broken and skipped:
 
-Result of nixpkgs-review pr 99989 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+- gimpPlugins.exposureBlend
+- gimpPlugins.focusblur
+- gimpPlugins.texturize
+- gimpPlugins.ufraw
+- ufraw
 
-- python27Packages.sphinx-argparse
-- python37Packages.sphinx-argparse
-- python38Packages.sphinx-argparse
+  10 packages built:
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- gimp
+- gimp-with-plugins
+- gimpPlugins.fourier
+- gimpPlugins.gap
+- gimpPlugins.gimplensfun
+- gimpPlugins.gmic
+- gimpPlugins.lightning
+- gimpPlugins.lqrPlugin
+- gimpPlugins.resynthesizer
+- gimpPlugins.waveletSharpen
