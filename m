@@ -1,33 +1,17 @@
-From: "ajs124" <git@ajs124.de>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openssl: 1.1.1g -> 1.1.1h
-Date: Thu, 08 Oct 2020 00:05:03 +0000
-Message-ID: <99988.patch.c29d42a6e6d0@nixpkgs.nixlore.dev>
-In-Reply-To: <99988@nixpkgs.nixlore.dev>
-References: <99988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asterisk: Bump all packages
+Date: Thu, 08 Oct 2020 00:05:31 +0000
+Message-ID: <99961.r504347888@nixpkgs.nixlore.dev>
+In-Reply-To: <99961@nixpkgs.nixlore.dev>
+References: <99961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99988/commits/c29d42a6e6d0ecb3646f478e580c6b96e4cfecf3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99961#pullrequestreview-504347888
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/openssl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 1fc38dd8aaa8..c4a9a4a01808 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -160,8 +160,8 @@ in {
-   };
- 
-   openssl_1_1 = common {
--    version = "1.1.1g";
--    sha256 = "0ikdcc038i7jk8h7asq5xcn8b1xc2rrbc88yfm4hqbz3y5s4gc6x";
-+    version = "1.1.1h";
-+    sha256 = "1ncmcnh5bmxkwrvm0m1q4kdcjjfpwvlyjspjhibkxc6p9dvsi72w";
-     patches = [
-       ./1.1/nix-ssl-cert-file.patch
- 
+Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
