@@ -1,38 +1,48 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] powerdns: update configure flags
-Date: Thu, 08 Oct 2020 23:57:29 +0000
-Message-ID: <100061@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] powerdns: update configure flags
+Date: Thu, 08 Oct 2020 23:57:30 +0000
+Message-ID: <100061.patch.7b2b0cc77c48@nixpkgs.nixlore.dev>
+In-Reply-To: <100061@nixpkgs.nixlore.dev>
+References: <100061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100061/commits/7b2b0cc77c48ae9d9da806aa7f89dd0ecaaedd33
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://doc.powerdns.com/authoritative/appendices/compiling.html
-> The PowerDNS Authoritative Server can link with libsodium to support ed25519 (DNSSEC algorithm 15). To detect libsodium, use the --with-libsodium configure option.
->
-> Changed in version 4.2.0: This option was previously --enable-libsodium
-
-https://doc.powerdns.com/authoritative/appendices/crypto-export.html
-> Optionally, PowerDNS can link in a copy of the open source Botan cryptographic library. Starting with 4.2.0, linking in Botan is no longer possible.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100061
-base-commit: 1cd65c4185a3cdeb3900e9c22c33e9bacc2f2e16
+ pkgs/servers/dns/powerdns/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/dns/powerdns/default.nix b/pkgs/servers/dns/powerdns/default.nix
+index 54dbf3c9e73a..6be2240dad14 100644
+--- a/pkgs/servers/dns/powerdns/default.nix
++++ b/pkgs/servers/dns/powerdns/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, pkgconfig
+-, boost, libyamlcpp, libsodium, sqlite, protobuf, botan2, openssl
++, boost, libyamlcpp, libsodium, sqlite, protobuf, openssl
+ , mysql57, postgresql, lua, openldap, geoip, curl, opendbx, unixODBC
+ }:
+ 
+@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [
+     boost mysql57.connector-c postgresql lua openldap sqlite protobuf geoip
+-    libyamlcpp libsodium curl opendbx unixODBC botan2 openssl
++    libyamlcpp libsodium curl opendbx unixODBC openssl
+   ];
+ 
+   # nix destroy with-modules arguments, when using configureFlags
+@@ -25,8 +25,7 @@ stdenv.mkDerivation rec {
+       --with-sqlite3
+       --with-socketdir=/var/lib/powerdns
+       --with-libcrypto=${openssl.dev}
+-      --enable-libsodium
+-      --enable-botan
++      --with-libsodium
+       --enable-tools
+       --disable-dependency-tracking
+       --disable-silent-rules
