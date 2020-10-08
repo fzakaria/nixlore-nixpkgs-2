@@ -1,32 +1,66 @@
-From: "yanganto" <yanganto@users.noreply.github.com>
+From: "Antonio Yang" <yanganto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] find-cursor: init at 1.6
-Date: Thu, 08 Oct 2020 05:13:03 +0000
-Message-ID: <100002@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] find-cursor: init at 1.6
+Date: Thu, 08 Oct 2020 05:13:04 +0000
+Message-ID: <100002.patch.7e51cfadba87@nixpkgs.nixlore.dev>
+In-Reply-To: <100002@nixpkgs.nixlore.dev>
+References: <100002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100002/commits/7e51cfadba872ee177462652767352e438b549f6
 X-GitHub-Login: yanganto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This X11 tool helps me find the cursor when using 4 screens.
-It is good and usable, so I package this on NixOS.
-
-###### Things done
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Co-authored-by: Ivar <41924494+IvarWithoutBones@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100002
-base-commit: e84d30d4dd63686e2a8e06b676b88af7ad722cda
+ pkgs/tools/X11/find-cursor/default.nix | 26 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/tools/X11/find-cursor/default.nix
+
+diff --git a/pkgs/tools/X11/find-cursor/default.nix b/pkgs/tools/X11/find-cursor/default.nix
+new file mode 100644
+index 000000000000..13f274577887
+--- /dev/null
++++ b/pkgs/tools/X11/find-cursor/default.nix
+@@ -0,0 +1,26 @@
++{ stdenv, fetchFromGitHub, libX11, libXdamage, libXrender, libXcomposite, libXext, installShellFiles, git }:
++
++stdenv.mkDerivation rec {
++  pname = "find-cursor";
++  version = "1.6";
++
++  src = fetchFromGitHub {
++    owner = "arp242";
++    repo = "find-cursor";
++    rev = "v${version}";
++    sha256 = "13lpcxklv9ayqapyk9pmwxkinhxah5hkr6n0jc2m5hm68nh220w1";
++  };
++
++  nativeBuildInputs = [ installShellFiles git ];
++  buildInputs = [ libX11 libXdamage libXrender libXcomposite libXext ];
++  preInstall = "mkdir -p $out/share/man/man1";
++  installFlags = "PREFIX=${placeholder "out"}";
++
++  meta = with stdenv.lib; {
++    description = "Simple XLib program to highlight the cursor position";
++    homepage = "https://github.com/arp242/find-cursor";
++    license = licenses.mit;
++    platforms = platforms.linux;
++    maintainers = [ maintainers.yanganto ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e56325b91a1c..af341fc63fee 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -321,6 +321,8 @@ in
+ 
+   fetchMavenArtifact = callPackage ../build-support/fetchmavenartifact { };
+ 
++  find-cursor = callPackage ../tools/X11/find-cursor { };
++
+   prefer-remote-fetch = import ../build-support/prefer-remote-fetch;
+ 
+   global-platform-pro = callPackage ../development/tools/global-platform-pro/default.nix { };
