@@ -1,35 +1,32 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnupg: put libexec tools (eg. gpg-preset-passphrase) in PATH
-Date: Thu, 08 Oct 2020 13:35:20 +0000
-Message-ID: <100031@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnupg: put libexec tools (eg. gpg-preset-passphrase) in PATH
+Date: Thu, 08 Oct 2020 13:35:21 +0000
+Message-ID: <100031.patch.d5d543d26364@nixpkgs.nixlore.dev>
+In-Reply-To: <100031@nixpkgs.nixlore.dev>
+References: <100031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100031/commits/d5d543d26364a232e31747171d62119e09f8b187
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is extracted from https://github.com/NixOS/nixpkgs/pull/93659 as suggested in https://github.com/NixOS/nixpkgs/pull/93659#discussion_r500631930
-
-###### Motivation for this change
-Use `gpg-preset-passphrase`.
-
-###### Things done
-Symlink `$out/libexec/*` into `$out/bin`.
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100031
-base-commit: 8be875622e9189cba2a17de66cf1fa3591b16d79
+ pkgs/tools/security/gnupg/22.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/tools/security/gnupg/22.nix b/pkgs/tools/security/gnupg/22.nix
+index 7c095cffa311..f7f35d659c45 100644
+--- a/pkgs/tools/security/gnupg/22.nix
++++ b/pkgs/tools/security/gnupg/22.nix
+@@ -69,6 +69,9 @@ stdenv.mkDerivation rec {
+ 
+     # add gpg2 symlink to make sure git does not break when signing commits
+     ln -s $out/bin/gpg $out/bin/gpg2
++
++    # Make libexec tools available in PATH
++    ln -s -t $out/bin $out/libexec/*
+   '';
+ 
+   meta = with stdenv.lib; {
