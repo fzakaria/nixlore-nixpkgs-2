@@ -1,17 +1,15 @@
-From: "j0hax" <j0hax@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] octoprint: assorted plugin maintenance
-Date: Thu, 08 Oct 2020 17:40:07 +0000
-Message-ID: <99998.c705721957@nixpkgs.nixlore.dev>
-In-Reply-To: <99998@nixpkgs.nixlore.dev>
-References: <99998@nixpkgs.nixlore.dev>
+Subject: Re: Vlc crashes on startup but cvlc does not
+Date: Thu, 08 Oct 2020 17:41:43 +0000
+Message-ID: <100037.c705722771@nixpkgs.nixlore.dev>
+In-Reply-To: <100037@nixpkgs.nixlore.dev>
+References: <100037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99998#issuecomment-705721957
-X-GitHub-Login: j0hax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100037#issuecomment-705722771
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for updating so quickly.
-
-Unfortunately my previous commits (#99010) have been open for over a week now.
+Can't reproduce.
