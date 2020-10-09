@@ -1,48 +1,32 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luna-icons: 2020-08-09 -> 0.6
-Date: Fri, 09 Oct 2020 13:27:08 +0000
-Message-ID: <100084.patch.29187f1073ca@nixpkgs.nixlore.dev>
-In-Reply-To: <100084@nixpkgs.nixlore.dev>
-References: <100084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] miranda: init at 2.066
+Date: Fri, 09 Oct 2020 13:40:07 +0000
+Message-ID: <100085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100084/commits/29187f1073caaad47d4298bbea9e3bd482b11ca7
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100085
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/icons/luna-icons/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
+Add `miranda`. It's not building ATM, hope to get more eyes on it.
 
-diff --git a/pkgs/data/icons/luna-icons/default.nix b/pkgs/data/icons/luna-icons/default.nix
-index 3125df5fe1cf..2cbf1c506321 100644
---- a/pkgs/data/icons/luna-icons/default.nix
-+++ b/pkgs/data/icons/luna-icons/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "luna-icons";
--  version = "2020-08-09";
-+  version = "0.6";
- 
-   src = fetchFromGitHub {
-     owner = "darkomarko42";
-     repo = pname;
--    rev = "d32aacabcc018212c460833327e1b54a716a5a23";
--    sha256 = "1f1ypxcvmd97afn7612i8gxmbrj80vx45vqrrh3n0p65jw5lg7zc";
-+    rev = version;
-+    sha256 = "1lm7ws7in8cjjl38c7xw67jr42d717kk5kkfac7rprk0z7pb104l";
-   };
- 
-   nativeBuildInputs = [
-@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
-     cp -a Luna* $out/share/icons
- 
-     for theme in $out/share/icons/*; do
--      gtk-update-icon-cache $theme
-+      gtk-update-icon-cache "$theme"
-     done
- 
-     runHook postInstall
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100085
+base-commit: 6cd6626691e339ab1ad2a36a35f334ff100e7842
