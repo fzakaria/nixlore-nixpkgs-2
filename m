@@ -1,17 +1,17 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] horizon-eda: init at 1.2.1
-Date: Fri, 09 Oct 2020 17:29:37 +0000
-Message-ID: <99964.c706309537@nixpkgs.nixlore.dev>
-In-Reply-To: <99964@nixpkgs.nixlore.dev>
-References: <99964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plex: 1.20.1.3252 -> 1.20.2.3402
+Date: Fri, 09 Oct 2020 17:30:40 +0000
+Message-ID: <100051.r505866637@nixpkgs.nixlore.dev>
+In-Reply-To: <100051@nixpkgs.nixlore.dev>
+References: <100051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99964#issuecomment-706309537
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100051#pullrequestreview-505866637
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Evaluation failure on OfBorg is unrelated. See https://github.com/NixOS/nixpkgs/pull/100089#issuecomment-706303145
+Approved.
 
-Tested on NixOS and seems to work fine.
+Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
