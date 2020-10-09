@@ -1,27 +1,29 @@
 From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] klipper: init at 0.8.0
-Date: Fri, 09 Oct 2020 05:30:31 +0000
-Message-ID: <98917.rc502197319@nixpkgs.nixlore.dev>
-In-Reply-To: <98917.rc501508989@nixpkgs.nixlore.dev>
-References: <98917@nixpkgs.nixlore.dev> <98917.rc501508989@nixpkgs.nixlore.dev>
+Date: Fri, 09 Oct 2020 05:34:38 +0000
+Message-ID: <98917.rc502198330@nixpkgs.nixlore.dev>
+In-Reply-To: <98917.rc501507592@nixpkgs.nixlore.dev>
+References: <98917@nixpkgs.nixlore.dev> <98917.rc501507592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98917#discussion_r502197319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98917#discussion_r502198330
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/klipper/default.nix b/pkgs/servers/klipper/default.nix
-> @@ -0,0 +1,48 @@
+> diff --git a/nixos/modules/services/misc/klipper.nix b/nixos/modules/services/misc/klipper.nix
+> @@ -0,0 +1,59 @@
 > [...]
-> +  version = "0.8.0";
+> +    };
+> +  };
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "KevinOConnor";
-> +    repo = "klipper";
-> +    rev = "v${version}";
-> +    sha256 = "1ijy2ij9yii5hms10914i614wkjpsy0k4rbgnm6l594gphivdfm7";
-> +  } + "/klippy";
+> +  ##### implementation
+> +  config = mkIf cfg.enable {
+> +    assertions = [{
+> +      assertion = cfg.octoprintIntegration -> config.services.octoprint.enable;
+> +      message = "Option services.klipper.octoprintIntegration requires services.octoprint.";
 
-`sourceRoot`, I changed it :)
+It does not, they must be running on the same machine. The way klipper works is by exposing a faux pts in `/run/klipper/tty` which octoprint controls as if it were the printer controller. Klipper then performs most of the complex computations (microstepping, etc) and sends dump position data to the actual printer controller.
+
+I rephrased the assertion.
