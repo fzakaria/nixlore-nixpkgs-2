@@ -1,41 +1,23 @@
-From: "Greg Hale" <ImAlsoGreg@gmail.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update pkgs/development/python-modules/onnxconverter-common/default.nix
-Date: Fri, 09 Oct 2020 16:14:41 +0000
-Message-ID: <100093.patch.1bb926141c48@nixpkgs.nixlore.dev>
-In-Reply-To: <100093@nixpkgs.nixlore.dev>
-References: <100093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spidermonkey: drop from all-packages, add to aliases
+Date: Fri, 09 Oct 2020 16:16:35 +0000
+Message-ID: <100089.rc502537592@nixpkgs.nixlore.dev>
+In-Reply-To: <100089.patch.556ad0d6a89f@nixpkgs.nixlore.dev>
+References: <100089@nixpkgs.nixlore.dev> <100089.patch.556ad0d6a89f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100093/commits/1bb926141c48e2f7a8f9987747ccf233efe6336c
-X-GitHub-Login: imalsogreg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100089#discussion_r502537592
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Jon <jonringer@users.noreply.github.com>
----
- .../python-modules/onnxconverter-common/default.nix          | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -661,6 +661,8 @@ mapAliases ({
+>    youtubeDL = youtube-dl;  # added 2014-10-26
+>    zdfmediathk = mediathekview; # added 2019-01-19
+>    gnome_user_docs = gnome-user-docs; # added 2019-11-20
+> +  # spidermonkey is not ABI upwards-ompatible, so only allow this for nix-shell
+> +  spidermonkey = spidermonkey_78; # added 2020-10-09
 
-diff --git a/pkgs/development/python-modules/onnxconverter-common/default.nix b/pkgs/development/python-modules/onnxconverter-common/default.nix
-index b0a623dbb62b..ad2dcad52660 100644
---- a/pkgs/development/python-modules/onnxconverter-common/default.nix
-+++ b/pkgs/development/python-modules/onnxconverter-common/default.nix
-@@ -3,14 +3,15 @@
- buildPythonPackage rec {
-   pname = "onnxconverter_common";
-   version = "1.7.0";
--
--  propagatedBuildInputs = [ protobuf numpy requests onnx ];
-   format = "wheel";
-+  
-   src = fetchPypi {
-     inherit pname version;
-     format = "wheel";
-     sha256 = "1mgfxvcii4h6d7z2zbr5979aajhdblayfpaakm0vv9ka313i0dvd";
-   };
-+    
-+  propagatedBuildInputs = [ protobuf numpy requests onnx ];
- 
-   meta = with lib; {
-     homepage = "https://github.com/microsoft/onnxconverter-common/";
+A brief note that aliases.nix are enabled by default for users of nixpkgs, and their use is only prohibited from within nixpkgs itself. In other words, `nix-shell` isn't really the determining factor here.
