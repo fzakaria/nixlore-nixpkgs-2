@@ -1,19 +1,17 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starship: 0.45.2 -> 0.46.0
-Date: Fri, 09 Oct 2020 14:45:44 +0000
-Message-ID: <100043.c706223906@nixpkgs.nixlore.dev>
-In-Reply-To: <100043@nixpkgs.nixlore.dev>
-References: <100043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] home-assistant: 0.115.6 -> 0.116.2; python3Packages.voluptuous: 0.11.7 -> 0.12.0; pythonPackages.yeelight: 0.5.3 -> 0.5.4
+Date: Fri, 09 Oct 2020 15:00:07 +0000
+Message-ID: <99986.c706232563@nixpkgs.nixlore.dev>
+In-Reply-To: <99986@nixpkgs.nixlore.dev>
+References: <99986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100043#issuecomment-706223906
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99986#issuecomment-706232563
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 100043` [1](https://github.com/Mic92/nixpkgs-review)
+And https://github.com/home-assistant/core/releases/tag/0.116.2.
 
-  1 package built:
-
-- starship
+I'll merge this after @GrahamcOfBorg confirms all well, else we're gonna stack more updates. They're coming fast these days.
