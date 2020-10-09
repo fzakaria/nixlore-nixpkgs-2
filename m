@@ -1,33 +1,60 @@
-From: "imalsogreg" <imalsogreg@users.noreply.github.com>
+From: "Greg Hale" <ghale@octoml.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] onnxconverter-common: init at 1.7.0
-Date: Fri, 09 Oct 2020 16:14:38 +0000
-Message-ID: <100093@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] onnxconverter-common: init at 1.7.0
+Date: Fri, 09 Oct 2020 16:14:39 +0000
+Message-ID: <100093.patch.775e44c86f3b@nixpkgs.nixlore.dev>
+In-Reply-To: <100093@nixpkgs.nixlore.dev>
+References: <100093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100093/commits/775e44c86f3b1b93cb3a650b0008224bb25035ed
 X-GitHub-Login: imalsogreg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add `onnxconverter-common`, part of the python deep learning ecosystem.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"` (there are no downstream dependencies for this package yet)
-- [x] Tested execution of all binary files (usually in `./result/bin/`) (there are no binaries)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100093
-base-commit: 2023cbe998a042099c7f1ebdce84193620cd9b3d
+ .../onnxconverter-common/default.nix          | 21 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/python-modules/onnxconverter-common/default.nix
+
+diff --git a/pkgs/development/python-modules/onnxconverter-common/default.nix b/pkgs/development/python-modules/onnxconverter-common/default.nix
+new file mode 100644
+index 000000000000..484de1404324
+--- /dev/null
++++ b/pkgs/development/python-modules/onnxconverter-common/default.nix
+@@ -0,0 +1,21 @@
++{ lib, buildPythonPackage, fetchPypi, protobuf, numpy, requests, onnx }:
++
++buildPythonPackage rec {
++  pname = "onnxconverter_common";
++  version = "1.7.0";
++
++  propagatedBuildInputs = [ protobuf numpy requests onnx ];
++  format = "wheel";
++  src = fetchPypi {
++    inherit pname version;
++    format = "wheel";
++    sha256 = "1mgfxvcii4h6d7z2zbr5979aajhdblayfpaakm0vv9ka313i0dvd";
++  };
++
++  meta = with lib; {
++    homepage = "https://github.com/microsoft/onnxconverter-common/";
++    description = "functions and utilities for converting from variousAI frameworks to ONNX";
++    license = licenses.mit;
++    maintainers = with maintainers; [ imalsogreg ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c334f9ab1a3b..612762abd691 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4163,6 +4163,8 @@ in {
+ 
+   onnx = callPackage ../development/python-modules/onnx { };
+ 
++  onnxconverter-common = callPackage ../development/python-modules/onnxconverter-common { };
++
+   openant = callPackage ../development/python-modules/openant { };
+ 
+   openapi-spec-validator = callPackage ../development/python-modules/openapi-spec-validator { };
