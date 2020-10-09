@@ -1,27 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Jiehong" <Jiehong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miranda: init at 2.066
-Date: Fri, 09 Oct 2020 18:04:36 +0000
-Message-ID: <100085.rc502592576@nixpkgs.nixlore.dev>
-In-Reply-To: <100085.rc502577293@nixpkgs.nixlore.dev>
-References: <100085@nixpkgs.nixlore.dev> <100085.rc502577293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: add AMD rocm and vulkan to 20.09 release notes (#95765)
+Date: Fri, 09 Oct 2020 18:06:07 +0000
+Message-ID: <100094.c706327351@nixpkgs.nixlore.dev>
+In-Reply-To: <100094@nixpkgs.nixlore.dev>
+References: <100094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100085#discussion_r502592576
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100094#issuecomment-706327351
+X-GitHub-Login: Jiehong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/miranda/default.nix b/pkgs/development/compilers/miranda/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    mkdir -p $out/lib
-> +    mkdir -p $out/share/man/man1
-> +    cp mira $out/bin
-> +    cp mira.1 $out/share/man/man1
-> +    cp -pPR miralib $out/lib
-> +  '';
-> +
-> +  buildInputs = [ gcc ];
-
-`gcc` may not be there on darwin, I'll make it dependent on the OS.
+@jonringer : is this PR acceptable?
