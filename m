@@ -1,33 +1,31 @@
-From: "jappeace" <jappeace@users.noreply.github.com>
+From: "Jappie Klooster" <jappieklooster@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cut-the-crap: 1.4.2 Mark unbroken
-Date: Fri, 09 Oct 2020 21:23:15 +0000
-Message-ID: <100107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cut-the-crap: Mark unbroken
+Date: Fri, 09 Oct 2020 21:23:16 +0000
+Message-ID: <100107.patch.ef2eaa937346@nixpkgs.nixlore.dev>
+In-Reply-To: <100107@nixpkgs.nixlore.dev>
+References: <100107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100107/commits/ef2eaa937346d9a7dedeff176671a7fcb5ed6efa
 X-GitHub-Login: jappeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fixed this upstream by adding c2hs to cabal as a built tool.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+I fixed this by adding c2hs to cabal as a built tool.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100107
-base-commit: af919611ca44e95c5f7b91c72b6cd6c582fa19e3
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index fe19ca322a3b..c77ce2f87421 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -4235,7 +4235,6 @@ broken-packages:
+   - curve25519
+   - curves
+   - custom-prelude
+-  - cut-the-crap
+   - CV
+   - cv-combinators
+   - cypher
