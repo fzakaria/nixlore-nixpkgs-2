@@ -1,36 +1,15 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/doc: Mention fontconfig changes in 20.09 RN
-Date: Fri, 09 Oct 2020 20:11:57 +0000
-Message-ID: <100103.patch.be2f1cb15c14@nixpkgs.nixlore.dev>
-In-Reply-To: <100103@nixpkgs.nixlore.dev>
-References: <100103@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_xdg-desktop-portal-gtk:_1.7.1_=E2=86=92_1.8.0?=
+Date: Fri, 09 Oct 2020 20:14:59 +0000
+Message-ID: <100100.merged.1602274499@nixpkgs.nixlore.dev>
+In-Reply-To: <100100@nixpkgs.nixlore.dev>
+References: <100100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100103/commits/be2f1cb15c1437bd8360d6727c82a086a447d09d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100100
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a major change but it should not cause any issues.
----
- nixos/doc/manual/release-notes/rl-2009.xml | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
-index 8135bb562c84..f1649284845b 100644
---- a/nixos/doc/manual/release-notes/rl-2009.xml
-+++ b/nixos/doc/manual/release-notes/rl-2009.xml
-@@ -1132,8 +1132,10 @@ services.transmission.settings.rpc-bind-address = "0.0.0.0";
-    </listitem>
-    <listitem>
-     <para>
--     The <literal>fontconfig</literal> module stopped generating fontconfig 2.10.x config and cache.
--     Fontconfig 2.10.x was removed from Nixpkgs - it hasn't been used in any nixpkgs package anymore.
-+     The <literal>fontconfig</literal> module stopped generating config and cache files for fontconfig 2.10.x, the <filename>/etc/fonts/fonts.conf</filename> now belongs to the latest fontconfig, just like on other Linux distributions, and we will <link xlink:href="https://github.com/NixOS/nixpkgs/pull/95358">no longer</link> be versioning the config directories.
-+    </para>
-+    <para>
-+     Fontconfig 2.10.x was removed from Nixpkgs since it hasn’t been used in any Nixpkgs package for years now.
-     </para>
-    </listitem>
-    <listitem>
+Merged into master as 7a074c997d5318860c59a5517777503d873c6416.
