@@ -1,34 +1,36 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/doc: Mention fontconfig changes in 20.09 RN
-Date: Fri, 09 Oct 2020 20:11:56 +0000
-Message-ID: <100103@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/doc: Mention fontconfig changes in 20.09 RN
+Date: Fri, 09 Oct 2020 20:11:57 +0000
+Message-ID: <100103.patch.be2f1cb15c14@nixpkgs.nixlore.dev>
+In-Reply-To: <100103@nixpkgs.nixlore.dev>
+References: <100103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100103/commits/be2f1cb15c1437bd8360d6727c82a086a447d09d
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-cc ﻿https://github.com/NixOS/nixpkgs/issues/95765
-
 This is a major change but it should not cause any issues.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested that docs render correctly
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100103
-base-commit: 2603bd54e4f47b3627c62a505a8cf831f4a76613
+ nixos/doc/manual/release-notes/rl-2009.xml | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+index 8135bb562c84..f1649284845b 100644
+--- a/nixos/doc/manual/release-notes/rl-2009.xml
++++ b/nixos/doc/manual/release-notes/rl-2009.xml
+@@ -1132,8 +1132,10 @@ services.transmission.settings.rpc-bind-address = "0.0.0.0";
+    </listitem>
+    <listitem>
+     <para>
+-     The <literal>fontconfig</literal> module stopped generating fontconfig 2.10.x config and cache.
+-     Fontconfig 2.10.x was removed from Nixpkgs - it hasn't been used in any nixpkgs package anymore.
++     The <literal>fontconfig</literal> module stopped generating config and cache files for fontconfig 2.10.x, the <filename>/etc/fonts/fonts.conf</filename> now belongs to the latest fontconfig, just like on other Linux distributions, and we will <link xlink:href="https://github.com/NixOS/nixpkgs/pull/95358">no longer</link> be versioning the config directories.
++    </para>
++    <para>
++     Fontconfig 2.10.x was removed from Nixpkgs since it hasn’t been used in any Nixpkgs package for years now.
+     </para>
+    </listitem>
+    <listitem>
