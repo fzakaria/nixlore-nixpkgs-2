@@ -1,20 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Requiring `hostname` to be a single domain label is fairly heavy handed for some networks
-Date: Fri, 09 Oct 2020 03:55:05 +0000
-Message-ID: <94011.c705952300@nixpkgs.nixlore.dev>
-In-Reply-To: <94011@nixpkgs.nixlore.dev>
-References: <94011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doas: add enablePAM option
+Date: Fri, 09 Oct 2020 06:41:09 +0000
+Message-ID: <94040.rc502218759@nixpkgs.nixlore.dev>
+In-Reply-To: <94040.patch.99de53b79bb8@nixpkgs.nixlore.dev>
+References: <94040@nixpkgs.nixlore.dev> <94040.patch.99de53b79bb8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94011#issuecomment-705952300
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94040#discussion_r502218759
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like there's three action items:
-- [x] Add mention about `boot.kernel.sysctl."kernel.hostname"` being a work-around if a FQDN is needed. https://github.com/NixOS/nixpkgs/pull/100151 https://github.com/NixOS/nixpkgs/pull/100166
-- [x] Add mention to release notes https://github.com/NixOS/nixpkgs/pull/100151 https://github.com/NixOS/nixpkgs/pull/100166
-- [x] Add a read only option to get FQDN https://github.com/NixOS/nixpkgs/pull/100155
+> diff --git a/pkgs/tools/security/doas/default.nix b/pkgs/tools/security/doas/default.nix
+> @@ -23,6 +24,7 @@ stdenv.mkDerivation rec {
+>  
+>    configureFlags = [
+>      (lib.optionalString withTimestamp "--with-timestamp") # to allow the "persist" setting
+> +    (lib.optionalString (!withPAM) "--without-pam")
+>      "--pamdir=${placeholder "out"}/etc/pam.d"
 
-If this seems acceptable, then I think we can remove this as a blocker
+Should we also gate this with `lib.optionalString withPAM "..."`?
