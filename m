@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starship: 0.45.2 -> 0.46.0
-Date: Fri, 09 Oct 2020 15:17:03 +0000
-Message-ID: <100043.c706241845@nixpkgs.nixlore.dev>
-In-Reply-To: <100043@nixpkgs.nixlore.dev>
-References: <100043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlassian-confluence: 7.7.4 -> 7.8.0
+Date: Fri, 09 Oct 2020 15:21:36 +0000
+Message-ID: <99953.merged.1602256896@nixpkgs.nixlore.dev>
+In-Reply-To: <99953@nixpkgs.nixlore.dev>
+References: <99953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100043#issuecomment-706241845
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99953
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bbigras yes.
+Merged into master as d81e10c73584b0092d7fc021c691fdac2fd58db1.
