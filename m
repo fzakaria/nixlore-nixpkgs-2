@@ -1,34 +1,43 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "WORLDofPEACE" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnomeExtensions.dash-to-dock: 2020-04-20 -> 69
-Date: Fri, 09 Oct 2020 21:59:00 +0000
-Message-ID: <100113@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnomeExtensions.dash-to-dock: 2020-04-20 -> 69
+Date: Fri, 09 Oct 2020 21:59:01 +0000
+Message-ID: <100113.patch.8cee2ba640e5@nixpkgs.nixlore.dev>
+In-Reply-To: <100113@nixpkgs.nixlore.dev>
+References: <100113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100113/commits/8cee2ba640e525815d35d3e6451371bfad3c2674
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This version supports both 3.36 and 3.38.
-
-###### Motivation for this change
-The current version is a little buggy. Will backport after testing.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100113
-base-commit: 7d8c02e04f49365760378a032cf356f2223a6f26
+ .../desktops/gnome-3/extensions/dash-to-dock/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/desktops/gnome-3/extensions/dash-to-dock/default.nix b/pkgs/desktops/gnome-3/extensions/dash-to-dock/default.nix
+index 1170b9c5b620..59d9319eb54a 100644
+--- a/pkgs/desktops/gnome-3/extensions/dash-to-dock/default.nix
++++ b/pkgs/desktops/gnome-3/extensions/dash-to-dock/default.nix
+@@ -5,15 +5,14 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  pname = "gnome-shell-dash-to-dock-unstable";
+-  version = "2020-04-20";
++  pname = "gnome-shell-dash-to-dock";
++  version = "69";
+ 
+   src = fetchFromGitHub {
+     owner = "micheleg";
+     repo = "dash-to-dock";
+-    # rev = "extensions.gnome.org-v" + version;
+-    rev = "1788f31b049b622f78d0e65c56bef76169022ca9";
+-    sha256 = "1s8ychvs5l4mbjp8chc5nk62s4887q6vd3dj6spk4gimni2nayrk";
++    rev = "extensions.gnome.org-v" + version;
++    hash = "sha256-YuLtC7E8dK57JSuFdbDQe5Ml+KQfl9qSdrHdVhFaNiE=";
+   };
+ 
+   nativeBuildInputs = [
