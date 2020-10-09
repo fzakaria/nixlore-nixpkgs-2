@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] klipper: init at 0.8.0
-Date: Fri, 09 Oct 2020 18:37:04 +0000
-Message-ID: <98917.rc502608204@nixpkgs.nixlore.dev>
+Date: Fri, 09 Oct 2020 18:51:56 +0000
+Message-ID: <98917.rc502615402@nixpkgs.nixlore.dev>
 In-Reply-To: <98917.rc502333361@nixpkgs.nixlore.dev>
 References: <98917@nixpkgs.nixlore.dev> <98917.rc502333361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98917#discussion_r502608204
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98917#discussion_r502615402
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    chmod 755 $out/lib/klippy.py
 
-By FHS convention, we should not put stuff directly to `$out/lib`, other than libraries that stuff can link against. Private libraries and other similar things would go to `$pkglibdir` (`$prefix/lib/$project_name`).
+Understood, fixed!
