@@ -1,51 +1,30 @@
-From: "Matthias Devlamynck" <matthias.devlamynck@mailoo.org>
+From: "timstott" <timstott@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grub2: fix grub-kbdcomp
-Date: Fri, 09 Oct 2020 12:06:36 +0000
-Message-ID: <100078.patch.b3792f925a6d@nixpkgs.nixlore.dev>
-In-Reply-To: <100078@nixpkgs.nixlore.dev>
-References: <100078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terraform-full: fix evaluation
+Date: Fri, 09 Oct 2020 12:18:49 +0000
+Message-ID: <100072.rc502387367@nixpkgs.nixlore.dev>
+In-Reply-To: <100072.patch.c79ff8ddca6a@nixpkgs.nixlore.dev>
+References: <100072@nixpkgs.nixlore.dev> <100072.patch.c79ff8ddca6a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100078/commits/b3792f925a6d5eb44667bf5db25367cb3d79aceb
-X-GitHub-Login: mdevlamynck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100072#discussion_r502387367
+X-GitHub-Login: timstott
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The grub-kbdcomp command was calling ckbcomp directly without patching
-to provide its path in the nix store.
----
- pkgs/tools/misc/grub/2.0x.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+> diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
+> @@ -62,21 +62,27 @@ let
+> [...]
+> +            inherit (pl) version GOOS GOARCH;
+> +
+> +            pname = pl.pname or (throw "${pl.name} is missing a pname attribute");
+> +
+> +            # This is just the name, without the terraform-provider- prefix
+> +            plugin_name = lib.removePrefix "terraform-provider-" pname;
+> +
+> +            slug = pl.passthru.provider-source-address or "nixpkgs/${plugin_name}";
 
-diff --git a/pkgs/tools/misc/grub/2.0x.nix b/pkgs/tools/misc/grub/2.0x.nix
-index bc933312afc5..b97d086b972f 100644
---- a/pkgs/tools/misc/grub/2.0x.nix
-+++ b/pkgs/tools/misc/grub/2.0x.nix
-@@ -1,10 +1,12 @@
- { lib, stdenv, fetchgit, flex, bison, python3, autoconf, automake, gnulib, libtool
- , gettext, ncurses, libusb-compat-0_1, freetype, qemu, lvm2, unifont, pkg-config
- , fuse # only needed for grub-mount
-+, runtimeShell
- , zfs ? null
- , efiSupport ? false
- , zfsSupport ? false
- , xenSupport ? false
-+, kbdcompSupport ? false, ckbcomp
- }:
- 
- with lib;
-@@ -53,6 +55,13 @@ stdenv.mkDerivation rec {
-     ./fix-bash-completion.patch
-   ];
- 
-+  postPatch = if kbdcompSupport then ''
-+    sed -i util/grub-kbdcomp.in -e 's@\bckbcomp\b@${ckbcomp}/bin/ckbcomp@'
-+  '' else ''
-+    echo '#! ${runtimeShell}' > util/grub-kbdcomp.in
-+    echo 'echo "Compile grub2 with { kbdcompSupport = true; } to enable support for this command."' >> util/grub-kbdcomp.in
-+  '';
-+
-   nativeBuildInputs = [ bison flex python3 pkg-config autoconf automake ];
-   buildInputs = [ ncurses libusb-compat-0_1 freetype gettext lvm2 fuse libtool ]
-     ++ optional doCheck qemu
+Host is missing the provider source address.
+```suggestion
+            slug = pl.passthru.provider-source-address or "registry.terraform.io/nixpkgs/${plugin_name}";
+```
