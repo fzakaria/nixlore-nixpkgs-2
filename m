@@ -1,32 +1,36 @@
-From: "devhell" <devhell@users.noreply.github.com>
+From: "devhell" <devhell@mailfresser.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] teams: 1.3.00.16851 -> 1.3.00.25560
-Date: Fri, 09 Oct 2020 10:57:49 +0000
-Message-ID: <100073@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teams: 1.3.00.16851 -> 1.3.00.25560
+Date: Fri, 09 Oct 2020 10:57:50 +0000
+Message-ID: <100073.patch.30a332c61352@nixpkgs.nixlore.dev>
+In-Reply-To: <100073@nixpkgs.nixlore.dev>
+References: <100073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100073/commits/30a332c61352719317fe53057dd653c7044cf703
 X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100073
-base-commit: 4da09d369baa2200edb9df27fe9c88453b0ea6cf
+ .../networking/instant-messengers/teams/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/teams/default.nix b/pkgs/applications/networking/instant-messengers/teams/default.nix
+index d58e27cc62bb..f116bf1e86d3 100644
+--- a/pkgs/applications/networking/instant-messengers/teams/default.nix
++++ b/pkgs/applications/networking/instant-messengers/teams/default.nix
+@@ -15,11 +15,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "teams";
+-  version = "1.3.00.16851";
++  version = "1.3.00.25560";
+ 
+   src = fetchurl {
+     url = "https://packages.microsoft.com/repos/ms-teams/pool/main/t/teams/teams_${version}_amd64.deb";
+-    sha256 = "1mp4xq224nwv2ckb5zd7iv3yvkg3gv6mk9dvx3f60jgain7qr0r3";
++    sha256 = "0kpcd9q6v2qh0dzddykisdbi3djbxj2rl70wchlzrb6bx95hkzmc";
+   };
+ 
+   nativeBuildInputs = [ dpkg autoPatchelfHook wrapGAppsHook ];
