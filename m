@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] home-assistant: 0.115.6 -> 0.116.2; python3Packages.voluptuous: 0.11.7 -> 0.12.0; pythonPackages.yeelight: 0.5.3 -> 0.5.4
-Date: Fri, 09 Oct 2020 10:14:23 +0000
-Message-ID: <99986.rc502328963@nixpkgs.nixlore.dev>
-In-Reply-To: <99986.rc502199112@nixpkgs.nixlore.dev>
-References: <99986@nixpkgs.nixlore.dev> <99986.rc502199112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] spotify-unwrapped: 1.1.26.501.gbe11e53b-15 -> 1.1.42.622.gbd112320-37
+Date: Fri, 09 Oct 2020 10:39:08 +0000
+Message-ID: <99924.c706107170@nixpkgs.nixlore.dev>
+In-Reply-To: <99924@nixpkgs.nixlore.dev>
+References: <99924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99986#discussion_r502328963
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99924#issuecomment-706107170
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-> @@ -88,50 +83,108 @@ in with py.pkgs; buildPythonApplication rec {
-> [...]
-> -    sha256 = "07j54glcpa5ngkr0pwdg44f8gas3jz3nh653mr5sb5wg7xspgcr8";
-> +    sha256 = "182iw9dbz15zj47npvpxp531q3wdw81qnsy663d2bkvqlqszbiw5";
->    };
->  
-> +  patches = [
-> +    (fetchpatch {
-> +      #  Fix group tests when run in parallel, remove >= 0.117.0
-> +      url = "https://github.com/home-assistant/core/pull/41446.patch";
-
-Indeed, thanks for pointing that out.
+If you're looking for a specific file, you can use `nix-locate`. Unfortunately it can't find `libgbm.so.1` either, so its probably not packaged. Most likely its https://github.com/libgm/libgm, though it seems a bit odd that spotify introduces a new dependency on a seemingly unmaintained library in "alpha" status.
