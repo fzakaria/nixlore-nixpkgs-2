@@ -1,67 +1,170 @@
-From: "matthuszagh" <matthuszagh@users.noreply.github.com>
+From: "Matt Huszagh" <huszaghmatt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] kicad: add srcs parameter to allow configuring kicad versions
-Date: Fri, 09 Oct 2020 02:04:36 +0000
-Message-ID: <100066@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] kicad: reformat with nixpkgs-fmt
+Date: Fri, 09 Oct 2020 02:04:37 +0000
+Message-ID: <100066.patch.b3e2b523e509@nixpkgs.nixlore.dev>
+In-Reply-To: <100066@nixpkgs.nixlore.dev>
+References: <100066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100066/commits/b3e2b523e5096ceb1e079bf011f5aad2aaa47228
 X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Allows overriding kicad versions which are otherwise inaccessible.
-
-###### Things done
-Added srcs parameter that can be used to customize kicad or kicad-unstable versions, including libraries. For instance, you could do something like:
-```nix
-final: prev:
-
-{
-  kicad-unstable = (prev.kicad-unstable.override {
-    srcs = {
-      "kicad-unstable" = {
-        kicadVersion = {
-          version = "2020-10-08";
-          src = {
-            rev = "fd22fe8e374ce71d57e9f683ba996651aa69fa4e";
-            sha256 = "sha256-F8qugru/jU3DgZSpQXQhRGNFSk0ybFRkpyWb7HAGBdc=";
-          };
-        };
-        libVersion = {
-          version = "2020-08-22";
-          libSources = {
-            i18n.rev = "cbbb1efd940094bf0c3168280698b2b059a8c509";
-            i18n.sha256 = "1q4jakn6m8smnr2mg7jgb520nrb6fag9mdvlcpx3smp3qbxka818";
-            symbols.rev = "9ca6a5348cdeb88e699582d4ed051ff7303b44d3";
-            symbols.sha256 = "13w6pb34rhz96rnar25z7kiscy6q1fm8l39hq1bpb8g9yn86ssz4";
-            templates.rev = "ae16953b81055855bcede4a33305413599d86a15";
-            templates.sha256 = "1pkv90p3liy3bj4nklxsvpzh9m56p0k5ldr22armvgqfaqaadx9v";
-            footprints.rev = "f94c2d5d619d16033f69a555b449f59604d97865";
-            footprints.sha256 = "1g71sk77jvqaf9xvgq6dkyvd9pij2lb4n0bn0dqnwddhwam935db";
-            packages3d.rev = "f699b0e3c13fe75618086913e39279c85da14cc7";
-            packages3d.sha256 = "0m5rb5axa946v729z35ga84in76y4zpk32qzi0hwqx957zy72hs9";
-          };
-        };
-      };
-    };
-}
-```
-I've also reformatted the existing code. Let me know if the reformatting is too invasive and I'll revert.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100066
-base-commit: bb7f906bc447973bba84a5e7061ddad6051cda29
+ .../science/electronics/kicad/default.nix     | 72 ++++++++++++-------
+ .../science/electronics/kicad/libraries.nix   | 13 ++--
+ 2 files changed, 56 insertions(+), 29 deletions(-)
+
+diff --git a/pkgs/applications/science/electronics/kicad/default.nix b/pkgs/applications/science/electronics/kicad/default.nix
+index e5ce1f0092e2..578cdbf4a5ca 100644
+--- a/pkgs/applications/science/electronics/kicad/default.nix
++++ b/pkgs/applications/science/electronics/kicad/default.nix
+@@ -1,16 +1,29 @@
+-{ lib, stdenv, gnome3, wxGTK30, wxGTK31
++{ lib
++, stdenv
++, gnome3
++, wxGTK30
++, wxGTK31
+ , makeWrapper
+-, gsettings-desktop-schemas, hicolor-icon-theme
+-, callPackage, callPackages
+-, librsvg, cups
++, gsettings-desktop-schemas
++, hicolor-icon-theme
++, callPackage
++, callPackages
++, librsvg
++, cups
+ 
+ , pname ? "kicad"
+ , stable ? true
+-, oceSupport ? false, opencascade
+-, withOCCT ? true, opencascade-occt
+-, ngspiceSupport ? true, libngspice
+-, scriptingSupport ? true, swig, python3
+-, debug ? false, valgrind
++, oceSupport ? false
++, opencascade
++, withOCCT ? true
++, opencascade-occt
++, ngspiceSupport ? true
++, libngspice
++, scriptingSupport ? true
++, swig
++, python3
++, debug ? false
++, valgrind
+ , with3d ? true
+ , withI18n ? true
+ }:
+@@ -19,18 +32,25 @@ assert ngspiceSupport -> libngspice != null;
+ 
+ with lib;
+ let
+-
+   baseName = if (stable) then "kicad" else "kicad-unstable";
+ 
+-  versions =  import ./versions.nix;
++  versions = import ./versions.nix;
+   versionConfig = versions.${baseName};
+ 
+-  wxGTK = if (stable)
++  wxGTK =
++    if (stable)
+     # wxGTK3x may default to withGtk2 = false, see #73145
+-    then wxGTK30.override { withGtk2 = false; }
++    then
++      wxGTK30.override
++        {
++          withGtk2 = false;
++        }
+     # wxGTK31 currently introduces an issue with opening the python interpreter in pcbnew
+     # but brings high DPI support?
+-    else wxGTK31.override { withGtk2 = false; };
++    else
++      wxGTK31.override {
++        withGtk2 = false;
++      };
+ 
+   python = python3;
+   wxPython = python.pkgs.wxPython_4_0;
+@@ -59,7 +79,7 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ makeWrapper ]
+     ++ optionals (scriptingSupport)
+-      [ python.pkgs.wrapPython ];
++    [ python.pkgs.wrapPython ];
+ 
+   # wrapGAppsHook added the equivalent to ${base}/share
+   # though i noticed no difference without it
+@@ -94,17 +114,19 @@ stdenv.mkDerivation rec {
+       tools = [ "kicad" "pcbnew" "eeschema" "gerbview" "pcb_calculator" "pl_editor" "bitmap2component" ];
+       utils = [ "dxf2idf" "idf2vrml" "idfcyl" "idfrect" "kicad2step" "kicad-ogltest" ];
+     in
+-    ( concatStringsSep "\n"
+-      ( flatten [
+-        ( optionalString (scriptingSupport) "buildPythonPath \"${base} $pythonPath\" \n" )
++    (concatStringsSep "\n"
++      (flatten [
++        (optionalString (scriptingSupport) "buildPythonPath \"${base} $pythonPath\" \n")
+ 
+         # wrap each of the directly usable tools
+-        ( map ( tool: "makeWrapper ${base}/bin/${tool} $out/bin/${tool} $makeWrapperArgs"
+-          + optionalString (scriptingSupport) " --set PYTHONPATH \"$program_PYTHONPATH\""
+-            ) tools )
++        (map
++          (tool: "makeWrapper ${base}/bin/${tool} $out/bin/${tool} $makeWrapperArgs"
++            + optionalString (scriptingSupport) " --set PYTHONPATH \"$program_PYTHONPATH\""
++          )
++          tools)
+ 
+         # link in the CLI utils
+-        ( map ( util: "ln -s ${base}/bin/${util} $out/bin/${util}" ) utils )
++        (map (util: "ln -s ${base}/bin/${util} $out/bin/${util}") utils)
+       ])
+     )
+   ;
+@@ -118,9 +140,9 @@ stdenv.mkDerivation rec {
+ 
+   meta = rec {
+     description = (if (stable)
+-      then "Open Source Electronics Design Automation suite"
+-      else "Open Source EDA suite, development build")
+-      + (if (!with3d) then ", without 3D models" else "");
++    then "Open Source Electronics Design Automation suite"
++    else "Open Source EDA suite, development build")
++    + (if (!with3d) then ", without 3D models" else "");
+     homepage = "https://www.kicad-pcb.org/";
+     longDescription = ''
+       KiCad is an open source software suite for Electronic Design Automation.
+diff --git a/pkgs/applications/science/electronics/kicad/libraries.nix b/pkgs/applications/science/electronics/kicad/libraries.nix
+index 057bc15bf5f3..b424cde195ec 100644
+--- a/pkgs/applications/science/electronics/kicad/libraries.nix
++++ b/pkgs/applications/science/electronics/kicad/libraries.nix
+@@ -1,6 +1,11 @@
+-{ lib, stdenv, cmake, gettext
+-, fetchFromGitHub, fetchFromGitLab
+-, version, libSources
++{ lib
++, stdenv
++, cmake
++, gettext
++, fetchFromGitHub
++, fetchFromGitLab
++, version
++, libSources
+ }:
+ 
+ # callPackage libraries {
+@@ -33,7 +38,7 @@ let
+         platforms = stdenv.lib.platforms.all;
+         # the 3d models are a ~1 GiB download and occupy ~5 GiB in store.
+         # this would exceed the hydra output limit
+-        hydraPlatforms = if (name == "packages3d" ) then [ ] else platforms;
++        hydraPlatforms = if (name == "packages3d") then [ ] else platforms;
+       };
+     };
+ in
