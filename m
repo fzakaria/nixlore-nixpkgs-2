@@ -1,38 +1,33 @@
-From: "Rouven Czerwinski" <rouven@czerwinskis.de>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xorg.xorgserver: 1.20.8 -> 1.20.9
-Date: Fri, 09 Oct 2020 08:25:33 +0000
-Message-ID: <100068.patch.6bb7880b7534@nixpkgs.nixlore.dev>
-In-Reply-To: <100068@nixpkgs.nixlore.dev>
-References: <100068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fuse-overlayfs: 1.1.2 -> 1.2.0
+Date: Fri, 09 Oct 2020 08:26:33 +0000
+Message-ID: <100069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100068/commits/6bb7880b75342dceb791c24b68c24df7285eb7f8
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100069
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.x.org/archives/xorg-announce/2020-August/003059.html
----
- pkgs/servers/x11/xorg/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/containers/fuse-overlayfs/releases/tag/v1.2.0
 
-diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 564660ab4862..4c308c84445f 100644
---- a/pkgs/servers/x11/xorg/default.nix
-+++ b/pkgs/servers/x11/xorg/default.nix
-@@ -2692,11 +2692,11 @@ lib.makeScope newScope (self: with self; {
-   }) {};
- 
-   xorgserver = callPackage ({ stdenv, pkgconfig, fetchurl, xorgproto, openssl, libX11, libXau, libXaw, libxcb, xcbutil, xcbutilwm, xcbutilimage, xcbutilkeysyms, xcbutilrenderutil, libXdmcp, libXfixes, libxkbfile, libXmu, libXpm, libXrender, libXres, libXt }: stdenv.mkDerivation {
--    name = "xorg-server-1.20.8";
-+    name = "xorg-server-1.20.9";
-     builder = ./builder.sh;
-     src = fetchurl {
--      url = "mirror://xorg/individual/xserver/xorg-server-1.20.8.tar.bz2";
--      sha256 = "0ih15m7gh1z1ly6z7g82bkni719yisqmbk61a1wgp82bxrmn8yyi";
-+      url = "mirror://xorg/individual/xserver/xorg-server-1.20.9.tar.bz2";
-+      sha256 = "0w9mrnffvjgmwi50kln15i8rpdskxv97r78l75wlcmg4vzhg46g2";
-     };
-     hardeningDisable = [ "bindnow" "relro" ];
-     nativeBuildInputs = [ pkgconfig ];
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100069
+base-commit: 0c49f1896efdf7d058d7e5aabeec5ce6a84c89d7
