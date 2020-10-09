@@ -1,31 +1,50 @@
-From: "Jappie Klooster" <jappieklooster@hotmail.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Add youtube-dl to path for version 2
-Date: Fri, 09 Oct 2020 21:23:17 +0000
-Message-ID: <100107.patch.2005dbf5a83b@nixpkgs.nixlore.dev>
-In-Reply-To: <100107@nixpkgs.nixlore.dev>
-References: <100107@nixpkgs.nixlore.dev>
+Subject: gnome3 logout button doesn't show
+Date: Fri, 09 Oct 2020 21:29:44 +0000
+Message-ID: <100108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100107/commits/2005dbf5a83bac383776c719c051266dd012580d
-X-GitHub-Login: jappeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100108
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-nix.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+**Describe the bug**
+With `gnome3` and `gdm` you won't see the logout button in the session.
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 9be625683732..ad9e33042a0e 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -731,7 +731,7 @@ self: super: builtins.intersectAttrs super {
-   primitive = dontCheck super.primitive;
- 
-   cut-the-crap =
--    let path = pkgs.stdenv.lib.makeBinPath [ pkgs.ffmpeg_3 ];
-+    let path = pkgs.stdenv.lib.makeBinPath [ pkgs.ffmpeg_3 pkgs.youtube-dl ];
-     in overrideCabal (addBuildTool super.cut-the-crap pkgs.makeWrapper) (_drv: {
-       postInstall = ''
-         wrapProgram $out/bin/cut-the-crap \
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Login to gnome session
+2. Run:
+```
+nix-shell -p gobject-introspection -p gdm -p gjs --run 'gjs -c "print(imports.gi.Gdm.get_session_ids().length)"'
+```
+
+This will return `0` and the logout button won't be visible per https://github.com/GNOME/gnome-shell/blob/b2d6c11ec39042855910f36d59e0789e16593fb9/js/misc/systemActions.js#L394
+
+**Expected behavior**
+You can see the logout button with multiple sessions (the default gnome).
+
+Meaning
+```
+nix-shell -p gobject-introspection -p gdm -p gjs --run 'gjs -c "print(imports.gi.Gdm.get_session_ids().length)"'
+```
+
+will return `2` in the default gnome install.
+
+Should we create a regression test for this?
+
+**Additional context**
+This was discovered when looking into https://github.com/NixOS/nixpkgs/issues/84634.
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module: gnome3
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/100108
