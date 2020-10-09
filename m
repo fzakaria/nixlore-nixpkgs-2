@@ -1,37 +1,28 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/3]_ocamlPackages.camlimages:_5.0.1_=E2=86=92_5.0.3?=
-Date: Fri, 09 Oct 2020 20:32:02 +0000
-Message-ID: <100104@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] camlPackages.io-page: remove unused parameter
+Date: Fri, 09 Oct 2020 20:32:03 +0000
+Message-ID: <100104.patch.56fc1c89e873@nixpkgs.nixlore.dev>
+In-Reply-To: <100104@nixpkgs.nixlore.dev>
+References: <100104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100104/commits/56fc1c89e873ce2e44f2938cf9812986cc47a0d8
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Drop dependency to `configurator`.
-
-Also remove legacy version 4.1.2.
-
-Also remove the unneeded parameter `configurator` to `io-page`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100104
-base-commit: 7a074c997d5318860c59a5517777503d873c6416
+ pkgs/development/ocaml-modules/io-page/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/ocaml-modules/io-page/default.nix b/pkgs/development/ocaml-modules/io-page/default.nix
+index 06bd01fefac0..31ae0cfc19ed 100644
+--- a/pkgs/development/ocaml-modules/io-page/default.nix
++++ b/pkgs/development/ocaml-modules/io-page/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, buildDunePackage, configurator, cstruct, bigarray-compat, ounit }:
++{ stdenv, fetchurl, buildDunePackage, cstruct, bigarray-compat, ounit }:
+ 
+ buildDunePackage rec {
+   pname = "io-page";
