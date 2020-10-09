@@ -1,58 +1,87 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/3]_ocamlPackages.camlimages:_5.0.1_=E2=86=92_5.0.3?=
-Date: Fri, 09 Oct 2020 20:32:04 +0000
-Message-ID: <100104.patch.af165033bf3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ocamlPackages.camlimages: remove at 4.1.2
+Date: Fri, 09 Oct 2020 20:32:05 +0000
+Message-ID: <100104.patch.ea60d2718172@nixpkgs.nixlore.dev>
 In-Reply-To: <100104@nixpkgs.nixlore.dev>
 References: <100104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100104/commits/af165033bf3fb7f93658984545436dc556f930b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100104/commits/ea60d2718172220fb6d9a910c532fa15da784f24
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/camlimages/default.nix      | 22 ++++++++++++-------
- 1 file changed, 14 insertions(+), 8 deletions(-)
+ .../ocaml-modules/camlimages/4.1.nix          | 42 -------------------
+ pkgs/top-level/ocaml-packages.nix             |  8 +---
+ 2 files changed, 1 insertion(+), 49 deletions(-)
+ delete mode 100644 pkgs/development/ocaml-modules/camlimages/4.1.nix
 
-diff --git a/pkgs/development/ocaml-modules/camlimages/default.nix b/pkgs/development/ocaml-modules/camlimages/default.nix
-index 1ea3e78a06be..5874e7a52d35 100644
---- a/pkgs/development/ocaml-modules/camlimages/default.nix
-+++ b/pkgs/development/ocaml-modules/camlimages/default.nix
-@@ -1,21 +1,27 @@
--{ lib, fetchzip, buildDunePackage, configurator, cppo, lablgtk }:
-+{ lib, fetchFromGitLab, buildDunePackage, dune-configurator, cppo, lablgtk, stdio }:
- 
- buildDunePackage rec {
-   pname = "camlimages";
--  version = "5.0.1";
-+  version = "5.0.3";
- 
--  src = fetchzip {
--    url = "https://bitbucket.org/camlspotter/${pname}/get/${version}.tar.gz";
--    sha256 = "1figrgzsdrrxzfza0bhz0225g1rwawdf5x2m9lw2kzrdb815khs5";
-+  useDune2 = true;
-+
-+  minimumOCamlVersion = "4.07";
-+
-+  src = fetchFromGitLab {
-+    owner = "camlspotter";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "1ng9pkvrzlibfyf97iqvmbsqcykz8v1ln106xhq9nigih5i68zyd";
-   };
- 
--  buildInputs = [ configurator cppo lablgtk ];
-+  buildInputs = [ dune-configurator cppo lablgtk stdio ];
- 
-   meta = with lib; {
-     branch = "5.0";
+diff --git a/pkgs/development/ocaml-modules/camlimages/4.1.nix b/pkgs/development/ocaml-modules/camlimages/4.1.nix
+deleted file mode 100644
+index d2d626acbfe0..000000000000
+--- a/pkgs/development/ocaml-modules/camlimages/4.1.nix
++++ /dev/null
+@@ -1,42 +0,0 @@
+-{stdenv, fetchurl, omake, ocaml, libtiff, libjpeg, libpng, giflib, findlib, libXpm, freetype, graphicsmagick, ghostscript }:
+-
+-assert stdenv.lib.versionAtLeast (stdenv.lib.getVersion ocaml) "4.00";
+-
+-if stdenv.lib.versionAtLeast ocaml.version "4.06"
+-then throw "camlimages-4.1.2 is not available for OCaml ${ocaml.version}"
+-else
+-
+-let
+-  pname = "camlimages";
+-  version = "4.1.2";
+-in
+-
+-stdenv.mkDerivation {
+-  name = "${pname}-${version}";
+-
+-  src = fetchurl {
+-    url = "https://bitbucket.org/camlspotter/camlimages/get/${version}.tar.bz2";
+-    sha256 = "1ppddhfknpirj1vilm5dxgyp82kf7ahpvjmh7z75a1fnaqv3kpki";
+-  };
+-
+-  buildInputs = [ ocaml omake findlib graphicsmagick ghostscript ];
+-
+-  propagatedBuildInputs = [libtiff libjpeg libpng giflib freetype libXpm ];
+-
+-  createFindlibDestdir = true;
+-
+-  buildPhase = ''
+-    omake
+-  '';
+-
+-  installPhase = ''
+-    omake install
+-  '';
+-
+-  meta = with stdenv.lib; {
 -    homepage = "https://bitbucket.org/camlspotter/camlimages";
-+    inherit (src.meta) homepage;
-     description = "OCaml image processing library";
--    license = licenses.gpl2;
-+    license = licenses.lgpl2;
-     maintainers = [ maintainers.vbgl maintainers.mt-caret ];
-   };
- }
+-    description = "OCaml image processing library";
+-    license = licenses.lgpl2;
+-    maintainers = [ maintainers.vbgl ];
+-  };
+-}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 95c1bb300af5..4a7add1e93b8 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -101,13 +101,7 @@ let
+       libpng = pkgs.libpng12;
+       giflib = pkgs.giflib_4_1;
+     };
+-    camlimages_4_1 = callPackage ../development/ocaml-modules/camlimages/4.1.nix {
+-      giflib = pkgs.giflib_4_1;
+-    };
+-    camlimages =
+-          if lib.versionOlder "4.06" ocaml.version
+-          then callPackage ../development/ocaml-modules/camlimages { }
+-          else camlimages_4_1;
++    camlimages = callPackage ../development/ocaml-modules/camlimages { };
+ 
+     benchmark = callPackage ../development/ocaml-modules/benchmark { };
+ 
