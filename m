@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vscode.fhs: add buildFHSUserEnv wrapped version
-Date: Fri, 09 Oct 2020 06:09:47 +0000
-Message-ID: <99968.c705989033@nixpkgs.nixlore.dev>
-In-Reply-To: <99968@nixpkgs.nixlore.dev>
-References: <99968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hostctl: init at 1.0.14
+Date: Fri, 09 Oct 2020 06:15:43 +0000
+Message-ID: <100048.c705991265@nixpkgs.nixlore.dev>
+In-Reply-To: <100048@nixpkgs.nixlore.dev>
+References: <100048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99968#issuecomment-705989033
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100048#issuecomment-705991265
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll try to see what I can do, it would be nice for vscode to "just work"
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/333
