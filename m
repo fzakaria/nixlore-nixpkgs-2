@@ -1,15 +1,15 @@
-From: "NorfairKing" <NorfairKing@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] smos: init at 0.1.0
-Date: Fri, 09 Oct 2020 13:14:41 +0000
-Message-ID: <99713.c706173686@nixpkgs.nixlore.dev>
-In-Reply-To: <99713@nixpkgs.nixlore.dev>
-References: <99713@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 93: hostapd-2.9: 1 advisory [6.5]
+Date: Fri, 09 Oct 2020 13:16:28 +0000
+Message-ID: <99787.c706174609@nixpkgs.nixlore.dev>
+In-Reply-To: <99787@nixpkgs.nixlore.dev>
+References: <99787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99713#issuecomment-706173686
-X-GitHub-Login: NorfairKing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99787#issuecomment-706174609
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh wauw yeah, great job spotting that. I was working of a very old version.
+Result of a recently introduced regression in vulnix' patch detection. Sorry for the noise.
