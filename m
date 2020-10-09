@@ -1,32 +1,104 @@
 From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] terraform-providers.keycloak: use pname
-Date: Fri, 09 Oct 2020 10:52:18 +0000
-Message-ID: <100072.patch.3f49e5ba03db@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] terraform: fix withPlugins
+Date: Fri, 09 Oct 2020 10:52:19 +0000
+Message-ID: <100072.patch.c79ff8ddca6a@nixpkgs.nixlore.dev>
 In-Reply-To: <100072@nixpkgs.nixlore.dev>
 References: <100072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100072/commits/3f49e5ba03db71ca54deac6dfcf73b8e25356b76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100072/commits/c79ff8ddca6a18fc04873221ed2544c41993cd2c
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We will be relying on the pname to figure out where to link the plugin.
----
- .../networking/cluster/terraform-providers/keycloak/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Move the providerSourceAddress fallback to the terraform.withPlugins
+function. Since plugins can be arbitrary derivations, there is no
+guarantee that this attribute will be exposed.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/keycloak/default.nix b/pkgs/applications/networking/cluster/terraform-providers/keycloak/default.nix
-index 0fc717bda76e..7e9a9b830082 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/keycloak/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform-providers/keycloak/default.nix
-@@ -4,7 +4,7 @@
- }:
+While doing that I also cleaned the toDrv function to only pass
+attributes to the builder which are required by the build.
+
+The Terraform 0.13 fallback slug has changed from
+`nixpkgs/<provider-owner>/<provider-name>` to `nixpkgs/<provider-name>`
+as the owner is also not always available. As a nixpkgs user, all I know
+is that the provider is in nixpkgs and his name, the owner information
+is not necessarily easy to get by.
+---
+ .../cluster/terraform-providers/default.nix   | 20 +++++++------------
+ .../networking/cluster/terraform/default.nix  | 16 ++++++++++-----
+ 2 files changed, 18 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
+index d6426a2314c4..73fc6df024e6 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/default.nix
++++ b/pkgs/applications/networking/cluster/terraform-providers/default.nix
+@@ -8,24 +8,18 @@ let
+   list = lib.importJSON ./providers.json;
  
- buildGoModule rec {
--  name = "terraform-provider-keycloak-${version}";
-+  pname = "terraform-provider-keycloak";
-   version = "1.20.0";
+   toDrv = name: data:
+-    let
+-      fallbackProviderSourceAddress = "nixpkgs/${data.owner}/${name}";
+-      providerSourceAddress = data.provider-source-address or fallbackProviderSourceAddress;
+-    in
+-    buildGoPackage rec {
+-      inherit (data) owner repo rev version sha256;
+-      name = "${repo}-${version}";
+-      goPackagePath = "github.com/${owner}/${repo}";
++    buildGoPackage {
++      pname = data.repo;
++      version = data.version;
++      goPackagePath = "github.com/${data.owner}/${data.repo}";
+       subPackages = [ "." ];
+       src = fetchFromGitHub {
+-        inherit owner repo rev sha256;
++        inherit (data) owner repo rev sha256;
+       };
+       # Terraform allow checking the provider versions, but this breaks
+       # if the versions are not provided via file paths.
+-      postBuild = "mv $NIX_BUILD_TOP/go/bin/${repo}{,_v${version}}";
+-      passthru = {
+-        inherit providerSourceAddress;
+-      };
++      postBuild = "mv $NIX_BUILD_TOP/go/bin/${data.repo}{,_v${data.version}}";
++      passthru = data;
+     };
  
-   src = fetchFromGitHub {
+   # Google is now using the vendored go modules, which works a bit differently
+diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
+index 298d80bcbaa1..6153eaa145c9 100644
+--- a/pkgs/applications/networking/cluster/terraform/default.nix
++++ b/pkgs/applications/networking/cluster/terraform/default.nix
+@@ -62,21 +62,27 @@ let
+ 
+           # Make providers available in Terraform 0.13 and 0.12 search paths.
+           pluginDir = lib.concatMapStrings (pl: let
+-            inherit (pl) repo version GOOS GOARCH;
+-            inherit (pl.passthru) providerSourceAddress;
++            inherit (pl) version GOOS GOARCH;
++
++            pname = pl.pname or (throw "${pl.name} is missing a pname attribute");
++
++            # This is just the name, without the terraform-provider- prefix
++            plugin_name = lib.removePrefix "terraform-provider-" pname;
++
++            slug = pl.passthru.provider-source-address or "registry.terraform.io/nixpkgs/${plugin_name}";
+ 
+             shim = writeText "shim" ''
+               #!${runtimeShell}
+-              exec ${pl}/bin/${repo}_v${version} \$@
++              exec ${pl}/bin/${pname}_v${version} "$@"
+             '';
+             in ''
+-              TF_0_13_PROVIDER_PATH=$out/plugins/${providerSourceAddress}/${version}/${GOOS}_${GOARCH}/${repo}_v${version}
++              TF_0_13_PROVIDER_PATH=$out/plugins/${slug}/${version}/${GOOS}_${GOARCH}/${pname}_v${version}
+               mkdir -p "$(dirname $TF_0_13_PROVIDER_PATH)"
+ 
+               cp ${shim} "$TF_0_13_PROVIDER_PATH"
+               chmod +x "$TF_0_13_PROVIDER_PATH"
+ 
+-              TF_0_12_PROVIDER_PATH=$out/plugins/${repo}_v${version}
++              TF_0_12_PROVIDER_PATH=$out/plugins/${pname}_v${version}
+ 
+               cp ${shim} "$TF_0_12_PROVIDER_PATH"
+               chmod +x "$TF_0_12_PROVIDER_PATH"
