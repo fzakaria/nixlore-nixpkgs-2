@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "StefanSchroeder" <StefanSchroeder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] suil-qt5: remove from aliases.nix
-Date: Fri, 09 Oct 2020 13:35:50 +0000
-Message-ID: <99718.c706184562@nixpkgs.nixlore.dev>
-In-Reply-To: <99718@nixpkgs.nixlore.dev>
-References: <99718@nixpkgs.nixlore.dev>
+Subject: Re: Handling of TeX-packages needs abstraction or better documentation
+Date: Fri, 09 Oct 2020 14:01:18 +0000
+Message-ID: <99592.c706198336@nixpkgs.nixlore.dev>
+In-Reply-To: <99592@nixpkgs.nixlore.dev>
+References: <99592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99718#issuecomment-706184562
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99592#issuecomment-706198336
+X-GitHub-Login: StefanSchroeder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also https://github.com/NixOS/nixpkgs/issues/99286#issuecomment-705003146
+I am closing this issue now. There have been a number of good comments and the issue is not sufficiently clear wrt. what needs to be done to close it anyway. I have started a wiki-page (see prev. comment) as a starting point to work from there.
