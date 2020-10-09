@@ -1,29 +1,17 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arrow-cpp: 1.0.0 -> 1.0.1
-Date: Fri, 09 Oct 2020 01:32:47 +0000
-Message-ID: <99994.r505293597@nixpkgs.nixlore.dev>
-In-Reply-To: <99994@nixpkgs.nixlore.dev>
-References: <99994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vscode.fhs: add buildFHSUserEnv wrapped version
+Date: Fri, 09 Oct 2020 01:36:39 +0000
+Message-ID: <99968.c705916490@nixpkgs.nixlore.dev>
+In-Reply-To: <99968@nixpkgs.nixlore.dev>
+References: <99968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99994#pullrequestreview-505293597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99968#issuecomment-705916490
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I'd like to keep using the unwrapped version. Would it be possible to make this overridable?
 
-LGTM
-
-failures are broken on target branch
-```
-https://github.com/NixOS/nixpkgs/pull/99994
-3 packages failed to build:
-python37Packages.google_cloud_bigquery python37Packages.ibis-framework python38Packages.google_cloud_bigquery
-
-7 packages built:
-arrow-cpp python37Packages.datasets python37Packages.intake python37Packages.pyarrow python38Packages.datasets python38Packages.intake python38Packages.pyarrow
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+it's on the passthru `vscode.unwrapped`
