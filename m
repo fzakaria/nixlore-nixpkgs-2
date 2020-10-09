@@ -1,87 +1,34 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ocamlPackages.camlimages: remove at 4.1.2
-Date: Fri, 09 Oct 2020 20:32:05 +0000
-Message-ID: <100104.patch.ea60d2718172@nixpkgs.nixlore.dev>
-In-Reply-To: <100104@nixpkgs.nixlore.dev>
-References: <100104@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.django-anymail: 6.1.0 -> 8.1, fixing build
+Date: Fri, 09 Oct 2020 20:37:04 +0000
+Message-ID: <100105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100104/commits/ea60d2718172220fb6d9a910c532fa15da784f24
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100105
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/camlimages/4.1.nix          | 42 -------------------
- pkgs/top-level/ocaml-packages.nix             |  8 +---
- 2 files changed, 1 insertion(+), 49 deletions(-)
- delete mode 100644 pkgs/development/ocaml-modules/camlimages/4.1.nix
+###### Motivation for this change
+ZHF: #97479
 
-diff --git a/pkgs/development/ocaml-modules/camlimages/4.1.nix b/pkgs/development/ocaml-modules/camlimages/4.1.nix
-deleted file mode 100644
-index d2d626acbfe0..000000000000
---- a/pkgs/development/ocaml-modules/camlimages/4.1.nix
-+++ /dev/null
-@@ -1,42 +0,0 @@
--{stdenv, fetchurl, omake, ocaml, libtiff, libjpeg, libpng, giflib, findlib, libXpm, freetype, graphicsmagick, ghostscript }:
--
--assert stdenv.lib.versionAtLeast (stdenv.lib.getVersion ocaml) "4.00";
--
--if stdenv.lib.versionAtLeast ocaml.version "4.06"
--then throw "camlimages-4.1.2 is not available for OCaml ${ocaml.version}"
--else
--
--let
--  pname = "camlimages";
--  version = "4.1.2";
--in
--
--stdenv.mkDerivation {
--  name = "${pname}-${version}";
--
--  src = fetchurl {
--    url = "https://bitbucket.org/camlspotter/camlimages/get/${version}.tar.bz2";
--    sha256 = "1ppddhfknpirj1vilm5dxgyp82kf7ahpvjmh7z75a1fnaqv3kpki";
--  };
--
--  buildInputs = [ ocaml omake findlib graphicsmagick ghostscript ];
--
--  propagatedBuildInputs = [libtiff libjpeg libpng giflib freetype libXpm ];
--
--  createFindlibDestdir = true;
--
--  buildPhase = ''
--    omake
--  '';
--
--  installPhase = ''
--    omake install
--  '';
--
--  meta = with stdenv.lib; {
--    homepage = "https://bitbucket.org/camlspotter/camlimages";
--    description = "OCaml image processing library";
--    license = licenses.lgpl2;
--    maintainers = [ maintainers.vbgl ];
--  };
--}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 95c1bb300af5..4a7add1e93b8 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -101,13 +101,7 @@ let
-       libpng = pkgs.libpng12;
-       giflib = pkgs.giflib_4_1;
-     };
--    camlimages_4_1 = callPackage ../development/ocaml-modules/camlimages/4.1.nix {
--      giflib = pkgs.giflib_4_1;
--    };
--    camlimages =
--          if lib.versionOlder "4.06" ocaml.version
--          then callPackage ../development/ocaml-modules/camlimages { }
--          else camlimages_4_1;
-+    camlimages = callPackage ../development/ocaml-modules/camlimages { };
- 
-     benchmark = callPackage ../development/ocaml-modules/benchmark { };
- 
+Bumping this package brings it back into a working state.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100105
+base-commit: 7a074c997d5318860c59a5517777503d873c6416
