@@ -1,16 +1,15 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] backport:netbeans: 12.0 -> 12.1 - fix CVE-2020-11986
-Date: Fri, 09 Oct 2020 13:19:38 +0000
-Message-ID: <99909.c706176207@nixpkgs.nixlore.dev>
-In-Reply-To: <99909@nixpkgs.nixlore.dev>
-References: <99909@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 93: podman-1.8.0: 1 advisory [6.5]
+Date: Fri, 09 Oct 2020 13:23:51 +0000
+Message-ID: <99829.c706178251@nixpkgs.nixlore.dev>
+In-Reply-To: <99829@nixpkgs.nixlore.dev>
+References: <99829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99909#issuecomment-706176207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99829#issuecomment-706178251
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cc @rszibele
-Cc @svanderburg
+I'd prefer a patch for 20.03 if possible
