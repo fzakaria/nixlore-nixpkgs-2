@@ -1,27 +1,33 @@
-From: "ggreif" <ggreif@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lldb_{10, 11}: polish the cmakeFlags
-Date: Fri, 09 Oct 2020 15:09:51 +0000
-Message-ID: <100070.rc502497511@nixpkgs.nixlore.dev>
-In-Reply-To: <100070.rc502274767@nixpkgs.nixlore.dev>
-References: <100070@nixpkgs.nixlore.dev> <100070.rc502274767@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyatmo: 4.0.0 -> 4.1.0
+Date: Fri, 09 Oct 2020 15:37:20 +0000
+Message-ID: <100091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100070#discussion_r502497511
-X-GitHub-Login: ggreif
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100091
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/10/lldb.nix b/pkgs/development/compilers/llvm/10/lldb.nix
-> @@ -43,21 +43,21 @@ stdenv.mkDerivation (rec {
-> [...]
->    ];
->  
-> -  CXXFLAGS = "-fno-rtti";
->    hardeningDisable = [ "format" ];
->  
->    cmakeFlags = [
-> -    "-DLLDB_CODESIGN_IDENTITY=" # codesigning makes nondeterministic
-> +    "-DCMAKE_CXX_FLAGS=-fno-rtti"
+###### Motivation for this change
 
-Done in d4ad5b3.
+Noticed it was out of date and home-assistant requires a newer version since 0.116.1.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100091
+base-commit: d81e10c73584b0092d7fc021c691fdac2fd58db1
