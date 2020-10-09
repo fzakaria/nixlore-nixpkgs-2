@@ -1,17 +1,15 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No tray icon for electron apps in swaywm.
-Date: Fri, 09 Oct 2020 10:38:39 +0000
-Message-ID: <90329.c706107000@nixpkgs.nixlore.dev>
-In-Reply-To: <90329@nixpkgs.nixlore.dev>
-References: <90329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythia: 8.244 -> 8.302
+Date: Fri, 09 Oct 2020 19:16:02 +0000
+Message-ID: <90120.closed.1602270962@nixpkgs.nixlore.dev>
+In-Reply-To: <90120@nixpkgs.nixlore.dev>
+References: <90120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90329#issuecomment-706107000
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90120
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For some reason it is not working anymore... This issue seems to be a huge waste of time because chromium changes the way it handles trays, and electron reverts the changes (a while after) and element (=riot) is sometimes slow to catch changes.
-
-At the moment, I cannot even say who's the culprit for not displaying a status icon.
+Closed without merging.
