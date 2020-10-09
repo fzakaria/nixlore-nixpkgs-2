@@ -1,19 +1,36 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heaptrack: build with zstd support
-Date: Fri, 09 Oct 2020 19:09:47 +0000
-Message-ID: <100096.c706356121@nixpkgs.nixlore.dev>
-In-Reply-To: <100096@nixpkgs.nixlore.dev>
-References: <100096@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_xdg-desktop-portal-gtk:_1.7.1_=E2=86=92_1.8.0?=
+Date: Fri, 09 Oct 2020 19:17:28 +0000
+Message-ID: <100100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100096#issuecomment-706356121
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100100
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gebner this is what happens when I try to do so:
-`heaptrack was built without zstd support, cannot decompressed data file: ./heaptrack.program.8773.zst`
 
-![image](https://user-images.githubusercontent.com/1847524/95622268-1ff16d80-0a41-11eb-8cf8-06048b3622cc.png)
-Ironically, the hint/watermark text suggests `zst` (I guess the flag checking isn't _that_ complex in the main application)
+###### Motivation for this change
+
+Changes look okay: ﻿https://github.com/flatpak/xdg-desktop-portal-gtk/releases/tag/1.8.0
+
+Also correct license and stop using pkg-config alias.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100100
+base-commit: 5540128f68197caf904ffac2c3a32d42650fac17
