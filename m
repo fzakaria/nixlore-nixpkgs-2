@@ -1,104 +1,32 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] terraform: fix withPlugins
-Date: Fri, 09 Oct 2020 10:52:19 +0000
-Message-ID: <100072.patch.c79ff8ddca6a@nixpkgs.nixlore.dev>
-In-Reply-To: <100072@nixpkgs.nixlore.dev>
-References: <100072@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teams: 1.3.00.16851 -> 1.3.00.25560
+Date: Fri, 09 Oct 2020 10:57:49 +0000
+Message-ID: <100073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100072/commits/c79ff8ddca6a18fc04873221ed2544c41993cd2c
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100073
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Move the providerSourceAddress fallback to the terraform.withPlugins
-function. Since plugins can be arbitrary derivations, there is no
-guarantee that this attribute will be exposed.
+###### Motivation for this change
+Update
 
-While doing that I also cleaned the toDrv function to only pass
-attributes to the builder which are required by the build.
+###### Things done
 
-The Terraform 0.13 fallback slug has changed from
-`nixpkgs/<provider-owner>/<provider-name>` to `nixpkgs/<provider-name>`
-as the owner is also not always available. As a nixpkgs user, all I know
-is that the provider is in nixpkgs and his name, the owner information
-is not necessarily easy to get by.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- .../cluster/terraform-providers/default.nix   | 20 +++++++------------
- .../networking/cluster/terraform/default.nix  | 16 ++++++++++-----
- 2 files changed, 18 insertions(+), 18 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-index d6426a2314c4..73fc6df024e6 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-@@ -8,24 +8,18 @@ let
-   list = lib.importJSON ./providers.json;
- 
-   toDrv = name: data:
--    let
--      fallbackProviderSourceAddress = "nixpkgs/${data.owner}/${name}";
--      providerSourceAddress = data.provider-source-address or fallbackProviderSourceAddress;
--    in
--    buildGoPackage rec {
--      inherit (data) owner repo rev version sha256;
--      name = "${repo}-${version}";
--      goPackagePath = "github.com/${owner}/${repo}";
-+    buildGoPackage {
-+      pname = data.repo;
-+      version = data.version;
-+      goPackagePath = "github.com/${data.owner}/${data.repo}";
-       subPackages = [ "." ];
-       src = fetchFromGitHub {
--        inherit owner repo rev sha256;
-+        inherit (data) owner repo rev sha256;
-       };
-       # Terraform allow checking the provider versions, but this breaks
-       # if the versions are not provided via file paths.
--      postBuild = "mv $NIX_BUILD_TOP/go/bin/${repo}{,_v${version}}";
--      passthru = {
--        inherit providerSourceAddress;
--      };
-+      postBuild = "mv $NIX_BUILD_TOP/go/bin/${data.repo}{,_v${data.version}}";
-+      passthru = data;
-     };
- 
-   # Google is now using the vendored go modules, which works a bit differently
-diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
-index 298d80bcbaa1..6153eaa145c9 100644
---- a/pkgs/applications/networking/cluster/terraform/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform/default.nix
-@@ -62,21 +62,27 @@ let
- 
-           # Make providers available in Terraform 0.13 and 0.12 search paths.
-           pluginDir = lib.concatMapStrings (pl: let
--            inherit (pl) repo version GOOS GOARCH;
--            inherit (pl.passthru) providerSourceAddress;
-+            inherit (pl) version GOOS GOARCH;
-+
-+            pname = pl.pname or (throw "${pl.name} is missing a pname attribute");
-+
-+            # This is just the name, without the terraform-provider- prefix
-+            plugin_name = lib.removePrefix "terraform-provider-" pname;
-+
-+            slug = pl.passthru.provider-source-address or "registry.terraform.io/nixpkgs/${plugin_name}";
- 
-             shim = writeText "shim" ''
-               #!${runtimeShell}
--              exec ${pl}/bin/${repo}_v${version} \$@
-+              exec ${pl}/bin/${pname}_v${version} "$@"
-             '';
-             in ''
--              TF_0_13_PROVIDER_PATH=$out/plugins/${providerSourceAddress}/${version}/${GOOS}_${GOARCH}/${repo}_v${version}
-+              TF_0_13_PROVIDER_PATH=$out/plugins/${slug}/${version}/${GOOS}_${GOARCH}/${pname}_v${version}
-               mkdir -p "$(dirname $TF_0_13_PROVIDER_PATH)"
- 
-               cp ${shim} "$TF_0_13_PROVIDER_PATH"
-               chmod +x "$TF_0_13_PROVIDER_PATH"
- 
--              TF_0_12_PROVIDER_PATH=$out/plugins/${repo}_v${version}
-+              TF_0_12_PROVIDER_PATH=$out/plugins/${pname}_v${version}
- 
-               cp ${shim} "$TF_0_12_PROVIDER_PATH"
-               chmod +x "$TF_0_12_PROVIDER_PATH"
+GitHub: https://github.com/NixOS/nixpkgs/pull/100073
+base-commit: 4da09d369baa2200edb9df27fe9c88453b0ea6cf
