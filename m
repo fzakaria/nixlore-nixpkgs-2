@@ -1,57 +1,84 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] powerdns: 4.2.3 -> 4.3.1
-Date: Fri, 09 Oct 2020 00:45:45 +0000
-Message-ID: <100063.patch.603f0dcae85b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/powerdns: use upstream systemd unit
+Date: Fri, 09 Oct 2020 00:45:46 +0000
+Message-ID: <100063.patch.4f5d3794d334@nixpkgs.nixlore.dev>
 In-Reply-To: <100063@nixpkgs.nixlore.dev>
 References: <100063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100063/commits/603f0dcae85bdd7bbc4894904e69c9c8d0dd35f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100063/commits/4f5d3794d3348fd7da1c3954ef9ef80d4d382acc
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/dns/powerdns/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ .../modules/services/networking/powerdns.nix  | 40 +++++++++----------
+ 1 file changed, 19 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/servers/dns/powerdns/default.nix b/pkgs/servers/dns/powerdns/default.nix
-index cacd5b7c54fe..0f9f91ebf861 100644
---- a/pkgs/servers/dns/powerdns/default.nix
-+++ b/pkgs/servers/dns/powerdns/default.nix
-@@ -1,29 +1,28 @@
- { stdenv, fetchurl, pkgconfig, nixosTests
- , boost, libyamlcpp, libsodium, sqlite, protobuf, openssl, systemd
--, mysql57, postgresql, lua, openldap, geoip, curl, opendbx, unixODBC
-+, mysql57, postgresql, lua, openldap, geoip, curl, unixODBC
- }:
+diff --git a/nixos/modules/services/networking/powerdns.nix b/nixos/modules/services/networking/powerdns.nix
+index ba05e15389f6..8cae61b83543 100644
+--- a/nixos/modules/services/networking/powerdns.nix
++++ b/nixos/modules/services/networking/powerdns.nix
+@@ -8,42 +8,40 @@ let
+ in {
+   options = {
+     services.powerdns = {
+-      enable = mkEnableOption "Powerdns domain name server";
++      enable = mkEnableOption "PowerDNS domain name server";
  
- stdenv.mkDerivation rec {
-   pname = "powerdns";
--  version = "4.2.3";
-+  version = "4.3.1";
- 
-   src = fetchurl {
-     url = "https://downloads.powerdns.com/releases/pdns-${version}.tar.bz2";
--    sha256 = "1vf03hssk9rfhvhzfc5ca2r4ly67wq0czr0ysvdrk8pnb0yk6yfi";
-+    sha256 = "0if27znz528sir52y9i4gcfhdsym7yxiwjgffy9lpscf1426q56m";
+       extraConfig = mkOption {
+         type = types.lines;
+         default = "launch=bind";
+         description = ''
+-          Extra lines to be added verbatim to pdns.conf.
+-          Powerdns will chroot to /var/lib/powerdns.
+-          So any file, powerdns is supposed to be read,
+-          should be in /var/lib/powerdns and needs to specified
+-          relative to the chroot.
++          PowerDNS configuration. Refer to
++          <link xlink:href="https://doc.powerdns.com/authoritative/settings.html"/>
++          for details on supported values.
+         '';
+       };
+     };
    };
  
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [
-     boost mysql57.connector-c postgresql lua openldap sqlite protobuf geoip
--    libyamlcpp libsodium curl opendbx unixODBC openssl systemd
-+    libyamlcpp libsodium curl unixODBC openssl systemd
-   ];
+-  config = mkIf config.services.powerdns.enable {
++  config = mkIf cfg.enable {
++
++    systemd.packages = [ pkgs.powerdns ];
++
+     systemd.services.pdns = {
+-      unitConfig.Documentation = "man:pdns_server(1) man:pdns_control(1)";
+-      description = "Powerdns name server";
+       wantedBy = [ "multi-user.target" ];
+-      after = ["network.target" "mysql.service" "postgresql.service" "openldap.service"];
++      after = [ "network.target" "mysql.service" "postgresql.service" "openldap.service" ];
  
-   # nix destroy with-modules arguments, when using configureFlags
-   preConfigure = ''
-     configureFlagsArray=(
--      "--with-modules=bind gmysql geoip godbc gpgsql gsqlite3 ldap lua mydns opendbx pipe random remote"
-+      "--with-modules=bind gmysql geoip godbc gpgsql gsqlite3 ldap lua2 pipe random remote"
-       --with-sqlite3
--      --with-socketdir=/var/lib/powerdns
-       --with-libcrypto=${openssl.dev}
-       --with-libsodium
-       --enable-tools
+       serviceConfig = {
+-        Restart="on-failure";
+-        RestartSec="1";
+-        StartLimitInterval="0";
+-        PrivateDevices=true;
+-        CapabilityBoundingSet="CAP_CHOWN CAP_NET_BIND_SERVICE CAP_SETGID CAP_SETUID CAP_SYS_CHROOT";
+-        NoNewPrivileges=true;
+-        ExecStartPre = "${pkgs.coreutils}/bin/mkdir -p /var/lib/powerdns";
+-        ExecStart = "${pkgs.powerdns}/bin/pdns_server --setuid=nobody --setgid=nogroup --chroot=/var/lib/powerdns --socket-dir=/ --daemon=no --guardian=no --disable-syslog --write-pid=no --config-dir=${configDir}";
+-        ProtectSystem="full";
+-        ProtectHome=true;
+-        RestrictAddressFamilies="AF_UNIX AF_INET AF_INET6";
++        ExecStart = [ "" "${pkgs.powerdns}/bin/pdns_server --config-dir=${configDir} --guardian=no --daemon=no --disable-syslog --log-timestamp=no --write-pid=no" ];
+       };
+     };
++
++    users.users.pdns = {
++      isSystemUser = true;
++      group = "pdns";
++      description = "PowerDNS";
++    };
++
++    users.groups.pdns = {};
++
+   };
+ }
