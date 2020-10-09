@@ -1,40 +1,31 @@
-From: "timstott" <timstott@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terraform-full: fix evaluation
-Date: Fri, 09 Oct 2020 12:21:25 +0000
-Message-ID: <100072.rc502388662@nixpkgs.nixlore.dev>
-In-Reply-To: <100072.patch.c79ff8ddca6a@nixpkgs.nixlore.dev>
-References: <100072@nixpkgs.nixlore.dev> <100072.patch.c79ff8ddca6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] solargraph: 0.39.8 -> 0.39.17
+Date: Fri, 09 Oct 2020 12:52:42 +0000
+Message-ID: <100080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100072#discussion_r502388662
-X-GitHub-Login: timstott
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100080
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
-> @@ -62,21 +62,27 @@ let
-> [...]
->              shim = writeText "shim" ''
->                #!${runtimeShell}
-> -              exec ${pl}/bin/${repo}_v${version} \$@
-> +              exec ${pl}/bin/${pname}_v${version} "$@"
->              '';
->              in ''
-> -              TF_0_13_PROVIDER_PATH=$out/plugins/${providerSourceAddress}/${version}/${GOOS}_${GOARCH}/${repo}_v${version}
-> +              TF_0_13_PROVIDER_PATH=$out/plugins/${slug}/${version}/${GOOS}_${GOARCH}/${plugin_name}_v${version}
+###### Motivation for this change
 
-Terraform 0.13 insists on having the `pname` :man_shrugging: 
-```suggestion
-              TF_0_13_PROVIDER_PATH=$out/plugins/${slug}/${version}/${GOOS}_${GOARCH}/${pname}_v${version}
-```
+###### Things done
 
-Otherwise it fails on init
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
-Error: Failed to validate installed provider
-
-Validating provider hashicorp/cloudinit v1.0.0 failed: provider binary not
-found: could not find executable file starting with
-terraform-provider-cloudinit
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100080
+base-commit: 2216b87688db955610e92c5c4e1072fb6a52abfb
