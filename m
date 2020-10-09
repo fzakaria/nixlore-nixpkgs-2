@@ -1,45 +1,31 @@
-From: "Malte Voos" <voos.malte@gmail.com>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] haskellPackages.domain-auth: disable test suite
-Date: Fri, 09 Oct 2020 06:45:06 +0000
-Message-ID: <100067.patch.7526fbef4b74@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] git-annex: update to new version 8.20201007
+Date: Fri, 09 Oct 2020 06:45:07 +0000
+Message-ID: <100067.patch.ec2d05bd7a7d@nixpkgs.nixlore.dev>
 In-Reply-To: <100067@nixpkgs.nixlore.dev>
 References: <100067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100067/commits/7526fbef4b74a77bcf9668b7b847f773eb977ad8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100067/commits/ec2d05bd7a7d73d7ab3eacee4586f62634f02322
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix      | 3 +++
- .../development/haskell-modules/configuration-hackage2nix.yaml | 1 -
- 2 files changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index bab419af2854..f3b48523fda2 100644
+index f3b48523fda2..f45e56f9f054 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1471,6 +1471,9 @@ self: super: {
-     url = "https://github.com/jaspervdj/stylish-haskell/commit/9550aa1cd177aa6fe271d075177109d66a79e67f.patch";
-     sha256 = "1ffnbd2s4fx0ylnnlcyyag119yxb32p5r20b38l39lsa0jwv229f";
-   });
-+
-+  # The test suite attempts to read `/etc/resolv.conf`, which doesn't work in the sandbox.
-+  domain-auth = dontCheck super.domain-auth;
-   # INSERT NEW OVERRIDES ABOVE THIS LINE
- 
- } // (let
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index acf198be4d42..fe19ca322a3b 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -4576,7 +4576,6 @@ broken-packages:
-   - doi
-   - DOM
-   - dom-lt
--  - domain-auth
-   - domplate
-   - dot-linker
-   - dotfs
+@@ -69,7 +69,7 @@ self: super: {
+       name = "git-annex-${super.git-annex.version}-src";
+       url = "git://git-annex.branchable.com/";
+       rev = "refs/tags/" + super.git-annex.version;
+-      sha256 = "19ipaalp9g25zhg44rialwhp2fv5n8q5fzqw72rfcjcca5iy6r72";
++      sha256 = "05yvl09ksyvzykibs95996rni9x6w03yfqyv2fadd73z1m6lq5bf";
+     };
+   }).override {
+     dbus = if pkgs.stdenv.isLinux then self.dbus else null;
