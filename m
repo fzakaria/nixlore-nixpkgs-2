@@ -1,39 +1,33 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] powerdns: add nixos test to passthru.tests
-Date: Thu, 08 Oct 2020 23:57:32 +0000
-Message-ID: <100061.patch.6019fb179b53@nixpkgs.nixlore.dev>
-In-Reply-To: <100061@nixpkgs.nixlore.dev>
-References: <100061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] libwebrtc
+Date: Fri, 09 Oct 2020 00:40:23 +0000
+Message-ID: <100062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100061/commits/6019fb179b53c2ac0e7e88e1cf4b78d53c42326f
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100062
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/dns/powerdns/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/dns/powerdns/default.nix b/pkgs/servers/dns/powerdns/default.nix
-index 197b3095ab01..cacd5b7c54fe 100644
---- a/pkgs/servers/dns/powerdns/default.nix
-+++ b/pkgs/servers/dns/powerdns/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig
-+{ stdenv, fetchurl, pkgconfig, nixosTests
- , boost, libyamlcpp, libsodium, sqlite, protobuf, openssl, systemd
- , mysql57, postgresql, lua, openldap, geoip, curl, opendbx, unixODBC
- }:
-@@ -38,6 +38,10 @@ stdenv.mkDerivation rec {
-   enableParallelBuilding = true;
-   doCheck = true;
- 
-+  passthru.tests = {
-+    nixos = nixosTests.powerdns;
-+  };
-+
-   meta = with stdenv.lib; {
-     description = "Authoritative DNS server";
-     homepage = "https://www.powerdns.com";
+Make telegram calls work again
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100062
+base-commit: f174a84d33c66defc15e252422be6d6afaec2314
