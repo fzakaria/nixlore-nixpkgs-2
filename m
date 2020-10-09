@@ -1,27 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maestral-gui: 1.2.0 -> 1.2.1
-Date: Fri, 09 Oct 2020 05:47:20 +0000
-Message-ID: <100059.r505377720@nixpkgs.nixlore.dev>
-In-Reply-To: <100059@nixpkgs.nixlore.dev>
-References: <100059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] Update Haskell package set to LTS 16.17 (plus other fixes)
+Date: Fri, 09 Oct 2020 06:45:01 +0000
+Message-ID: <100067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100059#pullrequestreview-505377720
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100067
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This PR is test-built by Hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. I'll fix up the remaining errors and merge it on Friday, 2020-10-09 20:00 +02:00. You can watch this live on Twitch at https://www.twitch.tv/peti343. In addition to the chat features offered by Twitch, there is also a voice conference at https://discord.gg/YTEa3XR that viewers can use to chat with me and with each other.
 
-LGTM
-gui opens fine
-cli shows usage
-
-```
-https://github.com/NixOS/nixpkgs/pull/100059
-3 packages built:
-maestral maestral-gui python37Packages.maestral
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100067
+base-commit: 5540128f68197caf904ffac2c3a32d42650fac17
