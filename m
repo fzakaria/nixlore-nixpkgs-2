@@ -1,35 +1,57 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/powerdns: use upstream systemd unit
-Date: Fri, 09 Oct 2020 00:45:44 +0000
-Message-ID: <100063@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] powerdns: 4.2.3 -> 4.3.1
+Date: Fri, 09 Oct 2020 00:45:45 +0000
+Message-ID: <100063.patch.603f0dcae85b@nixpkgs.nixlore.dev>
+In-Reply-To: <100063@nixpkgs.nixlore.dev>
+References: <100063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100063/commits/603f0dcae85bdd7bbc4894904e69c9c8d0dd35f0
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-- [bump to newest release of PowerDNS](https://doc.powerdns.com/authoritative/upgrading.html#x-to-4-3-0)
-- use the upstream `systemd` unit
-- [run as non-root](https://github.com/NixOS/nixpkgs/issues/41092)
-- [nobody/nogroup shouldn't be used](https://github.com/NixOS/nixpkgs/issues/55370)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100063
-base-commit: abcdffb6a272de657c3d1a423dda44f9037229b3
+ pkgs/servers/dns/powerdns/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/servers/dns/powerdns/default.nix b/pkgs/servers/dns/powerdns/default.nix
+index cacd5b7c54fe..0f9f91ebf861 100644
+--- a/pkgs/servers/dns/powerdns/default.nix
++++ b/pkgs/servers/dns/powerdns/default.nix
+@@ -1,29 +1,28 @@
+ { stdenv, fetchurl, pkgconfig, nixosTests
+ , boost, libyamlcpp, libsodium, sqlite, protobuf, openssl, systemd
+-, mysql57, postgresql, lua, openldap, geoip, curl, opendbx, unixODBC
++, mysql57, postgresql, lua, openldap, geoip, curl, unixODBC
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "powerdns";
+-  version = "4.2.3";
++  version = "4.3.1";
+ 
+   src = fetchurl {
+     url = "https://downloads.powerdns.com/releases/pdns-${version}.tar.bz2";
+-    sha256 = "1vf03hssk9rfhvhzfc5ca2r4ly67wq0czr0ysvdrk8pnb0yk6yfi";
++    sha256 = "0if27znz528sir52y9i4gcfhdsym7yxiwjgffy9lpscf1426q56m";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [
+     boost mysql57.connector-c postgresql lua openldap sqlite protobuf geoip
+-    libyamlcpp libsodium curl opendbx unixODBC openssl systemd
++    libyamlcpp libsodium curl unixODBC openssl systemd
+   ];
+ 
+   # nix destroy with-modules arguments, when using configureFlags
+   preConfigure = ''
+     configureFlagsArray=(
+-      "--with-modules=bind gmysql geoip godbc gpgsql gsqlite3 ldap lua mydns opendbx pipe random remote"
++      "--with-modules=bind gmysql geoip godbc gpgsql gsqlite3 ldap lua2 pipe random remote"
+       --with-sqlite3
+-      --with-socketdir=/var/lib/powerdns
+       --with-libcrypto=${openssl.dev}
+       --with-libsodium
+       --enable-tools
