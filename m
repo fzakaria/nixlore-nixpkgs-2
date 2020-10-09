@@ -1,44 +1,31 @@
-From: "nixinator" <nixinator@users.noreply.github.com>
+From: "ggreif" <ggreif@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-option coredump with std::bad_alloc
-Date: Fri, 09 Oct 2020 12:58:42 +0000
-Message-ID: <100081@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] Motoko/lldb
+Date: Fri, 09 Oct 2020 12:59:51 +0000
+Message-ID: <100082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100081
-X-GitHub-Login: nixinator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100082
+X-GitHub-Login: ggreif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixos-option  coredumps with std:bad_alloc when accessing attribute sets.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1.  nixos-option system.defaultChannel.value
+###### Things done
 
-This attribute set contains:
-terminate called after throwing an instance of 'std::bad_alloc'
-  what():  std::bad_alloc
-Aborted (core dumped)
-
-
-**Expected behavior**
-A clear and concise description of what you expected to happen.
-
-not to core dump :-)
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.66, NixOS, 20.03.3011.13a15f262a2 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.6`
- - channels(root): `"nixos-20.03.3011.13a15f262a2"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-tried with upping memory to 32G. No change.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/100081
+GitHub: https://github.com/NixOS/nixpkgs/pull/100082
+base-commit: fb261a5babbbd73407a8777273e64ed69b7b8d6a
