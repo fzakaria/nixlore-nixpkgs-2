@@ -1,34 +1,39 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.django-anymail: 6.1.0 -> 8.1, fixing build
-Date: Fri, 09 Oct 2020 20:37:04 +0000
-Message-ID: <100105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.django-anymail: 6.1.0 -> 8.1, fixing build
+Date: Fri, 09 Oct 2020 20:37:05 +0000
+Message-ID: <100105.patch.53b10e3f1c02@nixpkgs.nixlore.dev>
+In-Reply-To: <100105@nixpkgs.nixlore.dev>
+References: <100105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100105/commits/53b10e3f1c023147a9c30239af58d5eb082fe33b
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHF: #97479
-
-Bumping this package brings it back into a working state.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100105
-base-commit: 7a074c997d5318860c59a5517777503d873c6416
+ pkgs/development/python-modules/django-anymail/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django-anymail/default.nix b/pkgs/development/python-modules/django-anymail/default.nix
+index 8c3e19630d41..32fb40341941 100644
+--- a/pkgs/development/python-modules/django-anymail/default.nix
++++ b/pkgs/development/python-modules/django-anymail/default.nix
+@@ -12,13 +12,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "django-anymail";
+-  version = "6.1.0";
++  version = "8.1";
+ 
+   src = fetchFromGitHub {
+     owner = "anymail";
+     repo = pname;
+-    rev = "v6.1";
+-    sha256 = "04jgz3qnsnba18rlqgxyb2g9128pk3ivflnj6695kibxg724fcpv";
++    rev = "v${version}";
++    sha256 = "1v8ayd3nh7pna9lg0pzwgwmvmzzh2g1kxsy7i6mka0hi52g1xvz5";
+   };
+ 
+   propagatedBuildInputs = [
