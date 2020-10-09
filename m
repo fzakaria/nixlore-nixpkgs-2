@@ -1,23 +1,17 @@
-From: "rissson" <rissson@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pam: ability to calls an external command
-Date: Thu, 08 Oct 2020 14:44:22 +0000
-Message-ID: <90490.rc501778842@nixpkgs.nixlore.dev>
-In-Reply-To: <90490.rc440399128@nixpkgs.nixlore.dev>
-References: <90490@nixpkgs.nixlore.dev> <90490.rc440399128@nixpkgs.nixlore.dev>
+Subject: Re: No tray icon for electron apps in swaywm.
+Date: Fri, 09 Oct 2020 10:38:39 +0000
+Message-ID: <90329.c706107000@nixpkgs.nixlore.dev>
+In-Reply-To: <90329@nixpkgs.nixlore.dev>
+References: <90329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90490#discussion_r501778842
-X-GitHub-Login: rissson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90329#issuecomment-706107000
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
-> @@ -463,6 +505,9 @@ let
->                "session optional ${pkgs.gnome3.gnome-keyring}/lib/security/pam_gnome_keyring.so auto_start"}
->            ${optionalString (config.virtualisation.lxc.lxcfs.enable)
->                 "session optional ${pkgs.lxc}/lib/security/pam_cgfs.so -c all"}
-> +
-> +          ${optionalString (cfg.externalCommand != null)
+For some reason it is not working anymore... This issue seems to be a huge waste of time because chromium changes the way it handles trays, and electron reverts the changes (a while after) and element (=riot) is sometimes slow to catch changes.
 
-@datafoo yes, the order does matter. I'm with @flokli on this one, the PAM module needs some real reworking, let's not make it worse.
+At the moment, I cannot even say who's the culprit for not displaying a status icon.
