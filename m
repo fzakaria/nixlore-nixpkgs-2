@@ -1,15 +1,15 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starship: 0.45.2 -> 0.46.0
-Date: Fri, 09 Oct 2020 14:45:14 +0000
-Message-ID: <100043.c706223639@nixpkgs.nixlore.dev>
-In-Reply-To: <100043@nixpkgs.nixlore.dev>
-References: <100043@nixpkgs.nixlore.dev>
+Subject: Re: How to find the oracle-xe default password for system admin ?
+Date: Fri, 09 Oct 2020 14:45:33 +0000
+Message-ID: <99649.c706223784@nixpkgs.nixlore.dev>
+In-Reply-To: <99649@nixpkgs.nixlore.dev>
+References: <99649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100043#issuecomment-706223639
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99649#issuecomment-706223784
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 on NixOS?
+https://github.com/NixOS/nixpkgs/pull/100088 removes `oracleXE`.
