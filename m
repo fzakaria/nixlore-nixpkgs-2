@@ -1,15 +1,27 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "ggreif" <ggreif@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "terraform-providers: Terraform 0.13 compatibility"
-Date: Fri, 09 Oct 2020 14:59:35 +0000
-Message-ID: <100071.closed.1602255575@nixpkgs.nixlore.dev>
-In-Reply-To: <100071@nixpkgs.nixlore.dev>
-References: <100071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lldb_{10, 11}: polish the cmakeFlags
+Date: Fri, 09 Oct 2020 15:09:51 +0000
+Message-ID: <100070.rc502497511@nixpkgs.nixlore.dev>
+In-Reply-To: <100070.rc502274767@nixpkgs.nixlore.dev>
+References: <100070@nixpkgs.nixlore.dev> <100070.rc502274767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100071
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100070#discussion_r502497511
+X-GitHub-Login: ggreif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/compilers/llvm/10/lldb.nix b/pkgs/development/compilers/llvm/10/lldb.nix
+> @@ -43,21 +43,21 @@ stdenv.mkDerivation (rec {
+> [...]
+>    ];
+>  
+> -  CXXFLAGS = "-fno-rtti";
+>    hardeningDisable = [ "format" ];
+>  
+>    cmakeFlags = [
+> -    "-DLLDB_CODESIGN_IDENTITY=" # codesigning makes nondeterministic
+> +    "-DCMAKE_CXX_FLAGS=-fno-rtti"
+
+Done in d4ad5b3.
