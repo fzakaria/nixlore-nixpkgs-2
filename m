@@ -1,33 +1,40 @@
-From: "timstott" <timstott@users.noreply.github.com>
+From: "mdevlamynck" <mdevlamynck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terraform-full: fix evaluation
-Date: Fri, 09 Oct 2020 11:59:32 +0000
-Message-ID: <100072.rc502378048@nixpkgs.nixlore.dev>
-In-Reply-To: <100072.rc502354924@nixpkgs.nixlore.dev>
-References: <100072@nixpkgs.nixlore.dev> <100072.rc502354924@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grub2: fix grub-kbdcomp
+Date: Fri, 09 Oct 2020 12:06:35 +0000
+Message-ID: <100078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100072#discussion_r502378048
-X-GitHub-Login: timstott
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100078
+X-GitHub-Login: mdevlamynck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
-> @@ -62,21 +62,24 @@ let
-> [...]
->            pluginDir = lib.concatMapStrings (pl: let
-> -            inherit (pl) repo version GOOS GOARCH;
-> -            inherit (pl.passthru) providerSourceAddress;
-> +            inherit (pl) version GOOS GOARCH;
-> +
-> +            pname = pl.pname or (throw "${pl.name} is missing a pname attribute");
-> +
-> +            slug = pl.passthru.providerSourceAddress or "nixpkgs/${pname}";
+The `grub-kbdcomp` command was calling `ckbcomp` directly without patching to provide its path in the nix store. As a result the command was crashing because `ckbcomp` was not found.
 
-It would when the provided is placed inside the `registry.terraform.io` host directory.
+###### Motivation for this change
+This change adds the option `kbdcompSupport` and fixes `grub-kbdcomp`:
+* when `kbdcompSupport = true` the command works correctly
+* when `kbdcompSupport = false` (default value) the command is replaced with an explanation message (is this a good thing?)
 
-```nix
-"registry.terraform.io/nixpkgs/${lib.replaceStrings ["terraform-provider-"] [""] pname}"
-```
+This will also help with #41247 since a possible solution for this issue uses `grub-kbdcomp`.
 
-When the host section of provider source address is omitted, it defaults to `registry.terraform.io`.
+The motivation for adding an option is to avoid bringing `ckbcomp` and its dependencies (some part of x11 as `xkeyboardconfig`) when we only want to use grub.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100078
+base-commit: e1722a6d58b8c656fc01e3131481f2bb2ee95866
