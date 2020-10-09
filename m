@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: add AMD rocm and vulkan to 20.09 release notes (#95765)
-Date: Fri, 09 Oct 2020 20:39:15 +0000
-Message-ID: <100094.merged.1602275955@nixpkgs.nixlore.dev>
-In-Reply-To: <100094@nixpkgs.nixlore.dev>
-References: <100094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-output-monitor: Init at 0.1.0.0
+Date: Fri, 09 Oct 2020 20:43:10 +0000
+Message-ID: <100102.merged.1602276190@nixpkgs.nixlore.dev>
+In-Reply-To: <100102@nixpkgs.nixlore.dev>
+References: <100102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100094
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100102
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bedec6dcc340b8fdbef166273e6c764a0d225640.
+Merged into master as 19bfa40a76ce3138463c56368ff354b28ac6b8a0.
