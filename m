@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hostctl: init at 1.0.14
-Date: Fri, 09 Oct 2020 06:15:43 +0000
-Message-ID: <100048.c705991265@nixpkgs.nixlore.dev>
-In-Reply-To: <100048@nixpkgs.nixlore.dev>
-References: <100048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] horizon-eda: init at 1.2.1
+Date: Fri, 09 Oct 2020 06:28:32 +0000
+Message-ID: <99964.r505353040@nixpkgs.nixlore.dev>
+In-Reply-To: <99964@nixpkgs.nixlore.dev>
+References: <99964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100048#issuecomment-705991265
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99964#pullrequestreview-505353040
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/333
+Looks good. Just some minor suggestions :)
+
+Reviewed-by: JohnAZoidberg <JohnAZoidberg@users.noreply.github.com>
